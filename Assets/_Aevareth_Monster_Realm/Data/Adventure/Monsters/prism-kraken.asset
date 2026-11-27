@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: prism-kraken
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: prism-kraken
-  DisplayName: Kraken Gleamcut
-  FamilyDescription: Kraken Gleamcut is a prismatic cuttlefish of the hybrid element,
+  DisplayName: Inksheen
+  FamilyDescription: Inksheen is a prismatic cuttlefish of the hybrid element,
     growing through five distinct forms.
   Element: 17
   UltimateRelicId: evolution-relic-prismtide-lagoon

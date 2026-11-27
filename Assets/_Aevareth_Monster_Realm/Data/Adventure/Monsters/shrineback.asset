@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: shrineback
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: shrineback
-  DisplayName: Kameprill
+  DisplayName: Torilo
   EvolutionNames:
-  - Kameprill
-  - Kame Tidegate
-  - Kame Shrineisle
+  - Torilo
+  - Torigate
+  - Toriatoll
   FamilyDescription: A turtle whose broad crystal shell supports a tiny waterside shrine.
   Element: 17
   UltimateRelicId: evolution-relic-prismtide-lagoon

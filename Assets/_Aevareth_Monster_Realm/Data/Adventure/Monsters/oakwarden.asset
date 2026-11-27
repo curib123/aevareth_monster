@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: oakwarden
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: oakwarden
-  DisplayName: Scarabramure
-  FamilyDescription: Scarabramure is a grove stag beetle of the grass element, growing
+  DisplayName: Oakpincer
+  FamilyDescription: Oakpincer is a grove stag beetle of the grass element, growing
     through five distinct forms.
   Element: 0
   SkillProgression:

@@ -57,9 +57,8 @@ namespace Aevareth.Tests.EditMode
 
             void CheckUnique(string name)
             {
-                Assert.That(name, Is.Not.Null.And.Not.Empty);
-                string normalized = new string(name.Where(char.IsLetterOrDigit).ToArray());
-                Assert.That(assigned.Add(normalized), Is.True, name);
+                Assert.That(name, Does.Match("^[A-Za-z]+$"), "Each form has one alphabetic display name.");
+                Assert.That(assigned.Add(name), Is.True, name);
             }
         }
 

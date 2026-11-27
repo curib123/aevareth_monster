@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-zephyrstag
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-zephyrstag
-  DisplayName: Eikbreeze
+  DisplayName: Mistkin
   EvolutionNames:
-  - Eikbreeze
-  - Eikstreamer
-  - Eikwindfall
-  FamilyDescription: Eikbreeze is a Divine air family with three evolution forms.
+  - Mistkin
+  - Mistbuck
+  - Mistmantle
+  FamilyDescription: Mistkin is a Divine air family with three evolution forms.
   Element: 3
   Kind: 1
   SkillProgression:

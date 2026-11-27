@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: relicub
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: relicub
-  DisplayName: Gingscale
+  DisplayName: Amberip
   EvolutionNames:
-  - Gingscale
-  - Gingtail
-  - Ging Amberback
+  - Amberip
+  - Ambersail
+  - Ambersun
   FamilyDescription: A bright-eyed desert gecko with warm amber crystals along its curling tail.
   Element: 10
   SkillProgression:

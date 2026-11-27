@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: boughowl
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: boughowl
-  DisplayName: Blodeowl
+  DisplayName: Twigo
   EvolutionNames:
-  - Blodeowl
-  - Blode Leafwatch
-  - Blode Canopyflight
+  - Twigo
+  - Twigwatch
+  - Twigwing
   FamilyDescription: An owl with leaf-covered wings that glides between cedar boughs.
   Element: 15
   SkillProgression:

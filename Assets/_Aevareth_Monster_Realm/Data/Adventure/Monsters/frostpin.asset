@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: frostpin
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: frostpin
-  DisplayName: Rocfrostlet
+  DisplayName: Chillpip
   EvolutionNames:
-  - Rocfrostlet
-  - Rocfloe
-  - Rocshiver
-  - Roc Shardflight
-  - Roc Glacierveil
-  FamilyDescription: Frostpins huddle together against the cold, then tumble into
+  - Chillpip
+  - Floefoot
+  - Icepaddle
+  - Snowglide
+  - Glacierfin
+  FamilyDescription: Chillpips huddle together against the cold, then tumble into
     the snow to play when the wind grows still.
   Element: 5
   SkillProgression:

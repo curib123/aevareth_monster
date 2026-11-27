@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: venomink
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: venomink
-  DisplayName: Njaflower
+  DisplayName: Spottail
   EvolutionNames:
-  - Njaflower
-  - Nja Sporeprowler
-  - Nja Venomtail
-  - Nja Bitterbloom
-  - Nja Nightorchid
+  - Spottail
+  - Toxispot
+  - Venofang
+  - Sporefang
+  - Orchidcat
   FamilyDescription: A curious little marten with amethyst fur, orchid petals and
     gently glowing purple markings, associated with the poison realm.
   Element: 8

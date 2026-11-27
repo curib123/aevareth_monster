@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: duskphinx
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: duskphinx
-  DisplayName: Sphinxdusk
+  DisplayName: Solafo
   EvolutionNames:
-  - Sphinxdusk
-  - Sphinx Veilguard
-  - Sphinx Coronamane
+  - Solafo
+  - Solmane
+  - Solguard
   FamilyDescription: A winged sphinx that guards the paths beneath the eclipse.
   Element: 17
   UltimateRelicId: evolution-relic-eclipse-eternum

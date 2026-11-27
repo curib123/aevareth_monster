@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: tuskroot
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: tuskroot
-  DisplayName: Qilsprout
+  DisplayName: Leaflet
   EvolutionNames:
-  - Qilsprout
-  - Qilvine
-  - Qilblossom
-  - Qilbark Mantle
-  - Qilgrove Bulwark
+  - Leaflet
+  - Fernsaur
+  - Briarsaur
+  - Groveguard
+  - Mosscrest
   FamilyDescription: A leaf-scaled lizard that grows flowering branches and a crown of living forest armor.
   Element: 0
   SkillProgression:

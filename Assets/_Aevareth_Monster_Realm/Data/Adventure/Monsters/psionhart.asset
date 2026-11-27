@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: psionhart
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: psionhart
-  DisplayName: Duramote
+  DisplayName: Dreamilo
   EvolutionNames:
-  - Duramote
-  - Dura Prismtine
-  - Dura Mindwheel
+  - Dreamilo
+  - Dreamhorn
+  - Dreamhalo
   FamilyDescription: A horned crystal guardian that suspends gems in a circle of thought.
   Element: 17
   UltimateRelicId: evolution-relic-psionic-crystal-nexus

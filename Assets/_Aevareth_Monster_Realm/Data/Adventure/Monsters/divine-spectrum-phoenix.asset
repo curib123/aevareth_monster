@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-spectrum-phoenix
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-spectrum-phoenix
-  DisplayName: Fengfletch
+  DisplayName: Iriwing
   EvolutionNames:
-  - Fengfletch
-  - Fengrayfan
-  - Fengskyspectrum
-  FamilyDescription: Fengfletch is a Divine air family with three evolution
+  - Iriwing
+  - Irifan
+  - Irispan
+  FamilyDescription: Iriwing is a Divine air family with three evolution
     forms.
   Element: 3
   Kind: 1

@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-boughglint
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-boughglint
-  DisplayName: Daintwig
+  DisplayName: Twiglo
   EvolutionNames:
-  - Daintwig
-  - Dainbough
-  - Daingrovecrown
-  FamilyDescription: Daintwig is a Divine wood family with three evolution forms.
+  - Twiglo
+  - Twighorn
+  - Branchor
+  FamilyDescription: Twiglo is a Divine wood family with three evolution forms.
   Element: 15
   Kind: 1
   SkillProgression:

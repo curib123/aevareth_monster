@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: coralaria
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: coralaria
-  DisplayName: Merrowbud
+  DisplayName: Merila
   EvolutionNames:
-  - Merrowbud
-  - Merrow Coralveil
-  - Merrow Tidelace
+  - Merila
+  - Merisong
+  - Meriflow
   FamilyDescription: A merfolk spirit with a translucent tail and a coral-tipped staff.
   Element: 17
   UltimateRelicId: evolution-relic-prismtide-lagoon

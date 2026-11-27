@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: mooncoil
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: mooncoil
-  DisplayName: Jormulune
+  DisplayName: Luneti
   EvolutionNames:
-  - Jormulune
-  - Jormu Violet Ring
-  - Jormu Eclipse Orbit
+  - Luneti
+  - Lunecurl
+  - Luneswarm
   FamilyDescription: A moonlit serpent whose coils trace the path of the eclipse.
   Element: 17
   UltimateRelicId: evolution-relic-eclipse-eternum

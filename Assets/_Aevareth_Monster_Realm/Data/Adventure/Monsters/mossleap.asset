@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: mossleap
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: mossleap
-  DisplayName: Ranglemoss
+  DisplayName: Hoppilo
   EvolutionNames:
-  - Ranglemoss
-  - Rangle Rootstep
-  - Rangle Boughleap
+  - Hoppilo
+  - Mosskip
+  - Leafbound
   FamilyDescription: A moss-backed frog that leaps among roots beside the grove pools.
   Element: 15
   SkillProgression:

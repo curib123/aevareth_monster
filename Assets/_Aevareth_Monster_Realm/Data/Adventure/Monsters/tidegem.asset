@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: tidegem
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: tidegem
-  DisplayName: Longserein
+  DisplayName: Rilliko
   EvolutionNames:
-  - Longserein
-  - Long Rosecurrent
-  - Long Cascadecrest
+  - Rilliko
+  - Rillgem
+  - Rillswell
   FamilyDescription: A scaled serpent that gathers colored crystals around its pools.
   Element: 17
   UltimateRelicId: evolution-relic-twinfold-confluence

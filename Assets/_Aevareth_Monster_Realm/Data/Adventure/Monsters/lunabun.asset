@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: lunabun
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: lunabun
-  DisplayName: Yuetuveil
+  DisplayName: Moonkip
   EvolutionNames:
-  - Yuetuveil
-  - Yuetu Arc
-  - Yuetu Dreamstep
-  - Yuetu Orbstride
-  - Yuetu Moonwreath
-  FamilyDescription: Lunabuns rest in quiet places beneath the night sky. They stir
+  - Moonkip
+  - Moonhop
+  - Cresbun
+  - Lunahare
+  - Moonring
+  FamilyDescription: Moonkips rest in quiet places beneath the night sky. They stir
     gently when moonlight reaches their hiding spots.
   Element: 9
   SkillProgression:

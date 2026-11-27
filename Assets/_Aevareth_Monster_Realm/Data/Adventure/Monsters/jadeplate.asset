@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: jadeplate
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: jadeplate
-  DisplayName: Basiljade
+  DisplayName: Jadito
   EvolutionNames:
-  - Basiljade
-  - Basil Facetplate
-  - Basil Jade Keep
+  - Jadito
+  - Jadeguard
+  - Jadefort
   FamilyDescription: A sturdy drake with overlapping jade plates along its back and tail.
   Element: 11
   SkillProgression:

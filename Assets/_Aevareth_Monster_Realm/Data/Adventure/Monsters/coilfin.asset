@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: coilfin
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: coilfin
-  DisplayName: Arcpike
+  DisplayName: Zapfin
   EvolutionNames:
-  - Arcpike
-  - Pikejolt
-  - Pikeflare
-  - Pikebolter
-  - Pike Orbcoil
-  FamilyDescription: Coilfins gather in lively shoals where water catches the light,
+  - Zapfin
+  - Zappike
+  - Boltjaw
+  - Stormfin
+  - Coiljaw
+  FamilyDescription: Zapfins gather in lively shoals where water catches the light,
     weaving around one another in quick spirals.
   Element: 4
   SkillProgression:

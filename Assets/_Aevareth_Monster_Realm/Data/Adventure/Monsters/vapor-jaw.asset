@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: vapor-jaw
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: vapor-jaw
-  DisplayName: Makara Mistmaw
-  FamilyDescription: Makara Mistmaw is a steam-armored river crocodile of the hybrid element,
+  DisplayName: Steamsnap
+  FamilyDescription: Steamsnap is a steam-armored river crocodile of the hybrid element,
     growing through five distinct forms.
   Element: 17
   UltimateRelicId: evolution-relic-twinfold-confluence

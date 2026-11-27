@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: prismwyrm
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: prismwyrm
-  DisplayName: Longrefract
+  DisplayName: Laguno
   EvolutionNames:
-  - Longrefract
-  - Long Facetcoil
-  - Long Tidemirror
-  - Long Prismbreak
+  - Laguno
+  - Lagunfin
+  - Laguncoil
+  - Lagunsail
   FamilyDescription: A lagoon dragon with prism fins that leave arcs of water in its wake.
   Element: 17
   UltimateRelicId: evolution-relic-prismtide-lagoon

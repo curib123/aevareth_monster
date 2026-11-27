@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: glimbug
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: glimbug
-  DisplayName: Wispglim
+  DisplayName: Glimmi
   EvolutionNames:
-  - Wispglim
-  - Wispwinglet
-  - Wispflitter
-  - Wisp Gleamguard
-  - Wisp Starhalo
-  FamilyDescription: Glimbugs drift through the evening air like tiny lanterns, gathering
+  - Glimmi
+  - Glowbug
+  - Glowflit
+  - Beaconbug
+  - Gloribug
+  FamilyDescription: Glimmis drift through the evening air like tiny lanterns, gathering
     wherever the light begins to fade.
   Element: 6
   SkillProgression:

@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: nexusfennec
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: nexusfennec
-  DisplayName: Huliquartz
+  DisplayName: Lilalop
   EvolutionNames:
-  - Huliquartz
-  - Huli Shardtail
-  - Huli Mindfan
-  - Huli Lilacruff
-  - Huli Gemstorm
+  - Lilalop
+  - Lilaray
+  - Lilatail
+  - Shardruff
+  - Gemruff
   FamilyDescription: A long-eared fox with crystal tails that shimmer as it concentrates.
   Element: 17
   UltimateRelicId: evolution-relic-psionic-crystal-nexus

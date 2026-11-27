@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-starcurrent
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-starcurrent
-  DisplayName: Tursobubble
+  DisplayName: Curi
   EvolutionNames:
-  - Tursobubble
-  - Tursowake
-  - Tursowavecrest
-  FamilyDescription: Tursobubble is a Divine water family with three evolution forms.
+  - Curi
+  - Curiwake
+  - Curiswell
+  FamilyDescription: Curi is a Divine water family with three evolution forms.
   Element: 1
   Kind: 1
   SkillProgression:

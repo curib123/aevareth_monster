@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: rimeursa
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: rimeursa
-  DisplayName: Otsosnow
+  DisplayName: Snowbru
   EvolutionNames:
-  - Otsosnow
-  - Otsorfrost
-  - Otso Shardback
-  - Otso Frozenfang
-  - Otso Aurora Mantle
-  FamilyDescription: Rimeursas make cozy dens among snow-covered rocks. The young
+  - Snowbru
+  - Bruinpaw
+  - Iceback
+  - Frostbear
+  - Glacibear
+  FamilyDescription: Snowbrus make cozy dens among snow-covered rocks. The young
     are fond of rolling through fresh drifts.
   Element: 5
   SkillProgression:

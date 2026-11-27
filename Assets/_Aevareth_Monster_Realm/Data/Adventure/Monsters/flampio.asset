@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: flampio
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: flampio
-  DisplayName: Nemeacub
+  DisplayName: Flaro
   EvolutionNames:
-  - Nemeacub
-  - Nemeaglow
-  - Nemeapyre
-  - Nemea Flaremane
-  - Nemea Embercrown
-  FamilyDescription: Flampios are spirited companions whose flames glow brightest
+  - Flaro
+  - Flaropaw
+  - Flaromane
+  - Flaroking
+  - Flarosun
+  FamilyDescription: Flaros are spirited companions whose flames glow brightest
     during play. At rest, they gather close like a circle of embers.
   Element: 2
   SkillProgression:

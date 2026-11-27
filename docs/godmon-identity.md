@@ -6,16 +6,15 @@ document paths retain the existing installation and save identity.
 
 ## Monster names
 
-The canonical monster manifest keeps the naming evidence beside each of the
-184 illustrated families. The `nameOrigin` records identify the creature,
-tradition, dated source, and fit to the art. The first form supplies the family
-name. Each of the 703 illustrated forms has a distinct name. The
-`compatibilityNames` records document the names of 34 retired families whose
-definitions keep historic save IDs. The active roster consists of Wild and
-Divine families.
+The 703 illustrated forms have distinct, short one-word display names. The
+first form supplies the family name. Fenna, Rillo, and Flaro are the starter
+companions. The `compatibilityNames` records hold matching one-word names for
+34 retired families whose definitions keep historic save IDs. The active
+roster consists of Wild and Divine families.
 [Canonical monster manifest](../Assets/_Aevareth_Monster_Realm/Art/Monsters/manifest.json)
 
-The names draw on traditional creatures from sources such as the Greek
+The manifest's `nameOrigin` records preserve the folklore research for the
+184 illustrated families. They draw on traditional creatures from sources such as the Greek
 *Library* of Pseudo-Apollodorus, the Icelandic *Prose Edda*, the Iranian
 *Shahnameh*, Japanese and Chinese story collections, and museum records for
 historical artworks. The sources establish the age of the underlying story or
@@ -24,7 +23,7 @@ creature. The game uses newly composed names and its existing monster artwork.
 
 ## Release screening
 
-On November 27, 2026, the 737 monster names were screened against the live
+On November 27, 2026, the previous set of 737 monster names was screened against the live
 USPTO wordmark search, using the complete names and folded spacing variants.
 Exact matches and known names in other games were replaced before authoring.
 This screening addresses the exact U.S. federal wordmarks queried on that date.

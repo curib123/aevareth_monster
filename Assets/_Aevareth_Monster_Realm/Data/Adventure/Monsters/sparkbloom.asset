@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: sparkbloom
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: sparkbloom
-  DisplayName: Goloseed
+  DisplayName: Budbolt
   EvolutionNames:
-  - Goloseed
-  - Golo Boughshield
-  - Golo Bloombastion
+  - Budbolt
+  - Leafbolt
+  - Bloomvolt
   FamilyDescription: A root-and-stone golem that channels sparks through the blossoms on its head.
   Element: 17
   UltimateRelicId: evolution-relic-stormroot-wilds

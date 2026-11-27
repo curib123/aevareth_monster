@@ -107,7 +107,7 @@ namespace Aevareth.Editor
             };
             try
             {
-                // Capture at level five without a bound trainee so Leafkit remains at level one.
+                // Capture at level five without a bound trainee so the starter remains at level one.
                 // This in-memory fixture never opens a player save or creates AppRoot.
                 session.SelectMap(previewMap);
                 foreach (MonsterDefinition monster in catalog)
@@ -222,7 +222,9 @@ namespace Aevareth.Editor
             Image starterPortrait = CreateImage("Starter Portrait", safe, leafkit);
             starterPortrait.preserveAspect = true;
             Text characterName = Label("CharacterName", safe, "Wanderer", 40, headingFont, true);
-            Text starterName = Label("StarterName", safe, "Leafkit", 40, headingFont, true);
+            MonsterDefinition[] catalog = LoadMonsterCatalog();
+            string starterTitle = catalog.FirstOrDefault(monster => monster.Id == "leafkit")?.GetFormName(1) ?? "Companion";
+            Text starterName = Label("StarterName", safe, starterTitle, 40, headingFont, true);
             Text bondLabel = Label("Bond", safe, "A new adventure. A lasting bond.", 29);
             bondLabel.color = new Color(0.85f, 0.80f, 0.69f);
 
@@ -272,7 +274,6 @@ namespace Aevareth.Editor
             Set(screen, "_returnToTitleButton", returnToTitle);
             Set(screen, "_errorLabel", error);
             Set(screen, "_collectionView", collection);
-            MonsterDefinition[] catalog = LoadMonsterCatalog();
             SerializedProperty catalogProperty = screen.FindProperty("_monsterCatalog");
             catalogProperty.arraySize = catalog.Length;
             for (int i = 0; i < catalog.Length; i++)

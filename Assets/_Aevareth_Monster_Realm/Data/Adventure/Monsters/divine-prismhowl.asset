@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-prismhowl
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-prismhowl
-  DisplayName: Cerbigem
+  DisplayName: Viora
   EvolutionNames:
-  - Cerbigem
-  - Cerbprism
-  - Cerbchorus
-  FamilyDescription: Cerbigem is a Divine crystal family with three evolution forms.
+  - Viora
+  - Viopaw
+  - Viohowl
+  FamilyDescription: Viora is a Divine crystal family with three evolution forms.
   Element: 14
   Kind: 1
   SkillProgression:

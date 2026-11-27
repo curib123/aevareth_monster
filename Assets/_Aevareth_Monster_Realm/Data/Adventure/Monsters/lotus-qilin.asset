@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: lotus-qilin
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: lotus-qilin
-  DisplayName: Qililotus
-  FamilyDescription: Qililotus is a jade lotus qilin of the mythic element, growing
+  DisplayName: Lotilo
+  FamilyDescription: Lotilo is a jade lotus qilin of the mythic element, growing
     through five distinct forms.
   Element: 12
   UltimateRelicId: 

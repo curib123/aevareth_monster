@@ -28739,7 +28739,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3529704385163946773}
-  m_Text: 'Inabasaph
+  m_Text: 'Sapphi
 
     Challenge'
   m_OffsetZ: 0
@@ -54501,7 +54501,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8056873601421372235}
-  m_Text: 'Inabasaph
+  m_Text: 'Sapphi
 
     Challenge'
   m_OffsetZ: 0
@@ -64589,7 +64589,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1134467177377619479}
-  m_Text: 'Fafniquartz
+  m_Text: 'Kivilo
 
     Habitat'
   m_OffsetZ: 0
@@ -64966,7 +64966,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1662476915985469412}
-  m_Text: 'Inabasaph
+  m_Text: 'Sapphi
 
     Habitat'
   m_OffsetZ: 0
@@ -65072,7 +65072,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2294404662071840515}
-  m_Text: 'Fafniquartz
+  m_Text: 'Kivilo
 
     Habitat'
   m_OffsetZ: 0
@@ -65209,7 +65209,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2700275960697148004}
-  m_Text: 'Inabasaph
+  m_Text: 'Sapphi
 
     Habitat'
   m_OffsetZ: 0
@@ -65869,7 +65869,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5092229725300292550}
-  m_Text: Otsogeode Habitat
+  m_Text: Gembo Habitat
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -66165,7 +66165,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6087234070258149001}
-  m_Text: 'Siogglaze
+  m_Text: 'Gemaya
 
     Habitat'
   m_OffsetZ: 0
@@ -66418,7 +66418,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6523212318213185905}
-  m_Text: 'Siogglaze
+  m_Text: 'Gemaya
 
     Habitat'
   m_OffsetZ: 0
@@ -66524,7 +66524,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6557652773155213113}
-  m_Text: Otsogeode Habitat
+  m_Text: Gembo Habitat
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -66694,7 +66694,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7767763943955623706}
-  m_Text: Kuraglim Habitat
+  m_Text: Opaloo Habitat
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -66798,7 +66798,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8055619594720312334}
-  m_Text: Kuraglim Habitat
+  m_Text: Opaloo Habitat
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1

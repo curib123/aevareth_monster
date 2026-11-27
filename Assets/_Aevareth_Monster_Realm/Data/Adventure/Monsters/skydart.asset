@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: skydart
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: skydart
-  DisplayName: Dartroc
+  DisplayName: Zippee
   EvolutionNames:
-  - Dartroc
-  - Sliproc
-  - Lanceroc
-  - Rocwind Spear
-  - Rocspire Flight
-  FamilyDescription: Quick and curious, Skydarts weave through mountain winds. Their
+  - Zippee
+  - Zipwing
+  - Zipdart
+  - Ziplance
+  - Cloudbolt
+  FamilyDescription: Quick and curious, Zippees weave through mountain winds. Their
     playful flights are often the first sign of a changing breeze.
   Element: 3
   SkillProgression:

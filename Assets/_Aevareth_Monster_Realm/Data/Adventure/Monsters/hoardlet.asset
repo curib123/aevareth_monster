@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: hoardlet
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: hoardlet
-  DisplayName: Fafnibud
+  DisplayName: Mintdrake
   EvolutionNames:
-  - Fafnibud
-  - Fafniven
-  - Fafnir Toxigold
-  - Fafnir Hoardclasp
-  - Fafnir Venomvault
-  FamilyDescription: Hoardlets keep small treasures in sheltered nooks, carefully
+  - Mintdrake
+  - Venogold
+  - Toxichest
+  - Coinfang
+  - Venocrown
+  FamilyDescription: Mintdrakes keep small treasures in sheltered nooks, carefully
     guarding the curious objects they find on their travels.
   Element: 8
   SkillProgression:

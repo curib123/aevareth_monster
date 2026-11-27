@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-astralith
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-astralith
-  DisplayName: Noegolem
+  DisplayName: Piporb
   EvolutionNames:
-  - Noegolem
-  - Noegolem Lattice
-  - Noegolem Orrery
-  FamilyDescription: Noegolem is a Divine psychic family with three evolution forms.
+  - Piporb
+  - Ringora
+  - Orbelis
+  FamilyDescription: Piporb is a Divine psychic family with three evolution forms.
   Element: 9
   Kind: 1
   SkillProgression:

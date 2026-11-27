@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: hammerclad
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: hammerclad
-  DisplayName: Talornlet
+  DisplayName: Rivilo
   EvolutionNames:
-  - Talornlet
-  - Talorn Rivetfist
-  - Talorn Hammerhold
+  - Rivilo
+  - Rivetjab
+  - Rivetram
   FamilyDescription: A plated forge sentinel that carries a broad riveted hammer.
   Element: 13
   UltimateRelicId:

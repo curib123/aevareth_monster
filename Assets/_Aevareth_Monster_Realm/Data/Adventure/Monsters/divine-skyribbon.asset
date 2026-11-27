@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-skyribbon
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-skyribbon
-  DisplayName: Longmaril
+  DisplayName: Skyfoal
   EvolutionNames:
-  - Longmaril
-  - Longmaraid
-  - Longmaribbon
-  FamilyDescription: Longmaril is a Divine dragonic family with three evolution forms.
+  - Skyfoal
+  - Skymane
+  - Skygallop
+  FamilyDescription: Skyfoal is a Divine dragonic family with three evolution forms.
   Element: 11
   Kind: 1
   SkillProgression:

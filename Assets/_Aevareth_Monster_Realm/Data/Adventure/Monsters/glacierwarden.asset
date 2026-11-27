@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: glacierwarden
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: glacierwarden
-  DisplayName: Polar Valemguard
-  FamilyDescription: Polar Valemguard is a armored polar bear of the ice element, growing
+  DisplayName: Snowmaul
+  FamilyDescription: Snowmaul is a armored polar bear of the ice element, growing
     through five distinct forms.
   Element: 5
   SkillProgression:

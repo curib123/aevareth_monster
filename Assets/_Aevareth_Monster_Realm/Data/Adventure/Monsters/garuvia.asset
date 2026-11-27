@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: garuvia
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: garuvia
-  DisplayName: Rukh Auricbill
+  DisplayName: Aurabeak
   FamilyDescription: A noble golden skybird inspired by South Asian garuda folklore,
     with flowing white plumage, associated with the air realm.
   Element: 3

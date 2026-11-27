@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: mirecoil
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: mirecoil
-  DisplayName: Salamire
+  DisplayName: Newty
   EvolutionNames:
-  - Salamire
-  - Salafrill
-  - Sala Bittergill
-  - Sala Bogcurl
-  - Sala Miasmashell
-  FamilyDescription: Mirecoils move patiently through marsh reeds, their winding
+  - Newty
+  - Mirefin
+  - Venogill
+  - Bogspine
+  - Gloomgill
+  FamilyDescription: Newtys move patiently through marsh reeds, their winding
     trails disappearing into the mist above the water.
   Element: 8
   SkillProgression:

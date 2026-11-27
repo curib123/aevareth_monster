@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: sharddrake
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: sharddrake
-  DisplayName: Fafniglass
+  DisplayName: Glintik
   EvolutionNames:
-  - Fafniglass
-  - Fafnir Clearpinion
-  - Fafnir Panevault
+  - Glintik
+  - Glintdrake
+  - Glintvault
   FamilyDescription: A winged drake with a crown of glass and a sturdy, gold-trimmed hide.
   Element: 16
   SkillProgression:

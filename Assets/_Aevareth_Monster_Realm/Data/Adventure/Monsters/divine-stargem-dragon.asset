@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-stargem-dragon
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-stargem-dragon
-  DisplayName: Fafngem
+  DisplayName: Jubi
   EvolutionNames:
-  - Fafngem
-  - Fafnshard
-  - Fafn Starhoard
-  FamilyDescription: Fafngem is a Divine crystal family with three evolution
+  - Jubi
+  - Jubispine
+  - Jubiorb
+  FamilyDescription: Jubi is a Divine crystal family with three evolution
     forms.
   Element: 14
   Kind: 1

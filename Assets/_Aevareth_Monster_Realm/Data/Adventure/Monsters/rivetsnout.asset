@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: rivetsnout
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: rivetsnout
-  DisplayName: Talornhorn
+  DisplayName: Rivetty
   EvolutionNames:
-  - Talornhorn
-  - Talorn Rivetmane
-  - Talorn Cogstride
-  - Talorn Deepborer
-  - Talorn Ironmole
+  - Rivetty
+  - Cogsnout
+  - Gearhoof
+  - Forgeborer
+  - Steelburrow
   FamilyDescription: An antlered mechanical guardian whose segmented mane curls above its plating.
   Element: 13
   UltimateRelicId: 

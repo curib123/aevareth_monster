@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: iron-redoubt
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: iron-redoubt
-  DisplayName: Karkan Irongate
-  FamilyDescription: Karkan Irongate is a steel rhinoceros of the metal element, growing
+  DisplayName: Ironhorn
+  FamilyDescription: Ironhorn is a steel rhinoceros of the metal element, growing
     through five distinct forms.
   Element: 13
   UltimateRelicId: 

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: mirror-mantle
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: mirror-mantle
-  DisplayName: Gleamkiri
-  FamilyDescription: Gleamkiri is a glass praying mantis of the glass element,
+  DisplayName: Glassnip
+  FamilyDescription: Glassnip is a glass praying mantis of the glass element,
     growing through five distinct forms.
   Element: 16
   UltimateRelicId: 

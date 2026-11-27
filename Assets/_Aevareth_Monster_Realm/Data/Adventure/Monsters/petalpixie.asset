@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: petalpixie
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: petalpixie
-  DisplayName: Siogpetal
+  DisplayName: Pipella
   EvolutionNames:
-  - Siogpetal
-  - Siog Bloomlace
-  - Siog Petalcourt
+  - Pipella
+  - Florella
+  - Floravela
   FamilyDescription: A tiny fairy that stirs the garden petals with each beat of its wings.
   Element: 12
   UltimateRelicId:

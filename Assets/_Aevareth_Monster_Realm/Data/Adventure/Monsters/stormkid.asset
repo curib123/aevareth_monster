@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: stormkid
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: stormkid
-  DisplayName: Tangikid
+  DisplayName: Zapgoat
   EvolutionNames:
-  - Tangikid
-  - Tangivolt
-  - Tangihorn
-  - Tangi Stormhoof
-  - Tangi Thundercrest
-  FamilyDescription: Stormkids love open ground and restless skies. Their lively
+  - Zapgoat
+  - Jolthoof
+  - Bolthorn
+  - Stormhoof
+  - Thunderhorn
+  FamilyDescription: Zapgoats love open ground and restless skies. Their lively
     leaps often accompany the rumble of distant thunder.
   Element: 4
   SkillProgression:

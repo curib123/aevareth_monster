@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-cairnwing
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-cairnwing
-  DisplayName: Wavelstone
+  DisplayName: Rocklet
   EvolutionNames:
-  - Wavelstone
-  - Wavelcrag
-  - Wavel Granitewing
-  FamilyDescription: Wavelstone is a Divine land family with three evolution forms.
+  - Rocklet
+  - Rockedge
+  - Rockwing
+  FamilyDescription: Rocklet is a Divine land family with three evolution forms.
   Element: 10
   Kind: 1
   SkillProgression:

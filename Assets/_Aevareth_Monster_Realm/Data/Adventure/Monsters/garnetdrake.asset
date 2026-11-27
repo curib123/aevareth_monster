@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: garnetdrake
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: garnetdrake
-  DisplayName: Fafniverd
+  DisplayName: Jadilo
   EvolutionNames:
-  - Fafniverd
-  - Fafnir Gildpinion
-  - Fafnir Emeraldvault
-  - Fafnir Garnetmantle
-  - Fafnir Rubyguard
+  - Jadilo
+  - Jadewing
+  - Jadaro
+  - Garnilo
+  - Rubaro
   FamilyDescription: A broad-winged dragon with emerald scales and gold-edged armor.
   Element: 11
   UltimateRelicId: 

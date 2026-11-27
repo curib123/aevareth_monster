@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-dawnbraid
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-dawnbraid
-  DisplayName: Emberfenix
+  DisplayName: Sunpip
   EvolutionNames:
-  - Emberfenix
-  - Fenixbright
-  - Fenixsunwheel
-  FamilyDescription: Emberfenix is a Divine fire family with three evolution forms.
+  - Sunpip
+  - Daytail
+  - Dawnsail
+  FamilyDescription: Sunpip is a Divine fire family with three evolution forms.
   Element: 2
   Kind: 1
   SkillProgression:

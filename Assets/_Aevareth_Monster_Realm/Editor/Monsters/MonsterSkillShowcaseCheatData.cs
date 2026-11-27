@@ -37,13 +37,6 @@ namespace Aevareth.Editor
             new[] { "water-pressure-needle", "grass-leaf-dart", "electric-lightning-dash", "electric-lightning-strike" }
         };
 
-        public static readonly string[] Labels =
-        {
-            "Kitsubud — Lightning Strike, Lightning Dash, Grove Focus, Root Aegis",
-            "Duneybud — Thornbind, Root Aegis, Seed Lance, Lightning Strike",
-            "Makaril — Pressure Needle, Leaf Dart, Lightning Dash, Lightning Strike"
-        };
-
         [Serializable] private sealed class ExperienceRecord { public string monsterId; public int experience; }
         [Serializable] private sealed class SkillRecord { public string monsterId; public string[] skillIds; }
         [Serializable] private sealed class WorldPosition { public string mapId, nodeId; }
@@ -194,7 +187,7 @@ namespace Aevareth.Editor
                     .Any(map => !loaded.IsWorldUnlocked(map)))
                 throw new InvalidOperationException("The isolated skill/map cheat fixture could not be loaded.");
             EditorUtility.DisplayDialog("Skill Showcase Ready",
-                "Kitsubud, Duneybud and Makaril each have Lightning Strike in their four equipped slots. " +
+                "Each test companion has Lightning Strike equipped. " +
                 "All ten unlocked world entrances were installed in the isolated test session. " +
                 "Press Play from Home to inspect the Atlas and test the equipped moves.",
                 "OK");

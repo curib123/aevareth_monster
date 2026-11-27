@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: pyrekit
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: pyrekit
-  DisplayName: Kitsear
+  DisplayName: Flintkit
   EvolutionNames:
-  - Kitsear
-  - Kitsucin
-  - Kitsuflare
-  - Kitsubi Mane
-  - Kitsubi Firewheel
-  FamilyDescription: Pyrekits are drawn to warmth and light. Their little flames
+  - Flintkit
+  - Flintpaw
+  - Flintfox
+  - Flinttail
+  - Flintflare
+  FamilyDescription: Flintkits are drawn to warmth and light. Their little flames
     flicker with every curious step into the wider world.
   Element: 2
   SkillProgression:

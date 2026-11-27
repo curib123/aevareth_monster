@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-rosethorn-kirin
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-rosethorn-kirin
-  DisplayName: Dyrrosebud
+  DisplayName: Roslet
   EvolutionNames:
-  - Dyrrosebud
-  - Dyrrosebough
-  - Dyrcanopy
-  FamilyDescription: Dyrrosebud is a Divine grass family with three evolution
+  - Roslet
+  - Rosbranch
+  - Roscanopy
+  FamilyDescription: Roslet is a Divine grass family with three evolution
     forms.
   Element: 0
   Kind: 1

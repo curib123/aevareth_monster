@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-orchid-griffin
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-orchid-griffin
-  DisplayName: Lilagryph
+  DisplayName: Orkip
   EvolutionNames:
-  - Lilagryph
-  - Orchigryph
-  - Orchigryph Highwind
-  FamilyDescription: Lilagryph is a Divine air family with three evolution forms.
+  - Orkip
+  - Orkil
+  - Orkisail
+  FamilyDescription: Orkip is a Divine air family with three evolution forms.
   Element: 3
   Kind: 1
   SkillProgression:

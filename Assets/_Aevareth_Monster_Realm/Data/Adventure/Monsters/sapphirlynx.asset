@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: sapphirlynx
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: sapphirlynx
-  DisplayName: Inabasaph
+  DisplayName: Sapphi
   EvolutionNames:
-  - Inabasaph
-  - Inaba Facetdash
-  - Inaba Crownshard
-  - Inaba Cobaltclaw
-  - Inaba Glacierlynx
+  - Sapphi
+  - Sapphirun
+  - Cobaltcap
+  - Shardlynx
+  - Cobaltcrest
   FamilyDescription: A sapphire-crested hare with faceted ears that glint as it bounds between the spires.
   Element: 14
   UltimateRelicId: 

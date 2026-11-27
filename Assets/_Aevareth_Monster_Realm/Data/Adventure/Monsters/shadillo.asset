@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: shadillo
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: shadillo
-  DisplayName: Wraithvisor
+  DisplayName: Helmi
   EvolutionNames:
-  - Wraithvisor
-  - Wraithhauberk
-  - Wraithgloambrand
-  - Wraithgorget
-  - Wraith Nightblade
+  - Helmi
+  - Helmlet
+  - Shadeblade
+  - Ghostmail
+  - Nighthelm
   FamilyDescription: A haunted suit of armor animated by dark magic, growing from a floating helmet into a spectral knight wielding an enormous blade.
   Element: 7
   SkillProgression:

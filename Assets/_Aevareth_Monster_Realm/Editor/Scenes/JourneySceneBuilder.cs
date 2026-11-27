@@ -354,7 +354,7 @@ namespace Aevareth.Editor
             detailInterior.color = new Color(0.025f, 0.047f, 0.10f, 0.95f);
             CreateCornerDetail(detailPanel.rectTransform, new Vector2(0f, 1f), new Vector2(18f, -18f), 8f, Selected);
             CreateCornerDetail(detailPanel.rectTransform, new Vector2(1f, 0f), new Vector2(-18f, 18f), 8f, Selected);
-            Text detailTitle = TextNode("Selection Title", safe, character ? "Wanderer" : "Leafkit \u00b7 Grass", 34, true);
+            Text detailTitle = TextNode("Selection Title", safe, character ? names[0] : names[0] + " \u00b7 Grass", 34, true);
             detailTitle.font = headingFont;
             Text detailDescription = TextNode("Selection Description", safe,
                 character ? "A fearless heart, drawn to the light beyond the horizon."

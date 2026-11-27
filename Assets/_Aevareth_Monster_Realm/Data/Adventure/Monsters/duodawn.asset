@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: duodawn
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: duodawn
-  DisplayName: Fenikduo
+  DisplayName: Dawnyo
   EvolutionNames:
-  - Fenikduo
-  - Fenik Daybreak
-  - Fenik Twinhorizon
+  - Dawnyo
+  - Dawnplume
+  - Dawnflare
   FamilyDescription: A bright-winged raptor that glides on warm wind above the confluence.
   Element: 17
   UltimateRelicId: evolution-relic-twinfold-confluence

@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: pulsefin
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: pulsefin
-  DisplayName: Trygbit
+  DisplayName: Pulso
   EvolutionNames:
-  - Trygbit
-  - Tryg Circuitglide
-  - Tryg Pulseorbit
+  - Pulso
+  - Pulsail
+  - Pulsurge
   FamilyDescription: A manta ray that rides the air on broad neon-lit fins.
   Element: 18
   SkillProgression:

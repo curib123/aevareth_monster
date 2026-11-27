@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: barkskip
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: barkskip
-  DisplayName: Duneybud
+  DisplayName: Budbuck
   EvolutionNames:
-  - Duneybud
-  - Duneysprig
-  - Duney Bloomrack
-  - Duney Canopytine
-  - Duney Rootcrown
+  - Budbuck
+  - Briarbuck
+  - Bloombuck
+  - Branchhorn
+  - Grovebuck
   FamilyDescription: A woodland stag whose branch antlers bloom into an ancient living crown.
   Element: 0
   SkillProgression:

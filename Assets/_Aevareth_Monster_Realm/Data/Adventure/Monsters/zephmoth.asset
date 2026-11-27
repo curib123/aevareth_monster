@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: zephmoth
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: zephmoth
-  DisplayName: Mothsiog
+  DisplayName: Silkiro
   EvolutionNames:
-  - Mothsiog
-  - Silksiog
-  - Galesiog
-  - Siog Silkmantle
-  - Siog Windsilk
-  FamilyDescription: Zephmoths drift among highland flowers at dusk, riding gentle
+  - Silkiro
+  - Silkwing
+  - Galesilk
+  - Silkfay
+  - Silkcrown
+  FamilyDescription: Silkiros drift among highland flowers at dusk, riding gentle
     currents from one sheltered blossom to the next.
   Element: 3
   SkillProgression:

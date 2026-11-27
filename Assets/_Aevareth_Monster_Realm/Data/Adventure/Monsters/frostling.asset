@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: frostling
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: frostling
-  DisplayName: Inabaflake
+  DisplayName: Frostnip
   EvolutionNames:
-  - Inabaflake
-  - Inaba Snowbound
-  - Inaba Iceshard
-  - Inaba Whiteveil
-  - Inaba Glaciertail
+  - Frostnip
+  - Frosthop
+  - Shardhare
+  - Snowhare
+  - Icefan
   FamilyDescription: A little arctic hare with crystalline ice ears and soft pale
     blue fur, associated with the ice realm.
   Element: 5

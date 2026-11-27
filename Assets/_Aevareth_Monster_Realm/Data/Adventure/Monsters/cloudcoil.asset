@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: cloudcoil
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: cloudcoil
-  DisplayName: Longmist
+  DisplayName: Mistiko
   EvolutionNames:
-  - Longmist
-  - Long Cloudtress
-  - Long Vaporcoil
+  - Mistiko
+  - Misttrail
+  - Mistcrown
   FamilyDescription: A serpentine dragon that curls through banks of mist on the mountain slopes.
   Element: 11
   SkillProgression:

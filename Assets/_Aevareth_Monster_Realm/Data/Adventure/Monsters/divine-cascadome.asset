@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-cascadome
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-cascadome
-  DisplayName: Aobrook
+  DisplayName: Shella
   EvolutionNames:
-  - Aobrook
-  - Aofalls
-  - Aowatershed
-  FamilyDescription: Aobrook is a Divine water family with three evolution forms.
+  - Shella
+  - Shellpool
+  - Shellfall
+  FamilyDescription: Shella is a Divine water family with three evolution forms.
   Element: 1
   Kind: 1
   SkillProgression:

@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: snowlet
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: snowlet
-  DisplayName: Rimeveil Njega
+  DisplayName: Chillcat
   EvolutionNames:
-  - Rimeveil Njega
-  - Njega Frostspot
-  - Njega Shardclaw
-  - Njega Icecrested
-  - Njega Glacierrosette
-  FamilyDescription: Snowlets are playful little wanderers, peeking from snowy hollows
+  - Chillcat
+  - Snowspot
+  - Icespot
+  - Shardtail
+  - Rosetail
+  FamilyDescription: Chillcats are playful little wanderers, peeking from snowy hollows
     before scampering after their friends.
   Element: 5
   SkillProgression:

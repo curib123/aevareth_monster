@@ -20397,7 +20397,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3214858001402219306}
-  m_Text: 'Kitsuced
+  m_Text: 'Cedarpaw
 
     Challenge'
   m_OffsetZ: 0
@@ -31020,7 +31020,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5095044361549168232}
-  m_Text: 'Kitsuced
+  m_Text: 'Cedarpaw
 
     Challenge'
   m_OffsetZ: 0
@@ -64643,7 +64643,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 314939039967469752}
-  m_Text: Kitsuced Habitat
+  m_Text: Cedarpaw Habitat
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -64778,7 +64778,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 720613858782852517}
-  m_Text: Dvalisap Habitat
+  m_Text: Sapado Habitat
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -65289,7 +65289,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2649898953665617108}
-  m_Text: Ranglemoss Habitat
+  m_Text: Hoppilo Habitat
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -65425,7 +65425,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3302671645155109775}
-  m_Text: Ranglemoss Habitat
+  m_Text: Hoppilo Habitat
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -65529,7 +65529,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3411079665986172283}
-  m_Text: Dvalisap Habitat
+  m_Text: Sapado Habitat
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -66168,7 +66168,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6023412662932815735}
-  m_Text: 'Kuduburr
+  m_Text: 'Mossalo
 
     Habitat'
   m_OffsetZ: 0
@@ -66274,7 +66274,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6376254725243393114}
-  m_Text: 'Kuduburr
+  m_Text: 'Mossalo
 
     Habitat'
   m_OffsetZ: 0
@@ -66638,7 +66638,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7192473934459392405}
-  m_Text: Blodeowl Habitat
+  m_Text: Twigo Habitat
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -66742,7 +66742,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7241718025702754100}
-  m_Text: Kitsuced Habitat
+  m_Text: Cedarpaw Habitat
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -66912,7 +66912,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8643499266965067823}
-  m_Text: Blodeowl Habitat
+  m_Text: Twigo Habitat
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1

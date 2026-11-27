@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-silklumen
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-silklumen
-  DisplayName: Kitsulume
+  DisplayName: Glowkit
   EvolutionNames:
-  - Kitsulume
-  - Kitsugleam
-  - Kitsuhalo
-  FamilyDescription: Kitsulume is a Divine light family with three evolution forms.
+  - Glowkit
+  - Glowtail
+  - Glowwish
+  FamilyDescription: Glowkit is a Divine light family with three evolution forms.
   Element: 6
   Kind: 1
   SkillProgression:

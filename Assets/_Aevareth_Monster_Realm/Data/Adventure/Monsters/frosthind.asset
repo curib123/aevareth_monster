@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: frosthind
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: frosthind
-  DisplayName: Cerynfawn
+  DisplayName: Snowfawn
   EvolutionNames:
-  - Cerynfawn
-  - Cerynrime
-  - Ceryn Frosttine
-  - Ceryn Silverrack
-  - Ceryn Wintercrown
-  FamilyDescription: Frosthinds move quietly across snowy ground, leaving graceful
+  - Snowfawn
+  - Icerun
+  - Frostdeer
+  - Snowtine
+  - Crownfrost
+  FamilyDescription: Snowfawns move quietly across snowy ground, leaving graceful
     tracks that wind between sheltered groves.
   Element: 5
   SkillProgression:

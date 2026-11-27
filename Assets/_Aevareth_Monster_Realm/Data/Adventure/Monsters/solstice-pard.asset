@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: solstice-pard
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: solstice-pard
-  DisplayName: Emberrime Pard
-  FamilyDescription: Emberrime Pard is a fire-and-frost snow leopard of the hybrid
+  DisplayName: Frostspot
+  FamilyDescription: Frostspot is a fire-and-frost snow leopard of the hybrid
     element, growing through five distinct forms.
   Element: 17
   UltimateRelicId: evolution-relic-emberfrost-rift

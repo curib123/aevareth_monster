@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: rillkit
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: rillkit
-  DisplayName: Makaruff
+  DisplayName: Rillip
   EvolutionNames:
-  - Makaruff
-  - Makar Rilltreader
-  - Makar Brookfin
-  - Makar Tidefur
-  - Makar Silverwash
-  FamilyDescription: Rillkits love lively streams, chasing little ripples and resting
+  - Rillip
+  - Brooksnout
+  - Brookfox
+  - Wavefur
+  - Silverfin
+  FamilyDescription: Rillips love lively streams, chasing little ripples and resting
     beside the water when their play is done.
   Element: 1
   SkillProgression:

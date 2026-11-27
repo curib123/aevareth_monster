@@ -200,7 +200,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: guardian
-    Title: Dvalipetal Challenge
+    Title: Rosafawn Challenge
     Position: {x: 0.88, y: 0.5}
     FieldPosition: {x: 0.88, y: 0.5}
     Trigger: 4
@@ -238,7 +238,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: habitat-petalpixie
-    Title: Siogpetal Habitat
+    Title: Pipella Habitat
     Position: {x: 0.17160326, y: 0.5}
     FieldPosition: {x: 0.17160326, y: 0.5}
     Trigger: 3
@@ -279,7 +279,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-auroracorn
-    Title: Ceraloom Habitat
+    Title: Aurali Habitat
     Position: {x: 0.2414402, y: 0.5}
     FieldPosition: {x: 0.2414402, y: 0.5}
     Trigger: 3
@@ -320,7 +320,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-halogryph
-    Title: Gryphblush Habitat
+    Title: Rosiro Habitat
     Position: {x: 0.37812498, y: 0.5}
     FieldPosition: {x: 0.37812498, y: 0.5}
     Trigger: 3
@@ -361,7 +361,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-blossomvixen
-    Title: Kitsurose Habitat
+    Title: Floriko Habitat
     Position: {x: 0.5254076, y: 0.5}
     FieldPosition: {x: 0.5254076, y: 0.5}
     Trigger: 3
@@ -402,7 +402,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-bloomhart
-    Title: Dvalipetal Habitat
+    Title: Rosafawn Habitat
     Position: {x: 0.61046195, y: 0.5}
     FieldPosition: {x: 0.61046195, y: 0.5}
     Trigger: 3

@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: rimecalf
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: rimecalf
-  DisplayName: Audhucalf
+  DisplayName: Snowcalf
   EvolutionNames:
-  - Audhucalf
-  - Audhufur
-  - Audhu Frosthorn
-  - Audhu Rimebraid
-  - Audhu Wintermantle
+  - Snowcalf
+  - Snowhoof
+  - Chillhorn
+  - Frostbraid
+  - Snowbison
   FamilyDescription: Rimecalves roam cold meadows in gentle herds, their frosty coats
     sparkling beneath the pale winter sun.
   Element: 5

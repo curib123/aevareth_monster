@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: novarook
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: novarook
-  DisplayName: Vederdusk
+  DisplayName: Vesperi
   EvolutionNames:
-  - Vederdusk
-  - Veder Moonplume
-  - Veder Corona Flight
+  - Vesperi
+  - Vesperwing
+  - Vesperclaw
   FamilyDescription: An eclipse bird whose gold feathers frame a violet ring of light.
   Element: 17
   UltimateRelicId: evolution-relic-eclipse-eternum

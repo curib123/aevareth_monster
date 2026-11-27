@@ -21,6 +21,7 @@ namespace Aevareth.Editor
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         private MonsterDefinition[] _monsters = Array.Empty<MonsterDefinition>();
         private string[] _names = Array.Empty<string>();
+        private string[] _showcaseLabels = Array.Empty<string>();
         private int _monsterIndex, _stageIndex;
         private SceneSetup[] _previousScenes;
         private Scene _previewScene;
@@ -64,6 +65,15 @@ namespace Aevareth.Editor
                 .ToArray();
             _names = _monsters.Select(monster =>
                 monster.Element + " / " + monster.DisplayName).ToArray();
+            _showcaseLabels = MonsterSkillShowcaseCheatData.TestMonsterIds.Select((id, slot) =>
+            {
+                var monster = _monsters.FirstOrDefault(item => item.Id == id);
+                string name = monster != null
+                    ? monster.GetFormName(monster.GetEvolutionStage(MonsterSkillShowcaseCheatData.TestLevel))
+                    : "Companion";
+                return name + " — " + string.Join(", ", MonsterSkillShowcaseCheatData.EquippedLoadouts[slot]
+                    .Select(skillId => BattleSkills.Find(skillId)?.DisplayName ?? skillId));
+            }).ToArray();
         }
 
         private void OnGUI()
@@ -115,14 +125,12 @@ namespace Aevareth.Editor
             EditorGUILayout.Space(12f);
             EditorGUILayout.LabelField("Eight Completed Skill Showcase", EditorStyles.boldLabel);
             EditorGUILayout.HelpBox(
-                "The eight authored skills require three legal loadouts: Kitsubud (4 Grass), " +
-                "Duneybud (3 more Grass + one repeat), and Makaril (Pressure Needle + Water moves). " +
-                "All are level 100 with full uses; choose a battle preview below.",
+                "Preview the eight authored skills across three level 100 loadouts with full uses.",
                 MessageType.Info);
-            for (int i = 0; i < MonsterSkillShowcaseCheatData.Labels.Length; i++)
+            for (int i = 0; i < _showcaseLabels.Length; i++)
             {
                 int preset = i;
-                if (GUILayout.Button("Preview: " + MonsterSkillShowcaseCheatData.Labels[i]))
+                if (GUILayout.Button("Preview: " + _showcaseLabels[i]))
                     PreviewShowcase(preset);
             }
             using (new EditorGUI.DisabledScope(!_previewOpen))

@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: coilglass
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: coilglass
-  DisplayName: Jormulens
+  DisplayName: Vitrilo
   EvolutionNames:
-  - Jormulens
-  - Jormu Prismring
-  - Jormu Stainedcoil
+  - Vitrilo
+  - Vitriza
+  - Vitroring
   FamilyDescription: A glass serpent that gathers color along its coils as it warms in the sun.
   Element: 16
   SkillProgression:

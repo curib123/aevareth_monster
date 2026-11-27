@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-rainfire-phoenix
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-rainfire-phoenix
-  DisplayName: Phoenix Sunchip
+  DisplayName: Blazepip
   EvolutionNames:
-  - Phoenix Sunchip
-  - Phoenix Emberwake
-  - Phoenix Rainbowpyre
-  FamilyDescription: Phoenix Sunchip is a Divine fire family with three evolution
+  - Blazepip
+  - Embersweep
+  - Prismflame
+  FamilyDescription: Blazepip is a Divine fire family with three evolution
     forms.
   Element: 2
   Kind: 1

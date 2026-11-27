@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: nexus-oracle
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: nexus-oracle
-  DisplayName: Gumo Webprism
-  FamilyDescription: Gumo Webprism is a amethyst jumping spider of the hybrid element,
+  DisplayName: Gemweb
+  FamilyDescription: Gemweb is a amethyst jumping spider of the hybrid element,
     growing through five distinct forms.
   Element: 17
   UltimateRelicId: evolution-relic-psionic-crystal-nexus

@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: dawnfen
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: dawnfen
-  DisplayName: Nefecoil
+  DisplayName: Sunlo
   EvolutionNames:
-  - Nefecoil
-  - Nefe Suncrest
-  - Nefe Sandcrown
+  - Sunlo
+  - Sandcurl
+  - Sunhalo
   FamilyDescription: A gem-scaled serpent that glides between sandstone ledges on streams of golden sand.
   Element: 10
   SkillProgression:

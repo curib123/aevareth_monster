@@ -251,7 +251,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: guardian
-    Title: Kitsumbra Challenge
+    Title: Duskip Challenge
     Position: {x: 0.88, y: 0.5}
     FieldPosition: {x: 0.88, y: 0.5}
     Trigger: 4
@@ -289,7 +289,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: habitat-eclipsedrake
-    Title: Fafnishade Habitat
+    Title: Nocto Habitat
     Position: {x: 0.19741848, y: 0.5}
     FieldPosition: {x: 0.19741848, y: 0.5}
     Trigger: 3
@@ -330,7 +330,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-umbrahale
-    Title: Kitsumbra Habitat
+    Title: Duskip Habitat
     Position: {x: 0.2414402, y: 0.5}
     FieldPosition: {x: 0.2414402, y: 0.5}
     Trigger: 3
@@ -371,7 +371,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-duskphinx
-    Title: Sphinxdusk Habitat
+    Title: Solafo Habitat
     Position: {x: 0.37812498, y: 0.5}
     FieldPosition: {x: 0.37812498, y: 0.5}
     Trigger: 3
@@ -412,7 +412,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-novarook
-    Title: Vederdusk Habitat
+    Title: Vesperi Habitat
     Position: {x: 0.5254076, y: 0.5}
     FieldPosition: {x: 0.5254076, y: 0.5}
     Trigger: 3
@@ -453,7 +453,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-mooncoil
-    Title: Jormulune Habitat
+    Title: Luneti Habitat
     Position: {x: 0.5846467, y: 0.5}
     FieldPosition: {x: 0.5846467, y: 0.5}
     Trigger: 3

@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-amethyst-colossus
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-amethyst-colossus
-  DisplayName: Amethgolem
+  DisplayName: Amepip
   EvolutionNames:
-  - Amethgolem
-  - Golem Shardguard
-  - Golem Amethyst Arch
-  FamilyDescription: Amethgolem is a Divine crystal family with three evolution
+  - Amepip
+  - Ameguard
+  - Ametower
+  FamilyDescription: Amepip is a Divine crystal family with three evolution
     forms.
   Element: 14
   Kind: 1

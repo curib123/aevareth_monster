@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: grovetort
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: grovetort
-  DisplayName: Kuduburr
+  DisplayName: Mossalo
   EvolutionNames:
-  - Kuduburr
-  - Kudu Barkplate
-  - Kudu Cedarback
+  - Mossalo
+  - Mossfort
+  - Mossisle
   FamilyDescription: A woodland turtle whose broad shell shelters a patch of living moss.
   Element: 15
   SkillProgression:

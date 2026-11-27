@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: geode-aegis
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: geode-aegis
-  DisplayName: Pangoprism Guard
-  FamilyDescription: Pangoprism Guard is a sapphire pangolin of the crystal element, growing
+  DisplayName: Prismback
+  FamilyDescription: Prismback is a sapphire pangolin of the crystal element, growing
     through five distinct forms.
   Element: 14
   UltimateRelicId: 

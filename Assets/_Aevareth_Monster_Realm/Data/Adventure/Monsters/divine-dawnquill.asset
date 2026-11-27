@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-dawnquill
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-dawnquill
-  DisplayName: Zizspark
+  DisplayName: Sollet
   EvolutionNames:
-  - Zizspark
-  - Zizfeather
-  - Zizillum
-  FamilyDescription: Zizspark is a Divine light family with three evolution forms.
+  - Sollet
+  - Solfeather
+  - Solspan
+  FamilyDescription: Sollet is a Divine light family with three evolution forms.
   Element: 6
   Kind: 1
   SkillProgression:

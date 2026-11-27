@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: venslug
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: venslug
-  DisplayName: Nailmire
+  DisplayName: Sloki
   EvolutionNames:
-  - Nailmire
-  - Nailshard
-  - Nailvenom
-  - Nail Bogcrest
-  - Nail Toxin Canopy
-  FamilyDescription: Venslugs glide slowly over damp stones and moss, leaving faint
+  - Sloki
+  - Miresnail
+  - Venocoil
+  - Bogsnail
+  - Toxishell
+  FamilyDescription: Slokis glide slowly over damp stones and moss, leaving faint
     winding trails through the marsh.
   Element: 8
   SkillProgression:

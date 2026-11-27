@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: equinohart
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: equinohart
-  DisplayName: Qilequin
+  DisplayName: Equilo
   EvolutionNames:
-  - Qilequin
-  - Qil Sunmoon Rack
-  - Qil Equinox Veil
+  - Equilo
+  - Equihorn
+  - Equimoon
   FamilyDescription: A horned guardian that carries a crescent among flowing ribbons.
   Element: 17
   UltimateRelicId: evolution-relic-twinfold-confluence

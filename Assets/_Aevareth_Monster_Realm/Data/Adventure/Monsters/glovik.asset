@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: glovik
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: glovik
-  DisplayName: Fenikatch
+  DisplayName: Emberpip
   EvolutionNames:
-  - Fenikatch
-  - Fenikindle
-  - Fenikflare
-  - Fenik Emberflight
-  - Fenik Sunfan
-  FamilyDescription: Gloviks hop between warm stones, chirping to one another as
+  - Emberpip
+  - Embercall
+  - Dawnflap
+  - Sunplume
+  - Sunfan
+  FamilyDescription: Emberpips hop between warm stones, chirping to one another as
     the evening air cools around them.
   Element: 2
   SkillProgression:

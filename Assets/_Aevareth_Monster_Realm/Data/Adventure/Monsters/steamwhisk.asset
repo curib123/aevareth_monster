@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: steamwhisk
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: steamwhisk
-  DisplayName: Otriwisp
+  DisplayName: Puddiro
   EvolutionNames:
-  - Otriwisp
-  - Otri Twinbrush
-  - Otri Steamfan
-  - Otri Emberpaddle
-  - Otri Boilwake
+  - Puddiro
+  - Steamo
+  - Steampaw
+  - Boilfin
+  - Mistrun
   FamilyDescription: A two-colored fox that curls its tails into waves and flames.
   Element: 17
   UltimateRelicId: evolution-relic-twinfold-confluence

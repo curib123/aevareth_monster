@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: tideclaw
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: tideclaw
-  DisplayName: Karkinwake
+  DisplayName: Crabli
   EvolutionNames:
-  - Karkinwake
-  - Karkinreef
-  - Karkin Crestclaw
-  - Karkin Surfplate
-  - Karkin Seabastion
-  FamilyDescription: Tideclaws explore the shoreline between waves, finding shelter
+  - Crabli
+  - Reefclaw
+  - Surfclaw
+  - Shellfort
+  - Crabguard
+  FamilyDescription: Crablis explore the shoreline between waves, finding shelter
     among rocks when the tide returns.
   Element: 1
   SkillProgression:

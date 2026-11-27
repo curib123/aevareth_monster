@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: quartzdrake
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: quartzdrake
-  DisplayName: Fafniquartz
+  DisplayName: Kivilo
   EvolutionNames:
-  - Fafniquartz
-  - Fafnir Quillwing
-  - Fafnir Spirehoard
+  - Kivilo
+  - Kivigem
+  - Kivaro
   FamilyDescription: A winged dragon with a crown and scales of clear quartz.
   Element: 14
   SkillProgression:

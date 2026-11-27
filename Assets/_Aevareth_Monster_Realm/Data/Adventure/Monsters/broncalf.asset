@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: broncalf
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: broncalf
-  DisplayName: Cretaember
+  DisplayName: Sootcalf
   EvolutionNames:
-  - Cretaember
-  - Cretabrass
-  - Cretablaze
-  - Creta Kilnhoof
-  - Creta Infernohorn
+  - Sootcalf
+  - Coalhorn
+  - Kilnhoof
+  - Forgeox
+  - Magmahorn
   FamilyDescription: Broncalves rest on sun-warmed stone and explore the foothills
     in small groups, their coats glowing like banked embers.
   Element: 2

@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-planetcoil
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-planetcoil
-  DisplayName: Tianorb
+  DisplayName: Novip
   EvolutionNames:
-  - Tianorb
-  - Tianlantern
-  - Tianstartrail
-  FamilyDescription: Tianorb is a Divine psychic family with three evolution forms.
+  - Novip
+  - Novacoil
+  - Novarise
+  FamilyDescription: Novip is a Divine psychic family with three evolution forms.
   Element: 9
   Kind: 1
   SkillProgression:

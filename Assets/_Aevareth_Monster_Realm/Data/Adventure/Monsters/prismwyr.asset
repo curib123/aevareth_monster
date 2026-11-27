@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: prismwyr
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: prismwyr
-  DisplayName: Qilglint
+  DisplayName: Prismi
   EvolutionNames:
-  - Qilglint
-  - Qilglare
-  - Qil Rainbowpinion
-  - Qil Facetwing
-  - Qil Brightcrown
-  FamilyDescription: Prismwyrs curl up in places filled with light, watching colors
+  - Prismi
+  - Shinedrake
+  - Prismwing
+  - Glasstalon
+  - Lightcrest
+  FamilyDescription: Prismis curl up in places filled with light, watching colors
     shimmer across their scales as the day passes.
   Element: 6
   SkillProgression:

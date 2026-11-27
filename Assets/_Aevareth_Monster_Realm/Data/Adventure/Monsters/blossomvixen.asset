@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: blossomvixen
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: blossomvixen
-  DisplayName: Kitsurose
+  DisplayName: Floriko
   EvolutionNames:
-  - Kitsurose
-  - Kitsu Bellbrush
-  - Kitsu Blossomfan
+  - Floriko
+  - Floribrush
+  - Floribell
   FamilyDescription: A fox that carries flower charms among ribbons of rose-colored fur.
   Element: 12
   UltimateRelicId:

@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: stinglet
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: stinglet
-  DisplayName: Tefenlet
+  DisplayName: Stingo
   EvolutionNames:
-  - Tefenlet
-  - Tefenhook
-  - Tefen Venomarc
-  - Tefen Mirebarb
-  - Tefen Sevensting
-  FamilyDescription: Stinglets make their homes among the marsh plants, keeping to
+  - Stingo
+  - Stinghook
+  - Toxisnap
+  - Twinbarb
+  - Jadesting
+  FamilyDescription: Stingos make their homes among the marsh plants, keeping to
     sheltered leaves while they grow.
   Element: 8
   SkillProgression:

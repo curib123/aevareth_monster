@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: aquafin
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: aquafin
-  DisplayName: Makaril
+  DisplayName: Rillo
   EvolutionNames:
-  - Makaril
-  - Makaripple
-  - Makar Currentcrest
-  - Makar Deepfin
-  - Makar Tidal Crown
-  FamilyDescription: Aquafins play in clear shallows and follow the turning tide,
+  - Rillo
+  - Rillfins
+  - Rillwave
+  - Deepcrest
+  - Tidecrown
+  FamilyDescription: Rillos play in clear shallows and follow the turning tide,
     their bright fins glimmering beneath the water.
   Element: 1
   SkillProgression:

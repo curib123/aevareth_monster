@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: kodorei
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: kodorei
-  DisplayName: Dryelle Boughwing
+  DisplayName: Leafairy
   FamilyDescription: A legendary fairy dryad whose flowering crown and luminous leaf wings embody the ancient life of Verdant Reach.
   Element: 0
   SkillProgression:

@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-crescentveil
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-crescentveil
-  DisplayName: Huligloam
+  DisplayName: Duskini
   EvolutionNames:
-  - Huligloam
-  - Hulishroud
-  - Huliveilcrown
-  FamilyDescription: Huligloam is a Divine dark family with three evolution forms.
+  - Duskini
+  - Duskora
+  - Duskveil
+  FamilyDescription: Duskini is a Divine dark family with three evolution forms.
   Element: 7
   Kind: 1
   SkillProgression:

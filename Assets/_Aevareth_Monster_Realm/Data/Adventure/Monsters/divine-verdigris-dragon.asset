@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-verdigris-dragon
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-verdigris-dragon
-  DisplayName: Dilongbud
+  DisplayName: Verdi
   EvolutionNames:
-  - Dilongbud
-  - Dilongbriar
-  - Dilonglaurel
-  FamilyDescription: Dilongbud is a Divine grass family with three evolution
+  - Verdi
+  - Verdibark
+  - Verdicrest
+  FamilyDescription: Verdi is a Divine grass family with three evolution
     forms.
   Element: 0
   Kind: 1

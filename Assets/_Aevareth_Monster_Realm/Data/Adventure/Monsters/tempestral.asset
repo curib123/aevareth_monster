@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: tempestral
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: tempestral
-  DisplayName: Longspark
+  DisplayName: Zapling
   EvolutionNames:
-  - Longspark
-  - Longflux
-  - Longspearcurl
-  - Longstorm Pinion
-  - Longstorm Orbwing
-  FamilyDescription: Tempestrals face the wind with fearless curiosity, gathering
+  - Zapling
+  - Flashwing
+  - Arcdrake
+  - Stormcoil
+  - Boltdrake
+  FamilyDescription: Zaplings face the wind with fearless curiosity, gathering
     close to watch the great storms roll across the sky.
   Element: 4
   SkillProgression:

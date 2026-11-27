@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: toxitoad
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: toxitoad
-  DisplayName: Tostoadlet
+  DisplayName: Jadehop
   EvolutionNames:
-  - Tostoadlet
-  - Tostoad Bloom
-  - Tostoad Jadecap
-  - Tostoad Marshhelm
-  - Tostoad Verdigris
-  FamilyDescription: Toxitoads settle beside quiet pools, watching the marsh with
+  - Jadehop
+  - Capfrog
+  - Darttoad
+  - Sporecap
+  - Greenhelm
+  FamilyDescription: Jadehops settle beside quiet pools, watching the marsh with
     bright eyes from beneath broad leaves.
   Element: 8
   SkillProgression:

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: thornwarden
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: thornwarden
-  DisplayName: Girtab Orchidsting
-  FamilyDescription: Girtab Orchidsting is a black orchid scorpion of the poison element,
+  DisplayName: Briarhide
+  FamilyDescription: Briarhide is a black orchid scorpion of the poison element,
     growing through five distinct forms.
   Element: 8
   SkillProgression:

@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-astral-wyrm
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-astral-wyrm
-  DisplayName: Ouroglint
+  DisplayName: Celipo
   EvolutionNames:
-  - Ouroglint
-  - Ourosight
-  - Ourostarcoil
-  FamilyDescription: Ouroglint is a Divine psychic family with three evolution
+  - Celipo
+  - Celilume
+  - Celicoil
+  FamilyDescription: Celipo is a Divine psychic family with three evolution
     forms.
   Element: 9
   Kind: 1

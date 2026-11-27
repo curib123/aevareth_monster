@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-solmane
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-solmane
-  DisplayName: Suannicoal
+  DisplayName: Coalito
   EvolutionNames:
-  - Suannicoal
-  - Suanniforge
-  - Suannipyre
-  FamilyDescription: Suannicoal is a Divine fire family with three evolution forms.
+  - Coalito
+  - Coalfur
+  - Coalmane
+  FamilyDescription: Coalito is a Divine fire family with three evolution forms.
   Element: 2
   Kind: 1
   SkillProgression:

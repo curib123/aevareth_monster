@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: voltsable
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: voltsable
-  DisplayName: Hulipulse
+  DisplayName: Neopurr
   EvolutionNames:
-  - Hulipulse
-  - Huli Neoncoil
-  - Huli Voltbarb
-  - Huli Circuitstride
-  - Huli Arcsable
+  - Neopurr
+  - Staticat
+  - Voltpaw
+  - Voltstride
+  - Arcsable
   FamilyDescription: A neon-plated cat with a jointed tail that glows as it springs between vault platforms.
   Element: 18
   UltimateRelicId: 

@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-radiangriff
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-radiangriff
-  DisplayName: Gryphzeph
+  DisplayName: Breelet
   EvolutionNames:
-  - Gryphzeph
-  - Gryphstream
-  - Gryphskybreak
-  FamilyDescription: Gryphzeph is a Divine air family with three evolution forms.
+  - Breelet
+  - Breepin
+  - Breeglow
+  FamilyDescription: Breelet is a Divine air family with three evolution forms.
   Element: 3
   Kind: 1
   SkillProgression:

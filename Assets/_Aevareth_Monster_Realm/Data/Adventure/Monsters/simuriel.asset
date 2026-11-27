@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: simuriel
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: simuriel
-  DisplayName: Simur Pearlcrest
+  DisplayName: Pearlsail
   FamilyDescription: A young resplendent ivory and gold bird inspired by Persian
     simurgh folklore, with gentle eyes, associated with the light realm.
   Element: 6

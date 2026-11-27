@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: auram
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: auram
-  DisplayName: Chrysorim
+  DisplayName: Goldlamb
   EvolutionNames:
-  - Chrysorim
-  - Chrysowool
-  - Chryso Sunfleece
-  - Chryso Halohoof
-  - Chryso Dawncrown
-  FamilyDescription: Aurams gather in sunny clearings, their golden fleece glowing
+  - Goldlamb
+  - Gleamhoof
+  - Haloram
+  - Sunfleece
+  - Dawnram
+  FamilyDescription: Goldlambs gather in sunny clearings, their golden fleece glowing
     softly as they follow one another through the grass.
   Element: 6
   SkillProgression:

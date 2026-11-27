@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-emberquill
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-emberquill
-  DisplayName: Rukhplume
+  DisplayName: Ambi
   EvolutionNames:
-  - Rukhplume
-  - Rukhgale
-  - Rukhwindmantle
-  FamilyDescription: Rukhplume is a Divine air family with three evolution forms.
+  - Ambi
+  - Amberspan
+  - Amberbow
+  FamilyDescription: Ambi is a Divine air family with three evolution forms.
   Element: 3
   Kind: 1
   SkillProgression:

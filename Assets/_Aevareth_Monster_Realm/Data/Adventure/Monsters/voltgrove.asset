@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: voltgrove
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: voltgrove
-  DisplayName: Fenbristle
+  DisplayName: Voltino
   EvolutionNames:
-  - Fenbristle
-  - Fenri Barkbolt
-  - Fenri Thundergrove
+  - Voltino
+  - Voltleaf
+  - Voltpack
   FamilyDescription: A leaf-armored wolf with bright currents running down its back.
   Element: 17
   UltimateRelicId: evolution-relic-stormroot-wilds

@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: tidepelt
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: tidepelt
-  DisplayName: Makarune
+  DisplayName: Surfilo
   EvolutionNames:
-  - Makarune
-  - Makar Glassgill
-  - Makar Surfclaw
+  - Surfilo
+  - Surfpaw
+  - Surfarmor
   FamilyDescription: A prowling lagoon cat with a mane of blue crystal and curling foam.
   Element: 17
   UltimateRelicId: evolution-relic-prismtide-lagoon

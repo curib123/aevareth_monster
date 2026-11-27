@@ -73,8 +73,10 @@ namespace Aevareth.Editor
                 var sceneArt=CreateImage("Preview Only Existing Field",canvas.transform,map.ExplorationArt);Stretch(sceneArt.rectTransform);sceneArt.transform.SetAsFirstSibling();sceneArt.raycastTarget=false;
                 var guide=map.Nodes.FirstOrDefault(n=>n.Id=="keeper")?.Portrait;
                 var tutorial=experience.GetComponentInChildren<FirstWorldTutorialView>(true);
-                tutorial.Present(0,"Aelia","Leafkit",guide,null);Render(canvas,output,"05-tutorial-welcome",null);
-                tutorial.Present(3,"Aelia","Leafkit",guide,null);Render(canvas,output,"06-tutorial-finish",null);
+                string starterName = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root+"Data/Adventure/Monsters/leafkit.asset")
+                    ?.GetFormName(1) ?? "your companion";
+                tutorial.Present(0,"Aelia",starterName,guide,null);Render(canvas,output,"05-tutorial-welcome",null);
+                tutorial.Present(3,"Aelia",starterName,guide,null);Render(canvas,output,"06-tutorial-finish",null);
                 Object.DestroyImmediate(experience);AssetDatabase.SaveAssets();
                 Debug.Log("First Journey: loading and one-time introduction/tutorial resources authored; seven scenes and all Data preserved.");
             }

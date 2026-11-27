@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: cogwyrm
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: cogwyrm
-  DisplayName: Longcog
+  DisplayName: Coggo
   EvolutionNames:
-  - Longcog
-  - Long Gearcoil
-  - Long Foundrywheel
+  - Coggo
+  - Cogcurl
+  - Cogrotor
   FamilyDescription: A winding mechanical dragon that drives itself with bronze gears.
   Element: 13
   UltimateRelicId:

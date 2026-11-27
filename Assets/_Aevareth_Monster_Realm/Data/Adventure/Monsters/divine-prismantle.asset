@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-prismantle
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-prismantle
-  DisplayName: Shiopal
+  DisplayName: Pearlo
   EvolutionNames:
-  - Shiopal
-  - Shilightmane
-  - Shigiltwarden
-  FamilyDescription: Shiopal is a Divine light family with three evolution forms.
+  - Pearlo
+  - Pearlmane
+  - Pearlguard
+  FamilyDescription: Pearlo is a Divine light family with three evolution forms.
   Element: 6
   Kind: 1
   SkillProgression:

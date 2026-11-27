@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: barkhart
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: barkhart
-  DisplayName: Dvalisap
+  DisplayName: Sapado
   EvolutionNames:
-  - Dvalisap
-  - Dvali Cedarcoat
-  - Dvali Boughcrown
+  - Sapado
+  - Sapstag
+  - Barkaldo
   FamilyDescription: A woodland deer whose branching antlers grow fresh leaves each spring.
   Element: 15
   SkillProgression:

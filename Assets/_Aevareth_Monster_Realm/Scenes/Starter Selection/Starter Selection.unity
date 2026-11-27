@@ -7096,7 +7096,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Nemeacub
+  m_Text: Flaro
 --- !u!222 &1141993388
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -8567,7 +8567,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Kitsubud \xB7 Grass"
+  m_Text: "Fenna \xB7 Grass"
 --- !u!222 &1275436128
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -8751,7 +8751,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Kitsubud \xB7 Grass"
+  m_Text: "Fenna \xB7 Grass"
 --- !u!222 &1298579993
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -11211,7 +11211,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Kitsubud
+  m_Text: Fenna
 --- !u!222 &1445758118
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -15551,7 +15551,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Makaril
+  m_Text: Rillo
 --- !u!222 &1865466293
 CanvasRenderer:
   m_ObjectHideFlags: 0

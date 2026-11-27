@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: thunder-quill
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: thunder-quill
-  DisplayName: Raiju Briarspike
-  FamilyDescription: Raiju Briarspike is a root-lightning porcupine of the hybrid element,
+  DisplayName: Sparkquill
+  FamilyDescription: Sparkquill is a root-lightning porcupine of the hybrid element,
     growing through five distinct forms.
   Element: 17
   UltimateRelicId: evolution-relic-stormroot-wilds

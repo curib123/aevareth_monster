@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: riddlekit
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: riddlekit
-  DisplayName: Teumikit
+  DisplayName: Puzzli
   EvolutionNames:
-  - Teumikit
-  - Teumiveil
-  - Teumi Riddlebrush
-  - Teumi Mazetail
-  - Teumi Reveriecrown
-  FamilyDescription: Riddlekits are curious and clever, watching travelers closely
+  - Puzzli
+  - Dreamfox
+  - Veiltail
+  - Mazefox
+  - Mindcrown
+  FamilyDescription: Puzzlis are curious and clever, watching travelers closely
     before darting away to find another hiding place.
   Element: 9
   SkillProgression:

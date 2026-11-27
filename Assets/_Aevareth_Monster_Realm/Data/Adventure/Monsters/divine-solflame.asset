@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-solflame
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-solflame
-  DisplayName: Simurspark
+  DisplayName: Sunnel
   EvolutionNames:
-  - Simurspark
-  - Simurflame
-  - Simursunflood
-  FamilyDescription: Simurspark is a Divine fire family with three evolution forms.
+  - Sunnel
+  - Sunsweep
+  - Sunribbon
+  FamilyDescription: Sunnel is a Divine fire family with three evolution forms.
   Element: 2
   Kind: 1
   SkillProgression:

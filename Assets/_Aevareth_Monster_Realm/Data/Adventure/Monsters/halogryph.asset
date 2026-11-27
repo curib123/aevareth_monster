@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: halogryph
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: halogryph
-  DisplayName: Gryphblush
+  DisplayName: Rosiro
   EvolutionNames:
-  - Gryphblush
-  - Gryph Liltwing
-  - Gryph Roseplume
+  - Rosiro
+  - Rosiruff
+  - Rosiwing
   FamilyDescription: A feathered gryphon with a delicate gold halo and pastel wings.
   Element: 12
   UltimateRelicId:

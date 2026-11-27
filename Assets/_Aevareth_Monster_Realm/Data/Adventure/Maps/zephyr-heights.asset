@@ -5221,7 +5221,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-1
-    Title: Breegryph Habitat
+    Title: Skylet Habitat
     Position: {x: 0.49804688, y: 0.013671875}
     FieldPosition: {x: 0.49804688, y: 0.013671875}
     Trigger: 3
@@ -5258,7 +5258,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-2
-    Title: Stymphchick Habitat
+    Title: Coppa Habitat
     Position: {x: 0.37732154, y: 0.3278794}
     FieldPosition: {x: 0.37732154, y: 0.3278794}
     Trigger: 3
@@ -5295,7 +5295,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-3
-    Title: Vedertuft Habitat
+    Title: Bluepip Habitat
     Position: {x: 0.4751167, y: 0.5927585}
     FieldPosition: {x: 0.4751167, y: 0.5927585}
     Trigger: 3
@@ -5332,7 +5332,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-4
-    Title: Dartroc Habitat
+    Title: Zippee Habitat
     Position: {x: 0.4751167, y: 0.5927585}
     FieldPosition: {x: 0.4751167, y: 0.5927585}
     Trigger: 3
@@ -5369,7 +5369,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-5
-    Title: Mothsiog Habitat
+    Title: Silkiro Habitat
     Position: {x: 0.4751167, y: 0.5927585}
     FieldPosition: {x: 0.4751167, y: 0.5927585}
     Trigger: 3
@@ -5406,7 +5406,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-6
-    Title: Breegryph Habitat
+    Title: Skylet Habitat
     Position: {x: 0.4751167, y: 0.5927585}
     FieldPosition: {x: 0.4751167, y: 0.5927585}
     Trigger: 3
@@ -5443,7 +5443,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-7
-    Title: Stymphchick Habitat
+    Title: Coppa Habitat
     Position: {x: 0.4751167, y: 0.5927585}
     FieldPosition: {x: 0.4751167, y: 0.5927585}
     Trigger: 3
@@ -5480,7 +5480,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-8
-    Title: Vedertuft Habitat
+    Title: Bluepip Habitat
     Position: {x: 0.4751167, y: 0.5927585}
     FieldPosition: {x: 0.4751167, y: 0.5927585}
     Trigger: 3
@@ -5518,7 +5518,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-9
-    Title: Dartroc Habitat
+    Title: Zippee Habitat
     Position: {x: 0.4751167, y: 0.5927585}
     FieldPosition: {x: 0.4751167, y: 0.5927585}
     Trigger: 3

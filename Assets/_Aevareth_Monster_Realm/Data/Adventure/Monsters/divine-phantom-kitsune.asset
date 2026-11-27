@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-phantom-kitsune
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-phantom-kitsune
-  DisplayName: Kitsumote
+  DisplayName: Veelo
   EvolutionNames:
-  - Kitsumote
-  - Kitsu Mirage
-  - Kitsu Veilweaver
-  FamilyDescription: Kitsumote is a Divine psychic family with three evolution
+  - Veelo
+  - Veeltail
+  - Veelmist
+  FamilyDescription: Veelo is a Divine psychic family with three evolution
     forms.
   Element: 9
   Kind: 1

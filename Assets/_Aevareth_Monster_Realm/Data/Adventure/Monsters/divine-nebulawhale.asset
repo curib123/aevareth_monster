@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-nebulawhale
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-nebulawhale
-  DisplayName: Jascon Shimmer
+  DisplayName: Belu
   EvolutionNames:
-  - Jascon Shimmer
-  - Jascon Ribbonwake
-  - Jascon Starfin
-  FamilyDescription: Jascon Shimmer is a Divine water family with three evolution forms.
+  - Belu
+  - Belutrail
+  - Belustar
+  FamilyDescription: Belu is a Divine water family with three evolution forms.
   Element: 1
   Kind: 1
   SkillProgression:

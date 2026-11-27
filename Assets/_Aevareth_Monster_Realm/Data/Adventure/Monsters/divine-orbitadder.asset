@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-orbitadder
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-orbitadder
-  DisplayName: Jormpearl
+  DisplayName: Sero
   EvolutionNames:
-  - Jormpearl
-  - Jormorbit
-  - Jormringspan
-  FamilyDescription: Jormpearl is a Divine psychic family with three evolution forms.
+  - Sero
+  - Serocoil
+  - Seroring
+  FamilyDescription: Sero is a Divine psychic family with three evolution forms.
   Element: 9
   Kind: 1
   SkillProgression:

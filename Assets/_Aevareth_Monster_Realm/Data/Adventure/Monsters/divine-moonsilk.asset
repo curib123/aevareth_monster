@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-moonsilk
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-moonsilk
-  DisplayName: Gumifleece
+  DisplayName: Lulikit
   EvolutionNames:
-  - Gumifleece
-  - Gumiwhorl
-  - Gumiviolet
-  FamilyDescription: Gumifleece is a Divine mythic family with three evolution forms.
+  - Lulikit
+  - Lulimist
+  - Lulicrown
+  FamilyDescription: Lulikit is a Divine mythic family with three evolution forms.
   Element: 12
   Kind: 1
   SkillProgression:

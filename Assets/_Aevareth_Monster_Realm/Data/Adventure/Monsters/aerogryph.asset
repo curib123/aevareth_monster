@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: aerogryph
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: aerogryph
-  DisplayName: Breegryph
+  DisplayName: Skylet
   EvolutionNames:
-  - Breegryph
-  - Gryphwhirl
-  - Skyrake Gryph
-  - Gryphwind Mantle
-  - Gryphgale Crown
-  FamilyDescription: Young Aerogryphs follow rising breezes above the cliffs, learning
+  - Skylet
+  - Windpaw
+  - Cloudmane
+  - Galewing
+  - Skysoar
+  FamilyDescription: Young Skylets follow rising breezes above the cliffs, learning
     the paths their elders trace through the clouds.
   Element: 3
   SkillProgression:

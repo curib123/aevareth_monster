@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: rootshock
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: rootshock
-  DisplayName: Coatlbolt
+  DisplayName: Vinevo
   EvolutionNames:
-  - Coatlbolt
-  - Coatl Vinecurrent
-  - Coatl Thunderbriar
+  - Vinevo
+  - Vinezap
+  - Vinesurge
   FamilyDescription: A vine-covered serpent that stores charge in its long coils.
   Element: 17
   UltimateRelicId: evolution-relic-stormroot-wilds

@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: gleamgecko
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: gleamgecko
-  DisplayName: Gingglint
+  DisplayName: Shimil
   EvolutionNames:
-  - Gingglint
-  - Ging Glassclimb
-  - Ging Rainbowtail
+  - Shimil
+  - Shimstep
+  - Shimtail
   FamilyDescription: A glass-scaled gecko that curls its tail before springing between ledges.
   Element: 16
   SkillProgression:

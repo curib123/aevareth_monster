@@ -4991,7 +4991,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-1
-    Title: Nemeacub Habitat
+    Title: Flaro Habitat
     Position: {x: 0.5859375, y: 0.075520836}
     FieldPosition: {x: 0.5859375, y: 0.075520836}
     Trigger: 3
@@ -5028,7 +5028,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-2
-    Title: Cretaember Habitat
+    Title: Sootcalf Habitat
     Position: {x: 0.32152456, y: 0.322866}
     FieldPosition: {x: 0.32152456, y: 0.322866}
     Trigger: 3
@@ -5065,7 +5065,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-3
-    Title: Salamurk Habitat
+    Title: Seari Habitat
     Position: {x: 0.32783654, y: 0.6175783}
     FieldPosition: {x: 0.32783654, y: 0.6175783}
     Trigger: 3
@@ -5102,7 +5102,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-4
-    Title: Fenikatch Habitat
+    Title: Emberpip Habitat
     Position: {x: 0.32783654, y: 0.6175783}
     FieldPosition: {x: 0.32783654, y: 0.6175783}
     Trigger: 3
@@ -5139,7 +5139,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-5
-    Title: Kitsear Habitat
+    Title: Flintkit Habitat
     Position: {x: 0.32783654, y: 0.6175783}
     FieldPosition: {x: 0.32783654, y: 0.6175783}
     Trigger: 3
@@ -5176,7 +5176,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-6
-    Title: Nemeacub Habitat
+    Title: Flaro Habitat
     Position: {x: 0.32783654, y: 0.6175783}
     FieldPosition: {x: 0.32783654, y: 0.6175783}
     Trigger: 3
@@ -5213,7 +5213,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-7
-    Title: Cretaember Habitat
+    Title: Sootcalf Habitat
     Position: {x: 0.32783654, y: 0.6175783}
     FieldPosition: {x: 0.32783654, y: 0.6175783}
     Trigger: 3
@@ -5251,7 +5251,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-8
-    Title: Salamurk Habitat
+    Title: Seari Habitat
     Position: {x: 0.32783654, y: 0.6175783}
     FieldPosition: {x: 0.32783654, y: 0.6175783}
     Trigger: 3
@@ -5289,7 +5289,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-9
-    Title: Fenikatch Habitat
+    Title: Emberpip Habitat
     Position: {x: 0.32783654, y: 0.6175783}
     FieldPosition: {x: 0.32783654, y: 0.6175783}
     Trigger: 3

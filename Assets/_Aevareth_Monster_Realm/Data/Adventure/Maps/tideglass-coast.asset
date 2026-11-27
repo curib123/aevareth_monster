@@ -4324,7 +4324,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-1
-    Title: Makaril Habitat
+    Title: Rillo Habitat
     Position: {x: 0.5079703, y: 0.2236842}
     FieldPosition: {x: 0.5079703, y: 0.2236842}
     Trigger: 3
@@ -4361,7 +4361,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-2
-    Title: Raylure Habitat
+    Title: Raybi Habitat
     Position: {x: 0.50478214, y: 0.36124402}
     FieldPosition: {x: 0.50478214, y: 0.36124402}
     Trigger: 3
@@ -4398,7 +4398,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-3
-    Title: Makaruff Habitat
+    Title: Rillip Habitat
     Position: {x: 0.79489905, y: 0.68241626}
     FieldPosition: {x: 0.79489905, y: 0.68241626}
     Trigger: 3
@@ -4435,7 +4435,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-4
-    Title: Jormuloop Habitat
+    Title: Brinelo Habitat
     Position: {x: 0.79489905, y: 0.68241626}
     FieldPosition: {x: 0.79489905, y: 0.68241626}
     Trigger: 3
@@ -4472,7 +4472,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-5
-    Title: Karkinwake Habitat
+    Title: Crabli Habitat
     Position: {x: 0.79489905, y: 0.68241626}
     FieldPosition: {x: 0.79489905, y: 0.68241626}
     Trigger: 3
@@ -4509,7 +4509,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-6
-    Title: Makaril Habitat
+    Title: Rillo Habitat
     Position: {x: 0.79489905, y: 0.68241626}
     FieldPosition: {x: 0.79489905, y: 0.68241626}
     Trigger: 3
@@ -4546,7 +4546,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-7
-    Title: Raylure Habitat
+    Title: Raybi Habitat
     Position: {x: 0.79489905, y: 0.68241626}
     FieldPosition: {x: 0.79489905, y: 0.68241626}
     Trigger: 3
@@ -4584,7 +4584,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-8
-    Title: Makaruff Habitat
+    Title: Rillip Habitat
     Position: {x: 0.79489905, y: 0.68241626}
     FieldPosition: {x: 0.79489905, y: 0.68241626}
     Trigger: 3

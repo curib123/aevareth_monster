@@ -5929,7 +5929,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-1
-    Title: Duskeneko Habitat
+    Title: Duskmew Habitat
     Position: {x: 0.61636555, y: 0.013157895}
     FieldPosition: {x: 0.61636555, y: 0.013157895}
     Trigger: 3
@@ -5966,7 +5966,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-2
-    Title: Hexbogle Habitat
+    Title: Bonni Habitat
     Position: {x: 0.33423775, y: 0.2953777}
     FieldPosition: {x: 0.33423775, y: 0.2953777}
     Trigger: 3
@@ -6003,7 +6003,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-3
-    Title: Wraithvisor Habitat
+    Title: Helmi Habitat
     Position: {x: 0.38487214, y: 0.6103077}
     FieldPosition: {x: 0.38487214, y: 0.6103077}
     Trigger: 3
@@ -6040,7 +6040,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-4
-    Title: Fenwhelp Habitat
+    Title: Mooncub Habitat
     Position: {x: 0.38487214, y: 0.6103077}
     FieldPosition: {x: 0.38487214, y: 0.6103077}
     Trigger: 3
@@ -6077,7 +6077,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-5
-    Title: Gloamfaf Habitat
+    Title: Duskbat Habitat
     Position: {x: 0.38487214, y: 0.6103077}
     FieldPosition: {x: 0.38487214, y: 0.6103077}
     Trigger: 3
@@ -6114,7 +6114,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-6
-    Title: Duskeneko Habitat
+    Title: Duskmew Habitat
     Position: {x: 0.38487214, y: 0.6103077}
     FieldPosition: {x: 0.38487214, y: 0.6103077}
     Trigger: 3
@@ -6151,7 +6151,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-7
-    Title: Hexbogle Habitat
+    Title: Bonni Habitat
     Position: {x: 0.38487214, y: 0.6103077}
     FieldPosition: {x: 0.38487214, y: 0.6103077}
     Trigger: 3
@@ -6188,7 +6188,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-8
-    Title: Wraithvisor Habitat
+    Title: Helmi Habitat
     Position: {x: 0.38487214, y: 0.6103077}
     FieldPosition: {x: 0.38487214, y: 0.6103077}
     Trigger: 3
@@ -6226,7 +6226,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-9
-    Title: Fenwhelp Habitat
+    Title: Mooncub Habitat
     Position: {x: 0.38487214, y: 0.6103077}
     FieldPosition: {x: 0.38487214, y: 0.6103077}
     Trigger: 3
@@ -6263,7 +6263,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-10
-    Title: Gloamfaf Habitat
+    Title: Duskbat Habitat
     Position: {x: 0.38487214, y: 0.6103077}
     FieldPosition: {x: 0.38487214, y: 0.6103077}
     Trigger: 3
@@ -6300,7 +6300,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-11
-    Title: Duskeneko Habitat
+    Title: Duskmew Habitat
     Position: {x: 0.38487214, y: 0.6103077}
     FieldPosition: {x: 0.38487214, y: 0.6103077}
     Trigger: 3

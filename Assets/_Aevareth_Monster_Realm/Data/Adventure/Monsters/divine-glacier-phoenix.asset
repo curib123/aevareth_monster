@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-glacier-phoenix
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-glacier-phoenix
-  DisplayName: Simursnowlet
+  DisplayName: Froslet
   EvolutionNames:
-  - Simursnowlet
-  - Simur Rimecrest
-  - Simur Glacierwing
-  FamilyDescription: Simursnowlet is a Divine ice family with three evolution
+  - Froslet
+  - Frosquill
+  - Froswing
+  FamilyDescription: Froslet is a Divine ice family with three evolution
     forms.
   Element: 5
   Kind: 1

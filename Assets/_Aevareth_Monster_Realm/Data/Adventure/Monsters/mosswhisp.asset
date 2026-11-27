@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: mosswhisp
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: mosswhisp
-  DisplayName: Dainibud
+  DisplayName: Mosskid
   EvolutionNames:
-  - Dainibud
-  - Dainibrush
-  - Daini Mossmane
-  - Daini Boughrack
-  - Daini Elderleaf
+  - Mosskid
+  - Mossantler
+  - Mossmane
+  - Mossbough
+  - Mosselder
   FamilyDescription: A gentle woodland wisp with mossy details, associated with the
     land realm.
   Element: 0

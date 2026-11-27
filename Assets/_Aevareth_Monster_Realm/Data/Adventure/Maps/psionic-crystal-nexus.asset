@@ -251,7 +251,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: guardian
-    Title: Huliquartz Challenge
+    Title: Lilalop Challenge
     Position: {x: 0.88, y: 0.5}
     FieldPosition: {x: 0.88, y: 0.5}
     Trigger: 4
@@ -289,7 +289,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: habitat-psionhart
-    Title: Duramote Habitat
+    Title: Dreamilo Habitat
     Position: {x: 0.17160326, y: 0.5}
     FieldPosition: {x: 0.17160326, y: 0.5}
     Trigger: 3
@@ -330,7 +330,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-nexusfennec
-    Title: Huliquartz Habitat
+    Title: Lilalop Habitat
     Position: {x: 0.2414402, y: 0.5}
     FieldPosition: {x: 0.2414402, y: 0.5}
     Trigger: 3
@@ -371,7 +371,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-mindstone
-    Title: Golospark Habitat
+    Title: Mindra Habitat
     Position: {x: 0.37812498, y: 0.5}
     FieldPosition: {x: 0.37812498, y: 0.5}
     Trigger: 3
@@ -412,7 +412,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-prismcrest
-    Title: Vederlume Habitat
+    Title: Lavilo Habitat
     Position: {x: 0.5254076, y: 0.5}
     FieldPosition: {x: 0.5254076, y: 0.5}
     Trigger: 3
@@ -453,7 +453,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-thoughtcoil
-    Title: Nefeglint Habitat
+    Title: Violeo Habitat
     Position: {x: 0.5846467, y: 0.5}
     FieldPosition: {x: 0.5846467, y: 0.5}
     Trigger: 3

@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-tideserpent
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-tideserpent
-  DisplayName: Brinemakari
+  DisplayName: Tibbi
   EvolutionNames:
-  - Brinemakari
-  - Surge Makari
-  - Foamcrest Makari
-  FamilyDescription: Brinemakari is a Divine water family with three evolution forms.
+  - Tibbi
+  - Tibswell
+  - Tibcrest
+  FamilyDescription: Tibbi is a Divine water family with three evolution forms.
   Element: 1
   Kind: 1
   SkillProgression:

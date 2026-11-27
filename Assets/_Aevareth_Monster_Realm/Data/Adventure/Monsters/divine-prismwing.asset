@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-prismwing
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-prismwing
-  DisplayName: Violetspike Wyvern
+  DisplayName: Wivvi
   EvolutionNames:
-  - Violetspike Wyvern
-  - Rainbow Wyvern
-  - Crownwave Wyvern
-  FamilyDescription: Violetspike Wyvern is a Divine dragonic family with three evolution forms.
+  - Wivvi
+  - Wivra
+  - Wivcrown
+  FamilyDescription: Wivvi is a Divine dragonic family with three evolution forms.
   Element: 11
   Kind: 1
   SkillProgression:

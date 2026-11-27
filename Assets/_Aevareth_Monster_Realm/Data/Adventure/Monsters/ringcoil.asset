@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: ringcoil
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: ringcoil
-  DisplayName: Jormuloop
+  DisplayName: Brinelo
   EvolutionNames:
-  - Jormuloop
-  - Jormudrift
-  - Jormu Brinecoil
-  - Jormu Horizon
-  - Jormu Worldtide
-  FamilyDescription: Ringcoils curl around smooth stones in the shallows, watching
+  - Brinelo
+  - Brineloop
+  - Saltcoil
+  - Seacurl
+  - Worldwave
+  FamilyDescription: Brinelos curl around smooth stones in the shallows, watching
     the water pass in gentle circles.
   Element: 1
   SkillProgression:

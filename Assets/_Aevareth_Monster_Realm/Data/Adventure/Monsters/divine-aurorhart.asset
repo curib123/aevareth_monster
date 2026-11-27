@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-aurorhart
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-aurorhart
-  DisplayName: Ceryfawn
+  DisplayName: Goldbud
   EvolutionNames:
-  - Ceryfawn
-  - Cerygilt
-  - Ceryrainhorn
-  FamilyDescription: Ceryfawn is a Divine light family with three evolution forms.
+  - Goldbud
+  - Solantler
+  - Auracrown
+  FamilyDescription: Goldbud is a Divine light family with three evolution forms.
   Element: 6
   Kind: 1
   SkillProgression:

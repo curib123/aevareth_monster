@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: torchfrost
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: torchfrost
-  DisplayName: Fenikrime
+  DisplayName: Floelet
   EvolutionNames:
-  - Fenikrime
-  - Fenik Emberfloe
-  - Fenik Solsticeflight
+  - Floelet
+  - Floeplume
+  - Floeflare
   FamilyDescription: A phoenix with one wing of flame and one of blue frost.
   Element: 17
   UltimateRelicId: evolution-relic-emberfrost-rift

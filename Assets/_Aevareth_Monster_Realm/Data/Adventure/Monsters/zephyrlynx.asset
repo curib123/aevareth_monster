@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: zephyrlynx
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: zephyrlynx
-  DisplayName: Nekobliss
+  DisplayName: Windi
   EvolutionNames:
-  - Nekobliss
-  - Neko Mistplume
-  - Neko Windruff
-  - Neko Skywhorl
-  - Neko Cloudveil
+  - Windi
+  - Mistpurr
+  - Mistlynx
+  - Cloudlynx
+  - Galepurr
   FamilyDescription: A playful cloud-feathered lynx cub with pale teal winglike ears,
     associated with the air realm.
   Element: 3

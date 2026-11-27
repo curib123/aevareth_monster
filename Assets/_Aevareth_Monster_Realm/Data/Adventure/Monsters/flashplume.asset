@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: flashplume
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: flashplume
-  DisplayName: Vederbud
+  DisplayName: Zapquill
   EvolutionNames:
-  - Vederbud
-  - Veder Boltquill
-  - Veder Stormcanopy
+  - Zapquill
+  - Zapplume
+  - Zapspan
   FamilyDescription: A forest raptor whose leaflike feathers flash in a storm.
   Element: 17
   UltimateRelicId: evolution-relic-stormroot-wilds

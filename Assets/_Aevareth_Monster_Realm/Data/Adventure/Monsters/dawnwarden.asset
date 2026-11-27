@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: dawnwarden
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: dawnwarden
-  DisplayName: Aurashi Warden
-  FamilyDescription: Aurashi Warden is a solar lion of the light element, growing through
+  DisplayName: Sunward
+  FamilyDescription: Sunward is a solar lion of the light element, growing through
     five distinct forms.
   Element: 6
   SkillProgression:

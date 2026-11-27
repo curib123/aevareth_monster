@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: eclipsedrake
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: eclipsedrake
-  DisplayName: Fafnishade
+  DisplayName: Nocto
   EvolutionNames:
-  - Fafnishade
-  - Fafnir Duskalon
-  - Fafnir Eclipsewing
+  - Nocto
+  - Noctal
+  - Noctalon
   FamilyDescription: A lunar dragon whose broad wings arc around an eclipse halo.
   Element: 17
   UltimateRelicId: evolution-relic-eclipse-eternum

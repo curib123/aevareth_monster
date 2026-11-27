@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: dualtalon
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: dualtalon
-  DisplayName: Fafnitint
+  DisplayName: Tintalo
   EvolutionNames:
-  - Fafnitint
-  - Fafnir Twinmantle
-  - Fafnir Meridianflight
+  - Tintalo
+  - Tintawing
+  - Tintaro
   FamilyDescription: A dragon with a fiery wing and a blue wing that shapes flowing water.
   Element: 17
   UltimateRelicId: evolution-relic-twinfold-confluence

@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: divine-mosaicguard
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-mosaicguard
-  DisplayName: Talgem
+  DisplayName: Gemmi
   EvolutionNames:
-  - Talgem
-  - Talfacet
-  - Talprismarch
-  FamilyDescription: Talgem is a Divine crystal family with three evolution
+  - Gemmi
+  - Gemward
+  - Gemhold
+  FamilyDescription: Gemmi is a Divine crystal family with three evolution
     forms.
   Element: 14
   Kind: 1
