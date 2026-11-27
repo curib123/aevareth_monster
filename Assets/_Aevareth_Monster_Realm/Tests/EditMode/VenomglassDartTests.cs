@@ -101,9 +101,10 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.GetStatusHits(true, StatusKind.Poison), Is.EqualTo(2));
             Assert.That(battle.TryUseSkill(0), Is.True);
             Assert.That(battle.GetStatusHits(true, StatusKind.Poison), Is.EqualTo(3));
-            OpponentUses(battle, "grass-grove-focus");
+            var replacement = BattleSkills.Find("fire-kiln-heart");
+            OpponentUses(battle, replacement.Id);
             Assert.That(battle.GetStatusHits(true, StatusKind.Poison), Is.Zero);
-            Assert.That(battle.GetStatusHits(true, StatusKind.Empower), Is.EqualTo(3));
+            Assert.That(battle.GetStatusHits(true, StatusKind.Empower), Is.EqualTo(replacement.DurationHits));
         }
 
         private static void OpponentUses(BattleState battle, string id)
@@ -169,7 +170,7 @@ namespace Aevareth.Tests.EditMode
                 controller.Synchronize(resumed);
                 Assert.That(view.RemainingHits, Is.EqualTo(2));
                 Assert.That(resumed.LastPlayerPoisonDamage, Is.EqualTo(500));
-                OpponentUses(resumed, "grass-grove-focus");
+                OpponentUses(resumed, "fire-kiln-heart");
                 controller.Synchronize(resumed);
                 Assert.That(controller.Find(true, StatusKind.Poison), Is.Null, "A confirmed replacement removes the original Poison view.");
                 Assert.That(controller.Find(true, StatusKind.Empower), Is.Not.Null);

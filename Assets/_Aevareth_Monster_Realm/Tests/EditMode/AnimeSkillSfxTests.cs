@@ -125,13 +125,12 @@ namespace Aevareth.Tests.EditMode
         public void EveryLiveCueIs48kMonoPcmDecompressedOnLoadAndLoadedPerCast()
         {
             var cues = SkillCueImportAuthoring.LiveCues();
-            var catalog = Catalog();
-            int optional = BattleSkills.All.Count(skill => catalog.Find(skill.Id).ComboImpactCue != null);
-            // Promoted pipeline Buff, Debuff and Shield skills each add their own persistent status-hit and status-exit cues.
-            int pipelineStatus = BattleSkillPipeline.Promoted.Count(id => BattleSkills.Find(id).Kind != SkillKind.Ranged && BattleSkills.Find(id).Kind != SkillKind.Direct);
+            var scoredPaths = Sync().skills.SelectMany(skill => skill.cues).Select(cue => cue.path).ToArray();
             int strikes = BattleSkills.All.Where(s => (s.Effects?.Hits ?? 1) > 1).Sum(s => s.Effects.Hits * 2);
-            Assert.That(cues.Count, Is.EqualTo(BattleSkills.All.Count * 5 + 8 + pipelineStatus * 2 + optional + strikes),
-                "Five cast cues per skill, the persistent statuses and each authored optional combo impact.");
+            Assert.That(cues.Select(AssetDatabase.GetAssetPath), Is.SupersetOf(scoredPaths),
+                "Every cast, status and combo cue in the saved score must be available for playback.");
+            Assert.That(cues.Count, Is.EqualTo(scoredPaths.Length + strikes),
+                "Each accepted multi-hit strike has its own damaging and guarded cue.");
             foreach (var clip in cues)
             {
                 string path = AssetDatabase.GetAssetPath(clip);

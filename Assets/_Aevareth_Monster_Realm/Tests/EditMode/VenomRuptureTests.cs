@@ -182,7 +182,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void SavedPresentationAndEveryMonsterRegisterTheSkillOnceAfterTheirExistingUnlocks()
+        public void SavedPresentationBindsTheCatalogRuneAndThemeArtwork()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(VenomRuptureAuthoring.Prefab);
             Assert.That(prefab, Is.Not.Null);
@@ -191,18 +191,23 @@ namespace Aevareth.Tests.EditMode
             Assert.That(AssetDatabase.LoadAssetAtPath<SkillRuneLibrary>(Root + "Resources/Aevareth/SkillRunes.asset").Find(Id), Is.SameAs(prefab.Artwork));
             Assert.That(AssetDatabase.LoadAssetAtPath<AevarethUiTheme>(Root + "Resources/Aevareth/UI/AevarethUiTheme.asset").FindSprite("rune_" + Id), Is.SameAs(prefab.Artwork));
             Assert.That(prefab.Artwork, Is.Not.Null);
+        }
+
+        [Test]
+        public void EveryMonsterRegistersTheSkillAfterVenomglassDart()
+        {
             foreach (string path in Directory.GetFiles(Root + "Data/Adventure/Monsters", "*.asset"))
             {
                 var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(path);
-                // Follows Venomglass Dart; its learn level comes from the elemental learnset slot (see ElementalLearnsetTests).
                 int index = System.Array.IndexOf(monster.SkillProgression, Id);
+                Assert.That(index, Is.GreaterThan(0), monster.Id + " must learn Venom Rupture after Venomglass Dart.");
                 Assert.That(monster.SkillProgression[index - 1], Is.EqualTo("poison-venomglass-dart"), monster.Id);
                 ElementalLearnsetTests.AssertFollowsRule(monster, BattleSkills.Find(Id));
             }
         }
 
         [Test]
-        public void SixOriginalCuesAndSixteenFramesBackTheSavedPresentation()
+        public void SixOriginalCuesAndTwelveCastFramesBackTheSavedPresentation()
         {
             var cast = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(VenomRuptureAuthoring.Prefab);
             var cues = new[] { cast.Cue(0), cast.Cue(1), cast.Cue(2), cast.Cue(3), cast.RecoveryCue, cast.ComboImpactCue };
