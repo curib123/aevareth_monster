@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.IO;
 using Aevareth.UI;
@@ -15,6 +16,148 @@ namespace Aevareth.Editor
     {
         private const string ScenePath = "Assets/_Aevareth_Monster_Realm/Scenes/Battle/Battle.unity";
         private const string ArtPath = "Assets/_Aevareth_Monster_Realm/Art/UI/Battle/";
+
+        internal static void ConfigureCommandDeck(BattleStageLayout stage, HashSet<string> savedObjects)
+        {
+            var deckArt = LoadArt("battle_command_deck");
+            var plate = LoadArt("battle_command_plate");
+            var utilityPlate = LoadArt("battle_utility_plate");
+            var content = stage.transform.Find("Portrait Content");
+            var deck = content.Find("Battle Control Shade").GetComponent<Image>();
+            var cream = new Color(.97f, .91f, .78f);
+            var muted = new Color(.74f, .80f, .76f);
+
+            deck.gameObject.SetActive(true);
+            Surface(deck, deckArt, Image.Type.Simple);
+            deck.raycastTarget = false;
+            CommerceUi.Region(deck.rectTransform, 0f, 0f, 1f, .25f);
+            Save(deck.gameObject);
+            Save(deck.rectTransform);
+            stage.AuthorCommandLayout();
+            foreach (string name in new[]
+                     { "Battle Skill Panel", "PlayerBattleStatus", "PlayerConditionIndicator", "EnemyConditionIndicator" })
+                Save(content.Find(name));
+
+            foreach (string action in new[] { "BattleItemsButton", "BattleSwitchButton", "BattleRetreatButton" })
+            {
+                var button = content.Find(action).GetComponent<Button>();
+                ButtonFace(button, utilityPlate, Image.Type.Simple);
+                Save(button.transform);
+                var art = button.transform.Find("Action Artwork").GetComponent<Image>();
+                CommerceUi.Region(art.rectTransform, .17f, .17f, .83f, .83f);
+                Save(art.rectTransform);
+            }
+
+            var cards = content.GetComponentsInChildren<BattleSkillCardView>(true);
+            if (cards.Length != 4) throw new InvalidOperationException("Expected four saved battle skill cards.");
+            foreach (var card in cards)
+            {
+                var button = card.GetComponent<Button>();
+                var face = ButtonFace(button, plate, Image.Type.Sliced);
+                Save(button.transform);
+                var panel = card.GetComponent<SkillCardPanel>();
+                var data = new SerializedObject(panel);
+                data.FindProperty("_referenceFace").objectReferenceValue = face;
+                data.FindProperty("_referenceFaceBaseColor").colorValue = Color.white;
+                data.FindProperty("_neutralFace").objectReferenceValue = plate;
+                var faces = data.FindProperty("_elementFaces");
+                for (int i = 0; i < faces.arraySize; i++) faces.GetArrayElementAtIndex(i).objectReferenceValue = plate;
+                data.FindProperty("_availableStateColor").colorValue = cream;
+                data.FindProperty("_lockedStateColor").colorValue = muted;
+                data.FindProperty("_depletedStateColor").colorValue = new Color(.99f, .72f, .59f);
+                data.ApplyModifiedPropertiesWithoutUndo();
+                Save(panel);
+
+                CardLabel("_title", Color.white, .30f, .53f, .735f, .85f);
+                CardLabel("_uses", Color.white, .765f, .57f, .94f, .83f);
+                CardLabel("_role", muted, .30f, .30f, .76f, .52f);
+                CardLabel("_state", cream, .30f, .065f, .76f, .28f);
+
+                var accent = card.transform.Find("Element Accent").GetComponent<Image>();
+                accent.gameObject.SetActive(true);
+                accent.enabled = false;
+                accent.raycastTarget = false;
+                CommerceUi.Region(accent.rectTransform, .026f, .28f, .034f, .72f);
+                Save(accent.gameObject);
+                Save(accent);
+                Save(accent.rectTransform);
+
+                void CardLabel(string field, Color color, float left, float bottom, float right, float top)
+                {
+                    var label = (Text)data.FindProperty(field).objectReferenceValue;
+                    CommerceUi.Region(label.rectTransform, left, bottom, right, top);
+                    label.color = color;
+                    Save(label);
+                    Save(label.rectTransform);
+                    foreach (var shadow in label.GetComponents<Shadow>())
+                    {
+                        shadow.enabled = false;
+                        Save(shadow);
+                    }
+                }
+            }
+
+            var healthPanels = content.GetComponentsInChildren<MonsterHealthPanel>(true)
+                .Where(panel => panel.transform.parent == content).ToArray();
+            if (healthPanels.Length != 2) throw new InvalidOperationException("Expected two saved monster health plates.");
+            foreach (var health in healthPanels)
+            {
+                var plaque = health.transform.Find("Home HP Plaque").GetComponent<Image>();
+                Surface(plaque, plate, Image.Type.Sliced, save: false);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(plaque);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(health.transform);
+                foreach (var label in new[] { health.NameLabel, health.LevelLabel, health.HealthLabel })
+                {
+                    label.color = cream;
+                    PrefabUtility.RecordPrefabInstancePropertyModifications(label);
+                }
+                string instance = GlobalObjectId.GetGlobalObjectIdSlow(health).targetPrefabId.ToString();
+                if (instance == "0") throw new InvalidOperationException("The battle health plate must be an instance of the shared prefab.");
+                savedObjects.Add(instance);
+            }
+
+            Image ButtonFace(Button button, Sprite sprite, Image.Type type)
+            {
+                var face = button.GetComponent<Image>();
+                Surface(face, sprite, type);
+                button.targetGraphic = face;
+                button.transition = Selectable.Transition.ColorTint;
+                var colors = button.colors;
+                colors.normalColor = Color.white;
+                colors.highlightedColor = colors.selectedColor = new Color(1f, .92f, .78f);
+                colors.pressedColor = new Color(.74f, .70f, .64f);
+                colors.disabledColor = new Color(.52f, .56f, .56f);
+                colors.colorMultiplier = 1.25f;
+                button.colors = colors;
+                Save(button);
+                return face;
+            }
+
+            void Surface(Image image, Sprite sprite, Image.Type type, bool save = true)
+            {
+                image.sprite = sprite;
+                image.overrideSprite = null;
+                image.type = type;
+                image.preserveAspect = false;
+                image.pixelsPerUnitMultiplier = 1f;
+                image.color = Color.white;
+                image.enabled = true;
+                if (save) Save(image);
+            }
+
+            void Save(UnityEngine.Object item)
+            {
+                EditorUtility.SetDirty(item);
+                savedObjects.Add(GlobalObjectId.GetGlobalObjectIdSlow(item).targetObjectId.ToString());
+            }
+        }
+
+        private static Sprite LoadArt(string name)
+        {
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtPath + name + ".png");
+            if (sprite == null) throw new FileNotFoundException("Missing Battle World artwork: " + name);
+            return sprite;
+        }
 
         [MenuItem("Tools/Aevareth/Project/Author Battle Retreat Confirmation")]
         public static void AuthorRetreatConfirmation()

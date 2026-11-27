@@ -199,15 +199,13 @@ namespace Aevareth.Tests.EditMode
             var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(root + "Art/UI/Skills/ElementalSkillCard.png");
             Assert.That(sprite, Is.Not.Null);
             Assert.That(sprite.border.x, Is.GreaterThan(0));
-            foreach (string path in new[] { "Scenes/Home/Home.unity", "Scenes/World Map/World Map.unity", "Scenes/Battle/Battle.unity" })
+            foreach (string path in new[] { "Scenes/Home/Home.unity", "Scenes/World Map/World Map.unity" })
             {
                 var scene = EditorSceneManager.OpenPreviewScene(root + path);
                 try
                 {
                     var cards = scene.GetRootGameObjects().SelectMany(item => item.GetComponentsInChildren<SkillCardPanel>(true)).ToArray();
-                    if (path.Contains("Battle/"))
-                        Assert.That(cards.Count(card => card.GetComponentInParent<ProgressionSequenceController>(true) == null), Is.EqualTo(4), path);
-                    else Assert.That(cards.Length, Is.GreaterThan(0), path);
+                    Assert.That(cards.Length, Is.GreaterThan(0), path);
                     foreach (var card in cards) AssertCard(card, sprite, path);
                 }
                 finally { EditorSceneManager.ClosePreviewScene(scene); }

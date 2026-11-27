@@ -2,11 +2,20 @@
 
 `Battle.unity` owns the authored battle plane, the three moving depth planes,
 the atmosphere graphics, and the monster, shadow, and HUD sockets.
-`BattleStageLayout` fits one maximum monster size to both ground contacts and
-the available combat area. `MonsterStageSizing` applies the same visible-body
-scale to every family. The near and far positions then apply their own
-perspective scale. Movement during a direct attack uses the same perspective,
-with elevation independent of depth.
+`BattleStageLayout` targets three times the earlier battle size for Stage 1.
+Stage 2 uses 1.5 times Stage 1's size, and Stage 3 uses 1.5 times Stage 2's
+size. `MonsterStageSizing` measures the visible body, including for artwork
+with uneven padding. When a matchup needs more room, both fighters use the
+same framing reduction to clear the HUD, screen edges, and each other.
+Near and far positions apply their own perspective scale. Movement during a
+direct attack uses the same perspective, with elevation independent of depth.
+
+The arena takes up the upper 75% of the playable portrait area. The lower
+25% holds the command deck with a two-by-two skill grid and the Items,
+Switch, and Retreat controls. The deck and the four painting planes share
+an edge at the safe-area boundary. The player stands low on the left and the
+opponent stands higher on the right. The enemy health plate is in the upper
+left, and the player's health plate sits just above the deck.
 
 ## Paintings and depth
 
@@ -20,23 +29,24 @@ battlefield and only emit geometry for their visible regions. Their combined
 painting meshes use at most 436 vertices. The battlefield is a fixed quad, and
 the ambient clock samples moving geometry at up to 24 Hz.
 
-The scene's `BattleEnvironmentMotion` stores a horizon and ambient color for
-each realm. Wider viewports preserve the horizon with an aspect-preserving
-crop. The same projection converts painted coordinates into combat contacts.
+The scene's `BattleEnvironmentMotion` stores a painted horizon and ambient
+color for each realm. All four planes use the same horizon-aligned cover
+crop, which preserves the art's proportions as the portrait viewport changes.
 The existing elemental atmosphere follows the battle motion clock and the
 reduced-motion setting. Native creature renderers take a small amount of
 the realm color while retaining their sprite and skill-driven color.
 
-Eclipse Eternum, Psionic Crystal Nexus, and Aevareth Origin Realm have their
-own painted arenas. The artwork uses the existing angular terrain and
-storybook style. Its lower two-thirds provide the continuous walkable plane.
+The 25 realms each have an original portrait painting. Each uses mildly
+elevated, three-quarter perspective, with open foreground to frame the
+fighters. Verdant Reach has a battle-only painting so the original title
+and loading backdrop can serve its existing screens.
 
 ## Authoring and verification
 
 Run the following explicit menu methods in a clean batch Editor with a fresh
-`AEVARETH_TEST_SESSION` token when adding Battle World content. The first
-method preserves existing layer and realm settings on repeat runs. The
-second applies the reference combat composition defaults.
+`AEVARETH_TEST_SESSION` token when applying the Battle World defaults.
+The first method binds the paintings, positions the depth planes, and sets
+their horizon defaults. The second styles and positions the saved battle HUD.
 
 - `Aevareth.Editor.BattleGroundPerspectiveAuthoring.AuthorDepthPlanes`
 - `Aevareth.Editor.BattleGroundPerspectiveAuthoring.AuthorReferenceComposition`
@@ -44,16 +54,27 @@ second applies the reference combat composition defaults.
 For portrait camera evidence, run
 `Aevareth.Editor.BattleGroundPerspectiveAuthoring.CaptureBattleWorlds` with
 graphics and `AEVARETH_CATALOG_CAPTURE_DIR` set to a new output folder outside
-`Assets`. It captures early and final stages from both battle depths in
-every world and writes the exact map, form, and contact data beside the images.
+`Assets`. It captures early and final forms from each world's encounter
+roster at both battle depths and writes the exact map, form, and contact
+data beside the images.
 The native layout tests exercise the entire active Stage 1–3 catalog and
 check critical shape and safe-area limits across all worlds.
 
-The November 27, 2026 validation produced 50 battle camera frames across
-25 worlds and native visibility checks on both sides for 552 forms across
+The original depth validation on November 27, 2026 produced 50 battle camera
+frames across 25 worlds and native visibility checks on both sides for 552 forms across
 184 illustrated families. Within that catalog, 522 forms are active. The
 largest deviation between the expected 1.50× or 2.25× ratio and the
 projected visible body bounds was below 0.000005. The focused suite passed
 151 EditMode and 18 PlayMode checks, including all-world texture rebinding,
 actual Grass and Tideglass encounters, and restored direct-attack poses.
 The workspace had no Android device or emulator for on-device profiling.
+
+The portrait redesign's native sizing test measured the Stage 1 pair at
+543.2 and 347.7 reference pixels, up from 216.0 and 138.2 under the same
+layout with magnification set to one. The test checks the 1.5× growth step
+in both matchup directions. The catalog test also checked all 522 active
+forms for visibility at both battle depths.
+Unity rendered 52 camera frames across all 25 worlds, including Stage 1
+matchups in Verdant Reach and Emberfall Peaks. All five selected PlayMode
+checks and both camera checks for the item drawer passed. The headless
+EditMode suite passed 121 checks and reproduced eight existing failures.

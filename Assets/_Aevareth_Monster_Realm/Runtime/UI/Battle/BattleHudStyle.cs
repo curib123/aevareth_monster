@@ -13,7 +13,7 @@ namespace Aevareth.UI
         private static Font _serif;
         private static readonly string[] Hidden =
         {
-            "Enemy Status Panel", "Player Status Panel", "Battle Control Shade", "Battle Atmosphere",
+            "Enemy Status Panel", "Player Status Panel", "Battle Atmosphere",
             "BattleLocation", "EncounterType", "BattleSoundButton", "BattleMotionButton",
             "EnemyBattleStatus", "Battle Message Panel", "BattleMessage",
             "BattleSkillTitle", "BattleSkillEnergy", "BattleSkillHint"
@@ -59,7 +59,7 @@ namespace Aevareth.UI
             }
             foreach (BattleSkillCardView card in content.GetComponentsInChildren<BattleSkillCardView>(true))
             {
-                foreach (string hidden in new[] { "SkillMetadata", "SkillEffect", "SkillAffinity", "Element Accent" })
+                foreach (string hidden in new[] { "SkillMetadata", "SkillEffect", "SkillAffinity" })
                 {
                     Transform node = card.transform.Find(hidden);
                     if (node != null) node.gameObject.SetActive(false);

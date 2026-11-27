@@ -101,7 +101,7 @@ namespace Aevareth.Editor
         {
             int index = Array.IndexOf(WorldIds, id);
             if (index < 0) throw new ArgumentException("Unknown authored world: " + id, nameof(id));
-            return index < 2 ? Root + "/Art/Battle/" + (index == 0 ? "grass" : "water") + "-battle.png"
+            return index == 1 ? Root + "/Art/Battle/water-battle.png"
                 : Root + "/Art/Battle/V3/" + id + "-battle.png";
         }
 

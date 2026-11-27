@@ -54,7 +54,9 @@ namespace Aevareth.Tests.EditMode
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
-        [Test] public void CaptureRemainsReachableWhenTheLowerLeftSkillIsExhausted()
+        [TestCase(false)]
+        [TestCase(true)]
+        public void CaptureRemainsReachableWhenTheLowerLeftSkillIsExhausted(bool lowerRightAvailable)
         {
             var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
             try
@@ -63,18 +65,24 @@ namespace Aevareth.Tests.EditMode
                 var panel = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BattleSkillPanel>(true)).Single();
                 var topLeft = buttons.Single(b => b.name == "BattleMoveButton0");
                 var lowerLeft = buttons.Single(b => b.name == "BattleMoveButton2");
+                var lowerRight = buttons.Single(b => b.name == "BattleMoveButton3");
                 var items = buttons.Single(b => b.name == "BattleItemsButton");
+                var swap = buttons.Single(b => b.name == "BattleSwitchButton");
                 var retreat = buttons.Single(b => b.name == "BattleRetreatButton");
                 topLeft.interactable = true;
                 lowerLeft.interactable = false;
+                lowerRight.interactable = lowerRightAvailable;
                 items.interactable = true;
+                swap.interactable = true;
                 retreat.interactable = true;
                 typeof(BattleSkillPanel).GetMethod("ConfigureNavigation", BindingFlags.Instance | BindingFlags.NonPublic)
                     .Invoke(panel, null);
-                Assert.That(topLeft.navigation.selectOnUp, Is.SameAs(items),
+                Assert.That(topLeft.navigation.selectOnDown, Is.SameAs(items),
                     "An exhausted lower card must not make Items unreachable.");
-                Assert.That(items.navigation.selectOnDown, Is.SameAs(topLeft));
-                Assert.That(retreat.navigation.selectOnLeft, Is.SameAs(items));
+                Assert.That(items.navigation.selectOnUp, Is.SameAs(lowerRightAvailable ? lowerRight : topLeft));
+                Assert.That(items.navigation.selectOnRight, Is.SameAs(swap));
+                Assert.That(swap.navigation.selectOnRight, Is.SameAs(retreat));
+                Assert.That(retreat.navigation.selectOnLeft, Is.SameAs(swap));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }

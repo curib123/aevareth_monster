@@ -15,30 +15,29 @@ namespace Aevareth.Tests.EditMode
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
 
         [Test]
-        public void BuffDebuffShieldTextHasDedicatedHudPositionAboveRetreatAndSwitch()
+        public void BuffDebuffShieldTextStaysBesideThePlayerHealthPlate()
         {
-            var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
+            var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
             try
             {
-                var content=scene.GetRootGameObjects()
-                    .SelectMany(go=>go.GetComponentsInChildren<RectTransform>(true))
-                    .Single(rect=>rect.name=="Portrait Content");
-                var all=content.GetComponentsInChildren<RectTransform>(true);
-                var hud=all.Single(rect=>rect.name=="PlayerBattleStatus");
-                var retreat=all.Single(rect=>rect.name=="BattleRetreatButton");
-                var swap=all.Single(rect=>rect.name=="BattleSwitchButton");
-                float actionsTop=Mathf.Max(
-                    retreat.anchoredPosition.y+retreat.rect.height*.5f,
-                    swap.anchoredPosition.y+swap.rect.height*.5f);
-                Assert.That(hud.anchoredPosition.y-hud.rect.height*.5f,
-                    Is.GreaterThan(actionsTop),
-                    "Status text belongs above the Retreat and Switch icons.");
-                Assert.That(hud.anchoredPosition.x,Is.InRange(690f,865f),
-                    "The label should be beside the right-hand action controls.");
-                Assert.That(hud.GetComponent<Text>().raycastTarget,Is.False);
-                Assert.That(hud.GetComponent<Text>().alignment,Is.EqualTo(TextAnchor.MiddleRight));
+                var stage = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BattleStageLayout>(true)).Single();
+                PreparePreviewCanvas(stage, 1080f, 1760f);
+                var content = (RectTransform)stage.transform.Find("Portrait Content");
+                content.sizeDelta = new Vector2(1080f, 1760f);
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset");
+                stage.Configure(map, map.EncounterPool[0], map.EncounterPool[0]);
+                var hud = (RectTransform)content.Find("PlayerBattleStatus");
+                var label = hud.GetComponent<Text>();
+                Rect status = Bounds(content, hud);
+                Rect plate = Bounds(content, (RectTransform)HealthPanel(content, "Player").transform);
+                AssertInside(content, hud);
+                Assert.That(plate.xMin - status.xMax, Is.InRange(0f, plate.width * .1f),
+                    "Status text belongs next to the player health plate.");
+                Assert.That(status.center.y, Is.InRange(plate.yMin, plate.yMax));
+                Assert.That(label.raycastTarget, Is.False);
+                Assert.That(label.alignment, Is.EqualTo(TextAnchor.LowerRight));
             }
-            finally {EditorSceneManager.ClosePreviewScene(scene);}
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
         [Test]
@@ -54,13 +53,51 @@ namespace Aevareth.Tests.EditMode
                 var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset");
                 var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/leafkit.asset");
                 var images = content.GetComponentsInChildren<Image>(true);
-                stage.Configure(map, monster, monster);
                 var near = images.Single(image => image.name == "Player Back Art");
                 var far = images.Single(image => image.name == "Enemy Front Art");
-                Assert.That(BodyExtent(VisibleBounds(stage, content, far)) / BodyExtent(VisibleBounds(stage, content, near)),
-                    Is.EqualTo(stage.DirectStrikeFarScale).Within(.01f));
+                var settings = new SerializedObject(stage);
+                var magnification = settings.FindProperty("_referenceMonsterMagnification");
+                Assert.That(stage.DirectStrikeFarScale, Is.EqualTo(.64f).Within(.001f));
+                Assert.That(settings.FindProperty("_referenceMonsterExtent").floatValue, Is.EqualTo(540f));
+                Assert.That(magnification.floatValue, Is.EqualTo(3f));
+                magnification.floatValue = 1f;
+                settings.ApplyModifiedPropertiesWithoutUndo();
+                stage.Configure(map, monster, monster);
+                float baselineNear = BodyExtent(VisibleBounds(stage, content, near));
+                float baselineFar = BodyExtent(VisibleBounds(stage, content, far));
+
+                magnification.floatValue = 3f;
+                settings.ApplyModifiedPropertiesWithoutUndo();
+                stage.Configure(map, monster, monster);
+                Rect nearBody = VisibleBounds(stage, content, near), farBody = VisibleBounds(stage, content, far);
+                float nearExtent = BodyExtent(nearBody), farExtent = BodyExtent(farBody);
+                Assert.That(nearExtent / baselineNear, Is.InRange(2f, 3f));
+                Assert.That(farExtent / baselineFar, Is.InRange(2f, 3f));
+                Assert.That(farExtent / nearExtent, Is.EqualTo(stage.DirectStrikeFarScale).Within(.01f));
+                Assert.That(nearBody.Overlaps(farBody), Is.False);
+                float lower = Bounds(content, (RectTransform)HealthPanel(content, "Player").transform).yMax;
+                float upper = Bounds(content, (RectTransform)HealthPanel(content, "Enemy").transform).yMin;
+                foreach (Rect body in new[] { nearBody, farBody })
+                {
+                    Assert.That(body.xMin, Is.GreaterThanOrEqualTo(0f));
+                    Assert.That(body.xMax, Is.LessThanOrEqualTo(content.rect.width));
+                    Assert.That(body.yMin, Is.GreaterThan(lower));
+                    Assert.That(body.yMax, Is.LessThan(upper));
+                }
+                Debug.Log($"BATTLE_EARLY_MATCHUP_SCALE: near {baselineNear:F1} to {nearExtent:F1}; far {baselineFar:F1} to {farExtent:F1}.");
                 Assert.That(near.GetComponent<BattleMonsterVisual>().Renderer.sortingOrder,
                     Is.GreaterThan(far.GetComponent<BattleMonsterVisual>().Renderer.sortingOrder));
+
+                for (int evolvedStage = 2; evolvedStage <= MonsterGrowth.MaxEvolutionStage; evolvedStage++)
+                {
+                    float growth = Mathf.Pow(1.5f, evolvedStage - 1);
+                    stage.Configure(map, monster, monster, 1, 100, 1, evolvedStage);
+                    Assert.That(BodyExtent(VisibleBounds(stage, content, near)) / BodyExtent(VisibleBounds(stage, content, far)),
+                        Is.EqualTo(growth / stage.DirectStrikeFarScale).Within(.01f));
+                    stage.Configure(map, monster, monster, 100, 1, evolvedStage, 1);
+                    Assert.That(BodyExtent(VisibleBounds(stage, content, far)) / BodyExtent(VisibleBounds(stage, content, near)),
+                        Is.EqualTo(growth * stage.DirectStrikeFarScale).Within(.01f));
+                }
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
@@ -84,26 +121,29 @@ namespace Aevareth.Tests.EditMode
                 Canvas.ForceUpdateCanvases();
                 Vector2 nearContact = stage.ProjectToParent(stage.PlayerGround, content);
                 Vector2 farContact = stage.ProjectToParent(stage.EnemyGround, content);
+                float deckTop = content.rect.height * .25f;
+                float fieldHeight = content.rect.height - deckTop;
                 Rect health = Bounds(content, (RectTransform)HealthPanel(content, "Player").transform);
                 var images = content.GetComponentsInChildren<Image>(true);
                 Rect near = VisibleBounds(stage, content, images.Single(image => image.name == "Player Back Art"));
                 Rect far = VisibleBounds(stage, content, images.Single(image => image.name == "Enemy Front Art"));
-                float depthRatio = Mathf.Max(near.width, near.height) / Mathf.Max(far.width, far.height);
+                float depthRatio = BodyExtent(near) / BodyExtent(far);
                 Assert.That(nearContact.x, Is.LessThan(farContact.x), "The foreground stands to the left of the opponent.");
-                Assert.That(nearContact.y, Is.LessThan(farContact.y), "The opponent stands farther up the painted ground.");
+                Assert.That(nearContact.x, Is.LessThan(content.rect.width * .5f));
+                Assert.That(farContact.x, Is.GreaterThan(content.rect.width * .5f));
+                Assert.That(nearContact.y, Is.LessThan(farContact.y), "The opponent stands farther up the battlefield.");
                 Assert.That(nearContact.y, Is.GreaterThan(health.yMax), "The near feet clear the player health panel.");
-                if (world == "verdant-reach")
-                {
-                    Assert.That(nearContact.x / content.rect.width, Is.EqualTo(.30f).Within(.015f));
-                    Assert.That(farContact.x / content.rect.width, Is.EqualTo(.79f).Within(.015f));
-                }
+                Assert.That(nearContact.x / content.rect.width, Is.EqualTo(.285f).Within(.015f));
+                Assert.That((nearContact.y - deckTop) / fieldHeight, Is.EqualTo(.19f).Within(.015f));
+                Assert.That(farContact.x / content.rect.width, Is.EqualTo(.80f).Within(.015f));
+                Assert.That((farContact.y - deckTop) / fieldHeight, Is.EqualTo(.41f).Within(.015f));
                 Assert.That(depthRatio, Is.EqualTo(1f / stage.DirectStrikeFarScale).Within(.01f));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
         [Test]
-        public void EveryCanonicalFormKeepsBothVisibleBodiesAtStableReferenceContactsAndPreservesGrowth()
+        public void EveryCanonicalFormKeepsBothVisibleBodiesAtStableReferenceContactsWithSharedDepth()
         {
             var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
             try
@@ -129,7 +169,6 @@ namespace Aevareth.Tests.EditMode
                 {
                     Assert.That(monster.EvolutionFront.Length, Is.GreaterThanOrEqualTo(MonsterGrowth.MaxEvolutionStage), monster.Id);
                     Vector2 firstNear = Vector2.zero, firstFar = Vector2.zero;
-                    float firstNearExtent = 0f, firstFarExtent = 0f;
                     for (int form = 0; form < levels.Length; form++)
                     {
                         int stageIndex = form + 1;
@@ -146,7 +185,7 @@ namespace Aevareth.Tests.EditMode
                         Rect nearBody = VisibleBounds(stage, content, near), farBody = VisibleBounds(stage, content, far);
                         float nearExtent = BodyExtent(nearBody), farExtent = BodyExtent(farBody);
                         if (form == 0)
-                        { firstNear = nearContact; firstFar = farContact; firstNearExtent = nearExtent; firstFarExtent = farExtent; }
+                        { firstNear = nearContact; firstFar = farContact; }
                         Assert.That(Vector2.Distance(nearContact, firstNear), Is.LessThan(.2f), label + " near contact stays fixed across growth.");
                         Assert.That(Vector2.Distance(farContact, firstFar), Is.LessThan(.2f), label + " far contact stays fixed across growth.");
                         float lower = Bounds(content, (RectTransform)HealthPanel(content, "Player").transform).yMax;
@@ -161,9 +200,7 @@ namespace Aevareth.Tests.EditMode
                             Assert.That(body.yMax, Is.LessThan(upper), label);
                             Assert.That(body.width / body.height, Is.EqualTo(aspect).Within(.01f), label);
                         }
-                        float evolutionScale = sizing.ForStage(stageIndex) / sizing.ForStage(1);
-                        Assert.That(nearExtent / firstNearExtent, Is.EqualTo(evolutionScale).Within(.01f), label);
-                        Assert.That(farExtent / firstFarExtent, Is.EqualTo(evolutionScale).Within(.01f), label);
+                        Assert.That(nearBody.Overlaps(farBody), Is.False, label);
                         Assert.That(farExtent / nearExtent, Is.EqualTo(stage.DirectStrikeFarScale).Within(.01f), label);
                     }
                 }
@@ -277,7 +314,7 @@ namespace Aevareth.Tests.EditMode
         [TestCase(1080f, 1920f)]
         [TestCase(1080f, 2400f)]
         [TestCase(720f, 1280f)]
-        public void BattleActionsAndPlayerHealthFormOneOrderedRow(float width, float height)
+        public void BattleHudPlacesHealthPlatesAndUtilitiesAroundTheSkillGrid(float width, float height)
         {
             var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
             try
@@ -289,29 +326,42 @@ namespace Aevareth.Tests.EditMode
                 var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset");
                 stage.Configure(map, map.EncounterPool[0], map.EncounterPool[0]);
                 Canvas.ForceUpdateCanvases();
-                var names = new[] { "BattleItemsButton", "Player Health Panel", "BattleRetreatButton", "BattleSwitchButton" };
+                var names = new[] { "BattleItemsButton", "BattleSwitchButton", "BattleRetreatButton" };
                 var row = names.Select(name => Bounds(content, (RectTransform)content.Find(name))).ToArray();
+                var skills = Bounds(content, (RectTransform)content.Find("Battle Skill Panel"));
                 for (int i = 0; i < row.Length; i++)
                 {
                     Assert.That(row[i].center.y, Is.EqualTo(row[0].center.y).Within(.1f), names[i] + " must share the row center.");
-                    Assert.That(row[i].xMin, Is.GreaterThanOrEqualTo(0), names[i]);
+                    Assert.That(row[i].xMin, Is.GreaterThanOrEqualTo(0f), names[i]);
                     Assert.That(row[i].xMax, Is.LessThanOrEqualTo(width), names[i]);
+                    Assert.That(row[i].yMin, Is.GreaterThanOrEqualTo(0f), names[i]);
+                    Assert.That(row[i].yMax, Is.LessThan(skills.yMin), names[i] + " belongs below the skill grid.");
                     if (i > 0) Assert.That(row[i].xMin, Is.GreaterThan(row[i - 1].xMax), names[i] + " must follow without overlap.");
                 }
-                var skills = Bounds(content, (RectTransform)content.Find("Battle Skill Panel"));
-                foreach (var item in row) Assert.That(item.Overlaps(skills), Is.False, "The action row must clear the skill grid.");
+                var playerPlate = (RectTransform)HealthPanel(content, "Player").transform;
+                var enemyPlate = (RectTransform)HealthPanel(content, "Enemy").transform;
+                AssertInside(content, playerPlate);
+                AssertInside(content, enemyPlate);
+                Rect player = Bounds(content, playerPlate), enemy = Bounds(content, enemyPlate);
+                Assert.That(player.yMin, Is.GreaterThan(skills.yMax), "The player plate belongs above the skill grid.");
+                Assert.That(player.center.x, Is.GreaterThan(width * .5f));
+                Assert.That(player.center.y, Is.LessThan(height * .5f));
+                Assert.That(enemy.center.x, Is.LessThan(width * .5f));
+                Assert.That(enemy.center.y, Is.GreaterThan(height * .5f));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
         [Test]
-        public void BattleSkillsUseOneElementalCardFaceWithoutAnExtraFrame()
+        public void BattleSkillsUseOneCommandFaceAcrossElements()
         {
             var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
             try
             {
                 var screen=scene.GetRootGameObjects().SelectMany(go=>go.GetComponentsInChildren<BattleScreen>(true)).Single();
                 var cards=screen.GetComponentsInChildren<BattleSkillCardView>(true);Assert.That(cards.Length,Is.EqualTo(4));
+                var plate = AssetDatabase.LoadAssetAtPath<Sprite>(Root + "Art/UI/Battle/battle_command_plate.png");
+                Assert.That(plate, Is.Not.Null);
                 foreach(var card in cards)
                 {
                     Assert.That(card.transform.Find("Battle Skill Frame"),Is.Null,card.name+" must not stack a second card frame.");
@@ -323,8 +373,9 @@ namespace Aevareth.Tests.EditMode
                     foreach(MapElement element in Elements.All)
                     {
                         var expected=faces.GetArrayElementAtIndex((int)element).objectReferenceValue as Sprite;
-                        Assert.That(expected,Is.Not.Null,card.name+" / "+element);
-                        var skill=BattleSkills.ForElement(element)[0];
+                        Assert.That(expected, Is.SameAs(plate), card.name+" / "+element);
+                        var skill=BattleSkills.ForElement(element).FirstOrDefault();
+                        if (skill == null) continue;
                         panel.Show(skill,SkillArtworkView.Resolve(skill),skill.MaxUses,"Ready",false,true,true);
                         Assert.That(face.sprite,Is.SameAs(expected),card.name+" / "+element);
                     }
@@ -383,7 +434,7 @@ namespace Aevareth.Tests.EditMode
                 var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(
                     Root + "Data/Adventure/Maps/verdant-reach.asset");
                 screen.PreviewBattle(map, map.EncounterPool[0], map.EncounterPool[0], true,
-                    MonsterGrowth.ExperienceForLevel(15));
+                    MonsterGrowth.ExperienceForLevel(MonsterGrowth.MaxLevel));
 
                 foreach (var card in cards)
                 {
@@ -394,11 +445,15 @@ namespace Aevareth.Tests.EditMode
                     var role = card.GetComponentInChildren<SkillRoleIcon>(true);
                     var badge = card.transform.Find("Effectiveness Indicator").GetComponent<Image>();
                     var stageSkill = card.GetComponent<SkillCardPanel>().Skill;
+                    var accent = card.transform.Find("Element Accent").GetComponent<Image>();
 
+                    Assert.That(stageSkill, Is.Not.Null);
                     Assert.That(role.gameObject.activeSelf, Is.False, "No battle skill-type icon.");
                     var subtitle = labels.Single(t => t.name == "Skill Role");
-                    Assert.That(subtitle.gameObject.activeSelf, Is.True, "Equipped skills show type and element text.");
-                    Assert.That(subtitle.text, Is.EqualTo(
+                    bool statusOnly = stageSkill.Kind == SkillKind.Buff ||
+                        stageSkill.Kind == SkillKind.Debuff || stageSkill.Kind == SkillKind.Shield;
+                    Assert.That(subtitle.gameObject.activeSelf, Is.EqualTo(!statusOnly));
+                    Assert.That(subtitle.text, Is.EqualTo(statusOnly ? string.Empty :
                         stageSkill.Type + " · " + Elements.DisplayName(stageSkill.Element)));
                     Assert.That(labels.Single(t => t.name == "Skill Effect").gameObject.activeSelf, Is.False);
                     Assert.That(art.anchorMax.x, Is.LessThan(title.rectTransform.anchorMin.x));
@@ -414,7 +469,10 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(uses.color, Is.EqualTo(Color.white));
                     Assert.That(title.GetComponent<Shadow>(), Is.Not.Null);
                     Assert.That(uses.GetComponent<Shadow>(), Is.Not.Null);
-                    Assert.That(stageSkill, Is.Not.Null);
+                    Color expectedAccent = MapElementGraphic.ElementColor(stageSkill.Element);
+                    expectedAccent.a = .8f;
+                    Assert.That(accent.enabled, Is.True);
+                    Assert.That(accent.color, Is.EqualTo(expectedAccent));
                     Assert.That(badge.enabled, Is.EqualTo(stageSkill.DealsDamage),
                         "Only skills that resolve elemental damage should show a matchup badge.");
                     if (stageSkill.DealsDamage) Assert.That(badge.sprite, Is.Not.Null);
@@ -441,16 +499,14 @@ namespace Aevareth.Tests.EditMode
                 }
             }
 
-            // Leafkit is Grass, but can learn the Light attack Radiant Ray:
-            // its matchup must be Light vs Water, never Grass vs Water.
             var leafkit = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
                 Root + "Data/Adventure/Monsters/leafkit.asset");
-            var crossElementSkill = BattleSkills.Find("light-radiant-ray");
+            var crossElementSkill = BattleSkills.Find("electric-stormveil-surge");
             Assert.That(leafkit, Is.Not.Null);
             Assert.That(crossElementSkill, Is.Not.Null);
             Assert.That(leafkit.Element, Is.Not.EqualTo(crossElementSkill.Element));
             Assert.That(BattleSkillCardView.EffectivenessFor(crossElementSkill, MapElement.Water),
-                Is.EqualTo(Elements.EffectivenessPercent(MapElement.Light, MapElement.Water)));
+                Is.EqualTo(Elements.EffectivenessPercent(crossElementSkill.Element, MapElement.Water)));
         }
 
         [Test]
@@ -576,8 +632,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(action.Overlaps(skills),Is.False,"Actions must clear the skill cards.");
                     Assert.That(action.width,Is.EqualTo(action.height).Within(.1f));
                 }
-                Assert.That(actions[2].xMin,Is.GreaterThan(actions[1].xMax));
-                Assert.That(skills.yMin,Is.LessThan(skills.height*.1f),"The grid uses the reclaimed bottom space.");
+                Assert.That(actions.Max(action=>action.yMax),Is.LessThan(skills.yMin),"Utilities must stay below the skill grid.");
                 var card0=(RectTransform)content.Find("Battle Skill Panel/BattleMoveButton0");
                 var card1=(RectTransform)content.Find("Battle Skill Panel/BattleMoveButton1");
                 var card2=(RectTransform)content.Find("Battle Skill Panel/BattleMoveButton2");
@@ -697,21 +752,28 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(hpPrefab, Is.Not.Null);
                 var source = hpPrefab.GetComponent("MonsterHealthPanel");
                 Assert.That(source, Is.Not.Null);
-                var sourcePlaque=hpPrefab.transform.Find("Home HP Plaque")?.GetComponent<Image>();
-                Assert.That(sourcePlaque,Is.Not.Null,"The shared Home plaque artwork is authored.");
-                var hpSprite = sourcePlaque.sprite;
+                var hpSprite = AssetDatabase.LoadAssetAtPath<Sprite>(Root + "Art/UI/Battle/battle_command_plate.png");
+                var deckSprite = AssetDatabase.LoadAssetAtPath<Sprite>(Root + "Art/UI/Battle/battle_command_deck.png");
+                var utilitySprite = AssetDatabase.LoadAssetAtPath<Sprite>(Root + "Art/UI/Battle/battle_utility_plate.png");
+                Assert.That(new[] { hpSprite, deckSprite, utilitySprite }, Has.All.Not.Null);
                 var sourceFill = PanelField<Image>(source,"_fill");
                 var sourceHealth = PanelField<Text>(source,"_health");
                 Assert.That(expected, Has.All.Not.Null);
                 AevarethUiSkin.Apply(screen.transform, theme);
                 AevarethUiSkin.Apply(screen.transform, theme);
-                foreach (string name in new[] { "Enemy Status Panel", "Player Status Panel", "Battle Control Shade",
+                foreach (string name in new[] { "Enemy Status Panel", "Player Status Panel",
                     "BattleSoundButton", "BattleMotionButton", "Battle Message Panel" })
                     Assert.That(content.Find(name).gameObject.activeSelf, Is.False, name);
                 Assert.That(content.Find("Battle Skill Panel").GetComponent<Image>().enabled, Is.False);
+                var deck = content.Find("Battle Control Shade").GetComponent<Image>();
+                Assert.That(deck.gameObject.activeSelf, Is.True);
+                Assert.That(deck.raycastTarget, Is.False);
+                Assert.That(deck.sprite, Is.SameAs(deckSprite));
                 for (int i = 0; i < actions.Length; i++)
                 {
                     var button = content.Find(actions[i]).GetComponent<Button>();
+                    Assert.That(button.targetGraphic, Is.TypeOf<Image>());
+                    Assert.That(((Image)button.targetGraphic).sprite, Is.SameAs(utilitySprite));
                     Assert.That(button.transform.Find("Action Artwork").GetComponent<Image>().sprite, Is.SameAs(expected[i]), actions[i]);
                     foreach (var label in button.GetComponentsInChildren<Text>(true))
                         Assert.That(label.enabled && label.gameObject.activeSelf, Is.False, actions[i]);
@@ -723,12 +785,12 @@ namespace Aevareth.Tests.EditMode
                     var fill=PanelField<Image>(panel,"_fill");
                     var plaque=panel.transform.Find("Home HP Plaque")?.GetComponent<Image>();
                     Assert.That(plaque,Is.Not.Null,prefix);
+                    Assert.That(PrefabUtility.GetCorrespondingObjectFromSource(panel), Is.SameAs(source), prefix);
                     Assert.That(plaque.sprite, Is.SameAs(hpSprite), prefix);
-                    Assert.That(plaque.color,Is.EqualTo(sourcePlaque.color),prefix);
                     Assert.That(fill.sprite,Is.SameAs(sourceFill.sprite),prefix);
                     Assert.That(fill.color,Is.EqualTo(sourceFill.color),prefix);
                     Assert.That(fill.type,Is.EqualTo(sourceFill.type),prefix);
-                    Assert.That(count.color,Is.EqualTo(sourceHealth.color),prefix);
+                    Assert.That(count.color, Is.EqualTo(new Color(.97f, .91f, .78f)), prefix);
                     Assert.That(count.font,Is.SameAs(sourceHealth.font),prefix);
                     Assert.That(count.fontSize,Is.EqualTo(sourceHealth.fontSize),prefix);
                     Assert.That(count.fontStyle,Is.EqualTo(sourceHealth.fontStyle),prefix);
@@ -774,7 +836,6 @@ namespace Aevareth.Tests.EditMode
                 screen.PreparePresentation(AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset"));
                 var background = (Image)new SerializedObject(screen).FindProperty("_background").objectReferenceValue;
                 Assert.That(background.rectTransform.rect.width, Is.GreaterThanOrEqualTo(displayWidth - .1f));
-                Assert.That(background.rectTransform.rect.height, Is.GreaterThanOrEqualTo(height + lowerInset + upperInset - .1f));
                 var content = (RectTransform)stage.transform.Find("Portrait Content");
                 AssertStageBindings(stage, content);
                 var maps = RealmAdventureCatalog.Load().Worlds.Where(map => map != null && map.BattleArt != null).ToArray();
@@ -784,6 +845,7 @@ namespace Aevareth.Tests.EditMode
                 var final = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/tuskroot.asset");
                 int finalStage = MonsterGrowth.MaxEvolutionStage;
                 int finalLevel = Enumerable.Range(1, MonsterGrowth.MaxLevel).First(level => final.GetEvolutionStage(level) == finalStage);
+                Vector2 firstPlayerGround = Vector2.zero, firstEnemyGround = Vector2.zero;
                 foreach (var map in maps)
                 foreach (bool nearFinal in new[] { true, false })
                 {
@@ -794,6 +856,31 @@ namespace Aevareth.Tests.EditMode
                     content.anchoredPosition = new Vector2(displayWidth * .5f, lowerInset + height * .5f);
                     stage.Configure(map, nearFinal ? first : final, nearFinal ? final : first,
                         nearFinal ? 1 : finalLevel, nearFinal ? finalLevel : 1);
+                    if (map == maps[0] && nearFinal)
+                    {
+                        firstPlayerGround = stage.PlayerGround;
+                        firstEnemyGround = stage.EnemyGround;
+                        var deck = (RectTransform)content.Find("Battle Control Shade");
+                        Rect deckBounds = Bounds(content, deck);
+                        Assert.That(deck.gameObject.activeSelf, Is.True);
+                        Assert.That(deckBounds.yMin, Is.EqualTo(0f).Within(.1f));
+                        Assert.That(deckBounds.yMax, Is.EqualTo(height * .25f).Within(.1f));
+                        Assert.That(deckBounds.width, Is.EqualTo(width).Within(.1f));
+                        foreach (var painting in stage.GetComponentsInChildren<BattleBackdropMesh>(true))
+                        {
+                            Rect view = Bounds(content, (RectTransform)painting.transform);
+                            Assert.That(view.yMin, Is.EqualTo(deckBounds.yMax).Within(.1f), painting.name);
+                            Assert.That(view.yMax, Is.EqualTo(height + upperInset).Within(.1f), painting.name);
+                        }
+                        foreach (string control in new[] { "Battle Skill Panel", "BattleItemsButton", "BattleSwitchButton", "BattleRetreatButton" })
+                        {
+                            Rect controlBounds = Bounds(content, (RectTransform)content.Find(control));
+                            Assert.That(controlBounds.yMin, Is.GreaterThanOrEqualTo(deckBounds.yMin), control);
+                            Assert.That(controlBounds.yMax, Is.LessThanOrEqualTo(deckBounds.yMax), control);
+                        }
+                    }
+                    Assert.That(Vector2.Distance(stage.PlayerGround, firstPlayerGround), Is.LessThan(.1f), map.Id + " player contact");
+                    Assert.That(Vector2.Distance(stage.EnemyGround, firstEnemyGround), Is.LessThan(.1f), map.Id + " enemy contact");
                     float lower = Bounds(content,(RectTransform)HealthPanel(content,"Player").transform).yMax;
                     float upper = Bounds(content,(RectTransform)HealthPanel(content,"Enemy").transform).yMin;
                     foreach (string name in new[] { "Enemy Front Art", "Player Back Art" })

@@ -214,24 +214,42 @@ namespace Aevareth.UI
 
         private void ConfigureNavigation()
         {
-            if(_inline)
+            if (_inline)
             {
-                for(int i=0;i<4;i++)
+                Button items = Usable(_itemButton, null), swap = Usable(_switchButton, null), retreat = Usable(_closeButton, null);
+                Button topLeft = Usable(NavigationButton(0), null), topRight = Usable(NavigationButton(1), null);
+                Button bottomLeft = Usable(NavigationButton(2), null), bottomRight = Usable(NavigationButton(3), null);
+                for (int i = 0; i < 4; i++)
                 {
-                    var current=NavigationButton(i);if(current==null)continue;
-                    var horizontal=AvailableButton(i^1,null);
-                    var vertical=AvailableButton(i<2?i+2:i-2,null);
-                    var upper= i%2==0 ? Usable(_itemButton,Usable(_closeButton,_switchButton)) : Usable(_closeButton,Usable(_switchButton,_itemButton));
-                    current.navigation=new Navigation{mode=Navigation.Mode.Explicit,
-                        selectOnLeft=horizontal??current,selectOnRight=horizontal??current,
-                        selectOnUp=i<2?upper:vertical??upper,
-                        selectOnDown=i<2?vertical:null};
+                    Button current = NavigationButton(i);
+                    if (current == null) continue;
+                    bool left = i % 2 == 0, top = i < 2;
+                    Button horizontal = Usable(NavigationButton(i ^ 1), current);
+                    Button lower = left ? bottomLeft : bottomRight;
+                    Button utility = left ? items ?? swap ?? retreat : retreat ?? swap ?? items;
+                    current.navigation = new Navigation
+                    {
+                        mode = Navigation.Mode.Explicit,
+                        selectOnLeft = horizontal,
+                        selectOnRight = horizontal,
+                        selectOnUp = top ? null : left ? topLeft ?? topRight : topRight ?? topLeft,
+                        selectOnDown = top ? lower ?? utility : utility
+                    };
                 }
-                var actions=new System.Collections.Generic.List<Button>();
-                foreach(var action in new[]{_itemButton,_closeButton,_switchButton})if(action!=null&&action.IsActive()&&action.IsInteractable())actions.Add(action);
-                for(int i=0;i<actions.Count;i++)actions[i].navigation=new Navigation{mode=Navigation.Mode.Explicit,
-                    selectOnLeft=actions[(i+actions.Count-1)%actions.Count],selectOnRight=actions[(i+1)%actions.Count],
-                    selectOnDown=FirstAvailable(i==0?0:1,i==0?2:3,0,1),selectOnUp=null};
+                var actions = new System.Collections.Generic.List<Button>();
+                foreach (var action in new[] { items, swap, retreat })
+                    if (action != null) actions.Add(action);
+                for (int i = 0; i < actions.Count; i++)
+                {
+                    actions[i].navigation = new Navigation
+                    {
+                        mode = Navigation.Mode.Explicit,
+                        selectOnLeft = actions[(i + actions.Count - 1) % actions.Count],
+                        selectOnRight = actions[(i + 1) % actions.Count],
+                        selectOnUp = actions[i] == retreat ? bottomRight ?? bottomLeft ?? topRight ?? topLeft
+                            : bottomLeft ?? bottomRight ?? topLeft ?? topRight
+                    };
+                }
                 return;
             }
             for (int i = 0; i < 5; i++)

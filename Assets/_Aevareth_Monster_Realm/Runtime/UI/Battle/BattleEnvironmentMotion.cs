@@ -27,6 +27,10 @@ namespace Aevareth.UI
         [SerializeField] private BattleAtmosphereGraphic _foregroundEffects;
         [SerializeField] private MapElement _element;
         [SerializeField] private WorldLook[] _worldLooks = Array.Empty<WorldLook>();
+        [Tooltip("Uniform cover crop magnification shared by all four arena painting planes.")]
+        [SerializeField, Range(1f, 1.5f)] private float _paintingZoom = 1f;
+        [Tooltip("Horizon position measured from the bottom of the visible battle world.")]
+        [SerializeField, Range(.55f, .8f)] private float _viewportHorizon = .66f;
         [Tooltip("Maximum realm color influence on a combatant's existing sprite tint.")]
         [SerializeField, Range(0f, .25f)] private float _fighterTintStrength = .18f;
 
@@ -66,11 +70,31 @@ namespace Aevareth.UI
             }
             FighterTint = Color.Lerp(Color.white, air, _fighterTintStrength);
             FighterTint = new Color(FighterTint.r, FighterTint.g, FighterTint.b, 1f);
-            _backdrop?.Bind(painting, horizon, air);
-            _midground?.Bind(painting, horizon, air);
-            _background?.Bind(painting, horizon, air);
-            _foreground?.Bind(painting, horizon, air);
+            _backdrop?.Bind(painting, horizon, air, _paintingZoom, _viewportHorizon);
+            _midground?.Bind(painting, horizon, air, _paintingZoom, _viewportHorizon);
+            _background?.Bind(painting, horizon, air, _paintingZoom, _viewportHorizon);
+            _foreground?.Bind(painting, horizon, air, _paintingZoom, _viewportHorizon);
             ResetMotion();
+        }
+
+        internal void FitViewport(RectTransform content, float deckHeight)
+        {
+            if (!(PaintingTransform?.parent is RectTransform canvas)) return;
+            Vector3 deckEdge = content.TransformPoint(content.rect.min + Vector2.up * deckHeight);
+            float bottom = Mathf.InverseLerp(canvas.rect.yMin, canvas.rect.yMax, canvas.InverseTransformPoint(deckEdge).y);
+            FitPlane(_backdrop);
+            FitPlane(_midground);
+            FitPlane(_background);
+            FitPlane(_foreground);
+
+            void FitPlane(BattleBackdropMesh plane)
+            {
+                if (plane == null) return;
+                var rect = (RectTransform)plane.transform;
+                rect.anchorMin = new Vector2(0f, bottom);
+                rect.anchorMax = Vector2.one;
+                rect.offsetMin = rect.offsetMax = Vector2.zero;
+            }
         }
 
         internal Vector2 ProjectPaintingContact(Vector2 contact, RectTransform arena)

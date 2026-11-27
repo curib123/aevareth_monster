@@ -80,7 +80,8 @@ namespace Aevareth.UI
                 Text[] labels = button.GetComponentsInChildren<Text>(true);
                 bool backIcon = IsBackIcon(button.name);
                 bool battleAction = button.GetComponentInParent<BattleScreen>() != null &&
-                    (button.name == "BattleCaptureButton" || button.name == "BattleItemsButton" || button.name == "BattleRetreatButton");
+                    (button.name == "BattleCaptureButton" || button.name == "BattleItemsButton" ||
+                        button.name == "BattleRetreatButton" || button.name == "BattleSwitchButton");
                 // Unknown icon-only controls keep their action glyph. Rich cards retain their
                 // contents; a selected/equipped frame is supplied by the owning presenter.
                 if (!hubChrome && !battleAction && button.GetComponent<BattleSkillCardView>() == null && button.targetGraphic is Image face &&

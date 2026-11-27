@@ -9,6 +9,9 @@ namespace Aevareth.UI
     /// <summary>Places visible monster silhouettes on the painted arena's ground plane.</summary>
     public sealed class BattleStageLayout : MonoBehaviour
     {
+        private const float DeckFraction = .25f;
+        private const float ReferenceDeckHeight = PortraitResponsiveLayout.ReferenceHeight * DeckFraction;
+
         [SerializeField] private Image _stageBackground;
         [SerializeField] private BattleEnvironmentMotion _environmentMotion;
         [SerializeField] private Image _enemyArt;
@@ -44,13 +47,14 @@ namespace Aevareth.UI
         [SerializeField, Range(.5f, 2f)] private float _playerSizeMultiplier = .9f;
         [Header("Authored battlefield composition")]
         [SerializeField] private bool _referenceComposition;
-        [SerializeField, Min(.1f)] private float _referenceBattlefieldAspect = 1.1f;
         [Tooltip("Ground contacts within the battlefield, measured from its bottom left.")]
-        [SerializeField] private Vector2 _referencePlayerContact = new Vector2(.30f, .10f);
-        [SerializeField] private Vector2 _referenceEnemyContact = new Vector2(.79f, .64f);
-        [SerializeField, Min(0f)] private float _referenceGroundClearance = 72f;
-        [Tooltip("Maximum visible extent of the largest form at the near ground. Both sides share the same available portrait framing.")]
+        [SerializeField] private Vector2 _referencePlayerContact = new Vector2(.285f, .19f);
+        [SerializeField] private Vector2 _referenceEnemyContact = new Vector2(.80f, .41f);
+        [SerializeField, Min(0f)] private float _referenceGroundClearance = 44f;
+        [Tooltip("Baseline Stage 3 silhouette extent at the near ground.")]
         [SerializeField, Min(1f)] private float _referenceMonsterExtent = 440f;
+        [Tooltip("Target magnification before the current matchup is fitted inside the battle world.")]
+        [SerializeField, Min(1f)] private float _referenceMonsterMagnification = 3f;
         [SerializeField] private Vector2 _referenceShadowScale = new Vector2(1.15f, 1f);
         [SerializeField, Min(0f)] private float _referenceShadowOpacity = 1.35f;
         [SerializeField] private Vector2 _referencePlayerShadowOffset = new Vector2(-.02f, -.015f);
@@ -60,6 +64,7 @@ namespace Aevareth.UI
         [SerializeField, Range(.6f, .95f)] private float _directStrikeFarScale = DefaultDirectStrikeFarScale;
         public const float DefaultDirectStrikeFarScale = .72f;
         public float DirectStrikeFarScale => Mathf.Clamp(_directStrikeFarScale, .6f, .95f);
+        internal bool UsesBattleDeck => _referenceComposition;
         internal bool HasGroundPerspective => _referenceComposition && EnemyGround.y > PlayerGround.y + .001f;
         public float PerspectiveScaleAt(float groundY) => Mathf.Lerp(1f, DirectStrikeFarScale,
             Mathf.InverseLerp(PlayerGround.y, EnemyGround.y, groundY));
@@ -76,10 +81,12 @@ namespace Aevareth.UI
         [Header("Compact health layout (1080 reference)")]
         [SerializeField] private MonsterHealthPanel _enemyHealthPanel, _playerHealthPanel;
         [SerializeField, Min(1f)] private float _healthPanelWidth = 720f, _healthPanelReferenceWidth = 777f, _healthPanelAspect = 777f / 156f;
+        [SerializeField, Min(0f)] private float _enemyHealthLeadingInset = 36f, _enemyHealthTopInset = 64f;
         [SerializeField] private float _nameOffset=35f, _nameWidth=500f;
         [SerializeField] private float _healthBarOffset=-45f, _healthBarWidth=440f;
         [SerializeField] private float _healthCountOffset=252f, _healthCountWidth=120f;
         [Header("Lower battle layout (1080 reference)")]
+        [Tooltip("Health plate center on the 1920px reference; relative to the deck edge in the current composition.")]
         [SerializeField] private float _playerHealthY = 505f;
         [SerializeField] private float _playerHealthCenterOffset=-80f, _playerNameY=530f, _playerBarY=480f;
         [SerializeField, Min(1f)] private float _playerHealthWidth = 560f;
@@ -136,6 +143,7 @@ namespace Aevareth.UI
             Rect displayBounds = DisplayBounds(arena, size);
             if (size == _lastLayoutSize && displayBounds == _lastDisplayBounds) return;
             LayoutControls(content, size);
+            if (_referenceComposition) _environmentMotion?.FitViewport(content, DeckHeight(size.y));
             GetComponent<GildedBattleView>()?.ApplyHealthPlates();
             if (!_configured) return;
             MapDefinition map = _map;
@@ -165,21 +173,23 @@ namespace Aevareth.UI
             }
             if (_referenceComposition)
             {
-                Vector2 field = new Vector2(1080f, 1080f / Mathf.Max(.1f, _referenceBattlefieldAspect));
+                float deckHeight = DeckHeight(size.y);
+                float scale = ReferenceScale(size);
+                Vector2 field = new Vector2(1080f, (size.y - deckHeight) / scale);
                 playerGround = Vector2.Scale(_referencePlayerContact, field);
                 enemyGround = Vector2.Scale(_referenceEnemyContact, field);
-                FitPresentation(arena, content, size, displayBounds, default);
+                arena.anchorMin = arena.anchorMax = Vector2.zero;
+                arena.pivot = new Vector2(.5f, field.y * .5f / 1920f);
+                arena.sizeDelta = new Vector2(1080f, 1920f);
+                arena.localScale = Vector3.one * scale;
+                arena.localRotation = Quaternion.identity;
+                arena.anchoredPosition = new Vector2(size.x * .5f, (deckHeight + size.y) * .5f);
             }
-            if (paintingContacts && _environmentMotion != null && _environmentMotion.PaintingTransform != null && map?.BattleArt != null)
+            if (!_referenceComposition && paintingContacts && _environmentMotion != null && _environmentMotion.PaintingTransform != null && map?.BattleArt != null)
             {
                 // The modern stage floats above a fullscreen painting. Project measured pixels through that actual cover crop.
-                Vector2 projectedPlayer = _environmentMotion.ProjectPaintingContact(authoredPlayer, arena);
-                Vector2 projectedEnemy = _environmentMotion.ProjectPaintingContact(authoredEnemy, arena);
-                if (!_referenceComposition || (projectedPlayer.x < projectedEnemy.x && projectedPlayer.y < projectedEnemy.y))
-                {
-                    playerGround = projectedPlayer;
-                    enemyGround = projectedEnemy;
-                }
+                playerGround = _environmentMotion.ProjectPaintingContact(authoredPlayer, arena);
+                enemyGround = _environmentMotion.ProjectPaintingContact(authoredEnemy, arena);
             }
             if (_referenceComposition)
             {
@@ -188,12 +198,20 @@ namespace Aevareth.UI
                 PlayerGround = playerGround;
                 EnemyGround = enemyGround;
                 Rect body = ReferenceFighterBounds();
-                float extent = Mathf.Min(_referenceMonsterExtent,
-                    ExtentAt(playerGround, band, body), ExtentAt(enemyGround, band, body) / DirectStrikeFarScale,
-                    (enemyGround.x - playerGround.x - 32f) / (body.width * (1f + DirectStrikeFarScale) * .5f));
+                float farScale = PerspectiveScaleAt(enemyGround.y);
+                float playerScale = FramingStageScale(_playerSprite);
+                float enemyScale = FramingStageScale(_enemySprite) * farScale;
+                float horizontalClearance = (enemyGround.x - playerGround.x - 32f) /
+                    (body.xMax * playerScale - body.xMin * enemyScale);
+                float verticalClearance = (enemyGround.y - playerGround.y - 32f) /
+                    (body.yMax * playerScale - body.yMin * enemyScale);
+                // A diagonal composition can separate the full silhouettes on either axis.
+                float extent = Mathf.Min(_referenceMonsterExtent * _referenceMonsterMagnification,
+                    ExtentAt(playerGround, band, body) / playerScale, ExtentAt(enemyGround, band, body) / enemyScale,
+                    Mathf.Max(horizontalClearance, verticalClearance));
                 Vector2 maximum = Vector2.one * Mathf.Max(1f, extent);
-                Fit(_enemyArt, _enemySprite, enemyGround, maximum * PerspectiveScaleAt(enemyGround.y), _enemyShadow, _enemyHalo);
-                Fit(_playerArt, _playerSprite, playerGround, maximum * PerspectiveScaleAt(playerGround.y), _playerShadow, _playerHalo);
+                Fit(_enemyArt, _enemySprite, enemyGround, maximum * farScale, _enemyShadow, _enemyHalo);
+                Fit(_playerArt, _playerSprite, playerGround, maximum, _playerShadow, _playerHalo);
             }
             else FitLegacyFighters(element, arena, content, size, displayBounds, enemyGround, playerGround);
             PortraitResponsiveLayout.Stretch(_stageBackground.rectTransform);
@@ -284,8 +302,8 @@ namespace Aevareth.UI
             if (band.width <= 0f || band.height <= 0f) return;
             float inset = band.width * .13f;
             float left = band.xMin + inset, right = band.xMax - inset;
-            float floor = band.yMin + Mathf.Min(36f, band.height * .08f);
-            float ceiling = band.yMax - Mathf.Min(_referenceMonsterExtent * DirectStrikeFarScale, band.height * .34f);
+            float floor = band.yMin + Mathf.Min(_referenceGroundClearance, band.height * .08f);
+            float ceiling = band.yMax - band.height * .34f;
             // A crop may put the measured foreground below the HUD. Translate the
             // contact pair together whenever possible to keep the painted separation.
             Vector2 shift = new Vector2(ContactShift(left - player.x, right - enemy.x),
@@ -304,6 +322,13 @@ namespace Aevareth.UI
             float extent = Mathf.Min((ground.x - band.xMin) / -body.xMin,
                 (band.xMax - ground.x) / body.xMax, (band.yMax - ground.y) / body.yMax);
             return body.yMin < 0f ? Mathf.Min(extent, (ground.y - band.yMin) / -body.yMin) : extent;
+        }
+
+        private float FramingStageScale(Sprite sprite)
+        {
+            if (_monsterSizing == null || !_monsterSizing.TryGetForm(sprite, out var form)) return 1f;
+            int maximumStage = MonsterGrowth.MaxEvolutionStage;
+            return _monsterSizing.ForStage(Mathf.Min(form.Stage, maximumStage)) / _monsterSizing.MaximumScale;
         }
 
         private Rect ReferenceFighterBounds()
@@ -383,21 +408,6 @@ namespace Aevareth.UI
         private void FitPresentation(RectTransform arena, RectTransform content, Vector2 size,
             Rect displayBounds, Rect fighters)
         {
-            if (_referenceComposition)
-            {
-                float referenceScale = ReferenceScale(size);
-                float fieldHeight = 1080f / Mathf.Max(.1f, _referenceBattlefieldAspect);
-                float floor = PanelEdge(content, _playerHealthPanel, true, 661f * referenceScale) +
-                    _referenceGroundClearance * referenceScale;
-                float fieldBottom = floor - _referencePlayerContact.y * fieldHeight * referenceScale;
-                arena.anchorMin = arena.anchorMax = Vector2.zero;
-                arena.pivot = new Vector2(.5f, fieldHeight * .5f / 1920f);
-                arena.sizeDelta = new Vector2(1080f, 1920f);
-                arena.localScale = Vector3.one * referenceScale;
-                arena.localRotation = Quaternion.identity;
-                arena.anchoredPosition = new Vector2(size.x * .5f, fieldBottom + fieldHeight * .5f * referenceScale);
-                return;
-            }
             float scale = Mathf.Min(size.x / 1080f, size.y / 1760f);
             float padding = 24f;
             var names = new[] { "EnemyName", "Enemy HP Track", "EnemyHp" };
@@ -550,6 +560,7 @@ namespace Aevareth.UI
         }
 
         private static float ReferenceScale(Vector2 size) => Mathf.Min(size.x, size.y * 1080f / 1760f) / 1080f;
+        private static float DeckHeight(float height) => height * DeckFraction;
 
         private static float PanelEdge(RectTransform content, MonsterHealthPanel panel, bool top, float fallback)
         {
@@ -588,6 +599,15 @@ namespace Aevareth.UI
             GetComponent<GildedBattleView>()?.ApplyHealthPlates();
         }
 
+#if UNITY_EDITOR
+        public void AuthorCommandLayout()
+        {
+            if (Application.isPlaying) throw new InvalidOperationException("Author battle controls outside Play Mode.");
+            if (_stageBackground != null && _stageBackground.transform.parent?.parent is RectTransform content)
+                LayoutControls(content, new Vector2(PortraitResponsiveLayout.ReferenceWidth, PortraitResponsiveLayout.ReferenceHeight));
+        }
+#endif
+
         private void LayoutIdentityControls(RectTransform root, Vector2 size, float scale, float itemLift)
         {
             float center = size.x * .5f;
@@ -599,12 +619,31 @@ namespace Aevareth.UI
                 float panelScale = _healthPanelWidth * scale / referenceWidth;
                 var enemy = (RectTransform)_enemyHealthPanel.transform;
                 var player = (RectTransform)_playerHealthPanel.transform;
-                PortraitResponsiveLayout.Place(enemy, center, size.y - 165f * scale, referenceWidth, referenceHeight);
-                PortraitResponsiveLayout.Place(player, center + _playerHealthCenterOffset * scale,
-                    _playerHealthY * scale + itemLift, referenceWidth, referenceHeight);
+                float bandLeft = center - 540f * scale;
+                float enemyCenter = _referenceComposition
+                    ? bandLeft + (_enemyHealthLeadingInset + _healthPanelWidth * .5f) * scale : center;
+                float enemyHeight = referenceHeight * panelScale;
+                float enemyY = _referenceComposition
+                    ? size.y - _enemyHealthTopInset * scale - enemyHeight * .5f : size.y - 165f * scale;
+                float plateCenter = center + _playerHealthCenterOffset * scale;
+                float playerY = _referenceComposition
+                    ? DeckHeight(size.y) + (_playerHealthY - ReferenceDeckHeight) * scale + itemLift
+                    : _playerHealthY * scale + itemLift;
+                PortraitResponsiveLayout.Place(enemy, enemyCenter, enemyY, referenceWidth, referenceHeight);
+                PortraitResponsiveLayout.Place(player, plateCenter, playerY, referenceWidth, referenceHeight);
                 enemy.localScale = Vector3.one * panelScale;
                 player.localScale = Vector3.one * (_playerHealthWidth * scale / referenceWidth);
                 _enemyHealthPanel.ApplyLayout();_playerHealthPanel.ApplyLayout();
+                if (_referenceComposition)
+                {
+                    float statusLeft = bandLeft + 32f * scale;
+                    float statusWidth = Mathf.Max(1f, plateCenter - _playerHealthWidth * scale * .5f - statusLeft - 16f * scale);
+                    float statusCenter = statusLeft + statusWidth * .5f;
+                    Place(root, "PlayerBattleStatus", statusCenter, playerY - 4f * scale, statusWidth, 116f * scale);
+                    Place(root, "PlayerConditionIndicator", statusCenter, playerY + 75f * scale, statusWidth, 34f * scale);
+                    Place(root, "EnemyConditionIndicator", enemyCenter, enemyY - enemyHeight * .5f - 26f * scale,
+                        _healthPanelWidth * scale, 38f * scale);
+                }
                 return;
             }
             Place(root, "EnemyName", center + _nameOffset * scale, size.y - 140f * scale, _nameWidth * scale, 60f * scale);
@@ -619,25 +658,29 @@ namespace Aevareth.UI
         private void LayoutControls(RectTransform root, Vector2 size)
         {
             float width = size.x, height = size.y, center = width * .5f;
-            float hudWidth = Mathf.Min(width, height * 1080f / 1760f);
-            float scale = hudWidth / 1080f;
+            float scale = ReferenceScale(size);
+            float deckHeight = DeckHeight(height);
+            float verticalScale = _referenceComposition ? deckHeight / ReferenceDeckHeight : scale;
             var drawer=root.Find("Battle Items Drawer");
             bool itemsOpen=drawer!=null&&drawer.gameObject.activeSelf;float itemLift=itemsOpen?150f*scale:0;
             foreach(string action in new[]{"BattleItemsButton","BattleSwitchButton","BattleRetreatButton","Battle Skill Panel"}){var control=root.Find(action);if(control!=null)control.gameObject.SetActive(!itemsOpen);}
             LayoutIdentityControls(root, size, scale, itemLift);
-            Place(root,"BattleItemsButton",center+_itemOffset*scale,_actionY*scale+itemLift,_actionDiameter*scale,_actionDiameter*scale);
-            Place(root,"BattleRetreatButton",center+_retreatOffset*scale,_actionY*scale+itemLift,_actionDiameter*scale,_actionDiameter*scale);
-            Place(root,"BattleSwitchButton",center+_switchOffset*scale,_actionY*scale+itemLift,_actionDiameter*scale,_actionDiameter*scale);
+            float actionY = _actionY * verticalScale + itemLift;
+            float actionDiameter = _actionDiameter * Mathf.Min(scale, verticalScale);
+            Place(root, "BattleItemsButton", center + _itemOffset * scale, actionY, actionDiameter, actionDiameter);
+            Place(root, "BattleRetreatButton", center + _retreatOffset * scale, actionY, actionDiameter, actionDiameter);
+            Place(root, "BattleSwitchButton", center + _switchOffset * scale, actionY, actionDiameter, actionDiameter);
             RectTransform skills = root.Find("Battle Skill Panel") as RectTransform;
             if (skills != null)
             {
-                float panelWidth=984f*scale,gap=18f*scale;
-                float cardWidth=(panelWidth-gap)/2f,cardHeight=_skillCardHeight*scale;
-                PortraitResponsiveLayout.Place(skills,center,_skillGridY*scale+itemLift,panelWidth,cardHeight*2+gap);
-                for(int i=0;i<4;i++)
+                float panelWidth = 984f * scale, columnGap = 18f * scale, rowGap = 18f * verticalScale;
+                float cardWidth = (panelWidth - columnGap) * .5f, cardHeight = _skillCardHeight * verticalScale;
+                PortraitResponsiveLayout.Place(skills, center, _skillGridY * verticalScale + itemLift, panelWidth, cardHeight * 2f + rowGap);
+                for (int i = 0; i < 4; i++)
                 {
-                    string name="BattleMoveButton"+i;
-                    Place(skills,name,cardWidth*.5f+(i%2)*(cardWidth+gap),cardHeight*.5f+(1-i/2)*(cardHeight+gap),cardWidth,cardHeight);
+                    string name = "BattleMoveButton" + i;
+                    Place(skills, name, cardWidth * .5f + i % 2 * (cardWidth + columnGap),
+                        cardHeight * .5f + (1 - i / 2) * (cardHeight + rowGap), cardWidth, cardHeight);
                 }
             }
             // Static battle artwork and source hierarchy are baked by the explicit editor author.

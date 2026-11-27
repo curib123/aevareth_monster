@@ -41,20 +41,14 @@ namespace Aevareth.Editor
             Debug.Log("BATTLE_DEPTH_CAPTURE_PASSED: " + output);
         }
 
-        /// <summary>Renders both directions of the same first/final-stage matchup on every saved battle painting.</summary>
+        /// <summary>Renders native first- and final-stage fighters on every saved battle painting.</summary>
         public static void CaptureBattleWorlds()
         {
             string output = DepthEvidenceDirectory();
             string before = File.ReadAllText(ScenePath);
-            const string root = "Assets/_Aevareth_Monster_Realm/";
             var worlds = RealmAdventureCatalog.Load().Worlds.Where(map => map != null && map.BattleArt != null).ToArray();
             if (worlds.Length == 0 || worlds.Select(map => map.Id).Distinct(StringComparer.Ordinal).Count() != worlds.Length)
                 throw new InvalidOperationException("Battle world previews need a catalog with unique map identifiers and paintings.");
-            var first = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(root + "Data/Adventure/Monsters/flampio.asset");
-            var final = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(root + "Data/Adventure/Monsters/tuskroot.asset");
-            if (first == null || final == null) throw new InvalidOperationException("The Stage 1/3 battle preview pair is missing.");
-            int finalLevel = Enumerable.Range(1, MonsterGrowth.MaxLevel).First(level => final.GetEvolutionStage(level) == MonsterGrowth.MaxEvolutionStage);
-            int finalExperience = MonsterGrowth.ExperienceForLevel(finalLevel);
             var frames = new List<WorldFrame>();
             var scene = EditorSceneManager.OpenPreviewScene(ScenePath);
             try
@@ -70,8 +64,17 @@ namespace Aevareth.Editor
                 var ambience = stage.GetComponent<BattleEnvironmentMotion>();
                 foreach (var world in worlds)
                 {
+                    var pool = world.EncounterPool.Where(monster => monster != null).ToArray();
+                    if (pool.Length == 0) throw new InvalidOperationException("The battle preview needs a native fighter in " + world.Id);
+                    var first = pool[0];
+                    var final = pool[pool.Length - 1];
+                    int finalLevel = Enumerable.Range(1, MonsterGrowth.MaxLevel)
+                        .First(level => final.GetEvolutionStage(level) == MonsterGrowth.MaxEvolutionStage);
+                    int finalExperience = MonsterGrowth.ExperienceForLevel(finalLevel);
                     Capture(world, final, first, finalExperience, 1, 540, 960, "near-final");
                     Capture(world, first, final, 0, finalLevel, 540, 1200, "far-final");
+                    if (world.Id == "verdant-reach" || world.Id == "emberfall-peaks")
+                        Capture(world, first, pool[Math.Min(1, pool.Length - 1)], 0, 1, 540, 960, "both-first");
                 }
 
                 void Capture(MapDefinition world, MonsterDefinition player, MonsterDefinition enemy,
@@ -79,8 +82,8 @@ namespace Aevareth.Editor
                 {
                     string file = world.Id + "-" + suffix + ".png";
                     screen.PreviewBattle(world, enemy, player, false, experience, enemyLevel);
-                    int playerStage = player == final ? MonsterGrowth.MaxEvolutionStage : 1;
-                    int enemyStage = enemy == final ? MonsterGrowth.MaxEvolutionStage : 1;
+                    int playerStage = experience > 0 ? MonsterGrowth.MaxEvolutionStage : 1;
+                    int enemyStage = enemyLevel > 1 ? MonsterGrowth.MaxEvolutionStage : 1;
                     if (screen.State.PlayerStage != playerStage || screen.State.EnemyStage != enemyStage)
                         throw new InvalidOperationException("The preview bound the wrong fighter stages for " + world.Id + "/" + suffix);
                     string path = Path.Combine(output, file);

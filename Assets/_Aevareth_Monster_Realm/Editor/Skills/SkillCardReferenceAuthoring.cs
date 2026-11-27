@@ -20,8 +20,7 @@ namespace Aevareth.Editor
         private const string Prefab = PrefabFolder + "/AevarethElementalSkillCard.prefab";
         private static readonly string[] Paths =
         {
-            Root + "Scenes/Home/Home.unity", Root + "Scenes/World Map/World Map.unity",
-            Root + "Scenes/Battle/Battle.unity"
+            Root + "Scenes/Home/Home.unity", Root + "Scenes/World Map/World Map.unity"
         };
 
         [MenuItem("Tools/Aevareth/Project/Author Reference Skill Cards")]
@@ -48,14 +47,14 @@ namespace Aevareth.Editor
                 var groups = scenes.Select(s => s.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<SkillCardPanel>(true)).ToArray()).ToArray();
                 var template = prefab != null ? prefab.GetComponentsInChildren<SkillCardPanel>(true) : Array.Empty<SkillCardPanel>();
                 var equipped = new[] { EquippedCards(scenes[0]), EquippedCards(scenes[1]) };
-                if (groups[0].Length == 0 || groups[1].Length == 0 || groups[2].Length != 4 || (prefab != null && template.Length != 1))
-                    throw new InvalidOperationException("The existing Home, World Map, Battle or dedicated skill cards are missing.");
+                if (groups.Any(cards => cards.Length == 0) || (prefab != null && template.Length != 1))
+                    throw new InvalidOperationException("The existing Home, World Map or dedicated skill cards are missing.");
                 foreach (var card in groups.SelectMany(g => g).Concat(template)) Validate(card);
                 foreach (var card in equipped.SelectMany(g => g).Concat(template)) ValidateCorner(card);
                 for (int i = 0; i < scenes.Length; i++)
                 {
                     foreach (var card in groups[i]) Apply(card, parchment, elements);
-                    if (i < equipped.Length) foreach (var card in equipped[i]) AuthorCorner(card);
+                    foreach (var card in equipped[i]) AuthorCorner(card);
                     EditorSceneManager.MarkSceneDirty(scenes[i]);
                     if (!EditorSceneManager.SaveScene(scenes[i])) throw new InvalidOperationException("Could not save " + scenes[i].path);
                 }

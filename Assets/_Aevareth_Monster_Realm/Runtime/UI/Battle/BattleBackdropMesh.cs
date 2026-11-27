@@ -16,6 +16,8 @@ namespace Aevareth.UI
         [Tooltip("Maximum parallax travel as a fraction of the source painting.")]
         [SerializeField] private Vector2 _travel;
         private float _horizon = .73f;
+        private float _zoom = 1f;
+        private float _viewportHorizon = .66f;
         private Color _air = Color.white;
 
         private float _time;
@@ -25,10 +27,12 @@ namespace Aevareth.UI
         public Plane Depth => _plane;
         public Sprite Painting => (graphic as Image)?.overrideSprite;
 
-        public void Bind(Sprite painting, float horizon, Color air)
+        public void Bind(Sprite painting, float horizon, Color air, float zoom, float viewportHorizon)
         {
             if (graphic is Image image && image.sprite != painting) image.sprite = painting;
             _horizon = Mathf.Clamp(horizon, .55f, .9f);
+            _zoom = Mathf.Max(1f, zoom);
+            _viewportHorizon = viewportHorizon;
             _air = air;
             SetVerticesDirty();
         }
@@ -128,16 +132,12 @@ namespace Aevareth.UI
             Rect bounds = image != null ? image.GetPixelAdjustedRect() : new Rect(0f, 0f, 1080f, 1920f);
             float sourceAspect = sprite != null && sprite.rect.height > 0f
                 ? sprite.rect.width / sprite.rect.height : 941f / 1672f;
-            float targetAspect = bounds.height > 0f ? bounds.width / bounds.height : 1080f / 1920f;
-            span = Vector2.one;
-            center = Vector2.one * .5f;
-            if (targetAspect < sourceAspect) span.x = targetAspect / sourceAspect;
-            else
-            {
-                span.y = sourceAspect / targetAspect;
-                float half = span.y * .5f;
-                center.y = Mathf.Clamp(_horizon - span.y * .24f, half, 1f - half);
-            }
+            float targetAspect = bounds.width > 0f && bounds.height > 0f
+                ? bounds.width / bounds.height : 1080f / 1920f;
+            span = new Vector2(Mathf.Min(1f, targetAspect / sourceAspect),
+                Mathf.Min(1f, sourceAspect / targetAspect)) / _zoom;
+            float halfHeight = span.y * .5f;
+            center = new Vector2(.5f, Mathf.Clamp(_horizon + span.y * (.5f - _viewportHorizon), halfHeight, 1f - halfHeight));
             atlas = sprite != null ? DataUtility.GetOuterUV(sprite) : new Vector4(0f, 0f, 1f, 1f);
         }
 

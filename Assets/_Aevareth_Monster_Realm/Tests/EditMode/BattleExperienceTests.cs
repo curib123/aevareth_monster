@@ -57,9 +57,11 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(neutral, Is.Not.Null); Assert.That(disadvantage, Is.Not.Null);
                     Assert.That(new[] { advantage, neutral, disadvantage }.Distinct().Count(), Is.EqualTo(3));
                     Assert.That(icon.raycastTarget, Is.False);
-                    var role = card.GetComponentInChildren<SkillRoleIcon>(true).rectTransform;
+                    var role = card.GetComponentInChildren<SkillRoleIcon>(true);
                     var title = card.GetComponentsInChildren<Text>(true).Single(text => text.name == "Skill Title").rectTransform;
-                    Assert.That(icon.rectTransform.anchorMin.y, Is.GreaterThanOrEqualTo(role.anchorMax.y));
+                    var uses = card.GetComponentsInChildren<Text>(true).Single(text => text.name == "Skill Uses").rectTransform;
+                    Assert.That(role.gameObject.activeSelf, Is.False);
+                    Assert.That(icon.rectTransform.anchorMax.y, Is.LessThan(uses.anchorMin.y));
                     Assert.That(icon.rectTransform.anchorMin.x, Is.GreaterThan(title.anchorMax.x));
                     foreach (var attacker in Elements.All)
                     foreach (var defender in Elements.All)
@@ -78,7 +80,7 @@ namespace Aevareth.Tests.EditMode
                 var second = Battle(new[] { BattleSkills.ForElement(MapElement.Water)[0] }, MapElement.Fire);
                 panel.Configure(second, null, null);
                 Assert.That(firstIcon.sprite.name, Is.EqualTo("effectiveness_disadvantage"));
-                var third = Battle(new[] { BattleSkills.ForElement(MapElement.Fire)[2] }, MapElement.Fire);
+                var third = Battle(new[] { BattleSkills.Find("fire-cinder-brand") }, MapElement.Fire);
                 panel.Configure(third, null, null);
                 Assert.That(firstIcon.sprite.name, Is.EqualTo("effectiveness_neutral"));
             }
@@ -236,11 +238,12 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(slots[0].navigation.selectOnRight, Is.SameAs(slots[1]));
                 Assert.That(slots[0].navigation.selectOnDown, Is.SameAs(slots[2]));
                 Assert.That(slots[2].navigation.selectOnUp, Is.SameAs(slots[0]));
-                Assert.That(slots[3].navigation.selectOnDown, Is.Null);
-                Assert.That(close.navigation.selectOnDown, Is.SameAs(slots[1]));
-                Assert.That(items.navigation.selectOnDown, Is.SameAs(slots[0]));
+                Assert.That(slots[2].navigation.selectOnDown, Is.SameAs(items));
+                Assert.That(slots[3].navigation.selectOnDown, Is.SameAs(close));
+                Assert.That(close.navigation.selectOnUp, Is.SameAs(slots[3]));
+                Assert.That(items.navigation.selectOnUp, Is.SameAs(slots[2]));
                 Assert.That(sound.gameObject.activeSelf, Is.False); Assert.That(motion.gameObject.activeSelf, Is.False);
-                Assert.That(slots[0].navigation.selectOnUp, Is.SameAs(items));
+                Assert.That(slots[0].navigation.selectOnUp, Is.Null);
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }

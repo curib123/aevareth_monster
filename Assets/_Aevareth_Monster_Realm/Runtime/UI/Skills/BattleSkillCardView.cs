@@ -27,7 +27,15 @@ namespace Aevareth.UI
         {
             bool exists=battle!=null&&slot>=0&&slot<battle.Skills.Count;
             var shared=SkillCardPanel.Attach(GetComponent<Button>());
-            if(!exists){shared.Show(null,null,0,"Unavailable",true,true,true);shared.LayoutBattle();if(_rune!=null)_rune.enabled=false;ClearEffectivenessIndicator();return;}
+            if(!exists)
+            {
+                shared.Show(null,null,0,"Unavailable",true,true,true);
+                shared.LayoutBattle();
+                if(_rune!=null)_rune.enabled=false;
+                if(_elementAccent!=null)_elementAccent.enabled=false;
+                ClearEffectivenessIndicator();
+                return;
+            }
             BattleSkill skill=battle.Skills[slot];int uses=battle.GetSkillUses(slot);
             string state=battle.IsOver?"Encounter complete":selecting?"Resolving turn…":"Ready";
             shared.Show(skill,SkillArtworkView.Resolve(skill),uses,state,false,true,true);
@@ -36,8 +44,14 @@ namespace Aevareth.UI
             if(_rune!=null){_rune.sprite=SkillArtworkView.Resolve(skill);_rune.enabled=false;}
             if(_name!=null)_name.text=skill.DisplayName;
             if(_cost!=null)_cost.text=uses+"/"+skill.MaxUses;
+            if (_elementAccent != null && _elementAccent.gameObject.activeSelf)
+            {
+                var tint = MapElementGraphic.ElementColor(skill.Element);
+                tint.a = uses > 0 ? .8f : .35f;
+                _elementAccent.color = tint;
+                _elementAccent.enabled = true;
+            }
             UpdateEffectiveness(skill,battle.EnemyElement);
-            BattleHudStyle.ApplyCard(GetComponent<Button>(),skill);
         }
 
         /// <summary>

@@ -19,7 +19,7 @@ namespace Aevareth.Editor
     {
         private const string BattleArtDirectory = "Assets/_Aevareth_Monster_Realm/Art/Battle/V3/";
         private static readonly string[] DistinctBattleWorlds =
-            { "eclipse-eternum", "psionic-crystal-nexus", "aevareth-origin-realm" };
+            { "verdant-reach", "eclipse-eternum", "psionic-crystal-nexus", "aevareth-origin-realm" };
 
         [MenuItem("Tools/Aevareth/Battle/Author Battle World Layers")]
         public static void AuthorDepthPlanes()
@@ -31,6 +31,7 @@ namespace Aevareth.Editor
             foreach (string id in DistinctBattleWorlds) BindDistinctPainting(maps.Single(map => map.Id == id));
             if (maps.GroupBy(map => map.BattleArt).Any(group => group.Key == null || group.Count() > 1))
                 throw new InvalidOperationException("Every battle world requires its own authored arena painting.");
+            Sprite defaultPainting = maps.Single(map => map.Id == "verdant-reach").BattleArt;
 
             string original = File.ReadAllText(ScenePath);
             Scene scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
@@ -40,7 +41,7 @@ namespace Aevareth.Editor
                     root.GetComponentsInChildren<BattleEnvironmentMotion>(true)).Single();
                 var data = new SerializedObject(motion);
                 var ground = (BattleBackdropMesh)data.FindProperty("_backdrop").objectReferenceValue;
-                if (ground == null || ground.transform.parent == null || ground.GetComponent<Image>().sprite == null)
+                if (ground == null || ground.transform.parent == null)
                     throw new InvalidOperationException("The saved Battle Environment painting is missing.");
 
                 var updated = new HashSet<string>
@@ -51,10 +52,13 @@ namespace Aevareth.Editor
                 var groundData = new SerializedObject(ground);
                 groundData.FindProperty("_plane").enumValueIndex = (int)BattleBackdropMesh.Plane.Battlefield;
                 groundData.ApplyModifiedPropertiesWithoutUndo();
+                PlacePainting(ground);
                 BindLayer("_midground", "Battle Midground Painting", BattleBackdropMesh.Plane.Midground, new Vector2(.010f, .003f), 1);
                 BindLayer("_background", "Battle Distant Painting", BattleBackdropMesh.Plane.Background, new Vector2(.0045f, .0017f), 2);
                 BindLayer("_foreground", "Battle Foreground Painting", BattleBackdropMesh.Plane.Foreground, new Vector2(-.019f, .005f), 3);
                 PopulateLooks(data.FindProperty("_worldLooks"), maps);
+                data.FindProperty("_paintingZoom").floatValue = 1f;
+                data.FindProperty("_viewportHorizon").floatValue = .66f;
                 data.ApplyModifiedPropertiesWithoutUndo();
                 EditorSceneManager.MarkSceneDirty(scene);
                 if (!EditorSceneManager.SaveScene(scene))
@@ -66,7 +70,11 @@ namespace Aevareth.Editor
                 void BindLayer(string field, string name, BattleBackdropMesh.Plane plane, Vector2 travel, int index)
                 {
                     var property = data.FindProperty(field);
-                    if (property.objectReferenceValue != null) return;
+                    if (property.objectReferenceValue is BattleBackdropMesh existing)
+                    {
+                        PlacePainting(existing);
+                        return;
+                    }
                     var parent = ground.transform.parent;
                     if (parent.Find(name) != null)
                         throw new InvalidOperationException($"Bind or remove the duplicate {name} before authoring.");
@@ -77,10 +85,6 @@ namespace Aevareth.Editor
                     var rect = (RectTransform)layer.transform;
                     rect.SetParent(parent, false);
                     rect.SetSiblingIndex(ground.transform.GetSiblingIndex() + index);
-                    PortraitResponsiveLayout.Stretch(rect);
-                    var image = layer.GetComponent<Image>();
-                    image.sprite = ground.GetComponent<Image>().sprite;
-                    image.raycastTarget = false;
                     var mesh = layer.GetComponent<BattleBackdropMesh>();
                     var author = new SerializedObject(mesh);
                     author.FindProperty("_plane").enumValueIndex = (int)plane;
@@ -89,6 +93,21 @@ namespace Aevareth.Editor
                     property.objectReferenceValue = mesh;
                     added.AddRange(layer.GetComponents<Component>());
                     added.Add(layer);
+                    PlacePainting(mesh, true);
+                }
+
+                void PlacePainting(BattleBackdropMesh mesh, bool isNew = false)
+                {
+                    var rect = (RectTransform)mesh.transform;
+                    rect.anchorMin = new Vector2(0f, .25f);
+                    rect.anchorMax = Vector2.one;
+                    rect.offsetMin = rect.offsetMax = Vector2.zero;
+                    var image = mesh.GetComponent<Image>();
+                    image.sprite = defaultPainting;
+                    image.raycastTarget = false;
+                    if (isNew) return;
+                    updated.Add(LocalId(rect));
+                    updated.Add(LocalId(image));
                 }
             }
             finally { EditorSceneManager.CloseScene(scene, true); }
@@ -96,24 +115,24 @@ namespace Aevareth.Editor
 
         private static void PopulateLooks(SerializedProperty looks, IEnumerable<MapDefinition> maps)
         {
-            var existing = new HashSet<string>(StringComparer.Ordinal);
+            var existing = new Dictionary<string, int>(StringComparer.Ordinal);
             for (int i = 0; i < looks.arraySize; i++)
-                if (!existing.Add(looks.GetArrayElementAtIndex(i).FindPropertyRelative("MapId").stringValue))
+                if (!existing.TryAdd(looks.GetArrayElementAtIndex(i).FindPropertyRelative("MapId").stringValue, i))
                     throw new InvalidOperationException("Battle World look IDs must be unique.");
             foreach (MapDefinition map in maps)
             {
-                if (!existing.Add(map.Id)) continue;
-                var look = looks.GetArrayElementAtIndex(looks.arraySize++);
+                bool found = existing.TryGetValue(map.Id, out int index);
+                var look = looks.GetArrayElementAtIndex(found ? index : looks.arraySize++);
                 look.FindPropertyRelative("MapId").stringValue = map.Id;
                 look.FindPropertyRelative("Horizon").floatValue = map.Id switch
                 {
-                    "verdant-reach" or "venomfen-marsh" => .69f,
-                    "dawnspire-sanctuary" or "steelcrest-citadel" => .72f,
-                    "eclipse-eternum" or "cedarheart-grove" => .71f,
-                    "tideglass-coast" or "stormforge-reach" => .77f,
-                    "frostveil-expanse" or "terra-crown-badlands" => .74f,
-                    _ => .73f
+                    "stormroot-wilds" or "umbral-hollow" => .60f,
+                    "aevareth-origin-realm" or "venomfen-marsh" or "dawnspire-sanctuary" => .63f,
+                    "astral-reverie" or "eclipse-eternum" or "emberfall-peaks" or "emberfrost-rift" or
+                    "prismtide-lagoon" or "sapphire-spires" => .70f,
+                    _ => .67f
                 };
+                if (found) continue;
                 Color ambient = map.Id switch
                 {
                     "aevareth-origin-realm" => new Color(.97f, .88f, .72f),
@@ -177,14 +196,15 @@ namespace Aevareth.Editor
             const string block = @"(?ms)^--- !u!\d+ &(-?\d+)[^\r\n]*\r?\n.*?(?=^--- !u!|\z)";
             string saved = File.ReadAllText(ScenePath);
             var blocks = Regex.Matches(saved, block).Cast<Match>().ToArray();
+            const string trailingSpace = @"(?m)[ \t]+(?=\r?$)";
             var authored = blocks.Where(match => updated.Contains(match.Groups[1].Value))
-                .ToDictionary(match => match.Groups[1].Value, match => match.Value);
+                .ToDictionary(match => match.Groups[1].Value, match => Regex.Replace(match.Value, trailingSpace, ""));
             var added = blocks.Where(match => newIds.Contains(match.Groups[1].Value)).Select(match => match.Value).ToArray();
             if (authored.Count != updated.Count || added.Length != newIds.Count)
                 throw new InvalidOperationException("Could not locate all Unity-authored Battle World scene blocks.");
             string merged = Regex.Replace(original, block, match =>
                 authored.TryGetValue(match.Groups[1].Value, out string replacement) ? replacement : match.Value);
-            string newBlocks = Regex.Replace(string.Concat(added), @"(?m)[ \t]+(?=\r?$)", "");
+            string newBlocks = Regex.Replace(string.Concat(added), trailingSpace, "");
             File.WriteAllText(ScenePath, merged + newBlocks, new UTF8Encoding(false));
             AssetDatabase.ImportAsset(ScenePath, ImportAssetOptions.ForceSynchronousImport);
         }

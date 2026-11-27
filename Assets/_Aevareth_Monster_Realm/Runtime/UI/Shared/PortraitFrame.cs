@@ -46,8 +46,8 @@ namespace Aevareth.UI
             var image = _background != null ? _background.GetComponent<Image>() : null;
             if (image != null && image.TryGetComponent<BattleBackdropMesh>(out _))
             {
-                // The battle mesh maps every depth plane over this same canvas rectangle.
-                PortraitResponsiveLayout.Stretch(_background);
+                if (!TryGetComponent<BattleStageLayout>(out var stage) || !stage.UsesBattleDeck)
+                    PortraitResponsiveLayout.Stretch(_background);
             }
             else if (_background != null)
             {
