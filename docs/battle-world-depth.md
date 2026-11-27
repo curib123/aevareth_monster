@@ -7,16 +7,12 @@ uneven padding. `BattleStageLayout` reserves enough room for the largest
 form at both contacts and uses a fixed Stage 1 size within each viewport.
 Stage 1 targets 0.80× the unscaled fitted silhouette. The shared viewport
 fit can reduce that target to leave room for Stage 3. Stage 2 uses 1.3×
-the resulting Stage 1 size. The Stage 3 slot is 1.5× the Stage 1 slot.
-Each active final form fills the height of its own slot. The top of the
-visible artwork reaches the slot's upper edge, and the feet keep their
-authored ground contact or hover. The far slot uses the same depth scale
-as the fighter.
-
-Width is fitted independently using painted area and body height. A wide
-fighter can reach the top of its slot while leaving room for a direct attack.
-Wing and tail tips may extend offscreen. Each side's central 90% of
-horizontal paint stays in view, and the full height clears the health panels.
+the resulting Stage 1 size. The Stage 3 reference slot is 1.5× the Stage 1
+slot. Each final form's painted height fills that reference slot. Painted
+area, body height and attack clearance determine the fitted width.
+The battle scene displays Stage 3 at 70% of both fitted dimensions, anchored
+at its ground contact or authored hover. The same multiplier applies at
+both depths, preserving the far fighter's perspective.
 
 To refresh the measurements after an art edit, run
 `Aevareth.Editor.MonsterStageSizingAuthoring.BakeBattleFinalFormSizes`
@@ -79,12 +75,11 @@ the same camera settings.
 The native layout tests exercise the entire active Stage 1–3 catalog and
 check critical shape and safe-area limits across all worlds.
 
-In the 360 × 640 battle camera, all 174 active final forms filled a
-181.1-pixel foreground slot and a 115.9-pixel far slot. Dawnsail's
-foreground height grew from 87.0 to 181.1 pixels and Reefspire's from
-93.6 to 181.1. The camera comparison also checked four mixed pairs at
-540 × 960. The painted widths and foot positions matched the previous
-framing in all 178 captures.
+At 360 × 640, the 30% reduction took all 174 active final forms from
+181.1 to 126.8 pixels tall in the foreground and from 115.9 to 81.1 pixels
+at the far contact. Across these captures and four mixed pairs at 540 × 960,
+both painted dimensions measured 70% of their prior sizes. Foot positions
+and near-to-far perspective matched the full-size frames.
 
 The original depth validation on November 27, 2026 produced 50 battle camera
 frames across 25 worlds and native visibility checks on both sides for 552 forms across

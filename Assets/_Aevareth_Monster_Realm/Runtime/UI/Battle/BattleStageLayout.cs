@@ -61,6 +61,8 @@ namespace Aevareth.UI
         [SerializeField, Min(1f)] private float _referenceStageTwoScale = 1.3f;
         [Tooltip("Stage 3 reference size relative to Stage 1, before accounting for the painted body.")]
         [SerializeField, Min(1f)] private float _referenceStageThreeScale = 1.5f;
+        [Tooltip("Uniform scale applied to the fitted Stage 3 fighter about its ground contact.")]
+        [SerializeField, Range(.1f, 1f)] private float _finalFormDisplayScale = .7f;
         [Tooltip("Horizontal size target for lighter Stage 3 silhouettes. Painted height fills the fighter slot.")]
         [SerializeField, Range(.1f, 1f)] private float _finalFormBodyFraction = .68f;
         [Tooltip("Horizontal space between final-form bodies for a direct attack, in arena units.")]
@@ -814,7 +816,7 @@ namespace Aevareth.UI
                 _monsterSizing?.TryGetBattleFinalFormMeasure(sprite, out measure);
                 finalGain = FinalFormMagnification(nearSize, visible, contact, presentation.HoverHeight,
                     measure, referenceBand.Value, farScale);
-                fittedSize = Vector2.Scale(fittedSize, finalGain);
+                fittedSize = Vector2.Scale(fittedSize, finalGain) * _finalFormDisplayScale;
                 coreX = measure.OpticalSpan > 0f ? measure.CoreX : new Vector2(visible.xMin, visible.xMax);
                 // Keep the resting tip crop through camera motion; pulling it back into frame would pop on release.
                 Rect band = referenceBand.Value;

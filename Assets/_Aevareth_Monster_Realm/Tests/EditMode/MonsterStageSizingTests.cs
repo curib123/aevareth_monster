@@ -42,7 +42,7 @@ namespace Aevareth.Tests.EditMode
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
-        [Test] public void EveryEvolvingFamilyGetsLargerOnBothBattleSidesWithoutCameraCancellation()
+        [Test] public void EveryEvolvingFamilyFitsItsBattleStageSizeWithoutMovingTheCamera()
         {
             var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
             try
@@ -53,8 +53,12 @@ namespace Aevareth.Tests.EditMode
                 canvasRect.localScale = Vector3.one; canvasRect.localPosition = Vector3.zero;
                 canvasRect.sizeDelta = new Vector2(1080, 1920);
                 layout.GetComponent<PortraitFrame>().ApplyLayout();
-                var policy = new SerializedObject(layout).FindProperty("_monsterSizing").objectReferenceValue as MonsterStageSizing;
+                var settings = new SerializedObject(layout);
+                var policy = settings.FindProperty("_monsterSizing").objectReferenceValue as MonsterStageSizing;
                 Assert.That(policy, Is.SameAs(MonsterStageSizing.Load()));
+                float stageTwoScale = settings.FindProperty("_referenceStageTwoScale").floatValue;
+                float finalHeightRatio = settings.FindProperty("_referenceStageThreeScale").floatValue *
+                    settings.FindProperty("_finalFormDisplayScale").floatValue;
                 var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset");
                 var images = layout.GetComponentsInChildren<Image>(true);
                 var near = images.Single(image => image.name == "Player Back Art");
@@ -65,20 +69,34 @@ namespace Aevareth.Tests.EditMode
                 {
                     var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid));
                     if (monster.IsRemovedFromRoster || monster.LockedEvolutionStage > 0) continue;
-                    float lastNear = 0, lastFar = 0;
+                    float firstNear = 0, firstFar = 0;
                     Vector3 cameraScale = Vector3.zero;
                     for (int stage = 1; stage <= Mathf.Min(monster.EvolutionFront.Length, MonsterGrowth.MaxEvolutionStage); stage++)
                     {
                         int level = Enumerable.Range(1, 100).First(value => monster.GetEvolutionStage(value) == stage);
                         layout.Configure(map, monster, monster, level, level);
-                        float nearSize = Size(near, theme), farSize = Size(far, theme);
-                        Assert.That(nearSize, Is.GreaterThan(lastNear * 1.001f), monster.Id + " near stage " + stage);
-                        Assert.That(farSize, Is.GreaterThan(lastFar * 1.001f), monster.Id + " far stage " + stage);
+                        Vector2 nearSize = PaintedSize(near, theme), farSize = PaintedSize(far, theme);
+                        if (stage == 1)
+                        {
+                            firstNear = Mathf.Max(nearSize.x, nearSize.y);
+                            firstFar = Mathf.Max(farSize.x, farSize.y);
+                            Assert.That(firstNear, Is.Positive, monster.Id);
+                            Assert.That(firstFar, Is.Positive, monster.Id);
+                        }
+                        else if (stage == 2)
+                        {
+                            Assert.That(Mathf.Max(nearSize.x, nearSize.y), Is.EqualTo(firstNear * stageTwoScale).Within(.03f), monster.Id);
+                            Assert.That(Mathf.Max(farSize.x, farSize.y), Is.EqualTo(firstFar * stageTwoScale).Within(.03f), monster.Id);
+                        }
+                        else
+                        {
+                            Assert.That(nearSize.y, Is.EqualTo(firstNear * finalHeightRatio).Within(.03f), monster.Id + " near final form");
+                            Assert.That(farSize.y, Is.EqualTo(firstFar * finalHeightRatio).Within(.03f), monster.Id + " far final form");
+                        }
                         Assert.That(near.rectTransform.anchoredPosition, Is.EqualTo(layout.PlayerGround));
                         Assert.That(far.rectTransform.anchoredPosition, Is.EqualTo(layout.EnemyGround));
                         if (stage > 1) Assert.That(near.transform.parent.localScale, Is.EqualTo(cameraScale));
                         cameraScale = near.transform.parent.localScale;
-                        lastNear = nearSize; lastFar = farSize;
                     }
                     families++;
                 }
@@ -87,10 +105,10 @@ namespace Aevareth.Tests.EditMode
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
-        private static float Size(Image image, CommerceUiTheme theme)
+        private static Vector2 PaintedSize(Image image, CommerceUiTheme theme)
         {
             Vector2 visible = Vector2.Scale(image.rectTransform.sizeDelta, theme.VisibleBounds(image.sprite).size);
-            return Mathf.Max(visible.x, visible.y) * image.transform.parent.lossyScale.x;
+            return Vector2.Scale(visible, image.rectTransform.lossyScale);
         }
 
         [Test] public void SavedCourseScenesUseStageSizedMonsterSilhouettes()
