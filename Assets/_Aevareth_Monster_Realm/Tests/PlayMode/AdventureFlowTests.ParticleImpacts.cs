@@ -16,14 +16,43 @@ namespace Aevareth.Tests.PlayMode
     {
         [UnityTest]
         public IEnumerator CatalogContactParticlesChangeTheProductionBattleCameraImage()
+            => SampleCatalogContactCamera(null);
+
+#if UNITY_EDITOR
+        private static System.Collections.Generic.IEnumerable<string> AuditMapIds() =>
+            Directory.GetFiles("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps", "*.asset")
+                .Select(Path.GetFileNameWithoutExtension).OrderBy(name => name, StringComparer.Ordinal);
+
+        [UnityTest]
+        public IEnumerator CatalogContactCameraAcrossWorlds([ValueSource(nameof(AuditMapIds))] string mapId)
+        {
+            WorldAuditDirectory();
+            yield return SampleCatalogContactCamera(mapId);
+        }
+#endif
+
+        private IEnumerator SampleCatalogContactCamera(string mapId)
         {
             if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
                 Assert.Ignore("Impact pixel visibility requires a graphics-enabled Unity test run.");
             string[] ids = BattleSkills.All.Select(skill => skill.Id).ToArray();
             string directory = Environment.GetEnvironmentVariable("AEVARETH_SKILL_RUNTIME_CAPTURE_DIR");
+#if UNITY_EDITOR
+            if (mapId != null)
+            {
+                directory = Path.Combine(WorldAuditDirectory(), "matrix", mapId);
+                string requested = Environment.GetEnvironmentVariable("AEVARETH_WORLD_SKILL_IDS");
+                if (!string.IsNullOrWhiteSpace(requested))
+                {
+                    var selected = requested.Split(',').Select(name => name.Trim()).Distinct().ToArray();
+                    Assert.That(selected.Except(ids), Is.Empty, "Unknown skill in the contact retest.");
+                    ids = selected;
+                }
+            }
+#endif
             if (!string.IsNullOrWhiteSpace(directory))
             {
-                directory = Path.GetFullPath(Path.Combine(directory, "particle-visibility"));
+                directory = Path.GetFullPath(mapId == null ? Path.Combine(directory, "particle-visibility") : directory);
                 string assets = Path.GetFullPath(Application.dataPath).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
                 if ((directory.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar).StartsWith(assets, StringComparison.OrdinalIgnoreCase))
                     throw new InvalidOperationException("Particle visibility captures must remain outside Assets.");
@@ -49,9 +78,15 @@ namespace Aevareth.Tests.PlayMode
             var portrait = canvas.GetComponent<PortraitFrame>();
 #if UNITY_EDITOR
             const string content = "Assets/_Aevareth_Monster_Realm/Data/Adventure/";
-            var map = UnityEditor.AssetDatabase.LoadAssetAtPath<MapDefinition>(content + "Maps/verdant-reach.asset");
+            var map = UnityEditor.AssetDatabase.LoadAssetAtPath<MapDefinition>(content + "Maps/" + (mapId ?? "verdant-reach") + ".asset");
             var near = UnityEditor.AssetDatabase.LoadAssetAtPath<MonsterDefinition>(content + "Monsters/leafkit.asset");
             var far = UnityEditor.AssetDatabase.LoadAssetAtPath<MonsterDefinition>(content + "Monsters/flampio.asset");
+            if (mapId != null)
+            {
+                var local = map.EncounterPool.Where(m => m != null && !m.IsRetired).Distinct().ToArray();
+                if (local.Length > 0) far = local[0];
+                if (local.Length > 1) near = local[1];
+            }
             var screen = CurrentBattleScreen();
             screen.PreparePresentation(map);
             NativeField<GameObject>(screen, "_resultPanel").SetActive(false);
@@ -80,6 +115,24 @@ namespace Aevareth.Tests.PlayMode
                 yield return null;
                 Canvas.ForceUpdateCanvases(); portrait?.ApplyLayout(); stage.ApplyResponsiveLayout(); Canvas.ForceUpdateCanvases();
                 var caster = FindImage("Player Back Art"); var receiver = FindImage("Enemy Front Art");
+                if (mapId != null)
+                {
+                    // Same-frame actor masks allow reviewers to measure how much visible fur, scales
+                    // or skin the contact changes, separately from its bright pixels in the scenery.
+                    CaptureBattleParticles(camera, target, pixels);
+                    File.WriteAllBytes(Path.Combine(directory, "arena.png"), pixels.EncodeToPNG());
+                    foreach (var actor in new[] { caster, receiver })
+                    {
+                        actor.enabled = false;
+                        try
+                        {
+                            CaptureBattleParticles(camera, target, pixels);
+                            string name = actor == caster ? "without-caster.png" : "without-receiver.png";
+                            File.WriteAllBytes(Path.Combine(directory, name), pixels.EncodeToPNG());
+                        }
+                        finally { actor.enabled = true; }
+                    }
+                }
                 int checkedSkills = 0;
                 foreach (string id in ids)
                 {
@@ -125,7 +178,7 @@ namespace Aevareth.Tests.PlayMode
                         }
                         TestContext.WriteLine("PARTICLE_IMPACT_VISIBILITY " + id + " changedPixels=" + changed);
                         Assert.That(changed, Is.GreaterThan(8), id + " impact particles must change the production battle camera image.");
-                        if (id == ids[0] && SkillImpactGraph.Supported)
+                        if (mapId == null && id == ids[0] && SkillImpactGraph.Supported)
                         {
                             // Isolate the real GPU output in the same production scene.
                             // Capture both comparison frames after the GPU has executed, with
@@ -177,13 +230,13 @@ namespace Aevareth.Tests.PlayMode
                             TestContext.WriteLine("GPU_IMPACT_VISIBILITY " + id + " changedPixels=" + gpuChanged);
                             Assert.That(gpuChanged, Is.GreaterThan(8), "The authored VFX Graph must actually change the production battle camera image.");
                         }
-                        else if (id == ids[0]) TestContext.WriteLine("GPU_IMPACT_VISIBILITY unavailable: graphics capability fallback is active.");
+                        else if (mapId == null && id == ids[0]) TestContext.WriteLine("GPU_IMPACT_VISIBILITY unavailable: graphics capability fallback is active.");
                         checkedSkills++;
                     }
                     finally { view.ResetEffect(); UnityEngine.Object.DestroyImmediate(view.gameObject); }
                     yield return null;
                 }
-                Assert.That(checkedSkills, Is.EqualTo(catalog.Count));
+                Assert.That(checkedSkills, Is.EqualTo(ids.Length));
             }
             finally
             {

@@ -29,7 +29,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(signatures.Add(signature),Is.True,skill.Id+" repeats another move's phase design.");
                 Assert.That(recipe.ContactEnvelope.Evaluate(0),Is.GreaterThan(0),skill.Id+" must read at contact.");
             }
-            Assert.That(signatures.Count,Is.EqualTo(120));
+            Assert.That(signatures.Count, Is.EqualTo(BattleSkills.All.Count));
         }
 
         [Test]

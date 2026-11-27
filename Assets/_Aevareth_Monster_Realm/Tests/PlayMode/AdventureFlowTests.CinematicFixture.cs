@@ -16,12 +16,14 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
         private IEnumerator OpenAuthoredSkillBattle(string monsterId, string skillId, int level, int spent = 0, bool withCompanion = false,
-            string[] additionalSkills = null, string encounterNodeId = null)
+            string[] additionalSkills = null, string encounterNodeId = null, MapDefinition auditArena = null, MonsterDefinition auditOpponent = null,
+            int auditOpponentLevel = 0)
         {
 #if UNITY_EDITOR
             // Start at a playable, repeatable platformer habitat. The former Verdant story meadow is plain road.
-            const string mapId = "terra-crown-badlands";
-            string nodeId = encounterNodeId ?? "habitat-shalecrest";
+            string mapId = auditArena != null ? auditArena.Id : "terra-crown-badlands";
+            string nodeId = auditArena != null ? auditArena.Nodes.First(n => n.Trigger == NodeTrigger.Wild &&
+                string.IsNullOrEmpty(n.ScenarioEncounterId)).Id : encounterNodeId ?? "habitat-shalecrest";
             string companion = withCompanion ? ",\"flampio\"" : string.Empty;
             string extraSkills = string.Join(",", Enumerable.Range(0, 3).Select(i =>
                 "\"" + (additionalSkills != null && i < additionalSkills.Length ? additionalSkills[i] : string.Empty) + "\""));
@@ -33,13 +35,25 @@ namespace Aevareth.Tests.PlayMode
                 "\"equippedSkills\":[{\"monsterId\":\"" + monsterId + "\",\"skillIds\":[\"" + skillId + "\"," + extraSkills + "]}]," +
                 "\"skillUses\":[{\"monsterId\":\"" + monsterId + "\",\"skillId\":\"" + skillId + "\",\"spent\":" + spent + "}]}");
             var map = UnityEditor.AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/" + mapId + ".asset");
-            var wild = map.Nodes.Single(n => n.Id == nodeId && n.StandaloneWildEncounter && n.Trigger == NodeTrigger.Wild);
+            var wild = map.Nodes.Single(n => n.Id == nodeId && n.Trigger == NodeTrigger.Wild);
             var app = new GameObject("Cinematic battle fixture AppRoot").AddComponent<AppRoot>();
             var session = app.World;
             Assert.That(session.LastError, Is.Empty);
             Assert.That(session.GetCurrentNode(map), Is.SameAs(wild));
-            Debug.Log("CINEMATIC_QA: entering playable habitat " + wild.Id);
-            Assert.That(session.VisitNode(map, wild.Id, 17), Is.EqualTo(NodeVisitResult.Battle), session.LastError);
+            if (auditArena == null)
+            {
+                Assert.That(wild.StandaloneWildEncounter, Is.True);
+                Assert.That(session.VisitNode(map, wild.Id, 17), Is.EqualTo(NodeVisitResult.Battle), session.LastError);
+            }
+            else
+            {
+                // Some saved battle arenas have no playable course yet. Seed just the encounter
+                // in the scoped session. The production scene creates, saves and resolves the turn.
+                var context = (EncounterContext)Activator.CreateInstance(typeof(EncounterContext),
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic, null,
+                    new object[] { map, wild, auditOpponent, auditOpponentLevel > 0 ? auditOpponentLevel : Mathf.Max(level, 65), null, 0, false }, null);
+                typeof(WorldSession).GetProperty(nameof(WorldSession.Encounter)).SetValue(session, context);
+            }
             Debug.Log("CINEMATIC_QA: opening the production Battle scene");
             yield return LoadScene(BattlePath);
             var battle = CurrentBattleScreen().State;
