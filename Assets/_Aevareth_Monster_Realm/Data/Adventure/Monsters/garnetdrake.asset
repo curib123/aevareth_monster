@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: garnetdrake
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: garnetdrake
-  DisplayName: Garnetdrake
-  FamilyDescription: Garnetdrake is a garnet-scaled drake of the dragonic element,
-    growing through five distinct forms.
+  DisplayName: Emeraldrake
+  FamilyDescription: A broad-winged dragon with emerald scales and gold-edged armor.
   Element: 11
   UltimateRelicId: 
   SkillProgression:

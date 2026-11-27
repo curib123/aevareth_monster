@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: garnetdrake
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: garnetdrake
+  DisplayName: Garnetdrake
+  FamilyDescription: Garnetdrake is a garnet-scaled drake of the dragonic element,
+    growing through five distinct forms.
+  Element: 11
+  UltimateRelicId: 
+  SkillProgression:
+  - dragonic-scale-piston
+  - air-featherfan-flurry
+  - dragonic-crest-forfeit
+  - dragonic-keel-drive
+  - dragonic-overlap-coat
+  - grass-seed-lance
+  - dragonic-crown-vise
+  - dragonic-regal-piledive
+  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
+  Front: {fileID: 21300000, guid: 216281060dc3d2140b2698f45e395321, type: 3}
+  Back: {fileID: 21300000, guid: 216281060dc3d2140b2698f45e395321, type: 3}
+  EvolutionFront:
+  - {fileID: 21300000, guid: 216281060dc3d2140b2698f45e395321, type: 3}
+  - {fileID: 21300000, guid: 430b703587deca74296e2076bbf423a5, type: 3}
+  - {fileID: 21300000, guid: 4c5b4c6721f9dbe48b8691a06c0dc81f, type: 3}
+  - {fileID: 21300000, guid: faf2f1deccd2b494e92b87a0f4cf7d50, type: 3}
+  - {fileID: 21300000, guid: e7af05ee3d5bdc44ba1e7a3626bc96f8, type: 3}
+  EvolutionBack:
+  - {fileID: 21300000, guid: 216281060dc3d2140b2698f45e395321, type: 3}
+  - {fileID: 21300000, guid: 430b703587deca74296e2076bbf423a5, type: 3}
+  - {fileID: 21300000, guid: 4c5b4c6721f9dbe48b8691a06c0dc81f, type: 3}
+  - {fileID: 21300000, guid: faf2f1deccd2b494e92b87a0f4cf7d50, type: 3}
+  - {fileID: 21300000, guid: e7af05ee3d5bdc44ba1e7a3626bc96f8, type: 3}
+  BattlePresentation:
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  MaxHp: 78
+  Attack: 13
+  Defence: 9
+  CritPercent: 6
+  Passive: 1
+  AcquisitionMethods: 0
+  ShopPriceOverride: 0
+  ShopPriceCurrency: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 0
+  EncounterLevelRule: 0
+  AcquiredLevelRule: 0
+  LockedEvolutionStage: 0

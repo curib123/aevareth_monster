@@ -11,15 +11,15 @@
     "canonical": "three-quarter side view, facing left"
   },
   "production": {
-    "familyCount": 95,
-    "targetStageCount": 435,
-    "targetSpriteCount": 435,
-    "readySpriteCount": 435,
+    "familyCount": 99,
+    "targetStageCount": 447,
+    "targetSpriteCount": 447,
+    "readySpriteCount": 447,
     "pendingSpriteCount": 0,
-    "readyFamilyCount": 95,
+    "readyFamilyCount": 99,
     "readyComparisonCount": 50,
     "nativeSizes": {
-      "768x1024": 435
+      "768x1024": 447
     },
     "issues": [],
     "complete": false,
@@ -24521,8 +24521,8 @@
           "stage": 1,
           "isFinal": false,
           "evolvesTo": 2,
-          "name": "Garnetdrake",
-          "title": "Garnet Hatchling",
+          "name": "Emeraldrake",
+          "title": "Emerald Hatchling",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_1/front.png",
@@ -24538,14 +24538,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9595972696940104,
+              "transparentFraction": 0.9356371561686198,
               "visibleBounds": [
-                276,
-                596,
-                491,
-                826
+                226,
+                566,
+                541,
+                831
               ],
-              "sha256": "5060420a58ada95b2e8c613b799c0b975c28ee4e9f2fa5aeaadb907762b7aa9b",
+              "sha256": "5787def7ec40c26e8c8b846b1d17c2e3467f3176fb8a1855fb4bf98c2a588188",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_1/front.png",
               "spriteName": "garnetdrake_Stage01"
             },
@@ -24557,14 +24557,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9595972696940104,
+              "transparentFraction": 0.9356371561686198,
               "visibleBounds": [
-                276,
-                596,
-                491,
-                826
+                226,
+                566,
+                541,
+                831
               ],
-              "sha256": "5060420a58ada95b2e8c613b799c0b975c28ee4e9f2fa5aeaadb907762b7aa9b",
+              "sha256": "5787def7ec40c26e8c8b846b1d17c2e3467f3176fb8a1855fb4bf98c2a588188",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_1/front.png",
               "spriteName": "garnetdrake_Stage01"
             },
@@ -24576,14 +24576,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9595972696940104,
+              "transparentFraction": 0.9356371561686198,
               "visibleBounds": [
-                276,
-                596,
-                491,
-                826
+                226,
+                566,
+                541,
+                831
               ],
-              "sha256": "5060420a58ada95b2e8c613b799c0b975c28ee4e9f2fa5aeaadb907762b7aa9b",
+              "sha256": "5787def7ec40c26e8c8b846b1d17c2e3467f3176fb8a1855fb4bf98c2a588188",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_1/front.png",
               "spriteName": "garnetdrake_Stage01"
             }
@@ -24593,8 +24593,8 @@
           "stage": 2,
           "isFinal": false,
           "evolvesTo": 3,
-          "name": "Garnetdrake",
-          "title": "Spire Glider",
+          "name": "Emeraldrake",
+          "title": "Gilded Drake",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_2/front.png",
@@ -24610,14 +24610,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9373601277669271,
+              "transparentFraction": 0.8817392985026041,
               "visibleBounds": [
-                214,
-                556,
-                554,
-                828
+                165,
+                500,
+                602,
+                830
               ],
-              "sha256": "9a0294d2854205449eb8857ad0c6d47b0a7c33c669ac2e655e2de90c3f559989",
+              "sha256": "b4f51709614f7e207d9b153546b7ff087f4371bc5f39ee334d8ccd170802535e",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_2/front.png",
               "spriteName": "garnetdrake_Stage02"
             },
@@ -24629,14 +24629,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9373601277669271,
+              "transparentFraction": 0.8817392985026041,
               "visibleBounds": [
-                214,
-                556,
-                554,
-                828
+                165,
+                500,
+                602,
+                830
               ],
-              "sha256": "9a0294d2854205449eb8857ad0c6d47b0a7c33c669ac2e655e2de90c3f559989",
+              "sha256": "b4f51709614f7e207d9b153546b7ff087f4371bc5f39ee334d8ccd170802535e",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_2/front.png",
               "spriteName": "garnetdrake_Stage02"
             },
@@ -24648,14 +24648,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9373601277669271,
+              "transparentFraction": 0.8817392985026041,
               "visibleBounds": [
-                214,
-                556,
-                554,
-                828
+                165,
+                500,
+                602,
+                830
               ],
-              "sha256": "9a0294d2854205449eb8857ad0c6d47b0a7c33c669ac2e655e2de90c3f559989",
+              "sha256": "b4f51709614f7e207d9b153546b7ff087f4371bc5f39ee334d8ccd170802535e",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_2/front.png",
               "spriteName": "garnetdrake_Stage02"
             }
@@ -24665,8 +24665,8 @@
           "stage": 3,
           "isFinal": false,
           "evolvesTo": 4,
-          "name": "Garnetdrake",
-          "title": "Ridge Drake",
+          "name": "Emeraldrake",
+          "title": "Emerald Dragon",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_3/front.png",
@@ -24682,14 +24682,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.8808263142903646,
+              "transparentFraction": 0.8003044128417969,
               "visibleBounds": [
-                152,
-                498,
-                616,
-                827
+                73,
+                438,
+                694,
+                830
               ],
-              "sha256": "3b1e2299726094ccd3ab7321acfdfccc27a523cb1cc3d0e885b5d22167d3a517",
+              "sha256": "7bfb9d8c35119e03418ca1bdac8f95651b8b04b7216e26047d958074cb9cf821",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_3/front.png",
               "spriteName": "garnetdrake_Stage03"
             },
@@ -24701,14 +24701,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.8808263142903646,
+              "transparentFraction": 0.8003044128417969,
               "visibleBounds": [
-                152,
-                498,
-                616,
-                827
+                73,
+                438,
+                694,
+                830
               ],
-              "sha256": "3b1e2299726094ccd3ab7321acfdfccc27a523cb1cc3d0e885b5d22167d3a517",
+              "sha256": "7bfb9d8c35119e03418ca1bdac8f95651b8b04b7216e26047d958074cb9cf821",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_3/front.png",
               "spriteName": "garnetdrake_Stage03"
             },
@@ -24720,14 +24720,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.8808263142903646,
+              "transparentFraction": 0.8003044128417969,
               "visibleBounds": [
-                152,
-                498,
-                616,
-                827
+                73,
+                438,
+                694,
+                830
               ],
-              "sha256": "3b1e2299726094ccd3ab7321acfdfccc27a523cb1cc3d0e885b5d22167d3a517",
+              "sha256": "7bfb9d8c35119e03418ca1bdac8f95651b8b04b7216e26047d958074cb9cf821",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_3/front.png",
               "spriteName": "garnetdrake_Stage03"
             }
@@ -24878,8 +24878,8 @@
           }
         }
       ],
-      "name": "Garnetdrake",
-      "identitySource": "tools/artwork/common-world-families/dragonspire-aerie.png",
+      "name": "Emeraldrake",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-dragonic-grid/emerald-dragon-evolution-compendium.png",
       "element": "dragonic",
       "worldId": "dragonspire-aerie"
     },
@@ -32386,6 +32386,914 @@
       "name": "Bytebell",
       "worldId": "neonvault-sanctum",
       "identitySource": "tools/artwork/monster-batches/archive/20261127-tech-grid/tech-world-creature-evolution-chart.png"
+    },
+    {
+      "id": "cloudcoil",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Cloudcoil",
+          "title": "Mistcoil",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cloudcoil/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cloudcoil/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cloudcoil/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9271214803059896,
+              "visibleBounds": [
+                226,
+                526,
+                542,
+                831
+              ],
+              "sha256": "0fc783b2f99beb46f8745e542797e4459756b41f1550e6dd7bde2fdae528252c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cloudcoil/stage_1/front.png",
+              "spriteName": "cloudcoil_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9271214803059896,
+              "visibleBounds": [
+                226,
+                526,
+                542,
+                831
+              ],
+              "sha256": "0fc783b2f99beb46f8745e542797e4459756b41f1550e6dd7bde2fdae528252c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cloudcoil/stage_1/front.png",
+              "spriteName": "cloudcoil_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9271214803059896,
+              "visibleBounds": [
+                226,
+                526,
+                542,
+                831
+              ],
+              "sha256": "0fc783b2f99beb46f8745e542797e4459756b41f1550e6dd7bde2fdae528252c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cloudcoil/stage_1/front.png",
+              "spriteName": "cloudcoil_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Cloudcoil",
+          "title": "Cloud Serpent",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cloudcoil/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cloudcoil/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cloudcoil/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.873077392578125,
+              "visibleBounds": [
+                164,
+                475,
+                603,
+                830
+              ],
+              "sha256": "84323ab4f21cd6f51524fe6f9fa12d61f450525bb64c901db19ef68995655592",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cloudcoil/stage_2/front.png",
+              "spriteName": "cloudcoil_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.873077392578125,
+              "visibleBounds": [
+                164,
+                475,
+                603,
+                830
+              ],
+              "sha256": "84323ab4f21cd6f51524fe6f9fa12d61f450525bb64c901db19ef68995655592",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cloudcoil/stage_2/front.png",
+              "spriteName": "cloudcoil_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.873077392578125,
+              "visibleBounds": [
+                164,
+                475,
+                603,
+                830
+              ],
+              "sha256": "84323ab4f21cd6f51524fe6f9fa12d61f450525bb64c901db19ef68995655592",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cloudcoil/stage_2/front.png",
+              "spriteName": "cloudcoil_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Cloudcoil",
+          "title": "Crowned Cloud Dragon",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cloudcoil/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cloudcoil/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cloudcoil/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7844022115071615,
+              "visibleBounds": [
+                52,
+                455,
+                716,
+                830
+              ],
+              "sha256": "a06dad22ccbe9bceb461069c7437aee36b7ac2580736eacc5afa6977228d52af",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cloudcoil/stage_3/front.png",
+              "spriteName": "cloudcoil_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7844022115071615,
+              "visibleBounds": [
+                52,
+                455,
+                716,
+                830
+              ],
+              "sha256": "a06dad22ccbe9bceb461069c7437aee36b7ac2580736eacc5afa6977228d52af",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cloudcoil/stage_3/front.png",
+              "spriteName": "cloudcoil_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7844022115071615,
+              "visibleBounds": [
+                52,
+                455,
+                716,
+                830
+              ],
+              "sha256": "a06dad22ccbe9bceb461069c7437aee36b7ac2580736eacc5afa6977228d52af",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cloudcoil/stage_3/front.png",
+              "spriteName": "cloudcoil_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "dragonic",
+      "name": "Cloudcoil",
+      "worldId": "dragonspire-aerie",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-dragonic-grid/emerald-dragon-evolution-compendium.png"
+    },
+    {
+      "id": "verdantwing",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Verdantwing",
+          "title": "Feather Hatchling",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/verdantwing/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/verdantwing/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/verdantwing/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9194437662760416,
+              "visibleBounds": [
+                226,
+                528,
+                541,
+                830
+              ],
+              "sha256": "e6971fdc4f5d291b81879579c8ec285bea778c377d2d4e05ea2b0174c6c54910",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/verdantwing/stage_1/front.png",
+              "spriteName": "verdantwing_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9194437662760416,
+              "visibleBounds": [
+                226,
+                528,
+                541,
+                830
+              ],
+              "sha256": "e6971fdc4f5d291b81879579c8ec285bea778c377d2d4e05ea2b0174c6c54910",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/verdantwing/stage_1/front.png",
+              "spriteName": "verdantwing_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9194437662760416,
+              "visibleBounds": [
+                226,
+                528,
+                541,
+                830
+              ],
+              "sha256": "e6971fdc4f5d291b81879579c8ec285bea778c377d2d4e05ea2b0174c6c54910",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/verdantwing/stage_1/front.png",
+              "spriteName": "verdantwing_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Verdantwing",
+          "title": "Jade Plume",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/verdantwing/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/verdantwing/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/verdantwing/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8556022644042969,
+              "visibleBounds": [
+                155,
+                469,
+                613,
+                831
+              ],
+              "sha256": "81d3bee2c62d1269c29cbc43f73fda3771c23d531d698eefc5212017ce181ea6",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/verdantwing/stage_2/front.png",
+              "spriteName": "verdantwing_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8556022644042969,
+              "visibleBounds": [
+                155,
+                469,
+                613,
+                831
+              ],
+              "sha256": "81d3bee2c62d1269c29cbc43f73fda3771c23d531d698eefc5212017ce181ea6",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/verdantwing/stage_2/front.png",
+              "spriteName": "verdantwing_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8556022644042969,
+              "visibleBounds": [
+                155,
+                469,
+                613,
+                831
+              ],
+              "sha256": "81d3bee2c62d1269c29cbc43f73fda3771c23d531d698eefc5212017ce181ea6",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/verdantwing/stage_2/front.png",
+              "spriteName": "verdantwing_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Verdantwing",
+          "title": "Verdant Skywing",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/verdantwing/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/verdantwing/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/verdantwing/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7570075988769531,
+              "visibleBounds": [
+                47,
+                391,
+                720,
+                831
+              ],
+              "sha256": "a8ec167687e416ab71ce73f3d9e86a8fc30a4d2e5ca41762aa9be7e811dcefc0",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/verdantwing/stage_3/front.png",
+              "spriteName": "verdantwing_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7570075988769531,
+              "visibleBounds": [
+                47,
+                391,
+                720,
+                831
+              ],
+              "sha256": "a8ec167687e416ab71ce73f3d9e86a8fc30a4d2e5ca41762aa9be7e811dcefc0",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/verdantwing/stage_3/front.png",
+              "spriteName": "verdantwing_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7570075988769531,
+              "visibleBounds": [
+                47,
+                391,
+                720,
+                831
+              ],
+              "sha256": "a8ec167687e416ab71ce73f3d9e86a8fc30a4d2e5ca41762aa9be7e811dcefc0",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/verdantwing/stage_3/front.png",
+              "spriteName": "verdantwing_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "dragonic",
+      "name": "Verdantwing",
+      "worldId": "dragonspire-aerie",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-dragonic-grid/emerald-dragon-evolution-compendium.png"
+    },
+    {
+      "id": "jadeplate",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Jadeplate",
+          "title": "Jadeback",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/jadeplate/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/jadeplate/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/jadeplate/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.938421885172526,
+              "visibleBounds": [
+                231,
+                595,
+                537,
+                830
+              ],
+              "sha256": "153eed2e29cebac0e43ef9accd3bfcfafb3760512175dbdb267c3f2c2ff50acc",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/jadeplate/stage_1/front.png",
+              "spriteName": "jadeplate_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.938421885172526,
+              "visibleBounds": [
+                231,
+                595,
+                537,
+                830
+              ],
+              "sha256": "153eed2e29cebac0e43ef9accd3bfcfafb3760512175dbdb267c3f2c2ff50acc",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/jadeplate/stage_1/front.png",
+              "spriteName": "jadeplate_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.938421885172526,
+              "visibleBounds": [
+                231,
+                595,
+                537,
+                830
+              ],
+              "sha256": "153eed2e29cebac0e43ef9accd3bfcfafb3760512175dbdb267c3f2c2ff50acc",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/jadeplate/stage_1/front.png",
+              "spriteName": "jadeplate_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Jadeplate",
+          "title": "Plated Drake",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/jadeplate/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/jadeplate/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/jadeplate/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8956031799316406,
+              "visibleBounds": [
+                171,
+                537,
+                596,
+                830
+              ],
+              "sha256": "b764c2163c28d841a394d513f0e5e5b4ff1e2aced70f975056d08e779a210526",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/jadeplate/stage_2/front.png",
+              "spriteName": "jadeplate_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8956031799316406,
+              "visibleBounds": [
+                171,
+                537,
+                596,
+                830
+              ],
+              "sha256": "b764c2163c28d841a394d513f0e5e5b4ff1e2aced70f975056d08e779a210526",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/jadeplate/stage_2/front.png",
+              "spriteName": "jadeplate_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8956031799316406,
+              "visibleBounds": [
+                171,
+                537,
+                596,
+                830
+              ],
+              "sha256": "b764c2163c28d841a394d513f0e5e5b4ff1e2aced70f975056d08e779a210526",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/jadeplate/stage_2/front.png",
+              "spriteName": "jadeplate_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Jadeplate",
+          "title": "Jade Bulwark",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/jadeplate/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/jadeplate/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/jadeplate/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8019091288248698,
+              "visibleBounds": [
+                55,
+                475,
+                713,
+                830
+              ],
+              "sha256": "5ca4c332be73406eed3c0eaad063f2b8183ca3ea3779fe8754f9c1b7e2642ae7",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/jadeplate/stage_3/front.png",
+              "spriteName": "jadeplate_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8019091288248698,
+              "visibleBounds": [
+                55,
+                475,
+                713,
+                830
+              ],
+              "sha256": "5ca4c332be73406eed3c0eaad063f2b8183ca3ea3779fe8754f9c1b7e2642ae7",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/jadeplate/stage_3/front.png",
+              "spriteName": "jadeplate_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8019091288248698,
+              "visibleBounds": [
+                55,
+                475,
+                713,
+                830
+              ],
+              "sha256": "5ca4c332be73406eed3c0eaad063f2b8183ca3ea3779fe8754f9c1b7e2642ae7",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/jadeplate/stage_3/front.png",
+              "spriteName": "jadeplate_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "dragonic",
+      "name": "Jadeplate",
+      "worldId": "dragonspire-aerie",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-dragonic-grid/emerald-dragon-evolution-compendium.png"
+    },
+    {
+      "id": "veildrake",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Veildrake",
+          "title": "Veil Hatchling",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/veildrake/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/veildrake/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/veildrake/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9187914530436198,
+              "visibleBounds": [
+                232,
+                487,
+                536,
+                831
+              ],
+              "sha256": "a8fe470c3db21fad6c284d01b9d538e1d2ef7c390b5963c0aec10611d6b2c9a4",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/veildrake/stage_1/front.png",
+              "spriteName": "veildrake_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9187914530436198,
+              "visibleBounds": [
+                232,
+                487,
+                536,
+                831
+              ],
+              "sha256": "a8fe470c3db21fad6c284d01b9d538e1d2ef7c390b5963c0aec10611d6b2c9a4",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/veildrake/stage_1/front.png",
+              "spriteName": "veildrake_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9187914530436198,
+              "visibleBounds": [
+                232,
+                487,
+                536,
+                831
+              ],
+              "sha256": "a8fe470c3db21fad6c284d01b9d538e1d2ef7c390b5963c0aec10611d6b2c9a4",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/veildrake/stage_1/front.png",
+              "spriteName": "veildrake_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Veildrake",
+          "title": "Silken Drake",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/veildrake/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/veildrake/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/veildrake/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.853949228922526,
+              "visibleBounds": [
+                173,
+                420,
+                594,
+                831
+              ],
+              "sha256": "41e86a4034cc95158a54d9638b426992bbc8b2df5a262b91db62a1de6e711862",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/veildrake/stage_2/front.png",
+              "spriteName": "veildrake_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.853949228922526,
+              "visibleBounds": [
+                173,
+                420,
+                594,
+                831
+              ],
+              "sha256": "41e86a4034cc95158a54d9638b426992bbc8b2df5a262b91db62a1de6e711862",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/veildrake/stage_2/front.png",
+              "spriteName": "veildrake_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.853949228922526,
+              "visibleBounds": [
+                173,
+                420,
+                594,
+                831
+              ],
+              "sha256": "41e86a4034cc95158a54d9638b426992bbc8b2df5a262b91db62a1de6e711862",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/veildrake/stage_2/front.png",
+              "spriteName": "veildrake_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Veildrake",
+          "title": "Gilded Veil",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/veildrake/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/veildrake/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/veildrake/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7302220662434896,
+              "visibleBounds": [
+                47,
+                354,
+                720,
+                831
+              ],
+              "sha256": "d561f5a835329995bcc4227e967f3f5a262427fa5e17c2ec53fe1cea7d923964",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/veildrake/stage_3/front.png",
+              "spriteName": "veildrake_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7302220662434896,
+              "visibleBounds": [
+                47,
+                354,
+                720,
+                831
+              ],
+              "sha256": "d561f5a835329995bcc4227e967f3f5a262427fa5e17c2ec53fe1cea7d923964",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/veildrake/stage_3/front.png",
+              "spriteName": "veildrake_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7302220662434896,
+              "visibleBounds": [
+                47,
+                354,
+                720,
+                831
+              ],
+              "sha256": "d561f5a835329995bcc4227e967f3f5a262427fa5e17c2ec53fe1cea7d923964",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/veildrake/stage_3/front.png",
+              "spriteName": "veildrake_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "dragonic",
+      "name": "Veildrake",
+      "worldId": "dragonspire-aerie",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-dragonic-grid/emerald-dragon-evolution-compendium.png"
     }
   ],
   "elementExpansion": {

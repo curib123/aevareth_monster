@@ -18,7 +18,7 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
-        private const int PublicCodexCount = 85;
+        private const int PublicCodexCount = 89;
         private Touchscreen _scrollTouch;
         private Component CodexView()=>SceneComponent<MonsterCodexView>();
         private object CodexValue(string name)=>CodexView().GetType().GetProperty(name).GetValue(CodexView());
@@ -27,7 +27,8 @@ namespace Aevareth.Tests.PlayMode
             string[] ids = { "coilfin", "mosshellet", "glasswing", "sharddrake", "prismotter", "gleamgecko", "coilglass",
                 "barkhart", "boughowl", "grovetort", "mossleap", "cedarhare",
                 "sapphirlynx", "geodepaw", "facetwing", "quartzdrake", "opalume",
-                "circuitbun", "voltsable", "neonraptor", "pulsefin", "bytebell" };
+                "circuitbun", "voltsable", "neonraptor", "pulsefin", "bytebell",
+                "garnetdrake", "cloudcoil", "verdantwing", "jadeplate", "veildrake" };
             string captured = string.Join(",", ids.Select(id => "\"" + id + "\""));
             string experience = string.Join(",", ids.Select(id => "{\"monsterId\":\"" + id + "\",\"experience\":" + MonsterGrowth.ExperienceForLevel(100) + "}"));
             File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"activeMonsterId\":\"coilfin\",\"capturedMonsterIds\":[" + captured + "],\"monsterExperience\":[" + experience + "]}");

@@ -1,0 +1,373 @@
+[
+  {
+    "id": "garnetdrake",
+    "finalStage": 5,
+    "ready": true,
+    "stages": [
+      {
+        "stage": 1,
+        "isFinal": false,
+        "evolvesTo": 2,
+        "name": "Garnetdrake",
+        "title": "Garnet Hatchling",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_1/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_1/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_1/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9595972696940104,
+            "visibleBounds": [
+              276,
+              596,
+              491,
+              826
+            ],
+            "sha256": "5060420a58ada95b2e8c613b799c0b975c28ee4e9f2fa5aeaadb907762b7aa9b",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_1/front.png",
+            "spriteName": "garnetdrake_Stage01"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9595972696940104,
+            "visibleBounds": [
+              276,
+              596,
+              491,
+              826
+            ],
+            "sha256": "5060420a58ada95b2e8c613b799c0b975c28ee4e9f2fa5aeaadb907762b7aa9b",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_1/front.png",
+            "spriteName": "garnetdrake_Stage01"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9595972696940104,
+            "visibleBounds": [
+              276,
+              596,
+              491,
+              826
+            ],
+            "sha256": "5060420a58ada95b2e8c613b799c0b975c28ee4e9f2fa5aeaadb907762b7aa9b",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_1/front.png",
+            "spriteName": "garnetdrake_Stage01"
+          }
+        }
+      },
+      {
+        "stage": 2,
+        "isFinal": false,
+        "evolvesTo": 3,
+        "name": "Garnetdrake",
+        "title": "Spire Glider",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_2/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_2/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_2/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9373601277669271,
+            "visibleBounds": [
+              214,
+              556,
+              554,
+              828
+            ],
+            "sha256": "9a0294d2854205449eb8857ad0c6d47b0a7c33c669ac2e655e2de90c3f559989",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_2/front.png",
+            "spriteName": "garnetdrake_Stage02"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9373601277669271,
+            "visibleBounds": [
+              214,
+              556,
+              554,
+              828
+            ],
+            "sha256": "9a0294d2854205449eb8857ad0c6d47b0a7c33c669ac2e655e2de90c3f559989",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_2/front.png",
+            "spriteName": "garnetdrake_Stage02"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9373601277669271,
+            "visibleBounds": [
+              214,
+              556,
+              554,
+              828
+            ],
+            "sha256": "9a0294d2854205449eb8857ad0c6d47b0a7c33c669ac2e655e2de90c3f559989",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_2/front.png",
+            "spriteName": "garnetdrake_Stage02"
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "isFinal": false,
+        "evolvesTo": 4,
+        "name": "Garnetdrake",
+        "title": "Ridge Drake",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_3/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_3/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_3/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8808263142903646,
+            "visibleBounds": [
+              152,
+              498,
+              616,
+              827
+            ],
+            "sha256": "3b1e2299726094ccd3ab7321acfdfccc27a523cb1cc3d0e885b5d22167d3a517",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_3/front.png",
+            "spriteName": "garnetdrake_Stage03"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8808263142903646,
+            "visibleBounds": [
+              152,
+              498,
+              616,
+              827
+            ],
+            "sha256": "3b1e2299726094ccd3ab7321acfdfccc27a523cb1cc3d0e885b5d22167d3a517",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_3/front.png",
+            "spriteName": "garnetdrake_Stage03"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8808263142903646,
+            "visibleBounds": [
+              152,
+              498,
+              616,
+              827
+            ],
+            "sha256": "3b1e2299726094ccd3ab7321acfdfccc27a523cb1cc3d0e885b5d22167d3a517",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_3/front.png",
+            "spriteName": "garnetdrake_Stage03"
+          }
+        }
+      },
+      {
+        "stage": 4,
+        "isFinal": false,
+        "evolvesTo": 5,
+        "name": "Garnetdrake",
+        "title": "Garnet Wyre",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_4/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_4/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_4/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.7993685404459635,
+            "visibleBounds": [
+              119,
+              346,
+              646,
+              828
+            ],
+            "sha256": "ba0e55c553dda53f324e8d5c0f9c07bfd3d454e920fec1913cf605584520036b",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_4/front.png",
+            "spriteName": "garnetdrake_Stage04"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.7993685404459635,
+            "visibleBounds": [
+              119,
+              346,
+              646,
+              828
+            ],
+            "sha256": "ba0e55c553dda53f324e8d5c0f9c07bfd3d454e920fec1913cf605584520036b",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_4/front.png",
+            "spriteName": "garnetdrake_Stage04"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.7993685404459635,
+            "visibleBounds": [
+              119,
+              346,
+              646,
+              828
+            ],
+            "sha256": "ba0e55c553dda53f324e8d5c0f9c07bfd3d454e920fec1913cf605584520036b",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_4/front.png",
+            "spriteName": "garnetdrake_Stage04"
+          }
+        }
+      },
+      {
+        "stage": 5,
+        "isFinal": true,
+        "evolvesTo": null,
+        "name": "Garnetdrake",
+        "title": "Crimson Dragon",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_5/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_5/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_5/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.6807632446289062,
+            "visibleBounds": [
+              87,
+              191,
+              682,
+              828
+            ],
+            "sha256": "5f4edc4830f257bad1bf66163f0ff9db9c59668761626b201bf886ffe44e0844",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_5/front.png",
+            "spriteName": "garnetdrake_Stage05"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.6807632446289062,
+            "visibleBounds": [
+              87,
+              191,
+              682,
+              828
+            ],
+            "sha256": "5f4edc4830f257bad1bf66163f0ff9db9c59668761626b201bf886ffe44e0844",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_5/front.png",
+            "spriteName": "garnetdrake_Stage05"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.6807632446289062,
+            "visibleBounds": [
+              87,
+              191,
+              682,
+              828
+            ],
+            "sha256": "5f4edc4830f257bad1bf66163f0ff9db9c59668761626b201bf886ffe44e0844",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garnetdrake/stage_5/front.png",
+            "spriteName": "garnetdrake_Stage05"
+          }
+        }
+      }
+    ],
+    "name": "Garnetdrake",
+    "identitySource": "tools/artwork/common-world-families/dragonspire-aerie.png",
+    "element": "dragonic",
+    "worldId": "dragonspire-aerie"
+  }
+]

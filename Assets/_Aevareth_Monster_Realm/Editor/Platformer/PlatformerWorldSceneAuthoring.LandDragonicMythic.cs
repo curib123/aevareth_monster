@@ -89,6 +89,11 @@ namespace Aevareth.Editor
             => AuthorWildHabitats("neonvault-sanctum", MapElement.Tech, MonsterCanonicalSpriteAuthoring.TechRosterIds,
                 "voltsable", 55, new[] { 63.15f, 88.85f, 139.15f, 193.35f, 224.65f }, alternateApproach: true);
 
+        [MenuItem("Tools/Aevareth/Platformer/Author Dragonspire Wild Habitats")]
+        public static void AuthorDragonspireWildHabitats()
+            => AuthorWildHabitats("dragonspire-aerie", MapElement.Dragonic, MonsterCanonicalSpriteAuthoring.DragonicRosterIds,
+                "garnetdrake", 71, new[] { 63.15f, 88.85f, 139.15f, 193.35f, 224.65f }, alternateApproach: true);
+
         private static void AuthorWildHabitats(string id, MapElement element, string[] families, string bossId,
             int firstLevel, float[] habitatX, bool alternateApproach = false)
         {

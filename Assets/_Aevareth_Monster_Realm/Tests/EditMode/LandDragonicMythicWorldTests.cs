@@ -85,21 +85,25 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(map, Is.Not.Null, NewIds[i]);
                 Assert.That(map.Element, Is.EqualTo((MapElement)(10 + i)));
                 Assert.That(map.MapArt, Is.Not.Null); Assert.That(map.ExplorationArt, Is.Not.Null); Assert.That(map.BattleArt, Is.Not.Null);
-                Assert.That(map.EncounterPool, Has.Length.EqualTo(1));
-                Assert.That(map.EncounterPool[0].Element, Is.EqualTo(map.Element));
-                Assert.That(map.Nodes.Select(node => node.Id), Is.EqualTo(new[] { "arrival", "passage-back", "passage-next-landing", "world-passage" }));
+                int expectedFamilies = map.Element == MapElement.Mythic ? 1 : 5;
+                Assert.That(map.EncounterPool, Has.Length.EqualTo(expectedFamilies), map.Id);
+                Assert.That(map.EncounterPool.Select(monster => monster.Element), Is.All.EqualTo(map.Element), map.Id);
+                var travelNodes = map.Nodes.Where(node => node.Trigger == NodeTrigger.None || node.Trigger == NodeTrigger.Portal).ToArray();
+                Assert.That(travelNodes.Select(node => node.Id), Is.EqualTo(new[] { "arrival", "passage-back", "passage-next-landing", "world-passage" }));
+                Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Boss && node.Id == map.GuardianChallengeNodeId), Is.EqualTo(1));
+                Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Wild && node.StandaloneWildEncounter),
+                    Is.EqualTo(expectedFamilies == 5 ? 5 : 0));
                 foreach (var node in map.Nodes)
                 {
-                    Assert.That(node.Trigger, Is.EqualTo(NodeTrigger.None).Or.EqualTo(NodeTrigger.Portal));
                     Assert.That(node.IsStory, Is.False); Assert.That(node.QuestId, Is.Null.Or.Empty);
                     Assert.That(node.AdventureId, Is.Null.Or.Empty); Assert.That(node.ScenarioEncounterId, Is.Null.Or.Empty);
                     Assert.That(node.StoryPhases, Is.Empty); Assert.That(node.PrerequisiteNodeIds, Is.Empty);
                     Assert.That(node.RequiredStoryFlag, Is.Null.Or.Empty); Assert.That(node.GrantedStoryFlag, Is.Null.Or.Empty);
                     Assert.That(node.AdventureRequiredFlags, Is.Empty);
-                    Assert.That(session.HasNodeEvent(map, node), Is.False);
                     Assert.That(session.IsUnlocked(map, node), Is.True);
                     Assert.That(session.GetQuestObjective(), Is.Empty);
                 }
+                foreach (var node in travelNodes) Assert.That(session.HasNodeEvent(map, node), Is.False);
                 string path = Root + "Scenes/Platformer/" + Names[i] + ".unity";
                 Assert.That(EditorBuildSettings.scenes.Count(scene => scene.enabled && scene.path == path), Is.EqualTo(1));
                 var scene = EditorSceneManager.OpenPreviewScene(path);
@@ -108,7 +112,7 @@ namespace Aevareth.Tests.EditMode
                     var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
                     Assert.That(PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(view.gameObject), Is.EqualTo(Prefab(i)));
                     foreach (var type in ExplorationContentReset.ContentComponents) Assert.That(view.GetComponentsInChildren(type, true), Is.Empty, type.Name);
-                    Assert.That(view.GetComponentsInChildren<PlatformerStoryPoint>(true).Length, Is.EqualTo(4));
+                    Assert.That(view.GetComponentsInChildren<PlatformerStoryPoint>(true).Length, Is.EqualTo(map.Nodes.Length));
                     foreach (var node in map.Nodes) Assert.That(view.SupportsLocation(map.Id, node.Id), Is.True);
                     Assert.That(view.SupportsLocation(map.Id, "future-unauthored-checkpoint"), Is.False);
                     Assert.That(new SerializedObject(view.GetComponent<PlatformerParallax>()).FindProperty("_layers").arraySize, Is.EqualTo(9));

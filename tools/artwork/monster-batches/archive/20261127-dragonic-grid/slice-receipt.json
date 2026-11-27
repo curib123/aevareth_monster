@@ -1,0 +1,288 @@
+{
+  "source": "emerald-dragon-evolution-compendium.png",
+  "sha256": "b502c4ad584117dc3482551d7b7c506d70ca7abc8a48b527abfe2df72afe6ee2",
+  "sourceSize": [
+    1086,
+    1448
+  ],
+  "canvasSize": [
+    768,
+    1024
+  ],
+  "bodyAlpha": 48,
+  "edgeRadius": 2.5,
+  "scale": 1.38,
+  "groundY": 828,
+  "families": [
+    {
+      "id": "garnetdrake",
+      "name": "Emeraldrake",
+      "stage": 1,
+      "sourceVisibleBounds": [
+        58,
+        99,
+        282,
+        287
+      ],
+      "canvasVisibleBounds": [
+        228,
+        568,
+        539,
+        828
+      ],
+      "sha256": "5787def7ec40c26e8c8b846b1d17c2e3467f3176fb8a1855fb4bf98c2a588188"
+    },
+    {
+      "id": "garnetdrake",
+      "name": "Emeraldrake",
+      "stage": 2,
+      "sourceVisibleBounds": [
+        309,
+        50,
+        622,
+        285
+      ],
+      "canvasVisibleBounds": [
+        168,
+        502,
+        600,
+        828
+      ],
+      "sha256": "b4f51709614f7e207d9b153546b7ff087f4371bc5f39ee334d8ccd170802535e"
+    },
+    {
+      "id": "garnetdrake",
+      "name": "Emeraldrake",
+      "stage": 3,
+      "sourceVisibleBounds": [
+        625,
+        5,
+        1071,
+        285
+      ],
+      "canvasVisibleBounds": [
+        76,
+        441,
+        691,
+        828
+      ],
+      "sha256": "7bfb9d8c35119e03418ca1bdac8f95651b8b04b7216e26047d958074cb9cf821"
+    },
+    {
+      "id": "cloudcoil",
+      "name": "Cloudcoil",
+      "stage": 1,
+      "sourceVisibleBounds": [
+        22,
+        346,
+        247,
+        563
+      ],
+      "canvasVisibleBounds": [
+        228,
+        529,
+        539,
+        828
+      ],
+      "sha256": "0fc783b2f99beb46f8745e542797e4459756b41f1550e6dd7bde2fdae528252c"
+    },
+    {
+      "id": "cloudcoil",
+      "name": "Cloudcoil",
+      "stage": 2,
+      "sourceVisibleBounds": [
+        266,
+        308,
+        580,
+        561
+      ],
+      "canvasVisibleBounds": [
+        167,
+        478,
+        601,
+        828
+      ],
+      "sha256": "84323ab4f21cd6f51524fe6f9fa12d61f450525bb64c901db19ef68995655592"
+    },
+    {
+      "id": "cloudcoil",
+      "name": "Cloudcoil",
+      "stage": 3,
+      "sourceVisibleBounds": [
+        598,
+        290,
+        1075,
+        558
+      ],
+      "canvasVisibleBounds": [
+        55,
+        458,
+        714,
+        828
+      ],
+      "sha256": "a06dad22ccbe9bceb461069c7437aee36b7ac2580736eacc5afa6977228d52af"
+    },
+    {
+      "id": "verdantwing",
+      "name": "Verdantwing",
+      "stage": 1,
+      "sourceVisibleBounds": [
+        14,
+        621,
+        238,
+        836
+      ],
+      "canvasVisibleBounds": [
+        228,
+        531,
+        539,
+        828
+      ],
+      "sha256": "e6971fdc4f5d291b81879579c8ec285bea778c377d2d4e05ea2b0174c6c54910"
+    },
+    {
+      "id": "verdantwing",
+      "name": "Verdantwing",
+      "stage": 2,
+      "sourceVisibleBounds": [
+        283,
+        576,
+        611,
+        834
+      ],
+      "canvasVisibleBounds": [
+        157,
+        472,
+        611,
+        828
+      ],
+      "sha256": "81d3bee2c62d1269c29cbc43f73fda3771c23d531d698eefc5212017ce181ea6"
+    },
+    {
+      "id": "verdantwing",
+      "name": "Verdantwing",
+      "stage": 3,
+      "sourceVisibleBounds": [
+        598,
+        527,
+        1082,
+        842
+      ],
+      "canvasVisibleBounds": [
+        49,
+        391,
+        717,
+        828
+      ],
+      "sha256": "a8ec167687e416ab71ce73f3d9e86a8fc30a4d2e5ca41762aa9be7e811dcefc0"
+    },
+    {
+      "id": "jadeplate",
+      "name": "Jadeplate",
+      "stage": 1,
+      "sourceVisibleBounds": [
+        27,
+        913,
+        245,
+        1079
+      ],
+      "canvasVisibleBounds": [
+        233,
+        598,
+        534,
+        828
+      ],
+      "sha256": "153eed2e29cebac0e43ef9accd3bfcfafb3760512175dbdb267c3f2c2ff50acc"
+    },
+    {
+      "id": "jadeplate",
+      "name": "Jadeplate",
+      "stage": 2,
+      "sourceVisibleBounds": [
+        273,
+        873,
+        577,
+        1081
+      ],
+      "canvasVisibleBounds": [
+        174,
+        540,
+        594,
+        828
+      ],
+      "sha256": "b764c2163c28d841a394d513f0e5e5b4ff1e2aced70f975056d08e779a210526"
+    },
+    {
+      "id": "jadeplate",
+      "name": "Jadeplate",
+      "stage": 3,
+      "sourceVisibleBounds": [
+        602,
+        831,
+        1075,
+        1084
+      ],
+      "canvasVisibleBounds": [
+        57,
+        477,
+        710,
+        828
+      ],
+      "sha256": "5ca4c332be73406eed3c0eaad063f2b8183ca3ea3779fe8754f9c1b7e2642ae7"
+    },
+    {
+      "id": "veildrake",
+      "name": "Veildrake",
+      "stage": 1,
+      "sourceVisibleBounds": [
+        29,
+        1154,
+        245,
+        1399
+      ],
+      "canvasVisibleBounds": [
+        234,
+        490,
+        533,
+        828
+      ],
+      "sha256": "a8fe470c3db21fad6c284d01b9d538e1d2ef7c390b5963c0aec10611d6b2c9a4"
+    },
+    {
+      "id": "veildrake",
+      "name": "Veildrake",
+      "stage": 2,
+      "sourceVisibleBounds": [
+        264,
+        1118,
+        565,
+        1412
+      ],
+      "canvasVisibleBounds": [
+        176,
+        423,
+        591,
+        828
+      ],
+      "sha256": "41e86a4034cc95158a54d9638b426992bbc8b2df5a262b91db62a1de6e711862"
+    },
+    {
+      "id": "veildrake",
+      "name": "Veildrake",
+      "stage": 3,
+      "sourceVisibleBounds": [
+        587,
+        1085,
+        1071,
+        1427
+      ],
+      "canvasVisibleBounds": [
+        50,
+        356,
+        718,
+        828
+      ],
+      "sha256": "d561f5a835329995bcc4227e967f3f5a262427fa5e17c2ec53fe1cea7d923964"
+    }
+  ]
+}

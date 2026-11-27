@@ -326,3 +326,13 @@ slice receipt, and prior Voltsable artwork and metadata are in
 
 Voltsable retains the `voltsable` ID for existing owners and the Neonvault
 campaign challenge. Each species has a repeatable wild habitat in the course.
+
+## Dragonspire Aerie Dragonic roster
+
+The uploaded Emerald Dragon Evolution Compendium supplies three active stages
+each for Emeraldrake, Cloudcoil, Verdantwing, Jadeplate, and Veildrake. The source
+sheet, slice receipt, and prior Garnetdrake artwork and metadata are in
+`tools/artwork/monster-batches/archive/20261127-dragonic-grid/`.
+
+Emeraldrake retains the `garnetdrake` ID for existing owners and the Dragonspire
+campaign challenge. Each species has a repeatable wild habitat in the course.

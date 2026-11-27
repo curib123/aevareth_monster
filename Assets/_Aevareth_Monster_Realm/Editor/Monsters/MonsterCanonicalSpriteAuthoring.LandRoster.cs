@@ -21,6 +21,7 @@ namespace Aevareth.Editor
         internal static readonly string[] WoodRosterIds = { "barkhart", "boughowl", "grovetort", "mossleap", "cedarhare" };
         internal static readonly string[] CrystalRosterIds = { "sapphirlynx", "geodepaw", "facetwing", "quartzdrake", "opalume" };
         internal static readonly string[] TechRosterIds = { "circuitbun", "voltsable", "neonraptor", "pulsefin", "bytebell" };
+        internal static readonly string[] DragonicRosterIds = { "garnetdrake", "cloudcoil", "verdantwing", "jadeplate", "veildrake" };
         private const string ExpansionAtlas = AtlasRoot + "element-expansion-01.spriteatlas";
 
         [MenuItem("Tools/Aevareth/Monsters/Bind Terra Crown Land Roster Presentation")]
@@ -49,6 +50,12 @@ namespace Aevareth.Editor
         public static void BindTechRosterPresentation()
             => BindWorldRosterPresentation(MapElement.Tech, TechRosterIds, "voltsable",
                 new[] { "Circuitbun", "Voltsable", "Neonraptor", "Pulsefin", "Bytebell" },
+                AtlasRoot + "element-expansion-02.spriteatlas");
+
+        [MenuItem("Tools/Aevareth/Monsters/Bind Dragonspire Dragonic Roster Presentation")]
+        public static void BindDragonicRosterPresentation()
+            => BindWorldRosterPresentation(MapElement.Dragonic, DragonicRosterIds, "garnetdrake",
+                new[] { "Emeraldrake", "Cloudcoil", "Verdantwing", "Jadeplate", "Veildrake" },
                 AtlasRoot + "element-expansion-02.spriteatlas");
 
         private static void BindWorldRosterPresentation(MapElement element, string[] ids, string originalId, string[] names,
