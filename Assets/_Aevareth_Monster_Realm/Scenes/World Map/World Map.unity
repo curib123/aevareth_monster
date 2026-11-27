@@ -11126,6 +11126,8 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 24319498179642d8a1ccc8ed7767456d, type: 3}
   - {fileID: 21300000, guid: 3418c1e05bc6489e8a9ea608cc719e7c, type: 3}
   - {fileID: 21300000, guid: 149a5bac514c4d24825a87ed48a2a1a6, type: 3}
+  _elementCircleCenter: {x: 0.5, y: 0.22}
+  _terraceCircleCenter: {x: 0.5, y: 0.57}
   _monsterElementIcon: {fileID: 568380559}
   _monsterElementIcons:
   - {fileID: 21300000, guid: 211fdf799827571fad0d61bd9e8ef691, type: 3}
