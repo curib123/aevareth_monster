@@ -5,7 +5,7 @@ the atmosphere graphics, and the monster, shadow, and HUD sockets.
 `MonsterStageSizing` measures the visible body, including for artwork with
 uneven padding. `BattleStageLayout` reserves enough room for the largest
 form at both contacts and uses a fixed Stage 1 size within each viewport.
-Stage 1 targets 0.75× the unscaled fitted silhouette. The shared viewport
+Stage 1 targets 0.80× the unscaled fitted silhouette. The shared viewport
 fit can reduce that target to leave room for Stage 3. Stages 2 and 3 use
 1.3× and 1.5× the resulting Stage 1 size, respectively.
 Near and far positions apply their own perspective scale. Movement during a

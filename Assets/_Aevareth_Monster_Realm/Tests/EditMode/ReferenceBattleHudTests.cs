@@ -40,8 +40,9 @@ namespace Aevareth.Tests.EditMode
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
-        [Test]
-        public void SavedFightersUseTheAuthoredNearAndFarDepthScales()
+        [TestCase(540f, 1f / 1.5f)] // The saved framing reserves room for Stage 3.
+        [TestCase(100f, .80f)] // A smaller reference body leaves room for the full target.
+        public void SavedFightersUseTheAuthoredNearAndFarDepthScales(float referenceExtent, float fittedStageOneScale)
         {
             var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
             try
@@ -60,13 +61,15 @@ namespace Aevareth.Tests.EditMode
                 var stageTwoScale = settings.FindProperty("_referenceStageTwoScale");
                 var stageThreeScale = settings.FindProperty("_referenceStageThreeScale");
                 Assert.That(stage.DirectStrikeFarScale, Is.EqualTo(.64f).Within(.001f));
-                Assert.That(settings.FindProperty("_referenceMonsterExtent").floatValue, Is.EqualTo(540f));
+                var extent = settings.FindProperty("_referenceMonsterExtent");
+                Assert.That(extent.floatValue, Is.EqualTo(540f));
                 Assert.That(settings.FindProperty("_referenceMonsterMagnification").floatValue, Is.EqualTo(3f));
-                const float authoredStageOneScale = .75f;
+                const float authoredStageOneScale = .80f;
                 Assert.That(stageOneScale.floatValue, Is.EqualTo(authoredStageOneScale));
                 Assert.That(stageTwoScale.floatValue, Is.EqualTo(1.3f));
                 Assert.That(stageThreeScale.floatValue, Is.EqualTo(1.5f));
 
+                extent.floatValue = referenceExtent;
                 stageOneScale.floatValue = stageTwoScale.floatValue = stageThreeScale.floatValue = 1f;
                 settings.ApplyModifiedPropertiesWithoutUndo();
                 stage.Configure(map, monster, monster);
@@ -77,8 +80,6 @@ namespace Aevareth.Tests.EditMode
                 stageTwoScale.floatValue = 1.3f;
                 stageThreeScale.floatValue = 1.5f;
                 settings.ApplyModifiedPropertiesWithoutUndo();
-                // At this viewport, Stage 3 uses the full safe silhouette size.
-                float fittedStageOneScale = 1f / stageThreeScale.floatValue;
                 CheckPair(1, 2, 1f, 1.3f);
                 CheckPair(3, 1, 1.5f, 1f);
                 CheckPair(2, 3, 1.3f, 1.5f);
@@ -96,7 +97,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(body.yMin, Is.GreaterThan(lower));
                     Assert.That(body.yMax, Is.LessThan(upper));
                 }
-                Debug.Log($"BATTLE_STAGE_ONE_SIZE: near {nearExtent:F1}; far {farExtent:F1} at 1080x1920.");
+                Debug.Log($"BATTLE_STAGE_ONE_SIZE: reference extent {referenceExtent:F0}, near {nearExtent:F1}, far {farExtent:F1} at 1080x1920.");
                 Assert.That(near.GetComponent<BattleMonsterVisual>().Renderer.sortingOrder,
                     Is.GreaterThan(far.GetComponent<BattleMonsterVisual>().Renderer.sortingOrder));
 
