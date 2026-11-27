@@ -56,7 +56,7 @@ namespace Aevareth.UI
         [Tooltip("Target magnification before the current matchup is fitted inside the battle world.")]
         [SerializeField, Min(1f)] private float _referenceMonsterMagnification = 3f;
         [Tooltip("Fraction of the fitted silhouette used as the Stage 1 size.")]
-        [SerializeField, Range(.1f, 1f)] private float _referenceStageOneScale = .5f;
+        [SerializeField, Range(.1f, 1f)] private float _referenceStageOneScale = .75f;
         [Tooltip("Stage 2 silhouette size relative to Stage 1.")]
         [SerializeField, Min(1f)] private float _referenceStageTwoScale = 1.3f;
         [Tooltip("Stage 3 silhouette size relative to Stage 1.")]

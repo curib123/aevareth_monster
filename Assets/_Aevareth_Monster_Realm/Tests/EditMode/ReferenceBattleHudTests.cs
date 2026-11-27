@@ -62,7 +62,8 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(stage.DirectStrikeFarScale, Is.EqualTo(.64f).Within(.001f));
                 Assert.That(settings.FindProperty("_referenceMonsterExtent").floatValue, Is.EqualTo(540f));
                 Assert.That(settings.FindProperty("_referenceMonsterMagnification").floatValue, Is.EqualTo(3f));
-                Assert.That(stageOneScale.floatValue, Is.EqualTo(.5f));
+                const float authoredStageOneScale = .75f;
+                Assert.That(stageOneScale.floatValue, Is.EqualTo(authoredStageOneScale));
                 Assert.That(stageTwoScale.floatValue, Is.EqualTo(1.3f));
                 Assert.That(stageThreeScale.floatValue, Is.EqualTo(1.5f));
 
@@ -72,10 +73,12 @@ namespace Aevareth.Tests.EditMode
                 float baselineNear = BodyExtent(VisibleBounds(stage, content, near));
                 float baselineFar = BodyExtent(VisibleBounds(stage, content, far));
 
-                stageOneScale.floatValue = .5f;
+                stageOneScale.floatValue = authoredStageOneScale;
                 stageTwoScale.floatValue = 1.3f;
                 stageThreeScale.floatValue = 1.5f;
                 settings.ApplyModifiedPropertiesWithoutUndo();
+                // At this viewport, Stage 3 uses the full safe silhouette size.
+                float fittedStageOneScale = 1f / stageThreeScale.floatValue;
                 CheckPair(1, 2, 1f, 1.3f);
                 CheckPair(3, 1, 1.5f, 1f);
                 CheckPair(2, 3, 1.3f, 1.5f);
@@ -101,9 +104,9 @@ namespace Aevareth.Tests.EditMode
                 {
                     stage.Configure(map, monster, monster, 100, 100, enemyStage, playerStage);
                     Assert.That(BodyExtent(VisibleBounds(stage, content, near)) / baselineNear,
-                        Is.EqualTo(.5f * playerGrowth).Within(.001f));
+                        Is.EqualTo(fittedStageOneScale * playerGrowth).Within(.001f));
                     Assert.That(BodyExtent(VisibleBounds(stage, content, far)) / baselineFar,
-                        Is.EqualTo(.5f * enemyGrowth).Within(.001f));
+                        Is.EqualTo(fittedStageOneScale * enemyGrowth).Within(.001f));
                 }
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }

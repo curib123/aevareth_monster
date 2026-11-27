@@ -6481,7 +6481,7 @@ MonoBehaviour:
   _referenceGroundClearance: 44
   _referenceMonsterExtent: 540
   _referenceMonsterMagnification: 3
-  _referenceStageOneScale: 0.5
+  _referenceStageOneScale: 0.75
   _referenceStageTwoScale: 1.3
   _referenceStageThreeScale: 1.5
   _referenceShadowScale: {x: 1.15, y: 1}
