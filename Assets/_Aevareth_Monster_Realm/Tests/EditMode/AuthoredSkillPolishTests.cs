@@ -10,6 +10,104 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class AuthoredSkillPolishTests
     {
+        [TestCase("dragonic-regal-piledive")]
+        [TestCase("dragonic-keel-drive")]
+        [TestCase("mythic-lastfold-descent")]
+        [TestCase("terra-mesa-overturn")]
+        [TestCase("psychic-echo-palm-series")]
+        public void LeadingMeleeArtReachesTowardEitherReceiverOnlyLateInRelease(string id)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(SkillPresentationPolishAuthoring.PrefabPath(id));
+            var view = Object.Instantiate(prefab);
+            try
+            {
+                var score = view.AuthoredSequence;
+                var stage = (RectTransform)score.transform;
+                stage.anchorMin = stage.anchorMax = Vector2.zero;
+                stage.sizeDelta = new Vector2(1080, 1920);
+                var edge = score.Sprites[1];
+                var reach = edge.MeleeReach;
+                edge.EnemyMeleeReach = Vector2.zero;
+                Assert.That(reach.x, Is.InRange(.01f, 1f));
+                Assert.That(reach.y, Is.InRange(.01f, 1f));
+                Assert.That(score.Sprites.Count(t => t.MeleeReach != Vector2.zero), Is.EqualTo(1));
+                foreach (bool enemy in new[] { false, true })
+                {
+                    var near = new Vector2(290, 580);
+                    var far = new Vector2(820, 930);
+                    var source = enemy ? far : near;
+                    var target = enemy ? near : far;
+                    int direction = enemy ? -1 : 1;
+                    score.ConfigureCasterMotion(Vector2.zero, Vector2.zero, enemy);
+                    Vector2 At(float age, Vector2 extension)
+                    {
+                        edge.MeleeReach = extension;
+                        float time = Mathf.Lerp(edge.Start, edge.End, age);
+                        score.Sample(source, target, time, view.Duration, view.ReleaseTime, view.ContactTime, true, false);
+                        return edge.Image.rectTransform.anchoredPosition;
+                    }
+                    Assert.That(Vector2.Distance(At(.2f, reach), At(.2f, Vector2.zero)), Is.LessThan(.01f));
+                    var difference = At(.97f, reach) - At(.97f, Vector2.zero);
+                    var socket = source + new Vector2(direction * score.EmissionOffset.x, score.EmissionOffset.y);
+                    Assert.That(Vector2.Distance(difference, Vector2.Scale(target - socket, reach)), Is.LessThan(.1f),
+                        id + " should close toward the actual receiver on both axes");
+                }
+            }
+            finally { Object.DestroyImmediate(view.gameObject); }
+        }
+
+        [Test]
+        public void OrbitfallHoldsItsReplacementSilhouetteUpToTheContactHandoff()
+        {
+            var view = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(SkillPresentationPolishAuthoring.PrefabPath("psychic-orbitfall-breaker"));
+            var orbit = view.AuthoredSequence.Sprites[1];
+            Assert.That(orbit.EndAtContact, Is.True);
+            Assert.That(orbit.End, Is.EqualTo(view.ContactTime).Within(.0001f));
+            Assert.That(orbit.Opacity.Evaluate(.99f), Is.GreaterThan(.7f));
+        }
+
+        [Test]
+        public void FarThornsTurnIntoTheDescendingLaneAndKeepTheirNearSidePose()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(SkillPresentationPolishAuthoring.PrefabPath("poison-venom-rupture"));
+            var view = Object.Instantiate(prefab);
+            try
+            {
+                var score = view.AuthoredSequence;
+                var stage = (RectTransform)score.transform;
+                stage.anchorMin = stage.anchorMax = Vector2.zero;
+                stage.sizeDelta = new Vector2(1080, 1920);
+                var edge = score.Sprites[1];
+                var farReach = edge.EnemyMeleeReach;
+                Assert.That(edge.TurnMeleeDownstage, Is.True);
+                Assert.That(farReach.y, Is.GreaterThan(0));
+                foreach (bool enemy in new[] { false, true })
+                {
+                    var near = new Vector2(290, 580);
+                    var far = new Vector2(820, 930);
+                    score.ConfigureCasterMotion(Vector2.zero, Vector2.zero, enemy);
+                    (float height, float angle) Pose(bool withCorrection)
+                    {
+                        edge.EnemyMeleeReach = withCorrection ? farReach : Vector2.zero;
+                        edge.TurnMeleeDownstage = withCorrection;
+                        float time = Mathf.Lerp(edge.Start, edge.End, .98f);
+                        score.Sample(enemy ? far : near, enemy ? near : far, time,
+                            view.Duration, view.ReleaseTime, view.ContactTime, true, false);
+                        return (edge.Image.rectTransform.anchoredPosition.y, edge.Image.rectTransform.localEulerAngles.z);
+                    }
+                    var original = Pose(false);
+                    var tuned = Pose(true);
+                    if (enemy)
+                    {
+                        Assert.That(tuned.height, Is.LessThan(original.height - 10));
+                        Assert.That(Mathf.DeltaAngle(original.angle, tuned.angle), Is.GreaterThan(15));
+                    }
+                    else Assert.That(tuned, Is.EqualTo(original));
+                }
+            }
+            finally { Object.DestroyImmediate(view.gameObject); }
+        }
+
         [TestCaseSource(typeof(SkillPresentationPolishAuthoring), nameof(SkillPresentationPolishAuthoring.SkillIds))]
         public void EightSavedScoresHaveBoundedMotionOriginalBindingsAndSettledEndpoints(string id)
         {

@@ -50269,7 +50269,7 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.56
+      time: 0.59
       value: 0
       inSlope: 0
       outSlope: 0
@@ -50278,7 +50278,16 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.585
+      time: 0.635
+      value: 0.22
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.685
       value: 1
       inSlope: 0
       outSlope: 0
@@ -51458,12 +51467,12 @@ MonoBehaviour:
     Frames:
     - {fileID: 14019355, guid: fca6e371a179e3b44a3cf374196eb2a1, type: 3}
     - {fileID: 513897236, guid: fca6e371a179e3b44a3cf374196eb2a1, type: 3}
-    Anchor: 0
-    Offset: {x: -130, y: 23}
-    Travel: {x: 0, y: 0}
+    Anchor: 2
+    Offset: {x: -36, y: 14}
+    Travel: {x: -31, y: 14}
     Size: {x: 560, y: 560}
     Start: 0.56
-    End: 0.73
+    End: 0.7
     FramesPerSecond: 12
     Loop: 0
     Aim: 0
@@ -51546,7 +51555,16 @@ MonoBehaviour:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 22
+        value: 15
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.64
+        value: 7
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -51555,7 +51573,7 @@ MonoBehaviour:
         outWeight: 0
       - serializedVersion: 3
         time: 1
-        value: 22
+        value: 0
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -51609,6 +51627,15 @@ MonoBehaviour:
         outWeight: 0
       - serializedVersion: 3
         time: 0.15
+        value: 0.9
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.73
         value: 1
         inSlope: 0
         outSlope: 0
@@ -51617,8 +51644,8 @@ MonoBehaviour:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.8
-        value: 1
+        time: 0.94
+        value: 0.77
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -51627,7 +51654,7 @@ MonoBehaviour:
         outWeight: 0
       - serializedVersion: 3
         time: 1
-        value: 0
+        value: 0.34
         inSlope: 0
         outSlope: 0
         tangentMode: 0

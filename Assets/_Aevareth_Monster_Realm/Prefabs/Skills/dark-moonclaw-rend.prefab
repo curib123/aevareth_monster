@@ -50412,6 +50412,7 @@ MonoBehaviour:
     Aim: 0
     IndependentFlight: 0
     FlightLaneHeight: 0
+    MeleeReach: {x: 0, y: 0}
     Scale:
       serializedVersion: 2
       m_Curve:
@@ -50599,6 +50600,7 @@ MonoBehaviour:
     Aim: 0
     IndependentFlight: 0
     FlightLaneHeight: 0
+    MeleeReach: {x: 0.39, y: 0.88}
     Scale:
       serializedVersion: 2
       m_Curve:
@@ -50738,7 +50740,7 @@ MonoBehaviour:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.86
+        time: 0.93
         value: 1
         inSlope: 0
         outSlope: 0

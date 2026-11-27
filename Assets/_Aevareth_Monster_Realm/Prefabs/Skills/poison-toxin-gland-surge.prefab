@@ -668,10 +668,10 @@ ParticleSystem:
     angle: 25
     length: 5
     boxThickness: {x: 0, y: 0, z: 0}
-    radiusThickness: 0.38
+    radiusThickness: 0.28
     donutRadius: 0.2
     m_Position: {x: 0, y: 0, z: 0}
-    m_Rotation: {x: 0, y: 0, z: 42}
+    m_Rotation: {x: 0, y: 0, z: 23}
     m_Scale: {x: 1, y: 1, z: 1}
     placementMode: 0
     m_MeshMaterialIndex: 0
@@ -751,7 +751,7 @@ ParticleSystem:
     sphericalDirectionAmount: 0
     randomPositionAmount: 0
     radius:
-      value: 62.3168
+      value: 55
       mode: 0
       spread: 0
       speed:
@@ -808,7 +808,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
     arc:
-      value: 86
+      value: 110
       mode: 0
       spread: 0
       speed:
@@ -1384,8 +1384,8 @@ ParticleSystem:
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 0.6338, g: 0.8782, b: 0.212, a: 0.96}
-        key1: {r: 0.40800002, g: 0.524, b: 0.16, a: 0.8448}
+        key0: {r: 0.87, g: 0.92, b: 0.37, a: 0.94}
+        key1: {r: 0.48, g: 0.69, b: 0.2, a: 0.8554}
         key2: {r: 0, g: 0, b: 0, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
@@ -1393,7 +1393,7 @@ ParticleSystem:
         key6: {r: 0, g: 0, b: 0, a: 0}
         key7: {r: 0, g: 0, b: 0, a: 0}
         ctime0: 0
-        ctime1: 65535
+        ctime1: 46530
         ctime2: 0
         ctime3: 0
         ctime4: 0
@@ -1401,7 +1401,7 @@ ParticleSystem:
         ctime6: 0
         ctime7: 0
         atime0: 0
-        atime1: 22937
+        atime1: 28835
         atime2: 65535
         atime3: 0
         atime4: 0
@@ -17767,8 +17767,8 @@ ParticleSystem:
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 0.68060005, g: 0.9034, b: 0.284, a: 0.7}
-        key1: {r: 0.6, g: 0.86, b: 0.16, a: 0.616}
+        key0: {r: 0.76, g: 0.36, b: 0.66, a: 0.96}
+        key1: {r: 0.32, g: 0.14, b: 0.41, a: 0.8736}
         key2: {r: 0, g: 0, b: 0, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
@@ -17776,7 +17776,7 @@ ParticleSystem:
         key6: {r: 0, g: 0, b: 0, a: 0}
         key7: {r: 0, g: 0, b: 0, a: 0}
         ctime0: 0
-        ctime1: 65535
+        ctime1: 46530
         ctime2: 0
         ctime3: 0
         ctime4: 0
@@ -17784,7 +17784,7 @@ ParticleSystem:
         ctime6: 0
         ctime7: 0
         atime0: 0
-        atime1: 22937
+        atime1: 28835
         atime2: 65535
         atime3: 0
         atime4: 0

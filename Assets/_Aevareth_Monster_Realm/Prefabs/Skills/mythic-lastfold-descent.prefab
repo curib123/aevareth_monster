@@ -21199,8 +21199,8 @@ ParticleSystem:
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 0.7464, g: 0.7241, b: 0.77379996, a: 0.9}
-        key1: {r: 0.92, g: 0.69, b: 0.78, a: 0.792}
+        key0: {r: 0.24, g: 0.52, b: 0.52, a: 0.98}
+        key1: {r: 0.44, g: 0.29, b: 0.43, a: 0.89180005}
         key2: {r: 0, g: 0, b: 0, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
@@ -21208,7 +21208,7 @@ ParticleSystem:
         key6: {r: 0, g: 0, b: 0, a: 0}
         key7: {r: 0, g: 0, b: 0, a: 0}
         ctime0: 0
-        ctime1: 65535
+        ctime1: 46530
         ctime2: 0
         ctime3: 0
         ctime4: 0
@@ -21216,7 +21216,7 @@ ParticleSystem:
         ctime6: 0
         ctime7: 0
         atime0: 0
-        atime1: 22937
+        atime1: 28835
         atime2: 65535
         atime3: 0
         atime4: 0
@@ -25395,10 +25395,10 @@ ParticleSystem:
     angle: 25
     length: 5
     boxThickness: {x: 0, y: 0, z: 0}
-    radiusThickness: 0.38
+    radiusThickness: 0.36
     donutRadius: 0.2
     m_Position: {x: 0, y: 0, z: 0}
-    m_Rotation: {x: 0, y: 0, z: -85}
+    m_Rotation: {x: 0, y: 0, z: -92}
     m_Scale: {x: 1, y: 1, z: 1}
     placementMode: 0
     m_MeshMaterialIndex: 0
@@ -25478,7 +25478,7 @@ ParticleSystem:
     sphericalDirectionAmount: 0
     randomPositionAmount: 0
     radius:
-      value: 122.35599
+      value: 70
       mode: 0
       spread: 0
       speed:
@@ -25535,7 +25535,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
     arc:
-      value: 62
+      value: 86
       mode: 0
       spread: 0
       speed:
@@ -26111,8 +26111,8 @@ ParticleSystem:
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 0.84720004, g: 0.7043, b: 0.77739996, a: 0.96}
-        key1: {r: 0.62, g: 0.514, b: 0.58, a: 0.8448}
+        key0: {r: 0.94, g: 0.69, b: 0.71, a: 0.94}
+        key1: {r: 0.39, g: 0.62, b: 0.6, a: 0.8554}
         key2: {r: 0, g: 0, b: 0, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
@@ -26120,7 +26120,7 @@ ParticleSystem:
         key6: {r: 0, g: 0, b: 0, a: 0}
         key7: {r: 0, g: 0, b: 0, a: 0}
         ctime0: 0
-        ctime1: 65535
+        ctime1: 46530
         ctime2: 0
         ctime3: 0
         ctime4: 0
@@ -26128,7 +26128,7 @@ ParticleSystem:
         ctime6: 0
         ctime7: 0
         atime0: 0
-        atime1: 22937
+        atime1: 28835
         atime2: 65535
         atime3: 0
         atime4: 0
@@ -30630,6 +30630,7 @@ MonoBehaviour:
     Aim: 0
     IndependentFlight: 0
     FlightLaneHeight: 0
+    MeleeReach: {x: 0, y: 0}
     Scale:
       serializedVersion: 2
       m_Curve:
@@ -30808,6 +30809,7 @@ MonoBehaviour:
     Aim: 0
     IndependentFlight: 0
     FlightLaneHeight: 0
+    MeleeReach: {x: 0.43, y: 0.88}
     Scale:
       serializedVersion: 2
       m_Curve:
@@ -31013,6 +31015,7 @@ MonoBehaviour:
     Aim: 0
     IndependentFlight: 0
     FlightLaneHeight: 0
+    MeleeReach: {x: 0, y: 0}
     Scale:
       serializedVersion: 2
       m_Curve:
@@ -31189,7 +31192,7 @@ MonoBehaviour:
     AlignToTravel: 0
     AboveCaster: 0
     Anchor: 1
-    Offset: {x: 0, y: 0}
+    Offset: {x: -62, y: 7}
     Start: 0.56
     End: 0.6664
   - System: {fileID: 6013357522378796732}
@@ -31202,7 +31205,7 @@ MonoBehaviour:
     AlignToTravel: 0
     AboveCaster: 0
     Anchor: 1
-    Offset: {x: 0, y: 0}
+    Offset: {x: -50, y: 6}
     Start: 0.56
     End: 0.60040003
   - System: {fileID: 8395598768761703967}
@@ -31228,7 +31231,7 @@ MonoBehaviour:
     AlignToTravel: 0
     AboveCaster: 0
     Anchor: 1
-    Offset: {x: 0, y: 0}
+    Offset: {x: -42, y: -6}
     Start: 0.56
     End: 0.73440003
   - System: {fileID: 3682665608236035731}

@@ -11483,8 +11483,8 @@ MonoBehaviour:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.15
-        value: 1
+        time: 0.2
+        value: 0.63
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -11492,8 +11492,17 @@ MonoBehaviour:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.9
-        value: 1
+        time: 0.6
+        value: 0.56
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.85
+        value: 0.54
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -11502,7 +11511,7 @@ MonoBehaviour:
         outWeight: 0
       - serializedVersion: 3
         time: 1
-        value: 0.85
+        value: 0.37
         inSlope: 0
         outSlope: 0
         tangentMode: 0

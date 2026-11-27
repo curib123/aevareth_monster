@@ -17133,7 +17133,7 @@ ParticleSystem:
     startRotation:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.7853982
+      scalar: -0
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -17956,8 +17956,8 @@ ParticleSystem:
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 0.8972, g: 0.5978, b: 0.98620003, a: 0.7}
-        key1: {r: 0.86, g: 0.48, b: 0.98, a: 0.616}
+        key0: {r: 0.39, g: 0.22, b: 0.59, a: 0.97}
+        key1: {r: 0.57, g: 0.32, b: 0.62, a: 0.8827}
         key2: {r: 0, g: 0, b: 0, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
@@ -17965,7 +17965,7 @@ ParticleSystem:
         key6: {r: 0, g: 0, b: 0, a: 0}
         key7: {r: 0, g: 0, b: 0, a: 0}
         ctime0: 0
-        ctime1: 65535
+        ctime1: 46530
         ctime2: 0
         ctime3: 0
         ctime4: 0
@@ -17973,7 +17973,7 @@ ParticleSystem:
         ctime6: 0
         ctime7: 0
         atime0: 0
-        atime1: 22937
+        atime1: 28835
         atime2: 65535
         atime3: 0
         atime4: 0
@@ -22868,8 +22868,8 @@ ParticleSystem:
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 0.87560004, g: 0.5294, b: 0.98260003, a: 0.96}
-        key1: {r: 0.572, g: 0.304, b: 0.684, a: 0.8448}
+        key0: {r: 0.98, g: 0.76, b: 0.91, a: 0.91}
+        key1: {r: 0.56, g: 0.4, b: 0.81, a: 0.8281}
         key2: {r: 0, g: 0, b: 0, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
@@ -22877,7 +22877,7 @@ ParticleSystem:
         key6: {r: 0, g: 0, b: 0, a: 0}
         key7: {r: 0, g: 0, b: 0, a: 0}
         ctime0: 0
-        ctime1: 65535
+        ctime1: 46530
         ctime2: 0
         ctime3: 0
         ctime4: 0
@@ -22885,7 +22885,7 @@ ParticleSystem:
         ctime6: 0
         ctime7: 0
         atime0: 0
-        atime1: 22937
+        atime1: 28835
         atime2: 65535
         atime3: 0
         atime4: 0

@@ -20540,6 +20540,9 @@ MonoBehaviour:
     Aim: 0
     IndependentFlight: 0
     FlightLaneHeight: 0
+    MeleeReach: {x: 0, y: 0}
+    EnemyMeleeReach: {x: 0, y: 0}
+    TurnMeleeDownstage: 0
     Scale:
       serializedVersion: 2
       m_Curve:
@@ -20718,6 +20721,9 @@ MonoBehaviour:
     Aim: 0
     IndependentFlight: 0
     FlightLaneHeight: 0
+    MeleeReach: {x: 0, y: 0}
+    EnemyMeleeReach: {x: 0.32, y: 0.2}
+    TurnMeleeDownstage: 1
     Scale:
       serializedVersion: 2
       m_Curve:
@@ -20923,6 +20929,9 @@ MonoBehaviour:
     Aim: 0
     IndependentFlight: 0
     FlightLaneHeight: 0
+    MeleeReach: {x: 0, y: 0}
+    EnemyMeleeReach: {x: 0, y: 0}
+    TurnMeleeDownstage: 0
     Scale:
       serializedVersion: 2
       m_Curve:

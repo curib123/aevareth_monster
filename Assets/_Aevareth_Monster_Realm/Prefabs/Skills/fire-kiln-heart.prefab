@@ -5009,6 +5009,7 @@ MonoBehaviour:
   Glows: []
   GlowMinimumQuality: 1
   EffectScale: 1
+  SelfFeedbackInset: 0.055
   CasterAnimatesAfterContact: 0
   CasterLift:
     serializedVersion: 2
@@ -5548,6 +5549,9 @@ MonoBehaviour:
     Aim: 0
     IndependentFlight: 0
     FlightLaneHeight: 0
+    MeleeReach: {x: 0, y: 0}
+    EnemyMeleeReach: {x: 0, y: 0}
+    TurnMeleeDownstage: 0
     Scale:
       serializedVersion: 2
       m_Curve:
@@ -5735,6 +5739,9 @@ MonoBehaviour:
     Aim: 0
     IndependentFlight: 0
     FlightLaneHeight: 0
+    MeleeReach: {x: 0, y: 0}
+    EnemyMeleeReach: {x: 0, y: 0}
+    TurnMeleeDownstage: 0
     Scale:
       serializedVersion: 2
       m_Curve:
@@ -6164,14 +6171,16 @@ MonoBehaviour:
     - {fileID: -502015454, guid: 4fe43907401d2d54dacdbb07f31c5c82, type: 3}
     Position: {x: 0, y: 0}
     Size: {x: 250, y: 250}
+    IdleScale: 0.34
+    IdleHeadOffsetX: -1.3
     MinimumHits: 1
     FramesPerSecond: 5
     Phase: 0
-    Bob: 2
+    Bob: 0.6
     Sway: 1
     Drift: {x: 0, y: 0}
     CycleSeconds: 2
-    Opacity: 0.9
+    Opacity: 0.7
     ScalePulse: 0
     OpacityPulse: 0
   Reaction: {fileID: 5843125116964973047}
@@ -6435,7 +6444,7 @@ RectTransform:
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 250, y: 250}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0.5, y: 0.76}
 --- !u!222 &1875345157565802638
 CanvasRenderer:
   m_ObjectHideFlags: 0

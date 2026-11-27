@@ -21009,6 +21009,9 @@ MonoBehaviour:
     Aim: 0
     IndependentFlight: 0
     FlightLaneHeight: 0
+    MeleeReach: {x: 0, y: 0}
+    EnemyMeleeReach: {x: 0, y: 0}
+    TurnMeleeDownstage: 0
     Scale:
       serializedVersion: 2
       m_Curve:
@@ -21179,7 +21182,7 @@ MonoBehaviour:
       m_RotationOrder: 4
   - Image: {fileID: 1190897892697750575}
     Suppressed: 0
-    EndAtContact: 0
+    EndAtContact: 1
     Frames:
     - {fileID: 582720223, guid: 2126f53fef99b26479a1b54f9afa3702, type: 3}
     - {fileID: 1390049803, guid: 2126f53fef99b26479a1b54f9afa3702, type: 3}
@@ -21190,12 +21193,15 @@ MonoBehaviour:
     Travel: {x: 0, y: 0}
     Size: {x: 740, y: 740}
     Start: 0.28
-    End: 0.54
-    FramesPerSecond: 5.9171596
+    End: 0.56
+    FramesPerSecond: 5.494506
     Loop: 0
     Aim: 0
     IndependentFlight: 0
     FlightLaneHeight: 0
+    MeleeReach: {x: 0, y: 0}
+    EnemyMeleeReach: {x: 0, y: 0}
+    TurnMeleeDownstage: 1
     Scale:
       serializedVersion: 2
       m_Curve:
@@ -21354,7 +21360,7 @@ MonoBehaviour:
         outWeight: 0
       - serializedVersion: 3
         time: 1
-        value: 0
+        value: 0.8
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -21381,6 +21387,9 @@ MonoBehaviour:
     Aim: 0
     IndependentFlight: 0
     FlightLaneHeight: 0
+    MeleeReach: {x: 0, y: 0}
+    EnemyMeleeReach: {x: 0, y: 0}
+    TurnMeleeDownstage: 0
     Scale:
       serializedVersion: 2
       m_Curve:
@@ -21566,6 +21575,9 @@ MonoBehaviour:
     Aim: 0
     IndependentFlight: 0
     FlightLaneHeight: 0
+    MeleeReach: {x: 0, y: 0}
+    EnemyMeleeReach: {x: 0, y: 0}
+    TurnMeleeDownstage: 0
     Scale:
       serializedVersion: 2
       m_Curve:

@@ -14,6 +14,46 @@ namespace Aevareth.Tests.EditMode
         private static BattleSkillPresentation Prefab(string id) =>
             AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>("Assets/_Aevareth_Monster_Realm/Prefabs/Skills/" + id + ".prefab");
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void KilnHeartIdleOrbFitsTheCrownAndRetainsItsFullReaction(bool enemy)
+        {
+            var instance = Object.Instantiate(Prefab("fire-kiln-heart"));
+            try
+            {
+                Assert.That(instance.AuthoredSequence.SelfFeedbackInset, Is.InRange(.05f, .065f),
+                    "The activation word needs space on the opposite side of the furnace.");
+                var art = instance.GetComponentInChildren<SkillPersistentArtwork>(true);
+                var loop = art.Loops.Single();
+                // Production HUD width is 1080. These local bounds place the pawns at their near/far anchors.
+                float minX = enemy ? -864f : -308f;
+                float maxX = enemy ? 216f : 772f;
+                art.Fit(400, enemy, 180, 3, minX + 16, maxX - 16);
+                art.SetCounter(4);
+                art.Sample(0, true, false);
+                float idleWidth = loop.Image.rectTransform.rect.width;
+                float outward = loop.Image.rectTransform.anchoredPosition.x * (enemy ? 1f : -1f);
+                Assert.That(outward - idleWidth * .36f, Is.GreaterThan(95f),
+                    "Visible furnace pixels must clear a centered six-letter contact label at 360 px.");
+                Assert.That(outward + idleWidth * .5f, Is.LessThanOrEqualTo((enemy ? maxX : -minX) - 16f + .01f));
+                Assert.That(loop.Image.color.a, Is.InRange(.6f, .8f));
+                art.HitCue = null;
+                art.React();
+                art.Sample(0, true, false);
+                Assert.That(art.Reaction.enabled, Is.True);
+                float reactionWidth = art.Reaction.rectTransform.rect.width;
+                Assert.That(idleWidth / reactionWidth, Is.InRange(.3f, .4f));
+                Assert.That(art.Reaction.rectTransform.anchoredPosition.x, Is.Zero.Within(.01f));
+                Assert.That(loop.Image.rectTransform.anchoredPosition.y, Is.LessThan(art.Reaction.rectTransform.anchoredPosition.y));
+                // Existing prefabs serialized before IdleScale keep their full fitted size.
+                loop.IdleScale = 0f;
+                art.SetCounter(5);
+                art.Sample(0, true, false);
+                Assert.That(loop.Image.rectTransform.rect.width, Is.EqualTo(reactionWidth).Within(.01f));
+            }
+            finally { Object.DestroyImmediate(instance.gameObject); }
+        }
+
         [Test] public void EverySkillPrefabCarriesItsAuthoredCastAndPersistentScale()
         {
             foreach (var entry in SkillEffectScaleAuthoring.Scales)

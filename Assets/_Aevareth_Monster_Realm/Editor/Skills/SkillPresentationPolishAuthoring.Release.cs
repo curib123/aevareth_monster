@@ -74,6 +74,50 @@ namespace Aevareth.Editor
             SkillImpactFramesAuthoring.Remove(owner, skill);
             RefineRelease(owner, skill, spec);
             RefineContact(owner, skill, spec);
+            ApplyWorldReview(owner, skill);
+        }
+
+        private static bool ApplyWorldReview(BattleSkillPresentation owner, BattleSkill skill)
+        {
+            bool changed = RefineCoastSkyIceRelease(owner);
+            changed |= ApplyWorldContrast(owner, skill);
+            changed |= RefineRemainingWorldContrast(owner, skill);
+            changed |= RefineDirectReach(owner, skill);
+            return changed;
+        }
+
+        [MenuItem("Tools/Aevareth/Skills/Apply World Battle Camera Corrections")]
+        public static void ApplyWorldBattleCameraCorrections()
+        {
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            const string label = "aevareth-world-camera-correction";
+            var requested = (Environment.GetEnvironmentVariable("AEVARETH_WORLD_SKILL_IDS") ?? "")
+                .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+                .Select(id => id.Trim()).ToHashSet(StringComparer.Ordinal);
+            var unknown = requested.Except(BattleSkills.All.Select(skill => skill.Id)).ToArray();
+            if (unknown.Length > 0)
+                throw new ArgumentException("Unknown skill IDs: " + string.Join(", ", unknown));
+            int saved = 0;
+            foreach (var skill in BattleSkills.All)
+            {
+                string path = PrefabPath(skill.Id);
+                var asset = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                var labels = AssetDatabase.GetLabels(asset);
+                if (requested.Count > 0 ? !requested.Contains(skill.Id) : labels.Contains(label)) continue;
+                var root = PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    if (!ApplyWorldReview(root.GetComponent<BattleSkillPresentation>(), skill)) continue;
+                    if (PrefabUtility.SaveAsPrefabAsset(root, path) == null) throw new InvalidOperationException(path);
+                }
+                finally { PrefabUtility.UnloadPrefabContents(root); }
+                AssetDatabase.SetLabels(AssetDatabase.LoadAssetAtPath<GameObject>(path), labels.Append(label).Distinct().ToArray());
+                saved++;
+            }
+            AssetDatabase.SaveAssets();
+            Debug.Log($"World battle camera corrections saved {saved} skill prefabs.");
         }
 
         // All times are local to the existing release/contact window. The score owns the results in the Inspector.
