@@ -7,7 +7,8 @@ namespace Aevareth.Core
     /// <summary>Owns default journey documents; explicit Editor tests use only project Temp storage.</summary>
     public static class JourneySavePaths
     {
-        public const string ProductTitle = "GodMon: Monsters of the Gods";
+        public const string ProductTitle = "GodMon Monsters of the Gods";
+        internal const string PreviousProductTitle = "GodMon: Monsters of the Gods";
         internal const string LegacyDesktopProduct = "aevareth_monster";
         internal const string LegacyDesktopCompany = "DefaultCompany";
 
@@ -53,7 +54,7 @@ namespace Aevareth.Core
         }
 
         internal static bool UsesLegacyDesktopIdentity(string company, string product) =>
-            company == LegacyDesktopCompany && product == ProductTitle;
+            company == LegacyDesktopCompany && (product == ProductTitle || product == PreviousProductTitle);
 
         internal static string ResolveDesktopDirectory(string directory, string company, string product, bool macPlayer)
         {

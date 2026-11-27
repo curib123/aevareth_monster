@@ -1,6 +1,6 @@
 # Save system: autosave, New Game, Load Game and portable saves
 
-GodMon: Monsters of the Gods saves offline. Nothing in this system needs a
+GodMon Monsters of the Gods saves offline. Nothing in this system needs a
 network or broad Android storage permissions.
 
 ## Ownership
@@ -18,10 +18,11 @@ network or broad Android storage permissions.
 There is no second persistence system. Portable saves copy the two canonical
 documents byte-for-byte; the world document's schema is versioned by `WorldSession.CurrentSaveVersion`.
 
-The title change keeps desktop journey documents and backups in the original
-`aevareth_monster` data directory. On Windows, missing presentation settings
-are carried forward once from the prior Unity preference location. Android keeps
-the `com.DefaultCompany.aevareth_monster` package and its app data directory.
+Both GodMon title versions use the original `aevareth_monster` directory for
+desktop journey documents and backups. On Windows, a missing presentation setting
+is carried forward from the most recent prior Unity preference location that
+contains it. Android keeps the `com.DefaultCompany.aevareth_monster` package and
+its app data directory.
 
 ## Autosave
 

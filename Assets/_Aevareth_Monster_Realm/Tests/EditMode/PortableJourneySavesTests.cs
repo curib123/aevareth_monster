@@ -434,7 +434,7 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void TheNewProductTitleKeepsExistingJourneyStorageAndAndroidPackage()
         {
-            Assert.That(PlayerSettings.productName, Is.EqualTo("GodMon: Monsters of the Gods"));
+            Assert.That(PlayerSettings.productName, Is.EqualTo("GodMon Monsters of the Gods"));
             Assert.That(PlayerSettings.GetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android),
                 Is.EqualTo("com.DefaultCompany.aevareth_monster"));
 
@@ -450,10 +450,14 @@ namespace Aevareth.Tests.EditMode
             string Resolve(string directory, string product, bool macPlayer = false) =>
                 (string)resolve.Invoke(null, new object[] { directory, company, product, macPlayer });
             Assert.That(Resolve(newDirectory, "Isolated playtest"), Is.EqualTo(newDirectory));
-            var rebranded = new SaveLocation(Resolve(newDirectory, PlayerSettings.productName), false);
-            Assert.That(rebranded.Directory, Is.EqualTo(oldDirectory));
-            Assert.That(File.ReadAllText(rebranded.ProfilePath), Is.EqualTo(Profile));
-            Assert.That(File.ReadAllText(rebranded.WorldPath), Is.EqualTo(World));
+            Assert.That(Resolve(oldDirectory, "aevareth_monster"), Is.EqualTo(oldDirectory));
+            foreach (string title in new[] { PlayerSettings.productName, "GodMon: Monsters of the Gods" })
+            {
+                var rebranded = new SaveLocation(Resolve(newDirectory, title), false);
+                Assert.That(rebranded.Directory, Is.EqualTo(oldDirectory));
+                Assert.That(File.ReadAllText(rebranded.ProfilePath), Is.EqualTo(Profile));
+                Assert.That(File.ReadAllText(rebranded.WorldPath), Is.EqualTo(World));
+            }
 
             string macDirectory = Path.Combine(_root, "unity.DefaultCompany.new-title");
             Assert.That(Resolve(macDirectory, PlayerSettings.productName, macPlayer: true), Is.EqualTo(oldDirectory));

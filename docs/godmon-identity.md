@@ -1,4 +1,4 @@
-# GodMon: Monsters of the Gods
+# GodMon Monsters of the Gods
 
 The game title appears in the player settings and on the authored title screens.
 Aevareth remains the name of the world. The package identifiers and journey

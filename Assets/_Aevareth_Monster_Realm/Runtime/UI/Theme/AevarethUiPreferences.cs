@@ -29,11 +29,15 @@ namespace Aevareth.UI
             const string root = @"Software\";
 #endif
             if (!JourneySavePaths.UsesLegacyDesktopIdentity(Application.companyName, Application.productName)) return;
-            string path = root + JourneySavePaths.LegacyDesktopCompany + @"\" + JourneySavePaths.LegacyDesktopProduct;
+            string path = root + JourneySavePaths.LegacyDesktopCompany + @"\";
+            string previousPath = path + JourneySavePaths.PreviousProductTitle;
+            string originalPath = path + JourneySavePaths.LegacyDesktopProduct;
             bool imported = false;
             foreach (string key in new[] { MutedKey, ReducedMotionKey, ReducedFlashKey, UiVolumeKey, MusicVolumeKey, WorldSfxVolumeKey })
             {
-                if (PlayerPrefs.HasKey(key) || !TryReadLegacyPreference(path, key, out int value)) continue;
+                if (PlayerPrefs.HasKey(key)) continue;
+                if (!TryReadLegacyPreference(previousPath, key, out int value) &&
+                    !TryReadLegacyPreference(originalPath, key, out value)) continue;
                 if (key == MutedKey || key == ReducedMotionKey || key == ReducedFlashKey)
                     PlayerPrefs.SetInt(key, value);
                 else PlayerPrefs.SetFloat(key, BitConverter.Int32BitsToSingle(value));
