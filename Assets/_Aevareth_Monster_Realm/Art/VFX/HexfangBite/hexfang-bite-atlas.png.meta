@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: 72cb72bf32aa28e4b866f57e1c352aff
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -560,94 +562,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hexfang-bite-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f9c50ff5d9a3eaa4e8d55a53af176577
-      internalID: 1514067746
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hexfang-bite-09
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e52f75bf2100b6b4ea6a93f509e22c61
-      internalID: -2066259982
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hexfang-bite-10
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: acc8e30a1598b854b8c1e0b0915eecdf
-      internalID: -72764715
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hexfang-bite-11
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8d4e79e5a8ed11f45be59e2a4cec8937
-      internalID: 1491595319
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: hexfang-bite-12
       rect:
         serializedVersion: 2
@@ -757,10 +671,6 @@ TextureImporter:
       hexfang-bite-05: -432282046
       hexfang-bite-06: -188200836
       hexfang-bite-07: -880035703
-      hexfang-bite-08: 1514067746
-      hexfang-bite-09: -2066259982
-      hexfang-bite-10: -72764715
-      hexfang-bite-11: 1491595319
       hexfang-bite-12: -2005107342
       hexfang-bite-13: 1512709862
       hexfang-bite-14: 1050458538

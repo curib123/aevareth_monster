@@ -90,7 +90,7 @@ namespace Aevareth.Tests.EditMode
             var tracks = cast.AuthoredSequence.Sprites;
             var sigil = tracks.Single(track => track.Image.name == "Eclipse sigil winds up");
             var flight = tracks.Where(track => track.Anchor == SkillAuthoredSequence.Anchor.Projectile).OrderBy(track => track.Start).ToArray();
-            var impact = tracks.Where(track => track.Anchor == SkillAuthoredSequence.Anchor.Target).OrderBy(track => track.Start).ToArray();
+            var impact = cast.AuthoredSequence.ImpactParticles.Where(track => track.Anchor == SkillAuthoredSequence.Anchor.Target).OrderBy(track => track.Start).ToArray();
             Assert.That(sigil.Anchor, Is.EqualTo(SkillAuthoredSequence.Anchor.Caster));
             Assert.That(sigil.End, Is.LessThanOrEqualTo(cast.ReleaseTime), "The sigil is complete before the flock is released.");
             Assert.That(sigil.Offset, Is.EqualTo(Vector2.zero), "The caster anchor already includes the emission offset.");
@@ -104,10 +104,10 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void EveryTrackUsesItsOwnSixteenFrameSheetAndShowsEveryFrame()
+        public void GatherAndFlightUseTheirEightOriginalEclipseAndRavenFrames()
         {
             var sheet = AssetDatabase.LoadAllAssetsAtPath(NightravenVolleyAuthoring.Sheet).OfType<Sprite>().ToArray();
-            Assert.That(sheet.Length, Is.EqualTo(16));
+            Assert.That(sheet.Length, Is.EqualTo(8));
             foreach (var sprite in sheet)
             {
                 Assert.That(sprite.rect.size, Is.EqualTo(new Vector2(512, 512)));
@@ -120,7 +120,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(track.End, Is.GreaterThan(track.Start)); Assert.That(track.Loop, Is.False);
                 Assert.That(track.FramesPerSecond * (track.End - track.Start) * Presentation().Duration, Is.EqualTo(track.Frames.Length).Within(.05f), track.Image.name);
             }
-            Assert.That(tracks.SelectMany(track => track.Frames).Distinct().Count(), Is.EqualTo(16));
+            Assert.That(tracks.SelectMany(track => track.Frames).Distinct(), Is.EquivalentTo(sheet.OrderBy(s => s.name).Take(8)));
         }
 
         [Test]

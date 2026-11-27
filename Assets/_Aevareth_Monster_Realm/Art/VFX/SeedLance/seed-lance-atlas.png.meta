@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: 366a61e576dedbb4287f909f0eb3064c
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -1165,182 +1167,6 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: seed-lance-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 314
-        width: 314
-        height: 313
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6624b9d6684450249be9d0f88d8f5084
-      internalID: -1620117211
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: seed-lance-09
-      rect:
-        serializedVersion: 2
-        x: 314
-        y: 314
-        width: 313
-        height: 313
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 31989d7dc81e0aa43957492f691893ca
-      internalID: 1826266666
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: seed-lance-10
-      rect:
-        serializedVersion: 2
-        x: 627
-        y: 314
-        width: 313
-        height: 313
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 02fb82f3a02f3ad49aab2055f20affbb
-      internalID: 55936032
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: seed-lance-11
-      rect:
-        serializedVersion: 2
-        x: 940
-        y: 314
-        width: 314
-        height: 313
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 779ffcce2bbf2aa4b9b05f08da867b6a
-      internalID: 786995787
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: seed-lance-12
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 314
-        height: 314
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 975c14a6b38a8344ebc67f273c304eec
-      internalID: -1006916197
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: seed-lance-13
-      rect:
-        serializedVersion: 2
-        x: 314
-        y: 0
-        width: 313
-        height: 314
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ae2fbad475478854f8b7cabeeb53303f
-      internalID: -223800680
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: seed-lance-14
-      rect:
-        serializedVersion: 2
-        x: 627
-        y: 0
-        width: 313
-        height: 314
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e56b02db8d0898f429037cf47bffff3c
-      internalID: 567923635
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: seed-lance-15
-      rect:
-        serializedVersion: 2
-        x: 940
-        y: 0
-        width: 314
-        height: 314
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e862b2777c6f844418b45ab6cc117081
-      internalID: 651529920
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -1363,14 +1189,6 @@ TextureImporter:
       seed-lance-05: 56061614
       seed-lance-06: -813595618
       seed-lance-07: -243857056
-      seed-lance-08: -1620117211
-      seed-lance-09: 1826266666
-      seed-lance-10: 55936032
-      seed-lance-11: 786995787
-      seed-lance-12: -1006916197
-      seed-lance-13: -223800680
-      seed-lance-14: 567923635
-      seed-lance-15: 651529920
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -16,9 +16,9 @@ MARKERS = {'charge': [('leaf 1 gathers', ('Six leaves gathering', 0), True),
  'impact': [('leaf thwack', 'contact', True)],
  'block': [('leaf glances off the ward', 'contact', True)],
  'recovery': [('chip 1', 'recovery', True),
-              ('chip 2', ('Falling leaf chips', 1), False),
-              ('chip 3', ('Falling leaf chips', 2), False),
-              ('chip 4', ('Falling leaf chips', 3), False)]}
+              ('chip 2', ('seconds', .1), False),
+              ('chip 3', ('seconds', .2), False),
+              ('chip 4', ('seconds', .3), False)]}
 
 
 def score():

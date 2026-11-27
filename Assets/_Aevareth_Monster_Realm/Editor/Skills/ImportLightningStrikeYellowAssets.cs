@@ -85,17 +85,17 @@ namespace Aevareth.Editor
                 ConfigureSprite(Icon, false, 512);
                 ConfigureSprite(SmallIcon, false, 256);
                 Sprite[] frames = CinematicAssetAuthoring.ImportFrames(Sheet, "lightning-strike");
-                if (frames.Length != 16 || frames.Any(s =>
+                if (frames.Length != 16 || frames.Take(12).Any(s => s == null) || frames.Where(s => s != null).Any(s =>
                     Mathf.Abs(s.rect.width - 512f) > 1f || Mathf.Abs(s.rect.height - 512f) > 1f))
-                    throw new InvalidOperationException("Expected exactly sixteen 512x512 imported sprites.");
+                    throw new InvalidOperationException("Expected all twelve buildup and bolt sprites in 512px cells.");
 
                 bool prefabUpdated = UpdateExistingPrefab(frames);
                 AssetDatabase.SaveAssets();
                 Debug.Log("LIGHTNING_STRIKE_YELLOW_IMPORT_OK: 16 frames, two icons, 4 SFX; prefab wired=" + prefabUpdated);
                 EditorUtility.DisplayDialog("Lightning Strike Assets Imported",
                     prefabUpdated
-                        ? "16 sprites, icons and 4 SFX installed and bound to the existing Lightning Strike prefab."
-                        : "16 sprites, icons and 4 SFX installed. The new skill is not yet registered, " +
+                        ? "Bolt sprites, icons and 4 SFX installed and bound to the existing Lightning Strike prefab."
+                        : "Bolt sprites, icons and 4 SFX installed. The new skill is not yet registered, " +
                           "and no Lightning Strike prefab exists. Use your skill authoring workflow to add it to combat.",
                     "OK");
             }

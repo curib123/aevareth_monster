@@ -68,7 +68,7 @@ namespace Aevareth.Editor
                 AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "Audio/Skills/Cinematic/" + skill.Element + "-" + p + ".wav")).ToArray();
             if (cues.Any(c => c == null)) throw new InvalidOperationException("Missing original phase audio.");
             owner.Configure(skill, null, null, retainedArtwork, cues[0], cues[1], cues[2], duration, cues[3], cues[4]);
-            owner.ConfigureNative(null); owner.ConfigureCinematic(null); owner.ConfigureImpactFrames(null, null, null);
+            owner.ConfigureNative(null); owner.ConfigureCinematic(null);
             owner.ConfigureSequence(null, .06f, release, contact, .83f, support ? .25f : .85f, .04f);
             var score = root.AddComponent<SkillAuthoredSequence>(); owner.ConfigureAuthoredSequence(score);
             score.ElementPreset = preset;
@@ -184,6 +184,7 @@ namespace Aevareth.Editor
                     var shape=quiet.System.shape;shape.shapeType=ParticleSystemShapeType.Circle;shape.radius=24;shape.arc=360;
                     var noise=quiet.System.noise;noise.enabled=false;
                     score.ImpactParticles=score.ImpactParticles.Concat(new[]{quiet}).ToArray();
+                    SkillPresentationPolishAuthoring.RefineSkill(owner, BattleSkills.Find(id));
                     score.ResetEffect();PrefabUtility.SaveAsPrefabAsset(root,path);
                 }
                 finally{PrefabUtility.UnloadPrefabContents(root);}

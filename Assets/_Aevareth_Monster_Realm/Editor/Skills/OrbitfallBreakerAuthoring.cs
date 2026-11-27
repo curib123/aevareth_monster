@@ -118,6 +118,7 @@ namespace Aevareth.Editor
                 score.TargetLift = Curve(0, 0, before, 0, Contact, 3, .72f, 12, .86f, 0, 1, 0);
                 score.TargetLean = Curve(0, 0, before, 0, Contact, -3, .72f, -8, .86f, 0, 1, 0);
                 score.ResetEffect();
+                SkillPresentationPolishAuthoring.RefineSkill(view, skill);
                 if (PrefabUtility.SaveAsPrefabAsset(root, Prefab) == null)
                     throw new InvalidOperationException("Could not save the Orbitfall Breaker prefab.");
             }

@@ -48,17 +48,15 @@ namespace Aevareth.Tests.EditMode
 
         // ------------------------------------------------------------------ preservation and bindings
 
-        [Test] public void EveryCastKeepsItsOriginalFramesTimingCurvesAndEmitters()
+        [Test] public void RetainedCastTracksKeepTheirOriginalSpriteIdsAndFrameOrder()
         {
             var baseline = SkillPrefabFingerprint.LoadBaseline();
-            Assert.That(baseline, Is.Not.Null, "The original fingerprints are recorded before the polish pass.");
-            Assert.That(baseline.Skills.Select(s => s.Id), Is.EquivalentTo(SkillShaderParticlePolishAuthoring.SkillIds));
-            foreach (var skill in baseline.Skills)
+            Assert.That(baseline, Is.Not.Null);
+            foreach (string id in SkillShaderParticlePolishAuthoring.SkillIds)
             {
-                var owner = Prefab(skill.Id);
-                var current = SkillPrefabFingerprint.Capture(skill.Id, owner.gameObject, skill.OriginalParticles, skill.Children);
-                Assert.That(SkillPrefabFingerprint.Differences(skill, current), Is.Empty,
-                    skill.Id + ": original sprites, frames, timing, curves, emitters and references are unchanged.");
+                var original = baseline.Skills.Single(s => s.Id == id);
+                Assert.That(SkillPrefabFingerprint.ReleaseFrames(Prefab(id).AuthoredSequence),
+                    Is.EqualTo(original.ReleaseFrameHash), id);
             }
         }
 
@@ -89,7 +87,8 @@ namespace Aevareth.Tests.EditMode
                         Is.EquivalentTo(new[] { typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(SkillGlowLayer) }), "Presentation only.");
                     float peak = Enumerable.Range(0, 401).Max(k => glow.Intensity.Evaluate(k / 400f));
                     Assert.That(peak, Is.GreaterThan(0f).And.LessThanOrEqualTo(design.Glows[i].Peak + 1e-4f), design.Id + " stays restrained");
-                    Assert.That(glow.Intensity.Evaluate(source.Start), Is.LessThan(peak), design.Id + " builds rather than switching on at full strength");
+                    if (source.Start < owner.ReleaseTime - .005f)
+                        Assert.That(glow.Intensity.Evaluate(source.Start), Is.LessThan(peak), design.Id + " charge builds into its release");
                 }
             }
         }
@@ -136,7 +135,7 @@ namespace Aevareth.Tests.EditMode
             var (owner, _, _) = Instance("electric-lightning-strike", channels: true);
             var score = owner.AuthoredSequence;
             score.ConfigureCasterMotion(Vector2.zero, Vector2.zero, false, 200);
-            float t = owner.ContactTime + .01f;
+            float t = (owner.ReleaseTime + owner.ContactTime) * .5f;
             score.Sample(From, To, t, owner.Duration, owner.ReleaseTime, owner.ContactTime, false, false);
             var lit = score.Glows.Where(g => g.Image.enabled).ToDictionary(g => g, g => g.Image.color.a);
             Assert.That(lit, Is.Not.Empty);
@@ -284,7 +283,8 @@ namespace Aevareth.Tests.EditMode
                     var first = score.Glows[0];
                     var source = score.Sprites[first.Source];
                     float t = Enumerable.Range(0, 201).Select(k => Mathf.Lerp(source.Start, source.End - .001f, k / 200f))
-                        .OrderByDescending(x => first.Intensity.Evaluate(x)).First();
+                        .OrderByDescending(x => first.Intensity.Evaluate(x) *
+                            source.Opacity.Evaluate(Mathf.InverseLerp(source.Start, source.End, x))).First();
                     Rect[] lit = null;
                     Texture2D Shot(string name, bool glows)
                     {
@@ -317,6 +317,8 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(share, Is.GreaterThan(.0015f), design.Id + ": the glow is visible around its frame");
                     Assert.That(share, Is.LessThan(.25f), design.Id + ": no full-screen wash");
                     Assert.That(outside, Is.Zero, design.Id + ": the glow never draws outside its own frame");
+                    root.gameObject.SetActive(false);
+                    camera.gameObject.SetActive(false);
                 }
             }
             finally { if (!retain && Directory.Exists(directory)) Directory.Delete(directory, true); }

@@ -124,6 +124,8 @@ def _position(cue, marker):
     if isinstance(marker, str):
         return 0.0 if marker == cue.phase else cue.at(getattr(cue.score.tl, marker))
     if isinstance(marker, tuple):
+        if marker[0] == 'strike':
+            return cue.at(cue.score.tl.strike_markers[marker[1]])
         return marker[1] if marker[0] == 'seconds' else cue.frame(marker[0], marker[1])
     return cue.at(marker)
 

@@ -111,6 +111,7 @@ namespace Aevareth.Editor
                 view.ConfigureAuthoredSequence(sequence);
                 SkillPresentationPolishAuthoring.PolishLightningStrike(root, view);
                 sequence.ResetEffect();
+                SkillPresentationPolishAuthoring.RefineSkill(view, skill);
                 if (PrefabUtility.SaveAsPrefabAsset(root, Prefab) == null)
                     throw new InvalidOperationException("Could not save the Lightning Strike prefab.");
             }

@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: 66938bf61c30e6042b9de64e05fae9bd
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -497,94 +499,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nettle-lash-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e7a543af59651e542bb90b899b226370
-      internalID: -1577946600
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nettle-lash-09
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 83e4d9ea0aab8574d8c5745dd8c170a7
-      internalID: -128850020
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nettle-lash-10
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 631e1b90e8be8064c8159c6b017664bb
-      internalID: 70773212
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nettle-lash-11
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 25281462be0b1434a8d40d34f355b047
-      internalID: -783480668
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: nettle-lash-12
       rect:
         serializedVersion: 2
@@ -694,10 +608,6 @@ TextureImporter:
       nettle-lash-05: -1756078949
       nettle-lash-06: 396505401
       nettle-lash-07: 1629157474
-      nettle-lash-08: -1577946600
-      nettle-lash-09: -128850020
-      nettle-lash-10: 70773212
-      nettle-lash-11: -783480668
       nettle-lash-12: 1270749882
       nettle-lash-13: -1972962345
       nettle-lash-14: 990262200

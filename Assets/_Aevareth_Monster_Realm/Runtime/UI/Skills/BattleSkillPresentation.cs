@@ -37,30 +37,10 @@ namespace Aevareth.UI
         }
         [SerializeField] private SkillVfxLayer _nativeVfx;
         [SerializeField] private SkillCinematicCutIn _cinematicCutIn;
-        [SerializeField] private Image _impactFrameImage;
-        [SerializeField] private Animator _impactFrameAnimator;
-        [SerializeField] private Sprite[] _impactFrames = Array.Empty<Sprite>();
-        [SerializeField] private Vector2 _impactFrameSize = new Vector2(420f, 420f);
-        [SerializeField] private Color _impactFrameTint = Color.white;
         private bool _cinematicCritical;
-        private float _impactHeadOffset;
-        public IReadOnlyList<Sprite> ContactAtlasFrames => _impactFrames;
-        public Image ContactAtlasImage => _impactFrameImage;
-        public void ConfigureImpactHeadOffset(float offset) =>
-            _impactHeadOffset = Mathf.Max(0f, offset);
         public SkillCinematicCutIn CinematicCutIn => _cinematicCutIn;
         public SkillCinematicProfile CinematicProfile => _cinematicCutIn != null ? _cinematicCutIn.Profile : null;
         public void ConfigureCinematic(SkillCinematicCutIn cutIn) => _cinematicCutIn = cutIn;
-        public void ConfigureImpactFrames(Image image, Animator animator, Sprite[] frames)
-        {
-            _impactFrameImage = image; _impactFrameAnimator = animator; _impactFrames = frames ?? Array.Empty<Sprite>();
-            if (_impactFrameImage != null) { _impactFrameImage.raycastTarget = false; _impactFrameImage.color = Color.clear; }
-        }
-        public void ConfigureImpactFrames(Image image, Animator animator, Sprite[] frames, Vector2 size)
-        {
-            ConfigureImpactFrames(image, animator, frames);
-            _impactFrameSize = new Vector2(Mathf.Max(1f, size.x), Mathf.Max(1f, size.y));
-        }
         public void BeginCinematicCaster(Image caster, bool enemy) { if (_cinematicCutIn != null) _cinematicCutIn.BeginCast(caster, enemy); }
         public SkillVfxLayer NativeVfx => _nativeVfx;
         public void ConfigureNative(SkillVfxLayer layer) => _nativeVfx=layer;
@@ -93,11 +73,8 @@ namespace Aevareth.UI
         public float StrikeTime(int index, int hits)
         {
             if (index <= 0) return ContactTime;
-            if (_authoredSequence != null)
-                foreach (var track in _authoredSequence.Sprites)
-                    if (track.Anchor == SkillAuthoredSequence.Anchor.Target && track.Frames != null &&
-                        track.Frames.Length >= hits && track.FramesPerSecond > 0 && Mathf.Abs(track.Start - ContactTime) < .0001f)
-                        return track.Start + index / (track.FramesPerSecond * Duration);
+            var markers = _authoredSequence != null ? _authoredSequence.StrikeMarkers : null;
+            if (markers != null && index < markers.Length) return markers[index];
             return Mathf.Lerp(ContactTime, RecoveryTime, index / (float)Mathf.Max(1, hits));
         }
 
@@ -172,9 +149,6 @@ namespace Aevareth.UI
             float time = CanonicalTime(normalizedTime);
             if (_cinematicCutIn != null) _cinematicCutIn.Sample(time, reducedMotion, AevarethUiPreferences.ReducedFlash, _cinematicCritical);
             if(_nativeVfx!=null)_nativeVfx.Sample(from,to,time,reducedMotion,blocked,AevarethUiPreferences.ReducedFlash);
-            // Contact sprites use the local cast clock, not canonical remapping:
-            // their first impact frame is sampled precisely when combat resolves.
-            SampleImpactFrames(from,to,normalizedTime,reducedMotion,AevarethUiPreferences.ReducedFlash,blocked);
             if (_anticipation != null) _anticipation.Sample(_element, time, AevarethUiPreferences.ReducedFlash ? Mathf.Min(.025f, _screenIntensity) : _screenIntensity, reducedMotion);
             if (_graphic != null)
             {
@@ -198,64 +172,10 @@ namespace Aevareth.UI
 
         public AudioClip Cue(int index) => index >= 0 && index < _cues.Length ? _cues[index] : null;
 
-        /// <summary>
-        /// Returns the contact sheet index on the *local* presentation clock.
-        /// Index zero is the real impact frame, held at the actual damage marker
-        /// even on slow frames and during the short impact freeze.
-        /// </summary>
-        public static bool ContactEffectTargetsCaster(SkillKind kind) =>
-            kind==SkillKind.Buff || kind==SkillKind.Shield;
-
-        public static int ContactAtlasFrameIndex(float time,float contact,float end,int count)
-        {
-            if(count<=0 || time<contact || time>=end || end<=contact)return -1;
-            return Mathf.Clamp(Mathf.FloorToInt(
-                (time-contact)/Mathf.Max(.00001f,end-contact)*count),0,count-1);
-        }
-
-        private void SampleImpactFrames(Vector2 from,Vector2 to,float time,
-            bool reducedMotion,bool reducedFlash,bool blocked)
-        {
-            if(_impactFrameImage==null || _impactFrames==null || _impactFrames.Length==0)return;
-            float end=Mathf.Min(.985f,Mathf.Max(_recoveryTime+.065f,_contactTime+.13f));
-            int index=ContactAtlasFrameIndex(time,_contactTime,end,_impactFrames.Length);
-            if(index<0)
-            {
-                _impactFrameImage.color=Color.clear;
-                return;
-            }
-            // Prevent a retained Animator from overriding the exact authored frame
-            // chosen by the battle clock. Editor-created overlays have no Animator.
-            if(Application.isPlaying && _impactFrameAnimator!=null && _impactFrameAnimator.enabled)
-                _impactFrameAnimator.enabled=false;
-            _impactFrameImage.sprite=_impactFrames[index];
-            var root=(RectTransform)transform;
-            var rect=_impactFrameImage.rectTransform;
-            bool self=ContactEffectTargetsCaster(_kind);
-            Vector2 size=new Vector2(Mathf.Max(1f,_impactFrameSize.x),Mathf.Max(1f,_impactFrameSize.y));
-            Vector2 point=self?from:to;
-            if(self)point.y+=_impactHeadOffset+size.y*.5f+12f;
-            rect.anchoredPosition=root.rect.min+
-                Vector2.Scale(point/new Vector2(1080f,1920f),root.rect.size);
-            rect.sizeDelta=Vector2.Scale(size,root.rect.size/new Vector2(1080f,1920f));
-            rect.localScale=new Vector3(!self && from.x>to.x?-1f:1f,1f,1f);
-            rect.localRotation=Quaternion.identity;
-            // Avoid a second white flash: use the exact transparent atlas colors.
-            // Actual rendered contact at t==ContactTime must have nonzero alpha.
-            float fade=index>=_impactFrames.Length-2?
-                Mathf.Max(.15f,(end-time)/Mathf.Max(.001f,end-_contactTime)):1f;
-            float opacity=fade*(reducedFlash?.55f:1f)*(blocked && !self?.45f:1f);
-            Color color=_impactFrameTint;
-            color.a*=Mathf.Clamp01(opacity);
-            _impactFrameImage.color=color;
-        }
-
         public void ResetEffect()
         {
             if (_authoredSequence != null) _authoredSequence.ResetEffect();
             _cinematicCritical = false;
-            _impactHeadOffset = 0f;
-            if (_impactFrameImage != null) { _impactFrameImage.color = Color.clear; _impactFrameImage.rectTransform.localScale = Vector3.one; }
             if (_cinematicCutIn != null) _cinematicCutIn.ResetEffect();
             if(_nativeVfx!=null)_nativeVfx.ResetEffect();
             if (_graphic != null) _graphic.ResetEffect();

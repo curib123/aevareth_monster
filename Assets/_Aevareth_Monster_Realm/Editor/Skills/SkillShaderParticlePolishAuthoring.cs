@@ -36,7 +36,7 @@ namespace Aevareth.Editor
 
         public static readonly string[] SkillIds =
         {
-            "grass-leaf-dart", "electric-lightning-dash", "grass-grove-focus", "grass-root-aegis", "grass-thornbind", "grass-seed-lance",
+            "grass-leaf-dart", "electric-lightning-dash", "grass-root-aegis", "grass-thornbind", "grass-seed-lance",
             "water-pressure-needle", "electric-lightning-strike", "air-skyfang-blitz", "dark-moonclaw-rend", "psychic-orbitfall-breaker",
             "dark-nightraven-volley"
         };
@@ -65,9 +65,7 @@ namespace Aevareth.Editor
             new Design { Id = "grass-leaf-dart", Look = new Look { Motion = Motion.Pulse, Tint = new Color(.55f, 1f, .35f), Radius = 9, Speed = .9f, Scale = 5 },
                 Glows = new[] { ("Six leaves gathering", .5f), ("Sharpened leaf held", .55f), ("Leaf dart rising slip", .45f), ("Leaf dart curved crest", .45f), ("Leaf dart descending point", .45f) } },
             new Design { Id = "electric-lightning-dash", Look = new Look { Motion = Motion.Flicker, Tint = new Color(.45f, .85f, 1f), Radius = 10, Gain = 2f, Speed = 1, Scale = 5, Depth = .4f },
-                Glows = new[] { ("Lightning charge", .55f), ("Electric dash wake", .55f), ("Contact thunderburst", .45f), ("Residual sparks", .3f) } },
-            new Design { Id = "grass-grove-focus", Look = new Look { Motion = Motion.Pulse, Tint = new Color(.88f, 1f, .45f), Radius = 10, Speed = .7f, Scale = 4 },
-                Glows = new[] { ("Seed canopy gathering", .45f), ("Descending leaf blessing", .5f) } },
+                Glows = new[] { ("Lightning charge", .55f), ("Electric dash wake", .55f), ("Residual sparks", .3f) } },
             new Design { Id = "grass-root-aegis", Look = new Look { Motion = Motion.Pulse, Tint = new Color(1f, .8f, .38f), Radius = 9, Speed = .6f, Scale = 3, Depth = .3f },
                 Glows = new[] { ("Interlocking bark plates", .4f) } },
             new Design { Id = "grass-thornbind", Look = new Look { Motion = Motion.Pulse, Tint = new Color(.62f, .92f, .38f), Radius = 9, Speed = .8f, Scale = 4 },
@@ -77,15 +75,15 @@ namespace Aevareth.Editor
             new Design { Id = "water-pressure-needle", Look = new Look { Motion = Motion.Flow, Tint = new Color(.35f, .85f, 1f), Radius = 10, Speed = 1.2f, Scale = 4, Depth = .45f },
                 Glows = new[] { ("Condensing water", .5f), ("Pressure needle", .55f) } },
             new Design { Id = "electric-lightning-strike", Look = new Look { Motion = Motion.Flicker, Tint = new Color(1f, .86f, .35f), Radius = 11, Gain = 2f, Speed = 1, Scale = 5, Depth = .4f },
-                Glows = new[] { ("Electric buildup overhead", .5f), ("Golden bolt descending", .6f), ("Lightning impact and recovery", .45f) } },
+                Glows = new[] { ("Electric buildup overhead", .5f), ("Golden bolt descending", .6f) } },
             new Design { Id = "air-skyfang-blitz", Look = new Look { Motion = Motion.Streak, Tint = new Color(.72f, .95f, 1f), Radius = 11, Speed = 1.4f, Scale = 4, Depth = .45f, Stretch = new Vector2(1.5f, .75f) },
-                Glows = new[] { ("Wind gathers underfoot", .4f), ("Tornado spins", .4f), ("Fang dive trail", .5f), ("Sonic boom", .45f) } },
+                Glows = new[] { ("Wind gathers underfoot", .4f), ("Tornado spins", .4f), ("Fang dive trail", .5f) } },
             new Design { Id = "dark-moonclaw-rend", Look = new Look { Motion = Motion.Smoke, Tint = new Color(.2f, .07f, .32f), Radius = 12, Gain = 1.6f, Speed = 1, Scale = 4, Depth = .55f, Shadow = true },
-                Glows = new[] { ("Shadow wolf gathers", .45f), ("Shadow wolf leaps", .5f), ("Claw rends, slam and dissolve", .45f) } },
+                Glows = new[] { ("Shadow wolf gathers", .45f), ("Shadow wolf leaps", .5f) } },
             new Design { Id = "psychic-orbitfall-breaker", Look = new Look { Motion = Motion.Ripple, Tint = new Color(.95f, .5f, 1f), Radius = 10, Speed = .9f, Scale = 3, Depth = .4f },
-                Glows = new[] { ("Gravity rings gather", .45f), ("Orbital rush", .45f), ("Spiral strike", .4f), ("Crescent sweep", .4f), ("Gravity smash", .45f), ("Rings collapse", .3f) } },
+                Glows = new[] { ("Gravity rings gather", .45f), ("Orbital rush", .45f), ("Rings collapse", .3f) } },
             new Design { Id = "dark-nightraven-volley", Look = new Look { Motion = Motion.Smoke, Tint = new Color(.26f, .1f, .4f), Radius = 11, Gain = 1.6f, Speed = 1, Scale = 4, Depth = .5f, Shadow = true },
-                Glows = new[] { ("Eclipse sigil winds up", .45f), ("Ravens break out", .4f), ("Raven flock in flight", .4f), ("Raven starbursts", .35f) } },
+                Glows = new[] { ("Eclipse sigil winds up", .45f), ("Ravens break out", .4f), ("Raven flock in flight", .4f) } },
         };
 
         public static string MaterialPath(string id) => MaterialFolder + id + "-glow.mat";

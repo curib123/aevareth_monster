@@ -42,13 +42,13 @@ def score():
     impact = s.cue('impact')
     n = impact.n
     impact.notes = 'One body puncture and wet pressure rupture; later liquid and spine scatter is decorative.'
-    impact.beat('spine puncture and rupture', impact.frame('Spine puncture and rupture', 0))
+    impact.beat('spine puncture and rupture', impact.at(s.tl.contact))
     impact.add(norm(foley.thump(n, 0, 142, 89351, decay=.052, harmonics=.38, click=.16)), gain=.57,
                layer='body puncture')
     impact.add(norm(foley.wood_snap(n, 0, 89352, f0=760, size=.5)), gain=.3, layer='toxic spine crack')
     impact.add(norm(foley.splash(n, 0, 89353, size=.68, droplets=7, spread=.13)) * dsp.expdecay(n, .105),
                gain=.58, layer='wet venom pressure rupture')
-    scatter = impact.frame('Venom spray scatters', 0)
+    scatter = impact.at(.68)
     impact.beat('liquid and spine scatter', scatter)
     impact.add(norm(foley.knock(n, 0, 89354, f=1850, decay=.006)), scatter, .16, 'scattered spine edge')
     impact.add(norm(foley.bubbles(n, 95, 89355, r_min=.8, r_max=3.4)) * dsp.expdecay(n, .035),

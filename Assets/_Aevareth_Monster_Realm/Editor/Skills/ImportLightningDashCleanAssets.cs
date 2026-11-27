@@ -154,9 +154,9 @@ namespace Aevareth.Editor
                 AssetDatabase.AssetPathToGUID(Icon) != iconGuid)
                 throw new InvalidOperationException("Original Lightning Dash Unity GUID changed.");
             var frames = AssetDatabase.LoadAllAssetsAtPath(Atlas).OfType<Sprite>().ToArray();
-            if (frames.Length != 16 || frames.Any(f =>
+            if (frames.Length != 12 || frames.Any(f =>
                 Math.Abs(f.rect.width - 512f) > 1f || Math.Abs(f.rect.height - 512f) > 1f))
-                throw new InvalidOperationException("Existing sprite importer must preserve 16 frames at 512px each.");
+                throw new InvalidOperationException("The importer must preserve twelve launch and recovery frames at 512px each.");
             var presentation = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(Prefab);
             if (presentation == null || presentation.SkillId != "electric-lightning-dash" ||
                 presentation.AuthoredSequence == null)

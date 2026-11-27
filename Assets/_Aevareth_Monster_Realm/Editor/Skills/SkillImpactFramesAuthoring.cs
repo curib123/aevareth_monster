@@ -1,240 +1,112 @@
 using System;
-using System.IO;
+using System.Collections.Generic;
 using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.UI;
 using UnityEditor;
-using UnityEditor.Animations;
-using UnityEditor.U2D.Sprites;
 using UnityEngine;
-using UnityEngine.UI;
+using Object = UnityEngine.Object;
 
 namespace Aevareth.Editor
 {
-    /// <summary>Explicit, additive authoring for selected six-frame skill impacts.</summary>
-    public static class SkillImpactFramesAuthoring
+    /// <summary>Retires illustrated contact layers from an explicitly opened skill prefab or unsaved production hierarchy.</summary>
+    public static partial class SkillImpactFramesAuthoring
     {
-        private const string Root = "Assets/_Aevareth_Monster_Realm/";
-        private const string ChildName = "Authored Impact Frames";
-
-        [MenuItem("Tools/Aevareth/Skills/Author Selected Impact Frames")]
-        public static void AuthorSelected() => AuthorAvailable(false);
-
-        [MenuItem("Tools/Aevareth/Skills/Author New Impact Frames for Android ASTC")]
-        public static void AuthorSelectedAndroidAstc() => AuthorAvailable(true);
-
-        private static void AuthorAvailable(bool androidAstc)
+        public static void Remove(BattleSkillPresentation owner, BattleSkill skill)
         {
-            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
-            // ASTC is an opt-in for projects targeting devices that support it;
-            // other Android devices may decompress it into a large RGBA texture.
-            if (androidAstc && !TextureImporter.IsPlatformTextureFormatValid(
-                TextureImporterType.Sprite, BuildTarget.Android, TextureImporterFormat.ASTC_8x8))
-                throw new InvalidOperationException("ASTC 8x8 is unavailable for Android sprites in this Editor.");
-            // Only skills with explicitly supplied, individually named source artwork
-            // are eligible. The tool never invents or assigns shared images to skills.
-            var selectedSkills = BattleSkills.All.Where(skill => File.Exists(SheetPath(skill.Id)))
-                .Select(skill => skill.Id).ToArray();
-            if (selectedSkills.Length == 0) throw new InvalidOperationException("No individually authored impact sheets were found.");
-            // Validate the whole selection before changing any importer or prefab.
-            foreach (string id in selectedSkills)
+            var score = owner.AuthoredSequence;
+            var original = score.Sprites;
+            PreserveStrikeMarkers(owner, skill);
+            var retained = new List<SkillAuthoredSequence.SpriteTrack>();
+            var removedSprites = new HashSet<Sprite>();
+            var remap = new int[original.Length];
+            for (int i = 0; i < original.Length; i++)
             {
-                string sheet = SheetPath(id);
-                if (!File.Exists(sheet)) throw new InvalidOperationException("Missing impact sprite sheet: " + sheet);
-                var texture = new Texture2D(2, 2);
-                try
+                var track = original[i];
+                if (track.Image == null) throw new InvalidOperationException("Missing cast image on " + skill.Id);
+                bool casterReturn = skill.Kind == SkillKind.Direct && track.Anchor == SkillAuthoredSequence.Anchor.Caster &&
+                    track.Start > owner.ContactTime + .1f;
+                bool wolfContact = skill.Id == MoonclawRendAuthoring.Id && track.Image.name == "Claw rends, slam and dissolve";
+                bool orbitContact = skill.Id == OrbitfallBreakerAuthoring.Id && track.Image.name == "Spiral strike";
+                bool retire = track.Suppressed || wolfContact || orbitContact || (!casterReturn && track.Start >= owner.ContactTime - .0001f);
+                remap[i] = retire ? -1 : retained.Count;
+                if (retire)
                 {
-                    if (!texture.LoadImage(File.ReadAllBytes(sheet)) || texture.width != 1536 || texture.height != 1024)
-                        throw new InvalidOperationException("Expected a 1536 x 1024, 3-by-2 impact sheet: " + sheet);
+                    foreach (var sprite in track.Frames) removedSprites.Add(sprite);
+                    Object.DestroyImmediate(track.Image.gameObject);
                 }
-                finally { UnityEngine.Object.DestroyImmediate(texture); }
-                var owner = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(PrefabPath(id));
-                if (owner == null || owner.SkillId != id) throw new InvalidOperationException("Missing or mismatched skill prefab: " + id);
-            }
-            foreach (string id in selectedSkills) Author(id, androidAstc);
-            AssetDatabase.SaveAssets();
-        }
-
-        private static void Author(string id, bool androidAstc)
-        {
-            // Existing prefabs remain designer-owned. In particular, do not rerun a
-            // texture importer merely because an already-bound skill is in the batch.
-            var asset = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(PrefabPath(id));
-            var assetFields = new SerializedObject(asset);
-            var currentImage = assetFields.FindProperty("_impactFrameImage").objectReferenceValue as Image;
-            var currentAnimator = assetFields.FindProperty("_impactFrameAnimator").objectReferenceValue as Animator;
-            var currentFrames = assetFields.FindProperty("_impactFrames");
-            var currentChild = asset.transform.Find(ChildName);
-            if (currentImage != null || currentAnimator != null || currentChild != null)
-            {
-                if (currentImage == null || currentAnimator == null || currentChild == null ||
-                    currentImage.transform != currentChild || currentAnimator.transform != currentChild ||
-                    currentAnimator.runtimeAnimatorController == null || currentFrames.arraySize != 6 ||
-                    Enumerable.Range(0, 6).Any(i => currentFrames.GetArrayElementAtIndex(i).objectReferenceValue == null))
-                    throw new InvalidOperationException("Conflicting authored impact in " + id);
-                return;
-            }
-            var frames = ImportFrames(id, androidAstc);
-            var clip = ImpactClip(id, frames);
-            var controller = ImpactController(id, clip);
-            var root = PrefabUtility.LoadPrefabContents(PrefabPath(id));
-            try
-            {
-                var owner = root.GetComponent<BattleSkillPresentation>();
-                if (owner == null || owner.SkillId != id) throw new InvalidOperationException("Skill prefab changed during authoring: " + id);
-                var fields = new SerializedObject(owner);
-                var bound = fields.FindProperty("_impactFrameImage").objectReferenceValue as Image;
-                var existing = root.transform.Find(ChildName);
-                if (bound != null || existing != null)
+                else
                 {
-                    // Never restyle or replace a previously authored impact on a rerun.
-                    if (bound == null || existing == null || bound.transform != existing ||
-                        fields.FindProperty("_impactFrameAnimator").objectReferenceValue != existing.GetComponent<Animator>())
-                        throw new InvalidOperationException("Conflicting authored impact in " + id);
-                    return;
+                    if (skill.Id == MoonclawRendAuthoring.Id && track.Image.name == "Shadow wolf leaps")
+                    {
+                        track.End = owner.ContactTime;
+                        track.FramesPerSecond = track.Frames.Length / ((track.End - track.Start) * owner.Duration);
+                    }
+                    // The split volley launches later leaves while the first one is already hitting.
+                    if (track.End > owner.ContactTime && !casterReturn &&
+                        !(skill.Id == "grass-leafsplit-volley" && track.Anchor == SkillAuthoredSequence.Anchor.Projectile))
+                        track.EndAtContact = true;
+                    retained.Add(track);
                 }
-                var child = new GameObject(ChildName, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Animator));
-                child.layer = root.layer; child.transform.SetParent(root.transform, false);
-                var rect = (RectTransform)child.transform;
-                rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.one * .5f;
-                var skill = BattleSkills.Find(id);
-                bool ultimate = false;
-                rect.sizeDelta = ultimate ? new Vector2(560, 560) : new Vector2(420, 420);
-                var image = child.GetComponent<Image>(); image.sprite = frames[0]; image.preserveAspect = true;
-                image.raycastTarget = false; image.color = Color.clear;
-                var animator = child.GetComponent<Animator>(); animator.runtimeAnimatorController = controller;
-                animator.updateMode = AnimatorUpdateMode.UnscaledTime; animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-                animator.speed = 0;
-                owner.ConfigureImpactFrames(image, animator, frames);
-                // Finisher artwork gets a stronger but still portrait-safe footprint.
-                // Persist it on the individual prefab so designers can retune it.
-                if (ultimate)
+            }
+            score.Sprites = retained.ToArray();
+            var glows = new List<SkillAuthoredSequence.GlowTrack>();
+            foreach (var glow in score.Glows)
+            {
+                if (glow.Source < 0 || glow.Source >= remap.Length)
+                    throw new InvalidOperationException("Invalid glow source on " + skill.Id);
+                if (remap[glow.Source] < 0)
                 {
-                    var tuning = new SerializedObject(owner);
-                    tuning.FindProperty("_impactFrameSize").vector2Value = new Vector2(560, 560);
-                    tuning.ApplyModifiedPropertiesWithoutUndo();
+                    if (glow.Image != null) Object.DestroyImmediate(glow.Image.gameObject);
+                    continue;
                 }
-                if (PrefabUtility.SaveAsPrefabAsset(root, PrefabPath(id)) == null)
-                    throw new InvalidOperationException("Could not save authored impact for " + id);
+                glow.Source = remap[glow.Source];
+                glows.Add(glow);
             }
-            finally { PrefabUtility.UnloadPrefabContents(root); }
-        }
-
-        private static Sprite[] ImportFrames(string id, bool androidAstc)
-        {
-            string path = SheetPath(id);
-            AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
-            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
-            if (importer == null) throw new InvalidOperationException("Cannot import " + path);
-            importer.textureType = TextureImporterType.Sprite; importer.spriteImportMode = SpriteImportMode.Multiple;
-            importer.spritePixelsPerUnit = 512; importer.alphaIsTransparency = true; importer.mipmapEnabled = false;
-            importer.wrapMode = TextureWrapMode.Clamp; importer.filterMode = FilterMode.Bilinear;
-            importer.maxTextureSize = 2048; importer.npotScale = TextureImporterNPOTScale.None;
-            importer.textureCompression = TextureImporterCompression.Compressed;
-            var factory = new SpriteDataProviderFactories(); factory.Init();
-            var provider = factory.GetSpriteEditorDataProviderFromObject(importer); provider.InitSpriteEditorDataProvider();
-            var previous = provider.GetSpriteRects();
-            var ids = provider.GetDataProvider<ISpriteNameFileIdDataProvider>();
-            var nameIds = ids.GetNameFileIdPairs().ToList();
-            var owner = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(PrefabPath(id));
-            var ownerFields = new SerializedObject(owner);
-            bool unbound = ownerFields.FindProperty("_impactFrameImage").objectReferenceValue == null &&
-                ownerFields.FindProperty("_impactFrameAnimator").objectReferenceValue == null &&
-                owner.transform.Find(ChildName) == null &&
-                AssetDatabase.LoadAssetAtPath<AnimationClip>(AnimationPath(id) + ".anim") == null &&
-                AssetDatabase.LoadAssetAtPath<AnimatorController>(AnimationPath(id) + ".controller") == null;
-            bool generated = previous.Length > 0 && unbound && previous.All(item => IsAutomaticSlice(item.name, id));
-            bool fresh = unbound && (previous.Length == 0 || generated);
-            var android = importer.GetPlatformTextureSettings("Android");
-            if (ConfigureOptionalAndroidAstc(android, fresh, androidAstc))
-                importer.SetPlatformTextureSettings(android);
-            var retained = generated ? new System.Collections.Generic.List<SpriteRect>() : previous.ToList();
-            if (generated) nameIds.RemoveAll(pair => IsAutomaticSlice(pair.name, id));
-            var names = Enumerable.Range(0, 6).Select(index => id + "-impact-" + index.ToString("00")).ToArray();
-            var rects = new SpriteRect[6];
-            for (int i = 0; i < rects.Length; i++)
+            score.Glows = glows.ToArray();
+            foreach (string name in new[] { "Original contact frames - target or caster", "Authored Impact Frames" })
             {
-                Rect wanted = new Rect((i % 3) * 512, (1 - i / 3) * 512, 512, 512);
-                var existing = previous.FirstOrDefault(item => item.name == names[i]);
-                if (existing != null && existing.rect != wanted) throw new InvalidOperationException("Existing impact slice has different framing: " + names[i]);
-                rects[i] = existing ?? new SpriteRect { name = names[i], spriteID = GUID.Generate(), rect = wanted,
-                    alignment = SpriteAlignment.Center, pivot = Vector2.one * .5f };
-                if (existing == null) retained.Add(rects[i]);
-                var previousName = nameIds.FirstOrDefault(pair => pair.name == names[i]);
-                if (previousName != null && !previousName.GetFileGUID().Equals(rects[i].spriteID))
-                    throw new InvalidOperationException("Existing impact sprite identity conflicts: " + names[i]);
-                if (previousName == null) nameIds.Add(new SpriteNameFileIdPair(names[i], rects[i].spriteID));
+                var overlay = owner.transform.Find(name);
+                if (overlay != null) Object.DestroyImmediate(overlay.gameObject);
             }
-            // Only a wholly automatic, still-unbound fresh sheet is replaced. Preserve
-            // all other slices and file IDs when rerunning or encountering artist work.
-            provider.SetSpriteRects(retained.ToArray());
-            ids.SetNameFileIdPairs(nameIds);
-            provider.Apply(); importer.SaveAndReimport();
-            var sprites = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToDictionary(sprite => sprite.name);
-            return names.Select(name => sprites.TryGetValue(name, out var sprite) ? sprite : throw new InvalidOperationException("Missing slice " + name)).ToArray();
+
+            removedSprites.ExceptWith(retained.SelectMany(t => t.Frames));
+            ReplaceParticleStamps(score, removedSprites);
         }
 
-        private static AnimationClip ImpactClip(string id, Sprite[] frames)
+        private static bool ReplaceParticleStamps(SkillAuthoredSequence score, HashSet<Sprite> retired)
         {
-            string path = AnimationPath(id) + ".anim";
-            var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
-            var binding = EditorCurveBinding.PPtrCurve("", typeof(Image), "m_Sprite");
-            if (clip != null)
+            bool changed = false;
+            foreach (var track in score.Particles.Concat(score.ImpactParticles))
             {
-                var existing = AnimationUtility.GetObjectReferenceCurve(clip, binding);
-                if (existing == null || existing.Length != 7 || Enumerable.Range(0, 6).Any(i => existing[i].value != frames[i]))
-                    throw new InvalidOperationException("An existing artist clip differs from the requested frames: " + path);
-                return clip;
+                if (track.System == null) continue;
+                var sheet = track.System.textureSheetAnimation;
+                if (!UsesAnyStamp(track.System, retired)) continue;
+                for (int i = sheet.spriteCount - 1; i >= 0; i--) sheet.RemoveSprite(i);
+                sheet.enabled = false;
+                var material = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Aevareth_Monster_Realm/Art/VFX/skill-impact-soft.mat");
+                if (material == null) throw new InvalidOperationException("Missing procedural particle material for " + score.name);
+                track.System.GetComponent<ParticleSystemRenderer>().sharedMaterial = material;
+                changed = true;
             }
-            clip = new AnimationClip { name = id + " impact", frameRate = 24f };
-            var keys = new ObjectReferenceKeyframe[7];
-            for (int i = 0; i < 6; i++) keys[i] = new ObjectReferenceKeyframe { time = i / 6f, value = frames[i] };
-            keys[6] = new ObjectReferenceKeyframe { time = 1f, value = frames[5] };
-            AnimationUtility.SetObjectReferenceCurve(clip, binding, keys);
-            var settings = AnimationUtility.GetAnimationClipSettings(clip); settings.loopTime = false;
-            AnimationUtility.SetAnimationClipSettings(clip, settings);
-            AssetDatabase.CreateAsset(clip, path);
-            return clip;
+            return changed;
         }
 
-        private static AnimatorController ImpactController(string id, AnimationClip clip)
+        private static void PreserveStrikeMarkers(BattleSkillPresentation owner, BattleSkill skill)
         {
-            string path = AnimationPath(id) + ".controller";
-            var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(path);
-            if (controller != null)
-            {
-                if (!controller.layers.Any(layer => layer.stateMachine.states.Any(state => state.state.name == "Impact" && state.state.motion == clip)))
-                    throw new InvalidOperationException("An existing artist controller does not contain the requested impact: " + path);
-                return controller;
-            }
-            controller = AnimatorController.CreateAnimatorControllerAtPath(path);
-            var machine = controller.layers[0].stateMachine;
-            var state = machine.AddState("Impact"); state.motion = clip; machine.defaultState = state;
-            EditorUtility.SetDirty(controller);
-            return controller;
-        }
-
-        private static string SheetPath(string id) => Root + "Art/VFX/" + id + "-impact.png";
-        private static string PrefabPath(string id) => ElementalSkillAssetBuilder.PrefabRoot + "/" + id + ".prefab";
-        private static string AnimationPath(string id) => Root + "Animations/Skills/" + id + "-impact";
-        private static bool ConfigureOptionalAndroidAstc(TextureImporterPlatformSettings android, bool unbound, bool enabled)
-        {
-            // Never replace an existing platform-specific artist choice, even on a
-            // new/unbound sheet. Keep the source dimensions and six 512px slices.
-            if (!enabled || !unbound || android == null || android.overridden) return false;
-            android.name = "Android";
-            android.overridden = true;
-            android.format = TextureImporterFormat.ASTC_8x8; // RGBA, 8x8 texel blocks.
-            android.maxTextureSize = 2048;
-            android.textureCompression = TextureImporterCompression.Compressed;
-            android.crunchedCompression = false;
-            return true;
-        }
-        private static bool IsAutomaticSlice(string name, string id)
-        {
-            string prefix = id + "-impact_";
-            return name != null && name.StartsWith(prefix, StringComparison.Ordinal) &&
-                int.TryParse(name.Substring(prefix.Length), out int index) && index >= 0;
+            var score = owner.AuthoredSequence;
+            int hits = skill.Effects?.Hits ?? 1;
+            if (hits <= 1 || score.StrikeMarkers.Length != 0) return;
+            // Older casts aligned strikes to the target flipbook's exact frame boundaries.
+            // Carry that rhythm into explicit timing data before unbinding the art.
+            var contact = score.Sprites.FirstOrDefault(t => t.Anchor == SkillAuthoredSequence.Anchor.Target &&
+                t.Frames != null && t.Frames.Length >= hits && t.FramesPerSecond > 0 &&
+                Mathf.Abs(t.Start - owner.ContactTime) < .0001f);
+            score.StrikeMarkers = new float[hits];
+            score.StrikeMarkers[0] = owner.ContactTime;
+            for (int i = 1; i < hits; i++)
+                score.StrikeMarkers[i] = contact == null ? Mathf.Lerp(owner.ContactTime, owner.RecoveryTime, (float)i / hits) :
+                    contact.Start + i / (contact.FramesPerSecond * owner.Duration);
         }
     }
 }

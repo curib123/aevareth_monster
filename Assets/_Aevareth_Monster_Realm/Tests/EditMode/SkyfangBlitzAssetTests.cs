@@ -29,7 +29,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(tornado.Loop, Is.True);
             Assert.That(tornado.Start, Is.LessThanOrEqualTo(.38f));
             Assert.That(tornado.End, Is.GreaterThanOrEqualTo(owner.ReleaseTime));
-            Assert.That(AssetDatabase.LoadAllAssetsAtPath(SkyfangBlitzAuthoring.Sheet).OfType<Sprite>().Count(), Is.EqualTo(16));
+            Assert.That(AssetDatabase.LoadAllAssetsAtPath(SkyfangBlitzAuthoring.Sheet).OfType<Sprite>().Count(), Is.EqualTo(13));
         }
 
         [Test]

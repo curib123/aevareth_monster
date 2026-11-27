@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: 63552d0d6831aaf4f967fc25cb7d6e9a
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -482,94 +484,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: foresight-palm-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 322e69fd00842a5409ac761e218a025d
-      internalID: -486696035
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: foresight-palm-09
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ed8c2d0fff0daa44a9aeab074dc73a84
-      internalID: -1500658649
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: foresight-palm-10
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 82ae2713892907b46ad72067290ef815
-      internalID: 1931338220
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: foresight-palm-11
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2f79ffd3921763748b59a03a31321743
-      internalID: -1243790944
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: foresight-palm-12
       rect:
         serializedVersion: 2
@@ -679,10 +593,6 @@ TextureImporter:
       foresight-palm-05: 1866695014
       foresight-palm-06: -1668092115
       foresight-palm-07: -997837313
-      foresight-palm-08: -486696035
-      foresight-palm-09: -1500658649
-      foresight-palm-10: 1931338220
-      foresight-palm-11: -1243790944
       foresight-palm-12: 1180509679
       foresight-palm-13: 780181006
       foresight-palm-14: -638259888

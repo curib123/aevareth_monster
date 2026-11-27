@@ -1,7 +1,7 @@
 """Original five-phase (plus status) cues for every code-ready pipeline skill, composed from its production spec.
 
-The spec (Data/Adventure/Skills/Pipeline/skill-production-specs.json) names the element, category, motion, markers and
-the four sprite tracks that PipelineSkillProduction.cs saves into the prefab. Before the prefab exists the score uses a
+The spec (Data/Adventure/Skills/Pipeline/skill-production-specs.json) names the element, category, motion and
+phase accents that PipelineSkillProduction.cs authors into the prefab. Before the prefab exists the score uses a
 timeline rebuilt from the spec with the same track timings (bootstrap); afterwards the regular renderer reads the saved
 prefab, so the cues stay locked to whatever the designer tunes in the Inspector. Each skill gets its own seeds,
 beats and material blend: no skill reuses another skill's sequence.
@@ -58,10 +58,16 @@ class SpecTimeline:
         self.preparation, self.release = float(s['preparation']), float(s['release'])
         self.contact, self.recovery = float(s['contact']), float(s['recovery'])
         self.sprites = []
-        for name, (start, end, frames) in zip(s['tracks'], track_windows(s)):
+        windows = track_windows(s)
+        for name, (start, end, frames) in zip(s['tracks'], windows[:2]):
             fps = frames / max(.05, (end - start) * self.duration)
             self.sprites.append({'name': name, 'start': start, 'end': end, 'fps': fps, 'frames': frames,
                                  'suppressed': False, 'end_at_contact': False, 'anchor': 0, 'loop': False})
+        start, end, beats = windows[2]
+        hits = int(s['hits'])
+        if hits > beats:
+            end, beats = self.recovery, hits
+        self.strike_markers = [start + i * (end - start) / beats for i in range(hits)] if hits > 1 else []
 
     def frame_time(self, track, frame):
         return track['start'] + frame / (track['fps'] * self.duration)
@@ -91,8 +97,8 @@ def arrangement(s):
     if s['category'] == 'Direct':
         events['release'].append((t[1] + ' travel', (t[1], 2), False))
     for hit in range(1, max(1, int(s['hits']))):
-        events['impact'].append((t[2] + ' hit ' + str(hit + 1), (t[2], hit), True))
-        events['block'].append(('shield catches ' + s['name'].lower() + ' hit ' + str(hit + 1), (t[2], hit), True))
+        events['impact'].append((t[2] + ' hit ' + str(hit + 1), ('strike', hit), True))
+        events['block'].append(('shield catches ' + s['name'].lower() + ' hit ' + str(hit + 1), ('strike', hit), True))
     if s['persistent']:
         events['status-hit'] = [(t[3] + ' reacts', 'status-hit', True)]
         events['status-exit'] = [(t[3] + ' fades', 'status-exit', True)]

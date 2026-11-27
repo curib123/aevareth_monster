@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: 9ea20bb8e8b2ed343b4d111fbaef85bd
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -530,50 +532,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: venomglass-dart-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 39c0f6410053ba64296584ad14988c32
-      internalID: 214765828
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: venomglass-dart-09
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0f6cd8a8b2a648c4789c3125a959f83b
-      internalID: 80082402
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: venomglass-dart-10
       rect:
         serializedVersion: 2
@@ -727,8 +685,6 @@ TextureImporter:
       venomglass-dart-05: 1516836712
       venomglass-dart-06: -600978052
       venomglass-dart-07: 1816555388
-      venomglass-dart-08: 214765828
-      venomglass-dart-09: 80082402
       venomglass-dart-10: -1003845129
       venomglass-dart-11: 2129787290
       venomglass-dart-12: 101262976

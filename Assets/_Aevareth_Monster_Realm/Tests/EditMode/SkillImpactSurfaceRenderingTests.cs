@@ -13,6 +13,26 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class SkillImpactSurfaceRenderingTests
     {
+        [TestCase(SkillImpactSurfaces.MarkGraph, UnityEditor.Rendering.ShaderCompilerPlatform.GLES3x)]
+        [TestCase(SkillImpactSurfaces.MarkGraph, UnityEditor.Rendering.ShaderCompilerPlatform.Vulkan)]
+        [TestCase(SkillImpactSurfaces.VaporGraph, UnityEditor.Rendering.ShaderCompilerPlatform.GLES3x)]
+        [TestCase(SkillImpactSurfaces.VaporGraph, UnityEditor.Rendering.ShaderCompilerPlatform.Vulkan)]
+        public void ContactSurfaceCompilesForAndroid(string graph, UnityEditor.Rendering.ShaderCompilerPlatform platform)
+        {
+            var shader = AssetDatabase.LoadAssetAtPath<Shader>(graph);
+            var subshader = ShaderUtil.GetShaderData(shader).GetSerializedSubshader(0);
+            var pass = Enumerable.Range(0, subshader.PassCount).Select(subshader.GetPass)
+                .Single(p => string.Equals(p.Name, "Unlit", StringComparison.OrdinalIgnoreCase));
+            Assert.That(pass.HasShaderStage(UnityEditor.Rendering.ShaderType.Vertex), Is.True, graph);
+            // Unity's compiler packs both GPU stages into its Vertex program on GLES3x and Vulkan.
+            // A separate Fragment request succeeds with an empty payload on both backends.
+            var result = pass.CompileVariant(UnityEditor.Rendering.ShaderType.Vertex, Array.Empty<string>(), platform, BuildTarget.Android);
+            Assert.That(result.Success, Is.True, graph + " " + platform + " " +
+                string.Join("\n", result.Messages.Select(m => m.message)));
+            Assert.That(result.ShaderData, Is.Not.Empty, graph + " generated no combined Android program for " + platform);
+            TestContext.WriteLine($"{platform} / {pass.Name}: {result.ShaderData.Length} compiled bytes");
+        }
+
         [TestCase(MapElement.Grass, "Leaf")]
         [TestCase(MapElement.Water, "Droplet")]
         [TestCase(MapElement.Fire, "Flame")]
@@ -33,6 +53,10 @@ namespace Aevareth.Tests.EditMode
         [TestCase(MapElement.Water, "Wave")]
         [TestCase(MapElement.Water, "Guard")]
         [TestCase(MapElement.Water, "Glint")]
+        [TestCase(MapElement.Water, "Pierce")]
+        [TestCase(MapElement.Air, "Rake")]
+        [TestCase(MapElement.Land, "Fracture")]
+        [TestCase(MapElement.Psychic, "Gather")]
         public void SavedSurfaceRendersItsTintAndSilhouetteOnANativeParticle(MapElement element, string name)
         {
             const int size = 96;
@@ -42,6 +66,10 @@ namespace Aevareth.Tests.EditMode
                 "Wave" => SkillImpactSurfaces.Layer.Wave,
                 "Guard" => SkillImpactSurfaces.Layer.Guard,
                 "Glint" => SkillImpactSurfaces.Layer.Glint,
+                "Pierce" => SkillImpactSurfaces.Layer.Pierce,
+                "Rake" => SkillImpactSurfaces.Layer.Rake,
+                "Fracture" => SkillImpactSurfaces.Layer.Fracture,
+                "Gather" => SkillImpactSurfaces.Layer.Gather,
                 _ => SkillImpactSurfaces.Layer.Fragment
             };
             var saved = AssetDatabase.LoadAssetAtPath<Material>(
@@ -124,7 +152,8 @@ namespace Aevareth.Tests.EditMode
                     Directory.CreateDirectory(captures);
                     File.WriteAllBytes(Path.Combine(captures, name + ".png"), reader.EncodeToPNG());
                 }
-                if (layer == SkillImpactSurfaces.Layer.Vapor || layer == SkillImpactSurfaces.Layer.Wave)
+                if (layer is SkillImpactSurfaces.Layer.Vapor or SkillImpactSurfaces.Layer.Wave
+                    or SkillImpactSurfaces.Layer.Gather or SkillImpactSurfaces.Layer.Pierce)
                 {
                     var later = Draw(.60f);
                     int evolving = pixels.Zip(later, (a, b) => Mathf.Abs(a.b - b.b)).Count(d => d > 7);

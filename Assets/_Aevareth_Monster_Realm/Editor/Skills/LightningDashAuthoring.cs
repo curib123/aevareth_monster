@@ -60,9 +60,9 @@ namespace Aevareth.Editor
                owner.AuthoredSequence.Sprites.Any(t=>!t.Suppressed &&
                    (t.Image==null || t.Anchor==SkillAuthoredSequence.Anchor.Projectile)) ||
                owner.AuthoredSequence.Trails.Any(t=>t.Anchor==SkillAuthoredSequence.Anchor.Projectile) ||
-               frames.Length!=16 || owner.Cues.Any(c=>c==null) || owner.RecoveryCue==null)
+               frames.Length!=12 || owner.Cues.Any(c=>c==null) || owner.RecoveryCue==null)
                 throw new InvalidOperationException("Incomplete physical Lightning Dash presentation.");
-            Debug.Log("LIGHTNING_DASH_VALID: Electric direct contact, 16 frames, no projectile, returned caster and five audio cues.");
+            Debug.Log("LIGHTNING_DASH_VALID: Electric direct contact, 12 cast frames, no projectile, returned caster and five audio cues.");
         }
     }
 }

@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: 2ca8aed68b354dd9ba5c2f09f8b5b060
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -299,94 +301,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fault-shoulder-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3cfe4b5d3f1e33c4b84873b7f01d7961
-      internalID: -816061108
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: fault-shoulder-09
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 63853a626e730a143b19a57ab111c802
-      internalID: 191802068
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: fault-shoulder-10
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 32d9f7aa11e1bfb4d9e48600a4218e62
-      internalID: -614262739
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: fault-shoulder-11
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0374713b37ed9ab4aa0415c94ec07c75
-      internalID: -108398643
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: fault-shoulder-12
       rect:
         serializedVersion: 2
@@ -496,10 +410,6 @@ TextureImporter:
       fault-shoulder-05: -2064257610
       fault-shoulder-06: -136055202
       fault-shoulder-07: 74066308
-      fault-shoulder-08: -816061108
-      fault-shoulder-09: 191802068
-      fault-shoulder-10: -614262739
-      fault-shoulder-11: -108398643
       fault-shoulder-12: 145033397
       fault-shoulder-13: -927963665
       fault-shoulder-14: -1792652718

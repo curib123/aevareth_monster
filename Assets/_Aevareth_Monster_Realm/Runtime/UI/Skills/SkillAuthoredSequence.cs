@@ -24,6 +24,10 @@ namespace Aevareth.UI
             [Range(0, 1)] public float Start, End = 1;
             public float FramesPerSecond = 12;
             public bool Loop, Aim;
+            [Tooltip("Fly from the release pose to the target over this track's own Start/End window.")]
+            public bool IndependentFlight;
+            [Tooltip("Additional arc height for this member of a volley, in portrait reference pixels.")]
+            public float FlightLaneHeight;
             public AnimationCurve Scale = AnimationCurve.Linear(0, 1, 1, 1);
             [Tooltip("Additional local X/Y stretch, multiplied by Scale. Reduced motion keeps the initial values.")]
             public AnimationCurve ScaleX = AnimationCurve.Linear(0, 1, 1, 1);
@@ -62,6 +66,10 @@ namespace Aevareth.UI
         {
             public ParticleSystem System;
             public bool Suppressed, Impact, Essential, Bright, SuppressWhenBlocked, OnlyWhenBlocked;
+            [Tooltip("Rotate this contact fan into the incoming attack direction.")]
+            public bool AlignToTravel;
+            [Tooltip("Place this activation above the caster's visible silhouette.")]
+            public bool AboveCaster;
             [NonSerialized] internal bool WasVisible;
             public Anchor Anchor;
             public Vector2 Offset;
@@ -93,6 +101,8 @@ namespace Aevareth.UI
         public AnimationCurve ProjectileProgress = AnimationCurve.Linear(0, 0, 1, 1);
         [Tooltip("Vertical arc height in reference pixels; positive values arch upwards.")]
         public float ProjectileArc;
+        [Tooltip("Height along the flight path, as a fraction of Projectile Arc. An empty curve uses a parabola.")]
+        public AnimationCurve ProjectileArcShape;
         public bool AuthoredTargetReaction;
         public AnimationCurve TargetRecoil = AnimationCurve.Linear(0, 0, 1, 0);
         public AnimationCurve TargetLift = AnimationCurve.Linear(0, 0, 1, 0);
@@ -108,6 +118,13 @@ namespace Aevareth.UI
         [Tooltip("Contact effects use procedural particle materials instead of animated impact sheets.")]
         public bool UseParticleImpacts;
         public ParticleTrack[] ImpactParticles = Array.Empty<ParticleTrack>();
+        [Tooltip("Normalized contact times for a multi-hit cast, starting with the first gameplay hit.")]
+        public float[] StrikeMarkers = Array.Empty<float>();
+        [Tooltip("Allow the optional warm GPU glints on contact.")]
+        public bool ShowContactGlints = true;
+        // In battle only accepted hits can start a pulse. Standalone previews sample the full score.
+        [NonSerialized] public int LastResolvedStrike = int.MaxValue;
+        private int _previousStrike = -1;
         public SkillImpactGraph ImpactGraph;
         private RectTransform _rect;
         private float _previousTime = -1;
@@ -125,12 +142,17 @@ namespace Aevareth.UI
         }
 
         public Vector2 ProjectilePoint(Vector2 from, Vector2 to, float time, float release, float contact)
+            => ProjectilePoint(from, to, time, release, contact, 0);
+
+        private Vector2 ProjectilePoint(Vector2 from, Vector2 to, float time, float release, float contact, float lane)
         {
             float flight = Mathf.InverseLerp(release, contact, time);
             if (flight <= 0) return from;
             if (flight >= 1) return to;
             float progress = Mathf.Clamp01(ProjectileProgress.Evaluate(flight));
-            return Vector2.Lerp(from, to, progress) + Vector2.up * (4 * progress * (1 - progress) * ProjectileArc);
+            float arch = 4 * progress * (1 - progress);
+            float height = ProjectileArcShape != null && ProjectileArcShape.length > 1 ? ProjectileArcShape.Evaluate(progress) : arch;
+            return Vector2.Lerp(from, to, progress) + Vector2.up * (height * ProjectileArc + arch * lane);
         }
 
         private Vector2 EmissionPoint(Vector2 origin, float time, float direction, bool reduced)
@@ -151,7 +173,9 @@ namespace Aevareth.UI
             float direction = _facing == 0 ? to.x < from.x ? -1 : 1 : _facing;
             // Reconstruct the release pose analytically so slow frames and caster recovery
             // cannot drag an airborne projectile's launch point across the arena.
-            Vector2 launch = EmissionPoint(from, release, direction, reduced);
+            Vector2 casterCenter = from;
+            Vector2 origin = from;
+            Vector2 launch = EmissionPoint(origin, release, direction, reduced);
             from = EmissionPoint(from, time, direction, reduced);
             Vector2 projectile = time < release ? from : ProjectilePoint(launch, to, time, release, contact);
             SampleDepth(from, launch, to, projectile, time, duration, release, contact, direction, reduced, softFlash);
@@ -176,7 +200,13 @@ namespace Aevareth.UI
                     offset.y = _casterTopFromHitPoint +
                         Mathf.Max(0f, CasterTopGap) + halfHeight + 3f;
                 }
-                Vector2 point = Point(track.Anchor, from, to, projectile) + new Vector2(offset.x * direction, offset.y);
+                bool ownFlight = track.IndependentFlight && track.Anchor == Anchor.Projectile;
+                float launchTime = ownFlight ? track.Start : release;
+                float landingTime = ownFlight ? track.End : contact;
+                float lane = ownFlight && !reduced ? track.FlightLaneHeight : 0;
+                Vector2 trackLaunch = ownFlight ? EmissionPoint(origin, launchTime, direction, reduced) : launch;
+                Vector2 trackPoint = ownFlight ? ProjectilePoint(trackLaunch, to, time, launchTime, landingTime, lane) : projectile;
+                Vector2 point = Point(track.Anchor, from, to, trackPoint) + new Vector2(offset.x * direction, offset.y);
                 var rect = track.Image.rectTransform;
                 rect.anchoredPosition = Local(point);
                 rect.sizeDelta = Vector2.Scale(track.Size * EffectScale, _rect.rect.size / new Vector2(1080, 1920));
@@ -186,11 +216,11 @@ namespace Aevareth.UI
                 float scaleY = Mathf.Max(0, track.ScaleY?.Evaluate(motionAge) ?? 1);
                 rect.localScale = new Vector3(scale * scaleX * (track.Aim ? 1 : direction), scale * scaleY, scale);
                 Vector2 aim = to - from;
-                if (track.Aim && track.Anchor == Anchor.Projectile && time >= release)
+                if (track.Aim && track.Anchor == Anchor.Projectile && time >= launchTime)
                 {
-                    aim = ProjectilePoint(launch, to, time + .001f, release, contact) -
-                        ProjectilePoint(launch, to, time - .001f, release, contact);
-                    if (aim.sqrMagnitude < .000001f) aim = to - launch;
+                    aim = ProjectilePoint(trackLaunch, to, time + .001f, launchTime, landingTime, lane) -
+                        ProjectilePoint(trackLaunch, to, time - .001f, launchTime, landingTime, lane);
+                    if (aim.sqrMagnitude < .000001f) aim = to - trackLaunch;
                 }
                 float angle = track.Aim ? Mathf.Atan2(aim.y, aim.x) * Mathf.Rad2Deg : 0;
                 angle += (track.Rotation?.Evaluate(motionAge) ?? 0) * direction;
@@ -202,23 +232,42 @@ namespace Aevareth.UI
             SampleParticles(Particles, from, to, projectile, time, duration, direction, reduced, softFlash, blocked);
             if (UseParticleImpacts)
             {
-                SampleParticles(ImpactParticles, from, to, projectile, time, duration, direction, reduced, softFlash, blocked);
+                int strike = 0;
+                while (strike + 1 < StrikeMarkers.Length && strike < LastResolvedStrike &&
+                       time >= StrikeMarkers[strike + 1]) strike++;
+                float hit = strike > 0 ? StrikeMarkers[strike] : contact;
+                float offset = hit - contact;
+                // Tilt only directional wakes. Gravity, rising smoke and falling debris stay upright.
+                Vector2 incoming = Vector2.Scale(to - launch, _rect.rect.size / new Vector2(1080, 1920)) * direction;
+                float angle = Mathf.Atan2(incoming.y, incoming.x) * Mathf.Rad2Deg;
+                float weight = 1f;
+                if (!reduced && StrikeMarkers.Length > 1)
+                {
+                    float progress = strike / (float)(StrikeMarkers.Length - 1);
+                    weight = Mathf.Lerp(.86f, 1.12f, progress);
+                    // Alternate the rake of a combo, then drive the final accent down its true axis.
+                    if (strike < StrikeMarkers.Length - 1) angle += (strike % 2 == 0 ? 9f : -9f) * direction;
+                }
+                SampleParticles(ImpactParticles, casterCenter, to, projectile, time, duration, direction, reduced,
+                    softFlash, blocked, offset, strike != _previousStrike, angle, weight);
                 if (ImpactGraph != null)
-                    ImpactGraph.Sample(Local(to), (time - contact) * duration,
-                        AllowsGpuGraph && !reduced && !blocked && time >= contact && time < 1, softFlash);
+                    ImpactGraph.Sample(Local(to), (time - hit) * duration,
+                        ShowContactGlints && AllowsGpuGraph && !reduced && !blocked && time >= hit && time < 1, softFlash);
+                _previousStrike = strike;
             }
             _previousTime = time;
         }
 
         private void SampleParticles(ParticleTrack[] tracks, Vector2 from, Vector2 to, Vector2 projectile,
-            float time, float duration, float direction, bool reduced, bool softFlash, bool blocked)
+            float time, float duration, float direction, bool reduced, bool softFlash, bool blocked,
+            float beatOffset = 0f, bool newBeat = false, float attackAngle = 0f, float beatScale = 1f)
         {
             foreach (var track in tracks)
             {
                 if (track.System == null) continue;
                 bool visible = !track.Suppressed && (!reduced || track.Essential) && !(softFlash && track.Bright) &&
                     !(blocked && track.SuppressWhenBlocked) && (!track.OnlyWhenBlocked || blocked) &&
-                    time >= track.Start && time < track.End;
+                    time >= track.Start + beatOffset && time < Mathf.Min(1, track.End + beatOffset);
                 if (!visible)
                 {
                     // A held or inactive frame should not repeatedly reset an already
@@ -229,17 +278,20 @@ namespace Aevareth.UI
                     continue;
                 }
                 Vector2 point = Point(track.Anchor, from, to, projectile) + new Vector2(track.Offset.x * direction, track.Offset.y);
+                if (track.AboveCaster) point.y += _casterTopFromHitPoint;
                 track.System.transform.localPosition = new Vector3(Local(point).x, Local(point).y, -.1f);
+                if (track.AlignToTravel) track.System.transform.localRotation = Quaternion.Euler(0, 0, attackAngle);
                 if (track.Impact)
-                    track.System.transform.localScale = new Vector3(_rect.rect.width / 1080f * direction * EffectScale,
-                        _rect.rect.height / 1920f * EffectScale, 1);
+                    track.System.transform.localScale = new Vector3(_rect.rect.width / 1080f * direction * EffectScale * beatScale,
+                        _rect.rect.height / 1920f * EffectScale * beatScale, 1);
                 else if (!Mathf.Approximately(EffectScale, 1f))
                 {
                     if (!track.HasBaseScale) { track.BaseScale = track.System.transform.localScale; track.HasBaseScale = true; }
                     track.System.transform.localScale = track.BaseScale * EffectScale;
                 }
-                bool restart = !track.WasVisible || _previousTime < track.Start || time < _previousTime;
-                float seconds = (time - (restart ? track.Start : _previousTime)) * duration;
+                float start = track.Start + beatOffset;
+                bool restart = newBeat || !track.WasVisible || _previousTime < start || time < _previousTime;
+                float seconds = (time - (restart ? start : _previousTime)) * duration;
                 // A burst at t=0 needs a simulation step to be visible during the contact hold.
                 if (restart && track.Impact) seconds += .001f;
                 // Hit-stop samples the same timeline instant repeatedly; only
@@ -258,6 +310,8 @@ namespace Aevareth.UI
         {
             ResetDepth();
             _previousTime = -1;
+            _previousStrike = -1;
+            LastResolvedStrike = int.MaxValue;
             _strikeDelta = _pivotToCenter = Vector2.zero;
             _facing = 0;
             foreach (var track in Sprites)

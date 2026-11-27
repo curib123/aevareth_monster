@@ -1,5 +1,6 @@
 using System.IO;
 using System.Linq;
+using Aevareth.Adventure;
 using Aevareth.Editor;
 using Aevareth.UI;
 using NUnit.Framework;
@@ -10,27 +11,36 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class SkillParticleImpactTests
     {
-        [TestCaseSource(typeof(SkillPresentationPolishAuthoring), nameof(SkillPresentationPolishAuthoring.RetainedSkillIds))]
-        public void EightSavedImpactsUseBoundedParticlesAndRetainOriginalArtworkReferences(string id)
+        private static string[] ActiveSkills => BattleSkills.All.Select(skill => skill.Id).ToArray();
+
+        [TestCaseSource(nameof(ActiveSkills))]
+        public void SavedContactUsesElementalSurfacesAndBoundedNativeParticles(string id)
         {
             var owner = Load(id);
             var score = owner.AuthoredSequence;
             Assert.That(score.UseParticleImpacts, Is.True, id);
-            Assert.That(score.ImpactGraph, Is.Not.Null, "The optional GPU accent is saved in the prefab.");
-            Assert.That(score.ImpactGraph.Effect, Is.Not.Null);
-            Assert.That(score.ImpactGraph.Effect.visualEffectAsset, Is.Not.Null, "The Visual Effect Graph must be a real bound asset.");
-            Assert.That(AssetDatabase.GetAssetPath(score.ImpactGraph.Effect.visualEffectAsset), Is.EqualTo(SkillImpactGraphAuthoring.GraphPath));
-            SkillPresentationPolishAuthoring.RequireOriginalTrackBindings(owner);
+            if (score.ShowContactGlints)
+            {
+                Assert.That(score.ImpactGraph, Is.Not.Null);
+                Assert.That(AssetDatabase.GetAssetPath(score.ImpactGraph.Effect.visualEffectAsset), Is.EqualTo(SkillImpactGraphAuthoring.GraphPath));
+            }
+            var skill = BattleSkills.Find(id);
+            bool self = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield;
             Assert.That(score.ImpactParticles.Length, Is.GreaterThanOrEqualTo(4));
             Assert.That(score.ImpactParticles.Any(t => t.Essential), Is.True, "Quiet contact remains readable with reduced motion.");
             Assert.That(score.ImpactParticles.Any(t => t.Bright), Is.True);
-            Assert.That(score.ImpactParticles.Any(t => t.OnlyWhenBlocked), Is.True);
+            if (skill.DealsDamage || skill.Kind == SkillKind.Debuff)
+                Assert.That(score.ImpactParticles.Any(t => t.OnlyWhenBlocked && t.Essential), Is.True);
             Assert.That(score.Particles.Concat(score.ImpactParticles).Sum(t => t.System.main.maxParticles), Is.LessThanOrEqualTo(160));
+            Assert.That(score.ImpactParticles.Count(t => AssetDatabase.GetAssetPath(t.System.GetComponent<ParticleSystemRenderer>()
+                .sharedMaterial.shader) == SkillImpactSurfaces.VaporGraph), Is.EqualTo(1));
             foreach (var track in score.ImpactParticles)
             {
                 Assert.That(track.System, Is.Not.Null);
                 Assert.That(track.Impact, Is.True);
                 Assert.That(track.Suppressed, Is.False);
+                Assert.That(track.AboveCaster, Is.EqualTo(self));
+                Assert.That(track.Anchor, Is.EqualTo(self ? SkillAuthoredSequence.Anchor.Caster : SkillAuthoredSequence.Anchor.Target));
                 Assert.That(track.Start, Is.EqualTo(owner.ContactTime).Within(.0001f));
                 Assert.That(track.End, Is.GreaterThan(track.Start).And.LessThanOrEqualTo(1));
                 Assert.That(track.System.main.playOnAwake, Is.False);
@@ -40,28 +50,85 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(renderer, Is.Not.Null);
                 Assert.That(renderer.sharedMaterial, Is.Not.Null);
                 Assert.That(renderer.sharedMaterial.shader, Is.Not.Null);
-                var sheet = track.System.textureSheetAnimation;
-                if (sheet.enabled && sheet.mode == ParticleSystemAnimationMode.Sprites)
-                    Assert.That(sheet.spriteCount, Is.LessThanOrEqualTo(1), "Contact particles must not play illustrated animation frames.");
+                Assert.That(AssetDatabase.GetAssetPath(renderer.sharedMaterial.shader),
+                    Is.EqualTo(SkillImpactSurfaces.MarkGraph).Or.EqualTo(SkillImpactSurfaces.VaporGraph));
+                Assert.That(track.System.textureSheetAnimation.enabled, Is.False);
             }
-            foreach (var track in score.Sprites.Where(t => t.End > owner.ContactTime && !t.Suppressed))
-                Assert.That(track.EndAtContact, Is.True, track.Image.name + " must stop before particle impact takes ownership.");
-            foreach (var track in score.Particles.Where(t => t.Start >= owner.ContactTime - .025f))
-                Assert.That(track.Suppressed, Is.True, "Legacy impact emitters cannot double the new contact burst.");
+        }
+
+        [Test]
+        public void AShieldedNonDamagingDebuffShowsOnlyItsQuietGuard()
+        {
+            var instance = Object.Instantiate(Load("fire-smoke-screen-hex"));
+            try
+            {
+                var score = instance.AuthoredSequence;
+                score.Sample(Vector2.zero, new Vector2(120, 200), instance.ContactTime, instance.Duration,
+                    instance.ReleaseTime, instance.ContactTime, true, true, true);
+                Assert.That(score.ImpactParticles.Where(t => t.System.particleCount != 0)
+                    .Select(t => t.System.name), Is.EquivalentTo(new[] { "Guard contact" }));
+            }
+            finally { Object.DestroyImmediate(instance.gameObject); }
         }
 
         [Test]
         public void RepeatingParticleImpactAuthoringPreservesSavedInspectorTuningAndAssetMetadata()
         {
-            var prefabs = SkillPresentationPolishAuthoring.SkillIds.Select(SkillPresentationPolishAuthoring.PrefabPath);
-            var materials = Directory.GetFiles("Assets/_Aevareth_Monster_Realm/Art/VFX", "skill-impact-*.mat");
-            Assert.That(materials.Length, Is.GreaterThanOrEqualTo(4));
+            var prefabs = ActiveSkills.Select(SkillPresentationPolishAuthoring.PrefabPath);
+            string materialDir = Path.GetDirectoryName(AssetDatabase.GetAssetPath(Load("grass-leaf-dart").AuthoredSequence
+                .ImpactParticles[0].System.GetComponent<ParticleSystemRenderer>().sharedMaterial));
+            var materials = Directory.GetFiles(materialDir, "*.mat");
+            Assert.That(materials.Length, Is.GreaterThanOrEqualTo(13));
             string[] paths = prefabs.Concat(materials).Append(SkillImpactGraphAuthoring.GraphPath)
                 .SelectMany(path => new[] { path, path + ".meta" }).ToArray();
-            var before = paths.ToDictionary(path => path, File.ReadAllBytes);
+            string Hash(string path)
+            {
+                using var stream = File.OpenRead(path);
+                using var hash = System.Security.Cryptography.SHA256.Create();
+                return System.Convert.ToBase64String(hash.ComputeHash(stream));
+            }
+            var before = paths.ToDictionary(path => path, Hash);
             SkillPresentationPolishAuthoring.AuthorParticleImpacts();
             foreach (string path in paths)
-                Assert.That(File.ReadAllBytes(path), Is.EqualTo(before[path]), "An explicit rerun must preserve Inspector and graph edits: " + path);
+                Assert.That(Hash(path), Is.EqualTo(before[path]), "An explicit rerun must preserve Inspector and graph edits: " + path);
+        }
+
+        [Test]
+        public void EachAcceptedStrikeRestartsContactAndARejectedStrikeProducesNoNewPulse()
+        {
+            var instance = Object.Instantiate(Load("fire-emberfist-flurry"));
+            try
+            {
+                var score = instance.AuthoredSequence;
+                Assert.That(score.StrikeMarkers.Length, Is.EqualTo(4));
+                ((RectTransform)instance.transform).sizeDelta = new Vector2(1080, 1920);
+                var crest = score.ImpactParticles.First(t => t.Bright && t.System.main.maxParticles == 1);
+                float Age()
+                {
+                    var particles = Particles(crest.System);
+                    return particles.Length == 0 ? float.PositiveInfinity : particles[0].startLifetime - particles[0].remainingLifetime;
+                }
+                void Hit(int marker, int accepted, bool blocked)
+                {
+                    score.LastResolvedStrike = accepted;
+                    score.Sample(Vector2.zero, new Vector2(360, 400), score.StrikeMarkers[marker], instance.Duration,
+                        instance.ReleaseTime, instance.ContactTime, false, false, blocked);
+                }
+                Hit(0, 0, false);
+                Assert.That(Age(), Is.LessThan(.003f));
+                float firstScale = crest.System.transform.localScale.x;
+                Hit(1, 1, true);
+                Assert.That(crest.System.particleCount, Is.Zero);
+                Assert.That(score.ImpactParticles.Where(t => t.OnlyWhenBlocked).Sum(t => t.System.particleCount), Is.Positive);
+                Hit(2, 2, false);
+                Assert.That(Age(), Is.LessThan(.003f), "The third hit starts a fresh attack crest after the shield breaks.");
+                Hit(3, 2, false);
+                Assert.That(Age(), Is.GreaterThan(.01f), "An early knockout cannot emit a fourth crest.");
+                Hit(3, 3, false);
+                Assert.That(Age(), Is.LessThan(.003f));
+                Assert.That(crest.System.transform.localScale.x, Is.GreaterThan(firstScale));
+            }
+            finally { Object.DestroyImmediate(instance.gameObject); }
         }
 
         [TestCaseSource(typeof(SkillPresentationPolishAuthoring), nameof(SkillPresentationPolishAuthoring.SkillIds))]

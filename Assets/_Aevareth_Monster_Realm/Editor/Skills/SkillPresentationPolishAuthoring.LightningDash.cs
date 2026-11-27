@@ -46,7 +46,8 @@ namespace Aevareth.Editor
 
         private static int Retint(SkillAuthoredSequence score, string name, Color oldFirst, Color oldLast, Color first, Color last)
         {
-            var track = score.Sprites.Single(t => t.Image != null && t.Image.name == name);
+            var track = score.Sprites.SingleOrDefault(t => t.Image != null && t.Image.name == name);
+            if (track == null) return 0;
             if (!SameTwoKeyGradient(track.ColorOverLife, oldFirst, oldLast)) return 0;
             track.ColorOverLife = Palette(first, last);
             return 1;

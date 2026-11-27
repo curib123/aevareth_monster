@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: cba7bd26ad84fdd4b9479408f0fa4d6e
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -458,94 +460,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: voltstride-knee-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8155c7232698e3e44939929db2f6c247
-      internalID: 364051813
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: voltstride-knee-09
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 53d60a67bf2bb5640a3b96fede7e51e8
-      internalID: -1083371369
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: voltstride-knee-10
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 893539b65f5870548ba58e2800475453
-      internalID: 400930845
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: voltstride-knee-11
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: debd751962cc8e34ba97df8993b3090a
-      internalID: -15155951
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: voltstride-knee-12
       rect:
         serializedVersion: 2
@@ -655,10 +569,6 @@ TextureImporter:
       voltstride-knee-05: -1235897676
       voltstride-knee-06: -288856172
       voltstride-knee-07: -1656650399
-      voltstride-knee-08: 364051813
-      voltstride-knee-09: -1083371369
-      voltstride-knee-10: 400930845
-      voltstride-knee-11: -15155951
       voltstride-knee-12: 1954408324
       voltstride-knee-13: -775757550
       voltstride-knee-14: -1706698720

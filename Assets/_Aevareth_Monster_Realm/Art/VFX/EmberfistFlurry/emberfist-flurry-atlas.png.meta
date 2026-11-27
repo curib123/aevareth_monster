@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: 125659bdbe4234a42b4a7f0a0ac2ef7c
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -707,94 +709,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: emberfist-flurry-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b2b6a33ff23bc2c4997058efb046737d
-      internalID: -1950775858
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: emberfist-flurry-09
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 55637ebf5293f8f4c91b36918881b53f
-      internalID: 2104811280
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: emberfist-flurry-10
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2ae2b3e58b6b9274dae80cfad0d3203c
-      internalID: -1410504122
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: emberfist-flurry-11
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4e30f55ea77a2934da3f9546ad9233ea
-      internalID: 607696165
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: emberfist-flurry-12
       rect:
         serializedVersion: 2
@@ -904,10 +818,6 @@ TextureImporter:
       emberfist-flurry-05: 1760156470
       emberfist-flurry-06: -1974016871
       emberfist-flurry-07: -1263717026
-      emberfist-flurry-08: -1950775858
-      emberfist-flurry-09: 2104811280
-      emberfist-flurry-10: -1410504122
-      emberfist-flurry-11: 607696165
       emberfist-flurry-12: 1866122616
       emberfist-flurry-13: -1146026690
       emberfist-flurry-14: -117205046

@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: 22e91ef390c167949b170337ac265224
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -725,94 +727,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rootfist-barrage-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 72a87a53b7106ad4fb8b396ac9233862
-      internalID: 579208623
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rootfist-barrage-09
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ad858789f9d27d1408d491382d4b5e17
-      internalID: -315555001
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rootfist-barrage-10
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8ee60653a2f5b0b4fb7f585b023ba885
-      internalID: 1532553121
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rootfist-barrage-11
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f96554b78e8e79e48a9cbfd80fb43f75
-      internalID: 1878851931
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: rootfist-barrage-12
       rect:
         serializedVersion: 2
@@ -922,10 +836,6 @@ TextureImporter:
       rootfist-barrage-05: 2056501310
       rootfist-barrage-06: 394931474
       rootfist-barrage-07: -1931356133
-      rootfist-barrage-08: 579208623
-      rootfist-barrage-09: -315555001
-      rootfist-barrage-10: 1532553121
-      rootfist-barrage-11: 1878851931
       rootfist-barrage-12: 507188422
       rootfist-barrage-13: -233962993
       rootfist-barrage-14: -531707487

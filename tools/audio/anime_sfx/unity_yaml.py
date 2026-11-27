@@ -207,6 +207,7 @@ class SkillTimeline:
         sequences = [body for _, _, body in docs.values() if isinstance(body, dict) and 'CasterAnimatesAfterContact' in body]
         self.sequence = sequences[0] if sequences else {}
         seq = self.sequence
+        self.strike_markers = [float(time) for time in seq.get('StrikeMarkers') or []]
         self.caster_after_contact = bool(seq.get('CasterAnimatesAfterContact', 0))
         curve = lambda name: Curve(seq.get(name))
         self.caster_advance = curve('CasterAdvance')

@@ -97,6 +97,7 @@ namespace Aevareth.Editor
                 owner.ConfigureSequence(null,.34f/Duration,1.2f/Duration,1.85f/Duration,2.16f/Duration,1,.025f);
                 owner.ConfigureAuthoredSequence(score);
                 score.ResetEffect();
+                SkillPresentationPolishAuthoring.RefineSkill(owner, BattleSkills.Find(Id));
                 if (PrefabUtility.SaveAsPrefabAsset(root,Prefab) == null) throw new InvalidOperationException("Could not save Leaf Dart.");
             }
             finally { PrefabUtility.UnloadPrefabContents(root); }

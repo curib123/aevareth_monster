@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: da4a26f080ee4b345b9d590879f5a8dc
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -542,94 +544,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pyreclaw-swipe-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0121f36ad11447d4999097d4791b172a
-      internalID: 1976747815
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: pyreclaw-swipe-09
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ea2221b852c086b428a01fa4e639e9a4
-      internalID: 1101758399
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: pyreclaw-swipe-10
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ea5bfedd347b1864cad5d2422caf7dd6
-      internalID: 119326939
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: pyreclaw-swipe-11
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0984de5b89c143d4e81107af64b20e75
-      internalID: 1989123624
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: pyreclaw-swipe-12
       rect:
         serializedVersion: 2
@@ -739,10 +653,6 @@ TextureImporter:
       pyreclaw-swipe-05: -1311270186
       pyreclaw-swipe-06: -1774609665
       pyreclaw-swipe-07: -1584808615
-      pyreclaw-swipe-08: 1976747815
-      pyreclaw-swipe-09: 1101758399
-      pyreclaw-swipe-10: 119326939
-      pyreclaw-swipe-11: 1989123624
       pyreclaw-swipe-12: 617002727
       pyreclaw-swipe-13: 1502579082
       pyreclaw-swipe-14: -2100723506

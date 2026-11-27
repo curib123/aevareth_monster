@@ -22,13 +22,13 @@ namespace Aevareth.Editor
         {
             switch (id)
             {
-                case "grass-leaf-dart": return new[] { "Six leaves gathering", "Sharpened leaf held", "Leaf dart rising slip", "Leaf dart curved crest", "Leaf dart descending point", "Pinpoint botanical star", "Falling leaf chips" };
-                case "electric-lightning-dash": return new[] { "Lightning charge", "Electric dash wake", "Contact thunderburst", "Residual sparks" };
+                case "grass-leaf-dart": return new[] { "Six leaves gathering", "Sharpened leaf held", "Leaf dart rising slip", "Leaf dart curved crest", "Leaf dart descending point" };
+                case "electric-lightning-dash": return new[] { "Lightning charge", "Electric dash wake", "Residual sparks" };
                 case "grass-grove-focus": return new[] { "Seed canopy gathering", "Descending leaf blessing", "Warm petal activation" };
-                case "grass-root-aegis": return new[] { "Roots taking hold", "Interlocking bark plates", "Amber sap seal" };
-                case "grass-thornbind": return new[] { "Creeping ground briars", "Asymmetric thorn clasp", "Prickly knot impact" };
-                case "grass-seed-lance": return new[] { "Seeds align tip to tail", "Taut heartwood launch", "Needle seed slipstream", "Narrow puncture ring", "Falling husk remnants" };
-                case "water-pressure-needle": return new[] { "Condensing water", "Pressure needle", "Precision splash" };
+                case "grass-root-aegis": return new[] { "Interlocking bark plates" };
+                case "grass-thornbind": return new[] { "Creeping ground briars", "Asymmetric thorn clasp" };
+                case "grass-seed-lance": return new[] { "Seeds align tip to tail", "Taut heartwood launch", "Needle seed slipstream" };
+                case "water-pressure-needle": return new[] { "Condensing water", "Pressure needle" };
                 default: throw new InvalidOperationException("This operation only supports the seven illustrated skills: " + id);
             }
         }
@@ -129,7 +129,7 @@ namespace Aevareth.Editor
                 {
                     var owner = root.GetComponent<BattleSkillPresentation>();
                     bool dirty = false;
-                    foreach (string name in IllustratedLayerNames(id).Skip(1))
+                    foreach (string name in RetainedIllustratedLayers(id))
                     {
                         var track = owner.AuthoredSequence.Sprites.Single(t => t.Image.name == name);
                         if (track.Start < owner.ContactTime - .0001f) continue;
@@ -244,12 +244,20 @@ namespace Aevareth.Editor
                 throw new InvalidOperationException("Unlabelled or partial illustrated layers require inspection: " + owner.SkillId);
         }
 
+        public static string[] RetainedIllustratedLayers(string id)
+        {
+            var names = IllustratedLayerNames(id);
+            if (id == "grass-root-aegis" || id == "electric-lightning-dash") return Array.Empty<string>();
+            if (id == "grass-thornbind") return new[] { names[0], names[1] };
+            return new[] { names[1] };
+        }
+
         public static void RequireIllustratedLayerBindings(BattleSkillPresentation owner)
         {
             RequireOriginalTrackBindings(owner);
             var layers = owner.AuthoredSequence.Sprites.Where(t => t.Image != null &&
                 t.Image.name.StartsWith(IllustratedLayerPrefix, StringComparison.Ordinal)).ToArray();
-            string[] expected = IllustratedLayerNames(owner.SkillId);
+            string[] expected = RetainedIllustratedLayers(owner.SkillId);
             if (layers.Length != expected.Length || expected.Any(n => layers.Count(t => t.Image.name == n) != 1) ||
                 layers.Any(t => t.Frames.Length == 0 || t.Frames.Any(f => f == null) || t.Image.raycastTarget ||
                     t.Start < 0 || t.End > 1 || t.Start >= t.End || t.ColorOverLife == null))
@@ -260,81 +268,55 @@ namespace Aevareth.Editor
         {
             var score = owner.AuthoredSequence;
             string id = owner.SkillId;
-            float release = owner.ReleaseTime, contact = owner.ContactTime, recovery = owner.RecoveryTime;
+            float release = owner.ReleaseTime, contact = owner.ContactTime;
             string[] names = IllustratedLayerNames(id);
-            string heroName = id == "grass-leaf-dart" ? "Pinpoint botanical star" :
-                id == "electric-lightning-dash" ? "Living whip sweep" : id == "grass-grove-focus" ? "Descending leaf blessing" :
-                id == "grass-root-aegis" ? "Interlocking bark plates" : id == "grass-thornbind" ? "Asymmetric thorn clasp" :
-                id == "grass-seed-lance" ? "Narrow puncture ring" : "Precision splash";
-            var hero = score.Sprites.Single(t => t.Image.name == heroName);
-            var contour = Track(owner.gameObject, names[0], hero.Frames.ToArray(), hero.Anchor, hero.Start, hero.End,
-                hero.Size * 1.045f, hero.Offset + new Vector2(2, -4), hero.FramesPerSecond, hero.Loop, hero.Aim,
-                CopyCurve(hero.Scale), CopyCurve(hero.Opacity));
-            contour.Travel = hero.Travel;
-            contour.Rotation = CopyCurve(hero.Rotation, 0);
-            contour.ScaleX = CopyCurve(hero.ScaleX); contour.ScaleY = CopyCurve(hero.ScaleY);
-            contour.Image.preserveAspect = hero.Image.preserveAspect;
-            contour.Image.color = new Color(1, 1, 1, .42f);
-            Color shadow = id == "water-pressure-needle" ? new Color(.035f, .16f, .24f) :
-                id == "electric-lightning-dash" ? LightningDashShadow :
-                id == "grass-root-aegis" || id == "grass-thornbind" ? new Color(.22f, .12f, .06f) : new Color(.07f, .19f, .085f);
-            contour.ColorOverLife = Palette(shadow, shadow * .85f);
-            contour.Image.transform.SetSiblingIndex(hero.Image.transform.GetSiblingIndex());
-
-            Sprite ring = shapes["elemental-shapes_5"], star = shapes["elemental-shapes_9"], streak = shapes["elemental-shapes_14"];
-            var ivory = new Color(1, .97f, .76f); var gold = new Color(1, .72f, .24f);
-            var leaf = new Color(.5f, .78f, .23f); var cyan = new Color(.35f, .9f, 1);
-            SkillAuthoredSequence.SpriteTrack accent, tail;
-            var target = SkillAuthoredSequence.Anchor.Target;
+            var layers = score.Sprites.ToList();
+            var ivory = new Color(1, .97f, .76f);
             var projectile = SkillAuthoredSequence.Anchor.Projectile;
             switch (id)
             {
                 case "grass-leaf-dart":
-                    accent = Layer(owner, names[1], streak, projectile, release, contact, new Vector2(240, 58), new Vector2(-38, 0), .5f, ivory, leaf, true);
-                    accent.ScaleX = Curve(0, .35f, .25f, .9f, .8f, 1.2f, 1, .45f);
-                    tail = Layer(owner, names[2], star, target, contact, contact + .105f, new Vector2(155, 155), Vector2.zero, .75f, ivory, gold);
-                    tail.Rotation = Curve(0, -12, 1, 32);
-                    break;
-                case "electric-lightning-dash":
-                    accent = Layer(owner, names[1], star, target, contact, contact + .085f, new Vector2(240, 65), new Vector2(0, 16), .68f, ivory, gold);
-                    accent.Rotation = Curve(0, -28, 1, -12);
-                    tail = Layer(owner, names[2], ring, target, contact + .012f, Mathf.Min(.98f, recovery + .09f), new Vector2(350, 110), new Vector2(0, -125), .32f, gold, LightningDashRingEnd);
-                    tail.Image.transform.SetAsFirstSibling();
-                    break;
-                case "grass-grove-focus":
-                    accent = Layer(owner, names[1], ring, target, release, Mathf.Min(.98f, recovery + .08f), new Vector2(380, 200), new Vector2(0, -120), .34f, leaf, gold);
-                    accent.Rotation = Curve(0, -5, 1, 8);
-                    accent.Image.transform.SetAsFirstSibling();
-                    tail = Layer(owner, names[2], star, target, contact, contact + .12f, new Vector2(115, 145), new Vector2(0, 100), .58f, ivory, gold);
-                    tail.Travel = new Vector2(0, 48);
-                    break;
-                case "grass-root-aegis":
-                    accent = Layer(owner, names[1], ring, target, release * .65f, Mathf.Min(.98f, recovery + .07f), new Vector2(590, 150), new Vector2(0, -180), .38f, new Color(.55f, .34f, .12f), gold);
-                    accent.Image.transform.SetAsFirstSibling();
-                    tail = Layer(owner, names[2], star, target, contact, contact + .11f, new Vector2(125, 125), new Vector2(165, 75), .65f, ivory, gold);
-                    tail.Rotation = Curve(0, 15, 1, 36);
-                    break;
-                case "grass-thornbind":
-                    accent = Layer(owner, names[1], ring, target, score.Sprites[0].Start, contact + .08f, new Vector2(460, 115), new Vector2(0, -140), .28f, new Color(.32f, .16f, .2f), new Color(.65f, .38f, .3f));
-                    accent.Image.transform.SetAsFirstSibling();
-                    tail = Layer(owner, names[2], star, target, contact + .012f, contact + .12f, new Vector2(105, 145), new Vector2(-45, -50), .58f, ivory, new Color(.74f, .42f, .42f));
-                    tail.Rotation = Curve(0, 24, 1, 48);
+                    var leaf = Layer(owner, names[1], shapes["elemental-shapes_14"], projectile, release, contact,
+                        new Vector2(240, 58), new Vector2(-38, 0), .5f, ivory, new Color(.5f, .78f, .23f), true);
+                    leaf.ScaleX = Curve(0, .35f, .25f, .9f, .8f, 1.2f, 1, .45f);
+                    layers.Add(leaf);
                     break;
                 case "grass-seed-lance":
-                    accent = Layer(owner, names[1], star, projectile, release, contact, new Vector2(300, 45), new Vector2(-48, 0), .6f, ivory, new Color(.73f, .62f, .28f), true);
-                    accent.ScaleX = Curve(0, .45f, .3f, 1.1f, 1, 1.25f);
-                    tail = Layer(owner, names[2], star, target, contact, contact + .09f, new Vector2(145, 125), new Vector2(28, 0), .76f, ivory, gold);
-                    tail.Rotation = Curve(0, 15, 1, -12);
+                    var seed = Layer(owner, names[1], shapes["elemental-shapes_9"], projectile, release, contact,
+                        new Vector2(300, 45), new Vector2(-48, 0), .6f, ivory, new Color(.73f, .62f, .28f), true);
+                    seed.ScaleX = Curve(0, .45f, .3f, 1.1f, 1, 1.25f);
+                    layers.Add(seed);
                     break;
-                default:
-                    accent = Layer(owner, names[1], star, projectile, release, contact, new Vector2(260, 42), new Vector2(-22, 0), .62f, new Color(.88f, .99f, 1), cyan, true);
-                    accent.ScaleX = Curve(0, .5f, .2f, 1, 1, 1.2f);
-                    tail = Layer(owner, names[2], ring, target, contact + .008f, Mathf.Min(.99f, recovery + .1f), new Vector2(410, 140), new Vector2(0, -105), .48f, new Color(.88f, .99f, 1), cyan);
-                    tail.Scale = Curve(0, .22f, .3f, .8f, 1, 1.2f);
-                    tail.Image.transform.SetAsFirstSibling();
+                case "water-pressure-needle":
+                    var needle = Layer(owner, names[1], shapes["elemental-shapes_9"], projectile, release, contact,
+                        new Vector2(260, 42), new Vector2(-22, 0), .62f, new Color(.88f, .99f, 1), new Color(.35f, .9f, 1), true);
+                    needle.ScaleX = Curve(0, .5f, .2f, 1, 1, 1.2f);
+                    layers.Add(needle);
+                    break;
+                case "grass-thornbind":
+                    var hero = score.Sprites.Single(t => t.Image.name == "Asymmetric thorn clasp");
+                    var contour = Track(owner.gameObject, names[0], hero.Frames.ToArray(), hero.Anchor, hero.Start, hero.End,
+                        hero.Size * 1.045f, hero.Offset + new Vector2(2, -4), hero.FramesPerSecond, hero.Loop, hero.Aim,
+                        CopyCurve(hero.Scale), CopyCurve(hero.Opacity));
+                    contour.Travel = hero.Travel;
+                    contour.Rotation = CopyCurve(hero.Rotation, 0);
+                    contour.ScaleX = CopyCurve(hero.ScaleX); contour.ScaleY = CopyCurve(hero.ScaleY);
+                    contour.Image.preserveAspect = hero.Image.preserveAspect;
+                    contour.Image.color = new Color(1, 1, 1, .42f);
+                    Color shadow = new Color(.22f, .12f, .06f);
+                    contour.ColorOverLife = Palette(shadow, shadow * .85f);
+                    contour.Image.transform.SetSiblingIndex(hero.Image.transform.GetSiblingIndex());
+                    contour.EndAtContact = true;
+                    layers.Add(contour);
+                    var roots = Layer(owner, names[1], shapes["elemental-shapes_5"], SkillAuthoredSequence.Anchor.Target,
+                        score.Sprites[0].Start, contact + .08f, new Vector2(460, 115), new Vector2(0, -140), .28f,
+                        new Color(.32f, .16f, .2f), new Color(.65f, .38f, .3f));
+                    roots.EndAtContact = true;
+                    roots.Image.transform.SetAsFirstSibling();
+                    layers.Add(roots);
                     break;
             }
-            score.Sprites = score.Sprites.Concat(new[] { contour, accent, tail }).ToArray();
+            score.Sprites = layers.ToArray();
             foreach (var track in score.Particles.Where(p => p.Anchor == projectile))
             {
                 // Emitted particles remain behind the moving emitter in the saved cast space.

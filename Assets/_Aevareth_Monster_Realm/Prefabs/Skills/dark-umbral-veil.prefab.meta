@@ -1,5 +1,8 @@
 fileFormatVersion: 2
 guid: a622f168cfc138e4d85e861ec25cbe8c
+labels:
+- aevareth-elemental-contact
+- aevareth-staged-contact
 PrefabImporter:
   externalObjects: {}
   userData: 

@@ -18,7 +18,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(owner.AuthoredSequence.Particles.Sum(p=>p.System.main.maxParticles),Is.LessThanOrEqualTo(40));
             var cast=owner.AuthoredSequence.Sprites;
             var formation=cast.Single(t=>t.Image.name=="Interlocking bark plates");
-            var seal=cast.Single(t=>t.Image.name=="Amber sap seal");
+            Assert.That(cast.Any(t=>t.Image.name=="Amber sap seal"),Is.False);
             Assert.That(cast.Where(t=>!t.Suppressed).Select(t=>t.Image.name),
                 Is.EquivalentTo(new[]{"Interlocking bark plates"}),
                 "Only the eight-frame shield formation should render during casting.");
@@ -27,13 +27,12 @@ namespace Aevareth.Tests.EditMode
             Assert.That(formation.Frames.Last().name,Is.EqualTo("aegis-07"));
             Assert.That(formation.Anchor,Is.EqualTo(SkillAuthoredSequence.Anchor.Caster));
             Assert.That(formation.FramesPerSecond,Is.EqualTo(5.6f).Within(.01f));
-            Assert.That(seal.Suppressed,Is.True);
-            Assert.That(owner.AuthoredSequence.UseParticleImpacts,Is.False,
-                "The defensive shield must not explode a legacy attack effect on the enemy.");
+            Assert.That(owner.AuthoredSequence.UseParticleImpacts,Is.True);
+            Assert.That(owner.AuthoredSequence.ImpactParticles.All(p => p.AboveCaster &&
+                p.Anchor == SkillAuthoredSequence.Anchor.Caster), Is.True, "Shield activation follows the protected monster.");
             Assert.That(formation.Offset,Is.EqualTo(Vector2.zero));
-            Assert.That(seal.Offset,Is.EqualTo(formation.Offset));
             Assert.That(formation.Size,Is.EqualTo(new Vector2(225,270)));
-            Assert.That(formation.Start,Is.LessThan(seal.Start));
+            Assert.That(formation.Start,Is.LessThan(owner.ContactTime));
             Assert.That(formation.EndAtContact,Is.True);
             var art=owner.GetComponentInChildren<SkillStatusPresentation>(true).Artwork;
             Assert.That(art.Loops,Has.Length.EqualTo(1),"Root Aegis must show a single shield instead of rotating plates.");

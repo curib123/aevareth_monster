@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: c3ef1bf2d1094d7e8ac7ca43c22217da
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -299,94 +301,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: foldstep-press-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 546f967379961b24d8112d367563e1d9
-      internalID: -214305760
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: foldstep-press-09
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0d6285640b591d24d993f22afb94d857
-      internalID: -1225505754
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: foldstep-press-10
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 30a816da65a41af408a7ef6de0b3d671
-      internalID: -706005353
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: foldstep-press-11
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 63642b334c53e054e8427fd74be94e15
-      internalID: 1954257464
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: foldstep-press-12
       rect:
         serializedVersion: 2
@@ -496,10 +410,6 @@ TextureImporter:
       foldstep-press-05: 1014949813
       foldstep-press-06: 255444176
       foldstep-press-07: 384441179
-      foldstep-press-08: -214305760
-      foldstep-press-09: -1225505754
-      foldstep-press-10: -706005353
-      foldstep-press-11: 1954257464
       foldstep-press-12: 655629551
       foldstep-press-13: 1927783012
       foldstep-press-14: -596102424

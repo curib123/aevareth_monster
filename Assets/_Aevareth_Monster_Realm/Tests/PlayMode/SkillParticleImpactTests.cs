@@ -1,5 +1,6 @@
 #if UNITY_EDITOR
 using System.Collections;
+using Aevareth.Adventure;
 using System.Linq;
 using Aevareth.UI;
 using NUnit.Framework;
@@ -11,17 +12,11 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed class SkillParticleImpactTests
     {
-        private static readonly string[] SkillIds =
-        {
-            "grass-leaf-dart", "grass-vine-lash", "grass-grove-focus", "grass-root-aegis",
-            "grass-thornbind", "grass-seed-lance", "water-pressure-needle"
-        };
-
         [UnityTest]
-        public IEnumerator EightParticleImpactsStayOnTheBattleClockAndClearOnPoolDisable()
+        public IEnumerator CatalogImpactsStayOnTheBattleClockAndClearOnPoolDisable()
         {
             ValidationSession.RequireSafeStorage();
-            foreach (string id in SkillIds)
+            foreach (string id in BattleSkills.All.Select(skill => skill.Id))
             {
                 var prefab = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(
                     "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/" + id + ".prefab");

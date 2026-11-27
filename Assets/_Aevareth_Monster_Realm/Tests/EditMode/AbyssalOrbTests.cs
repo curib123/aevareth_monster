@@ -54,7 +54,14 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(score.CasterAdvance.Evaluate(i / 100f), Is.Zero, "Ranged caster stays home.");
             Assert.That(view.Cues.All(c => c != null), Is.True);
             Assert.That(view.RecoveryCue, Is.Not.Null);
-            Assert.That(score.ImpactParticles.All(t => t.Start >= view.ContactTime && t.End <= view.RecoveryTime), Is.True);
+            foreach (var layer in score.ImpactParticles)
+            {
+                Assert.That(layer.Start, Is.EqualTo(view.ContactTime));
+                Assert.That(layer.System.emission.GetBurst(0).time, Is.LessThanOrEqualTo(.02f),
+                    "The discharge resolves at contact.");
+                Assert.That(layer.End, Is.LessThanOrEqualTo(view.RecoveryTime + .06f / view.Duration),
+                    "Only a short fragment and vapor tail carries into recovery.");
+            }
         }
 
         [TestCase(0, false)]

@@ -204,7 +204,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(flight.Aim, Is.True);
             Assert.That(flight.Start, Is.EqualTo(cast.ReleaseTime));
             Assert.That(flight.End, Is.EqualTo(cast.ContactTime));
-            Assert.That(score.Sprites.Where(t => t.Anchor == SkillAuthoredSequence.Anchor.Target).Min(t => t.Start), Is.EqualTo(cast.ContactTime));
+            Assert.That(score.ImpactParticles.Where(t => t.Anchor == SkillAuthoredSequence.Anchor.Target).Min(t => t.Start), Is.EqualTo(cast.ContactTime));
             for (float t = 0; t <= 1.001f; t += .01f)
             {
                 Assert.That(score.CasterAdvance.Evaluate(t), Is.Zero.Within(.0001f));
@@ -221,9 +221,9 @@ namespace Aevareth.Tests.EditMode
             Assert.That(status.Artwork.HitCue, Is.Not.Null);
             Assert.That(status.Artwork.ExitCue, Is.Not.Null);
             var frames = AssetDatabase.LoadAllAssetsAtPath(VenomglassDartAuthoring.Sheet).OfType<Sprite>().ToArray();
-            Assert.That(frames.Length, Is.EqualTo(16));
+            Assert.That(frames.Length, Is.EqualTo(14));
             Assert.That(frames.All(f => f.rect.size == new Vector2(512, 512)), Is.True);
-            Assert.That(score.Sprites.SelectMany(t => t.Frames).Concat(status.Artwork.Loops.SelectMany(t => t.Frames)).Distinct().Count(), Is.EqualTo(16));
+            Assert.That(score.Sprites.SelectMany(t => t.Frames).Concat(status.Artwork.Loops.SelectMany(t => t.Frames)).Distinct(), Is.EquivalentTo(frames.Where(f => !status.Artwork.ReactionFrames.Contains(f))));
         }
     }
 }

@@ -6,6 +6,7 @@ using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
 
@@ -14,12 +15,11 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
         [UnityTest]
-        public IEnumerator EightParticleImpactsChangeTheProductionBattleCameraImage()
+        public IEnumerator CatalogContactParticlesChangeTheProductionBattleCameraImage()
         {
             if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
                 Assert.Ignore("Impact pixel visibility requires a graphics-enabled Unity test run.");
-            string[] ids = { "grass-leaf-dart", "electric-lightning-dash", "grass-grove-focus", "grass-root-aegis",
-                "grass-thornbind", "grass-seed-lance", "water-pressure-needle" };
+            string[] ids = BattleSkills.All.Select(skill => skill.Id).ToArray();
             string directory = Environment.GetEnvironmentVariable("AEVARETH_SKILL_RUNTIME_CAPTURE_DIR");
             if (!string.IsNullOrWhiteSpace(directory))
             {
@@ -29,7 +29,16 @@ namespace Aevareth.Tests.PlayMode
                     throw new InvalidOperationException("Particle visibility captures must remain outside Assets.");
                 Directory.CreateDirectory(directory);
             }
-            yield return OpenAuthoredSkillBattle("leafkit", ids[0], 100, additionalSkills: ids.Skip(1).ToArray());
+            // Sample the saved camera, depth anchors and actors directly. Adventure admission and
+            // turn resolution are exercised separately in the live cast tests.
+            void DisableTurnController(Scene scene, LoadSceneMode mode)
+            {
+                if (scene.path == BattlePath)
+                    scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BattleScreen>(true)).Single().enabled = false;
+            }
+            SceneManager.sceneLoaded += DisableTurnController;
+            try { yield return LoadScene(BattlePath); }
+            finally { SceneManager.sceneLoaded -= DisableTurnController; }
             var player = SceneComponent<BattleCinematicPlayer>();
             var catalog = NativeField<BattleSkillPresentationCatalog>(player, "_catalog");
             var effectRoot = NativeField<RectTransform>(player, "_effectRoot");
@@ -38,6 +47,23 @@ namespace Aevareth.Tests.PlayMode
             var scaler = canvas.GetComponent<CanvasScaler>();
             var stage = canvas.GetComponent<BattleStageLayout>();
             var portrait = canvas.GetComponent<PortraitFrame>();
+#if UNITY_EDITOR
+            const string content = "Assets/_Aevareth_Monster_Realm/Data/Adventure/";
+            var map = UnityEditor.AssetDatabase.LoadAssetAtPath<MapDefinition>(content + "Maps/verdant-reach.asset");
+            var near = UnityEditor.AssetDatabase.LoadAssetAtPath<MonsterDefinition>(content + "Monsters/leafkit.asset");
+            var far = UnityEditor.AssetDatabase.LoadAssetAtPath<MonsterDefinition>(content + "Monsters/flampio.asset");
+            var screen = CurrentBattleScreen();
+            screen.PreparePresentation(map);
+            NativeField<GameObject>(screen, "_resultPanel").SetActive(false);
+            stage.Configure(map, far, near, 15, 15);
+            var nearArt = FindImage("Player Back Art");
+            var farArt = FindImage("Enemy Front Art");
+            nearArt.sprite = near.GetBackForLevel(15); farArt.sprite = far.GetFrontForLevel(15);
+            nearArt.enabled = farArt.enabled = true;
+            canvas.GetComponent<BattleEnvironmentMotion>()?.PreviewAt(1.4f);
+#else
+            Assert.Ignore("The camera fixture loads authored content through the native Editor.");
+#endif
             Assert.That(camera, Is.Not.Null); Assert.That(scaler, Is.Not.Null); Assert.That(stage, Is.Not.Null);
             var previousTarget = camera.targetTexture;
             int previousMask = camera.cullingMask;
@@ -65,10 +91,14 @@ namespace Aevareth.Tests.PlayMode
                         rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
                         rect.offsetMin = rect.offsetMax = Vector2.zero;
                         Canvas.ForceUpdateCanvases();
-                        Vector2 from = stage.VisualCenter(caster), to = stage.VisualCenter(receiver);
-                        if (skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield) to = from;
+                        bool self = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield;
+                        Vector2 from = self ? stage.HitPoint(caster) : stage.CastPoint(caster);
+                        Vector2 to = self ? from : stage.HitPoint(receiver);
+                        view.AuthoredSequence.ConfigureCasterMotion(skill.Kind == SkillKind.Direct ?
+                            stage.DirectStrikeDisplacement(caster, receiver) : Vector2.zero,
+                            from - caster.rectTransform.anchoredPosition, false, stage.VisualTop(caster).y - from.y);
                         view.BeginCast(71, false);
-                        view.Sample(from, to, view.ContactTime + .04f / view.Duration, false, false);
+                        view.Sample(from, to, view.ContactTime + .065f / view.Duration, false, false);
                         var score = view.AuthoredSequence;
                         Assert.That(score, Is.Not.Null);
                         // Both images exclude the optional GPU accent: this proves the compatible
@@ -153,7 +183,7 @@ namespace Aevareth.Tests.PlayMode
                     finally { view.ResetEffect(); UnityEngine.Object.DestroyImmediate(view.gameObject); }
                     yield return null;
                 }
-                Assert.That(checkedSkills, Is.EqualTo(8));
+                Assert.That(checkedSkills, Is.EqualTo(catalog.Count));
             }
             finally
             {

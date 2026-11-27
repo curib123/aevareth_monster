@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: 5f59411d8a3b43bda19e569463f34f9c
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -299,94 +301,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mesa-overturn-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7d165125f29a5384ea17d374c9e26031
-      internalID: 697762190
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mesa-overturn-09
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c2626b113effcae40a3ad5f4fcf03789
-      internalID: 708153496
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mesa-overturn-10
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: eb7ec9a18453b6246a4aeca179fe8a76
-      internalID: -2004581785
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mesa-overturn-11
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f894bd9e5a3483a4e94e77032dc55e28
-      internalID: -1517568222
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: mesa-overturn-12
       rect:
         serializedVersion: 2
@@ -496,10 +410,6 @@ TextureImporter:
       mesa-overturn-05: 2086489460
       mesa-overturn-06: 1244371927
       mesa-overturn-07: 1957931697
-      mesa-overturn-08: 697762190
-      mesa-overturn-09: 708153496
-      mesa-overturn-10: -2004581785
-      mesa-overturn-11: -1517568222
       mesa-overturn-12: -169231994
       mesa-overturn-13: 722123621
       mesa-overturn-14: -1184866804

@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: 0936b437a01061345926f7b78d33650c
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -467,94 +469,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: radiant-lance-charge-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c90e72b657595c044ad629c8ccdb9235
-      internalID: 938198305
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: radiant-lance-charge-09
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7526a1352e8b0b94980ca1f3659f55db
-      internalID: 684840986
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: radiant-lance-charge-10
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c3b05fa6ea6acc448be46f837ada0b7a
-      internalID: 686918973
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: radiant-lance-charge-11
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0ff66d6c050df69428b25e4f6170e8db
-      internalID: -1920578324
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: radiant-lance-charge-12
       rect:
         serializedVersion: 2
@@ -664,10 +578,6 @@ TextureImporter:
       radiant-lance-charge-05: -1368995262
       radiant-lance-charge-06: -341201165
       radiant-lance-charge-07: 116314307
-      radiant-lance-charge-08: 938198305
-      radiant-lance-charge-09: 684840986
-      radiant-lance-charge-10: 686918973
-      radiant-lance-charge-11: -1920578324
       radiant-lance-charge-12: 1715257854
       radiant-lance-charge-13: 2059696629
       radiant-lance-charge-14: 332814572

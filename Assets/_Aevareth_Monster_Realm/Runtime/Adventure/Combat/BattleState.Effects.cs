@@ -24,6 +24,8 @@ namespace Aevareth.Adventure
         /// <summary>The latest cast exploited a condition or consumed Poison charges.</summary>
         public bool LastPlayerCombo { get; private set; }
         public bool LastEnemyCombo { get; private set; }
+        public bool LastPlayerDebuffBlocked { get; private set; }
+        public bool LastEnemyDebuffBlocked { get; private set; }
         /// <summary>Damage a reflecting shield returned to that side's attacker this turn.</summary>
         public int LastPlayerReflected { get; private set; }
         public int LastEnemyReflected { get; private set; }
@@ -38,6 +40,7 @@ namespace Aevareth.Adventure
             LastPlayerHits = LastEnemyHits = LastPlayerReflected = LastEnemyReflected = 0;
             LastPlayerBurnDamage = LastEnemyBurnDamage = LastPlayerDisrupted = LastEnemyDisrupted = 0;
             LastPlayerCombo = LastEnemyCombo = false;
+            LastPlayerDebuffBlocked = LastEnemyDebuffBlocked = false;
         }
 
         private void ResolveEffectMove(Fighter caster, Fighter target, BattleSkill skill, bool player)
@@ -55,7 +58,7 @@ namespace Aevareth.Adventure
             }
             if (skill.Kind == SkillKind.Debuff)
             {
-                if (ShieldBlocks(target)) { LastMessage += " The shield blocked it."; return; }
+                if (ShieldBlocksDebuff(target, player)) { LastMessage += " The shield blocked it."; return; }
                 if (skill.Status != StatusKind.None) InstallSupport(caster, target, skill);
                 if (effects.Applies != ElementalCondition.None && SupportApplicationSucceeds(caster, target, skill))
                     ApplyCondition(target, effects.Applies, effects.ConditionTurns, effects.ConditionHits);

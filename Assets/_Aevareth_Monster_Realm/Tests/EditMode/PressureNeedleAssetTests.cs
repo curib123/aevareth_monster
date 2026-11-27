@@ -16,7 +16,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(prefab.Duration, Is.EqualTo(4));
             Assert.That((prefab.ReleaseTime - prefab.PreparationTime) * prefab.Duration, Is.EqualTo(2).Within(.001));
             Assert.That(prefab.ContactTime * prefab.Duration, Is.EqualTo(2.9f).Within(.001));
-            Assert.That(AssetDatabase.LoadAllAssetsAtPath(PressureNeedleAuthoring.Sheet).OfType<Sprite>().Count(), Is.EqualTo(16));
+            Assert.That(AssetDatabase.LoadAllAssetsAtPath(PressureNeedleAuthoring.Sheet).OfType<Sprite>().Count(), Is.EqualTo(8));
             Assert.That(prefab.AuthoredSequence.Particles.Sum(t => t.System.main.maxParticles), Is.LessThanOrEqualTo(96));
             foreach (var track in prefab.AuthoredSequence.Particles)
             {

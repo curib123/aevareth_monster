@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: 54f93f86ab4839d4292ac3188c77857d
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -1276,182 +1278,6 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: leaf-dart-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 314
-        width: 314
-        height: 313
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1c4911ead71598140abda3c56cca7631
-      internalID: 1871453526
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: leaf-dart-09
-      rect:
-        serializedVersion: 2
-        x: 314
-        y: 314
-        width: 313
-        height: 313
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 128c1597b5e48dc47ba85adea7460fa3
-      internalID: 1472151119
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: leaf-dart-10
-      rect:
-        serializedVersion: 2
-        x: 627
-        y: 314
-        width: 313
-        height: 313
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 70a409df453ac7a489a24bfee600c4a2
-      internalID: -969887887
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: leaf-dart-11
-      rect:
-        serializedVersion: 2
-        x: 940
-        y: 314
-        width: 314
-        height: 313
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 706c3b4d4a0293049afa1c83e4cee391
-      internalID: -791916836
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: leaf-dart-12
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 314
-        height: 314
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1e7bbbf151c33394b9b778873bda652a
-      internalID: -352684780
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: leaf-dart-13
-      rect:
-        serializedVersion: 2
-        x: 314
-        y: 0
-        width: 313
-        height: 314
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 836eed1be6a67834e8d871229c96cec3
-      internalID: -1016872903
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: leaf-dart-14
-      rect:
-        serializedVersion: 2
-        x: 627
-        y: 0
-        width: 313
-        height: 314
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 30951d04562f40c40923219b48f31a06
-      internalID: 1182550086
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: leaf-dart-15
-      rect:
-        serializedVersion: 2
-        x: 940
-        y: 0
-        width: 314
-        height: 314
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e0a495e666277b5499b1fce0a19894d0
-      internalID: -1706726161
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -1474,14 +1300,6 @@ TextureImporter:
       leaf-dart-05: 509547019
       leaf-dart-06: 1435640717
       leaf-dart-07: 1645763902
-      leaf-dart-08: 1871453526
-      leaf-dart-09: 1472151119
-      leaf-dart-10: -969887887
-      leaf-dart-11: -791916836
-      leaf-dart-12: -352684780
-      leaf-dart-13: -1016872903
-      leaf-dart-14: 1182550086
-      leaf-dart-15: -1706726161
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

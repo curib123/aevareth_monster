@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: 2126f53fef99b26479a1b54f9afa3702
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -398,94 +400,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: orbitfall-breaker-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fd2ccb83810c12348b54c655342483eb
-      internalID: -401883448
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: orbitfall-breaker-09
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 62e09371ffa2f814f81c27112cfe3808
-      internalID: -605150872
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: orbitfall-breaker-10
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c741c8c47c8409c499dd3a64a3c0fb85
-      internalID: -2033617884
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: orbitfall-breaker-11
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b2cdc2c94439a5545942a3caf1d75dcd
-      internalID: 1770851757
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: orbitfall-breaker-12
       rect:
         serializedVersion: 2
@@ -595,10 +509,6 @@ TextureImporter:
       orbitfall-breaker-05: 1390049803
       orbitfall-breaker-06: 1935939819
       orbitfall-breaker-07: -1499676074
-      orbitfall-breaker-08: -401883448
-      orbitfall-breaker-09: -605150872
-      orbitfall-breaker-10: -2033617884
-      orbitfall-breaker-11: 1770851757
       orbitfall-breaker-12: -465134718
       orbitfall-breaker-13: -1422886731
       orbitfall-breaker-14: 167637836

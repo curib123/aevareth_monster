@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: b600567dfe7c74943875eae51589ba74
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -470,94 +472,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tidal-hammerfin-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 422bd958ffc445d46ac2eadaa189b34d
-      internalID: 42119407
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tidal-hammerfin-09
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a576d873ff601db44ae1a1790e13e47e
-      internalID: 440608425
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tidal-hammerfin-10
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2175376f05565e24bbf0615588bd0de7
-      internalID: 295199805
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tidal-hammerfin-11
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 58d37c3d1cee5b348aa346903a37e989
-      internalID: -946620245
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: tidal-hammerfin-12
       rect:
         serializedVersion: 2
@@ -667,10 +581,6 @@ TextureImporter:
       tidal-hammerfin-05: -295081610
       tidal-hammerfin-06: -134412981
       tidal-hammerfin-07: -2091673861
-      tidal-hammerfin-08: 42119407
-      tidal-hammerfin-09: 440608425
-      tidal-hammerfin-10: 295199805
-      tidal-hammerfin-11: -946620245
       tidal-hammerfin-12: -526026942
       tidal-hammerfin-13: -740183466
       tidal-hammerfin-14: -1375493275

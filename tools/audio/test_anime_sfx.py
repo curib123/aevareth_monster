@@ -69,6 +69,19 @@ class Onsets(unittest.TestCase):
 
 
 class Timeline(unittest.TestCase):
+    def test_saved_and_bootstrapped_volley_use_the_same_strike_markers(self):
+        from anime_sfx import crisp, pipeline
+
+        skill_id = 'grass-leafsplit-volley'
+        saved = score.SkillScore(skill_id)
+        spec = pipeline.spec(skill_id)
+        bootstrap = pipeline.SpecTimeline(spec)
+        self.assertEqual(len(saved.tl.strike_markers), spec['hits'])
+        for i, time in enumerate(saved.tl.strike_markers):
+            self.assertAlmostEqual(time, bootstrap.strike_markers[i], places=6)
+            for phase in ('impact', 'block'):
+                self.assertEqual(crisp._position(saved.cue(phase), ('strike', i)), saved.offset(phase, time))
+
     def test_prefab_timing_and_hold_aware_offsets(self):
         s = score.SkillScore('dark-moonclaw-rend')
         self.assertEqual(s.tl.duration, 2.6)
@@ -89,7 +102,10 @@ class Timeline(unittest.TestCase):
         with open(os.path.join(ROOT, 'Prefabs', 'Skills', skill_id + '.prefab'), encoding='utf8') as handle:
             prefab = handle.read()
         reference = '{fileID: 8300000, guid: ' + original.tl.cue_guids[2] + ', type: 3}'
-        prefab = re.sub(r'(^  _recoveryCue:.*$)', r'\1\n  _comboImpactCue: ' + reference, prefab, flags=re.MULTILINE)
+        if re.search(r'^  _comboImpactCue:', prefab, flags=re.MULTILINE):
+            prefab = re.sub(r'^  _comboImpactCue:.*$', '  _comboImpactCue: ' + reference, prefab, flags=re.MULTILINE)
+        else:
+            prefab = re.sub(r'(^  _recoveryCue:.*$)', r'\1\n  _comboImpactCue: ' + reference, prefab, flags=re.MULTILINE)
         with tempfile.TemporaryDirectory() as folder:
             with open(os.path.join(folder, skill_id + '.prefab'), 'w', encoding='utf8') as handle:
                 handle.write(prefab)

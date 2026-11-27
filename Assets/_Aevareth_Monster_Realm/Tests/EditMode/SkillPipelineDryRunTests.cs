@@ -53,6 +53,12 @@ namespace Aevareth.Tests.EditMode
                 try
                 {
                     var presentation = root.GetComponent<BattleSkillPresentation>();
+                    if (spec.hits > 1)
+                    {
+                        var impact = Enumerable.Repeat(presentation.Cue(2), spec.hits).ToArray();
+                        var block = Enumerable.Repeat(presentation.Cue(3), spec.hits).ToArray();
+                        presentation.ConfigureStrikeCues(impact, block);
+                    }
                     Assert.That(PipelineSkillProduction.Validate(spec, presentation), Is.Empty, spec.productionId);
                     Assert.That(presentation.SkillId, Is.EqualTo(skill.Id));
                     Assert.That(presentation.Duration, Is.EqualTo(spec.duration).Within(.001f), spec.productionId);

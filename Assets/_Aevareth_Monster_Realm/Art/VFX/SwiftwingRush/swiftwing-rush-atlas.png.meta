@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: c31848b60b3fce94686bd9cda0a6ddff
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -482,94 +484,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: swiftwing-rush-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 65f634538fc065a4486278f237e28985
-      internalID: -1055461487
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: swiftwing-rush-09
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ab588b157f4a38741b58016c6e58029f
-      internalID: -336055338
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: swiftwing-rush-10
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d91715533447c1e47acecce36db429f8
-      internalID: -2048394489
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: swiftwing-rush-11
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a9ddc371e691ded48a317d88c7fb7955
-      internalID: 163837608
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: swiftwing-rush-12
       rect:
         serializedVersion: 2
@@ -679,10 +593,6 @@ TextureImporter:
       swiftwing-rush-05: 1136591543
       swiftwing-rush-06: 656124255
       swiftwing-rush-07: 1871523503
-      swiftwing-rush-08: -1055461487
-      swiftwing-rush-09: -336055338
-      swiftwing-rush-10: -2048394489
-      swiftwing-rush-11: 163837608
       swiftwing-rush-12: 420093672
       swiftwing-rush-13: 120785878
       swiftwing-rush-14: 721569114

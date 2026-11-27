@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: 42563662d1f8e1d479c97d1569cd4a8b
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -301,182 +303,6 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: pressure-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 314
-        width: 314
-        height: 313
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 48ad1a981efbc494eb8acf5f049b2042
-      internalID: 631545187
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: pressure-09
-      rect:
-        serializedVersion: 2
-        x: 314
-        y: 314
-        width: 313
-        height: 313
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 52eaf6c98aca9f348a9b9ad8f237d11b
-      internalID: 2090284246
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: pressure-10
-      rect:
-        serializedVersion: 2
-        x: 627
-        y: 314
-        width: 313
-        height: 313
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a59d774e500e05c479a756eb746301cf
-      internalID: 65680843
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: pressure-11
-      rect:
-        serializedVersion: 2
-        x: 940
-        y: 314
-        width: 314
-        height: 313
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2253f5cfb361c7449a1301492c5462b7
-      internalID: -378138218
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: pressure-12
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 314
-        height: 314
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 30183893466c12642ae1514ce0430185
-      internalID: -1358972785
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: pressure-13
-      rect:
-        serializedVersion: 2
-        x: 314
-        y: 0
-        width: 313
-        height: 314
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 424ae6d01fc051946ac2a9a5845366d9
-      internalID: -722159149
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: pressure-14
-      rect:
-        serializedVersion: 2
-        x: 627
-        y: 0
-        width: 313
-        height: 314
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8bb29f4fd960d7d4ba2bb4a45ed46123
-      internalID: 733856711
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: pressure-15
-      rect:
-        serializedVersion: 2
-        x: 940
-        y: 0
-        width: 314
-        height: 314
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 69ba0856cb0760040b4af62e16d549b2
-      internalID: -609483805
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -499,14 +325,6 @@ TextureImporter:
       pressure-05: 1622622624
       pressure-06: 1426832039
       pressure-07: 139040453
-      pressure-08: 631545187
-      pressure-09: 2090284246
-      pressure-10: 65680843
-      pressure-11: -378138218
-      pressure-12: -1358972785
-      pressure-13: -722159149
-      pressure-14: 733856711
-      pressure-15: -609483805
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

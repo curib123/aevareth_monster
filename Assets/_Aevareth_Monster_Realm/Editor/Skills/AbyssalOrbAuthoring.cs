@@ -121,6 +121,7 @@ namespace Aevareth.Editor
                 score.Particles = new[] { new SkillAuthoredSequence.ParticleTrack { System = trail,
                     Anchor = SkillAuthoredSequence.Anchor.Projectile, Start = Release, End = Contact } };
                 score.ResetEffect();
+                SkillPresentationPolishAuthoring.RefineSkill(view, BattleSkills.Find(Id));
                 if (PrefabUtility.SaveAsPrefabAsset(root, Prefab) == null) throw new InvalidOperationException("Could not save Abyssal Orb.");
             }
             finally { UnityEngine.Object.DestroyImmediate(root); }

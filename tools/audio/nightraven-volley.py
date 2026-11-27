@@ -14,11 +14,11 @@ MARKERS = {'charge': [('sigil frame 1', ('Eclipse sigil winds up', 0), True),
  'release': [('breakout frame 2', ('Ravens break out', 1), False),
              ('breakout frame 3', ('Ravens break out', 2), False)],
  'impact': [('starburst 1', 'contact', True),
-            ('starburst 2', ('Raven starbursts', 1), True),
-            ('starburst 3', ('Raven starbursts', 2), True)],
+            ('starburst 2', .62, True),
+            ('starburst 3', .66, True)],
  'block': [('raven deflected 1', 'contact', True),
-           ('raven deflected 2', ('Raven starbursts', 1), True),
-           ('raven deflected 3', ('Raven starbursts', 2), True)],
+           ('raven deflected 2', .62, True),
+           ('raven deflected 3', .66, True)],
  'recovery': [('smoke disperses', 'recovery', False)]}
 
 

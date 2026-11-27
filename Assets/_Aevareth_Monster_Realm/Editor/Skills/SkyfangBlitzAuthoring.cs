@@ -196,6 +196,7 @@ namespace Aevareth.Editor
                     new Color(.02f, .06f, .09f, .6f), new Color(1, 1, 1, .9f), 1.2f, new Vector2(0, -60), "Impact wind shards");
                 SkillPresentationPolishAuthoring.AddDirectTargetReaction(score, Contact, Recovery, 34, 8, -5);
                 score.ResetEffect();
+                SkillPresentationPolishAuthoring.RefineSkill(view, skill);
                 if (PrefabUtility.SaveAsPrefabAsset(root, Prefab) == null)
                     throw new InvalidOperationException("Could not save the Skyfang Blitz prefab.");
             }

@@ -370,7 +370,7 @@ namespace Aevareth.Adventure
                 if (skill == null || skill.Kind != SkillKind.Debuff) return;
                 blocked = Blocked(damage, absorbed);
             }
-            else if (skill.Kind == SkillKind.Debuff) blocked = ShieldBlocks(target);
+            else if (skill.Kind == SkillKind.Debuff) blocked = ShieldBlocksDebuff(target, player);
             if (blocked && skill.Status != StatusKind.None)
             {
                 LastMessage += " The shield blocked " + skill.Status + ".";
@@ -386,7 +386,13 @@ namespace Aevareth.Adventure
         /// A debuff without a hit cannot get past an intact shield. A debuff replaces a shield only when its hit breaks or
         /// pierces it, so replacement can never strip a shield for free.
         /// </summary>
-        private static bool ShieldBlocks(Fighter target) => target.Shield > 0;
+        private bool ShieldBlocksDebuff(Fighter target, bool player)
+        {
+            bool blocked = target.Shield > 0;
+            if (player) LastPlayerDebuffBlocked = blocked;
+            else LastEnemyDebuffBlocked = blocked;
+            return blocked;
+        }
 
         /// <summary>
         /// Installs a shield, buff or debuff into the monster's single effect slot (shared by the standard and modular paths).

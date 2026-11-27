@@ -16,8 +16,8 @@ MARKERS = {'charge': [('wind frame 1', ('Wind gathers underfoot', 0), True),
             ('funnel spins', ('Tornado spins', 0), False)],
  'release': [('funnel bursts', 'release', True)],
  'impact': [('kick and sonic boom', 'contact', True),
-            ('boom ring 2', ('Sonic boom', 1), True),
-            ('boom ring 3', ('Sonic boom', 2), True)],
+            ('boom ring 2', .769444444, True),
+            ('boom ring 3', .838888889, True)],
  'block': [('kick cushioned by the ward', 'contact', True)],
  'recovery': [('wisps disperse', 'recovery', False)]}
 

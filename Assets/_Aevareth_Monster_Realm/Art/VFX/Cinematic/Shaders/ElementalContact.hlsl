@@ -15,6 +15,16 @@ float ContactSegment(float2 p, float2 a, float2 b)
     return length(p - a - ab * saturate(dot(p - a, ab) / dot(ab, ab)));
 }
 
+// Painted contact strokes have a narrow dark lip and a light-facing interior.
+// This preserves the cut against pale feathers, lit scales and dark fur.
+void ContactStroke(float distance, float lip, float facing, out float ink, out float shade, out float light)
+{
+    ink = ContactInk(distance);
+    float interior = ContactInk(distance + lip);
+    shade = lerp(.26, .98, interior);
+    light = interior * lerp(.15, .54, saturate(facing));
+}
+
 void ElementalContact_float(float4 ParticleUV, float4 Tint, float Motif, out float3 Color, out float Alpha)
 {
     float2 p = ParticleUV.xy * 2.0 - 1.0;
@@ -32,9 +42,9 @@ void ElementalContact_float(float4 ParticleUV, float4 Tint, float Motif, out flo
         float rim = lerp(.59, .83, age);
         float thickness = lerp(.066, .022, age);
         float slope = dot(n, normalize(float2(.65 - age * .4, .8)));
-        ink = ContactInk(abs(radius - rim) - thickness) * (.50 + .50 * abs(slope));
+        ContactStroke(abs(radius - rim) - thickness - .022, .029, .52 + .48 * slope, ink, shade, light);
+        ink *= .66 + .34 * abs(slope);
         ink += .32 * ContactInk(abs(radius - rim + .14) - .023) * smoothstep(.28, .78, abs(n.x - .20 * n.y));
-        light = .20 * saturate(slope);
     }
     else if (Motif < 1.5) // Guard: an interrupted inner seam folded around a six-sided edge.
     {
@@ -148,13 +158,57 @@ void ElementalContact_float(float4 ParticleUV, float4 Tint, float Motif, out flo
         light = .25 * ContactInk(abs(abs(p.x) + .70 * p.y - .23) - .066)
               + .10 * saturate(p.y + .5);
     }
-    else // Mythic: two folded strips weave around a negative-space diamond.
+    else if (Motif < 15.5) // Mythic: two folded strips weave around a negative-space diamond.
     {
         float a = abs(p.x + .43 * p.y);
         float b = abs(p.x - .55 * p.y - .11);
         float d = max(min(abs(a - .22) - .068, b - .071), abs(p.y) - .76);
         ink = ContactInk(d);
         light = .28 * smoothstep(.02, .10, a - b);
+    }
+    else if (Motif < 16.5) // Pierce: a drawn needle breaks through two swept pressure fronts.
+    {
+        float front = .43 + .21 * age;
+        float ay = abs(p.y);
+        float frontX = front - .77 * ay - .44 * ay * ay;
+        float taper = saturate(1 - ay / .85);
+        float rim = max(abs(p.x - frontX) - .098 * taper, ay - .85);
+        float echo = max(abs(p.x - frontX + .28) - .047 * taper, abs(ay - .46) - .25);
+        float spear = abs(p.y) + abs(p.x - .03) * .13 - .125;
+        ContactStroke(min(spear, min(rim, echo)), .037, .58 + .38 * p.x, ink, shade, light);
+    }
+    else if (Motif < 17.5) // Rake: two foreshortened cuts with unequal bellies and knife-point ends.
+    {
+        float taper = saturate(1 - p.x * p.x / .85);
+        float bow = p.y - (.66 - .17 * age) * p.x * p.x + .20 * p.x + .18;
+        float blade = max(abs(bow) - (.19 + .066 * p.x) * taper, abs(p.x) - .92);
+        float echoTaper = saturate(1 - abs(p.x + .13) / .66);
+        float echo = max(abs(bow + .39 - .07 * p.x) - .082 * echoTaper, abs(p.x + .13) - .66);
+        ContactStroke(min(blade, echo), .044, .48 + bow * 2.6 + p.x * .29, ink, shade, light);
+    }
+    else if (Motif < 18.5) // Fracture: an uneven shearing fault, two splintering forks and a displaced plate.
+    {
+        float2 origin = float2(-.04, -.02);
+        float2 west = float2(-.35, .29);
+        float2 east = float2(.34, .14);
+        float fault = min(ContactSegment(p, origin, west), ContactSegment(p, origin, east));
+        fault = min(fault, ContactSegment(p, west, float2(-.85, .18)));
+        fault = min(fault, ContactSegment(p, east, float2(.85, .39)));
+        float fork = min(ContactSegment(p, west, float2(-.58, .66)), ContactSegment(p, east, float2(.58, -.28)));
+        float splinter = max(abs(p.x + .15 + .72 * p.y) + .34 * abs(p.y + .25) - .125, abs(p.y + .24) - .39);
+        float d = min(fault - lerp(.108, .026, saturate(abs(p.x))), min(fork - .045, splinter));
+        ContactStroke(d, .036, .57 + p.y * .41 - p.x * .24, ink, shade, light);
+    }
+    else // Gather: inward facing stepped seals close around a clear centre.
+    {
+        float2 q = abs(p);
+        float radiusX = lerp(.80, .58, age);
+        float2 corner = float2(radiusX, .30);
+        float bevel = ContactSegment(q, corner, float2(radiusX - .31, .66));
+        float side = ContactSegment(q, float2(radiusX, .12), corner);
+        float slot = ContactSegment(q, float2(radiusX - .23, .10), float2(radiusX - .38, .27));
+        float d = min(min(bevel, side) - .084, slot - .045);
+        ContactStroke(d, .037, .54 + .36 * p.y - .15 * p.x, ink, shade, light);
     }
     Color = lerp(Tint.rgb * shade, Tint.rgb + (1.0 - Tint.rgb) * .72, saturate(light));
     Alpha = saturate(ink) * Tint.a * (1.0 - smoothstep(.82, 1.0, age));

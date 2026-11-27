@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: 1a8c69c141fc4c44a11e42cb57bc48c7
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -299,94 +301,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: lastfold-descent-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8d1dc76181a7bf94f9509318390f051e
-      internalID: 818566368
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: lastfold-descent-09
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b4bec4fabdd1fa443bdcbbb55a3fabb9
-      internalID: 450187502
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: lastfold-descent-10
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bf74ceb5a4b2deb4a933fe2bc6479d62
-      internalID: -885554429
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: lastfold-descent-11
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9baffb94531cf0c4fae2674ca087763e
-      internalID: -1934317895
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: lastfold-descent-12
       rect:
         serializedVersion: 2
@@ -496,10 +410,6 @@ TextureImporter:
       lastfold-descent-05: -931556866
       lastfold-descent-06: -2134523386
       lastfold-descent-07: 534666682
-      lastfold-descent-08: 818566368
-      lastfold-descent-09: 450187502
-      lastfold-descent-10: -885554429
-      lastfold-descent-11: -1934317895
       lastfold-descent-12: 237868141
       lastfold-descent-13: -353327645
       lastfold-descent-14: -699073406

@@ -110,15 +110,11 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void OnlyTheSkillsThatChoreographTheirCasterAfterContactOptIn()
+        public void EachDirectCasterAnimatesItsReturnAfterContact()
         {
             var catalog = AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(ElementalSkillAssetBuilder.CatalogPath);
-            // Promoted pipeline Direct skills opt in by template: their caster animates its return after contact.
-            var optedIn = new[] { MoonclawRendAuthoring.Id, OrbitfallBreakerAuthoring.Id, VenomRuptureAuthoring.Id }
-                .Concat(BattleSkillPipeline.Promoted.Where(id => BattleSkills.Find(id).Kind == SkillKind.Direct)).ToArray();
-            foreach (var skill in BattleSkills.All)
-                Assert.That(catalog.Find(skill.Id).AuthoredSequence.CasterAnimatesAfterContact, Is.EqualTo(optedIn.Contains(skill.Id)),
-                    skill.Id + ": every other skill keeps holding its at-contact pose, exactly as before.");
+            foreach (var skill in BattleSkills.All.Where(s => s.Kind == SkillKind.Direct))
+                Assert.That(catalog.Find(skill.Id).AuthoredSequence.CasterAnimatesAfterContact, Is.True, skill.Id);
         }
 
         [Test]
@@ -136,17 +132,17 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void EveryTrackUsesItsOwnSixteenFrameSheetAndStaysInsideTheCast()
+        public void WolfGatherAndLeapKeepTheirSourceFramesUntilContact()
         {
             var sheet = AssetDatabase.LoadAllAssetsAtPath(MoonclawRendAuthoring.Sheet).OfType<Sprite>().ToArray();
-            Assert.That(sheet.Length, Is.EqualTo(16));
+            Assert.That(sheet.Length, Is.EqualTo(8));
             foreach (var sprite in sheet)
             {
                 Assert.That(sprite.rect.width, Is.EqualTo(512)); Assert.That(sprite.rect.height, Is.EqualTo(512));
                 Assert.That(sprite.pivot, Is.EqualTo(new Vector2(256, 256)), "Centred pivots, so every frame lines up.");
             }
             var tracks = Presentation().AuthoredSequence.Sprites;
-            Assert.That(tracks.Length, Is.GreaterThanOrEqualTo(3));
+            Assert.That(tracks.Length, Is.EqualTo(2));
             foreach (var track in tracks)
             {
                 Assert.That(track.Frames.All(frame => sheet.Contains(frame)), Is.True, track.Image.name + " uses only the Moonclaw Rend sheet.");
@@ -155,7 +151,7 @@ namespace Aevareth.Tests.EditMode
                 // Every frame is shown: the frame rate covers the whole track.
                 Assert.That(track.FramesPerSecond * (track.End - track.Start) * Presentation().Duration, Is.EqualTo(track.Frames.Length).Within(.05f), track.Image.name);
             }
-            Assert.That(tracks.SelectMany(track => track.Frames).Distinct().Count(), Is.EqualTo(16), "All sixteen frames are used.");
+            Assert.That(tracks.SelectMany(track => track.Frames).Distinct(), Is.EquivalentTo(sheet.OrderBy(s => s.name).Take(8)));
         }
 
         [Test]

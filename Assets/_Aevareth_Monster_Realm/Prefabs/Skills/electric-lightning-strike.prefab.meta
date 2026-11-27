@@ -1,7 +1,9 @@
 fileFormatVersion: 2
 guid: a8ee1f9780a5205469054b5ad15952f2
 labels:
+- aevareth-elemental-contact
 - aevareth-shader-particle-polish
+- aevareth-staged-contact
 PrefabImporter:
   externalObjects: {}
   userData: 

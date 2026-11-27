@@ -61,6 +61,7 @@ namespace Aevareth.Editor
                 art.Voice=status.gameObject.AddComponent<AudioSource>(); art.Voice.playOnAwake=false; art.Voice.spatialBlend=0; art.Voice.loop=false;
                 art.HitCue=Cue("status-hit"); art.ExitCue=Cue("status-exit");
                 status.ConfigureArtwork(art); art.Stop(); status.gameObject.SetActive(false);
+                SkillPresentationPolishAuthoring.RefineSkill(owner, BattleSkills.Find(Id));
                 if(PrefabUtility.SaveAsPrefabAsset(root,Prefab)==null)throw new InvalidOperationException("Could not save Thornbind.");
             }
             finally { PrefabUtility.UnloadPrefabContents(root); }

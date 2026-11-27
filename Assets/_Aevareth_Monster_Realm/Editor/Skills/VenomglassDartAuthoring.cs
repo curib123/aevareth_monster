@@ -90,6 +90,7 @@ namespace Aevareth.Editor
                 SkillPresentationPolishAuthoring.AddDirectTargetReaction(score, Contact, Recovery, 16, 2, -3);
                 AuthorStatus(root, skill, frames);
                 score.ResetEffect();
+                SkillPresentationPolishAuthoring.RefineSkill(view, skill);
                 if (PrefabUtility.SaveAsPrefabAsset(root, Prefab) == null)
                     throw new InvalidOperationException("Could not save Venomglass Dart.");
             }

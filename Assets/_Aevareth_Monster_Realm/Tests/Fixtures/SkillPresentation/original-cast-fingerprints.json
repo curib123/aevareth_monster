@@ -2,6 +2,7 @@
     "Skills": [
         {
             "Id": "grass-leaf-dart",
+            "ReleaseFrameHash": "4b0aac7995bb54c413d319031b7a6011b9aa1ce6",
             "OriginalParticles": 3,
             "Children": [
                 "Leaf dart rising slip",
@@ -316,6 +317,7 @@
         },
         {
             "Id": "electric-lightning-dash",
+            "ReleaseFrameHash": "25d3acc1f57d1a47e6331c6f1f1d371dcc181dc4",
             "OriginalParticles": 3,
             "Children": [
                 "Lightning charge",
@@ -818,6 +820,7 @@
         },
         {
             "Id": "grass-root-aegis",
+            "ReleaseFrameHash": "dfb849f79a8c1aed3f34946c39b51feb88f4c497",
             "OriginalParticles": 2,
             "Children": [
                 "Illustrated root-aegis accent",
@@ -1075,6 +1078,7 @@
         },
         {
             "Id": "grass-thornbind",
+            "ReleaseFrameHash": "53ef5122fdd0f3b5221e6d27af618294ffc0589c",
             "OriginalParticles": 2,
             "Children": [
                 "Illustrated thornbind accent",
@@ -1332,6 +1336,7 @@
         },
         {
             "Id": "grass-seed-lance",
+            "ReleaseFrameHash": "5ffc9460092131578a39668b2c57bc219b697ccc",
             "OriginalParticles": 3,
             "Children": [
                 "Seeds align tip to tail",
@@ -1620,6 +1625,7 @@
         },
         {
             "Id": "water-pressure-needle",
+            "ReleaseFrameHash": "cad4da0f365aebecc82d089f56e61d1f692ad6a9",
             "OriginalParticles": 3,
             "Children": [
                 "Illustrated pressure-needle tail",
@@ -1882,6 +1888,7 @@
         },
         {
             "Id": "electric-lightning-strike",
+            "ReleaseFrameHash": "008b10929596c4f1de3ba84d74e5a304da8a579b",
             "OriginalParticles": 0,
             "Children": [
                 "Illustrated lightning-strike tail",
@@ -2105,6 +2112,7 @@
         },
         {
             "Id": "air-skyfang-blitz",
+            "ReleaseFrameHash": "c9adfcb70e41efda55a3ad4867a6e01fdfdba183",
             "OriginalParticles": 0,
             "Children": [
                 "Wind gathers underfoot",
@@ -2315,6 +2323,7 @@
         },
         {
             "Id": "dark-moonclaw-rend",
+            "ReleaseFrameHash": "baaa5e6795d075b1d3ef2198c9b901e12d8eff38",
             "OriginalParticles": 0,
             "Children": [
                 "Shadow wolf gathers",
@@ -2486,6 +2495,7 @@
         },
         {
             "Id": "psychic-orbitfall-breaker",
+            "ReleaseFrameHash": "6b3da1f6fe01d4f387f3f520c368faab72eae439",
             "OriginalParticles": 0,
             "Children": [
                 "Gravity rings gather",
@@ -2709,6 +2719,7 @@
         },
         {
             "Id": "dark-nightraven-volley",
+            "ReleaseFrameHash": "c1449379d4f3c61de732ec4859f245ddad187680",
             "OriginalParticles": 0,
             "Children": [
                 "Eclipse sigil winds up",

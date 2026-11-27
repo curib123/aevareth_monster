@@ -67,6 +67,7 @@ namespace Aevareth.Editor
                 owner.ConfigureSequence(null, .1f, .6f, .725f, .8f, 1, .04f);
                 owner.ConfigureAuthoredSequence(score);
                 score.ResetEffect();
+                SkillPresentationPolishAuthoring.RefineSkill(owner, BattleSkills.Find(Id));
                 if (PrefabUtility.SaveAsPrefabAsset(root, Prefab) == null) throw new InvalidOperationException("Could not save Pressure Needle.");
             }
             finally { PrefabUtility.UnloadPrefabContents(root); }
@@ -100,7 +101,6 @@ namespace Aevareth.Editor
                 score.Sprites[0].Size = new Vector2(285,285);
                 score.Sprites[0].Scale = Curve(0,.7f,.65f,1,.9f,1.1f,1,.32f);
                 score.Sprites[1].Size = new Vector2(420,300);
-                score.Sprites[2].Size = new Vector2(420,420);
                 PrefabUtility.SaveAsPrefabAsset(root, Prefab);
             }
             finally { PrefabUtility.UnloadPrefabContents(root); }

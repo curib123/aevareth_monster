@@ -45,13 +45,12 @@ namespace Aevareth.Tests.PlayMode
         private static float[] HitTimingMarkers(BattleSkillPresentation presentation, int hits)
         {
             Assert.That(presentation.AuthoredSequence, Is.Not.Null);
-            // Independent expectation: deliberately do not call production StrikeTime().
-            var target = presentation.AuthoredSequence.Sprites.First(track =>
-                track.Anchor == SkillAuthoredSequence.Anchor.Target && track.Frames != null &&
-                track.Frames.Length >= hits && track.FramesPerSecond > 0 &&
-                Mathf.Abs(track.Start - presentation.ContactTime) < .0001f);
-            var markers = Enumerable.Range(0, hits).Select(index =>
-                target.Start + index / (target.FramesPerSecond * presentation.Duration)).ToArray();
+            // These are the independently observed pre-migration normalized contacts.
+            float start = presentation.ContactTime;
+            float step = presentation.SkillId == "grass-leafsplit-volley" ? .065f :
+                presentation.SkillId == "dark-nightclaw-triple" || presentation.SkillId == "psychic-echo-palm-series" ? .035f : .04f;
+            var markers = Enumerable.Range(0, hits).Select(i => start + i * step).ToArray();
+            Assert.That(presentation.AuthoredSequence.StrikeMarkers, Is.EqualTo(markers).Within(.0001f));
             Assert.That(markers.Last(), Is.LessThan(presentation.RecoveryTime), "Every real strike has an authored contact before recovery.");
             return markers;
         }
@@ -80,7 +79,7 @@ namespace Aevareth.Tests.PlayMode
                 else
                 {
                     Assert.That(hits, Is.EqualTo(previousHits + 1), "One strike publishes per contact, including slow frames.");
-                    Assert.That(time, Is.EqualTo(markers[previousHits]).Within(.0001f), "The clock samples each authored target frame boundary.");
+                    Assert.That(time, Is.EqualTo(markers[previousHits]).Within(.0001f), "The clock samples each authored contact marker.");
                     Assert.That(shield, Is.LessThan(previousShield), "Each strike checks and subtracts its own shield absorption.");
                     if (skill.Effects.ShieldPiercePercent == 0)
                         Assert.That(hp, Is.EqualTo(startHp - (hits == markers.Length ? 1 : 0)), "Only the final strike breaks through this fixture's shield.");

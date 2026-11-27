@@ -92,6 +92,7 @@ namespace Aevareth.Editor
                     new Color(.12f, .015f, .17f, .6f), new Color(.86f, 1, .56f, .6f), .72f, new Vector2(0, -65), "Impact toxic spine fragments");
                 SkillPresentationPolishAuthoring.AddDirectTargetReaction(score, Contact, Recovery, 23, 4, -4);
                 score.ResetEffect();
+                SkillPresentationPolishAuthoring.RefineSkill(view, skill);
                 if (PrefabUtility.SaveAsPrefabAsset(root, Prefab) == null)
                     throw new InvalidOperationException("Could not save Venom Rupture.");
             }

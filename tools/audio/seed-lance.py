@@ -14,8 +14,8 @@ MARKERS = {'charge': [('seed 1 aligns', ('Seeds align tip to tail', 0), True),
  'impact': [('puncture', 'contact', True)],
  'block': [('ricochet', 'contact', True)],
  'recovery': [('husk 1', 'recovery', True),
-              ('husk 2', ('Falling husk remnants', 1), True),
-              ('husk 3', ('Falling husk remnants', 2), True)]}
+              ('husk 2', .879537786, True),
+              ('husk 3', .939720742, True)]}
 
 
 def score():

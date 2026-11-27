@@ -18,36 +18,38 @@ namespace Aevareth.Tests.PlayMode
         private IEnumerator OpenAuthoredSkillBattle(string monsterId, string skillId, int level, int spent = 0, bool withCompanion = false,
             string[] additionalSkills = null, string encounterNodeId = null)
         {
-            string companion=withCompanion?",\"flampio\"":string.Empty;
-            string extraSkills=string.Join(",",Enumerable.Range(0,3).Select(i=>"\""+(additionalSkills!=null && i<additionalSkills.Length?additionalSkills[i]:string.Empty)+"\""));
-            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"activeMonsterId\":\"" + monsterId + "\"," +
-                "\"capturedMonsterIds\":[\"" + monsterId + "\""+companion+"],\"equippedMonsterIds\":[\"" + monsterId + "\""+companion+"]," +
-                "\"monsterExperience\":[{\"monsterId\":\"" + monsterId + "\",\"experience\":" + MonsterGrowth.ExperienceForLevel(level) + "}]," +
-                "\"equippedSkills\":[{\"monsterId\":\"" + monsterId + "\",\"skillIds\":[\"" + skillId + "\","+extraSkills+"]}]," +
-                "\"skillUses\":[{\"monsterId\":\""+monsterId+"\",\"skillId\":\""+skillId+"\",\"spent\":"+spent+"}]}");
 #if UNITY_EDITOR
-            Debug.Log("CINEMATIC_QA: loading map definition");
-            var map = UnityEditor.AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset");
-            Debug.Log("CINEMATIC_QA: loading two companion definitions");
-            var aquafin = UnityEditor.AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/" + monsterId + ".asset");
-            var flampio = UnityEditor.AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/flampio.asset");
+            // Start at a playable, repeatable platformer habitat. The former Verdant story meadow is plain road.
+            const string mapId = "terra-crown-badlands";
+            string nodeId = encounterNodeId ?? "habitat-shalecrest";
+            string companion = withCompanion ? ",\"flampio\"" : string.Empty;
+            string extraSkills = string.Join(",", Enumerable.Range(0, 3).Select(i =>
+                "\"" + (additionalSkills != null && i < additionalSkills.Length ? additionalSkills[i] : string.Empty) + "\""));
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion +
+                ",\"currentMapId\":\"" + mapId + "\",\"currentNodes\":[{\"mapId\":\"" + mapId + "\",\"nodeId\":\"" + nodeId + "\"}]," +
+                "\"completedNodes\":[\"verdant-reach/world-passage\"],\"activeMonsterId\":\"" + monsterId + "\"," +
+                "\"capturedMonsterIds\":[\"" + monsterId + "\"" + companion + "],\"equippedMonsterIds\":[\"" + monsterId + "\"" + companion + "]," +
+                "\"monsterExperience\":[{\"monsterId\":\"" + monsterId + "\",\"experience\":" + MonsterGrowth.ExperienceForLevel(level) + "}]," +
+                "\"equippedSkills\":[{\"monsterId\":\"" + monsterId + "\",\"skillIds\":[\"" + skillId + "\"," + extraSkills + "]}]," +
+                "\"skillUses\":[{\"monsterId\":\"" + monsterId + "\",\"skillId\":\"" + skillId + "\",\"spent\":" + spent + "}]}");
+            var map = UnityEditor.AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/" + mapId + ".asset");
+            var wild = map.Nodes.Single(n => n.Id == nodeId && n.StandaloneWildEncounter && n.Trigger == NodeTrigger.Wild);
             var app = new GameObject("Cinematic battle fixture AppRoot").AddComponent<AppRoot>();
             var session = app.World;
-            Assert.That(session.LastError, Is.Empty, "Fixture save must be valid before loading the battle.");
-            Assert.That(session.TryUpdateRecovery("flampio", new[] { aquafin, flampio }), Is.True, session.LastError);
-            Debug.Log("CINEMATIC_QA: selecting map");
-            session.SelectMap(map);
-            var wild = map.Nodes.First(node => node.Trigger == NodeTrigger.Wild && (encounterNodeId==null || node.Id==encounterNodeId));
-            CompleteRequirements(map, wild, new System.Collections.Generic.HashSet<string>());
-            Debug.Log("CINEMATIC_QA: moving to encounter");
-            MoveFixtureToNode(map, wild);
+            Assert.That(session.LastError, Is.Empty);
+            Assert.That(session.GetCurrentNode(map), Is.SameAs(wild));
+            Debug.Log("CINEMATIC_QA: entering playable habitat " + wild.Id);
             Assert.That(session.VisitNode(map, wild.Id, 17), Is.EqualTo(NodeVisitResult.Battle), session.LastError);
-            Debug.Log("CINEMATIC_QA: opening saved production Battle scene directly");
+            Debug.Log("CINEMATIC_QA: opening the production Battle scene");
             yield return LoadScene(BattlePath);
+            var battle = CurrentBattleScreen().State;
+            Assert.That(battle, Is.Not.Null, session.LastError);
+            Assert.That(battle.PlayerMonster.Id, Is.EqualTo(monsterId));
+            Assert.That(battle.Skills.Any(skill => skill?.Id == skillId), Is.True, "The fixture companion must legally equip " + skillId);
 #else
             Assert.Ignore("This asset-bound integration fixture runs in the native Editor.");
+            yield break;
 #endif
-            Debug.Log("CINEMATIC_QA: battle ready");
         }
 
         private static void CaptureSkillFrame(BattleCinematicPlayer player, string directory, string skill, string phase)

@@ -19,6 +19,21 @@ namespace Aevareth.Editor
             if (importer == null) throw new InvalidOperationException("Missing cinematic artwork.");
             var found = AssetDatabase.LoadAllAssetsAtPath(sheet).OfType<Sprite>().OrderBy(s => s.name).ToArray();
             importer.GetSourceTextureWidthAndHeight(out int width, out int height);
+            if (AssetDatabase.GetLabels(AssetDatabase.LoadMainAssetAtPath(sheet)).Contains(SkillImpactFramesAuthoring.SparseAtlasLabel))
+            {
+                // Source-row indices are shared with status loops, release poses and offline art briefs.
+                // Keep their original slots when a discarded contact cell no longer has a Sprite subasset.
+                var slots = new Sprite[16];
+                foreach (var sprite in found)
+                {
+                    int slot = SkillImpactFramesAuthoring.CellIndex(sprite.name);
+                    if (Mathf.Abs(sprite.rect.width - width / 4f) >= 1 || Mathf.Abs(sprite.rect.height - height / 4f) >= 1)
+                        throw new InvalidOperationException("Unexpected geometry for retained atlas cell " + sprite.name);
+                    if (slots[slot] != null) throw new InvalidOperationException("Duplicate atlas slot: " + sprite.name);
+                    slots[slot] = sprite;
+                }
+                return slots;
+            }
             // Reimport a 2048 HD atlas with enlarged 512px cells without
             // invalidating sprite GUIDs referenced by saved skill prefabs.
             if (found.Length == 16 && found.All(sprite =>
@@ -38,7 +53,7 @@ namespace Aevareth.Editor
             {
                 int x = Mathf.RoundToInt(i % 4 * width / 4f), y = Mathf.RoundToInt((3 - i / 4) * height / 4f);
                 rects[i] = new SpriteRect { name = prefix + "-" + i.ToString("00"),
-                    spriteID = savedRects.Length == 16 ? savedRects[i].spriteID : GUID.Generate(),
+                    spriteID = savedRects.FirstOrDefault(r => r.name == prefix + "-" + i.ToString("00"))?.spriteID ?? GUID.Generate(),
                     rect = new Rect(x, y, Mathf.RoundToInt((i % 4 + 1) * width / 4f) - x, Mathf.RoundToInt((4 - i / 4) * height / 4f) - y),
                     alignment = SpriteAlignment.Center, pivot = Vector2.one * .5f };
             }
@@ -91,8 +106,17 @@ namespace Aevareth.Editor
             var color = system.colorOverLifetime; color.enabled = true;
             var gradient = new Gradient(); gradient.SetKeys(new[] { new GradientColorKey(Color.white, 0), new GradientColorKey(endColor ?? new Color(.3f,.8f,1), 1) },
                 new[] { new GradientAlphaKey(.7f, 0), new GradientAlphaKey(0, 1) }); color.color = gradient;
-            var sheet = system.textureSheetAnimation; sheet.enabled = true; sheet.mode = ParticleSystemAnimationMode.Sprites; sheet.AddSprite(sprite);
-            var renderer = system.GetComponent<ParticleSystemRenderer>(); renderer.sharedMaterial = material;
+            var renderer = system.GetComponent<ParticleSystemRenderer>();
+            if (sprite == null)
+            {
+                renderer.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Aevareth_Monster_Realm/Art/VFX/skill-impact-soft.mat");
+            }
+            else
+            {
+                var sheet = system.textureSheetAnimation; sheet.enabled = true; sheet.mode = ParticleSystemAnimationMode.Sprites;
+                sheet.AddSprite(sprite);
+                renderer.sharedMaterial = material;
+            }
             renderer.sortingOrder = 1001; renderer.maxParticleSize = .1f;
             system.useAutoRandomSeed = false; system.randomSeed = (uint)(100 + budget);
             return new SkillAuthoredSequence.ParticleTrack { System = system, Anchor = anchor, Start = start, End = end };

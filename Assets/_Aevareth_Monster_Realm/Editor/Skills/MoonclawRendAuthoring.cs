@@ -111,6 +111,7 @@ namespace Aevareth.Editor
                 score.TargetLift = Curve(0, 0, before, 0, Contact, 4, .645f, 10, .78f, 0, 1, 0);
                 score.TargetLean = Curve(0, 0, before, 0, Contact, -3, .645f, -7, .78f, 0, 1, 0);
                 score.ResetEffect();
+                SkillPresentationPolishAuthoring.RefineSkill(view, skill);
                 if (PrefabUtility.SaveAsPrefabAsset(root, Prefab) == null)
                     throw new InvalidOperationException("Could not save the Moonclaw Rend prefab.");
             }

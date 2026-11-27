@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: 45958ed0059d4492b778d9805b68f588
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -299,94 +301,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: regal-piledive-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: afda3f41b76a8d74f88758aab84798c4
-      internalID: 1065890425
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: regal-piledive-09
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6daeeb228b1b92b47ab62217b9a5f485
-      internalID: -631530514
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: regal-piledive-10
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d33cd2a74e201114086fd85c597f0358
-      internalID: 1806621584
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: regal-piledive-11
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c608ab2c2372f3548a3c3c2255d6cd37
-      internalID: -149422701
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: regal-piledive-12
       rect:
         serializedVersion: 2
@@ -496,10 +410,6 @@ TextureImporter:
       regal-piledive-05: 1660144579
       regal-piledive-06: -1742769854
       regal-piledive-07: -1182656115
-      regal-piledive-08: 1065890425
-      regal-piledive-09: -631530514
-      regal-piledive-10: 1806621584
-      regal-piledive-11: -149422701
       regal-piledive-12: -646818652
       regal-piledive-13: 2087826993
       regal-piledive-14: 1704047135

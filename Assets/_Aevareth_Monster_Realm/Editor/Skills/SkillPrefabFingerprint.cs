@@ -24,7 +24,7 @@ namespace Aevareth.Editor
         public const string FixturePath = "Assets/_Aevareth_Monster_Realm/Tests/Fixtures/SkillPresentation/original-cast-fingerprints.json";
 
         [Serializable] public sealed class Entry { public string Key, Hash; }
-        [Serializable] public sealed class Skill { public string Id; public int OriginalParticles; public string[] Children = new string[0]; public Entry[] Entries = new Entry[0]; }
+        [Serializable] public sealed class Skill { public string Id, ReleaseFrameHash; public int OriginalParticles; public string[] Children = new string[0]; public Entry[] Entries = new Entry[0]; }
         [Serializable] public sealed class Fixture { public Skill[] Skills = new Skill[0]; }
 
         /// <summary>Batch entry: -executeMethod Aevareth.Editor.SkillPrefabFingerprint.WriteBaselineBatch (before an additive pass).</summary>
@@ -38,7 +38,9 @@ namespace Aevareth.Editor
                 if (owner == null || owner.AuthoredSequence == null) throw new InvalidOperationException("Missing cast prefab: " + id);
                 if (owner.AuthoredSequence.Glows.Length > 0) throw new InvalidOperationException("The baseline must be taken before the glow pass: " + id);
                 var children = Enumerable.Range(0, owner.transform.childCount).Select(i => owner.transform.GetChild(i).name).ToArray();
-                return Capture(id, owner.gameObject, owner.AuthoredSequence.Particles.Length, children);
+                var captured = Capture(id, owner.gameObject, owner.AuthoredSequence.Particles.Length, children);
+                captured.ReleaseFrameHash = ReleaseFrames(owner.AuthoredSequence);
+                return captured;
             }).ToArray() };
             Directory.CreateDirectory(Path.GetDirectoryName(FixturePath));
             File.WriteAllText(FixturePath, JsonUtility.ToJson(fixture, true));
@@ -69,6 +71,12 @@ namespace Aevareth.Editor
             AddComponents(entries, "<root>", root, root, originalParticles, isRoot: true);
             entries.Add(new Entry { Key = "<children order>", Hash = Sha(string.Join("\n", order)) });
             return new Skill { Id = id, OriginalParticles = originalParticles, Children = originalChildren.ToArray(), Entries = entries.ToArray() };
+        }
+
+        public static string ReleaseFrames(SkillAuthoredSequence score)
+        {
+            return Sha(string.Join("\n", score.Sprites.Select(track => track.Image.name + "=" +
+                string.Join(",", track.Frames.Select(sprite => Reference(sprite, score.gameObject))))));
         }
 
         /// <summary>Keys whose hash differs from the baseline (empty when every original is intact).</summary>

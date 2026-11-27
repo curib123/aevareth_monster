@@ -103,6 +103,7 @@ namespace Aevareth.Editor
                 SkillPresentationPolishAuthoring.AddContactParticles(root, view, new Color(.7f, .42f, 1f),
                     new Color(.04f, 0f, .08f, .6f), new Color(.95f, .82f, 1f, .85f), 1f, new Vector2(0, -70), "Impact raven feathers");
                 score.ResetEffect();
+                SkillPresentationPolishAuthoring.RefineSkill(view, skill);
                 if (PrefabUtility.SaveAsPrefabAsset(root, Prefab) == null)
                     throw new InvalidOperationException("Could not save the Nightraven Volley prefab.");
             }

@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: 72dba46a81342e246b8454a6e6f364b1
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -491,94 +493,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rootbind-crush-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 25ce5fd45312722419226b72a6e75733
-      internalID: -2053613584
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rootbind-crush-09
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: aa5a57805791c5f4fba6f964246f3c38
-      internalID: 397074054
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rootbind-crush-10
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6b07e8dcad5e90c4895fb41083a57d96
-      internalID: 1679676836
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rootbind-crush-11
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 45efb5f38b0d8ab468ea11ca9fdfd899
-      internalID: -1330782405
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: rootbind-crush-12
       rect:
         serializedVersion: 2
@@ -688,10 +602,6 @@ TextureImporter:
       rootbind-crush-05: -137372186
       rootbind-crush-06: 1145085611
       rootbind-crush-07: -739473039
-      rootbind-crush-08: -2053613584
-      rootbind-crush-09: 397074054
-      rootbind-crush-10: 1679676836
-      rootbind-crush-11: -1330782405
       rootbind-crush-12: 1761491416
       rootbind-crush-13: 340522633
       rootbind-crush-14: 1112209857

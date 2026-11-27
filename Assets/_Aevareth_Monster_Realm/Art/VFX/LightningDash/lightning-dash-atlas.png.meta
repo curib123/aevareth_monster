@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: a0cd239b51183d940a26b3be85fdfd3d
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -314,94 +316,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: lightning-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dbc60455d5214864e93968d6f8e3ed70
-      internalID: 892821357
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: lightning-09
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 21b3ca4dbc08f3748b02abf40847be63
-      internalID: -1695957871
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: lightning-10
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ef662621326a8e54180c003088230109
-      internalID: 769705096
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: lightning-11
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 039814f0759a989408659cecd6c9df4b
-      internalID: 904314194
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: lightning-12
       rect:
         serializedVersion: 2
@@ -511,10 +425,6 @@ TextureImporter:
       lightning-05: 1615820281
       lightning-06: -803130220
       lightning-07: 2146353739
-      lightning-08: 892821357
-      lightning-09: -1695957871
-      lightning-10: 769705096
-      lightning-11: 904314194
       lightning-12: 940832572
       lightning-13: 131393534
       lightning-14: 1642277586

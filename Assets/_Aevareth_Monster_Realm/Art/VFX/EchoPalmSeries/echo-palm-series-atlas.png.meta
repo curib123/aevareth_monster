@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: b9b0d94d0b0f5dc49a208c0408003677
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -470,94 +472,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: echo-palm-series-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 587e9aab33901ec4492a58cf0931c15d
-      internalID: -1410045866
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: echo-palm-series-09
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0c39068561b431f46bb7e037cb0e91d6
-      internalID: 1173196532
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: echo-palm-series-10
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c0991a334b06bf544b93466ce62406b0
-      internalID: 1709199842
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: echo-palm-series-11
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5bb13dc39588cb444ae905cfe688ea0e
-      internalID: -792915182
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: echo-palm-series-12
       rect:
         serializedVersion: 2
@@ -667,10 +581,6 @@ TextureImporter:
       echo-palm-series-05: 445266015
       echo-palm-series-06: -449749823
       echo-palm-series-07: 112677770
-      echo-palm-series-08: -1410045866
-      echo-palm-series-09: 1173196532
-      echo-palm-series-10: 1709199842
-      echo-palm-series-11: -792915182
       echo-palm-series-12: 2070194729
       echo-palm-series-13: -1055337938
       echo-palm-series-14: 1987423885

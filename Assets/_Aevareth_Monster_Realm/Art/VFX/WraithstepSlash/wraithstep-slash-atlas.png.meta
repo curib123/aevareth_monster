@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: e75d36a8216b2a54f992fd92ce8850a3
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -449,94 +451,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: wraithstep-slash-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7c0889250fb94044599a361f72655138
-      internalID: 1563933717
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: wraithstep-slash-09
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e0ea9d98029032942952a6d7bb1ef50d
-      internalID: -1712075737
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: wraithstep-slash-10
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 70b3a7fe220de1c478a305ac98e6feb7
-      internalID: 1396669107
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: wraithstep-slash-11
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e8b8d215616b0b24c8128be7c7225d10
-      internalID: 1369387328
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: wraithstep-slash-12
       rect:
         serializedVersion: 2
@@ -646,10 +560,6 @@ TextureImporter:
       wraithstep-slash-05: 1519493423
       wraithstep-slash-06: -627565517
       wraithstep-slash-07: -1133057706
-      wraithstep-slash-08: 1563933717
-      wraithstep-slash-09: -1712075737
-      wraithstep-slash-10: 1396669107
-      wraithstep-slash-11: 1369387328
       wraithstep-slash-12: 1877498738
       wraithstep-slash-13: -1096874047
       wraithstep-slash-14: -1910997754

@@ -40,7 +40,7 @@ def score():
             cue.add(norm(foley.thump(n, 0, 160, seed, decay=.045, harmonics=.25, click=.12)), gain=.45, layer='puncture body')
             cue.add(norm(foley.glass(n, 0, 1740, seed + 1, decay=.045)), gain=.28, layer='brittle fracture')
             cue.add(norm(foley.splash(n, 0, seed + 2, size=.5, droplets=5, spread=.12)) * dsp.expdecay(n, .11), gain=.5, layer='venom splash')
-            at = cue.frame('Glass puncture and liquid spray', 1)
+            at = cue.at(.67)
             cue.beat('liquid spray', at, verify=False)
             cue.add(norm(foley.bubbles(n, 38, seed + 3, r_min=.7, r_max=3)) * dsp.expdecay(n, .065), at, .12, 'scattered drops')
         elif phase == 'block':

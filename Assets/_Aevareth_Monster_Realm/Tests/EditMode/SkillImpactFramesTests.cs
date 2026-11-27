@@ -1,69 +1,69 @@
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using Aevareth.Adventure;
 using Aevareth.Editor;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
-using UnityEditor.Animations;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Aevareth.Tests.EditMode
 {
     public sealed class SkillImpactFramesTests
     {
-        private const string Root = "Assets/_Aevareth_Monster_Realm/";
-        private const string Id = "fire-ember-shot";
-
-        [SetUp] public void IsolatedSession() => ValidationSession.RequireSafeStorage();
-
-        [Test]
-        public void OptionalAstcPolicyOnlyChangesFreshSheetsWithoutArtistOverrides()
+        [TestCase("grass-leafsplit-volley")]
+        [TestCase("dragonic-keel-drive")]
+        public void RebuildingFromASparseAtlasPreservesSlotsAndNeverResurrectsContactSprites(string id)
         {
-            var method = typeof(SkillImpactFramesAuthoring).GetMethod("ConfigureOptionalAndroidAstc",
-                BindingFlags.Static | BindingFlags.NonPublic);
-            Assert.That(method, Is.Not.Null);
-            var settings = new TextureImporterPlatformSettings
+            ValidationSession.RequireSafeStorage();
+            var spec = PipelineSkillProduction.FindSpec(id);
+            var existing = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(spec.prefab);
+            var before = File.ReadAllBytes(spec.atlas + ".meta");
+            var sheet = AssetDatabase.LoadAllAssetsAtPath(spec.atlas).OfType<Sprite>().ToArray();
+            Assert.That(sheet.Length, Is.LessThan(16), id);
+            var root = PipelineSkillProduction.BuildPresentation(spec, BattleSkills.Find(id));
+            try
             {
-                name = "Android", overridden = false, maxTextureSize = 4096,
-                format = TextureImporterFormat.ETC2_RGBA8
-            };
-            bool Configure(bool fresh, bool enabled) =>
-                (bool)method.Invoke(null, new object[] { settings, fresh, enabled });
-
-            Assert.That(Configure(true, false), Is.False, "Default authoring does not force ASTC.");
-            Assert.That(Configure(false, true), Is.False, "Existing sheets retain their settings.");
-            Assert.That(settings.overridden, Is.False);
-            Assert.That(settings.maxTextureSize, Is.EqualTo(4096));
-            Assert.That(settings.format, Is.EqualTo(TextureImporterFormat.ETC2_RGBA8));
-            settings.overridden = true;
-            Assert.That(Configure(true, true), Is.False, "An artist's Android override is never replaced.");
-            Assert.That(settings.format, Is.EqualTo(TextureImporterFormat.ETC2_RGBA8));
-            Assert.That(settings.maxTextureSize, Is.EqualTo(4096));
-            settings.overridden = false;
-            Assert.That(Configure(true, true), Is.True);
-            Assert.That(settings.overridden, Is.True);
-            Assert.That(settings.format, Is.EqualTo(TextureImporterFormat.ASTC_8x8));
-            Assert.That(settings.maxTextureSize, Is.EqualTo(2048), "Do not rescale the 1536 x 1024 source.");
-            Assert.That(settings.textureCompression, Is.EqualTo(TextureImporterCompression.Compressed));
-            Assert.That(settings.crunchedCompression, Is.False);
-            // The sheet dimensions and each 512px frame both end on 8x8 block
-            // boundaries, so compression never shares blocks between frames.
-            Assert.That(1536 % 8, Is.Zero);
-            Assert.That(1024 % 8, Is.Zero);
-            Assert.That(512 % 8, Is.Zero);
-            Assert.That(Configure(true, true), Is.False, "Reapplying leaves the new override intact.");
+                var rebuilt = root.GetComponent<BattleSkillPresentation>();
+                var frames = rebuilt.AuthoredSequence.Sprites.SelectMany(track => track.Frames).ToArray();
+                Assert.That(frames, Is.EqualTo(existing.AuthoredSequence.Sprites.SelectMany(track => track.Frames).ToArray()), id);
+                Assert.That(frames.All(sprite => sprite != null && sheet.Contains(sprite)), Is.True, id);
+                Assert.That(File.ReadAllBytes(spec.atlas + ".meta"), Is.EqualTo(before), "Explicit production preserves the sparse importer.");
+            }
+            finally { Object.DestroyImmediate(root); }
         }
 
-        private static IEnumerable<string> ImpactSkills() => BattleSkills.All
-            .Where(skill => File.Exists(Root + "Art/VFX/" + skill.Id + "-impact.png"))
-            .Select(skill => skill.Id);
-
-
-
-
+        [Test]
+        public void EverySavedCastUsesParticlesForContactAndKeepsItsReleaseArtwork()
+        {
+            ValidationSession.RequireSafeStorage();
+            foreach (var skill in BattleSkills.All)
+            {
+                var owner = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(SkillPresentationPolishAuthoring.PrefabPath(skill.Id));
+                Assert.That(owner, Is.Not.Null, skill.Id);
+                var score = owner.AuthoredSequence;
+                Assert.That(score.Sprites, Is.Not.Empty, skill.Id);
+                Assert.That(score.Sprites.All(track => track.Image != null && track.Frames.Length > 0 &&
+                    track.Frames.All(sprite => sprite != null) && !track.Suppressed), Is.True, skill.Id);
+                foreach (var track in score.Sprites.Where(track => track.Start >= owner.ContactTime))
+                {
+                    Assert.That(skill.Kind, Is.EqualTo(SkillKind.Direct), skill.Id + " post-contact sprite");
+                    Assert.That(track.Anchor, Is.EqualTo(SkillAuthoredSequence.Anchor.Caster), skill.Id + " return trail");
+                    Assert.That(track.Start, Is.GreaterThan(owner.ContactTime + .1f), skill.Id);
+                }
+                Assert.That(score.Glows.All(glow => glow.Image != null && glow.Source >= 0 &&
+                    glow.Source < score.Sprites.Length), Is.True, skill.Id + " glow source");
+                Assert.That(owner.transform.Find("Authored Impact Frames"), Is.Null, skill.Id);
+                Assert.That(owner.transform.Find("Original contact frames - target or caster"), Is.Null, skill.Id);
+                Assert.That(score.UseParticleImpacts, Is.True, skill.Id);
+                Assert.That(score.ImpactParticles, Is.Not.Empty, skill.Id);
+                int hits = skill.Effects?.Hits ?? 1;
+                if (hits <= 1) continue;
+                Assert.That(score.StrikeMarkers, Has.Length.EqualTo(hits), skill.Id);
+                Assert.That(score.StrikeMarkers[0], Is.EqualTo(owner.ContactTime), skill.Id);
+                for (int i = 1; i < hits; i++)
+                    Assert.That(score.StrikeMarkers[i], Is.GreaterThan(score.StrikeMarkers[i - 1]).And.LessThan(owner.RecoveryTime), skill.Id);
+            }
+        }
     }
 }

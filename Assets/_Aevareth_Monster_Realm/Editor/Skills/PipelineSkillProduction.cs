@@ -184,10 +184,14 @@ namespace Aevareth.Editor
             var score = presentation.AuthoredSequence;
             if (score == null) { problems.Add("no authored sequence"); return problems; }
             var cast = score.Sprites.Where(t => t?.Image != null).Select(t => t.Image.name).ToArray();
-            int castTracks = spec.persistent ? 3 : 4;
-            foreach (string name in spec.tracks.Take(castTracks))
+            var required = spec.tracks.Take(2);
+            if (spec.category == "Direct") required = required.Append(spec.tracks[3]);
+            foreach (string name in required)
                 if (!cast.Contains(name)) problems.Add("missing cast track " + name);
             if (score.Sprites.Any(t => t.Frames == null || t.Frames.Length == 0 || t.Frames.Any(f => f == null))) problems.Add("a cast track has missing frames");
+            if (score.Sprites.Any(t => t.Start >= presentation.ContactTime && t.Anchor != SkillAuthoredSequence.Anchor.Caster))
+                problems.Add("an impact sprite is still bound");
+            if (!score.UseParticleImpacts || !score.ImpactParticles.Any(t => t.System != null)) problems.Add("no procedural contact");
             if (presentation.RecoveryCue == null) problems.Add("no recovery cue");
             if (spec.hits > 1 && (presentation.ImpactStrikeCues.Count != spec.hits || presentation.BlockStrikeCues.Count != spec.hits ||
                 presentation.ImpactStrikeCues.Any(c => c == null) || presentation.BlockStrikeCues.Any(c => c == null)))
@@ -278,6 +282,7 @@ namespace Aevareth.Editor
                             spec.category == "Direct" ? 23 : 16, spec.category == "Direct" ? 4 : 2, spec.category == "Direct" ? -4 : -3);
                 }
                 if (spec.persistent) AuthorStatus(spec, root, skill, frames);
+                SkillPresentationPolishAuthoring.RefineSkill(view, skill, spec);
                 score.ResetEffect();
                 return root;
             }

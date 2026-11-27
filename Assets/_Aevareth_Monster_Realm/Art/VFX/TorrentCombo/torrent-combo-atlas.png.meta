@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: e69d5dc8e0621914bba92fb07b05c95b
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -524,94 +526,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: torrent-combo-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dbdc1fd36fe217648af80fc2ec1a9763
-      internalID: -1168757823
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: torrent-combo-09
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 11b8aba1b980d0a46acf3d6c81be1c05
-      internalID: 1250204560
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: torrent-combo-10
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 594c9ff5ade09dd43831f736b63bfc30
-      internalID: -1142186313
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: torrent-combo-11
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 437eb184a4c3cb440be48631417f9990
-      internalID: 1397374074
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: torrent-combo-12
       rect:
         serializedVersion: 2
@@ -721,10 +635,6 @@ TextureImporter:
       torrent-combo-05: 1376556239
       torrent-combo-06: 1042560310
       torrent-combo-07: -1716826719
-      torrent-combo-08: -1168757823
-      torrent-combo-09: 1250204560
-      torrent-combo-10: -1142186313
-      torrent-combo-11: 1397374074
       torrent-combo-12: 1178462118
       torrent-combo-13: -660563189
       torrent-combo-14: 328954603

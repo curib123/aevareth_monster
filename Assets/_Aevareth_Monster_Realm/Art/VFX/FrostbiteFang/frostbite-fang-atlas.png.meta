@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: 42c31dd972d53304ca8b644096550fc1
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -719,94 +721,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: frostbite-fang-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 456aed92dcac3b6418296f86be855b78
-      internalID: 1436477071
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: frostbite-fang-09
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9a9f62f51416aff40817784e536e096f
-      internalID: -335247679
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: frostbite-fang-10
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bfcf5dd00b883944b85df75e2f45c5a7
-      internalID: 1338273370
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: frostbite-fang-11
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ce20ca07932c1fa43bc39400620b41c3
-      internalID: 1101181868
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: frostbite-fang-12
       rect:
         serializedVersion: 2
@@ -916,10 +830,6 @@ TextureImporter:
       frostbite-fang-05: 1837615320
       frostbite-fang-06: -1005263724
       frostbite-fang-07: 1169591604
-      frostbite-fang-08: 1436477071
-      frostbite-fang-09: -335247679
-      frostbite-fang-10: 1338273370
-      frostbite-fang-11: 1101181868
       frostbite-fang-12: 157217379
       frostbite-fang-13: 816358890
       frostbite-fang-14: -1742211863

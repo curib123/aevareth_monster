@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: 26347061915ebbc43b6aa42f0f020d07
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -671,94 +673,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bramblequake-stomp-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e4c187a77881a2749b13e9f69730f0c0
-      internalID: -1253929523
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bramblequake-stomp-09
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 93ec839b64509ba48a7a94377100f21e
-      internalID: 1062972596
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bramblequake-stomp-10
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8b8e8e41dd308df47bb3744d770b670c
-      internalID: 1873225737
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bramblequake-stomp-11
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1fd35eb6c172a0146ac4ecf1af35e330
-      internalID: -1668826891
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: bramblequake-stomp-12
       rect:
         serializedVersion: 2
@@ -868,10 +782,6 @@ TextureImporter:
       bramblequake-stomp-05: 900388334
       bramblequake-stomp-06: 615980365
       bramblequake-stomp-07: -398747860
-      bramblequake-stomp-08: -1253929523
-      bramblequake-stomp-09: 1062972596
-      bramblequake-stomp-10: 1873225737
-      bramblequake-stomp-11: -1668826891
       bramblequake-stomp-12: -1177916079
       bramblequake-stomp-13: 1457101107
       bramblequake-stomp-14: -1175999028

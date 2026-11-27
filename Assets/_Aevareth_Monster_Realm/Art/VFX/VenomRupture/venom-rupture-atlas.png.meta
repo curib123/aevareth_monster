@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: c161b7b006fc0b1459cc3ee62eb167ca
+labels:
+- aevareth-release-atlas
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -485,94 +487,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: venom-rupture-08
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4ee542baae5c50841863685f524028ee
-      internalID: 543650078
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: venom-rupture-09
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d8fa3dbfe9d28734589e18e3d835e109
-      internalID: -138884869
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: venom-rupture-10
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f375232a0f88b7f4b8da4f4545aa77f5
-      internalID: -52719832
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: venom-rupture-11
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 512
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8240fd274387ef14aa36f02d83e6db2e
-      internalID: -2116492458
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: venom-rupture-12
       rect:
         serializedVersion: 2
@@ -682,10 +596,6 @@ TextureImporter:
       venom-rupture-05: -1917778747
       venom-rupture-06: -1640776342
       venom-rupture-07: 586744175
-      venom-rupture-08: 543650078
-      venom-rupture-09: -138884869
-      venom-rupture-10: -52719832
-      venom-rupture-11: -2116492458
       venom-rupture-12: -666254272
       venom-rupture-13: -334881890
       venom-rupture-14: 653628624

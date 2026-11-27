@@ -13,6 +13,71 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class SkillSequenceTests
     {
+        [Test]
+        public void SplitLeavesReachTheBodyOnTheirOwnStrikeFromEitherSide()
+        {
+            var saved = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(
+                SkillPresentationPolishAuthoring.PrefabPath("grass-leafsplit-volley"));
+            var view = Object.Instantiate(saved);
+            try
+            {
+                var root = (RectTransform)view.transform;
+                root.sizeDelta = new Vector2(1080, 1920);
+                var score = view.AuthoredSequence;
+                var leaves = score.Sprites.Where(t => t.Anchor == SkillAuthoredSequence.Anchor.Projectile).ToArray();
+                Assert.That(leaves.Length, Is.EqualTo(3));
+                foreach (bool enemy in new[] { false, true })
+                {
+                    Vector2 from = new Vector2(enemy ? 830 : 230, 970), to = new Vector2(enemy ? 230 : 830, 1260);
+                    score.ConfigureCasterMotion(Vector2.zero, Vector2.zero, enemy);
+                    for (int i = 0; i < leaves.Length; i++)
+                    {
+                        var leaf = leaves[i];
+                        Assert.That(leaf.IndependentFlight, Is.True);
+                        float beat = view.StrikeTime(i, leaves.Length);
+                        Assert.That(leaf.End, Is.EqualTo(beat).Within(.0001f));
+                        view.Sample(from, to, beat - .0001f, false, false);
+                        Vector2 center = leaf.Image.rectTransform.anchoredPosition - root.rect.min;
+                        Assert.That(Vector2.Distance(center, to), Is.LessThan(2f), leaf.Image.name);
+                        if (i + 1 < leaves.Length)
+                        {
+                            var next = leaves[i + 1].Image.rectTransform.anchoredPosition - root.rect.min;
+                            Assert.That(Vector2.Distance(next, to), Is.GreaterThan(25f), "The next leaf is still flying.");
+                        }
+                    }
+                    view.ResetEffect();
+                }
+            }
+            finally { Object.DestroyImmediate(view.gameObject); }
+        }
+
+        [Test]
+        public void DirectsRecoverVisiblyAndRangedFlightPathsLandAtTheirBodyAnchor()
+        {
+            foreach (var skill in BattleSkills.All)
+            {
+                var owner = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(SkillPresentationPolishAuthoring.PrefabPath(skill.Id));
+                var score = owner.AuthoredSequence;
+                if (skill.Kind == SkillKind.Direct)
+                {
+                    Assert.That(score.CasterAnimatesAfterContact, Is.True, skill.Id);
+                    Assert.That(score.CasterAdvance.Evaluate(1), Is.Zero.Within(.001f), skill.Id);
+                    Assert.That(score.CasterOpacity.Evaluate(1), Is.EqualTo(1f).Within(.001f), skill.Id);
+                }
+                if (!score.Sprites.Any(t => t.Anchor == SkillAuthoredSequence.Anchor.Projectile)) continue;
+                Vector2 from = new Vector2(780, 920), to = new Vector2(280, 1180);
+                Assert.That(score.ProjectilePoint(from, to, owner.ReleaseTime, owner.ReleaseTime, owner.ContactTime), Is.EqualTo(from), skill.Id);
+                Assert.That(score.ProjectilePoint(from, to, owner.ContactTime, owner.ReleaseTime, owner.ContactTime), Is.EqualTo(to), skill.Id);
+                float progress = 0;
+                for (int i = 1; i <= 24; i++)
+                {
+                    float next = score.ProjectileProgress.Evaluate(i / 24f);
+                    Assert.That(next, Is.InRange(progress - .001f, 1.001f), skill.Id);
+                    progress = next;
+                }
+            }
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         public void NeutralSpriteChannelsPreserveUniformScaleFramesAndAuthoredTint(bool missingLegacyCurves)

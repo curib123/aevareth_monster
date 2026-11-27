@@ -12,10 +12,10 @@ namespace Aevareth.UI
     {
         public readonly struct ImpactResult
         {
-            public readonly bool Accepted, Critical, Combo;
+            public readonly bool Accepted, Critical, Combo, DebuffBlocked;
             public readonly int Damage;
-            public ImpactResult(bool accepted, int damage, bool critical, bool combo = false)
-            { Accepted = accepted; Damage = damage; Critical = critical; Combo = combo; }
+            public ImpactResult(bool accepted, int damage, bool critical, bool combo = false, bool debuffBlocked = false)
+            { Accepted = accepted; Damage = damage; Critical = critical; Combo = combo; DebuffBlocked = debuffBlocked; }
         }
         private static string MutedPreference => AevarethUiPreferences.MutedKey;
         private static string MotionPreference => AevarethUiPreferences.ReducedMotionKey;
@@ -106,7 +106,7 @@ namespace Aevareth.UI
         public IEnumerator PlaySkill(BattleSkill skill, Image caster, Image target,
             BattleStageLayout layout, bool enemyCaster, int damage, bool critical,
             System.Func<ImpactResult> resolveAtImpact = null, bool combo = false,
-            System.Func<int, ImpactResult> resolveNextStrike = null)
+            System.Func<int, ImpactResult> resolveNextStrike = null, bool debuffBlocked = false)
         {
             ResetPresentation();
             if (!isActiveAndEnabled || skill == null || caster == null || target == null ||
@@ -165,7 +165,7 @@ namespace Aevareth.UI
             bool self = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield;
             bool attacking = skill.Kind == SkillKind.Ranged || skill.Kind == SkillKind.Direct ||
                 skill.Kind == SkillKind.Debuff && skill.PowerPercent > 0;
-            bool blocked = attacking && damage <= 0;
+            bool blocked = debuffBlocked || attacking && damage <= 0;
             Vector2 from = layout != null ? self ? layout.HitPoint(caster) : layout.CastPoint(caster) : Center(caster, null);
             Vector2 to = self ? from : layout != null ? layout.HitPoint(target) : Center(target, null);
             Vector2 separation = to - from;
@@ -178,10 +178,6 @@ namespace Aevareth.UI
             _active.gameObject.SetActive(true);
             _active.BeginCast(_generation,critical);
             _active.BeginCinematicCaster(caster, enemyCaster);
-            // Support activation belongs over the casting monster's visible head.
-            // Ranged/direct/debuff contact art is instead drawn at the target.
-            _active.ConfigureImpactHeadOffset(layout!=null?
-                layout.VisualTop(caster).y-from.y:0f);
             if (_active.AuthoredSequence != null)
                 _active.AuthoredSequence.ConfigureCasterMotion(_strikeDelta,
                     from - caster.rectTransform.anchoredPosition, enemyCaster,
@@ -200,7 +196,7 @@ namespace Aevareth.UI
             // Later Multi-Hit sprite/audio beats share the normal hold baked into their original cue.
             bool authoredMultiHit = attacking && (skill.Effects?.Hits ?? 1) > 1 && _active.AuthoredSequence != null;
             int hits = authoredMultiHit ? skill.Effects.Hits : 1, nextStrike = 1;
-            bool suppressRemainingContacts = false;
+            if (authoredMultiHit && resolveNextStrike != null) _active.AuthoredSequence.LastResolvedStrike = 0;
             PlayCue(_active.Cue(0), skill, 0, false);
             double sampledAt = Time.realtimeSinceStartupAsDouble;
             try
@@ -230,7 +226,7 @@ namespace Aevareth.UI
                             damage = result.Damage;
                             critical = result.Critical;
                             combo = result.Combo;
-                            blocked = attacking && damage <= 0;
+                            blocked = result.DebuffBlocked || attacking && damage <= 0;
                         }
                         HasImpacted = true;
                         // Hold only this presentation clock. Combat, input and the rest of the game keep ticking.
@@ -255,6 +251,7 @@ namespace Aevareth.UI
                         if (generation != _generation || !isActiveAndEnabled) yield break;
                         if (result.Accepted)
                         {
+                            _active.AuthoredSequence.LastResolvedStrike = nextStrike - 1;
                             damage = result.Damage; critical = result.Critical; combo = result.Combo;
                             blocked = attacking && damage <= 0;
                             PlayCue(_active.StrikeCue(blocked, nextStrike - 1), skill, blocked ? 3 : 2, critical);
@@ -265,7 +262,6 @@ namespace Aevareth.UI
                         else
                         {
                             // An early knockout has no later gameplay hits or impact accents.
-                            suppressRemainingContacts = true;
                             nextStrike = hits;
                             if (_voices != null && _voices.Length > 2 && _voices[2] != null) _voices[2].Stop();
                         }
@@ -282,9 +278,6 @@ namespace Aevareth.UI
                     ApplyChoreography(skill, _active.CanonicalTime(time), enemyCaster, attacking, critical, blocked);
                     ApplyContactCamera(attacking);
                     _active.Sample(from, to, time, _reducedMotion, blocked);
-                    if (suppressRemainingContacts && _active.AuthoredSequence != null)
-                        foreach (var track in _active.AuthoredSequence.Sprites)
-                            if (track.Image != null && Mathf.Abs(track.Start - contactTime) < .0001f) track.Image.enabled = false;
                     _layout?.ConstrainCinematicFrame(_caster, HasImpacted && !_reducedMotion &&
                         ContactCameraWeight(NormalizedTime, _active.ContactTime, _active.Duration, attacking) > 0f,
                         HasImpacted && attacking ? _target : null);
@@ -684,11 +677,11 @@ namespace Aevareth.UI
             int damage, bool critical, bool blocked)
         {
             if (_feedback == null) return;
-            string text = skill.Kind == SkillKind.Shield ? "SHIELD" : skill.Kind == SkillKind.Buff ?
+            string text = blocked ? "BLOCK" : skill.Kind == SkillKind.Shield ? "SHIELD" : skill.Kind == SkillKind.Buff ?
                 skill.Status.ToString().ToUpperInvariant() :
                 skill.Kind == SkillKind.Debuff ? skill.Status.ToString().ToUpperInvariant() +
                     (damage > 0 ? "\n−" + damage : string.Empty) :
-                blocked ? "BLOCK" : critical ? "CRITICAL\n−" + Mathf.Max(0, damage) : "−" + Mathf.Max(0, damage);
+                critical ? "CRITICAL\n−" + Mathf.Max(0, damage) : "−" + Mathf.Max(0, damage);
             _feedback.text = text;
             _feedback.color = blocked ? new Color(0.67f, 0.91f, 1f) : critical ? new Color(1f, 0.87f, 0.39f) :
                 BattleSkillGraphic.ElementColor(skill.Element);

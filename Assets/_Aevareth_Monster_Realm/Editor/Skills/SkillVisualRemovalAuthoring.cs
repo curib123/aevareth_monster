@@ -37,9 +37,8 @@ namespace Aevareth.Editor
                 {
                     var owner = root.GetComponent<BattleSkillPresentation>();
                     var fields = new SerializedObject(owner);
-                    foreach (string name in new[] { "_graphic", "_sigil", "_nativeVfx", "_cinematicCutIn", "_impactFrameImage", "_impactFrameAnimator", "_anticipation" })
+                    foreach (string name in new[] { "_graphic", "_sigil", "_nativeVfx", "_cinematicCutIn", "_anticipation" })
                         fields.FindProperty(name).objectReferenceValue = null;
-                    fields.FindProperty("_impactFrames").ClearArray();
                     fields.ApplyModifiedPropertiesWithoutUndo();
                     foreach (var layer in root.GetComponents<SkillVfxLayer>()) Object.DestroyImmediate(layer);
                     foreach (var animator in root.GetComponents<Animator>()) Object.DestroyImmediate(animator);

@@ -211,9 +211,9 @@ namespace Aevareth.Tests.EditMode
             Assert.That(cues.Select(cue => AssetDatabase.GetAssetPath(cue)).All(path => path.Contains("poison-venom-rupture-")), Is.True,
                 "No other skill's sound is reused.");
             var frames = AssetDatabase.LoadAllAssetsAtPath(VenomRuptureAuthoring.Sheet).OfType<Sprite>().ToArray();
-            Assert.That(frames.Length, Is.EqualTo(16));
+            Assert.That(frames.Length, Is.EqualTo(12));
             Assert.That(frames.All(f => f.rect.size == new Vector2(512, 512)), Is.True);
-            Assert.That(cast.AuthoredSequence.Sprites.SelectMany(t => t.Frames).Distinct().Count(), Is.EqualTo(16));
+            Assert.That(cast.AuthoredSequence.Sprites.SelectMany(t => t.Frames).Distinct(), Is.EquivalentTo(frames));
         }
 
         [Test]
@@ -227,19 +227,18 @@ namespace Aevareth.Tests.EditMode
             Assert.That(cast.ContactTime, Is.EqualTo(VenomRuptureAuthoring.Contact).Within(1e-5f));
             Assert.That(cast.RecoveryTime, Is.EqualTo(VenomRuptureAuthoring.Recovery).Within(1e-5f));
             Assert.That(score.CasterAnimatesAfterContact, Is.True, "The caster returns after contact instead of freezing at the target.");
-            string[] names = { "Toxin spines gather", "Venom shoulder rush", "Spine puncture and rupture", "Venom spray scatters", "Spent spines dissolve" };
-            float[] starts = { .03f, .26f, .56f, .68f, .82f }, ends = { .26f, .56f, .68f, .82f, .98f };
-            var anchors = new[] { SkillAuthoredSequence.Anchor.Caster, SkillAuthoredSequence.Anchor.Caster, SkillAuthoredSequence.Anchor.Target,
-                SkillAuthoredSequence.Anchor.Target, SkillAuthoredSequence.Anchor.Caster };
-            Assert.That(score.Sprites.Length, Is.EqualTo(5));
-            for (int i = 0; i < 5; i++)
+            string[] names = { "Toxin spines gather", "Venom shoulder rush", "Spent spines dissolve" };
+            float[] starts = { .03f, .26f, .82f }, ends = { .26f, .56f, .98f };
+            var anchors = new[] { SkillAuthoredSequence.Anchor.Caster, SkillAuthoredSequence.Anchor.Caster, SkillAuthoredSequence.Anchor.Caster };
+            Assert.That(score.Sprites.Length, Is.EqualTo(names.Length));
+            for (int i = 0; i < names.Length; i++)
             {
                 Assert.That(score.Sprites[i].Image.name, Is.EqualTo(names[i]));
                 Assert.That(score.Sprites[i].Start, Is.EqualTo(starts[i]).Within(1e-5f), names[i]);
                 Assert.That(score.Sprites[i].End, Is.EqualTo(ends[i]).Within(1e-5f), names[i]);
                 Assert.That(score.Sprites[i].Anchor, Is.EqualTo(anchors[i]), names[i]);
             }
-            Assert.That(score.Sprites.Where(t => t.Anchor == SkillAuthoredSequence.Anchor.Target).Min(t => t.Start), Is.EqualTo(cast.ContactTime).Within(1e-5f),
+            Assert.That(score.ImpactParticles.Where(t => t.Anchor == SkillAuthoredSequence.Anchor.Target).Min(t => t.Start), Is.EqualTo(cast.ContactTime).Within(1e-5f),
                 "Nothing reaches the target before the contact marker.");
             Assert.That(score.CasterAdvance.Evaluate(0), Is.Zero.Within(1e-4f));
             Assert.That(score.CasterAdvance.Evaluate(cast.ContactTime), Is.EqualTo(1).Within(.02f), "The shoulder reaches the target's visible body.");

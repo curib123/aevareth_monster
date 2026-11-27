@@ -235,6 +235,8 @@ namespace Aevareth.Tests.EditMode
                 restored.TryUseSkill(index);
                 Assert.That(restored.EnemyShield, Is.EqualTo(25));
                 Assert.That(restored.EnemyShieldHits, Is.EqualTo(2));
+                Assert.That(restored.LastPlayerDebuffBlocked, Is.True, "The cast presents the block even though it deals zero damage.");
+                Assert.That(restored.LastEnemyDebuffBlocked, Is.False);
                 Assert.That(restored.GetStatusHits(true,StatusKind.Weaken), Is.Zero);
             }
             finally { Object.DestroyImmediate(player); Object.DestroyImmediate(enemy); }

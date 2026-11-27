@@ -13,10 +13,10 @@ MARKERS = {'charge': [('ring 1 gathers', ('Gravity rings gather', 0), True),
  'release': [('orbital launch', 'release', True), ('top of the arc', 0.4, False)],
  'impact': [('spiral strike', 'contact', True),
             ('crescent sweep', 0.635, True),
-            ('gravity smash', ('Gravity smash', 0), True)],
+            ('gravity smash', .72, True)],
  'block': [('deflected strike 1', 'contact', True),
            ('deflected strike 2', 0.635, True),
-           ('deflected strike 3', ('Gravity smash', 0), True)],
+           ('deflected strike 3', .72, True)],
  'recovery': [('rings collapse 1', 'recovery', True), ('rings collapse 2', ('Rings collapse', 1), True)]}
 
 

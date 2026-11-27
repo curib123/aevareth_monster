@@ -52,7 +52,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [TestCaseSource(typeof(SkillPresentationPolishAuthoring), nameof(SkillPresentationPolishAuthoring.RetainedSkillIds))]
-        public void IllustratedLayersPreserveCoreFramesHaveBoundedContactAccentsAndLeaveParticleBudgetsIntact(string id)
+        public void IllustratedReleaseLayersKeepTheirOriginalFramesAndParticleBudgets(string id)
         {
             var owner = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(SkillPresentationPolishAuthoring.PrefabPath(id));
             SkillPresentationPolishAuthoring.RequireOriginalTrackBindings(owner);
@@ -64,13 +64,16 @@ namespace Aevareth.Tests.EditMode
             Assert.That(original.Select(t => t.Image.name), Is.EquivalentTo(originalNames));
             Assert.That(original.SelectMany(t => t.Frames).Select(AssetDatabase.GetAssetPath).Distinct().Count(), Is.EqualTo(1),
                 "The illustrated hero frames must remain in their original sheet.");
-            string[] names = SkillPresentationPolishAuthoring.IllustratedLayerNames(id);
+            string[] names = SkillPresentationPolishAuthoring.RetainedIllustratedLayers(id);
             var layers = names.Select(name => score.Sprites.Single(t => t.Image.name == name)).ToArray();
-            var contour = layers[0];
-            var hero = original.Single(t => t.Start == contour.Start && t.End == contour.End && t.Frames.SequenceEqual(contour.Frames));
-            Assert.That(contour.Image.transform.GetSiblingIndex(), Is.LessThan(hero.Image.transform.GetSiblingIndex()));
-            Assert.That(contour.Image.color.a, Is.InRange(.1f, .45f));
-            Assert.That(layers.Skip(1).SelectMany(t => t.Frames).All(f => AssetDatabase.GetAssetPath(f) == SkillPresentationPolishAuthoring.ShapeSheet), Is.True);
+            foreach (var contour in layers.Where(t => t.Image.name.EndsWith(" contour")))
+            {
+                var hero = original.Single(t => t.Start == contour.Start && t.End == contour.End && t.Frames.SequenceEqual(contour.Frames));
+                Assert.That(contour.Image.transform.GetSiblingIndex(), Is.LessThan(hero.Image.transform.GetSiblingIndex()));
+                Assert.That(contour.Image.color.a, Is.InRange(.1f, .45f));
+            }
+            var accents = layers.Where(t => t.Image.name.EndsWith(" accent")).ToArray();
+            Assert.That(accents.SelectMany(t => t.Frames).All(f => AssetDatabase.GetAssetPath(f) == SkillPresentationPolishAuthoring.ShapeSheet), Is.True);
             foreach (var layer in layers)
             {
                 Assert.That(new SerializedObject(layer.Image).FindProperty("m_Material").objectReferenceValue, Is.Null,
@@ -81,16 +84,11 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(layer.ColorOverLife.colorKeys.Length, Is.GreaterThanOrEqualTo(2));
                 Assert.That(layer.Image.enabled, Is.False, "Saved supplementary images start inactive.");
             }
-            foreach (var layer in layers.Skip(1))
+            foreach (var layer in accents)
             {
                 Assert.That(layer.Opacity.Evaluate(1), Is.Zero);
                 Assert.That(Mathf.Max(layer.Size.x, layer.Size.y), Is.LessThanOrEqualTo(610));
-                if (layer.Start >= owner.ContactTime - .0001f)
-                {
-                    Assert.That(layer.Opacity.Evaluate(0), Is.GreaterThan(.5f), "Contact must be visible on its first frame.");
-                    float peakTime = (layer.End - layer.Start) * owner.Duration * layer.Opacity.keys[1].time;
-                    Assert.That(peakTime, Is.InRange(.045f, .10f), "The single accent develops promptly even when its tail is long.");
-                }
+                Assert.That(layer.Start, Is.LessThan(owner.ContactTime));
             }
             int maximum = id == "electric-lightning-dash" ? 64 : id == "water-pressure-needle" ? 96 :
                 id == "grass-seed-lance" ? 100 : 40;

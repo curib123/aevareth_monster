@@ -413,7 +413,7 @@ namespace Aevareth.UI
                 if (accepted && _battle.IsOver) ResolveResult();
                 if (accepted && _skillPanel != null) _skillPanel.Refresh();
                 return new BattleCinematicPlayer.ImpactResult(accepted, _battle.LastPlayerDamage, _battle.LastPlayerCritical,
-                    _battle.LastPlayerCombo);
+                    _battle.LastPlayerCombo, _battle.LastPlayerDebuffBlocked);
             }, resolveNextStrike: index => PublishCinematicHit(false, index));
             float feedbackStart = -1;
             try
@@ -454,7 +454,8 @@ namespace Aevareth.UI
             RefreshStatusHud();
             SetDisplayedHp(_battle.PlayerHp, _battle.EnemyHp);
             return new BattleCinematicPlayer.ImpactResult(true, _battle.PublishedHitDamage,
-                _battle.PublishedHitCritical, _battle.PublishedHitCombo);
+                _battle.PublishedHitCritical, _battle.PublishedHitCombo,
+                enemy ? _battle.LastEnemyDebuffBlocked : _battle.LastPlayerDebuffBlocked);
         }
 
         private void OnApplicationPause(bool paused)
@@ -562,7 +563,8 @@ namespace Aevareth.UI
                 var cast = _cinematicPlayer.PlaySkill(skill, caster, target, _stageLayout, enemyCaster, damage, critical,
                     resolveAtImpact: presentingHits ? () => PublishCinematicHit(enemyCaster, 0) : (Func<BattleCinematicPlayer.ImpactResult>)null,
                     combo: enemyCaster ? _battle.LastEnemyCombo : _battle.LastPlayerCombo,
-                    resolveNextStrike: presentingHits ? index => PublishCinematicHit(enemyCaster, index) : (Func<int, BattleCinematicPlayer.ImpactResult>)null);
+                    resolveNextStrike: presentingHits ? index => PublishCinematicHit(enemyCaster, index) : (Func<int, BattleCinematicPlayer.ImpactResult>)null,
+                    debuffBlocked: enemyCaster ? _battle.LastEnemyDebuffBlocked : _battle.LastPlayerDebuffBlocked);
                 try
                 {
                     while (cast.MoveNext())

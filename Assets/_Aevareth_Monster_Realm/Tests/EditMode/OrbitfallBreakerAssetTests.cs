@@ -113,13 +113,10 @@ namespace Aevareth.Tests.EditMode
         {
             var cast = Presentation();
             var score = cast.AuthoredSequence;
-            var strikes = new[] { "Spiral strike", "Crescent sweep", "Gravity smash" }
-                .Select(name => score.Sprites.Single(track => track.Image != null && track.Image.name == name)).ToArray();
-            foreach (var strike in strikes) Assert.That(strike.Anchor, Is.EqualTo(SkillAuthoredSequence.Anchor.Target), strike.Image.name + " lands on the enemy's body.");
-            Assert.That(strikes[0].Start, Is.LessThanOrEqualTo(cast.ContactTime), "The first strike is under way when the hit commits.");
-            Assert.That(strikes[0].End, Is.LessThanOrEqualTo(strikes[1].Start + .001f));
-            Assert.That(strikes[1].End, Is.LessThanOrEqualTo(strikes[2].Start + .001f));
-            Assert.That(strikes[2].End, Is.LessThanOrEqualTo(cast.RecoveryTime + .06f));
+            var impact = score.ImpactParticles.Where(t => t.Anchor == SkillAuthoredSequence.Anchor.Target).ToArray();
+            Assert.That(impact, Is.Not.Empty);
+            Assert.That(impact.Min(t => t.Start), Is.EqualTo(cast.ContactTime).Within(.001f));
+            Assert.That(score.Sprites.Any(t => t.Anchor == SkillAuthoredSequence.Anchor.Target), Is.False);
             Assert.That(score.AuthoredTargetReaction, Is.True);
             foreach (var curve in new[] { score.TargetRecoil, score.TargetLift, score.TargetLean })
             {
@@ -130,10 +127,10 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void EveryTrackUsesItsOwnSixteenFrameSheetAndShowsEveryFrame()
+        public void GatherRushAndRecoveryUseTheirOriginalFrames()
         {
             var sheet = AssetDatabase.LoadAllAssetsAtPath(OrbitfallBreakerAuthoring.Sheet).OfType<Sprite>().ToArray();
-            Assert.That(sheet.Length, Is.EqualTo(16));
+            Assert.That(sheet.Length, Is.EqualTo(12));
             foreach (var sprite in sheet)
             {
                 Assert.That(sprite.rect.size, Is.EqualTo(new Vector2(512, 512)));
@@ -146,7 +143,8 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(track.End, Is.GreaterThan(track.Start)); Assert.That(track.Loop, Is.False);
                 Assert.That(track.FramesPerSecond * (track.End - track.Start) * Presentation().Duration, Is.EqualTo(track.Frames.Length).Within(.05f), track.Image.name);
             }
-            Assert.That(tracks.SelectMany(track => track.Frames).Distinct().Count(), Is.EqualTo(16));
+            var ordered = sheet.OrderBy(s => s.name).ToArray();
+            Assert.That(tracks.SelectMany(track => track.Frames).Distinct(), Is.EquivalentTo(ordered));
         }
 
         [Test]

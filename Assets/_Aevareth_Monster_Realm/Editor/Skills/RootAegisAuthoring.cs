@@ -49,6 +49,7 @@ namespace Aevareth.Editor
                 };
                 score.Particles[0].Offset=new Vector2(0,-150);
                 ConfigureCastShield(score,frames);
+                foreach (var legacy in score.Particles) legacy.Suppressed = true;
                 owner.Configure(BattleSkills.Find(Id),owner.Graphic,null,owner.Artwork,Cue("charge"),Cue("release"),Cue("impact"),2.5f,Cue("block"),Cue("recovery"));
                 owner.ConfigureSequence(null,.152f,.468f,.72f,.86f,1,.025f);
                 owner.ConfigureAuthoredSequence(score); score.ResetEffect();
@@ -63,6 +64,7 @@ namespace Aevareth.Editor
                 art.Voice=status.gameObject.AddComponent<AudioSource>(); art.Voice.playOnAwake=false; art.Voice.spatialBlend=0; art.Voice.loop=false;
                 art.HitCue=Cue("status-hit"); art.ExitCue=Cue("status-exit");
                 status.ConfigureArtwork(art); art.Stop(); status.gameObject.SetActive(false);
+                SkillPresentationPolishAuthoring.RefineSkill(owner, BattleSkills.Find(Id));
                 if(PrefabUtility.SaveAsPrefabAsset(root,Prefab)==null)throw new InvalidOperationException("Could not save Root Aegis.");
             }
             finally { PrefabUtility.UnloadPrefabContents(root); }
@@ -162,12 +164,6 @@ namespace Aevareth.Editor
                 }
                 else { track.Suppressed=true; track.Offset=Vector2.zero; }
             }
-            // The atlas already paints its arcs, leaf motes and contact light.
-            // Legacy particle impacts used the TARGET anchor and wrongly exploded
-            // over the enemy when casting this defensive shield.
-            foreach(var particles in score.Particles)
-                if(particles!=null)particles.Suppressed=true;
-            score.UseParticleImpacts=false;
         }
 
         private static SkillPersistentArtwork.LoopTrack FrontShieldLoop(UnityEngine.UI.Image image,Sprite[] frames)

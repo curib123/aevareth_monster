@@ -119,9 +119,9 @@ namespace Aevareth.Tests.PlayMode
                         float overshoot = (_player.NormalizedTime - beats[next].normalized) * prefab.Duration;
                         double offset = sampledAt - contactAt - overshoot;
                         var active = _root.GetComponentsInChildren<BattleSkillPresentation>().Single(p => p.SkillId == skill.Id);
-                        var track = active.AuthoredSequence.Sprites.Single(t => t.Image != null && t.Start == prefab.ContactTime);
-                        Assert.That(track.Image.enabled, Is.True, castCase + " contact artwork is visible.");
-                        Assert.That(track.Image.sprite, Is.SameAs(track.Frames[next]), castCase + " later contact frame.");
+                        Assert.That(active.AuthoredSequence.StrikeMarkers[next], Is.EqualTo(beats[next].normalized).Within(.0001f));
+                        Assert.That(active.AuthoredSequence.ImpactParticles.Any(t => t.System != null && t.System.particleCount > 0),
+                            Is.True, castCase + " emits a particle accent on the later strike.");
                         Assert.That(offset, Is.EqualTo(beats[next].seconds).Within(.015),
                             castCase + " hit " + (next + 1) + " visual marker must meet its baked audio beat.");
                         next++;

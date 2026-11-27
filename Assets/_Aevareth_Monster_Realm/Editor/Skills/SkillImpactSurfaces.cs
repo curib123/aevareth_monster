@@ -10,10 +10,10 @@ namespace Aevareth.Editor
     /// <summary>Shared, texture-free contact surfaces for the explicitly authored skill emitters.</summary>
     public static class SkillImpactSurfaces
     {
-        public enum Layer { Vapor, Wave, Glint, Fragment, Guard }
+        public enum Layer { Vapor, Wave, Glint, Fragment, Guard, Pierce, Rake, Fracture, Gather }
 
         // Values are the surface profiles exposed by the two Shader Graph assets.
-        private enum Mark { Wave, Guard, Glint, Leaf, Droplet, Flame, Slipstream, Fork, Facet, Star, Quill, Spore, Orbit, Stone, Scale, Weave }
+        private enum Mark { Wave, Guard, Glint, Leaf, Droplet, Flame, Slipstream, Fork, Facet, Star, Quill, Spore, Orbit, Stone, Scale, Weave, Pierce, Rake, Fracture, Gather }
         private enum Vapor { Dust, Mist, Cinder, Veil }
         private const string Folder = CinematicVfxFoundationAuthoring.Root + "Materials/Contacts";
         public const string MarkGraph = CinematicVfxFoundationAuthoring.Root + "Shaders/ElementalContact.shadergraph";
@@ -45,6 +45,10 @@ namespace Aevareth.Editor
                 Layer.Fragment => FragmentFor(element),
                 Layer.Guard => Mark.Guard,
                 Layer.Glint => Mark.Glint,
+                Layer.Pierce => Mark.Pierce,
+                Layer.Rake => Mark.Rake,
+                Layer.Fracture => Mark.Fracture,
+                Layer.Gather => Mark.Gather,
                 _ => Mark.Wave
             };
             var cloud = VaporFor(element);

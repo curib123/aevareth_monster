@@ -95,6 +95,7 @@ namespace Aevareth.Editor
                     clips[0],clips[1],clips[2],Duration,clips[3],clips[4]);
                 owner.ConfigureSequence(null,Preparation,Release,Contact,Recovery,1,.032f);
                 owner.ConfigureAuthoredSequence(score); score.ResetEffect();
+                SkillPresentationPolishAuthoring.RefineSkill(owner, BattleSkills.Find(Id));
                 if (PrefabUtility.SaveAsPrefabAsset(root,Prefab) == null) throw new InvalidOperationException("Seed Lance save failed.");
             }
             finally { PrefabUtility.UnloadPrefabContents(root); }
