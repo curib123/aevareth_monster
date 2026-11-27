@@ -18,13 +18,14 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
-        private const int PublicCodexCount = 73;
+        private const int PublicCodexCount = 77;
         private Touchscreen _scrollTouch;
         private Component CodexView()=>SceneComponent<MonsterCodexView>();
         private object CodexValue(string name)=>CodexView().GetType().GetProperty(name).GetValue(CodexView());
         [UnityTest] public IEnumerator ThreeStagesAppearInHomeAndCodexWithoutChangingProgress()
         {
-            string[] ids = { "coilfin", "mosshellet", "glasswing", "sharddrake", "prismotter", "gleamgecko", "coilglass" };
+            string[] ids = { "coilfin", "mosshellet", "glasswing", "sharddrake", "prismotter", "gleamgecko", "coilglass",
+                "barkhart", "boughowl", "grovetort", "mossleap", "cedarhare" };
             string captured = string.Join(",", ids.Select(id => "\"" + id + "\""));
             string experience = string.Join(",", ids.Select(id => "{\"monsterId\":\"" + id + "\",\"experience\":" + MonsterGrowth.ExperienceForLevel(100) + "}"));
             File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"activeMonsterId\":\"coilfin\",\"capturedMonsterIds\":[" + captured + "],\"monsterExperience\":[" + experience + "]}");

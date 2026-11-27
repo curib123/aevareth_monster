@@ -423,6 +423,18 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 2587657888024be1adf5ff2bd367940a, type: 3}
   - {fileID: 21300000, guid: dddb644fc3574f00b71809a81c035de6, type: 3}
   - {fileID: 21300000, guid: 65af97c7ae4248b18939603571325314, type: 3}
+  - {fileID: 21300000, guid: 3f2264b3c5ff43739f4077c04f3e1daf, type: 3}
+  - {fileID: 21300000, guid: 0f4ba725df8c44da961949176edfb520, type: 3}
+  - {fileID: 21300000, guid: f6923ba810f9441a902819f6258b9653, type: 3}
+  - {fileID: 21300000, guid: fb6d2237f84b49f5bf3b58e8f0b6f0f5, type: 3}
+  - {fileID: 21300000, guid: 7484e1ca77fc4662bd6314356cf2a756, type: 3}
+  - {fileID: 21300000, guid: b5750ef2afdd42cbb75e9286eab2ea95, type: 3}
+  - {fileID: 21300000, guid: 7eaca8b7989241d0b0ec9cf918063d63, type: 3}
+  - {fileID: 21300000, guid: 41dc7d88e0ff4fe8a149a6b5dab6dc65, type: 3}
+  - {fileID: 21300000, guid: 1767f63a710d4738a3bfb6c548cf4f41, type: 3}
+  - {fileID: 21300000, guid: 337d5dd5b7cb44cd8c2623191de8273b, type: 3}
+  - {fileID: 21300000, guid: 2b106f2edd4e48fb8ec0f36aded59874, type: 3}
+  - {fileID: 21300000, guid: 0b4613d979ab43d18fdc447cf5cf178e, type: 3}
   MonsterVisibleRects:
   - serializedVersion: 2
     x: 0.057291668
@@ -1950,20 +1962,20 @@ MonoBehaviour:
     width: 0.8802084
     height: 0.5654297
   - serializedVersion: 2
-    x: 0.3763021
+    x: 0.30859375
     y: 0.19140625
-    width: 0.24739584
-    height: 0.2763672
+    width: 0.3802083
+    height: 0.2998047
   - serializedVersion: 2
-    x: 0.3111979
+    x: 0.24088542
     y: 0.19140625
-    width: 0.37500003
-    height: 0.36523438
+    width: 0.5182291
+    height: 0.37402344
   - serializedVersion: 2
-    x: 0.22005208
+    x: 0.100260414
     y: 0.19140625
-    width: 0.55859375
-    height: 0.35253906
+    width: 0.7994791
+    height: 0.44140625
   - serializedVersion: 2
     x: 0.24609375
     y: 0.19140625
@@ -2419,6 +2431,66 @@ MonoBehaviour:
     y: 0.19140625
     width: 0.81640625
     height: 0.5107422
+  - serializedVersion: 2
+    x: 0.33072916
+    y: 0.19140625
+    width: 0.3372396
+    height: 0.30273438
+  - serializedVersion: 2
+    x: 0.28515625
+    y: 0.19140625
+    width: 0.4270833
+    height: 0.40527344
+  - serializedVersion: 2
+    x: 0.084635414
+    y: 0.19140625
+    width: 0.82942706
+    height: 0.421875
+  - serializedVersion: 2
+    x: 0.34375
+    y: 0.19140625
+    width: 0.31119794
+    height: 0.2578125
+  - serializedVersion: 2
+    x: 0.24609375
+    y: 0.19140625
+    width: 0.50651044
+    height: 0.3125
+  - serializedVersion: 2
+    x: 0.0625
+    y: 0.19140625
+    width: 0.87369794
+    height: 0.35351562
+  - serializedVersion: 2
+    x: 0.31640625
+    y: 0.19140625
+    width: 0.3671875
+    height: 0.22070312
+  - serializedVersion: 2
+    x: 0.26171875
+    y: 0.19140625
+    width: 0.4765625
+    height: 0.2705078
+  - serializedVersion: 2
+    x: 0.102864586
+    y: 0.19140625
+    width: 0.79557294
+    height: 0.33398438
+  - serializedVersion: 2
+    x: 0.3424479
+    y: 0.19140625
+    width: 0.31250003
+    height: 0.23144531
+  - serializedVersion: 2
+    x: 0.2669271
+    y: 0.19140625
+    width: 0.46484372
+    height: 0.26660156
+  - serializedVersion: 2
+    x: 0.13020833
+    y: 0.19140625
+    width: 0.73828125
+    height: 0.3076172
   Elements:
   - {fileID: 21300000, guid: b3f06880a13bdfb40b3ac80d8882ab03, type: 3}
   - {fileID: 21300000, guid: 331132e71acc17d4290eef8edc1736b1, type: 3}

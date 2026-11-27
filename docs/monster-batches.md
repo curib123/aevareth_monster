@@ -293,3 +293,15 @@ are in `tools/artwork/monster-batches/archive/20261127-glass-grid/`.
 Prismtail uses the existing `prismotter` ID for ownership and the Clearpane
 campaign challenge. All five species have repeatable wild encounters in the
 Clearpane course.
+
+## Cedarheart Grove Wood roster
+
+The uploaded Woodland Elemental Evolution Sheet supplies three stages each for
+Barkhart, Boughowl, Grovetort, Mossleap, and Cedarfox, from top to bottom.
+The silhouettes use a common scale and baseline on the canonical 768 × 1024
+canvas. The source sheet, slice receipt, and previous Cedarhare artwork and
+metadata are in `tools/artwork/monster-batches/archive/20261127-wood-grid/`.
+
+Cedarfox uses the existing `cedarhare` ID for ownership and the Cedarheart
+campaign challenge. All five species have repeatable wild encounters in the
+Cedarheart course.

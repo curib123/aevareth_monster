@@ -74,6 +74,11 @@ namespace Aevareth.Editor
             => AuthorWildHabitats("clearpane-terraces", MapElement.Glass, MonsterCanonicalSpriteAuthoring.GlassRosterIds,
                 "prismotter", 47, new[] { 63.15f, 98.35f, 139.15f, 193.35f, 224.65f }, alternateApproach: true);
 
+        [MenuItem("Tools/Aevareth/Platformer/Author Cedarheart Wild Habitats")]
+        public static void AuthorCedarheartWildHabitats()
+            => AuthorWildHabitats("cedarheart-grove", MapElement.Wood, MonsterCanonicalSpriteAuthoring.WoodRosterIds,
+                "cedarhare", 27, new[] { 63.15f, 107.85f, 139.15f, 193.35f, 224.65f }, alternateApproach: true);
+
         private static void AuthorWildHabitats(string id, MapElement element, string[] families, string bossId,
             int firstLevel, float[] habitatX, bool alternateApproach = false)
         {

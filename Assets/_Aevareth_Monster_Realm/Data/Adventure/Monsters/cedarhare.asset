@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: cedarhare
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: cedarhare
-  DisplayName: Cedarhare
-  FamilyDescription: Cedarhare is a cedar-antlered hare of the wood element, growing
-    through five distinct forms.
+  DisplayName: Cedarfox
+  FamilyDescription: A woodland fox with a leafy crest and a tail that blends into the cedar understory.
   Element: 15
   UltimateRelicId: 
   SkillProgression:

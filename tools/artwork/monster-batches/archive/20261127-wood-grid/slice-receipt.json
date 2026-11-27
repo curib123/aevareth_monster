@@ -1,0 +1,288 @@
+{
+  "source": "woodland-elemental-evolution-sheet.png",
+  "sha256": "a966273c88334bbd948202bfe0933bf494672c391dc3a5c83f2bcd7dc3f48faa",
+  "sourceSize": [
+    1086,
+    1448
+  ],
+  "canvasSize": [
+    768,
+    1024
+  ],
+  "bodyAlpha": 64,
+  "edgeRadius": 2.5,
+  "scale": 1.29,
+  "groundY": 828,
+  "families": [
+    {
+      "id": "barkhart",
+      "name": "Barkhart",
+      "stage": 1,
+      "sourceVisibleBounds": [
+        65,
+        95,
+        265,
+        335
+      ],
+      "canvasVisibleBounds": [
+        254,
+        518,
+        513,
+        828
+      ],
+      "sha256": "1377543b4eed601fa6155585eec31b3fa31e04d2d95bca7bb8f58971b4948c3c"
+    },
+    {
+      "id": "barkhart",
+      "name": "Barkhart",
+      "stage": 2,
+      "sourceVisibleBounds": [
+        302,
+        16,
+        556,
+        337
+      ],
+      "canvasVisibleBounds": [
+        219,
+        413,
+        547,
+        828
+      ],
+      "sha256": "7c79e7fc3f4d9828de0bd16281235085e5aee186dc69814bc0437dbd967ad6d3"
+    },
+    {
+      "id": "barkhart",
+      "name": "Barkhart",
+      "stage": 3,
+      "sourceVisibleBounds": [
+        563,
+        2,
+        1057,
+        337
+      ],
+      "canvasVisibleBounds": [
+        65,
+        396,
+        702,
+        828
+      ],
+      "sha256": "e19759aca6c37f41dea918838b1e8f4f4d43d41af4edeb2d6c3af75bdb7d0325"
+    },
+    {
+      "id": "boughowl",
+      "name": "Boughowl",
+      "stage": 1,
+      "sourceVisibleBounds": [
+        62,
+        409,
+        246,
+        613
+      ],
+      "canvasVisibleBounds": [
+        264,
+        564,
+        503,
+        828
+      ],
+      "sha256": "d7abf0c95bf396d3cfe31b7a1f335a913559aa56095824746d746e9e9d331bef"
+    },
+    {
+      "id": "boughowl",
+      "name": "Boughowl",
+      "stage": 2,
+      "sourceVisibleBounds": [
+        254,
+        371,
+        555,
+        619
+      ],
+      "canvasVisibleBounds": [
+        189,
+        508,
+        578,
+        828
+      ],
+      "sha256": "9a3f3a9fb32a977ce06743fcef51bb56f7d403da8dd912aa36de85c8c7d4b945"
+    },
+    {
+      "id": "boughowl",
+      "name": "Boughowl",
+      "stage": 3,
+      "sourceVisibleBounds": [
+        554,
+        309,
+        1074,
+        589
+      ],
+      "canvasVisibleBounds": [
+        48,
+        466,
+        719,
+        828
+      ],
+      "sha256": "f697b681e8a6240c0a13e39e39016dafe9ff12101cebe0f09bbd9f6a4801554d"
+    },
+    {
+      "id": "grovetort",
+      "name": "Grovetort",
+      "stage": 1,
+      "sourceVisibleBounds": [
+        41,
+        675,
+        259,
+        849
+      ],
+      "canvasVisibleBounds": [
+        243,
+        602,
+        525,
+        828
+      ],
+      "sha256": "7b5e7713f75bcea83366502ab18b8d63dea95a1abdf40300fdf4993678f9b2bf"
+    },
+    {
+      "id": "grovetort",
+      "name": "Grovetort",
+      "stage": 2,
+      "sourceVisibleBounds": [
+        298,
+        635,
+        581,
+        849
+      ],
+      "canvasVisibleBounds": [
+        201,
+        551,
+        567,
+        828
+      ],
+      "sha256": "00dd3026959db7096620e1296d15b32d0ceb339d57361f59b871278f09104900"
+    },
+    {
+      "id": "grovetort",
+      "name": "Grovetort",
+      "stage": 3,
+      "sourceVisibleBounds": [
+        612,
+        588,
+        1085,
+        852
+      ],
+      "canvasVisibleBounds": [
+        79,
+        486,
+        690,
+        828
+      ],
+      "sha256": "8edc8eedfaa084803d2a5e31112f1f518976e4973a1bf3c2d7691d64f72920c4"
+    },
+    {
+      "id": "mossleap",
+      "name": "Mossleap",
+      "stage": 1,
+      "sourceVisibleBounds": [
+        60,
+        907,
+        246,
+        1090
+      ],
+      "canvasVisibleBounds": [
+        263,
+        591,
+        503,
+        828
+      ],
+      "sha256": "cfb055605525bdaf021211f5b90484f5ed8db1224fc402abe664ebeb79e4da8c"
+    },
+    {
+      "id": "mossleap",
+      "name": "Mossleap",
+      "stage": 2,
+      "sourceVisibleBounds": [
+        295,
+        878,
+        571,
+        1089
+      ],
+      "canvasVisibleBounds": [
+        205,
+        555,
+        562,
+        828
+      ],
+      "sha256": "3d7a9ed5b40610e57876158b44abeba13d76bde337461192a5cb51c0a4c7fca1"
+    },
+    {
+      "id": "mossleap",
+      "name": "Mossleap",
+      "stage": 3,
+      "sourceVisibleBounds": [
+        612,
+        848,
+        1051,
+        1092
+      ],
+      "canvasVisibleBounds": [
+        100,
+        513,
+        667,
+        828
+      ],
+      "sha256": "054c2858f01247a9b113cac33975011b4615f77f401f3866cc2bc48cd81324fb"
+    },
+    {
+      "id": "cedarhare",
+      "name": "Cedarfox",
+      "stage": 1,
+      "sourceVisibleBounds": [
+        42,
+        1168,
+        268,
+        1405
+      ],
+      "canvasVisibleBounds": [
+        237,
+        521,
+        529,
+        828
+      ],
+      "sha256": "fe61caba3e39b3d495b3c31b59d63ecfdea050c2f4ae2b4a2b2053e498eb1067"
+    },
+    {
+      "id": "cedarhare",
+      "name": "Cedarfox",
+      "stage": 2,
+      "sourceVisibleBounds": [
+        277,
+        1114,
+        585,
+        1410
+      ],
+      "canvasVisibleBounds": [
+        185,
+        445,
+        583,
+        828
+      ],
+      "sha256": "25d47dc354026e25c1efb5d24d803772d14d7cc17bcf53b683f2bf5b195bcb88"
+    },
+    {
+      "id": "cedarhare",
+      "name": "Cedarfox",
+      "stage": 3,
+      "sourceVisibleBounds": [
+        580,
+        1088,
+        1055,
+        1438
+      ],
+      "canvasVisibleBounds": [
+        77,
+        376,
+        691,
+        828
+      ],
+      "sha256": "21863f2d77840eee6ecdde8715370d268ea68f326343d506450b85d68e5cc42c"
+    }
+  ]
+}

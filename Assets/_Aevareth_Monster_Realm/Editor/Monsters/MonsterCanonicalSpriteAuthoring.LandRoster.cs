@@ -18,6 +18,8 @@ namespace Aevareth.Editor
     {
         internal static readonly string[] LandRosterIds = { "shalecrest", "siltwhisk", "dunelarva", "relicub", "dawnfen" };
         internal static readonly string[] GlassRosterIds = { "glasswing", "sharddrake", "prismotter", "gleamgecko", "coilglass" };
+        internal static readonly string[] WoodRosterIds = { "barkhart", "boughowl", "grovetort", "mossleap", "cedarhare" };
+        private const string ExpansionAtlas = AtlasRoot + "element-expansion-01.spriteatlas";
 
         [MenuItem("Tools/Aevareth/Monsters/Bind Terra Crown Land Roster Presentation")]
         public static void BindLandRosterPresentation()
@@ -29,7 +31,14 @@ namespace Aevareth.Editor
             => BindWorldRosterPresentation(MapElement.Glass, GlassRosterIds, "prismotter",
                 new[] { "Glasswing", "Sharddrake", "Prismtail", "Gleamgecko", "Coilglass" });
 
-        private static void BindWorldRosterPresentation(MapElement element, string[] ids, string originalId, string[] names)
+        [MenuItem("Tools/Aevareth/Monsters/Bind Cedarheart Wood Roster Presentation")]
+        public static void BindWoodRosterPresentation()
+            => BindWorldRosterPresentation(MapElement.Wood, WoodRosterIds, "cedarhare",
+                new[] { "Barkhart", "Boughowl", "Grovetort", "Mossleap", "Cedarfox" },
+                AtlasRoot + "element-expansion-02.spriteatlas");
+
+        private static void BindWorldRosterPresentation(MapElement element, string[] ids, string originalId, string[] names,
+            string additionsAtlas = ExpansionAtlas)
         {
             RequireClosedBatch();
             const string definitions = Root + "Data/Adventure/Monsters/";
@@ -70,12 +79,15 @@ namespace Aevareth.Editor
                 throw new InvalidOperationException("The new " + element + " definitions need distinct imported asset GUIDs.");
             var prior = new HashSet<string>(AssetDatabase.FindAssets("t:MonsterDefinition", new[] { definitions.TrimEnd('/') })
                 .Except(addedGuids, StringComparer.Ordinal), StringComparer.Ordinal);
-            const string atlasPath = AtlasRoot + "element-expansion-01.spriteatlas";
-
             string archive = Path.Combine(JourneySavePaths.DirectoryPath, element.ToString().ToLowerInvariant() + "-presentation-" + Guid.NewGuid().ToString("N"));
             var archived = new Dictionary<string, string>(StringComparer.Ordinal);
-            foreach (string path in catalogPaths.Concat(new[] { MonsterStageSizingAuthoring.PolicyPath, atlasPath }))
+            foreach (string path in catalogPaths.Concat(new[] { MonsterStageSizingAuthoring.PolicyPath, ExpansionAtlas }))
                 Archive(path, archive, archived);
+            bool splitAtlas = additionsAtlas != ExpansionAtlas;
+            bool createAtlas = splitAtlas && !File.Exists(additionsAtlas);
+            if (createAtlas && File.Exists(additionsAtlas + ".meta"))
+                throw new InvalidOperationException("Preserve the existing atlas metadata: " + additionsAtlas);
+            if (splitAtlas && !createAtlas) Archive(additionsAtlas, archive, archived);
             var setup = EditorSceneManager.GetSceneManagerSetup();
             try
             {
@@ -85,12 +97,24 @@ namespace Aevareth.Editor
                 RefreshBoundsAndSizing(admission, archive, archived, modified, presentations);
                 for (int i = 0; i < catalogPaths.Length; i++)
                     BindWorldRosterCatalog(catalogPaths[i], prior, addedGuids, i == 2 ? 1 : 4);
-                BindWorldRosterAtlas(atlasPath, families);
+                if (splitAtlas)
+                {
+                    BindWorldRosterAtlas(ExpansionAtlas, families.Where(family => family.id == originalId), forcePack: true);
+                    if (createAtlas)
+                    {
+                        var atlas = Object.Instantiate(AssetDatabase.LoadAssetAtPath<SpriteAtlas>(ExpansionAtlas));
+                        atlas.Remove(atlas.GetPackables());
+                        AssetDatabase.CreateAsset(atlas, additionsAtlas);
+                    }
+                    BindWorldRosterAtlas(additionsAtlas, families.Where(family => family.id != originalId));
+                }
+                else BindWorldRosterAtlas(ExpansionAtlas, families);
                 Debug.Log("WORLD_ROSTER_PRESENTATION_BOUND element=" + element + "; families=" + families.Count + "; forms=" + families.Sum(family => family.stageCount));
             }
             catch
             {
                 EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                if (createAtlas && File.Exists(additionsAtlas)) AssetDatabase.DeleteAsset(additionsAtlas);
                 string before = Path.Combine(archive, "before") + Path.DirectorySeparatorChar;
                 foreach (string file in archived.Keys) File.Copy(file, file.Substring(before.Length), true);
                 AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport | ImportAssetOptions.ForceUpdate);
@@ -137,8 +161,10 @@ namespace Aevareth.Editor
             AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport | ImportAssetOptions.ForceUpdate);
         }
 
-        private static void BindWorldRosterAtlas(string path, List<Family> families)
+        private static void BindWorldRosterAtlas(string path, IEnumerable<Family> families, bool forcePack = false)
         {
+            if (forcePack)
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport | ImportAssetOptions.ForceUpdate);
             var atlas = AssetDatabase.LoadAssetAtPath<SpriteAtlas>(path);
             if (atlas == null) throw new InvalidOperationException("The shared expansion monster atlas is missing.");
             var packables = new HashSet<Object>(atlas.GetPackables());
@@ -149,7 +175,7 @@ namespace Aevareth.Editor
             string packedRows = Regex.Match(yaml, @"(?m)^  m_PackedSprites:\r?\n(?:  - [^\r\n]+\r?\n)+").Value;
             var authored = ReferencePattern.Matches(packableRows).Cast<Match>().Select(match => match.Value).ToArray();
             var packed = ReferencePattern.Matches(packedRows).Cast<Match>().Select(match => match.Value).ToArray();
-            if (missing.Length == 0 && authored.Length == packables.Count && packed.Length == authored.Length &&
+            if (!forcePack && missing.Length == 0 && authored.Length == packables.Count && packed.Length == authored.Length &&
                 new HashSet<string>(packed, StringComparer.Ordinal).SetEquals(authored)) return;
 
             if (missing.Length != 0) atlas.Add(missing);

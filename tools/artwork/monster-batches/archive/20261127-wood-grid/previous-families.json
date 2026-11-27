@@ -1,0 +1,373 @@
+[
+  {
+    "id": "cedarhare",
+    "finalStage": 5,
+    "ready": true,
+    "stages": [
+      {
+        "stage": 1,
+        "isFinal": false,
+        "evolvesTo": 2,
+        "name": "Cedarhare",
+        "title": "Needle Kit",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_1/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_1/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_1/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9555486043294271,
+            "visibleBounds": [
+              288,
+              545,
+              479,
+              828
+            ],
+            "sha256": "9e49ace0be2c5231c92a44d2cc05392d431c8ffb228603cf42e1605c5f2aac7b",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_1/front.png",
+            "spriteName": "cedarhare_Stage01"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9555486043294271,
+            "visibleBounds": [
+              288,
+              545,
+              479,
+              828
+            ],
+            "sha256": "9e49ace0be2c5231c92a44d2cc05392d431c8ffb228603cf42e1605c5f2aac7b",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_1/front.png",
+            "spriteName": "cedarhare_Stage01"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9555486043294271,
+            "visibleBounds": [
+              288,
+              545,
+              479,
+              828
+            ],
+            "sha256": "9e49ace0be2c5231c92a44d2cc05392d431c8ffb228603cf42e1605c5f2aac7b",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_1/front.png",
+            "spriteName": "cedarhare_Stage01"
+          }
+        }
+      },
+      {
+        "stage": 2,
+        "isFinal": false,
+        "evolvesTo": 3,
+        "name": "Cedarhare",
+        "title": "Bough Hopper",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_2/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_2/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_2/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9279263814290365,
+            "visibleBounds": [
+              239,
+              454,
+              528,
+              828
+            ],
+            "sha256": "ade84577f3b3550024e61ff35f1def1af54bde153f23149a2cda7c16044b3e61",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_2/front.png",
+            "spriteName": "cedarhare_Stage02"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9279263814290365,
+            "visibleBounds": [
+              239,
+              454,
+              528,
+              828
+            ],
+            "sha256": "ade84577f3b3550024e61ff35f1def1af54bde153f23149a2cda7c16044b3e61",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_2/front.png",
+            "spriteName": "cedarhare_Stage02"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9279263814290365,
+            "visibleBounds": [
+              239,
+              454,
+              528,
+              828
+            ],
+            "sha256": "ade84577f3b3550024e61ff35f1def1af54bde153f23149a2cda7c16044b3e61",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_2/front.png",
+            "spriteName": "cedarhare_Stage02"
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "isFinal": false,
+        "evolvesTo": 4,
+        "name": "Cedarhare",
+        "title": "Root Croucher",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_3/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_3/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_3/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8721733093261719,
+            "visibleBounds": [
+              169,
+              467,
+              599,
+              828
+            ],
+            "sha256": "2063abf545ebbc286593f725ef3fd029c58cdb758795be6f8016807f9e2a68d3",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_3/front.png",
+            "spriteName": "cedarhare_Stage03"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8721733093261719,
+            "visibleBounds": [
+              169,
+              467,
+              599,
+              828
+            ],
+            "sha256": "2063abf545ebbc286593f725ef3fd029c58cdb758795be6f8016807f9e2a68d3",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_3/front.png",
+            "spriteName": "cedarhare_Stage03"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8721733093261719,
+            "visibleBounds": [
+              169,
+              467,
+              599,
+              828
+            ],
+            "sha256": "2063abf545ebbc286593f725ef3fd029c58cdb758795be6f8016807f9e2a68d3",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_3/front.png",
+            "spriteName": "cedarhare_Stage03"
+          }
+        }
+      },
+      {
+        "stage": 4,
+        "isFinal": false,
+        "evolvesTo": 5,
+        "name": "Cedarhare",
+        "title": "Cedar Horn",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_4/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_4/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_4/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8465461730957031,
+            "visibleBounds": [
+              189,
+              271,
+              579,
+              828
+            ],
+            "sha256": "9062434b63a2d82cf2e07988c762640599b52c6e9133e62172fe0157641b5700",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_4/front.png",
+            "spriteName": "cedarhare_Stage04"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8465461730957031,
+            "visibleBounds": [
+              189,
+              271,
+              579,
+              828
+            ],
+            "sha256": "9062434b63a2d82cf2e07988c762640599b52c6e9133e62172fe0157641b5700",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_4/front.png",
+            "spriteName": "cedarhare_Stage04"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8465461730957031,
+            "visibleBounds": [
+              189,
+              271,
+              579,
+              828
+            ],
+            "sha256": "9062434b63a2d82cf2e07988c762640599b52c6e9133e62172fe0157641b5700",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_4/front.png",
+            "spriteName": "cedarhare_Stage04"
+          }
+        }
+      },
+      {
+        "stage": 5,
+        "isFinal": true,
+        "evolvesTo": null,
+        "name": "Cedarhare",
+        "title": "Ironbark Hare",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_5/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_5/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_5/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.7043609619140625,
+            "visibleBounds": [
+              76,
+              167,
+              692,
+              828
+            ],
+            "sha256": "1bb08198e08425b71248ef783d7df76fde31ad5bc42176b8da46b2c2d1068d71",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_5/front.png",
+            "spriteName": "cedarhare_Stage05"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.7043609619140625,
+            "visibleBounds": [
+              76,
+              167,
+              692,
+              828
+            ],
+            "sha256": "1bb08198e08425b71248ef783d7df76fde31ad5bc42176b8da46b2c2d1068d71",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_5/front.png",
+            "spriteName": "cedarhare_Stage05"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.7043609619140625,
+            "visibleBounds": [
+              76,
+              167,
+              692,
+              828
+            ],
+            "sha256": "1bb08198e08425b71248ef783d7df76fde31ad5bc42176b8da46b2c2d1068d71",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_5/front.png",
+            "spriteName": "cedarhare_Stage05"
+          }
+        }
+      }
+    ],
+    "name": "Cedarhare",
+    "identitySource": "tools/artwork/common-world-families/cedarheart-grove.png",
+    "element": "wood",
+    "worldId": "cedarheart-grove"
+  }
+]

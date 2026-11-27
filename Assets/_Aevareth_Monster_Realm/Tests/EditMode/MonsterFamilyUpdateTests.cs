@@ -26,6 +26,11 @@ namespace Aevareth.Tests.EditMode
                 new[] { "glasswing", "sharddrake", "prismotter", "gleamgecko", "coilglass" },
                 new[] { "Glasswing", "Sharddrake", "Prismtail", "Gleamgecko", "Coilglass" });
 
+        [Test] public void CedarheartWildRosterUsesFiveSavedHabitatActorsAndStartsBattles() =>
+            CheckWildRoster("cedarheart-grove", MapElement.Wood, "cedarhare",
+                new[] { "barkhart", "boughowl", "grovetort", "mossleap", "cedarhare" },
+                new[] { "Barkhart", "Boughowl", "Grovetort", "Mossleap", "Cedarfox" });
+
         private static void CheckWildRoster(string worldId, MapElement element, string challenger, string[] ids, string[] names)
         {
             const string root = "Assets/_Aevareth_Monster_Realm/";
@@ -134,12 +139,16 @@ namespace Aevareth.Tests.EditMode
             const string root = "Assets/_Aevareth_Monster_Realm/";
             var production = ElementalWorldContent.ReadProductionMonsters();
             var expansion = production.Where(entry => !string.IsNullOrEmpty(entry.worldId)).ToArray();
-            Assert.That(expansion, Has.Length.EqualTo(23));
+            Assert.That(expansion, Has.Length.EqualTo(27));
             Assert.That(expansion.Select(entry => entry.worldId).Distinct().Count(), Is.EqualTo(15));
             var worlds = RealmAdventureCatalog.Load().Worlds;
             Assert.That(worlds.All(map => map.EncounterPool.Length > 0), Is.True);
-            var atlas = AssetDatabase.LoadAssetAtPath<SpriteAtlas>(root + "Art/Atlases/Monsters/element-expansion-01.spriteatlas");
-            Assert.That(atlas, Is.Not.Null);
+            const string atlasFolder = root + "Art/Atlases/Monsters";
+            var atlasPaths = AssetDatabase.FindAssets("t:SpriteAtlas", new[] { atlasFolder })
+                .Select(AssetDatabase.GUIDToAssetPath)
+                .Where(path => path.StartsWith(atlasFolder + "/element-expansion-", StringComparison.Ordinal)).ToArray();
+            Assert.That(atlasPaths, Is.Not.Empty);
+            var packables = atlasPaths.SelectMany(path => AssetDatabase.LoadAssetAtPath<SpriteAtlas>(path).GetPackables()).ToArray();
             string[] scenes = { "Home/Home.unity", "World Map/World Map.unity", "Battle/Battle.unity" };
             var dependencies = scenes.Select(path => AssetDatabase.GetDependencies(root + "Scenes/" + path, false)).ToArray();
             var sprites = expansion.SelectMany(entry =>
@@ -159,7 +168,8 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(dependencies.All(paths => paths.Contains(definition)), Is.True, entry.id);
                 return monster.EvolutionFront;
             }).ToArray();
-            Assert.That(atlas.GetPackables(), Is.EquivalentTo(sprites));
+            Assert.That(packables, Is.Unique);
+            Assert.That(packables, Is.EquivalentTo(sprites));
             Assert.That(sprites.Distinct().Count(), Is.EqualTo(expansion.Sum(entry => entry.finalStage)));
 
             var available = worlds.Where(map => expansion.Any(entry => entry.worldId == map.Id))

@@ -11,15 +11,15 @@
     "canonical": "three-quarter side view, facing left"
   },
   "production": {
-    "familyCount": 83,
-    "targetStageCount": 399,
-    "targetSpriteCount": 399,
-    "readySpriteCount": 399,
+    "familyCount": 87,
+    "targetStageCount": 411,
+    "targetSpriteCount": 411,
+    "readySpriteCount": 411,
     "pendingSpriteCount": 0,
-    "readyFamilyCount": 83,
+    "readyFamilyCount": 87,
     "readyComparisonCount": 50,
     "nativeSizes": {
-      "768x1024": 399
+      "768x1024": 411
     },
     "issues": [],
     "complete": false,
@@ -22666,8 +22666,8 @@
           "stage": 1,
           "isFinal": false,
           "evolvesTo": 2,
-          "name": "Cedarhare",
-          "title": "Needle Kit",
+          "name": "Cedarfox",
+          "title": "Cedar Kit",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_1/front.png",
@@ -22683,14 +22683,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9555486043294271,
+              "transparentFraction": 0.9181861877441406,
               "visibleBounds": [
-                288,
-                545,
-                479,
-                828
+                235,
+                519,
+                532,
+                830
               ],
-              "sha256": "9e49ace0be2c5231c92a44d2cc05392d431c8ffb228603cf42e1605c5f2aac7b",
+              "sha256": "fe61caba3e39b3d495b3c31b59d63ecfdea050c2f4ae2b4a2b2053e498eb1067",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_1/front.png",
               "spriteName": "cedarhare_Stage01"
             },
@@ -22702,14 +22702,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9555486043294271,
+              "transparentFraction": 0.9181861877441406,
               "visibleBounds": [
-                288,
-                545,
-                479,
-                828
+                235,
+                519,
+                532,
+                830
               ],
-              "sha256": "9e49ace0be2c5231c92a44d2cc05392d431c8ffb228603cf42e1605c5f2aac7b",
+              "sha256": "fe61caba3e39b3d495b3c31b59d63ecfdea050c2f4ae2b4a2b2053e498eb1067",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_1/front.png",
               "spriteName": "cedarhare_Stage01"
             },
@@ -22721,14 +22721,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9555486043294271,
+              "transparentFraction": 0.9181861877441406,
               "visibleBounds": [
-                288,
-                545,
-                479,
-                828
+                235,
+                519,
+                532,
+                830
               ],
-              "sha256": "9e49ace0be2c5231c92a44d2cc05392d431c8ffb228603cf42e1605c5f2aac7b",
+              "sha256": "fe61caba3e39b3d495b3c31b59d63ecfdea050c2f4ae2b4a2b2053e498eb1067",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_1/front.png",
               "spriteName": "cedarhare_Stage01"
             }
@@ -22738,8 +22738,8 @@
           "stage": 2,
           "isFinal": false,
           "evolvesTo": 3,
-          "name": "Cedarhare",
-          "title": "Bough Hopper",
+          "name": "Cedarfox",
+          "title": "Leafstalker",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_2/front.png",
@@ -22755,14 +22755,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9279263814290365,
+              "transparentFraction": 0.8750356038411459,
               "visibleBounds": [
-                239,
-                454,
-                528,
-                828
+                183,
+                443,
+                585,
+                830
               ],
-              "sha256": "ade84577f3b3550024e61ff35f1def1af54bde153f23149a2cda7c16044b3e61",
+              "sha256": "25d47dc354026e25c1efb5d24d803772d14d7cc17bcf53b683f2bf5b195bcb88",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_2/front.png",
               "spriteName": "cedarhare_Stage02"
             },
@@ -22774,14 +22774,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9279263814290365,
+              "transparentFraction": 0.8750356038411459,
               "visibleBounds": [
-                239,
-                454,
-                528,
-                828
+                183,
+                443,
+                585,
+                830
               ],
-              "sha256": "ade84577f3b3550024e61ff35f1def1af54bde153f23149a2cda7c16044b3e61",
+              "sha256": "25d47dc354026e25c1efb5d24d803772d14d7cc17bcf53b683f2bf5b195bcb88",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_2/front.png",
               "spriteName": "cedarhare_Stage02"
             },
@@ -22793,14 +22793,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9279263814290365,
+              "transparentFraction": 0.8750356038411459,
               "visibleBounds": [
-                239,
-                454,
-                528,
-                828
+                183,
+                443,
+                585,
+                830
               ],
-              "sha256": "ade84577f3b3550024e61ff35f1def1af54bde153f23149a2cda7c16044b3e61",
+              "sha256": "25d47dc354026e25c1efb5d24d803772d14d7cc17bcf53b683f2bf5b195bcb88",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_2/front.png",
               "spriteName": "cedarhare_Stage02"
             }
@@ -22810,8 +22810,8 @@
           "stage": 3,
           "isFinal": false,
           "evolvesTo": 4,
-          "name": "Cedarhare",
-          "title": "Root Croucher",
+          "name": "Cedarfox",
+          "title": "Cedar Prowler",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_3/front.png",
@@ -22827,14 +22827,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.8721733093261719,
+              "transparentFraction": 0.7543423970540365,
               "visibleBounds": [
-                169,
-                467,
-                599,
-                828
+                75,
+                374,
+                693,
+                831
               ],
-              "sha256": "2063abf545ebbc286593f725ef3fd029c58cdb758795be6f8016807f9e2a68d3",
+              "sha256": "21863f2d77840eee6ecdde8715370d268ea68f326343d506450b85d68e5cc42c",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_3/front.png",
               "spriteName": "cedarhare_Stage03"
             },
@@ -22846,14 +22846,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.8721733093261719,
+              "transparentFraction": 0.7543423970540365,
               "visibleBounds": [
-                169,
-                467,
-                599,
-                828
+                75,
+                374,
+                693,
+                831
               ],
-              "sha256": "2063abf545ebbc286593f725ef3fd029c58cdb758795be6f8016807f9e2a68d3",
+              "sha256": "21863f2d77840eee6ecdde8715370d268ea68f326343d506450b85d68e5cc42c",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_3/front.png",
               "spriteName": "cedarhare_Stage03"
             },
@@ -22865,14 +22865,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.8721733093261719,
+              "transparentFraction": 0.7543423970540365,
               "visibleBounds": [
-                169,
-                467,
-                599,
-                828
+                75,
+                374,
+                693,
+                831
               ],
-              "sha256": "2063abf545ebbc286593f725ef3fd029c58cdb758795be6f8016807f9e2a68d3",
+              "sha256": "21863f2d77840eee6ecdde8715370d268ea68f326343d506450b85d68e5cc42c",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cedarhare/stage_3/front.png",
               "spriteName": "cedarhare_Stage03"
             }
@@ -23023,8 +23023,8 @@
           }
         }
       ],
-      "name": "Cedarhare",
-      "identitySource": "tools/artwork/common-world-families/cedarheart-grove.png",
+      "name": "Cedarfox",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-wood-grid/woodland-elemental-evolution-sheet.png",
       "element": "wood",
       "worldId": "cedarheart-grove"
     },
@@ -29662,6 +29662,914 @@
       "name": "Coilglass",
       "worldId": "clearpane-terraces",
       "identitySource": "tools/artwork/monster-batches/archive/20261127-glass-grid/crystal-evolution-families.png"
+    },
+    {
+      "id": "barkhart",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Barkhart",
+          "title": "Seedling Fawn",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkhart/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkhart/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkhart/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9296900431315104,
+              "visibleBounds": [
+                252,
+                515,
+                515,
+                830
+              ],
+              "sha256": "1377543b4eed601fa6155585eec31b3fa31e04d2d95bca7bb8f58971b4948c3c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkhart/stage_1/front.png",
+              "spriteName": "barkhart_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9296900431315104,
+              "visibleBounds": [
+                252,
+                515,
+                515,
+                830
+              ],
+              "sha256": "1377543b4eed601fa6155585eec31b3fa31e04d2d95bca7bb8f58971b4948c3c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkhart/stage_1/front.png",
+              "spriteName": "barkhart_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9296900431315104,
+              "visibleBounds": [
+                252,
+                515,
+                515,
+                830
+              ],
+              "sha256": "1377543b4eed601fa6155585eec31b3fa31e04d2d95bca7bb8f58971b4948c3c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkhart/stage_1/front.png",
+              "spriteName": "barkhart_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Barkhart",
+          "title": "Bough Stag",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkhart/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkhart/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkhart/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8969612121582031,
+              "visibleBounds": [
+                217,
+                411,
+                550,
+                830
+              ],
+              "sha256": "7c79e7fc3f4d9828de0bd16281235085e5aee186dc69814bc0437dbd967ad6d3",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkhart/stage_2/front.png",
+              "spriteName": "barkhart_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8969612121582031,
+              "visibleBounds": [
+                217,
+                411,
+                550,
+                830
+              ],
+              "sha256": "7c79e7fc3f4d9828de0bd16281235085e5aee186dc69814bc0437dbd967ad6d3",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkhart/stage_2/front.png",
+              "spriteName": "barkhart_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8969612121582031,
+              "visibleBounds": [
+                217,
+                411,
+                550,
+                830
+              ],
+              "sha256": "7c79e7fc3f4d9828de0bd16281235085e5aee186dc69814bc0437dbd967ad6d3",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkhart/stage_2/front.png",
+              "spriteName": "barkhart_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Barkhart",
+          "title": "Canopy Hart",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkhart/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkhart/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkhart/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7853660583496094,
+              "visibleBounds": [
+                63,
+                394,
+                705,
+                831
+              ],
+              "sha256": "e19759aca6c37f41dea918838b1e8f4f4d43d41af4edeb2d6c3af75bdb7d0325",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkhart/stage_3/front.png",
+              "spriteName": "barkhart_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7853660583496094,
+              "visibleBounds": [
+                63,
+                394,
+                705,
+                831
+              ],
+              "sha256": "e19759aca6c37f41dea918838b1e8f4f4d43d41af4edeb2d6c3af75bdb7d0325",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkhart/stage_3/front.png",
+              "spriteName": "barkhart_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7853660583496094,
+              "visibleBounds": [
+                63,
+                394,
+                705,
+                831
+              ],
+              "sha256": "e19759aca6c37f41dea918838b1e8f4f4d43d41af4edeb2d6c3af75bdb7d0325",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkhart/stage_3/front.png",
+              "spriteName": "barkhart_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "wood",
+      "name": "Barkhart",
+      "worldId": "cedarheart-grove",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-wood-grid/woodland-elemental-evolution-sheet.png"
+    },
+    {
+      "id": "boughowl",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Boughowl",
+          "title": "Leaf Owlet",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/boughowl/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/boughowl/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/boughowl/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.93798828125,
+              "visibleBounds": [
+                262,
+                562,
+                505,
+                830
+              ],
+              "sha256": "d7abf0c95bf396d3cfe31b7a1f335a913559aa56095824746d746e9e9d331bef",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/boughowl/stage_1/front.png",
+              "spriteName": "boughowl_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.93798828125,
+              "visibleBounds": [
+                262,
+                562,
+                505,
+                830
+              ],
+              "sha256": "d7abf0c95bf396d3cfe31b7a1f335a913559aa56095824746d746e9e9d331bef",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/boughowl/stage_1/front.png",
+              "spriteName": "boughowl_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.93798828125,
+              "visibleBounds": [
+                262,
+                562,
+                505,
+                830
+              ],
+              "sha256": "d7abf0c95bf396d3cfe31b7a1f335a913559aa56095824746d746e9e9d331bef",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/boughowl/stage_1/front.png",
+              "spriteName": "boughowl_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Boughowl",
+          "title": "Cedar Watcher",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/boughowl/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/boughowl/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/boughowl/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8995577494303385,
+              "visibleBounds": [
+                187,
+                506,
+                580,
+                831
+              ],
+              "sha256": "9a3f3a9fb32a977ce06743fcef51bb56f7d403da8dd912aa36de85c8c7d4b945",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/boughowl/stage_2/front.png",
+              "spriteName": "boughowl_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8995577494303385,
+              "visibleBounds": [
+                187,
+                506,
+                580,
+                831
+              ],
+              "sha256": "9a3f3a9fb32a977ce06743fcef51bb56f7d403da8dd912aa36de85c8c7d4b945",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/boughowl/stage_2/front.png",
+              "spriteName": "boughowl_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8995577494303385,
+              "visibleBounds": [
+                187,
+                506,
+                580,
+                831
+              ],
+              "sha256": "9a3f3a9fb32a977ce06743fcef51bb56f7d403da8dd912aa36de85c8c7d4b945",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/boughowl/stage_2/front.png",
+              "spriteName": "boughowl_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Boughowl",
+          "title": "Canopy Owl",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/boughowl/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/boughowl/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/boughowl/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8071212768554688,
+              "visibleBounds": [
+                46,
+                464,
+                722,
+                830
+              ],
+              "sha256": "f697b681e8a6240c0a13e39e39016dafe9ff12101cebe0f09bbd9f6a4801554d",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/boughowl/stage_3/front.png",
+              "spriteName": "boughowl_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8071212768554688,
+              "visibleBounds": [
+                46,
+                464,
+                722,
+                830
+              ],
+              "sha256": "f697b681e8a6240c0a13e39e39016dafe9ff12101cebe0f09bbd9f6a4801554d",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/boughowl/stage_3/front.png",
+              "spriteName": "boughowl_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8071212768554688,
+              "visibleBounds": [
+                46,
+                464,
+                722,
+                830
+              ],
+              "sha256": "f697b681e8a6240c0a13e39e39016dafe9ff12101cebe0f09bbd9f6a4801554d",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/boughowl/stage_3/front.png",
+              "spriteName": "boughowl_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "wood",
+      "name": "Boughowl",
+      "worldId": "cedarheart-grove",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-wood-grid/woodland-elemental-evolution-sheet.png"
+    },
+    {
+      "id": "grovetort",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Grovetort",
+          "title": "Moss Hatchling",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/grovetort/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/grovetort/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/grovetort/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9406458536783854,
+              "visibleBounds": [
+                241,
+                600,
+                527,
+                830
+              ],
+              "sha256": "7b5e7713f75bcea83366502ab18b8d63dea95a1abdf40300fdf4993678f9b2bf",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/grovetort/stage_1/front.png",
+              "spriteName": "grovetort_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9406458536783854,
+              "visibleBounds": [
+                241,
+                600,
+                527,
+                830
+              ],
+              "sha256": "7b5e7713f75bcea83366502ab18b8d63dea95a1abdf40300fdf4993678f9b2bf",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/grovetort/stage_1/front.png",
+              "spriteName": "grovetort_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9406458536783854,
+              "visibleBounds": [
+                241,
+                600,
+                527,
+                830
+              ],
+              "sha256": "7b5e7713f75bcea83366502ab18b8d63dea95a1abdf40300fdf4993678f9b2bf",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/grovetort/stage_1/front.png",
+              "spriteName": "grovetort_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Grovetort",
+          "title": "Barkshell",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/grovetort/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/grovetort/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/grovetort/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9090169270833334,
+              "visibleBounds": [
+                199,
+                549,
+                569,
+                830
+              ],
+              "sha256": "00dd3026959db7096620e1296d15b32d0ceb339d57361f59b871278f09104900",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/grovetort/stage_2/front.png",
+              "spriteName": "grovetort_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9090169270833334,
+              "visibleBounds": [
+                199,
+                549,
+                569,
+                830
+              ],
+              "sha256": "00dd3026959db7096620e1296d15b32d0ceb339d57361f59b871278f09104900",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/grovetort/stage_2/front.png",
+              "spriteName": "grovetort_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9090169270833334,
+              "visibleBounds": [
+                199,
+                549,
+                569,
+                830
+              ],
+              "sha256": "00dd3026959db7096620e1296d15b32d0ceb339d57361f59b871278f09104900",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/grovetort/stage_2/front.png",
+              "spriteName": "grovetort_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Grovetort",
+          "title": "Groveback",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/grovetort/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/grovetort/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/grovetort/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7912851969401041,
+              "visibleBounds": [
+                77,
+                484,
+                691,
+                830
+              ],
+              "sha256": "8edc8eedfaa084803d2a5e31112f1f518976e4973a1bf3c2d7691d64f72920c4",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/grovetort/stage_3/front.png",
+              "spriteName": "grovetort_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7912851969401041,
+              "visibleBounds": [
+                77,
+                484,
+                691,
+                830
+              ],
+              "sha256": "8edc8eedfaa084803d2a5e31112f1f518976e4973a1bf3c2d7691d64f72920c4",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/grovetort/stage_3/front.png",
+              "spriteName": "grovetort_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7912851969401041,
+              "visibleBounds": [
+                77,
+                484,
+                691,
+                830
+              ],
+              "sha256": "8edc8eedfaa084803d2a5e31112f1f518976e4973a1bf3c2d7691d64f72920c4",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/grovetort/stage_3/front.png",
+              "spriteName": "grovetort_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "wood",
+      "name": "Grovetort",
+      "worldId": "cedarheart-grove",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-wood-grid/woodland-elemental-evolution-sheet.png"
+    },
+    {
+      "id": "mossleap",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Mossleap",
+          "title": "Pool Hopper",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mossleap/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mossleap/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mossleap/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9443143208821615,
+              "visibleBounds": [
+                261,
+                589,
+                506,
+                830
+              ],
+              "sha256": "cfb055605525bdaf021211f5b90484f5ed8db1224fc402abe664ebeb79e4da8c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mossleap/stage_1/front.png",
+              "spriteName": "mossleap_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9443143208821615,
+              "visibleBounds": [
+                261,
+                589,
+                506,
+                830
+              ],
+              "sha256": "cfb055605525bdaf021211f5b90484f5ed8db1224fc402abe664ebeb79e4da8c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mossleap/stage_1/front.png",
+              "spriteName": "mossleap_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9443143208821615,
+              "visibleBounds": [
+                261,
+                589,
+                506,
+                830
+              ],
+              "sha256": "cfb055605525bdaf021211f5b90484f5ed8db1224fc402abe664ebeb79e4da8c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mossleap/stage_1/front.png",
+              "spriteName": "mossleap_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Mossleap",
+          "title": "Mossstep",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mossleap/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mossleap/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mossleap/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9093920389811198,
+              "visibleBounds": [
+                203,
+                553,
+                564,
+                830
+              ],
+              "sha256": "3d7a9ed5b40610e57876158b44abeba13d76bde337461192a5cb51c0a4c7fca1",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mossleap/stage_2/front.png",
+              "spriteName": "mossleap_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9093920389811198,
+              "visibleBounds": [
+                203,
+                553,
+                564,
+                830
+              ],
+              "sha256": "3d7a9ed5b40610e57876158b44abeba13d76bde337461192a5cb51c0a4c7fca1",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mossleap/stage_2/front.png",
+              "spriteName": "mossleap_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9093920389811198,
+              "visibleBounds": [
+                203,
+                553,
+                564,
+                830
+              ],
+              "sha256": "3d7a9ed5b40610e57876158b44abeba13d76bde337461192a5cb51c0a4c7fca1",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mossleap/stage_2/front.png",
+              "spriteName": "mossleap_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Mossleap",
+          "title": "Rootbound Leaper",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mossleap/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mossleap/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mossleap/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8274307250976562,
+              "visibleBounds": [
+                98,
+                511,
+                669,
+                831
+              ],
+              "sha256": "054c2858f01247a9b113cac33975011b4615f77f401f3866cc2bc48cd81324fb",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mossleap/stage_3/front.png",
+              "spriteName": "mossleap_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8274307250976562,
+              "visibleBounds": [
+                98,
+                511,
+                669,
+                831
+              ],
+              "sha256": "054c2858f01247a9b113cac33975011b4615f77f401f3866cc2bc48cd81324fb",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mossleap/stage_3/front.png",
+              "spriteName": "mossleap_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8274307250976562,
+              "visibleBounds": [
+                98,
+                511,
+                669,
+                831
+              ],
+              "sha256": "054c2858f01247a9b113cac33975011b4615f77f401f3866cc2bc48cd81324fb",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mossleap/stage_3/front.png",
+              "spriteName": "mossleap_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "wood",
+      "name": "Mossleap",
+      "worldId": "cedarheart-grove",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-wood-grid/woodland-elemental-evolution-sheet.png"
     }
   ],
   "elementExpansion": {
