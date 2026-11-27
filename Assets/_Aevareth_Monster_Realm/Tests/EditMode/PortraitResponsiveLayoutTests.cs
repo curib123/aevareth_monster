@@ -321,7 +321,7 @@ namespace Aevareth.Tests.EditMode
             foreach (Image receiver in new[] { enemy, player })
             {
                 typeof(BattleCinematicPlayer).GetMethod("ShowFeedback", flags).Invoke(cinematic,
-                    new object[] { BattleSkills.NativeLearnset(MapElement.Grass)[0], receiver, layout, 42, true, false });
+                    new object[] { BattleSkills.NativeLearnset(MapElement.Grass)[0], receiver, layout, 42, true, false, null });
                 Vector2 origin = feedback.rectTransform.anchoredPosition;
                 foreach (float pop in new[] { 1f, 1.2f })
                 foreach (float rise in new[] { 0f, 46f })

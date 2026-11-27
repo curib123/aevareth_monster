@@ -26,6 +26,9 @@ namespace Aevareth.Adventure
         public bool LastEnemyCombo { get; private set; }
         public bool LastPlayerDebuffBlocked { get; private set; }
         public bool LastEnemyDebuffBlocked { get; private set; }
+        /// <summary>The existing debuff roll for each caster. Null means no application was attempted.</summary>
+        public bool? LastPlayerDebuffApplied { get; private set; }
+        public bool? LastEnemyDebuffApplied { get; private set; }
         /// <summary>Damage a reflecting shield returned to that side's attacker this turn.</summary>
         public int LastPlayerReflected { get; private set; }
         public int LastEnemyReflected { get; private set; }
@@ -41,6 +44,7 @@ namespace Aevareth.Adventure
             LastPlayerBurnDamage = LastEnemyBurnDamage = LastPlayerDisrupted = LastEnemyDisrupted = 0;
             LastPlayerCombo = LastEnemyCombo = false;
             LastPlayerDebuffBlocked = LastEnemyDebuffBlocked = false;
+            LastPlayerDebuffApplied = LastEnemyDebuffApplied = null;
         }
 
         private void ResolveEffectMove(Fighter caster, Fighter target, BattleSkill skill, bool player)

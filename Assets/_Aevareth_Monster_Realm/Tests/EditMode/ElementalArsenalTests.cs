@@ -237,6 +237,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(restored.EnemyShieldHits, Is.EqualTo(2));
                 Assert.That(restored.LastPlayerDebuffBlocked, Is.True, "The cast presents the block even though it deals zero damage.");
                 Assert.That(restored.LastEnemyDebuffBlocked, Is.False);
+                Assert.That(restored.LastPlayerDebuffApplied, Is.Null, "The shield prevented the application roll.");
                 Assert.That(restored.GetStatusHits(true,StatusKind.Weaken), Is.Zero);
             }
             finally { Object.DestroyImmediate(player); Object.DestroyImmediate(enemy); }
@@ -288,12 +289,14 @@ namespace Aevareth.Tests.EditMode
                     if (restored.LastMessage.Contains("resisted the status"))
                     {
                         failed=true;
+                        Assert.That(restored.LastPlayerDebuffApplied, Is.False);
                         Assert.That(frame.Hits(StatusKind.Empower), Is.EqualTo(3));
                         Assert.That(frame.Hits(StatusKind.Weaken), Is.Zero);
                     }
                     else
                     {
                         succeeded=true;
+                        Assert.That(restored.LastPlayerDebuffApplied, Is.True);
                         Assert.That(frame.Hits(StatusKind.Empower), Is.Zero);
                         Assert.That(frame.Hits(StatusKind.Weaken), Is.EqualTo(debuff.DurationHits));
                     }

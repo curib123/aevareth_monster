@@ -396,6 +396,7 @@ namespace Aevareth.Adventure
             LastPlayerHealing=source.LastPlayerHealing;LastEnemyHealing=source.LastEnemyHealing;LastPlayerPoisonDamage=source.LastPlayerPoisonDamage;LastEnemyPoisonDamage=source.LastEnemyPoisonDamage;
             LastPlayerHits=source.LastPlayerHits;LastEnemyHits=source.LastEnemyHits;LastPlayerCombo=source.LastPlayerCombo;LastEnemyCombo=source.LastEnemyCombo;
             LastPlayerDebuffBlocked = source.LastPlayerDebuffBlocked; LastEnemyDebuffBlocked = source.LastEnemyDebuffBlocked;
+            LastPlayerDebuffApplied = source.LastPlayerDebuffApplied; LastEnemyDebuffApplied = source.LastEnemyDebuffApplied;
             LastPlayerReflected=source.LastPlayerReflected;LastEnemyReflected=source.LastEnemyReflected;LastPlayerBurnDamage=source.LastPlayerBurnDamage;
             LastEnemyBurnDamage=source.LastEnemyBurnDamage;LastPlayerDisrupted=source.LastPlayerDisrupted;LastEnemyDisrupted=source.LastEnemyDisrupted;
             PlayerHpAfterPlayerAction=source.PlayerHpAfterPlayerAction;EnemyHpAfterPlayerAction=source.EnemyHpAfterPlayerAction;

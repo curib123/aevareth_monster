@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using Aevareth.Adventure;
+using Aevareth.UI;
 using NUnit.Framework;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -53,6 +54,48 @@ namespace Aevareth.Tests.EditMode
         }
 
         private static string Snapshot(BattleState battle) => JsonUtility.ToJson(Call(battle, "CaptureSnapshot"));
+
+        [TestCase("dark-hollow-curse", "CURSE", false)]
+        [TestCase("water-waterlogged-drag", "SOAKED", true)]
+        public void ConditionFeedbackFollowsTheResolvedApplicationAcrossHitPlayback(string id, string label, bool enemyCaster)
+        {
+            var skill = BattleSkills.Find(id);
+            var quiet = BattleSkills.Find("ice-crystal-poise");
+            var hero = Monster("hero");
+            var foe = Monster("foe");
+            bool sawApplied = false, sawResisted = false;
+            var feedback = typeof(BattleCinematicPlayer).GetMethod("ImpactFeedback", BindingFlags.NonPublic | BindingFlags.Static);
+            string Text(int damage, bool blocked, bool? applied) =>
+                (string)feedback.Invoke(null, new object[] { skill, damage, false, blocked, applied });
+            Assert.That(Text(0, true, null), Is.EqualTo("BLOCK"));
+            Assert.That(Text(0, false, null), Is.Empty);
+            Assert.That(Text(7, false, null), Is.EqualTo("−7"));
+            for (int seed = 1; seed <= 256 && !(sawApplied && sawResisted); seed++)
+            {
+                var battle = BattleLab.Create(hero, foe, seed, 20, 20,
+                    new[] { enemyCaster ? quiet : skill }, new[] { enemyCaster ? skill : quiet });
+                var preview = (BattleState)Call(battle, "CreateCinematicPreview");
+                Assert.That(preview.TryUseSkill(0), Is.True);
+                Call(battle, "BeginHitPlayback", preview);
+                Assert.That((bool)Call(battle, "TryPublishHit", false, 0), Is.True);
+                if (enemyCaster)
+                {
+                    Assert.That(battle.LastEnemyDebuffApplied, Is.Null, "Enemy feedback is still in the future.");
+                    Assert.That((bool)Call(battle, "TryPublishHit", true, 0), Is.True);
+                }
+                bool applied = (enemyCaster ? battle.PlayerCondition : battle.EnemyCondition) == skill.Effects.Applies;
+                bool? reported = enemyCaster ? battle.LastEnemyDebuffApplied : battle.LastPlayerDebuffApplied;
+                Assert.That(reported, Is.EqualTo(applied), "Published contact must match the observed condition.");
+                int damage = enemyCaster ? battle.LastEnemyDamage : battle.LastPlayerDamage;
+                Assert.That(Text(damage, false, reported), Is.EqualTo((applied ? label : "RESIST") + (damage > 0 ? "\n−" + damage : "")));
+                Call(battle, "CompleteHitPlayback");
+                Assert.That(enemyCaster ? battle.LastEnemyDebuffApplied : battle.LastPlayerDebuffApplied, Is.EqualTo(reported));
+                Assert.That(Snapshot(battle), Is.EqualTo(Snapshot(preview)), "Presentation must never reroll a condition.");
+                sawApplied |= applied;
+                sawResisted |= !applied;
+            }
+            Assert.That(sawApplied && sawResisted, Is.True);
+        }
 
         private BattleState PartyBattle()
         {

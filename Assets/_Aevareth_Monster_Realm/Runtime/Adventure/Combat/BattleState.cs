@@ -430,9 +430,11 @@ namespace Aevareth.Adventure
         {
             int chance = skill.ApplicationChancePercent;
             if (caster.Rules.Effectiveness(skill.Element, target.Element) < 100) chance = chance * 75 / 100;
-            if (chance >= 100 || _random.NextDouble() * 100 < chance) return true;
-            LastMessage += " " + target.Name + " resisted the status.";
-            return false;
+            bool applied = chance >= 100 || _random.NextDouble() * 100 < chance;
+            if (caster == _player) LastPlayerDebuffApplied = applied;
+            else LastEnemyDebuffApplied = applied;
+            if (!applied) LastMessage += " " + target.Name + " resisted the status.";
+            return applied;
         }
 
         // Status families (presentation, tactics and cleansing). A monster still holds only one effect in total.
