@@ -34,6 +34,12 @@ Tune release motion on the prefab's `SkillAuthoredSequence`. A volley track with
 
 For an existing catalog, run **Refine Catalog Releases and Elemental Contacts** in a closed batch Editor with an `AEVARETH_TEST_SESSION` token. The operation marks migrated prefabs and preserves subsequent Inspector tuning. **Retire Unused Contact Sprite Slices** checks asset dependencies before removing exclusive contact slices. Original texture sources and the local IDs of retained sprites remain available for cast and status authoring.
 
+Standard cast and hit sockets follow the visible bounds of the current monster form. A custom socket remains in the original sprite’s normalized coordinates. Direct attacks can set **Melee Reach** on the leading caster drawing to carry its tip into the opponent during the last part of release. Inspect both fighting directions before setting it. **Apply World Battle Camera Corrections** applies the reviewed per-skill tuning in a scoped batch Editor. An explicit comma-separated `AEVARETH_WORLD_SKILL_IDS` selection reapplies only those saved scores.
+
+To repeat the [world battle visual audit](skill-animation-visual-audit.md), set `AEVARETH_WORLD_SKILL_AUDIT` to an evidence directory outside Assets alongside a fresh `AEVARETH_TEST_SESSION`. Run the graphics-enabled PlayMode cases `WorldSkillTurnRendersAndResolves`, `WorldSkillEnemyTurnPlaysFromTheFarPlane` and `CatalogContactCameraAcrossWorlds`. They write individual turns, opposing-side phase frames and paired world renders under `turns/`, `enemy/` and `matrix/`.
+
+For a cold audio comparison, set `AEVARETH_WORLD_SKILL_SOUND_ONLY=1` on the player-turn case. It records the stereo listener mix and the production camera’s render timestamps under `latency/`. To capture the successful branch of a chance-based debuff, select that skill, set `AEVARETH_WORLD_SKILL_REQUIRE_APPLICATION=1`, and use a separate evidence directory. The test checks the outcome of the normal roll so the original resisted encounter stays available for comparison.
+
 ### Source artwork and promotion
 
 1. **Art.** Generate an original `atlas-source.png` (4 x 4 transparent frames) and a `rune-source.png` from the prompts

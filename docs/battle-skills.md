@@ -1,6 +1,6 @@
 # Battle skills
 
-The 120 skills retain their original rules and icons. Skill presentation is authored in saved prefabs. Energy and maximum uses are per skill; the monster's authored progression controls learning.
+The playable catalog contains 107 skills across 13 elements. Saved prefabs own their presentation, and each monster’s authored progression controls learning. Energy and maximum uses are defined per skill. The [skill animation and VFX audit](skill-animation-visual-audit.md) records the live battle and cross-world checks.
 
 ## Monster deployment and contact shadows
 
