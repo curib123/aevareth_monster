@@ -97,6 +97,7 @@ namespace Aevareth.Editor
             }
             else if (EditorUtility.IsDirty(policy)) throw new InvalidOperationException("Save or discard Inspector edits before authoring the sizing policy.");
             BakeForms(policy);
+            MeasureBattleFinalForms(policy);
             if (!policy.IsValid(out string error)) throw new InvalidOperationException(error);
             EditorUtility.SetDirty(policy); AssetDatabase.SaveAssetIfDirty(policy);
             BindBattle(policy);

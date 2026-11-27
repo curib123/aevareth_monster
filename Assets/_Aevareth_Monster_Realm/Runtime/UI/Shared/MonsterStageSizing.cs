@@ -23,6 +23,14 @@ namespace Aevareth.UI
         [Tooltip("Home and Codex main portrait magnification for stages 1, 2 and 3, respectively.")]
         public Vector3 HeroStageMagnification = new Vector3(1.25f, 1.5f, 1.5f);
         [Serializable] public struct SpriteForm { public Sprite Sprite; public MonsterDefinition Monster; public int Stage; }
+        [Serializable] public struct BattleFinalFormMeasure
+        {
+            public Sprite Sprite;
+            [Tooltip("Painted body size relative to the sprite's longest texture dimension.")]
+            public float OpticalSpan;
+            [Tooltip("Left and right edges containing the central 90% of painted mass, normalized within the unflipped sprite rectangle.")]
+            public Vector2 CoreX;
+        }
         [Serializable] public struct SpriteAdjustment
         {
             public Sprite Sprite;
@@ -35,6 +43,8 @@ namespace Aevareth.UI
 
         [Tooltip("Explicitly baked by the monster author; no texture reads or catalog searches at runtime.")]
         public SpriteForm[] Forms = Array.Empty<SpriteForm>();
+        [Tooltip("Baked from the original Stage 3 artwork for battle camera framing.")]
+        public BattleFinalFormMeasure[] BattleFinalForms = Array.Empty<BattleFinalFormMeasure>();
         [Tooltip("Optional artist body bounds and natural ground contacts in normalized sprite coordinates. Original artwork stays unchanged.")]
         public SpriteAdjustment[] SpriteAdjustments = Array.Empty<SpriteAdjustment>();
         public ContextSetting[] Contexts = {
@@ -43,6 +53,7 @@ namespace Aevareth.UI
             new ContextSetting { Context = MonsterSizeContext.World, Fill = .8f }
         };
         private Dictionary<Sprite, SpriteForm> _forms;
+        private Dictionary<Sprite, BattleFinalFormMeasure> _battleFinalFormMeasures;
         private Dictionary<Sprite, Rect> _visibleOverrides;
         private Dictionary<Sprite, Vector2> _groundOverrides;
         private CommerceUiTheme _theme;
@@ -74,6 +85,20 @@ namespace Aevareth.UI
             return Positive(scale) ? scale : 1f;
         }
         public float MaximumScale => ForStage(MonsterGrowth.MaxEvolutionStage);
+        public bool TryGetBattleFinalFormMeasure(Sprite sprite, out BattleFinalFormMeasure measure)
+        {
+            measure = default;
+            if (sprite == null) return false;
+            if (_battleFinalFormMeasures == null)
+            {
+                _battleFinalFormMeasures = new Dictionary<Sprite, BattleFinalFormMeasure>();
+                if (BattleFinalForms != null)
+                    foreach (var entry in BattleFinalForms)
+                        if (entry.Sprite != null && Positive(entry.OpticalSpan) && ValidCoreX(entry.CoreX))
+                            _battleFinalFormMeasures[entry.Sprite] = entry;
+            }
+            return _battleFinalFormMeasures.TryGetValue(sprite, out measure);
+        }
         public float HeroMagnification(int stage) => HeroStageMagnification[Mathf.Clamp(stage - 1, 0, 2)];
         public Vector2 WorldSize(int stage) => WorldReferenceSize * ForStage(stage) * ContextFill(MonsterSizeContext.World);
 
@@ -212,7 +237,7 @@ namespace Aevareth.UI
             foreach (var form in Forms)
                 if (form.Sprite != null && form.Monster != null && form.Stage > 0 && !_forms.ContainsKey(form.Sprite)) _forms.Add(form.Sprite, form);
         }
-        public void InvalidateCache() { _forms = null; _theme = null; _visibleOverrides = null; _groundOverrides = null; }
+        public void InvalidateCache() { _forms = null; _theme = null; _battleFinalFormMeasures = null; _visibleOverrides = null; _groundOverrides = null; }
         private void OnEnable() => InvalidateCache();
         private void OnValidate() => InvalidateCache();
 
@@ -231,11 +256,16 @@ namespace Aevareth.UI
             if (!Positive(HeroStageMagnification.x) || !Positive(HeroStageMagnification.y) || !Positive(HeroStageMagnification.z))
                 error = "Hero stage magnifications must be positive and finite.";
             var sprites = new HashSet<Sprite>();
-            if (Forms == null || SpriteAdjustments == null || Contexts == null) error = "Sizing tables cannot be null.";
+            if (Forms == null || BattleFinalForms == null || SpriteAdjustments == null || Contexts == null) error = "Sizing tables cannot be null.";
             if (error != null) return false;
             foreach (var form in Forms)
                 if (form.Sprite == null || form.Monster == null || form.Stage < 1 || form.Stage > StageScales.Length || !sprites.Add(form.Sprite))
                 { error = "Each sprite needs one valid family and stage."; return false; }
+            sprites.Clear();
+            foreach (var measure in BattleFinalForms)
+                if (measure.Sprite == null || !Positive(measure.OpticalSpan) || measure.OpticalSpan > 1f ||
+                    !ValidCoreX(measure.CoreX) || !sprites.Add(measure.Sprite))
+                { error = "Each battle silhouette needs one valid optical span and horizontal body interval."; return false; }
             sprites.Clear();
             foreach (var adjustment in SpriteAdjustments)
                 if (adjustment.Sprite == null || !sprites.Add(adjustment.Sprite) ||
@@ -249,6 +279,7 @@ namespace Aevareth.UI
             return true;
         }
         private static bool Positive(float value) => value > 0f && !float.IsNaN(value) && !float.IsInfinity(value);
+        private static bool ValidCoreX(Vector2 interval) => interval.x >= 0f && interval.y <= 1f && interval.x < interval.y;
         private static bool UnitPoint(Vector2 point) => !float.IsNaN(point.x) && !float.IsNaN(point.y) && point.x >= 0f && point.x <= 1f && point.y >= 0f && point.y <= 1f;
         private static bool ValidRect(Rect rect) => Positive(rect.width) && Positive(rect.height) && UnitPoint(rect.min) && UnitPoint(rect.max);
         public static MonsterStageSizing Load() => Resources.Load<MonsterStageSizing>("Aevareth/UI/MonsterStageSizing");

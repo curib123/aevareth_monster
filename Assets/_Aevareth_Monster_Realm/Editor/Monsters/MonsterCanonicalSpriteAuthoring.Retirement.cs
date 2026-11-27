@@ -102,11 +102,12 @@ namespace Aevareth.Editor
             string sizingBefore = File.ReadAllText(sizingPath);
             var sizing = AssetDatabase.LoadAssetAtPath<MonsterStageSizing>(sizingPath);
             sizing.Forms = sizing.Forms.Where(form => !paths.Contains(AssetDatabase.GetAssetPath(form.Sprite))).ToArray();
+            sizing.BattleFinalForms = sizing.BattleFinalForms.Where(form => !paths.Contains(AssetDatabase.GetAssetPath(form.Sprite))).ToArray();
             sizing.InvalidateCache();
             if (!sizing.IsValid(out string error)) throw new InvalidOperationException(error);
             EditorUtility.SetDirty(sizing);
             AssetDatabase.SaveAssetIfDirty(sizing);
-            SaveOnlyFields(sizingPath, sizingBefore, "Forms");
+            SaveOnlyFields(sizingPath, sizingBefore, "Forms", "BattleFinalForms");
 
             foreach (string path in RetirementBoundsPrefabs)
             {

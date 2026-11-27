@@ -154,10 +154,10 @@ namespace Aevareth.Editor
             string sizingBefore = File.ReadAllText(MonsterStageSizingAuthoring.PolicyPath);
             var sizing = AssetDatabase.LoadAssetAtPath<MonsterStageSizing>(MonsterStageSizingAuthoring.PolicyPath);
             MonsterStageSizingAuthoring.BakeForms(sizing);
-            sizing.InvalidateCache();
+            MonsterStageSizingAuthoring.MeasureBattleFinalForms(sizing);
             if (!sizing.IsValid(out string error)) throw new InvalidOperationException(error);
             EditorUtility.SetDirty(sizing); AssetDatabase.SaveAssetIfDirty(sizing);
-            SaveOnlyFields(MonsterStageSizingAuthoring.PolicyPath, sizingBefore, "Forms");
+            SaveOnlyFields(MonsterStageSizingAuthoring.PolicyPath, sizingBefore, "Forms", "BattleFinalForms");
             modified.Add(MonsterStageSizingAuthoring.PolicyPath);
         }
 
