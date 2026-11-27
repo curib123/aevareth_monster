@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: thunderbough
   DisplayName: Thunderbough
-  FamilyDescription: Thunderbough is a storm-antlered forest hound of the hybrid
-    element, growing through five distinct forms.
+  FamilyDescription: A forest stag whose branching antlers gather threads of lightning.
   Element: 17
   UltimateRelicId: evolution-relic-stormroot-wilds
   SkillProgression:

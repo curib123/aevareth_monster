@@ -1,0 +1,373 @@
+[
+  {
+    "id": "thunderbough",
+    "finalStage": 5,
+    "ready": true,
+    "stages": [
+      {
+        "stage": 1,
+        "isFinal": false,
+        "evolvesTo": 2,
+        "name": "Thunderbough",
+        "title": "Spark Pup",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_1/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_1/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_1/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9624163309733073,
+            "visibleBounds": [
+              284,
+              575,
+              483,
+              828
+            ],
+            "sha256": "a9eb8c41733ae7aeb4226e456f9c4a32b53c6c491077d0323d2d0d086869b883",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_1/front.png",
+            "spriteName": "thunderbough_Stage01"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9624163309733073,
+            "visibleBounds": [
+              284,
+              575,
+              483,
+              828
+            ],
+            "sha256": "a9eb8c41733ae7aeb4226e456f9c4a32b53c6c491077d0323d2d0d086869b883",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_1/front.png",
+            "spriteName": "thunderbough_Stage01"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9624163309733073,
+            "visibleBounds": [
+              284,
+              575,
+              483,
+              828
+            ],
+            "sha256": "a9eb8c41733ae7aeb4226e456f9c4a32b53c6c491077d0323d2d0d086869b883",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_1/front.png",
+            "spriteName": "thunderbough_Stage01"
+          }
+        }
+      },
+      {
+        "stage": 2,
+        "isFinal": false,
+        "evolvesTo": 3,
+        "name": "Thunderbough",
+        "title": "Root Runner",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_2/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_2/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_2/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9340082804361979,
+            "visibleBounds": [
+              236,
+              490,
+              531,
+              828
+            ],
+            "sha256": "c0781b11732bca55954da79ade8422022908e003797cb5fc89e5c70770eb8cd5",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_2/front.png",
+            "spriteName": "thunderbough_Stage02"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9340082804361979,
+            "visibleBounds": [
+              236,
+              490,
+              531,
+              828
+            ],
+            "sha256": "c0781b11732bca55954da79ade8422022908e003797cb5fc89e5c70770eb8cd5",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_2/front.png",
+            "spriteName": "thunderbough_Stage02"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9340082804361979,
+            "visibleBounds": [
+              236,
+              490,
+              531,
+              828
+            ],
+            "sha256": "c0781b11732bca55954da79ade8422022908e003797cb5fc89e5c70770eb8cd5",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_2/front.png",
+            "spriteName": "thunderbough_Stage02"
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "isFinal": false,
+        "evolvesTo": 4,
+        "name": "Thunderbough",
+        "title": "Thunder Prowler",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_3/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_3/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_3/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8996124267578125,
+            "visibleBounds": [
+              178,
+              492,
+              589,
+              828
+            ],
+            "sha256": "dc5491f5c432a423579450ffa9979774b2754f910216ac22935bc3835015e189",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_3/front.png",
+            "spriteName": "thunderbough_Stage03"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8996124267578125,
+            "visibleBounds": [
+              178,
+              492,
+              589,
+              828
+            ],
+            "sha256": "dc5491f5c432a423579450ffa9979774b2754f910216ac22935bc3835015e189",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_3/front.png",
+            "spriteName": "thunderbough_Stage03"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8996124267578125,
+            "visibleBounds": [
+              178,
+              492,
+              589,
+              828
+            ],
+            "sha256": "dc5491f5c432a423579450ffa9979774b2754f910216ac22935bc3835015e189",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_3/front.png",
+            "spriteName": "thunderbough_Stage03"
+          }
+        }
+      },
+      {
+        "stage": 4,
+        "isFinal": false,
+        "evolvesTo": 5,
+        "name": "Thunderbough",
+        "title": "Storm Antler",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_4/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_4/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_4/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8477363586425781,
+            "visibleBounds": [
+              180,
+              323,
+              588,
+              827
+            ],
+            "sha256": "4e9cee915d25f9fe70f869cfb031c2fba72e44e37120f4d16c2d9243b6e62736",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_4/front.png",
+            "spriteName": "thunderbough_Stage04"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8477363586425781,
+            "visibleBounds": [
+              180,
+              323,
+              588,
+              827
+            ],
+            "sha256": "4e9cee915d25f9fe70f869cfb031c2fba72e44e37120f4d16c2d9243b6e62736",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_4/front.png",
+            "spriteName": "thunderbough_Stage04"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8477363586425781,
+            "visibleBounds": [
+              180,
+              323,
+              588,
+              827
+            ],
+            "sha256": "4e9cee915d25f9fe70f869cfb031c2fba72e44e37120f4d16c2d9243b6e62736",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_4/front.png",
+            "spriteName": "thunderbough_Stage04"
+          }
+        }
+      },
+      {
+        "stage": 5,
+        "isFinal": true,
+        "evolvesTo": null,
+        "name": "Thunderbough",
+        "title": "Thundergrove Hound",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_5/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_5/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_5/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8000869750976562,
+            "visibleBounds": [
+              121,
+              256,
+              647,
+              828
+            ],
+            "sha256": "5b04675d3474da30ceba55e4f57351f1781cc3e1388f4cacb3f429e669486abc",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_5/front.png",
+            "spriteName": "thunderbough_Stage05"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8000869750976562,
+            "visibleBounds": [
+              121,
+              256,
+              647,
+              828
+            ],
+            "sha256": "5b04675d3474da30ceba55e4f57351f1781cc3e1388f4cacb3f429e669486abc",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_5/front.png",
+            "spriteName": "thunderbough_Stage05"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8000869750976562,
+            "visibleBounds": [
+              121,
+              256,
+              647,
+              828
+            ],
+            "sha256": "5b04675d3474da30ceba55e4f57351f1781cc3e1388f4cacb3f429e669486abc",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thunderbough/stage_5/front.png",
+            "spriteName": "thunderbough_Stage05"
+          }
+        }
+      }
+    ],
+    "name": "Thunderbough",
+    "identitySource": "tools/artwork/common-world-families/stormroot-wilds.png",
+    "element": "hybrid",
+    "worldId": "stormroot-wilds"
+  }
+]

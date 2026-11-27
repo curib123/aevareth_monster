@@ -18,7 +18,7 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
-        private const int PublicCodexCount = 97;
+        private const int PublicCodexCount = 114;
         private Touchscreen _scrollTouch;
         private Component CodexView()=>SceneComponent<MonsterCodexView>();
         private object CodexValue(string name)=>CodexView().GetType().GetProperty(name).GetValue(CodexView());
@@ -35,6 +35,12 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest] public IEnumerator MythveilAndSteelcrestFormsAppearInCodex() =>
             VerifyCodexEvolutionPreviews(new[] { "petalpixie", "auroracorn", "halogryph", "blossomvixen", "bloomhart",
                 "cogwyrm", "bronzetalon", "hammerclad", "rivetsnout", "anviljack" });
+
+        [UnityTest] public IEnumerator HybridWorldFormsAppearInCodex() =>
+            VerifyCodexEvolutionPreviews(new[] { "rimeflare", "frostmane", "torchfrost", "rimecoil", "snowbrand",
+                "prismwyrm", "shrineback", "coralaria", "tidepelt", "finflare", "inkspire",
+                "thunderbough", "voltgrove", "sparkbloom", "flashplume", "rootshock",
+                "dualtalon", "equinohart", "steamwhisk", "duodawn", "tidegem" });
 
         private IEnumerator VerifyCodexEvolutionPreviews(string[] ids)
         {

@@ -57,8 +57,10 @@ namespace Aevareth.Tests.EditMode
                 bool hasFullRoster = WorldIds.Contains(map.Id) ||
                     map.Id is "terra-crown-badlands" or "clearpane-terraces" or "cedarheart-grove" or "sapphire-spires"
                     or "neonvault-sanctum" or "dragonspire-aerie"
-                    or "mythveil-gardens" or "steelcrest-citadel";
-                Assert.That(map.EncounterPool.Length, Is.EqualTo(hasFullRoster ? 5 : 1), map.Id);
+                    or "mythveil-gardens" or "steelcrest-citadel"
+                    or "emberfrost-rift" or "stormroot-wilds" or "twinfold-confluence";
+                int expected = map.Id == "prismtide-lagoon" ? 6 : hasFullRoster ? 5 : 1;
+                Assert.That(map.EncounterPool.Length, Is.EqualTo(expected), map.Id);
                 Assert.That(map.EncounterPool.Distinct().Count(), Is.EqualTo(map.EncounterPool.Length), map.Id);
                 var monsters = map.EncounterPool.Concat(map.Nodes.Where(node => node != null)
                     .SelectMany(node => node.WildPool.Concat(new[] { node.FixedMonster, node.TrainerMonster })));
@@ -66,7 +68,7 @@ namespace Aevareth.Tests.EditMode
             }
             var codex = new MonsterCodexIndex(definitions, maps, new WorldProgress(), "leafkit");
             Assert.That(codex.Entries.Select(entry => entry.Monster), Is.EquivalentTo(definitions.Except(retired)));
-            Assert.That(codex.Entries.Count, Is.EqualTo(97));
+            Assert.That(codex.Entries.Count, Is.EqualTo(114));
         }
 
         private readonly List<string> _legacyRouteFolders = new List<string>();
@@ -219,7 +221,7 @@ namespace Aevareth.Tests.EditMode
             ElementalWorldContent.ProductionMonster[] production = ElementalWorldContent.ReadProductionMonsters();
             Assert.That(definitions.Where(monster => !monster.IsRemovedFromRoster).Select(monster => monster.Id),
                 Is.EquivalentTo(production.Select(monster => monster.id)));
-            Assert.That(production.Count(family => !family.retired), Is.EqualTo(97));
+            Assert.That(production.Count(family => !family.retired), Is.EqualTo(114));
             Assert.That(definitions.Select(monster => monster.FamilyDescription).Distinct().Count(), Is.EqualTo(definitions.Length),
                 "Each monster family should have its own story.");
             int forms = 0;

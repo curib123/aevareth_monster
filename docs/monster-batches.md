@@ -354,3 +354,40 @@ The source, slice receipt, and previous original-family artwork are in
 `tools/artwork/monster-batches/archive/20261127-steelcrest-grid/`.
 Each family has a repeatable wild encounter. Rivetsnout
 keeps its saved ID and campaign challenge. The first three forms are playable.
+
+## Emberfrost Rift roster
+
+The uploaded Frostfire Evolution Codex sheet provides the families
+Rimeflare, Frostmane, Torchfrost, Rimecoil, Snowbrand.
+The source, slice receipt, and previous original-family artwork are in
+`tools/artwork/monster-batches/archive/20261127-emberfrost-grid/`.
+Each family has a repeatable wild encounter. Rimeflare
+keeps its saved ID and campaign challenge. The first three forms are playable.
+
+## Prismtide Lagoon roster
+
+The uploaded Prismatic Lagoon Creature Compendium sheet provides the families
+Prismwyrm, Shrineback, Coralaria, Tidepelt, Finflare, Inkspire.
+The source, slice receipt, and previous original-family artwork are in
+`tools/artwork/monster-batches/archive/20261127-prismtide-grid/`.
+Each family has a repeatable wild encounter. Finflare
+keeps its saved ID and campaign challenge. The first three forms are playable.
+Prismwyrm's fourth supplied form is preserved in the canonical catalog.
+
+## Stormroot Wilds roster
+
+The uploaded Electric Forest Evolution Compendium sheet provides the families
+Thunderbough, Voltgrove, Sparkbloom, Flashplume, Rootshock.
+The source, slice receipt, and previous original-family artwork are in
+`tools/artwork/monster-batches/archive/20261127-stormroot-grid/`.
+Each family has a repeatable wild encounter. Thunderbough
+keeps its saved ID and campaign challenge. The first three forms are playable.
+
+## Twinfold Confluence roster
+
+The uploaded Twingfold Confluence Evolution Grid sheet provides the families
+Dualtalon, Equinohart, Steamwhisk, Duodawn, Tidegem.
+The source, slice receipt, and previous original-family artwork are in
+`tools/artwork/monster-batches/archive/20261127-twinfold-grid/`.
+Each family has a repeatable wild encounter. Steamwhisk
+keeps its saved ID and campaign challenge. The first three forms are playable.

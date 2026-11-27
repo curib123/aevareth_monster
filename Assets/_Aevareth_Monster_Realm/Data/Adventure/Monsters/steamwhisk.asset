@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: steamwhisk
   DisplayName: Steamwhisk
-  FamilyDescription: Steamwhisk is a fire-and-water otter of the hybrid element,
-    growing through five distinct forms.
+  FamilyDescription: A two-colored fox that curls its tails into waves and flames.
   Element: 17
   UltimateRelicId: evolution-relic-twinfold-confluence
   SkillProgression:

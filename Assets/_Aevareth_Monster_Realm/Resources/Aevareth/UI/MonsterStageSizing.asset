@@ -322,6 +322,15 @@ MonoBehaviour:
   - Sprite: {fileID: 21300000, guid: 9a70258b299c6dc479d7988151f2c5c4, type: 3}
     Monster: {fileID: 11400000, guid: 90f492694400afc48a2e5a40b3ec50ff, type: 2}
     Stage: 5
+  - Sprite: {fileID: 21300000, guid: f2c6df910d44479db305c7ea039712c8, type: 3}
+    Monster: {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 16caabbb4ffc41a589f92bfface68af9, type: 3}
+    Monster: {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 3f218a7b20594add8a4a5e202380275d, type: 3}
+    Monster: {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    Stage: 3
   - Sprite: {fileID: 21300000, guid: cd3c7c60029791a45b6f737ebe4fa2ac, type: 3}
     Monster: {fileID: 11400000, guid: 04309ae4c138f8a45aeacdd1d6e43c77, type: 2}
     Stage: 1
@@ -346,6 +355,15 @@ MonoBehaviour:
   - Sprite: {fileID: -2690792559708188323, guid: 0fe6337f7aa7e4b4f8aac027ce79e785, type: 3}
     Monster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
     Stage: 5
+  - Sprite: {fileID: 21300000, guid: c9e838b47fbf444cbf031542c6386850, type: 3}
+    Monster: {fileID: 11400000, guid: b844fa30b08f433ea62b1f9232edb2d8, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 45a2a07493f94e21943ad279525b6f5e, type: 3}
+    Monster: {fileID: 11400000, guid: b844fa30b08f433ea62b1f9232edb2d8, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 7f54dedf012647a1953c1f0d53e4a220, type: 3}
+    Monster: {fileID: 11400000, guid: b844fa30b08f433ea62b1f9232edb2d8, type: 2}
+    Stage: 3
   - Sprite: {fileID: 21300000, guid: ae48475db210d4046954c6f317a96674, type: 3}
     Monster: {fileID: 11400000, guid: 3b534ceed55a2f64aa0bc82e2390e860, type: 2}
     Stage: 1
@@ -354,6 +372,15 @@ MonoBehaviour:
     Stage: 2
   - Sprite: {fileID: 21300000, guid: b088d0f7682515244814f07039051f85, type: 3}
     Monster: {fileID: 11400000, guid: 3b534ceed55a2f64aa0bc82e2390e860, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: bbcba47b6ee140f69da41b78261167c6, type: 3}
+    Monster: {fileID: 11400000, guid: 036283872fe344c282bfafd559dd50a2, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 2f16d39d6bff40a7bd6161449dee58ca, type: 3}
+    Monster: {fileID: 11400000, guid: 036283872fe344c282bfafd559dd50a2, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 9fa3f18b40ae4682b42d515867065f3b, type: 3}
+    Monster: {fileID: 11400000, guid: 036283872fe344c282bfafd559dd50a2, type: 2}
     Stage: 3
   - Sprite: {fileID: -2690792559708188323, guid: dfcab685c079e1d489b100e4d7013cf7, type: 3}
     Monster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
@@ -385,6 +412,15 @@ MonoBehaviour:
   - Sprite: {fileID: 135179344375432367, guid: 956e5834b3c4b924ab01d4b0b9599df7, type: 3}
     Monster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
     Stage: 5
+  - Sprite: {fileID: 21300000, guid: f0a773e4aa984f6d889abe0e93ab3e77, type: 3}
+    Monster: {fileID: 11400000, guid: c8b37e139ddd48379f72225c493a055e, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: ad51e4f73f7e457885376c2ac1e9d672, type: 3}
+    Monster: {fileID: 11400000, guid: c8b37e139ddd48379f72225c493a055e, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 952f1585299f421ba3358b6ef9e28d2f, type: 3}
+    Monster: {fileID: 11400000, guid: c8b37e139ddd48379f72225c493a055e, type: 2}
+    Stage: 3
   - Sprite: {fileID: 21300000, guid: 451f58c1f7544e48b3295871a98eb5fe, type: 3}
     Monster: {fileID: 11400000, guid: 75660eaa71ff441dad02120bed5f7140, type: 2}
     Stage: 1
@@ -424,6 +460,15 @@ MonoBehaviour:
   - Sprite: {fileID: -2690792559708188323, guid: 844598793330a3848b8b56d1393fcb2c, type: 3}
     Monster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
     Stage: 5
+  - Sprite: {fileID: 21300000, guid: d04fd62b08684b099db7ee85c8eb66e4, type: 3}
+    Monster: {fileID: 11400000, guid: 1c4e00850cb546d9a056cdd57eff56b2, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 33c5ce15f1c14bc5b138dd8c79766af4, type: 3}
+    Monster: {fileID: 11400000, guid: 1c4e00850cb546d9a056cdd57eff56b2, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 89e28a64956f49fda61716af82ec4d3f, type: 3}
+    Monster: {fileID: 11400000, guid: 1c4e00850cb546d9a056cdd57eff56b2, type: 2}
+    Stage: 3
   - Sprite: {fileID: -7813102268451743204, guid: d5b5e563a6ee8aa499dd4f5f19a536fd, type: 3}
     Monster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
     Stage: 1
@@ -454,6 +499,15 @@ MonoBehaviour:
   - Sprite: {fileID: 21300000, guid: 9a4fbee9a31eb7b458d89fd21dfcdd5b, type: 3}
     Monster: {fileID: 11400000, guid: d465fc92689b72049a6f210a05bb9db6, type: 2}
     Stage: 5
+  - Sprite: {fileID: 21300000, guid: f96bec6826b649bcad03bd3e6935592b, type: 3}
+    Monster: {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: c1b01203f36842088d25227269274cac, type: 3}
+    Monster: {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 23254c25e9e6439fa2b91d24be64abe6, type: 3}
+    Monster: {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    Stage: 3
   - Sprite: {fileID: -2690792559708188323, guid: e1db6941fa4ab5b4daa4cfc71da7e906, type: 3}
     Monster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
     Stage: 1
@@ -598,6 +652,15 @@ MonoBehaviour:
   - Sprite: {fileID: -2690792559708188323, guid: 62df61099ab1e344bbf72f4a64cd71fc, type: 3}
     Monster: {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
     Stage: 5
+  - Sprite: {fileID: 21300000, guid: 0b497a1c30d240d888dae649a199b817, type: 3}
+    Monster: {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 6e906692292c420b81126658b460822d, type: 3}
+    Monster: {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 62ee877532dc4d029c232e0d864ecdad, type: 3}
+    Monster: {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    Stage: 3
   - Sprite: {fileID: 21300000, guid: b1d6b5901117457587c143cf85d2a441, type: 3}
     Monster: {fileID: 11400000, guid: 3ab2f7e6f9ea4795a4b58f5b510586b6, type: 2}
     Stage: 1
@@ -838,6 +901,18 @@ MonoBehaviour:
   - Sprite: {fileID: -2690792559708188323, guid: 3ad3e25e914cb314489404a183270d97, type: 3}
     Monster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
     Stage: 5
+  - Sprite: {fileID: 21300000, guid: cd1a61549df54d93a955fde4da1016d0, type: 3}
+    Monster: {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 6f8ec7c92ff74b82833f844760387a20, type: 3}
+    Monster: {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: a942972cef514679b6d1dbf9face3327, type: 3}
+    Monster: {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 94a2a12b5f874f17b581d0ed523c9ed9, type: 3}
+    Monster: {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    Stage: 4
   - Sprite: {fileID: 21300000, guid: b55656a6522e4fa5ac981e847350991b, type: 3}
     Monster: {fileID: 11400000, guid: 92855daaf66649b584b9fda578e55611, type: 2}
     Stage: 1
@@ -925,6 +1000,15 @@ MonoBehaviour:
   - Sprite: {fileID: -2690792559708188323, guid: 08c590f4be3772e41b6e80bff275011b, type: 3}
     Monster: {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
     Stage: 5
+  - Sprite: {fileID: 21300000, guid: 0ff8aaa65d524f26995a5c6eb3fc3636, type: 3}
+    Monster: {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: c522b29543dc48109bbaed734f913d2e, type: 3}
+    Monster: {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 904264e012af45c4b070e9005131f610, type: 3}
+    Monster: {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    Stage: 3
   - Sprite: {fileID: 21300000, guid: ede39c8211a1db843bdd18792c48283a, type: 3}
     Monster: {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
     Stage: 1
@@ -985,6 +1069,15 @@ MonoBehaviour:
   - Sprite: {fileID: 21300000, guid: c0c585add2a741a48a521e7b1320dea8, type: 3}
     Monster: {fileID: 11400000, guid: 821beddcf2cf37b4f83e540fe026edec, type: 2}
     Stage: 5
+  - Sprite: {fileID: 21300000, guid: d9c3c23557db4173909820fc780ad180, type: 3}
+    Monster: {fileID: 11400000, guid: 522d14509b1e47b7a76339c159551536, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 44db1003c2a84081bcf1e9f9410fde0e, type: 3}
+    Monster: {fileID: 11400000, guid: 522d14509b1e47b7a76339c159551536, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 017c07513144497abbcc6bf8c554fd51, type: 3}
+    Monster: {fileID: 11400000, guid: 522d14509b1e47b7a76339c159551536, type: 2}
+    Stage: 3
   - Sprite: {fileID: 21300000, guid: aa7286844ca28074aa9932fa0b28db32, type: 3}
     Monster: {fileID: 11400000, guid: f60dd48421c448c468b0b2adec03f223, type: 2}
     Stage: 1
@@ -1039,6 +1132,15 @@ MonoBehaviour:
   - Sprite: {fileID: 21300000, guid: 10515fa76aa04356b2d156219017edbc, type: 3}
     Monster: {fileID: 11400000, guid: 2759d41a75584ca7b9364f75f66d0a36, type: 2}
     Stage: 3
+  - Sprite: {fileID: 21300000, guid: ec10e37eabca4d90b541d354f768d316, type: 3}
+    Monster: {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 52fe15d7139a400bb02fe079e66c297a, type: 3}
+    Monster: {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 7483b893e1594a2f8b86c1d7a2a1dd36, type: 3}
+    Monster: {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    Stage: 3
   - Sprite: {fileID: 21300000, guid: 4befb5ed3ce4baa45b1de7871eeb878b, type: 3}
     Monster: {fileID: 11400000, guid: 660b3f80ac4107e48b16fa7cca63c09c, type: 2}
     Stage: 1
@@ -1063,6 +1165,15 @@ MonoBehaviour:
   - Sprite: {fileID: -2690792559708188323, guid: d3dcd3c7be595654396129aa8a0d6324, type: 3}
     Monster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
     Stage: 5
+  - Sprite: {fileID: 21300000, guid: be9c972570864ef1b0d5d7f2c950d6f7, type: 3}
+    Monster: {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: f4ec0dd0dec54d0f9da1923b1394511e, type: 3}
+    Monster: {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 264ce782bbca4fc8b49716fb8db92812, type: 3}
+    Monster: {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    Stage: 3
   - Sprite: {fileID: 9207541054723020084, guid: 3cd0139b765a9aa49bfe992aeb99c146, type: 3}
     Monster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
     Stage: 1
@@ -1108,6 +1219,15 @@ MonoBehaviour:
   - Sprite: {fileID: 21300000, guid: 8c4abd31b890a88458e439adc289bae4, type: 3}
     Monster: {fileID: 11400000, guid: c804268f16f76f048915da24213753d4, type: 2}
     Stage: 5
+  - Sprite: {fileID: 21300000, guid: 28ec91c16e124263997153bd08b4731b, type: 3}
+    Monster: {fileID: 11400000, guid: 0f0b4c319acf48c2b2313ce3f96b7643, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 71755e43132849aa8ccc1984e4dd06d9, type: 3}
+    Monster: {fileID: 11400000, guid: 0f0b4c319acf48c2b2313ce3f96b7643, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 5df427aa8b73404dabdda6bf90603cd5, type: 3}
+    Monster: {fileID: 11400000, guid: 0f0b4c319acf48c2b2313ce3f96b7643, type: 2}
+    Stage: 3
   - Sprite: {fileID: -2690792559708188323, guid: ee296c677b5c6e746b31debf5c60daac, type: 3}
     Monster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
     Stage: 1
@@ -1213,6 +1333,24 @@ MonoBehaviour:
   - Sprite: {fileID: -2690792559708188323, guid: a4b58fc0fe0274348b20a39d66ef1524, type: 3}
     Monster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
     Stage: 5
+  - Sprite: {fileID: 21300000, guid: 711f7539a6d74be9b850df179eb42e5a, type: 3}
+    Monster: {fileID: 11400000, guid: 5ea488131bff48d5bdb9eccaf4a95af2, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 314d9de5b8ca49279a370e8c59771733, type: 3}
+    Monster: {fileID: 11400000, guid: 5ea488131bff48d5bdb9eccaf4a95af2, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 1308d40eeb944038a145395b26283e9c, type: 3}
+    Monster: {fileID: 11400000, guid: 5ea488131bff48d5bdb9eccaf4a95af2, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: b41e35e853f04fbcaff50a060abe12d0, type: 3}
+    Monster: {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 20b08f50378e4f2abfc09cbf7f84c346, type: 3}
+    Monster: {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 3ccb2b75e67c4a368da60c74920fcf6b, type: 3}
+    Monster: {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    Stage: 3
   - Sprite: {fileID: 21300000, guid: 9c7415ff32c7b9649a34b6c0fc536ec6, type: 3}
     Monster: {fileID: 11400000, guid: c5a09baf73300c84ebc1d5d39748fec3, type: 2}
     Stage: 1
@@ -1228,6 +1366,15 @@ MonoBehaviour:
   - Sprite: {fileID: 21300000, guid: 5b161ac841912144199a1294471ddc82, type: 3}
     Monster: {fileID: 11400000, guid: c5a09baf73300c84ebc1d5d39748fec3, type: 2}
     Stage: 5
+  - Sprite: {fileID: 21300000, guid: 9a89fb5c0f8849408d5e0467a2d1b7b5, type: 3}
+    Monster: {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 2fcc75a357b147789def1556aa9779b6, type: 3}
+    Monster: {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 6294b760f0e3439988ace780bc4f43f9, type: 3}
+    Monster: {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    Stage: 3
   - Sprite: {fileID: -2690792559708188323, guid: 0971af18eafd0934ca42ff54618a322e, type: 3}
     Monster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
     Stage: 1
@@ -1381,6 +1528,15 @@ MonoBehaviour:
   - Sprite: {fileID: -2690792559708188323, guid: c4ec0865f425e6e48a89f3d385883254, type: 3}
     Monster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
     Stage: 5
+  - Sprite: {fileID: 21300000, guid: 0415665674d149f2a729248ca36cbb72, type: 3}
+    Monster: {fileID: 11400000, guid: 12840ad3a9d34a4dbd535b9f0396a42f, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 1403943a041249e5a61226de3ff0130c, type: 3}
+    Monster: {fileID: 11400000, guid: 12840ad3a9d34a4dbd535b9f0396a42f, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: d502e0283c484a36a5a9c33660936293, type: 3}
+    Monster: {fileID: 11400000, guid: 12840ad3a9d34a4dbd535b9f0396a42f, type: 2}
+    Stage: 3
   - Sprite: {fileID: 21300000, guid: 028d4aef163cbc546aef4bf9691376bd, type: 3}
     Monster: {fileID: 11400000, guid: 18a4559ab1a895e4d87b64103c54c9c3, type: 2}
     Stage: 1

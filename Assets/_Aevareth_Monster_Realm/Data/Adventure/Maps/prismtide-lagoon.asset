@@ -33,7 +33,12 @@ MonoBehaviour:
   CommonWildOffencePercent: 100
   ChallengeBudgets: []
   EncounterPool:
+  - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+  - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+  - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+  - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
   - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+  - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
   Nodes:
   - Id: arrival
     Title: Arrival
@@ -233,6 +238,252 @@ MonoBehaviour:
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
+  - Id: habitat-prismwyrm
+    Title: Prismwyrm Habitat
+    Position: {x: 0.17160326, y: 0.5}
+    FieldPosition: {x: 0.17160326, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/habitat-prismwyrm
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 1
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    WildEvolutionStageWeights:
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 82
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: habitat-shrineback
+    Title: Shrineback Habitat
+    Position: {x: 0.2414402, y: 0.5}
+    FieldPosition: {x: 0.2414402, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/habitat-shrineback
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 1
+    WildPool:
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    WildEvolutionStageWeights:
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 83
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: habitat-coralaria
+    Title: Coralaria Habitat
+    Position: {x: 0.32649457, y: 0.5}
+    FieldPosition: {x: 0.32649457, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/habitat-coralaria
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 1
+    WildPool:
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    WildEvolutionStageWeights:
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 84
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: habitat-tidepelt
+    Title: Tidepelt Habitat
+    Position: {x: 0.447962, y: 0.5}
+    FieldPosition: {x: 0.447962, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/habitat-tidepelt
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 1
+    WildPool:
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    WildEvolutionStageWeights:
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 85
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: habitat-finflare
+    Title: Finflare Habitat
+    Position: {x: 0.53301626, y: 0.5}
+    FieldPosition: {x: 0.53301626, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/habitat-finflare
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 1
+    WildPool:
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    WildEvolutionStageWeights:
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 86
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: habitat-inkspire
+    Title: Inkspire Habitat
+    Position: {x: 0.61046195, y: 0.5}
+    FieldPosition: {x: 0.61046195, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/habitat-inkspire
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 1
+    WildPool:
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights:
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 87
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
   Routes: []
   FieldRoutes: []
   AdventureChapter: 

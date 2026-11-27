@@ -34,6 +34,10 @@ MonoBehaviour:
   ChallengeBudgets: []
   EncounterPool:
   - {fileID: 11400000, guid: df4a79fc5e9a3b741a3fa61d2c299de8, type: 2}
+  - {fileID: 11400000, guid: 12840ad3a9d34a4dbd535b9f0396a42f, type: 2}
+  - {fileID: 11400000, guid: 0f0b4c319acf48c2b2313ce3f96b7643, type: 2}
+  - {fileID: 11400000, guid: 1c4e00850cb546d9a056cdd57eff56b2, type: 2}
+  - {fileID: 11400000, guid: 522d14509b1e47b7a76339c159551536, type: 2}
   Nodes:
   - Id: arrival
     Title: Arrival
@@ -233,6 +237,211 @@ MonoBehaviour:
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
+  - Id: habitat-thunderbough
+    Title: Thunderbough Habitat
+    Position: {x: 0.17160326, y: 0.5}
+    FieldPosition: {x: 0.17160326, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: stormroot-wilds/habitat-thunderbough
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 1
+    WildPool:
+    - {fileID: 11400000, guid: df4a79fc5e9a3b741a3fa61d2c299de8, type: 2}
+    WildEvolutionStageWeights:
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 87
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: habitat-voltgrove
+    Title: Voltgrove Habitat
+    Position: {x: 0.215625, y: 0.5}
+    FieldPosition: {x: 0.215625, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: stormroot-wilds/habitat-voltgrove
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 1
+    WildPool:
+    - {fileID: 11400000, guid: 12840ad3a9d34a4dbd535b9f0396a42f, type: 2}
+    WildEvolutionStageWeights:
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 88
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: habitat-sparkbloom
+    Title: Sparkbloom Habitat
+    Position: {x: 0.37812498, y: 0.5}
+    FieldPosition: {x: 0.37812498, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: stormroot-wilds/habitat-sparkbloom
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 1
+    WildPool:
+    - {fileID: 11400000, guid: 0f0b4c319acf48c2b2313ce3f96b7643, type: 2}
+    WildEvolutionStageWeights:
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 89
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: habitat-flashplume
+    Title: Flashplume Habitat
+    Position: {x: 0.5254076, y: 0.5}
+    FieldPosition: {x: 0.5254076, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: stormroot-wilds/habitat-flashplume
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 1
+    WildPool:
+    - {fileID: 11400000, guid: 1c4e00850cb546d9a056cdd57eff56b2, type: 2}
+    WildEvolutionStageWeights:
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 90
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: habitat-rootshock
+    Title: Rootshock Habitat
+    Position: {x: 0.61046195, y: 0.5}
+    FieldPosition: {x: 0.61046195, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: stormroot-wilds/habitat-rootshock
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 1
+    WildPool:
+    - {fileID: 11400000, guid: 522d14509b1e47b7a76339c159551536, type: 2}
+    WildEvolutionStageWeights:
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 91
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
   Routes: []
   FieldRoutes: []
   AdventureChapter: 

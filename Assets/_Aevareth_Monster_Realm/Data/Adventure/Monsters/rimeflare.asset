@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: rimeflare
   DisplayName: Rimeflare
-  FamilyDescription: Rimeflare is a fire-and-ice fox of the hybrid element, growing
-    through five distinct forms.
+  FamilyDescription: A fox whose mane flickers with fire while frost gathers along its tails.
   Element: 17
   UltimateRelicId: evolution-relic-emberfrost-rift
   SkillProgression:

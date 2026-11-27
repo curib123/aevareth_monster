@@ -1,0 +1,500 @@
+{
+  "worldId": "stormroot-wilds",
+  "originalFile": "Electric Forest Evolution Compendium.png",
+  "source": "electric-forest-evolution-compendium.png",
+  "sha256": "4b47d37baa7697c8a301542580d2fc25447aec9b0aba09800102f5a28ac72600",
+  "families": [
+    {
+      "id": "thunderbough",
+      "stage": 1,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.9496994018554688,
+      "visibleBounds": [
+        256,
+        563,
+        512,
+        832
+      ],
+      "sha256": "0c7bd51da9f00d3abac19241e05f90376b31f91bf85de7157ef0f8e967ae16a5",
+      "sourceVisibleBounds": [
+        233,
+        9,
+        415,
+        201
+      ],
+      "canvasVisibleBounds": [
+        260,
+        566,
+        508,
+        828
+      ],
+      "detachedEffectCount": 0
+    },
+    {
+      "id": "thunderbough",
+      "stage": 2,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.9368387858072916,
+      "visibleBounds": [
+        223,
+        555,
+        544,
+        830
+      ],
+      "sha256": "a017148e63173bae5decdd001c45ef7396a152891635c0e7c7ef0cf225f013c7",
+      "sourceVisibleBounds": [
+        572,
+        4,
+        803,
+        202
+      ],
+      "canvasVisibleBounds": [
+        226,
+        558,
+        540,
+        828
+      ],
+      "detachedEffectCount": 0
+    },
+    {
+      "id": "thunderbough",
+      "stage": 3,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.8917872111002604,
+      "visibleBounds": [
+        110,
+        552,
+        657,
+        831
+      ],
+      "sha256": "eafc4277942356b448f394064fef03a90dc9639a96bd7ffbd23d6029bea62a2f",
+      "sourceVisibleBounds": [
+        932,
+        0,
+        1330,
+        203
+      ],
+      "canvasVisibleBounds": [
+        111,
+        552,
+        653,
+        828
+      ],
+      "detachedEffectCount": 1
+    },
+    {
+      "id": "voltgrove",
+      "stage": 1,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.9575513203938802,
+      "visibleBounds": [
+        256,
+        620,
+        512,
+        831
+      ],
+      "sha256": "43948caf7f7af1ee4411265d450b384900a9a2b5482d6b5235b4c5edb008ea43",
+      "sourceVisibleBounds": [
+        242,
+        221,
+        426,
+        372
+      ],
+      "canvasVisibleBounds": [
+        259,
+        623,
+        509,
+        828
+      ],
+      "detachedEffectCount": 0
+    },
+    {
+      "id": "voltgrove",
+      "stage": 2,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.925378163655599,
+      "visibleBounds": [
+        184,
+        608,
+        584,
+        831
+      ],
+      "sha256": "c1b16dcd899548f2a8f4d87d299c10c863509ce850f24631a0fbadac5b8ad6d2",
+      "sourceVisibleBounds": [
+        548,
+        212,
+        837,
+        372
+      ],
+      "canvasVisibleBounds": [
+        187,
+        611,
+        580,
+        828
+      ],
+      "detachedEffectCount": 0
+    },
+    {
+      "id": "voltgrove",
+      "stage": 3,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.8835627237955729,
+      "visibleBounds": [
+        118,
+        594,
+        650,
+        832
+      ],
+      "sha256": "355273816638cfe93e47a1b1076f5d21f26c9281abd8c242c5fd2d861d4d7dc0",
+      "sourceVisibleBounds": [
+        945,
+        205,
+        1332,
+        374
+      ],
+      "canvasVisibleBounds": [
+        121,
+        598,
+        647,
+        828
+      ],
+      "detachedEffectCount": 0
+    },
+    {
+      "id": "sparkbloom",
+      "stage": 1,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.9635442097981771,
+      "visibleBounds": [
+        279,
+        615,
+        488,
+        831
+      ],
+      "sha256": "7bd973bd2f72060b3a2be7f1b68ce0c4c942c953d59307466a8f05d1eee441aa",
+      "sourceVisibleBounds": [
+        253,
+        406,
+        403,
+        560
+      ],
+      "canvasVisibleBounds": [
+        282,
+        619,
+        485,
+        828
+      ],
+      "detachedEffectCount": 0
+    },
+    {
+      "id": "sparkbloom",
+      "stage": 2,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.9244066874186198,
+      "visibleBounds": [
+        212,
+        576,
+        555,
+        832
+      ],
+      "sha256": "845fb2b04a951bb51ad94dd8bd9955d8b99fd24e66b9b3f68011fc91847d8b28",
+      "sourceVisibleBounds": [
+        541,
+        380,
+        789,
+        562
+      ],
+      "canvasVisibleBounds": [
+        215,
+        579,
+        552,
+        828
+      ],
+      "detachedEffectCount": 0
+    },
+    {
+      "id": "sparkbloom",
+      "stage": 3,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.8714027404785156,
+      "visibleBounds": [
+        110,
+        562,
+        658,
+        831
+      ],
+      "sha256": "4c877aa865ec0c0305799c24448806683deb447e9aa8ba66fe70ce6d17b9dc16",
+      "sourceVisibleBounds": [
+        928,
+        370,
+        1327,
+        563
+      ],
+      "canvasVisibleBounds": [
+        113,
+        566,
+        655,
+        828
+      ],
+      "detachedEffectCount": 0
+    },
+    {
+      "id": "flashplume",
+      "stage": 1,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.9585444132486979,
+      "visibleBounds": [
+        267,
+        585,
+        501,
+        831
+      ],
+      "sha256": "9aae00d4b040135e648b227781b7b2ddfac04c598654649f657911704f4ea7f6",
+      "sourceVisibleBounds": [
+        242,
+        583,
+        409,
+        759
+      ],
+      "canvasVisibleBounds": [
+        270,
+        589,
+        497,
+        828
+      ],
+      "detachedEffectCount": 0
+    },
+    {
+      "id": "flashplume",
+      "stage": 2,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.9080530802408854,
+      "visibleBounds": [
+        169,
+        574,
+        599,
+        832
+      ],
+      "sha256": "a9911833b82b635c6c50c2fe7391ef421edb2bebf1fde5d66c98415690bc5674",
+      "sourceVisibleBounds": [
+        526,
+        575,
+        838,
+        759
+      ],
+      "canvasVisibleBounds": [
+        172,
+        578,
+        596,
+        828
+      ],
+      "detachedEffectCount": 0
+    },
+    {
+      "id": "flashplume",
+      "stage": 3,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.84796142578125,
+      "visibleBounds": [
+        64,
+        520,
+        703,
+        831
+      ],
+      "sha256": "3c37578bf1c5be7e7b46400d0c2709a16237c7b82ada5361fab70bfac7194df3",
+      "sourceVisibleBounds": [
+        905,
+        545,
+        1371,
+        769
+      ],
+      "canvasVisibleBounds": [
+        67,
+        524,
+        700,
+        828
+      ],
+      "detachedEffectCount": 3
+    },
+    {
+      "id": "rootshock",
+      "stage": 1,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.9432017008463541,
+      "visibleBounds": [
+        247,
+        579,
+        520,
+        832
+      ],
+      "sha256": "024584ace935fdd7f03197f7dccf7467819f6adc7925b95c8aa43efec2b0ee35",
+      "sourceVisibleBounds": [
+        217,
+        799,
+        413,
+        980
+      ],
+      "canvasVisibleBounds": [
+        249,
+        582,
+        517,
+        828
+      ],
+      "detachedEffectCount": 0
+    },
+    {
+      "id": "rootshock",
+      "stage": 2,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.900061289469401,
+      "visibleBounds": [
+        192,
+        530,
+        576,
+        831
+      ],
+      "sha256": "c542e4caa14def549d5d42ed0782e985d938068d7521688944b96dadaea039da",
+      "sourceVisibleBounds": [
+        528,
+        767,
+        805,
+        984
+      ],
+      "canvasVisibleBounds": [
+        195,
+        533,
+        572,
+        828
+      ],
+      "detachedEffectCount": 0
+    },
+    {
+      "id": "rootshock",
+      "stage": 3,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.8041165669759115,
+      "visibleBounds": [
+        56,
+        491,
+        712,
+        831
+      ],
+      "sha256": "2b3e54bcd5ab9e38979e4764a47d88f92a8757951b26961083b9233d7f38cdbe",
+      "sourceVisibleBounds": [
+        902,
+        757,
+        1380,
+        1003
+      ],
+      "canvasVisibleBounds": [
+        58,
+        493,
+        709,
+        828
+      ],
+      "detachedEffectCount": 0
+    }
+  ],
+  "sourceSize": [
+    1536,
+    1024
+  ],
+  "canvasSize": [
+    768,
+    1024
+  ],
+  "groundY": 828,
+  "bodyAlpha": 112,
+  "edgeRadius": 3.0,
+  "scale": 1.36
+}

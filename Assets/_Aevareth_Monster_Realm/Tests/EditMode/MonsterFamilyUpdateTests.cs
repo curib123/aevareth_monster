@@ -56,6 +56,26 @@ namespace Aevareth.Tests.EditMode
                 new[] { "cogwyrm", "bronzetalon", "hammerclad", "rivetsnout", "anviljack" },
                 new[] { "Cogwyrm", "Bronzetalon", "Hammerclad", "Rivetsnout", "Anviljack" });
 
+        [Test] public void EmberfrostWildRosterUsesSavedHabitatActorsAndStartsBattles() =>
+            CheckWildRoster("emberfrost-rift", MapElement.Hybrid, "rimeflare",
+                new[] { "rimeflare", "frostmane", "torchfrost", "rimecoil", "snowbrand" },
+                new[] { "Rimeflare", "Frostmane", "Torchfrost", "Rimecoil", "Snowbrand" });
+
+        [Test] public void PrismtideWildRosterUsesSavedHabitatActorsAndStartsBattles() =>
+            CheckWildRoster("prismtide-lagoon", MapElement.Hybrid, "finflare",
+                new[] { "prismwyrm", "shrineback", "coralaria", "tidepelt", "finflare", "inkspire" },
+                new[] { "Prismwyrm", "Shrineback", "Coralaria", "Tidepelt", "Finflare", "Inkspire" });
+
+        [Test] public void StormrootWildRosterUsesSavedHabitatActorsAndStartsBattles() =>
+            CheckWildRoster("stormroot-wilds", MapElement.Hybrid, "thunderbough",
+                new[] { "thunderbough", "voltgrove", "sparkbloom", "flashplume", "rootshock" },
+                new[] { "Thunderbough", "Voltgrove", "Sparkbloom", "Flashplume", "Rootshock" });
+
+        [Test] public void TwinfoldWildRosterUsesSavedHabitatActorsAndStartsBattles() =>
+            CheckWildRoster("twinfold-confluence", MapElement.Hybrid, "steamwhisk",
+                new[] { "dualtalon", "equinohart", "steamwhisk", "duodawn", "tidegem" },
+                new[] { "Dualtalon", "Equinohart", "Steamwhisk", "Duodawn", "Tidegem" });
+
         private static void CheckWildRoster(string worldId, MapElement element, string challenger, string[] ids, string[] names)
         {
             const string root = "Assets/_Aevareth_Monster_Realm/";
@@ -164,7 +184,7 @@ namespace Aevareth.Tests.EditMode
             const string root = "Assets/_Aevareth_Monster_Realm/";
             var production = ElementalWorldContent.ReadProductionMonsters();
             var expansion = production.Where(entry => !string.IsNullOrEmpty(entry.worldId)).ToArray();
-            Assert.That(expansion, Has.Length.EqualTo(47));
+            Assert.That(expansion, Has.Length.EqualTo(64));
             Assert.That(expansion.Select(entry => entry.worldId).Distinct().Count(), Is.EqualTo(15));
             var worlds = RealmAdventureCatalog.Load().Worlds;
             Assert.That(worlds.All(map => map.EncounterPool.Length > 0), Is.True);

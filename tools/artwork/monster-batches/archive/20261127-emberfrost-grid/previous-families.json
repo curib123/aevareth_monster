@@ -1,0 +1,373 @@
+[
+  {
+    "id": "rimeflare",
+    "finalStage": 5,
+    "ready": true,
+    "stages": [
+      {
+        "stage": 1,
+        "isFinal": false,
+        "evolvesTo": 2,
+        "name": "Rimeflare",
+        "title": "Rift Kit",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_1/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_1/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_1/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9598426818847656,
+            "visibleBounds": [
+              278,
+              605,
+              488,
+              828
+            ],
+            "sha256": "30448d4a8a3d1fd39af33a2122a775868c4c26f6490ceab0677f3f743ea9425a",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_1/front.png",
+            "spriteName": "rimeflare_Stage01"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9598426818847656,
+            "visibleBounds": [
+              278,
+              605,
+              488,
+              828
+            ],
+            "sha256": "30448d4a8a3d1fd39af33a2122a775868c4c26f6490ceab0677f3f743ea9425a",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_1/front.png",
+            "spriteName": "rimeflare_Stage01"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9598426818847656,
+            "visibleBounds": [
+              278,
+              605,
+              488,
+              828
+            ],
+            "sha256": "30448d4a8a3d1fd39af33a2122a775868c4c26f6490ceab0677f3f743ea9425a",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_1/front.png",
+            "spriteName": "rimeflare_Stage01"
+          }
+        }
+      },
+      {
+        "stage": 2,
+        "isFinal": false,
+        "evolvesTo": 3,
+        "name": "Rimeflare",
+        "title": "Ember Runner",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_2/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_2/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_2/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.941076914469401,
+            "visibleBounds": [
+              234,
+              524,
+              533,
+              828
+            ],
+            "sha256": "e464dd49e6e744a2d8b09ac5bedc523f26aabedee6962116ca39402f4497a3dd",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_2/front.png",
+            "spriteName": "rimeflare_Stage02"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.941076914469401,
+            "visibleBounds": [
+              234,
+              524,
+              533,
+              828
+            ],
+            "sha256": "e464dd49e6e744a2d8b09ac5bedc523f26aabedee6962116ca39402f4497a3dd",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_2/front.png",
+            "spriteName": "rimeflare_Stage02"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.941076914469401,
+            "visibleBounds": [
+              234,
+              524,
+              533,
+              828
+            ],
+            "sha256": "e464dd49e6e744a2d8b09ac5bedc523f26aabedee6962116ca39402f4497a3dd",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_2/front.png",
+            "spriteName": "rimeflare_Stage02"
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "isFinal": false,
+        "evolvesTo": 4,
+        "name": "Rimeflare",
+        "title": "Froststalker",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_3/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_3/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_3/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9004402160644531,
+            "visibleBounds": [
+              177,
+              487,
+              591,
+              828
+            ],
+            "sha256": "9134427d4ed804236000c17a7394fda80b4a3a68ea1f6167d1709ed5b6839697",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_3/front.png",
+            "spriteName": "rimeflare_Stage03"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9004402160644531,
+            "visibleBounds": [
+              177,
+              487,
+              591,
+              828
+            ],
+            "sha256": "9134427d4ed804236000c17a7394fda80b4a3a68ea1f6167d1709ed5b6839697",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_3/front.png",
+            "spriteName": "rimeflare_Stage03"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9004402160644531,
+            "visibleBounds": [
+              177,
+              487,
+              591,
+              828
+            ],
+            "sha256": "9134427d4ed804236000c17a7394fda80b4a3a68ea1f6167d1709ed5b6839697",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_3/front.png",
+            "spriteName": "rimeflare_Stage03"
+          }
+        }
+      },
+      {
+        "stage": 4,
+        "isFinal": false,
+        "evolvesTo": 5,
+        "name": "Rimeflare",
+        "title": "Rime Crest",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_4/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_4/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_4/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8115641276041666,
+            "visibleBounds": [
+              122,
+              367,
+              646,
+              828
+            ],
+            "sha256": "27bcccbf66c135019ee48579d928bd6b49888eaa524d2d8660c2ce1472d0ac7c",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_4/front.png",
+            "spriteName": "rimeflare_Stage04"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8115641276041666,
+            "visibleBounds": [
+              122,
+              367,
+              646,
+              828
+            ],
+            "sha256": "27bcccbf66c135019ee48579d928bd6b49888eaa524d2d8660c2ce1472d0ac7c",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_4/front.png",
+            "spriteName": "rimeflare_Stage04"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8115641276041666,
+            "visibleBounds": [
+              122,
+              367,
+              646,
+              828
+            ],
+            "sha256": "27bcccbf66c135019ee48579d928bd6b49888eaa524d2d8660c2ce1472d0ac7c",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_4/front.png",
+            "spriteName": "rimeflare_Stage04"
+          }
+        }
+      },
+      {
+        "stage": 5,
+        "isFinal": true,
+        "evolvesTo": null,
+        "name": "Rimeflare",
+        "title": "Rift Fox",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_5/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_5/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_5/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.6611099243164062,
+            "visibleBounds": [
+              88,
+              191,
+              680,
+              827
+            ],
+            "sha256": "17b5edcd57537d1e44c250e7ededd5d9991cf78661e246b64ca623ca37a1920a",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_5/front.png",
+            "spriteName": "rimeflare_Stage05"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.6611099243164062,
+            "visibleBounds": [
+              88,
+              191,
+              680,
+              827
+            ],
+            "sha256": "17b5edcd57537d1e44c250e7ededd5d9991cf78661e246b64ca623ca37a1920a",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_5/front.png",
+            "spriteName": "rimeflare_Stage05"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.6611099243164062,
+            "visibleBounds": [
+              88,
+              191,
+              680,
+              827
+            ],
+            "sha256": "17b5edcd57537d1e44c250e7ededd5d9991cf78661e246b64ca623ca37a1920a",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeflare/stage_5/front.png",
+            "spriteName": "rimeflare_Stage05"
+          }
+        }
+      }
+    ],
+    "name": "Rimeflare",
+    "identitySource": "tools/artwork/common-world-families/emberfrost-rift.png",
+    "element": "hybrid",
+    "worldId": "emberfrost-rift"
+  }
+]

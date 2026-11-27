@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: finflare
   DisplayName: Finflare
-  FamilyDescription: Finflare is a rainbow-finned lagoon drake of the hybrid element,
-    growing through five distinct forms.
+  FamilyDescription: A bright-finned whale that carries waterfalls along its back.
   Element: 17
   UltimateRelicId: evolution-relic-prismtide-lagoon
   SkillProgression:

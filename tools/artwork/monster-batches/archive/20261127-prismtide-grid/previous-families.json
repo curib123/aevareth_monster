@@ -1,0 +1,373 @@
+[
+  {
+    "id": "finflare",
+    "finalStage": 5,
+    "ready": true,
+    "stages": [
+      {
+        "stage": 1,
+        "isFinal": false,
+        "evolvesTo": 2,
+        "name": "Finflare",
+        "title": "Lagoon Pup",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_1/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_1/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_1/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9610150655110677,
+            "visibleBounds": [
+              266,
+              623,
+              502,
+              827
+            ],
+            "sha256": "c6a35495d82e991c205a2cd8d8a5e86ab708cf18158e7eb12815499d198be77b",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_1/front.png",
+            "spriteName": "finflare_Stage01"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9610150655110677,
+            "visibleBounds": [
+              266,
+              623,
+              502,
+              827
+            ],
+            "sha256": "c6a35495d82e991c205a2cd8d8a5e86ab708cf18158e7eb12815499d198be77b",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_1/front.png",
+            "spriteName": "finflare_Stage01"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9610150655110677,
+            "visibleBounds": [
+              266,
+              623,
+              502,
+              827
+            ],
+            "sha256": "c6a35495d82e991c205a2cd8d8a5e86ab708cf18158e7eb12815499d198be77b",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_1/front.png",
+            "spriteName": "finflare_Stage01"
+          }
+        }
+      },
+      {
+        "stage": 2,
+        "isFinal": false,
+        "evolvesTo": 3,
+        "name": "Finflare",
+        "title": "Prism Skipper",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_2/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_2/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_2/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9285469055175781,
+            "visibleBounds": [
+              202,
+              501,
+              566,
+              828
+            ],
+            "sha256": "2567bef5a52292d39cf1527eae4adb2efd5e063be5599cd56e3bcd5e84d9adee",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_2/front.png",
+            "spriteName": "finflare_Stage02"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9285469055175781,
+            "visibleBounds": [
+              202,
+              501,
+              566,
+              828
+            ],
+            "sha256": "2567bef5a52292d39cf1527eae4adb2efd5e063be5599cd56e3bcd5e84d9adee",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_2/front.png",
+            "spriteName": "finflare_Stage02"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9285469055175781,
+            "visibleBounds": [
+              202,
+              501,
+              566,
+              828
+            ],
+            "sha256": "2567bef5a52292d39cf1527eae4adb2efd5e063be5599cd56e3bcd5e84d9adee",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_2/front.png",
+            "spriteName": "finflare_Stage02"
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "isFinal": false,
+        "evolvesTo": 4,
+        "name": "Finflare",
+        "title": "Tide Glider",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_3/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_3/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_3/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8640899658203125,
+            "visibleBounds": [
+              151,
+              448,
+              616,
+              827
+            ],
+            "sha256": "a3271cca6c8a87c6dc021f6dea8096300980bae9984660fa5213041bed4cf036",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_3/front.png",
+            "spriteName": "finflare_Stage03"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8640899658203125,
+            "visibleBounds": [
+              151,
+              448,
+              616,
+              827
+            ],
+            "sha256": "a3271cca6c8a87c6dc021f6dea8096300980bae9984660fa5213041bed4cf036",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_3/front.png",
+            "spriteName": "finflare_Stage03"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8640899658203125,
+            "visibleBounds": [
+              151,
+              448,
+              616,
+              827
+            ],
+            "sha256": "a3271cca6c8a87c6dc021f6dea8096300980bae9984660fa5213041bed4cf036",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_3/front.png",
+            "spriteName": "finflare_Stage03"
+          }
+        }
+      },
+      {
+        "stage": 4,
+        "isFinal": false,
+        "evolvesTo": 5,
+        "name": "Finflare",
+        "title": "Rainbow Crest",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_4/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_4/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_4/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.801642100016276,
+            "visibleBounds": [
+              110,
+              343,
+              656,
+              827
+            ],
+            "sha256": "7c6e587605e7ad5e3bb759bf21d0c5c0f35a81465490be15b0b5747751457f82",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_4/front.png",
+            "spriteName": "finflare_Stage04"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.801642100016276,
+            "visibleBounds": [
+              110,
+              343,
+              656,
+              827
+            ],
+            "sha256": "7c6e587605e7ad5e3bb759bf21d0c5c0f35a81465490be15b0b5747751457f82",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_4/front.png",
+            "spriteName": "finflare_Stage04"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.801642100016276,
+            "visibleBounds": [
+              110,
+              343,
+              656,
+              827
+            ],
+            "sha256": "7c6e587605e7ad5e3bb759bf21d0c5c0f35a81465490be15b0b5747751457f82",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_4/front.png",
+            "spriteName": "finflare_Stage04"
+          }
+        }
+      },
+      {
+        "stage": 5,
+        "isFinal": true,
+        "evolvesTo": null,
+        "name": "Finflare",
+        "title": "Prismtide Drake",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_5/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_5/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_5/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.685021718343099,
+            "visibleBounds": [
+              93,
+              166,
+              669,
+              828
+            ],
+            "sha256": "732ade468fc1898d7918236ccf0869e87cacebb77dc79e9632d8cd3a3dc04c5b",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_5/front.png",
+            "spriteName": "finflare_Stage05"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.685021718343099,
+            "visibleBounds": [
+              93,
+              166,
+              669,
+              828
+            ],
+            "sha256": "732ade468fc1898d7918236ccf0869e87cacebb77dc79e9632d8cd3a3dc04c5b",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_5/front.png",
+            "spriteName": "finflare_Stage05"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.685021718343099,
+            "visibleBounds": [
+              93,
+              166,
+              669,
+              828
+            ],
+            "sha256": "732ade468fc1898d7918236ccf0869e87cacebb77dc79e9632d8cd3a3dc04c5b",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/finflare/stage_5/front.png",
+            "spriteName": "finflare_Stage05"
+          }
+        }
+      }
+    ],
+    "name": "Finflare",
+    "identitySource": "tools/artwork/common-world-families/prismtide-lagoon.png",
+    "element": "hybrid",
+    "worldId": "prismtide-lagoon"
+  }
+]
