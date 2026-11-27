@@ -34,6 +34,10 @@ MonoBehaviour:
   ChallengeBudgets: []
   EncounterPool:
   - {fileID: 11400000, guid: f60dd48421c448c468b0b2adec03f223, type: 2}
+  - {fileID: 11400000, guid: cc05026594fd4e76b9d9fe602f5ef332, type: 2}
+  - {fileID: 11400000, guid: 75660eaa71ff441dad02120bed5f7140, type: 2}
+  - {fileID: 11400000, guid: d87ae97163164ba3b30c244307f12214, type: 2}
+  - {fileID: 11400000, guid: b4290cd6261b4d3b81cbdf58586f06c2, type: 2}
   Nodes:
   - Id: arrival
     Title: Arrival
@@ -196,7 +200,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: guardian
-    Title: Sapphirlynx Challenge
+    Title: Sapphirhare Challenge
     Position: {x: 0.88, y: 0.5}
     FieldPosition: {x: 0.88, y: 0.5}
     Trigger: 4
@@ -233,6 +237,211 @@ MonoBehaviour:
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
+  - Id: habitat-sapphirlynx
+    Title: Sapphirhare Habitat
+    Position: {x: 0.17160326, y: 0.5}
+    FieldPosition: {x: 0.17160326, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: sapphire-spires/habitat-sapphirlynx
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 1
+    WildPool:
+    - {fileID: 11400000, guid: f60dd48421c448c468b0b2adec03f223, type: 2}
+    WildEvolutionStageWeights:
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 51
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: habitat-geodepaw
+    Title: Geodepaw Habitat
+    Position: {x: 0.2414402, y: 0.5}
+    FieldPosition: {x: 0.2414402, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: sapphire-spires/habitat-geodepaw
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 1
+    WildPool:
+    - {fileID: 11400000, guid: cc05026594fd4e76b9d9fe602f5ef332, type: 2}
+    WildEvolutionStageWeights:
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 52
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: habitat-facetwing
+    Title: Facetwing Habitat
+    Position: {x: 0.37812498, y: 0.5}
+    FieldPosition: {x: 0.37812498, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: sapphire-spires/habitat-facetwing
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 1
+    WildPool:
+    - {fileID: 11400000, guid: 75660eaa71ff441dad02120bed5f7140, type: 2}
+    WildEvolutionStageWeights:
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 53
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: habitat-quartzdrake
+    Title: Quartzdrake Habitat
+    Position: {x: 0.5254076, y: 0.5}
+    FieldPosition: {x: 0.5254076, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: sapphire-spires/habitat-quartzdrake
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 1
+    WildPool:
+    - {fileID: 11400000, guid: d87ae97163164ba3b30c244307f12214, type: 2}
+    WildEvolutionStageWeights:
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 54
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: habitat-opalume
+    Title: Opalume Habitat
+    Position: {x: 0.61046195, y: 0.5}
+    FieldPosition: {x: 0.61046195, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: sapphire-spires/habitat-opalume
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 1
+    WildPool:
+    - {fileID: 11400000, guid: b4290cd6261b4d3b81cbdf58586f06c2, type: 2}
+    WildEvolutionStageWeights:
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 55
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
   Routes: []
   FieldRoutes: []
   AdventureChapter: 

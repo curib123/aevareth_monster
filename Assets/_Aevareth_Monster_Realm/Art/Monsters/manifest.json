@@ -11,15 +11,15 @@
     "canonical": "three-quarter side view, facing left"
   },
   "production": {
-    "familyCount": 87,
-    "targetStageCount": 411,
-    "targetSpriteCount": 411,
-    "readySpriteCount": 411,
+    "familyCount": 91,
+    "targetStageCount": 423,
+    "targetSpriteCount": 423,
+    "readySpriteCount": 423,
     "pendingSpriteCount": 0,
-    "readyFamilyCount": 87,
+    "readyFamilyCount": 91,
     "readyComparisonCount": 50,
     "nativeSizes": {
-      "768x1024": 411
+      "768x1024": 423
     },
     "issues": [],
     "complete": false,
@@ -23779,7 +23779,7 @@
           "stage": 1,
           "isFinal": false,
           "evolvesTo": 2,
-          "name": "Sapphirlynx",
+          "name": "Sapphirhare",
           "title": "Sapphire Kit",
           "ready": true,
           "assets": {
@@ -23796,14 +23796,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9555091857910156,
+              "transparentFraction": 0.9243825276692709,
               "visibleBounds": [
-                275,
-                550,
-                493,
-                828
+                254,
+                478,
+                513,
+                831
               ],
-              "sha256": "499473fa561f71156527f6ebe5218539fe15d7930de6cb57dd53d55882182d53",
+              "sha256": "67269ebb339dab1eaf0283c69421ee621e5f2fa0f53778c4dcda8a50622b34b1",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_1/front.png",
               "spriteName": "sapphirlynx_Stage01"
             },
@@ -23815,14 +23815,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9555091857910156,
+              "transparentFraction": 0.9243825276692709,
               "visibleBounds": [
-                275,
-                550,
-                493,
-                828
+                254,
+                478,
+                513,
+                831
               ],
-              "sha256": "499473fa561f71156527f6ebe5218539fe15d7930de6cb57dd53d55882182d53",
+              "sha256": "67269ebb339dab1eaf0283c69421ee621e5f2fa0f53778c4dcda8a50622b34b1",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_1/front.png",
               "spriteName": "sapphirlynx_Stage01"
             },
@@ -23834,14 +23834,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9555091857910156,
+              "transparentFraction": 0.9243825276692709,
               "visibleBounds": [
-                275,
-                550,
-                493,
-                828
+                254,
+                478,
+                513,
+                831
               ],
-              "sha256": "499473fa561f71156527f6ebe5218539fe15d7930de6cb57dd53d55882182d53",
+              "sha256": "67269ebb339dab1eaf0283c69421ee621e5f2fa0f53778c4dcda8a50622b34b1",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_1/front.png",
               "spriteName": "sapphirlynx_Stage01"
             }
@@ -23851,8 +23851,8 @@
           "stage": 2,
           "isFinal": false,
           "evolvesTo": 3,
-          "name": "Sapphirlynx",
-          "title": "Spire Pouncer",
+          "name": "Sapphirhare",
+          "title": "Facet Runner",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_2/front.png",
@@ -23868,14 +23868,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9357350667317709,
+              "transparentFraction": 0.8920707702636719,
               "visibleBounds": [
-                224,
-                510,
-                545,
-                828
+                208,
+                457,
+                559,
+                831
               ],
-              "sha256": "89adb3cc17be668858240e6c2b452bc1839ed5011f637e4a4e8e91d10bb8b51f",
+              "sha256": "3f63746ae0b49da97e4de5e7214c588beb1e911ad8e60700b984b70d4ab79afb",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_2/front.png",
               "spriteName": "sapphirlynx_Stage02"
             },
@@ -23887,14 +23887,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9357350667317709,
+              "transparentFraction": 0.8920707702636719,
               "visibleBounds": [
-                224,
-                510,
-                545,
-                828
+                208,
+                457,
+                559,
+                831
               ],
-              "sha256": "89adb3cc17be668858240e6c2b452bc1839ed5011f637e4a4e8e91d10bb8b51f",
+              "sha256": "3f63746ae0b49da97e4de5e7214c588beb1e911ad8e60700b984b70d4ab79afb",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_2/front.png",
               "spriteName": "sapphirlynx_Stage02"
             },
@@ -23906,14 +23906,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9357350667317709,
+              "transparentFraction": 0.8920707702636719,
               "visibleBounds": [
-                224,
-                510,
-                545,
-                828
+                208,
+                457,
+                559,
+                831
               ],
-              "sha256": "89adb3cc17be668858240e6c2b452bc1839ed5011f637e4a4e8e91d10bb8b51f",
+              "sha256": "3f63746ae0b49da97e4de5e7214c588beb1e911ad8e60700b984b70d4ab79afb",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_2/front.png",
               "spriteName": "sapphirlynx_Stage02"
             }
@@ -23923,8 +23923,8 @@
           "stage": 3,
           "isFinal": false,
           "evolvesTo": 4,
-          "name": "Sapphirlynx",
-          "title": "Crystal Stalker",
+          "name": "Sapphirhare",
+          "title": "Crowned Hare",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_3/front.png",
@@ -23940,14 +23940,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.8920631408691406,
+              "transparentFraction": 0.8225631713867188,
               "visibleBounds": [
-                164,
-                500,
-                605,
-                828
+                120,
+                445,
+                647,
+                831
               ],
-              "sha256": "5700f038c3be5855adad3e591a1089e2d03e12b896eb09cd7f26cb11dcedb989",
+              "sha256": "85d826c3188160f0283fca4ea7c2c8bb5ef03247fe6cb447ea15cb4fe29b8781",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_3/front.png",
               "spriteName": "sapphirlynx_Stage03"
             },
@@ -23959,14 +23959,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.8920631408691406,
+              "transparentFraction": 0.8225631713867188,
               "visibleBounds": [
-                164,
-                500,
-                605,
-                828
+                120,
+                445,
+                647,
+                831
               ],
-              "sha256": "5700f038c3be5855adad3e591a1089e2d03e12b896eb09cd7f26cb11dcedb989",
+              "sha256": "85d826c3188160f0283fca4ea7c2c8bb5ef03247fe6cb447ea15cb4fe29b8781",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_3/front.png",
               "spriteName": "sapphirlynx_Stage03"
             },
@@ -23978,14 +23978,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.8920631408691406,
+              "transparentFraction": 0.8225631713867188,
               "visibleBounds": [
-                164,
-                500,
-                605,
-                828
+                120,
+                445,
+                647,
+                831
               ],
-              "sha256": "5700f038c3be5855adad3e591a1089e2d03e12b896eb09cd7f26cb11dcedb989",
+              "sha256": "85d826c3188160f0283fca4ea7c2c8bb5ef03247fe6cb447ea15cb4fe29b8781",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_3/front.png",
               "spriteName": "sapphirlynx_Stage03"
             }
@@ -24136,8 +24136,8 @@
           }
         }
       ],
-      "name": "Sapphirlynx",
-      "identitySource": "tools/artwork/common-world-families/sapphire-spires.png",
+      "name": "Sapphirhare",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-crystal-grid/crystal-creature-evolution-sheet.png",
       "element": "crystal",
       "worldId": "sapphire-spires"
     },
@@ -30570,6 +30570,914 @@
       "name": "Mossleap",
       "worldId": "cedarheart-grove",
       "identitySource": "tools/artwork/monster-batches/archive/20261127-wood-grid/woodland-elemental-evolution-sheet.png"
+    },
+    {
+      "id": "geodepaw",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Geodepaw",
+          "title": "Pebble Cub",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/geodepaw/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/geodepaw/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/geodepaw/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9100011189778646,
+              "visibleBounds": [
+                222,
+                530,
+                546,
+                830
+              ],
+              "sha256": "3b1a7b270ce0a48188af2ade72b589b315627ff847bacd367c5f6ef7ec5a947e",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/geodepaw/stage_1/front.png",
+              "spriteName": "geodepaw_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9100011189778646,
+              "visibleBounds": [
+                222,
+                530,
+                546,
+                830
+              ],
+              "sha256": "3b1a7b270ce0a48188af2ade72b589b315627ff847bacd367c5f6ef7ec5a947e",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/geodepaw/stage_1/front.png",
+              "spriteName": "geodepaw_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9100011189778646,
+              "visibleBounds": [
+                222,
+                530,
+                546,
+                830
+              ],
+              "sha256": "3b1a7b270ce0a48188af2ade72b589b315627ff847bacd367c5f6ef7ec5a947e",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/geodepaw/stage_1/front.png",
+              "spriteName": "geodepaw_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Geodepaw",
+          "title": "Geode Bear",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/geodepaw/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/geodepaw/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/geodepaw/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8722915649414062,
+              "visibleBounds": [
+                177,
+                489,
+                590,
+                830
+              ],
+              "sha256": "a2addeb08196924c412591a2f36ea654d9cf1aab3a9db8094378e2596c27316c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/geodepaw/stage_2/front.png",
+              "spriteName": "geodepaw_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8722915649414062,
+              "visibleBounds": [
+                177,
+                489,
+                590,
+                830
+              ],
+              "sha256": "a2addeb08196924c412591a2f36ea654d9cf1aab3a9db8094378e2596c27316c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/geodepaw/stage_2/front.png",
+              "spriteName": "geodepaw_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8722915649414062,
+              "visibleBounds": [
+                177,
+                489,
+                590,
+                830
+              ],
+              "sha256": "a2addeb08196924c412591a2f36ea654d9cf1aab3a9db8094378e2596c27316c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/geodepaw/stage_2/front.png",
+              "spriteName": "geodepaw_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Geodepaw",
+          "title": "Spireback",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/geodepaw/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/geodepaw/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/geodepaw/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7951863606770834,
+              "visibleBounds": [
+                109,
+                462,
+                659,
+                831
+              ],
+              "sha256": "60d93aaa20daa66d7f2b07826b61d330f564f3828940226ff732b64acb3c7429",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/geodepaw/stage_3/front.png",
+              "spriteName": "geodepaw_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7951863606770834,
+              "visibleBounds": [
+                109,
+                462,
+                659,
+                831
+              ],
+              "sha256": "60d93aaa20daa66d7f2b07826b61d330f564f3828940226ff732b64acb3c7429",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/geodepaw/stage_3/front.png",
+              "spriteName": "geodepaw_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7951863606770834,
+              "visibleBounds": [
+                109,
+                462,
+                659,
+                831
+              ],
+              "sha256": "60d93aaa20daa66d7f2b07826b61d330f564f3828940226ff732b64acb3c7429",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/geodepaw/stage_3/front.png",
+              "spriteName": "geodepaw_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "crystal",
+      "name": "Geodepaw",
+      "worldId": "sapphire-spires",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-crystal-grid/crystal-creature-evolution-sheet.png"
+    },
+    {
+      "id": "facetwing",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Facetwing",
+          "title": "Facet Flutter",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/facetwing/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/facetwing/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/facetwing/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9130452473958334,
+              "visibleBounds": [
+                220,
+                546,
+                548,
+                831
+              ],
+              "sha256": "daada48fc97997ef047762a46aff9ba3fd9dd8ae635ff4582fa6eb578a19c453",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/facetwing/stage_1/front.png",
+              "spriteName": "facetwing_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9130452473958334,
+              "visibleBounds": [
+                220,
+                546,
+                548,
+                831
+              ],
+              "sha256": "daada48fc97997ef047762a46aff9ba3fd9dd8ae635ff4582fa6eb578a19c453",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/facetwing/stage_1/front.png",
+              "spriteName": "facetwing_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9130452473958334,
+              "visibleBounds": [
+                220,
+                546,
+                548,
+                831
+              ],
+              "sha256": "daada48fc97997ef047762a46aff9ba3fd9dd8ae635ff4582fa6eb578a19c453",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/facetwing/stage_1/front.png",
+              "spriteName": "facetwing_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Facetwing",
+          "title": "Rainbow Wing",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/facetwing/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/facetwing/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/facetwing/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                253
+              ],
+              "transparentFraction": 0.8783671061197916,
+              "visibleBounds": [
+                178,
+                483,
+                590,
+                831
+              ],
+              "sha256": "8b91569fcd54b0786ddc27983c9575ed18ee5593517bf8a47238e9c798135aa8",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/facetwing/stage_2/front.png",
+              "spriteName": "facetwing_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                253
+              ],
+              "transparentFraction": 0.8783671061197916,
+              "visibleBounds": [
+                178,
+                483,
+                590,
+                831
+              ],
+              "sha256": "8b91569fcd54b0786ddc27983c9575ed18ee5593517bf8a47238e9c798135aa8",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/facetwing/stage_2/front.png",
+              "spriteName": "facetwing_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                253
+              ],
+              "transparentFraction": 0.8783671061197916,
+              "visibleBounds": [
+                178,
+                483,
+                590,
+                831
+              ],
+              "sha256": "8b91569fcd54b0786ddc27983c9575ed18ee5593517bf8a47238e9c798135aa8",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/facetwing/stage_2/front.png",
+              "spriteName": "facetwing_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Facetwing",
+          "title": "Crystal Monarch",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/facetwing/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/facetwing/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/facetwing/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7838490804036459,
+              "visibleBounds": [
+                77,
+                445,
+                690,
+                828
+              ],
+              "sha256": "7167a833064a9a3b5468adffcb1918b99618d155f9a0ba91486fd85b8bcfab4c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/facetwing/stage_3/front.png",
+              "spriteName": "facetwing_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7838490804036459,
+              "visibleBounds": [
+                77,
+                445,
+                690,
+                828
+              ],
+              "sha256": "7167a833064a9a3b5468adffcb1918b99618d155f9a0ba91486fd85b8bcfab4c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/facetwing/stage_3/front.png",
+              "spriteName": "facetwing_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7838490804036459,
+              "visibleBounds": [
+                77,
+                445,
+                690,
+                828
+              ],
+              "sha256": "7167a833064a9a3b5468adffcb1918b99618d155f9a0ba91486fd85b8bcfab4c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/facetwing/stage_3/front.png",
+              "spriteName": "facetwing_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "crystal",
+      "name": "Facetwing",
+      "worldId": "sapphire-spires",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-crystal-grid/crystal-creature-evolution-sheet.png"
+    },
+    {
+      "id": "quartzdrake",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Quartzdrake",
+          "title": "Quartz Hatchling",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quartzdrake/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quartzdrake/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quartzdrake/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9164212544759115,
+              "visibleBounds": [
+                216,
+                520,
+                552,
+                830
+              ],
+              "sha256": "e54c1d64e62cfe2a72b958459b8180e9c0021411c154afbbfac5401da2efe7cd",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quartzdrake/stage_1/front.png",
+              "spriteName": "quartzdrake_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9164212544759115,
+              "visibleBounds": [
+                216,
+                520,
+                552,
+                830
+              ],
+              "sha256": "e54c1d64e62cfe2a72b958459b8180e9c0021411c154afbbfac5401da2efe7cd",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quartzdrake/stage_1/front.png",
+              "spriteName": "quartzdrake_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9164212544759115,
+              "visibleBounds": [
+                216,
+                520,
+                552,
+                830
+              ],
+              "sha256": "e54c1d64e62cfe2a72b958459b8180e9c0021411c154afbbfac5401da2efe7cd",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quartzdrake/stage_1/front.png",
+              "spriteName": "quartzdrake_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Quartzdrake",
+          "title": "Quartz Drake",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quartzdrake/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quartzdrake/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quartzdrake/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8707122802734375,
+              "visibleBounds": [
+                163,
+                497,
+                604,
+                830
+              ],
+              "sha256": "a380353724422257c92f011d9260708c7c653ec72559e25d704e713e53b3d4ec",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quartzdrake/stage_2/front.png",
+              "spriteName": "quartzdrake_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8707122802734375,
+              "visibleBounds": [
+                163,
+                497,
+                604,
+                830
+              ],
+              "sha256": "a380353724422257c92f011d9260708c7c653ec72559e25d704e713e53b3d4ec",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quartzdrake/stage_2/front.png",
+              "spriteName": "quartzdrake_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8707122802734375,
+              "visibleBounds": [
+                163,
+                497,
+                604,
+                830
+              ],
+              "sha256": "a380353724422257c92f011d9260708c7c653ec72559e25d704e713e53b3d4ec",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quartzdrake/stage_2/front.png",
+              "spriteName": "quartzdrake_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Quartzdrake",
+          "title": "Spire Dragon",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quartzdrake/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quartzdrake/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quartzdrake/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7859331766764323,
+              "visibleBounds": [
+                71,
+                446,
+                697,
+                830
+              ],
+              "sha256": "5d98c71c46cb91c7fe24282a5e38675aa3f82266aad450df32a4d606d7119936",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quartzdrake/stage_3/front.png",
+              "spriteName": "quartzdrake_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7859331766764323,
+              "visibleBounds": [
+                71,
+                446,
+                697,
+                830
+              ],
+              "sha256": "5d98c71c46cb91c7fe24282a5e38675aa3f82266aad450df32a4d606d7119936",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quartzdrake/stage_3/front.png",
+              "spriteName": "quartzdrake_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7859331766764323,
+              "visibleBounds": [
+                71,
+                446,
+                697,
+                830
+              ],
+              "sha256": "5d98c71c46cb91c7fe24282a5e38675aa3f82266aad450df32a4d606d7119936",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quartzdrake/stage_3/front.png",
+              "spriteName": "quartzdrake_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "crystal",
+      "name": "Quartzdrake",
+      "worldId": "sapphire-spires",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-crystal-grid/crystal-creature-evolution-sheet.png"
+    },
+    {
+      "id": "opalume",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Opalume",
+          "title": "Opal Bell",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/opalume/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/opalume/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/opalume/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9235687255859375,
+              "visibleBounds": [
+                244,
+                505,
+                523,
+                830
+              ],
+              "sha256": "94109161c8b80f4ae8c63ae93325ddb97dcbdfc42b92e289da07beb0530ee46c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/opalume/stage_1/front.png",
+              "spriteName": "opalume_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9235687255859375,
+              "visibleBounds": [
+                244,
+                505,
+                523,
+                830
+              ],
+              "sha256": "94109161c8b80f4ae8c63ae93325ddb97dcbdfc42b92e289da07beb0530ee46c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/opalume/stage_1/front.png",
+              "spriteName": "opalume_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9235687255859375,
+              "visibleBounds": [
+                244,
+                505,
+                523,
+                830
+              ],
+              "sha256": "94109161c8b80f4ae8c63ae93325ddb97dcbdfc42b92e289da07beb0530ee46c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/opalume/stage_1/front.png",
+              "spriteName": "opalume_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Opalume",
+          "title": "Prism Drifter",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/opalume/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/opalume/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/opalume/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8656412760416666,
+              "visibleBounds": [
+                165,
+                377,
+                603,
+                831
+              ],
+              "sha256": "658ac26faa62c2e9dfd73f81f3b53ea08e0135d13319615670cd84be1eaa1fef",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/opalume/stage_2/front.png",
+              "spriteName": "opalume_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8656412760416666,
+              "visibleBounds": [
+                165,
+                377,
+                603,
+                831
+              ],
+              "sha256": "658ac26faa62c2e9dfd73f81f3b53ea08e0135d13319615670cd84be1eaa1fef",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/opalume/stage_2/front.png",
+              "spriteName": "opalume_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8656412760416666,
+              "visibleBounds": [
+                165,
+                377,
+                603,
+                831
+              ],
+              "sha256": "658ac26faa62c2e9dfd73f81f3b53ea08e0135d13319615670cd84be1eaa1fef",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/opalume/stage_2/front.png",
+              "spriteName": "opalume_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Opalume",
+          "title": "Opalescent Bloom",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/opalume/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/opalume/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/opalume/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7471974690755209,
+              "visibleBounds": [
+                45,
+                326,
+                722,
+                830
+              ],
+              "sha256": "4f6a108a5fd4e2f46f6de9aa20e51a201e7dfd962b828eaa3b8f3b25ea831e10",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/opalume/stage_3/front.png",
+              "spriteName": "opalume_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7471974690755209,
+              "visibleBounds": [
+                45,
+                326,
+                722,
+                830
+              ],
+              "sha256": "4f6a108a5fd4e2f46f6de9aa20e51a201e7dfd962b828eaa3b8f3b25ea831e10",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/opalume/stage_3/front.png",
+              "spriteName": "opalume_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7471974690755209,
+              "visibleBounds": [
+                45,
+                326,
+                722,
+                830
+              ],
+              "sha256": "4f6a108a5fd4e2f46f6de9aa20e51a201e7dfd962b828eaa3b8f3b25ea831e10",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/opalume/stage_3/front.png",
+              "spriteName": "opalume_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "crystal",
+      "name": "Opalume",
+      "worldId": "sapphire-spires",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-crystal-grid/crystal-creature-evolution-sheet.png"
     }
   ],
   "elementExpansion": {

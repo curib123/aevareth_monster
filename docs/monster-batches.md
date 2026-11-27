@@ -305,3 +305,13 @@ metadata are in `tools/artwork/monster-batches/archive/20261127-wood-grid/`.
 Cedarfox uses the existing `cedarhare` ID for ownership and the Cedarheart
 campaign challenge. All five species have repeatable wild encounters in the
 Cedarheart course.
+
+## Sapphire Spires Crystal roster
+
+The uploaded Crystal Creature Evolution Sprite Sheet supplies three active stages
+each for Sapphirhare, Geodepaw, Facetwing, Quartzdrake, and Opalume. The source
+sheet, slice receipt, and prior Sapphirlynx artwork and metadata are retained in
+`tools/artwork/monster-batches/archive/20261127-crystal-grid/`.
+
+Sapphirhare retains the `sapphirlynx` ID for ownership and the Sapphire Spires
+campaign challenge. Each species has a repeatable wild habitat in the course.

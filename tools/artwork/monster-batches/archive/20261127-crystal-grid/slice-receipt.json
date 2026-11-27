@@ -1,0 +1,288 @@
+{
+  "source": "crystal-creature-evolution-sheet.png",
+  "sha256": "7091605b62f85da51b18ac3856f9930e708df584e41fafeacb658453d9c24850",
+  "sourceSize": [
+    1086,
+    1448
+  ],
+  "canvasSize": [
+    768,
+    1024
+  ],
+  "bodyAlpha": 48,
+  "edgeRadius": 2.5,
+  "scale": 1.44,
+  "groundY": 828,
+  "families": [
+    {
+      "id": "sapphirlynx",
+      "name": "Sapphirhare",
+      "stage": 1,
+      "sourceVisibleBounds": [
+        64,
+        32,
+        240,
+        273
+      ],
+      "canvasVisibleBounds": [
+        256,
+        481,
+        511,
+        828
+      ],
+      "sha256": "67269ebb339dab1eaf0283c69421ee621e5f2fa0f53778c4dcda8a50622b34b1"
+    },
+    {
+      "id": "sapphirlynx",
+      "name": "Sapphirhare",
+      "stage": 2,
+      "sourceVisibleBounds": [
+        351,
+        18,
+        591,
+        274
+      ],
+      "canvasVisibleBounds": [
+        211,
+        460,
+        557,
+        828
+      ],
+      "sha256": "3f63746ae0b49da97e4de5e7214c588beb1e911ad8e60700b984b70d4ab79afb"
+    },
+    {
+      "id": "sapphirlynx",
+      "name": "Sapphirhare",
+      "stage": 3,
+      "sourceVisibleBounds": [
+        676,
+        8,
+        1038,
+        272
+      ],
+      "canvasVisibleBounds": [
+        122,
+        448,
+        645,
+        828
+      ],
+      "sha256": "85d826c3188160f0283fca4ea7c2c8bb5ef03247fe6cb447ea15cb4fe29b8781"
+    },
+    {
+      "id": "geodepaw",
+      "name": "Geodepaw",
+      "stage": 1,
+      "sourceVisibleBounds": [
+        47,
+        338,
+        268,
+        542
+      ],
+      "canvasVisibleBounds": [
+        224,
+        532,
+        543,
+        828
+      ],
+      "sha256": "3b1a7b270ce0a48188af2ade72b589b315627ff847bacd367c5f6ef7ec5a947e"
+    },
+    {
+      "id": "geodepaw",
+      "name": "Geodepaw",
+      "stage": 2,
+      "sourceVisibleBounds": [
+        336,
+        309,
+        619,
+        542
+      ],
+      "canvasVisibleBounds": [
+        179,
+        491,
+        588,
+        828
+      ],
+      "sha256": "a2addeb08196924c412591a2f36ea654d9cf1aab3a9db8094378e2596c27316c"
+    },
+    {
+      "id": "geodepaw",
+      "name": "Geodepaw",
+      "stage": 3,
+      "sourceVisibleBounds": [
+        663,
+        291,
+        1041,
+        543
+      ],
+      "canvasVisibleBounds": [
+        112,
+        464,
+        657,
+        828
+      ],
+      "sha256": "60d93aaa20daa66d7f2b07826b61d330f564f3828940226ff732b64acb3c7429"
+    },
+    {
+      "id": "facetwing",
+      "name": "Facetwing",
+      "stage": 1,
+      "sourceVisibleBounds": [
+        41,
+        609,
+        265,
+        803
+      ],
+      "canvasVisibleBounds": [
+        223,
+        548,
+        545,
+        828
+      ],
+      "sha256": "daada48fc97997ef047762a46aff9ba3fd9dd8ae635ff4582fa6eb578a19c453"
+    },
+    {
+      "id": "facetwing",
+      "name": "Facetwing",
+      "stage": 2,
+      "sourceVisibleBounds": [
+        311,
+        581,
+        593,
+        819
+      ],
+      "canvasVisibleBounds": [
+        180,
+        485,
+        588,
+        828
+      ],
+      "sha256": "8b91569fcd54b0786ddc27983c9575ed18ee5593517bf8a47238e9c798135aa8"
+    },
+    {
+      "id": "facetwing",
+      "name": "Facetwing",
+      "stage": 3,
+      "sourceVisibleBounds": [
+        640,
+        556,
+        1062,
+        818
+      ],
+      "canvasVisibleBounds": [
+        80,
+        448,
+        688,
+        828
+      ],
+      "sha256": "7167a833064a9a3b5468adffcb1918b99618d155f9a0ba91486fd85b8bcfab4c"
+    },
+    {
+      "id": "quartzdrake",
+      "name": "Quartzdrake",
+      "stage": 1,
+      "sourceVisibleBounds": [
+        39,
+        864,
+        268,
+        1075
+      ],
+      "canvasVisibleBounds": [
+        219,
+        522,
+        549,
+        828
+      ],
+      "sha256": "e54c1d64e62cfe2a72b958459b8180e9c0021411c154afbbfac5401da2efe7cd"
+    },
+    {
+      "id": "quartzdrake",
+      "name": "Quartzdrake",
+      "stage": 2,
+      "sourceVisibleBounds": [
+        303,
+        853,
+        605,
+        1080
+      ],
+      "canvasVisibleBounds": [
+        165,
+        500,
+        602,
+        828
+      ],
+      "sha256": "a380353724422257c92f011d9260708c7c653ec72559e25d704e713e53b3d4ec"
+    },
+    {
+      "id": "quartzdrake",
+      "name": "Quartzdrake",
+      "stage": 3,
+      "sourceVisibleBounds": [
+        627,
+        825,
+        1058,
+        1088
+      ],
+      "canvasVisibleBounds": [
+        74,
+        448,
+        694,
+        828
+      ],
+      "sha256": "5d98c71c46cb91c7fe24282a5e38675aa3f82266aad450df32a4d606d7119936"
+    },
+    {
+      "id": "opalume",
+      "name": "Opalume",
+      "stage": 1,
+      "sourceVisibleBounds": [
+        34,
+        1165,
+        224,
+        1387
+      ],
+      "canvasVisibleBounds": [
+        246,
+        508,
+        521,
+        828
+      ],
+      "sha256": "94109161c8b80f4ae8c63ae93325ddb97dcbdfc42b92e289da07beb0530ee46c"
+    },
+    {
+      "id": "opalume",
+      "name": "Opalume",
+      "stage": 2,
+      "sourceVisibleBounds": [
+        275,
+        1121,
+        575,
+        1432
+      ],
+      "canvasVisibleBounds": [
+        168,
+        380,
+        600,
+        828
+      ],
+      "sha256": "658ac26faa62c2e9dfd73f81f3b53ea08e0135d13319615670cd84be1eaa1fef"
+    },
+    {
+      "id": "opalume",
+      "name": "Opalume",
+      "stage": 3,
+      "sourceVisibleBounds": [
+        599,
+        1092,
+        1065,
+        1438
+      ],
+      "canvasVisibleBounds": [
+        48,
+        328,
+        719,
+        828
+      ],
+      "sha256": "4f6a108a5fd4e2f46f6de9aa20e51a201e7dfd962b828eaa3b8f3b25ea831e10"
+    }
+  ]
+}

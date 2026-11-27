@@ -31,6 +31,11 @@ namespace Aevareth.Tests.EditMode
                 new[] { "barkhart", "boughowl", "grovetort", "mossleap", "cedarhare" },
                 new[] { "Barkhart", "Boughowl", "Grovetort", "Mossleap", "Cedarfox" });
 
+        [Test] public void SapphireWildRosterUsesFiveSavedHabitatActorsAndStartsBattles() =>
+            CheckWildRoster("sapphire-spires", MapElement.Crystal, "sapphirlynx",
+                new[] { "sapphirlynx", "geodepaw", "facetwing", "quartzdrake", "opalume" },
+                new[] { "Sapphirhare", "Geodepaw", "Facetwing", "Quartzdrake", "Opalume" });
+
         private static void CheckWildRoster(string worldId, MapElement element, string challenger, string[] ids, string[] names)
         {
             const string root = "Assets/_Aevareth_Monster_Realm/";
@@ -139,7 +144,7 @@ namespace Aevareth.Tests.EditMode
             const string root = "Assets/_Aevareth_Monster_Realm/";
             var production = ElementalWorldContent.ReadProductionMonsters();
             var expansion = production.Where(entry => !string.IsNullOrEmpty(entry.worldId)).ToArray();
-            Assert.That(expansion, Has.Length.EqualTo(27));
+            Assert.That(expansion, Has.Length.EqualTo(31));
             Assert.That(expansion.Select(entry => entry.worldId).Distinct().Count(), Is.EqualTo(15));
             var worlds = RealmAdventureCatalog.Load().Worlds;
             Assert.That(worlds.All(map => map.EncounterPool.Length > 0), Is.True);

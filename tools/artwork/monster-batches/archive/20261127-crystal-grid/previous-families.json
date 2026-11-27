@@ -1,0 +1,373 @@
+[
+  {
+    "id": "sapphirlynx",
+    "finalStage": 5,
+    "ready": true,
+    "stages": [
+      {
+        "stage": 1,
+        "isFinal": false,
+        "evolvesTo": 2,
+        "name": "Sapphirlynx",
+        "title": "Sapphire Kit",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_1/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_1/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_1/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9555091857910156,
+            "visibleBounds": [
+              275,
+              550,
+              493,
+              828
+            ],
+            "sha256": "499473fa561f71156527f6ebe5218539fe15d7930de6cb57dd53d55882182d53",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_1/front.png",
+            "spriteName": "sapphirlynx_Stage01"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9555091857910156,
+            "visibleBounds": [
+              275,
+              550,
+              493,
+              828
+            ],
+            "sha256": "499473fa561f71156527f6ebe5218539fe15d7930de6cb57dd53d55882182d53",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_1/front.png",
+            "spriteName": "sapphirlynx_Stage01"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9555091857910156,
+            "visibleBounds": [
+              275,
+              550,
+              493,
+              828
+            ],
+            "sha256": "499473fa561f71156527f6ebe5218539fe15d7930de6cb57dd53d55882182d53",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_1/front.png",
+            "spriteName": "sapphirlynx_Stage01"
+          }
+        }
+      },
+      {
+        "stage": 2,
+        "isFinal": false,
+        "evolvesTo": 3,
+        "name": "Sapphirlynx",
+        "title": "Spire Pouncer",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_2/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_2/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_2/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9357350667317709,
+            "visibleBounds": [
+              224,
+              510,
+              545,
+              828
+            ],
+            "sha256": "89adb3cc17be668858240e6c2b452bc1839ed5011f637e4a4e8e91d10bb8b51f",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_2/front.png",
+            "spriteName": "sapphirlynx_Stage02"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9357350667317709,
+            "visibleBounds": [
+              224,
+              510,
+              545,
+              828
+            ],
+            "sha256": "89adb3cc17be668858240e6c2b452bc1839ed5011f637e4a4e8e91d10bb8b51f",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_2/front.png",
+            "spriteName": "sapphirlynx_Stage02"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9357350667317709,
+            "visibleBounds": [
+              224,
+              510,
+              545,
+              828
+            ],
+            "sha256": "89adb3cc17be668858240e6c2b452bc1839ed5011f637e4a4e8e91d10bb8b51f",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_2/front.png",
+            "spriteName": "sapphirlynx_Stage02"
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "isFinal": false,
+        "evolvesTo": 4,
+        "name": "Sapphirlynx",
+        "title": "Crystal Stalker",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_3/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_3/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_3/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8920631408691406,
+            "visibleBounds": [
+              164,
+              500,
+              605,
+              828
+            ],
+            "sha256": "5700f038c3be5855adad3e591a1089e2d03e12b896eb09cd7f26cb11dcedb989",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_3/front.png",
+            "spriteName": "sapphirlynx_Stage03"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8920631408691406,
+            "visibleBounds": [
+              164,
+              500,
+              605,
+              828
+            ],
+            "sha256": "5700f038c3be5855adad3e591a1089e2d03e12b896eb09cd7f26cb11dcedb989",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_3/front.png",
+            "spriteName": "sapphirlynx_Stage03"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8920631408691406,
+            "visibleBounds": [
+              164,
+              500,
+              605,
+              828
+            ],
+            "sha256": "5700f038c3be5855adad3e591a1089e2d03e12b896eb09cd7f26cb11dcedb989",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_3/front.png",
+            "spriteName": "sapphirlynx_Stage03"
+          }
+        }
+      },
+      {
+        "stage": 4,
+        "isFinal": false,
+        "evolvesTo": 5,
+        "name": "Sapphirlynx",
+        "title": "Shard Lynx",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_4/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_4/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_4/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8410428365071615,
+            "visibleBounds": [
+              124,
+              331,
+              642,
+              827
+            ],
+            "sha256": "df340f4d6ab4d38fe25acf0ac684d32b752c9999f32dc6397e6a134d08325eca",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_4/front.png",
+            "spriteName": "sapphirlynx_Stage04"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8410428365071615,
+            "visibleBounds": [
+              124,
+              331,
+              642,
+              827
+            ],
+            "sha256": "df340f4d6ab4d38fe25acf0ac684d32b752c9999f32dc6397e6a134d08325eca",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_4/front.png",
+            "spriteName": "sapphirlynx_Stage04"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8410428365071615,
+            "visibleBounds": [
+              124,
+              331,
+              642,
+              827
+            ],
+            "sha256": "df340f4d6ab4d38fe25acf0ac684d32b752c9999f32dc6397e6a134d08325eca",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_4/front.png",
+            "spriteName": "sapphirlynx_Stage04"
+          }
+        }
+      },
+      {
+        "stage": 5,
+        "isFinal": true,
+        "evolvesTo": null,
+        "name": "Sapphirlynx",
+        "title": "Sapphire Crest",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_5/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_5/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_5/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.7787679036458334,
+            "visibleBounds": [
+              79,
+              232,
+              687,
+              827
+            ],
+            "sha256": "8dff192ce617816cb43aa41cd4bc049256c15b571a05666a4c231767be467b2b",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_5/front.png",
+            "spriteName": "sapphirlynx_Stage05"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.7787679036458334,
+            "visibleBounds": [
+              79,
+              232,
+              687,
+              827
+            ],
+            "sha256": "8dff192ce617816cb43aa41cd4bc049256c15b571a05666a4c231767be467b2b",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_5/front.png",
+            "spriteName": "sapphirlynx_Stage05"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.7787679036458334,
+            "visibleBounds": [
+              79,
+              232,
+              687,
+              827
+            ],
+            "sha256": "8dff192ce617816cb43aa41cd4bc049256c15b571a05666a4c231767be467b2b",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sapphirlynx/stage_5/front.png",
+            "spriteName": "sapphirlynx_Stage05"
+          }
+        }
+      }
+    ],
+    "name": "Sapphirlynx",
+    "identitySource": "tools/artwork/common-world-families/sapphire-spires.png",
+    "element": "crystal",
+    "worldId": "sapphire-spires"
+  }
+]

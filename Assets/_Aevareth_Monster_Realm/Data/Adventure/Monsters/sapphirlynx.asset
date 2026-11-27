@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: sapphirlynx
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: sapphirlynx
-  DisplayName: Sapphirlynx
-  FamilyDescription: Sapphirlynx is a sapphire-backed lynx of the crystal element,
-    growing through five distinct forms.
+  DisplayName: Sapphirhare
+  FamilyDescription: A sapphire-crested hare with faceted ears that glint as it bounds between the spires.
   Element: 14
   UltimateRelicId: 
   SkillProgression:
