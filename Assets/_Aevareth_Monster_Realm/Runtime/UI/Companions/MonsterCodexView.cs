@@ -497,22 +497,14 @@ namespace Aevareth.UI
             _detailArtMaximum=new Vector2(rowWidth*.86f,artHeight-12);
             if(_monsterArt!=null&&_monsterArt.sprite!=null){Color tint=_monsterArt.color;Art(_monsterArt,_monsterArt.sprite,_detailArtGround,_detailArtMaximum);_monsterArt.color=tint;}
         }
-        private Vector2 PaintedCirclePosition()
+        private Vector2 PlaceHeroPanel(float width, float height, float heroHeight)
         {
+            PortraitResponsiveLayout.Place(_monsterHeroSlot, width * .5f, height - heroHeight * .5f, width, heroHeight);
             var background = _monsterHeroBackground;
-            var rect = background.rectTransform;
-            Rect bounds = background.GetPixelAdjustedRect();
-            Vector2 drawnSize = bounds.size;
-            if (background.preserveAspect)
-            {
-                Vector2 pixels = background.sprite.rect.size;
-                drawnSize = pixels * Mathf.Min(bounds.width / pixels.x, bounds.height / pixels.y);
-            }
-            Vector2 origin = bounds.min + Vector2.Scale(bounds.size - drawnSize, rect.pivot);
+            if (background == null || background.sprite == null || _monsterArt == null)
+                return new Vector2(width * .5f, height - heroHeight + 32f);
             Vector2 center = background.sprite == _unknownHeroBackground ? _terraceCircleCenter : _elementCircleCenter;
-            Vector3 world = rect.TransformPoint(origin + Vector2.Scale(drawnSize, center));
-            var artParent = (RectTransform)_monsterArt.rectTransform.parent;
-            return (Vector2)artParent.InverseTransformPoint(world) - artParent.rect.min;
+            return MonsterSilhouetteLayout.PaintedPoint(background, center, (RectTransform)_monsterArt.rectTransform.parent);
         }
 
         private void LayoutMonsterPresentation(Vector2 size)
@@ -520,9 +512,20 @@ namespace Aevareth.UI
             var root=(RectTransform)_detail.transform;PortraitResponsiveLayout.Stretch(root);
             PortraitResponsiveLayout.Stretch((RectTransform)_monsterPresentation.transform);
             float width=size.x,height=size.y,inner=width-(_monsterTab==0?64f:96f);
-            float heroHeight=Mathf.Min(height*.53f,1000f),heroBottom=height-heroHeight;
-            PortraitResponsiveLayout.Place(_monsterHeroSlot,width*.5f,height-heroHeight*.5f,width,heroHeight);
-            float identityHeight=heroHeight*.26f,identityTop=height-heroHeight*.02f;
+            // Measure the ordinary portrait before enlarging the painting so magnification
+            // starts from the visible size of even a height-limited form.
+            float referenceHeight = Mathf.Min(height * .53f, 1000f);
+            Vector2 referenceGround = PlaceHeroPanel(width, height, referenceHeight);
+            float referenceHeadroom = Mathf.Max(1f, height - referenceHeight * .28f - 12f - referenceGround.y);
+            var sizing = MonsterStageSizing.Load();
+            Sprite portrait = _monsterArt != null ? _monsterArt.sprite : null;
+            float growth = sizing != null && sizing.TryGetForm(portrait, out _, out int stage)
+                ? Mathf.Clamp01(sizing.HeroMagnification(stage) - 1f) : 0f;
+            float heroHeight = Mathf.Lerp(referenceHeight, height * .69f, growth);
+            float heroBottom = height - heroHeight;
+            _detailArtGround = growth > 0f ? PlaceHeroPanel(width, height, heroHeight) : referenceGround;
+            float identityHeight = referenceHeight * Mathf.Lerp(.26f, .16f, growth);
+            float identityTop = height - heroHeight * .02f;
             float titleHeight=identityHeight*.60f,metadataHeight=identityHeight*.34f,identityGap=identityHeight*.06f;
             PortraitResponsiveLayout.Place(_detailTitle.rectTransform,width*.5f,identityTop-titleHeight*.5f,width*.58f,titleHeight);
             PortraitResponsiveLayout.Place(_detailElement.rectTransform,width*.5f,identityTop-titleHeight-identityGap-metadataHeight*.5f,width*.58f,metadataHeight);
@@ -540,27 +543,14 @@ namespace Aevareth.UI
             float bodyTop=Mathf.Max(300f,tabTop-tabHeight-16f),bodyHeight=Mathf.Max(1f,bodyTop-24f);
             PortraitResponsiveLayout.Place((RectTransform)_detailScroll.transform,width*.5f,(bodyTop+24f)*.5f,inner,bodyHeight);
             PortraitResponsiveLayout.Place(_monsterGrowth,width*.5f,(bodyTop+24f)*.5f,inner,bodyHeight);
-            // Match Home's near-side Battle World silhouette footprint while respecting
-            // the header and health strip inside the authored Monster View hero panel.
             _detailArtMaximum=MonsterStageSizing.BattleReferencePortraitMaximum(
-                size,new Vector2(width*.90f,heroHeight*.86f));
-            if (_monsterArt != null && _monsterArt.sprite != null)
+                size,new Vector2(width*.90f,referenceHeight*.86f));
+            if (portrait != null)
             {
-                _detailArtGround = _monsterHeroBackground != null && _monsterHeroBackground.sprite != null
-                    ? PaintedCirclePosition() : new Vector2(width * .5f, heroBottom + 32f);
-                Color tint = _monsterArt.color;
-                Art(_monsterArt, _monsterArt.sprite, _detailArtGround, _detailArtMaximum);
-                _monsterArt.color = tint;
-
-                var sizing = MonsterStageSizing.Load();
-                if (sizing != null)
-                {
-                    var rect = _monsterArt.rectTransform;
-                    Rect body = sizing.VisibleBounds(_monsterArt.sprite, new Rect(0f, 0f, 1f, 1f));
-                    float heightAboveFeet = rect.rect.height * (body.yMax - rect.pivot.y);
-                    float headroom = Mathf.Max(1f, identityTop - identityHeight - 12f - _detailArtGround.y);
-                    if (heightAboveFeet > headroom) rect.sizeDelta *= headroom / heightAboveFeet;
-                }
+                Rect body = _bounds.TryGetValue(portrait, out var bounds) ? bounds : new Rect(0f, 0f, 1f, 1f);
+                Rect clearance = Rect.MinMaxRect(12f, heroBottom, width - 12f, identityTop - identityHeight - 12f);
+                MonsterSilhouetteLayout.FitHero(_monsterArt, portrait, body, _detailArtGround,
+                    _detailArtMaximum, clearance, MonsterSizeContext.Detail, referenceHeadroom);
             }
             if(_detailScroll==null||_detailScroll.content==null)return;
             var content=_detailScroll.content;Canvas.ForceUpdateCanvases();float rowWidth=content.rect.width;

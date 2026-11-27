@@ -108,22 +108,38 @@ namespace Aevareth.Tests.EditMode
             var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(MonsterPath);
             Assert.That(sizing, Is.Not.Null);
             Assert.That(monster, Is.Not.Null);
-            float startingExtent = 0f;
-            for (int stage = 1; stage <= MonsterGrowth.MaxEvolutionStage; stage++)
+            var portrait = new GameObject("Full-screen portrait", typeof(RectTransform), typeof(Image));
+            try
             {
-                Sprite sprite = monster.GetFrontForStage(stage);
-                Assert.That(sprite, Is.Not.Null);
-                Rect visible = sizing.VisibleBounds(sprite, new Rect(0f, 0f, 1f, 1f));
-                Vector2 homeArt = sizing.FitSpriteSize(sprite, visible, home, MonsterSizeContext.Home);
-                Vector2 detailArt = sizing.FitSpriteSize(sprite, visible, detail, MonsterSizeContext.Detail);
-                Assert.That(Vector2.Distance(homeArt, detailArt), Is.LessThan(.01f),
-                    "The same form must have matching actual image dimensions across full screens.");
-                Assert.That(homeArt.x * visible.width, Is.LessThanOrEqualTo(home.x + .01f));
-                Assert.That(homeArt.y * visible.height, Is.LessThanOrEqualTo(home.y + .01f));
-                float extent = Mathf.Max(homeArt.x * visible.width, homeArt.y * visible.height);
-                if (stage == 1) startingExtent = extent;
-                Assert.That(extent, Is.EqualTo(startingExtent * sizing.ForStage(stage)).Within(.01f));
+                var art = portrait.GetComponent<Image>();
+                float[] stageTargets = { 1.25f, 1.5f, 1.5f };
+                var clearance = new Rect(0f, 0f, 4000f, 4000f);
+                var ground = new Vector2(2000f, 1000f);
+                for (int stage = 1; stage <= MonsterGrowth.MaxEvolutionStage; stage++)
+                {
+                    Sprite sprite = monster.GetFrontForStage(stage);
+                    Rect visible = sizing.VisibleBounds(sprite, new Rect(0f, 0f, 1f, 1f));
+                    foreach (var context in new[] { MonsterSizeContext.Home, MonsterSizeContext.Detail })
+                    {
+                        Vector2 reference = context == MonsterSizeContext.Home ? home : detail;
+                        Vector2 prior = sizing.FitSpriteSize(sprite, visible, reference, context);
+                        MonsterSilhouetteLayout.FitHero(art, sprite, visible, ground, reference, clearance, context);
+                        Vector2 body = Vector2.Scale(art.rectTransform.rect.size, visible.size);
+                        Vector2 expected = Vector2.Scale(prior, visible.size) * stageTargets[stage - 1];
+                        Assert.That(Vector2.Distance(body, expected), Is.LessThan(.01f),
+                            $"{context} Stage {stage} should reach its target when the full silhouette fits.");
+
+                        var compactClearance = new Rect(ground.x - 50f, ground.y - 10f, 100f, 160f);
+                        MonsterSilhouetteLayout.FitHero(art, sprite, visible, ground, reference, compactClearance, context);
+                        body = Vector2.Scale(art.rectTransform.rect.size, visible.size);
+                        if (stage == MonsterGrowth.MaxEvolutionStage)
+                            Assert.That(Vector2.Distance(body, expected), Is.LessThan(.01f), "Stage 3 keeps its full 1.5× scale at the viewport edge.");
+                        else
+                            Assert.That(body.x, Is.LessThanOrEqualTo(compactClearance.width + .01f), "Earlier stages fit the available portrait width.");
+                    }
+                }
             }
+            finally { Object.DestroyImmediate(portrait); }
 
             Vector2 compact = MonsterStageSizing.BattleReferencePortraitMaximum(
                 screen, new Vector2(300f, 220f));

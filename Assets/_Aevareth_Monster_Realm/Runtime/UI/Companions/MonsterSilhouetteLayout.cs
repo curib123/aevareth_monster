@@ -30,6 +30,47 @@ namespace Aevareth.UI
             image.type = Image.Type.Simple; image.preserveAspect = true; image.color = tint;
         }
 
+        /// <summary>Projects a painted landmark into the monster's bottom-left-anchored layout space.</summary>
+        public static Vector2 PaintedPoint(Image background, Vector2 normalized, RectTransform artParent)
+        {
+            var rect = background.rectTransform;
+            Rect bounds = background.GetPixelAdjustedRect();
+            Vector2 drawnSize = bounds.size;
+            if (background.preserveAspect)
+            {
+                Vector2 pixels = background.sprite.rect.size;
+                drawnSize = pixels * Mathf.Min(bounds.width / pixels.x, bounds.height / pixels.y);
+            }
+            Vector2 origin = bounds.min + Vector2.Scale(bounds.size - drawnSize, rect.pivot);
+            Vector3 world = rect.TransformPoint(origin + Vector2.Scale(drawnSize, normalized));
+            return (Vector2)artParent.InverseTransformPoint(world) - artParent.rect.min;
+        }
+
+        /// <summary>Magnifies the main portrait about its feet. Final forms may extend beyond the viewport.</summary>
+        public static void FitHero(Image image, Sprite sprite, Rect visible, Vector2 ground, Vector2 referenceMaximum,
+            Rect clearance, MonsterSizeContext context, float referenceHeadroom = float.PositiveInfinity)
+        {
+            if (image == null) return;
+            FitTinted(image, sprite, visible, ground, referenceMaximum, image.color, context);
+            var sizing = MonsterStageSizing.Load();
+            if (sizing == null || !sizing.TryGetForm(sprite, out _, out int stage)) return;
+
+            var rect = image.rectTransform;
+            visible = sizing.VisibleBounds(sprite, visible);
+            Vector2 below = Vector2.Scale(rect.sizeDelta, rect.pivot - visible.min);
+            Vector2 above = Vector2.Scale(rect.sizeDelta, visible.max - rect.pivot);
+            float basis = above.y > 0f ? Mathf.Min(1f, referenceHeadroom / above.y) : 1f;
+            float scale = basis * sizing.HeroMagnification(stage);
+            if (stage < Aevareth.Adventure.MonsterGrowth.MaxEvolutionStage)
+            {
+                if (below.x > 0f) scale = Mathf.Min(scale, (ground.x - clearance.xMin) / below.x);
+                if (above.x > 0f) scale = Mathf.Min(scale, (clearance.xMax - ground.x) / above.x);
+                if (below.y > 0f) scale = Mathf.Min(scale, (ground.y - clearance.yMin) / below.y);
+                if (above.y > 0f) scale = Mathf.Min(scale, (clearance.yMax - ground.y) / above.y);
+            }
+            rect.sizeDelta *= Mathf.Max(0f, scale);
+        }
+
         /// <summary>Fits within a saved parent-local slot without changing tint, input or animation scale.</summary>
         public static bool FitInRect(Image image, Sprite sprite, Rect visible, Rect slot,
             MonsterSizeContext context = MonsterSizeContext.Interface)

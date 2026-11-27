@@ -113,10 +113,13 @@ namespace Aevareth.Tests.EditMode
             var art = Read<Image>(codex, "_monsterArt");
             var background = Read<Image>(codex, "_monsterHeroBackground");
             Assert.That(codex.OpenDetail(session, "leafkit", "leafkit", null), Is.True);
-            codex.SelectForm(0);
-            CheckContact(1, .22f);
-            codex.SelectForm(2);
-            CheckContact(3, .22f);
+            for (int stage = 1; stage <= MonsterGrowth.MaxEvolutionStage; stage++)
+            {
+                codex.SelectForm(stage - 1);
+                CheckContact(stage, .22f);
+                Vector2 reference = PreviousCodexReference(codex.Frame.rect.size, out _);
+                AssertPortraitGrowth(art, reference, MonsterSizeContext.Detail, stage);
+            }
 
             var unknown = Read<MonsterCodexIndex>(codex, "_index").Entries.First(entry => !entry.CanInspect);
             Assert.That(codex.OpenDetail(session, "leafkit", unknown.Id, null), Is.True);
@@ -130,21 +133,102 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(sizing.TryGetForm(art.sprite, out _, out int displayedStage), Is.True);
                 Assert.That(displayedStage, Is.EqualTo(stage));
                 Rect body = sizing.VisibleBounds(art.sprite, new Rect(0f, 0f, 1f, 1f));
-                Vector2 foot = Rect.NormalizedToPoint(art.rectTransform.rect, sizing.GroundContact(art.sprite, body));
-                Vector2 localFoot = background.rectTransform.InverseTransformPoint(art.rectTransform.TransformPoint(foot));
-
-                var mesh = background.canvasRenderer.GetMesh();
-                Assert.That(mesh, Is.Not.Null);
-                Assert.That(mesh.vertexCount, Is.EqualTo(4), "The displayed painting must produce a visible quad.");
-                Rect painting = Rect.MinMaxRect(mesh.bounds.min.x, mesh.bounds.min.y, mesh.bounds.max.x, mesh.bounds.max.y);
-                Vector2 contactUv = Rect.PointToNormalized(painting, localFoot);
-                Assert.That(contactUv.x, Is.EqualTo(.5f).Within(.01f), background.sprite.name);
-                Assert.That(contactUv.y, Is.EqualTo(circleY).Within(.01f), background.sprite.name);
+                AssertPaintedContact(art, background, body, circleY);
                 var header = Read<Text>(codex, "_detailElement").rectTransform;
                 Vector2 bodyTop = Rect.NormalizedToPoint(art.rectTransform.rect, body.max);
                 float headY = header.InverseTransformPoint(art.rectTransform.TransformPoint(bodyTop)).y;
                 Assert.That(headY, Is.LessThan(header.rect.yMin), "The monster must clear its level and element.");
             }
+        }
+
+        [Test]
+        public void TallCodexFinalFormGrowsByHalfOfItsPreviouslyDisplayedHeight()
+        {
+            Home(540, 960);
+            var codex = Read<MonsterCodexView>(canvas.GetComponent<HomeScreen>(), "_codexView");
+            Assert.That(codex.OpenDetail(Session(), "frosthind", "frosthind", null), Is.True);
+            codex.SelectForm(2);
+            codex.ApplyLayout();
+            Canvas.ForceUpdateCanvases();
+            var background = Read<Image>(codex, "_monsterHeroBackground");
+            var art = Read<Image>(codex, "_monsterArt");
+            var sizing = MonsterStageSizing.Load();
+            Assert.That(sizing.TryGetForm(art.sprite, out var family, out int stage), Is.True);
+            Assert.That(family.Id, Is.EqualTo("frosthind"));
+            Assert.That(stage, Is.EqualTo(3));
+
+            Vector2 viewport = codex.Frame.rect.size;
+            Vector2 reference = PreviousCodexReference(viewport, out float oldPanelHeight);
+            Vector2 painting = background.sprite.rect.size;
+            float oldPaintingHeight = Mathf.Max(oldPanelHeight, viewport.x * painting.y / painting.x);
+            float oldRingY = viewport.y - oldPanelHeight * .5f + (.22f - .5f) * oldPaintingHeight;
+            float oldHeaderBottom = viewport.y - oldPanelHeight * .28f;
+            float oldHeadroom = oldHeaderBottom - 12f - oldRingY;
+
+            Rect visible = sizing.VisibleBounds(art.sprite, new Rect(0f, 0f, 1f, 1f));
+            Vector2 ordinaryFit = sizing.FitSpriteSize(art.sprite, visible, reference, MonsterSizeContext.Detail);
+            float aboveFoot = visible.yMax - sizing.GroundContact(art.sprite, visible).y;
+            Assert.That(ordinaryFit.y * aboveFoot, Is.GreaterThan(oldHeadroom),
+                "This family must exercise the previous header limit.");
+            Assert.That(art.rectTransform.rect.height * aboveFoot, Is.EqualTo(oldHeadroom * 1.5f).Within(2f));
+            AssertPaintedContact(art, background, visible, .22f);
+        }
+
+        static Vector2 PreviousCodexReference(Vector2 size, out float heroHeight)
+        {
+            heroHeight = Mathf.Min(size.y * .53f, 1000f);
+            return MonsterStageSizing.BattleReferencePortraitMaximum(size, new Vector2(size.x * .90f, heroHeight * .86f));
+        }
+
+        [TestCase(540,960)]
+        [TestCase(540,1200)]
+        [TestCase(660,880)]
+        public void HomePortraitGrowsOnThePaintedTerrace(int width, int height)
+        {
+            Home(width, height);
+            var hub = canvas.GetComponent<HomeHubScreen>();
+            var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "/Data/Adventure/Monsters/leafkit.asset");
+            hub.RefreshParty(Session(), monster);
+            hub.ShowHome();
+            var art = Read<Image>(hub, "_hero");
+            var background = Read<RectTransform>(hub, "_background").GetComponent<Image>();
+            Vector2 size = Read<RectTransform>(hub, "_safeRoot").rect.size;
+            Vector2 reference = MonsterStageSizing.BattleReferencePortraitMaximum(size, new Vector2(size.x * .90f, size.y * .42f));
+            for (int stage = 1; stage <= MonsterGrowth.MaxEvolutionStage; stage++)
+            {
+                art.sprite = monster.GetFrontForStage(stage);
+                hub.ApplyLayout();
+                Canvas.ForceUpdateCanvases();
+                Rect body = MonsterStageSizing.Load().VisibleBounds(art.sprite, new Rect(0f, 0f, 1f, 1f));
+                AssertPaintedContact(art, background, body, .57f);
+                AssertPortraitGrowth(art, reference, MonsterSizeContext.Home, stage);
+            }
+        }
+
+        static void AssertPaintedContact(Image art, Image background, Rect body, float circleY)
+        {
+            Vector2 contact = MonsterStageSizing.Load().GroundContact(art.sprite, body);
+            Vector2 foot = Rect.NormalizedToPoint(art.rectTransform.rect, contact);
+            Vector2 localFoot = background.rectTransform.InverseTransformPoint(art.rectTransform.TransformPoint(foot));
+            var mesh = background.canvasRenderer.GetMesh();
+            Assert.That(mesh, Is.Not.Null);
+            Assert.That(mesh.vertexCount, Is.EqualTo(4), "The displayed painting must produce a visible quad.");
+            Rect painting = Rect.MinMaxRect(mesh.bounds.min.x, mesh.bounds.min.y, mesh.bounds.max.x, mesh.bounds.max.y);
+            Vector2 contactUv = Rect.PointToNormalized(painting, localFoot);
+            Assert.That(contactUv.x, Is.EqualTo(.5f).Within(.01f), background.sprite.name);
+            Assert.That(contactUv.y, Is.EqualTo(circleY).Within(.01f), background.sprite.name);
+        }
+
+        static void AssertPortraitGrowth(Image art, Vector2 reference, MonsterSizeContext context, int stage)
+        {
+            var sizing = MonsterStageSizing.Load();
+            Rect body = sizing.VisibleBounds(art.sprite, new Rect(0f, 0f, 1f, 1f));
+            Vector2 prior = sizing.FitSpriteSize(art.sprite, body, reference, context);
+            float ratio = art.rectTransform.rect.width / prior.x;
+            if (stage == 3)
+                Assert.That(ratio, Is.EqualTo(1.5f).Within(.01f), $"{context} Stage 3");
+            else
+                Assert.That(ratio, Is.GreaterThan(1f), $"{context} Stage {stage}");
         }
 
         [TestCase(360,640)][TestCase(1080,2400)]

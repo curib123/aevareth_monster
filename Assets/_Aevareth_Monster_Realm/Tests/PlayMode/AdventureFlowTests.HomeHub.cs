@@ -176,7 +176,7 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(button);
             Assert.That(UnityEngine.SceneManagement.SceneManager.GetActiveScene().path,Is.EqualTo(HomePath));
             Assert.That(codex.IsDetailOpen,Is.True);
-            Assert.That(FindText("CodexDetailTitle").text,Is.EqualTo(monster.DisplayName).IgnoreCase);
+            Assert.That(FindText("CodexDetailTitle").text,Is.EqualTo(monster.GetFormName(monster.GetEvolutionStage(40))).IgnoreCase);
             Assert.That(home.CollectionView.IsOpen,Is.False);
             Assert.That(Resources.FindObjectsOfTypeAll<MonoBehaviour>().Any(component=>component!=null&&
                 component.gameObject.scene==UnityEngine.SceneManagement.SceneManager.GetActiveScene()&&

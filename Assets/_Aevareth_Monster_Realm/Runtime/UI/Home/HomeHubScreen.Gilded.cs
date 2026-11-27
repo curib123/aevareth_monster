@@ -16,6 +16,10 @@ namespace Aevareth.UI
         [Header("Element scenery")]
         [Tooltip("Home terrace variants indexed by MapElement. Each keeps the base terrace's size, glyph circle and parchment, so only the scenery changes. Missing or null entries keep the authored terrace.")]
         [SerializeField] private Sprite[] _elementTerraces = System.Array.Empty<Sprite>();
+        [Tooltip("Center of the painted floor circle, measured from the bottom left of the Home terrace.")]
+        [SerializeField] private Vector2 _terraceCircleCenter = new Vector2(.5f, .57f);
+        [Tooltip("Top-anchored terrace zoom for the final form. Lowers the circle toward the nameplate to give the portrait more sky.")]
+        [SerializeField, Range(1f, 1.07f)] private float _finalFormTerraceZoom = 1.05f;
         private Sprite _baseTerrace;
 
         /// <summary>Presentation only: shows the active companion's element scenery behind the unchanged Home layout.</summary>
@@ -61,10 +65,27 @@ namespace Aevareth.UI
         private void FitGildedHero(Rect visible)
         {
             Vector2 size = _safeRoot.rect.size;
-            MonsterSilhouetteLayout.Fit(_hero, _hero.sprite, visible,
-                new Vector2(size.x * .5f, size.y * (1f - 734f / 1672f)),
-                MonsterStageSizing.BattleReferencePortraitMaximum(size, new Vector2(size.x * .90f, size.y * .42f)), MonsterSizeContext.Home);
-            if (_shadow != null) PortraitResponsiveLayout.Place(_shadow.rectTransform, size.x * .5f, size.y * .562f, size.x * .40f, size.y * .025f);
+            var artParent = (RectTransform)_hero.rectTransform.parent;
+            var terrace = _background != null ? _background.GetComponent<Image>() : null;
+            var sizing = MonsterStageSizing.Load();
+            float zoom = sizing != null && sizing.TryGetForm(_hero.sprite, out var form) && form.Stage == MonsterGrowth.MaxEvolutionStage
+                ? _finalFormTerraceZoom : 1f;
+            const float referenceWidth = 941f, referenceHeight = 1672f;
+            GildedLayout.Place(_background, new Rect((1f - zoom) * referenceWidth * .5f, 0f,
+                referenceWidth * zoom, referenceHeight * zoom), size);
+            Vector2 ground = terrace != null && terrace.sprite != null
+                ? MonsterSilhouetteLayout.PaintedPoint(terrace, _terraceCircleCenter, artParent)
+                : Vector2.Scale(size, _terraceCircleCenter);
+            float top = _header != null
+                ? artParent.InverseTransformPoint(_header.TransformPoint(_header.rect.min)).y - artParent.rect.yMin
+                : size.y;
+            float bottom = _nameplate != null
+                ? artParent.InverseTransformPoint(_nameplate.TransformPoint(_nameplate.rect.max)).y - artParent.rect.yMin
+                : 0f;
+            Rect clearance = Rect.MinMaxRect(8f, bottom, size.x - 8f, top - 8f);
+            Vector2 referenceMaximum = MonsterStageSizing.BattleReferencePortraitMaximum(size, new Vector2(size.x * .90f, size.y * .42f));
+            MonsterSilhouetteLayout.FitHero(_hero, _hero.sprite, visible, ground, referenceMaximum, clearance, MonsterSizeContext.Home);
+            if (_shadow != null) PortraitResponsiveLayout.Place(_shadow.rectTransform, ground.x, ground.y, size.x * .40f, size.y * .025f);
             _lastSprite = _hero.sprite;
         }
         private void RefreshGildedMetadata(WorldSession world, MonsterDefinition monster)

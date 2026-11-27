@@ -317874,6 +317874,8 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 0b79a293604c425093d9c376c74f153a, type: 3}
   - {fileID: 21300000, guid: c9dc632f6c454c2aa3bb9aa7006b8ec1, type: 3}
   - {fileID: 21300000, guid: 1d993e8571014cc4947f73152dc4ec14, type: 3}
+  _terraceCircleCenter: {x: 0.5, y: 0.57}
+  _finalFormTerraceZoom: 1.05
   _sleepButton: {fileID: 1568270422}
   _sleepAction: {fileID: 665485034}
   _home: {fileID: 1252638261}

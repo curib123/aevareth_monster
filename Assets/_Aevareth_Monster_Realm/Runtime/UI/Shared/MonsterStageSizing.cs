@@ -20,6 +20,8 @@ namespace Aevareth.UI
         [Range(.1f, 1f)] public float HeroViewportWidth = .86f;
         [Tooltip("Height of full Home and Monster View portrait artwork relative to the safe viewport.")]
         [Range(.1f, .8f)] public float HeroViewportHeight = .4f;
+        [Tooltip("Home and Codex main portrait magnification for stages 1, 2 and 3, respectively.")]
+        public Vector3 HeroStageMagnification = new Vector3(1.25f, 1.5f, 1.5f);
         [Serializable] public struct SpriteForm { public Sprite Sprite; public MonsterDefinition Monster; public int Stage; }
         [Serializable] public struct SpriteAdjustment
         {
@@ -72,6 +74,7 @@ namespace Aevareth.UI
             return Positive(scale) ? scale : 1f;
         }
         public float MaximumScale => ForStage(MonsterGrowth.MaxEvolutionStage);
+        public float HeroMagnification(int stage) => HeroStageMagnification[Mathf.Clamp(stage - 1, 0, 2)];
         public Vector2 WorldSize(int stage) => WorldReferenceSize * ForStage(stage) * ContextFill(MonsterSizeContext.World);
 
         public bool TryGetForm(Sprite sprite, out SpriteForm form)
@@ -225,6 +228,8 @@ namespace Aevareth.UI
             if (!Positive(HeroViewportWidth) || HeroViewportWidth > 1f ||
                 !Positive(HeroViewportHeight) || HeroViewportHeight > .8f)
                 error = "Hero viewport width and height must be finite, positive fractions.";
+            if (!Positive(HeroStageMagnification.x) || !Positive(HeroStageMagnification.y) || !Positive(HeroStageMagnification.z))
+                error = "Hero stage magnifications must be positive and finite.";
             var sprites = new HashSet<Sprite>();
             if (Forms == null || SpriteAdjustments == null || Contexts == null) error = "Sizing tables cannot be null.";
             if (error != null) return false;

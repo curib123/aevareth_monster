@@ -18,7 +18,7 @@ namespace Aevareth.Editor
         private static readonly Vector2Int[] SizingPreviewShapes = { new Vector2Int(540, 960), new Vector2Int(660, 880) };
         private static readonly int[] SizingPreviewStages = { 1, MonsterGrowth.MaxEvolutionStage };
 
-        /// <summary>Read-only saved Home, collection and shared-detail camera evidence; twelve images.</summary>
+        /// <summary>Renders the saved Home, collection and Codex portraits at each playable stage.</summary>
         public static void RenderSizingHomeAndDetails()
         {
             string output = SizingPreviewOutput();
@@ -37,9 +37,10 @@ namespace Aevareth.Editor
                     catalogProperty.GetArrayElementAtIndex(index).objectReferenceValue as MonsterDefinition).Where(monster => monster != null).ToArray();
                 var active = catalog.Single(monster => monster.Id == "leafkit");
                 Image hero = SizingReference<Image>(home, "_starterPortrait");
-                foreach (int stage in SizingPreviewStages)
+                for (int stage = 1; stage <= MonsterGrowth.MaxEvolutionStage; stage++)
                 {
-                    int level = stage == 1 ? 1 : 80;
+                    int level = stage == MonsterGrowth.MaxEvolutionStage ? 80 : Enumerable.Range(1, MonsterGrowth.MaxLevel)
+                        .First(candidate => active.GetEvolutionStage(candidate) == stage);
                     string fixture = SizingFixture(output, "home-stage-" + stage, level, true);
                     string saved = File.ReadAllText(fixture);
                     var session = new WorldSession(fixture);
@@ -66,7 +67,7 @@ namespace Aevareth.Editor
                     details.Close();
                     RequireSizingFixtureUnchanged(fixture, saved);
                 }
-                Debug.Log("MONSTER_SIZING_PREVIEWS Home, collection and shared details: 12 camera images at " + output);
+                Debug.Log("MONSTER_SIZING_PREVIEWS Home, collection and shared details for all playable stages at " + output);
             }
             finally { StartupSceneBuilder.RestoreScenes(previous); }
         }
