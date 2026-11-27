@@ -145,6 +145,14 @@ namespace Aevareth.Tests.EditMode
                 Vector2 expected = rect.anchoredPosition + Vector2.Scale(face - rect.pivot, rect.rect.size);
                 Assert.That(Vector2.Distance(stage.CastPoint(_image), expected), Is.LessThan(.01f));
                 Assert.That(Vector2.Distance(stage.HitPoint(_image), stage.VisualCenter(_image)), Is.LessThan(.01f));
+                var custom = MonsterBattlePresentation.Grounded;
+                custom.CastPoint.x += .000001f;
+                monster.BattlePresentation[0] = custom;
+                stage.Configure(null, monster, monster);
+                _visual.SetFacing(flip);
+                Vector2 customFace = _visual.FacingPoint(custom.CastPoint);
+                Vector2 customExpected = rect.anchoredPosition + Vector2.Scale(customFace - rect.pivot, rect.rect.size);
+                Assert.That(Vector2.Distance(stage.CastPoint(_image), customExpected), Is.LessThan(.01f));
             }
             finally { Object.DestroyImmediate(root); Object.DestroyImmediate(monster); }
         }

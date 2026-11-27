@@ -801,13 +801,13 @@ namespace Aevareth.UI
 
         private Vector2 SkillSocket(Image art, bool casting)
         {
-            if (Visual(art) == null || art == null || art.sprite == null) return VisualCenter(art);
+            if (art == null || art.sprite == null || Visual(art) == null) return VisualCenter(art);
             var presentation = Presentation(art);
             var defaults = MonsterBattlePresentation.Grounded;
             Vector2 point = casting ? presentation.CastPoint : presentation.HitPoint;
             // Stock sockets describe a location on the monster. On padded forms the raw texture
             // midpoint can be entirely above its head. An individually placed socket stays in art space.
-            if (point == (casting ? defaults.CastPoint : defaults.HitPoint))
+            if (point.Equals(casting ? defaults.CastPoint : defaults.HitPoint))
                 point = Rect.NormalizedToPoint(VisibleRect(art.sprite), point);
             return NormalizedPoint(art, point);
         }
