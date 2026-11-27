@@ -114,10 +114,11 @@ namespace Aevareth.Editor
             }
             var prepared = JsonUtility.FromJson<ElementalWorldContent.ProductionManifest>(File.ReadAllText(plan.preparedCanonicalManifestPath));
             ElementalWorldContent.ValidateProductionMonsters(prepared.monsters);
-            var expected = definitions.Select(value => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(value).Id)
+            var expected = definitions.Select(value => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(value))
+                .Where(monster => !monster.IsRemovedFromRoster).Select(monster => monster.Id)
                 .Concat(plan.families.Where(family => family.isNew).Select(family => family.id)).OrderBy(value => value, StringComparer.Ordinal);
             if (!expected.SequenceEqual(prepared.monsters.Select(family => family.id).OrderBy(value => value, StringComparer.Ordinal)))
-                throw new InvalidOperationException("The prepared manifest must retain all originals and exactly the reviewed additions.");
+                throw new InvalidOperationException("The prepared manifest must retain all production families and exactly the reviewed additions.");
             return plan;
         }
 
