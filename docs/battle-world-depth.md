@@ -2,11 +2,11 @@
 
 `Battle.unity` owns the authored battle plane, the three moving depth planes,
 the atmosphere graphics, and the monster, shadow, and HUD sockets.
-`BattleStageLayout` targets three times the earlier battle size for Stage 1.
-Stage 2 uses 1.5 times Stage 1's size, and Stage 3 uses 1.5 times Stage 2's
-size. `MonsterStageSizing` measures the visible body, including for artwork
-with uneven padding. When a matchup needs more room, both fighters use the
-same framing reduction to clear the HUD, screen edges, and each other.
+`MonsterStageSizing` measures the visible body, including for artwork with
+uneven padding. `BattleStageLayout` reserves enough room for the largest
+form at both contacts and uses a fixed Stage 1 size within each viewport.
+Stage 1 uses 0.5× the previous fitted Stage 1 size. Stages 2 and 3 use
+1.3× and 1.5× that reduced Stage 1 size, respectively.
 Near and far positions apply their own perspective scale. Movement during a
 direct attack uses the same perspective, with elevation independent of depth.
 
@@ -69,11 +69,11 @@ projected visible body bounds was below 0.000005. The focused suite passed
 actual Grass and Tideglass encounters, and restored direct-attack poses.
 The workspace had no Android device or emulator for on-device profiling.
 
-The portrait redesign's native sizing test measured the Stage 1 pair at
-543.2 and 347.7 reference pixels, up from 216.0 and 138.2 under the same
-layout with magnification set to one. The test checks the 1.5× growth step
-in both matchup directions. The catalog test also checked all 522 active
-forms for visibility at both battle depths.
+Before this size adjustment, the portrait redesign's native sizing test
+measured the Stage 1 pair at 543.2 and 347.7 reference pixels, up from
+216.0 and 138.2 under the same layout with magnification set to one.
+The catalog test also checked all 522 active forms for visibility at both
+battle depths.
 Unity rendered 52 camera frames across all 25 worlds, including Stage 1
 matchups in Verdant Reach and Emberfall Peaks. All five selected PlayMode
 checks and both camera checks for the item drawer passed. The headless

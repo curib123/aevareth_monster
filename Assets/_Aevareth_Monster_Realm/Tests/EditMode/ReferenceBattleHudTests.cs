@@ -56,23 +56,32 @@ namespace Aevareth.Tests.EditMode
                 var near = images.Single(image => image.name == "Player Back Art");
                 var far = images.Single(image => image.name == "Enemy Front Art");
                 var settings = new SerializedObject(stage);
-                var magnification = settings.FindProperty("_referenceMonsterMagnification");
+                var stageOneScale = settings.FindProperty("_referenceStageOneScale");
+                var stageTwoScale = settings.FindProperty("_referenceStageTwoScale");
+                var stageThreeScale = settings.FindProperty("_referenceStageThreeScale");
                 Assert.That(stage.DirectStrikeFarScale, Is.EqualTo(.64f).Within(.001f));
                 Assert.That(settings.FindProperty("_referenceMonsterExtent").floatValue, Is.EqualTo(540f));
-                Assert.That(magnification.floatValue, Is.EqualTo(3f));
-                magnification.floatValue = 1f;
+                Assert.That(settings.FindProperty("_referenceMonsterMagnification").floatValue, Is.EqualTo(3f));
+                Assert.That(stageOneScale.floatValue, Is.EqualTo(.5f));
+                Assert.That(stageTwoScale.floatValue, Is.EqualTo(1.3f));
+                Assert.That(stageThreeScale.floatValue, Is.EqualTo(1.5f));
+
+                stageOneScale.floatValue = stageTwoScale.floatValue = stageThreeScale.floatValue = 1f;
                 settings.ApplyModifiedPropertiesWithoutUndo();
                 stage.Configure(map, monster, monster);
                 float baselineNear = BodyExtent(VisibleBounds(stage, content, near));
                 float baselineFar = BodyExtent(VisibleBounds(stage, content, far));
 
-                magnification.floatValue = 3f;
+                stageOneScale.floatValue = .5f;
+                stageTwoScale.floatValue = 1.3f;
+                stageThreeScale.floatValue = 1.5f;
                 settings.ApplyModifiedPropertiesWithoutUndo();
-                stage.Configure(map, monster, monster);
+                CheckPair(1, 2, 1f, 1.3f);
+                CheckPair(3, 1, 1.5f, 1f);
+                CheckPair(2, 3, 1.3f, 1.5f);
+                CheckPair(1, 1, 1f, 1f);
                 Rect nearBody = VisibleBounds(stage, content, near), farBody = VisibleBounds(stage, content, far);
                 float nearExtent = BodyExtent(nearBody), farExtent = BodyExtent(farBody);
-                Assert.That(nearExtent / baselineNear, Is.InRange(2f, 3f));
-                Assert.That(farExtent / baselineFar, Is.InRange(2f, 3f));
                 Assert.That(farExtent / nearExtent, Is.EqualTo(stage.DirectStrikeFarScale).Within(.01f));
                 Assert.That(nearBody.Overlaps(farBody), Is.False);
                 float lower = Bounds(content, (RectTransform)HealthPanel(content, "Player").transform).yMax;
@@ -84,19 +93,17 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(body.yMin, Is.GreaterThan(lower));
                     Assert.That(body.yMax, Is.LessThan(upper));
                 }
-                Debug.Log($"BATTLE_EARLY_MATCHUP_SCALE: near {baselineNear:F1} to {nearExtent:F1}; far {baselineFar:F1} to {farExtent:F1}.");
+                Debug.Log($"BATTLE_STAGE_ONE_SIZE: near {nearExtent:F1}; far {farExtent:F1} at 1080x1920.");
                 Assert.That(near.GetComponent<BattleMonsterVisual>().Renderer.sortingOrder,
                     Is.GreaterThan(far.GetComponent<BattleMonsterVisual>().Renderer.sortingOrder));
 
-                for (int evolvedStage = 2; evolvedStage <= MonsterGrowth.MaxEvolutionStage; evolvedStage++)
+                void CheckPair(int playerStage, int enemyStage, float playerGrowth, float enemyGrowth)
                 {
-                    float growth = Mathf.Pow(1.5f, evolvedStage - 1);
-                    stage.Configure(map, monster, monster, 1, 100, 1, evolvedStage);
-                    Assert.That(BodyExtent(VisibleBounds(stage, content, near)) / BodyExtent(VisibleBounds(stage, content, far)),
-                        Is.EqualTo(growth / stage.DirectStrikeFarScale).Within(.01f));
-                    stage.Configure(map, monster, monster, 100, 1, evolvedStage, 1);
-                    Assert.That(BodyExtent(VisibleBounds(stage, content, far)) / BodyExtent(VisibleBounds(stage, content, near)),
-                        Is.EqualTo(growth * stage.DirectStrikeFarScale).Within(.01f));
+                    stage.Configure(map, monster, monster, 100, 100, enemyStage, playerStage);
+                    Assert.That(BodyExtent(VisibleBounds(stage, content, near)) / baselineNear,
+                        Is.EqualTo(.5f * playerGrowth).Within(.001f));
+                    Assert.That(BodyExtent(VisibleBounds(stage, content, far)) / baselineFar,
+                        Is.EqualTo(.5f * enemyGrowth).Within(.001f));
                 }
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }

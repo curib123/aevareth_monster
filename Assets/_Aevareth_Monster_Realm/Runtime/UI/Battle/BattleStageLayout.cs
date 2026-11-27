@@ -51,10 +51,16 @@ namespace Aevareth.UI
         [SerializeField] private Vector2 _referencePlayerContact = new Vector2(.285f, .19f);
         [SerializeField] private Vector2 _referenceEnemyContact = new Vector2(.80f, .41f);
         [SerializeField, Min(0f)] private float _referenceGroundClearance = 44f;
-        [Tooltip("Baseline Stage 3 silhouette extent at the near ground.")]
+        [Tooltip("Reference slot used to calibrate the unscaled Stage 1 silhouette.")]
         [SerializeField, Min(1f)] private float _referenceMonsterExtent = 440f;
         [Tooltip("Target magnification before the current matchup is fitted inside the battle world.")]
         [SerializeField, Min(1f)] private float _referenceMonsterMagnification = 3f;
+        [Tooltip("Fraction of the fitted silhouette used as the Stage 1 size.")]
+        [SerializeField, Range(.1f, 1f)] private float _referenceStageOneScale = .5f;
+        [Tooltip("Stage 2 silhouette size relative to Stage 1.")]
+        [SerializeField, Min(1f)] private float _referenceStageTwoScale = 1.3f;
+        [Tooltip("Stage 3 silhouette size relative to Stage 1.")]
+        [SerializeField, Min(1f)] private float _referenceStageThreeScale = 1.5f;
         [SerializeField] private Vector2 _referenceShadowScale = new Vector2(1.15f, 1f);
         [SerializeField, Min(0f)] private float _referenceShadowOpacity = 1.35f;
         [SerializeField] private Vector2 _referencePlayerShadowOffset = new Vector2(-.02f, -.015f);
@@ -95,6 +101,7 @@ namespace Aevareth.UI
         [SerializeField] private float _skillGridY=212f, _skillCardHeight=190f;
         private MapDefinition _map;
         private Sprite _enemySprite, _playerSprite;
+        private int _enemyStage, _playerStage;
         private MonsterBattlePresentation _enemyPresentation, _playerPresentation;
         private Vector2 _lastLayoutSize;
         private Rect _lastDisplayBounds;
@@ -119,6 +126,8 @@ namespace Aevareth.UI
             _map = map;
             enemyStage = enemy != null ? enemy.ResolveEvolutionStage(enemyLevel, enemyStage) : 1;
             playerStage = player != null ? player.ResolveCompanionEvolutionStage(playerLevel, playerStage) : 1;
+            _enemyStage = enemyStage;
+            _playerStage = playerStage;
             _enemySprite = enemy != null ? enemy.GetCanonicalForStage(enemyStage) : null;
             _playerSprite = player != null ? (_playerVisual != null && _playerVisual.Renderer != null
                 ? player.GetCanonicalForStage(playerStage) : player.GetBackForStage(playerStage)) : null;
@@ -199,19 +208,23 @@ namespace Aevareth.UI
                 EnemyGround = enemyGround;
                 Rect body = ReferenceFighterBounds();
                 float farScale = PerspectiveScaleAt(enemyGround.y);
-                float playerScale = FramingStageScale(_playerSprite);
-                float enemyScale = FramingStageScale(_enemySprite) * farScale;
                 float horizontalClearance = (enemyGround.x - playerGround.x - 32f) /
-                    (body.xMax * playerScale - body.xMin * enemyScale);
+                    (body.xMax - body.xMin * farScale);
                 float verticalClearance = (enemyGround.y - playerGround.y - 32f) /
-                    (body.yMax * playerScale - body.yMin * enemyScale);
+                    (body.yMax - body.yMin * farScale);
                 // A diagonal composition can separate the full silhouettes on either axis.
-                float extent = Mathf.Min(_referenceMonsterExtent * _referenceMonsterMagnification,
-                    ExtentAt(playerGround, band, body) / playerScale, ExtentAt(enemyGround, band, body) / enemyScale,
-                    Mathf.Max(horizontalClearance, verticalClearance));
-                Vector2 maximum = Vector2.one * Mathf.Max(1f, extent);
-                Fit(_enemyArt, _enemySprite, enemyGround, maximum * farScale, _enemyShadow, _enemyHalo);
-                Fit(_playerArt, _playerSprite, playerGround, maximum, _playerShadow, _playerHalo);
+                float room = Mathf.Max(1f, Mathf.Min(ExtentAt(playerGround, band, body),
+                    ExtentAt(enemyGround, band, body) / farScale, Mathf.Max(horizontalClearance, verticalClearance)));
+                float stageOneWeight = _monsterSizing != null ? _monsterSizing.ForStage(1) / _monsterSizing.MaximumScale : 1f;
+                float target = _referenceMonsterExtent * _referenceMonsterMagnification * stageOneWeight;
+                float baseline = Mathf.Min(target, room) * _referenceStageOneScale;
+                // Reserve room for the largest form so switching monsters cannot resize the other fighter.
+                float stageOneExtent = Mathf.Min(baseline, room / Mathf.Max(_referenceStageTwoScale, _referenceStageThreeScale));
+                Vector2 stageOneMaximum = Vector2.one * stageOneExtent;
+                Fit(_enemyArt, _enemySprite, enemyGround, stageOneMaximum * (farScale * ReferenceEvolutionScale(_enemyStage)),
+                    _enemyShadow, _enemyHalo);
+                Fit(_playerArt, _playerSprite, playerGround, stageOneMaximum * ReferenceEvolutionScale(_playerStage),
+                    _playerShadow, _playerHalo);
             }
             else FitLegacyFighters(element, arena, content, size, displayBounds, enemyGround, playerGround);
             PortraitResponsiveLayout.Stretch(_stageBackground.rectTransform);
@@ -324,12 +337,12 @@ namespace Aevareth.UI
             return body.yMin < 0f ? Mathf.Min(extent, (ground.y - band.yMin) / -body.yMin) : extent;
         }
 
-        private float FramingStageScale(Sprite sprite)
+        private float ReferenceEvolutionScale(int stage) => stage switch
         {
-            if (_monsterSizing == null || !_monsterSizing.TryGetForm(sprite, out var form)) return 1f;
-            int maximumStage = MonsterGrowth.MaxEvolutionStage;
-            return _monsterSizing.ForStage(Mathf.Min(form.Stage, maximumStage)) / _monsterSizing.MaximumScale;
-        }
+            2 => _referenceStageTwoScale,
+            3 => _referenceStageThreeScale,
+            _ => 1f
+        };
 
         private Rect ReferenceFighterBounds()
         {
@@ -751,7 +764,10 @@ namespace Aevareth.UI
             // Scaling and breathing now pivot at the visible feet, not the padded image center.
             Vector2 contact = _monsterSizing != null ? _monsterSizing.GroundContact(sprite, visible) : new Vector2(visible.center.x, visible.yMin);
             rect.pivot = FacingPoint(art, contact);
-            rect.sizeDelta = _monsterSizing != null ? _monsterSizing.FitSpriteSize(sprite, visible, maximum, MonsterSizeContext.Battle) : pixels * scale;
+            int fittingStage = _referenceComposition ? 1 : MonsterGrowth.MaxEvolutionStage;
+            rect.sizeDelta = _monsterSizing != null
+                ? _monsterSizing.FitSpriteSize(sprite, visible, maximum, MonsterSizeContext.Battle, fittingStage)
+                : pixels * scale;
             MonsterBattlePresentation presentation = Presentation(art);
             rect.anchoredPosition = ground + Vector2.up * HoverHeight(art, presentation);
             rect.localScale = Vector3.one;

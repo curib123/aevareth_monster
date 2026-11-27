@@ -34,6 +34,9 @@ namespace Aevareth.Editor
                 data.FindProperty("_referenceGroundClearance").floatValue = 44f;
                 data.FindProperty("_referenceMonsterExtent").floatValue = 540f;
                 data.FindProperty("_referenceMonsterMagnification").floatValue = 3f;
+                data.FindProperty("_referenceStageOneScale").floatValue = .5f;
+                data.FindProperty("_referenceStageTwoScale").floatValue = 1.3f;
+                data.FindProperty("_referenceStageThreeScale").floatValue = 1.5f;
                 data.FindProperty("_directStrikeFarScale").floatValue = .64f;
                 data.FindProperty("_referenceShadowScale").vector2Value = new Vector2(1.15f, 1f);
                 data.FindProperty("_referenceShadowOpacity").floatValue = 1.35f;
