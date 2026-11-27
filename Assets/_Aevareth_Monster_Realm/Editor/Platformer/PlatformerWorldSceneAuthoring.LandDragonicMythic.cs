@@ -84,6 +84,11 @@ namespace Aevareth.Editor
             => AuthorWildHabitats("sapphire-spires", MapElement.Crystal, MonsterCanonicalSpriteAuthoring.CrystalRosterIds,
                 "sapphirlynx", 51, new[] { 63.15f, 88.85f, 139.15f, 193.35f, 224.65f }, alternateApproach: true);
 
+        [MenuItem("Tools/Aevareth/Platformer/Author Neonvault Wild Habitats")]
+        public static void AuthorNeonvaultWildHabitats()
+            => AuthorWildHabitats("neonvault-sanctum", MapElement.Tech, MonsterCanonicalSpriteAuthoring.TechRosterIds,
+                "voltsable", 55, new[] { 63.15f, 88.85f, 139.15f, 193.35f, 224.65f }, alternateApproach: true);
+
         private static void AuthorWildHabitats(string id, MapElement element, string[] families, string bossId,
             int firstLevel, float[] habitatX, bool alternateApproach = false)
         {

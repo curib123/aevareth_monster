@@ -315,3 +315,14 @@ sheet, slice receipt, and prior Sapphirlynx artwork and metadata are retained in
 
 Sapphirhare retains the `sapphirlynx` ID for ownership and the Sapphire Spires
 campaign challenge. Each species has a repeatable wild habitat in the course.
+
+## Neonvault Sanctum Tech roster
+
+The uploaded Tech World Creature Evolution Chart supplies three active stages
+each for Circuitbun, Voltsable, Neonraptor, Pulsefin, and Bytebell. The sprite
+slices retain the chart's artwork on a transparent canvas. The source chart,
+slice receipt, and prior Voltsable artwork and metadata are in
+`tools/artwork/monster-batches/archive/20261127-tech-grid/`.
+
+Voltsable retains the `voltsable` ID for existing owners and the Neonvault
+campaign challenge. Each species has a repeatable wild habitat in the course.

@@ -1,0 +1,288 @@
+{
+  "source": "tech-world-creature-evolution-chart.png",
+  "sha256": "6375d98525687492f92bb2b2678e9080f78413f7782f78a019e3ce21f763b397",
+  "sourceSize": [
+    1086,
+    1448
+  ],
+  "canvasSize": [
+    768,
+    1024
+  ],
+  "bodyBrightness": 32,
+  "edgeRadius": 2.5,
+  "scale": 1.4,
+  "groundY": 828,
+  "families": [
+    {
+      "id": "circuitbun",
+      "name": "Circuitbun",
+      "stage": 1,
+      "sourceVisibleBounds": [
+        53,
+        33,
+        277,
+        290
+      ],
+      "canvasVisibleBounds": [
+        227,
+        467,
+        541,
+        828
+      ],
+      "sha256": "50a609877e306533ae55796d7d10c88a167d2e1d37e492f17b9aff2424d7c072"
+    },
+    {
+      "id": "circuitbun",
+      "name": "Circuitbun",
+      "stage": 2,
+      "sourceVisibleBounds": [
+        353,
+        10,
+        606,
+        291
+      ],
+      "canvasVisibleBounds": [
+        207,
+        434,
+        561,
+        828
+      ],
+      "sha256": "50e1aece946138dda6ec8197eb6bdd15df7d37c932f95990ddc4fa9b7471ddf6"
+    },
+    {
+      "id": "circuitbun",
+      "name": "Circuitbun",
+      "stage": 3,
+      "sourceVisibleBounds": [
+        687,
+        4,
+        1060,
+        291
+      ],
+      "canvasVisibleBounds": [
+        123,
+        426,
+        646,
+        828
+      ],
+      "sha256": "59bddc5debe29fc00b815d9367109767a431dc4310916ec7493a59372c28acd3"
+    },
+    {
+      "id": "voltsable",
+      "name": "Voltsable",
+      "stage": 1,
+      "sourceVisibleBounds": [
+        40,
+        327,
+        288,
+        557
+      ],
+      "canvasVisibleBounds": [
+        209,
+        505,
+        557,
+        828
+      ],
+      "sha256": "35974a483cefba749c426f8ebb4ce2d542cf1f4c0543a3c0dced4c62398417f6"
+    },
+    {
+      "id": "voltsable",
+      "name": "Voltsable",
+      "stage": 2,
+      "sourceVisibleBounds": [
+        332,
+        317,
+        620,
+        564
+      ],
+      "canvasVisibleBounds": [
+        183,
+        480,
+        587,
+        828
+      ],
+      "sha256": "6549c5cd7aa359b5feb991fd74b885d721c0bf6f2286a8d946ad09e976b98d51"
+    },
+    {
+      "id": "voltsable",
+      "name": "Voltsable",
+      "stage": 3,
+      "sourceVisibleBounds": [
+        691,
+        292,
+        1078,
+        562
+      ],
+      "canvasVisibleBounds": [
+        112,
+        449,
+        656,
+        828
+      ],
+      "sha256": "bcc68cbfb15469700b416c901985e5ed5af95b7a02221d993e508d21c8cd6be9"
+    },
+    {
+      "id": "neonraptor",
+      "name": "Neonraptor",
+      "stage": 1,
+      "sourceVisibleBounds": [
+        38,
+        631,
+        275,
+        857
+      ],
+      "canvasVisibleBounds": [
+        218,
+        511,
+        550,
+        828
+      ],
+      "sha256": "0c9d63015965819c3ae97f4fdf8d73f7574748421e9663a8809360606c2a2133"
+    },
+    {
+      "id": "neonraptor",
+      "name": "Neonraptor",
+      "stage": 2,
+      "sourceVisibleBounds": [
+        288,
+        601,
+        630,
+        857
+      ],
+      "canvasVisibleBounds": [
+        144,
+        469,
+        624,
+        828
+      ],
+      "sha256": "8dbfe371bafb821c8380208eae6b5237db549001ea50fbc39eb83f36e4b8d8de"
+    },
+    {
+      "id": "neonraptor",
+      "name": "Neonraptor",
+      "stage": 3,
+      "sourceVisibleBounds": [
+        628,
+        568,
+        1080,
+        871
+      ],
+      "canvasVisibleBounds": [
+        66,
+        403,
+        700,
+        828
+      ],
+      "sha256": "af6795cdc42e819fb7bbe7bbe0d4d845cc34122d35d281160cbbdc3ec30fb6ce"
+    },
+    {
+      "id": "pulsefin",
+      "name": "Pulsefin",
+      "stage": 1,
+      "sourceVisibleBounds": [
+        5,
+        939,
+        270,
+        1100
+      ],
+      "canvasVisibleBounds": [
+        198,
+        603,
+        569,
+        828
+      ],
+      "sha256": "8354f77ebfcf9d96497dc75f373bada0d1e7b47d337d0e01ef77f8d1a4ed7d00"
+    },
+    {
+      "id": "pulsefin",
+      "name": "Pulsefin",
+      "stage": 2,
+      "sourceVisibleBounds": [
+        279,
+        897,
+        628,
+        1093
+      ],
+      "canvasVisibleBounds": [
+        140,
+        553,
+        629,
+        828
+      ],
+      "sha256": "3e1d73405a5c7fac07da55753daa2bd57b03fa677e3d2bece254838cd6f2e440"
+    },
+    {
+      "id": "pulsefin",
+      "name": "Pulsefin",
+      "stage": 3,
+      "sourceVisibleBounds": [
+        627,
+        869,
+        1080,
+        1094
+      ],
+      "canvasVisibleBounds": [
+        66,
+        513,
+        701,
+        828
+      ],
+      "sha256": "899f9e50d16ab297bae0a75c3104492eeb7229df3a1562053cd8217857d35b72"
+    },
+    {
+      "id": "bytebell",
+      "name": "Bytebell",
+      "stage": 1,
+      "sourceVisibleBounds": [
+        24,
+        1154,
+        228,
+        1383
+      ],
+      "canvasVisibleBounds": [
+        241,
+        507,
+        527,
+        828
+      ],
+      "sha256": "1d94b06abf6a9e9fbf3557758070381869a14573b372c92d87db561887bc7ab7"
+    },
+    {
+      "id": "bytebell",
+      "name": "Bytebell",
+      "stage": 2,
+      "sourceVisibleBounds": [
+        280,
+        1126,
+        582,
+        1422
+      ],
+      "canvasVisibleBounds": [
+        171,
+        414,
+        594,
+        828
+      ],
+      "sha256": "7f30750142a7bf8b9591d249d0c1551e70326c86a31bc2429ce1997b48b9b7f0"
+    },
+    {
+      "id": "bytebell",
+      "name": "Bytebell",
+      "stage": 3,
+      "sourceVisibleBounds": [
+        601,
+        1093,
+        1080,
+        1444
+      ],
+      "canvasVisibleBounds": [
+        48,
+        337,
+        720,
+        828
+      ],
+      "sha256": "55b5b497de8c3b28fb12978a03e4b653330b5e57526d73b471d863d3cf5faa88"
+    }
+  ]
+}

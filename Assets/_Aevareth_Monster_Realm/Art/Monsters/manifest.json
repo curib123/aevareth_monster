@@ -11,15 +11,15 @@
     "canonical": "three-quarter side view, facing left"
   },
   "production": {
-    "familyCount": 91,
-    "targetStageCount": 423,
-    "targetSpriteCount": 423,
-    "readySpriteCount": 423,
+    "familyCount": 95,
+    "targetStageCount": 435,
+    "targetSpriteCount": 435,
+    "readySpriteCount": 435,
     "pendingSpriteCount": 0,
-    "readyFamilyCount": 91,
+    "readyFamilyCount": 95,
     "readyComparisonCount": 50,
     "nativeSizes": {
-      "768x1024": 423
+      "768x1024": 435
     },
     "issues": [],
     "complete": false,
@@ -24151,7 +24151,7 @@
           "isFinal": false,
           "evolvesTo": 2,
           "name": "Voltsable",
-          "title": "Circuit Pup",
+          "title": "Neon Kit",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_1/front.png",
@@ -24167,14 +24167,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.962103525797526,
+              "transparentFraction": 0.9076894124348959,
               "visibleBounds": [
-                262,
-                616,
-                506,
-                828
+                208,
+                504,
+                559,
+                829
               ],
-              "sha256": "10b166986a5bf6676fa3efb1198dca2e1b4af33ded16427815c977976eee9c0c",
+              "sha256": "35974a483cefba749c426f8ebb4ce2d542cf1f4c0543a3c0dced4c62398417f6",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_1/front.png",
               "spriteName": "voltsable_Stage01"
             },
@@ -24186,14 +24186,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.962103525797526,
+              "transparentFraction": 0.9076894124348959,
               "visibleBounds": [
-                262,
-                616,
-                506,
-                828
+                208,
+                504,
+                559,
+                829
               ],
-              "sha256": "10b166986a5bf6676fa3efb1198dca2e1b4af33ded16427815c977976eee9c0c",
+              "sha256": "35974a483cefba749c426f8ebb4ce2d542cf1f4c0543a3c0dced4c62398417f6",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_1/front.png",
               "spriteName": "voltsable_Stage01"
             },
@@ -24205,14 +24205,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.962103525797526,
+              "transparentFraction": 0.9076894124348959,
               "visibleBounds": [
-                262,
-                616,
-                506,
-                828
+                208,
+                504,
+                559,
+                829
               ],
-              "sha256": "10b166986a5bf6676fa3efb1198dca2e1b4af33ded16427815c977976eee9c0c",
+              "sha256": "35974a483cefba749c426f8ebb4ce2d542cf1f4c0543a3c0dced4c62398417f6",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_1/front.png",
               "spriteName": "voltsable_Stage01"
             }
@@ -24223,7 +24223,7 @@
           "isFinal": false,
           "evolvesTo": 3,
           "name": "Voltsable",
-          "title": "Neon Runner",
+          "title": "Static Prowler",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_2/front.png",
@@ -24239,14 +24239,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9345588684082031,
+              "transparentFraction": 0.8900502522786459,
               "visibleBounds": [
-                220,
-                548,
-                549,
+                181,
+                479,
+                587,
                 828
               ],
-              "sha256": "1672f426f93ac7b16c2e84114fbe5c14d3368693455ccb57196166f4b2ffd8f5",
+              "sha256": "6549c5cd7aa359b5feb991fd74b885d721c0bf6f2286a8d946ad09e976b98d51",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_2/front.png",
               "spriteName": "voltsable_Stage02"
             },
@@ -24258,14 +24258,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9345588684082031,
+              "transparentFraction": 0.8900502522786459,
               "visibleBounds": [
-                220,
-                548,
-                549,
+                181,
+                479,
+                587,
                 828
               ],
-              "sha256": "1672f426f93ac7b16c2e84114fbe5c14d3368693455ccb57196166f4b2ffd8f5",
+              "sha256": "6549c5cd7aa359b5feb991fd74b885d721c0bf6f2286a8d946ad09e976b98d51",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_2/front.png",
               "spriteName": "voltsable_Stage02"
             },
@@ -24277,14 +24277,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9345588684082031,
+              "transparentFraction": 0.8900502522786459,
               "visibleBounds": [
-                220,
-                548,
-                549,
+                181,
+                479,
+                587,
                 828
               ],
-              "sha256": "1672f426f93ac7b16c2e84114fbe5c14d3368693455ccb57196166f4b2ffd8f5",
+              "sha256": "6549c5cd7aa359b5feb991fd74b885d721c0bf6f2286a8d946ad09e976b98d51",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_2/front.png",
               "spriteName": "voltsable_Stage02"
             }
@@ -24295,7 +24295,7 @@
           "isFinal": false,
           "evolvesTo": 4,
           "name": "Voltsable",
-          "title": "Relay Stalker",
+          "title": "Volt Stalker",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_3/front.png",
@@ -24311,14 +24311,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.8903846740722656,
+              "transparentFraction": 0.8441378275553385,
               "visibleBounds": [
-                164,
-                496,
-                603,
-                827
+                111,
+                447,
+                657,
+                829
               ],
-              "sha256": "4e1b61de4bf010f5140fb3bd7cbfb50f9ec1781fdf52c12c833a0488f8498f04",
+              "sha256": "bcc68cbfb15469700b416c901985e5ed5af95b7a02221d993e508d21c8cd6be9",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_3/front.png",
               "spriteName": "voltsable_Stage03"
             },
@@ -24330,14 +24330,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.8903846740722656,
+              "transparentFraction": 0.8441378275553385,
               "visibleBounds": [
-                164,
-                496,
-                603,
-                827
+                111,
+                447,
+                657,
+                829
               ],
-              "sha256": "4e1b61de4bf010f5140fb3bd7cbfb50f9ec1781fdf52c12c833a0488f8498f04",
+              "sha256": "bcc68cbfb15469700b416c901985e5ed5af95b7a02221d993e508d21c8cd6be9",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_3/front.png",
               "spriteName": "voltsable_Stage03"
             },
@@ -24349,14 +24349,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.8903846740722656,
+              "transparentFraction": 0.8441378275553385,
               "visibleBounds": [
-                164,
-                496,
-                603,
-                827
+                111,
+                447,
+                657,
+                829
               ],
-              "sha256": "4e1b61de4bf010f5140fb3bd7cbfb50f9ec1781fdf52c12c833a0488f8498f04",
+              "sha256": "bcc68cbfb15469700b416c901985e5ed5af95b7a02221d993e508d21c8cd6be9",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_3/front.png",
               "spriteName": "voltsable_Stage03"
             }
@@ -24508,7 +24508,7 @@
         }
       ],
       "name": "Voltsable",
-      "identitySource": "tools/artwork/common-world-families/neonvault-sanctum.png",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-tech-grid/tech-world-creature-evolution-chart.png",
       "element": "tech",
       "worldId": "neonvault-sanctum"
     },
@@ -31478,6 +31478,914 @@
       "name": "Opalume",
       "worldId": "sapphire-spires",
       "identitySource": "tools/artwork/monster-batches/archive/20261127-crystal-grid/crystal-creature-evolution-sheet.png"
+    },
+    {
+      "id": "circuitbun",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Circuitbun",
+          "title": "Circuit Kit",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/circuitbun/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/circuitbun/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/circuitbun/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.906548817952474,
+              "visibleBounds": [
+                226,
+                466,
+                541,
+                830
+              ],
+              "sha256": "50a609877e306533ae55796d7d10c88a167d2e1d37e492f17b9aff2424d7c072",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/circuitbun/stage_1/front.png",
+              "spriteName": "circuitbun_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.906548817952474,
+              "visibleBounds": [
+                226,
+                466,
+                541,
+                830
+              ],
+              "sha256": "50a609877e306533ae55796d7d10c88a167d2e1d37e492f17b9aff2424d7c072",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/circuitbun/stage_1/front.png",
+              "spriteName": "circuitbun_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.906548817952474,
+              "visibleBounds": [
+                226,
+                466,
+                541,
+                830
+              ],
+              "sha256": "50a609877e306533ae55796d7d10c88a167d2e1d37e492f17b9aff2424d7c072",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/circuitbun/stage_1/front.png",
+              "spriteName": "circuitbun_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Circuitbun",
+          "title": "Volt Runner",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/circuitbun/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/circuitbun/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/circuitbun/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8839454650878906,
+              "visibleBounds": [
+                207,
+                434,
+                561,
+                830
+              ],
+              "sha256": "50e1aece946138dda6ec8197eb6bdd15df7d37c932f95990ddc4fa9b7471ddf6",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/circuitbun/stage_2/front.png",
+              "spriteName": "circuitbun_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8839454650878906,
+              "visibleBounds": [
+                207,
+                434,
+                561,
+                830
+              ],
+              "sha256": "50e1aece946138dda6ec8197eb6bdd15df7d37c932f95990ddc4fa9b7471ddf6",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/circuitbun/stage_2/front.png",
+              "spriteName": "circuitbun_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8839454650878906,
+              "visibleBounds": [
+                207,
+                434,
+                561,
+                830
+              ],
+              "sha256": "50e1aece946138dda6ec8197eb6bdd15df7d37c932f95990ddc4fa9b7471ddf6",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/circuitbun/stage_2/front.png",
+              "spriteName": "circuitbun_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Circuitbun",
+          "title": "Arc Hare",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/circuitbun/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/circuitbun/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/circuitbun/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8293596903483073,
+              "visibleBounds": [
+                122,
+                425,
+                646,
+                828
+              ],
+              "sha256": "59bddc5debe29fc00b815d9367109767a431dc4310916ec7493a59372c28acd3",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/circuitbun/stage_3/front.png",
+              "spriteName": "circuitbun_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8293596903483073,
+              "visibleBounds": [
+                122,
+                425,
+                646,
+                828
+              ],
+              "sha256": "59bddc5debe29fc00b815d9367109767a431dc4310916ec7493a59372c28acd3",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/circuitbun/stage_3/front.png",
+              "spriteName": "circuitbun_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8293596903483073,
+              "visibleBounds": [
+                122,
+                425,
+                646,
+                828
+              ],
+              "sha256": "59bddc5debe29fc00b815d9367109767a431dc4310916ec7493a59372c28acd3",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/circuitbun/stage_3/front.png",
+              "spriteName": "circuitbun_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "tech",
+      "name": "Circuitbun",
+      "worldId": "neonvault-sanctum",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-tech-grid/tech-world-creature-evolution-chart.png"
+    },
+    {
+      "id": "neonraptor",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Neonraptor",
+          "title": "Circuit Chick",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/neonraptor/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/neonraptor/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/neonraptor/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.912438710530599,
+              "visibleBounds": [
+                218,
+                509,
+                550,
+                828
+              ],
+              "sha256": "0c9d63015965819c3ae97f4fdf8d73f7574748421e9663a8809360606c2a2133",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/neonraptor/stage_1/front.png",
+              "spriteName": "neonraptor_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.912438710530599,
+              "visibleBounds": [
+                218,
+                509,
+                550,
+                828
+              ],
+              "sha256": "0c9d63015965819c3ae97f4fdf8d73f7574748421e9663a8809360606c2a2133",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/neonraptor/stage_1/front.png",
+              "spriteName": "neonraptor_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.912438710530599,
+              "visibleBounds": [
+                218,
+                509,
+                550,
+                828
+              ],
+              "sha256": "0c9d63015965819c3ae97f4fdf8d73f7574748421e9663a8809360606c2a2133",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/neonraptor/stage_1/front.png",
+              "spriteName": "neonraptor_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Neonraptor",
+          "title": "Violet Raptor",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/neonraptor/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/neonraptor/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/neonraptor/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8555437723795573,
+              "visibleBounds": [
+                143,
+                466,
+                625,
+                829
+              ],
+              "sha256": "8dbfe371bafb821c8380208eae6b5237db549001ea50fbc39eb83f36e4b8d8de",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/neonraptor/stage_2/front.png",
+              "spriteName": "neonraptor_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8555437723795573,
+              "visibleBounds": [
+                143,
+                466,
+                625,
+                829
+              ],
+              "sha256": "8dbfe371bafb821c8380208eae6b5237db549001ea50fbc39eb83f36e4b8d8de",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/neonraptor/stage_2/front.png",
+              "spriteName": "neonraptor_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8555437723795573,
+              "visibleBounds": [
+                143,
+                466,
+                625,
+                829
+              ],
+              "sha256": "8dbfe371bafb821c8380208eae6b5237db549001ea50fbc39eb83f36e4b8d8de",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/neonraptor/stage_2/front.png",
+              "spriteName": "neonraptor_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Neonraptor",
+          "title": "Neon Talon",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/neonraptor/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/neonraptor/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/neonraptor/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7904866536458334,
+              "visibleBounds": [
+                65,
+                401,
+                702,
+                828
+              ],
+              "sha256": "af6795cdc42e819fb7bbe7bbe0d4d845cc34122d35d281160cbbdc3ec30fb6ce",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/neonraptor/stage_3/front.png",
+              "spriteName": "neonraptor_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7904866536458334,
+              "visibleBounds": [
+                65,
+                401,
+                702,
+                828
+              ],
+              "sha256": "af6795cdc42e819fb7bbe7bbe0d4d845cc34122d35d281160cbbdc3ec30fb6ce",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/neonraptor/stage_3/front.png",
+              "spriteName": "neonraptor_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7904866536458334,
+              "visibleBounds": [
+                65,
+                401,
+                702,
+                828
+              ],
+              "sha256": "af6795cdc42e819fb7bbe7bbe0d4d845cc34122d35d281160cbbdc3ec30fb6ce",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/neonraptor/stage_3/front.png",
+              "spriteName": "neonraptor_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "tech",
+      "name": "Neonraptor",
+      "worldId": "neonvault-sanctum",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-tech-grid/tech-world-creature-evolution-chart.png"
+    },
+    {
+      "id": "pulsefin",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Pulsefin",
+          "title": "Pulse Pup",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pulsefin/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pulsefin/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pulsefin/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9278030395507812,
+              "visibleBounds": [
+                198,
+                603,
+                569,
+                828
+              ],
+              "sha256": "8354f77ebfcf9d96497dc75f373bada0d1e7b47d337d0e01ef77f8d1a4ed7d00",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pulsefin/stage_1/front.png",
+              "spriteName": "pulsefin_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9278030395507812,
+              "visibleBounds": [
+                198,
+                603,
+                569,
+                828
+              ],
+              "sha256": "8354f77ebfcf9d96497dc75f373bada0d1e7b47d337d0e01ef77f8d1a4ed7d00",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pulsefin/stage_1/front.png",
+              "spriteName": "pulsefin_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9278030395507812,
+              "visibleBounds": [
+                198,
+                603,
+                569,
+                828
+              ],
+              "sha256": "8354f77ebfcf9d96497dc75f373bada0d1e7b47d337d0e01ef77f8d1a4ed7d00",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pulsefin/stage_1/front.png",
+              "spriteName": "pulsefin_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Pulsefin",
+          "title": "Arc Glider",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pulsefin/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pulsefin/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pulsefin/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9047215779622396,
+              "visibleBounds": [
+                138,
+                552,
+                629,
+                829
+              ],
+              "sha256": "3e1d73405a5c7fac07da55753daa2bd57b03fa677e3d2bece254838cd6f2e440",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pulsefin/stage_2/front.png",
+              "spriteName": "pulsefin_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9047215779622396,
+              "visibleBounds": [
+                138,
+                552,
+                629,
+                829
+              ],
+              "sha256": "3e1d73405a5c7fac07da55753daa2bd57b03fa677e3d2bece254838cd6f2e440",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pulsefin/stage_2/front.png",
+              "spriteName": "pulsefin_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9047215779622396,
+              "visibleBounds": [
+                138,
+                552,
+                629,
+                829
+              ],
+              "sha256": "3e1d73405a5c7fac07da55753daa2bd57b03fa677e3d2bece254838cd6f2e440",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pulsefin/stage_2/front.png",
+              "spriteName": "pulsefin_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Pulsefin",
+          "title": "Voltage Ray",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pulsefin/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pulsefin/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pulsefin/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8543408711751302,
+              "visibleBounds": [
+                65,
+                512,
+                703,
+                828
+              ],
+              "sha256": "899f9e50d16ab297bae0a75c3104492eeb7229df3a1562053cd8217857d35b72",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pulsefin/stage_3/front.png",
+              "spriteName": "pulsefin_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8543408711751302,
+              "visibleBounds": [
+                65,
+                512,
+                703,
+                828
+              ],
+              "sha256": "899f9e50d16ab297bae0a75c3104492eeb7229df3a1562053cd8217857d35b72",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pulsefin/stage_3/front.png",
+              "spriteName": "pulsefin_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8543408711751302,
+              "visibleBounds": [
+                65,
+                512,
+                703,
+                828
+              ],
+              "sha256": "899f9e50d16ab297bae0a75c3104492eeb7229df3a1562053cd8217857d35b72",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pulsefin/stage_3/front.png",
+              "spriteName": "pulsefin_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "tech",
+      "name": "Pulsefin",
+      "worldId": "neonvault-sanctum",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-tech-grid/tech-world-creature-evolution-chart.png"
+    },
+    {
+      "id": "bytebell",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Bytebell",
+          "title": "Byte Bud",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bytebell/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bytebell/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bytebell/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9165738423665365,
+              "visibleBounds": [
+                240,
+                507,
+                527,
+                828
+              ],
+              "sha256": "1d94b06abf6a9e9fbf3557758070381869a14573b372c92d87db561887bc7ab7",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bytebell/stage_1/front.png",
+              "spriteName": "bytebell_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9165738423665365,
+              "visibleBounds": [
+                240,
+                507,
+                527,
+                828
+              ],
+              "sha256": "1d94b06abf6a9e9fbf3557758070381869a14573b372c92d87db561887bc7ab7",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bytebell/stage_1/front.png",
+              "spriteName": "bytebell_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9165738423665365,
+              "visibleBounds": [
+                240,
+                507,
+                527,
+                828
+              ],
+              "sha256": "1d94b06abf6a9e9fbf3557758070381869a14573b372c92d87db561887bc7ab7",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bytebell/stage_1/front.png",
+              "spriteName": "bytebell_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Bytebell",
+          "title": "Neon Bell",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bytebell/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bytebell/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bytebell/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8711560567220052,
+              "visibleBounds": [
+                170,
+                414,
+                597,
+                828
+              ],
+              "sha256": "7f30750142a7bf8b9591d249d0c1551e70326c86a31bc2429ce1997b48b9b7f0",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bytebell/stage_2/front.png",
+              "spriteName": "bytebell_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8711560567220052,
+              "visibleBounds": [
+                170,
+                414,
+                597,
+                828
+              ],
+              "sha256": "7f30750142a7bf8b9591d249d0c1551e70326c86a31bc2429ce1997b48b9b7f0",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bytebell/stage_2/front.png",
+              "spriteName": "bytebell_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8711560567220052,
+              "visibleBounds": [
+                170,
+                414,
+                597,
+                828
+              ],
+              "sha256": "7f30750142a7bf8b9591d249d0c1551e70326c86a31bc2429ce1997b48b9b7f0",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bytebell/stage_2/front.png",
+              "spriteName": "bytebell_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Bytebell",
+          "title": "Circuit Bloom",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bytebell/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bytebell/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bytebell/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7618764241536459,
+              "visibleBounds": [
+                46,
+                335,
+                722,
+                828
+              ],
+              "sha256": "55b5b497de8c3b28fb12978a03e4b653330b5e57526d73b471d863d3cf5faa88",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bytebell/stage_3/front.png",
+              "spriteName": "bytebell_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7618764241536459,
+              "visibleBounds": [
+                46,
+                335,
+                722,
+                828
+              ],
+              "sha256": "55b5b497de8c3b28fb12978a03e4b653330b5e57526d73b471d863d3cf5faa88",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bytebell/stage_3/front.png",
+              "spriteName": "bytebell_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7618764241536459,
+              "visibleBounds": [
+                46,
+                335,
+                722,
+                828
+              ],
+              "sha256": "55b5b497de8c3b28fb12978a03e4b653330b5e57526d73b471d863d3cf5faa88",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bytebell/stage_3/front.png",
+              "spriteName": "bytebell_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "tech",
+      "name": "Bytebell",
+      "worldId": "neonvault-sanctum",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-tech-grid/tech-world-creature-evolution-chart.png"
     }
   ],
   "elementExpansion": {

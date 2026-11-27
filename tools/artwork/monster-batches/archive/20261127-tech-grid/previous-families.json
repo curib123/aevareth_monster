@@ -1,0 +1,373 @@
+[
+  {
+    "id": "voltsable",
+    "finalStage": 5,
+    "ready": true,
+    "stages": [
+      {
+        "stage": 1,
+        "isFinal": false,
+        "evolvesTo": 2,
+        "name": "Voltsable",
+        "title": "Circuit Pup",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_1/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_1/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_1/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.962103525797526,
+            "visibleBounds": [
+              262,
+              616,
+              506,
+              828
+            ],
+            "sha256": "10b166986a5bf6676fa3efb1198dca2e1b4af33ded16427815c977976eee9c0c",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_1/front.png",
+            "spriteName": "voltsable_Stage01"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.962103525797526,
+            "visibleBounds": [
+              262,
+              616,
+              506,
+              828
+            ],
+            "sha256": "10b166986a5bf6676fa3efb1198dca2e1b4af33ded16427815c977976eee9c0c",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_1/front.png",
+            "spriteName": "voltsable_Stage01"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.962103525797526,
+            "visibleBounds": [
+              262,
+              616,
+              506,
+              828
+            ],
+            "sha256": "10b166986a5bf6676fa3efb1198dca2e1b4af33ded16427815c977976eee9c0c",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_1/front.png",
+            "spriteName": "voltsable_Stage01"
+          }
+        }
+      },
+      {
+        "stage": 2,
+        "isFinal": false,
+        "evolvesTo": 3,
+        "name": "Voltsable",
+        "title": "Neon Runner",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_2/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_2/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_2/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9345588684082031,
+            "visibleBounds": [
+              220,
+              548,
+              549,
+              828
+            ],
+            "sha256": "1672f426f93ac7b16c2e84114fbe5c14d3368693455ccb57196166f4b2ffd8f5",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_2/front.png",
+            "spriteName": "voltsable_Stage02"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9345588684082031,
+            "visibleBounds": [
+              220,
+              548,
+              549,
+              828
+            ],
+            "sha256": "1672f426f93ac7b16c2e84114fbe5c14d3368693455ccb57196166f4b2ffd8f5",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_2/front.png",
+            "spriteName": "voltsable_Stage02"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9345588684082031,
+            "visibleBounds": [
+              220,
+              548,
+              549,
+              828
+            ],
+            "sha256": "1672f426f93ac7b16c2e84114fbe5c14d3368693455ccb57196166f4b2ffd8f5",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_2/front.png",
+            "spriteName": "voltsable_Stage02"
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "isFinal": false,
+        "evolvesTo": 4,
+        "name": "Voltsable",
+        "title": "Relay Stalker",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_3/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_3/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_3/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8903846740722656,
+            "visibleBounds": [
+              164,
+              496,
+              603,
+              827
+            ],
+            "sha256": "4e1b61de4bf010f5140fb3bd7cbfb50f9ec1781fdf52c12c833a0488f8498f04",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_3/front.png",
+            "spriteName": "voltsable_Stage03"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8903846740722656,
+            "visibleBounds": [
+              164,
+              496,
+              603,
+              827
+            ],
+            "sha256": "4e1b61de4bf010f5140fb3bd7cbfb50f9ec1781fdf52c12c833a0488f8498f04",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_3/front.png",
+            "spriteName": "voltsable_Stage03"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8903846740722656,
+            "visibleBounds": [
+              164,
+              496,
+              603,
+              827
+            ],
+            "sha256": "4e1b61de4bf010f5140fb3bd7cbfb50f9ec1781fdf52c12c833a0488f8498f04",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_3/front.png",
+            "spriteName": "voltsable_Stage03"
+          }
+        }
+      },
+      {
+        "stage": 4,
+        "isFinal": false,
+        "evolvesTo": 5,
+        "name": "Voltsable",
+        "title": "Vault Prowler",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_4/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_4/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_4/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8350702921549479,
+            "visibleBounds": [
+              148,
+              382,
+              618,
+              828
+            ],
+            "sha256": "fef5f1f166b491962116e00d594c56730621abbedcf1d37948250afa7a1b35ec",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_4/front.png",
+            "spriteName": "voltsable_Stage04"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8350702921549479,
+            "visibleBounds": [
+              148,
+              382,
+              618,
+              828
+            ],
+            "sha256": "fef5f1f166b491962116e00d594c56730621abbedcf1d37948250afa7a1b35ec",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_4/front.png",
+            "spriteName": "voltsable_Stage04"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8350702921549479,
+            "visibleBounds": [
+              148,
+              382,
+              618,
+              828
+            ],
+            "sha256": "fef5f1f166b491962116e00d594c56730621abbedcf1d37948250afa7a1b35ec",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_4/front.png",
+            "spriteName": "voltsable_Stage04"
+          }
+        }
+      },
+      {
+        "stage": 5,
+        "isFinal": true,
+        "evolvesTo": null,
+        "name": "Voltsable",
+        "title": "Arc Sable",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_5/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_5/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_5/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.7171351114908854,
+            "visibleBounds": [
+              111,
+              205,
+              656,
+              828
+            ],
+            "sha256": "f6fa96a17195e2d0eb52e0b9100412941d8f2b975315f3b228c596940b5faf2f",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_5/front.png",
+            "spriteName": "voltsable_Stage05"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.7171351114908854,
+            "visibleBounds": [
+              111,
+              205,
+              656,
+              828
+            ],
+            "sha256": "f6fa96a17195e2d0eb52e0b9100412941d8f2b975315f3b228c596940b5faf2f",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_5/front.png",
+            "spriteName": "voltsable_Stage05"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.7171351114908854,
+            "visibleBounds": [
+              111,
+              205,
+              656,
+              828
+            ],
+            "sha256": "f6fa96a17195e2d0eb52e0b9100412941d8f2b975315f3b228c596940b5faf2f",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltsable/stage_5/front.png",
+            "spriteName": "voltsable_Stage05"
+          }
+        }
+      }
+    ],
+    "name": "Voltsable",
+    "identitySource": "tools/artwork/common-world-families/neonvault-sanctum.png",
+    "element": "tech",
+    "worldId": "neonvault-sanctum"
+  }
+]

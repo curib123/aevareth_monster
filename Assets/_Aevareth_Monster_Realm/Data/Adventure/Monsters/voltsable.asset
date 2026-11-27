@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: voltsable
   DisplayName: Voltsable
-  FamilyDescription: Voltsable is a neon-plated sable of the tech element, growing
-    through five distinct forms.
+  FamilyDescription: A neon-plated cat with a jointed tail that glows as it springs between vault platforms.
   Element: 18
   UltimateRelicId: 
   SkillProgression:
