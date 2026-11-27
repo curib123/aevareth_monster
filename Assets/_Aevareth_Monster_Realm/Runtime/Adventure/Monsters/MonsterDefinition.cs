@@ -14,9 +14,9 @@ namespace Aevareth.Adventure
     public struct MonsterBattlePresentation
     {
         public MonsterFacing DefaultFacing;
-        [Tooltip("Projectile origin in normalized, unflipped sprite coordinates.")]
+        [Tooltip("The standard projectile origin follows the visible silhouette. Custom points use normalized, unflipped sprite coordinates.")]
         public Vector2 CastPoint;
-        [Tooltip("Skill impact center in normalized, unflipped sprite coordinates.")]
+        [Tooltip("The standard impact center follows the visible silhouette. Custom points use normalized, unflipped sprite coordinates.")]
         public Vector2 HitPoint;
         [Tooltip("Idle hover distance as a fraction of the visible silhouette height. Zero is grounded.")]
         [Range(0f, .25f)] public float HoverHeight;

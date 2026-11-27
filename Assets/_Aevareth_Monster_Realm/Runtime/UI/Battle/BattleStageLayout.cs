@@ -796,8 +796,21 @@ namespace Aevareth.UI
 
         public Vector2 VisualCenter(Image art) => VisualPoint(art, 0.5f);
         public Vector2 VisualTop(Image art) => VisualPoint(art, 1f);
-        public Vector2 CastPoint(Image art) => Visual(art) != null ? NormalizedPoint(art, Presentation(art).CastPoint) : VisualCenter(art);
-        public Vector2 HitPoint(Image art) => Visual(art) != null ? NormalizedPoint(art, Presentation(art).HitPoint) : VisualCenter(art);
+        public Vector2 CastPoint(Image art) => SkillSocket(art, true);
+        public Vector2 HitPoint(Image art) => SkillSocket(art, false);
+
+        private Vector2 SkillSocket(Image art, bool casting)
+        {
+            if (Visual(art) == null || art == null || art.sprite == null) return VisualCenter(art);
+            var presentation = Presentation(art);
+            var defaults = MonsterBattlePresentation.Grounded;
+            Vector2 point = casting ? presentation.CastPoint : presentation.HitPoint;
+            // Stock sockets describe a location on the monster. On padded forms the raw texture
+            // midpoint can be entirely above its head. An individually placed socket stays in art space.
+            if (point == (casting ? defaults.CastPoint : defaults.HitPoint))
+                point = Rect.NormalizedToPoint(VisibleRect(art.sprite), point);
+            return NormalizedPoint(art, point);
+        }
 
         private BattleMonsterVisual Visual(Image art) => art == _playerArt ? _playerVisual : art == _enemyArt ? _enemyVisual : null;
         private Vector2 FacingPoint(Image art, Vector2 point) => Visual(art) != null ? Visual(art).FacingPoint(point) : point;

@@ -118,6 +118,37 @@ namespace Aevareth.Tests.EditMode
             finally { Object.DestroyImmediate(root); Object.DestroyImmediate(monster); Object.DestroyImmediate(enemy); }
         }
 
+        [TestCase(false)] [TestCase(true)]
+        public void StockSkillSocketsFollowTheVisibleBodyOnPaddedForms(bool flip)
+        {
+            var root = new GameObject("Padded form sockets", typeof(BattleStageLayout));
+            var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
+            try
+            {
+                monster.Front = _sprite;
+                monster.BattlePresentation = new[] { MonsterBattlePresentation.Grounded };
+                var stage = root.GetComponent<BattleStageLayout>();
+                var data = new SerializedObject(stage);
+                data.FindProperty("_playerArt").objectReferenceValue = _image;
+                data.FindProperty("_playerVisual").objectReferenceValue = _visual;
+                var sprites = data.FindProperty("_sprites");
+                var bounds = data.FindProperty("_visibleRects");
+                sprites.arraySize = bounds.arraySize = 1;
+                sprites.GetArrayElementAtIndex(0).objectReferenceValue = _sprite;
+                var silhouette = new Rect(.23f, .09f, .44f, .31f);
+                bounds.GetArrayElementAtIndex(0).rectValue = silhouette;
+                data.ApplyModifiedPropertiesWithoutUndo();
+                stage.Configure(null, monster, monster);
+                _visual.SetFacing(flip);
+                Vector2 face = _visual.FacingPoint(Rect.NormalizedToPoint(silhouette, MonsterBattlePresentation.Grounded.CastPoint));
+                var rect = _image.rectTransform;
+                Vector2 expected = rect.anchoredPosition + Vector2.Scale(face - rect.pivot, rect.rect.size);
+                Assert.That(Vector2.Distance(stage.CastPoint(_image), expected), Is.LessThan(.01f));
+                Assert.That(Vector2.Distance(stage.HitPoint(_image), stage.VisualCenter(_image)), Is.LessThan(.01f));
+            }
+            finally { Object.DestroyImmediate(root); Object.DestroyImmediate(monster); }
+        }
+
         [TestCase(RenderMode.WorldSpace)] [TestCase(RenderMode.ScreenSpaceCamera)]
         public void NativeCameraRendersMirroredSpriteAboveBackgroundAndBelowOverlay(RenderMode mode)
         {
