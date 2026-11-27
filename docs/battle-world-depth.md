@@ -6,8 +6,21 @@ the atmosphere graphics, and the monster, shadow, and HUD sockets.
 uneven padding. `BattleStageLayout` reserves enough room for the largest
 form at both contacts and uses a fixed Stage 1 size within each viewport.
 Stage 1 targets 0.80× the unscaled fitted silhouette. The shared viewport
-fit can reduce that target to leave room for Stage 3. Stages 2 and 3 use
-1.3× and 1.5× the resulting Stage 1 size, respectively.
+fit can reduce that target to leave room for Stage 3. Stage 2 uses 1.3×
+the resulting Stage 1 size. The Stage 3 slot is 1.5× the Stage 1 slot.
+Each active final form fills the height of its own slot. The top of the
+visible artwork reaches the slot's upper edge, and the feet keep their
+authored ground contact or hover. The far slot uses the same depth scale
+as the fighter.
+
+Width is fitted independently using painted area and body height. A wide
+fighter can reach the top of its slot while leaving room for a direct attack.
+Wing and tail tips may extend offscreen. Each side's central 90% of
+horizontal paint stays in view, and the full height clears the health panels.
+
+To refresh the measurements after an art edit, run
+`Aevareth.Editor.MonsterStageSizingAuthoring.BakeBattleFinalFormSizes`
+in a scoped batch Editor. The command writes to `MonsterStageSizing.asset`.
 Near and far positions apply their own perspective scale. Movement during a
 direct attack uses the same perspective, with elevation independent of depth.
 
@@ -60,8 +73,18 @@ graphics and `AEVARETH_CATALOG_CAPTURE_DIR` set to a new output folder outside
 `Assets`. It captures early and final forms from each world's encounter
 roster at both battle depths and writes the exact map, form, and contact
 data beside the images.
+Use `CaptureFinalFormComparisons` on the same authoring class to render every
+active Stage 3 form on both sides in Verdant Reach and four mixed pairs at
+the same camera settings.
 The native layout tests exercise the entire active Stage 1–3 catalog and
 check critical shape and safe-area limits across all worlds.
+
+In the 360 × 640 battle camera, all 174 active final forms filled a
+181.1-pixel foreground slot and a 115.9-pixel far slot. Dawnsail's
+foreground height grew from 87.0 to 181.1 pixels and Reefspire's from
+93.6 to 181.1. The camera comparison also checked four mixed pairs at
+540 × 960. The painted widths and foot positions matched the previous
+framing in all 178 captures.
 
 The original depth validation on November 27, 2026 produced 50 battle camera
 frames across 25 worlds and native visibility checks on both sides for 552 forms across

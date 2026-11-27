@@ -42,7 +42,12 @@ namespace Aevareth.Editor
         }
 
         /// <summary>Renders native first- and final-stage fighters on every saved battle painting.</summary>
-        public static void CaptureBattleWorlds()
+        public static void CaptureBattleWorlds() => CaptureWorldFrames(false);
+
+        /// <summary>Renders every active final form on both sides of the same battlefield for visual size comparisons.</summary>
+        public static void CaptureFinalFormComparisons() => CaptureWorldFrames(true);
+
+        private static void CaptureWorldFrames(bool finalFormComparisons)
         {
             string output = DepthEvidenceDirectory();
             string before = File.ReadAllText(ScenePath);
@@ -62,7 +67,35 @@ namespace Aevareth.Editor
                 var nearVisual = visuals.Single(visual => visual.name == "Player Back Art");
                 var farVisual = visuals.Single(visual => visual.name == "Enemy Front Art");
                 var ambience = stage.GetComponent<BattleEnvironmentMotion>();
-                foreach (var world in worlds)
+                var sizing = MonsterStageSizing.Load();
+                if (finalFormComparisons)
+                {
+                    var world = worlds.Single(map => map.Id == "verdant-reach");
+                    var families = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters" })
+                        .Select(id => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(id)))
+                        .Where(monster => monster != null && !monster.IsRetired)
+                        .OrderBy(monster => monster.Id, StringComparer.Ordinal).ToArray();
+                    if (families.Length == 0) throw new InvalidOperationException("No active monster families for the battle camera.");
+                    int level = MonsterGrowth.MaxLevel;
+                    int experience = MonsterGrowth.ExperienceForLevel(level);
+                    foreach (var family in families)
+                        Capture(world, family, family, experience, level, 360, 640, family.Id);
+
+                    // Keep these pairs identical before and after tuning. Their source-art aspects are independent of battle size.
+                    var shapes = families.OrderBy(monster =>
+                    {
+                        Sprite sprite = monster.GetCanonicalForStage(MonsterGrowth.MaxEvolutionStage);
+                        var body = Vector2.Scale(sprite.rect.size, sizing.VisibleBounds(sprite, new Rect(0, 0, 1, 1)).size);
+                        return body.y / body.x;
+                    }).ToArray();
+                    for (int i = 0; i < 4; i++)
+                    {
+                        var near = shapes[i * (shapes.Length - 1) / 3];
+                        var far = shapes[(3 - i) * (shapes.Length - 1) / 3];
+                        Capture(world, near, far, experience, level, 540, 960, near.Id + "-vs-" + far.Id);
+                    }
+                }
+                else foreach (var world in worlds)
                 {
                     var pool = world.EncounterPool.Where(monster => monster != null).ToArray();
                     if (pool.Length == 0) throw new InvalidOperationException("The battle preview needs a native fighter in " + world.Id);
@@ -87,6 +120,7 @@ namespace Aevareth.Editor
                     if (screen.State.PlayerStage != playerStage || screen.State.EnemyStage != enemyStage)
                         throw new InvalidOperationException("The preview bound the wrong fighter stages for " + world.Id + "/" + suffix);
                     string path = Path.Combine(output, file);
+                    Rect playerPixels = default, enemyPixels = default;
                     Action layout = () =>
                     {
                         stage.RefreshItemDrawerLayout();
@@ -95,6 +129,8 @@ namespace Aevareth.Editor
                         if (nearVisual.Renderer.sprite != player.GetCanonicalForStage(playerStage) ||
                             farVisual.Renderer.sprite != enemy.GetCanonicalForStage(enemyStage) || ambience.Element != world.Element)
                             throw new InvalidOperationException("The native renderer did not bind the expected world and forms for " + file);
+                        playerPixels = ProjectBody(nearVisual);
+                        enemyPixels = ProjectBody(farVisual);
                     };
                     // Prime the first URP preview camera so its initial SpriteAtlas upload cannot reach the evidence.
                     if (frames.Count == 0) StartupSceneBuilder.RenderPreview(canvas, camera, width, height, path, layout);
@@ -104,14 +140,34 @@ namespace Aevareth.Editor
                         mapId = world.Id, painting = AssetDatabase.GetAssetPath(world.BattleArt), file = file,
                         playerId = player.Id, enemyId = enemy.Id, playerStage = playerStage,
                         enemyStage = enemyStage, width = width, height = height,
-                        playerGround = stage.PlayerGround, enemyGround = stage.EnemyGround
+                        playerGround = stage.PlayerGround, enemyGround = stage.EnemyGround,
+                        playerBodyPixels = playerPixels, enemyBodyPixels = enemyPixels
                     });
+                }
+
+                Rect ProjectBody(BattleMonsterVisual visual)
+                {
+                    var rect = (RectTransform)visual.transform;
+                    Rect body = sizing.VisibleBounds(visual.Renderer.sprite, new Rect(0, 0, 1, 1));
+                    Vector2 min = Vector2.positiveInfinity, max = Vector2.negativeInfinity;
+                    for (int corner = 0; corner < 4; corner++)
+                    {
+                        Vector2 source = new Vector2((corner & 1) == 0 ? body.xMin : body.xMax,
+                            (corner & 2) == 0 ? body.yMin : body.yMax);
+                        Vector2 local = Rect.NormalizedToPoint(rect.rect, visual.FacingPoint(source));
+                        Vector2 pixel = camera.WorldToScreenPoint(rect.TransformPoint(local));
+                        min = Vector2.Min(min, pixel);
+                        max = Vector2.Max(max, pixel);
+                    }
+                    return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
                 }
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
             if (File.ReadAllText(ScenePath) != before) throw new InvalidOperationException("The saved battle scene must remain unchanged.");
-            File.WriteAllText(Path.Combine(output, "worlds.json"), JsonUtility.ToJson(new WorldEvidence { frames = frames.ToArray() }, true));
-            Debug.Log($"BATTLE_WORLD_CAPTURE_PASSED: {worlds.Length} maps, {frames.Count} camera frames at {output}");
+            string report = finalFormComparisons ? "final-forms.json" : "worlds.json";
+            File.WriteAllText(Path.Combine(output, report), JsonUtility.ToJson(new WorldEvidence { frames = frames.ToArray() }, true));
+            int maps = frames.Select(frame => frame.mapId).Distinct().Count();
+            Debug.Log($"BATTLE_WORLD_CAPTURE_PASSED: {maps} maps, {frames.Count} camera frames at {output}");
         }
 
         [Serializable] private sealed class WorldEvidence { public WorldFrame[] frames; }
@@ -121,6 +177,7 @@ namespace Aevareth.Editor
             public string mapId, painting, file, playerId, enemyId;
             public int playerStage, enemyStage, width, height;
             public Vector2 playerGround, enemyGround;
+            public Rect playerBodyPixels, enemyBodyPixels;
         }
 
         private static string DepthEvidenceDirectory()

@@ -23,6 +23,12 @@ Two monsters at the same stage and slot therefore have the same longest
 visible axis. Their width-to-height ratios and original sprite pivots can
 still differ. Transparent PNG padding stays outside that measurement.
 
+In battle, each active Stage 3 monster's visible artwork reaches the top of
+its fighter slot while its feet keep their authored ground contact or hover.
+The near and far slots follow battlefield perspective. Painted area, body
+height and attack clearance determine the width independently.
+[Battle World depth composition](battle-world-depth.md)
+
 `StageScales` retains the visual ratios of archived stages 4 and 5 relative to
 Stage 3. The sprite registry retains every authored form and facing. A dedicated
 archive preview can pass `maximumStage` to `FitSpriteSize` to reserve capacity

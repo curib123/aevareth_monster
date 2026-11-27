@@ -59,8 +59,12 @@ namespace Aevareth.UI
         [SerializeField, Range(.1f, 1f)] private float _referenceStageOneScale = .80f;
         [Tooltip("Stage 2 silhouette size relative to Stage 1.")]
         [SerializeField, Min(1f)] private float _referenceStageTwoScale = 1.3f;
-        [Tooltip("Stage 3 silhouette size relative to Stage 1.")]
+        [Tooltip("Stage 3 reference size relative to Stage 1, before accounting for the painted body.")]
         [SerializeField, Min(1f)] private float _referenceStageThreeScale = 1.5f;
+        [Tooltip("Horizontal size target for lighter Stage 3 silhouettes. Painted height fills the fighter slot.")]
+        [SerializeField, Range(.1f, 1f)] private float _finalFormBodyFraction = .68f;
+        [Tooltip("Horizontal space between final-form bodies for a direct attack, in arena units.")]
+        [SerializeField, Min(16f)] private float _finalFormApproachGap = 80f;
         [SerializeField] private Vector2 _referenceShadowScale = new Vector2(1.15f, 1f);
         [SerializeField, Min(0f)] private float _referenceShadowOpacity = 1.35f;
         [SerializeField] private Vector2 _referencePlayerShadowOffset = new Vector2(-.02f, -.015f);
@@ -104,6 +108,15 @@ namespace Aevareth.UI
         private MapDefinition _map;
         private Sprite _enemySprite, _playerSprite;
         private int _enemyStage, _playerStage;
+        private Rect _enemyFrameBody, _playerFrameBody;
+        private struct DirectBody
+        {
+            public Sprite Sprite;
+            public Rect Bounds;
+            public Vector2 OriginalCenter;
+            public Vector2 Gain;
+        }
+        private DirectBody _enemyDirectBody, _playerDirectBody;
         private MonsterBattlePresentation _enemyPresentation, _playerPresentation;
         private Vector2 _lastLayoutSize;
         private Rect _lastDisplayBounds;
@@ -224,9 +237,9 @@ namespace Aevareth.UI
                 float stageOneExtent = Mathf.Min(baseline, room / Mathf.Max(_referenceStageTwoScale, _referenceStageThreeScale));
                 Vector2 stageOneMaximum = Vector2.one * stageOneExtent;
                 Fit(_enemyArt, _enemySprite, enemyGround, stageOneMaximum * (farScale * ReferenceEvolutionScale(_enemyStage)),
-                    _enemyShadow, _enemyHalo);
+                    _enemyShadow, _enemyHalo, band);
                 Fit(_playerArt, _playerSprite, playerGround, stageOneMaximum * ReferenceEvolutionScale(_playerStage),
-                    _playerShadow, _playerHalo);
+                    _playerShadow, _playerHalo, band);
             }
             else FitLegacyFighters(element, arena, content, size, displayBounds, enemyGround, playerGround);
             PortraitResponsiveLayout.Stretch(_stageBackground.rectTransform);
@@ -334,9 +347,14 @@ namespace Aevareth.UI
 
         private static float ExtentAt(Vector2 ground, Rect band, Rect body)
         {
-            float extent = Mathf.Min((ground.x - band.xMin) / -body.xMin,
-                (band.xMax - ground.x) / body.xMax, (band.yMax - ground.y) / body.yMax);
-            return body.yMin < 0f ? Mathf.Min(extent, (ground.y - band.yMin) / -body.yMin) : extent;
+            return Mathf.Min((ground.x - band.xMin) / -body.xMin, (band.xMax - ground.x) / body.xMax,
+                VerticalExtentAt(ground.y, band, body.yMin, body.yMax));
+        }
+
+        private static float VerticalExtentAt(float groundY, Rect band, float bottom, float top)
+        {
+            float above = top > 0f ? (band.yMax - groundY) / top : float.PositiveInfinity;
+            return bottom < 0f ? Mathf.Min(above, (groundY - band.yMin) / -bottom) : above;
         }
 
         private float ReferenceEvolutionScale(int stage) => stage switch
@@ -562,15 +580,27 @@ namespace Aevareth.UI
         {
             if (art == null || art.sprite == null) return;
             Rect visible = VisibleRect(art.sprite);
+            Rect frame = art == _enemyArt && art.sprite == _enemySprite ? _enemyFrameBody :
+                art == _playerArt && art.sprite == _playerSprite ? _playerFrameBody : visible;
             RectTransform rect = art.rectTransform;
+            Matrix4x4 toContent = content.worldToLocalMatrix * rect.localToWorldMatrix;
             for (int corner = 0; corner < 4; corner++)
             {
-                Vector2 point = new Vector2((corner & 1) == 0 ? visible.xMin : visible.xMax,
-                    (corner & 2) == 0 ? visible.yMin : visible.yMax);
-                Vector2 local = Vector2.Scale(FacingPoint(art, point) - rect.pivot, rect.rect.size);
-                Vector2 projected = (Vector2)content.InverseTransformPoint(rect.TransformPoint(local)) - content.rect.min;
+                bool left = (corner & 1) == 0;
+                float y = (corner & 2) == 0 ? visible.yMin : visible.yMax;
+                float frameX = left ? frame.xMin : frame.xMax;
+                float fullX = left ? visible.xMin : visible.xMax;
+                Vector2 projected = Project(frameX, y);
+                // A resting wingtip may crop sideways, but its rotated height must still clear the HUD.
+                if (frameX != fullX) projected.y = Project(fullX, y).y;
                 min = Vector2.Min(min, projected);
                 max = Vector2.Max(max, projected);
+            }
+
+            Vector2 Project(float x, float y)
+            {
+                Vector2 local = Rect.NormalizedToPoint(rect.rect, FacingPoint(art, new Vector2(x, y)));
+                return (Vector2)toContent.MultiplyPoint3x4(local) - content.rect.min;
             }
         }
 
@@ -748,7 +778,7 @@ namespace Aevareth.UI
         }
 
         private void Fit(Image art, Sprite sprite, Vector2 ground, Vector2 maximum,
-            RectTransform shadow, RectTransform halo)
+            RectTransform shadow, RectTransform halo, Rect? referenceBand = null)
         {
             if (art == null) return;
             art.sprite = sprite;
@@ -768,13 +798,39 @@ namespace Aevareth.UI
             Vector2 contact = _monsterSizing != null ? _monsterSizing.GroundContact(sprite, visible) : new Vector2(visible.center.x, visible.yMin);
             rect.pivot = FacingPoint(art, contact);
             int fittingStage = _referenceComposition ? 1 : MonsterGrowth.MaxEvolutionStage;
-            rect.sizeDelta = _monsterSizing != null
+            Vector2 fittedSize = _monsterSizing != null
                 ? _monsterSizing.FitSpriteSize(sprite, visible, maximum, MonsterSizeContext.Battle, fittingStage)
                 : pixels * scale;
             MonsterBattlePresentation presentation = Presentation(art);
+            int stage = art == _enemyArt ? _enemyStage : _playerStage;
+            Rect frameBody = visible;
+            Vector2 finalGain = Vector2.one;
+            Vector2 coreX = default;
+            if (referenceBand.HasValue && stage == MonsterGrowth.MaxEvolutionStage)
+            {
+                float farScale = PerspectiveScaleAt(EnemyGround.y);
+                Vector2 nearSize = art == _enemyArt ? fittedSize / farScale : fittedSize;
+                MonsterStageSizing.BattleFinalFormMeasure measure = default;
+                _monsterSizing?.TryGetBattleFinalFormMeasure(sprite, out measure);
+                finalGain = FinalFormMagnification(nearSize, visible, contact, presentation.HoverHeight,
+                    measure, referenceBand.Value, farScale);
+                fittedSize = Vector2.Scale(fittedSize, finalGain);
+                coreX = measure.OpticalSpan > 0f ? measure.CoreX : new Vector2(visible.xMin, visible.xMax);
+                // Keep the resting tip crop through camera motion; pulling it back into frame would pop on release.
+                Rect band = referenceBand.Value;
+                float left = rect.pivot.x + (band.xMin - ground.x) / fittedSize.x;
+                float right = rect.pivot.x + (band.xMax - ground.x) / fittedSize.x;
+                if (Visual(art) != null && Visual(art).FlipX) (left, right) = (1f - right, 1f - left);
+                frameBody.xMin = Mathf.Clamp(left, visible.xMin, coreX.x);
+                frameBody.xMax = Mathf.Clamp(right, coreX.y, visible.xMax);
+            }
+            if (art == _enemyArt) _enemyFrameBody = frameBody;
+            else _playerFrameBody = frameBody;
+            SetDirectBody(art, visible, contact, coreX, finalGain);
+            rect.sizeDelta = fittedSize;
             rect.anchoredPosition = ground + Vector2.up * HoverHeight(art, presentation);
             rect.localScale = Vector3.one;
-            art.preserveAspect = true;
+            art.preserveAspect = Mathf.Approximately(finalGain.x, finalGain.y);
             art.type = Image.Type.Simple;
             art.color = Color.white;
 
@@ -792,6 +848,30 @@ namespace Aevareth.UI
             }
             PlaceGround(halo, ground, new Vector2(width * 0.92f, width * 0.21f));
             Visual(art)?.Synchronize();
+        }
+
+        private Vector2 FinalFormMagnification(Vector2 nearSize, Rect visible, Vector2 contact, float hover,
+            MonsterStageSizing.BattleFinalFormMeasure measure, Rect band, float farScale)
+        {
+            Vector2 bodySize = Vector2.Scale(nearSize, visible.size);
+            float slotHeight = Mathf.Max(bodySize.x, bodySize.y);
+            float lift = bodySize.y * hover;
+            float bottom = (visible.yMin - contact.y) * nearSize.y + lift;
+            float top = (visible.yMax - contact.y) * nearSize.y + lift;
+            // Both depths use the same gains. An authored hover or foot pivot can limit vertical HUD clearance.
+            float verticalRoom = Mathf.Min(VerticalExtentAt(PlayerGround.y, band, bottom, top),
+                VerticalExtentAt(EnemyGround.y, band, bottom, top) / farScale);
+            float heightGain = Mathf.Min(slotHeight / bodySize.y, verticalRoom);
+            if (measure.OpticalSpan <= 0f) return new Vector2(1f, heightGain);
+
+            float magnification = slotHeight * _finalFormBodyFraction / (Mathf.Max(nearSize.x, nearSize.y) * measure.OpticalSpan);
+            float coreRadius = nearSize.x * Mathf.Max(contact.x - measure.CoreX.x, measure.CoreX.y - contact.x);
+            float nearWidth = Mathf.Min(PlayerGround.x - band.xMin, band.xMax - PlayerGround.x);
+            float farWidth = Mathf.Min(EnemyGround.x - band.xMin, band.xMax - EnemyGround.x);
+            float safe = Mathf.Min(verticalRoom, Mathf.Min(nearWidth, farWidth / farScale) / coreRadius);
+            // Leave room between the painted bodies for the direct-strike approach.
+            float lane = (EnemyGround.x - PlayerGround.x - _finalFormApproachGap) / (coreRadius * (1f + farScale));
+            return new Vector2(Mathf.Max(1f, Mathf.Min(magnification, safe, lane)), heightGain);
         }
 
         public Vector2 VisualCenter(Image art) => VisualPoint(art, 0.5f);
@@ -822,20 +902,87 @@ namespace Aevareth.UI
         private float HoverHeight(Image art, MonsterBattlePresentation presentation) =>
             Visual(art) != null && art != null && art.sprite != null ? art.rectTransform.rect.height * VisibleRect(art.sprite).height * presentation.HoverHeight : 0f;
 
-        /// <summary>Approach the opposing silhouette without crossing its visible horizontal bounds.</summary>
+        private void SetDirectBody(Image art, Rect visible, Vector2 contact, Vector2 coreX, Vector2 gain)
+        {
+            DirectBody body = default;
+            if (gain.x > 1f || gain.y > 1f)
+            {
+                body.Sprite = art.sprite;
+                body.Bounds = visible;
+                if (gain.x > 1f && coreX.y > coreX.x)
+                {
+                    // Reserve both the original silhouette and the enlarged painted body.
+                    float left = contact.x + (visible.xMin - contact.x) / gain.x;
+                    float right = contact.x + (visible.xMax - contact.x) / gain.x;
+                    body.Bounds.xMin = Mathf.Min(left, coreX.x);
+                    body.Bounds.xMax = Mathf.Max(right, coreX.y);
+                }
+                Vector2 offset = visible.center - contact;
+                body.OriginalCenter = contact + new Vector2(offset.x / gain.x, offset.y / gain.y);
+                body.Gain = gain;
+            }
+            if (art == _enemyArt) _enemyDirectBody = body;
+            else if (art == _playerArt) _playerDirectBody = body;
+        }
+
+        private DirectBody DirectBodyFor(Image art, Rect visible)
+        {
+            DirectBody body = art == _enemyArt ? _enemyDirectBody : art == _playerArt ? _playerDirectBody : default;
+            return body.Sprite == art.sprite ? body :
+                new DirectBody { Bounds = visible, OriginalCenter = visible.center, Gain = Vector2.one };
+        }
+
+        private Vector2 DirectCenter(Image art, DirectBody body)
+        {
+            Vector2 center = NormalizedPoint(art, body.OriginalCenter);
+            if (body.Gain.y > 1f)
+                center.y -= HoverHeight(art, Presentation(art)) * (1f - 1f / body.Gain.y);
+            return center;
+        }
+
+        private float LeadingEdge(Image art, Rect body, float direction)
+        {
+            float edge = float.NegativeInfinity;
+            for (int corner = 0; corner < 4; corner++)
+            {
+                Vector2 point = new Vector2((corner & 1) == 0 ? body.xMin : body.xMax,
+                    (corner & 2) == 0 ? body.yMin : body.yMax);
+                edge = Mathf.Max(edge, direction * NormalizedPoint(art, point).x);
+            }
+            return edge * direction;
+        }
+
+        /// <summary>Approach the opposing body with clearance for both fighters at contact.</summary>
         public Vector2 DirectStrikeDisplacement(Image caster, Image target)
         {
             if (caster == null || target == null || caster.sprite == null || target.sprite == null) return Vector2.zero;
-            Vector2 separation = VisualCenter(target) - VisualCenter(caster);
+            Rect casterVisible = VisibleRect(caster.sprite), targetVisible = VisibleRect(target.sprite);
+            DirectBody casterBody = DirectBodyFor(caster, casterVisible), targetBody = DirectBodyFor(target, targetVisible);
+            Vector2 separation = DirectCenter(target, targetBody) - DirectCenter(caster, casterBody);
             float horizontal = Mathf.Abs(separation.x);
             if (horizontal < .001f) return Vector2.zero;
-            float casterWidth = caster.rectTransform.rect.width * VisibleRect(caster.sprite).width * Mathf.Abs(caster.rectTransform.localScale.x);
-            float targetWidth = target.rectTransform.rect.width * VisibleRect(target.sprite).width * Mathf.Abs(target.rectTransform.localScale.x);
-            // VisualCenter includes an authored contact offset, so asymmetrical body/foot
-            // overrides retain the same gap as ordinary centered sprites.
+            float casterWidth = caster.rectTransform.rect.width * casterVisible.width * Mathf.Abs(caster.rectTransform.localScale.x) / casterBody.Gain.x;
+            float targetWidth = target.rectTransform.rect.width * targetVisible.width * Mathf.Abs(target.rectTransform.localScale.x) / targetBody.Gain.x;
+            // An enlarged sprite keeps the original attack direction and maximum run-up.
             float clearance = (casterWidth + targetWidth) * .5f + 16f;
-            // Never force an approach through an already touching silhouette.
-            return separation * DirectStrikeTravelFraction(horizontal, clearance);
+            float fraction = DirectStrikeTravelFraction(horizontal, clearance);
+            if (casterBody.Sprite != null || targetBody.Sprite != null)
+            {
+                float direction = Mathf.Sign(separation.x);
+                float front = LeadingEdge(caster, casterBody.Bounds, direction);
+                float opposing = LeadingEdge(target, targetBody.Bounds, -direction);
+                float room = Mathf.Max(0f, direction * (opposing - front) - 16f);
+                float travelCost = horizontal;
+                if (caster == _enemyArt && HasGroundPerspective && separation.y < 0f)
+                {
+                    // The far caster's leading edge advances as its feet enter the foreground.
+                    float frontReach = Mathf.Max(0f, direction * (front - caster.rectTransform.anchoredPosition.x));
+                    float depthFraction = -separation.y / (EnemyGround.y - PlayerGround.y);
+                    travelCost += frontReach * (1f / DirectStrikeFarScale - 1f) * depthFraction;
+                }
+                fraction = Mathf.Min(fraction, room / travelCost);
+            }
+            return separation * fraction;
         }
 
         /// <summary>
