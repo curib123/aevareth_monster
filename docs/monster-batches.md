@@ -268,6 +268,19 @@ additional portrait frames. All 18 revised sprites matched the approved artwork
 in the camera renders after atlas repacking. The offline artwork suite passed 37
 cases. Evidence is under `Logs/MonsterAudit20261126/`.
 
+## Verdant Reach Grass roster
+
+The uploaded Enchanted Forest Monster Evolution Roster supplies the first three
+forms of Fawnleaf, Flutterleaf, Sproutscale, Mosskip, and Vineslink, from top to
+bottom. Each form uses the existing 768 × 1024 canvas and visible ground
+contact. Fawnleaf's second form is mirrored to match the canonical left-facing
+battle sprites.
+
+The five families retain their saved IDs, encounter assignments, and fourth and
+fifth forms. The original sheet, replaced sprites and their metadata, and the
+source cell mapping are in
+`tools/artwork/monster-batches/archive/20261127-verdant-grid/`.
+
 ## Terra Crown Badlands Land roster
 
 The uploaded 7680 × 4320 sheet supplies the three active stages of Dunebloom,

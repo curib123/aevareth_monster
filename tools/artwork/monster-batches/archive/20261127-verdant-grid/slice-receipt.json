@@ -1,0 +1,502 @@
+{
+  "worldId": "verdant-reach",
+  "originalFile": "Enchanted Forest Monster Evolution Roster.png",
+  "sha256": "0e1677948f00047d945b29bf25ca111f66dc15c825c2c7900ef1e5cf88529e1d",
+  "forms": [
+    {
+      "familyId": "barkskip",
+      "stage": 1,
+      "sheetCell": {
+        "name": "row-1-stage-1",
+        "bounds": [
+          32,
+          50,
+          206,
+          294
+        ],
+        "pixels": 23945,
+        "size": [
+          174,
+          244
+        ]
+      },
+      "mirrored": false,
+      "rasterScale": 3.397541,
+      "oldVisibleBounds": [
+        69,
+        98,
+        698,
+        927
+      ],
+      "newVisibleBounds": [
+        92,
+        99,
+        675,
+        927
+      ],
+      "sha256": "d29456db7eb4b27f142e344fbee3e73bde906a5b1d4a4493a0506079be4f4150"
+    },
+    {
+      "familyId": "barkskip",
+      "stage": 2,
+      "sheetCell": {
+        "name": "row-1-stage-2",
+        "bounds": [
+          274,
+          0,
+          536,
+          294
+        ],
+        "pixels": 40874,
+        "size": [
+          262,
+          294
+        ]
+      },
+      "mirrored": true,
+      "rasterScale": 2.530534,
+      "oldVisibleBounds": [
+        53,
+        95,
+        716,
+        930
+      ],
+      "newVisibleBounds": [
+        53,
+        197,
+        716,
+        930
+      ],
+      "sha256": "e565e70c66cd5cfa95e380d1c537b1f20b361b9144f604f2715a84e16501d885"
+    },
+    {
+      "familyId": "barkskip",
+      "stage": 3,
+      "sheetCell": {
+        "name": "row-1-stage-3",
+        "bounds": [
+          563,
+          0,
+          1049,
+          294
+        ],
+        "pixels": 91246,
+        "size": [
+          486,
+          294
+        ]
+      },
+      "mirrored": false,
+      "rasterScale": 1.368313,
+      "oldVisibleBounds": [
+        52,
+        110,
+        717,
+        913
+      ],
+      "newVisibleBounds": [
+        52,
+        515,
+        717,
+        913
+      ],
+      "sha256": "925a90f95f32dc230d69a4e1ca6cb75065ad15d3441e206d9a42741cab445687"
+    },
+    {
+      "familyId": "leafkit",
+      "stage": 1,
+      "sheetCell": {
+        "name": "row-2-stage-1",
+        "bounds": [
+          13,
+          352,
+          212,
+          559
+        ],
+        "pixels": 27455,
+        "size": [
+          199,
+          207
+        ]
+      },
+      "mirrored": false,
+      "rasterScale": 2.776699,
+      "oldVisibleBounds": [
+        54,
+        228,
+        715,
+        800
+      ],
+      "newVisibleBounds": [
+        108,
+        226,
+        661,
+        800
+      ],
+      "sha256": "425afb70f642a96cb4b758b30bc9458a4b08fc1bf8ae546a4342cdeb5584d2d4"
+    },
+    {
+      "familyId": "leafkit",
+      "stage": 2,
+      "sheetCell": {
+        "name": "row-2-stage-2",
+        "bounds": [
+          266,
+          318,
+          536,
+          564
+        ],
+        "pixels": 46739,
+        "size": [
+          270,
+          246
+        ]
+      },
+      "mirrored": false,
+      "rasterScale": 2.481481,
+      "oldVisibleBounds": [
+        47,
+        196,
+        717,
+        828
+      ],
+      "newVisibleBounds": [
+        47,
+        220,
+        717,
+        828
+      ],
+      "sha256": "b792513f11ae681f8db976d10f04ed0e445e2aa777fcb021075fb34ba40d80b4"
+    },
+    {
+      "familyId": "leafkit",
+      "stage": 3,
+      "sheetCell": {
+        "name": "row-2-stage-3",
+        "bounds": [
+          566,
+          287,
+          1073,
+          566
+        ],
+        "pixels": 94525,
+        "size": [
+          507,
+          279
+        ]
+      },
+      "mirrored": false,
+      "rasterScale": 1.320158,
+      "oldVisibleBounds": [
+        50,
+        168,
+        718,
+        856
+      ],
+      "newVisibleBounds": [
+        50,
+        492,
+        718,
+        856
+      ],
+      "sha256": "9209d264fbe03e23e4bbab65b2ddb0f86afb40723a798039950fa525a46b9f72"
+    },
+    {
+      "familyId": "tuskroot",
+      "stage": 1,
+      "sheetCell": {
+        "name": "row-3-stage-1",
+        "bounds": [
+          10,
+          624,
+          207,
+          831
+        ],
+        "pixels": 26418,
+        "size": [
+          197,
+          207
+        ]
+      },
+      "mirrored": false,
+      "rasterScale": 3.384615,
+      "oldVisibleBounds": [
+        54,
+        161,
+        714,
+        865
+      ],
+      "newVisibleBounds": [
+        54,
+        172,
+        715,
+        865
+      ],
+      "sha256": "f70e4e45d0127879d2c8c6fcfe69b7358ae073032e43e21ff3f1fea5ff7d6e64"
+    },
+    {
+      "familyId": "tuskroot",
+      "stage": 2,
+      "sheetCell": {
+        "name": "row-3-stage-2",
+        "bounds": [
+          243,
+          580,
+          528,
+          836
+        ],
+        "pixels": 45213,
+        "size": [
+          285,
+          256
+        ]
+      },
+      "mirrored": false,
+      "rasterScale": 2.371025,
+      "oldVisibleBounds": [
+        53,
+        189,
+        724,
+        836
+      ],
+      "newVisibleBounds": [
+        52,
+        230,
+        724,
+        836
+      ],
+      "sha256": "1e1070439b7977496fa8f1dbfe5fb139f875cdff13b89194a6a9b895f333d7a6"
+    },
+    {
+      "familyId": "tuskroot",
+      "stage": 3,
+      "sheetCell": {
+        "name": "row-3-stage-3",
+        "bounds": [
+          552,
+          566,
+          1066,
+          841
+        ],
+        "pixels": 90907,
+        "size": [
+          514,
+          275
+        ]
+      },
+      "mirrored": false,
+      "rasterScale": 1.322896,
+      "oldVisibleBounds": [
+        46,
+        183,
+        722,
+        840
+      ],
+      "newVisibleBounds": [
+        46,
+        484,
+        722,
+        840
+      ],
+      "sha256": "c1d37adcaa0783323a2b4b0d9708f1fb9c412b4fdd6fa471d20f23149bcd6e25"
+    },
+    {
+      "familyId": "mosshellet",
+      "stage": 1,
+      "sheetCell": {
+        "name": "row-4-stage-1",
+        "bounds": [
+          6,
+          899,
+          200,
+          1093
+        ],
+        "pixels": 26854,
+        "size": [
+          194,
+          194
+        ]
+      },
+      "mirrored": false,
+      "rasterScale": 3.321244,
+      "oldVisibleBounds": [
+        55,
+        191,
+        713,
+        832
+      ],
+      "newVisibleBounds": [
+        65,
+        191,
+        703,
+        832
+      ],
+      "sha256": "81c1279c92b9a8567aab1ffde24cd905fd6513b8d82b0d8e714364522d3672e4"
+    },
+    {
+      "familyId": "mosshellet",
+      "stage": 2,
+      "sheetCell": {
+        "name": "row-4-stage-2",
+        "bounds": [
+          229,
+          856,
+          524,
+          1093
+        ],
+        "pixels": 50753,
+        "size": [
+          295,
+          237
+        ]
+      },
+      "mirrored": false,
+      "rasterScale": 2.250847,
+      "oldVisibleBounds": [
+        53,
+        156,
+        717,
+        866
+      ],
+      "newVisibleBounds": [
+        53,
+        337,
+        716,
+        866
+      ],
+      "sha256": "f2e23bdc8b478b3b44a6ab133fd18c0ee0b05e6765fe2cd76859a3a8b0e471ec"
+    },
+    {
+      "familyId": "mosshellet",
+      "stage": 3,
+      "sheetCell": {
+        "name": "row-4-stage-3",
+        "bounds": [
+          543,
+          830,
+          1079,
+          1096
+        ],
+        "pixels": 110665,
+        "size": [
+          536,
+          266
+        ]
+      },
+      "mirrored": false,
+      "rasterScale": 1.248598,
+      "oldVisibleBounds": [
+        49,
+        186,
+        717,
+        838
+      ],
+      "newVisibleBounds": [
+        49,
+        508,
+        717,
+        838
+      ],
+      "sha256": "e02a5a97d6e51214216e94b0bc037fe561f78fbb51b05710b13c93d3c410e03d"
+    },
+    {
+      "familyId": "bramblekin",
+      "stage": 1,
+      "sheetCell": {
+        "name": "row-5-stage-1",
+        "bounds": [
+          12,
+          1174,
+          209,
+          1410
+        ],
+        "pixels": 31502,
+        "size": [
+          197,
+          236
+        ]
+      },
+      "mirrored": false,
+      "rasterScale": 2.875536,
+      "oldVisibleBounds": [
+        56,
+        175,
+        713,
+        845
+      ],
+      "newVisibleBounds": [
+        105,
+        175,
+        665,
+        845
+      ],
+      "sha256": "03cc94707c86bb5b9af2caf323068225211a4959e57fd7ac7bebe23d47e82f0e"
+    },
+    {
+      "familyId": "bramblekin",
+      "stage": 2,
+      "sheetCell": {
+        "name": "row-5-stage-2",
+        "bounds": [
+          229,
+          1107,
+          527,
+          1426
+        ],
+        "pixels": 62402,
+        "size": [
+          298,
+          319
+        ]
+      },
+      "mirrored": false,
+      "rasterScale": 2.231544,
+      "oldVisibleBounds": [
+        51,
+        127,
+        716,
+        898
+      ],
+      "newVisibleBounds": [
+        51,
+        188,
+        716,
+        898
+      ],
+      "sha256": "93639961916a7e48d94c49243f9cdd27f4b579ee2bc782c75ad71a6d994458ef"
+    },
+    {
+      "familyId": "bramblekin",
+      "stage": 3,
+      "sheetCell": {
+        "name": "row-5-stage-3",
+        "bounds": [
+          546,
+          1086,
+          1074,
+          1437
+        ],
+        "pixels": 131067,
+        "size": [
+          528,
+          351
+        ]
+      },
+      "mirrored": false,
+      "rasterScale": 1.26186,
+      "oldVisibleBounds": [
+        52,
+        139,
+        717,
+        881
+      ],
+      "newVisibleBounds": [
+        52,
+        439,
+        717,
+        881
+      ],
+      "sha256": "a8d2b4a1467910fe4c2770901ff9bf5581563dddfae764d001c1128600968636"
+    }
+  ]
+}

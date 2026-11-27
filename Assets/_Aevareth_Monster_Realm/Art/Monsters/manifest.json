@@ -9332,14 +9332,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.580835,
+              "transparentFraction": 0.6324857076009115,
               "visibleBounds": [
-                69,
-                98,
-                698,
-                927
+                91,
+                99,
+                676,
+                928
               ],
-              "sha256": "1759dbaf70d7e8c848449d27734bf562107f4d55a7b954c969d8b031d17cfee3",
+              "sha256": "d29456db7eb4b27f142e344fbee3e73bde906a5b1d4a4493a0506079be4f4150",
               "spriteName": "Barkskip_Stage01"
             },
             "back": {
@@ -9351,14 +9351,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.580835,
+              "transparentFraction": 0.6324857076009115,
               "visibleBounds": [
-                69,
-                98,
-                698,
-                927
+                91,
+                99,
+                676,
+                928
               ],
-              "sha256": "1759dbaf70d7e8c848449d27734bf562107f4d55a7b954c969d8b031d17cfee3",
+              "sha256": "d29456db7eb4b27f142e344fbee3e73bde906a5b1d4a4493a0506079be4f4150",
               "spriteName": "Barkskip_Stage01"
             },
             "canonical": {
@@ -9370,14 +9370,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.580835,
+              "transparentFraction": 0.6324857076009115,
               "visibleBounds": [
-                69,
-                98,
-                698,
-                927
+                91,
+                99,
+                676,
+                928
               ],
-              "sha256": "1759dbaf70d7e8c848449d27734bf562107f4d55a7b954c969d8b031d17cfee3",
+              "sha256": "d29456db7eb4b27f142e344fbee3e73bde906a5b1d4a4493a0506079be4f4150",
               "spriteName": "Barkskip_Stage01"
             }
           }
@@ -9404,14 +9404,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.55713,
+              "transparentFraction": 0.6499404907226562,
               "visibleBounds": [
                 53,
-                95,
+                194,
                 716,
                 930
               ],
-              "sha256": "9c3f3a330b2c0a18ad590b2461a6f1b9034022a1cf835816271c7793843f81b7",
+              "sha256": "e565e70c66cd5cfa95e380d1c537b1f20b361b9144f604f2715a84e16501d885",
               "spriteName": "Barkskip_Stage02"
             },
             "back": {
@@ -9423,14 +9423,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.55713,
+              "transparentFraction": 0.6499404907226562,
               "visibleBounds": [
                 53,
-                95,
+                194,
                 716,
                 930
               ],
-              "sha256": "9c3f3a330b2c0a18ad590b2461a6f1b9034022a1cf835816271c7793843f81b7",
+              "sha256": "e565e70c66cd5cfa95e380d1c537b1f20b361b9144f604f2715a84e16501d885",
               "spriteName": "Barkskip_Stage02"
             },
             "canonical": {
@@ -9442,14 +9442,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.55713,
+              "transparentFraction": 0.6499404907226562,
               "visibleBounds": [
                 53,
-                95,
+                194,
                 716,
                 930
               ],
-              "sha256": "9c3f3a330b2c0a18ad590b2461a6f1b9034022a1cf835816271c7793843f81b7",
+              "sha256": "e565e70c66cd5cfa95e380d1c537b1f20b361b9144f604f2715a84e16501d885",
               "spriteName": "Barkskip_Stage02"
             }
           }
@@ -9476,14 +9476,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.556132,
+              "transparentFraction": 0.7728538513183594,
               "visibleBounds": [
                 52,
-                110,
+                512,
                 717,
-                913
+                914
               ],
-              "sha256": "19c6a4dcb8042b09e470e3fa2899cb74b78162c270cb30e43157f28e10a3e954",
+              "sha256": "925a90f95f32dc230d69a4e1ca6cb75065ad15d3441e206d9a42741cab445687",
               "spriteName": "Barkskip_Stage03"
             },
             "back": {
@@ -9495,14 +9495,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.556132,
+              "transparentFraction": 0.7728538513183594,
               "visibleBounds": [
                 52,
-                110,
+                512,
                 717,
-                913
+                914
               ],
-              "sha256": "19c6a4dcb8042b09e470e3fa2899cb74b78162c270cb30e43157f28e10a3e954",
+              "sha256": "925a90f95f32dc230d69a4e1ca6cb75065ad15d3441e206d9a42741cab445687",
               "spriteName": "Barkskip_Stage03"
             },
             "canonical": {
@@ -9514,14 +9514,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.556132,
+              "transparentFraction": 0.7728538513183594,
               "visibleBounds": [
                 52,
-                110,
+                512,
                 717,
-                913
+                914
               ],
-              "sha256": "19c6a4dcb8042b09e470e3fa2899cb74b78162c270cb30e43157f28e10a3e954",
+              "sha256": "925a90f95f32dc230d69a4e1ca6cb75065ad15d3441e206d9a42741cab445687",
               "spriteName": "Barkskip_Stage03"
             }
           }
@@ -9703,14 +9703,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.608452,
+              "transparentFraction": 0.6583849589029948,
               "visibleBounds": [
-                56,
+                105,
                 175,
-                713,
-                845
+                666,
+                849
               ],
-              "sha256": "5fde4af5e99995ed7a269fcf4195c8171ffcbe94f0481c80648585c5cafb2f9b",
+              "sha256": "03cc94707c86bb5b9af2caf323068225211a4959e57fd7ac7bebe23d47e82f0e",
               "spriteName": "Bramblekin_Stage01"
             },
             "back": {
@@ -9722,14 +9722,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.608452,
+              "transparentFraction": 0.6583849589029948,
               "visibleBounds": [
-                56,
+                105,
                 175,
-                713,
-                845
+                666,
+                849
               ],
-              "sha256": "5fde4af5e99995ed7a269fcf4195c8171ffcbe94f0481c80648585c5cafb2f9b",
+              "sha256": "03cc94707c86bb5b9af2caf323068225211a4959e57fd7ac7bebe23d47e82f0e",
               "spriteName": "Bramblekin_Stage01"
             },
             "canonical": {
@@ -9741,14 +9741,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.608452,
+              "transparentFraction": 0.6583849589029948,
               "visibleBounds": [
-                56,
+                105,
                 175,
-                713,
-                845
+                666,
+                849
               ],
-              "sha256": "5fde4af5e99995ed7a269fcf4195c8171ffcbe94f0481c80648585c5cafb2f9b",
+              "sha256": "03cc94707c86bb5b9af2caf323068225211a4959e57fd7ac7bebe23d47e82f0e",
               "spriteName": "Bramblekin_Stage01"
             }
           }
@@ -9775,14 +9775,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.552324,
+              "transparentFraction": 0.593359629313151,
               "visibleBounds": [
                 51,
-                127,
+                187,
                 716,
                 898
               ],
-              "sha256": "6240d30ed1bb496e3a345282a0ed357226e376210acf9c781606e5273f580183",
+              "sha256": "93639961916a7e48d94c49243f9cdd27f4b579ee2bc782c75ad71a6d994458ef",
               "spriteName": "Bramblekin_Stage02"
             },
             "back": {
@@ -9794,14 +9794,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.552324,
+              "transparentFraction": 0.593359629313151,
               "visibleBounds": [
                 51,
-                127,
+                187,
                 716,
                 898
               ],
-              "sha256": "6240d30ed1bb496e3a345282a0ed357226e376210acf9c781606e5273f580183",
+              "sha256": "93639961916a7e48d94c49243f9cdd27f4b579ee2bc782c75ad71a6d994458ef",
               "spriteName": "Bramblekin_Stage02"
             },
             "canonical": {
@@ -9813,14 +9813,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.552324,
+              "transparentFraction": 0.593359629313151,
               "visibleBounds": [
                 51,
-                127,
+                187,
                 716,
                 898
               ],
-              "sha256": "6240d30ed1bb496e3a345282a0ed357226e376210acf9c781606e5273f580183",
+              "sha256": "93639961916a7e48d94c49243f9cdd27f4b579ee2bc782c75ad71a6d994458ef",
               "spriteName": "Bramblekin_Stage02"
             }
           }
@@ -9847,14 +9847,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.532951,
+              "transparentFraction": 0.7266565958658854,
               "visibleBounds": [
-                52,
-                139,
+                51,
+                439,
                 717,
-                881
+                882
               ],
-              "sha256": "356cf2d2a263784af3f61e08fd623f651179ed72f47dc7ffae708fb911c5c7de",
+              "sha256": "a8d2b4a1467910fe4c2770901ff9bf5581563dddfae764d001c1128600968636",
               "spriteName": "Bramblekin_Stage03"
             },
             "back": {
@@ -9866,14 +9866,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.532951,
+              "transparentFraction": 0.7266565958658854,
               "visibleBounds": [
-                52,
-                139,
+                51,
+                439,
                 717,
-                881
+                882
               ],
-              "sha256": "356cf2d2a263784af3f61e08fd623f651179ed72f47dc7ffae708fb911c5c7de",
+              "sha256": "a8d2b4a1467910fe4c2770901ff9bf5581563dddfae764d001c1128600968636",
               "spriteName": "Bramblekin_Stage03"
             },
             "canonical": {
@@ -9885,14 +9885,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.532951,
+              "transparentFraction": 0.7266565958658854,
               "visibleBounds": [
-                52,
-                139,
+                51,
+                439,
                 717,
-                881
+                882
               ],
-              "sha256": "356cf2d2a263784af3f61e08fd623f651179ed72f47dc7ffae708fb911c5c7de",
+              "sha256": "a8d2b4a1467910fe4c2770901ff9bf5581563dddfae764d001c1128600968636",
               "spriteName": "Bramblekin_Stage03"
             }
           }
@@ -10072,16 +10072,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.67384,
+              "transparentFraction": 0.722723642985026,
               "visibleBounds": [
-                54,
-                228,
-                715,
+                108,
+                226,
+                661,
                 800
               ],
-              "sha256": "3fd7ae723ee3084847a50e08bec9b8057fa0f6241413beb4087f26aa7052b1a7",
+              "sha256": "425afb70f642a96cb4b758b30bc9458a4b08fc1bf8ae546a4342cdeb5584d2d4",
               "spriteName": "Leafkit_Stage01"
             },
             "back": {
@@ -10091,16 +10091,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.67384,
+              "transparentFraction": 0.722723642985026,
               "visibleBounds": [
-                54,
-                228,
-                715,
+                108,
+                226,
+                661,
                 800
               ],
-              "sha256": "3fd7ae723ee3084847a50e08bec9b8057fa0f6241413beb4087f26aa7052b1a7",
+              "sha256": "425afb70f642a96cb4b758b30bc9458a4b08fc1bf8ae546a4342cdeb5584d2d4",
               "spriteName": "Leafkit_Stage01"
             },
             "canonical": {
@@ -10110,16 +10110,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.67384,
+              "transparentFraction": 0.722723642985026,
               "visibleBounds": [
-                54,
-                228,
-                715,
+                108,
+                226,
+                661,
                 800
               ],
-              "sha256": "3fd7ae723ee3084847a50e08bec9b8057fa0f6241413beb4087f26aa7052b1a7",
+              "sha256": "425afb70f642a96cb4b758b30bc9458a4b08fc1bf8ae546a4342cdeb5584d2d4",
               "spriteName": "Leafkit_Stage01"
             }
           }
@@ -10146,14 +10146,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.615318,
+              "transparentFraction": 0.6238301595052084,
               "visibleBounds": [
                 47,
-                196,
+                219,
                 717,
                 828
               ],
-              "sha256": "d31cdfc26889a90b958a21ee12d89e26d4e07e7149785545de8f98265aa22796",
+              "sha256": "b792513f11ae681f8db976d10f04ed0e445e2aa777fcb021075fb34ba40d80b4",
               "spriteName": "Leafkit_Stage02"
             },
             "back": {
@@ -10165,14 +10165,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.615318,
+              "transparentFraction": 0.6238301595052084,
               "visibleBounds": [
                 47,
-                196,
+                219,
                 717,
                 828
               ],
-              "sha256": "d31cdfc26889a90b958a21ee12d89e26d4e07e7149785545de8f98265aa22796",
+              "sha256": "b792513f11ae681f8db976d10f04ed0e445e2aa777fcb021075fb34ba40d80b4",
               "spriteName": "Leafkit_Stage02"
             },
             "canonical": {
@@ -10184,14 +10184,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.615318,
+              "transparentFraction": 0.6238301595052084,
               "visibleBounds": [
                 47,
-                196,
+                219,
                 717,
                 828
               ],
-              "sha256": "d31cdfc26889a90b958a21ee12d89e26d4e07e7149785545de8f98265aa22796",
+              "sha256": "b792513f11ae681f8db976d10f04ed0e445e2aa777fcb021075fb34ba40d80b4",
               "spriteName": "Leafkit_Stage02"
             }
           }
@@ -10218,14 +10218,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.594858,
+              "transparentFraction": 0.7852706909179688,
               "visibleBounds": [
                 50,
-                168,
+                492,
                 718,
-                856
+                857
               ],
-              "sha256": "f2c946bb78e5e01fe6be797207bf231bffb53a2bc7717659348b4b5cce6338df",
+              "sha256": "9209d264fbe03e23e4bbab65b2ddb0f86afb40723a798039950fa525a46b9f72",
               "spriteName": "Leafkit_Stage03"
             },
             "back": {
@@ -10237,14 +10237,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.594858,
+              "transparentFraction": 0.7852706909179688,
               "visibleBounds": [
                 50,
-                168,
+                492,
                 718,
-                856
+                857
               ],
-              "sha256": "f2c946bb78e5e01fe6be797207bf231bffb53a2bc7717659348b4b5cce6338df",
+              "sha256": "9209d264fbe03e23e4bbab65b2ddb0f86afb40723a798039950fa525a46b9f72",
               "spriteName": "Leafkit_Stage03"
             },
             "canonical": {
@@ -10256,14 +10256,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.594858,
+              "transparentFraction": 0.7852706909179688,
               "visibleBounds": [
                 50,
-                168,
+                492,
                 718,
-                856
+                857
               ],
-              "sha256": "f2c946bb78e5e01fe6be797207bf231bffb53a2bc7717659348b4b5cce6338df",
+              "sha256": "9209d264fbe03e23e4bbab65b2ddb0f86afb40723a798039950fa525a46b9f72",
               "spriteName": "Leafkit_Stage03"
             }
           }
@@ -10445,14 +10445,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.62539,
+              "transparentFraction": 0.6152432759602865,
               "visibleBounds": [
-                55,
+                61,
                 191,
-                713,
-                832
+                704,
+                833
               ],
-              "sha256": "e74d3923204067165b3ba85eaa7c2ade7e53c53f213a65b2da131dfd5774aaab",
+              "sha256": "81c1279c92b9a8567aab1ffde24cd905fd6513b8d82b0d8e714364522d3672e4",
               "spriteName": "Mosshellet_Stage01"
             },
             "back": {
@@ -10464,14 +10464,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.62539,
+              "transparentFraction": 0.6152432759602865,
               "visibleBounds": [
-                55,
+                61,
                 191,
-                713,
-                832
+                704,
+                833
               ],
-              "sha256": "e74d3923204067165b3ba85eaa7c2ade7e53c53f213a65b2da131dfd5774aaab",
+              "sha256": "81c1279c92b9a8567aab1ffde24cd905fd6513b8d82b0d8e714364522d3672e4",
               "spriteName": "Mosshellet_Stage01"
             },
             "canonical": {
@@ -10483,14 +10483,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.62539,
+              "transparentFraction": 0.6152432759602865,
               "visibleBounds": [
-                55,
+                61,
                 191,
-                713,
-                832
+                704,
+                833
               ],
-              "sha256": "e74d3923204067165b3ba85eaa7c2ade7e53c53f213a65b2da131dfd5774aaab",
+              "sha256": "81c1279c92b9a8567aab1ffde24cd905fd6513b8d82b0d8e714364522d3672e4",
               "spriteName": "Mosshellet_Stage01"
             }
           }
@@ -10517,14 +10517,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.579561,
+              "transparentFraction": 0.6639506022135416,
               "visibleBounds": [
-                53,
-                156,
-                717,
-                866
+                52,
+                336,
+                716,
+                867
               ],
-              "sha256": "b19811cc06e5e2c34c02830ab1c6f7f64b717a16403831e3e10b4fb97568187f",
+              "sha256": "f2e23bdc8b478b3b44a6ab133fd18c0ee0b05e6765fe2cd76859a3a8b0e471ec",
               "spriteName": "Mosshellet_Stage02"
             },
             "back": {
@@ -10536,14 +10536,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.579561,
+              "transparentFraction": 0.6639506022135416,
               "visibleBounds": [
-                53,
-                156,
-                717,
-                866
+                52,
+                336,
+                716,
+                867
               ],
-              "sha256": "b19811cc06e5e2c34c02830ab1c6f7f64b717a16403831e3e10b4fb97568187f",
+              "sha256": "f2e23bdc8b478b3b44a6ab133fd18c0ee0b05e6765fe2cd76859a3a8b0e471ec",
               "spriteName": "Mosshellet_Stage02"
             },
             "canonical": {
@@ -10555,14 +10555,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.579561,
+              "transparentFraction": 0.6639506022135416,
               "visibleBounds": [
-                53,
-                156,
-                717,
-                866
+                52,
+                336,
+                716,
+                867
               ],
-              "sha256": "b19811cc06e5e2c34c02830ab1c6f7f64b717a16403831e3e10b4fb97568187f",
+              "sha256": "f2e23bdc8b478b3b44a6ab133fd18c0ee0b05e6765fe2cd76859a3a8b0e471ec",
               "spriteName": "Mosshellet_Stage02"
             }
           }
@@ -10587,16 +10587,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.619915,
+              "transparentFraction": 0.7765680948893229,
               "visibleBounds": [
                 49,
-                186,
-                717,
+                507,
+                718,
                 838
               ],
-              "sha256": "3feebb6ed75e6393f8b43a0b5081dcec9cdf656de9c9b2477613481d02ffc91a",
+              "sha256": "e02a5a97d6e51214216e94b0bc037fe561f78fbb51b05710b13c93d3c410e03d",
               "spriteName": "Mosshellet_Stage03"
             },
             "back": {
@@ -10606,16 +10606,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.619915,
+              "transparentFraction": 0.7765680948893229,
               "visibleBounds": [
                 49,
-                186,
-                717,
+                507,
+                718,
                 838
               ],
-              "sha256": "3feebb6ed75e6393f8b43a0b5081dcec9cdf656de9c9b2477613481d02ffc91a",
+              "sha256": "e02a5a97d6e51214216e94b0bc037fe561f78fbb51b05710b13c93d3c410e03d",
               "spriteName": "Mosshellet_Stage03"
             },
             "canonical": {
@@ -10625,16 +10625,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.619915,
+              "transparentFraction": 0.7765680948893229,
               "visibleBounds": [
                 49,
-                186,
-                717,
+                507,
+                718,
                 838
               ],
-              "sha256": "3feebb6ed75e6393f8b43a0b5081dcec9cdf656de9c9b2477613481d02ffc91a",
+              "sha256": "e02a5a97d6e51214216e94b0bc037fe561f78fbb51b05710b13c93d3c410e03d",
               "spriteName": "Mosshellet_Stage03"
             }
           }
@@ -10816,14 +10816,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.59942,
+              "transparentFraction": 0.6025835673014323,
               "visibleBounds": [
                 54,
-                161,
-                714,
+                172,
+                721,
                 865
               ],
-              "sha256": "03f23028b6ca05573e38bc9ef51aa9fe29162858c44b2cf7642a0bad4519e2aa",
+              "sha256": "f70e4e45d0127879d2c8c6fcfe69b7358ae073032e43e21ff3f1fea5ff7d6e64",
               "spriteName": "Tuskroot_Stage01"
             },
             "back": {
@@ -10835,14 +10835,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.59942,
+              "transparentFraction": 0.6025835673014323,
               "visibleBounds": [
                 54,
-                161,
-                714,
+                172,
+                721,
                 865
               ],
-              "sha256": "03f23028b6ca05573e38bc9ef51aa9fe29162858c44b2cf7642a0bad4519e2aa",
+              "sha256": "f70e4e45d0127879d2c8c6fcfe69b7358ae073032e43e21ff3f1fea5ff7d6e64",
               "spriteName": "Tuskroot_Stage01"
             },
             "canonical": {
@@ -10854,14 +10854,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.59942,
+              "transparentFraction": 0.6025835673014323,
               "visibleBounds": [
                 54,
-                161,
-                714,
+                172,
+                721,
                 865
               ],
-              "sha256": "03f23028b6ca05573e38bc9ef51aa9fe29162858c44b2cf7642a0bad4519e2aa",
+              "sha256": "f70e4e45d0127879d2c8c6fcfe69b7358ae073032e43e21ff3f1fea5ff7d6e64",
               "spriteName": "Tuskroot_Stage01"
             }
           }
@@ -10888,14 +10888,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.599293,
+              "transparentFraction": 0.6637420654296875,
               "visibleBounds": [
-                53,
-                189,
-                724,
+                52,
+                229,
+                728,
                 836
               ],
-              "sha256": "873a8fb719826c446e41440c97124c784165d45fb413302ca81da1239d2792c0",
+              "sha256": "1e1070439b7977496fa8f1dbfe5fb139f875cdff13b89194a6a9b895f333d7a6",
               "spriteName": "Tuskroot_Stage02"
             },
             "back": {
@@ -10907,14 +10907,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.599293,
+              "transparentFraction": 0.6637420654296875,
               "visibleBounds": [
-                53,
-                189,
-                724,
+                52,
+                229,
+                728,
                 836
               ],
-              "sha256": "873a8fb719826c446e41440c97124c784165d45fb413302ca81da1239d2792c0",
+              "sha256": "1e1070439b7977496fa8f1dbfe5fb139f875cdff13b89194a6a9b895f333d7a6",
               "spriteName": "Tuskroot_Stage02"
             },
             "canonical": {
@@ -10926,14 +10926,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.599293,
+              "transparentFraction": 0.6637420654296875,
               "visibleBounds": [
-                53,
-                189,
-                724,
+                52,
+                229,
+                728,
                 836
               ],
-              "sha256": "873a8fb719826c446e41440c97124c784165d45fb413302ca81da1239d2792c0",
+              "sha256": "1e1070439b7977496fa8f1dbfe5fb139f875cdff13b89194a6a9b895f333d7a6",
               "spriteName": "Tuskroot_Stage02"
             }
           }
@@ -10960,14 +10960,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.591361,
+              "transparentFraction": 0.7904040018717448,
               "visibleBounds": [
                 46,
-                183,
-                722,
-                840
+                483,
+                723,
+                841
               ],
-              "sha256": "54cfffb10b459f7ad6e66f9730291c9e01f30fad40e50c07ac5aa47111c5e8b9",
+              "sha256": "c1d37adcaa0783323a2b4b0d9708f1fb9c412b4fdd6fa471d20f23149bcd6e25",
               "spriteName": "Tuskroot_Stage03"
             },
             "back": {
@@ -10979,14 +10979,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.591361,
+              "transparentFraction": 0.7904040018717448,
               "visibleBounds": [
                 46,
-                183,
-                722,
-                840
+                483,
+                723,
+                841
               ],
-              "sha256": "54cfffb10b459f7ad6e66f9730291c9e01f30fad40e50c07ac5aa47111c5e8b9",
+              "sha256": "c1d37adcaa0783323a2b4b0d9708f1fb9c412b4fdd6fa471d20f23149bcd6e25",
               "spriteName": "Tuskroot_Stage03"
             },
             "canonical": {
@@ -10998,14 +10998,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.591361,
+              "transparentFraction": 0.7904040018717448,
               "visibleBounds": [
                 46,
-                183,
-                722,
-                840
+                483,
+                723,
+                841
               ],
-              "sha256": "54cfffb10b459f7ad6e66f9730291c9e01f30fad40e50c07ac5aa47111c5e8b9",
+              "sha256": "c1d37adcaa0783323a2b4b0d9708f1fb9c412b4fdd6fa471d20f23149bcd6e25",
               "spriteName": "Tuskroot_Stage03"
             }
           }

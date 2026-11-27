@@ -1,0 +1,2 @@
+# Preserve the original Unity files byte for byte.
+before/** -text -whitespace
