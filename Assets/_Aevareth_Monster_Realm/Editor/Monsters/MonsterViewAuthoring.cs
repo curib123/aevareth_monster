@@ -632,9 +632,9 @@ namespace Aevareth.Editor
                 if (view == null || canvas.worldCamera == null) throw new InvalidOperationException("The saved collection view or camera is missing.");
                 view.Open(new WorldSession(fixture), "leafkit", null);
                 var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
-                var select = typeof(MonsterCodexView).GetMethod("SelectLibraryTab", flags);
+                var select = typeof(MonsterCodexView).GetMethod("ShowOwnedLibrary", flags);
                 if (select == null) throw new InvalidOperationException("The collection tab is missing.");
-                select.Invoke(view, new object[] { true });
+                select.Invoke(view, null);
                 int[] widths = { 540, 540, 660 }; int[] heights = { 960, 1200, 880 };
                 for (int i = 0; i < widths.Length; i++)
                     StartupSceneBuilder.RenderPreview(canvas, canvas.worldCamera, widths[i], heights[i],

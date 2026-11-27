@@ -74,8 +74,8 @@ front/back arrays; extend the saved presentation bounds for those sprites.
 Do not delete or mark monster forms obsolete because the current manifest stops
 earlier. Monster artwork requires an explicit user request for its removal.
 
-The canonical manifest records artwork for 132 families. The public roster has
-122 families without rarity classifications. Ten retired families remain available
+The canonical manifest records artwork for 184 families. The public roster has
+122 Wild families and 52 Divine families. Ten retired families remain available
 to existing owners. The 34 removed Guardian and Legendary families keep their IDs
 in compatibility definitions for existing saves. The original worlds and the expansion rosters listed in the monster artwork guide
 use five species per world, with six in Prismtide Lagoon. Gameplay uses stages

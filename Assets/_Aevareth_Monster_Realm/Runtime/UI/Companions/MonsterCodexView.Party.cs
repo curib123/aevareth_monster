@@ -8,7 +8,7 @@ namespace Aevareth.UI
     public sealed partial class MonsterCodexView
     {
         [SerializeField] private RectTransform _partyLibraryTabs;
-        [SerializeField] private Button _allMonstersTab, _ownedMonstersTab, _partyToggle;
+        [SerializeField] private Button _allMonstersTab, _ownedMonstersTab, _divineMonstersTab, _partyToggle;
         [SerializeField] private Text _partyToggleLabel, _partyNotice;
         [SerializeField] private Button _collectionRemoveButton, _removeConfirmButton, _removeCancelButton;
         [SerializeField] private Image _partyToggleIcon;
@@ -17,7 +17,10 @@ namespace Aevareth.UI
         [SerializeField] private Text _removeConfirmText;
         [SerializeField] private Text _libraryPartyNotice;
         [SerializeField, Min(0f)] private float _collectionActionsHeight=76f;
-        private bool _ownedLibrary, _detailOffersWake;
+        private enum LibraryTab { Wild, Owned, Divine }
+        private LibraryTab _libraryTab;
+        private bool _ownedLibrary=>_libraryTab==LibraryTab.Owned;
+        private bool _detailOffersWake;
         private int _recoveryRevision;
 
         private void RefreshPartyRecovery()
@@ -67,10 +70,13 @@ namespace Aevareth.UI
             return result;
         }
 
-        private void SelectLibraryTab(bool owned)
+        private void ShowOwnedLibrary()=>SelectLibraryTab(LibraryTab.Owned);
+        private void ShowDivineLibrary()=>SelectLibraryTab(LibraryTab.Divine);
+
+        private void SelectLibraryTab(LibraryTab tab)
         {
-            if(_ownedLibrary==owned)return;
-            _ownedLibrary=owned;
+            if(_libraryTab==tab)return;
+            _libraryTab=tab;
             SetLibraryPartyNotice(string.Empty);
             _search.SetTextWithoutNotify(string.Empty);
             _element.SetValueWithoutNotify(0);
@@ -81,8 +87,9 @@ namespace Aevareth.UI
 
         private void UpdateLibraryTabs()
         {
-            if(_allMonstersTab!=null)_allMonstersTab.interactable=_ownedLibrary;
+            if(_allMonstersTab!=null)_allMonstersTab.interactable=_libraryTab!=LibraryTab.Wild;
             if(_ownedMonstersTab!=null)_ownedMonstersTab.interactable=!_ownedLibrary;
+            if(_divineMonstersTab!=null)_divineMonstersTab.interactable=_libraryTab!=LibraryTab.Divine;
         }
 
         private void RefreshPartyDetail()

@@ -69,7 +69,7 @@ namespace Aevareth.Tests.EditMode
             }
             var codex = new MonsterCodexIndex(definitions, maps, new WorldProgress(), "leafkit");
             Assert.That(codex.Entries.Select(entry => entry.Monster), Is.EquivalentTo(definitions.Except(retired)));
-            Assert.That(codex.Entries.Count, Is.EqualTo(122));
+            Assert.That(codex.Entries.Count(entry => entry.Monster.Kind == MonsterKind.Wild), Is.EqualTo(122));
         }
 
         private readonly List<string> _legacyRouteFolders = new List<string>();
@@ -222,7 +222,7 @@ namespace Aevareth.Tests.EditMode
             ElementalWorldContent.ProductionMonster[] production = ElementalWorldContent.ReadProductionMonsters();
             Assert.That(definitions.Where(monster => !monster.IsRemovedFromRoster).Select(monster => monster.Id),
                 Is.EquivalentTo(production.Select(monster => monster.id)));
-            Assert.That(production.Count(family => !family.retired), Is.EqualTo(122));
+            Assert.That(production.Count(family => !family.retired && family.kind == MonsterKind.Wild), Is.EqualTo(122));
             Assert.That(definitions.Select(monster => monster.FamilyDescription).Distinct().Count(), Is.EqualTo(definitions.Length),
                 "Each monster family should have its own story.");
             int forms = 0;
@@ -231,6 +231,7 @@ namespace Aevareth.Tests.EditMode
                 MonsterDefinition definition = definitions.Single(monster => monster.Id == family.id);
                 Assert.That(definition.IsRemovedFromRoster, Is.False, family.id);
                 Assert.That(definition.IsRetired, Is.EqualTo(family.retired), family.id);
+                Assert.That(definition.Kind, Is.EqualTo(family.kind), family.id);
                 Assert.That(definition.FamilyDescription, Is.Not.Null.And.Not.Empty, family.id + " family story");
                 Assert.That(definition.FamilyDescription.Trim().Length, Is.InRange(40, 240), family.id + " family story length");
                 Assert.That(definition.EvolutionFront.Length, Is.EqualTo(family.finalStage), family.id);

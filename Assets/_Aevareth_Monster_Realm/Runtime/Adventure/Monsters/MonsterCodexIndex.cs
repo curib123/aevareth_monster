@@ -23,7 +23,7 @@ namespace Aevareth.Adventure
             foreach(var monster in catalog??Array.Empty<MonsterDefinition>())
                 if(monster!=null&&!string.IsNullOrEmpty(monster.Id)&&!unique.ContainsKey(monster.Id))unique.Add(monster.Id,monster);
             var entries=new List<MonsterCodexEntry>();
-            foreach(var monster in unique.Values.OrderBy(m=>m.Id,StringComparer.Ordinal))
+            foreach(var monster in unique.Values.OrderBy(m=>m.Kind).ThenBy(m=>m.Id,StringComparer.Ordinal))
             {
                 bool isOwned=owned.Contains(monster.Id);
                 if(monster.IsRemovedFromRoster || monster.IsRetired&&!isOwned)continue;
@@ -50,7 +50,7 @@ namespace Aevareth.Adventure
             {
                 if(element>=0&&(int)entry.Monster.Element!=element)continue;
                 if(filter==CodexDiscovery.Discovered&&!entry.Discovered||filter==CodexDiscovery.Owned&&!entry.Owned||filter==CodexDiscovery.Undiscovered&&entry.Discovered)continue;
-                if(query.Length>0&&(!entry.Discovered||entry.DisplayName.IndexOf(query,StringComparison.OrdinalIgnoreCase)<0))continue;
+                if(query.Length>0&&(!entry.CanInspect||entry.DisplayName.IndexOf(query,StringComparison.OrdinalIgnoreCase)<0))continue;
                 result.Add(entry);
             }
             return result.AsReadOnly();
@@ -81,7 +81,8 @@ namespace Aevareth.Adventure
         public MonsterDefinition Monster { get; }
         public bool Discovered { get; }
         public bool Owned { get; }
-        public string DisplayName=>Discovered?(string.IsNullOrEmpty(Monster.DisplayName)?Id:Monster.DisplayName):"Unknown creature";
+        public bool CanInspect=>Discovered||Monster.Kind==MonsterKind.Divine;
+        public string DisplayName=>CanInspect?(string.IsNullOrEmpty(Monster.DisplayName)?Id:Monster.DisplayName):"Unknown creature";
         public string HabitatSummary { get; }
         public int CompanionLevel { get; }
         public int CompanionStage { get; }
@@ -99,12 +100,16 @@ namespace Aevareth.Adventure
             CompanionLevel=owned?progress.GetMonsterLevel(Id):1;
             CompanionStage=owned?progress.GetMonsterStage(monster):monster.GetCompanionEvolutionStage(1);
             var forms=new List<MonsterCodexForm>();
-            if(discovered)
+            if(CanInspect)
             {
                 int stage=0;
                 for(int level=1;level<=MonsterGrowth.MaxLevel;level++)
                     if(monster.GetCompanionEvolutionStage(level)>stage)
-                    {stage=monster.GetCompanionEvolutionStage(level);forms.Add(new MonsterCodexForm(stage,level,monster.GetFrontForStage(stage),monster.GetBackForStage(stage),stage==1||owned&&stage<=CompanionStage));}
+                    {
+                        stage=monster.GetCompanionEvolutionStage(level);
+                        bool revealed=monster.Kind==MonsterKind.Divine||stage==1||owned&&stage<=CompanionStage;
+                        forms.Add(new MonsterCodexForm(stage,level,monster.GetFrontForStage(stage),monster.GetBackForStage(stage),revealed));
+                    }
             }
             Forms=forms.AsReadOnly();
             var skills=new List<BattleSkill>();

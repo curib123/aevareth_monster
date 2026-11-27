@@ -1,5 +1,9 @@
 using System;
+using System.IO;
 using System.Linq;
+using System.Reflection;
+using Aevareth.Adventure;
+using Aevareth.Core;
 using Aevareth.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -13,6 +17,88 @@ namespace Aevareth.Editor
     public static class MonsterPartyCodexAuthoring
     {
         private const string Root="Assets/_Aevareth_Monster_Realm/Scenes/";
+        private static readonly string[] CodexScenes = { Root + "Home/Home.unity", Root + "World Map/World Map.unity" };
+
+        [MenuItem("Tools/Aevareth/Monsters/Author Codex Divine Tab")]
+        public static void AuthorDivineTab()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var setup = EditorSceneManager.GetSceneManagerSetup();
+            try
+            {
+                foreach (string path in CodexScenes)
+                {
+                    var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
+                    var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+                    var data = new SerializedObject(view);
+                    var tabs = data.FindProperty("_partyLibraryTabs").objectReferenceValue as RectTransform;
+                    var wild = data.FindProperty("_allMonstersTab").objectReferenceValue as Button;
+                    var owned = data.FindProperty("_ownedMonstersTab").objectReferenceValue as Button;
+                    if (tabs == null || wild == null || owned == null || wild.transform.parent != tabs || owned.transform.parent != tabs)
+                        throw new InvalidOperationException("The authored Codex tab row is missing: " + path);
+                    var divine = data.FindProperty("_divineMonstersTab");
+                    if (divine.objectReferenceValue != null) continue;
+                    if (tabs.Find("Divine Monsters") != null)
+                        throw new InvalidOperationException("The existing Divine tab needs its presenter binding: " + path);
+
+                    var button = UnityEngine.Object.Instantiate(wild, tabs, false);
+                    button.name = "Divine Monsters";
+                    button.GetComponentInChildren<Text>(true).text = "Divine";
+                    wild.GetComponentInChildren<Text>(true).text = "Wild";
+                    SetTabWidth(wild, 0f, .26f);
+                    SetTabWidth(owned, .28f, .72f);
+                    SetTabWidth(button, .74f, 1f);
+                    divine.objectReferenceValue = button;
+                    data.ApplyModifiedPropertiesWithoutUndo();
+                    EditorSceneManager.MarkSceneDirty(scene);
+                    if (!EditorSceneManager.SaveScene(scene)) throw new IOException("Could not save " + path);
+                }
+            }
+            finally { StartupSceneBuilder.RestoreScenes(setup); }
+        }
+
+        private static void SetTabWidth(Button button, float minimum, float maximum)
+        {
+            var rect = (RectTransform)button.transform;
+            rect.anchorMin = new Vector2(minimum, rect.anchorMin.y);
+            rect.anchorMax = new Vector2(maximum, rect.anchorMax.y);
+        }
+
+        public static void RenderDivinePreview()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            string output = Environment.GetEnvironmentVariable("AEVARETH_PREVIEW_DIR");
+            if (!JourneySavePaths.IsTestSession || string.IsNullOrWhiteSpace(output))
+                throw new InvalidOperationException("Set AEVARETH_TEST_SESSION and AEVARETH_PREVIEW_DIR for the Divine preview.");
+            output = Path.GetFullPath(output);
+            if ((output.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar)
+                .StartsWith(Application.dataPath.Replace('/', Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Write preview captures outside Assets.");
+            Directory.CreateDirectory(output);
+            var setup = EditorSceneManager.GetSceneManagerSetup();
+            try
+            {
+                var scene = EditorSceneManager.OpenScene(CodexScenes[0], OpenSceneMode.Single);
+                var roots = scene.GetRootGameObjects();
+                var view = roots.SelectMany(root => root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+                foreach (var panel in roots.SelectMany(root => root.GetComponentsInChildren<AdsTestPanel>(true)))
+                    panel.gameObject.SetActive(false);
+                var canvas = view.GetComponentInParent<Canvas>(true);
+                var session = new WorldSession(Path.Combine(output, "divine-preview-" + Guid.NewGuid().ToString("N") + ".json"));
+                view.Open(session, "leafkit", null);
+                typeof(MonsterCodexView).GetMethod("ShowDivineLibrary", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(view, null);
+                var entry = view.LibraryRoot.GetComponentsInChildren<MonsterCodexCard>().First();
+                StartupSceneBuilder.RenderPreview(canvas, canvas.worldCamera, 540, 960,
+                    Path.Combine(output, "divine-codex.png"), view.ApplyLayout);
+                entry.Button.onClick.Invoke();
+                view.SelectForm(2);
+                if (!view.IsDetailOpen) throw new InvalidOperationException("The Divine entry did not open.");
+                StartupSceneBuilder.RenderPreview(canvas, canvas.worldCamera, 540, 960,
+                    Path.Combine(output, "divine-stage-3.png"), view.ApplyLayout);
+                view.Close();
+            }
+            finally { StartupSceneBuilder.RestoreScenes(setup); }
+        }
 
         [MenuItem("Tools/Aevareth/Project/Author Codex Party Controls")]
         public static void Author()
@@ -20,7 +106,7 @@ namespace Aevareth.Editor
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
             var theme=CommerceUiTheme.Load();
             if(theme==null)throw new InvalidOperationException("The existing companion UI theme is missing.");
-            string[] paths={Root+"Home/Home.unity",Root+"World Map/World Map.unity"};
+            string[] paths=CodexScenes;
             var scenes=new Scene[paths.Length];var opened=new bool[paths.Length];var views=new MonsterCodexView[paths.Length];
             try
             {

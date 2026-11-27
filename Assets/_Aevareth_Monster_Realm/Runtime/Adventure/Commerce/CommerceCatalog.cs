@@ -12,7 +12,7 @@ namespace Aevareth.Adventure
         public IReadOnlyList<ItemDefinition> Items => _items;
         public int MonsterPrice => _monsterPrice;
         internal static bool CanListMonster(MonsterDefinition monster) => monster != null && !monster.IsRetired &&
-            (monster.AcquisitionMethods == MonsterAcquisitionMethods.Legacy ||
+            (monster.Kind == MonsterKind.Wild && monster.AcquisitionMethods == MonsterAcquisitionMethods.Legacy ||
              (monster.AcquisitionMethods & (MonsterAcquisitionMethods.WildEncounter | MonsterAcquisitionMethods.Shop)) != 0);
         internal static bool HasConfiguredShopOffer(MonsterDefinition monster) => monster != null &&
             (monster.AcquisitionMethods & MonsterAcquisitionMethods.Shop) != 0;

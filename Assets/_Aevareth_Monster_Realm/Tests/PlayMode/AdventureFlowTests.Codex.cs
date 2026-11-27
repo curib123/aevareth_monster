@@ -46,6 +46,41 @@ namespace Aevareth.Tests.PlayMode
             VerifyCodexEvolutionPreviews(new[] { "psionhart", "nexusfennec", "mindstone", "prismcrest", "thoughtcoil",
                 "eclipsedrake", "umbrahale", "duskphinx", "novarook", "mooncoil" });
 
+        [UnityTest] public IEnumerator DivineCodexTabShowsEveryFamilyAndThreeVisibleFormsWithoutSaveChanges()
+        {
+            File.WriteAllText(WorldPath,"{\"version\":10}");
+            yield return LoadScene(HomePath);
+            string world=File.ReadAllText(WorldPath),profile=File.ReadAllText(ProfilePath);
+            yield return Click(FindButton("MonsterCodexButton"));
+            Assert.That(CodexValue("ResultCount"),Is.EqualTo(PublicCodexCount));
+            yield return Click(FindButton("Divine Monsters"));
+            var view=(MonsterCodexView)CodexView();
+            var cards=view.LibraryRoot.GetComponentsInChildren<MonsterCodexCard>();
+            Assert.That(cards,Has.Length.EqualTo(52));
+            Assert.That(FindText("CodexProgress").text,Is.EqualTo("52 families"));
+            var divine=Resources.FindObjectsOfTypeAll<MonsterDefinition>().Where(monster=>monster.Kind==MonsterKind.Divine).ToArray();
+            Assert.That(cards.Select(card=>card.name),Is.EquivalentTo(divine.Select(monster=>"CodexEntry_"+monster.Id)));
+            Assert.That(cards.All(card=>card.Art.color==Color.white),Is.True);
+            var first=divine.Single(monster=>cards[0].name=="CodexEntry_"+monster.Id);
+            yield return Click(cards[0].Button);
+            Assert.That(FindText("CodexDetailTitle").text,Is.EqualTo(first.DisplayName));
+            Assert.That(view.DetailRoot.GetComponentsInChildren<Button>().Count(button=>button.name.StartsWith("CodexForm_",StringComparison.Ordinal)),Is.EqualTo(3));
+            for(int stage=1;stage<=3;stage++)
+            {
+                yield return ClickCodexForm(stage);
+                var portrait=FindComponent<Image>("CodexMonsterArt");
+                Assert.That(portrait.sprite,Is.SameAs(first.EvolutionFront[stage-1]));
+                Assert.That(portrait.color,Is.EqualTo(Color.white));
+            }
+            yield return Click(FindButton("CodexDetailBack"));
+            Assert.That(view.ResultCount,Is.EqualTo(52));
+            yield return Click(FindButton("All Monster Codex"));
+            Assert.That(view.ResultCount,Is.EqualTo(PublicCodexCount));
+            Assert.That(FindText("CodexProgress").text,Does.Contain("discovered"));
+            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(world));
+            Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
+        }
+
         private IEnumerator VerifyCodexEvolutionPreviews(string[] ids)
         {
             string captured = string.Join(",", ids.Append("coilfin").Distinct().Select(id => "\"" + id + "\""));

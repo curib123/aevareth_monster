@@ -223,8 +223,11 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(dependencies.All(paths => paths.Contains(definition)), Is.True, entry.id);
                 return monster.EvolutionFront;
             }).ToArray();
+            var divineSprites = production.Where(entry => entry.kind == MonsterKind.Divine)
+                .SelectMany(entry => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
+                    root + "Data/Adventure/Monsters/" + entry.id + ".asset").EvolutionFront);
             Assert.That(packables, Is.Unique);
-            Assert.That(packables, Is.EquivalentTo(sprites));
+            Assert.That(packables, Is.EquivalentTo(sprites.Concat(divineSprites)));
             Assert.That(sprites.Distinct().Count(), Is.EqualTo(expansion.Sum(entry => entry.finalStage)));
 
             var available = worlds.Where(map => expansion.Any(entry => entry.worldId == map.Id))

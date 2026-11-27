@@ -22,6 +22,7 @@ namespace Aevareth.Editor
         {
             public string id, name, description, definitionPath, definitionGuid, definitionSha256, worldId, guardianWorldId;
             public int element, type, learnsetElement;
+            public MonsterKind kind;
             public bool isNew, artOnly;
             public ReplacementStage[] stages;
         }
@@ -58,14 +59,18 @@ namespace Aevareth.Editor
             var worlds = new HashSet<string>(StringComparer.Ordinal);
             foreach (var family in plan.families)
             {
+                bool divine = family.kind == MonsterKind.Divine;
+                int stageCount = divine ? MonsterGrowth.MaxEvolutionStage : 5;
                 if (!ValidId(family.id) || family.definitionPath != Root + "Data/Adventure/Monsters/" + family.id + ".asset" ||
                     string.IsNullOrWhiteSpace(family.name) || string.IsNullOrWhiteSpace(family.description) ||
                     !Enum.IsDefined(typeof(MapElement), family.element) || family.type < 0 || family.type > 1 ||
+                    !Enum.IsDefined(typeof(MonsterKind), family.kind) ||
+                    (divine && !string.IsNullOrEmpty(family.worldId)) ||
                     (family.isNew && (family.artOnly || family.type != 0)) ||
                     family.stages == null || family.stages.Length == 0 ||
-                    family.stages.Any(stage => stage == null || stage.stage < 1 || stage.stage > 5) ||
+                    family.stages.Any(stage => stage == null || stage.stage < 1 || stage.stage > stageCount) ||
                     !family.stages.Select(stage => stage.stage).SequenceEqual(family.stages.Select(stage => stage.stage).Distinct().OrderBy(stage => stage)) ||
-                    (!family.artOnly && family.stages.Length != 5))
+                    (!family.artOnly && family.stages.Length != stageCount))
                     throw new InvalidOperationException("Invalid family identity, classification or reviewed stage mapping.");
                 var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(family.definitionPath);
                 if (family.isNew)
@@ -77,7 +82,8 @@ namespace Aevareth.Editor
                 {
                     RequireHash(family.definitionPath, family.definitionSha256);
                     if (monster == null || monster.Id != family.id || AssetDatabase.AssetPathToGUID(family.definitionPath) != family.definitionGuid ||
-                        (int)monster.Element != family.element || monster.IsRemovedFromRoster || monster.EvolutionFront.Length != 5)
+                        (int)monster.Element != family.element || monster.Kind != family.kind ||
+                        monster.IsRemovedFromRoster || monster.EvolutionFront.Length != stageCount)
                         throw new InvalidOperationException("The existing family identity or rules changed: " + family.id);
                 }
                 if (!string.IsNullOrEmpty(family.worldId))
@@ -92,7 +98,7 @@ namespace Aevareth.Editor
                 foreach (var stage in family.stages)
                 {
                     string target = ArtRoot + family.id + "/stage_" + stage.stage + "/front.png";
-                    bool canonicalCanvas = (family.artOnly || !string.IsNullOrEmpty(family.worldId)) &&
+                    bool canonicalCanvas = (family.artOnly || divine || !string.IsNullOrEmpty(family.worldId)) &&
                         stage.acceptedWidth == 768 && stage.acceptedHeight == 1024;
                     if (stage.front == null || stage.front.path != target ||
                         (!canonicalCanvas && (stage.acceptedWidth < 1024 || stage.acceptedHeight < 1024)))
@@ -119,6 +125,13 @@ namespace Aevareth.Editor
                 .Concat(plan.families.Where(family => family.isNew).Select(family => family.id)).OrderBy(value => value, StringComparer.Ordinal);
             if (!expected.SequenceEqual(prepared.monsters.Select(family => family.id).OrderBy(value => value, StringComparer.Ordinal)))
                 throw new InvalidOperationException("The prepared manifest must retain all production families and exactly the reviewed additions.");
+            var preparedById = prepared.monsters.ToDictionary(family => family.id);
+            foreach (var family in plan.families.Where(family => family.isNew))
+            {
+                var entry = preparedById[family.id];
+                if (entry.kind != family.kind || entry.finalStage != family.stages.Length)
+                    throw new InvalidOperationException("The prepared manifest does not match the reviewed kind and forms: " + family.id);
+            }
             return plan;
         }
 
@@ -158,15 +171,17 @@ namespace Aevareth.Editor
                 var additions = CreateUpdatedDefinitions(plan, prior, created);
                 var boundsPlan = new Admission { Manifest = new Manifest { families = plan.families.Select(family => new Family
                 {
-                    id = family.id, definitionPath = family.definitionPath, stageCount = 5,
+                    id = family.id, definitionPath = family.definitionPath, stageCount = family.stages.Length,
                     stages = family.stages.Select(stage => new Stage { stage = stage.stage, front = stage.front, back = stage.front }).ToArray()
                 }).ToArray() } };
-                RefreshBoundsAndSizing(boundsPlan, archive, archived, modified);
+                RefreshBoundsAndSizing(boundsPlan, archive, archived, modified,
+                    plan.families.All(family => family.kind == MonsterKind.Divine) ? RosterPresentationPaths : null);
                 AppendUpdatedCatalogs(prior, additions, modified);
                 AssignNewWorldFamilies(plan, additions, modified);
                 UpdateHabitatNames(plan, oldNames, modified);
                 AddNewFormAtlases(additions, created);
-                PackCanonicalAtlases();
+                PackCanonicalAtlases(boundsPlan.Manifest.families.SelectMany(family => family.stages)
+                    .Select(stage => (UnityEngine.Object)Resolve(stage.front)).ToHashSet());
                 File.Copy(plan.preparedCanonicalManifestPath, SourceManifestPath, true);
                 AssetDatabase.ImportAsset(SourceManifestPath, ImportAssetOptions.ForceSynchronousImport);
                 foreach (var family in plan.families.Where(family => !family.isNew && !family.artOnly))
@@ -206,5 +221,6 @@ namespace Aevareth.Editor
             }
             finally { StartupSceneBuilder.RestoreScenes(setup); }
         }
+
     }
 }

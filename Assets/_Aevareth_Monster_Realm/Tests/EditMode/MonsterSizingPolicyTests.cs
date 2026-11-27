@@ -30,12 +30,14 @@ namespace Aevareth.Tests.EditMode
             var policy = SavedPolicy();
             var monsters = Catalog();
             var expected = new HashSet<Sprite>();
-            Assert.That(monsters, Has.Length.EqualTo(Aevareth.Editor.ElementalWorldContent.ReadProductionMonsters().Length));
+            var production = Aevareth.Editor.ElementalWorldContent.ReadProductionMonsters().ToDictionary(family => family.id);
+            Assert.That(monsters, Has.Length.EqualTo(production.Count));
             foreach (var monster in monsters)
             {
-                Assert.That(monster.EvolutionFront, Has.Length.EqualTo(5), monster.Id);
-                Assert.That(monster.EvolutionBack, Has.Length.EqualTo(5), monster.Id);
-                for (int stage = 1; stage <= 5; stage++)
+                int stages = production[monster.Id].finalStage;
+                Assert.That(monster.EvolutionFront, Has.Length.EqualTo(stages), monster.Id);
+                Assert.That(monster.EvolutionBack, Has.Length.EqualTo(stages), monster.Id);
+                for (int stage = 1; stage <= stages; stage++)
                 {
                     var sprite = monster.EvolutionFront[stage - 1];
                     Assert.That(sprite, Is.Not.Null, monster.Id + " stage " + stage);
@@ -57,7 +59,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(back.Stage, Is.EqualTo(stage), monster.Id + " gameplay back");
                 }
             }
-            Assert.That(expected, Has.Count.EqualTo(monsters.Length * 5));
+            Assert.That(expected, Has.Count.EqualTo(production.Values.Sum(family => family.finalStage)));
             Assert.That(policy.Forms.Select(form => form.Sprite), Is.EquivalentTo(expected));
         }
 

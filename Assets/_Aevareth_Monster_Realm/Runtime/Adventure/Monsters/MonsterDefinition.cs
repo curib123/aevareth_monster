@@ -4,6 +4,7 @@ using UnityEngine;
 namespace Aevareth.Adventure
 {
     public enum MapElement { Grass = 0, Water = 1, Fire = 2, Air = 3, Electric = 4, Ice = 5, Light = 6, Dark = 7, Poison = 8, Psychic = 9, Land = 10, Dragonic = 11, Mythic = 12, Metal = 13, Crystal = 14, Wood = 15, Glass = 16, Hybrid = 17, Tech = 18 }
+    public enum MonsterKind { Wild = 0, Divine = 1 }
     public enum MonsterFacing { Left = 0, Right = 1 }
     public enum EncounterLevelPolicy { Legacy = 0, Authored = 1, Fixed = 2 }
     public enum AcquisitionLevelPolicy { Legacy = 0, Encounter = 1, Fixed = 2 }
@@ -55,6 +56,7 @@ namespace Aevareth.Adventure
         public string DisplayName;
         [TextArea(2, 4)] public string FamilyDescription;
         public MapElement Element;
+        public MonsterKind Kind;
         [Tooltip("Skill IDs in learning order: level 1, then every five levels through level 100.")]
         public string[] SkillProgression = System.Array.Empty<string>();
         [Tooltip("Optional unlock level for each skill above: level 1 or a multiple of five through 100. Empty retains legacy slot-based levels.")]

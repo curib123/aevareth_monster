@@ -27,6 +27,11 @@ namespace Aevareth.Editor
             importer.npotScale = TextureImporterNPOTScale.None; importer.spritePixelsPerUnit = 100f;
             importer.maxTextureSize = Math.Max(2048, Mathf.NextPowerOfTwo(Math.Max(stage.acceptedWidth, stage.acceptedHeight)));
             importer.textureCompression = TextureImporterCompression.CompressedHQ; importer.compressionQuality = 100;
+            var android = importer.GetPlatformTextureSettings("Android");
+            android.overridden = true;
+            android.maxTextureSize = 1024;
+            android.format = TextureImporterFormat.ETC2_RGBA8;
+            importer.SetPlatformTextureSettings(android);
             var settings = new TextureImporterSettings(); importer.ReadTextureSettings(settings);
             settings.spriteMeshType = SpriteMeshType.FullRect; settings.spriteAlignment = (int)SpriteAlignment.Custom;
             settings.spritePivot = new Vector2(.5f, 0f); importer.SetTextureSettings(settings);
@@ -57,12 +62,13 @@ namespace Aevareth.Editor
                 MapElement element = (MapElement)family.element;
                 MapElement compatible = string.IsNullOrEmpty(family.worldId)
                     ? CompatibleLearnsetElement(element) : (MapElement)family.learnsetElement;
-                var reference = prior.Values.Where(monster => !monster.IsRetired && monster.Element == compatible)
+                var reference = prior.Values.Where(monster => !monster.IsRetired && monster.Kind == MonsterKind.Wild && monster.Element == compatible)
                     .OrderBy(monster => monster.Id, StringComparer.Ordinal).FirstOrDefault() ??
                     prior["stormkid"];
                 var monster = Object.Instantiate(reference);
                 monster.name = family.id; monster.Id = family.id;
                 monster.DisplayName = family.name; monster.FamilyDescription = family.description;
+                monster.Kind = family.kind;
                 monster.Element = compatible;
                 if (reference.Element != compatible)
                     monster.SkillProgression = BattleSkills.NativeLearnset(compatible).Select(skill => skill.Id).ToArray();
@@ -80,8 +86,16 @@ namespace Aevareth.Editor
                 monster.Front = monster.Back = Resolve(family.stages[0].front);
                 monster.EvolutionFront = family.stages.Select(stage => Resolve(stage.front)).ToArray();
                 monster.EvolutionBack = (Sprite[])monster.EvolutionFront.Clone();
-                monster.BattlePresentation = Enumerable.Repeat(MonsterBattlePresentation.Grounded, 5).ToArray();
+                monster.BattlePresentation = Enumerable.Repeat(MonsterBattlePresentation.Grounded, family.stages.Length).ToArray();
                 monster.LockedEvolutionStage = 0;
+                if (monster.Kind == MonsterKind.Divine)
+                {
+                    monster.AcquisitionMethods = MonsterAcquisitionMethods.Legacy;
+                    monster.ShopPriceOverride = 0;
+                    monster.EncounterLevelOverride = monster.AcquiredLevelOverride = 0;
+                    monster.EncounterLevelRule = EncounterLevelPolicy.Legacy;
+                    monster.AcquiredLevelRule = AcquisitionLevelPolicy.Legacy;
+                }
                 AssetDatabase.CreateAsset(monster, family.definitionPath);
                 created.Add(family.definitionPath); additions.Add(monster);
             }
@@ -238,10 +252,12 @@ namespace Aevareth.Editor
             PackCanonicalAtlases();
         }
 
-        private static void PackCanonicalAtlases()
+        private static void PackCanonicalAtlases(HashSet<Object> changedSprites = null)
         {
             var paths = AssetDatabase.FindAssets("t:SpriteAtlas", new[] { AtlasRoot.TrimEnd('/') })
-                .Select(AssetDatabase.GUIDToAssetPath).ToArray();
+                .Select(AssetDatabase.GUIDToAssetPath)
+                .Where(path => changedSprites == null || AssetDatabase.LoadAssetAtPath<SpriteAtlas>(path)
+                    .GetPackables().Any(changedSprites.Contains)).ToArray();
             foreach (string path in paths)
                 AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport | ImportAssetOptions.ForceUpdate);
             var atlases = paths.Select(AssetDatabase.LoadAssetAtPath<SpriteAtlas>).ToArray();

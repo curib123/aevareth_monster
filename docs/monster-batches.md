@@ -422,3 +422,16 @@ The source, slice receipt, and previous original-family artwork are in
 `tools/artwork/monster-batches/archive/20261127-eclipse-grid/`.
 Each family has a repeatable wild encounter. Umbrahale
 keeps its saved ID and campaign challenge. The first three forms are playable.
+
+## Divine roster
+
+The ten Divine evolution sheets supply 52 families and 156 forms. The Divine
+tab in the Home and Atlas Monster Codex opens all three forms for inspection.
+The existing Codex tab keeps the Wild roster. Divine families are outside the
+Wild encounter pools and the default shop offers.
+
+Each Stage 1 and Stage 2 sprite is sourced from its uploaded sheet. ImageGen
+removed the floating circular sigils from 50 Stage 3 forms. The remaining two
+Stage 3 forms had no floating sigil and use their uploaded art. The original
+sheets preserve every source form. Both sets of sheets, the edit prompts, and
+the row-to-sprite receipt are in `tools/artwork/monster-batches/archive/20261127-divine/`.

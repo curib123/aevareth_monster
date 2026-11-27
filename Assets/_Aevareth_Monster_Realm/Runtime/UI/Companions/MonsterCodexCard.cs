@@ -27,11 +27,12 @@ namespace Aevareth.UI
             _owned=entry.Owned;
             if(_clicked!=null)_button.onClick.RemoveListener(_clicked);
             gameObject.name="CodexEntry_"+entry.Id;
-            string state=entry.Owned?"BONDED · Lv. "+entry.CompanionLevel:entry.Discovered?"DISCOVERED":"UNDISCOVERED";
+            string state=entry.Owned?"BONDED · Lv. "+entry.CompanionLevel:
+                entry.Monster.Kind==MonsterKind.Divine?"DIVINE":entry.Discovered?"DISCOVERED":"UNDISCOVERED";
             if(_panel!=null)
             {
                 _panel.SetCodexLibraryCard(true);
-                _panel.Show(entry.Monster,entry.Owned?entry.CompanionLevel:1,entry.Discovered,false,"No. "+entry.Number.ToString("000")+" · "+state,
+                _panel.Show(entry.Monster,entry.Owned?entry.CompanionLevel:1,entry.CanInspect,false,"No. "+entry.Number.ToString("000")+" · "+state,
                     entry.CompanionStage);
                 _panel.HideHealth();
             }
@@ -42,10 +43,10 @@ namespace Aevareth.UI
                 if(_state!=null)_state.text=state;
                 if(_art!=null)
                 {
-                    _art.sprite=entry.Discovered?entry.Monster.GetFrontForStage(entry.CompanionStage):entry.Monster.Front;
-                    _art.enabled=_art.sprite!=null;_art.color=entry.Discovered?Color.white:Color.black;
+                    _art.sprite=entry.CanInspect?entry.Monster.GetFrontForStage(entry.CompanionStage):entry.Monster.Front;
+                    _art.enabled=_art.sprite!=null;_art.color=entry.CanInspect?Color.white:Color.black;
                 }
-                AevarethUiSkin.ApplyCodexState(_button, Elements.AssetKey(entry.Monster.Element), entry.Owned, entry.Discovered);
+                AevarethUiSkin.ApplyCodexState(_button, Elements.AssetKey(entry.Monster.Element), entry.Owned, entry.CanInspect);
             }
             _clicked=()=>selected(entry);_button.onClick.AddListener(_clicked);
         }

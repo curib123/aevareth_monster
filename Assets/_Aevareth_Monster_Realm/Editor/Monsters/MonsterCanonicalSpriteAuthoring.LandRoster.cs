@@ -25,6 +25,11 @@ namespace Aevareth.Editor
         internal static readonly string[] DragonicRosterIds = { "garnetdrake", "cloudcoil", "verdantwing", "jadeplate", "veildrake" };
         private const string Definitions = Root + "Data/Adventure/Monsters/";
         private const string ExpansionAtlas = AtlasRoot + "element-expansion-01.spriteatlas";
+        private static readonly string[] RosterCatalogPaths = { Root + "Scenes/Home/Home.unity", Root + "Scenes/World Map/World Map.unity", Root + "Scenes/Battle/Battle.unity" };
+        private static readonly string[] RosterPresentationPaths = RosterCatalogPaths.Concat(new[] {
+            Root + "Prefabs/UI/Components/AevarethCelestialMonsterCard.prefab",
+            Root + "Prefabs/UI/Components/AevarethGildedMonsterCard.prefab"
+        }).ToArray();
 
         [MenuItem("Tools/Aevareth/Monsters/Bind Terra Crown Land Roster Presentation")]
         public static void BindLandRosterPresentation()
@@ -149,11 +154,7 @@ namespace Aevareth.Editor
         private static void BindRosterPresentation(Family[] families, string[] originalIds, string selection,
             string additionsAtlas, string overflowAtlas = null, string[] coursePaths = null, Action authorCourses = null)
         {
-            string[] catalogPaths = { Root + "Scenes/Home/Home.unity", Root + "Scenes/World Map/World Map.unity", Root + "Scenes/Battle/Battle.unity" };
-            var presentations = catalogPaths.Concat(new[] {
-                Root + "Prefabs/UI/Components/AevarethCelestialMonsterCard.prefab",
-                Root + "Prefabs/UI/Components/AevarethGildedMonsterCard.prefab"
-            }).ToArray();
+            string[] catalogPaths = RosterCatalogPaths;
             string[] addedPaths = families.Where(family => !originalIds.Contains(family.id)).Select(family => family.definitionPath).ToArray();
             string[] addedGuids = addedPaths.Select(path => AssetDatabase.AssetPathToGUID(path)).ToArray();
             if (addedGuids.Distinct(StringComparer.Ordinal).Count() != addedGuids.Length ||
@@ -185,7 +186,7 @@ namespace Aevareth.Editor
                 EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
                 var modified = new HashSet<string>(StringComparer.Ordinal);
                 var admission = new Admission { Manifest = new Manifest { families = families } };
-                RefreshBoundsAndSizing(admission, archive, archived, modified, presentations);
+                RefreshBoundsAndSizing(admission, archive, archived, modified, RosterPresentationPaths);
                 for (int i = 0; i < catalogPaths.Length; i++)
                     BindWorldRosterCatalog(catalogPaths[i], prior, addedGuids, i == 2 ? 1 : 4);
                 foreach (var target in atlasTargets)

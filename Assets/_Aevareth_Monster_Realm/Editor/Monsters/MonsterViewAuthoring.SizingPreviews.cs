@@ -52,7 +52,7 @@ namespace Aevareth.Editor
                     CaptureSizing(canvas, output, "home", stage, active, hero, hub.ApplyLayout);
 
                     details.Open(session, "leafkit", null);
-                    InvokeSizing(details, "SelectLibraryTab", true);
+                    InvokeSizing(details, "ShowOwnedLibrary");
                     if (details.ResultCount != 3) throw new InvalidOperationException("The three-monster collection fixture was not bound.");
                     var card = details.GetComponentsInChildren<MonsterCodexCard>().Single(value => value.name == "CodexEntry_leafkit");
                     CaptureSizing(canvas, output, "collection", stage, active, card.Art, details.ApplyLayout);

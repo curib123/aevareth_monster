@@ -59,6 +59,22 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void BrowsingNeverWritesProgressOrMarksUnknownCreaturesSeen()
         { string before=File.ReadAllText(_path);Query("",-1,"Undiscovered");Query("Leafkit");Assert.That(File.ReadAllText(_path),Is.EqualTo(before));Assert.That(new WorldSession(_path).Progress.HasSeenMonster("flampio"),Is.False);Assert.Throws<NotSupportedException>(()=>Entries().Clear()); }
+        [Test] public void DivineArchiveFormsAreVisibleWithoutGrantingDiscoveryOrOwnership()
+        {
+            _fire.Kind=MonsterKind.Divine;
+            string before=File.ReadAllText(_path);
+            var session=new WorldSession(_path);
+            var index=new MonsterCodexIndex(new[]{_fire,_land,_water},new[]{_map},session.Progress,"leafkit");
+            var entry=index.Query("flampio").Single();
+            Assert.That(entry.DisplayName,Is.EqualTo("Flampio"));
+            Assert.That(entry.Discovered||entry.Owned,Is.False);
+            Assert.That(entry.HabitatSummary,Is.Empty);
+            Assert.That(entry.Forms.Select(form=>form.Stage),Is.EqualTo(new[]{1,2,3}));
+            Assert.That(entry.Forms.All(form=>form.Unlocked),Is.True);
+            Assert.That(index.DiscoveredCount,Is.EqualTo(2));
+            Assert.That(session.Progress.HasSeenMonster(_fire.Id),Is.False);
+            Assert.That(File.ReadAllText(_path),Is.EqualTo(before));
+        }
         [Test] public void RemovedGuardianIsAbsentEvenWhenTheSaveStillOwnsIt()
         {
             _land.IsRetired = true;

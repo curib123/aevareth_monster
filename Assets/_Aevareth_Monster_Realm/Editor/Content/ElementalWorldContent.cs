@@ -35,6 +35,7 @@ namespace Aevareth.Editor
             public string name;
             public string element;
             public string worldId;
+            public MonsterKind kind;
             public bool retired;
             public int finalStage;
             public bool ready;
@@ -52,12 +53,14 @@ namespace Aevareth.Editor
         public static void ValidateProductionMonsters(ProductionMonster[] monsters)
         {
             if (monsters == null || monsters.Any(item => item == null || !item.ready ||
-                string.IsNullOrWhiteSpace(item.id) || item.finalStage < 1 || item.finalStage > 5) ||
+                string.IsNullOrWhiteSpace(item.id) || item.finalStage < 1 || item.finalStage > 5 ||
+                !Enum.IsDefined(typeof(MonsterKind), item.kind) ||
+                (item.kind == MonsterKind.Divine && !string.IsNullOrEmpty(item.worldId))) ||
                 monsters.Select(item => item.id).Distinct(StringComparer.Ordinal).Count() != monsters.Length)
                 throw new InvalidOperationException("The production manifest needs unique, ready families with valid stages.");
             foreach (var monster in monsters) ProductionElement(monster);
             foreach (string element in ManifestElements)
-                if (monsters.Count(item => item.element == element && !item.retired) != 5)
+                if (monsters.Count(item => item.element == element && !item.retired && item.kind == MonsterKind.Wild) != 5)
                     throw new InvalidOperationException("The production manifest must contain five active " + element + " families.");
         }
 
@@ -77,7 +80,7 @@ namespace Aevareth.Editor
             ValidateProductionMonsters(monsters);
             return ManifestElements.Select((element, index) =>
             {
-                string[] ids = monsters.Where(item => item.element == element && !item.retired).Select(item => item.id)
+                string[] ids = monsters.Where(item => item.element == element && !item.retired && item.kind == MonsterKind.Wild).Select(item => item.id)
                     .OrderBy(id => id, StringComparer.Ordinal).ToArray();
                 if (index >= PreservedSpeciesOrder.Length) return ids;
                 string[] retained = PreservedSpeciesOrder[index];

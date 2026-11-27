@@ -1,0 +1,3434 @@
+[
+  {
+    "id": "divine-celestwing",
+    "name": "Celestwing",
+    "element": "Light",
+    "sheet": "05_33_18.png",
+    "row": 1,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Wingbud",
+        "source": "source",
+        "sourceSha256": "121cc676df801e56d71b019a441ca1cec38e6ace8043dc2e0c05f22f13a7d0c8",
+        "sourceBounds": [
+          17,
+          46,
+          216,
+          241
+        ],
+        "sha256": "bc33a9e344f3a4235c6f2306be275f37f5bdc70d4c77a546cef85e4ce0c0d162",
+        "visibleBounds": [
+          284,
+          659,
+          483,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Gildcrest",
+        "source": "source",
+        "sourceSha256": "121cc676df801e56d71b019a441ca1cec38e6ace8043dc2e0c05f22f13a7d0c8",
+        "sourceBounds": [
+          247,
+          6,
+          570,
+          240
+        ],
+        "sha256": "0288bb4a32f3515a3df5b7dd1b3250cf045fb5c85488585ed5a86a23a6f5918b",
+        "visibleBounds": [
+          222,
+          620,
+          545,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Celestwing",
+        "source": "edited",
+        "sourceSha256": "80d33762b0b1bf4940cb71896dbc55b9dec26bfdae3818f4cc46c330fdfcc94d",
+        "sourceBounds": [
+          545,
+          0,
+          1115,
+          244
+        ],
+        "sha256": "61b4304d9da8777a95b6144b687e307c007e532434f158e5a2d446956cfe3afb",
+        "visibleBounds": [
+          99,
+          610,
+          669,
+          851
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-cometantler",
+    "name": "Cometantler",
+    "element": "Mythic",
+    "sheet": "05_33_18.png",
+    "row": 2,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Cometcub",
+        "source": "source",
+        "sourceSha256": "121cc676df801e56d71b019a441ca1cec38e6ace8043dc2e0c05f22f13a7d0c8",
+        "sourceBounds": [
+          18,
+          259,
+          218,
+          455
+        ],
+        "sha256": "83251bb1c57394beb49b2bbc061ce5a69718e0937fc5ba503e24ee5f0eda0d3f",
+        "visibleBounds": [
+          284,
+          658,
+          484,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Pendulhart",
+        "source": "source",
+        "sourceSha256": "121cc676df801e56d71b019a441ca1cec38e6ace8043dc2e0c05f22f13a7d0c8",
+        "sourceBounds": [
+          241,
+          248,
+          560,
+          459
+        ],
+        "sha256": "8b684d6c0034abfdcd6e4ea233b686c855c5e538f0a0427faffba2fd0374e4f4",
+        "visibleBounds": [
+          225,
+          643,
+          542,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Cometantler",
+        "source": "edited",
+        "sourceSha256": "80d33762b0b1bf4940cb71896dbc55b9dec26bfdae3818f4cc46c330fdfcc94d",
+        "sourceBounds": [
+          572,
+          236,
+          1111,
+          467
+        ],
+        "sha256": "7eb709f3fb28d603a56604fcf1db96b7101e495a388db5e9802d35c0b541de06",
+        "visibleBounds": [
+          114,
+          624,
+          653,
+          852
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-prismhowl",
+    "name": "Prismhowl",
+    "element": "Crystal",
+    "sheet": "05_33_18.png",
+    "row": 3,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Prismcub",
+        "source": "source",
+        "sourceSha256": "121cc676df801e56d71b019a441ca1cec38e6ace8043dc2e0c05f22f13a7d0c8",
+        "sourceBounds": [
+          11,
+          490,
+          219,
+          670
+        ],
+        "sha256": "718cbda9a8d7baf6910edd2ee2909530dde872fdfb35e4ed48345e2b14d43d8a",
+        "visibleBounds": [
+          281,
+          674,
+          488,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Gemfang",
+        "source": "source",
+        "sourceSha256": "121cc676df801e56d71b019a441ca1cec38e6ace8043dc2e0c05f22f13a7d0c8",
+        "sourceBounds": [
+          225,
+          466,
+          523,
+          675
+        ],
+        "sha256": "ccbc7bfb9b8e443ce34d16619a12c510d9d2c7b8c2ac295039bd17ddaa66a1b2",
+        "visibleBounds": [
+          235,
+          646,
+          533,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Prismhowl",
+        "source": "source",
+        "sourceSha256": "121cc676df801e56d71b019a441ca1cec38e6ace8043dc2e0c05f22f13a7d0c8",
+        "sourceBounds": [
+          519,
+          447,
+          1111,
+          681
+        ],
+        "sha256": "9a2271ddea3f97997afbd58636258c870c981f2e51be02c339a0a9c75c3f809c",
+        "visibleBounds": [
+          88,
+          620,
+          680,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-astralith",
+    "name": "Astralith",
+    "element": "Psychic",
+    "sheet": "05_33_18.png",
+    "row": 4,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Pipstone",
+        "source": "source",
+        "sourceSha256": "121cc676df801e56d71b019a441ca1cec38e6ace8043dc2e0c05f22f13a7d0c8",
+        "sourceBounds": [
+          4,
+          723,
+          217,
+          898
+        ],
+        "sha256": "044c6826e2519bb6eb5d6ad209145d29697feb462b01962ea9973fb20d04ffe8",
+        "visibleBounds": [
+          277,
+          679,
+          490,
+          853
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Starbounder",
+        "source": "source",
+        "sourceSha256": "121cc676df801e56d71b019a441ca1cec38e6ace8043dc2e0c05f22f13a7d0c8",
+        "sourceBounds": [
+          220,
+          675,
+          509,
+          898
+        ],
+        "sha256": "e7cf35db09e459564c5ea8d72ff2ea7f17395e937067dfa5e1ac36b098dc7806",
+        "visibleBounds": [
+          239,
+          631,
+          528,
+          853
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Astralith",
+        "source": "edited",
+        "sourceSha256": "80d33762b0b1bf4940cb71896dbc55b9dec26bfdae3818f4cc46c330fdfcc94d",
+        "sourceBounds": [
+          542,
+          669,
+          1092,
+          902
+        ],
+        "sha256": "11020db858ba132f27be680a8c9f954b710f573161b13aecd6829f9a09113e46",
+        "visibleBounds": [
+          109,
+          621,
+          659,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-dawnbraid",
+    "name": "Dawnbraid",
+    "element": "Fire",
+    "sheet": "05_33_18.png",
+    "row": 5,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Dawnfletch",
+        "source": "source",
+        "sourceSha256": "121cc676df801e56d71b019a441ca1cec38e6ace8043dc2e0c05f22f13a7d0c8",
+        "sourceBounds": [
+          14,
+          915,
+          218,
+          1102
+        ],
+        "sha256": "cde554c8d7bb4e41babc264441e7b5a534af4b5ad8528a8b3cdfdce17d6346d8",
+        "visibleBounds": [
+          283,
+          667,
+          486,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Blazetail",
+        "source": "source",
+        "sourceSha256": "121cc676df801e56d71b019a441ca1cec38e6ace8043dc2e0c05f22f13a7d0c8",
+        "sourceBounds": [
+          215,
+          903,
+          539,
+          1112
+        ],
+        "sha256": "7775462a1a8f73af3f5e6fed73be393bc011c564cacf777af11884dd8e5336f1",
+        "visibleBounds": [
+          222,
+          645,
+          545,
+          853
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Dawnbraid",
+        "source": "edited",
+        "sourceSha256": "80d33762b0b1bf4940cb71896dbc55b9dec26bfdae3818f4cc46c330fdfcc94d",
+        "sourceBounds": [
+          515,
+          886,
+          1112,
+          1122
+        ],
+        "sha256": "b492ae92a468c15107f3c0717f7040ad9d0fb8958c45d9bccf5cc4cb9d29d9ea",
+        "visibleBounds": [
+          86,
+          618,
+          682,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-silklumen",
+    "name": "Silklumen",
+    "element": "Light",
+    "sheet": "05_33_18.png",
+    "row": 6,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Silklet",
+        "source": "source",
+        "sourceSha256": "121cc676df801e56d71b019a441ca1cec38e6ace8043dc2e0c05f22f13a7d0c8",
+        "sourceBounds": [
+          10,
+          1137,
+          206,
+          1337
+        ],
+        "sha256": "9c689b5a10026ea1e0e066e95e9983705096fc9811bc25e505e10c93d140f5c9",
+        "visibleBounds": [
+          286,
+          654,
+          482,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Silkenflare",
+        "source": "source",
+        "sourceSha256": "121cc676df801e56d71b019a441ca1cec38e6ace8043dc2e0c05f22f13a7d0c8",
+        "sourceBounds": [
+          205,
+          1111,
+          525,
+          1358
+        ],
+        "sha256": "7ec16c66edbbdc0bc4d17d7488e0043485861e67498f9645708d12af8100e0b0",
+        "visibleBounds": [
+          225,
+          608,
+          542,
+          853
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Silklumen",
+        "source": "edited",
+        "sourceSha256": "80d33762b0b1bf4940cb71896dbc55b9dec26bfdae3818f4cc46c330fdfcc94d",
+        "sourceBounds": [
+          519,
+          1106,
+          1113,
+          1393
+        ],
+        "sha256": "8c18f74f28515f8e595e49d812776eb17aae252957b216e845f1066c4ef69090",
+        "visibleBounds": [
+          89,
+          568,
+          681,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-aurorhart",
+    "name": "Aurorhart",
+    "element": "Light",
+    "sheet": "05_33_55.png",
+    "row": 1,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Aurofawn",
+        "source": "source",
+        "sourceSha256": "8f8f75d5de16788ddb04d982faf883a1bfc5d8b6f6eab464414431323adab1b0",
+        "sourceBounds": [
+          11,
+          31,
+          230,
+          287
+        ],
+        "sha256": "818ce8eefb4a830409c34d44aec8719c5dba0a19dc6aa826857fdc60d3afe8fa",
+        "visibleBounds": [
+          274,
+          598,
+          493,
+          853
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Iridihart",
+        "source": "source",
+        "sourceSha256": "8f8f75d5de16788ddb04d982faf883a1bfc5d8b6f6eab464414431323adab1b0",
+        "sourceBounds": [
+          252,
+          3,
+          588,
+          286
+        ],
+        "sha256": "e0a1d8128b4b0c008cbe7af7ba1efb2b4ab35c6bbaae12f459fdb27f5291e499",
+        "visibleBounds": [
+          216,
+          574,
+          551,
+          853
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Aurorhart",
+        "source": "edited",
+        "sourceSha256": "4bb18cf5485da8546ee06991034f606e6248543fae5e976482f6b9e6af9b70ef",
+        "sourceBounds": [
+          588,
+          0,
+          1121,
+          289
+        ],
+        "sha256": "e55bfb22c2c2e5a2dcf58e0908bdc07ae7a99cf2859f632b221a2c1cd4e9e260",
+        "visibleBounds": [
+          117,
+          565,
+          648,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-crescentveil",
+    "name": "Crescentveil",
+    "element": "Dark",
+    "sheet": "05_33_55.png",
+    "row": 2,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Creslet",
+        "source": "source",
+        "sourceSha256": "8f8f75d5de16788ddb04d982faf883a1bfc5d8b6f6eab464414431323adab1b0",
+        "sourceBounds": [
+          16,
+          328,
+          230,
+          535
+        ],
+        "sha256": "b771648ac0e4aa6f13f99218ea5741aeb201a9521b605ec599cbce037d68399c",
+        "visibleBounds": [
+          277,
+          647,
+          491,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Lunesilk",
+        "source": "source",
+        "sourceSha256": "8f8f75d5de16788ddb04d982faf883a1bfc5d8b6f6eab464414431323adab1b0",
+        "sourceBounds": [
+          250,
+          297,
+          574,
+          533
+        ],
+        "sha256": "a5329aa7a06dc4a18921771b7ce589810320cf21f284c9ea379869fff978abb7",
+        "visibleBounds": [
+          222,
+          619,
+          545,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Crescentveil",
+        "source": "edited",
+        "sourceSha256": "4bb18cf5485da8546ee06991034f606e6248543fae5e976482f6b9e6af9b70ef",
+        "sourceBounds": [
+          593,
+          277,
+          1119,
+          542
+        ],
+        "sha256": "3ed509a9fc60257cab52b22d0931ab818cf05c181765cbaa59018f4ac076d6e8",
+        "visibleBounds": [
+          121,
+          589,
+          645,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-cascadome",
+    "name": "Cascadome",
+    "element": "Water",
+    "sheet": "05_33_55.png",
+    "row": 3,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Gemback",
+        "source": "source",
+        "sourceSha256": "8f8f75d5de16788ddb04d982faf883a1bfc5d8b6f6eab464414431323adab1b0",
+        "sourceBounds": [
+          10,
+          598,
+          212,
+          779
+        ],
+        "sha256": "bd027936866ff8762e17fe13562f50f26d457f7b906c5cd281f4295afa9ad4c0",
+        "visibleBounds": [
+          283,
+          673,
+          485,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Cascadeback",
+        "source": "source",
+        "sourceSha256": "8f8f75d5de16788ddb04d982faf883a1bfc5d8b6f6eab464414431323adab1b0",
+        "sourceBounds": [
+          235,
+          537,
+          577,
+          787
+        ],
+        "sha256": "8e0b145cee6fa901916c0b700c73d8749c22d62070e9319cc7cfb57f40afd9a9",
+        "visibleBounds": [
+          213,
+          605,
+          555,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Cascadome",
+        "source": "edited",
+        "sourceSha256": "4bb18cf5485da8546ee06991034f606e6248543fae5e976482f6b9e6af9b70ef",
+        "sourceBounds": [
+          583,
+          523,
+          1117,
+          794
+        ],
+        "sha256": "0bf478aba4c87ab1635b62f409bbc7f6baf9ac205d86ffeeda2d1d8afb3f2580",
+        "visibleBounds": [
+          118,
+          583,
+          651,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-radiangriff",
+    "name": "Radiangriff",
+    "element": "Air",
+    "sheet": "05_33_55.png",
+    "row": 4,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Raychick",
+        "source": "source",
+        "sourceSha256": "8f8f75d5de16788ddb04d982faf883a1bfc5d8b6f6eab464414431323adab1b0",
+        "sourceBounds": [
+          16,
+          846,
+          211,
+          1045
+        ],
+        "sha256": "5cc2dc2e9691a2bc118e142698a42218afb676198fc87e5ba8ed807a4bc383aa",
+        "visibleBounds": [
+          286,
+          656,
+          481,
+          853
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Luxgriff",
+        "source": "source",
+        "sourceSha256": "8f8f75d5de16788ddb04d982faf883a1bfc5d8b6f6eab464414431323adab1b0",
+        "sourceBounds": [
+          234,
+          794,
+          559,
+          1049
+        ],
+        "sha256": "d3bb04fd70479ff96f556a8dce382ae87d854f69bad7cbd1448b5be6fd806ddf",
+        "visibleBounds": [
+          221,
+          599,
+          546,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Radiangriff",
+        "source": "edited",
+        "sourceSha256": "4bb18cf5485da8546ee06991034f606e6248543fae5e976482f6b9e6af9b70ef",
+        "sourceBounds": [
+          562,
+          784,
+          1118,
+          1048
+        ],
+        "sha256": "3a0023dbdabe14aa635d7b370d15e37c997b934d1e40756db5ccdfe4bc1b34a4",
+        "visibleBounds": [
+          106,
+          590,
+          661,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-planetcoil",
+    "name": "Planetcoil",
+    "element": "Psychic",
+    "sheet": "05_33_55.png",
+    "row": 5,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Orbcoil",
+        "source": "source",
+        "sourceSha256": "8f8f75d5de16788ddb04d982faf883a1bfc5d8b6f6eab464414431323adab1b0",
+        "sourceBounds": [
+          6,
+          1081,
+          232,
+          1332
+        ],
+        "sha256": "07268a64d76066304029e313fe1e1e75e087269c41e206f2b81d2b269dfa8acf",
+        "visibleBounds": [
+          271,
+          604,
+          496,
+          853
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Orbwyrm",
+        "source": "source",
+        "sourceSha256": "8f8f75d5de16788ddb04d982faf883a1bfc5d8b6f6eab464414431323adab1b0",
+        "sourceBounds": [
+          236,
+          1063,
+          565,
+          1350
+        ],
+        "sha256": "74d32080d062f37be52606f76629bb43045626e8eaf5e67df7cebdf82d76ab55",
+        "visibleBounds": [
+          220,
+          567,
+          548,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Planetcoil",
+        "source": "edited",
+        "sourceSha256": "4bb18cf5485da8546ee06991034f606e6248543fae5e976482f6b9e6af9b70ef",
+        "sourceBounds": [
+          563,
+          1044,
+          1118,
+          1399
+        ],
+        "sha256": "be32bd8db9130be686abe1378fe71b2ab9190db5ab333c7e2d311cc4cc72b5fd",
+        "visibleBounds": [
+          108,
+          499,
+          659,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-starroar",
+    "name": "Starroar",
+    "element": "Light",
+    "sheet": "05_34_30.png",
+    "row": 1,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Starpaw",
+        "source": "source",
+        "sourceSha256": "6fb5530dff4a54c3979be0765252107dd110b1a849e6c04c46749c00403b16f5",
+        "sourceBounds": [
+          12,
+          78,
+          240,
+          273
+        ],
+        "sha256": "d2f1fae955e00605e6da282a1a39a967478d0adc7ac3c0615622aabd447d5a42",
+        "visibleBounds": [
+          270,
+          659,
+          497,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Luxmane",
+        "source": "source",
+        "sourceSha256": "6fb5530dff4a54c3979be0765252107dd110b1a849e6c04c46749c00403b16f5",
+        "sourceBounds": [
+          269,
+          12,
+          566,
+          273
+        ],
+        "sha256": "0b123d746eb23b4a5bd9f0a2875d9d8ba1a689b6c5d37b3fbd7e51601859583e",
+        "visibleBounds": [
+          236,
+          593,
+          532,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Starroar",
+        "source": "edited",
+        "sourceSha256": "eb094108f837fc5f5a7d6ec959909919cc9ead475847489bfe68cb21e359de86",
+        "sourceBounds": [
+          558,
+          1,
+          1118,
+          268
+        ],
+        "sha256": "9b9a6d1ebfd07eae9eec4a287e8db686613ca7660e577d40ef75ce51a7640826",
+        "visibleBounds": [
+          104,
+          588,
+          663,
+          853
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-equinoxplume",
+    "name": "Equinoxplume",
+    "element": "Fire",
+    "sheet": "05_34_30.png",
+    "row": 2,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Emberspark",
+        "source": "source",
+        "sourceSha256": "6fb5530dff4a54c3979be0765252107dd110b1a849e6c04c46749c00403b16f5",
+        "sourceBounds": [
+          19,
+          349,
+          225,
+          544
+        ],
+        "sha256": "5af8cb71ac20988d013bcb97ca8e0df3278f908044c550fde0a8e4b0220c0993",
+        "visibleBounds": [
+          281,
+          659,
+          487,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Solfeather",
+        "source": "source",
+        "sourceSha256": "6fb5530dff4a54c3979be0765252107dd110b1a849e6c04c46749c00403b16f5",
+        "sourceBounds": [
+          244,
+          289,
+          566,
+          555
+        ],
+        "sha256": "7889aa9b4d516286c6952b013558862b6ae652d4a669cdcb76ddcee98c657f72",
+        "visibleBounds": [
+          225,
+          589,
+          545,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Equinoxplume",
+        "source": "edited",
+        "sourceSha256": "eb094108f837fc5f5a7d6ec959909919cc9ead475847489bfe68cb21e359de86",
+        "sourceBounds": [
+          568,
+          243,
+          1112,
+          581
+        ],
+        "sha256": "a623ea7eea861ea74cf29907c22d985cf7fb521617d57be122f5a0d4dd07a8a9",
+        "visibleBounds": [
+          113,
+          517,
+          655,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-zephyrstag",
+    "name": "Zephyrstag",
+    "element": "Air",
+    "sheet": "05_34_30.png",
+    "row": 3,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Veilfawn",
+        "source": "source",
+        "sourceSha256": "6fb5530dff4a54c3979be0765252107dd110b1a849e6c04c46749c00403b16f5",
+        "sourceBounds": [
+          35,
+          581,
+          229,
+          809
+        ],
+        "sha256": "7889b468b3579f0eea817ed156620825d2886a92f8625651ebbe0a7152b45b3d",
+        "visibleBounds": [
+          287,
+          627,
+          481,
+          853
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Breezebranche",
+        "source": "source",
+        "sourceSha256": "6fb5530dff4a54c3979be0765252107dd110b1a849e6c04c46749c00403b16f5",
+        "sourceBounds": [
+          241,
+          540,
+          567,
+          814
+        ],
+        "sha256": "f3f74e1fdd3701a41c16cce1838e854f68ad0860d0b16c7e7b3edf5147855be8",
+        "visibleBounds": [
+          221,
+          580,
+          546,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Zephyrstag",
+        "source": "edited",
+        "sourceSha256": "eb094108f837fc5f5a7d6ec959909919cc9ead475847489bfe68cb21e359de86",
+        "sourceBounds": [
+          566,
+          526,
+          1114,
+          820
+        ],
+        "sha256": "4fcff10c5463ecaada565e890769aa5980d1abc0f300fe02c5db35518b846f1c",
+        "visibleBounds": [
+          112,
+          560,
+          658,
+          851
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-nebulafluke",
+    "name": "Nebulafluke",
+    "element": "Water",
+    "sheet": "05_34_30.png",
+    "row": 4,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Starwhale",
+        "source": "source",
+        "sourceSha256": "6fb5530dff4a54c3979be0765252107dd110b1a849e6c04c46749c00403b16f5",
+        "sourceBounds": [
+          5,
+          869,
+          240,
+          1053
+        ],
+        "sha256": "a4586a5de4aab507a6589c1768202fcbbcdc87bd895789337ca671e274e3f553",
+        "visibleBounds": [
+          267,
+          670,
+          501,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Starlitfin",
+        "source": "source",
+        "sourceSha256": "6fb5530dff4a54c3979be0765252107dd110b1a849e6c04c46749c00403b16f5",
+        "sourceBounds": [
+          234,
+          831,
+          581,
+          1078
+        ],
+        "sha256": "49edd3ccd4cfbee7ccbcf7ae4a56791a4e617d0c6f60e4bd0a427929bffdb478",
+        "visibleBounds": [
+          210,
+          607,
+          557,
+          853
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Nebulafluke",
+        "source": "edited",
+        "sourceSha256": "eb094108f837fc5f5a7d6ec959909919cc9ead475847489bfe68cb21e359de86",
+        "sourceBounds": [
+          567,
+          798,
+          1121,
+          1091
+        ],
+        "sha256": "ddd508008a301857b385ed2f6f9e28966add2ce6fdf6dace152f6b0c5200ce7c",
+        "visibleBounds": [
+          109,
+          562,
+          661,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-mosaicguard",
+    "name": "Mosaicguard",
+    "element": "Crystal",
+    "sheet": "05_34_30.png",
+    "row": 5,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Mosaicbit",
+        "source": "source",
+        "sourceSha256": "6fb5530dff4a54c3979be0765252107dd110b1a849e6c04c46749c00403b16f5",
+        "sourceBounds": [
+          10,
+          1120,
+          217,
+          1361
+        ],
+        "sha256": "431ed9ed9f3df51440b70fcde7cd0e6ab2576cdfff95810d8ec3ffde3e5e9dc8",
+        "visibleBounds": [
+          281,
+          613,
+          486,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Prismfist",
+        "source": "source",
+        "sourceSha256": "6fb5530dff4a54c3979be0765252107dd110b1a849e6c04c46749c00403b16f5",
+        "sourceBounds": [
+          235,
+          1083,
+          555,
+          1363
+        ],
+        "sha256": "233515e71db31a4098e1a01c1fc9437fe7a4b772da0f1c63843763d5bc5e56c2",
+        "visibleBounds": [
+          224,
+          574,
+          544,
+          853
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Mosaicguard",
+        "source": "edited",
+        "sourceSha256": "eb094108f837fc5f5a7d6ec959909919cc9ead475847489bfe68cb21e359de86",
+        "sourceBounds": [
+          576,
+          1058,
+          1089,
+          1381
+        ],
+        "sha256": "40d18db59c15294c9c0f33e929d5ee6e8c7b76237dd369c8a2c76a78d3f21494",
+        "visibleBounds": [
+          128,
+          531,
+          639,
+          852
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-boughglint",
+    "name": "Boughglint",
+    "element": "Wood",
+    "sheet": "05_34_48.png",
+    "row": 1,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Twigglint",
+        "source": "source",
+        "sourceSha256": "d3653ae26dae9e895c3eed698d0c0e310a81f7a184254986648802287253bd44",
+        "sourceBounds": [
+          45,
+          18,
+          260,
+          262
+        ],
+        "sha256": "f787f135d063be1aa8b520b48c6d1a1631abdcf81abc4cf5bbfc46e314272a28",
+        "visibleBounds": [
+          276,
+          610,
+          491,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Branchstag",
+        "source": "source",
+        "sourceSha256": "d3653ae26dae9e895c3eed698d0c0e310a81f7a184254986648802287253bd44",
+        "sourceBounds": [
+          289,
+          0,
+          576,
+          258
+        ],
+        "sha256": "3d79180a0712a5271b8b1afeff37b996cd2ad7777ee3367c4ee590ef1a73ff6c",
+        "visibleBounds": [
+          241,
+          598,
+          527,
+          853
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Boughglint",
+        "source": "edited",
+        "sourceSha256": "226c9a32602d641187fa15bc299e3c1140afb380e232b17a47c51964c2dccc35",
+        "sourceBounds": [
+          586,
+          0,
+          1106,
+          260
+        ],
+        "sha256": "f898e0b1e15aa602a74e73277dbcc894a6158834a847457ce1263dbc9cffadc9",
+        "visibleBounds": [
+          124,
+          596,
+          644,
+          852
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-solflame",
+    "name": "Solflame",
+    "element": "Fire",
+    "sheet": "05_34_48.png",
+    "row": 2,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Sunflit",
+        "source": "source",
+        "sourceSha256": "d3653ae26dae9e895c3eed698d0c0e310a81f7a184254986648802287253bd44",
+        "sourceBounds": [
+          13,
+          266,
+          237,
+          468
+        ],
+        "sha256": "e293394e492b5e71f2b0bb321835bfb367d74f3716bf0cb90d65cad74c78ce3f",
+        "visibleBounds": [
+          272,
+          652,
+          495,
+          853
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Flamepinion",
+        "source": "source",
+        "sourceSha256": "d3653ae26dae9e895c3eed698d0c0e310a81f7a184254986648802287253bd44",
+        "sourceBounds": [
+          261,
+          253,
+          562,
+          467
+        ],
+        "sha256": "7a4f3408ae72b1a6421db56b8356ee29e4686724fd8cf395975d948bf1ebd6aa",
+        "visibleBounds": [
+          234,
+          640,
+          533,
+          853
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Solflame",
+        "source": "edited",
+        "sourceSha256": "226c9a32602d641187fa15bc299e3c1140afb380e232b17a47c51964c2dccc35",
+        "sourceBounds": [
+          566,
+          244,
+          1112,
+          487
+        ],
+        "sha256": "a272c2528cadf5b49a721455b2cf2d9c36eab2df4f39b57dc1baa04c63b48acf",
+        "visibleBounds": [
+          112,
+          611,
+          657,
+          853
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-skyribbon",
+    "name": "Skyribbon",
+    "element": "Dragonic",
+    "sheet": "05_34_48.png",
+    "row": 3,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Ribbonfoal",
+        "source": "source",
+        "sourceSha256": "d3653ae26dae9e895c3eed698d0c0e310a81f7a184254986648802287253bd44",
+        "sourceBounds": [
+          28,
+          487,
+          243,
+          690
+        ],
+        "sha256": "efd0f8891c1bf934dd7bf5ca94bd2fbf3868475150941da3e6f9de99483f3139",
+        "visibleBounds": [
+          276,
+          652,
+          491,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Skyprance",
+        "source": "source",
+        "sourceSha256": "d3653ae26dae9e895c3eed698d0c0e310a81f7a184254986648802287253bd44",
+        "sourceBounds": [
+          267,
+          464,
+          579,
+          693
+        ],
+        "sha256": "d2ecb80dc4a35163b96e2b7dafed38a8b37d2060a7c506582992dc6723db9d28",
+        "visibleBounds": [
+          228,
+          625,
+          540,
+          852
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Skyribbon",
+        "source": "edited",
+        "sourceSha256": "226c9a32602d641187fa15bc299e3c1140afb380e232b17a47c51964c2dccc35",
+        "sourceBounds": [
+          568,
+          465,
+          1111,
+          693
+        ],
+        "sha256": "70ebc676a5079996481810703c7486e86e0430c558da652e0723497c7f359795",
+        "visibleBounds": [
+          114,
+          629,
+          655,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-moonsilk",
+    "name": "Moonsilk",
+    "element": "Mythic",
+    "sheet": "05_34_48.png",
+    "row": 4,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Moonlit",
+        "source": "source",
+        "sourceSha256": "d3653ae26dae9e895c3eed698d0c0e310a81f7a184254986648802287253bd44",
+        "sourceBounds": [
+          29,
+          698,
+          258,
+          903
+        ],
+        "sha256": "97b510f6fde02219cb5a97e02cf978feda88d18b1c6e84f80447ece352358890",
+        "visibleBounds": [
+          269,
+          649,
+          498,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Moonwhorl",
+        "source": "source",
+        "sourceSha256": "d3653ae26dae9e895c3eed698d0c0e310a81f7a184254986648802287253bd44",
+        "sourceBounds": [
+          269,
+          692,
+          585,
+          904
+        ],
+        "sha256": "5a6a3cc008f9526a047b9994abcca76f47fc57e24ee8aec10a067356c762ccb5",
+        "visibleBounds": [
+          226,
+          644,
+          542,
+          853
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Moonsilk",
+        "source": "edited",
+        "sourceSha256": "226c9a32602d641187fa15bc299e3c1140afb380e232b17a47c51964c2dccc35",
+        "sourceBounds": [
+          569,
+          674,
+          1106,
+          905
+        ],
+        "sha256": "da785d43ec800825f51e731e52ce8eb9506e4e5eb1cf48b6af50a97c5d07408c",
+        "visibleBounds": [
+          116,
+          624,
+          652,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-emberquill",
+    "name": "Emberquill",
+    "element": "Air",
+    "sheet": "05_34_48.png",
+    "row": 5,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Emberbeak",
+        "source": "source",
+        "sourceSha256": "d3653ae26dae9e895c3eed698d0c0e310a81f7a184254986648802287253bd44",
+        "sourceBounds": [
+          14,
+          919,
+          217,
+          1103
+        ],
+        "sha256": "2c31962dd5a7528cf9895f2c0946b672fb53c26c75de59f6113a45e0061e71b8",
+        "visibleBounds": [
+          282,
+          670,
+          485,
+          853
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Quillgriff",
+        "source": "source",
+        "sourceSha256": "d3653ae26dae9e895c3eed698d0c0e310a81f7a184254986648802287253bd44",
+        "sourceBounds": [
+          221,
+          902,
+          546,
+          1103
+        ],
+        "sha256": "780d8eb61762c92447e3a6c70700916e1c051db79ae667dda7f4657daac0fc21",
+        "visibleBounds": [
+          221,
+          653,
+          546,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Emberquill",
+        "source": "edited",
+        "sourceSha256": "226c9a32602d641187fa15bc299e3c1140afb380e232b17a47c51964c2dccc35",
+        "sourceBounds": [
+          559,
+          886,
+          1118,
+          1113
+        ],
+        "sha256": "b82cdc7eb71b23e04047c4b4d442a39c1f159d260a7deafbdecb9518a956aeed",
+        "visibleBounds": [
+          104,
+          627,
+          663,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-orbitadder",
+    "name": "Orbitadder",
+    "element": "Psychic",
+    "sheet": "05_34_48.png",
+    "row": 6,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Stardrop",
+        "source": "source",
+        "sourceSha256": "d3653ae26dae9e895c3eed698d0c0e310a81f7a184254986648802287253bd44",
+        "sourceBounds": [
+          13,
+          1110,
+          240,
+          1359
+        ],
+        "sha256": "a420301f386ef2d7ca431cc9ab7fe29600103039566bafe1af178d475aeb85f7",
+        "visibleBounds": [
+          270,
+          606,
+          496,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Astraladder",
+        "source": "source",
+        "sourceSha256": "d3653ae26dae9e895c3eed698d0c0e310a81f7a184254986648802287253bd44",
+        "sourceBounds": [
+          239,
+          1106,
+          577,
+          1384
+        ],
+        "sha256": "130989d9fb974ea952b98ee7b3d9e38618b1dc6585d8b6057b26624e0ab63f58",
+        "visibleBounds": [
+          215,
+          577,
+          551,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Orbitadder",
+        "source": "edited",
+        "sourceSha256": "226c9a32602d641187fa15bc299e3c1140afb380e232b17a47c51964c2dccc35",
+        "sourceBounds": [
+          587,
+          1105,
+          1114,
+          1394
+        ],
+        "sha256": "e50938d3ec041cec98af271902663ab61c7db63d4b2d77d36384c7a682a5427c",
+        "visibleBounds": [
+          120,
+          565,
+          647,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-prismantle",
+    "name": "Prismantle",
+    "element": "Light",
+    "sheet": "05_35_25.png",
+    "row": 1,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Prismmane",
+        "source": "source",
+        "sourceSha256": "abed568a4a53b2265c94f8d6b9892e3f7578c9091d6db654ddb4bd3ee8365380",
+        "sourceBounds": [
+          25,
+          57,
+          250,
+          269
+        ],
+        "sha256": "b3210dce15e88650ae009d04ecdd53cb7861d445f12f0696e08a7cbbeba3ac4a",
+        "visibleBounds": [
+          271,
+          642,
+          496,
+          853
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Prismscour",
+        "source": "source",
+        "sourceSha256": "abed568a4a53b2265c94f8d6b9892e3f7578c9091d6db654ddb4bd3ee8365380",
+        "sourceBounds": [
+          268,
+          9,
+          558,
+          267
+        ],
+        "sha256": "4b7ed4c8c61eaa1e205f4128f007d83caf0760d40dbbcebb22749bafa7ee1eb5",
+        "visibleBounds": [
+          239,
+          596,
+          529,
+          853
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Prismantle",
+        "source": "edited",
+        "sourceSha256": "046cac3768fd259520ac798e97c54b9c4755f051185079136e252659277c8625",
+        "sourceBounds": [
+          549,
+          0,
+          1111,
+          275
+        ],
+        "sha256": "f36075dcd589ccd1db712aeecbfdc412ad3d2937b94b5011a941ca23812e5fd6",
+        "visibleBounds": [
+          103,
+          580,
+          665,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-florantler",
+    "name": "Florantler",
+    "element": "Wood",
+    "sheet": "05_35_25.png",
+    "row": 2,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Leafcrown",
+        "source": "source",
+        "sourceSha256": "abed568a4a53b2265c94f8d6b9892e3f7578c9091d6db654ddb4bd3ee8365380",
+        "sourceBounds": [
+          29,
+          316,
+          247,
+          558
+        ],
+        "sha256": "65ae7fad8dbcd0bc2f57f8d4aa6218567aee1cd40e4be09a8a906a3775495e66",
+        "visibleBounds": [
+          275,
+          612,
+          493,
+          853
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Blossomhart",
+        "source": "source",
+        "sourceSha256": "abed568a4a53b2265c94f8d6b9892e3f7578c9091d6db654ddb4bd3ee8365380",
+        "sourceBounds": [
+          255,
+          272,
+          569,
+          558
+        ],
+        "sha256": "edfb7e6edbb986a7b6be83197fa4cae0399fe633bdb57dc0e6eed6812f62b7cc",
+        "visibleBounds": [
+          227,
+          569,
+          541,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Florantler",
+        "source": "edited",
+        "sourceSha256": "046cac3768fd259520ac798e97c54b9c4755f051185079136e252659277c8625",
+        "sourceBounds": [
+          574,
+          273,
+          1107,
+          562
+        ],
+        "sha256": "28297e5b22e67b0c80daa5f5238c98cce385ae3abeb6fb52454e03b37e817286",
+        "visibleBounds": [
+          117,
+          565,
+          650,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-dawnquill",
+    "name": "Dawnquill",
+    "element": "Light",
+    "sheet": "05_35_25.png",
+    "row": 3,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Dawnbeak",
+        "source": "source",
+        "sourceSha256": "abed568a4a53b2265c94f8d6b9892e3f7578c9091d6db654ddb4bd3ee8365380",
+        "sourceBounds": [
+          19,
+          608,
+          239,
+          818
+        ],
+        "sha256": "893a59c5e19e3dac9d2b9899e80606451cc9ad7647429ac8942a905ebefa415e",
+        "visibleBounds": [
+          275,
+          644,
+          494,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Giltpinion",
+        "source": "source",
+        "sourceSha256": "abed568a4a53b2265c94f8d6b9892e3f7578c9091d6db654ddb4bd3ee8365380",
+        "sourceBounds": [
+          265,
+          552,
+          589,
+          820
+        ],
+        "sha256": "f04c9ef45e802dd7572f389798a2c020d8675e9d350dbc2fbe436e57c202df7b",
+        "visibleBounds": [
+          222,
+          586,
+          546,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Dawnquill",
+        "source": "edited",
+        "sourceSha256": "046cac3768fd259520ac798e97c54b9c4755f051185079136e252659277c8625",
+        "sourceBounds": [
+          562,
+          535,
+          1112,
+          835
+        ],
+        "sha256": "110fc781d7eb409cddbbeab6f52ad28e616f26051f96b9cd08b65953cbd05887",
+        "visibleBounds": [
+          112,
+          554,
+          659,
+          853
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-tideserpent",
+    "name": "Tideserpent",
+    "element": "Water",
+    "sheet": "05_35_25.png",
+    "row": 4,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Pearlcoil",
+        "source": "source",
+        "sourceSha256": "abed568a4a53b2265c94f8d6b9892e3f7578c9091d6db654ddb4bd3ee8365380",
+        "sourceBounds": [
+          17,
+          851,
+          229,
+          1074
+        ],
+        "sha256": "9feac8f9db3e1990b367e8253def9c9d8c302ec08f3e428875d6030f0e95ed65",
+        "visibleBounds": [
+          278,
+          631,
+          490,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Surgewyrm",
+        "source": "source",
+        "sourceSha256": "abed568a4a53b2265c94f8d6b9892e3f7578c9091d6db654ddb4bd3ee8365380",
+        "sourceBounds": [
+          238,
+          824,
+          551,
+          1080
+        ],
+        "sha256": "e35b0242377f154d72d55976572239f181e6baa81754a7682c5b4155996e505a",
+        "visibleBounds": [
+          227,
+          598,
+          540,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Tideserpent",
+        "source": "edited",
+        "sourceSha256": "046cac3768fd259520ac798e97c54b9c4755f051185079136e252659277c8625",
+        "sourceBounds": [
+          549,
+          816,
+          1121,
+          1097
+        ],
+        "sha256": "887e30340d66edd59d66df141043f41ec30365b7e1bd09229fcd9c85ad115dad",
+        "visibleBounds": [
+          101,
+          574,
+          667,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-gemcarapace",
+    "name": "Gemcarapace",
+    "element": "Crystal",
+    "sheet": "05_35_25.png",
+    "row": 5,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Jewelback",
+        "source": "source",
+        "sourceSha256": "abed568a4a53b2265c94f8d6b9892e3f7578c9091d6db654ddb4bd3ee8365380",
+        "sourceBounds": [
+          14,
+          1124,
+          235,
+          1338
+        ],
+        "sha256": "b3a34378e24d4ff25d686feb2b3e537c3bf54ae535095e9176c4ddf5ab3cb12a",
+        "visibleBounds": [
+          273,
+          641,
+          494,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Amethyshell",
+        "source": "source",
+        "sourceSha256": "abed568a4a53b2265c94f8d6b9892e3f7578c9091d6db654ddb4bd3ee8365380",
+        "sourceBounds": [
+          244,
+          1076,
+          569,
+          1349
+        ],
+        "sha256": "882eab1ca6e86672b2f7c1155749cd455816bf9e6f7fc23470f9e84826a6590a",
+        "visibleBounds": [
+          221,
+          581,
+          546,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Gemcarapace",
+        "source": "edited",
+        "sourceSha256": "046cac3768fd259520ac798e97c54b9c4755f051185079136e252659277c8625",
+        "sourceBounds": [
+          547,
+          1075,
+          1116,
+          1402
+        ],
+        "sha256": "31eae2d81bcb1c083e1b336f572dc9a1999ae8a93acd667f7002714462c775a8",
+        "visibleBounds": [
+          99,
+          527,
+          667,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-prismwing",
+    "name": "Prismwing",
+    "element": "Dragonic",
+    "sheet": "05_35_52.png",
+    "row": 1,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Prismscale",
+        "source": "source",
+        "sourceSha256": "f802f85f84711cdc9c6ea69583390ce73ca821ebd2d886ed6a8941eccd90b658",
+        "sourceBounds": [
+          25,
+          54,
+          255,
+          273
+        ],
+        "sha256": "86f60d05cc0161dca38dba54cc3c80e95b82bcd2196f9eca6430fbf01f4e851a",
+        "visibleBounds": [
+          270,
+          636,
+          499,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Spectradrake",
+        "source": "source",
+        "sourceSha256": "f802f85f84711cdc9c6ea69583390ce73ca821ebd2d886ed6a8941eccd90b658",
+        "sourceBounds": [
+          265,
+          14,
+          556,
+          268
+        ],
+        "sha256": "dfbbb40f3fa710f5e55e9d598f3dafecf2ec4e219a4820dbdacefe0a325cb0b6",
+        "visibleBounds": [
+          238,
+          600,
+          529,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Prismwing",
+        "source": "edited",
+        "sourceSha256": "f0333af54b1d14ee9faeca0e1ecf7e2765e0a884e720e8d48504623eef7a4dab",
+        "sourceBounds": [
+          565,
+          2,
+          1112,
+          288
+        ],
+        "sha256": "71637636fea62aef8654cd39a82a04deaf0d2fee3dd9fbd23abce17f5b19b1c5",
+        "visibleBounds": [
+          111,
+          573,
+          656,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-radiant-kirin",
+    "name": "Radiant Kirin",
+    "element": "Mythic",
+    "sheet": "05_35_52.png",
+    "row": 2,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Glowfawn",
+        "source": "source",
+        "sourceSha256": "f802f85f84711cdc9c6ea69583390ce73ca821ebd2d886ed6a8941eccd90b658",
+        "sourceBounds": [
+          22,
+          318,
+          245,
+          532
+        ],
+        "sha256": "74e90c9cd7ca964dac8af8fcaddea9184a5f46e608654b7cc04a3db27363de19",
+        "visibleBounds": [
+          273,
+          640,
+          495,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Ribbonhart",
+        "source": "source",
+        "sourceSha256": "f802f85f84711cdc9c6ea69583390ce73ca821ebd2d886ed6a8941eccd90b658",
+        "sourceBounds": [
+          264,
+          280,
+          553,
+          533
+        ],
+        "sha256": "a21a53e873891740ef41600472d69f3805c605be5a54d33d26973d3b75274dc1",
+        "visibleBounds": [
+          239,
+          602,
+          528,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Radiant Kirin",
+        "source": "edited",
+        "sourceSha256": "f0333af54b1d14ee9faeca0e1ecf7e2765e0a884e720e8d48504623eef7a4dab",
+        "sourceBounds": [
+          562,
+          274,
+          1107,
+          533
+        ],
+        "sha256": "4bbdf5b986a9f16ddc63c05f63e4a6a19f48117ad99ac0ef48645241d7f1910f",
+        "visibleBounds": [
+          115,
+          599,
+          656,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-spectrum-phoenix",
+    "name": "Spectrum Phoenix",
+    "element": "Air",
+    "sheet": "05_35_52.png",
+    "row": 3,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Fanfeather",
+        "source": "source",
+        "sourceSha256": "f802f85f84711cdc9c6ea69583390ce73ca821ebd2d886ed6a8941eccd90b658",
+        "sourceBounds": [
+          7,
+          592,
+          235,
+          805
+        ],
+        "sha256": "a998ac78f0f2cff5e3bc9158f0658239ae8dcc3529544b684f9c3d20370b89a6",
+        "visibleBounds": [
+          270,
+          641,
+          498,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Auroraplume",
+        "source": "source",
+        "sourceSha256": "f802f85f84711cdc9c6ea69583390ce73ca821ebd2d886ed6a8941eccd90b658",
+        "sourceBounds": [
+          265,
+          525,
+          557,
+          806
+        ],
+        "sha256": "3c71d4b1ac5bf80985981a34c1b3fb0ec303db980f9b13740132a344312a13f7",
+        "visibleBounds": [
+          238,
+          574,
+          529,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Spectrum Phoenix",
+        "source": "edited",
+        "sourceSha256": "f0333af54b1d14ee9faeca0e1ecf7e2765e0a884e720e8d48504623eef7a4dab",
+        "sourceBounds": [
+          566,
+          509,
+          1122,
+          808
+        ],
+        "sha256": "6c544e489e76065f69f867e7982c3f157053c7b4cd29fbd6152dd55778368b7a",
+        "visibleBounds": [
+          107,
+          556,
+          662,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-amethyst-colossus",
+    "name": "Amethyst Colossus",
+    "element": "Crystal",
+    "sheet": "05_35_52.png",
+    "row": 4,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Amethyst Pebble",
+        "source": "source",
+        "sourceSha256": "f802f85f84711cdc9c6ea69583390ce73ca821ebd2d886ed6a8941eccd90b658",
+        "sourceBounds": [
+          14,
+          860,
+          206,
+          1054
+        ],
+        "sha256": "ec0c6173dedb637dea384190c29f3a4669135a4ad0a7b86412c1e5e8d5054fd2",
+        "visibleBounds": [
+          288,
+          661,
+          480,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Gemguard",
+        "source": "source",
+        "sourceSha256": "f802f85f84711cdc9c6ea69583390ce73ca821ebd2d886ed6a8941eccd90b658",
+        "sourceBounds": [
+          218,
+          827,
+          530,
+          1059
+        ],
+        "sha256": "587dc24cab817e353b69f2e74c1fa694a429ce1f30aa953e3125942409da5ee8",
+        "visibleBounds": [
+          228,
+          622,
+          540,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Amethyst Colossus",
+        "source": "edited",
+        "sourceSha256": "f0333af54b1d14ee9faeca0e1ecf7e2765e0a884e720e8d48504623eef7a4dab",
+        "sourceBounds": [
+          562,
+          808,
+          1076,
+          1060
+        ],
+        "sha256": "bb2df3e8f3dfe46732c7b9beb53a347266962597279a776b3b172ef94362f86a",
+        "visibleBounds": [
+          128,
+          602,
+          641,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-nebulawhale",
+    "name": "Nebulawhale",
+    "element": "Water",
+    "sheet": "05_35_52.png",
+    "row": 5,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Nebulacalf",
+        "source": "source",
+        "sourceSha256": "f802f85f84711cdc9c6ea69583390ce73ca821ebd2d886ed6a8941eccd90b658",
+        "sourceBounds": [
+          4,
+          1123,
+          232,
+          1362
+        ],
+        "sha256": "f4ec022e6f3c502648bc414cb3394e1dde2576ffa2c1569e5669f99dc8a85621",
+        "visibleBounds": [
+          272,
+          616,
+          498,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Ribbonfin",
+        "source": "source",
+        "sourceSha256": "f802f85f84711cdc9c6ea69583390ce73ca821ebd2d886ed6a8941eccd90b658",
+        "sourceBounds": [
+          238,
+          1102,
+          565,
+          1372
+        ],
+        "sha256": "bae7ff320c472d6c339dd2df80fb44d1191f3cb3f90d0563eef226daa9687c33",
+        "visibleBounds": [
+          220,
+          585,
+          546,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Nebulawhale",
+        "source": "edited",
+        "sourceSha256": "f0333af54b1d14ee9faeca0e1ecf7e2765e0a884e720e8d48504623eef7a4dab",
+        "sourceBounds": [
+          570,
+          1053,
+          1105,
+          1387
+        ],
+        "sha256": "c53eb10c1deb9ae782b183ecbf0d6933fa289a9ff42a8edc9cec173a1e5e83cf",
+        "visibleBounds": [
+          119,
+          522,
+          651,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-violet-kirin",
+    "name": "Violet Kirin",
+    "element": "Mythic",
+    "sheet": "05_36_11.png",
+    "row": 1,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Mistfawn",
+        "source": "source",
+        "sourceSha256": "091e38a5a7e33c6c9dbaf2156097dca56980387e5c15d48e4b3ee142322396dd",
+        "sourceBounds": [
+          11,
+          39,
+          253,
+          283
+        ],
+        "sha256": "8aeafb1a8c8f4260c7f03dd9ce2a6c3b0f4f1ac466c59b6fadd6fac4a885645b",
+        "visibleBounds": [
+          263,
+          611,
+          503,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Violethart",
+        "source": "source",
+        "sourceSha256": "091e38a5a7e33c6c9dbaf2156097dca56980387e5c15d48e4b3ee142322396dd",
+        "sourceBounds": [
+          274,
+          3,
+          600,
+          279
+        ],
+        "sha256": "13eb2588baca4159e155b5fb9b7998aac4bbe6770e9078471edb70274c7cf330",
+        "visibleBounds": [
+          221,
+          579,
+          546,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Violet Kirin",
+        "source": "edited",
+        "sourceSha256": "b35c07dd21b5670eddf825616af20623265a8aafabf870223de767bdd96f8ac8",
+        "sourceBounds": [
+          594,
+          0,
+          1112,
+          288
+        ],
+        "sha256": "a0af53eb19ae55c590e611627f76fdfab7d1f3387af71a8915bfd3ae2ac10a4e",
+        "visibleBounds": [
+          127,
+          570,
+          643,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-phantom-kitsune",
+    "name": "Phantom Kitsune",
+    "element": "Psychic",
+    "sheet": "05_36_11.png",
+    "row": 2,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Lucent Kit",
+        "source": "source",
+        "sourceSha256": "091e38a5a7e33c6c9dbaf2156097dca56980387e5c15d48e4b3ee142322396dd",
+        "sourceBounds": [
+          15,
+          344,
+          261,
+          542
+        ],
+        "sha256": "ca7f94ed4d9e2c12ad6a6470ebcbf4bd6695d3b2095d59802a4963eec24e77f4",
+        "visibleBounds": [
+          262,
+          657,
+          507,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Veilbrush",
+        "source": "source",
+        "sourceSha256": "091e38a5a7e33c6c9dbaf2156097dca56980387e5c15d48e4b3ee142322396dd",
+        "sourceBounds": [
+          261,
+          295,
+          589,
+          546
+        ],
+        "sha256": "820cf11c2cb159e9a37f5e825822bd910767748d75f860e412ea9d8608c14ae3",
+        "visibleBounds": [
+          220,
+          606,
+          547,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Phantom Kitsune",
+        "source": "edited",
+        "sourceSha256": "b35c07dd21b5670eddf825616af20623265a8aafabf870223de767bdd96f8ac8",
+        "sourceBounds": [
+          595,
+          268,
+          1114,
+          552
+        ],
+        "sha256": "7bfad4c177ab8fb1a9985d70a3c226dfaadc165ca349e553315ec0d3524d605d",
+        "visibleBounds": [
+          125,
+          575,
+          643,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-orchid-griffin",
+    "name": "Orchid Griffin",
+    "element": "Air",
+    "sheet": "05_36_11.png",
+    "row": 3,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Orchid Talon",
+        "source": "source",
+        "sourceSha256": "091e38a5a7e33c6c9dbaf2156097dca56980387e5c15d48e4b3ee142322396dd",
+        "sourceBounds": [
+          18,
+          602,
+          229,
+          795
+        ],
+        "sha256": "6a831ec521b3e397ebbba4e2af651999712d7a6d09dfcf795e6ff043c760023d",
+        "visibleBounds": [
+          278,
+          661,
+          489,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Lilac Pinion",
+        "source": "source",
+        "sourceSha256": "091e38a5a7e33c6c9dbaf2156097dca56980387e5c15d48e4b3ee142322396dd",
+        "sourceBounds": [
+          248,
+          579,
+          559,
+          797
+        ],
+        "sha256": "68292e05945a9f68160e181d9b3889e08d44f057a78e139403252e12a218825f",
+        "visibleBounds": [
+          228,
+          636,
+          539,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Orchid Griffin",
+        "source": "edited",
+        "sourceSha256": "b35c07dd21b5670eddf825616af20623265a8aafabf870223de767bdd96f8ac8",
+        "sourceBounds": [
+          538,
+          522,
+          1122,
+          808
+        ],
+        "sha256": "b7ece25b18471369ea907dc8c00013107eca406003bda179c6c503eecbc2bbe5",
+        "visibleBounds": [
+          93,
+          574,
+          676,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-astral-wyrm",
+    "name": "Astral Wyrm",
+    "element": "Psychic",
+    "sheet": "05_36_11.png",
+    "row": 4,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Moonglimmer",
+        "source": "source",
+        "sourceSha256": "091e38a5a7e33c6c9dbaf2156097dca56980387e5c15d48e4b3ee142322396dd",
+        "sourceBounds": [
+          17,
+          829,
+          234,
+          1033
+        ],
+        "sha256": "bd60c48be2564323070867125046265b7eca94d1a5db4a9ad2f406b80bb9cf90",
+        "visibleBounds": [
+          276,
+          650,
+          492,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Nebulacoil",
+        "source": "source",
+        "sourceSha256": "091e38a5a7e33c6c9dbaf2156097dca56980387e5c15d48e4b3ee142322396dd",
+        "sourceBounds": [
+          243,
+          805,
+          556,
+          1034
+        ],
+        "sha256": "1b52bf8101d7f91f761b32117bc07968e92e22941cfb7abb681cee860f128797",
+        "visibleBounds": [
+          228,
+          625,
+          540,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Astral Wyrm",
+        "source": "edited",
+        "sourceSha256": "b35c07dd21b5670eddf825616af20623265a8aafabf870223de767bdd96f8ac8",
+        "sourceBounds": [
+          560,
+          775,
+          1112,
+          1038
+        ],
+        "sha256": "9a6a9f98472e07cf3277dbe4e342b57b9951c66e517128a04744bccb7dbf8625",
+        "visibleBounds": [
+          112,
+          592,
+          660,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-amethyst-isle",
+    "name": "Amethyst Isle",
+    "element": "Crystal",
+    "sheet": "05_36_11.png",
+    "row": 5,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Lilac Shell",
+        "source": "source",
+        "sourceSha256": "091e38a5a7e33c6c9dbaf2156097dca56980387e5c15d48e4b3ee142322396dd",
+        "sourceBounds": [
+          10,
+          1105,
+          219,
+          1321
+        ],
+        "sha256": "ce869470451b0b46765ecdad147bd77448a5a39e187ea9ba6bf7e9975a7cef8e",
+        "visibleBounds": [
+          279,
+          638,
+          488,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Gemridge Tortoise",
+        "source": "source",
+        "sourceSha256": "091e38a5a7e33c6c9dbaf2156097dca56980387e5c15d48e4b3ee142322396dd",
+        "sourceBounds": [
+          241,
+          1052,
+          566,
+          1329
+        ],
+        "sha256": "4662975eeccc6192bb8b7dd805f39e143fd9960db2e6bbbbd8101551c78b1fc9",
+        "visibleBounds": [
+          221,
+          578,
+          546,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Amethyst Isle",
+        "source": "source",
+        "sourceSha256": "091e38a5a7e33c6c9dbaf2156097dca56980387e5c15d48e4b3ee142322396dd",
+        "sourceBounds": [
+          548,
+          1029,
+          1122,
+          1385
+        ],
+        "sha256": "dfcaedd1e5d5d815486f66d59ef9fab8d25642941b459a5397af2ea5197df0a1",
+        "visibleBounds": [
+          97,
+          501,
+          671,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-corona-dragon",
+    "name": "Corona Dragon",
+    "element": "Dark",
+    "sheet": "05_36_26.png",
+    "row": 1,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Gloamscale",
+        "source": "source",
+        "sourceSha256": "22f28b53f0f8cceeef017458f02d2cdf24990c3fa86116eaea32d956ac05c071",
+        "sourceBounds": [
+          21,
+          54,
+          242,
+          271
+        ],
+        "sha256": "e0e38c5528aba4315b622ed66e7f3d7e30be0497385bbbd12fe1a2ff00809e82",
+        "visibleBounds": [
+          273,
+          637,
+          494,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Sabledrake",
+        "source": "source",
+        "sourceSha256": "22f28b53f0f8cceeef017458f02d2cdf24990c3fa86116eaea32d956ac05c071",
+        "sourceBounds": [
+          276,
+          19,
+          616,
+          266
+        ],
+        "sha256": "88fc04e540f907ee2708b55b89a1dbf8d75259c88a7129b9ed46b6cbfe9f4fb2",
+        "visibleBounds": [
+          214,
+          608,
+          554,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Corona Dragon",
+        "source": "edited",
+        "sourceSha256": "c29b5734591a026c874ec2ea6f45c56e34f1616cf3467ba281db10efc89426ec",
+        "sourceBounds": [
+          607,
+          6,
+          1117,
+          272
+        ],
+        "sha256": "5d9631d99beb263cfc8c547b0810bcf1504a5a9418f348577f3da5bc2b54b58d",
+        "visibleBounds": [
+          129,
+          589,
+          639,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-opal-kirin",
+    "name": "Opal Kirin",
+    "element": "Light",
+    "sheet": "05_36_26.png",
+    "row": 2,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Opalfawn",
+        "source": "source",
+        "sourceSha256": "22f28b53f0f8cceeef017458f02d2cdf24990c3fa86116eaea32d956ac05c071",
+        "sourceBounds": [
+          11,
+          296,
+          241,
+          535
+        ],
+        "sha256": "35881464117ab903c3e60abd31a1a81a868bf95cfe3b7ae6cf97aa8e351eb6e4",
+        "visibleBounds": [
+          269,
+          616,
+          499,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Lusterhart",
+        "source": "source",
+        "sourceSha256": "22f28b53f0f8cceeef017458f02d2cdf24990c3fa86116eaea32d956ac05c071",
+        "sourceBounds": [
+          297,
+          272,
+          578,
+          533
+        ],
+        "sha256": "0661abb95fd68d2e74c8ffaad51ff72650476574c06bb6e863ff6c46a4d2940e",
+        "visibleBounds": [
+          243,
+          593,
+          524,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Opal Kirin",
+        "source": "edited",
+        "sourceSha256": "c29b5734591a026c874ec2ea6f45c56e34f1616cf3467ba281db10efc89426ec",
+        "sourceBounds": [
+          609,
+          276,
+          1113,
+          533
+        ],
+        "sha256": "efeefc8d1bd4c65b26938befb865366d8825773cb4c5309f9d948af03370ac31",
+        "visibleBounds": [
+          132,
+          597,
+          636,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-duskpinion",
+    "name": "Duskpinion",
+    "element": "Air",
+    "sheet": "05_36_26.png",
+    "row": 3,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Dusk Talon",
+        "source": "source",
+        "sourceSha256": "22f28b53f0f8cceeef017458f02d2cdf24990c3fa86116eaea32d956ac05c071",
+        "sourceBounds": [
+          20,
+          601,
+          234,
+          790
+        ],
+        "sha256": "852d0b1f24609feba5c05509d510d4a1a1de585cdfb4ef4bf9a4ad417420d216",
+        "visibleBounds": [
+          277,
+          666,
+          491,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Sundown Gryph",
+        "source": "source",
+        "sourceSha256": "22f28b53f0f8cceeef017458f02d2cdf24990c3fa86116eaea32d956ac05c071",
+        "sourceBounds": [
+          273,
+          549,
+          573,
+          791
+        ],
+        "sha256": "f3404c227c0ba93eed9fc620b7ad94142ae39bcc7988d7503bc271c11f6e00b8",
+        "visibleBounds": [
+          234,
+          613,
+          534,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Duskpinion",
+        "source": "edited",
+        "sourceSha256": "c29b5734591a026c874ec2ea6f45c56e34f1616cf3467ba281db10efc89426ec",
+        "sourceBounds": [
+          583,
+          516,
+          1120,
+          790
+        ],
+        "sha256": "bf2c4aa4383e55b4520641ef2fe7d97ce05f31aa23f5d4d5c60047f8d6076465",
+        "visibleBounds": [
+          115,
+          587,
+          651,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-starcurrent",
+    "name": "Starcurrent",
+    "element": "Water",
+    "sheet": "05_36_26.png",
+    "row": 4,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Star Calf",
+        "source": "source",
+        "sourceSha256": "22f28b53f0f8cceeef017458f02d2cdf24990c3fa86116eaea32d956ac05c071",
+        "sourceBounds": [
+          12,
+          856,
+          224,
+          1035
+        ],
+        "sha256": "53ad6d68785a18b9bf6518e30d8880147d3e9bf5d448b1633c0e8164697bb3fd",
+        "visibleBounds": [
+          278,
+          675,
+          490,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Gleamwake",
+        "source": "source",
+        "sourceSha256": "22f28b53f0f8cceeef017458f02d2cdf24990c3fa86116eaea32d956ac05c071",
+        "sourceBounds": [
+          248,
+          817,
+          547,
+          1054
+        ],
+        "sha256": "15d91441a44f3355cf2bc1659ec56c88a61bd96cb6c2f16eb44ca96b48cfcb15",
+        "visibleBounds": [
+          234,
+          617,
+          532,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Starcurrent",
+        "source": "edited",
+        "sourceSha256": "c29b5734591a026c874ec2ea6f45c56e34f1616cf3467ba281db10efc89426ec",
+        "sourceBounds": [
+          563,
+          793,
+          1122,
+          1059
+        ],
+        "sha256": "39c6674064b4b1644687f8a74d72300c7ce1eb62b26d2cc18a5dc5f385792665",
+        "visibleBounds": [
+          105,
+          590,
+          661,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-rainfire-phoenix",
+    "name": "Rainfire Phoenix",
+    "element": "Fire",
+    "sheet": "05_36_26.png",
+    "row": 5,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Rainfire Chick",
+        "source": "source",
+        "sourceSha256": "22f28b53f0f8cceeef017458f02d2cdf24990c3fa86116eaea32d956ac05c071",
+        "sourceBounds": [
+          8,
+          1123,
+          223,
+          1349
+        ],
+        "sha256": "a39e9b091a1ebad718e821962663217bf10a80cc4ba46ca75c4a1e3b5b50787d",
+        "visibleBounds": [
+          276,
+          629,
+          491,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Emberfeather",
+        "source": "source",
+        "sourceSha256": "22f28b53f0f8cceeef017458f02d2cdf24990c3fa86116eaea32d956ac05c071",
+        "sourceBounds": [
+          236,
+          1060,
+          567,
+          1358
+        ],
+        "sha256": "fe71af54b1f46e9a96422080e4e1733d989a7021246290379c472f1706506c07",
+        "visibleBounds": [
+          218,
+          556,
+          548,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Rainfire Phoenix",
+        "source": "edited",
+        "sourceSha256": "c29b5734591a026c874ec2ea6f45c56e34f1616cf3467ba281db10efc89426ec",
+        "sourceBounds": [
+          536,
+          1017,
+          1114,
+          1396
+        ],
+        "sha256": "a408eba34c55b3d09c68e9f518eec18b3348d7d4a9ada0183756f917d309244e",
+        "visibleBounds": [
+          95,
+          476,
+          673,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-stargem-dragon",
+    "name": "Stargem Dragon",
+    "element": "Crystal",
+    "sheet": "05_36_44.png",
+    "row": 1,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Gemscale",
+        "source": "source",
+        "sourceSha256": "b1e10a5c4ea8f78d157d51289cb69feec099b505a055c29cd746aadd97c49205",
+        "sourceBounds": [
+          29,
+          45,
+          247,
+          259
+        ],
+        "sha256": "93fe7eb7c9ea9dba633d2ecb12f813e71e37a702858f71ca679add65264c6b8b",
+        "visibleBounds": [
+          275,
+          641,
+          493,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Shardwing",
+        "source": "source",
+        "sourceSha256": "b1e10a5c4ea8f78d157d51289cb69feec099b505a055c29cd746aadd97c49205",
+        "sourceBounds": [
+          285,
+          20,
+          597,
+          264
+        ],
+        "sha256": "229f362c6726f04affaeea7f8d84ca25d03e99d0267f2c4fc22402c4ad59955b",
+        "visibleBounds": [
+          228,
+          611,
+          540,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Stargem Dragon",
+        "source": "edited",
+        "sourceSha256": "acff5768acc4012ded751bfd5d6265e746d8acb5f9881883e03cfa26143b9bdb",
+        "sourceBounds": [
+          611,
+          9,
+          1115,
+          280
+        ],
+        "sha256": "6587f1d7ea87e434e4cc271500f216ec45282c8d8cce02ed4a6463c080c5eddb",
+        "visibleBounds": [
+          133,
+          584,
+          636,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-rosethorn-kirin",
+    "name": "Rosethorn Kirin",
+    "element": "Grass",
+    "sheet": "05_36_44.png",
+    "row": 2,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Rosefawn",
+        "source": "source",
+        "sourceSha256": "b1e10a5c4ea8f78d157d51289cb69feec099b505a055c29cd746aadd97c49205",
+        "sourceBounds": [
+          24,
+          300,
+          250,
+          539
+        ],
+        "sha256": "9b1624953fbbc6edac20e5c5959682a1fb549e73b625111cb759d1e012931f29",
+        "visibleBounds": [
+          271,
+          615,
+          497,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Thornhart",
+        "source": "source",
+        "sourceSha256": "b1e10a5c4ea8f78d157d51289cb69feec099b505a055c29cd746aadd97c49205",
+        "sourceBounds": [
+          284,
+          280,
+          601,
+          537
+        ],
+        "sha256": "73f5f0fd462290049ef6d75285cba87c2fc1a12ca65c462f9e8eb3a82930fd56",
+        "visibleBounds": [
+          225,
+          598,
+          541,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Rosethorn Kirin",
+        "source": "edited",
+        "sourceSha256": "acff5768acc4012ded751bfd5d6265e746d8acb5f9881883e03cfa26143b9bdb",
+        "sourceBounds": [
+          610,
+          274,
+          1106,
+          536
+        ],
+        "sha256": "b8bd8a52d6bfdebb1c74dae15e73e0ab57b00e76ea5ed438e16523f46cdc6f3a",
+        "visibleBounds": [
+          136,
+          593,
+          632,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-sunset-phoenix",
+    "name": "Sunset Phoenix",
+    "element": "Fire",
+    "sheet": "05_36_44.png",
+    "row": 3,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Sunchick",
+        "source": "source",
+        "sourceSha256": "b1e10a5c4ea8f78d157d51289cb69feec099b505a055c29cd746aadd97c49205",
+        "sourceBounds": [
+          26,
+          586,
+          213,
+          777
+        ],
+        "sha256": "9cfaca41c20dc7c8290d465964690c618d3b8e08751fca8362ee983bdd9e49d7",
+        "visibleBounds": [
+          290,
+          663,
+          477,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Sunset Plume",
+        "source": "source",
+        "sourceSha256": "b1e10a5c4ea8f78d157d51289cb69feec099b505a055c29cd746aadd97c49205",
+        "sourceBounds": [
+          272,
+          554,
+          598,
+          787
+        ],
+        "sha256": "f8257f02e5f983b194d0e5c39f1eb4bee6e2d4bd3dfa389a7a449747cd164776",
+        "visibleBounds": [
+          221,
+          622,
+          546,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Sunset Phoenix",
+        "source": "edited",
+        "sourceSha256": "acff5768acc4012ded751bfd5d6265e746d8acb5f9881883e03cfa26143b9bdb",
+        "sourceBounds": [
+          610,
+          517,
+          1104,
+          786
+        ],
+        "sha256": "7f311df7f053143e024a456a0a5f8b55b8acc931def039413c75e0328e6b3c05",
+        "visibleBounds": [
+          137,
+          585,
+          631,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-triumph-sphinx",
+    "name": "Triumph Sphinx",
+    "element": "Light",
+    "sheet": "05_36_44.png",
+    "row": 4,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Lapis Cub",
+        "source": "source",
+        "sourceSha256": "b1e10a5c4ea8f78d157d51289cb69feec099b505a055c29cd746aadd97c49205",
+        "sourceBounds": [
+          19,
+          837,
+          261,
+          1042
+        ],
+        "sha256": "109a479f6891c600e4fe9d53086dff6808532b21fc9ad5c498108ff2c934ee88",
+        "visibleBounds": [
+          264,
+          651,
+          504,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Royal Pinion",
+        "source": "source",
+        "sourceSha256": "b1e10a5c4ea8f78d157d51289cb69feec099b505a055c29cd746aadd97c49205",
+        "sourceBounds": [
+          260,
+          809,
+          606,
+          1039
+        ],
+        "sha256": "0142d43622924ec651aa1356a6c6c966996119eee11b3c6e185116e986c895cd",
+        "visibleBounds": [
+          211,
+          624,
+          557,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Triumph Sphinx",
+        "source": "edited",
+        "sourceSha256": "acff5768acc4012ded751bfd5d6265e746d8acb5f9881883e03cfa26143b9bdb",
+        "sourceBounds": [
+          610,
+          739,
+          1106,
+          1037
+        ],
+        "sha256": "4a16fdba6a7226bc3e0002808867b5dfb38869a659035b900f06e7fb05a99c74",
+        "visibleBounds": [
+          137,
+          556,
+          632,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-gemcourt-serpent",
+    "name": "Gemcourt Serpent",
+    "element": "Crystal",
+    "sheet": "05_36_44.png",
+    "row": 5,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Gemling",
+        "source": "source",
+        "sourceSha256": "b1e10a5c4ea8f78d157d51289cb69feec099b505a055c29cd746aadd97c49205",
+        "sourceBounds": [
+          20,
+          1103,
+          239,
+          1352
+        ],
+        "sha256": "da1504f7c0fb83742f769873021a230692fca03a219920599d9c0832af137977",
+        "visibleBounds": [
+          275,
+          605,
+          493,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Crystal Coil",
+        "source": "source",
+        "sourceSha256": "b1e10a5c4ea8f78d157d51289cb69feec099b505a055c29cd746aadd97c49205",
+        "sourceBounds": [
+          260,
+          1059,
+          590,
+          1360
+        ],
+        "sha256": "371b9a85846e100ddb04706866b3057c432e75ac96344c2efc3b555ffb1bff5a",
+        "visibleBounds": [
+          221,
+          553,
+          548,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Gemcourt Serpent",
+        "source": "edited",
+        "sourceSha256": "acff5768acc4012ded751bfd5d6265e746d8acb5f9881883e03cfa26143b9bdb",
+        "sourceBounds": [
+          606,
+          1058,
+          1111,
+          1395
+        ],
+        "sha256": "09011e7c5d24e1cf96d121e3176de23428a40072058681ac80650f3d908f90fe",
+        "visibleBounds": [
+          131,
+          519,
+          635,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-verdigris-dragon",
+    "name": "Verdigris Dragon",
+    "element": "Grass",
+    "sheet": "05_37_00.png",
+    "row": 1,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Laurelscale",
+        "source": "source",
+        "sourceSha256": "57f0f67997d817b48bf37a274fb5545cdef587187ee9b162e41f4bd9fbd07ab9",
+        "sourceBounds": [
+          33,
+          52,
+          250,
+          269
+        ],
+        "sha256": "87a03b2840d77533827522a19c446dc6cb9663b1625fb20536a98e2d8b9a4d68",
+        "visibleBounds": [
+          275,
+          637,
+          492,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Laurel Drake",
+        "source": "source",
+        "sourceSha256": "57f0f67997d817b48bf37a274fb5545cdef587187ee9b162e41f4bd9fbd07ab9",
+        "sourceBounds": [
+          273,
+          19,
+          579,
+          271
+        ],
+        "sha256": "22178b6ff4c033a43288941d7602a9497b1cbe97c025706efb75112a2bec5857",
+        "visibleBounds": [
+          231,
+          602,
+          537,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Verdigris Dragon",
+        "source": "edited",
+        "sourceSha256": "72c87b22f3c4123216c83db648e22ef56d5e2248b1ff62c1d25fdd23566aa207",
+        "sourceBounds": [
+          593,
+          4,
+          1105,
+          270
+        ],
+        "sha256": "4289782b62b251e1f35cc957e5ef5f3a7f3f4fb98029a19ec9e0bc06fc86cbfb",
+        "visibleBounds": [
+          128,
+          588,
+          640,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-solmane",
+    "name": "Solmane",
+    "element": "Fire",
+    "sheet": "05_37_00.png",
+    "row": 2,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Solcub",
+        "source": "source",
+        "sourceSha256": "57f0f67997d817b48bf37a274fb5545cdef587187ee9b162e41f4bd9fbd07ab9",
+        "sourceBounds": [
+          14,
+          333,
+          246,
+          542
+        ],
+        "sha256": "877aabfd09f86c14dd9254cd6fb896bd357fe760c59cdfd3ece8abd9c98c1c24",
+        "visibleBounds": [
+          268,
+          645,
+          500,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Flare Lion",
+        "source": "source",
+        "sourceSha256": "57f0f67997d817b48bf37a274fb5545cdef587187ee9b162e41f4bd9fbd07ab9",
+        "sourceBounds": [
+          285,
+          301,
+          579,
+          541
+        ],
+        "sha256": "c9b67c0212d6465b946e48717dd3c3702f2fe94a7c037bad463104eb4571c7d2",
+        "visibleBounds": [
+          237,
+          614,
+          531,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Solmane",
+        "source": "edited",
+        "sourceSha256": "72c87b22f3c4123216c83db648e22ef56d5e2248b1ff62c1d25fdd23566aa207",
+        "sourceBounds": [
+          606,
+          279,
+          1115,
+          542
+        ],
+        "sha256": "877807e1a87ae4ebff017b0d5432f295524123f0894ff0285cff0748b1300275",
+        "visibleBounds": [
+          129,
+          591,
+          638,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-glacier-phoenix",
+    "name": "Glacier Phoenix",
+    "element": "Ice",
+    "sheet": "05_37_00.png",
+    "row": 3,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Hailchick",
+        "source": "source",
+        "sourceSha256": "57f0f67997d817b48bf37a274fb5545cdef587187ee9b162e41f4bd9fbd07ab9",
+        "sourceBounds": [
+          17,
+          586,
+          240,
+          800
+        ],
+        "sha256": "aa97558e1f63fb33309c016cc6f2e871d50972bbb451b6ce0f2e516057578c29",
+        "visibleBounds": [
+          272,
+          640,
+          495,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Glacier Plume",
+        "source": "source",
+        "sourceSha256": "57f0f67997d817b48bf37a274fb5545cdef587187ee9b162e41f4bd9fbd07ab9",
+        "sourceBounds": [
+          255,
+          574,
+          573,
+          811
+        ],
+        "sha256": "9397e0a93f96fa9fcbf003ce479c2ef14b4caab4fd2b9ae5b0c22f73394c614f",
+        "visibleBounds": [
+          225,
+          617,
+          543,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Glacier Phoenix",
+        "source": "edited",
+        "sourceSha256": "72c87b22f3c4123216c83db648e22ef56d5e2248b1ff62c1d25fdd23566aa207",
+        "sourceBounds": [
+          582,
+          544,
+          1116,
+          832
+        ],
+        "sha256": "f96fee9af02f263d531796c0d91ab418063ecc39417c24ef5ab6ac016b1d0099",
+        "visibleBounds": [
+          117,
+          566,
+          651,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-umbra-serpent",
+    "name": "Umbra Serpent",
+    "element": "Dark",
+    "sheet": "05_37_00.png",
+    "row": 4,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Umbraling",
+        "source": "source",
+        "sourceSha256": "57f0f67997d817b48bf37a274fb5545cdef587187ee9b162e41f4bd9fbd07ab9",
+        "sourceBounds": [
+          18,
+          853,
+          249,
+          1053
+        ],
+        "sha256": "fc6bb86de0f83c87009a99c152c9c2a41005820a4a8d1da3cbfc7392396968f8",
+        "visibleBounds": [
+          268,
+          654,
+          499,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Shadowcoil",
+        "source": "source",
+        "sourceSha256": "57f0f67997d817b48bf37a274fb5545cdef587187ee9b162e41f4bd9fbd07ab9",
+        "sourceBounds": [
+          262,
+          829,
+          565,
+          1074
+        ],
+        "sha256": "d04f98ee2491259ba8fcfdfacee9002f5239b102776c329e541563bb433216e2",
+        "visibleBounds": [
+          232,
+          609,
+          535,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Umbra Serpent",
+        "source": "edited",
+        "sourceSha256": "72c87b22f3c4123216c83db648e22ef56d5e2248b1ff62c1d25fdd23566aa207",
+        "sourceBounds": [
+          578,
+          808,
+          1117,
+          1077
+        ],
+        "sha256": "6b4c6bc1d257bd1787ff0274141dcaa4b9676ac6dbf88fa5e0876083c0d8bece",
+        "visibleBounds": [
+          114,
+          585,
+          653,
+          854
+        ]
+      }
+    ]
+  },
+  {
+    "id": "divine-cairnwing",
+    "name": "Cairnwing",
+    "element": "Land",
+    "sheet": "05_37_00.png",
+    "row": 5,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Cairnscale",
+        "source": "source",
+        "sourceSha256": "57f0f67997d817b48bf37a274fb5545cdef587187ee9b162e41f4bd9fbd07ab9",
+        "sourceBounds": [
+          14,
+          1132,
+          229,
+          1367
+        ],
+        "sha256": "c15be4c27289060f64a1ef4fa7a634418f288d313371cb13138a40c0d984c215",
+        "visibleBounds": [
+          276,
+          619,
+          491,
+          854
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Boulderwing",
+        "source": "source",
+        "sourceSha256": "57f0f67997d817b48bf37a274fb5545cdef587187ee9b162e41f4bd9fbd07ab9",
+        "sourceBounds": [
+          237,
+          1094,
+          566,
+          1372
+        ],
+        "sha256": "c96b054ba5217da5aa8288c9db038885194bbe30fa56d71d010355e2bd025f6e",
+        "visibleBounds": [
+          219,
+          576,
+          548,
+          854
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Cairnwing",
+        "source": "edited",
+        "sourceSha256": "72c87b22f3c4123216c83db648e22ef56d5e2248b1ff62c1d25fdd23566aa207",
+        "sourceBounds": [
+          579,
+          1070,
+          1119,
+          1382
+        ],
+        "sha256": "cff3b52d761191693be20fd28d4a85ae836829068d1f9a56e2c1269bb164ce2e",
+        "visibleBounds": [
+          114,
+          542,
+          654,
+          854
+        ]
+      }
+    ]
+  }
+]

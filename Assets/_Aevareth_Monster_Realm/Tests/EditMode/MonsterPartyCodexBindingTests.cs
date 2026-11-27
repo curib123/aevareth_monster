@@ -1,4 +1,5 @@
 using System.Linq;
+using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
@@ -42,7 +43,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(confirm.transform.IsChildOf(overlay.transform) && cancel.transform.IsChildOf(overlay.transform),Is.True);
                 var all=(Button)data.FindProperty("_allMonstersTab").objectReferenceValue;
                 var owned=(Button)data.FindProperty("_ownedMonstersTab").objectReferenceValue;
-                Assert.That(all.GetComponentInChildren<Text>(true).text,Is.EqualTo("All Monster Codex"));
+                Assert.That(all.GetComponentInChildren<Text>(true).text,Is.EqualTo("Wild"));
                 Assert.That(owned.GetComponentInChildren<Text>(true).text,Is.EqualTo("Captured / Equipped"));
                 var cards=data.FindProperty("_cards");Assert.That(cards.arraySize,Is.GreaterThan(0));
                 for(int i=0;i<cards.arraySize;i++)
@@ -65,6 +66,32 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(partyLabel,Is.Not.Null,card.name);
                     Assert.That(partyLabel.transform.IsChildOf(partyAction.transform),Is.True,card.name);
                 }
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [TestCase("Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity")]
+        [TestCase("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity")]
+        public void SavedCodexDivineTabSharesTheLibraryAndBindsTheCompleteRoster(string path)
+        {
+            var scene=EditorSceneManager.OpenPreviewScene(path);
+            try
+            {
+                var view=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+                var data=new SerializedObject(view);
+                var tabs=(RectTransform)data.FindProperty("_partyLibraryTabs").objectReferenceValue;
+                var divine=data.FindProperty("_divineMonstersTab").objectReferenceValue as Button;
+                Assert.That(divine,Is.Not.Null,path);
+                Assert.That(divine.transform.parent,Is.SameAs(tabs));
+                Assert.That(divine.GetComponentInChildren<Text>(true).text,Is.EqualTo("Divine"));
+                var owned=(Button)data.FindProperty("_ownedMonstersTab").objectReferenceValue;
+                Assert.That(((RectTransform)divine.transform).anchorMin.x,Is.GreaterThan(((RectTransform)owned.transform).anchorMax.x));
+                var catalog=data.FindProperty("_catalog");
+                var divineIds=Enumerable.Range(0,catalog.arraySize)
+                    .Select(i=>catalog.GetArrayElementAtIndex(i).objectReferenceValue as MonsterDefinition)
+                    .Where(monster=>monster!=null&&monster.Kind==MonsterKind.Divine).Select(monster=>monster.Id);
+                Assert.That(divineIds.Distinct().Count(),Is.EqualTo(52));
+                Assert.That(divineIds,Is.Unique);
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }

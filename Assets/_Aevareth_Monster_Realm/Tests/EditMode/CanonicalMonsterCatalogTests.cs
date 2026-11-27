@@ -20,6 +20,59 @@ namespace Aevareth.Tests.EditMode
         private static MonsterCanonicalSpriteAuthoring.Manifest Manifest() =>
             JsonUtility.FromJson<MonsterCanonicalSpriteAuthoring.Manifest>(File.ReadAllText(MonsterCanonicalSpriteAuthoring.ManifestPath));
 
+        [Test] public void PublishedDivineFamiliesHaveThreeCanonicalFormsAndNoWildHabitats()
+        {
+            var production = ElementalWorldContent.ReadProductionMonsters().ToDictionary(family => family.id);
+            var divine = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "Data/Adventure/Monsters" })
+                .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<MonsterDefinition>)
+                .Where(monster => monster.Kind == MonsterKind.Divine).ToArray();
+            Assert.That(divine, Has.Length.EqualTo(52));
+            Assert.That(divine.Select(monster => monster.Id), Is.Unique);
+
+            var sizing = MonsterStageSizing.Load();
+            Assert.That(sizing, Is.Not.Null);
+            var maps = RealmAdventureCatalog.Load().Worlds;
+            var commerce = CommerceCatalog.Load();
+            var session = new WorldSession();
+            var sprites = new System.Collections.Generic.HashSet<Sprite>();
+            foreach (var monster in divine)
+            {
+                Assert.That(monster.IsRetired, Is.False, monster.Id);
+                Assert.That(session.MonsterPurchaseError(commerce, monster, "leafkit", maps),
+                    Is.EqualTo("This companion is unavailable."), monster.Id);
+                Assert.That(production.TryGetValue(monster.Id, out var family), Is.True, monster.Id);
+                Assert.That(family.kind, Is.EqualTo(MonsterKind.Divine), monster.Id);
+                Assert.That(family.finalStage, Is.EqualTo(3), monster.Id);
+                Assert.That(monster.EvolutionFront, Has.Length.EqualTo(3), monster.Id);
+                Assert.That(monster.EvolutionBack, Is.EqualTo(monster.EvolutionFront), monster.Id);
+                Assert.That(monster.Front, Is.SameAs(monster.EvolutionFront[0]), monster.Id);
+                Assert.That(monster.Back, Is.SameAs(monster.Front), monster.Id);
+                Assert.That(monster.BattlePresentation, Has.Length.EqualTo(3), monster.Id);
+                for (int stage = 1; stage <= 3; stage++)
+                {
+                    var sprite = monster.EvolutionFront[stage - 1];
+                    string path = Root + $"Art/Monsters/{monster.Id}/stage_{stage}/front.png";
+                    Assert.That(sprite, Is.Not.Null, path);
+                    Assert.That(AssetDatabase.GetAssetPath(sprite), Is.EqualTo(path));
+                    Assert.That(sprites.Add(sprite), Is.True, path);
+                    var android = ((TextureImporter)AssetImporter.GetAtPath(path)).GetPlatformTextureSettings("Android");
+                    Assert.That(android.overridden && android.maxTextureSize <= 1024, Is.True, path);
+                    Assert.That(android.format, Is.EqualTo(TextureImporterFormat.ETC2_RGBA8), path);
+                    Assert.That(monster.BattlePresentation[stage - 1].IsValid, Is.True, path);
+                    Assert.That(sizing.TryGetForm(sprite, out var form), Is.True, path);
+                    Assert.That(form.Monster, Is.SameAs(monster), path);
+                    Assert.That(form.Stage, Is.EqualTo(stage), path);
+                }
+            }
+
+            foreach (var map in maps)
+            {
+                Assert.That(map.EncounterPool.All(monster => monster.Kind == MonsterKind.Wild), Is.True, map.Id);
+                Assert.That(map.Nodes.Where(node => node.Trigger == NodeTrigger.Wild).SelectMany(node => node.WildPool)
+                    .All(monster => monster.Kind == MonsterKind.Wild), Is.True, map.Id);
+            }
+        }
+
         [Test] public void EveryProductionStageUsesOneCanonicalSpriteWithItsOriginalGuidAndLocalId()
         {
             var manifest = Manifest();
