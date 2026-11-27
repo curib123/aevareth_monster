@@ -15,25 +15,38 @@ float ContactSegment(float2 p, float2 a, float2 b)
     return length(p - a - ab * saturate(dot(p - a, ab) / dot(ab, ab)));
 }
 
-// Painted contact strokes have a narrow dark lip and a light-facing interior.
-// This preserves the cut against pale feathers, lit scales and dark fur.
-void ContactStroke(float distance, float lip, float facing, out float ink, out float shade, out float light)
+// A thin, directionally lit edge carries the silhouette. The interior transmits
+// the monster's detail, with two low-frequency strokes moving along the pigment.
+void ContactStroke(float distance, float lip, float facing, float2 p, float age, float seed,
+                   out float ink, out float shade, out float light, out float3 temperature)
 {
-    ink = ContactInk(distance);
-    float interior = ContactInk(distance + lip);
-    shade = lerp(.26, .98, interior);
-    light = interior * lerp(.15, .54, saturate(facing));
+    float2 slope = float2(ddx(distance), ddy(distance));
+    float pixel = clamp(abs(slope.x) + abs(slope.y), .012, .12);
+    float key = saturate(.5 + .48 * dot(slope, float2(-.52, -.85)) / max(length(slope), .0001));
+    float flow = p.x * 8.4 + p.y * 5.2 + seed * 3.4 - age * 2.7;
+    float ribbon = .5 + .5 * sin(flow + .75 * sin(p.x * 3.2 - p.y * 4.7 + age * 2.1));
+    float plane = 1 - smoothstep(-pixel * .67, pixel * .67, distance);
+    float rim = 1 - smoothstep(.004, max(lip * .90, pixel * .83), abs(distance + lip * .35));
+    float exterior = saturate(1 - max(distance, 0) / (lip * 2.15 + pixel));
+    float paper = .20 + .12 * ribbon + .11 * smoothstep(.55, .92, facing);
+    float edge = lerp(.52, .93, key) * (.84 + .16 * ribbon);
+    ink = lerp(plane * paper, edge, rim) + (1 - plane) * exterior * exterior * key * .14;
+    shade = lerp(.72 + .18 * ribbon, lerp(.38, 1.04, key), rim);
+    light = .035 * ribbon + rim * key * (.32 + .25 * saturate(facing));
+    temperature = lerp(float3(1, 1, 1), lerp(float3(.90, .95, 1.07), float3(1.07, 1.01, .92), key), rim);
 }
 
 void ElementalContact_float(float4 ParticleUV, float4 Tint, float Motif, out float3 Color, out float Alpha)
 {
     float2 p = ParticleUV.xy * 2.0 - 1.0;
     float age = saturate(ParticleUV.z);
+    float seed = frac(ParticleUV.w);
     float radius = length(p);
     float2 n = p / max(radius, .001);
     float ink = 0;
     float light = 0;
     float shade = .83;
+    float3 temperature = 1;
 
     // The profile is constant for a complete draw. The outer ring is broken
     // only on its inner echo; the contact remains readable on small screens.
@@ -42,7 +55,7 @@ void ElementalContact_float(float4 ParticleUV, float4 Tint, float Motif, out flo
         float rim = lerp(.59, .83, age);
         float thickness = lerp(.066, .022, age);
         float slope = dot(n, normalize(float2(.65 - age * .4, .8)));
-        ContactStroke(abs(radius - rim) - thickness - .022, .029, .52 + .48 * slope, ink, shade, light);
+        ContactStroke(abs(radius - rim) - thickness - .022, .029, .52 + .48 * slope, p, age, seed, ink, shade, light, temperature);
         ink *= .66 + .34 * abs(slope);
         ink += .32 * ContactInk(abs(radius - rim + .14) - .023) * smoothstep(.28, .78, abs(n.x - .20 * n.y));
     }
@@ -71,11 +84,18 @@ void ElementalContact_float(float4 ParticleUV, float4 Tint, float Motif, out flo
     }
     else if (Motif < 4.5) // Water: pearly lip at the shoulder, a clear belly and a tapered neck.
     {
-        float2 q = float2(p.x / max(.28, .70 - .40 * p.y), (p.y + .02) / .86);
+        float lean = (seed - .5) * .43;
+        float2 q = float2((p.x - lean * p.y * p.y) / max(.28, .66 + .12 * seed - .40 * p.y), (p.y + .02) / .86);
         float d = length(q);
-        ink = ContactInk(d - 1) * (.70 + .30 * smoothstep(.62, .91, d));
-        light = .42 * ContactInk(abs(d - .70) - .075) * smoothstep(.1, .65, q.y - q.x);
-        shade = .91;
+        float rim = smoothstep(.67, .95, d);
+        float cap = smoothstep(.16, .79, q.y - .77 * q.x);
+        float spec = ContactInk(length((q - float2(-.34, .48)) * float2(1.05, 2.1)) - .16);
+        float glint = (1 - smoothstep(.03, .14, abs(d - .76))) * cap;
+        float bounce = smoothstep(.53, .93, d) * smoothstep(.16, .72, q.x - q.y);
+        ink = ContactInk(d - 1) * saturate(.13 + .28 * rim + .25 * glint + .64 * spec + .19 * bounce);
+        shade = .69 + .21 * cap;
+        light = saturate(.11 * bounce + .41 * glint + .76 * spec);
+        temperature = float3(.95, 1.01, 1.05);
     }
     else if (Motif < 5.5) // Fire: a swept tongue opening around a smaller amber core.
     {
@@ -145,11 +165,24 @@ void ElementalContact_float(float4 ParticleUV, float4 Tint, float Motif, out flo
     }
     else if (Motif < 13.5) // Land: an off-centre, chamfered clod with a fault line.
     {
-        float d = max(max(abs(p.x + .18 * p.y) - .58, abs(p.y - p.x * .25) - .67),
-                      max(p.x + p.y - .83, -.67 - p.x - p.y));
+        float broad = step(.48, seed);
+        float2 q = p * lerp(float2(1.03, .94), float2(.85, 1.17), broad);
+        q.x += (seed - .5) * .35 * p.y;
+        float chip = max(0, .15 - abs(q.y - lerp(.15, -.37, seed)) * 1.26);
+        float d = max(max(abs(q.x + .18 * q.y) - .59, abs(q.y - q.x * .25) - .67),
+                      max(q.x + q.y - lerp(.74, .91, seed), -.68 - q.x - q.y));
+        d = max(d, q.x + .18 * q.y + chip - .59);
+        d = max(d, q.y - q.x * (.77 - seed * .28) - (.63 - broad * .11));
         ink = ContactInk(d);
-        light = .24 * smoothstep(-.06, .04, p.y - p.x * .27 - .13);
-        shade = .69;
+        float cleave = q.y - q.x * lerp(.48, -.30, broad) - .09 + .10 * abs(q.x + .20);
+        float flank = q.x + q.y * lerp(.28, -.64, seed) + .27;
+        float cap = smoothstep(-.04, .04, cleave);
+        float side = smoothstep(-.04, .04, -flank) * (1 - cap);
+        float seam = (1 - smoothstep(.018, .075, abs(cleave))) * saturate(.67 - q.x);
+        float grain = .5 + .5 * sin(q.x * 11 + q.y * 8 + seed * 6);
+        shade = .49 + .29 * cap + .13 * side + .06 * grain;
+        light = .095 * cap + .17 * seam;
+        temperature = lerp(float3(.94, .97, 1.06), float3(1.07, 1.01, .93), cap);
     }
     else if (Motif < 14.5) // Dragonic: a bevelled, overlapping heraldic scale.
     {
@@ -175,7 +208,7 @@ void ElementalContact_float(float4 ParticleUV, float4 Tint, float Motif, out flo
         float rim = max(abs(p.x - frontX) - .098 * taper, ay - .85);
         float echo = max(abs(p.x - frontX + .28) - .047 * taper, abs(ay - .46) - .25);
         float spear = abs(p.y) + abs(p.x - .03) * .13 - .125;
-        ContactStroke(min(spear, min(rim, echo)), .037, .58 + .38 * p.x, ink, shade, light);
+        ContactStroke(min(spear, min(rim, echo)), .037, .58 + .38 * p.x, p, age, seed, ink, shade, light, temperature);
     }
     else if (Motif < 17.5) // Rake: two foreshortened cuts with unequal bellies and knife-point ends.
     {
@@ -184,7 +217,7 @@ void ElementalContact_float(float4 ParticleUV, float4 Tint, float Motif, out flo
         float blade = max(abs(bow) - (.19 + .066 * p.x) * taper, abs(p.x) - .92);
         float echoTaper = saturate(1 - abs(p.x + .13) / .66);
         float echo = max(abs(bow + .39 - .07 * p.x) - .082 * echoTaper, abs(p.x + .13) - .66);
-        ContactStroke(min(blade, echo), .044, .48 + bow * 2.6 + p.x * .29, ink, shade, light);
+        ContactStroke(min(blade, echo), .044, .48 + bow * 2.6 + p.x * .29, p, age, seed, ink, shade, light, temperature);
     }
     else if (Motif < 18.5) // Fracture: an uneven shearing fault, two splintering forks and a displaced plate.
     {
@@ -197,7 +230,7 @@ void ElementalContact_float(float4 ParticleUV, float4 Tint, float Motif, out flo
         float fork = min(ContactSegment(p, west, float2(-.58, .66)), ContactSegment(p, east, float2(.58, -.28)));
         float splinter = max(abs(p.x + .15 + .72 * p.y) + .34 * abs(p.y + .25) - .125, abs(p.y + .24) - .39);
         float d = min(fault - lerp(.108, .026, saturate(abs(p.x))), min(fork - .045, splinter));
-        ContactStroke(d, .036, .57 + p.y * .41 - p.x * .24, ink, shade, light);
+        ContactStroke(d, .036, .57 + p.y * .41 - p.x * .24, p, age, seed, ink, shade, light, temperature);
     }
     else // Gather: inward facing stepped seals close around a clear centre.
     {
@@ -208,9 +241,9 @@ void ElementalContact_float(float4 ParticleUV, float4 Tint, float Motif, out flo
         float side = ContactSegment(q, float2(radiusX, .12), corner);
         float slot = ContactSegment(q, float2(radiusX - .23, .10), float2(radiusX - .38, .27));
         float d = min(min(bevel, side) - .084, slot - .045);
-        ContactStroke(d, .037, .54 + .36 * p.y - .15 * p.x, ink, shade, light);
+        ContactStroke(d, .037, .54 + .36 * p.y - .15 * p.x, p, age, seed, ink, shade, light, temperature);
     }
-    Color = lerp(Tint.rgb * shade, Tint.rgb + (1.0 - Tint.rgb) * .72, saturate(light));
+    Color = saturate(lerp(Tint.rgb * shade, Tint.rgb + (1.0 - Tint.rgb) * .72, saturate(light)) * temperature);
     Alpha = saturate(ink) * Tint.a * (1.0 - smoothstep(.82, 1.0, age));
 }
 
