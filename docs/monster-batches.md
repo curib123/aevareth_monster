@@ -336,3 +336,21 @@ sheet, slice receipt, and prior Garnetdrake artwork and metadata are in
 
 Emeraldrake retains the `garnetdrake` ID for existing owners and the Dragonspire
 campaign challenge. Each species has a repeatable wild habitat in the course.
+
+## Mythveil Gardens roster
+
+The uploaded Mythveil Gardens_ Celestial Creature Evolutions sheet provides the families
+Petalpixie, Auroracorn, Halogryph, Blossomvixen, Bloomhart.
+The source, slice receipt, and previous original-family artwork are in
+`tools/artwork/monster-batches/archive/20261127-mythveil-grid/`.
+Each family has a repeatable wild encounter. Bloomhart
+keeps its saved ID and campaign challenge. The first three forms are playable.
+
+## Steelcrest Citadel roster
+
+The uploaded Steelcrest Mythic Mecha Roster sheet provides the families
+Cogwyrm, Bronzetalon, Hammerclad, Rivetsnout, Anviljack.
+The source, slice receipt, and previous original-family artwork are in
+`tools/artwork/monster-batches/archive/20261127-steelcrest-grid/`.
+Each family has a repeatable wild encounter. Rivetsnout
+keeps its saved ID and campaign challenge. The first three forms are playable.

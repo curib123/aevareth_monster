@@ -33,6 +33,10 @@ MonoBehaviour:
   CommonWildOffencePercent: 100
   ChallengeBudgets: []
   EncounterPool:
+  - {fileID: 11400000, guid: 80f4615577014733b38d4417a50ce6da, type: 2}
+  - {fileID: 11400000, guid: a6ff0fb022ff483e897abe20179892b7, type: 2}
+  - {fileID: 11400000, guid: c6ab343a221946cca6dde4834f961727, type: 2}
+  - {fileID: 11400000, guid: 205664fe8e6c4d8fbeb3b6abd1e0c247, type: 2}
   - {fileID: 11400000, guid: dad40347b781d6f44826613c83c14ff3, type: 2}
   Nodes:
   - Id: arrival
@@ -233,6 +237,211 @@ MonoBehaviour:
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
+  - Id: habitat-petalpixie
+    Title: Petalpixie Habitat
+    Position: {x: 0.17160326, y: 0.5}
+    FieldPosition: {x: 0.17160326, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: mythveil-gardens/habitat-petalpixie
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 1
+    WildPool:
+    - {fileID: 11400000, guid: 80f4615577014733b38d4417a50ce6da, type: 2}
+    WildEvolutionStageWeights:
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 75
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: habitat-auroracorn
+    Title: Auroracorn Habitat
+    Position: {x: 0.2414402, y: 0.5}
+    FieldPosition: {x: 0.2414402, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: mythveil-gardens/habitat-auroracorn
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 1
+    WildPool:
+    - {fileID: 11400000, guid: a6ff0fb022ff483e897abe20179892b7, type: 2}
+    WildEvolutionStageWeights:
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 76
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: habitat-halogryph
+    Title: Halogryph Habitat
+    Position: {x: 0.37812498, y: 0.5}
+    FieldPosition: {x: 0.37812498, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: mythveil-gardens/habitat-halogryph
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 1
+    WildPool:
+    - {fileID: 11400000, guid: c6ab343a221946cca6dde4834f961727, type: 2}
+    WildEvolutionStageWeights:
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 77
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: habitat-blossomvixen
+    Title: Blossomvixen Habitat
+    Position: {x: 0.5254076, y: 0.5}
+    FieldPosition: {x: 0.5254076, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: mythveil-gardens/habitat-blossomvixen
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 1
+    WildPool:
+    - {fileID: 11400000, guid: 205664fe8e6c4d8fbeb3b6abd1e0c247, type: 2}
+    WildEvolutionStageWeights:
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 78
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: habitat-bloomhart
+    Title: Bloomhart Habitat
+    Position: {x: 0.61046195, y: 0.5}
+    FieldPosition: {x: 0.61046195, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: mythveil-gardens/habitat-bloomhart
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 1
+    WildPool:
+    - {fileID: 11400000, guid: dad40347b781d6f44826613c83c14ff3, type: 2}
+    WildEvolutionStageWeights:
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 79
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
   Routes: []
   FieldRoutes: []
   AdventureChapter: 

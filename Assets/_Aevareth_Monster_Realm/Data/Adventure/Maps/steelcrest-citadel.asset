@@ -33,7 +33,11 @@ MonoBehaviour:
   CommonWildOffencePercent: 100
   ChallengeBudgets: []
   EncounterPool:
+  - {fileID: 11400000, guid: a0ff53d31a2f4924b5b7dbc40c202c6c, type: 2}
+  - {fileID: 11400000, guid: dff7897e8eda4c11a1fb3460f3acbc1b, type: 2}
+  - {fileID: 11400000, guid: f9dc6b710a624b00bcc45de9e50f6a88, type: 2}
   - {fileID: 11400000, guid: 821beddcf2cf37b4f83e540fe026edec, type: 2}
+  - {fileID: 11400000, guid: ccf05766343b48daa2af0e0ad6a27a21, type: 2}
   Nodes:
   - Id: arrival
     Title: Arrival
@@ -233,6 +237,211 @@ MonoBehaviour:
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
+  - Id: habitat-cogwyrm
+    Title: Cogwyrm Habitat
+    Position: {x: 0.17160326, y: 0.5}
+    FieldPosition: {x: 0.17160326, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: steelcrest-citadel/habitat-cogwyrm
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 1
+    WildPool:
+    - {fileID: 11400000, guid: a0ff53d31a2f4924b5b7dbc40c202c6c, type: 2}
+    WildEvolutionStageWeights:
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 43
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: habitat-bronzetalon
+    Title: Bronzetalon Habitat
+    Position: {x: 0.2414402, y: 0.5}
+    FieldPosition: {x: 0.2414402, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: steelcrest-citadel/habitat-bronzetalon
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 1
+    WildPool:
+    - {fileID: 11400000, guid: dff7897e8eda4c11a1fb3460f3acbc1b, type: 2}
+    WildEvolutionStageWeights:
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 44
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: habitat-hammerclad
+    Title: Hammerclad Habitat
+    Position: {x: 0.37812498, y: 0.5}
+    FieldPosition: {x: 0.37812498, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: steelcrest-citadel/habitat-hammerclad
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 1
+    WildPool:
+    - {fileID: 11400000, guid: f9dc6b710a624b00bcc45de9e50f6a88, type: 2}
+    WildEvolutionStageWeights:
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 45
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: habitat-rivetsnout
+    Title: Rivetsnout Habitat
+    Position: {x: 0.5254076, y: 0.5}
+    FieldPosition: {x: 0.5254076, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: steelcrest-citadel/habitat-rivetsnout
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 1
+    WildPool:
+    - {fileID: 11400000, guid: 821beddcf2cf37b4f83e540fe026edec, type: 2}
+    WildEvolutionStageWeights:
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 46
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: habitat-anviljack
+    Title: Anviljack Habitat
+    Position: {x: 0.61046195, y: 0.5}
+    FieldPosition: {x: 0.61046195, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: steelcrest-citadel/habitat-anviljack
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 1
+    WildPool:
+    - {fileID: 11400000, guid: ccf05766343b48daa2af0e0ad6a27a21, type: 2}
+    WildEvolutionStageWeights:
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 47
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
   Routes: []
   FieldRoutes: []
   AdventureChapter: 

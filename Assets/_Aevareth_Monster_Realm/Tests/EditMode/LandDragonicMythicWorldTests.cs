@@ -85,14 +85,14 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(map, Is.Not.Null, NewIds[i]);
                 Assert.That(map.Element, Is.EqualTo((MapElement)(10 + i)));
                 Assert.That(map.MapArt, Is.Not.Null); Assert.That(map.ExplorationArt, Is.Not.Null); Assert.That(map.BattleArt, Is.Not.Null);
-                int expectedFamilies = map.Element == MapElement.Mythic ? 1 : 5;
+                const int expectedFamilies = 5;
                 Assert.That(map.EncounterPool, Has.Length.EqualTo(expectedFamilies), map.Id);
                 Assert.That(map.EncounterPool.Select(monster => monster.Element), Is.All.EqualTo(map.Element), map.Id);
                 var travelNodes = map.Nodes.Where(node => node.Trigger == NodeTrigger.None || node.Trigger == NodeTrigger.Portal).ToArray();
                 Assert.That(travelNodes.Select(node => node.Id), Is.EqualTo(new[] { "arrival", "passage-back", "passage-next-landing", "world-passage" }));
                 Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Boss && node.Id == map.GuardianChallengeNodeId), Is.EqualTo(1));
                 Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Wild && node.StandaloneWildEncounter),
-                    Is.EqualTo(expectedFamilies == 5 ? 5 : 0));
+                    Is.EqualTo(expectedFamilies));
                 foreach (var node in map.Nodes)
                 {
                     Assert.That(node.IsStory, Is.False); Assert.That(node.QuestId, Is.Null.Or.Empty);

@@ -18,7 +18,7 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
-        private const int PublicCodexCount = 89;
+        private const int PublicCodexCount = 97;
         private Touchscreen _scrollTouch;
         private Component CodexView()=>SceneComponent<MonsterCodexView>();
         private object CodexValue(string name)=>CodexView().GetType().GetProperty(name).GetValue(CodexView());
@@ -29,8 +29,17 @@ namespace Aevareth.Tests.PlayMode
                 "sapphirlynx", "geodepaw", "facetwing", "quartzdrake", "opalume",
                 "circuitbun", "voltsable", "neonraptor", "pulsefin", "bytebell",
                 "garnetdrake", "cloudcoil", "verdantwing", "jadeplate", "veildrake" };
-            string captured = string.Join(",", ids.Select(id => "\"" + id + "\""));
-            string experience = string.Join(",", ids.Select(id => "{\"monsterId\":\"" + id + "\",\"experience\":" + MonsterGrowth.ExperienceForLevel(100) + "}"));
+            yield return VerifyCodexEvolutionPreviews(ids);
+        }
+
+        [UnityTest] public IEnumerator MythveilAndSteelcrestFormsAppearInCodex() =>
+            VerifyCodexEvolutionPreviews(new[] { "petalpixie", "auroracorn", "halogryph", "blossomvixen", "bloomhart",
+                "cogwyrm", "bronzetalon", "hammerclad", "rivetsnout", "anviljack" });
+
+        private IEnumerator VerifyCodexEvolutionPreviews(string[] ids)
+        {
+            string captured = string.Join(",", ids.Append("coilfin").Distinct().Select(id => "\"" + id + "\""));
+            string experience = string.Join(",", ids.Append("coilfin").Distinct().Select(id => "{\"monsterId\":\"" + id + "\",\"experience\":" + MonsterGrowth.ExperienceForLevel(100) + "}"));
             File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"activeMonsterId\":\"coilfin\",\"capturedMonsterIds\":[" + captured + "],\"monsterExperience\":[" + experience + "]}");
             yield return LoadScene(HomePath);
             var coilfin = Resources.FindObjectsOfTypeAll<MonsterDefinition>().First(monster => monster.Id == "coilfin");

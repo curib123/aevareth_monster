@@ -74,14 +74,13 @@ front/back arrays; extend the saved presentation bounds for those sprites.
 Do not delete or mark monster forms obsolete because the current manifest stops
 earlier. Monster artwork requires an explicit user request for its removal.
 
-The canonical manifest records artwork for 99 families. The public roster has
-89 families without rarity classifications. Ten retired families remain available
+The canonical manifest records artwork for 107 families. The public roster has
+97 families without rarity classifications. Ten retired families remain available
 to existing owners. The 34 removed Guardian and Legendary families keep their IDs
-in compatibility definitions for existing saves. The ten original worlds and
-Terra Crown Badlands, Clearpane Terraces, Cedarheart Grove, Sapphire Spires,
-Neonvault Sanctum, and Dragonspire Aerie each have five species. Gameplay uses
-stages 1–3 while the manifest and definitions preserve the remaining artwork and metadata. Preserve
-sprite GUIDs, local IDs, and framing metadata when extending a family.
+in compatibility definitions for existing saves. The original worlds and the expansion rosters listed in the monster artwork guide
+use five species per world. Gameplay uses stages 1–3 while the manifest and
+definitions preserve additional artwork and metadata. Preserve sprite GUIDs,
+local IDs, and framing metadata when extending a family.
 
 ## Explicit retirement tool
 

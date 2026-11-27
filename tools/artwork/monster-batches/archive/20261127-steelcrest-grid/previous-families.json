@@ -1,0 +1,373 @@
+[
+  {
+    "id": "rivetsnout",
+    "finalStage": 5,
+    "ready": true,
+    "stages": [
+      {
+        "stage": 1,
+        "isFinal": false,
+        "evolvesTo": 2,
+        "name": "Rivetsnout",
+        "title": "Rivet Pup",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_1/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_1/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_1/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9504547119140625,
+            "visibleBounds": [
+              269,
+              576,
+              500,
+              828
+            ],
+            "sha256": "5344870539fddd01d9a2995d49e25e30f66d70bde892079a338ef637d3734735",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_1/front.png",
+            "spriteName": "rivetsnout_Stage01"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9504547119140625,
+            "visibleBounds": [
+              269,
+              576,
+              500,
+              828
+            ],
+            "sha256": "5344870539fddd01d9a2995d49e25e30f66d70bde892079a338ef637d3734735",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_1/front.png",
+            "spriteName": "rivetsnout_Stage01"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9504547119140625,
+            "visibleBounds": [
+              269,
+              576,
+              500,
+              828
+            ],
+            "sha256": "5344870539fddd01d9a2995d49e25e30f66d70bde892079a338ef637d3734735",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_1/front.png",
+            "spriteName": "rivetsnout_Stage01"
+          }
+        }
+      },
+      {
+        "stage": 2,
+        "isFinal": false,
+        "evolvesTo": 3,
+        "name": "Rivetsnout",
+        "title": "Steel Digger",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_2/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_2/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_2/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9319279988606771,
+            "visibleBounds": [
+              227,
+              516,
+              541,
+              828
+            ],
+            "sha256": "9ee43bffaeb697b315babce0d7cd75576174cde89d9552bcedd90197ea7ca0d2",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_2/front.png",
+            "spriteName": "rivetsnout_Stage02"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9319279988606771,
+            "visibleBounds": [
+              227,
+              516,
+              541,
+              828
+            ],
+            "sha256": "9ee43bffaeb697b315babce0d7cd75576174cde89d9552bcedd90197ea7ca0d2",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_2/front.png",
+            "spriteName": "rivetsnout_Stage02"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9319279988606771,
+            "visibleBounds": [
+              227,
+              516,
+              541,
+              828
+            ],
+            "sha256": "9ee43bffaeb697b315babce0d7cd75576174cde89d9552bcedd90197ea7ca0d2",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_2/front.png",
+            "spriteName": "rivetsnout_Stage02"
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "isFinal": false,
+        "evolvesTo": 4,
+        "name": "Rivetsnout",
+        "title": "Plate Mole",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_3/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_3/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_3/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8785794576009115,
+            "visibleBounds": [
+              152,
+              504,
+              614,
+              828
+            ],
+            "sha256": "9f60e7f45b8b595722dad610a1d095ca26000eb6040a5aad951cdbf1af4191cb",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_3/front.png",
+            "spriteName": "rivetsnout_Stage03"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8785794576009115,
+            "visibleBounds": [
+              152,
+              504,
+              614,
+              828
+            ],
+            "sha256": "9f60e7f45b8b595722dad610a1d095ca26000eb6040a5aad951cdbf1af4191cb",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_3/front.png",
+            "spriteName": "rivetsnout_Stage03"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8785794576009115,
+            "visibleBounds": [
+              152,
+              504,
+              614,
+              828
+            ],
+            "sha256": "9f60e7f45b8b595722dad610a1d095ca26000eb6040a5aad951cdbf1af4191cb",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_3/front.png",
+            "spriteName": "rivetsnout_Stage03"
+          }
+        }
+      },
+      {
+        "stage": 4,
+        "isFinal": false,
+        "evolvesTo": 5,
+        "name": "Rivetsnout",
+        "title": "Forge Burrower",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_4/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_4/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_4/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8408470153808594,
+            "visibleBounds": [
+              205,
+              315,
+              564,
+              828
+            ],
+            "sha256": "224f6e390edcbfb2cccf5959ec3db3eef3607b98622781b0b70710b107690f0d",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_4/front.png",
+            "spriteName": "rivetsnout_Stage04"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8408470153808594,
+            "visibleBounds": [
+              205,
+              315,
+              564,
+              828
+            ],
+            "sha256": "224f6e390edcbfb2cccf5959ec3db3eef3607b98622781b0b70710b107690f0d",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_4/front.png",
+            "spriteName": "rivetsnout_Stage04"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8408470153808594,
+            "visibleBounds": [
+              205,
+              315,
+              564,
+              828
+            ],
+            "sha256": "224f6e390edcbfb2cccf5959ec3db3eef3607b98622781b0b70710b107690f0d",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_4/front.png",
+            "spriteName": "rivetsnout_Stage04"
+          }
+        }
+      },
+      {
+        "stage": 5,
+        "isFinal": true,
+        "evolvesTo": null,
+        "name": "Rivetsnout",
+        "title": "Citadel Mole",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_5/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_5/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_5/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.6866175333658854,
+            "visibleBounds": [
+              40,
+              257,
+              728,
+              828
+            ],
+            "sha256": "5261e38a7660953a2da9736b6d97146033936ee142e605c8c137e2a667f84906",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_5/front.png",
+            "spriteName": "rivetsnout_Stage05"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.6866175333658854,
+            "visibleBounds": [
+              40,
+              257,
+              728,
+              828
+            ],
+            "sha256": "5261e38a7660953a2da9736b6d97146033936ee142e605c8c137e2a667f84906",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_5/front.png",
+            "spriteName": "rivetsnout_Stage05"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.6866175333658854,
+            "visibleBounds": [
+              40,
+              257,
+              728,
+              828
+            ],
+            "sha256": "5261e38a7660953a2da9736b6d97146033936ee142e605c8c137e2a667f84906",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rivetsnout/stage_5/front.png",
+            "spriteName": "rivetsnout_Stage05"
+          }
+        }
+      }
+    ],
+    "name": "Rivetsnout",
+    "identitySource": "tools/artwork/common-world-families/steelcrest-citadel.png",
+    "element": "metal",
+    "worldId": "steelcrest-citadel"
+  }
+]

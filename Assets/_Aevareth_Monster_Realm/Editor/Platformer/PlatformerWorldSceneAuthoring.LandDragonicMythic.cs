@@ -60,9 +60,14 @@ namespace Aevareth.Editor
         private const string AdditionalMarker = "Authored Empty Elemental Course";
         private const string HomeScene = CampaignRoot + "Scenes/Home/Home.unity";
         private const string BattleScene = CampaignRoot + "Scenes/Battle/Battle.unity";
-        private static string AdditionalMapPath(string id) => CampaignRoot + "Data/Adventure/Maps/" + id + ".asset";
+        internal static string AdditionalMapPath(string id) => CampaignRoot + "Data/Adventure/Maps/" + id + ".asset";
         private static string AdditionalPrefabPath(string id) => CampaignRoot + "Prefabs/" + PlatformerWorldArtImport.AdditionalFolder(id).Replace(" ", "") + "Course.prefab";
         private static string AdditionalScenePath(string id) => PlatformerScenes + "/" + PlatformerWorldArtImport.AdditionalFolder(id) + ".unity";
+        internal static string WildHabitatPrefabPath(string id)
+        {
+            int index = Array.IndexOf(ConvergenceWorldIds, id);
+            return index >= 0 ? ConvergencePrefab(index) : AdditionalPrefabPath(id);
+        }
 
         [MenuItem("Tools/Aevareth/Platformer/Author Terra Wild Habitats")]
         public static void AuthorTerraWildHabitats()
@@ -94,7 +99,7 @@ namespace Aevareth.Editor
             => AuthorWildHabitats("dragonspire-aerie", MapElement.Dragonic, MonsterCanonicalSpriteAuthoring.DragonicRosterIds,
                 "garnetdrake", 71, new[] { 63.15f, 88.85f, 139.15f, 193.35f, 224.65f }, alternateApproach: true);
 
-        private static void AuthorWildHabitats(string id, MapElement element, string[] families, string bossId,
+        internal static void AuthorWildHabitats(string id, MapElement element, string[] families, string bossId,
             int firstLevel, float[] habitatX, bool alternateApproach = false)
         {
             RequireIdleCleanScenes();
@@ -109,7 +114,7 @@ namespace Aevareth.Editor
             if (map == null || map.Element != element || roster.Any(monster => monster == null || monster.IsRetired ||
                 monster.Element != element || monster.EvolutionFront == null ||
                 monster.EvolutionFront.Length < MonsterGrowth.MaxEvolutionStage || monster.EvolutionFront.Take(MonsterGrowth.MaxEvolutionStage).Any(sprite => sprite == null)))
-                throw new InvalidOperationException("Import the five families and active forms for " + id);
+                throw new InvalidOperationException("Import the families and active forms for " + id);
 
             string[] habitatIds = families.Select(family => "habitat-" + family).ToArray();
             if (map.Nodes.Any(node => node.Trigger == NodeTrigger.Wild && !habitatIds.Contains(node.Id)))
@@ -118,7 +123,7 @@ namespace Aevareth.Editor
             if (boss.Trigger != NodeTrigger.Boss || boss.TrainerMonster != roster.Single(monster => monster.Id == bossId))
                 throw new InvalidOperationException("Preserve the existing boss and its progression binding: " + id);
 
-            string path = AdditionalPrefabPath(id);
+            string path = WildHabitatPrefabPath(id);
             string before = File.ReadAllText(path);
             string mapBefore = File.ReadAllText(mapPath);
             var course = PrefabUtility.LoadPrefabContents(path);
@@ -172,7 +177,7 @@ namespace Aevareth.Editor
                     var point = points.SingleOrDefault(value => value.Matches(id, node.Id));
                     if (point == null)
                     {
-                        float step = alternateApproach && i % 2 == 1 ? -8f : 8f;
+                        float step = alternateApproach && (i == 1 || i == 3) ? -8f : 8f;
                         point = AppendCourseLocations(course, map, new[] { node }, habitatX[i], step, 0f).Single();
                         created++;
                     }

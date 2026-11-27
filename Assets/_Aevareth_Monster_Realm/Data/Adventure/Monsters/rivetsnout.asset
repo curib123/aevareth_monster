@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: rivetsnout
   DisplayName: Rivetsnout
-  FamilyDescription: Rivetsnout is a armored burrowing mole of the metal element,
-    growing through five distinct forms.
+  FamilyDescription: An antlered mechanical guardian whose segmented mane curls above its plating.
   Element: 13
   UltimateRelicId: 
   SkillProgression:

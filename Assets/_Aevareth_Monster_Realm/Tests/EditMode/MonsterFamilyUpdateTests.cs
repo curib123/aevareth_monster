@@ -46,6 +46,16 @@ namespace Aevareth.Tests.EditMode
                 new[] { "garnetdrake", "cloudcoil", "verdantwing", "jadeplate", "veildrake" },
                 new[] { "Emeraldrake", "Cloudcoil", "Verdantwing", "Jadeplate", "Veildrake" });
 
+        [Test] public void MythveilWildRosterUsesSavedHabitatActorsAndStartsBattles() =>
+            CheckWildRoster("mythveil-gardens", MapElement.Mythic, "bloomhart",
+                new[] { "petalpixie", "auroracorn", "halogryph", "blossomvixen", "bloomhart" },
+                new[] { "Petalpixie", "Auroracorn", "Halogryph", "Blossomvixen", "Bloomhart" });
+
+        [Test] public void SteelcrestWildRosterUsesSavedHabitatActorsAndStartsBattles() =>
+            CheckWildRoster("steelcrest-citadel", MapElement.Metal, "rivetsnout",
+                new[] { "cogwyrm", "bronzetalon", "hammerclad", "rivetsnout", "anviljack" },
+                new[] { "Cogwyrm", "Bronzetalon", "Hammerclad", "Rivetsnout", "Anviljack" });
+
         private static void CheckWildRoster(string worldId, MapElement element, string challenger, string[] ids, string[] names)
         {
             const string root = "Assets/_Aevareth_Monster_Realm/";
@@ -154,7 +164,7 @@ namespace Aevareth.Tests.EditMode
             const string root = "Assets/_Aevareth_Monster_Realm/";
             var production = ElementalWorldContent.ReadProductionMonsters();
             var expansion = production.Where(entry => !string.IsNullOrEmpty(entry.worldId)).ToArray();
-            Assert.That(expansion, Has.Length.EqualTo(39));
+            Assert.That(expansion, Has.Length.EqualTo(47));
             Assert.That(expansion.Select(entry => entry.worldId).Distinct().Count(), Is.EqualTo(15));
             var worlds = RealmAdventureCatalog.Load().Worlds;
             Assert.That(worlds.All(map => map.EncounterPool.Length > 0), Is.True);

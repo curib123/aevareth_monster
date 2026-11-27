@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: bloomhart
   DisplayName: Bloomhart
-  FamilyDescription: Bloomhart is a mythic blossom deer of the mythic element, growing
-    through five distinct forms.
+  FamilyDescription: A celestial stag with flowering antlers and crystal pendants.
   Element: 12
   UltimateRelicId: 
   SkillProgression:

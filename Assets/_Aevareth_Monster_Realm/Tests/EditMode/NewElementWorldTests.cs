@@ -55,7 +55,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(map.Element, Is.EqualTo(elements[i]), Ids[i]);
                 Assert.That(map.MapArt != null && map.ExplorationArt != null && map.BattleArt != null, Is.True, Ids[i]);
                 int expectedFamilies = map.Id is "clearpane-terraces" or "cedarheart-grove" or "sapphire-spires"
-                    or "neonvault-sanctum" ? 5 : 1;
+                    or "neonvault-sanctum" or "steelcrest-citadel" ? 5 : 1;
                 Assert.That(map.EncounterPool, Has.Length.EqualTo(expectedFamilies), Ids[i]);
                 Assert.That(map.EncounterPool.Select(monster => monster.Element), Is.All.EqualTo(map.Element), Ids[i]);
                 Assert.That(map.Nodes.All(node => !node.IsStory && string.IsNullOrEmpty(node.QuestId) && string.IsNullOrEmpty(node.AdventureId)), Is.True, Ids[i]);

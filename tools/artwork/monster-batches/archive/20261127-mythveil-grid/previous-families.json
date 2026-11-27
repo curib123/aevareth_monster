@@ -1,0 +1,373 @@
+[
+  {
+    "id": "bloomhart",
+    "finalStage": 5,
+    "ready": true,
+    "stages": [
+      {
+        "stage": 1,
+        "isFinal": false,
+        "evolvesTo": 2,
+        "name": "Bloomhart",
+        "title": "Petal Fawn",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_1/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_1/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_1/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9583346048990885,
+            "visibleBounds": [
+              285,
+              564,
+              482,
+              828
+            ],
+            "sha256": "7a2f67cd037a11e793799e7e50a2fb69189f5b6ba5cc2cf0a5e779c1a32d4bd8",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_1/front.png",
+            "spriteName": "bloomhart_Stage01"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9583346048990885,
+            "visibleBounds": [
+              285,
+              564,
+              482,
+              828
+            ],
+            "sha256": "7a2f67cd037a11e793799e7e50a2fb69189f5b6ba5cc2cf0a5e779c1a32d4bd8",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_1/front.png",
+            "spriteName": "bloomhart_Stage01"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9583346048990885,
+            "visibleBounds": [
+              285,
+              564,
+              482,
+              828
+            ],
+            "sha256": "7a2f67cd037a11e793799e7e50a2fb69189f5b6ba5cc2cf0a5e779c1a32d4bd8",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_1/front.png",
+            "spriteName": "bloomhart_Stage01"
+          }
+        }
+      },
+      {
+        "stage": 2,
+        "isFinal": false,
+        "evolvesTo": 3,
+        "name": "Bloomhart",
+        "title": "Bloom Step",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_2/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_2/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_2/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9192123413085938,
+            "visibleBounds": [
+              209,
+              443,
+              559,
+              828
+            ],
+            "sha256": "88d0e047f7215802bb3dcec401b7cf799a0ce1b6a06614f73a85b809eb3540ae",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_2/front.png",
+            "spriteName": "bloomhart_Stage02"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9192123413085938,
+            "visibleBounds": [
+              209,
+              443,
+              559,
+              828
+            ],
+            "sha256": "88d0e047f7215802bb3dcec401b7cf799a0ce1b6a06614f73a85b809eb3540ae",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_2/front.png",
+            "spriteName": "bloomhart_Stage02"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9192123413085938,
+            "visibleBounds": [
+              209,
+              443,
+              559,
+              828
+            ],
+            "sha256": "88d0e047f7215802bb3dcec401b7cf799a0ce1b6a06614f73a85b809eb3540ae",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_2/front.png",
+            "spriteName": "bloomhart_Stage02"
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "isFinal": false,
+        "evolvesTo": 4,
+        "name": "Bloomhart",
+        "title": "Briar Dancer",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_3/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_3/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_3/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8547515869140625,
+            "visibleBounds": [
+              149,
+              437,
+              619,
+              828
+            ],
+            "sha256": "14794f8ee61242e966b9d6c68e02d4c909c154d82d995f84f5aa7fbd8c9566c2",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_3/front.png",
+            "spriteName": "bloomhart_Stage03"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8547515869140625,
+            "visibleBounds": [
+              149,
+              437,
+              619,
+              828
+            ],
+            "sha256": "14794f8ee61242e966b9d6c68e02d4c909c154d82d995f84f5aa7fbd8c9566c2",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_3/front.png",
+            "spriteName": "bloomhart_Stage03"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8547515869140625,
+            "visibleBounds": [
+              149,
+              437,
+              619,
+              828
+            ],
+            "sha256": "14794f8ee61242e966b9d6c68e02d4c909c154d82d995f84f5aa7fbd8c9566c2",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_3/front.png",
+            "spriteName": "bloomhart_Stage03"
+          }
+        }
+      },
+      {
+        "stage": 4,
+        "isFinal": false,
+        "evolvesTo": 5,
+        "name": "Bloomhart",
+        "title": "Blossom Stag",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_4/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_4/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_4/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8262977600097656,
+            "visibleBounds": [
+              162,
+              233,
+              605,
+              827
+            ],
+            "sha256": "ec19674de6b8a825b4858f1b8d5dda0687219acdc34923c00bad602feb89a87b",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_4/front.png",
+            "spriteName": "bloomhart_Stage04"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8262977600097656,
+            "visibleBounds": [
+              162,
+              233,
+              605,
+              827
+            ],
+            "sha256": "ec19674de6b8a825b4858f1b8d5dda0687219acdc34923c00bad602feb89a87b",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_4/front.png",
+            "spriteName": "bloomhart_Stage04"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8262977600097656,
+            "visibleBounds": [
+              162,
+              233,
+              605,
+              827
+            ],
+            "sha256": "ec19674de6b8a825b4858f1b8d5dda0687219acdc34923c00bad602feb89a87b",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_4/front.png",
+            "spriteName": "bloomhart_Stage04"
+          }
+        }
+      },
+      {
+        "stage": 5,
+        "isFinal": true,
+        "evolvesTo": null,
+        "name": "Bloomhart",
+        "title": "Veil Antler",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_5/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_5/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_5/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.7255452473958334,
+            "visibleBounds": [
+              112,
+              134,
+              656,
+              827
+            ],
+            "sha256": "021d80e09a7294722797308046df04bcbd3671afca99e9cc484611b2945de50f",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_5/front.png",
+            "spriteName": "bloomhart_Stage05"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.7255452473958334,
+            "visibleBounds": [
+              112,
+              134,
+              656,
+              827
+            ],
+            "sha256": "021d80e09a7294722797308046df04bcbd3671afca99e9cc484611b2945de50f",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_5/front.png",
+            "spriteName": "bloomhart_Stage05"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.7255452473958334,
+            "visibleBounds": [
+              112,
+              134,
+              656,
+              827
+            ],
+            "sha256": "021d80e09a7294722797308046df04bcbd3671afca99e9cc484611b2945de50f",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bloomhart/stage_5/front.png",
+            "spriteName": "bloomhart_Stage05"
+          }
+        }
+      }
+    ],
+    "name": "Bloomhart",
+    "identitySource": "tools/artwork/common-world-families/mythveil-gardens.png",
+    "element": "mythic",
+    "worldId": "mythveil-gardens"
+  }
+]
