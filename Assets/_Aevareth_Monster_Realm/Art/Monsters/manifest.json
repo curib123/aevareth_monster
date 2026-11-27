@@ -11,15 +11,15 @@
     "canonical": "three-quarter side view, facing left"
   },
   "production": {
-    "familyCount": 79,
-    "targetStageCount": 387,
-    "targetSpriteCount": 387,
-    "readySpriteCount": 387,
+    "familyCount": 83,
+    "targetStageCount": 399,
+    "targetSpriteCount": 399,
+    "readySpriteCount": 399,
     "pendingSpriteCount": 0,
-    "readyFamilyCount": 79,
+    "readyFamilyCount": 83,
     "readyComparisonCount": 50,
     "nativeSizes": {
-      "768x1024": 387
+      "768x1024": 399
     },
     "issues": [],
     "complete": false,
@@ -23408,8 +23408,8 @@
           "stage": 1,
           "isFinal": false,
           "evolvesTo": 2,
-          "name": "Prismotter",
-          "title": "Pane Pup",
+          "name": "Prismtail",
+          "title": "Glass Kit",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_1/front.png",
@@ -23425,14 +23425,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9623133341471354,
+              "transparentFraction": 0.9098345438639323,
               "visibleBounds": [
-                269,
-                620,
-                500,
-                828
+                216,
+                525,
+                552,
+                832
               ],
-              "sha256": "70822345c8101d30aa706e7caea1c2a5c564b030a4c3ff4d6765fb73fa86b232",
+              "sha256": "ba390648a19bfa5b8a32a917045453b85a38aeb4ddc941ca6cd5311f51252349",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_1/front.png",
               "spriteName": "prismotter_Stage01"
             },
@@ -23444,14 +23444,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9623133341471354,
+              "transparentFraction": 0.9098345438639323,
               "visibleBounds": [
-                269,
-                620,
-                500,
-                828
+                216,
+                525,
+                552,
+                832
               ],
-              "sha256": "70822345c8101d30aa706e7caea1c2a5c564b030a4c3ff4d6765fb73fa86b232",
+              "sha256": "ba390648a19bfa5b8a32a917045453b85a38aeb4ddc941ca6cd5311f51252349",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_1/front.png",
               "spriteName": "prismotter_Stage01"
             },
@@ -23463,14 +23463,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9623133341471354,
+              "transparentFraction": 0.9098345438639323,
               "visibleBounds": [
-                269,
-                620,
-                500,
-                828
+                216,
+                525,
+                552,
+                832
               ],
-              "sha256": "70822345c8101d30aa706e7caea1c2a5c564b030a4c3ff4d6765fb73fa86b232",
+              "sha256": "ba390648a19bfa5b8a32a917045453b85a38aeb4ddc941ca6cd5311f51252349",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_1/front.png",
               "spriteName": "prismotter_Stage01"
             }
@@ -23480,8 +23480,8 @@
           "stage": 2,
           "isFinal": false,
           "evolvesTo": 3,
-          "name": "Prismotter",
-          "title": "Prism Diver",
+          "name": "Prismtail",
+          "title": "Prism Fox",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_2/front.png",
@@ -23497,14 +23497,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9417165120442709,
+              "transparentFraction": 0.869757334391276,
               "visibleBounds": [
-                221,
-                557,
-                549,
-                828
+                173,
+                484,
+                594,
+                831
               ],
-              "sha256": "fd19072fbd13055e48ac0d77c584ca813740859e612d893b60691ecdc4eb2c58",
+              "sha256": "adeb9188fd79e762160c278c6d93b9bfb4608f8aa9d0073ff50f72768068b79d",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_2/front.png",
               "spriteName": "prismotter_Stage02"
             },
@@ -23516,14 +23516,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9417165120442709,
+              "transparentFraction": 0.869757334391276,
               "visibleBounds": [
-                221,
-                557,
-                549,
-                828
+                173,
+                484,
+                594,
+                831
               ],
-              "sha256": "fd19072fbd13055e48ac0d77c584ca813740859e612d893b60691ecdc4eb2c58",
+              "sha256": "adeb9188fd79e762160c278c6d93b9bfb4608f8aa9d0073ff50f72768068b79d",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_2/front.png",
               "spriteName": "prismotter_Stage02"
             },
@@ -23535,14 +23535,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9417165120442709,
+              "transparentFraction": 0.869757334391276,
               "visibleBounds": [
-                221,
-                557,
-                549,
-                828
+                173,
+                484,
+                594,
+                831
               ],
-              "sha256": "fd19072fbd13055e48ac0d77c584ca813740859e612d893b60691ecdc4eb2c58",
+              "sha256": "adeb9188fd79e762160c278c6d93b9bfb4608f8aa9d0073ff50f72768068b79d",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_2/front.png",
               "spriteName": "prismotter_Stage02"
             }
@@ -23552,8 +23552,8 @@
           "stage": 3,
           "isFinal": false,
           "evolvesTo": 4,
-          "name": "Prismotter",
-          "title": "Shard Skimmer",
+          "name": "Prismtail",
+          "title": "Iridescent Tails",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_3/front.png",
@@ -23569,14 +23569,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.8866958618164062,
+              "transparentFraction": 0.7879498799641927,
               "visibleBounds": [
-                155,
-                446,
-                613,
-                828
+                85,
+                430,
+                682,
+                832
               ],
-              "sha256": "d10e870b50a4c64e63929e5efa1d1b2e61d1c3a9911956c2a0ed8ddbb05f43ec",
+              "sha256": "74fa54b0f808f1dab1f744a301d4a02dd102b64b1ac8a58a4c470e9b62f4e340",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_3/front.png",
               "spriteName": "prismotter_Stage03"
             },
@@ -23588,14 +23588,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.8866958618164062,
+              "transparentFraction": 0.7879498799641927,
               "visibleBounds": [
-                155,
-                446,
-                613,
-                828
+                85,
+                430,
+                682,
+                832
               ],
-              "sha256": "d10e870b50a4c64e63929e5efa1d1b2e61d1c3a9911956c2a0ed8ddbb05f43ec",
+              "sha256": "74fa54b0f808f1dab1f744a301d4a02dd102b64b1ac8a58a4c470e9b62f4e340",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_3/front.png",
               "spriteName": "prismotter_Stage03"
             },
@@ -23607,14 +23607,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.8866958618164062,
+              "transparentFraction": 0.7879498799641927,
               "visibleBounds": [
-                155,
-                446,
-                613,
-                828
+                85,
+                430,
+                682,
+                832
               ],
-              "sha256": "d10e870b50a4c64e63929e5efa1d1b2e61d1c3a9911956c2a0ed8ddbb05f43ec",
+              "sha256": "74fa54b0f808f1dab1f744a301d4a02dd102b64b1ac8a58a4c470e9b62f4e340",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_3/front.png",
               "spriteName": "prismotter_Stage03"
             }
@@ -23765,8 +23765,8 @@
           }
         }
       ],
-      "name": "Prismotter",
-      "identitySource": "tools/artwork/common-world-families/clearpane-terraces.png",
+      "name": "Prismtail",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-glass-grid/crystal-evolution-families.png",
       "element": "glass",
       "worldId": "clearpane-terraces"
     },
@@ -28754,6 +28754,914 @@
       "element": "terra",
       "name": "Sandcoil",
       "worldId": "terra-crown-badlands"
+    },
+    {
+      "id": "glasswing",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Glasswing",
+          "title": "Pane Flutter",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glasswing/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glasswing/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glasswing/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9011878967285156,
+              "visibleBounds": [
+                203,
+                523,
+                565,
+                832
+              ],
+              "sha256": "a2b9071f4a8adb9590daa7e25010335e10e6e5dcd2bd43e9174ae2813f89eed7",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glasswing/stage_1/front.png",
+              "spriteName": "glasswing_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9011878967285156,
+              "visibleBounds": [
+                203,
+                523,
+                565,
+                832
+              ],
+              "sha256": "a2b9071f4a8adb9590daa7e25010335e10e6e5dcd2bd43e9174ae2813f89eed7",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glasswing/stage_1/front.png",
+              "spriteName": "glasswing_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9011878967285156,
+              "visibleBounds": [
+                203,
+                523,
+                565,
+                832
+              ],
+              "sha256": "a2b9071f4a8adb9590daa7e25010335e10e6e5dcd2bd43e9174ae2813f89eed7",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glasswing/stage_1/front.png",
+              "spriteName": "glasswing_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Glasswing",
+          "title": "Iridescent Wing",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glasswing/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glasswing/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glasswing/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8645528157552084,
+              "visibleBounds": [
+                147,
+                437,
+                621,
+                832
+              ],
+              "sha256": "17f051f6f0c34bb12cd1c1e7afa727380b23b8f6a199f2c10c395cdd1876302e",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glasswing/stage_2/front.png",
+              "spriteName": "glasswing_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8645528157552084,
+              "visibleBounds": [
+                147,
+                437,
+                621,
+                832
+              ],
+              "sha256": "17f051f6f0c34bb12cd1c1e7afa727380b23b8f6a199f2c10c395cdd1876302e",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glasswing/stage_2/front.png",
+              "spriteName": "glasswing_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8645528157552084,
+              "visibleBounds": [
+                147,
+                437,
+                621,
+                832
+              ],
+              "sha256": "17f051f6f0c34bb12cd1c1e7afa727380b23b8f6a199f2c10c395cdd1876302e",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glasswing/stage_2/front.png",
+              "spriteName": "glasswing_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Glasswing",
+          "title": "Prism Monarch",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glasswing/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glasswing/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glasswing/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7648480733235677,
+              "visibleBounds": [
+                60,
+                379,
+                708,
+                833
+              ],
+              "sha256": "6fed493c3b9d636ecb13ec03e4a2502eb250f38d32fdf0487a638e2c9804e1c2",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glasswing/stage_3/front.png",
+              "spriteName": "glasswing_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7648480733235677,
+              "visibleBounds": [
+                60,
+                379,
+                708,
+                833
+              ],
+              "sha256": "6fed493c3b9d636ecb13ec03e4a2502eb250f38d32fdf0487a638e2c9804e1c2",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glasswing/stage_3/front.png",
+              "spriteName": "glasswing_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7648480733235677,
+              "visibleBounds": [
+                60,
+                379,
+                708,
+                833
+              ],
+              "sha256": "6fed493c3b9d636ecb13ec03e4a2502eb250f38d32fdf0487a638e2c9804e1c2",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glasswing/stage_3/front.png",
+              "spriteName": "glasswing_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "glass",
+      "name": "Glasswing",
+      "worldId": "clearpane-terraces",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-glass-grid/crystal-evolution-families.png"
+    },
+    {
+      "id": "sharddrake",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Sharddrake",
+          "title": "Shard Hatchling",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sharddrake/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sharddrake/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sharddrake/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.918738047281901,
+              "visibleBounds": [
+                208,
+                531,
+                560,
+                832
+              ],
+              "sha256": "3345e7e7d5e14f02d062478814263b8ed468e93aa0d51198ef909d4e2a13ecca",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sharddrake/stage_1/front.png",
+              "spriteName": "sharddrake_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.918738047281901,
+              "visibleBounds": [
+                208,
+                531,
+                560,
+                832
+              ],
+              "sha256": "3345e7e7d5e14f02d062478814263b8ed468e93aa0d51198ef909d4e2a13ecca",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sharddrake/stage_1/front.png",
+              "spriteName": "sharddrake_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.918738047281901,
+              "visibleBounds": [
+                208,
+                531,
+                560,
+                832
+              ],
+              "sha256": "3345e7e7d5e14f02d062478814263b8ed468e93aa0d51198ef909d4e2a13ecca",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sharddrake/stage_1/front.png",
+              "spriteName": "sharddrake_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Sharddrake",
+          "title": "Faceted Drake",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sharddrake/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sharddrake/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sharddrake/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8574956258138021,
+              "visibleBounds": [
+                145,
+                460,
+                622,
+                831
+              ],
+              "sha256": "1c7e263cac21b27ffd05ffb9adddee6d31eab400bcaf89e3421b4ee7afe3ac81",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sharddrake/stage_2/front.png",
+              "spriteName": "sharddrake_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8574956258138021,
+              "visibleBounds": [
+                145,
+                460,
+                622,
+                831
+              ],
+              "sha256": "1c7e263cac21b27ffd05ffb9adddee6d31eab400bcaf89e3421b4ee7afe3ac81",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sharddrake/stage_2/front.png",
+              "spriteName": "sharddrake_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8574956258138021,
+              "visibleBounds": [
+                145,
+                460,
+                622,
+                831
+              ],
+              "sha256": "1c7e263cac21b27ffd05ffb9adddee6d31eab400bcaf89e3421b4ee7afe3ac81",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sharddrake/stage_2/front.png",
+              "spriteName": "sharddrake_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Sharddrake",
+          "title": "Shardcrown Drake",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sharddrake/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sharddrake/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sharddrake/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7709299723307291,
+              "visibleBounds": [
+                49,
+                402,
+                718,
+                831
+              ],
+              "sha256": "97d9f9cf131d8fdf6563713dcc869572351c98c537c4ee0232cccd392c3cc940",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sharddrake/stage_3/front.png",
+              "spriteName": "sharddrake_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7709299723307291,
+              "visibleBounds": [
+                49,
+                402,
+                718,
+                831
+              ],
+              "sha256": "97d9f9cf131d8fdf6563713dcc869572351c98c537c4ee0232cccd392c3cc940",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sharddrake/stage_3/front.png",
+              "spriteName": "sharddrake_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7709299723307291,
+              "visibleBounds": [
+                49,
+                402,
+                718,
+                831
+              ],
+              "sha256": "97d9f9cf131d8fdf6563713dcc869572351c98c537c4ee0232cccd392c3cc940",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sharddrake/stage_3/front.png",
+              "spriteName": "sharddrake_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "glass",
+      "name": "Sharddrake",
+      "worldId": "clearpane-terraces",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-glass-grid/crystal-evolution-families.png"
+    },
+    {
+      "id": "gleamgecko",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Gleamgecko",
+          "title": "Glassling",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/gleamgecko/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/gleamgecko/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/gleamgecko/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9307568868001302,
+              "visibleBounds": [
+                214,
+                594,
+                553,
+                831
+              ],
+              "sha256": "82152cc644a53e83198afea396e0f52d943e1dd4493f1eb18e17fa13b737a448",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/gleamgecko/stage_1/front.png",
+              "spriteName": "gleamgecko_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9307568868001302,
+              "visibleBounds": [
+                214,
+                594,
+                553,
+                831
+              ],
+              "sha256": "82152cc644a53e83198afea396e0f52d943e1dd4493f1eb18e17fa13b737a448",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/gleamgecko/stage_1/front.png",
+              "spriteName": "gleamgecko_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9307568868001302,
+              "visibleBounds": [
+                214,
+                594,
+                553,
+                831
+              ],
+              "sha256": "82152cc644a53e83198afea396e0f52d943e1dd4493f1eb18e17fa13b737a448",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/gleamgecko/stage_1/front.png",
+              "spriteName": "gleamgecko_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Gleamgecko",
+          "title": "Gleam Climber",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/gleamgecko/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/gleamgecko/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/gleamgecko/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8826751708984375,
+              "visibleBounds": [
+                159,
+                526,
+                609,
+                832
+              ],
+              "sha256": "af7dd88eed68c70a6f8bdedb7f09f3e3f827cb708e91d9c42a6cd11ecaa8443c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/gleamgecko/stage_2/front.png",
+              "spriteName": "gleamgecko_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8826751708984375,
+              "visibleBounds": [
+                159,
+                526,
+                609,
+                832
+              ],
+              "sha256": "af7dd88eed68c70a6f8bdedb7f09f3e3f827cb708e91d9c42a6cd11ecaa8443c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/gleamgecko/stage_2/front.png",
+              "spriteName": "gleamgecko_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8826751708984375,
+              "visibleBounds": [
+                159,
+                526,
+                609,
+                832
+              ],
+              "sha256": "af7dd88eed68c70a6f8bdedb7f09f3e3f827cb708e91d9c42a6cd11ecaa8443c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/gleamgecko/stage_2/front.png",
+              "spriteName": "gleamgecko_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Gleamgecko",
+          "title": "Prism Gecko",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/gleamgecko/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/gleamgecko/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/gleamgecko/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8033676147460938,
+              "visibleBounds": [
+                89,
+                461,
+                678,
+                832
+              ],
+              "sha256": "93a2e69c5e695dd366ecf0caa42759ec01c1ed7d313c81a49d22dcfc04bf9f99",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/gleamgecko/stage_3/front.png",
+              "spriteName": "gleamgecko_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8033676147460938,
+              "visibleBounds": [
+                89,
+                461,
+                678,
+                832
+              ],
+              "sha256": "93a2e69c5e695dd366ecf0caa42759ec01c1ed7d313c81a49d22dcfc04bf9f99",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/gleamgecko/stage_3/front.png",
+              "spriteName": "gleamgecko_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8033676147460938,
+              "visibleBounds": [
+                89,
+                461,
+                678,
+                832
+              ],
+              "sha256": "93a2e69c5e695dd366ecf0caa42759ec01c1ed7d313c81a49d22dcfc04bf9f99",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/gleamgecko/stage_3/front.png",
+              "spriteName": "gleamgecko_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "glass",
+      "name": "Gleamgecko",
+      "worldId": "clearpane-terraces",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-glass-grid/crystal-evolution-families.png"
+    },
+    {
+      "id": "coilglass",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Coilglass",
+          "title": "Clearcoil",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilglass/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilglass/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilglass/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8936627705891927,
+              "visibleBounds": [
+                219,
+                461,
+                549,
+                831
+              ],
+              "sha256": "7227bac8f3548fe9621ab02055fb1eb23c8016afc41e74c2ce6bb9370e99ccf5",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilglass/stage_1/front.png",
+              "spriteName": "coilglass_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8936627705891927,
+              "visibleBounds": [
+                219,
+                461,
+                549,
+                831
+              ],
+              "sha256": "7227bac8f3548fe9621ab02055fb1eb23c8016afc41e74c2ce6bb9370e99ccf5",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilglass/stage_1/front.png",
+              "spriteName": "coilglass_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8936627705891927,
+              "visibleBounds": [
+                219,
+                461,
+                549,
+                831
+              ],
+              "sha256": "7227bac8f3548fe9621ab02055fb1eb23c8016afc41e74c2ce6bb9370e99ccf5",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilglass/stage_1/front.png",
+              "spriteName": "coilglass_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Coilglass",
+          "title": "Prismatic Coil",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilglass/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilglass/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilglass/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8203862508138021,
+              "visibleBounds": [
+                161,
+                373,
+                607,
+                832
+              ],
+              "sha256": "7b37075db3eb5e4885dd6c7039fb5fb834195c7fa787fd9b6d48fced931a0d9b",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilglass/stage_2/front.png",
+              "spriteName": "coilglass_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8203862508138021,
+              "visibleBounds": [
+                161,
+                373,
+                607,
+                832
+              ],
+              "sha256": "7b37075db3eb5e4885dd6c7039fb5fb834195c7fa787fd9b6d48fced931a0d9b",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilglass/stage_2/front.png",
+              "spriteName": "coilglass_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8203862508138021,
+              "visibleBounds": [
+                161,
+                373,
+                607,
+                832
+              ],
+              "sha256": "7b37075db3eb5e4885dd6c7039fb5fb834195c7fa787fd9b6d48fced931a0d9b",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilglass/stage_2/front.png",
+              "spriteName": "coilglass_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Coilglass",
+          "title": "Glass Serpent",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilglass/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilglass/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilglass/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.702386220296224,
+              "visibleBounds": [
+                67,
+                301,
+                701,
+                831
+              ],
+              "sha256": "d8ba0fd8a0f3b860f368a962c51c4d83aa8e7094059be715c712bfca42a9cd35",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilglass/stage_3/front.png",
+              "spriteName": "coilglass_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.702386220296224,
+              "visibleBounds": [
+                67,
+                301,
+                701,
+                831
+              ],
+              "sha256": "d8ba0fd8a0f3b860f368a962c51c4d83aa8e7094059be715c712bfca42a9cd35",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilglass/stage_3/front.png",
+              "spriteName": "coilglass_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.702386220296224,
+              "visibleBounds": [
+                67,
+                301,
+                701,
+                831
+              ],
+              "sha256": "d8ba0fd8a0f3b860f368a962c51c4d83aa8e7094059be715c712bfca42a9cd35",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilglass/stage_3/front.png",
+              "spriteName": "coilglass_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "glass",
+      "name": "Coilglass",
+      "worldId": "clearpane-terraces",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-glass-grid/crystal-evolution-families.png"
     }
   ],
   "elementExpansion": {

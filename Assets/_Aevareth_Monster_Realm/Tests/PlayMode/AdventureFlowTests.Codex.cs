@@ -18,12 +18,13 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
+        private const int PublicCodexCount = 73;
         private Touchscreen _scrollTouch;
         private Component CodexView()=>SceneComponent<MonsterCodexView>();
         private object CodexValue(string name)=>CodexView().GetType().GetProperty(name).GetValue(CodexView());
         [UnityTest] public IEnumerator ThreeStagesAppearInHomeAndCodexWithoutChangingProgress()
         {
-            string[] ids = { "coilfin", "mosshellet" };
+            string[] ids = { "coilfin", "mosshellet", "glasswing", "sharddrake", "prismotter", "gleamgecko", "coilglass" };
             string captured = string.Join(",", ids.Select(id => "\"" + id + "\""));
             string experience = string.Join(",", ids.Select(id => "{\"monsterId\":\"" + id + "\",\"experience\":" + MonsterGrowth.ExperienceForLevel(100) + "}"));
             File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"activeMonsterId\":\"coilfin\",\"capturedMonsterIds\":[" + captured + "],\"monsterExperience\":[" + experience + "]}");
@@ -40,19 +41,7 @@ namespace Aevareth.Tests.PlayMode
                 var monster = Resources.FindObjectsOfTypeAll<MonsterDefinition>().First(item => item.Id == ids[family]);
                 for (int stage = 1; stage <= MonsterGrowth.MaxEvolutionStage; stage++)
                 {
-                    var button = FindButton("CodexForm_" + stage);
-                    var scroll = button.GetComponentInParent<ScrollRect>();
-                    Assert.That(scroll, Is.Not.Null);
-                    Canvas.ForceUpdateCanvases();
-                    var viewport = scroll.viewport;
-                    var bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(viewport, button.transform);
-                    float travel = scroll.content.rect.height - viewport.rect.height;
-                    scroll.StopMovement();
-                    if (travel > 0f)
-                        scroll.verticalNormalizedPosition = Mathf.Clamp01(scroll.verticalNormalizedPosition +
-                            (bounds.center.y - viewport.rect.center.y) / travel);
-                    yield return null;
-                    yield return Click(button);
+                    yield return ClickCodexForm(stage);
                     var art = FindComponent<Image>("CodexMonsterArt");
                     Assert.That(art.sprite, Is.SameAs(monster.EvolutionFront[stage - 1]), ids[family] + " stage " + stage);
                     Assert.That(art.color, Is.EqualTo(Color.white), "Owned stages retain their visible artwork.");
@@ -66,18 +55,18 @@ namespace Aevareth.Tests.PlayMode
                 if (ids[family] == "coilfin") yield return CaptureSanctuaryCodex("coilfin-stage-3.png");
                 yield return Click(FindButton("CodexDetailBack"));
             }
-            Assert.That(previews, Is.EqualTo(6));
+            Assert.That(previews, Is.EqualTo(ids.Length * 3));
             Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(world));
             Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profile));
         }
         [UnityTest] public IEnumerator CodexFullCatalogAndProducedFormPreviewsLeaveEverySaveUnchanged()
         {
-            File.WriteAllText(WorldPath,"{\"version\":10,\"seenMonsterIds\":[\"aquafin\"],\"capturedMonsterIds\":[\"leafkit\"]}");yield return LoadScene(HomePath);
+            File.WriteAllText(WorldPath,"{\"version\":10,\"seenMonsterIds\":[\"aquafin\",\"flampio\"],\"capturedMonsterIds\":[\"leafkit\"]}");yield return LoadScene(HomePath);
             string world=File.ReadAllText(WorldPath),profile=File.ReadAllText(ProfilePath);yield return CaptureSanctuaryCodex("sanctuary-home-native.png");
-            yield return Click(FindButton("MonsterCodexButton"));Assert.That(CodexValue("IsOpen"),Is.True);Assert.That(CodexValue("ResultCount"),Is.EqualTo(69));
+            yield return Click(FindButton("MonsterCodexButton"));Assert.That(CodexValue("IsOpen"),Is.True);Assert.That(CodexValue("ResultCount"),Is.EqualTo(PublicCodexCount));
             AssertRetiredUiUnavailable("CodexCloseButton","CodexSearch","CodexClearSearch","CodexFilterToggle","CodexElementFilter","CodexDiscoveryFilter");
             yield return CaptureSanctuaryCodex("codex-grid-native.png");yield return RevealCodexEntry("flampio");yield return Click(FindButton("CodexEntry_flampio"));
-            Assert.That(CodexValue("IsDetailOpen"),Is.True);yield return Click(FindButton("CodexForm_2"));
+            Assert.That(CodexValue("IsDetailOpen"),Is.True);yield return ClickCodexForm(2);
             var definition=Resources.FindObjectsOfTypeAll<MonsterDefinition>().First(m=>m.Id=="flampio");
             Assert.That(FindComponent<Image>("CodexMonsterArt").sprite,Is.SameAs(definition.GetFrontForLevel(10)));
             Assert.That(FindComponent<Image>("CodexMonsterArt").color,Is.EqualTo(Color.black));
@@ -119,12 +108,12 @@ namespace Aevareth.Tests.PlayMode
             File.WriteAllText(WorldPath,"{\"version\":10}");yield return LoadScene(HomePath);string saved=File.ReadAllText(WorldPath),profile=File.ReadAllText(ProfilePath);
             yield return Click(FindButton("MonsterCodexButton"));
             System.Func<Button[]> cards=()=>CodexView().GetComponentsInChildren<Button>(true).Where(b=>b.name.StartsWith("CodexEntry_",StringComparison.Ordinal)).ToArray();
-            Button[] original=cards();Assert.That(original.Length,Is.EqualTo(69));var list=FindComponent<ScrollRect>("Codex Monster Scroll");list.verticalNormalizedPosition=0;yield return null;
+            Button[] original=cards();Assert.That(original.Length,Is.EqualTo(PublicCodexCount));var list=FindComponent<ScrollRect>("Codex Monster Scroll");list.verticalNormalizedPosition=0;yield return null;
             Assert.That(cards(),Is.EqualTo(original));AssertRetiredUiUnavailable("CodexSearch","CodexClearSearch","CodexFilterToggle");
             yield return RevealCodexEntry("aquafin");yield return Click(FindButton("CodexEntry_aquafin"));
             Assert.That(FindText("CodexDetailTitle").text,Is.EqualTo("Unknown creature"));yield return CaptureSanctuaryCodex("codex-unknown-native.png");
             _keyboard=InputSystem.AddDevice<Keyboard>();yield return PressCollectionKey(Key.Escape);
-            Assert.That(CodexValue("ResultCount"),Is.EqualTo(69));Assert.That(cards(),Is.EqualTo(original));
+            Assert.That(CodexValue("ResultCount"),Is.EqualTo(PublicCodexCount));Assert.That(cards(),Is.EqualTo(original));
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }
         [UnityTest] public IEnumerator CodexRetiredFiltersAreUnavailableAndEscapeClosesOnlyTheTopDetail()
@@ -143,8 +132,8 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(FindButton("MonsterCodexButton"));CodexView().gameObject.SetActive(false);yield return null;
             Assert.That(UnityEngine.Object.FindAnyObjectByType<HomeScreen>().IsCollectionOpen,Is.False);
             Assert.That(FindObject("Monster Collection").GetComponent<ScrollRect>().enabled,Is.True);
-            yield return Click(FindButton("MonsterCodexButton"));Assert.That(CodexValue("ResultCount"),Is.EqualTo(69));
-            Assert.That(CodexView().GetComponentsInChildren<MonsterCodexCard>(true).Length,Is.EqualTo(69));Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
+            yield return Click(FindButton("MonsterCodexButton"));Assert.That(CodexValue("ResultCount"),Is.EqualTo(PublicCodexCount));
+            Assert.That(CodexView().GetComponentsInChildren<MonsterCodexCard>(true).Length,Is.EqualTo(PublicCodexCount));Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
         }
         [UnityTest] public IEnumerator CodexEndOfListAndSkillFocusRevealAndCancelRestoreExactOffset()
         {
@@ -217,7 +206,7 @@ namespace Aevareth.Tests.PlayMode
             string saved=File.ReadAllText(WorldPath),profile=File.ReadAllText(ProfilePath);yield return Click(FindButton("MonsterCodexButton"));
             var search=FindComponent<InputField>("CodexSearch");Assert.That(search.gameObject.activeInHierarchy,Is.False);Assert.That(search.isFocused,Is.False);
             AssertRetiredUiUnavailable("CodexSearch","CodexFilterToggle","CodexCloseButton");
-            InputSystem.QueueTextEvent(_keyboard,'x');yield return null;Assert.That(search.text,Is.Empty);Assert.That(CodexValue("ResultCount"),Is.EqualTo(69));
+            InputSystem.QueueTextEvent(_keyboard,'x');yield return null;Assert.That(search.text,Is.Empty);Assert.That(CodexValue("ResultCount"),Is.EqualTo(PublicCodexCount));
             yield return PressCollectionKey(Key.Escape);Assert.That(CodexValue("IsOpen"),Is.False);Assert.That(SceneComponent<HomeScreen>().IsCollectionOpen,Is.False);
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }
@@ -307,6 +296,22 @@ namespace Aevareth.Tests.PlayMode
 
         private static IEnumerator RevealCodexEntry(string id)
         {EventSystem.current.SetSelectedGameObject(FindButton("CodexEntry_"+id).gameObject);yield return null;yield return null;Canvas.ForceUpdateCanvases();}
+        private IEnumerator ClickCodexForm(int stage)
+        {
+            var button = FindButton("CodexForm_" + stage);
+            var scroll = button.GetComponentInParent<ScrollRect>();
+            Assert.That(scroll, Is.Not.Null);
+            Canvas.ForceUpdateCanvases();
+            var viewport = scroll.viewport;
+            var bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(viewport, button.transform);
+            float travel = scroll.content.rect.height - viewport.rect.height;
+            scroll.StopMovement();
+            if (travel > 0f)
+                scroll.verticalNormalizedPosition = Mathf.Clamp01(scroll.verticalNormalizedPosition +
+                    (bounds.center.y - viewport.rect.center.y) / travel);
+            yield return null;
+            yield return Click(button);
+        }
         private IEnumerator ClickCodexControl(Selectable control)
         {
             Canvas.ForceUpdateCanvases();var rect=(RectTransform)control.transform;Canvas canvas=control.GetComponentInParent<Canvas>();

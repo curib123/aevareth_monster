@@ -16,22 +16,32 @@ namespace Aevareth.Editor
 {
     public static partial class MonsterCanonicalSpriteAuthoring
     {
+        internal static readonly string[] LandRosterIds = { "shalecrest", "siltwhisk", "dunelarva", "relicub", "dawnfen" };
+        internal static readonly string[] GlassRosterIds = { "glasswing", "sharddrake", "prismotter", "gleamgecko", "coilglass" };
+
         [MenuItem("Tools/Aevareth/Monsters/Bind Terra Crown Land Roster Presentation")]
         public static void BindLandRosterPresentation()
+            => BindWorldRosterPresentation(MapElement.Land, LandRosterIds, "shalecrest",
+                new[] { "Dunebloom", "Siltwhisk", "Duskjackal", "Ambercrest", "Sandcoil" });
+
+        [MenuItem("Tools/Aevareth/Monsters/Bind Clearpane Glass Roster Presentation")]
+        public static void BindGlassRosterPresentation()
+            => BindWorldRosterPresentation(MapElement.Glass, GlassRosterIds, "prismotter",
+                new[] { "Glasswing", "Sharddrake", "Prismtail", "Gleamgecko", "Coilglass" });
+
+        private static void BindWorldRosterPresentation(MapElement element, string[] ids, string originalId, string[] names)
         {
             RequireClosedBatch();
             const string definitions = Root + "Data/Adventure/Monsters/";
-            string[] ids = { "shalecrest", "siltwhisk", "dunelarva", "relicub", "dawnfen" };
-            string[] names = { "Dunebloom", "Siltwhisk", "Duskjackal", "Ambercrest", "Sandcoil" };
             var families = new List<Family>();
             for (int index = 0; index < ids.Length; index++)
             {
                 string id = ids[index], path = definitions + id + ".asset";
                 var definition = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(path);
                 if (definition == null || definition.Id != id || definition.DisplayName != names[index] ||
-                    definition.IsRetired || definition.Element != MapElement.Land ||
+                    definition.IsRetired || definition.Element != element ||
                     definition.GetEvolutionStage(MonsterGrowth.MaxLevel) != MonsterGrowth.MaxEvolutionStage)
-                    throw new InvalidOperationException("Import the prepared Terra Crown monster definition: " + id);
+                    throw new InvalidOperationException("Import the prepared " + element + " monster definition: " + id);
                 var stages = new List<Stage>();
                 for (int stage = 1; stage <= MonsterGrowth.MaxEvolutionStage; stage++)
                 {
@@ -52,17 +62,17 @@ namespace Aevareth.Editor
                 Root + "Prefabs/UI/Components/AevarethCelestialMonsterCard.prefab",
                 Root + "Prefabs/UI/Components/AevarethGildedMonsterCard.prefab"
             }).ToArray();
-            string[] addedPaths = families.Skip(1).Select(family => family.definitionPath).ToArray();
+            string[] addedPaths = families.Where(family => family.id != originalId).Select(family => family.definitionPath).ToArray();
             string[] addedGuids = addedPaths.Select(path => AssetDatabase.AssetPathToGUID(path)).ToArray();
             if (addedGuids.Distinct(StringComparer.Ordinal).Count() != addedGuids.Length ||
                 addedGuids.Where((guid, i) => string.IsNullOrEmpty(guid) || guid.Length != 32 ||
                     AssetDatabase.GUIDToAssetPath(guid) != addedPaths[i]).Any())
-                throw new InvalidOperationException("The four new Land definitions need distinct imported asset GUIDs.");
+                throw new InvalidOperationException("The new " + element + " definitions need distinct imported asset GUIDs.");
             var prior = new HashSet<string>(AssetDatabase.FindAssets("t:MonsterDefinition", new[] { definitions.TrimEnd('/') })
                 .Except(addedGuids, StringComparer.Ordinal), StringComparer.Ordinal);
             const string atlasPath = AtlasRoot + "element-expansion-01.spriteatlas";
 
-            string archive = Path.Combine(JourneySavePaths.DirectoryPath, "land-presentation-" + Guid.NewGuid().ToString("N"));
+            string archive = Path.Combine(JourneySavePaths.DirectoryPath, element.ToString().ToLowerInvariant() + "-presentation-" + Guid.NewGuid().ToString("N"));
             var archived = new Dictionary<string, string>(StringComparer.Ordinal);
             foreach (string path in catalogPaths.Concat(new[] { MonsterStageSizingAuthoring.PolicyPath, atlasPath }))
                 Archive(path, archive, archived);
@@ -74,9 +84,9 @@ namespace Aevareth.Editor
                 var admission = new Admission { Manifest = new Manifest { families = families.ToArray() } };
                 RefreshBoundsAndSizing(admission, archive, archived, modified, presentations);
                 for (int i = 0; i < catalogPaths.Length; i++)
-                    BindLandCatalog(catalogPaths[i], prior, addedGuids, i == 2 ? 1 : 4);
-                BindLandAtlas(atlasPath, families);
-                Debug.Log("TERRA_CROWN_PRESENTATION_BOUND families=" + families.Count + "; forms=" + families.Sum(family => family.stageCount));
+                    BindWorldRosterCatalog(catalogPaths[i], prior, addedGuids, i == 2 ? 1 : 4);
+                BindWorldRosterAtlas(atlasPath, families);
+                Debug.Log("WORLD_ROSTER_PRESENTATION_BOUND element=" + element + "; families=" + families.Count + "; forms=" + families.Sum(family => family.stageCount));
             }
             catch
             {
@@ -89,16 +99,24 @@ namespace Aevareth.Editor
             finally { StartupSceneBuilder.RestoreScenes(setup); }
         }
 
-        private static void BindLandCatalog(string path, HashSet<string> prior, string[] added, int expectedOwners)
+        private static void BindWorldRosterCatalog(string path, HashSet<string> prior, string[] added, int expectedOwners)
         {
             const string arrays = @"(?m)^(?<header>  (_monsterCatalog|_catalog|_monsters):(?<eol>\r?\n))(?<rows>(?:  - [^\r\n]+\r?\n)+)";
             const string row = @"(?m)^  - \{fileID: (?:11400000, guid: (?<guid>[a-f0-9]{32}), type: 2|0)\}\r?\n";
+            var complete = new HashSet<string>(prior, StringComparer.Ordinal);
+            complete.UnionWith(added);
             int owners = 0;
             string before = File.ReadAllText(path);
             string updated = Regex.Replace(before, arrays, catalog =>
             {
                 string content = catalog.Groups["rows"].Value;
                 var entries = Regex.Matches(content, row).Cast<Match>().ToArray();
+                if (entries.Length == complete.Count && entries.Sum(entry => entry.Length) == content.Length &&
+                    complete.SetEquals(entries.Select(entry => entry.Groups["guid"].Value)))
+                {
+                    owners++;
+                    return catalog.Value;
+                }
                 if (entries.Length < prior.Count || !prior.SetEquals(entries.Take(prior.Count).Select(entry => entry.Groups["guid"].Value)))
                     return catalog.Value;
                 if (entries.Sum(entry => entry.Length) != content.Length ||
@@ -119,7 +137,7 @@ namespace Aevareth.Editor
             AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport | ImportAssetOptions.ForceUpdate);
         }
 
-        private static void BindLandAtlas(string path, List<Family> families)
+        private static void BindWorldRosterAtlas(string path, List<Family> families)
         {
             var atlas = AssetDatabase.LoadAssetAtPath<SpriteAtlas>(path);
             if (atlas == null) throw new InvalidOperationException("The shared expansion monster atlas is missing.");

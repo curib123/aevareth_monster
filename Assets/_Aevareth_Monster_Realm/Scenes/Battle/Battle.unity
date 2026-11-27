@@ -2672,6 +2672,21 @@ MonoBehaviour:
   - {fileID: 21300000, guid: cd3c7c60029791a45b6f737ebe4fa2ac, type: 3}
   - {fileID: 21300000, guid: 5489899a3b801364b836b81c69b2b93b, type: 3}
   - {fileID: 21300000, guid: 9fe171a68a8b73645b5ecac17779e388, type: 3}
+  - {fileID: 21300000, guid: dc2eefe7e0974065a60e650f70bfed55, type: 3}
+  - {fileID: 21300000, guid: a0a817badf024963beb6cd6220dcb278, type: 3}
+  - {fileID: 21300000, guid: 3dd1008bf12a4b12bd64782bd146d277, type: 3}
+  - {fileID: 21300000, guid: 4a1677b9d48f47eeb91f6cc06cf3f1e7, type: 3}
+  - {fileID: 21300000, guid: 3cc3e96fe85a40628d5816d6c07f8344, type: 3}
+  - {fileID: 21300000, guid: 10515fa76aa04356b2d156219017edbc, type: 3}
+  - {fileID: 21300000, guid: fbb960e9f7f9c9146a94cea1aa218464, type: 3}
+  - {fileID: 21300000, guid: 11538312233ddef489bcc794c7f7df98, type: 3}
+  - {fileID: 21300000, guid: c8624a9564bd05e4a98db023f7e02233, type: 3}
+  - {fileID: 21300000, guid: 17de33f9da504c149de628776370b9d4, type: 3}
+  - {fileID: 21300000, guid: 83521b0607a34484abae8f1c86edef09, type: 3}
+  - {fileID: 21300000, guid: c03e851f8ee744578d6a37a09af6ba83, type: 3}
+  - {fileID: 21300000, guid: 2587657888024be1adf5ff2bd367940a, type: 3}
+  - {fileID: 21300000, guid: dddb644fc3574f00b71809a81c035de6, type: 3}
+  - {fileID: 21300000, guid: 65af97c7ae4248b18939603571325314, type: 3}
   _visibleRects:
   - serializedVersion: 2
     x: 0.0703125
@@ -4248,6 +4263,81 @@ MonoBehaviour:
     y: 0.1953125
     width: 0.9010417
     height: 0.7167969
+  - serializedVersion: 2
+    x: 0.26953125
+    y: 0.19140625
+    width: 0.4609375
+    height: 0.29492188
+  - serializedVersion: 2
+    x: 0.19661458
+    y: 0.19140625
+    width: 0.6067709
+    height: 0.37890625
+  - serializedVersion: 2
+    x: 0.08203125
+    y: 0.19140625
+    width: 0.83463544
+    height: 0.4345703
+  - serializedVersion: 2
+    x: 0.2747396
+    y: 0.19140625
+    width: 0.45052084
+    height: 0.28710938
+  - serializedVersion: 2
+    x: 0.19401042
+    y: 0.19140625
+    width: 0.6119791
+    height: 0.35546875
+  - serializedVersion: 2
+    x: 0.069010414
+    y: 0.19140625
+    width: 0.8619791
+    height: 0.41308594
+  - serializedVersion: 2
+    x: 0.28515625
+    y: 0.19140625
+    width: 0.4296875
+    height: 0.29296875
+  - serializedVersion: 2
+    x: 0.22916667
+    y: 0.19140625
+    width: 0.54036456
+    height: 0.33203125
+  - serializedVersion: 2
+    x: 0.114583336
+    y: 0.19140625
+    width: 0.7669271
+    height: 0.38476562
+  - serializedVersion: 2
+    x: 0.28385416
+    y: 0.19140625
+    width: 0.4309896
+    height: 0.22460938
+  - serializedVersion: 2
+    x: 0.2109375
+    y: 0.19140625
+    width: 0.578125
+    height: 0.29101562
+  - serializedVersion: 2
+    x: 0.119791664
+    y: 0.19140625
+    width: 0.7578125
+    height: 0.3544922
+  - serializedVersion: 2
+    x: 0.2890625
+    y: 0.19140625
+    width: 0.421875
+    height: 0.35546875
+  - serializedVersion: 2
+    x: 0.21484375
+    y: 0.19140625
+    width: 0.5703125
+    height: 0.44140625
+  - serializedVersion: 2
+    x: 0.092447914
+    y: 0.19140625
+    width: 0.81640625
+    height: 0.5107422
   _grassEnemyGround: {x: 805, y: 1205}
   _waterEnemyGround: {x: 835, y: 1350}
   _fireEnemyGround: {x: 805, y: 1245}
@@ -4553,6 +4643,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3b534ceed55a2f64aa0bc82e2390e860, type: 2}
   - {fileID: 11400000, guid: cc8a0b207c7e8904183a6bd4795e9fec, type: 2}
   - {fileID: 11400000, guid: 04309ae4c138f8a45aeacdd1d6e43c77, type: 2}
+  - {fileID: 11400000, guid: 2d9866061e6a4470a51465c2daddeff7, type: 2}
+  - {fileID: 11400000, guid: 2759d41a75584ca7b9364f75f66d0a36, type: 2}
+  - {fileID: 11400000, guid: 303183b7f79d4ff6ac294a2db0e138c2, type: 2}
+  - {fileID: 11400000, guid: e48e3514709a45eba5426d248308fc41, type: 2}
   _background: {fileID: 1200143161}
   _enemyArt: {fileID: 354901557}
   _playerArt: {fileID: 1832554568}

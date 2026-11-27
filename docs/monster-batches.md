@@ -281,3 +281,15 @@ Dunebloom keeps the `shalecrest` identity, ownership records, and existing
 campaign boss assignment. Each of the five species has its own repeatable wild
 habitat in the existing Terra Crown course. The habitats use the same active
 stage cap and capture rules as the other wild encounters.
+
+## Clearpane Terraces Glass roster
+
+The uploaded Crystal Evolution Families sheet supplies three stages each for
+Glasswing, Sharddrake, Prismtail, Gleamgecko and Coilglass, from top to bottom.
+The slices use a common scale and baseline on the canonical 768 × 1024 canvas.
+The original sheet, slice receipt, and previous Prismotter artwork and metadata
+are in `tools/artwork/monster-batches/archive/20261127-glass-grid/`.
+
+Prismtail uses the existing `prismotter` ID for ownership and the Clearpane
+campaign challenge. All five species have repeatable wild encounters in the
+Clearpane course.

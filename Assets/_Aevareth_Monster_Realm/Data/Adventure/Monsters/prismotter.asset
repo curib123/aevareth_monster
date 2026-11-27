@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: prismotter
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: prismotter
-  DisplayName: Prismotter
-  FamilyDescription: Prismotter is a prismatic glass otter of the glass element,
-    growing through five distinct forms.
+  DisplayName: Prismtail
+  FamilyDescription: A glass fox with layered, prismatic tails that fan out in the sunlight.
   Element: 16
   UltimateRelicId: 
   SkillProgression:

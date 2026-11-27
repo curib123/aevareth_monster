@@ -149,6 +149,11 @@ namespace Aevareth.Tests.EditMode
         [TestCase("dunelarva", 3)]
         [TestCase("relicub", 2)]
         [TestCase("dawnfen", 3)]
+        [TestCase("glasswing", 1)]
+        [TestCase("sharddrake", 2)]
+        [TestCase("prismotter", 3)]
+        [TestCase("gleamgecko", 2)]
+        [TestCase("coilglass", 3)]
         public void ExpandedFormsHaveSavedBoundsInTheirPresentationOwners(string id, int stage)
         {
             var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/" + id + ".asset");

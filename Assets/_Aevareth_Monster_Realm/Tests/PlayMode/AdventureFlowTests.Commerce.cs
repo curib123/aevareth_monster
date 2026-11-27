@@ -88,7 +88,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest] public IEnumerator CommerceAtlasAndCodexBagRestoreAtlasCameraAndReadOnlyCollection()
         {
             _keyboard=InputSystem.AddDevice<Keyboard>();yield return LoadScene(MapPath);var screen=CurrentMapScreen();var atlas=SceneComponent<WorldSelectionView>();var host=SceneComponent<CommerceHost>();Vector2 camera=atlas.Scroll.content.anchoredPosition;
-            screen.OpenCodex();yield return null;var codex=SceneComponent<MonsterCodexView>();Assert.That(codex.ResultCount,Is.EqualTo(99));string world=File.ReadAllText(WorldPath),profile=File.ReadAllText(ProfilePath);
+            screen.OpenCodex();yield return null;var codex=SceneComponent<MonsterCodexView>();Assert.That(codex.ResultCount,Is.EqualTo(PublicCodexCount));string world=File.ReadAllText(WorldPath),profile=File.ReadAllText(ProfilePath);
             var bag=codex.GetComponentsInChildren<Button>().Single(button=>button.name.EndsWith("Celestial Inventory Bag"));yield return Click(bag);Assert.That(host.IsOpen,Is.True);Assert.That(screen.IsModalOpen,Is.True);Assert.That(codex.IsOpen,Is.True);
             yield return UiAuditRecorder.Capture("commerce-codex-bag");host.Close();yield return null;Assert.That(codex.IsOpen,Is.True);codex.Close();yield return null;
             Assert.That(Vector2.Distance(camera,atlas.Scroll.content.anchoredPosition),Is.LessThan(.1f));Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(world));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));

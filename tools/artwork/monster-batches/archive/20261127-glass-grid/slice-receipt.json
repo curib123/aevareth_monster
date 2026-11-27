@@ -1,0 +1,288 @@
+{
+  "source": "crystal-evolution-families.png",
+  "sha256": "fdfe64224e95debc2fe716e519f32cda815eaf7967460e536e77df4f02384123",
+  "sourceSize": [
+    1086,
+    1448
+  ],
+  "canvasSize": [
+    768,
+    1024
+  ],
+  "bodyAlpha": 16,
+  "edgeRadius": 2,
+  "scale": 1.6,
+  "groundY": 828,
+  "families": [
+    {
+      "id": "glasswing",
+      "name": "Glasswing",
+      "stage": 1,
+      "sourceVisibleBounds": [
+        57,
+        84,
+        279,
+        273
+      ],
+      "canvasVisibleBounds": [
+        207,
+        526,
+        561,
+        828
+      ],
+      "sha256": "a2b9071f4a8adb9590daa7e25010335e10e6e5dcd2bd43e9174ae2813f89eed7"
+    },
+    {
+      "id": "glasswing",
+      "name": "Glasswing",
+      "stage": 2,
+      "sourceVisibleBounds": [
+        325,
+        41,
+        617,
+        284
+      ],
+      "canvasVisibleBounds": [
+        151,
+        440,
+        617,
+        828
+      ],
+      "sha256": "17f051f6f0c34bb12cd1c1e7afa727380b23b8f6a199f2c10c395cdd1876302e"
+    },
+    {
+      "id": "glasswing",
+      "name": "Glasswing",
+      "stage": 3,
+      "sourceVisibleBounds": [
+        653,
+        5,
+        1054,
+        285
+      ],
+      "canvasVisibleBounds": [
+        63,
+        383,
+        704,
+        828
+      ],
+      "sha256": "6fed493c3b9d636ecb13ec03e4a2502eb250f38d32fdf0487a638e2c9804e1c2"
+    },
+    {
+      "id": "sharddrake",
+      "name": "Sharddrake",
+      "stage": 1,
+      "sourceVisibleBounds": [
+        61,
+        374,
+        277,
+        558
+      ],
+      "canvasVisibleBounds": [
+        211,
+        534,
+        557,
+        828
+      ],
+      "sha256": "3345e7e7d5e14f02d062478814263b8ed468e93aa0d51198ef909d4e2a13ecca"
+    },
+    {
+      "id": "sharddrake",
+      "name": "Sharddrake",
+      "stage": 2,
+      "sourceVisibleBounds": [
+        325,
+        332,
+        619,
+        560
+      ],
+      "canvasVisibleBounds": [
+        149,
+        464,
+        619,
+        828
+      ],
+      "sha256": "1c7e263cac21b27ffd05ffb9adddee6d31eab400bcaf89e3421b4ee7afe3ac81"
+    },
+    {
+      "id": "sharddrake",
+      "name": "Sharddrake",
+      "stage": 3,
+      "sourceVisibleBounds": [
+        648,
+        298,
+        1062,
+        562
+      ],
+      "canvasVisibleBounds": [
+        53,
+        405,
+        715,
+        828
+      ],
+      "sha256": "97d9f9cf131d8fdf6563713dcc869572351c98c537c4ee0232cccd392c3cc940"
+    },
+    {
+      "id": "prismotter",
+      "name": "Prismtail",
+      "stage": 1,
+      "sourceVisibleBounds": [
+        53,
+        630,
+        259,
+        818
+      ],
+      "canvasVisibleBounds": [
+        219,
+        528,
+        549,
+        828
+      ],
+      "sha256": "ba390648a19bfa5b8a32a917045453b85a38aeb4ddc941ca6cd5311f51252349"
+    },
+    {
+      "id": "prismotter",
+      "name": "Prismtail",
+      "stage": 2,
+      "sourceVisibleBounds": [
+        341,
+        605,
+        600,
+        818
+      ],
+      "canvasVisibleBounds": [
+        176,
+        488,
+        591,
+        828
+      ],
+      "sha256": "adeb9188fd79e762160c278c6d93b9bfb4608f8aa9d0073ff50f72768068b79d"
+    },
+    {
+      "id": "prismotter",
+      "name": "Prismtail",
+      "stage": 3,
+      "sourceVisibleBounds": [
+        678,
+        571,
+        1047,
+        818
+      ],
+      "canvasVisibleBounds": [
+        88,
+        434,
+        677,
+        828
+      ],
+      "sha256": "74fa54b0f808f1dab1f744a301d4a02dd102b64b1ac8a58a4c470e9b62f4e340"
+    },
+    {
+      "id": "gleamgecko",
+      "name": "Gleamgecko",
+      "stage": 1,
+      "sourceVisibleBounds": [
+        67,
+        908,
+        275,
+        1052
+      ],
+      "canvasVisibleBounds": [
+        218,
+        598,
+        549,
+        828
+      ],
+      "sha256": "82152cc644a53e83198afea396e0f52d943e1dd4493f1eb18e17fa13b737a448"
+    },
+    {
+      "id": "gleamgecko",
+      "name": "Gleamgecko",
+      "stage": 2,
+      "sourceVisibleBounds": [
+        323,
+        866,
+        600,
+        1053
+      ],
+      "canvasVisibleBounds": [
+        162,
+        530,
+        606,
+        828
+      ],
+      "sha256": "af7dd88eed68c70a6f8bdedb7f09f3e3f827cb708e91d9c42a6cd11ecaa8443c"
+    },
+    {
+      "id": "gleamgecko",
+      "name": "Gleamgecko",
+      "stage": 3,
+      "sourceVisibleBounds": [
+        660,
+        828,
+        1024,
+        1056
+      ],
+      "canvasVisibleBounds": [
+        92,
+        465,
+        674,
+        828
+      ],
+      "sha256": "93a2e69c5e695dd366ecf0caa42759ec01c1ed7d313c81a49d22dcfc04bf9f99"
+    },
+    {
+      "id": "coilglass",
+      "name": "Coilglass",
+      "stage": 1,
+      "sourceVisibleBounds": [
+        76,
+        1157,
+        278,
+        1384
+      ],
+      "canvasVisibleBounds": [
+        222,
+        464,
+        546,
+        828
+      ],
+      "sha256": "7227bac8f3548fe9621ab02055fb1eb23c8016afc41e74c2ce6bb9370e99ccf5"
+    },
+    {
+      "id": "coilglass",
+      "name": "Coilglass",
+      "stage": 2,
+      "sourceVisibleBounds": [
+        320,
+        1105,
+        595,
+        1388
+      ],
+      "canvasVisibleBounds": [
+        165,
+        376,
+        603,
+        828
+      ],
+      "sha256": "7b37075db3eb5e4885dd6c7039fb5fb834195c7fa787fd9b6d48fced931a0d9b"
+    },
+    {
+      "id": "coilglass",
+      "name": "Coilglass",
+      "stage": 3,
+      "sourceVisibleBounds": [
+        635,
+        1062,
+        1027,
+        1389
+      ],
+      "canvasVisibleBounds": [
+        71,
+        305,
+        698,
+        828
+      ],
+      "sha256": "d8ba0fd8a0f3b860f368a962c51c4d83aa8e7094059be715c712bfca42a9cd35"
+    }
+  ]
+}

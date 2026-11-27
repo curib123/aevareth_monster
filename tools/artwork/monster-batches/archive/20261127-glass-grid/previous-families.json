@@ -1,0 +1,373 @@
+[
+  {
+    "id": "prismotter",
+    "finalStage": 5,
+    "ready": true,
+    "stages": [
+      {
+        "stage": 1,
+        "isFinal": false,
+        "evolvesTo": 2,
+        "name": "Prismotter",
+        "title": "Pane Pup",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_1/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_1/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_1/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9623133341471354,
+            "visibleBounds": [
+              269,
+              620,
+              500,
+              828
+            ],
+            "sha256": "70822345c8101d30aa706e7caea1c2a5c564b030a4c3ff4d6765fb73fa86b232",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_1/front.png",
+            "spriteName": "prismotter_Stage01"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9623133341471354,
+            "visibleBounds": [
+              269,
+              620,
+              500,
+              828
+            ],
+            "sha256": "70822345c8101d30aa706e7caea1c2a5c564b030a4c3ff4d6765fb73fa86b232",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_1/front.png",
+            "spriteName": "prismotter_Stage01"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9623133341471354,
+            "visibleBounds": [
+              269,
+              620,
+              500,
+              828
+            ],
+            "sha256": "70822345c8101d30aa706e7caea1c2a5c564b030a4c3ff4d6765fb73fa86b232",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_1/front.png",
+            "spriteName": "prismotter_Stage01"
+          }
+        }
+      },
+      {
+        "stage": 2,
+        "isFinal": false,
+        "evolvesTo": 3,
+        "name": "Prismotter",
+        "title": "Prism Diver",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_2/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_2/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_2/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9417165120442709,
+            "visibleBounds": [
+              221,
+              557,
+              549,
+              828
+            ],
+            "sha256": "fd19072fbd13055e48ac0d77c584ca813740859e612d893b60691ecdc4eb2c58",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_2/front.png",
+            "spriteName": "prismotter_Stage02"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9417165120442709,
+            "visibleBounds": [
+              221,
+              557,
+              549,
+              828
+            ],
+            "sha256": "fd19072fbd13055e48ac0d77c584ca813740859e612d893b60691ecdc4eb2c58",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_2/front.png",
+            "spriteName": "prismotter_Stage02"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9417165120442709,
+            "visibleBounds": [
+              221,
+              557,
+              549,
+              828
+            ],
+            "sha256": "fd19072fbd13055e48ac0d77c584ca813740859e612d893b60691ecdc4eb2c58",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_2/front.png",
+            "spriteName": "prismotter_Stage02"
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "isFinal": false,
+        "evolvesTo": 4,
+        "name": "Prismotter",
+        "title": "Shard Skimmer",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_3/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_3/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_3/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8866958618164062,
+            "visibleBounds": [
+              155,
+              446,
+              613,
+              828
+            ],
+            "sha256": "d10e870b50a4c64e63929e5efa1d1b2e61d1c3a9911956c2a0ed8ddbb05f43ec",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_3/front.png",
+            "spriteName": "prismotter_Stage03"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8866958618164062,
+            "visibleBounds": [
+              155,
+              446,
+              613,
+              828
+            ],
+            "sha256": "d10e870b50a4c64e63929e5efa1d1b2e61d1c3a9911956c2a0ed8ddbb05f43ec",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_3/front.png",
+            "spriteName": "prismotter_Stage03"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8866958618164062,
+            "visibleBounds": [
+              155,
+              446,
+              613,
+              828
+            ],
+            "sha256": "d10e870b50a4c64e63929e5efa1d1b2e61d1c3a9911956c2a0ed8ddbb05f43ec",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_3/front.png",
+            "spriteName": "prismotter_Stage03"
+          }
+        }
+      },
+      {
+        "stage": 4,
+        "isFinal": false,
+        "evolvesTo": 5,
+        "name": "Prismotter",
+        "title": "Glassback",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_4/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_4/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_4/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8384895324707031,
+            "visibleBounds": [
+              153,
+              340,
+              616,
+              826
+            ],
+            "sha256": "bdba1433407a30de890ed117d959fa3df7e51b92aee74226b3bddbbd4d8aaa9b",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_4/front.png",
+            "spriteName": "prismotter_Stage04"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8384895324707031,
+            "visibleBounds": [
+              153,
+              340,
+              616,
+              826
+            ],
+            "sha256": "bdba1433407a30de890ed117d959fa3df7e51b92aee74226b3bddbbd4d8aaa9b",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_4/front.png",
+            "spriteName": "prismotter_Stage04"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8384895324707031,
+            "visibleBounds": [
+              153,
+              340,
+              616,
+              826
+            ],
+            "sha256": "bdba1433407a30de890ed117d959fa3df7e51b92aee74226b3bddbbd4d8aaa9b",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_4/front.png",
+            "spriteName": "prismotter_Stage04"
+          }
+        }
+      },
+      {
+        "stage": 5,
+        "isFinal": true,
+        "evolvesTo": null,
+        "name": "Prismotter",
+        "title": "Iridescent Otter",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_5/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_5/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_5/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.7074737548828125,
+            "visibleBounds": [
+              62,
+              193,
+              705,
+              828
+            ],
+            "sha256": "08a2632c1a1ac3519641c3f9395161460b6835557d30b4dd305a1a739ea8b145",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_5/front.png",
+            "spriteName": "prismotter_Stage05"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.7074737548828125,
+            "visibleBounds": [
+              62,
+              193,
+              705,
+              828
+            ],
+            "sha256": "08a2632c1a1ac3519641c3f9395161460b6835557d30b4dd305a1a739ea8b145",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_5/front.png",
+            "spriteName": "prismotter_Stage05"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.7074737548828125,
+            "visibleBounds": [
+              62,
+              193,
+              705,
+              828
+            ],
+            "sha256": "08a2632c1a1ac3519641c3f9395161460b6835557d30b4dd305a1a739ea8b145",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismotter/stage_5/front.png",
+            "spriteName": "prismotter_Stage05"
+          }
+        }
+      }
+    ],
+    "name": "Prismotter",
+    "identitySource": "tools/artwork/common-world-families/clearpane-terraces.png",
+    "element": "glass",
+    "worldId": "clearpane-terraces"
+  }
+]

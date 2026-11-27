@@ -66,32 +66,41 @@ namespace Aevareth.Editor
 
         [MenuItem("Tools/Aevareth/Platformer/Author Terra Wild Habitats")]
         public static void AuthorTerraWildHabitats()
+            => AuthorWildHabitats("terra-crown-badlands", MapElement.Land, MonsterCanonicalSpriteAuthoring.LandRosterIds,
+                "shalecrest", 5, new[] { 60f, 92f, 136f, 192f, 224f });
+
+        [MenuItem("Tools/Aevareth/Platformer/Author Clearpane Wild Habitats")]
+        public static void AuthorClearpaneWildHabitats()
+            => AuthorWildHabitats("clearpane-terraces", MapElement.Glass, MonsterCanonicalSpriteAuthoring.GlassRosterIds,
+                "prismotter", 47, new[] { 63.15f, 98.35f, 139.15f, 193.35f, 224.65f }, alternateApproach: true);
+
+        private static void AuthorWildHabitats(string id, MapElement element, string[] families, string bossId,
+            int firstLevel, float[] habitatX, bool alternateApproach = false)
         {
             RequireIdleCleanScenes();
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || PrefabStageUtility.GetCurrentPrefabStage() != null)
                 throw new InvalidOperationException("Use a closed, idle batch Editor with an explicit AEVARETH_TEST_SESSION.");
 
-            const string id = "terra-crown-badlands";
             const float passageX = 368f;
-            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(AdditionalMapPath(id));
-            string[] families = { "shalecrest", "siltwhisk", "dunelarva", "relicub", "dawnfen" };
-            float[] habitatX = { 60f, 92f, 136f, 192f, 224f };
+            string mapPath = AdditionalMapPath(id);
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(mapPath);
             var roster = families.Select(family => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
                 CampaignRoot + "Data/Adventure/Monsters/" + family + ".asset")).ToArray();
-            if (map == null || map.Element != MapElement.Land || roster.Any(monster => monster == null || monster.IsRetired ||
-                monster.Element != MapElement.Land || monster.EvolutionFront == null ||
+            if (map == null || map.Element != element || roster.Any(monster => monster == null || monster.IsRetired ||
+                monster.Element != element || monster.EvolutionFront == null ||
                 monster.EvolutionFront.Length < MonsterGrowth.MaxEvolutionStage || monster.EvolutionFront.Take(MonsterGrowth.MaxEvolutionStage).Any(sprite => sprite == null)))
-                throw new InvalidOperationException("Terra needs its five imported Land families and active forms.");
+                throw new InvalidOperationException("Import the five families and active forms for " + id);
 
             string[] habitatIds = families.Select(family => "habitat-" + family).ToArray();
             if (map.Nodes.Any(node => node.Trigger == NodeTrigger.Wild && !habitatIds.Contains(node.Id)))
-                throw new InvalidOperationException("Preserve existing Terra habitats outside this roster.");
+                throw new InvalidOperationException("Preserve existing habitats outside this roster: " + id);
             var boss = map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId);
-            if (boss.Trigger != NodeTrigger.Boss || boss.TrainerMonster != roster[0])
-                throw new InvalidOperationException("Preserve Terra's existing boss and its progression binding.");
+            if (boss.Trigger != NodeTrigger.Boss || boss.TrainerMonster != roster.Single(monster => monster.Id == bossId))
+                throw new InvalidOperationException("Preserve the existing boss and its progression binding: " + id);
 
             string path = AdditionalPrefabPath(id);
             string before = File.ReadAllText(path);
+            string mapBefore = File.ReadAllText(mapPath);
             var course = PrefabUtility.LoadPrefabContents(path);
             try
             {
@@ -99,7 +108,7 @@ namespace Aevareth.Editor
                 var presenter = course.GetComponent<PlatformerStoryPresentation>();
                 if (view == null || presenter == null || !view.SupportsLocation(id, boss.Id) ||
                     !view.SupportsLocation(id, map.CampaignCompletionNodeId))
-                    throw new InvalidOperationException("Extend the existing Terra course and preserve its boss and passage checkpoints.");
+                    throw new InvalidOperationException("Preserve the existing course and its boss and passage checkpoints: " + id);
                 var controls = (PlatformerTouchControls)new SerializedObject(view).FindProperty("_controls").objectReferenceValue;
                 bool mapChanged = !map.EncounterPool.SequenceEqual(roster);
                 map.EncounterPool = roster;
@@ -114,7 +123,7 @@ namespace Aevareth.Editor
                         var position = new Vector2(habitatX[i] / passageX, .5f);
                         node = new MapNodeDefinition { Id = habitatIds[i], Position = position, FieldPosition = position,
                             EventId = id + "/" + habitatIds[i], Trigger = NodeTrigger.Wild, AllowReplay = true,
-                            StandaloneWildEncounter = true, WildPool = new[] { monster }, Level = 5 + i };
+                            StandaloneWildEncounter = true, WildPool = new[] { monster }, Level = firstLevel + i };
                         map.Nodes = map.Nodes.Append(node).ToArray();
                         mapChanged = true;
                     }
@@ -143,7 +152,8 @@ namespace Aevareth.Editor
                     var point = points.SingleOrDefault(value => value.Matches(id, node.Id));
                     if (point == null)
                     {
-                        point = AppendCourseLocations(course, map, new[] { node }, habitatX[i], 8f, 0f).Single();
+                        float step = alternateApproach && i % 2 == 1 ? -8f : 8f;
+                        point = AppendCourseLocations(course, map, new[] { node }, habitatX[i], step, 0f).Single();
                         created++;
                     }
                     AppendActorBindings(view, map, node.Id);
@@ -169,20 +179,12 @@ namespace Aevareth.Editor
                     if (label != null) label.text = CampaignWrappedCaption(bossTitle);
                 }
                 if (PrefabUtility.SaveAsPrefabAsset(course, path) == null)
-                    throw new InvalidOperationException("Cannot save the Terra course habitats.");
+                    throw new InvalidOperationException("Cannot save the course habitats: " + id);
                 if (created == 0)
                 {
-                    try
-                    {
-                        string authored = MonsterCanonicalSpriteAuthoring.MergeAuthoredFields(before, File.ReadAllText(path),
-                            "m_LocalPosition", "m_LocalScale", "m_Text", "_tapToInteract", "_tapArtwork", "_onlyWhenAvailable");
-                        File.WriteAllText(path, authored);
-                    }
-                    catch
-                    {
-                        File.WriteAllText(path, before);
-                        throw;
-                    }
+                    string authored = MonsterCanonicalSpriteAuthoring.MergeAuthoredFields(before, File.ReadAllText(path),
+                        "m_Sprite", "m_LocalPosition", "m_LocalScale", "m_Text", "_tapToInteract", "_tapArtwork", "_onlyWhenAvailable");
+                    File.WriteAllText(path, authored);
                     AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
                 }
                 if (mapChanged)
@@ -190,7 +192,15 @@ namespace Aevareth.Editor
                     EditorUtility.SetDirty(map);
                     AssetDatabase.SaveAssetIfDirty(map);
                 }
-                Debug.Log("TERRA_WILD_HABITATS_AUTHORED: " + habitats.Length + ", new checkpoints: " + created);
+                Debug.Log("WILD_HABITATS_AUTHORED world=" + id + "; habitats=" + habitats.Length + "; new checkpoints=" + created);
+            }
+            catch
+            {
+                File.WriteAllText(path, before);
+                File.WriteAllText(mapPath, mapBefore);
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport | ImportAssetOptions.ForceUpdate);
+                AssetDatabase.ImportAsset(mapPath, ImportAssetOptions.ForceSynchronousImport | ImportAssetOptions.ForceUpdate);
+                throw;
             }
             finally { PrefabUtility.UnloadPrefabContents(course); }
         }
