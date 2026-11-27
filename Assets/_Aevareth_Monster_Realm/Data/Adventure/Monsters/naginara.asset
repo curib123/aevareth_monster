@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: naginara
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: naginara
-  DisplayName: Naginara
+  DisplayName: Naga Mirecoil
   FamilyDescription: A young mythical serpent inspired by South Asian naga folklore,
     with jewel scales and a gentle dragonlike face, associated with the poison realm.
   Element: 8

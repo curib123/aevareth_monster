@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: circuitbun
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: circuitbun
-  DisplayName: Circuitbun
+  DisplayName: Inababit
+  EvolutionNames:
+  - Inababit
+  - Inaba Circuitdash
+  - Inaba Railarc
   FamilyDescription: A plated rabbit whose long ears glow as its circuits charge.
   Element: 18
   SkillProgression:

@@ -314,7 +314,7 @@ namespace Aevareth.UI
             int level = progress.GetMonsterLevel(_monster.Id);
             int stage = progress.GetMonsterStage(_monster);
             int free = progress.GetFreeStatPoints(_monster);
-            _title.text = string.IsNullOrWhiteSpace(_monster.DisplayName) ? _monster.Id : _monster.DisplayName;
+            _title.text = _monster.GetFormName(stage);
             _identity.text = Elements.DisplayName(_monster.Element).ToUpperInvariant() + "  ·  LEVEL " + level +
                 "  ·  FORM " + stage;
             AevarethUiSkin.ApplyElementLabel(_identity, Elements.AssetKey(_monster.Element));

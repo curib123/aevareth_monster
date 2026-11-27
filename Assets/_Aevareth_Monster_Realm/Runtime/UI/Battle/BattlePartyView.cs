@@ -100,7 +100,7 @@ namespace Aevareth.UI
                     }
                     else slot.Element.enabled = slot.Element.sprite != null;
                 }
-                if (slot.Name != null) slot.Name.text = (member.Definition != null ? member.Definition.DisplayName : "") + "  Lv. " + member.Level;
+                if (slot.Name != null) slot.Name.text = (member.Definition?.GetFormName(member.Stage) ?? string.Empty) + "  Lv. " + member.Level;
                 if (slot.Health != null) slot.Health.text = member.Hp + " / " + member.MaxHp;
                 if (slot.HpFill != null) slot.HpFill.fillAmount = member.MaxHp > 0 ? Mathf.Clamp01((float)member.Hp / member.MaxHp) : 0f;
                 if (slot.Status != null)

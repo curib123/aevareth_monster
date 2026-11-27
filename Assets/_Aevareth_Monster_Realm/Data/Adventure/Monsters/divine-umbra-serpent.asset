@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-umbra-serpent
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-umbra-serpent
-  DisplayName: Umbra Serpent
-  FamilyDescription: Umbra Serpent is a Divine dark family with three evolution forms.
+  DisplayName: Laidly Gloam
+  EvolutionNames:
+  - Laidly Gloam
+  - Laidly Shade
+  - Laidly Eboncoil
+  FamilyDescription: Laidly Gloam is a Divine dark family with three evolution forms.
   Element: 7
   Kind: 1
   SkillProgression:

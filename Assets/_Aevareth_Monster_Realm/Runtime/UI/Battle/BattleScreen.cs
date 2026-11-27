@@ -276,8 +276,8 @@ namespace Aevareth.UI
             PreparePresentation(_encounter.Map);
             SetArt(_enemyArt, enemy.GetFrontForStage(_battle.EnemyStage));
             SetArt(_playerArt, player.GetBackForStage(_battle.PlayerStage));
-            SetFighterIdentity(_enemyHealthPanel, _enemyName, _enemyElementIcon, enemy, _battle.EnemyLevel);
-            SetFighterIdentity(_playerHealthPanel, _playerName, _playerElementIcon, player, _battle.PlayerLevel);
+            SetFighterIdentity(_enemyHealthPanel, _enemyName, _enemyElementIcon, enemy, _battle.EnemyLevel, _battle.EnemyStage);
+            SetFighterIdentity(_playerHealthPanel, _playerName, _playerElementIcon, player, _battle.PlayerLevel, _battle.PlayerStage);
             if (_stageLayout != null) _stageLayout.Configure(_encounter.Map, enemy, player, _battle.EnemyLevel, _battle.PlayerLevel,
                 _battle.EnemyStage, _battle.PlayerStage);
             // Configure fits each visible silhouette and moves its pivot to the feet.
@@ -923,7 +923,7 @@ namespace Aevareth.UI
             {
                 ResolveResult();
                 string description = _battle.Captured
-                    ? $"{_encounter.Enemy.DisplayName} joined your collection."
+                    ? $"{_encounter.Enemy.GetFormName(_battle.EnemyStage)} joined your collection."
                     : _battle.Victory ? "The path ahead is now open." :
                     _battle.PlayerHp <= 0 ? "Your companion fainted and will sleep until it recovers to full HP." :
                     NeedsFarmRecovery() ? "Your moves are exhausted. Rest at Home for free, or use a Skill Memory Tome in Skills." :
@@ -1302,8 +1302,8 @@ namespace Aevareth.UI
             PreparePresentation(map);
             SetArt(_enemyArt, enemy.GetFrontForLevel(_battle.EnemyLevel));
             SetArt(_playerArt, player.GetBackForLevel(_battle.PlayerLevel));
-            SetFighterIdentity(_enemyHealthPanel, _enemyName, _enemyElementIcon, enemy, _battle.EnemyLevel);
-            SetFighterIdentity(_playerHealthPanel, _playerName, _playerElementIcon, player, _battle.PlayerLevel);
+            SetFighterIdentity(_enemyHealthPanel, _enemyName, _enemyElementIcon, enemy, _battle.EnemyLevel, _battle.EnemyStage);
+            SetFighterIdentity(_playerHealthPanel, _playerName, _playerElementIcon, player, _battle.PlayerLevel, _battle.PlayerStage);
             if (_stageLayout != null) _stageLayout.Configure(map, enemy, player, _battle.EnemyLevel, _battle.PlayerLevel);
             if (_enemyArt != null) _enemyOrigin = _enemyArt.rectTransform.anchoredPosition;
             if (_playerArt != null) _playerOrigin = _playerArt.rectTransform.anchoredPosition;
@@ -1404,11 +1404,11 @@ namespace Aevareth.UI
 
         private void SetText(Text target, string value)
         {if(target==null)return;target.text=value;}
-        private void SetFighterIdentity(MonsterHealthPanel panel, Text name, Image element, MonsterDefinition monster, int level)
+        private void SetFighterIdentity(MonsterHealthPanel panel, Text name, Image element, MonsterDefinition monster, int level, int stage)
         {
-            if (panel != null) { panel.SetIdentity(monster, level); return; }
+            if (panel != null) { panel.SetIdentity(monster, level, stage); return; }
             SetMonsterElementIcon(element, monster);
-            SetText(name, monster.DisplayName.ToUpperInvariant() + "  LV. " + level);
+            SetText(name, monster.GetFormName(stage).ToUpperInvariant() + "  LV. " + level);
         }
         private void SetMonsterElementIcon(Image target, MonsterDefinition monster)
         {

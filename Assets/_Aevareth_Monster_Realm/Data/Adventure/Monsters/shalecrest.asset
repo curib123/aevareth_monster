@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: shalecrest
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: shalecrest
-  DisplayName: Dunebloom
+  DisplayName: Hulirose
+  EvolutionNames:
+  - Hulirose
+  - Huli Sandpetal
+  - Huli Dunerose
+  - Huli Shaleward
+  - Huli Dune Bulwark
   FamilyDescription: A rose-gem fennec that threads ribbons of warm sand through its sweeping tails.
   Element: 10
   UltimateRelicId: 

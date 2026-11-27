@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-starroar
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-starroar
-  DisplayName: Starroar
-  FamilyDescription: Starroar is a Divine light family with three evolution forms.
+  DisplayName: Nemeaglint
+  EvolutionNames:
+  - Nemeaglint
+  - Nemealume
+  - Nemeastar
+  FamilyDescription: Nemeaglint is a Divine light family with three evolution forms.
   Element: 6
   Kind: 1
   SkillProgression:

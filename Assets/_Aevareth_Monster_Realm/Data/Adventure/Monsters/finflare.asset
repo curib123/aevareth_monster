@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: finflare
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: finflare
-  DisplayName: Finflare
+  DisplayName: Monorill
+  EvolutionNames:
+  - Monorill
+  - Monocera Reefwake
+  - Monocera Spirewhale
+  - Monocera Rainbowcrest
+  - Monocera Tideland
   FamilyDescription: A bright-finned whale that carries waterfalls along its back.
   Element: 17
   UltimateRelicId: evolution-relic-prismtide-lagoon

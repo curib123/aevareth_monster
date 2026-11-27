@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: grovetort
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: grovetort
-  DisplayName: Grovetort
+  DisplayName: Kuduburr
+  EvolutionNames:
+  - Kuduburr
+  - Kudu Barkplate
+  - Kudu Cedarback
   FamilyDescription: A woodland turtle whose broad shell shelters a patch of living moss.
   Element: 15
   SkillProgression:

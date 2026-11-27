@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: galewarden
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: galewarden
-  DisplayName: Galewarden
-  FamilyDescription: Galewarden is a turquoise albatross of the air element, growing
+  DisplayName: Rukhseam
+  FamilyDescription: Rukhseam is a turquoise albatross of the air element, growing
     through five distinct forms.
   Element: 3
   SkillProgression:

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: garnet-sovereign
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: garnet-sovereign
-  DisplayName: Garnet Sovereign
-  FamilyDescription: Garnet Sovereign is a crimson wyvern of the dragonic element,
+  DisplayName: Draigarnet
+  FamilyDescription: Draigarnet is a crimson wyvern of the dragonic element,
     growing through five distinct forms.
   Element: 11
   UltimateRelicId: 

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: fengyra
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: fengyra
-  DisplayName: Fengyra
+  DisplayName: Fengvermille
   FamilyDescription: A young vermilion phoenix inspired by Chinese fenghuang folklore,
     with an elegant fire-feather crest, associated with the fire realm.
   Element: 2

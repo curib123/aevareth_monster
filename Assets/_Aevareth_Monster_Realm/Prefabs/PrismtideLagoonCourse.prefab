@@ -5074,7 +5074,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1160630418251750731}
-  m_Text: 'Finflare
+  m_Text: 'Monorill
 
     Challenge'
   m_OffsetZ: 0
@@ -26251,7 +26251,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5271452341202088313}
-  m_Text: 'Finflare
+  m_Text: 'Monorill
 
     Challenge'
   m_OffsetZ: 0
@@ -64696,7 +64696,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1693522135997286818}
-  m_Text: Inkspire Habitat
+  m_Text: Krakegem Habitat
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -64945,7 +64945,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2064964266606751951}
-  m_Text: Tidepelt Habitat
+  m_Text: Makarune Habitat
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -65224,7 +65224,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2878669954836378490}
-  m_Text: Finflare Habitat
+  m_Text: Monorill Habitat
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -65328,7 +65328,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3704138801643861260}
-  m_Text: 'Coralaria
+  m_Text: 'Merrowbud
 
     Habitat'
   m_OffsetZ: 0
@@ -65707,7 +65707,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4574650748836087439}
-  m_Text: 'Shrineback
+  m_Text: 'Kameprill
 
     Habitat'
   m_OffsetZ: 0
@@ -66305,7 +66305,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6453433413830479614}
-  m_Text: 'Coralaria
+  m_Text: 'Merrowbud
 
     Habitat'
   m_OffsetZ: 0
@@ -66568,7 +66568,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6912898932482829293}
-  m_Text: Finflare Habitat
+  m_Text: Monorill Habitat
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -66672,7 +66672,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7452571464787851162}
-  m_Text: Inkspire Habitat
+  m_Text: Krakegem Habitat
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -66776,7 +66776,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7644928575270288213}
-  m_Text: 'Prismwyrm
+  m_Text: 'Longrefract
 
     Habitat'
   m_OffsetZ: 0
@@ -67200,7 +67200,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8561497626303338729}
-  m_Text: 'Shrineback
+  m_Text: 'Kameprill
 
     Habitat'
   m_OffsetZ: 0
@@ -67372,7 +67372,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8738074514672425176}
-  m_Text: Tidepelt Habitat
+  m_Text: Makarune Habitat
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -67476,7 +67476,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9108725924623079425}
-  m_Text: 'Prismwyrm
+  m_Text: 'Longrefract
 
     Habitat'
   m_OffsetZ: 0

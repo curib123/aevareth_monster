@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: facetwing
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: facetwing
-  DisplayName: Facetwing
+  DisplayName: Siogglaze
+  EvolutionNames:
+  - Siogglaze
+  - Siog Crystalfiligree
+  - Siog Shard Monarch
   FamilyDescription: A butterfly whose crystal wings scatter shifting bands of color.
   Element: 14
   SkillProgression:

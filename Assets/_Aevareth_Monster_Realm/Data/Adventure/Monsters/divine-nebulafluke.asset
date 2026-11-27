@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-nebulafluke
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-nebulafluke
-  DisplayName: Nebulafluke
-  FamilyDescription: Nebulafluke is a Divine water family with three evolution forms.
+  DisplayName: Hafgufin
+  EvolutionNames:
+  - Hafgufin
+  - Hafgufluke
+  - Hafguswell
+  FamilyDescription: Hafgufin is a Divine water family with three evolution forms.
   Element: 1
   Kind: 1
   SkillProgression:

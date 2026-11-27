@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: vesperbat
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: vesperbat
-  DisplayName: Nyxdrake
+  DisplayName: Gloamfaf
+  EvolutionNames:
+  - Gloamfaf
+  - Fafniskulk
+  - Fafnirmantle
+  - Fafnir Duskwing
+  - Fafnir Voidscale
   FamilyDescription: A shadow dragon with ivory horns and violet fire that grows from a small hatchling into an immense winged wyrm.
   Element: 7
   SkillProgression:

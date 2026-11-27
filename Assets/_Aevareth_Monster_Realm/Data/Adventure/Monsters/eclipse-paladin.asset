@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: eclipse-paladin
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: eclipse-paladin
-  DisplayName: Eclipse Paladin
-  FamilyDescription: Eclipse Paladin is a lunar atlas moth of the hybrid element,
+  DisplayName: Duskmoth Omencrest
+  FamilyDescription: Duskmoth Omencrest is a lunar atlas moth of the hybrid element,
     growing through five distinct forms.
   Element: 17
   UltimateRelicId: evolution-relic-eclipse-eternum

@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: geodepaw
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: geodepaw
-  DisplayName: Geodepaw
+  DisplayName: Otsogeode
+  EvolutionNames:
+  - Otsogeode
+  - Otso Facetpaw
+  - Otso Quartzback
   FamilyDescription: A bear with clusters of crystal along its paws and shoulders.
   Element: 14
   SkillProgression:

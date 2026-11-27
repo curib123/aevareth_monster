@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: voltalet
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: voltalet
-  DisplayName: Voltalet
+  DisplayName: Anzujolt
+  EvolutionNames:
+  - Anzujolt
+  - Anzukite
+  - Anzubolt
+  - Anzuri Skyfork
+  - Anzuri Stormwheel
   FamilyDescription: Voltalets watch over the highlands from lofty perches, their
     bright feathers catching the light before a storm.
   Element: 4

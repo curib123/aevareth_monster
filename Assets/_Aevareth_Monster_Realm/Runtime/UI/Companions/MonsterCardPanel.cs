@@ -44,9 +44,10 @@ namespace Aevareth.UI
         public void Show(MonsterDefinition monster, int level, bool discovered, bool selected, string condition = null, int stage = 0)
         {
             bool visible = discovered && monster != null;
+            int form = visible ? monster.ResolveCompanionEvolutionStage(Mathf.Max(1, level), stage) : 0;
             _gildedDiscovered=visible;
             _element = monster != null ? monster.Element : MapElement.Grass;
-            _name.text = visible ? monster.DisplayName : _gilded ? "???" : "Unknown creature";
+            _name.text = visible ? monster.GetFormName(form) : _gilded ? "???" : "Unknown creature";
             _elementLabel.text = _gilded && !visible ? "???" : monster != null ? Elements.DisplayName(_element) : "Undiscovered";
             _condition.text = visible ? condition ?? string.Empty : "UNDISCOVERED";
             _condition.gameObject.SetActive(!string.IsNullOrEmpty(_condition.text));
@@ -58,7 +59,7 @@ namespace Aevareth.UI
             Color accent = MapElementGraphic.ElementColor(_element);
             _elementGlyph.color = accent;
             accent.a = visible ? .48f : .16f; _sigilGlyph.color = accent;
-            _portrait.sprite = monster != null ? (visible ? monster.GetFrontForStage(monster.ResolveCompanionEvolutionStage(Mathf.Max(1, level), stage)) : monster.Front) : null;
+            _portrait.sprite = monster != null ? (visible ? monster.GetFrontForStage(form) : monster.Front) : null;
             _portrait.color = visible ? Color.white : Color.black;
             _portrait.enabled = _portrait.sprite != null;
             if (_gilded) RefreshGildedVisibility();

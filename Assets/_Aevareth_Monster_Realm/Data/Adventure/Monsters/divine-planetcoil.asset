@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-planetcoil
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-planetcoil
-  DisplayName: Planetcoil
-  FamilyDescription: Planetcoil is a Divine psychic family with three evolution forms.
+  DisplayName: Tianorb
+  EvolutionNames:
+  - Tianorb
+  - Tianlantern
+  - Tianstartrail
+  FamilyDescription: Tianorb is a Divine psychic family with three evolution forms.
   Element: 9
   Kind: 1
   SkillProgression:

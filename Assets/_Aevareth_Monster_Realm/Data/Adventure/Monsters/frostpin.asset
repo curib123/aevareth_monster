@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: frostpin
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: frostpin
-  DisplayName: Frostpin
+  DisplayName: Rocfrostlet
+  EvolutionNames:
+  - Rocfrostlet
+  - Rocfloe
+  - Rocshiver
+  - Roc Shardflight
+  - Roc Glacierveil
   FamilyDescription: Frostpins huddle together against the cold, then tumble into
     the snow to play when the wind grows still.
   Element: 5

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: raijun
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: raijun
-  DisplayName: Raijun
+  DisplayName: Raijusparktrail
   FamilyDescription: A young thunder-beast inspired by Japanese raiju folklore, a
     little wolf with sapphire lightning tufts, associated with the electric realm.
   Element: 4

@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: toxitoad
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: toxitoad
-  DisplayName: Toxitoad
+  DisplayName: Tostoadlet
+  EvolutionNames:
+  - Tostoadlet
+  - Tostoad Bloom
+  - Tostoad Jadecap
+  - Tostoad Marshhelm
+  - Tostoad Verdigris
   FamilyDescription: Toxitoads settle beside quiet pools, watching the marsh with
     bright eyes from beneath broad leaves.
   Element: 8

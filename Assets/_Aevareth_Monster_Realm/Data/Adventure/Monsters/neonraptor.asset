@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: neonraptor
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: neonraptor
-  DisplayName: Neonraptor
+  DisplayName: Vederbyte
+  EvolutionNames:
+  - Vederbyte
+  - Veder Neonspike
+  - Veder Gridpinion
   FamilyDescription: A raptor with plated wings traced by bright violet circuits.
   Element: 18
   SkillProgression:

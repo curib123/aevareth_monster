@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: hoardlet
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: hoardlet
-  DisplayName: Hoardlet
+  DisplayName: Fafnibud
+  EvolutionNames:
+  - Fafnibud
+  - Fafniven
+  - Fafnir Toxigold
+  - Fafnir Hoardclasp
+  - Fafnir Venomvault
   FamilyDescription: Hoardlets keep small treasures in sheltered nooks, carefully
     guarding the curious objects they find on their travels.
   Element: 8

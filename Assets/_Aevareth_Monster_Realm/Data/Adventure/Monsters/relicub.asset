@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: relicub
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: relicub
-  DisplayName: Ambercrest
+  DisplayName: Gingscale
+  EvolutionNames:
+  - Gingscale
+  - Gingtail
+  - Ging Amberback
   FamilyDescription: A bright-eyed desert gecko with warm amber crystals along its curling tail.
   Element: 10
   SkillProgression:

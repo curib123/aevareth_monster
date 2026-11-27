@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: aerogryph
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: aerogryph
-  DisplayName: Aerogryph
+  DisplayName: Breegryph
+  EvolutionNames:
+  - Breegryph
+  - Gryphwhirl
+  - Skyrake Gryph
+  - Gryphwind Mantle
+  - Gryphgale Crown
   FamilyDescription: Young Aerogryphs follow rising breezes above the cliffs, learning
     the paths their elders trace through the clouds.
   Element: 3

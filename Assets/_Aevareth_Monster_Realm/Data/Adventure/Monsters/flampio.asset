@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: flampio
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: flampio
-  DisplayName: Flampio
+  DisplayName: Nemeacub
+  EvolutionNames:
+  - Nemeacub
+  - Nemeaglow
+  - Nemeapyre
+  - Nemea Flaremane
+  - Nemea Embercrown
   FamilyDescription: Flampios are spirited companions whose flames glow brightest
     during play. At rest, they gather close like a circle of embers.
   Element: 2

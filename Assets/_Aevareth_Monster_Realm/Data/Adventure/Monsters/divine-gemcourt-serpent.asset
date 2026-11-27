@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-gemcourt-serpent
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-gemcourt-serpent
-  DisplayName: Gemcourt Serpent
-  FamilyDescription: Gemcourt Serpent is a Divine crystal family with three evolution
+  DisplayName: Ladonspark
+  EvolutionNames:
+  - Ladonspark
+  - Ladonshield
+  - Ladon Gemkeep
+  FamilyDescription: Ladonspark is a Divine crystal family with three evolution
     forms.
   Element: 14
   Kind: 1

@@ -30009,7 +30009,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4905681959204498129}
-  m_Text: 'Umbrahale
+  m_Text: 'Kitsumbra
 
     Challenge'
   m_OffsetZ: 0
@@ -37356,7 +37356,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6350890975930268644}
-  m_Text: 'Umbrahale
+  m_Text: 'Kitsumbra
 
     Challenge'
   m_OffsetZ: 0
@@ -64708,7 +64708,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2070840826716055840}
-  m_Text: 'Duskphinx
+  m_Text: 'Sphinxdusk
 
     Habitat'
   m_OffsetZ: 0
@@ -64937,7 +64937,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2469476566297891459}
-  m_Text: 'Umbrahale
+  m_Text: 'Kitsumbra
 
     Habitat'
   m_OffsetZ: 0
@@ -65043,7 +65043,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2471085648996484988}
-  m_Text: Mooncoil Habitat
+  m_Text: Jormulune Habitat
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -65147,7 +65147,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2903352088822075332}
-  m_Text: 'Eclipsedrake
+  m_Text: 'Fafnishade
 
     Habitat'
   m_OffsetZ: 0
@@ -65397,7 +65397,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3685682349917227583}
-  m_Text: 'Eclipsedrake
+  m_Text: 'Fafnishade
 
     Habitat'
   m_OffsetZ: 0
@@ -65739,7 +65739,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4791208613674787384}
-  m_Text: Novarook Habitat
+  m_Text: Vederdusk Habitat
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -65843,7 +65843,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4923191809454590344}
-  m_Text: 'Umbrahale
+  m_Text: 'Kitsumbra
 
     Habitat'
   m_OffsetZ: 0
@@ -66340,7 +66340,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7224764789879699635}
-  m_Text: 'Duskphinx
+  m_Text: 'Sphinxdusk
 
     Habitat'
   m_OffsetZ: 0
@@ -66717,7 +66717,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8546293643914926490}
-  m_Text: Mooncoil Habitat
+  m_Text: Jormulune Habitat
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -66821,7 +66821,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8631052462771061722}
-  m_Text: Novarook Habitat
+  m_Text: Vederdusk Habitat
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1

@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-prismwing
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-prismwing
-  DisplayName: Prismwing
-  FamilyDescription: Prismwing is a Divine dragonic family with three evolution forms.
+  DisplayName: Violetspike Wyvern
+  EvolutionNames:
+  - Violetspike Wyvern
+  - Rainbow Wyvern
+  - Crownwave Wyvern
+  FamilyDescription: Violetspike Wyvern is a Divine dragonic family with three evolution forms.
   Element: 11
   Kind: 1
   SkillProgression:

@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: rimeflare
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: rimeflare
-  DisplayName: Rimeflare
+  DisplayName: Kitsurime
+  EvolutionNames:
+  - Kitsurime
+  - Kitsu Frostspark
+  - Kitsu Iceember
+  - Kitsu Riftflare
+  - Kitsu Twinblaze
   FamilyDescription: A fox whose mane flickers with fire while frost gathers along its tails.
   Element: 17
   UltimateRelicId: evolution-relic-emberfrost-rift

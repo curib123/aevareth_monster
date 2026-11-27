@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-gemcarapace
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-gemcarapace
-  DisplayName: Gemcarapace
-  FamilyDescription: Gemcarapace is a Divine crystal family with three evolution
+  DisplayName: Aspid Amethyst
+  EvolutionNames:
+  - Aspid Amethyst
+  - Aspid Geode
+  - Aspid Gemvault
+  FamilyDescription: Aspid Amethyst is a Divine crystal family with three evolution
     forms.
   Element: 14
   Kind: 1

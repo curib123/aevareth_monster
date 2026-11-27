@@ -34,7 +34,7 @@ namespace Aevareth.UI
         private float _nextRefresh, _fillTarget;
         private bool _sleeping, _selected;
         private readonly SleepPresentation _sleep = new SleepPresentation();
-        private int _shownPanelLevel = -1;
+        private int _shownPanelLevel = -1, _shownPanelStage;
         private string _shownPanelCondition;
         public MonsterDefinition Monster => _monster;
         public bool IsSleeping => _sleeping;
@@ -43,7 +43,7 @@ namespace Aevareth.UI
         public void Bind(WorldSession session, MonsterDefinition monster)
         {
             _session = session; _monster = monster;
-            _shownPanelLevel = -1; _shownPanelCondition = null;
+            _shownPanelLevel = -1; _shownPanelStage = 0; _shownPanelCondition = null;
             if (_panel != null) _portrait = _panel.Portrait;
             if (_motionPortrait != _portrait.rectTransform)
             {
@@ -67,7 +67,7 @@ namespace Aevareth.UI
             bool inBattle = _session.IsMonsterInBattle(_monster.Id);
             _sleeping = _session.IsMonsterSleeping(_monster);
             _sleep.Observe(_monster.Id, _sleeping, hp, maximum, Time.unscaledTime, AevarethUiPreferences.ReducedMotion, isActiveAndEnabled);
-            if (_name != null) _name.text = _monster.DisplayName + "  ·  Lv. " + level;
+            if (_name != null) _name.text = _monster.GetFormName(stage) + "  ·  Lv. " + level;
             if (_hp != null) _hp.text = "HP " + hp + " / " + maximum;
             string condition = inBattle ? "In battle" : _sleeping ? "Sleeping · Recovering" : hp <= 0 ? "Fainted" : "Ready";
             if (_panel == null) _condition.text = condition;
@@ -81,10 +81,10 @@ namespace Aevareth.UI
             if (_panel != null)
             {
                 // Show clears health for shared details; only rebind that static presentation when it changes.
-                if (_shownPanelLevel != level || _shownPanelCondition != condition)
+                if (_shownPanelLevel != level || _shownPanelStage != stage || _shownPanelCondition != condition)
                 {
                     _panel.Show(_monster, level, true, _selected, "Lv. " + level + " · " + condition, stage);
-                    _shownPanelLevel = level; _shownPanelCondition = condition;
+                    _shownPanelLevel = level; _shownPanelStage = stage; _shownPanelCondition = condition;
                 }
                 _portrait.sprite = _sleep.VisualSleeping ? _monster.GetBackForStage(stage) : _monster.GetFrontForStage(stage);
                 _portrait.enabled = _portrait.sprite != null;

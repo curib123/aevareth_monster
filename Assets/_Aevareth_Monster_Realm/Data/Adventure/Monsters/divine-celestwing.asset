@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-celestwing
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-celestwing
-  DisplayName: Celestwing
-  FamilyDescription: Celestwing is a Divine light family with three evolution forms.
+  DisplayName: Gildgryf
+  EvolutionNames:
+  - Gildgryf
+  - Gryfsuncrest
+  - Gryfaureole
+  FamilyDescription: Gildgryf is a Divine light family with three evolution forms.
   Element: 6
   Kind: 1
   SkillProgression:

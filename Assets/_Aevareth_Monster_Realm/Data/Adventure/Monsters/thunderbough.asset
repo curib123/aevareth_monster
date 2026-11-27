@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: thunderbough
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: thunderbough
-  DisplayName: Thunderbough
+  DisplayName: Dura Twigbolt
+  EvolutionNames:
+  - Dura Twigbolt
+  - Dura Branchspark
+  - Dura Thunderhorn
+  - Dura Stormcanopy
+  - Dura Rootthunder
   FamilyDescription: A forest stag whose branching antlers gather threads of lightning.
   Element: 17
   UltimateRelicId: evolution-relic-stormroot-wilds

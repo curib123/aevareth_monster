@@ -95,7 +95,7 @@ namespace Aevareth.UI
             _destinationSlot = equippedSlot;
             bool choice = _learningSession != null && equippedSlot == WorldSession.PendingSkillChoice;
             bool revealed = choice && _learningSession.HasRevealedSkillUnlock(record.MonsterId, skill.Id);
-            Set(_monsterName, record.DisplayName);
+            Set(_monsterName, record.GetFormName(DisplayedStage));
             Set(_skills, skill.DisplayName);
             ShowUnlockedSkillDetail(skill, unlockLevel);
             Set(_incomingSkillName, skill.DisplayName);

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: skadyr
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: skadyr
-  DisplayName: Skadyr
+  DisplayName: Eik Snowhart
   FamilyDescription: A young winter elk inspired by Norse winter folklore, with translucent
     antlers and silver frost, associated with the ice realm.
   Element: 5

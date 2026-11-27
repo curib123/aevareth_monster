@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: duskmink
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: duskmink
-  DisplayName: Duskmew
+  DisplayName: Duskeneko
+  EvolutionNames:
+  - Duskeneko
+  - Nekovail
+  - Nekogloom
+  - Neko Moonmantle
+  - Neko Nightcrown
   FamilyDescription: A small shadow familiar with violet crystal armor and a swirling plume of dark energy. Its ultimate form unfurls arcane wings.
   Element: 7
   SkillProgression:

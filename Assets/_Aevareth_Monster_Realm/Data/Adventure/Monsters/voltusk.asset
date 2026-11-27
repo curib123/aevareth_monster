@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: voltusk
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: voltusk
-  DisplayName: Voltusk
+  DisplayName: Gullitusk
+  EvolutionNames:
+  - Gullitusk
+  - Gullibristle
+  - Gulli Arcboar
+  - Gulli Flashbarb
+  - Gulli Stormspike
   FamilyDescription: A cheerful wild boar piglet with golden lightning quills and
     violet spark markings, associated with the electric realm.
   Element: 4

@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: snowlet
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: snowlet
-  DisplayName: Snowlet
+  DisplayName: Rimeveil Njega
+  EvolutionNames:
+  - Rimeveil Njega
+  - Njega Frostspot
+  - Njega Shardclaw
+  - Njega Icecrested
+  - Njega Glacierrosette
   FamilyDescription: Snowlets are playful little wanderers, peeking from snowy hollows
     before scampering after their friends.
   Element: 5

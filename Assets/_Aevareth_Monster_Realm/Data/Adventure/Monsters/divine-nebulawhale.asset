@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-nebulawhale
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-nebulawhale
-  DisplayName: Nebulawhale
-  FamilyDescription: Nebulawhale is a Divine water family with three evolution forms.
+  DisplayName: Jascon Shimmer
+  EvolutionNames:
+  - Jascon Shimmer
+  - Jascon Ribbonwake
+  - Jascon Starfin
+  FamilyDescription: Jascon Shimmer is a Divine water family with three evolution forms.
   Element: 1
   Kind: 1
   SkillProgression:

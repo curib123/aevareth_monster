@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: duskwarden
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: duskwarden
-  DisplayName: Duskwarden
-  FamilyDescription: Duskwarden is a shadow jackal of the dark element, growing through
+  DisplayName: Shuckshade
+  FamilyDescription: Shuckshade is a shadow jackal of the dark element, growing through
     five distinct forms.
   Element: 7
   SkillProgression:

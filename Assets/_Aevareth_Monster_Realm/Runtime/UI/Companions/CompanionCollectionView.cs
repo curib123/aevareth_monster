@@ -95,7 +95,7 @@ namespace Aevareth.UI
             MonsterDefinition active = _session.GetActiveMonster(_starterId, _catalog);
             if (active != null && active.Id != previousId)
                 AevarethUiRuntime.PlayCue("sfx_monster_card_select");
-            SetStatus(active == null ? string.Empty : DisplayName(active) + " is your active companion.", false);
+            SetStatus(active == null ? string.Empty : active.GetFormName(_session.Progress.GetMonsterStage(active)) + " is your active companion.", false);
             return true;
         }
 
@@ -298,7 +298,7 @@ namespace Aevareth.UI
             portrait.sprite = _session.IsMonsterSleeping(monster) ? monster.GetBackForStage(stage) : monster.GetFrontForStage(stage);
             portrait.enabled = portrait.sprite != null;
             FitRowPortrait(row, portrait);
-            row.Button.transform.Find("Name").GetComponent<Text>().text = DisplayName(monster) + "  Lv. " + level;
+            row.Button.transform.Find("Name").GetComponent<Text>().text = monster.GetFormName(stage) + "  Lv. " + level;
             Text element = row.Button.transform.Find("Element").GetComponent<Text>();
             element.text = Elements.DisplayName(monster.Element).ToUpperInvariant() + "  ·  STAGE " + stage;
             element.color = ElementColor(monster.Element);
@@ -446,8 +446,6 @@ namespace Aevareth.UI
             _listeningCloseButton = null;
         }
 
-        private static string DisplayName(MonsterDefinition monster) =>
-            string.IsNullOrWhiteSpace(monster.DisplayName) ? monster.Id : monster.DisplayName;
 
         private static Color ElementColor(MapElement element)
         {

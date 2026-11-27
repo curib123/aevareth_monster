@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-violet-kirin
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-violet-kirin
-  DisplayName: Violet Kirin
-  FamilyDescription: Violet Kirin is a Divine mythic family with three evolution
+  DisplayName: Kirivela
+  EvolutionNames:
+  - Kirivela
+  - Kirimist
+  - Kiriviolet
+  FamilyDescription: Kirivela is a Divine mythic family with three evolution
     forms.
   Element: 12
   Kind: 1

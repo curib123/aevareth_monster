@@ -408,7 +408,7 @@ namespace Aevareth.UI
                 yield return null;
             }
             if (_aborted) yield break;
-            Set("enemy", state.EnemyMonster != null ? state.EnemyMonster.DisplayName : "your new companion");
+            Set("enemy", state.EnemyMonster != null ? state.EnemyMonster.GetFormName(state.EnemyStage) : "your new companion");
             root.CompleteLesson(TutorialLesson.Capture, CaptureStepCount);
             AevarethUiRuntime.PlayCue("sfx_tutorial_complete");
             if (!_battle.CaptureResultVisible) yield break;
@@ -624,8 +624,8 @@ namespace Aevareth.UI
         {
             var player = state.PlayerMonster;
             var enemy = state.EnemyMonster;
-            Set("companion", player != null ? player.DisplayName : "your companion");
-            Set("enemy", enemy != null ? enemy.DisplayName : "the wild monster");
+            Set("companion", player != null ? player.GetFormName(state.PlayerStage) : "your companion");
+            Set("enemy", enemy != null ? enemy.GetFormName(state.EnemyStage) : "the wild monster");
             Set("hp", state.PlayerMaxHp.ToString());
             Set("offence", state.PlayerAttack.ToString());
             Set("defence", state.PlayerDefence.ToString());

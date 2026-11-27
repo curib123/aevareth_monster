@@ -268,23 +268,25 @@ namespace Aevareth.UI
                 case "wanderer": character = "Wanderer"; characterSprite = _wandererSprite; break;
                 case "wayfarer": character = "Wayfarer"; characterSprite = _wayfarerSprite; break;
             }
-            string starter = "Choose your companion";
+            string starter = Array.Find(_monsterCatalog, monster => monster != null && monster.Id == profile.StarterId)
+                ?.GetFormName(1) ?? "Choose your companion";
             Sprite starterSprite = null;
             switch (profile.StarterId)
             {
-                case "leafkit": starter = "Leafkit"; starterSprite = _leafkitSprite; break;
-                case "aquafin": starter = "Aquafin"; starterSprite = _aquafinSprite; break;
-                case "flampio": starter = "Flampio"; starterSprite = _flampioSprite; break;
+                case "leafkit": starterSprite = _leafkitSprite; break;
+                case "aquafin": starterSprite = _aquafinSprite; break;
+                case "flampio": starterSprite = _flampioSprite; break;
             }
             MonsterDefinition active = root.World.GetActiveMonster(profile.StarterId, _monsterCatalog);
             if (active != null)
             {
-                starter = string.IsNullOrWhiteSpace(active.DisplayName) ? active.Id : active.DisplayName;
+                int stage = root.World.Progress.GetMonsterStage(active);
+                starter = active.GetFormName(stage);
                 if (TryGetComponent<HomeHubScreen>(out _))
-                    starterSprite = active.GetFrontForStage(root.World.Progress.GetMonsterStage(active));
+                    starterSprite = active.GetFrontForStage(stage);
                 // The original chosen companion retains its sanctuary portrait.
                 else if (active.Id != profile.StarterId || starterSprite == null)
-                    starterSprite = active.GetFrontForStage(root.World.Progress.GetMonsterStage(active));
+                    starterSprite = active.GetFrontForStage(stage);
             }
             if (_identityLabel != null) _identityLabel.text = profile.HasCharacterDetails
                 ? $"{character} · Age {profile.CharacterAge}" : "Your next chapter starts here.";

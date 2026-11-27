@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: mesa-bastion
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: mesa-bastion
-  DisplayName: Mesa Bastion
-  FamilyDescription: Mesa Bastion is a sandstone-armored desert elephant of the land
+  DisplayName: Diggafort
+  FamilyDescription: Diggafort is a sandstone-armored desert elephant of the land
     element, growing through five distinct forms.
   Element: 10
   UltimateRelicId: 

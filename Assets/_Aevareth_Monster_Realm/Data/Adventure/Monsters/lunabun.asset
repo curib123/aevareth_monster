@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: lunabun
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: lunabun
-  DisplayName: Lunabun
+  DisplayName: Yuetuveil
+  EvolutionNames:
+  - Yuetuveil
+  - Yuetu Arc
+  - Yuetu Dreamstep
+  - Yuetu Orbstride
+  - Yuetu Moonwreath
   FamilyDescription: Lunabuns rest in quiet places beneath the night sky. They stir
     gently when moonlight reaches their hiding spots.
   Element: 9

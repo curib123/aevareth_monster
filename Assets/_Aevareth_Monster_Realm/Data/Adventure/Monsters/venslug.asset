@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: venslug
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: venslug
-  DisplayName: Venslug
+  DisplayName: Nailmire
+  EvolutionNames:
+  - Nailmire
+  - Nailshard
+  - Nailvenom
+  - Nail Bogcrest
+  - Nail Toxin Canopy
   FamilyDescription: Venslugs glide slowly over damp stones and moss, leaving faint
     winding trails through the marsh.
   Element: 8

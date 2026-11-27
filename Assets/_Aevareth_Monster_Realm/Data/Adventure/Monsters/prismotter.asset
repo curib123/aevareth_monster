@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: prismotter
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: prismotter
-  DisplayName: Prismtail
+  DisplayName: Kitsurefra
+  EvolutionNames:
+  - Kitsurefra
+  - Kitsu Glassbrush
+  - Kitsu Prismfan
+  - Kitsu Glasspaddle
+  - Kitsu Opalwing
   FamilyDescription: A glass fox with layered, prismatic tails that fan out in the sunlight.
   Element: 16
   UltimateRelicId: 

@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: auram
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: auram
-  DisplayName: Auram
+  DisplayName: Chrysorim
+  EvolutionNames:
+  - Chrysorim
+  - Chrysowool
+  - Chryso Sunfleece
+  - Chryso Halohoof
+  - Chryso Dawncrown
   FamilyDescription: Aurams gather in sunny clearings, their golden fleece glowing
     softly as they follow one another through the grass.
   Element: 6

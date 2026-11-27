@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-duskpinion
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-duskpinion
-  DisplayName: Duskpinion
-  FamilyDescription: Duskpinion is a Divine air family with three evolution forms.
+  DisplayName: Vespergryf
+  EvolutionNames:
+  - Vespergryf
+  - Gryfvane
+  - Gryfnightwind
+  FamilyDescription: Vespergryf is a Divine air family with three evolution forms.
   Element: 3
   Kind: 1
   SkillProgression:

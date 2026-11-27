@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: somnibun
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: somnibun
-  DisplayName: Somnibun
+  DisplayName: Yuetubud
+  EvolutionNames:
+  - Yuetubud
+  - Yuetu Dreamhush
+  - Yuetu Violetwhorl
+  - Yuetu Starpetal
+  - Yuetu Orbitbloom
   FamilyDescription: A dreamy little rabbit with lilac fur, floating star-shaped
     crystals and a crescent forehead mark, associated with the psychic realm.
   Element: 9

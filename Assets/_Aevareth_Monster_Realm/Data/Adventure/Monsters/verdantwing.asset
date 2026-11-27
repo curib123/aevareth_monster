@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: verdantwing
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: verdantwing
-  DisplayName: Verdantwing
+  DisplayName: Coatljade
+  EvolutionNames:
+  - Coatljade
+  - Coatl Fernplume
+  - Coatl Emerald Pinion
   FamilyDescription: A dragon whose layered green feathers spread into broad wings.
   Element: 11
   SkillProgression:

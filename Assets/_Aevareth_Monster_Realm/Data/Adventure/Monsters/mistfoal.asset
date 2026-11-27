@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: mistfoal
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: mistfoal
-  DisplayName: Mistfoal
+  DisplayName: Sleimere
+  EvolutionNames:
+  - Sleimere
+  - Sleirune
+  - Slei Dreamtrot
+  - Slei Veilstallion
+  - Slei Dreamwheel
   FamilyDescription: Mistfoals appear through banks of morning mist, walking softly
     until the world around them comes into view.
   Element: 9

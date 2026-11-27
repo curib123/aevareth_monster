@@ -167,7 +167,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_session.GetActiveMonster(_hero.Id, roster), Is.SameAs(_hero));
             Assert.That(_session.TryEquipMonster(retired.Id, _hero.Id, roster), Is.False);
             var legacyCodex = new MonsterCodexIndex(roster, maps, _session.Progress, _hero.Id);
-            Assert.That(legacyCodex.Query("Mosswhisp", filter: CodexDiscovery.Owned), Is.Empty);
+            Assert.That(legacyCodex.Query(retired.DisplayName, filter: CodexDiscovery.Owned), Is.Empty);
             Assert.That(File.ReadAllText(_path), Is.EqualTo(saved));
             Assert.That(_session.Save(), Is.True, _session.LastError);
             var reopened = new WorldSession(_path).Progress;

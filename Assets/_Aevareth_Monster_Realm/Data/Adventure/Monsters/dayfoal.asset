@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: dayfoal
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: dayfoal
-  DisplayName: Dayfoal
+  DisplayName: Pegadawn
+  EvolutionNames:
+  - Pegadawn
+  - Pegagleam
+  - Pega Goldplume
+  - Pega Sunrise Mantle
+  - Pega Radiant Pinion
   FamilyDescription: Dayfoals greet the morning with bright, eager steps, running
     across sunlit fields as the mist lifts.
   Element: 6

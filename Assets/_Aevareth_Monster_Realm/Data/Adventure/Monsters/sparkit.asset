@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: sparkit
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: sparkit
-  DisplayName: Sparkit
+  DisplayName: Inabajolt
+  EvolutionNames:
+  - Inabajolt
+  - Inabavolt
+  - Inaba Arcstep
+  - Inaba Sparkfan
+  - Inaba Boltloop
   FamilyDescription: Inquisitive Sparkits play wherever storms have passed. Tiny
     sparks dance around them when their excitement grows.
   Element: 4

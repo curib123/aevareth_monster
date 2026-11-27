@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-radiant-kirin
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-radiant-kirin
-  DisplayName: Radiant Kirin
-  FamilyDescription: Radiant Kirin is a Divine mythic family with three evolution
+  DisplayName: Qilivine
+  EvolutionNames:
+  - Qilivine
+  - Qiliribbon
+  - Qilisuntrail
+  FamilyDescription: Qilivine is a Divine mythic family with three evolution
     forms.
   Element: 12
   Kind: 1

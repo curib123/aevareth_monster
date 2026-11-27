@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: leafkit
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: leafkit
-  DisplayName: Flutterleaf
+  DisplayName: Kitsubud
+  EvolutionNames:
+  - Kitsubud
+  - Kitsubramble
+  - Kitsugrove
+  - Kitsu Jadebough
+  - Kitsu Canopyveil
   FamilyDescription: A gentle woodland spirit with luminous leaf wings that grow into a majestic canopy of green light.
   Element: 0
   SkillProgression:

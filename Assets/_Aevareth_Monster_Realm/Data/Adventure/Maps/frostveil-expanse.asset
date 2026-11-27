@@ -5569,7 +5569,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-1
-    Title: Frosthind Habitat
+    Title: Cerynfawn Habitat
     Position: {x: 0.39319873, y: 0.13277511}
     FieldPosition: {x: 0.39319873, y: 0.13277511}
     Trigger: 3
@@ -5606,7 +5606,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-2
-    Title: Frostpin Habitat
+    Title: Rocfrostlet Habitat
     Position: {x: 0.782045, y: 0.35329774}
     FieldPosition: {x: 0.782045, y: 0.35329774}
     Trigger: 3
@@ -5643,7 +5643,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-3
-    Title: Rimecalf Habitat
+    Title: Audhucalf Habitat
     Position: {x: 0.66313154, y: 0.62649274}
     FieldPosition: {x: 0.66313154, y: 0.62649274}
     Trigger: 3
@@ -5680,7 +5680,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-4
-    Title: Rimeursa Habitat
+    Title: Otsosnow Habitat
     Position: {x: 0.66313154, y: 0.62649274}
     FieldPosition: {x: 0.66313154, y: 0.62649274}
     Trigger: 3
@@ -5717,7 +5717,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-5
-    Title: Snowlet Habitat
+    Title: Rimeveil Njega Habitat
     Position: {x: 0.66313154, y: 0.62649274}
     FieldPosition: {x: 0.66313154, y: 0.62649274}
     Trigger: 3
@@ -5754,7 +5754,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-6
-    Title: Frosthind Habitat
+    Title: Cerynfawn Habitat
     Position: {x: 0.66313154, y: 0.62649274}
     FieldPosition: {x: 0.66313154, y: 0.62649274}
     Trigger: 3
@@ -5791,7 +5791,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-7
-    Title: Frostpin Habitat
+    Title: Rocfrostlet Habitat
     Position: {x: 0.66313154, y: 0.62649274}
     FieldPosition: {x: 0.66313154, y: 0.62649274}
     Trigger: 3
@@ -5828,7 +5828,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-8
-    Title: Rimecalf Habitat
+    Title: Audhucalf Habitat
     Position: {x: 0.66313154, y: 0.62649274}
     FieldPosition: {x: 0.66313154, y: 0.62649274}
     Trigger: 3
@@ -5866,7 +5866,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-9
-    Title: Rimeursa Habitat
+    Title: Otsosnow Habitat
     Position: {x: 0.66313154, y: 0.62649274}
     FieldPosition: {x: 0.66313154, y: 0.62649274}
     Trigger: 3
@@ -5903,7 +5903,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-10
-    Title: Snowlet Habitat
+    Title: Rimeveil Njega Habitat
     Position: {x: 0.66313154, y: 0.62649274}
     FieldPosition: {x: 0.66313154, y: 0.62649274}
     Trigger: 3

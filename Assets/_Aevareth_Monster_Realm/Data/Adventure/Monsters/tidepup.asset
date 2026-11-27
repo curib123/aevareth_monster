@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: tidepup
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: tidepup
-  DisplayName: Tidepup
+  DisplayName: Makaroam
+  EvolutionNames:
+  - Makaroam
+  - Makar Paddlepup
+  - Makar Shellruff
+  - Makar Shelltide
+  - Makar Reefwhorl
   FamilyDescription: A cheerful sea-otter pup with turquoise fin ears and pearl shell
     ornaments, associated with the water realm.
   Element: 1

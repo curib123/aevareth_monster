@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: quartzdrake
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: quartzdrake
-  DisplayName: Quartzdrake
+  DisplayName: Fafniquartz
+  EvolutionNames:
+  - Fafniquartz
+  - Fafnir Quillwing
+  - Fafnir Spirehoard
   FamilyDescription: A winged dragon with a crown and scales of clear quartz.
   Element: 14
   SkillProgression:

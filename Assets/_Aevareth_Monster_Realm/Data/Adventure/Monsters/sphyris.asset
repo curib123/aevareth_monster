@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: sphyris
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: sphyris
-  DisplayName: Lucifer – King of Hell
+  DisplayName: Gargloam
   FamilyDescription: A fallen archdevil born of violet shadowfire. Its horned, winged forms culminate in a sovereign of the eclipse.
   Element: 7
   SkillProgression:

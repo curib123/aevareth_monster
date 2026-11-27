@@ -39,9 +39,9 @@ namespace Aevareth.Editor
 
         public static readonly string[] Labels =
         {
-            "Leafkit — Lightning Strike, Lightning Dash, Grove Focus, Root Aegis",
-            "Barkskip — Thornbind, Root Aegis, Seed Lance, Lightning Strike",
-            "Aquafin — Pressure Needle, Leaf Dart, Lightning Dash, Lightning Strike"
+            "Kitsubud — Lightning Strike, Lightning Dash, Grove Focus, Root Aegis",
+            "Duneybud — Thornbind, Root Aegis, Seed Lance, Lightning Strike",
+            "Makaril — Pressure Needle, Leaf Dart, Lightning Dash, Lightning Strike"
         };
 
         [Serializable] private sealed class ExperienceRecord { public string monsterId; public int experience; }
@@ -194,7 +194,7 @@ namespace Aevareth.Editor
                     .Any(map => !loaded.IsWorldUnlocked(map)))
                 throw new InvalidOperationException("The isolated skill/map cheat fixture could not be loaded.");
             EditorUtility.DisplayDialog("Skill Showcase Ready",
-                "Leafkit, Barkskip and Aquafin each have Lightning Strike in their four equipped slots. " +
+                "Kitsubud, Duneybud and Makaril each have Lightning Strike in their four equipped slots. " +
                 "All ten unlocked world entrances were installed in the isolated test session. " +
                 "Press Play from Home to inspect the Atlas and test the equipped moves.",
                 "OK");

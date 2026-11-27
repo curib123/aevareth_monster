@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: prismcrest
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: prismcrest
-  DisplayName: Prismcrest
+  DisplayName: Vederlume
+  EvolutionNames:
+  - Vederlume
+  - Veder Shardplume
+  - Veder Thoughtflight
   FamilyDescription: A crystal-winged raptor that turns on currents of psionic energy.
   Element: 17
   UltimateRelicId: evolution-relic-psionic-crystal-nexus

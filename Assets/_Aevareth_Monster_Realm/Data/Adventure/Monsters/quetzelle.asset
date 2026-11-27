@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: quetzelle
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: quetzelle
-  DisplayName: Quetzelle
+  DisplayName: Plumapter Wingcoil
   FamilyDescription: A young feathered serpent inspired by Mesoamerican quetzalcoatl
     folklore, with iridescent turquoise plumage, associated with the psychic realm.
   Element: 9

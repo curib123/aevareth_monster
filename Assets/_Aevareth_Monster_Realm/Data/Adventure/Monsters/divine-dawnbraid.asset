@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-dawnbraid
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-dawnbraid
-  DisplayName: Dawnbraid
-  FamilyDescription: Dawnbraid is a Divine fire family with three evolution forms.
+  DisplayName: Emberfenix
+  EvolutionNames:
+  - Emberfenix
+  - Fenixbright
+  - Fenixsunwheel
+  FamilyDescription: Emberfenix is a Divine fire family with three evolution forms.
   Element: 2
   Kind: 1
   SkillProgression:

@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: opalume
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: opalume
-  DisplayName: Opalume
+  DisplayName: Kuraglim
+  EvolutionNames:
+  - Kuraglim
+  - Kura Facetbell
+  - Kura Opaldrift
   FamilyDescription: A jellyfish with a translucent bell that gleams with opalescent light.
   Element: 14
   SkillProgression:

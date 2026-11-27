@@ -110,10 +110,10 @@ namespace Aevareth.Adventure
             EnemyStage = enemy.ResolveEvolutionStage(EnemyLevel, enemyStage);
             if (!isTrainer && !trustedCheckpoint && EnemyStage > enemy.GetEvolutionStage(EnemyLevel))
                 throw new ArgumentOutOfRangeException(nameof(enemyStage), "A wild form must be eligible at its encounter level.");
-            _player = new Fighter(player, playerStats ?? MonsterStats.For(player, PlayerLevel),_rules);
+            _player = new Fighter(player, playerStats ?? MonsterStats.For(player, PlayerLevel),_rules,PlayerStage);
             Strategy=strategy;DifficultyTier=Math.Max(0,Math.Min(5,difficultyTier));
             CaptureResistance=float.IsNaN(captureResistance)||float.IsInfinity(captureResistance)?1:Math.Max(0,Math.Min(3,captureResistance));
-            _enemy = new Fighter(enemy, enemyStats??MonsterStats.For(enemy,EnemyLevel),_rules);
+            _enemy = new Fighter(enemy, enemyStats??MonsterStats.For(enemy,EnemyLevel),_rules,EnemyStage);
             if (_player.Stats.MaxHp <= 0 || _player.Stats.Offence <= 0)
                 throw new ArgumentException("Battle stats need positive health and offence.", nameof(playerStats));
             if (currentHp.HasValue)
@@ -797,10 +797,10 @@ namespace Aevareth.Adventure
             /// <summary>Share of absorbed damage the current shield reflects once (0 for ordinary shields).</summary>
             internal int ShieldReflect;
 
-            internal Fighter(MonsterDefinition definition, MonsterStats stats,CombatRuleSnapshot rules)
+            internal Fighter(MonsterDefinition definition, MonsterStats stats,CombatRuleSnapshot rules,int stage)
             {
                 Rules=rules;
-                Name = definition.DisplayName;
+                Name = definition.GetFormName(stage);
                 Element = definition.Element;
                 Passive = definition.Passive;
                 Stats = stats;

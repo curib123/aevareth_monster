@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: ringcoil
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: ringcoil
-  DisplayName: Ringcoil
+  DisplayName: Jormuloop
+  EvolutionNames:
+  - Jormuloop
+  - Jormudrift
+  - Jormu Brinecoil
+  - Jormu Horizon
+  - Jormu Worldtide
   FamilyDescription: Ringcoils curl around smooth stones in the shallows, watching
     the water pass in gentle circles.
   Element: 1

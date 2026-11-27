@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: snowbrand
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: snowbrand
-  DisplayName: Snowbrand
+  DisplayName: Gryphfloe
+  EvolutionNames:
+  - Gryphfloe
+  - Gryph Icecrest
+  - Gryph Twinpyre
   FamilyDescription: A gryphon with frost-colored feathers and heat glimmering along its wings.
   Element: 17
   UltimateRelicId: evolution-relic-emberfrost-rift

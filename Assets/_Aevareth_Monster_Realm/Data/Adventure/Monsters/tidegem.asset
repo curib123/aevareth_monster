@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: tidegem
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: tidegem
-  DisplayName: Tidegem
+  DisplayName: Longserein
+  EvolutionNames:
+  - Longserein
+  - Long Rosecurrent
+  - Long Cascadecrest
   FamilyDescription: A scaled serpent that gathers colored crystals around its pools.
   Element: 17
   UltimateRelicId: evolution-relic-twinfold-confluence

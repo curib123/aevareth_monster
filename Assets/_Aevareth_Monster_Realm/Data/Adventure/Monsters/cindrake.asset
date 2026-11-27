@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: cindrake
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: cindrake
-  DisplayName: Cindrake
+  DisplayName: Kitsucinder
+  EvolutionNames:
+  - Kitsucinder
+  - Kitsubi Flicker
+  - Kitsubi Furnace
+  - Kitsubi Searcrest
+  - Kitsubi Wildblaze
   FamilyDescription: A playful fox-dragon cub with ember mane and ruby hornlets,
     associated with the fire realm.
   Element: 2

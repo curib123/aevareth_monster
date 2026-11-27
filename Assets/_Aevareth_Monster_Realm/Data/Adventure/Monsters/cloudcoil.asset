@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: cloudcoil
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: cloudcoil
-  DisplayName: Cloudcoil
+  DisplayName: Longmist
+  EvolutionNames:
+  - Longmist
+  - Long Cloudtress
+  - Long Vaporcoil
   FamilyDescription: A serpentine dragon that curls through banks of mist on the mountain slopes.
   Element: 11
   SkillProgression:

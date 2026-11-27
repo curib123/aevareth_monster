@@ -142,7 +142,7 @@ namespace Aevareth.Adventure
                 }
                 var skills = ValidateEquipment(member.Skills ?? DefaultEquipment(member.Definition, member.Level, member.Stats),
                     member.Level, member.Definition, member.Stats);
-                var fighter = new Fighter(member.Definition, member.Stats, _rules) { Hp = member.CurrentHp };
+                var fighter = new Fighter(member.Definition, member.Stats, _rules, member.Stage) { Hp = member.CurrentHp };
                 var uses = new Dictionary<string, int>(StringComparer.Ordinal);
                 foreach (var skill in skills)
                 {

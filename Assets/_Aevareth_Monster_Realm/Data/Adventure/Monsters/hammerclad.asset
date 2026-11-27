@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: hammerclad
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: hammerclad
-  DisplayName: Hammerclad
+  DisplayName: Talornlet
+  EvolutionNames:
+  - Talornlet
+  - Talorn Rivetfist
+  - Talorn Hammerhold
   FamilyDescription: A plated forge sentinel that carries a broad riveted hammer.
   Element: 13
   UltimateRelicId:

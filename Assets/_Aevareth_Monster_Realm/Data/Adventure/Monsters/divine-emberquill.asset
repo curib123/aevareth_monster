@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-emberquill
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-emberquill
-  DisplayName: Emberquill
-  FamilyDescription: Emberquill is a Divine air family with three evolution forms.
+  DisplayName: Rukhplume
+  EvolutionNames:
+  - Rukhplume
+  - Rukhgale
+  - Rukhwindmantle
+  FamilyDescription: Rukhplume is a Divine air family with three evolution forms.
   Element: 3
   Kind: 1
   SkillProgression:

@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-radiangriff
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-radiangriff
-  DisplayName: Radiangriff
-  FamilyDescription: Radiangriff is a Divine air family with three evolution forms.
+  DisplayName: Gryphzeph
+  EvolutionNames:
+  - Gryphzeph
+  - Gryphstream
+  - Gryphskybreak
+  FamilyDescription: Gryphzeph is a Divine air family with three evolution forms.
   Element: 3
   Kind: 1
   SkillProgression:

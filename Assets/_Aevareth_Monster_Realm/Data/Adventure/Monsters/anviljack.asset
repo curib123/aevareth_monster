@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: anviljack
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: anviljack
-  DisplayName: Anviljack
+  DisplayName: Hulibrass
+  EvolutionNames:
+  - Hulibrass
+  - Huli Anvilguard
+  - Huli Rivetwing
   FamilyDescription: A metal jackal with an ornate collar and a fan of forged feathers.
   Element: 13
   UltimateRelicId:

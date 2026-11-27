@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: inkspire
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: inkspire
-  DisplayName: Inkspire
+  DisplayName: Krakegem
+  EvolutionNames:
+  - Krakegem
+  - Krake Spiralplume
+  - Krake Deepfacet
   FamilyDescription: An octopus with a faceted mantle and long, glimmering tentacles.
   Element: 17
   UltimateRelicId: evolution-relic-prismtide-lagoon

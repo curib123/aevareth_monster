@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: prismwyr
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: prismwyr
-  DisplayName: Prismwyr
+  DisplayName: Qilglint
+  EvolutionNames:
+  - Qilglint
+  - Qilglare
+  - Qil Rainbowpinion
+  - Qil Facetwing
+  - Qil Brightcrown
   FamilyDescription: Prismwyrs curl up in places filled with light, watching colors
     shimmer across their scales as the day passes.
   Element: 6

@@ -200,7 +200,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: guardian
-    Title: Voltsable Challenge
+    Title: Hulipulse Challenge
     Position: {x: 0.88, y: 0.5}
     FieldPosition: {x: 0.88, y: 0.5}
     Trigger: 4
@@ -238,7 +238,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: habitat-circuitbun
-    Title: Circuitbun Habitat
+    Title: Inababit Habitat
     Position: {x: 0.17160326, y: 0.5}
     FieldPosition: {x: 0.17160326, y: 0.5}
     Trigger: 3
@@ -279,7 +279,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-voltsable
-    Title: Voltsable Habitat
+    Title: Hulipulse Habitat
     Position: {x: 0.2414402, y: 0.5}
     FieldPosition: {x: 0.2414402, y: 0.5}
     Trigger: 3
@@ -320,7 +320,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-neonraptor
-    Title: Neonraptor Habitat
+    Title: Vederbyte Habitat
     Position: {x: 0.37812498, y: 0.5}
     FieldPosition: {x: 0.37812498, y: 0.5}
     Trigger: 3
@@ -361,7 +361,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-pulsefin
-    Title: Pulsefin Habitat
+    Title: Trygbit Habitat
     Position: {x: 0.5254076, y: 0.5}
     FieldPosition: {x: 0.5254076, y: 0.5}
     Trigger: 3
@@ -402,7 +402,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-bytebell
-    Title: Bytebell Habitat
+    Title: Kurabyte Habitat
     Position: {x: 0.61046195, y: 0.5}
     FieldPosition: {x: 0.61046195, y: 0.5}
     Trigger: 3

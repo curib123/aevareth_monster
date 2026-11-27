@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-equinoxplume
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-equinoxplume
-  DisplayName: Equinoxplume
-  FamilyDescription: Equinoxplume is a Divine fire family with three evolution forms.
+  DisplayName: Zharflick
+  EvolutionNames:
+  - Zharflick
+  - Zharflare
+  - Zharflamewing
+  FamilyDescription: Zharflick is a Divine fire family with three evolution forms.
   Element: 2
   Kind: 1
   SkillProgression:

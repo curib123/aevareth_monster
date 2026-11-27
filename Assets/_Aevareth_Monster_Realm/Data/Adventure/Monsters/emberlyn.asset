@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: emberlyn
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: emberlyn
-  DisplayName: Emberlyn
+  DisplayName: Salamurk
+  EvolutionNames:
+  - Salamurk
+  - Salamber
+  - Salasear
+  - Sala Flamewake
+  - Sala Cindervault
   FamilyDescription: Emberlyns curl up in warm hollows and share their warmth with
     the companions they trust.
   Element: 2

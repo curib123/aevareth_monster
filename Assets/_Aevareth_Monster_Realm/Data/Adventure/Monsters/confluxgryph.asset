@@ -13,8 +13,14 @@ MonoBehaviour:
   m_Name: confluxgryph
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: confluxgryph
-  DisplayName: Confluxgryph
-  FamilyDescription: Confluxgryph is a many-element winged griffin of the hybrid
+  DisplayName: Gryphprill
+  EvolutionNames:
+  - Gryphprill
+  - Gryph Colormane
+  - Gryph Prismclaw
+  - Gryph Huesurge
+  - Gryph Spectrumcrest
+  FamilyDescription: Gryphprill is a many-element winged griffin of the hybrid
     element, growing through five distinct forms.
   Element: 17
   UltimateRelicId: evolution-relic-eclipse-eternum

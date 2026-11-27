@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: frostmane
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: frostmane
-  DisplayName: Frostmane
+  DisplayName: Qilkindle
+  EvolutionNames:
+  - Qilkindle
+  - Qil Frostbrand
+  - Qil Riftmane
   FamilyDescription: A horned runner with icy spines and a blazing mane.
   Element: 17
   UltimateRelicId: evolution-relic-emberfrost-rift

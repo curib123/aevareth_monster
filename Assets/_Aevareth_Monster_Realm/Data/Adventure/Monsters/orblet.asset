@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: orblet
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: orblet
-  DisplayName: Orblet
+  DisplayName: Krakesom
+  EvolutionNames:
+  - Krakesom
+  - Krakeveil
+  - Krake Mindtentacle
+  - Krake Dreamtide
+  - Krake Orbshroud
   FamilyDescription: Orblets drift through peaceful places, turning slowly as though
     listening to thoughts carried on the breeze.
   Element: 9

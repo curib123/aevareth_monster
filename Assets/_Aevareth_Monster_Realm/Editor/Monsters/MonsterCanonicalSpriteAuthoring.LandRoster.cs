@@ -33,36 +33,30 @@ namespace Aevareth.Editor
 
         [MenuItem("Tools/Aevareth/Monsters/Bind Terra Crown Land Roster Presentation")]
         public static void BindLandRosterPresentation()
-            => BindWorldRosterPresentation(MapElement.Land, LandRosterIds, "shalecrest",
-                new[] { "Dunebloom", "Siltwhisk", "Duskjackal", "Ambercrest", "Sandcoil" });
+            => BindWorldRosterPresentation(MapElement.Land, LandRosterIds, "shalecrest");
 
         [MenuItem("Tools/Aevareth/Monsters/Bind Clearpane Glass Roster Presentation")]
         public static void BindGlassRosterPresentation()
-            => BindWorldRosterPresentation(MapElement.Glass, GlassRosterIds, "prismotter",
-                new[] { "Glasswing", "Sharddrake", "Prismtail", "Gleamgecko", "Coilglass" });
+            => BindWorldRosterPresentation(MapElement.Glass, GlassRosterIds, "prismotter");
 
         [MenuItem("Tools/Aevareth/Monsters/Bind Cedarheart Wood Roster Presentation")]
         public static void BindWoodRosterPresentation()
             => BindWorldRosterPresentation(MapElement.Wood, WoodRosterIds, "cedarhare",
-                new[] { "Barkhart", "Boughowl", "Grovetort", "Mossleap", "Cedarfox" },
                 AtlasRoot + "element-expansion-02.spriteatlas");
 
         [MenuItem("Tools/Aevareth/Monsters/Bind Sapphire Crystal Roster Presentation")]
         public static void BindCrystalRosterPresentation()
             => BindWorldRosterPresentation(MapElement.Crystal, CrystalRosterIds, "sapphirlynx",
-                new[] { "Sapphirhare", "Geodepaw", "Facetwing", "Quartzdrake", "Opalume" },
                 AtlasRoot + "element-expansion-02.spriteatlas");
 
         [MenuItem("Tools/Aevareth/Monsters/Bind Neonvault Tech Roster Presentation")]
         public static void BindTechRosterPresentation()
             => BindWorldRosterPresentation(MapElement.Tech, TechRosterIds, "voltsable",
-                new[] { "Circuitbun", "Voltsable", "Neonraptor", "Pulsefin", "Bytebell" },
                 AtlasRoot + "element-expansion-02.spriteatlas");
 
         [MenuItem("Tools/Aevareth/Monsters/Bind Dragonspire Dragonic Roster Presentation")]
         public static void BindDragonicRosterPresentation()
             => BindWorldRosterPresentation(MapElement.Dragonic, DragonicRosterIds, "garnetdrake",
-                new[] { "Emeraldrake", "Cloudcoil", "Verdantwing", "Jadeplate", "Veildrake" },
                 AtlasRoot + "element-expansion-02.spriteatlas");
 
         [MenuItem("Tools/Aevareth/Monsters/Publish Selected World Rosters")]
@@ -101,7 +95,7 @@ namespace Aevareth.Editor
                 throw new InvalidOperationException("Set AEVARETH_ROSTER_WORLDS to all or a comma-separated group of prepared roster map IDs.");
             var selected = rosters.Where(roster => ids.Contains(roster.Id)).ToArray();
             var families = selected.SelectMany(roster => roster.Families.Select(id => ReadRosterFamily(id,
-                roster.Element, char.ToUpperInvariant(id[0]) + id.Substring(1),
+                roster.Element,
                 id == "prismwyrm" ? 4 : MonsterGrowth.MaxEvolutionStage))).ToArray();
             var coursePaths = selected.SelectMany(roster => new[] {
                 PlatformerWorldSceneAuthoring.AdditionalMapPath(roster.Id),
@@ -118,20 +112,20 @@ namespace Aevareth.Editor
                 });
         }
 
-        private static void BindWorldRosterPresentation(MapElement element, string[] ids, string originalId, string[] names,
+        private static void BindWorldRosterPresentation(MapElement element, string[] ids, string originalId,
             string additionsAtlas = ExpansionAtlas)
         {
             RequireClosedBatch();
-            var families = ids.Select((id, index) => ReadRosterFamily(id, element, names[index])).ToArray();
+            var families = ids.Select(id => ReadRosterFamily(id, element)).ToArray();
             BindRosterPresentation(families, new[] { originalId }, "element=" + element, additionsAtlas);
         }
 
-        private static Family ReadRosterFamily(string id, MapElement element, string name,
+        private static Family ReadRosterFamily(string id, MapElement element,
             int stageCount = MonsterGrowth.MaxEvolutionStage)
         {
             string path = Definitions + id + ".asset";
             var definition = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(path);
-            if (definition == null || definition.Id != id || definition.DisplayName != name ||
+            if (definition == null || definition.Id != id || string.IsNullOrWhiteSpace(definition.DisplayName) ||
                 definition.IsRetired || definition.Element != element ||
                 definition.GetEvolutionStage(MonsterGrowth.MaxLevel) != MonsterGrowth.MaxEvolutionStage)
                 throw new InvalidOperationException("Import the prepared " + element + " monster definition: " + id);

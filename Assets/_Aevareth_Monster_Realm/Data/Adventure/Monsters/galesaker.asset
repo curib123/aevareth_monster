@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: galesaker
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: galesaker
-  DisplayName: Galesaker
+  DisplayName: Vedertuft
+  EvolutionNames:
+  - Vedertuft
+  - Vederwing
+  - Vederwhirl
+  - Vederbough
+  - Veder Highcrest
   FamilyDescription: Galesakers watch the sky from high perches, setting out together
     when the clouds begin to race across the horizon.
   Element: 3

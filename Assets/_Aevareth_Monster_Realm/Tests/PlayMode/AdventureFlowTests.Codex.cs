@@ -75,6 +75,7 @@ namespace Aevareth.Tests.PlayMode
                 var portrait=FindComponent<Image>("CodexMonsterArt");
                 Assert.That(portrait.sprite,Is.SameAs(first.EvolutionFront[stage-1]));
                 Assert.That(portrait.color,Is.EqualTo(Color.white));
+                Assert.That(FindText("CodexDetailTitle").text,Is.EqualTo(first.GetFormName(stage)));
             }
             yield return Click(FindButton("CodexDetailBack"));
             Assert.That(view.ResultCount,Is.EqualTo(52));

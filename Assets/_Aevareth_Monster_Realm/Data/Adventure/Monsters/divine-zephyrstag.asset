@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-zephyrstag
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-zephyrstag
-  DisplayName: Zephyrstag
-  FamilyDescription: Zephyrstag is a Divine air family with three evolution forms.
+  DisplayName: Eikbreeze
+  EvolutionNames:
+  - Eikbreeze
+  - Eikstreamer
+  - Eikwindfall
+  FamilyDescription: Eikbreeze is a Divine air family with three evolution forms.
   Element: 3
   Kind: 1
   SkillProgression:

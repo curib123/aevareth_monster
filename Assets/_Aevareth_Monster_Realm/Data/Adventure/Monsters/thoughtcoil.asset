@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: thoughtcoil
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: thoughtcoil
-  DisplayName: Thoughtcoil
+  DisplayName: Nefeglint
+  EvolutionNames:
+  - Nefeglint
+  - Nefe Amethystcoil
+  - Nefe Veilwreath
   FamilyDescription: A coiled crystal serpent surrounded by orbiting shards.
   Element: 17
   UltimateRelicId: evolution-relic-psionic-crystal-nexus

@@ -51,7 +51,7 @@ namespace Aevareth.Editor
                 resident.gameObject.SetActive(true); resident.enabled = true;
                 resident.sprite = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root+"/Data/Adventure/Monsters/aquafin.asset").GetFrontForLevel(6);
                 var info = (Text)farm.FindProperty("_residentInfo").objectReferenceValue;
-                info.gameObject.SetActive(true); info.text = "Aquafin  ·  Lv. 6  ·  HP 86/86";
+                info.gameObject.SetActive(true); info.text = "Makaril  ·  Lv. 6  ·  HP 86/86";
                 ((Text)farm.FindProperty("_assignmentTitle").objectReferenceValue).text = "A companion at home";
                 ((Text)farm.FindProperty("_assignmentStatus").objectReferenceValue).text = "Fully recovered. Withdraw your companion when you are ready.";
                 ((Button)farm.FindProperty("_withdraw").objectReferenceValue).gameObject.SetActive(true);

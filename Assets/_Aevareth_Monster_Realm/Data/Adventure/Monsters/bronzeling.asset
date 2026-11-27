@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: bronzeling
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: bronzeling
-  DisplayName: Bronzeling
+  DisplayName: Stymphchick
+  EvolutionNames:
+  - Stymphchick
+  - Stymphbill
+  - Stymphgust
+  - Stymphbronze
+  - Stymph Galecrest
   FamilyDescription: Bronzelings gather where warm winds meet rocky heights. Their
     bright feathers gleam like old bronze in the morning sun.
   Element: 3

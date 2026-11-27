@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: tidepelt
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: tidepelt
-  DisplayName: Tidepelt
+  DisplayName: Makarune
+  EvolutionNames:
+  - Makarune
+  - Makar Glassgill
+  - Makar Surfclaw
   FamilyDescription: A prowling lagoon cat with a mane of blue crystal and curling foam.
   Element: 17
   UltimateRelicId: evolution-relic-prismtide-lagoon

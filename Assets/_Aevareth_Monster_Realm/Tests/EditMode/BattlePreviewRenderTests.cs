@@ -44,7 +44,15 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(result.GetComponent<UnityEngine.UI.GraphicRaycaster>(), Is.Not.Null);
 
                 result.transform.SetAsFirstSibling();
-                screen.PreviewCaptureResult(monster, 2, null);
+                const int capturedLevel = 40;
+                int stage = monster.GetEvolutionStage(capturedLevel);
+                Assert.That(stage, Is.GreaterThan(1));
+                screen.PreviewCaptureResult(monster, capturedLevel, null);
+                var fields = new SerializedObject(screen);
+                var captureName = (Text)fields.FindProperty("_captureResultMonsterName").objectReferenceValue;
+                var captureArt = (Image)fields.FindProperty("_captureResultMonster").objectReferenceValue;
+                Assert.That(captureName.text, Is.EqualTo(monster.GetFormName(stage).ToUpperInvariant()));
+                Assert.That(captureArt.sprite, Is.SameAs(monster.GetFrontForStage(stage)));
                 Assert.That(result.transform.GetSiblingIndex(), Is.EqualTo(result.transform.parent.childCount - 1));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: volt-crown
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: volt-crown
-  DisplayName: Volt Crown
-  FamilyDescription: Volt Crown is a clockwork peacock of the tech element, growing
+  DisplayName: Argogearplume
+  FamilyDescription: Argogearplume is a clockwork peacock of the tech element, growing
     through five distinct forms.
   Element: 18
   UltimateRelicId: 

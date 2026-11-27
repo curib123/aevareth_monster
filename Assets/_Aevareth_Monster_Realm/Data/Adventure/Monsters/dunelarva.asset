@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: dunelarva
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: dunelarva
-  DisplayName: Duskjackal
+  DisplayName: Hulidusk
+  EvolutionNames:
+  - Hulidusk
+  - Huli Dunestride
+  - Huli Onyxguard
   FamilyDescription: A violet-gem jackal whose dark coat blends into the shadows beside canyon spires.
   Element: 10
   SkillProgression:

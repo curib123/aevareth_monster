@@ -200,7 +200,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: guardian
-    Title: Cedarfox Challenge
+    Title: Kitsuced Challenge
     Position: {x: 0.88, y: 0.5}
     FieldPosition: {x: 0.88, y: 0.5}
     Trigger: 4
@@ -238,7 +238,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: habitat-barkhart
-    Title: Barkhart Habitat
+    Title: Dvalisap Habitat
     Position: {x: 0.17160326, y: 0.5}
     FieldPosition: {x: 0.17160326, y: 0.5}
     Trigger: 3
@@ -279,7 +279,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-boughowl
-    Title: Boughowl Habitat
+    Title: Blodeowl Habitat
     Position: {x: 0.29307064, y: 0.5}
     FieldPosition: {x: 0.29307064, y: 0.5}
     Trigger: 3
@@ -320,7 +320,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-grovetort
-    Title: Grovetort Habitat
+    Title: Kuduburr Habitat
     Position: {x: 0.37812498, y: 0.5}
     FieldPosition: {x: 0.37812498, y: 0.5}
     Trigger: 3
@@ -361,7 +361,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-mossleap
-    Title: Mossleap Habitat
+    Title: Ranglemoss Habitat
     Position: {x: 0.5254076, y: 0.5}
     FieldPosition: {x: 0.5254076, y: 0.5}
     Trigger: 3
@@ -402,7 +402,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-cedarhare
-    Title: Cedarfox Habitat
+    Title: Kitsuced Habitat
     Position: {x: 0.61046195, y: 0.5}
     FieldPosition: {x: 0.61046195, y: 0.5}
     Trigger: 3

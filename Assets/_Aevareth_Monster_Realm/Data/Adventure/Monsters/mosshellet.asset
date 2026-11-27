@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: mosshellet
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: mosshellet
-  DisplayName: Mosskip
+  DisplayName: Kuduleaf
+  EvolutionNames:
+  - Kuduleaf
+  - Kudu Rootback
+  - Kudu Mossbastion
+  - Kudu Fernfort
+  - Kudu Groveheart
   FamilyDescription: A mossy forest frog whose flowering leaf mantle develops into a towering miniature grove.
   Element: 0
   SkillProgression:

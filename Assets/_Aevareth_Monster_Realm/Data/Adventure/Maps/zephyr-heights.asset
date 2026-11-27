@@ -5221,7 +5221,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-1
-    Title: Aerogryph Habitat
+    Title: Breegryph Habitat
     Position: {x: 0.49804688, y: 0.013671875}
     FieldPosition: {x: 0.49804688, y: 0.013671875}
     Trigger: 3
@@ -5258,7 +5258,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-2
-    Title: Bronzeling Habitat
+    Title: Stymphchick Habitat
     Position: {x: 0.37732154, y: 0.3278794}
     FieldPosition: {x: 0.37732154, y: 0.3278794}
     Trigger: 3
@@ -5295,7 +5295,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-3
-    Title: Galesaker Habitat
+    Title: Vedertuft Habitat
     Position: {x: 0.4751167, y: 0.5927585}
     FieldPosition: {x: 0.4751167, y: 0.5927585}
     Trigger: 3
@@ -5332,7 +5332,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-4
-    Title: Skydart Habitat
+    Title: Dartroc Habitat
     Position: {x: 0.4751167, y: 0.5927585}
     FieldPosition: {x: 0.4751167, y: 0.5927585}
     Trigger: 3
@@ -5369,7 +5369,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-5
-    Title: Zephmoth Habitat
+    Title: Mothsiog Habitat
     Position: {x: 0.4751167, y: 0.5927585}
     FieldPosition: {x: 0.4751167, y: 0.5927585}
     Trigger: 3
@@ -5406,7 +5406,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-6
-    Title: Aerogryph Habitat
+    Title: Breegryph Habitat
     Position: {x: 0.4751167, y: 0.5927585}
     FieldPosition: {x: 0.4751167, y: 0.5927585}
     Trigger: 3
@@ -5443,7 +5443,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-7
-    Title: Bronzeling Habitat
+    Title: Stymphchick Habitat
     Position: {x: 0.4751167, y: 0.5927585}
     FieldPosition: {x: 0.4751167, y: 0.5927585}
     Trigger: 3
@@ -5480,7 +5480,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-8
-    Title: Galesaker Habitat
+    Title: Vedertuft Habitat
     Position: {x: 0.4751167, y: 0.5927585}
     FieldPosition: {x: 0.4751167, y: 0.5927585}
     Trigger: 3
@@ -5518,7 +5518,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-9
-    Title: Skydart Habitat
+    Title: Dartroc Habitat
     Position: {x: 0.4751167, y: 0.5927585}
     FieldPosition: {x: 0.4751167, y: 0.5927585}
     Trigger: 3

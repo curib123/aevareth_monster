@@ -81,8 +81,8 @@ namespace Aevareth.UI
             _presentedPlayerStage = _battle.PlayerStage; _presentedEnemyStage = _battle.EnemyStage;
             SetArt(_playerArt, player.GetBackForStage(_battle.PlayerStage));
             SetArt(_enemyArt, enemy.GetFrontForStage(_battle.EnemyStage));
-            SetFighterIdentity(_playerHealthPanel, _playerName, _playerElementIcon, player, _battle.PlayerLevel);
-            SetFighterIdentity(_enemyHealthPanel, _enemyName, _enemyElementIcon, enemy, _battle.EnemyLevel);
+            SetFighterIdentity(_playerHealthPanel, _playerName, _playerElementIcon, player, _battle.PlayerLevel, _battle.PlayerStage);
+            SetFighterIdentity(_enemyHealthPanel, _enemyName, _enemyElementIcon, enemy, _battle.EnemyLevel, _battle.EnemyStage);
             if (_stageLayout != null)
             {
                 _stageLayout.Configure(_encounter?.Map, enemy, player, _battle.EnemyLevel, _battle.PlayerLevel,

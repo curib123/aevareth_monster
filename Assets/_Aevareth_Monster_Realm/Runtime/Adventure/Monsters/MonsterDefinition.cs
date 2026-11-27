@@ -54,6 +54,8 @@ namespace Aevareth.Adventure
     {
         public string Id;
         public string DisplayName;
+        [Tooltip("Display names for the authored evolution forms in stage order, including retained artwork.")]
+        public string[] EvolutionNames = Array.Empty<string>();
         [TextArea(2, 4)] public string FamilyDescription;
         public MapElement Element;
         public MonsterKind Kind;
@@ -157,6 +159,13 @@ namespace Aevareth.Adventure
         public int GetCompanionEvolutionStage(int level) => GetEvolutionStage(level);
         public bool HasCompanionEvolutionStage(int stage) => HasEvolutionStage(stage);
         public int ResolveCompanionEvolutionStage(int level, int stage = 0) => ResolveEvolutionStage(level, stage);
+
+        public string GetFormName(int stage)
+        {
+            if (EvolutionNames != null && stage >= 1 && stage <= EvolutionNames.Length &&
+                !string.IsNullOrWhiteSpace(EvolutionNames[stage - 1])) return EvolutionNames[stage - 1];
+            return string.IsNullOrWhiteSpace(DisplayName) ? Id : DisplayName;
+        }
 
         public int RollWildEvolutionStage(int level, int seed, int[] stageWeights = null)
         {

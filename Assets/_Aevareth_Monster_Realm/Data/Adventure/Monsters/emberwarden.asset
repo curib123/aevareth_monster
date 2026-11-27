@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: emberwarden
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: emberwarden
-  DisplayName: Emberwarden
-  FamilyDescription: Emberwarden is a obsidian fire salamander of the fire element,
+  DisplayName: Cinder Salamandral
+  FamilyDescription: Cinder Salamandral is a obsidian fire salamander of the fire element,
     growing through five distinct forms.
   Element: 2
   SkillProgression:

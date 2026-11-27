@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: somni
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: somni
-  DisplayName: Somni
+  DisplayName: Bakudrowse
+  EvolutionNames:
+  - Bakudrowse
+  - Baku Mistsnout
+  - Baku Somnibraid
+  - Baku Dreamgorge
+  - Baku Slumbercrest
   FamilyDescription: Somnis seek out peaceful resting places. Their calm presence
     makes a quiet glade feel even more serene.
   Element: 9

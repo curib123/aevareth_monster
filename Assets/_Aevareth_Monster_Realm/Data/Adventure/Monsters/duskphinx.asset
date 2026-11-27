@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: duskphinx
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: duskphinx
-  DisplayName: Duskphinx
+  DisplayName: Sphinxdusk
+  EvolutionNames:
+  - Sphinxdusk
+  - Sphinx Veilguard
+  - Sphinx Coronamane
   FamilyDescription: A winged sphinx that guards the paths beneath the eclipse.
   Element: 17
   UltimateRelicId: evolution-relic-eclipse-eternum

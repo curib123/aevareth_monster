@@ -29,10 +29,10 @@ namespace Aevareth.UI
             SetHealth(current, maximum);
         }
 
-        public void SetIdentity(MonsterDefinition monster, int level)
+        public void SetIdentity(MonsterDefinition monster, int level, int stage = 0)
         {
             if (_name != null) _name.text = monster == null ? string.Empty :
-                string.IsNullOrWhiteSpace(monster.DisplayName) ? monster.Id : monster.DisplayName;
+                monster.GetFormName(stage > 0 ? stage : monster.GetEvolutionStage(level));
             if (_level != null) _level.text = monster != null ? "Lv. " + level : string.Empty;
             if (_elementIcon != null)
             {

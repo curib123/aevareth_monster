@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: glovik
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: glovik
-  DisplayName: Glovik
+  DisplayName: Fenikatch
+  EvolutionNames:
+  - Fenikatch
+  - Fenikindle
+  - Fenikflare
+  - Fenik Emberflight
+  - Fenik Sunfan
   FamilyDescription: Gloviks hop between warm stones, chirping to one another as
     the evening air cools around them.
   Element: 2

@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-prismantle
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-prismantle
-  DisplayName: Prismantle
-  FamilyDescription: Prismantle is a Divine light family with three evolution forms.
+  DisplayName: Shiopal
+  EvolutionNames:
+  - Shiopal
+  - Shilightmane
+  - Shigiltwarden
+  FamilyDescription: Shiopal is a Divine light family with three evolution forms.
   Element: 6
   Kind: 1
   SkillProgression:

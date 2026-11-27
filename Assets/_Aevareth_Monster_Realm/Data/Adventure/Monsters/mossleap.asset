@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: mossleap
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: mossleap
-  DisplayName: Mossleap
+  DisplayName: Ranglemoss
+  EvolutionNames:
+  - Ranglemoss
+  - Rangle Rootstep
+  - Rangle Boughleap
   FamilyDescription: A moss-backed frog that leaps among roots beside the grove pools.
   Element: 15
   SkillProgression:

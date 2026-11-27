@@ -13166,7 +13166,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1880164477050132505}
-  m_Text: 'Dunebloom
+  m_Text: 'Hulirose
 
     Challenge'
   m_OffsetZ: 0
@@ -15991,7 +15991,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2276920844003344203}
-  m_Text: 'Dunebloom
+  m_Text: 'Hulirose
 
     Challenge'
   m_OffsetZ: 0
@@ -64496,7 +64496,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6141698663443729}
-  m_Text: 'Siltwhisk
+  m_Text: 'Hulisilt
 
     Habitat'
   m_OffsetZ: 0
@@ -65027,7 +65027,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2626671951053984689}
-  m_Text: 'Dunebloom
+  m_Text: 'Hulirose
 
     Habitat'
   m_OffsetZ: 0
@@ -65133,7 +65133,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2860595607387768717}
-  m_Text: 'Siltwhisk
+  m_Text: 'Hulisilt
 
     Habitat'
   m_OffsetZ: 0
@@ -65365,7 +65365,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3482519247797811666}
-  m_Text: 'Ambercrest
+  m_Text: 'Gingscale
 
     Habitat'
   m_OffsetZ: 0
@@ -65676,7 +65676,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4248410592972991148}
-  m_Text: Sandcoil Habitat
+  m_Text: Nefecoil Habitat
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -65812,7 +65812,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4900585660595777313}
-  m_Text: 'Duskjackal
+  m_Text: 'Hulidusk
 
     Habitat'
   m_OffsetZ: 0
@@ -66063,7 +66063,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6031393726653603506}
-  m_Text: Sandcoil Habitat
+  m_Text: Nefecoil Habitat
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -66230,7 +66230,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6945311718947680068}
-  m_Text: 'Dunebloom
+  m_Text: 'Hulirose
 
     Habitat'
   m_OffsetZ: 0
@@ -66671,7 +66671,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8618664530215875092}
-  m_Text: 'Ambercrest
+  m_Text: 'Gingscale
 
     Habitat'
   m_OffsetZ: 0
@@ -66843,7 +66843,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8985673794571002077}
-  m_Text: 'Duskjackal
+  m_Text: 'Hulidusk
 
     Habitat'
   m_OffsetZ: 0

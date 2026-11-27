@@ -98,7 +98,7 @@ namespace Aevareth.UI
             {
                 int level = _world.Progress.GetMonsterLevel(resultMonster.Id);
                 int stage = _world.Progress.GetMonsterStage(resultMonster);
-                SetText(_resultMonsterName, resultMonster.DisplayName);
+                SetText(_resultMonsterName, resultMonster.GetFormName(stage));
                 SetResultExperience(_world.Progress.GetMonsterExperience(resultMonster.Id), level);
                 if (_resultMonsterArt != null)
                 {
@@ -119,7 +119,7 @@ namespace Aevareth.UI
                 foreach (var button in _resultStatButtons) if (button != null) button.interactable = false;
             }
             SetResultNotice(_saveFailed ? "Progress could not be saved. Use the button below to retry." :
-                _battle != null && _battle.Captured ? _encounter.Enemy.DisplayName + " joined your collection." :
+                _battle != null && _battle.Captured ? _encounter.Enemy.GetFormName(_battle.EnemyStage) + " joined your collection." :
                 defeat ? "Return Home to recover." :
                 _battle == null ? _resultDescription?.text ?? string.Empty : string.Empty);
         }
@@ -146,15 +146,16 @@ namespace Aevareth.UI
 
         private void BindCaptureResult(MonsterDefinition monster, int level, ItemDefinition prism, int stage = 0)
         {
+            int form = monster.ResolveEvolutionStage(level, stage);
             Sprite background = _resultArtTheme != null ? _resultArtTheme.Background((int)monster.Element) : null;
             if (background == null && _resultArtTheme != null) background = _resultArtTheme.Terrace;
             if (_captureResultBackground != null)
             { _captureResultBackground.sprite = background; _captureResultBackground.enabled = background != null; }
             if (_captureResultMonster != null)
-            { _captureResultMonster.sprite = monster.GetFrontForStage(monster.ResolveEvolutionStage(level, stage)); _captureResultMonster.enabled = _captureResultMonster.sprite != null; }
+            { _captureResultMonster.sprite = monster.GetFrontForStage(form); _captureResultMonster.enabled = _captureResultMonster.sprite != null; }
             if (_captureResultPrism != null)
             { _captureResultPrism.sprite = prism?.Icon; _captureResultPrism.enabled = _captureResultPrism.sprite != null; }
-            SetText(_captureResultMonsterName, monster.DisplayName.ToUpperInvariant());
+            SetText(_captureResultMonsterName, monster.GetFormName(form).ToUpperInvariant());
             SetText(_captureResultPrismName, prism != null ? prism.DisplayName.ToUpperInvariant() + " USED" : "PRISM USED");
             SetCaptureReturnProgress(0f);
         }
@@ -279,7 +280,6 @@ namespace Aevareth.UI
                         if (monster != null && monster.Id == id)
                         {
                             _resultDisplayedMonster = monster;
-                            SetText(_resultMonsterName, monster.DisplayName);
                             changed = true;
                             break;
                         }
@@ -289,6 +289,8 @@ namespace Aevareth.UI
                     _resultAnimatedStatsLevel = level;
                 }
             }
+            if (!string.IsNullOrEmpty(_progressionController.DisplayedFormName))
+                SetText(_resultMonsterName, _progressionController.DisplayedFormName);
             SetResultExperience(_progressionController.DisplayedExperience, level);
             var phase = _progressionController.Phase;
             MonsterProgressionRecord current = _world != null && index >= 0 && index < _world.LastBattleProgression.Count
@@ -447,7 +449,7 @@ namespace Aevareth.UI
             if (_resultProgressionBackdrop != null) _resultProgressionBackdrop.SetActive(false);
             if (_progressionController != null) _progressionController.Hide();
             BindResultOutcome(victory, !victory);
-            SetText(_resultMonsterName, monster.DisplayName);
+            SetText(_resultMonsterName, monster.GetFormName(monster.GetEvolutionStage(level)));
             SetResultExperience(MonsterGrowth.ExperienceForLevel(level), level);
             if (_resultMonsterArt != null) { _resultMonsterArt.sprite = victory ? monster.GetFrontForLevel(level) : monster.GetBackForLevel(level); _resultMonsterArt.enabled = true; }
             var stats = MonsterStats.For(monster, level);

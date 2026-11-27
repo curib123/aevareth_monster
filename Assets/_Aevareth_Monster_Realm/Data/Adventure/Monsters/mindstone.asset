@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: mindstone
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: mindstone
-  DisplayName: Mindstone
+  DisplayName: Golospark
+  EvolutionNames:
+  - Golospark
+  - Golo Crystalguard
+  - Golo Mindspire
   FamilyDescription: A faceted golem whose thoughts hold its heavy stone arms together.
   Element: 17
   UltimateRelicId: evolution-relic-psionic-crystal-nexus

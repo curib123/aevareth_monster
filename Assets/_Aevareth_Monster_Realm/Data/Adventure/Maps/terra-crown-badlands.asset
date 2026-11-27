@@ -200,7 +200,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: guardian
-    Title: Dunebloom Challenge
+    Title: Hulirose Challenge
     Position: {x: 0.88, y: 0.5}
     FieldPosition: {x: 0.88, y: 0.5}
     Trigger: 4
@@ -238,7 +238,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: habitat-shalecrest
-    Title: Dunebloom Habitat
+    Title: Hulirose Habitat
     Position: {x: 0.16304348, y: 0.5}
     FieldPosition: {x: 0.16304348, y: 0.5}
     Trigger: 3
@@ -279,7 +279,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-siltwhisk
-    Title: Siltwhisk Habitat
+    Title: Hulisilt Habitat
     Position: {x: 0.25, y: 0.5}
     FieldPosition: {x: 0.25, y: 0.5}
     Trigger: 3
@@ -320,7 +320,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-dunelarva
-    Title: Duskjackal Habitat
+    Title: Hulidusk Habitat
     Position: {x: 0.36956522, y: 0.5}
     FieldPosition: {x: 0.36956522, y: 0.5}
     Trigger: 3
@@ -361,7 +361,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-relicub
-    Title: Ambercrest Habitat
+    Title: Gingscale Habitat
     Position: {x: 0.5217391, y: 0.5}
     FieldPosition: {x: 0.5217391, y: 0.5}
     Trigger: 3
@@ -402,7 +402,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-dawnfen
-    Title: Sandcoil Habitat
+    Title: Nefecoil Habitat
     Position: {x: 0.6086956, y: 0.5}
     FieldPosition: {x: 0.6086956, y: 0.5}
     Trigger: 3

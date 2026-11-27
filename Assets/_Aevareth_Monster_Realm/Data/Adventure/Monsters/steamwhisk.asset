@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: steamwhisk
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: steamwhisk
-  DisplayName: Steamwhisk
+  DisplayName: Otriwisp
+  EvolutionNames:
+  - Otriwisp
+  - Otri Twinbrush
+  - Otri Steamfan
+  - Otri Emberpaddle
+  - Otri Boilwake
   FamilyDescription: A two-colored fox that curls its tails into waves and flames.
   Element: 17
   UltimateRelicId: evolution-relic-twinfold-confluence

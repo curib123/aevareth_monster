@@ -68,6 +68,7 @@ namespace Aevareth.Editor
                 var monster = Object.Instantiate(reference);
                 monster.name = family.id; monster.Id = family.id;
                 monster.DisplayName = family.name; monster.FamilyDescription = family.description;
+                monster.EvolutionNames = family.stages.Select(stage => stage.name).ToArray();
                 monster.Kind = family.kind;
                 monster.Element = compatible;
                 if (reference.Element != compatible)

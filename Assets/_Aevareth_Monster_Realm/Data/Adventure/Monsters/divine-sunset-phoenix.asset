@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-sunset-phoenix
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-sunset-phoenix
-  DisplayName: Sunset Phoenix
-  FamilyDescription: Sunset Phoenix is a Divine fire family with three evolution
+  DisplayName: Ptitsapip
+  EvolutionNames:
+  - Ptitsapip
+  - Ptitsaflare
+  - Ptitsasundown
+  FamilyDescription: Ptitsapip is a Divine fire family with three evolution
     forms.
   Element: 2
   Kind: 1

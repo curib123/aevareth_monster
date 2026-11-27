@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using Aevareth.Adventure;
 using Aevareth.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -226,7 +227,8 @@ namespace Aevareth.Editor
             }
 
             string[] ids = character ? new[] { "wanderer", "wayfarer" } : new[] { "leafkit", "aquafin", "flampio" };
-            string[] names = character ? new[] { "Wanderer", "Wayfarer" } : new[] { "Leafkit", "Aquafin", "Flampio" };
+            string[] names = character ? new[] { "Wanderer", "Wayfarer" } : ids.Select(id =>
+                AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "/Data/Adventure/Monsters/" + id + ".asset")?.DisplayName ?? id).ToArray();
             string[] types = character ? new[] { "ADVENTURER", "ADVENTURER" } : new[] { "GRASS", "WATER", "FIRE" };
             Color[] typeColors = character ? new[] { Selected, Selected }
                 : new[] { new Color(0.68f, 0.88f, 0.63f), new Color(0.57f, 0.83f, 0.96f),

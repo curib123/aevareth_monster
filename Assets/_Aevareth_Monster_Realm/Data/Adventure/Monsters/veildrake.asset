@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: veildrake
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: veildrake
-  DisplayName: Veildrake
+  DisplayName: Fafniveil
+  EvolutionNames:
+  - Fafniveil
+  - Fafnir Silkgrove
+  - Fafnir Gildleaf
   FamilyDescription: A slender dragon with translucent wings patterned like gold-threaded veils.
   Element: 11
   SkillProgression:

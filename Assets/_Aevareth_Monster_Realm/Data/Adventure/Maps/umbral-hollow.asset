@@ -5929,7 +5929,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-1
-    Title: Duskmink Habitat
+    Title: Duskeneko Habitat
     Position: {x: 0.61636555, y: 0.013157895}
     FieldPosition: {x: 0.61636555, y: 0.013157895}
     Trigger: 3
@@ -5966,7 +5966,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-2
-    Title: Noctyra Habitat
+    Title: Hexbogle Habitat
     Position: {x: 0.33423775, y: 0.2953777}
     FieldPosition: {x: 0.33423775, y: 0.2953777}
     Trigger: 3
@@ -6003,7 +6003,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-3
-    Title: Shadillo Habitat
+    Title: Wraithvisor Habitat
     Position: {x: 0.38487214, y: 0.6103077}
     FieldPosition: {x: 0.38487214, y: 0.6103077}
     Trigger: 3
@@ -6040,7 +6040,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-4
-    Title: Twilup Habitat
+    Title: Fenwhelp Habitat
     Position: {x: 0.38487214, y: 0.6103077}
     FieldPosition: {x: 0.38487214, y: 0.6103077}
     Trigger: 3
@@ -6077,7 +6077,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-5
-    Title: Vesperbat Habitat
+    Title: Gloamfaf Habitat
     Position: {x: 0.38487214, y: 0.6103077}
     FieldPosition: {x: 0.38487214, y: 0.6103077}
     Trigger: 3
@@ -6114,7 +6114,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-6
-    Title: Duskmink Habitat
+    Title: Duskeneko Habitat
     Position: {x: 0.38487214, y: 0.6103077}
     FieldPosition: {x: 0.38487214, y: 0.6103077}
     Trigger: 3
@@ -6151,7 +6151,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-7
-    Title: Noctyra Habitat
+    Title: Hexbogle Habitat
     Position: {x: 0.38487214, y: 0.6103077}
     FieldPosition: {x: 0.38487214, y: 0.6103077}
     Trigger: 3
@@ -6188,7 +6188,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-8
-    Title: Shadillo Habitat
+    Title: Wraithvisor Habitat
     Position: {x: 0.38487214, y: 0.6103077}
     FieldPosition: {x: 0.38487214, y: 0.6103077}
     Trigger: 3
@@ -6226,7 +6226,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-9
-    Title: Twilup Habitat
+    Title: Fenwhelp Habitat
     Position: {x: 0.38487214, y: 0.6103077}
     FieldPosition: {x: 0.38487214, y: 0.6103077}
     Trigger: 3
@@ -6263,7 +6263,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-10
-    Title: Vesperbat Habitat
+    Title: Gloamfaf Habitat
     Position: {x: 0.38487214, y: 0.6103077}
     FieldPosition: {x: 0.38487214, y: 0.6103077}
     Trigger: 3
@@ -6300,7 +6300,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-11
-    Title: Duskmink Habitat
+    Title: Duskeneko Habitat
     Position: {x: 0.38487214, y: 0.6103077}
     FieldPosition: {x: 0.38487214, y: 0.6103077}
     Trigger: 3

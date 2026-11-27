@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: mindwarden
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: mindwarden
-  DisplayName: Mindwarden
-  FamilyDescription: Mindwarden is a psychic barn owl of the psychic element, growing
+  DisplayName: Strixmindveil
+  FamilyDescription: Strixmindveil is a psychic barn owl of the psychic element, growing
     through five distinct forms.
   Element: 9
   SkillProgression:

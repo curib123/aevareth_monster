@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: zephmoth
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: zephmoth
-  DisplayName: Zephmoth
+  DisplayName: Mothsiog
+  EvolutionNames:
+  - Mothsiog
+  - Silksiog
+  - Galesiog
+  - Siog Silkmantle
+  - Siog Windsilk
   FamilyDescription: Zephmoths drift among highland flowers at dusk, riding gentle
     currents from one sheltered blossom to the next.
   Element: 3

@@ -46,7 +46,7 @@ namespace Aevareth.Tests.PlayMode
             var overlay=FindObject("Monster Remove Confirmation");
             var cancel=FindButton("Cancel Monster Removal");
             Assert.That(overlay.activeInHierarchy,Is.True);
-            Assert.That(FindText("Confirmation Prompt").text,Does.Contain("Leafkit"));
+            Assert.That(FindText("Confirmation Prompt").text,Does.Contain(catalog.Single(monster=>monster.Id=="leafkit").DisplayName));
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(cancel.gameObject));
             yield return Click(cancel);
             Assert.That(overlay.activeSelf,Is.False);
@@ -176,7 +176,7 @@ namespace Aevareth.Tests.PlayMode
             var overlay=FindObject("Monster Remove Confirmation");
             var cancel=FindButton("Cancel Monster Removal");
             Assert.That(overlay.activeInHierarchy,Is.True);
-            Assert.That(FindText("Confirmation Prompt").text,Does.Contain("Leafkit"));
+            Assert.That(FindText("Confirmation Prompt").text,Does.Contain(catalog.Single(monster=>monster.Id=="leafkit").DisplayName));
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(cancel.gameObject));
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(before),"Opening confirmation must not mutate the save.");
             yield return Click(cancel);

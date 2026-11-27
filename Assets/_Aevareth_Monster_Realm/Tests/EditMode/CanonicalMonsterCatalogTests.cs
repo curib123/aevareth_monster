@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Aevareth.Adventure;
@@ -19,6 +21,47 @@ namespace Aevareth.Tests.EditMode
 
         private static MonsterCanonicalSpriteAuthoring.Manifest Manifest() =>
             JsonUtility.FromJson<MonsterCanonicalSpriteAuthoring.Manifest>(File.ReadAllText(MonsterCanonicalSpriteAuthoring.ManifestPath));
+
+        [Serializable] private sealed class NameCatalog { public NamedFamily[] monsters, compatibilityNames; }
+        [Serializable] private sealed class NamedFamily { public string id, name; public NamedForm[] stages; }
+        [Serializable] private sealed class NamedForm { public int stage; public string name; }
+
+        [Test] public void EveryMonsterAndRetainedFormHasOneUniqueAuthoredName()
+        {
+            var names = JsonUtility.FromJson<NameCatalog>(File.ReadAllText(Root + "Art/Monsters/manifest.json"));
+            var definitions = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "Data/Adventure/Monsters" })
+                .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<MonsterDefinition>)
+                .ToDictionary(monster => monster.Id);
+            Assert.That(names.monsters.Concat(names.compatibilityNames).Select(family => family.id),
+                Is.EquivalentTo(definitions.Keys));
+            var assigned = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var family in names.monsters)
+            {
+                var monster = definitions[family.id];
+                Assert.That(monster.DisplayName, Is.EqualTo(family.name));
+                Assert.That(monster.DisplayName, Is.EqualTo(monster.GetFormName(1)));
+                Assert.That(monster.EvolutionNames, Has.Length.EqualTo(monster.EvolutionFront.Length));
+                Assert.That(monster.EvolutionNames, Is.EqualTo(family.stages.Select(form => form.name)));
+                foreach (var form in family.stages)
+                {
+                    Assert.That(monster.GetFormName(form.stage), Is.EqualTo(form.name));
+                    CheckUnique(form.name);
+                }
+            }
+            foreach (var family in names.compatibilityNames)
+            {
+                Assert.That(definitions[family.id].IsRemovedFromRoster, Is.True, family.id);
+                Assert.That(definitions[family.id].GetFormName(1), Is.EqualTo(family.name));
+                CheckUnique(family.name);
+            }
+
+            void CheckUnique(string name)
+            {
+                Assert.That(name, Is.Not.Null.And.Not.Empty);
+                string normalized = new string(name.Where(char.IsLetterOrDigit).ToArray());
+                Assert.That(assigned.Add(normalized), Is.True, name);
+            }
+        }
 
         [Test] public void PublishedDivineFamiliesHaveThreeCanonicalFormsAndNoWildHabitats()
         {

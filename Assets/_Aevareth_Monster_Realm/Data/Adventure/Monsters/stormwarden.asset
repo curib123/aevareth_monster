@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: stormwarden
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: stormwarden
-  DisplayName: Stormwarden
-  FamilyDescription: Stormwarden is a cobalt ram of the electric element, growing
+  DisplayName: Chryso Boltcrest
+  FamilyDescription: Chryso Boltcrest is a cobalt ram of the electric element, growing
     through five distinct forms.
   Element: 4
   SkillProgression:

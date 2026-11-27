@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-corona-dragon
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-corona-dragon
-  DisplayName: Corona Dragon
-  FamilyDescription: Corona Dragon is a Divine dark family with three evolution forms.
+  DisplayName: Nithshade
+  EvolutionNames:
+  - Nithshade
+  - Nithwing
+  - Nithgloam
+  FamilyDescription: Nithshade is a Divine dark family with three evolution forms.
   Element: 7
   Kind: 1
   SkillProgression:

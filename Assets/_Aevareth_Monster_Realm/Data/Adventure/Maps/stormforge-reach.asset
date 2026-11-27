@@ -5334,7 +5334,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-1
-    Title: Coilfin Habitat
+    Title: Arcpike Habitat
     Position: {x: 0.6865037, y: 0.049043063}
     FieldPosition: {x: 0.6865037, y: 0.049043063}
     Trigger: 3
@@ -5371,7 +5371,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-2
-    Title: Sparkit Habitat
+    Title: Inabajolt Habitat
     Position: {x: 0.5189096, y: 0.30938917}
     FieldPosition: {x: 0.5189096, y: 0.30938917}
     Trigger: 3
@@ -5408,7 +5408,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-3
-    Title: Stormkid Habitat
+    Title: Tangikid Habitat
     Position: {x: 0.5201606, y: 0.61739916}
     FieldPosition: {x: 0.5201606, y: 0.61739916}
     Trigger: 3
@@ -5445,7 +5445,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-4
-    Title: Tempestral Habitat
+    Title: Longspark Habitat
     Position: {x: 0.5201606, y: 0.61739916}
     FieldPosition: {x: 0.5201606, y: 0.61739916}
     Trigger: 3
@@ -5482,7 +5482,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-5
-    Title: Voltalet Habitat
+    Title: Anzujolt Habitat
     Position: {x: 0.5201606, y: 0.61739916}
     FieldPosition: {x: 0.5201606, y: 0.61739916}
     Trigger: 3
@@ -5519,7 +5519,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-6
-    Title: Coilfin Habitat
+    Title: Arcpike Habitat
     Position: {x: 0.5201606, y: 0.61739916}
     FieldPosition: {x: 0.5201606, y: 0.61739916}
     Trigger: 3
@@ -5556,7 +5556,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-7
-    Title: Sparkit Habitat
+    Title: Inabajolt Habitat
     Position: {x: 0.5201606, y: 0.61739916}
     FieldPosition: {x: 0.5201606, y: 0.61739916}
     Trigger: 3
@@ -5593,7 +5593,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-8
-    Title: Stormkid Habitat
+    Title: Tangikid Habitat
     Position: {x: 0.5201606, y: 0.61739916}
     FieldPosition: {x: 0.5201606, y: 0.61739916}
     Trigger: 3
@@ -5631,7 +5631,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-9
-    Title: Tempestral Habitat
+    Title: Longspark Habitat
     Position: {x: 0.5201606, y: 0.61739916}
     FieldPosition: {x: 0.5201606, y: 0.61739916}
     Trigger: 3
@@ -5669,7 +5669,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-10
-    Title: Voltalet Habitat
+    Title: Anzujolt Habitat
     Position: {x: 0.5201606, y: 0.61739916}
     FieldPosition: {x: 0.5201606, y: 0.61739916}
     Trigger: 3

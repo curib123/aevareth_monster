@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-starcurrent
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-starcurrent
-  DisplayName: Starcurrent
-  FamilyDescription: Starcurrent is a Divine water family with three evolution forms.
+  DisplayName: Tursobubble
+  EvolutionNames:
+  - Tursobubble
+  - Tursowake
+  - Tursowavecrest
+  FamilyDescription: Tursobubble is a Divine water family with three evolution forms.
   Element: 1
   Kind: 1
   SkillProgression:

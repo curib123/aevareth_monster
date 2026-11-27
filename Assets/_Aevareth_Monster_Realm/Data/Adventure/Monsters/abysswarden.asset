@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: abysswarden
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: abysswarden
-  DisplayName: Abysswarden
-  FamilyDescription: Abysswarden is a coral tortoise of the water element, growing
+  DisplayName: Aspid Coralkeep
+  FamilyDescription: Aspid Coralkeep is a coral tortoise of the water element, growing
     through five distinct forms.
   Element: 1
   SkillProgression:

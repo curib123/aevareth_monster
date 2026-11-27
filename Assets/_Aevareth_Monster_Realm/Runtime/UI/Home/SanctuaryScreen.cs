@@ -253,7 +253,7 @@ namespace Aevareth.UI
                 int stage = monster != null ? progress.GetMonsterStage(monster) : 1;
                 PlaceResident(i,monster != null ? (Root.World.IsMonsterSleeping(monster) ? monster.GetBackForStage(stage) : monster.GetFrontForStage(stage)) : null);
                 _paddockLabels[i].text = names[i] + "\n" + (monster == null ? string.IsNullOrEmpty(id) ? "Place a companion" : id + " · resident" :
-                    monster.DisplayName + "  " + progress.GetMonsterHp(monster) + "/" + progress.GetMonsterStats(monster).MaxHp + " HP · " +
+                    monster.GetFormName(stage) + "  " + progress.GetMonsterHp(monster) + "/" + progress.GetMonsterStats(monster).MaxHp + " HP · " +
                     FarmRecoverySummary.UsesLabel(progress, monster));
             }
         }
@@ -278,7 +278,7 @@ namespace Aevareth.UI
                     Button row = Instantiate(_rowTemplate, _rows, false); _createdRows.Add(row);
                     row.name = "FarmAssign_" + monster.Id;
                     string id = monster.Id;
-                    row.GetComponentInChildren<Text>(true).text = monster.DisplayName + "  ·  HP " + Root.World.Progress.GetMonsterHp(monster) +
+                    row.GetComponentInChildren<Text>(true).text = monster.GetFormName(Root.World.Progress.GetMonsterStage(monster)) + "  ·  HP " + Root.World.Progress.GetMonsterHp(monster) +
                         "/" + Root.World.Progress.GetMonsterStats(monster).MaxHp + " · " + FarmRecoverySummary.UsesLabel(Root.World.Progress, monster);
                     row.interactable = !Root.World.Progress.IsResting(id);
                     row.onClick.AddListener(() => Assign(id)); row.gameObject.SetActive(true);
@@ -335,7 +335,7 @@ namespace Aevareth.UI
             Rect bounds=new Rect(0,0,1,1);
             for(int i=0;i<Mathf.Min(_sprites.Length,_visibleRects.Length);i++)if(_sprites[i]==sprite){bounds=_visibleRects[i];break;}
             MonsterSilhouetteLayout.Fit(_residentPreview,sprite,bounds,new Vector2(_assignmentPanel.rect.width*.5f,_assignmentPanel.rect.height*.46f),new Vector2(430,300),MonsterSizeContext.Sanctuary);
-            if (_residentInfo != null) _residentInfo.text = resident != null ? resident.DisplayName + "  ·  Lv. " +
+            if (_residentInfo != null) _residentInfo.text = resident != null ? resident.GetFormName(stage) + "  ·  Lv. " +
                 progress.GetMonsterLevel(id) + "  ·  HP " + progress.GetMonsterHp(resident) + "/" +
                 progress.GetMonsterStats(resident).MaxHp + " · " + FarmRecoverySummary.UsesLabel(progress, resident) : id;
         }

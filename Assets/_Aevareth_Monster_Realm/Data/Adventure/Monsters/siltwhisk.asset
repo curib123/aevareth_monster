@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: siltwhisk
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: siltwhisk
-  DisplayName: Siltwhisk
+  DisplayName: Hulisilt
+  EvolutionNames:
+  - Hulisilt
+  - Huli Canyonbrush
+  - Huli Sandgate
   FamilyDescription: A blue-eyed sand fox whose gold and blue tails guide it through the canyons.
   Element: 10
   SkillProgression:

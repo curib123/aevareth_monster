@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-rainfire-phoenix
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-rainfire-phoenix
-  DisplayName: Rainfire Phoenix
-  FamilyDescription: Rainfire Phoenix is a Divine fire family with three evolution
+  DisplayName: Phoenix Sunchip
+  EvolutionNames:
+  - Phoenix Sunchip
+  - Phoenix Emberwake
+  - Phoenix Rainbowpyre
+  FamilyDescription: Phoenix Sunchip is a Divine fire family with three evolution
     forms.
   Element: 2
   Kind: 1

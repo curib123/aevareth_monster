@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-spectrum-phoenix
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-spectrum-phoenix
-  DisplayName: Spectrum Phoenix
-  FamilyDescription: Spectrum Phoenix is a Divine air family with three evolution
+  DisplayName: Fengfletch
+  EvolutionNames:
+  - Fengfletch
+  - Fengrayfan
+  - Fengskyspectrum
+  FamilyDescription: Fengfletch is a Divine air family with three evolution
     forms.
   Element: 3
   Kind: 1

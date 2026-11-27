@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-moonsilk
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-moonsilk
-  DisplayName: Moonsilk
-  FamilyDescription: Moonsilk is a Divine mythic family with three evolution forms.
+  DisplayName: Gumifleece
+  EvolutionNames:
+  - Gumifleece
+  - Gumiwhorl
+  - Gumiviolet
+  FamilyDescription: Gumifleece is a Divine mythic family with three evolution forms.
   Element: 12
   Kind: 1
   SkillProgression:

@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-phantom-kitsune
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-phantom-kitsune
-  DisplayName: Phantom Kitsune
-  FamilyDescription: Phantom Kitsune is a Divine psychic family with three evolution
+  DisplayName: Kitsumote
+  EvolutionNames:
+  - Kitsumote
+  - Kitsu Mirage
+  - Kitsu Veilweaver
+  FamilyDescription: Kitsumote is a Divine psychic family with three evolution
     forms.
   Element: 9
   Kind: 1

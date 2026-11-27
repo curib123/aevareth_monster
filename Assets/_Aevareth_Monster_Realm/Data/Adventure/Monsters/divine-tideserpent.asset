@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-tideserpent
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-tideserpent
-  DisplayName: Tideserpent
-  FamilyDescription: Tideserpent is a Divine water family with three evolution forms.
+  DisplayName: Brinemakari
+  EvolutionNames:
+  - Brinemakari
+  - Surge Makari
+  - Foamcrest Makari
+  FamilyDescription: Brinemakari is a Divine water family with three evolution forms.
   Element: 1
   Kind: 1
   SkillProgression:

@@ -200,7 +200,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: guardian
-    Title: Prismtail Challenge
+    Title: Kitsurefra Challenge
     Position: {x: 0.88, y: 0.5}
     FieldPosition: {x: 0.88, y: 0.5}
     Trigger: 4
@@ -238,7 +238,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: habitat-glasswing
-    Title: Glasswing Habitat
+    Title: Siogsiogn Habitat
     Position: {x: 0.17160326, y: 0.5}
     FieldPosition: {x: 0.17160326, y: 0.5}
     Trigger: 3
@@ -279,7 +279,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-sharddrake
-    Title: Sharddrake Habitat
+    Title: Fafniglass Habitat
     Position: {x: 0.26725543, y: 0.5}
     FieldPosition: {x: 0.26725543, y: 0.5}
     Trigger: 3
@@ -320,7 +320,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-prismotter
-    Title: Prismtail Habitat
+    Title: Kitsurefra Habitat
     Position: {x: 0.37812498, y: 0.5}
     FieldPosition: {x: 0.37812498, y: 0.5}
     Trigger: 3
@@ -361,7 +361,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-gleamgecko
-    Title: Gleamgecko Habitat
+    Title: Gingglint Habitat
     Position: {x: 0.5254076, y: 0.5}
     FieldPosition: {x: 0.5254076, y: 0.5}
     Trigger: 3
@@ -402,7 +402,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-coilglass
-    Title: Coilglass Habitat
+    Title: Jormulens Habitat
     Position: {x: 0.61046195, y: 0.5}
     FieldPosition: {x: 0.61046195, y: 0.5}
     Trigger: 3

@@ -158,7 +158,9 @@ namespace Aevareth.UI
                 bool available=overview&&i<_entry.Forms.Count&&(!_gilded||_entry.CanInspect);_forms[i].gameObject.SetActive(available);
                 if(!available)continue;
                 var label=_forms[i].GetComponentInChildren<Text>();
-                label.text="Stage "+_entry.Forms[i].Stage+(divine?string.Empty:"\nLv. "+_entry.Forms[i].Level);
+                var stageCard=_entry.Forms[i];
+                string stageName=stageCard.Unlocked?_entry.Monster.GetFormName(stageCard.Stage):"Stage "+stageCard.Stage;
+                label.text=stageName+(divine?string.Empty:"\nLv. "+stageCard.Level);
                 label.color=_gilded?(i==_form?new Color(.48f,.32f,.10f):new Color(.063f,.173f,.188f)):(i==_form?new Color(.98f,.81f,.4f):new Color(.94f,.9f,.79f));
                 _forms[i].interactable=true;
                 if(i<_monsterFormArt.Length&&_monsterFormArt[i]!=null)
@@ -217,6 +219,7 @@ namespace Aevareth.UI
                 LayoutDetails(_frame.rect.size);ConfigureNavigation();return;
             }
             var form=_entry.Forms[Mathf.Clamp(_form,0,_entry.Forms.Count-1)];
+            if(form.Unlocked)_detailTitle.text=_entry.Monster.GetFormName(form.Stage);
             bool hasBack=form.Unlocked&&form.Back!=null&&form.Front!=null&&form.Back!=form.Front;
             if(!hasBack)_back=false;
             _backArt.gameObject.SetActive(hasBack);

@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: mantarill
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: mantarill
-  DisplayName: Mantarill
+  DisplayName: Raylure
+  EvolutionNames:
+  - Raylure
+  - Raylilt
+  - Raymantlet
+  - Raymere Widewave
+  - Raymere Deepcrest
   FamilyDescription: Mantarills glide through calm coastal waters, gathering near
     the surface when sunlight reaches the waves.
   Element: 1

@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-cometantler
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-cometantler
-  DisplayName: Cometantler
-  FamilyDescription: Cometantler is a Divine mythic family with three evolution forms.
+  DisplayName: Chrysomel
+  EvolutionNames:
+  - Chrysomel
+  - Chrysoram
+  - Chrysobraid
+  FamilyDescription: Chrysomel is a Divine mythic family with three evolution forms.
   Element: 12
   Kind: 1
   SkillProgression:

@@ -59,6 +59,7 @@ namespace Aevareth.UI
         public int DisplayedExperience { get; private set; }
         public int DisplayedLevel { get; private set; }
         public int DisplayedStage { get; private set; }
+        public string DisplayedFormName => Current?.GetFormName(DisplayedStage) ?? string.Empty;
         public int CurrentIndex { get; private set; }
         public int ParticipantCount => _records.Count;
         public float CelebrationProgress { get; private set; }
@@ -196,7 +197,7 @@ namespace Aevareth.UI
                 ResetTransient();
                 // A resumed receipt already showed its EXP and level growth; go straight to what is still unacknowledged.
                 bool fanfare = !_standalone && !record.GrowthPresented;
-                Set(_participantRibbon, Ribbon(false)); Set(_monsterName, record.DisplayName);
+                Set(_participantRibbon, Ribbon(false));
                 DisplayedStage = record.InitialStage; StageLabel();
                 Art(_portrait, record.BeforePortrait);
                 Set(_growthSummary, SummaryText(record)); Set(_skills, string.Empty);
@@ -274,8 +275,8 @@ namespace Aevareth.UI
             Art(_afterPortrait, evolution.AfterPortrait);
             if (_afterPortrait != null) _afterPortrait.gameObject.SetActive(true);
             EvolutionFrame(record.Element, 0f);
-            SetPhase(ProgressionPhase.Evolution, record.DisplayName + " is evolving!");
-            Set(_skills, Elements.DisplayName(record.Element) + " essence · " + StageName(evolution.BeforeStage) + " → " + StageName(evolution.Stage));
+            SetPhase(ProgressionPhase.Evolution, record.GetFormName(evolution.BeforeStage) + " is evolving!");
+            Set(_skills, record.GetFormName(evolution.BeforeStage) + " → " + record.GetFormName(evolution.Stage));
             yield return PlayEvolution(record.Element);
             if (_learningSession != null)
                 yield return ConfirmPresentation(() => _learningSession.TryCompleteEvolution(record.MonsterId, evolution.Stage));
@@ -341,7 +342,7 @@ namespace Aevareth.UI
             if (record == null) return;
             EnableCharts(); ResetTransient();
             DisplayedStage = record.FinalStage; StageLabel();
-            Art(_portrait, record.AfterPortrait); Set(_monsterName, record.DisplayName);
+            Art(_portrait, record.AfterPortrait);
             SetExp(record.AfterExperience, record.FinalLevel, true);
             Set(_growthSummary, SummaryText(record)); Set(_participantRibbon, Ribbon(true));
             Set(_skills, record.NewSkills.Count > 0 ? "Unlocked: " + SkillNames(record.NewSkills) : "Allocate available points from Companions.");
@@ -361,7 +362,11 @@ namespace Aevareth.UI
             if (_growthFill != null) _growthFill.anchorMax = new Vector2(cap ? 1 : Mathf.Clamp01((float)into / Math.Max(1, span)), 1);
             StageLabel();
         }
-        private void StageLabel() => Set(_stageLabel, StageName(DisplayedStage) + "  ·  Lv. " + DisplayedLevel);
+        private void StageLabel()
+        {
+            Set(_stageLabel, StageName(DisplayedStage) + "  ·  Lv. " + DisplayedLevel);
+            Set(_monsterName, DisplayedFormName);
+        }
         private static string StageName(int stage) => "Stage " + stage;
         private string Ribbon(bool complete)
         {
@@ -586,7 +591,7 @@ namespace Aevareth.UI
             SetPhase(phase, phase == ProgressionPhase.EvolutionComplete ? "Evolution Complete!" : phase == ProgressionPhase.Evolution ? "Your monster is evolving!" :
                 phase == ProgressionPhase.LevelUp ? "LEVEL UP!" : phase == ProgressionPhase.SkillChoice ? "CHOOSE A SKILL SLOT" :
                 IsSkillPhase(phase) ? "NEW SKILL UNLOCKED!" : "EXPERIENCE GAINED");
-            if (phase == ProgressionPhase.EvolutionComplete) { DisplayedStage=record.FinalStage; SetExp(record.AfterExperience,record.FinalLevel,true); Art(_portrait,record.AfterPortrait); StageLabel(); Set(_skills,record.DisplayName+" · "+StageName(record.FinalStage)+"\n"+record.FreeStatPoints+" stat points available"); }
+            if (phase == ProgressionPhase.EvolutionComplete) { DisplayedStage=record.FinalStage; SetExp(record.AfterExperience,record.FinalLevel,true); Art(_portrait,record.AfterPortrait); StageLabel(); Set(_skills,record.GetFormName(record.FinalStage)+" · "+StageName(record.FinalStage)+"\n"+record.FreeStatPoints+" stat points available"); }
             else if (phase == ProgressionPhase.Evolution) { Art(_afterPortrait,record.AfterPortrait); if(_afterPortrait!=null)_afterPortrait.gameObject.SetActive(true); EvolutionFrame(record.Element,progress); }
             else if (phase == ProgressionPhase.LevelUp) CelebrateLevel(record.Element, progress);
             else if (IsSkillPhase(phase))

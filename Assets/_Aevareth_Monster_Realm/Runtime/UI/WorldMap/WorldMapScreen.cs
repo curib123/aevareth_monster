@@ -722,9 +722,10 @@ namespace Aevareth.UI
                 }
                 if (_storyDialogue.IsOpen) return;
                 _battleRecoveryRequired = false;
-                string introduction = "A wild " + encounter.Enemy.DisplayName + " appeared!  Level " + encounter.Level +
+                string name = encounter.Enemy.GetFormName(encounter.Stage);
+                string introduction = "A wild " + name + " appeared!  Level " + encounter.Level +
                         ". Prepare for battle or try to capture this companion.";
-                _storyDialogue.Open(new[] { new DialogueLine { Speaker = encounter.Enemy.DisplayName,
+                _storyDialogue.Open(new[] { new DialogueLine { Speaker = name,
                     Portrait = encounter.Enemy.GetFrontForStage(encounter.Stage),
                     Text = introduction } },
                     () => FinishEncounterDialogue(encounter), cancelled: () => CancelEncounterDialogue(encounter));
@@ -755,7 +756,7 @@ namespace Aevareth.UI
             var card = new DialogueLine {
                 Speaker = boss ? encounter.Node.Title : "A trainer awaits",
                 Portrait = encounter.Enemy.GetFrontForStage(encounter.Stage),
-                Text = encounter.Enemy.DisplayName + "  /  LEVEL " + encounter.Level + "\n" +
+                Text = encounter.Enemy.GetFormName(encounter.Stage) + "  /  LEVEL " + encounter.Level + "\n" +
                     (optionalGuardian ? "Win this challenge to recruit the guardian." :
                     boss ? "Defeat the guardian to complete this region." : "Win this challenge to explore further.") + FirstBattleGuidance() };
             // A Guardian speaks first when its story step is the active one; its words and the battle prompt are one conversation.
@@ -778,7 +779,7 @@ namespace Aevareth.UI
             var step = definition != null ? _session.GetActiveScenarioNode(definition.QuestId) : null;
             if (step != null && (step.Kind != ScenarioNodeKind.Encounter || step.EncounterId != definition.Id)) step = null;
             var conversation = new List<DialogueLine>();
-            string enemyName = string.IsNullOrWhiteSpace(encounter.Enemy.DisplayName) ? "A companion" : encounter.Enemy.DisplayName;
+            string enemyName = encounter.Enemy.GetFormName(encounter.Stage);
             if (step != null && (!string.IsNullOrWhiteSpace(step.Prompt) || !string.IsNullOrWhiteSpace(step.DialogueKey)))
                 conversation.AddRange(_storyDialogue.Resolve(step.DialogueKey,
                     string.IsNullOrWhiteSpace(step.Speaker) ? enemyName : step.Speaker, null,

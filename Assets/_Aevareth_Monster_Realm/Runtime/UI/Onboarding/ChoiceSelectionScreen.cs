@@ -729,8 +729,11 @@ namespace Aevareth.UI
                 images[index].color = color;
         }
 
-        private static void GetChoiceDetails(string id, out string title, out string description)
+        private void GetChoiceDetails(string id, out string title, out string description)
         {
+            int index = Array.IndexOf(_choiceIds, id);
+            MonsterDefinition monster = index >= 0 && index < _choiceMonsters.Length ? _choiceMonsters[index] : null;
+            title = monster != null ? monster.GetFormName(1) + " · " + Elements.DisplayName(monster.Element) : "Choose your companion";
             switch (id)
             {
                 case "wanderer":
@@ -742,19 +745,15 @@ namespace Aevareth.UI
                     description = "A curious soul, guided by starlight and untold stories.";
                     break;
                 case "leafkit":
-                    title = "Leafkit \u00b7 Grass";
                     description = "A playful forest spirit. Small paws, boundless courage.";
                     break;
                 case "aquafin":
-                    title = "Aquafin \u00b7 Water";
                     description = "A gentle tideborn friend, with a heart as deep as the sea.";
                     break;
                 case "flampio":
-                    title = "Flampio \u00b7 Fire";
                     description = "A bright little spark, always ready to leap into adventure.";
                     break;
                 default:
-                    title = "Choose your companion";
                     description = string.Empty;
                     break;
             }

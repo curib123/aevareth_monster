@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: garnetdrake
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: garnetdrake
-  DisplayName: Emeraldrake
+  DisplayName: Fafniverd
+  EvolutionNames:
+  - Fafniverd
+  - Fafnir Gildpinion
+  - Fafnir Emeraldvault
+  - Fafnir Garnetmantle
+  - Fafnir Rubyguard
   FamilyDescription: A broad-winged dragon with emerald scales and gold-edged armor.
   Element: 11
   UltimateRelicId: 

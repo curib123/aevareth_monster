@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: aurapaca
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: aurapaca
-  DisplayName: Aurapaca
+  DisplayName: Chrysolilt
+  EvolutionNames:
+  - Chrysolilt
+  - Chryso Gleamcurl
+  - Chryso Gildmantle
+  - Chryso Woolstar
+  - Chryso Goldwing
   FamilyDescription: A baby alpaca with a warm luminous golden fleece and tiny radiant
     halo, associated with the light realm.
   Element: 6

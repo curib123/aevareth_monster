@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: tideclaw
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: tideclaw
-  DisplayName: Tideclaw
+  DisplayName: Karkinwake
+  EvolutionNames:
+  - Karkinwake
+  - Karkinreef
+  - Karkin Crestclaw
+  - Karkin Surfplate
+  - Karkin Seabastion
   FamilyDescription: Tideclaws explore the shoreline between waves, finding shelter
     among rocks when the tide returns.
   Element: 1

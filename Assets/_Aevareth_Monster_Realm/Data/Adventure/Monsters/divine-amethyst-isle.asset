@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-amethyst-isle
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-amethyst-isle
-  DisplayName: Amethyst Isle
-  FamilyDescription: Amethyst Isle is a Divine crystal family with three evolution
+  DisplayName: Aoshell
+  EvolutionNames:
+  - Aoshell
+  - Aospires
+  - Ao Violet Isle
+  FamilyDescription: Aoshell is a Divine crystal family with three evolution
     forms.
   Element: 14
   Kind: 1

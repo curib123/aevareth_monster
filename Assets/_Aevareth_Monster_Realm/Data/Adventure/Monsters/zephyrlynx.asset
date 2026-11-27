@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: zephyrlynx
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: zephyrlynx
-  DisplayName: Zephyrlynx
+  DisplayName: Nekobliss
+  EvolutionNames:
+  - Nekobliss
+  - Neko Mistplume
+  - Neko Windruff
+  - Neko Skywhorl
+  - Neko Cloudveil
   FamilyDescription: A playful cloud-feathered lynx cub with pale teal winglike ears,
     associated with the air realm.
   Element: 3

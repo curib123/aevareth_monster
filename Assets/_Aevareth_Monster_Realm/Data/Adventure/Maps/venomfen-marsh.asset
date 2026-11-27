@@ -6044,7 +6044,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-1
-    Title: Hoardlet Habitat
+    Title: Fafnibud Habitat
     Position: {x: 0.36663124, y: 0.12739235}
     FieldPosition: {x: 0.36663124, y: 0.12739235}
     Trigger: 3
@@ -6081,7 +6081,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-2
-    Title: Mirecoil Habitat
+    Title: Salamire Habitat
     Position: {x: 0.67585313, y: 0.349195}
     FieldPosition: {x: 0.67585313, y: 0.349195}
     Trigger: 3
@@ -6118,7 +6118,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-3
-    Title: Stinglet Habitat
+    Title: Tefenlet Habitat
     Position: {x: 0.46263927, y: 0.6342758}
     FieldPosition: {x: 0.46263927, y: 0.6342758}
     Trigger: 3
@@ -6155,7 +6155,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-4
-    Title: Toxitoad Habitat
+    Title: Tostoadlet Habitat
     Position: {x: 0.46263927, y: 0.6342758}
     FieldPosition: {x: 0.46263927, y: 0.6342758}
     Trigger: 3
@@ -6192,7 +6192,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-5
-    Title: Venslug Habitat
+    Title: Nailmire Habitat
     Position: {x: 0.46263927, y: 0.6342758}
     FieldPosition: {x: 0.46263927, y: 0.6342758}
     Trigger: 3
@@ -6229,7 +6229,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-6
-    Title: Hoardlet Habitat
+    Title: Fafnibud Habitat
     Position: {x: 0.46263927, y: 0.6342758}
     FieldPosition: {x: 0.46263927, y: 0.6342758}
     Trigger: 3
@@ -6266,7 +6266,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-7
-    Title: Mirecoil Habitat
+    Title: Salamire Habitat
     Position: {x: 0.46263927, y: 0.6342758}
     FieldPosition: {x: 0.46263927, y: 0.6342758}
     Trigger: 3
@@ -6303,7 +6303,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-8
-    Title: Stinglet Habitat
+    Title: Tefenlet Habitat
     Position: {x: 0.46263927, y: 0.6342758}
     FieldPosition: {x: 0.46263927, y: 0.6342758}
     Trigger: 3
@@ -6341,7 +6341,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-9
-    Title: Toxitoad Habitat
+    Title: Tostoadlet Habitat
     Position: {x: 0.46263927, y: 0.6342758}
     FieldPosition: {x: 0.46263927, y: 0.6342758}
     Trigger: 3
@@ -6378,7 +6378,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-10
-    Title: Venslug Habitat
+    Title: Nailmire Habitat
     Position: {x: 0.46263927, y: 0.6342758}
     FieldPosition: {x: 0.46263927, y: 0.6342758}
     Trigger: 3
@@ -6415,7 +6415,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-11
-    Title: Hoardlet Habitat
+    Title: Fafnibud Habitat
     Position: {x: 0.46263927, y: 0.6342758}
     FieldPosition: {x: 0.46263927, y: 0.6342758}
     Trigger: 3
@@ -6452,7 +6452,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-12
-    Title: Mirecoil Habitat
+    Title: Salamire Habitat
     Position: {x: 0.46263927, y: 0.6342758}
     FieldPosition: {x: 0.46263927, y: 0.6342758}
     Trigger: 3

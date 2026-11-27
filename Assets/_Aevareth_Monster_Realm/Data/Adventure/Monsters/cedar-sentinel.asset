@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: cedar-sentinel
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: cedar-sentinel
-  DisplayName: Cedar Sentinel
-  FamilyDescription: Cedar Sentinel is a cedar orangutan of the wood element, growing
+  DisplayName: Vanarcedar
+  FamilyDescription: Vanarcedar is a cedar orangutan of the wood element, growing
     through five distinct forms.
   Element: 15
   UltimateRelicId: 

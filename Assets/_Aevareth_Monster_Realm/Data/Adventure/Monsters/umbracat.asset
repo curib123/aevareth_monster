@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: umbracat
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: umbracat
-  DisplayName: Umbracat
+  DisplayName: Umbraneko
+  EvolutionNames:
+  - Umbraneko
+  - Neko Duskhorn
+  - Neko Shadowcurl
+  - Neko Gloamfan
+  - Neko Voidmantle
   FamilyDescription: A tiny dusky cat with crescent ear tufts and a star-speckled
     dark violet tail, associated with the dark realm.
   Element: 7

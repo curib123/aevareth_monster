@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: aquafin
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: aquafin
-  DisplayName: Aquafin
+  DisplayName: Makaril
+  EvolutionNames:
+  - Makaril
+  - Makaripple
+  - Makar Currentcrest
+  - Makar Deepfin
+  - Makar Tidal Crown
   FamilyDescription: Aquafins play in clear shallows and follow the turning tide,
     their bright fins glimmering beneath the water.
   Element: 1

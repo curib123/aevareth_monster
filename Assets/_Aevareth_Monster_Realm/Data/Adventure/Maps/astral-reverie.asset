@@ -6706,7 +6706,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-1
-    Title: Lunabun Habitat
+    Title: Yuetuveil Habitat
     Position: {x: 0.2603613, y: 0.13516746}
     FieldPosition: {x: 0.2603613, y: 0.13516746}
     Trigger: 3
@@ -6745,7 +6745,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-2
-    Title: Mistfoal Habitat
+    Title: Sleimere Habitat
     Position: {x: 0.5017848, y: 0.3143343}
     FieldPosition: {x: 0.5017848, y: 0.3143343}
     Trigger: 3
@@ -6784,7 +6784,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-3
-    Title: Orblet Habitat
+    Title: Krakesom Habitat
     Position: {x: 0.2824218, y: 0.60669965}
     FieldPosition: {x: 0.2824218, y: 0.60669965}
     Trigger: 3
@@ -6823,7 +6823,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-4
-    Title: Riddlekit Habitat
+    Title: Teumikit Habitat
     Position: {x: 0.2824218, y: 0.60669965}
     FieldPosition: {x: 0.2824218, y: 0.60669965}
     Trigger: 3
@@ -6862,7 +6862,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-5
-    Title: Somni Habitat
+    Title: Bakudrowse Habitat
     Position: {x: 0.2824218, y: 0.60669965}
     FieldPosition: {x: 0.2824218, y: 0.60669965}
     Trigger: 3
@@ -6901,7 +6901,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-6
-    Title: Lunabun Habitat
+    Title: Yuetuveil Habitat
     Position: {x: 0.2824218, y: 0.60669965}
     FieldPosition: {x: 0.2824218, y: 0.60669965}
     Trigger: 3
@@ -6940,7 +6940,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-7
-    Title: Mistfoal Habitat
+    Title: Sleimere Habitat
     Position: {x: 0.2824218, y: 0.60669965}
     FieldPosition: {x: 0.2824218, y: 0.60669965}
     Trigger: 3
@@ -6979,7 +6979,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-8
-    Title: Orblet Habitat
+    Title: Krakesom Habitat
     Position: {x: 0.2824218, y: 0.60669965}
     FieldPosition: {x: 0.2824218, y: 0.60669965}
     Trigger: 3
@@ -7019,7 +7019,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-9
-    Title: Riddlekit Habitat
+    Title: Teumikit Habitat
     Position: {x: 0.2824218, y: 0.60669965}
     FieldPosition: {x: 0.2824218, y: 0.60669965}
     Trigger: 3
@@ -7058,7 +7058,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-10
-    Title: Somni Habitat
+    Title: Bakudrowse Habitat
     Position: {x: 0.2824218, y: 0.60669965}
     FieldPosition: {x: 0.2824218, y: 0.60669965}
     Trigger: 3
@@ -7097,7 +7097,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-11
-    Title: Lunabun Habitat
+    Title: Yuetuveil Habitat
     Position: {x: 0.2824218, y: 0.60669965}
     FieldPosition: {x: 0.2824218, y: 0.60669965}
     Trigger: 3
@@ -7136,7 +7136,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-12
-    Title: Mistfoal Habitat
+    Title: Sleimere Habitat
     Position: {x: 0.2824218, y: 0.60669965}
     FieldPosition: {x: 0.2824218, y: 0.60669965}
     Trigger: 3

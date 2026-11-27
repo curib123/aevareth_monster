@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: coilglass
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: coilglass
-  DisplayName: Coilglass
+  DisplayName: Jormulens
+  EvolutionNames:
+  - Jormulens
+  - Jormu Prismring
+  - Jormu Stainedcoil
   FamilyDescription: A glass serpent that gathers color along its coils as it warms in the sun.
   Element: 16
   SkillProgression:

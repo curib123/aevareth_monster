@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: rimecoil
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: rimecoil
-  DisplayName: Rimecoil
+  DisplayName: Longcind
+  EvolutionNames:
+  - Longcind
+  - Long Glacierflame
+  - Long Freezeblaze
   FamilyDescription: A serpent that keeps molten cracks beneath overlapping ice scales.
   Element: 17
   UltimateRelicId: evolution-relic-emberfrost-rift

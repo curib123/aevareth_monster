@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-silklumen
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-silklumen
-  DisplayName: Silklumen
-  FamilyDescription: Silklumen is a Divine light family with three evolution forms.
+  DisplayName: Kitsulume
+  EvolutionNames:
+  - Kitsulume
+  - Kitsugleam
+  - Kitsuhalo
+  FamilyDescription: Kitsulume is a Divine light family with three evolution forms.
   Element: 6
   Kind: 1
   SkillProgression:

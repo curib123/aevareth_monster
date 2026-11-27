@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: bramblekin
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: bramblekin
-  DisplayName: Vineslink
+  DisplayName: Coatlsprig
+  EvolutionNames:
+  - Coatlsprig
+  - Coatlthorn
+  - Coatlleaf Fan
+  - Coatl Forestcoil
+  - Coatl Canopycrown
   FamilyDescription: A coiling forest serpent whose leaf scales and flowering vines channel the living energy of Verdant Reach.
   Element: 0
   SkillProgression:

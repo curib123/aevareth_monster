@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: skydart
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: skydart
-  DisplayName: Skydart
+  DisplayName: Dartroc
+  EvolutionNames:
+  - Dartroc
+  - Sliproc
+  - Lanceroc
+  - Rocwind Spear
+  - Rocspire Flight
   FamilyDescription: Quick and curious, Skydarts weave through mountain winds. Their
     playful flights are often the first sign of a changing breeze.
   Element: 3

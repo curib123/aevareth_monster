@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-prismhowl
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-prismhowl
-  DisplayName: Prismhowl
-  FamilyDescription: Prismhowl is a Divine crystal family with three evolution forms.
+  DisplayName: Cerbigem
+  EvolutionNames:
+  - Cerbigem
+  - Cerbprism
+  - Cerbchorus
+  FamilyDescription: Cerbigem is a Divine crystal family with three evolution forms.
   Element: 14
   Kind: 1
   SkillProgression:

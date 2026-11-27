@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-florantler
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-florantler
-  DisplayName: Florantler
-  FamilyDescription: Florantler is a Divine wood family with three evolution forms.
+  DisplayName: Duneyleaf
+  EvolutionNames:
+  - Duneyleaf
+  - Duneygrove
+  - Duneybloom
+  FamilyDescription: Duneyleaf is a Divine wood family with three evolution forms.
   Element: 15
   Kind: 1
   SkillProgression:

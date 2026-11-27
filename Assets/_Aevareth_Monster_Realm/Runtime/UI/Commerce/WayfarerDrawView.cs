@@ -331,22 +331,22 @@ namespace Aevareth.UI
             var monster = _monsters.FirstOrDefault(candidate => candidate != null && !candidate.IsRetired && candidate.Id == reward.MonsterId);
             var ticket = _catalog.FindItem(WayfarerDrawCatalog.DrawTicketId);
             _rewardText.text = string.Empty;
-            if (monster != null) _rewardText.text = UsesHomeModal ? monster.DisplayName + " · Lv. " + reward.MonsterLevel :
-                monster.DisplayName + " joined your collection.";
-            if (reward.ItemCount > 0) AddReward(reward.ItemCount + " × " + (item?.DisplayName ?? reward.ItemId));
-            if (reward.Coins > 0) AddReward(reward.Coins + " Coins");
-            if (reward.Crystals > 0) AddReward(reward.Crystals + " Crystals");
-            if (reward.Tickets > 0) AddReward(reward.Tickets + (reward.Tickets == 1 ? " Draw Ticket" : " Draw Tickets"));
             Sprite artwork = item?.Icon;
             if (monster != null)
             {
                 bool owned = _session != null && (_starter == monster.Id || _session.Progress.CapturedMonsterIds.Contains(monster.Id));
                 int stage = owned ? _session.Progress.GetMonsterStage(monster) : monster.GetEvolutionStage(Mathf.Max(1, reward.MonsterLevel));
+                string name = monster.GetFormName(stage);
+                _rewardText.text = UsesHomeModal ? name + " · Lv. " + reward.MonsterLevel : name + " joined your collection.";
                 artwork = monster.GetFrontForStage(stage);
             }
             else if (artwork == null && reward.Tickets > 0) artwork = ticket?.Icon;
             else if (artwork == null && reward.Coins > 0) artwork = _theme.Coin;
             else if (artwork == null && reward.Crystals > 0) artwork = _theme.Crystal;
+            if (reward.ItemCount > 0) AddReward(reward.ItemCount + " × " + (item?.DisplayName ?? reward.ItemId));
+            if (reward.Coins > 0) AddReward(reward.Coins + " Coins");
+            if (reward.Crystals > 0) AddReward(reward.Crystals + " Crystals");
+            if (reward.Tickets > 0) AddReward(reward.Tickets + (reward.Tickets == 1 ? " Draw Ticket" : " Draw Tickets"));
             _rewardArt.sprite = artwork;
             _rewardArt.enabled = _rewardArt.sprite != null;
             _glowColor = _revealColor;

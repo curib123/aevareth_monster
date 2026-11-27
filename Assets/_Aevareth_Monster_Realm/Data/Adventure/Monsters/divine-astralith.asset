@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-astralith
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-astralith
-  DisplayName: Astralith
-  FamilyDescription: Astralith is a Divine psychic family with three evolution forms.
+  DisplayName: Noegolem
+  EvolutionNames:
+  - Noegolem
+  - Noegolem Lattice
+  - Noegolem Orrery
+  FamilyDescription: Noegolem is a Divine psychic family with three evolution forms.
   Element: 9
   Kind: 1
   SkillProgression:

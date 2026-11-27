@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: auroracorn
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: auroracorn
-  DisplayName: Auroracorn
+  DisplayName: Ceraloom
+  EvolutionNames:
+  - Ceraloom
+  - Cera Rosetrace
+  - Cera Pearlprance
   FamilyDescription: A unicorn whose ribbons of colored light trail along the garden paths.
   Element: 12
   UltimateRelicId:

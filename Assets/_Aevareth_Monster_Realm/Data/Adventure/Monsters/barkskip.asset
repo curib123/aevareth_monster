@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: barkskip
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: barkskip
-  DisplayName: Fawnleaf
+  DisplayName: Duneybud
+  EvolutionNames:
+  - Duneybud
+  - Duneysprig
+  - Duney Bloomrack
+  - Duney Canopytine
+  - Duney Rootcrown
   FamilyDescription: A woodland stag whose branch antlers bloom into an ancient living crown.
   Element: 0
   SkillProgression:

@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-dawnquill
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-dawnquill
-  DisplayName: Dawnquill
-  FamilyDescription: Dawnquill is a Divine light family with three evolution forms.
+  DisplayName: Zizspark
+  EvolutionNames:
+  - Zizspark
+  - Zizfeather
+  - Zizillum
+  FamilyDescription: Zizspark is a Divine light family with three evolution forms.
   Element: 6
   Kind: 1
   SkillProgression:

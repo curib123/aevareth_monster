@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: lumink
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: lumink
-  DisplayName: Lumink
+  DisplayName: Kitsolume
+  EvolutionNames:
+  - Kitsolume
+  - Kitsoglint
+  - Kitso Lightrail
+  - Kitso Goldbrush
+  - Kitso Radiant Fan
   FamilyDescription: Luminks are gentle, inquisitive creatures that seek out warm
     patches of sunlight and welcoming company.
   Element: 6

@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: bronzetalon
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: bronzetalon
-  DisplayName: Bronzetalon
+  DisplayName: Gryphbron
+  EvolutionNames:
+  - Gryphbron
+  - Gryph Steelpinion
+  - Gryph Furnaceclaw
   FamilyDescription: An armored gryphon with a beak and wing hinges cast in bronze.
   Element: 13
   UltimateRelicId:

@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: bytebell
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: bytebell
-  DisplayName: Bytebell
+  DisplayName: Kurabyte
+  EvolutionNames:
+  - Kurabyte
+  - Kura Wirebell
+  - Kura Gridbloom
   FamilyDescription: A floating jellyfish with a circuit-patterned bell and glowing tentacles.
   Element: 18
   SkillProgression:

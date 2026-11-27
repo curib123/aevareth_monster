@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: selendra
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: selendra
-  DisplayName: Poseidon – God of Ocean
+  DisplayName: Jiao Tidespear
   FamilyDescription: A gold-crowned sea dragon that commands the tides. Its ultimate form wields a trident.
   Element: 1
   SkillProgression:

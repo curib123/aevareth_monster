@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: barkhart
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: barkhart
-  DisplayName: Barkhart
+  DisplayName: Dvalisap
+  EvolutionNames:
+  - Dvalisap
+  - Dvali Cedarcoat
+  - Dvali Boughcrown
   FamilyDescription: A woodland deer whose branching antlers grow fresh leaves each spring.
   Element: 15
   SkillProgression:

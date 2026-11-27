@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: rootshock
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: rootshock
-  DisplayName: Rootshock
+  DisplayName: Coatlbolt
+  EvolutionNames:
+  - Coatlbolt
+  - Coatl Vinecurrent
+  - Coatl Thunderbriar
   FamilyDescription: A vine-covered serpent that stores charge in its long coils.
   Element: 17
   UltimateRelicId: evolution-relic-stormroot-wilds

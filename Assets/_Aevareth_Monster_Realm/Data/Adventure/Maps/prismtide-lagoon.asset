@@ -201,7 +201,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: guardian
-    Title: Finflare Challenge
+    Title: Monorill Challenge
     Position: {x: 0.88, y: 0.5}
     FieldPosition: {x: 0.88, y: 0.5}
     Trigger: 4
@@ -239,7 +239,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: habitat-prismwyrm
-    Title: Prismwyrm Habitat
+    Title: Longrefract Habitat
     Position: {x: 0.17160326, y: 0.5}
     FieldPosition: {x: 0.17160326, y: 0.5}
     Trigger: 3
@@ -280,7 +280,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-shrineback
-    Title: Shrineback Habitat
+    Title: Kameprill Habitat
     Position: {x: 0.2414402, y: 0.5}
     FieldPosition: {x: 0.2414402, y: 0.5}
     Trigger: 3
@@ -321,7 +321,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-coralaria
-    Title: Coralaria Habitat
+    Title: Merrowbud Habitat
     Position: {x: 0.32649457, y: 0.5}
     FieldPosition: {x: 0.32649457, y: 0.5}
     Trigger: 3
@@ -362,7 +362,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-tidepelt
-    Title: Tidepelt Habitat
+    Title: Makarune Habitat
     Position: {x: 0.447962, y: 0.5}
     FieldPosition: {x: 0.447962, y: 0.5}
     Trigger: 3
@@ -403,7 +403,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-finflare
-    Title: Finflare Habitat
+    Title: Monorill Habitat
     Position: {x: 0.53301626, y: 0.5}
     FieldPosition: {x: 0.53301626, y: 0.5}
     Trigger: 3
@@ -444,7 +444,7 @@ MonoBehaviour:
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-inkspire
-    Title: Inkspire Habitat
+    Title: Krakegem Habitat
     Position: {x: 0.61046195, y: 0.5}
     FieldPosition: {x: 0.61046195, y: 0.5}
     Trigger: 3

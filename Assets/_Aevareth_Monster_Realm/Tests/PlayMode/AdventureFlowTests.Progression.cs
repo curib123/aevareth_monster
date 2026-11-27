@@ -66,6 +66,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(view.IsModalVisible, Is.False, "Battle evolution plays inside the Victory card, not a separate modal.");
             Assert.That(FindObject("Battle Result Card").activeInHierarchy, Is.True, "The Victory card stays open throughout.");
             Assert.That(FindButton("BattleReturnButton", false).interactable, Is.False, "Continue waits for every progression event.");
+            Assert.That(FindText("Result Monster Name").text, Is.EqualTo(record.GetFormName(record.Evolutions[0].BeforeStage)));
             Assert.That(beforeArt.sprite, Is.SameAs(record.Evolutions[0].BeforePortrait));
             Assert.That(afterArt.sprite, Is.SameAs(record.Evolutions[0].AfterPortrait));
             Assert.That(FindObject("Result Progression Effect").activeInHierarchy, Is.True);
@@ -73,6 +74,7 @@ namespace Aevareth.Tests.PlayMode
             yield return CaptureProgression("progression-transform-native.png");
             yield return WaitFor(()=>view.Phase==ProgressionPhase.EvolutionComplete,"Evolution must reveal the final produced sprite and offer Continue.");
             Assert.That(view.DisplayedStage,Is.EqualTo(3));
+            Assert.That(FindText("Result Monster Name").text, Is.EqualTo(record.GetFormName(view.DisplayedStage)));
             Assert.That(session.Progress.GetAllocation("flampio").Total,Is.Zero);
             string saved = File.ReadAllText(WorldPath);
             yield return CaptureProgression("progression-evolved-native.png");

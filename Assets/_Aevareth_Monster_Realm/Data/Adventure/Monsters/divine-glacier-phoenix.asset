@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: divine-glacier-phoenix
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: divine-glacier-phoenix
-  DisplayName: Glacier Phoenix
-  FamilyDescription: Glacier Phoenix is a Divine ice family with three evolution
+  DisplayName: Simursnowlet
+  EvolutionNames:
+  - Simursnowlet
+  - Simur Rimecrest
+  - Simur Glacierwing
+  FamilyDescription: Simursnowlet is a Divine ice family with three evolution
     forms.
   Element: 5
   Kind: 1

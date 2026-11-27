@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: glasswing
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: glasswing
-  DisplayName: Glasswing
+  DisplayName: Siogsiogn
+  EvolutionNames:
+  - Siogsiogn
+  - Siog Panewing
+  - Siog Gleam Monarch
   FamilyDescription: An iridescent butterfly whose faceted wings scatter light across the terraces.
   Element: 16
   SkillProgression:

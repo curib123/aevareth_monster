@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: dawnfen
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: dawnfen
-  DisplayName: Sandcoil
+  DisplayName: Nefecoil
+  EvolutionNames:
+  - Nefecoil
+  - Nefe Suncrest
+  - Nefe Sandcrown
   FamilyDescription: A gem-scaled serpent that glides between sandstone ledges on streams of golden sand.
   Element: 10
   SkillProgression:

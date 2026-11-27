@@ -6,6 +6,7 @@ namespace Aevareth.Adventure
     /// <summary>Read-only presentation receipt. Creating or playing it never awards or saves anything.</summary>
     public sealed class MonsterProgressionRecord
     {
+        private readonly MonsterDefinition _monster;
         public string MonsterId { get; }
         public string DisplayName { get; }
         public MapElement Element { get; }
@@ -27,6 +28,7 @@ namespace Aevareth.Adventure
         public IReadOnlyList<BattleSkill> NewSkills { get; }
         /// <summary>True when a saved receipt resumes after its EXP and level growth were already shown.</summary>
         public bool GrowthPresented { get; private set; }
+        public string GetFormName(int stage) => _monster.GetFormName(stage);
 
         public static MonsterProgressionRecord Create(MonsterDefinition monster, WorldProgress before, WorldProgress after)
         {
@@ -104,6 +106,7 @@ namespace Aevareth.Adventure
             WorldProgress progress = null)
         {
             if (monster == null) throw new ArgumentNullException(nameof(monster));
+            _monster = monster;
             BeforeExperience = Math.Max(0, Math.Min(MonsterGrowth.MaxExperience, before));
             AfterExperience = Math.Max(BeforeExperience, Math.Min(MonsterGrowth.MaxExperience, after));
             MonsterId = monster.Id; DisplayName = monster.DisplayName; Element = monster.Element;

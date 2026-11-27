@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: psionhart
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: psionhart
-  DisplayName: Psionhart
+  DisplayName: Duramote
+  EvolutionNames:
+  - Duramote
+  - Dura Prismtine
+  - Dura Mindwheel
   FamilyDescription: A horned crystal guardian that suspends gems in a circle of thought.
   Element: 17
   UltimateRelicId: evolution-relic-psionic-crystal-nexus
