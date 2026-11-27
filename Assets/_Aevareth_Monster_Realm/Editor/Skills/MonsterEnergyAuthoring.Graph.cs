@@ -30,6 +30,8 @@ namespace Aevareth.Editor
                 objects.AddRange(original.Where(o => ((string)o["m_Type"]).StartsWith("UnityEditor.Rendering.Universal.ShaderGraph.")));
                 var texture = original.Single(o => (string)o["m_Type"] == "UnityEditor.ShaderGraph.Internal.Texture2DShaderProperty");
                 texture["m_PerRendererData"] = true;
+                texture["useTilingAndOffset"] = false;
+                texture["useTexelSize"] = false;
                 objects.Add(texture);
                 var properties = new JArray(Ref(texture));
                 var nodes = new JArray(blocks.Select(Ref));

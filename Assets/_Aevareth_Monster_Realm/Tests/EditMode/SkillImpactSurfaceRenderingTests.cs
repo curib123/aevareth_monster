@@ -13,24 +13,30 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class SkillImpactSurfaceRenderingTests
     {
-        [TestCase(SkillImpactSurfaces.MarkGraph, UnityEditor.Rendering.ShaderCompilerPlatform.GLES3x)]
-        [TestCase(SkillImpactSurfaces.MarkGraph, UnityEditor.Rendering.ShaderCompilerPlatform.Vulkan)]
-        [TestCase(SkillImpactSurfaces.VaporGraph, UnityEditor.Rendering.ShaderCompilerPlatform.GLES3x)]
-        [TestCase(SkillImpactSurfaces.VaporGraph, UnityEditor.Rendering.ShaderCompilerPlatform.Vulkan)]
-        public void ContactSurfaceCompilesForAndroid(string graph, UnityEditor.Rendering.ShaderCompilerPlatform platform)
+        [TestCase(SkillImpactSurfaces.MarkGraph, UnityEditor.Rendering.ShaderCompilerPlatform.GLES3x, "Unlit")]
+        [TestCase(SkillImpactSurfaces.MarkGraph, UnityEditor.Rendering.ShaderCompilerPlatform.Vulkan, "Unlit")]
+        [TestCase(SkillImpactSurfaces.VaporGraph, UnityEditor.Rendering.ShaderCompilerPlatform.GLES3x, "Unlit")]
+        [TestCase(SkillImpactSurfaces.VaporGraph, UnityEditor.Rendering.ShaderCompilerPlatform.Vulkan, "Unlit")]
+        [TestCase(MonsterEnergyAuthoring.GraphPath, UnityEditor.Rendering.ShaderCompilerPlatform.GLES3x, "Sprite Unlit")]
+        [TestCase(MonsterEnergyAuthoring.GraphPath, UnityEditor.Rendering.ShaderCompilerPlatform.Vulkan, "Sprite Unlit")]
+        public void ContactSurfaceCompilesForAndroid(string graph, UnityEditor.Rendering.ShaderCompilerPlatform platform, string passName)
         {
             var shader = AssetDatabase.LoadAssetAtPath<Shader>(graph);
             var subshader = ShaderUtil.GetShaderData(shader).GetSerializedSubshader(0);
-            var pass = Enumerable.Range(0, subshader.PassCount).Select(subshader.GetPass)
-                .Single(p => string.Equals(p.Name, "Unlit", StringComparison.OrdinalIgnoreCase));
-            Assert.That(pass.HasShaderStage(UnityEditor.Rendering.ShaderType.Vertex), Is.True, graph);
+            var passes = Enumerable.Range(0, subshader.PassCount).Select(subshader.GetPass)
+                .Where(p => string.Equals(p.Name, passName, StringComparison.OrdinalIgnoreCase)).ToArray();
+            Assert.That(passes, Is.Not.Empty, graph);
             // Unity's compiler packs both GPU stages into its Vertex program on GLES3x and Vulkan.
             // A separate Fragment request succeeds with an empty payload on both backends.
-            var result = pass.CompileVariant(UnityEditor.Rendering.ShaderType.Vertex, Array.Empty<string>(), platform, BuildTarget.Android);
-            Assert.That(result.Success, Is.True, graph + " " + platform + " " +
-                string.Join("\n", result.Messages.Select(m => m.message)));
-            Assert.That(result.ShaderData, Is.Not.Empty, graph + " generated no combined Android program for " + platform);
-            TestContext.WriteLine($"{platform} / {pass.Name}: {result.ShaderData.Length} compiled bytes");
+            foreach (var pass in passes)
+            {
+                Assert.That(pass.HasShaderStage(UnityEditor.Rendering.ShaderType.Vertex), Is.True, graph);
+                var result = pass.CompileVariant(UnityEditor.Rendering.ShaderType.Vertex, Array.Empty<string>(), platform, BuildTarget.Android);
+                Assert.That(result.Success, Is.True, graph + " " + platform + " " +
+                    string.Join("\n", result.Messages.Select(m => m.message)));
+                Assert.That(result.ShaderData, Is.Not.Empty, graph + " generated no combined Android program for " + platform);
+                TestContext.WriteLine($"{platform} / {pass.Name}: {result.ShaderData.Length} compiled bytes");
+            }
         }
 
         [TestCase(MapElement.Grass, "Leaf")]

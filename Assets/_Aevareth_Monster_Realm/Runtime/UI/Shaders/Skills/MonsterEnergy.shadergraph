@@ -599,8 +599,8 @@
     "m_Guid": ""
   },
   "isMainTexture": true,
-  "useTilingAndOffset": true,
-  "useTexelSize": true,
+  "useTilingAndOffset": false,
+  "useTexelSize": false,
   "m_Modifiable": true,
   "m_DefaultType": 0
 }

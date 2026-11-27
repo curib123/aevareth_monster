@@ -13,9 +13,14 @@ void MonsterEnergy_float(UnityTexture2D Sprite, float2 UV, float4 Primary, float
     Alpha = 0;
     if (Mode < .5)
     {
-        float2 texel = max(Sprite.texelSize.xy * 2.5, fwidth(UV) * 1.75);
-        float2 lo = Frame.xy + Sprite.texelSize.xy * .5;
-        float2 hi = Frame.zw - Sprite.texelSize.xy * .5;
+        // SpriteRenderer supplies the atlas. Reading mip zero keeps the rim pixel-accurate
+        // without enabling per-texture properties unsupported by the 2D SRP batcher.
+        uint width, height;
+        Sprite.tex.GetDimensions(width, height);
+        float2 pixel = rcp(max(float2(width, height), 1.0));
+        float2 texel = max(pixel * 2.5, fwidth(UV) * 1.75);
+        float2 lo = Frame.xy + pixel * .5;
+        float2 hi = Frame.zw - pixel * .5;
         float a = SAMPLE_TEXTURE2D(Sprite.tex, Sprite.samplerstate, UV).a;
         float l = SAMPLE_TEXTURE2D(Sprite.tex, Sprite.samplerstate, clamp(UV - float2(texel.x, 0), lo, hi)).a;
         float r = SAMPLE_TEXTURE2D(Sprite.tex, Sprite.samplerstate, clamp(UV + float2(texel.x, 0), lo, hi)).a;
