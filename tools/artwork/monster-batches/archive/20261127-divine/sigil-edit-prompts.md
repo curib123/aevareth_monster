@@ -1,0 +1,25 @@
+# Divine roster source edits
+
+The ten 2026-11-27 uploads contain 52 monster families, one per row. The three columns are evolution stages in order. The uploaded PNGs are source artwork and the edited PNGs are the full outputs of the built-in ImageGen tool. Stage 1 and Stage 2 use the uploaded art. The multi-headed wolf on the 05:33:18 sheet and the landscape turtle on the 05:36:11 sheet have no floating sigil and use their original Stage 3 art as well.
+
+The 05:37:00 sheet was edited on its original off-white background. The other nine were edited with transparency enabled.
+
+## Prompt for 05:37:00
+
+> Use case: precise-object-edit. Edit this exact five-row by three-column game sprite sheet. The left and center columns are immutable and all fifteen sprites must retain the exact same positions, proportions, colors, artwork, crop and plain off-white background. On the right column only, remove the floating circle sigils on the stage-three creatures: row 1 gold astrolabe behind the leafy dragon, row 2 gold sun disk behind the flame lion, row 3 ring behind the ice bird, row 4 main dark purple disk and its radial gold halo behind the serpent (preserve the small independent orbiting spheres and magic ribbons), row 5 gold radial arc behind the stone dragon (preserve physical rock spires, armor and wings). Change only pixels occupied by those exact floating sigils. Restore the same blank background or very small occluded details behind the removed shapes. Preserve the line art, pose and visible silhouette of each subject, including anatomy and surrounding effects. Exact original frame and layout. No new marks, no text, no replacement halo.
+
+## Prompts for the transparent sheets
+
+> Use case: precise-object-edit. Edit the attached exact three-column game sprite sheet. Apply localized inpainting to the RIGHTMOST column only (stage three): {sheet instructions} Change only the visible pixels of those exact circular devices. Keep each monster exactly aligned at its original position and scale, with original pose, silhouette, coloring, armor, eyes, and details. Keep the first and middle columns, original sprite grid, margins, and crop. Reveal genuine transparent alpha behind the deleted sigil or reconstruct only any tiny patch of the original creature occluded by it. No new marks, text, colored backdrops or replacement halos. Export on genuinely transparent background.
+
+| Source time | Sheet instructions |
+| --- | --- |
+| 05:36:44 | rows 1–5 remove the large ring or disk immediately behind or above the head (gold sun halo behind the crystal dragon, nature dragon, fire phoenix, sphinx, and crystal serpent). Keep the independent orbs near the dragons, all floral and rainbow effects, and the landscape base. |
+| 05:36:26 | rows 1–5 remove the large halo/disc behind each head: dark eclipse behind bat dragon, gold disc behind unicorn dragon, gold disc behind griffin, sun geometry above whale, and sun halo behind phoenix. Keep independent gemstones and plume, cloud, and water ribbons. |
+| 05:36:11 | rows 1–4 remove the large detached gold/celestial circle behind the antlered deity, fox and griffin and the detached ringed purple planet above the serpent. Row 5 landscape turtle has no halo, preserve it entirely. Preserve tree, gems, wings and magic ribbons. |
+| 05:35:52 | rows 1–5 remove the large floating gold halo or disk near the head: the first dragon, antler deity, phoenix, the large gold arc behind the golem, and the cosmic circular disk and its orbit around the whale. Preserve the gems, armor, fins, waves and rainbow ribbons. |
+| 05:35:25 | rows 1–3 remove the large sun disk behind each head. Rows 4 and 5 remove the large floating rings above the serpent and turtle, keeping independent bubbles, crystal gems, armor and magic ribbons. |
+| 05:34:48 | rows 1–5 remove each large gold-rimmed dark halo disc behind the head. In row 6 remove the central glowing spherical circle sigil and thin circular gold rings around it, preserve the other three independent small colored floating orbs and the underlying serpent anatomy. |
+| 05:34:30 | rows 1–3 remove the large cosmic/sun halo disc behind the lion, phoenix, and antler dragon. Row 4 remove the floating flat gold ring above the whale while preserving the loose purple sphere and crystals. Row 5 remove the floating flat gold ring above the golem, preserving its center purple crystal and other gems. |
+| 05:33:55 | rows 1, 2, and 4 remove the large circular sun/moon disc behind the heads. Row 3 remove the gold flat ring above the landscape turtle while preserving all rock, crystal, vegetation and waterfall details. Row 5 remove the big central orbit sigil and outer bands, preserving the dragon anatomy and small independent colored orbs. |
+| 05:33:18 | rows 1, 2, 5, 6 remove the large circular sun disc behind the heads. Row 3 multi-headed beast has no floating sigil, preserve it entirely. Row 4 remove the large floating gold arches and orbit lines around the central sigil of the golem, preserving the physical chest orb, armor and gems. |
