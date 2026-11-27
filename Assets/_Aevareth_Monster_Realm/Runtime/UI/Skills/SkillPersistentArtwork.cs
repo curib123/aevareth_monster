@@ -14,6 +14,10 @@ namespace Aevareth.UI
             public Sprite[] Frames = Array.Empty<Sprite>();
             public Vector2 Position;
             public Vector2 Size = new Vector2(100,100);
+            [Tooltip("Size of the idle loop after head fitting. Hit and exit drawings keep their authored scale.")]
+            [Range(.1f, 1f)] public float IdleScale = 1f;
+            [Tooltip("Horizontal offset in fitted idle widths, mirrored for the opposing fighter. Reactions retain their own origin.")]
+            [Range(-2f, 2f)] public float IdleHeadOffsetX;
             public int MinimumHits = 1;
             public float FramesPerSecond = 5, Phase, Bob = 7, Sway = 3;
             public Vector2 Drift;
@@ -150,11 +154,15 @@ namespace Aevareth.UI
                 var rect=t.Image.rectTransform;
                 float drift=reducedMotion?0:Mathf.Repeat((time+t.Phase)/Mathf.Max(.1f,t.CycleSeconds),1);
                 Vector2 size=FittedSize(t.Size);
+                if (t.IdleScale > 0f) size *= t.IdleScale;
                 Vector2 position=DisplayPosition(t.Position,size)+
                     (Vector2.up*(wave*t.Bob)+t.Drift*drift)*_scale*_sizeScale;
                 if(FollowMonsterHead)
+                {
+                    position.x += t.IdleHeadOffsetX * size.x;
                     position.y=Mathf.Max(position.y,
                         _visibleTop+Mathf.Max(0f,HeadGap)*_scale+size.y*.5f+1f);
+                }
                 rect.anchoredPosition=new Vector2(ClampX(position.x*_direction,size.x),position.y);
                 rect.sizeDelta=size;
                 rect.localRotation=Quaternion.Euler(0,0,wave*t.Sway);

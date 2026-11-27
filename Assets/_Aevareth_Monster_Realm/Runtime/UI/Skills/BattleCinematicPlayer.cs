@@ -706,9 +706,15 @@ namespace Aevareth.UI
             _feedback.color = blocked ? new Color(0.67f, 0.91f, 1f) : critical ? new Color(1f, 0.87f, 0.39f) : elementTint;
             Vector2 point = layout != null ? layout.VisualTop(receiver) : Center(receiver, null) + Vector2.up * 150f;
             RectTransform parent = _feedback.rectTransform.parent as RectTransform;
-            if (layout != null && parent != null && _arena != null && parent == _arena.parent)
+            bool onScreen = layout != null && parent != null && _arena != null && parent == _arena.parent;
+            if (onScreen) point = layout.ProjectToParent(point, parent);
+            if (receiver == _caster && _active != null && _active.AuthoredSequence != null)
             {
-                point = layout.ProjectToParent(point, parent);
+                float width = onScreen ? parent.rect.width : 1080f;
+                point.x = Mathf.MoveTowards(point.x, width * .5f, width * _active.AuthoredSequence.SelfFeedbackInset);
+            }
+            if (onScreen)
+            {
                 // Reserve the complete pop/rise envelope even with reduced motion:
                 // changing that preference during this cast cannot push text into HUD.
                 Vector2 halfSize = _feedback.rectTransform.rect.size * .6f; // Maximum pop is 1.2.

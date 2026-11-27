@@ -28,6 +28,12 @@ namespace Aevareth.UI
             public bool IndependentFlight;
             [Tooltip("Additional arc height for this member of a volley, in portrait reference pixels.")]
             public float FlightLaneHeight;
+            [Tooltip("Late extension of a caster-held striking edge toward the target. X and Y are fractions of the remaining distance between the animated cast socket and the hit socket.")]
+            public Vector2 MeleeReach;
+            [Tooltip("Optional far-side reach for the front-facing form. Zero uses Melee Reach on both sides.")]
+            public Vector2 EnemyMeleeReach;
+            [Tooltip("Swing a far caster's illustrated edge down toward the near receiver. The edge turns around its animated cast socket during the late release.")]
+            public bool TurnMeleeDownstage;
             public AnimationCurve Scale = AnimationCurve.Linear(0, 1, 1, 1);
             [Tooltip("Additional local X/Y stretch, multiplied by Scale. Reduced motion keeps the initial values.")]
             public AnimationCurve ScaleX = AnimationCurve.Linear(0, 1, 1, 1);
@@ -80,6 +86,8 @@ namespace Aevareth.UI
 
         [Tooltip("Uniform size of this skill's cast artwork (sprites, meshes, trails and particles). 1 keeps the authored size; tune each skill to its own animation. Positions, timing and gameplay are unchanged.")]
         [Range(.25f, 2f)] public float EffectScale = 1f;
+        [Tooltip("Share of the screen width to move the caster's own activation label toward the arena centre.")]
+        [Range(0f, .15f)] public float SelfFeedbackInset;
         [Tooltip("Off (default): once the target reacts, the caster holds its at-contact pose until the cast ends. On: the caster keeps following its own curves after contact, so it can strike in sequence and return home smoothly before the cast ends.")]
         public bool CasterAnimatesAfterContact;
         public AnimationCurve CasterLift = AnimationCurve.Linear(0, 0, 1, 0);
@@ -207,6 +215,22 @@ namespace Aevareth.UI
                 Vector2 trackLaunch = ownFlight ? EmissionPoint(origin, launchTime, direction, reduced) : launch;
                 Vector2 trackPoint = ownFlight ? ProjectilePoint(trackLaunch, to, time, launchTime, landingTime, lane) : projectile;
                 Vector2 point = Point(track.Anchor, from, to, trackPoint) + new Vector2(offset.x * direction, offset.y);
+                float tiltDownstage = 0;
+                Vector2 reach = direction < 0 && track.EnemyMeleeReach != Vector2.zero ? track.EnemyMeleeReach : track.MeleeReach;
+                if (track.Anchor == Anchor.Caster && (reach != Vector2.zero || track.TurnMeleeDownstage))
+                {
+                    float extension = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.26f, .94f, age));
+                    Vector2 attackVector = to - from;
+                    if (direction < 0 && attackVector.y < 0 && track.TurnMeleeDownstage && !track.Aim)
+                    {
+                        // A horizontal mirror keeps a rising blade rising. Swing it across the
+                        // mirrored lane into the actual descending lane without inverting the art.
+                        float slope = Mathf.Atan2(-attackVector.y, Mathf.Abs(attackVector.x)) * Mathf.Rad2Deg;
+                        tiltDownstage = Mathf.Min(90f, 2 * slope) * extension;
+                        point = from + (Vector2)(Quaternion.Euler(0, 0, tiltDownstage) * (point - from));
+                    }
+                    point += Vector2.Scale(attackVector, reach) * extension;
+                }
                 var rect = track.Image.rectTransform;
                 rect.anchoredPosition = Local(point);
                 rect.sizeDelta = Vector2.Scale(track.Size * EffectScale, _rect.rect.size / new Vector2(1080, 1920));
@@ -223,7 +247,7 @@ namespace Aevareth.UI
                     if (aim.sqrMagnitude < .000001f) aim = to - trackLaunch;
                 }
                 float angle = track.Aim ? Mathf.Atan2(aim.y, aim.x) * Mathf.Rad2Deg : 0;
-                angle += (track.Rotation?.Evaluate(motionAge) ?? 0) * direction;
+                angle += (track.Rotation?.Evaluate(motionAge) ?? 0) * direction + tiltDownstage;
                 rect.localRotation = Quaternion.Euler(0, 0, angle);
                 track.SampleColor(age, softFlash);
             }
