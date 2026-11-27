@@ -66,7 +66,11 @@ void ElementalContact_float(float4 ParticleUV, float4 Tint, float Motif, out flo
         float rim = lerp(.60, .78, age);
         ink = ContactInk(abs(panel - rim) - .045);
         ink += .30 * ContactInk(abs(panel - rim + .13) - .024) * smoothstep(.1, .5, abs(n.y));
-        light = .21 * saturate(n.y - n.x * .45);
+        // The inner bevel retains the incoming elemental hue on pale terrain.
+        float seam = ContactInk(abs(panel - rim + .031) - .026);
+        float facing = saturate(.5 + .5 * (n.y - n.x * .45));
+        shade = lerp(.83, .25, seam * (.94 - .38 * facing));
+        light = .21 * saturate(n.y - n.x * .45) * (1 - seam);
     }
     else if (Motif < 2.5) // Glint: lens-shaped nucleus with unequal crossed rays.
     {
@@ -92,9 +96,10 @@ void ElementalContact_float(float4 ParticleUV, float4 Tint, float Motif, out flo
         float spec = ContactInk(length((q - float2(-.34, .48)) * float2(1.05, 2.1)) - .16);
         float glint = (1 - smoothstep(.03, .14, abs(d - .76))) * cap;
         float bounce = smoothstep(.53, .93, d) * smoothstep(.16, .72, q.x - q.y);
-        ink = ContactInk(d - 1) * saturate(.13 + .28 * rim + .25 * glint + .64 * spec + .19 * bounce);
-        shade = .69 + .21 * cap;
-        light = saturate(.11 * bounce + .41 * glint + .76 * spec);
+        float meniscus = ContactInk(abs(d - .83) - .10) * smoothstep(-.30, .52, q.x - q.y);
+        ink = ContactInk(d - 1) * saturate(.13 + .28 * rim + .25 * glint + .64 * spec + .19 * bounce + .34 * meniscus);
+        shade = lerp(.69 + .21 * cap, .19, meniscus);
+        light = saturate(.11 * bounce + .41 * glint + .76 * spec) * (1 - .82 * meniscus);
         temperature = float3(.95, 1.01, 1.05);
     }
     else if (Motif < 5.5) // Fire: a swept tongue opening around a smaller amber core.
@@ -111,7 +116,9 @@ void ElementalContact_float(float4 ParticleUV, float4 Tint, float Motif, out flo
         float bend = p.y - .49 * p.x * p.x + .12 * p.x;
         ink = ContactInk(max(abs(bend) - .145 * taper, abs(p.x) - .91));
         ink += .46 * ContactInk(max(abs(bend + .23) - .053 * taper, abs(p.x + .14) - .62));
-        light = .23 * smoothstep(-.04, .10, bend);
+        float fold = ContactInk(abs(bend + .075 * taper) - .065 * taper);
+        shade = lerp(.90, .21, fold);
+        light = .26 * smoothstep(-.04, .10, bend) * (1 - fold);
     }
     else if (Motif < 7.5) // Electric: a kinked filament and a short bifurcation.
     {
@@ -127,8 +134,11 @@ void ElementalContact_float(float4 ParticleUV, float4 Tint, float Motif, out flo
         float x = p.x - .14 * p.y;
         float d = max(abs(x) * 1.8 + abs(p.y) * .93 - .86, -p.y - .61 - x * .32);
         ink = ContactInk(d);
-        light = .32 * smoothstep(-.05, .035, x + .16 * p.y) + .16 * ContactInk(abs(d + .07) - .029);
-        shade = .78;
+        float cleavage = x + .16 * p.y;
+        float face = smoothstep(-.05, .035, cleavage);
+        float seam = ContactInk(abs(cleavage + .075) - .056);
+        shade = lerp(lerp(.63, .86, face), .18, seam);
+        light = (.32 * face + .16 * ContactInk(abs(d + .07) - .029)) * (1 - .80 * seam);
     }
     else if (Motif < 9.5) // Light: a cut four-point star with a small luminous heart.
     {
