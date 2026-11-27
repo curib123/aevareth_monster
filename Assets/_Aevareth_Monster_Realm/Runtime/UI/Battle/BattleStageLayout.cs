@@ -92,7 +92,9 @@ namespace Aevareth.UI
         [SerializeField] private float _healthBarOffset=-45f, _healthBarWidth=440f;
         [SerializeField] private float _healthCountOffset=252f, _healthCountWidth=120f;
         [Header("Lower battle layout (1080 reference)")]
-        [Tooltip("Health plate center on the 1920px reference; relative to the deck edge in the current composition.")]
+        [Tooltip("Gap between the player health card and the top of the command deck.")]
+        [SerializeField, Min(0f)] private float _playerHealthDeckGap = 16f;
+        [Tooltip("Player health plate center in the legacy layout.")]
         [SerializeField] private float _playerHealthY = 505f;
         [SerializeField] private float _playerHealthCenterOffset=-80f, _playerNameY=530f, _playerBarY=480f;
         [SerializeField, Min(1f)] private float _playerHealthWidth = 560f;
@@ -630,6 +632,7 @@ namespace Aevareth.UI
                 float referenceWidth = Mathf.Max(1f, _healthPanelReferenceWidth);
                 float referenceHeight = referenceWidth / Mathf.Max(1f, _healthPanelAspect);
                 float panelScale = _healthPanelWidth * scale / referenceWidth;
+                float playerScale = _playerHealthWidth * scale / referenceWidth;
                 var enemy = (RectTransform)_enemyHealthPanel.transform;
                 var player = (RectTransform)_playerHealthPanel.transform;
                 float bandLeft = center - 540f * scale;
@@ -640,12 +643,12 @@ namespace Aevareth.UI
                     ? size.y - _enemyHealthTopInset * scale - enemyHeight * .5f : size.y - 165f * scale;
                 float plateCenter = center + _playerHealthCenterOffset * scale;
                 float playerY = _referenceComposition
-                    ? DeckHeight(size.y) + (_playerHealthY - ReferenceDeckHeight) * scale + itemLift
+                    ? DeckHeight(size.y) + _playerHealthDeckGap * scale + referenceHeight * playerScale * .5f + itemLift
                     : _playerHealthY * scale + itemLift;
                 PortraitResponsiveLayout.Place(enemy, enemyCenter, enemyY, referenceWidth, referenceHeight);
                 PortraitResponsiveLayout.Place(player, plateCenter, playerY, referenceWidth, referenceHeight);
                 enemy.localScale = Vector3.one * panelScale;
-                player.localScale = Vector3.one * (_playerHealthWidth * scale / referenceWidth);
+                player.localScale = Vector3.one * playerScale;
                 _enemyHealthPanel.ApplyLayout();_playerHealthPanel.ApplyLayout();
                 if (_referenceComposition)
                 {

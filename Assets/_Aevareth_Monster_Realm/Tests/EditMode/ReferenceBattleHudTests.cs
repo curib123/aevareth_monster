@@ -578,6 +578,7 @@ namespace Aevareth.Tests.EditMode
         [TestCase(1080f, 1920f)]
         [TestCase(1080f, 2400f)]
         [TestCase(1320f, 1760f)]
+        [TestCase(720f, 1280f)]
         public void CompactHealthPanelsContainElementIconsAndSeparateHealthDetails(float width, float height)
         {
             var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
@@ -587,14 +588,15 @@ namespace Aevareth.Tests.EditMode
                 var stage=screen.GetComponent<BattleStageLayout>();
                 PreparePreviewCanvas(stage,width,height);
                 var content=(RectTransform)screen.transform.Find("Portrait Content");
-                content.sizeDelta=new Vector2(width,height);
                 var map=AssetDatabase.LoadAssetAtPath<MapDefinition>(Root+"Data/Adventure/Maps/verdant-reach.asset");
                 var enemy=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root+"Data/Adventure/Monsters/leafkit.asset");
                 var player=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root+"Data/Adventure/Monsters/flampio.asset");
                 screen.PreviewBattle(map,enemy,player,true);
+                content.sizeDelta=new Vector2(width,height);
                 stage.RefreshItemDrawerLayout();
                 screen.GetComponent<GildedBattleView>().Apply();
                 Canvas.ForceUpdateCanvases();
+                float scale = Mathf.Min(width, height * 1080f / 1760f) / 1080f;
                 foreach(var prefix in new[]{"Enemy","Player"})
                 {
                     var panel=HealthPanel(content,prefix);
@@ -603,12 +605,14 @@ namespace Aevareth.Tests.EditMode
                     var plate=(RectTransform)panel.transform;
                     var bar=(RectTransform)PanelField<Image>(panel,"_fill").transform.parent;
                     var count=PanelField<Text>(panel,"_health").rectTransform;
-                    Rect frame=Bounds(content,plate), badge=Bounds(content,icon.rectTransform), label=Bounds(content,name.rectTransform);
+                    Rect frame=Bounds(content,(RectTransform)plate.Find("Home HP Plaque"));
+                    Rect badge=Bounds(content,icon.rectTransform), label=Bounds(content,name.rectTransform);
                     Rect hp=Bounds(content,bar), number=Bounds(content,count);
                     Assert.That(icon.sprite,Is.Not.Null,prefix+" element sprite remains bound.");
                     Assert.That(icon.raycastTarget,Is.False,prefix);
-                    Assert.That(icon.transform.IsChildOf(name.transform),Is.True,prefix+" element stays beside its name.");
-                    SharedMonsterHealthPanelTests.AssertIconBesideName(panel);
+                    Assert.That(icon.preserveAspect,Is.True,prefix+" element preserves its shape.");
+                    Assert.That(badge.xMax,Is.LessThan(label.xMin),prefix+" element has its own column.");
+                    Assert.That(badge.height,Is.GreaterThanOrEqualTo(frame.height * .58f),prefix+" element stays legible.");
                     Assert.That(badge.width,Is.EqualTo(badge.height).Within(.1f),prefix+" element is circular.");
                     Assert.That(badge.xMin,Is.GreaterThanOrEqualTo(frame.xMin),prefix+" element stays inside its plate.");
                     Assert.That(badge.xMax,Is.LessThanOrEqualTo(frame.xMax+.1f));
@@ -628,14 +632,17 @@ namespace Aevareth.Tests.EditMode
                         float required=new TextGenerator().GetPreferredWidth(value,settings)/countText.pixelsPerUnit;
                         Assert.That(required,Is.LessThanOrEqualTo(count.rect.width),prefix+" HP count must fit at its minimum readable font size: "+value);
                     }
-                    Assert.That(frame.width,Is.LessThan(Bounds(content,(RectTransform)content.Find("Battle Skill Panel")).width*.8f));
+                    Assert.That(frame.width,Is.InRange(700f * scale, 740f * scale));
                 }
                 Rect skills=Bounds(content,(RectTransform)content.Find("Battle Skill Panel"));
-                Rect playerPlate=Bounds(content,(RectTransform)HealthPanel(content,"Player").transform);
+                Rect playerPlate=Bounds(content,(RectTransform)HealthPanel(content,"Player").transform.Find("Home HP Plaque"));
+                Rect deck=Bounds(content,(RectTransform)content.Find("Battle Control Shade"));
                 var actions=new[]{"BattleItemsButton","BattleRetreatButton","BattleSwitchButton"}
                     .Select(name=>Bounds(content,(RectTransform)content.Find(name))).ToArray();
                 Assert.That(content.Find("BattleCaptureButton"),Is.Null);
                 Assert.That(playerPlate.yMin,Is.GreaterThan(skills.yMax),"The health plate must clear the skill cards.");
+                Assert.That(playerPlate.yMin-deck.yMax,Is.EqualTo(16f * scale).Within(.1f),
+                    "The visible player plaque leaves space above the command deck.");
                 foreach(var action in actions)
                 {
                     Assert.That(action.Overlaps(playerPlate),Is.False,"Actions must clear the health plate.");

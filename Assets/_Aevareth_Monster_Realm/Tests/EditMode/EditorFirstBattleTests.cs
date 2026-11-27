@@ -279,7 +279,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(playerSprites.arraySize,Is.EqualTo(Elements.All.Count));
                 for(int i=0;i<Elements.All.Count;i++)
                 {
-                    string name=Elements.DisplayName(Elements.All[i]).ToLowerInvariant();
+                    string name=Elements.AssetKey(Elements.All[i]);
                     var expected=AssetDatabase.LoadAssetAtPath<Sprite>(Root+"Art/UI/Generated/Elements/element_"+name+".png");
                     Assert.That(expected,Is.Not.Null,name);
                     Assert.That(enemySprites.GetArrayElementAtIndex(i).objectReferenceValue,Is.SameAs(expected),name);

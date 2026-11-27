@@ -42,12 +42,13 @@ namespace Aevareth.Editor
                 data.FindProperty("_referenceShadowOpacity").floatValue = 1.35f;
                 data.FindProperty("_referencePlayerShadowOffset").vector2Value = new Vector2(-.02f, -.015f);
                 data.FindProperty("_referenceEnemyShadowOffset").vector2Value = new Vector2(.01f, -.015f);
-                data.FindProperty("_healthPanelWidth").floatValue = 556f;
+                data.FindProperty("_healthPanelWidth").floatValue = 704f;
+                data.FindProperty("_healthPanelAspect").floatValue = 5.85f;
                 data.FindProperty("_enemyHealthLeadingInset").floatValue = 40f;
                 data.FindProperty("_enemyHealthTopInset").floatValue = 58f;
-                data.FindProperty("_playerHealthCenterOffset").floatValue = 180f;
-                data.FindProperty("_playerHealthWidth").floatValue = 620f;
-                data.FindProperty("_playerHealthY").floatValue = 549f;
+                data.FindProperty("_playerHealthCenterOffset").floatValue = 140f;
+                data.FindProperty("_playerHealthWidth").floatValue = 728f;
+                data.FindProperty("_playerHealthDeckGap").floatValue = 16f;
                 data.FindProperty("_actionY").floatValue = 76f;
                 data.FindProperty("_actionDiameter").floatValue = 104f;
                 data.FindProperty("_itemOffset").floatValue = -220f;

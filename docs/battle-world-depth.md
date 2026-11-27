@@ -16,7 +16,9 @@ The arena takes up the upper 75% of the playable portrait area. The lower
 Switch, and Retreat controls. The deck and the four painting planes share
 an edge at the safe-area boundary. The player stands low on the left and the
 opponent stands higher on the right. The enemy health plate is in the upper
-left, and the player's health plate sits just above the deck.
+left, and the player's health plate sits 16 reference pixels above the
+deck. Each plate gives the element icon its own column beside the
+fighter's name, level, and HP.
 
 ## Paintings and depth
 

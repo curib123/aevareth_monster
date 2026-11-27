@@ -104,8 +104,28 @@ namespace Aevareth.Editor
             {
                 var plaque = health.transform.Find("Home HP Plaque").GetComponent<Image>();
                 Surface(plaque, plate, Image.Type.Sliced, save: false);
+                HealthRegion(plaque.rectTransform, 0f, 0f, 1f, 1f);
                 PrefabUtility.RecordPrefabInstancePropertyModifications(plaque);
                 PrefabUtility.RecordPrefabInstancePropertyModifications(health.transform);
+
+                var layout = new SerializedObject(health);
+                layout.FindProperty("_useAuthoredElementIcon").boolValue = true;
+                layout.ApplyModifiedPropertiesWithoutUndo();
+                HealthRegion(health.NameLabel.rectTransform, .18f, .50f, .955f, .94f);
+                HealthRegion(health.LevelLabel.rectTransform, .18f, .13f, .32f, .44f);
+                HealthRegion((RectTransform)health.HealthFill.transform.parent, .335f, .175f, .744f, .395f);
+                HealthRegion(health.HealthLabel.rectTransform, .766f, .13f, .955f, .44f);
+                health.NameLabel.alignment = TextAnchor.MiddleLeft;
+                health.LevelLabel.alignment = TextAnchor.MiddleLeft;
+                health.HealthLabel.alignment = TextAnchor.MiddleRight;
+
+                var panelSize = ((RectTransform)health.transform).rect.size;
+                var badge = health.ElementIcon.rectTransform;
+                badge.anchorMin = badge.anchorMax = new Vector2(0f, .5f);
+                badge.pivot = new Vector2(.5f, .5f);
+                badge.anchoredPosition = new Vector2(-.09f * panelSize.x, -.22f * panelSize.y);
+                badge.sizeDelta = Vector2.one * (.63f * panelSize.y);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(badge);
                 foreach (var label in new[] { health.NameLabel, health.LevelLabel, health.HealthLabel })
                 {
                     label.color = cream;
@@ -114,6 +134,12 @@ namespace Aevareth.Editor
                 string instance = GlobalObjectId.GetGlobalObjectIdSlow(health).targetPrefabId.ToString();
                 if (instance == "0") throw new InvalidOperationException("The battle health plate must be an instance of the shared prefab.");
                 savedObjects.Add(instance);
+            }
+
+            void HealthRegion(RectTransform rect, float left, float bottom, float right, float top)
+            {
+                CommerceUi.Region(rect, left, bottom, right, top);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(rect);
             }
 
             Image ButtonFace(Button button, Sprite sprite, Image.Type type)

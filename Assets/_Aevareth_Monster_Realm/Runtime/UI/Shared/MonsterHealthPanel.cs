@@ -11,6 +11,8 @@ namespace Aevareth.UI
         [SerializeField] private Text _name, _level, _health;
         [SerializeField] private Image _fill, _elementIcon;
         [SerializeField] private Sprite[] _elements = System.Array.Empty<Sprite>();
+        [Tooltip("Use the element icon's authored rectangle instead of placing it beside centered name text.")]
+        [SerializeField] private bool _useAuthoredElementIcon;
         [SerializeField, Min(0f)] private float _iconGap = 6f;
         [SerializeField, Range(.1f, 1f)] private float _iconHeightFraction = .9f;
         private string _lastName;
@@ -55,7 +57,7 @@ namespace Aevareth.UI
 
         private void LateUpdate()
         {
-            if (_name != null && (_lastName != _name.text || _lastNameSize != _name.rectTransform.rect.size ||
+            if (!_useAuthoredElementIcon && _name != null && (_lastName != _name.text || _lastNameSize != _name.rectTransform.rect.size ||
                                   !Mathf.Approximately(_lastPixelsPerUnit, _name.pixelsPerUnit))) LayoutIcon();
         }
 
@@ -63,7 +65,7 @@ namespace Aevareth.UI
 
         private void LayoutIcon()
         {
-            if (_name == null || _elementIcon == null || _name.font == null) return;
+            if (_useAuthoredElementIcon || _name == null || _elementIcon == null || _name.font == null) return;
             RectTransform textRect = _name.rectTransform;
             Rect rect = textRect.rect;
             if (rect.width <= 0f || rect.height <= 0f) return;
