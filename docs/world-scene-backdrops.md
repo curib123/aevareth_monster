@@ -11,7 +11,7 @@ random evolution stage. A shuffled bag shows every scene once before any repeat.
 | Presenter | `WorldSceneBackdrop` (`Runtime/UI/Onboarding`), prefab `Prefabs/UI/WorldSceneBackdrop.prefab` |
 | Hosts | `Onboarding.unity` (child of the canvas, outside Safe Area) and `GildedLoading.prefab` (inside `Loading Backdrop`, so the battle iris hides it) |
 | Authoring | `Tools/Aevareth/Project/Author World Scene Backdrops` (`WorldSceneBackdropAuthoring`, also `-executeMethod ...ApplyBatch`) |
-| Title logo | `Art/UI/Onboarding/aevareth-title-logo.png`: the transparent 2:1 logo, no cloud or box behind it. Replace the PNG in place to change it; the GUID is the one every logo reference uses |
+| Title logo | `Art/UI/Onboarding/aevareth-title-logo.png` is the transparent 2:1 GodMon title logo. Replace the PNG in place to preserve the GUID used by the authored screens |
 | Selection backgrounds | `Fullscreen Realm` image at the canvas root of `Character Creation.unity` and `Starter Selection.unity`, authored by `Tools/Aevareth/Project/Author Fullscreen Selection Backgrounds` (`SelectionBackgroundAuthoring`) |
 
 ## Content

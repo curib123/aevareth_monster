@@ -1,6 +1,10 @@
 using System;
 using Aevareth.Core;
 using UnityEngine;
+#if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
+using System.Globalization;
+using System.Runtime.InteropServices;
+#endif
 
 namespace Aevareth.UI
 {
@@ -14,6 +18,46 @@ namespace Aevareth.UI
         public static string MusicVolumeKey { get; } = JourneySavePaths.PreferenceKey("Aevareth.Presentation.MusicVolume");
         public static string WorldSfxVolumeKey { get; } = JourneySavePaths.PreferenceKey("Aevareth.Presentation.WorldSfxVolume");
         public static event Action Changed;
+
+#if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
+        static AevarethUiPreferences()
+        {
+#if UNITY_EDITOR
+            if (JourneySavePaths.IsTestSession) return;
+            const string root = @"Software\Unity\UnityEditor\";
+#else
+            const string root = @"Software\";
+#endif
+            if (!JourneySavePaths.UsesLegacyDesktopIdentity(Application.companyName, Application.productName)) return;
+            string path = root + JourneySavePaths.LegacyDesktopCompany + @"\" + JourneySavePaths.LegacyDesktopProduct;
+            bool imported = false;
+            foreach (string key in new[] { MutedKey, ReducedMotionKey, ReducedFlashKey, UiVolumeKey, MusicVolumeKey, WorldSfxVolumeKey })
+            {
+                if (PlayerPrefs.HasKey(key) || !TryReadLegacyPreference(path, key, out int value)) continue;
+                if (key == MutedKey || key == ReducedMotionKey || key == ReducedFlashKey)
+                    PlayerPrefs.SetInt(key, value);
+                else PlayerPrefs.SetFloat(key, BitConverter.Int32BitsToSingle(value));
+                imported = true;
+            }
+            if (imported) PlayerPrefs.Save();
+        }
+
+        private static bool TryReadLegacyPreference(string path, string key, out int value)
+        {
+            // Unity's Windows PlayerPrefs append a DJB2-XOR hash to each value name.
+            uint hash = 5381;
+            foreach (char character in key) hash = unchecked((hash * 33) ^ character);
+            string name = key + "_h" + hash.ToString(CultureInfo.InvariantCulture);
+            var currentUser = new IntPtr(unchecked((int)0x80000001));
+            const uint registryDword = 0x00000010;
+            uint size = sizeof(int);
+            return RegGetValueW(currentUser, path, name, registryDword, IntPtr.Zero, out value, ref size) == 0;
+        }
+
+        [DllImport("advapi32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
+        private static extern int RegGetValueW(IntPtr key, string path, string name, uint flags, IntPtr type,
+            out int value, ref uint size);
+#endif
 
         public static bool Muted
         {

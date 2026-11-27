@@ -7,6 +7,10 @@ namespace Aevareth.Core
     /// <summary>Owns default journey documents; explicit Editor tests use only project Temp storage.</summary>
     public static class JourneySavePaths
     {
+        public const string ProductTitle = "GodMon: Monsters of the Gods";
+        internal const string LegacyDesktopProduct = "aevareth_monster";
+        internal const string LegacyDesktopCompany = "DefaultCompany";
+
 #if UNITY_EDITOR
         private static readonly string Session = Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION");
         public static bool IsTestSession => !string.IsNullOrEmpty(Session);
@@ -14,7 +18,7 @@ namespace Aevareth.Core
 
         public static string ResolveDirectory(string session)
         {
-            if (string.IsNullOrEmpty(session)) return Application.persistentDataPath;
+            if (string.IsNullOrEmpty(session)) return DefaultDirectory();
             if (session.Length > 80) throw new InvalidOperationException("The Editor test-session token is too long.");
             foreach (char c in session)
                 if (!(c >= 'a' && c <= 'z') && !(c >= 'A' && c <= 'Z') &&
@@ -32,10 +36,40 @@ namespace Aevareth.Core
         // Dedicated ad-test players never read/write the normal journey documents.
         public static string DirectoryPath { get; } = Path.Combine(Application.persistentDataPath, "AdsDevelopment");
 #else
-        public static string DirectoryPath { get; } = Application.persistentDataPath;
+        public static string DirectoryPath { get; } = DefaultDirectory();
 #endif
         public static string ProfilePath { get; } = Path.Combine(DirectoryPath, "journey-profile.json");
         public static string WorldPath { get; } = Path.Combine(DirectoryPath, "world-progress.json");
+
+        private static string DefaultDirectory()
+        {
+            string directory = Application.persistentDataPath;
+#if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN || UNITY_EDITOR_OSX || UNITY_STANDALONE_OSX || UNITY_EDITOR_LINUX || UNITY_STANDALONE_LINUX
+            return ResolveDesktopDirectory(directory, Application.companyName, Application.productName,
+                Application.platform == RuntimePlatform.OSXPlayer);
+#else
+            return directory;
+#endif
+        }
+
+        internal static bool UsesLegacyDesktopIdentity(string company, string product) =>
+            company == LegacyDesktopCompany && product == ProductTitle;
+
+        internal static string ResolveDesktopDirectory(string directory, string company, string product, bool macPlayer)
+        {
+            if (!UsesLegacyDesktopIdentity(company, product)) return directory;
+            string parent = Path.GetDirectoryName(directory);
+            if (string.IsNullOrEmpty(parent)) return directory;
+            if (!macPlayer) return Path.Combine(parent, LegacyDesktopProduct);
+
+            // The macOS player also uses the Editor directory when it already exists.
+            string prefix = "unity." + company + ".";
+            string support = Path.GetFileName(directory).StartsWith(prefix, StringComparison.Ordinal)
+                ? parent : Path.GetDirectoryName(parent);
+            if (string.IsNullOrEmpty(support)) return directory;
+            string editorDirectory = Path.Combine(support, company, LegacyDesktopProduct);
+            return Directory.Exists(editorDirectory) ? editorDirectory : Path.Combine(support, prefix + LegacyDesktopProduct);
+        }
 
         public static string PreferenceKey(string key)
         {

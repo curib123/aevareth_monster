@@ -432,6 +432,36 @@ namespace Aevareth.Tests.EditMode
             Assert.That(def.Directory, Is.Not.EqualTo(Path.GetFullPath(Application.persistentDataPath)));
         }
 
+        [Test] public void TheNewProductTitleKeepsExistingJourneyStorageAndAndroidPackage()
+        {
+            Assert.That(PlayerSettings.productName, Is.EqualTo("GodMon: Monsters of the Gods"));
+            Assert.That(PlayerSettings.GetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android),
+                Is.EqualTo("com.DefaultCompany.aevareth_monster"));
+
+            const string company = "DefaultCompany";
+            string oldDirectory = Path.Combine(_root, company, "aevareth_monster");
+            string newDirectory = Path.Combine(_root, company, "new-title");
+            var oldSave = new SaveLocation(oldDirectory, false);
+            Directory.CreateDirectory(oldSave.Directory);
+            Seed(oldSave);
+            var resolve = typeof(JourneySavePaths).GetMethod("ResolveDesktopDirectory",
+                System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
+            Assert.That(resolve, Is.Not.Null);
+            string Resolve(string directory, string product, bool macPlayer = false) =>
+                (string)resolve.Invoke(null, new object[] { directory, company, product, macPlayer });
+            Assert.That(Resolve(newDirectory, "Isolated playtest"), Is.EqualTo(newDirectory));
+            var rebranded = new SaveLocation(Resolve(newDirectory, PlayerSettings.productName), false);
+            Assert.That(rebranded.Directory, Is.EqualTo(oldDirectory));
+            Assert.That(File.ReadAllText(rebranded.ProfilePath), Is.EqualTo(Profile));
+            Assert.That(File.ReadAllText(rebranded.WorldPath), Is.EqualTo(World));
+
+            string macDirectory = Path.Combine(_root, "unity.DefaultCompany.new-title");
+            Assert.That(Resolve(macDirectory, PlayerSettings.productName, macPlayer: true), Is.EqualTo(oldDirectory));
+            string separateMacDirectory = Path.Combine(_root, "separate", "unity.DefaultCompany.new-title");
+            string oldMacDirectory = Path.Combine(_root, "separate", "unity.DefaultCompany.aevareth_monster");
+            Assert.That(Resolve(separateMacDirectory, PlayerSettings.productName, macPlayer: true), Is.EqualTo(oldMacDirectory));
+        }
+
         [Test] public void ExportRefusesToOverwriteTheActiveSave()
         {
             var mine = Loc("mine"); Seed(mine); string[] before = Snapshot(mine);
