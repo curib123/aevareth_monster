@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Aevareth.Adventure;
@@ -58,8 +59,14 @@ namespace Aevareth.Tests.PlayMode
             return CaptureLiveSkillCasts(skills, true, element, true);
         }
 
+        [UnityTest]
+        public IEnumerator ElementalReleasesAndContactsRenderThroughTheLiveCinematicPlayer()
+            => CaptureLiveSkillCasts(new[] { "grass-leafsplit-volley", "ice-glacier-needle", "dark-moonclaw-rend",
+                "fire-cinderstorm-nova", "water-mirrorpool-shield", "terra-mesa-overturn" }, sampleMotion: true);
+
         private IEnumerator CaptureLiveSkillCasts(string[] skillIds, bool captureEvolution = false,
-            MapElement element = MapElement.Grass, bool bothSides = false, int? captureSide = null, float stillTolerance = .001f)
+            MapElement element = MapElement.Grass, bool bothSides = false, int? captureSide = null, float stillTolerance = .001f,
+            bool sampleMotion = false)
         {
             string directory = Environment.GetEnvironmentVariable("AEVARETH_SKILL_RUNTIME_CAPTURE_DIR");
             if (string.IsNullOrWhiteSpace(directory) || SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
@@ -70,7 +77,8 @@ namespace Aevareth.Tests.PlayMode
                 throw new InvalidOperationException("Runtime capture evidence must be outside Assets.");
             if (bothSides) directory = Path.Combine(directory, element.ToString());
             Directory.CreateDirectory(directory);
-            if (captureEvolution && element == MapElement.Grass) yield return OpenAuthoredSkillBattle("leafkit", skillIds[0], 100, additionalSkills: skillIds.Skip(1).ToArray());
+            if (sampleMotion) yield return OpenAuthoredSkillBattle("leafkit", "grass-leaf-dart", 15);
+            else if (captureEvolution && element == MapElement.Grass) yield return OpenAuthoredSkillBattle("leafkit", skillIds[0], 100, additionalSkills: skillIds.Skip(1).ToArray());
             else yield return OpenWildBattle(element);
             var player = SceneComponent<BattleCinematicPlayer>();
             var catalog = NativeField<BattleSkillPresentationCatalog>(player, "_catalog");
@@ -133,8 +141,14 @@ namespace Aevareth.Tests.PlayMode
                     // Transaction timing is asserted by the dedicated battle-flow tests.
                     float impactSample = Mathf.Min(prefab.ContactTime + .06f / prefab.Duration,
                         Mathf.Lerp(prefab.ContactTime, prefab.RecoveryTime, .5f));
-                    var cast = player.PlaySkill(skill, source, destination, stage, side == 1, 20, true);
+                    bool critical = !sampleMotion || id == "fire-cinderstorm-nova";
+                    var cast = player.PlaySkill(skill, source, destination, stage, side == 1,
+                        skill.DealsDamage ? 20 : 0, critical);
                     bool[] captured = new bool[4];
+                    var capturedSamples = sampleMotion ? new List<string>() : null;
+                    int lastSample = -1;
+                    string motionDirectory = Path.Combine(directory, "motion", id);
+                    if (sampleMotion) Directory.CreateDirectory(motionDirectory);
                     string[] phases = { "anticipation", "release", "impact", "recovery" };
                     try
                     {
@@ -145,6 +159,15 @@ namespace Aevareth.Tests.PlayMode
                                     id + " must not move the waiting monster before a hit (side " + side + ").");
                             if (stillTolerance < 10f) { AssertLiveSizingBounds(camera, caster); AssertLiveSizingBounds(camera, receiver); }
                             float time = player.NormalizedTime;
+                            int sample = Mathf.FloorToInt(time * prefab.Duration * 16);
+                            if (sampleMotion && sample > lastSample)
+                            {
+                                CaptureBattleParticles(camera, target, image);
+                                string frame = sample.ToString("D3") + ".png";
+                                File.WriteAllBytes(Path.Combine(motionDirectory, frame), image.EncodeToPNG());
+                                capturedSamples.Add(frame);
+                                lastSample = sample;
+                            }
                             bool[] ready = { time >= .12f, time >= prefab.ReleaseTime + .03f,
                                 player.HasImpacted && time >= impactSample, time >= prefab.RecoveryTime };
                             for (int i = 0; i < ready.Length; i++)
@@ -159,6 +182,8 @@ namespace Aevareth.Tests.PlayMode
                         Assert.That(Array.TrueForAll(captured, value => value), Is.True, id + " must render every live cast phase.");
                         Assert.That(caster.rectTransform.localPosition, Is.EqualTo(casterHome), id + " caster recovery");
                         Assert.That(receiver.rectTransform.localPosition, Is.EqualTo(receiverHome), id + " target recovery");
+                        if (sampleMotion)
+                            File.WriteAllLines(Path.Combine(motionDirectory, "frames.txt"), capturedSamples);
                         TestContext.WriteLine("LIVE_SKILL_CAPTURE " + id + " four runtime phases");
                     }
                     finally { (cast as IDisposable)?.Dispose(); player.ResetPresentation(); }

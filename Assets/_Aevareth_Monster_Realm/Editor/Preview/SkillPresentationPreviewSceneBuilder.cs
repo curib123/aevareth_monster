@@ -31,7 +31,7 @@ namespace Aevareth.Editor
                 throw new InvalidOperationException("Capture skill prefab previews outside Play Mode.");
             for (int i = 0; i < SceneManager.sceneCount; i++)
                 if (SceneManager.GetSceneAt(i).isDirty)
-                    throw new InvalidOperationException("Skill preview capture requires clean saved editor scenes. Use the isolated validation project.");
+                    throw new InvalidOperationException("Skill preview capture requires clean saved Editor scenes.");
             string output = OutputDirectory();
             SceneSetup[] previous = EditorSceneManager.GetSceneManagerSetup();
             var manifest = new CaptureManifest();
@@ -59,11 +59,12 @@ namespace Aevareth.Editor
                     throw new InvalidOperationException("The authored battle needs both grounded monster images.");
                 MapDefinition[] maps = AssetDatabase.FindAssets("t:MapDefinition", new[] { Root + "/Data/Adventure/Maps" })
                     .Select(guid => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
-                foreach (MapElement element in Elements.All)
+                foreach (var group in BattleSkills.All.GroupBy(skill => skill.Element))
                 {
-                    MapDefinition map = maps.Single(candidate => candidate != null && candidate.Element == element);
-                    if (map.BattleArt == null || map.EncounterPool == null || map.EncounterPool.Length < 2)
-                        throw new InvalidOperationException("Skill previews need the painted arena and native species for " + map.Id);
+                    var element = group.Key;
+                    MapDefinition map = maps.FirstOrDefault(candidate => candidate != null && candidate.Element == element &&
+                        candidate.BattleArt != null && candidate.EncounterPool != null && candidate.EncounterPool.Length >= 2);
+                    if (map == null) throw new InvalidOperationException("Missing painted battle arena and preview opponents for " + element);
                     MonsterDefinition caster = map.EncounterPool[0];
                     MonsterDefinition target = map.EncounterPool[1];
                     screen.PreviewBattle(map, target, caster, false, MonsterGrowth.ExperienceForLevel(40), 40);
@@ -73,13 +74,13 @@ namespace Aevareth.Editor
                     Directory.CreateDirectory(elementOutput);
                     var impacts = new List<string>();
                     var phases = new List<string>();
-                    IReadOnlyList<BattleSkill> native = BattleSkills.NativeLearnset(element);
+                    IReadOnlyList<BattleSkill> native = group.ToArray();
                     for (int index = 0; index < native.Count; index++)
                     {
                         BattleSkill skill = native[index];
                         BattleSkillPresentation prefab = catalog.Find(skill.Id);
-                        if (prefab == null || prefab.Artwork == null || prefab.Graphic == null)
-                            throw new InvalidOperationException("Missing authored skill art or graphic: " + skill.Id);
+                        if (prefab == null || prefab.Artwork == null || prefab.AuthoredSequence == null)
+                            throw new InvalidOperationException("Missing authored skill presentation: " + skill.Id);
                         GameObject created = PrefabUtility.InstantiatePrefab(prefab.gameObject, effectRoot) as GameObject;
                         if (created == null) throw new InvalidOperationException("Cannot instantiate authored skill prefab: " + skill.Id);
                         try
@@ -91,8 +92,6 @@ namespace Aevareth.Editor
                             rect.localRotation = Quaternion.identity;
                             instance.BeginCast(1, false);
                             instance.BeginCinematicCaster(casterArt, false);
-                            if (!instance.GetComponentsInChildren<Image>(true).Any(image => image.sprite == prefab.Artwork))
-                                throw new InvalidOperationException("Actual skill prefab has no rune image: " + skill.Id);
                             for (int phaseIndex = 0; phaseIndex < Phases.Length; phaseIndex++)
                             {
                                 // Every authored move is inspected at all four presentation phases.
@@ -105,15 +104,15 @@ namespace Aevareth.Editor
                                 Vector2 to = Vector2.zero;
                                 RenderPreview(canvas, canvas.worldCamera, Width, Height, path, () =>
                                 {
-                                    from = layout.VisualCenter(casterArt);
-                                    to = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield ?
-                                        from : layout.VisualCenter(targetArt);
+                                    bool self = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield;
+                                    from = self ? layout.HitPoint(casterArt) : layout.CastPoint(casterArt);
+                                    to = self ? from : layout.HitPoint(targetArt);
+                                    var stride = skill.Kind == SkillKind.Direct ? layout.DirectStrikeDisplacement(casterArt, targetArt) : Vector2.zero;
+                                    instance.AuthoredSequence.ConfigureCasterMotion(stride, from - casterArt.rectTransform.anchoredPosition,
+                                        false, layout.VisualTop(casterArt).y - from.y);
                                     // Sample after PortraitFrame and CanvasScaler changes, so no layout reset erases the effect.
                                     instance.Sample(from, to, instance.LocalTime(phase), false, false);
                                 });
-                                Mesh mesh = instance.Graphic.canvasRenderer.GetMesh();
-                                if (mesh == null || mesh.vertexCount == 0)
-                                    throw new InvalidOperationException("Actual prefab rendered no native geometry: " + skill.Id + " " + phaseName);
                                 manifest.Frames.Add(new CaptureFrame
                                 {
                                     SkillId = skill.Id, Element = Elements.DisplayName(element), Kind = skill.Kind.ToString(),
@@ -121,7 +120,7 @@ namespace Aevareth.Editor
                                     DurationSeconds = instance.Duration, ReleaseSeconds = instance.Duration * instance.ReleaseTime,
                                     ImpactSeconds = instance.Duration * instance.ContactTime, Prefab = AssetDatabase.GetAssetPath(prefab),
                                     Artwork = AssetDatabase.GetAssetPath(prefab.Artwork), Image = path,
-                                    From = from, To = to, VertexCount = mesh.vertexCount
+                                    From = from, To = to, ContactParticles = instance.AuthoredSequence.ImpactParticles.Sum(track => track.System.particleCount)
                                 });
                                 if (phaseIndex == 2) impacts.Add(path);
                                 if (index == 0) phases.Add(path);
@@ -129,12 +128,12 @@ namespace Aevareth.Editor
                         }
                         finally { UnityEngine.Object.DestroyImmediate(created); }
                     }
-                    WriteContactSheet(impacts, 3, Path.Combine(output, elementName + "-twelve-skill-impacts.png"));
+                    WriteContactSheet(impacts, 3, Path.Combine(output, elementName + "-skill-impacts.png"));
                     WriteContactSheet(phases, 2, Path.Combine(output, elementName + "-four-cast-phases.png"));
                 }
                 File.WriteAllText(Path.Combine(output, "actual-prefab-capture-manifest.json"), JsonUtility.ToJson(manifest, true));
                 WriteProvenance(output, catalog);
-                Debug.Log("Rendered " + manifest.Frames.Count + " actual skill prefab frames and 20 contact sheets to " + output);
+                Debug.Log("Rendered " + manifest.Frames.Count + " actual skill prefab frames to " + output);
             }
             finally { RestoreScenes(previous); }
         }
@@ -203,12 +202,9 @@ namespace Aevareth.Editor
             }
             File.WriteAllText(Path.Combine(output, "original-audio-audition.csv"), audition.ToString());
             File.WriteAllText(Path.Combine(output, "capture-provenance.txt"),
-                "Actual Battle scene + serialized skill prefab catalog. Every frame instantiates a production prefab and its authored rune image.\n" +
-                "480 frames: charge, release, impact and recovery for all 120 skills. 20 contact sheets.\n" +
-                "Samples: charge .17, release .40, impact .56, recovery .78. Per-prefab phases are recorded in the manifest; cast lengths 1.18–1.50 seconds.\n" +
-                "These are static native uGUI timeline samples. They do not capture live camera choreography or audio playback. No combat turn or save is started.\n" +
-                "Glyphs are original procedural PNGs; effects combine retained native uGUI geometry with Particle System, Trail Renderer, Line Renderer, Animator and the shared Elemental Cast shader. WAVs are 600 original deterministic layered mono PCM textures synthesized by NativeSkillSoundBuilder; the 100 original source cues remain preserved.\n" +
-                "Auditory review: play a live ranged/direct/shield cast per element, then a blocked cast; check phase transitions, mute, interruption and device volume. CSV lists all 600 authored cues. Physical-device audio remains untested.\n");
+                $"Production Battle scene and its serialized skill prefabs. Four camera samples per skill for {catalog.Count} skills.\n" +
+                "Charge, release, contact and recovery use the normalized times recorded in the manifest. " +
+                "The monsters are posed for a still preview. Live combat movement and audio require PlayMode verification.\n");
         }
 
         [Serializable]
@@ -237,7 +233,7 @@ namespace Aevareth.Editor
             public string Image;
             public Vector2 From;
             public Vector2 To;
-            public int VertexCount;
+            public int ContactParticles;
         }
     }
 }

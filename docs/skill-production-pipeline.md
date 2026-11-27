@@ -26,8 +26,18 @@ A pipeline skill is not in `BattleSkills`, any learnset, the presentation catalo
 
 ## Producing a skill
 
+### Release and contact presentation
+
+The saved skill prefab owns its cast tracks, projectile curves, strike markers and contact emitters. Charge, release, caster recovery and persistent status art can share a source atlas. Native Particle Systems draw contact through two Shader Graphs. Elemental Contact shapes the leading stroke into a pressure wave, piercing cone, claw cut, ground fracture or closing seal. It also renders elemental fragments, glints and guard marks. Contact Vapor supplies a short dust, mist, cinder or veil layer. Both graphs sample particle age, so hit-stop holds the picture and a pooled cast can replay from its opening frame.
+
+Tune release motion on the prefab's `SkillAuthoredSequence`. A volley track with `IndependentFlight` enabled uses its own start and end times. Its flight lane bends between the same launch and target sockets. Tune each impact layer's gradient, burst count, velocity and lifetime in the Inspector. `StrikeMarkers` preserve the per-hit cadence used by battle resolution and the original audio cues.
+
+For an existing catalog, run **Refine Catalog Releases and Elemental Contacts** in a closed batch Editor with an `AEVARETH_TEST_SESSION` token. The operation marks migrated prefabs and preserves subsequent Inspector tuning. **Retire Unused Contact Sprite Slices** checks asset dependencies before removing exclusive contact slices. Original texture sources and the local IDs of retained sprites remain available for cast and status authoring.
+
+### Source artwork and promotion
+
 1. **Art.** Generate an original `atlas-source.png` (4 x 4 transparent frames) and a `rune-source.png` from the prompts
-   in `tools/artwork/sources/<slug>/source.json`, and save them in that folder. Row contract by category:
+   in `tools/artwork/sources/<slug>/source.json`, and save them in that folder. The table describes the original source sheets. Painted contact cells serve as art references for the native impact palette and gesture. Only cells bound to charge, travel, caster recovery or persistent status enter playback.
 
    | Category | Frames 0-3 | 4-7 | 8-11 | 12-15 |
    | --- | --- | --- | --- | --- |
