@@ -15,16 +15,16 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator MonsterEnergyUsesLiveActivationMarkersItemReplacementAndDisableCleanup()
         {
-            yield return OpenAuthoredSkillBattle("leafkit", "grass-grove-focus", 100, additionalSkills: new[] { "grass-root-aegis", "grass-thornbind", "grass-leaf-dart" });
+            yield return OpenAuthoredSkillBattle("flampio", "fire-kiln-heart", 100, additionalSkills: new[] { "fire-cinder-brand", "fire-flarecaster-salvo", "fire-pyreclaw-swipe" });
             var screen = CurrentBattleScreen(); var battle = screen.State;
             var statuses = screen.GetComponent<SkillStatusController>();
-            int slot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == "grass-grove-focus");
+            int slot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == "fire-kiln-heart");
             int uses = battle.GetSkillUses(slot);
             yield return Click(FindButton("BattleMoveButton" + slot));
             Assert.That(statuses.Find(false, StatusKind.Empower), Is.Null, "Wait for the existing impact marker.");
-            yield return WaitFor(() => statuses.Find(false, StatusKind.Empower) != null, "Grove Focus activation marker");
+            yield return WaitFor(() => statuses.Find(false, StatusKind.Empower) != null, "Kiln Heart activation marker");
             var buff = statuses.Find(false, StatusKind.Empower);
-            Assert.That(buff.Energy.StyleId, Is.EqualTo("grass-grove-focus"));
+            Assert.That(buff.Energy.StyleId, Is.EqualTo("fire-kiln-heart"));
             yield return WaitForBattleAction(); yield return null;
             Assert.That(buff.Energy.Rim.enabled, Is.True); Assert.That(battle.GetSkillUses(slot), Is.EqualTo(uses - 1));
             Assert.That(buff.RemainingHits, Is.EqualTo(battle.GetStatusHits(false, StatusKind.Empower)));

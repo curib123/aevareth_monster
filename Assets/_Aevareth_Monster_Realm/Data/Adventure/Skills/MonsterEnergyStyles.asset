@@ -381,3 +381,515 @@ MonoBehaviour:
     ParticleRise: -0.24
     ParticleStretch: {x: 0.55, y: 1.7}
     ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: poison-venomglass-dart
+    Pattern: 1
+    Primary: {r: 0.44313726, g: 0.33333334, b: 0.4862745, a: 1}
+    Secondary: {r: 0.7254902, g: 0.80784315, b: 0.4509804, a: 1}
+    Buildup: 0.27267605
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.36
+    Aura: 0.09
+    Speed: 0.71
+    Phase: 2.9109998
+    ActivationParticles: 3
+    AmbientRate: 1.1118
+    ParticleRise: -0.19
+    ParticleStretch: {x: 0.73, y: 1.7808218}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: grass-grovebark-bulwark
+    Pattern: 2
+    Primary: {r: 0.47058824, g: 0.3764706, b: 0.24705882, a: 1}
+    Secondary: {r: 0.7294118, g: 0.7764706, b: 0.47843137, a: 1}
+    Buildup: 0.32326528
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.36
+    Aura: 0.09
+    Speed: 0.49
+    Phase: 2.009
+    ActivationParticles: 3
+    AmbientRate: 0.9842
+    ParticleRise: 0.1
+    ParticleStretch: {x: 0.71, y: 1.8309859}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: air-zephyr-shell
+    Pattern: 0
+    Primary: {r: 0.49803922, g: 0.63529414, b: 0.6431373, a: 1}
+    Secondary: {r: 0.8745098, g: 0.92941177, b: 0.8352941, a: 1}
+    Buildup: 0.2742857
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.42
+    Aura: 0.13
+    Speed: 0.7
+    Phase: 2.87
+    ActivationParticles: 3
+    AmbientRate: 1.106
+    ParticleRise: 0.33
+    ParticleStretch: {x: 0.51, y: 2.5490196}
+    ParticleMaterial: {fileID: 2100000, guid: 506ef985a61a26d44a7b2a03f377937d, type: 2}
+  - Id: electric-capacitor-hum
+    Pattern: 6
+    Primary: {r: 0.6666667, g: 0.5294118, b: 0.25882354, a: 1}
+    Secondary: {r: 0.92941177, g: 0.8784314, b: 0.627451, a: 1}
+    Buildup: 0.23843136
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.36
+    Aura: 0.09
+    Speed: 1.02
+    Phase: 4.1819997
+    ActivationParticles: 4
+    AmbientRate: 1.2916
+    ParticleRise: 0.17
+    ParticleStretch: {x: 0.46, y: 2.8260868}
+    ParticleMaterial: {fileID: 2100000, guid: 506ef985a61a26d44a7b2a03f377937d, type: 2}
+  - Id: electric-faraday-lattice
+    Pattern: 2
+    Primary: {r: 0.53333336, g: 0.44705883, b: 0.3372549, a: 1}
+    Secondary: {r: 0.92156863, g: 0.8, b: 0.4745098, a: 1}
+    Buildup: 0.2552381
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.42
+    Aura: 0.13
+    Speed: 0.84
+    Phase: 3.4439998
+    ActivationParticles: 3
+    AmbientRate: 1.1872
+    ParticleRise: 0.12
+    ParticleStretch: {x: 0.62, y: 2.096774}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: fire-smoke-screen-hex
+    Pattern: 1
+    Primary: {r: 0.5058824, g: 0.4, b: 0.4745098, a: 1}
+    Secondary: {r: 0.7882353, g: 0.57254905, b: 0.44313726, a: 1}
+    Buildup: 0.29114753
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.36
+    Aura: 0.09
+    Speed: 0.61
+    Phase: 2.501
+    ActivationParticles: 3
+    AmbientRate: 1.0538
+    ParticleRise: 0.12
+    ParticleStretch: {x: 1.12, y: 1.1607143}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: fire-ember-mantle
+    Pattern: 2
+    Primary: {r: 0.67058825, g: 0.34509805, b: 0.23921569, a: 1}
+    Secondary: {r: 0.94509804, g: 0.7294118, b: 0.41568628, a: 1}
+    Buildup: 0.2830769
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.42
+    Aura: 0.13
+    Speed: 0.65
+    Phase: 2.6649997
+    ActivationParticles: 3
+    AmbientRate: 1.077
+    ParticleRise: 0.27
+    ParticleStretch: {x: 0.72, y: 1.8055555}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: ice-crystal-poise
+    Pattern: 3
+    Primary: {r: 0.4, g: 0.56078434, b: 0.65882355, a: 1}
+    Secondary: {r: 0.8509804, g: 0.9137255, b: 0.9490196, a: 1}
+    Buildup: 0.30814815
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.36
+    Aura: 0.09
+    Speed: 0.54
+    Phase: 2.214
+    ActivationParticles: 3
+    AmbientRate: 1.0132
+    ParticleRise: 0.17
+    ParticleStretch: {x: 0.61, y: 2.1311474}
+    ParticleMaterial: {fileID: 2100000, guid: 5bdb0efcd63cbb544b8b54b705f5515a, type: 2}
+  - Id: ice-glacial-bastion
+    Pattern: 2
+    Primary: {r: 0.42745098, g: 0.5529412, b: 0.65882355, a: 1}
+    Secondary: {r: 0.7921569, g: 0.8745098, b: 0.8901961, a: 1}
+    Buildup: 0.3460465
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.42
+    Aura: 0.13
+    Speed: 0.43
+    Phase: 1.763
+    ActivationParticles: 3
+    AmbientRate: 0.9494
+    ParticleRise: -0.11
+    ParticleStretch: {x: 0.72, y: 1.8055555}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: water-mirrorpool-shield
+    Pattern: 3
+    Primary: {r: 0.29411766, g: 0.52156866, b: 0.6039216, a: 1}
+    Secondary: {r: 0.78039217, g: 0.9254902, b: 0.8862745, a: 1}
+    Buildup: 0.29793105
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.42
+    Aura: 0.13
+    Speed: 0.58
+    Phase: 2.3779998
+    ActivationParticles: 3
+    AmbientRate: 1.0364
+    ParticleRise: 0.08
+    ParticleStretch: {x: 1.19, y: 1.0924369}
+    ParticleMaterial: {fileID: 2100000, guid: 5bdb0efcd63cbb544b8b54b705f5515a, type: 2}
+  - Id: dark-nightfall-pact
+    Pattern: 3
+    Primary: {r: 0.45882353, g: 0.34117648, b: 0.5058824, a: 1}
+    Secondary: {r: 0.7647059, g: 0.5647059, b: 0.74509805, a: 1}
+    Buildup: 0.27594203
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.36
+    Aura: 0.09
+    Speed: 0.69
+    Phase: 2.829
+    ActivationParticles: 4
+    AmbientRate: 1.1001999
+    ParticleRise: 0.15
+    ParticleStretch: {x: 0.82, y: 1.5853658}
+    ParticleMaterial: {fileID: 2100000, guid: 5bdb0efcd63cbb544b8b54b705f5515a, type: 2}
+  - Id: dark-umbral-veil
+    Pattern: 1
+    Primary: {r: 0.35686275, g: 0.3254902, b: 0.43137255, a: 1}
+    Secondary: {r: 0.6666667, g: 0.5686275, b: 0.7372549, a: 1}
+    Buildup: 0.32666665
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.42
+    Aura: 0.13
+    Speed: 0.48
+    Phase: 1.9679999
+    ActivationParticles: 3
+    AmbientRate: 0.9784
+    ParticleRise: -0.11
+    ParticleStretch: {x: 0.68, y: 1.9117646}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: light-dawnward-purge
+    Pattern: 5
+    Primary: {r: 0.6627451, g: 0.4862745, b: 0.44705883, a: 1}
+    Secondary: {r: 0.9529412, g: 0.85490197, b: 0.60784316, a: 1}
+    Buildup: 0.26526314
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.36
+    Aura: 0.09
+    Speed: 0.76
+    Phase: 3.116
+    ActivationParticles: 4
+    AmbientRate: 1.1408
+    ParticleRise: 0.32
+    ParticleStretch: {x: 0.62, y: 2.096774}
+    ParticleMaterial: {fileID: 2100000, guid: 5bdb0efcd63cbb544b8b54b705f5515a, type: 2}
+  - Id: light-blinding-glare
+    Pattern: 4
+    Primary: {r: 0.6862745, g: 0.54901963, b: 0.33333334, a: 1}
+    Secondary: {r: 0.9647059, g: 0.8980392, b: 0.69803923, a: 1}
+    Buildup: 0.24791208
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.36
+    Aura: 0.09
+    Speed: 0.91
+    Phase: 3.731
+    ActivationParticles: 3
+    AmbientRate: 1.2278
+    ParticleRise: 0.21
+    ParticleStretch: {x: 0.48, y: 2.7083333}
+    ParticleMaterial: {fileID: 2100000, guid: 506ef985a61a26d44a7b2a03f377937d, type: 2}
+  - Id: light-sanctum-aegis
+    Pattern: 2
+    Primary: {r: 0.67058825, g: 0.52156866, b: 0.32156864, a: 1}
+    Secondary: {r: 0.92941177, g: 0.8745098, b: 0.6784314, a: 1}
+    Buildup: 0.30545452
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.42
+    Aura: 0.13
+    Speed: 0.55
+    Phase: 2.255
+    ActivationParticles: 3
+    AmbientRate: 1.0189999
+    ParticleRise: 0.09
+    ParticleStretch: {x: 0.76, y: 1.7105262}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: poison-toxin-gland-surge
+    Pattern: 0
+    Primary: {r: 0.57254905, g: 0.3254902, b: 0.43529412, a: 1}
+    Secondary: {r: 0.80784315, g: 0.87058824, b: 0.4509804, a: 1}
+    Buildup: 0.25638554
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.36
+    Aura: 0.09
+    Speed: 0.83
+    Phase: 3.4029999
+    ActivationParticles: 4
+    AmbientRate: 1.1814
+    ParticleRise: 0.27
+    ParticleStretch: {x: 1.04, y: 1.25}
+    ParticleMaterial: {fileID: 2100000, guid: 506ef985a61a26d44a7b2a03f377937d, type: 2}
+  - Id: poison-thornshell-ward
+    Pattern: 2
+    Primary: {r: 0.39215687, g: 0.34117648, b: 0.40784314, a: 1}
+    Secondary: {r: 0.6509804, g: 0.7411765, b: 0.42745098, a: 1}
+    Buildup: 0.3109434
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.42
+    Aura: 0.13
+    Speed: 0.53
+    Phase: 2.1729999
+    ActivationParticles: 3
+    AmbientRate: 1.0073999
+    ParticleRise: 0.13
+    ParticleStretch: {x: 0.56, y: 2.3214285}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: psychic-thought-siphon
+    Pattern: 3
+    Primary: {r: 0.5019608, g: 0.3254902, b: 0.5176471, a: 1}
+    Secondary: {r: 0.8039216, g: 0.58431375, b: 0.78431374, a: 1}
+    Buildup: 0.2509091
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.36
+    Aura: 0.09
+    Speed: 0.88
+    Phase: 3.6079998
+    ActivationParticles: 4
+    AmbientRate: 1.2104
+    ParticleRise: -0.22
+    ParticleStretch: {x: 0.66, y: 1.9696968}
+    ParticleMaterial: {fileID: 2100000, guid: 5bdb0efcd63cbb544b8b54b705f5515a, type: 2}
+  - Id: psychic-prism-mind-ward
+    Pattern: 2
+    Primary: {r: 0.49411765, g: 0.40784314, b: 0.6431373, a: 1}
+    Secondary: {r: 0.8627451, g: 0.8, b: 0.9098039, a: 1}
+    Buildup: 0.29114753
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.42
+    Aura: 0.13
+    Speed: 0.61
+    Phase: 2.501
+    ActivationParticles: 3
+    AmbientRate: 1.0538
+    ParticleRise: 0.16
+    ParticleStretch: {x: 0.74, y: 1.7567567}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: air-vortex-snare
+    Pattern: 1
+    Primary: {r: 0.3647059, g: 0.50980395, b: 0.57254905, a: 1}
+    Secondary: {r: 0.75686276, g: 0.8352941, b: 0.80784315, a: 1}
+    Buildup: 0.24988763
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.36
+    Aura: 0.09
+    Speed: 0.89
+    Phase: 3.649
+    ActivationParticles: 4
+    AmbientRate: 1.2162
+    ParticleRise: -0.17
+    ParticleStretch: {x: 0.54, y: 2.4074073}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: air-eagle-eye
+    Pattern: 3
+    Primary: {r: 0.3882353, g: 0.49019608, b: 0.5882353, a: 1}
+    Secondary: {r: 0.8745098, g: 0.9137255, b: 0.7490196, a: 1}
+    Buildup: 0.26
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.36
+    Aura: 0.09
+    Speed: 0.8
+    Phase: 3.28
+    ActivationParticles: 3
+    AmbientRate: 1.164
+    ParticleRise: 0.25
+    ParticleStretch: {x: 0.45, y: 2.8888888}
+    ParticleMaterial: {fileID: 2100000, guid: 5bdb0efcd63cbb544b8b54b705f5515a, type: 2}
+  - Id: electric-static-interference
+    Pattern: 1
+    Primary: {r: 0.53333336, g: 0.44313726, b: 0.6156863, a: 1}
+    Secondary: {r: 0.8117647, g: 0.8392157, b: 0.5411765, a: 1}
+    Buildup: 0.23272726
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.36
+    Aura: 0.09
+    Speed: 1.1
+    Phase: 4.51
+    ActivationParticles: 4
+    AmbientRate: 1.3379999
+    ParticleRise: -0.14
+    ParticleStretch: {x: 0.47, y: 2.7659574}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: fire-kiln-heart
+    Pattern: 6
+    Primary: {r: 0.79607844, g: 0.44313726, b: 0.24313726, a: 1}
+    Secondary: {r: 1, g: 0.81960785, b: 0.5411765, a: 1}
+    Buildup: 0.25302324
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.36
+    Aura: 0.09
+    Speed: 0.86
+    Phase: 3.526
+    ActivationParticles: 4
+    AmbientRate: 1.1988
+    ParticleRise: 0.39
+    ParticleStretch: {x: 0.64, y: 2.03125}
+    ParticleMaterial: {fileID: 2100000, guid: 506ef985a61a26d44a7b2a03f377937d, type: 2}
+  - Id: ice-permafrost-seal
+    Pattern: 1
+    Primary: {r: 0.40784314, g: 0.49019608, b: 0.6392157, a: 1}
+    Secondary: {r: 0.6666667, g: 0.8509804, b: 0.8666667, a: 1}
+    Buildup: 0.31686273
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.36
+    Aura: 0.09
+    Speed: 0.51
+    Phase: 2.0909998
+    ActivationParticles: 4
+    AmbientRate: 0.99579996
+    ParticleRise: -0.25
+    ParticleStretch: {x: 0.54, y: 2.4074073}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: water-restoring-current
+    Pattern: 0
+    Primary: {r: 0.2627451, g: 0.5529412, b: 0.5882353, a: 1}
+    Secondary: {r: 0.7137255, g: 0.9098039, b: 0.78431374, a: 1}
+    Buildup: 0.2638961
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.36
+    Aura: 0.09
+    Speed: 0.77
+    Phase: 3.1569998
+    ActivationParticles: 4
+    AmbientRate: 1.1466
+    ParticleRise: 0.25
+    ParticleStretch: {x: 0.76, y: 1.7105262}
+    ParticleMaterial: {fileID: 2100000, guid: 506ef985a61a26d44a7b2a03f377937d, type: 2}
+  - Id: psychic-lucid-focus
+    Pattern: 3
+    Primary: {r: 0.4509804, g: 0.32941177, b: 0.54509807, a: 1}
+    Secondary: {r: 0.85882354, g: 0.6745098, b: 0.85882354, a: 1}
+    Buildup: 0.2711111
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.36
+    Aura: 0.09
+    Speed: 0.72
+    Phase: 2.9520001
+    ActivationParticles: 3
+    AmbientRate: 1.1176
+    ParticleRise: 0.12
+    ParticleStretch: {x: 1.1, y: 1.1818181}
+    ParticleMaterial: {fileID: 2100000, guid: 5bdb0efcd63cbb544b8b54b705f5515a, type: 2}
+  - Id: terra-silt-burden
+    Pattern: 1
+    Primary: {r: 0.5176471, g: 0.4, b: 0.28627452, a: 1}
+    Secondary: {r: 0.76862746, g: 0.6313726, b: 0.4627451, a: 1}
+    Buildup: 0.34181818
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.36
+    Aura: 0.09
+    Speed: 0.44
+    Phase: 1.8039999
+    ActivationParticles: 3
+    AmbientRate: 0.95519996
+    ParticleRise: -0.32
+    ParticleStretch: {x: 1.22, y: 1.0655737}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: terra-strata-lock
+    Pattern: 2
+    Primary: {r: 0.5686275, g: 0.4392157, b: 0.29803923, a: 1}
+    Secondary: {r: 0.83137256, g: 0.7058824, b: 0.50980395, a: 1}
+    Buildup: 0.35512194
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.42
+    Aura: 0.13
+    Speed: 0.41
+    Phase: 1.681
+    ActivationParticles: 3
+    AmbientRate: 0.9378
+    ParticleRise: -0.1
+    ParticleStretch: {x: 1.38, y: 0.94202894}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: dragonic-crest-forfeit
+    Pattern: 1
+    Primary: {r: 0.2784314, g: 0.45490196, b: 0.40392157, a: 1}
+    Secondary: {r: 0.73333335, g: 0.7019608, b: 0.45882353, a: 1}
+    Buildup: 0.285
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.36
+    Aura: 0.09
+    Speed: 0.64
+    Phase: 2.6239998
+    ActivationParticles: 4
+    AmbientRate: 1.0712
+    ParticleRise: -0.23
+    ParticleStretch: {x: 0.79, y: 1.6455696}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: dragonic-overlap-coat
+    Pattern: 2
+    Primary: {r: 0.2901961, g: 0.47058824, b: 0.40784314, a: 1}
+    Secondary: {r: 0.7882353, g: 0.73333335, b: 0.49411765, a: 1}
+    Buildup: 0.30035087
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.42
+    Aura: 0.13
+    Speed: 0.57
+    Phase: 2.337
+    ActivationParticles: 3
+    AmbientRate: 1.0306
+    ParticleRise: -0.08
+    ParticleStretch: {x: 0.89, y: 1.4606742}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: mythic-loosened-legend
+    Pattern: 3
+    Primary: {r: 0.6666667, g: 0.45882353, b: 0.54901963, a: 1}
+    Secondary: {r: 0.50980395, g: 0.7411765, b: 0.7019608, a: 1}
+    Buildup: 0.2681081
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.36
+    Aura: 0.09
+    Speed: 0.74
+    Phase: 3.034
+    ActivationParticles: 3
+    AmbientRate: 1.1292
+    ParticleRise: -0.18
+    ParticleStretch: {x: 0.53, y: 2.4528303}
+    ParticleMaterial: {fileID: 2100000, guid: 5bdb0efcd63cbb544b8b54b705f5515a, type: 2}
+  - Id: mythic-selvedge-shelter
+    Pattern: 2
+    Primary: {r: 0.3137255, g: 0.49411765, b: 0.47058824, a: 1}
+    Secondary: {r: 0.8392157, g: 0.6117647, b: 0.69411767, a: 1}
+    Buildup: 0.31384614
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.42
+    Aura: 0.13
+    Speed: 0.52
+    Phase: 2.132
+    ActivationParticles: 3
+    AmbientRate: 1.0016
+    ParticleRise: 0.13
+    ParticleStretch: {x: 0.5, y: 2.6}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}

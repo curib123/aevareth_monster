@@ -35,7 +35,7 @@ namespace Aevareth.Tests.EditMode
         {
             var catalog = AssetDatabase.LoadAssetAtPath<MonsterEnergyCatalog>(Root + "Data/Adventure/Skills/MonsterEnergyStyles.asset");
             Assert.That(catalog, Is.Not.Null);
-            var ids = CommerceCatalog.Load().Items.Where(i => i.Effect != ItemEffect.Capture).Select(i => i.Id)
+            var ids = CommerceCatalog.Load().Items.Where(i => i.Effect != ItemEffect.Capture && !i.IsFieldOnly).Select(i => i.Id)
                 .Concat(BattleSkills.All.Where(SkillStatusPresentation.Supports).Select(s => s.Id)).ToArray();
             foreach (string id in ids)
             {
@@ -44,6 +44,14 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(style.Duration, Is.InRange(.65f, 1.6f), id);
                 Assert.That(style.ActivationParticles, Is.InRange(1, 20), id);
                 Assert.That(style.ParticleMaterial, Is.Not.Null, id);
+            }
+            foreach (var skill in BattleSkills.All.Where(SkillStatusPresentation.Supports))
+            {
+                if (skill.Id is "grass-root-aegis" or "grass-thornbind") continue;
+                var style = catalog.Find(skill.Id);
+                Assert.That(style.Aura, Is.InRange(.04f, .2f), skill.Id + " persistent perimeter");
+                Assert.That(style.AmbientRate, Is.InRange(.5f, 2f), skill.Id + " persistent motes");
+                Assert.That(style.ActivationParticles, Is.InRange(1, 5), skill.Id + " activation budget");
             }
             Assert.That(catalog.Styles.Select(s => s.Id).Distinct().Count(), Is.EqualTo(catalog.Styles.Length));
             Assert.That(ids.Select(id => JsonUtility.ToJson(catalog.Find(id)).Replace(id, "")).Distinct().Count(), Is.EqualTo(ids.Length));
@@ -66,7 +74,8 @@ namespace Aevareth.Tests.EditMode
         public void ItemMarkerReplacesSkillEnergyUsesPlayerSnapshotThenExpiresWithCombat()
         {
             var root = new GameObject("Status energy fixture", typeof(RectTransform), typeof(Canvas), typeof(SkillStatusController));
-            var player = ScriptableObject.CreateInstance<MonsterDefinition>(); player.Id = "player"; player.Passive = PassiveKind.None;
+            var player = Object.Instantiate(AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/flampio.asset"));
+            player.Passive = PassiveKind.None;
             var enemy = ScriptableObject.CreateInstance<MonsterDefinition>(); enemy.Id = "enemy"; enemy.Passive = PassiveKind.None;
             try
             {
@@ -81,8 +90,8 @@ namespace Aevareth.Tests.EditMode
                 }
                 var view = root.GetComponent<SkillStatusController>();
                 view.Configure(AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(Root + "Data/Adventure/Skills/ElementalSkillPresentations.asset"), Art("Player"), Art("Enemy"));
-                var skills = new[] { "grass-grove-focus", "grass-root-aegis", "grass-thornbind", "grass-leaf-dart" }.Select(BattleSkills.Find).ToArray();
-                player.SkillProgression = skills.Select(s => s.Id).ToArray(); player.Attack = 20;
+                var skills = new[] { "fire-kiln-heart", "fire-cinder-brand", "fire-flarecaster-salvo", "fire-pyreclaw-swipe" }.Select(BattleSkills.Find).ToArray();
+                player.Attack = 20;
                 enemy.SkillProgression = new[] { "grass-leaf-dart" }; enemy.Attack = 1;
                 var battle = new BattleState(player, enemy, false, 0, 100, 100, null, new MonsterStats(100000, 20, 10, 0), skills,
                     enemyStats: new MonsterStats(100000, 1, 100, 0), enemyEquipment: new[] { BattleSkills.Find("grass-leaf-dart") });

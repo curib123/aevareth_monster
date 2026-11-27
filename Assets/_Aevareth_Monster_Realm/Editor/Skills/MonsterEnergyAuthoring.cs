@@ -87,7 +87,7 @@ namespace Aevareth.Editor
             int index = 0;
             foreach (var item in items.Items)
             {
-                if (item.Effect == ItemEffect.Capture) continue; // Elemental Prism presentation is already authored.
+                if (item.Effect == ItemEffect.Capture || item.IsFieldOnly) continue;
                 MonsterEnergyPattern pattern;
                 Color primary, secondary;
                 switch (item.Effect)
@@ -118,7 +118,9 @@ namespace Aevareth.Editor
                 var copy = JsonUtility.FromJson<MonsterEnergyCatalog.Style>(JsonUtility.ToJson(source));
                 copy.Id = "status-" + fallback; copy.ParticleMaterial = source.ParticleMaterial; styles.Add(copy);
             }
-            catalog.Styles = styles.ToArray(); AssetDatabase.CreateAsset(catalog, CatalogPath); return catalog;
+            catalog.Styles = styles.ToArray();
+            AppendMissingSupportStyles(catalog);
+            AssetDatabase.CreateAsset(catalog, CatalogPath); return catalog;
         }
 
         private static MonsterEnergyCatalog.Style Style(string id, MonsterEnergyPattern pattern, Color primary, Color secondary,
