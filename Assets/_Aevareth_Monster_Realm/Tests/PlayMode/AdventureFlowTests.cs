@@ -1213,11 +1213,11 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(FindButton("MonsterCodexButton"));
             yield return Click(FindButton("Captured Equipped Monsters"));
             var capturedEntry=FindButton("CodexEntry_"+captured.Id);
-            Assert.That(capturedEntry.transform.Find("Party State").GetComponent<Text>().text,Is.EqualTo("RESERVE"));
+            Assert.That(FindPartySlot((MonsterCodexView)CodexView(),captured.Id), Is.Null);
             yield return Click(capturedEntry);
             yield return Click(FindButton("Codex Party Toggle"));
             yield return Click(FindButton("CodexDetailBack"));
-            Assert.That(FindButton("CodexEntry_"+captured.Id).transform.Find("Party State").GetComponent<Text>().text,Is.EqualTo("EQUIPPED"));
+            Assert.That(FindPartySlot((MonsterCodexView)CodexView(),captured.Id), Is.Not.Null);
             ((MonsterCodexView)CodexView()).Close();yield return null;
             yield return RevealCurrentHomeCard(captured.Id);yield return SelectCurrentHomeCardWithPointer(captured.Id);
             Assert.That(FindText("StarterName").text, Is.EqualTo(captured.DisplayName));

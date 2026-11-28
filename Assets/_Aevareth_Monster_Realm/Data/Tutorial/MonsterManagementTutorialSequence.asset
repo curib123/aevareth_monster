@@ -33,6 +33,7 @@ MonoBehaviour:
       ExpectContext: 0
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
     - Kind: 1
       Context: 1
@@ -42,6 +43,7 @@ MonoBehaviour:
       ExpectContext: 2
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
   - Id: choose-owned
     Applies: 0
@@ -49,11 +51,12 @@ MonoBehaviour:
     - Kind: 0
       Context: 2
       Lines:
-      - Open Captured / Equipped. Your battle party appears first, then your reserves.
+      - Open My Monsters. Your four battle slots sit above your reserves.
       TargetIds: []
       ExpectContext: 0
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
     - Kind: 1
       Context: 2
@@ -63,6 +66,7 @@ MonoBehaviour:
       ExpectContext: 12
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
   - Id: equip
     Applies: 0
@@ -70,12 +74,12 @@ MonoBehaviour:
     - Kind: 0
       Context: 12
       Lines:
-      - Use the Equip action to bring a reserve into battle. You can bring up to
-        four companions.
+      - Use the Equip action on a reserve to fill an empty battle slot.
       TargetIds: []
       ExpectContext: 0
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
     - Kind: 1
       Context: 12
@@ -85,20 +89,22 @@ MonoBehaviour:
       ExpectContext: 12
       Expect: 4
       Optional: 0
-      FallbackLine: Equip a reserve whenever you have an open slot and a companion
-        ready to travel.
+      PreferArrowFromLeft: 0
+      FallbackLine: With four slots filled, Equip lets you choose a companion to
+        replace.
   - Id: remove
     Applies: 0
     Beats:
     - Kind: 0
       Context: 12
       Lines:
-      - Use Unequip to free a slot, then Equip to bring in another companion. Unequipped
-        companions stay in your collection.
+      - Use Unequip on a party slot to return that companion to your reserves. Its
+        training stays with it.
       TargetIds: []
       ExpectContext: 0
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
   - Id: reequip
     Applies: 0
@@ -106,12 +112,13 @@ MonoBehaviour:
     - Kind: 0
       Context: 12
       Lines:
-      - Bring a mix of elements so you have options in battle. Give injured and fainted
-        companions time to recover at Home.
+      - Equip brings a reserve back. If all four slots are full, choose who returns
+        to the reserves.
       TargetIds: []
       ExpectContext: 0
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
   - Id: switch-active
     Applies: 0
@@ -119,12 +126,13 @@ MonoBehaviour:
     - Kind: 0
       Context: 12
       Lines:
-      - Equipped companions travel together. Your Home party strip lets you switch
-        which one is active for the next adventure.
+      - The crown marks your lead. Choose Make Lead on another ready companion, or
+        switch from Home.
       TargetIds: []
       ExpectContext: 0
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
     - Kind: 1
       Context: 12
@@ -134,16 +142,17 @@ MonoBehaviour:
       ExpectContext: 1
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
     - Kind: 0
       Context: 1
       Lines:
-      - Tap another equipped companion's card to make it your lead. During battle
-        you can switch between ready party members.
+      - Tap another ready companion on the Home strip to lead your next adventure.
       TargetIds: []
       ExpectContext: 0
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
     - Kind: 1
       Context: 1
@@ -153,6 +162,7 @@ MonoBehaviour:
       ExpectContext: 1
       Expect: 5
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: Your lead can switch once another equipped companion is ready.
   - Id: remove-active
     Applies: 0
@@ -160,12 +170,15 @@ MonoBehaviour:
     - Kind: 0
       Context: 1
       Lines:
-      - Unequip in the Codex to change your lineup. The separate collection Remove
-        action releases that companion permanently.
+      - Wake a sleeping companion when you need it. A fainted companion must recover
+        to full HP.
+      - "Release is in a companion\u2019s details. Confirming it takes the companion
+        out of your collection."
       TargetIds: []
       ExpectContext: 0
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
   ContextualSteps:
   - Id: home-skill-loadout
@@ -180,6 +193,7 @@ MonoBehaviour:
       ExpectContext: 0
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
   - Id: home-stat-allocation
     Applies: 3
@@ -193,4 +207,32 @@ MonoBehaviour:
       ExpectContext: 0
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
+      FallbackLine: 
+  - Id: codex-full-party
+    Applies: 4
+    Beats:
+    - Kind: 0
+      Context: 12
+      Lines:
+      - All four slots are filled. Equip a reserve, then choose who it replaces.
+        Both companions stay yours.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      PreferArrowFromLeft: 0
+      FallbackLine: 
+  - Id: codex-wake-companion
+    Applies: 5
+    Beats:
+    - Kind: 0
+      Context: 3
+      Lines:
+      - Wake ends this rest. Your companion keeps its party slot or reserve place.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 

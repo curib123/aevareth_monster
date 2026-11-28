@@ -44,7 +44,8 @@ namespace Aevareth.UI
 
     public enum TutorialStepCondition
     {
-        Always = 0, OnlyWhileMonsterSleeping = 1, UnequippedSkillVisible = 2, StatPointsAvailable = 3
+        Always = 0, OnlyWhileMonsterSleeping = 1, UnequippedSkillVisible = 2, StatPointsAvailable = 3,
+        FullPartyWithReserves = 4, WakeActionVisible = 5
     }
 
     [Serializable]

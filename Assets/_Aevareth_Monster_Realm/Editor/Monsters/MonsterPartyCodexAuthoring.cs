@@ -14,10 +14,36 @@ using UnityEngine.UI;
 namespace Aevareth.Editor
 {
     /// <summary>Adds party controls to the two existing authored Codex screens without rebuilding them.</summary>
-    public static class MonsterPartyCodexAuthoring
+    public static partial class MonsterPartyCodexAuthoring
     {
         private const string Root="Assets/_Aevareth_Monster_Realm/Scenes/";
         private static readonly string[] CodexScenes = { Root + "Home/Home.unity", Root + "World Map/World Map.unity" };
+
+        [MenuItem("Tools/Aevareth/Monsters/Author Codex and Party Presentation")]
+        public static void AuthorCodexPresentation()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var previous = EditorSceneManager.GetSceneManagerSetup();
+            try
+            {
+                foreach (string path in CodexScenes)
+                {
+                    var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
+                    var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+                    var data = new SerializedObject(view);
+                    bool changed = AuthorLibraryPresentation(data);
+                    changed |= AuthorPartyOverview(data);
+                    changed |= MonsterViewAuthoring.AuthorCodexShowcase(data);
+                    if (!changed) continue;
+                    EditorSceneManager.MarkSceneDirty(scene);
+                    if (!EditorSceneManager.SaveScene(scene)) throw new IOException("Could not save " + path);
+                }
+                HomeTutorialAuthoring.AuthorCodexGuidance();
+                MonsterManagementTutorialAuthoring.AuthorCodexGuidance();
+                AssetDatabase.SaveAssets();
+            }
+            finally { StartupSceneBuilder.RestoreScenes(previous); }
+        }
 
         [MenuItem("Tools/Aevareth/Monsters/Author Codex Divine Tab")]
         public static void AuthorDivineTab()

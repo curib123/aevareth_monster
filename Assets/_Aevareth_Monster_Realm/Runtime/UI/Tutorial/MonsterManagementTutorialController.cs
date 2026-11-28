@@ -87,7 +87,8 @@ namespace Aevareth.UI
                         yield return Run();
                         _showingLesson = false;
                     }
-                    else if (context == TutorialContext.CodexDetail && root.SavedProfile.ItemTutorialsOffered)
+                    else if ((context == TutorialContext.CodexDetail || context == TutorialContext.CodexOwned) &&
+                        root.SavedProfile.ItemTutorialsOffered && !_codex.IsChoosingPartyReplacement)
                     {
                         var tip = GetContextualTip(root.World);
                         if (tip != null)
@@ -120,7 +121,10 @@ namespace Aevareth.UI
                 if (tip == null || string.IsNullOrEmpty(tip.Id) || tip.Beats.Length == 0 ||
                     _shownTips.Contains(tip.Id) || world.HasAdventurePresentation(tip.Id)) continue;
                 if (tip.Applies == TutorialStepCondition.UnequippedSkillVisible && _codex.IsShowingUnlockedSkill ||
-                    tip.Applies == TutorialStepCondition.StatPointsAvailable && _codex.IsShowingStatPoints) return tip;
+                    tip.Applies == TutorialStepCondition.StatPointsAvailable && _codex.IsShowingStatPoints ||
+                    tip.Applies == TutorialStepCondition.WakeActionVisible && _codex.IsShowingWakeAction ||
+                    tip.Applies == TutorialStepCondition.FullPartyWithReserves && _codex.IsOwnedLibraryOpen &&
+                        _codex.ResultCount > 0 && EquippedCount() == WorldSession.PartyCapacity) return tip;
             }
             return null;
         }
@@ -383,8 +387,7 @@ namespace Aevareth.UI
                     !card.PartyButton.isActiveAndEnabled || !card.PartyButton.IsInteractable() ||
                     !TutorialTargetRegistry.IsOnScreen(card.PartyButton.transform as RectTransform)) continue;
                 string id = IdFor(card);
-                if (string.IsNullOrEmpty(id) || card.OffersWake ||
-                    ContainsMonster(equipped, id)) continue;
+                if (string.IsNullOrEmpty(id) || ContainsMonster(equipped, id)) continue;
                 _managedId = id;
                 return card.PartyButton;
             }

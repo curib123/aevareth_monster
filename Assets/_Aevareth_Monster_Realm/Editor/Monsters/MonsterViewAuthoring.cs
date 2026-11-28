@@ -54,7 +54,7 @@ namespace Aevareth.Editor
                     foreach (var card in cards[i])
                     {
                         var cardData = new SerializedObject(card);
-                        string[] fields = { "_actions", "_removeButton", "_partyButton", "_partyButtonLabel" };
+                        string[] fields = { "_actions", "_wakeButton", "_partyButton", "_partyButtonLabel" };
                         if (card.transform.Find("Collection Card Actions") != null ||
                             fields.Any(name => cardData.FindProperty(name) == null || cardData.FindProperty(name).objectReferenceValue != null))
                             throw new InvalidOperationException("The collection actions are incomplete or already authored: " + card.name);
@@ -73,12 +73,12 @@ namespace Aevareth.Editor
                         row.anchorMin = new Vector2(0, 0); row.anchorMax = new Vector2(1, 0);
                         row.pivot = new Vector2(.5f, 1); row.anchoredPosition = Vector2.zero;
                         row.sizeDelta = new Vector2(0, 76);
-                        var remove = CommerceUi.Button("Collection Remove", row, "Remove", theme, .02f, .04f, .48f, .96f, null, false, 28);
+                        var wake = CommerceUi.Button("Wake Reserve", row, "Wake", theme, .02f, .04f, .48f, .96f, null, false, 28);
                         var party = CommerceUi.Button("Collection Party Toggle", row, "Equip", theme, .52f, .04f, .98f, .96f, null, true, 28);
                         var label = party.GetComponentInChildren<Text>(true);
                         var cardData = new SerializedObject(card);
                         cardData.FindProperty("_actions").objectReferenceValue = row;
-                        cardData.FindProperty("_removeButton").objectReferenceValue = remove;
+                        cardData.FindProperty("_wakeButton").objectReferenceValue = wake;
                         cardData.FindProperty("_partyButton").objectReferenceValue = party;
                         cardData.FindProperty("_partyButtonLabel").objectReferenceValue = label;
                         cardData.ApplyModifiedPropertiesWithoutUndo();
@@ -640,9 +640,10 @@ namespace Aevareth.Editor
                     StartupSceneBuilder.RenderPreview(canvas, canvas.worldCamera, widths[i], heights[i],
                         Path.Combine(output, "collection-" + widths[i] + "x" + heights[i] + ".png"), view.ApplyLayout);
                 var reserve = view.GetComponentsInChildren<MonsterCodexCard>(true).Single(card => card.name == "CodexEntry_aquafin");
-                if (reserve.RemoveButton == null || !reserve.RemoveButton.gameObject.activeInHierarchy)
-                    throw new InvalidOperationException("The collection remove action is not available on the preview reserve.");
-                reserve.RemoveButton.onClick.Invoke();
+                reserve.Button.onClick.Invoke();
+                var release = (Button)new SerializedObject(view).FindProperty("_collectionRemoveButton").objectReferenceValue;
+                if (!release.gameObject.activeInHierarchy) throw new InvalidOperationException("The reserve's Release action is unavailable.");
+                release.onClick.Invoke();
                 var confirm = new SerializedObject(view).FindProperty("_removeConfirmRoot").objectReferenceValue as GameObject;
                 if (confirm == null || !confirm.activeInHierarchy)
                     throw new InvalidOperationException("The library removal confirmation did not open.");
@@ -689,11 +690,11 @@ namespace Aevareth.Editor
                 Action<float,string> renderHome=(position,name)=>StartupSceneBuilder.RenderPreview(canvas,canvas.worldCamera,1080,1920,
                     Path.Combine(output,name),()=>{hub.ApplyLayout();Canvas.ForceUpdateCanvases();scroll.horizontalNormalizedPosition=position;});
                 renderHome(0,"home-collection-start.png");renderHome(1,"home-collection-end.png");
-                if(!view.OpenDetail(session,"leafkit","leafkit",null))
+                if(!view.OpenDetail(session,"leafkit","aquafin",null))
                     throw new InvalidOperationException("The saved monster view could not be opened.");
                 var showTab=typeof(MonsterCodexView).GetMethod("ShowMonsterTab",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
                 if(showTab==null)throw new InvalidOperationException("The monster view tabs are unavailable.");
-                string[] names={"overview","skills","growth"};
+                string[] names={"overview","skills","stats","evolution"};
                 for(int i=0;i<names.Length;i++)
                 {
                     showTab.Invoke(view,new object[]{i});

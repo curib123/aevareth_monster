@@ -15,116 +15,106 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
         [UnityTest]
-        public IEnumerator CollectionCardActionsTogglePartyAndConfirmRemovalWithoutOpeningDetails()
+        public IEnumerator MyMonstersReturnsACompanionToReservesAndReequipsIt()
         {
             File.WriteAllText(WorldPath,"{\"version\":14,\"activeMonsterId\":\"flampio\",\"capturedMonsterIds\":[\"leafkit\",\"bramblekin\"],\"equippedMonsterIds\":[\"flampio\",\"leafkit\"]}");
             yield return LoadScene(HomePath);
-            var root=AppRoot.Instance;
-            var catalog=Resources.FindObjectsOfTypeAll<MonsterDefinition>().Where(m=>m!=null&&!string.IsNullOrEmpty(m.Id)).GroupBy(m=>m.Id).Select(g=>g.First()).ToArray();
-            string starter=root.Profile.StarterId;
             yield return Click(FindButton("MonsterCodexButton"));
             var view=(MonsterCodexView)CodexView();
-            var firstCard=FindButton("CodexEntry_leafkit");
-            Assert.That(firstCard.transform.Find("Collection Card Actions").gameObject.activeSelf,Is.False,"The all-monsters library has no collection actions.");
+            Assert.That(FindButton("CodexEntry_leafkit").transform.Find("Collection Card Actions").gameObject.activeSelf, Is.False);
             yield return Click(FindButton("Captured Equipped Monsters"));
-            var party=CollectionCardAction("leafkit","Collection Party Toggle");
-            Assert.That(party.GetComponentInChildren<Text>(true).text,Is.EqualTo("Unequip"));
-            yield return ClickVisibleCollectionAction(party);
-            Assert.That(view.IsDetailOpen,Is.False,"The card action must not also open monster details.");
-            Assert.That(root.World.GetEquippedMonsters(starter,catalog).Any(m=>m.Id=="leafkit"),Is.False);
-            Assert.That(root.World.GetOwnedMonsters(starter,catalog).Any(m=>m.Id=="leafkit"),Is.True);
-            party=CollectionCardAction("leafkit","Collection Party Toggle");
-            Assert.That(party.GetComponentInChildren<Text>(true).text,Is.EqualTo("Equip"));
-            Assert.That(new WorldSession(WorldPath).GetEquippedMonsters(starter,catalog).Any(m=>m.Id=="leafkit"),Is.False);
-            yield return ClickVisibleCollectionAction(party);
-            Assert.That(root.World.GetEquippedMonsters(starter,catalog).Any(m=>m.Id=="leafkit"),Is.True);
-            Assert.That(CollectionCardAction("leafkit","Collection Party Toggle").GetComponentInChildren<Text>(true).text,Is.EqualTo("Unequip"));
-
-            var remove=CollectionCardAction("leafkit","Collection Remove");
-            string before=File.ReadAllText(WorldPath);
-            yield return ClickVisibleCollectionAction(remove);
-            var overlay=FindObject("Monster Remove Confirmation");
-            var cancel=FindButton("Cancel Monster Removal");
-            Assert.That(overlay.activeInHierarchy,Is.True);
-            Assert.That(FindText("Confirmation Prompt").text,Does.Contain(catalog.Single(monster=>monster.Id=="leafkit").DisplayName));
-            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(cancel.gameObject));
-            yield return Click(cancel);
-            Assert.That(overlay.activeSelf,Is.False);
-            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(remove.gameObject));
-            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(before),"Cancel must not remove or unequip the monster.");
-            yield return ClickVisibleCollectionAction(remove);
-            yield return Click(FindButton("Confirm Monster Removal"));
-            Assert.That(view.IsDetailOpen,Is.False);
-            Assert.That(root.World.GetOwnedMonsters(starter,catalog).Any(m=>m.Id=="leafkit"),Is.False);
-            Assert.That(root.World.GetEquippedMonsters(starter,catalog).Any(m=>m.Id=="leafkit"),Is.False);
-            Assert.That(new WorldSession(WorldPath).GetOwnedMonsters(starter,catalog).Any(m=>m.Id=="leafkit"),Is.False);
-            Assert.That(CodexValue("ResultCount"),Is.EqualTo(2));
+            Assert.That(ReserveIds(view),Is.EqualTo(new[]{"bramblekin"}));
+            yield return Click(FindPartySlot(view,"leafkit").transform.Find("Unequip").GetComponent<Button>());
+            Assert.That(view.IsDetailOpen, Is.False);
+            Assert.That(ReserveIds(view),Is.EqualTo(new[]{"bramblekin","leafkit"}));
+            var saved=new WorldSession(WorldPath);
+            Assert.That(saved.Progress.CapturedMonsterIds,Does.Contain("leafkit"));
+            Assert.That(saved.Progress.EquippedMonsterIds,Does.Not.Contain("leafkit"));
+            yield return ClickVisibleCollectionAction(CollectionCardAction("leafkit","Collection Party Toggle"));
+            Assert.That(FindPartySlot(view,"leafkit").name, Is.EqualTo("Party Slot 2"));
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(FindPartySlot(view,"leafkit").gameObject));
+            Assert.That(FindText("Party Capacity").text, Is.EqualTo("2 / 4"));
+            Assert.That(new WorldSession(WorldPath).Progress.EquippedMonsterIds,Does.Contain("leafkit"));
+            Assert.That(ReserveIds(view),Is.EqualTo(new[]{"bramblekin"}));
             yield return Click(FindButton("All Monster Codex"));
-            Assert.That(FindButton("CodexEntry_leafkit").transform.Find("Collection Card Actions").gameObject.activeSelf,Is.False,
-                "Reused cards hide actions after returning to the all-monsters library.");
+            Assert.That(FindButton("CodexEntry_leafkit").transform.Find("Collection Card Actions").gameObject.activeSelf, Is.False);
         }
 
         [UnityTest]
-        public IEnumerator CollectionCardActionsRespectStarterAndLastPartyRestrictions()
+        public IEnumerator MyMonstersProtectsTheLastSlotAndKeepsWakeSeparateFromEquip()
         {
-            File.WriteAllText(WorldPath,"{\"version\":14,\"activeMonsterId\":\"flampio\",\"capturedMonsterIds\":[\"leafkit\"],\"equippedMonsterIds\":[\"flampio\"]}");
+            File.WriteAllText(WorldPath,"{\"version\":15,\"activeMonsterId\":\"flampio\",\"capturedMonsterIds\":[\"leafkit\",\"aquafin\"],"+
+                "\"equippedMonsterIds\":[\"flampio\"],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":10},{\"monsterId\":\"aquafin\",\"hp\":0}],"+
+                "\"monsterRecovery\":[{\"monsterId\":\"leafkit\",\"utcTicks\":"+System.DateTime.UtcNow.Ticks+"},{\"monsterId\":\"aquafin\",\"utcTicks\":"+System.DateTime.UtcNow.Ticks+",\"requiresFullRecovery\":true}]}");
             yield return LoadScene(HomePath);
-            var root=AppRoot.Instance;string before=File.ReadAllText(WorldPath);
             yield return Click(FindButton("MonsterCodexButton"));
             yield return Click(FindButton("Captured Equipped Monsters"));
-            yield return ClickVisibleCollectionAction(CollectionCardAction("flampio","Collection Party Toggle"));
-            Assert.That(root.World.LastError,Is.Not.Empty);
-            Assert.That(FindText("Collection Party Notice").text,Is.EqualTo(root.World.LastError));
-            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(before),"The last equipped monster cannot be unequipped.");
-            yield return ClickVisibleCollectionAction(CollectionCardAction("flampio","Collection Remove"));
-            yield return Click(FindButton("Confirm Monster Removal"));
-            Assert.That(root.World.LastError,Is.Not.Empty);
-            Assert.That(FindText("Collection Party Notice").text,Is.EqualTo(root.World.LastError));
-            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(before),"The starter cannot be removed from the collection.");
-            Assert.That(((MonsterCodexView)CodexView()).IsDetailOpen,Is.False);
+            var view=(MonsterCodexView)CodexView();
+            var world=AppRoot.Instance.World;
+            Assert.That(FindPartySlot(view,"flampio").transform.Find("Unequip").GetComponent<Button>().IsInteractable(), Is.False);
+            Assert.That(FindButton("Party Slot 2").transform.Find("Empty Party Slot").gameObject.activeInHierarchy, Is.True);
+            var asleep=view.GetComponentsInChildren<MonsterCodexCard>().Single(card=>card.name=="CodexEntry_leafkit");
+            var fainted=view.GetComponentsInChildren<MonsterCodexCard>().Single(card=>card.name=="CodexEntry_aquafin");
+            Assert.That(fainted.WakeButton.gameObject.activeInHierarchy,Is.False);
+            Assert.That(fainted.PartyButton.IsInteractable(),Is.True);
+            Assert.That(asleep.PartyButton.GetComponentInChildren<Text>().text,Is.EqualTo("Equip"));
+            yield return ClickVisibleCollectionAction(asleep.WakeButton);
+            Assert.That(asleep.WakeButton.gameObject.activeInHierarchy,Is.False);
+            Assert.That(world.Progress.EquippedMonsterIds,Is.EqualTo(new[]{"flampio"}));
+            Assert.That(world.Progress.CapturedMonsterIds,Does.Contain("leafkit"));
         }
 
-        private string[] CapturedTabOrder()=>
-            ((MonsterCodexView)CodexView()).GetComponentsInChildren<MonsterCodexCard>(false).Select(card=>card.name.Substring("CodexEntry_".Length)).ToArray();
-
-        /// <summary>The Captured / Equipped tab lists the saved party first in slot order, then the rest, and re-orders at once on every party change.</summary>
-        [UnityTest]
-        public IEnumerator CapturedTabListsTheEquippedPartyFirstAndReordersWhenThePartyChanges()
+        private static Button FindPartySlot(MonsterCodexView view, string id)
         {
-            File.WriteAllText(WorldPath,"{\"version\":14,\"activeMonsterId\":\"flampio\",\"capturedMonsterIds\":[\"leafkit\",\"bramblekin\",\"aquafin\",\"sparkit\"],\"equippedMonsterIds\":[\"sparkit\",\"flampio\",\"leafkit\"]}");
+            var monster=Resources.FindObjectsOfTypeAll<MonsterDefinition>().First(entry=>entry.Id==id);
+            return view.LibraryRoot.GetComponentsInChildren<Button>().SingleOrDefault(button=>button.name.StartsWith("Party Slot ") &&
+                button.transform.Find("Party Name").GetComponent<Text>().text==monster.DisplayName);
+        }
+
+        private static string[] ReserveIds(MonsterCodexView view) => view.GetComponentsInChildren<MonsterCodexCard>()
+            .Select(card=>card.name.Substring("CodexEntry_".Length)).ToArray();
+
+        [UnityTest]
+        public IEnumerator MyMonstersFiltersReservesAndReplacesOneFullPartySlot()
+        {
+            File.WriteAllText(WorldPath,"{\"version\":15,\"activeMonsterId\":\"flampio\",\"capturedMonsterIds\":[\"leafkit\",\"bramblekin\",\"aquafin\",\"sparkit\"],\"equippedMonsterIds\":[\"sparkit\",\"flampio\",\"leafkit\",\"bramblekin\"]}");
             yield return LoadScene(HomePath);
-            var root=AppRoot.Instance;
-            var catalog=Resources.FindObjectsOfTypeAll<MonsterDefinition>().Where(m=>m!=null&&!string.IsNullOrEmpty(m.Id)).GroupBy(m=>m.Id).Select(g=>g.First()).ToArray();
-            string starter=root.Profile.StarterId;
             yield return Click(FindButton("MonsterCodexButton"));
             yield return Click(FindButton("Captured Equipped Monsters"));
-            Assert.That(CapturedTabOrder(),Is.EqualTo(new[]{"sparkit","flampio","leafkit","aquafin","bramblekin"}),
-                "Equipped monsters first in slots 1 to 3, then the other captured monsters in their usual order.");
-            AssertPartyLabelsMatchTheSavedParty();
-
-            yield return ClickVisibleCollectionAction(CollectionCardAction("sparkit","Collection Party Toggle"));
-            Assert.That(CapturedTabOrder(),Is.EqualTo(new[]{"flampio","leafkit","aquafin","bramblekin","sparkit"}),"An unequipped monster drops behind the party at once.");
-            AssertPartyLabelsMatchTheSavedParty();
-
-            yield return ClickVisibleCollectionAction(CollectionCardAction("bramblekin","Collection Party Toggle"));
-            Assert.That(CapturedTabOrder(),Is.EqualTo(new[]{"flampio","leafkit","bramblekin","aquafin","sparkit"}),"A newly equipped monster joins the end of the party.");
-            yield return ClickVisibleCollectionAction(CollectionCardAction("aquafin","Collection Party Toggle"));
-            Assert.That(CapturedTabOrder(),Is.EqualTo(new[]{"flampio","leafkit","bramblekin","aquafin","sparkit"}),"A full party of four leads the list.");
-            Assert.That(root.World.GetEquippedMonsters(starter,catalog).Select(m=>m.Id),Is.EqualTo(new[]{"flampio","leafkit","bramblekin","aquafin"}));
-            Assert.That(new WorldSession(WorldPath).GetEquippedMonsters(starter,catalog).Select(m=>m.Id),Is.EqualTo(new[]{"flampio","leafkit","bramblekin","aquafin"}),"The saved party is what the list shows.");
-            Assert.That(CapturedTabOrder().Distinct().Count(),Is.EqualTo(CapturedTabOrder().Length),"No duplicate entries.");
-            AssertPartyLabelsMatchTheSavedParty();
-
-            void AssertPartyLabelsMatchTheSavedParty()
-            {
-                var party=root.World.GetEquippedMonsters(starter,catalog).Select(m=>m.Id).ToArray();
-                foreach(var card in ((MonsterCodexView)CodexView()).GetComponentsInChildren<MonsterCodexCard>(false))
-                {
-                    string id=card.name.Substring("CodexEntry_".Length);
-                    var state=card.GetComponentsInChildren<Text>(true).First(text=>text.text.StartsWith("EQUIPPED")||text.text.StartsWith("RESERVE"));
-                    Assert.That(state.text.StartsWith("EQUIPPED"),Is.EqualTo(party.Contains(id)),id+" shows its real saved status.");
-                }
-            }
+            var view=(MonsterCodexView)CodexView();
+            var world=AppRoot.Instance.World;
+            string[] original={"sparkit","flampio","leafkit","bramblekin"};
+            for(int i=0;i<original.Length;i++) Assert.That(FindPartySlot(view,original[i]).name,Is.EqualTo("Party Slot "+(i+1)));
+            Assert.That(ReserveIds(view),Is.EqualTo(new[]{"aquafin"}));
+            view.SetFilter("xyz", -1, CodexDiscovery.All);
+            Assert.That(ReserveIds(view),Is.Empty);
+            Assert.That(FindPartySlot(view,"leafkit").gameObject.activeInHierarchy,Is.True);
+            view.SetFilter("", -1, CodexDiscovery.All);
+            var lead=FindPartySlot(view,"leafkit").transform.Find("Make Lead").GetComponent<Button>();
+            yield return Click(lead);
+            Assert.That(world.Progress.ActiveMonsterId,Is.EqualTo("leafkit"));
+            var crown=FindPartySlot(view,"leafkit").transform.Find("Make Lead");
+            Assert.That(crown.Find("Lead Marker").GetComponent<Image>().color,Is.EqualTo(Color.white),"The crown marks the new lead.");
+            Assert.That(crown.GetComponent<Button>().IsInteractable(),Is.False,"The lead has no further Make Lead action.");
+            Assert.That(FindPartySlot(view,"flampio").transform.Find("Make Lead").GetComponent<Button>().IsInteractable(),Is.True,"The former lead is ready to lead again.");
+            var equip=CollectionCardAction("aquafin","Collection Party Toggle");
+            string before=File.ReadAllText(WorldPath);
+            yield return ClickVisibleCollectionAction(equip);
+            Assert.That(view.GetComponentsInChildren<Button>().Any(button=>button.name=="Cancel Party Replacement"),Is.True);
+            yield return Click(FindButton("Replace Party Slot 3"));
+            yield return Click(FindButton("Cancel Party Replacement"));
+            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(before));
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(equip.gameObject));
+            yield return ClickVisibleCollectionAction(equip);
+            yield return Click(FindButton("Replace Party Slot 3"));
+            yield return Click(FindButton("Confirm Party Replacement"));
+            Assert.That(view.GetComponentsInChildren<Button>().Any(button=>button.name=="Cancel Party Replacement"),Is.False);
+            Assert.That(ReserveIds(view),Is.EqualTo(new[]{"leafkit"}));
+            var saved=new WorldSession(WorldPath);
+            Assert.That(saved.Progress.EquippedMonsterIds,Is.EqualTo(new[]{"sparkit","flampio","aquafin","bramblekin"}));
+            Assert.That(saved.Progress.ActiveMonsterId,Is.EqualTo("sparkit"));
+            Assert.That(saved.Progress.CapturedMonsterIds,Does.Contain("leafkit"));
+            Assert.That(FindPartySlot(view,"aquafin").name,Is.EqualTo("Party Slot 3"));
         }
 
         private static Button CollectionCardAction(string id,string action)
@@ -153,7 +143,7 @@ namespace Aevareth.Tests.PlayMode
             string before=File.ReadAllText(WorldPath);
             yield return Click(FindButton("MonsterCodexButton"));
             yield return Click(FindButton("Captured Equipped Monsters"));
-            yield return Click(FindButton("CodexEntry_leafkit"));
+            yield return Click(FindButton("Party Slot 2"));
             var view=(MonsterCodexView)CodexView();
             var party=FindButton("Codex Party Toggle");
             var remove=FindButton("Monster Collection Remove");
@@ -169,14 +159,18 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(party);
             Assert.That(root.World.GetEquippedMonsters(starter,catalog).Any(m=>m.Id=="leafkit"),Is.True);
             Assert.That(icon.sprite,Is.SameAs(equippedIcon));
-            Assert.That(root.World.TrySetActiveMonster("leafkit",starter,catalog),Is.True,root.World.LastError);
+            yield return Click(FindButton("Make Lead Companion"));
+            Assert.That(root.World.Progress.ActiveMonsterId, Is.EqualTo("leafkit"));
             before=File.ReadAllText(WorldPath);
 
             yield return Click(remove);
             var overlay=FindObject("Monster Remove Confirmation");
             var cancel=FindButton("Cancel Monster Removal");
             Assert.That(overlay.activeInHierarchy,Is.True);
-            Assert.That(FindText("Confirmation Prompt").text,Does.Contain(catalog.Single(monster=>monster.Id=="leafkit").DisplayName));
+            var released = catalog.Single(monster=>monster.Id=="leafkit");
+            Assert.That(FindText("Release Name").text, Is.EqualTo(released.GetFormName(root.World.Progress.GetMonsterStage(released))));
+            Assert.That(FindComponent<Image>("Release Portrait").sprite, Is.SameAs(released.GetFrontForStage(root.World.Progress.GetMonsterStage(released))));
+            Assert.That(FindText("Confirmation Prompt").text,Does.Contain("collection").And.Contain("battle party"));
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(cancel.gameObject));
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(before),"Opening confirmation must not mutate the save.");
             yield return Click(cancel);
@@ -209,18 +203,17 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(CodexValue("ResultCount"),Is.EqualTo(PublicCodexCount));
             yield return CapturePartyUiPortrait((MonsterCodexView)CodexView(),"codex-all-monsters");
             yield return Click(FindButton("Captured Equipped Monsters"));
-            Assert.That(CodexValue("ResultCount"),Is.EqualTo(3));
+            Assert.That(CodexValue("ResultCount"),Is.EqualTo(2));
             yield return CapturePartyUiPortrait((MonsterCodexView)CodexView(),"codex-captured-equipped");
             var card=FindButton("CodexEntry_leafkit");
             bool before=root.World.GetEquippedMonsters(starter,catalog).Any(m=>m.Id=="leafkit");
-            Assert.That(card.transform.Find("Party State").GetComponent<Text>().text,Is.EqualTo(before?"EQUIPPED":"RESERVE"));
+            Assert.That(before, Is.False);
             yield return Click(card);
             yield return CapturePartyUiPortrait((MonsterCodexView)CodexView(),"codex-monster-party-control");
             yield return Click(FindButton("Codex Party Toggle"));
             Assert.That(root.World.GetEquippedMonsters(starter,catalog).Any(m=>m.Id=="leafkit"),Is.EqualTo(!before));
             yield return Click(FindButton("CodexDetailBack"));
-            card=FindButton("CodexEntry_leafkit");
-            Assert.That(card.transform.Find("Party State").GetComponent<Text>().text,Is.EqualTo(before?"RESERVE":"EQUIPPED"));
+            Assert.That(FindPartySlot((MonsterCodexView)CodexView(),"leafkit"),Is.Not.Null);
             yield return Click(FindButton("All Monster Codex"));
             Assert.That(CodexValue("ResultCount"),Is.EqualTo(PublicCodexCount));
             ((MonsterCodexView)CodexView()).Close();

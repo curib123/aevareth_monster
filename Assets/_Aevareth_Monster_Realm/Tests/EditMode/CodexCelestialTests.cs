@@ -259,7 +259,7 @@ namespace Aevareth.Tests.EditMode
                 var data=new SerializedObject(view);
                 foreach(string name in new[]{"_monsterPresentation","_monsterHeroBackground","_monsterElementIcon","_unknownHeroBackground","_monsterHeroSlot","_monsterHpBar","_monsterHpFill","_monsterHpValue","_monsterTabs","_monsterGrowth","_monsterGrowthPoints","_monsterSkillNotice","_monsterElementMatchups","_monsterSkillItemCount","_skillLearningConfirmation"})
                     Assert.That(data.FindProperty(name).objectReferenceValue,Is.Not.Null,name);
-                foreach(var item in new[]{("_monsterHeroBackgrounds",10),("_monsterElementIcons",10),("_monsterTabButtons",3),("_monsterTabIndicators",3),("_monsterTabIcons",3),("_monsterTabLabels",3),("_monsterFormArt",5),("_monsterGrowthValues",4),("_monsterGrowthButtons",4)})
+                foreach(var item in new[]{("_monsterHeroBackgrounds",Elements.All.Count),("_monsterElementIcons",Elements.All.Count),("_monsterTabButtons",4),("_monsterTabIndicators",4),("_monsterTabIcons",4),("_monsterTabLabels",4),("_monsterFormArt",MonsterGrowth.MaxEvolutionStage),("_monsterGrowthValues",4),("_monsterGrowthButtons",4)})
                 {
                     var array=data.FindProperty(item.Item1);Assert.That(array.arraySize,Is.EqualTo(item.Item2),item.Item1);
                     for(int i=0;i<array.arraySize;i++)Assert.That(array.GetArrayElementAtIndex(i).objectReferenceValue,Is.Not.Null,item.Item1+"["+i+"]");
@@ -386,7 +386,7 @@ namespace Aevareth.Tests.EditMode
         {
             File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"]}");
             _view.Open(new WorldSession(_path),"leafkit",null);
-            _view.SetFilter("leafkit",-1,CodexDiscovery.All);
+            _view.SetFilter(LeafkitName,-1,CodexDiscovery.All);
             var known=_view.GetComponentsInChildren<MonsterCodexCard>().Single(card=>card.name=="CodexEntry_leafkit");
             var knownPanel=known.GetComponentInChildren<MonsterCardPanel>(true);
             var knownIcon=(Image)new SerializedObject(knownPanel).FindProperty("_elementGlyph").objectReferenceValue;
@@ -461,7 +461,7 @@ namespace Aevareth.Tests.EditMode
             _view.OpenDetail(new WorldSession(_path),"leafkit","leafkit",null,_=>{});InvokeLifecycle(_view,"OnEnable");
             bool Visible(string name)=>Find(name).gameObject.activeInHierarchy;
             var firstPanel=(SkillCardPanel)new SerializedObject(_view).FindProperty("_skillPanels").GetArrayElementAtIndex(0).objectReferenceValue;
-            Assert.That(Visible("CodexForm_1"),Is.True);
+            Assert.That(Visible("CodexForm_1"),Is.False);
             Assert.That(Visible("Codex Stats Grid"),Is.True);
             Assert.That(Visible("CodexDetailBody"),Is.True);
             Assert.That(Visible("Codex Equipped Skills"),Is.False,"Equipped skills belong in the Skills tab.");
@@ -483,6 +483,13 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Visible("Monster Growth"),Is.True);
             foreach(string stat in new[]{"Offence","Defence","Hp","Critical"})
                 Assert.That(Visible("Monster Allocate "+stat),Is.True,stat);
+            Find("Monster Evolution Tab").GetComponent<Button>().onClick.Invoke();
+            Assert.That(Visible("CodexForm_1"),Is.True);
+            Assert.That(Visible("Monster Growth"),Is.False);
+            _view.SelectForm(1);
+            Assert.That(Find("CodexFormLabel").GetComponent<Text>().text, Does.Contain("Unlocks"));
+            Find("Monster Overview Tab").GetComponent<Button>().onClick.Invoke();
+            Assert.That(Find("CodexForm_1").gameObject.activeInHierarchy, Is.False);
         }
 
         [Test] public void GrowthTabSpendsOnlyAvailablePointsThroughWorldSession()
@@ -602,7 +609,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(visibleArt.Overlaps(flipRect),Is.False,"The flip action must not cover visible artwork.");
             Assert.That(Bottom("Codex Stats Grid"),Is.GreaterThan(Top("CodexDetailBody")),"Current stats precede field notes.");
             Assert.That(Find("Monster Growth Tab").GetComponent<Button>().interactable,Is.True,"Growth remains accessible in the shared detail view.");
-            Assert.That(Find("CodexDetailBody").GetComponent<Text>().text,Does.StartWith("FIELD NOTES"));
+            Assert.That(Find("CodexDetailBody").GetComponent<Text>().text,Is.Not.Empty);
             Assert.That(File.ReadAllText(_path),Is.EqualTo(saved));
         }
         [Test] public void UnownedDiscoveryHasReferenceStatsAndNoInventedEquippedLoadout()
@@ -626,21 +633,21 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_view.GetComponentsInChildren<MonoBehaviour>().Count(c=>c.GetType().Name=="SkillCardPanel"),Is.Zero);
             Assert.That(_view.GetComponentsInChildren<Button>().Any(b=>b.name.StartsWith("CodexForm_",StringComparison.Ordinal)),Is.False);
         }
-        [Test] public void RetiredFiltersStayHiddenAndCannotOverlapOrResetTheList()
+        [Test] public void OpeningFiltersReservesSpaceWithoutResettingTheList()
         {
             _view.Open(new WorldSession(_path),"leafkit",null);
             // EditMode does not run MonoBehaviour enable callbacks. Native PlayMode coverage exercises them normally.
             InvokeLifecycle(_view,"OnEnable");
             var toggle=Find("CodexFilterToggle");
-            Assert.That(toggle.gameObject.activeInHierarchy,Is.False,"The approved art-led Codex removes search/filter launchers.");
+            Assert.That(toggle.gameObject.activeInHierarchy,Is.True);
             var element=Find("CodexElementFilter");var discovery=Find("CodexDiscoveryFilter");
             Assert.That(element.gameObject.activeInHierarchy||discovery.gameObject.activeInHierarchy,Is.False);
             var scroll=Find("Codex Monster Scroll").GetComponent<ScrollRect>();
             float closedTop=((RectTransform)scroll.transform).anchoredPosition.y+((RectTransform)scroll.transform).rect.height*.5f;
             scroll.content.anchoredPosition=new Vector2(0,500);toggle.GetComponent<Button>().onClick.Invoke();
-            Assert.That(element.gameObject.activeInHierarchy||discovery.gameObject.activeInHierarchy,Is.False);
+            Assert.That(element.gameObject.activeInHierarchy&&discovery.gameObject.activeInHierarchy,Is.True);
             float openTop=((RectTransform)scroll.transform).anchoredPosition.y+((RectTransform)scroll.transform).rect.height*.5f;
-            Assert.That(closedTop-openTop,Is.EqualTo(0).Within(.1f));
+            Assert.That(closedTop-openTop,Is.GreaterThan(0f));
             Assert.That(scroll.content.anchoredPosition.y,Is.EqualTo(500).Within(.1f));
             int familyCount=Aevareth.Editor.ElementalWorldContent.ReadProductionMonsters().Count(family=>family.kind==MonsterKind.Wild&&!family.retired);
             Assert.That(_view.ResultCount,Is.EqualTo(familyCount));
@@ -660,7 +667,7 @@ namespace Aevareth.Tests.EditMode
             {
                 _view.Open(new WorldSession(_path),"leafkit",null);
                 var priorLeafkit=_view.GetComponentsInChildren<MonsterCodexCard>().Single(card=>card.name=="CodexEntry_leafkit");
-                _view.SetFilter("leafkit",-1,CodexDiscovery.All);
+                _view.SetFilter(LeafkitName,-1,CodexDiscovery.All);
                 var visible=_view.GetComponentsInChildren<MonsterCodexCard>().Single();
                 Assert.That(_view.GetComponentsInChildren<MonsterCodexCard>(true).Count(card=>card.name=="CodexEntry_leafkit"),Is.EqualTo(1),"Inactive pool slots must release their prior species identity.");
                 visible.Button.onClick.Invoke();_view.BackToLibrary();
@@ -702,6 +709,8 @@ namespace Aevareth.Tests.EditMode
             }
             finally{UnityEngine.Object.DestroyImmediate(button.gameObject);}
         }
+        // Search matches the displayed family name, which is not the asset id.
+        private static string LeafkitName=>AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset").DisplayName;
         private static void InvokeLifecycle(MonoBehaviour target,string method)=>
             target.GetType().GetMethod(method,BindingFlags.Instance|BindingFlags.NonPublic).Invoke(target,null);
         private void SaveMonsterWithLearningItem(MonsterDefinition monster,int level)

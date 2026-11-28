@@ -13,7 +13,7 @@ namespace Aevareth.Tests.EditMode
     public sealed class MonsterViewTabArtTests
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
-        private static readonly string[] Names = { "overview", "skills", "growth" };
+        private static readonly string[] Names = { "overview", "skills", "stats", "evolution" };
 
         [SetUp]
         public void RequireIsolatedSession() => ValidationSession.RequireSafeStorage();
@@ -30,11 +30,11 @@ namespace Aevareth.Tests.EditMode
                 var buttons = data.FindProperty("_monsterTabButtons");
                 var indicators = data.FindProperty("_monsterTabIndicators");
                 var labels = data.FindProperty("_monsterTabLabels");
-                Assert.That(buttons.arraySize, Is.EqualTo(3));
-                Assert.That(indicators.arraySize, Is.EqualTo(3));
-                Assert.That(labels.arraySize, Is.EqualTo(3));
+                Assert.That(buttons.arraySize, Is.EqualTo(Names.Length));
+                Assert.That(indicators.arraySize, Is.EqualTo(Names.Length));
+                Assert.That(labels.arraySize, Is.EqualTo(Names.Length));
 
-                for (int i = 0; i < 3; i++)
+                for (int i = 0; i < Names.Length; i++)
                 {
                     var button = (Button)buttons.GetArrayElementAtIndex(i).objectReferenceValue;
                     Assert.That(button, Is.Not.Null, Names[i]);
@@ -52,10 +52,10 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(view.OpenDetail(new WorldSession(), "leafkit", "leafkit", null), Is.True);
                 var switchTab = typeof(MonsterCodexView).GetMethod("ShowMonsterTab", BindingFlags.Instance | BindingFlags.NonPublic);
                 Assert.That(switchTab, Is.Not.Null);
-                for (int selected = 0; selected < 3; selected++)
+                for (int selected = 0; selected < Names.Length; selected++)
                 {
                     switchTab.Invoke(view, new object[] { selected });
-                    for (int i = 0; i < 3; i++)
+                    for (int i = 0; i < Names.Length; i++)
                     {
                         var button = (Button)buttons.GetArrayElementAtIndex(i).objectReferenceValue;
                         var marker = (GameObject)indicators.GetArrayElementAtIndex(i).objectReferenceValue;
@@ -65,7 +65,7 @@ namespace Aevareth.Tests.EditMode
                         Assert.That(label, Is.Not.Null, Names[i]);
                     }
                     var selectedLabel = (Text)labels.GetArrayElementAtIndex(selected).objectReferenceValue;
-                    var otherLabel = (Text)labels.GetArrayElementAtIndex((selected + 1) % 3).objectReferenceValue;
+                    var otherLabel = (Text)labels.GetArrayElementAtIndex((selected + 1) % Names.Length).objectReferenceValue;
                     Assert.That(selectedLabel.color, Is.Not.EqualTo(otherLabel.color), "Selected tab label remains distinguishable.");
                 }
 
@@ -74,6 +74,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(((Button)buttons.GetArrayElementAtIndex(0).objectReferenceValue).interactable, Is.True);
                 Assert.That(((Button)buttons.GetArrayElementAtIndex(1).objectReferenceValue).interactable, Is.False);
                 Assert.That(((Button)buttons.GetArrayElementAtIndex(2).objectReferenceValue).interactable, Is.False);
+                Assert.That(((Button)buttons.GetArrayElementAtIndex(3).objectReferenceValue).interactable, Is.False);
                 view.Close();
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
@@ -109,7 +110,7 @@ namespace Aevareth.Tests.EditMode
                 var data = new SerializedObject(view);
                 var bar = (RectTransform)data.FindProperty("_monsterTabs").objectReferenceValue;
                 var buttons = data.FindProperty("_monsterTabButtons");
-                Assert.That(bar.rect.height, Is.EqualTo(160f).Within(.1f), "The three tabs have a larger touch height.");
+                Assert.That(bar.rect.height, Is.EqualTo(data.FindProperty("_monsterTabHeight").floatValue).Within(.1f));
                 Assert.That(bar.rect.width, Is.EqualTo(view.Frame.rect.width * .98f).Within(.2f));
                 var labels = data.FindProperty("_monsterTabLabels");
                 for (int i = 0; i < labels.arraySize; i++)
@@ -127,6 +128,7 @@ namespace Aevareth.Tests.EditMode
                 }
                 Assert.That(rectangles[0].xMax, Is.LessThanOrEqualTo(rectangles[1].xMin + 2));
                 Assert.That(rectangles[1].xMax, Is.LessThanOrEqualTo(rectangles[2].xMin + 2));
+                Assert.That(rectangles[2].xMax, Is.LessThanOrEqualTo(rectangles[3].xMin + 2));
                 Assert.That(rectangles[0].width, Is.EqualTo(rectangles[1].width).Within(1));
                 Assert.That(rectangles[1].width, Is.EqualTo(rectangles[2].width).Within(1));
                 var frame = view.Frame;
