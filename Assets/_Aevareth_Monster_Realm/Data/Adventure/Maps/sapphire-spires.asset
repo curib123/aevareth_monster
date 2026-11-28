@@ -44,6 +44,15 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 75660eaa71ff441dad02120bed5f7140, type: 2}
   - {fileID: 11400000, guid: d87ae97163164ba3b30c244307f12214, type: 2}
   - {fileID: 11400000, guid: b4290cd6261b4d3b81cbdf58586f06c2, type: 2}
+  PostgameRoster: []
+  PostgameDivineRoster:
+  - {fileID: 11400000, guid: e801eed1123944e429ce8ee9941dcef1, type: 2}
+  - {fileID: 11400000, guid: f43c70059481a40418e436963ad47c0b, type: 2}
+  - {fileID: 11400000, guid: 05037c05ba588d449b091e19a1550207, type: 2}
+  - {fileID: 11400000, guid: 69277f126d4acc84da91bf005fd7f73f, type: 2}
+  - {fileID: 11400000, guid: 1cc9d7dc2f54cf744975bcb469f7bb06, type: 2}
+  - {fileID: 11400000, guid: 169f0ca1fe0644747b55d49916de7763, type: 2}
+  PostgameObjectiveRotation: []
   Nodes:
   - Id: arrival
     Title: Arrival
@@ -52,6 +61,11 @@ MonoBehaviour:
     Trigger: 0
     IsRetired: 0
     StandaloneGameplay: 0
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
       Any: []
@@ -93,6 +107,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -103,6 +118,11 @@ MonoBehaviour:
     Trigger: 6
     IsRetired: 0
     StandaloneGameplay: 0
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
       Any: []
@@ -144,6 +164,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -154,6 +175,11 @@ MonoBehaviour:
     Trigger: 0
     IsRetired: 0
     StandaloneGameplay: 0
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
       Any: []
@@ -195,6 +221,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -205,6 +232,11 @@ MonoBehaviour:
     Trigger: 6
     IsRetired: 0
     StandaloneGameplay: 0
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
       Any: []
@@ -246,6 +278,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -256,6 +289,11 @@ MonoBehaviour:
     Trigger: 4
     IsRetired: 0
     StandaloneGameplay: 0
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
       Any: []
@@ -294,6 +332,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -304,6 +343,11 @@ MonoBehaviour:
     Trigger: 3
     IsRetired: 0
     StandaloneGameplay: 0
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
       Any: []
@@ -343,6 +387,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -353,6 +398,11 @@ MonoBehaviour:
     Trigger: 3
     IsRetired: 0
     StandaloneGameplay: 0
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
       Any: []
@@ -392,6 +442,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -402,6 +453,11 @@ MonoBehaviour:
     Trigger: 3
     IsRetired: 0
     StandaloneGameplay: 0
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
       Any: []
@@ -441,6 +497,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -451,6 +508,11 @@ MonoBehaviour:
     Trigger: 3
     IsRetired: 0
     StandaloneGameplay: 0
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
       Any: []
@@ -490,6 +552,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -500,6 +563,11 @@ MonoBehaviour:
     Trigger: 3
     IsRetired: 0
     StandaloneGameplay: 0
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
       Any: []
@@ -539,6 +607,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -549,6 +618,11 @@ MonoBehaviour:
     Trigger: 2
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 12
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
       Any: []
@@ -579,8 +653,10 @@ MonoBehaviour:
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: f60dd48421c448c468b0b2adec03f223, type: 2}
       Level: 53
+      Stage: 0
     - Monster: {fileID: 11400000, guid: cc05026594fd4e76b9d9fe602f5ef332, type: 2}
       Level: 54
+      Stage: 0
     StandaloneWildEncounter: 0
     WildPool: []
     WildEvolutionStageWeights: 
@@ -591,6 +667,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 3
+    PostgameRole: 1
     DifficultyTier: 1
     CaptureResistance: 1
     RequiresCapture: 0
@@ -601,6 +678,11 @@ MonoBehaviour:
     Trigger: 5
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 24
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
       Any: []
@@ -639,6 +721,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -649,6 +732,11 @@ MonoBehaviour:
     Trigger: 3
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
       Any: []
@@ -692,6 +780,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -702,6 +791,11 @@ MonoBehaviour:
     Trigger: 2
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 12
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
       Any: []
@@ -732,8 +826,10 @@ MonoBehaviour:
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: cc05026594fd4e76b9d9fe602f5ef332, type: 2}
       Level: 53
+      Stage: 0
     - Monster: {fileID: 11400000, guid: 75660eaa71ff441dad02120bed5f7140, type: 2}
       Level: 54
+      Stage: 0
     StandaloneWildEncounter: 0
     WildPool: []
     WildEvolutionStageWeights: 
@@ -744,6 +840,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 4
+    PostgameRole: 2
     DifficultyTier: 1
     CaptureResistance: 1
     RequiresCapture: 0
@@ -754,6 +851,11 @@ MonoBehaviour:
     Trigger: 3
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
       Any: []
@@ -797,6 +899,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -807,6 +910,11 @@ MonoBehaviour:
     Trigger: 3
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
       Any: []
@@ -850,6 +958,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -860,6 +969,11 @@ MonoBehaviour:
     Trigger: 3
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
       Any: []
@@ -903,6 +1017,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -913,6 +1028,11 @@ MonoBehaviour:
     Trigger: 5
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 24
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All:
       - Kind: 17
@@ -955,6 +1075,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -965,6 +1086,11 @@ MonoBehaviour:
     Trigger: 3
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 2
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
       Any: []
@@ -1008,6 +1134,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -1018,6 +1145,11 @@ MonoBehaviour:
     Trigger: 2
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 9
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
       Any: []
@@ -1048,8 +1180,10 @@ MonoBehaviour:
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 75660eaa71ff441dad02120bed5f7140, type: 2}
       Level: 54
+      Stage: 0
     - Monster: {fileID: 11400000, guid: d87ae97163164ba3b30c244307f12214, type: 2}
       Level: 55
+      Stage: 0
     StandaloneWildEncounter: 0
     WildPool: []
     WildEvolutionStageWeights: 
@@ -1060,6 +1194,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 1
     CaptureResistance: 1
     RequiresCapture: 0
@@ -1070,6 +1205,11 @@ MonoBehaviour:
     Trigger: 3
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
       Any: []
@@ -1113,6 +1253,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -1123,6 +1264,11 @@ MonoBehaviour:
     Trigger: 3
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
       Any: []
@@ -1166,6 +1312,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -1176,6 +1323,11 @@ MonoBehaviour:
     Trigger: 3
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
       Any: []
@@ -1219,6 +1371,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -1229,6 +1382,11 @@ MonoBehaviour:
     Trigger: 3
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
       Any: []
@@ -1272,6 +1430,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -1282,6 +1441,11 @@ MonoBehaviour:
     Trigger: 2
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 12
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
       Any: []
@@ -1312,8 +1476,10 @@ MonoBehaviour:
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: d87ae97163164ba3b30c244307f12214, type: 2}
       Level: 54
+      Stage: 0
     - Monster: {fileID: 11400000, guid: b4290cd6261b4d3b81cbdf58586f06c2, type: 2}
       Level: 55
+      Stage: 0
     StandaloneWildEncounter: 0
     WildPool: []
     WildEvolutionStageWeights: 
@@ -1324,6 +1490,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 1
+    PostgameRole: 1
     DifficultyTier: 1
     CaptureResistance: 1
     RequiresCapture: 0
@@ -1334,6 +1501,11 @@ MonoBehaviour:
     Trigger: 3
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 2
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
       Any: []
@@ -1377,6 +1549,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -1387,6 +1560,11 @@ MonoBehaviour:
     Trigger: 5
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 24
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All:
       - Kind: 16
@@ -1429,6 +1607,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -1439,6 +1618,11 @@ MonoBehaviour:
     Trigger: 3
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 80
     GameplayRequirements:
       All: []
       Any: []
@@ -1482,6 +1666,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -1492,6 +1677,11 @@ MonoBehaviour:
     Trigger: 3
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 1
+    EndlessMinimumDepth: 1
+    EndlessSpawnChancePercent: 80
     GameplayRequirements:
       All: []
       Any: []
@@ -1535,6 +1725,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -1545,6 +1736,11 @@ MonoBehaviour:
     Trigger: 3
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 1
+    EndlessMinimumDepth: 2
+    EndlessSpawnChancePercent: 80
     GameplayRequirements:
       All: []
       Any: []
@@ -1588,6 +1784,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -1598,6 +1795,11 @@ MonoBehaviour:
     Trigger: 2
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 12
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
       Any: []
@@ -1628,8 +1830,10 @@ MonoBehaviour:
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: b4290cd6261b4d3b81cbdf58586f06c2, type: 2}
       Level: 54
+      Stage: 0
     - Monster: {fileID: 11400000, guid: f60dd48421c448c468b0b2adec03f223, type: 2}
       Level: 55
+      Stage: 0
     StandaloneWildEncounter: 0
     WildPool: []
     WildEvolutionStageWeights: 
@@ -1640,6 +1844,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 2
+    PostgameRole: 2
     DifficultyTier: 1
     CaptureResistance: 1
     RequiresCapture: 0
@@ -1650,6 +1855,11 @@ MonoBehaviour:
     Trigger: 3
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 1
+    EndlessMinimumDepth: 3
+    EndlessSpawnChancePercent: 80
     GameplayRequirements:
       All: []
       Any: []
@@ -1693,6 +1903,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -1703,6 +1914,11 @@ MonoBehaviour:
     Trigger: 3
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 2
+    EndlessMinimumDepth: 4
+    EndlessSpawnChancePercent: 80
     GameplayRequirements:
       All: []
       Any: []
@@ -1746,6 +1962,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -1756,6 +1973,11 @@ MonoBehaviour:
     Trigger: 3
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 80
     GameplayRequirements:
       All: []
       Any: []
@@ -1799,6 +2021,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -1809,6 +2032,11 @@ MonoBehaviour:
     Trigger: 5
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 24
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All:
       - Kind: 16
@@ -1851,6 +2079,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -1861,6 +2090,11 @@ MonoBehaviour:
     Trigger: 3
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 1
+    EndlessMinimumDepth: 1
+    EndlessSpawnChancePercent: 80
     GameplayRequirements:
       All: []
       Any: []
@@ -1904,6 +2138,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -1914,6 +2149,11 @@ MonoBehaviour:
     Trigger: 3
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 10
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All:
       - Kind: 18
@@ -1960,6 +2200,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 4
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 1
@@ -1970,6 +2211,11 @@ MonoBehaviour:
     Trigger: 2
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 12
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
       Any: []
@@ -2000,8 +2246,10 @@ MonoBehaviour:
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: f60dd48421c448c468b0b2adec03f223, type: 2}
       Level: 55
+      Stage: 0
     - Monster: {fileID: 11400000, guid: cc05026594fd4e76b9d9fe602f5ef332, type: 2}
       Level: 56
+      Stage: 0
     StandaloneWildEncounter: 0
     WildPool: []
     WildEvolutionStageWeights: 
@@ -2012,6 +2260,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 3
+    PostgameRole: 3
     DifficultyTier: 1
     CaptureResistance: 1
     RequiresCapture: 0
@@ -2022,6 +2271,11 @@ MonoBehaviour:
     Trigger: 3
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 1
+    EndlessMinimumDepth: 2
+    EndlessSpawnChancePercent: 80
     GameplayRequirements:
       All: []
       Any: []
@@ -2065,6 +2319,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
@@ -2075,6 +2330,11 @@ MonoBehaviour:
     Trigger: 3
     IsRetired: 0
     StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 1
+    PostgameRegeneration: 1
+    EndlessMinimumDepth: 3
+    EndlessSpawnChancePercent: 80
     GameplayRequirements:
       All: []
       Any: []
@@ -2118,6 +2378,7 @@ MonoBehaviour:
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
+    PostgameRole: 0
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0

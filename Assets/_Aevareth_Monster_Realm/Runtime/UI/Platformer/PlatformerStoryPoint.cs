@@ -65,10 +65,11 @@ namespace Aevareth.UI
             string hint = status == WorldMapScreen.PassageStatus.Crossing ? "Entering..." :
                 status == WorldMapScreen.PassageStatus.Locked ? "Locked" :
                 status == WorldMapScreen.PassageStatus.Unavailable ? "Unavailable" :
-                !near ? string.Empty : "Tap / click to travel";
+                !near ? string.Empty : status == WorldMapScreen.PassageStatus.StartEndless ? "Enter Endless Adventure" : "Tap / click to travel";
             string text = destination + (hint.Length > 0 ? "\n" + hint : string.Empty);
             _passageLabel.text = text;
             _passageLabel.color = status == WorldMapScreen.PassageStatus.Ready ||
+                status == WorldMapScreen.PassageStatus.StartEndless ||
                 status == WorldMapScreen.PassageStatus.Crossing ?
                 _passageReadyColor : _passageLockedColor;
             if (_passageLabelShadow != null) _passageLabelShadow.text = text;

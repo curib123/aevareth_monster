@@ -6,8 +6,13 @@ namespace Aevareth.Adventure
 {
     public sealed partial class WorldSession
     {
-        private static bool IsEndlessSlot(MapDefinition map, MapNodeDefinition node) =>
+        private bool IsEndlessSlot(MapDefinition map, MapNodeDefinition node) =>
+            IsOriginEndlessSlot(map, node) || IsRegionalPostgameSlot(Progress, map, node);
+
+        private static bool IsOriginEndlessSlot(MapDefinition map, MapNodeDefinition node) =>
             map?.IsEndless == true && node?.EndlessGameplay == true;
+
+        internal bool IsEndlessGameplayLocation(MapDefinition map, MapNodeDefinition node) => IsEndlessSlot(map, node);
 
         private int EndlessDepth => Progress.Endless?.Depth ?? 0;
 
@@ -15,13 +20,15 @@ namespace Aevareth.Adventure
 
         private int EndlessSeed(MapDefinition map, MapNodeDefinition node, string purpose) =>
             SkillLearning.Seed(EndlessRunSeed(map), WorldProgress.NodeKey(map.Id, node.Id) + "/endless/" +
-                EndlessDepth.ToString(CultureInfo.InvariantCulture) + "/" + purpose);
+                EncounterGeneration(map, node).ToString(CultureInfo.InvariantCulture) + "/" + purpose);
 
         private string EndlessOccurrenceId(MapDefinition map) =>
             EndlessRunSeed(map).ToString(CultureInfo.InvariantCulture) + ":" + EndlessDepth.ToString(CultureInfo.InvariantCulture);
 
         internal static bool IsGameplayLocationCompleted(WorldProgress progress, MapDefinition map, MapNodeDefinition node) =>
-            IsEndlessSlot(map, node) ? progress.Endless?.HasResolvedSlot(node.Id) == true : progress.HasCompleted(map.Id, node.Id);
+            IsOriginEndlessSlot(map, node) ? progress.Endless?.HasResolvedSlot(node.Id) == true :
+                IsRegionalPostgameSlot(progress, map, node)
+                    ? progress.Endless.GetPostgameWorld(map.Id).GetSlot(node.Id).Resolved : progress.HasCompleted(map.Id, node.Id);
 
         private bool EndlessSiteOffered(MapDefinition map, MapNodeDefinition node) =>
             node.Trigger == NodeTrigger.Boss || node.EndlessMinimumDepth <= EndlessDepth &&
@@ -29,12 +36,15 @@ namespace Aevareth.Adventure
                     new Random(EndlessSeed(map, node, "availability")).Next(100) < node.EndlessSpawnChancePercent);
 
         private bool CanOfferEndlessSlot(MapDefinition map, MapNodeDefinition node) =>
-            IsEndlessSlot(map, node) && CampaignWorldIndex(map) >= 0 && node.StandaloneGameplay &&
-                !node.IsRetired && WorldProgress.ValidScenarioId(node.Id) && !node.PracticeReserve && node.RespawnPolicy == WildRespawnPolicy.Legacy &&
+            IsEndlessSlot(map, node) && CampaignWorldIndex(map) >= 0 &&
+                (node.StandaloneGameplay || IsRegionalPostgameSlot(Progress, map, node)) &&
+                !node.IsRetired && WorldProgress.ValidScenarioId(node.Id) &&
+                (IsRegionalPostgameSlot(Progress, map, node) || !node.PracticeReserve && node.RespawnPolicy == WildRespawnPolicy.Legacy) &&
                 node.EndlessMinimumDepth >= 0 && node.EndlessSpawnChancePercent >= 0 && node.EndlessSpawnChancePercent <= 100 &&
                 (node.Trigger == NodeTrigger.Wild || node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Treasure ||
                     node.Trigger == NodeTrigger.Boss && node.Id == map.GuardianChallengeNodeId) &&
-                EndlessSiteOffered(map, node) && !IsGameplayLocationCompleted(Progress, map, node);
+                EndlessSiteOffered(map, node) && (IsRegionalPostgameSlot(Progress, map, node)
+                    ? !EffectivePostgameSlot(map, node).Resolved : !IsGameplayLocationCompleted(Progress, map, node));
 
         private static bool HasPublishedEndlessSlots(MapDefinition map) =>
             map.Nodes?.Any(node => node?.EndlessGameplay == true && !node.IsRetired) ?? false;
@@ -47,18 +57,20 @@ namespace Aevareth.Adventure
                 IsEndlessSlot(map, boss) && IsGameplayLocationCompleted(Progress, map, boss);
         }
 
-        internal MapNodeDefinition EndlessObjectiveDestination(MapDefinition map) =>
-            map?.IsEndless == true && HasPublishedEndlessSlots(map)
-                ? FindNode(map, ConvergenceBossResolved(map) ? "convergence-gate" : map.GuardianChallengeNodeId)
-                : null;
+        internal MapNodeDefinition EndlessObjectiveDestination(MapDefinition map)
+        {
+            if (map?.IsEndless == true && HasPublishedEndlessSlots(map))
+                return FindNode(map, ConvergenceBossResolved(map) ? "convergence-gate" : map.GuardianChallengeNodeId);
+            return UsesInterconnectedPostgame(map) ? FindRegionalPostgameObjective(map) : null;
+        }
 
         private string GetEndlessObjective()
         {
             if (string.IsNullOrEmpty(Progress.CurrentMapId)) return null;
-            foreach (var map in CampaignWorlds)
-                if (map?.IsEndless == true && map.Id == Progress.CurrentMapId && HasPublishedEndlessSlots(map))
-                    return ConvergenceBossResolved(map) ? "Enter the convergence gate." : "Defeat the convergence boss.";
-            return null;
+            var map = Array.Find(CampaignWorlds, candidate => candidate?.Id == Progress.CurrentMapId);
+            if (map?.IsEndless == true && HasPublishedEndlessSlots(map))
+                return ConvergenceBossResolved(map) ? "Enter the convergence gate." : "Defeat the convergence boss.";
+            return UsesInterconnectedPostgame(map) ? GetRegionalPostgameObjective(map) : null;
         }
 
         private void UpdateEndlessCheckpoint(WorldProgress updated, MapDefinition map, string location)
@@ -80,6 +92,7 @@ namespace Aevareth.Adventure
 
         private MonsterDefinition EndlessDivineSpecies(MapDefinition map, MapNodeDefinition node)
         {
+            if (UsesInterconnectedPostgame(map)) return InterconnectedCoverage(map, node).Monster;
             if (node.FixedMonster != null)
                 return IsEndlessCandidate(node.FixedMonster, MonsterKind.Divine) ? node.FixedMonster : null;
             if (node.WildPool == null || node.WildPool.Length == 0 || EndlessDepth < node.EndlessMinimumDepth) return null;
@@ -92,28 +105,40 @@ namespace Aevareth.Adventure
 
         private MonsterDefinition EndlessWildSpecies(MapDefinition map, MapNodeDefinition node)
         {
-            var roster = EndlessRoster(map, node);
+            var covered = UsesInterconnectedPostgame(map) ? InterconnectedCoverage(map, node).Monster : null;
+            if (covered != null) return covered;
+            var roster = UsesInterconnectedPostgame(map) ? InterconnectedRoster(map, node) : EndlessRoster(map, node);
             return roster.Length == 0 ? null : roster[new Random(EndlessSeed(map, node, "species")).Next(roster.Length)];
         }
 
         private int EndlessEncounterLevel(MapDefinition map, MapNodeDefinition node)
         {
+            if (UsesInterconnectedPostgame(map)) return InterconnectedLevel(map, node);
             int bonus = Math.Min(Math.Max(0, GameBalance.Current.EndlessMaximumLevelBonus), EndlessDepth);
             int variance = new Random(EndlessSeed(map, node, "level")).Next(3);
             return (int)Math.Min(MonsterGrowth.MaxLevel, Math.Max(1, (long)node.Level + bonus + variance));
         }
 
-        private EnemyStrategy EncounterStrategy(MapDefinition map, MapNodeDefinition node) =>
-            IsEndlessSlot(map, node) && node.Trigger == NodeTrigger.Boss && EndlessDepth >= 4
-                ? EnemyStrategy.Adaptive : node.Strategy;
+        private EnemyStrategy EncounterStrategy(MapDefinition map, MapNodeDefinition node)
+        {
+            if (!IsEndlessSlot(map, node)) return node.Strategy;
+            if (UsesInterconnectedPostgame(map)) return InterconnectedStrategy(map, node);
+            return node.Trigger == NodeTrigger.Boss && EndlessDepth >= 4 ? EnemyStrategy.Adaptive : node.Strategy;
+        }
 
         private int EncounterDifficulty(MapDefinition map, MapNodeDefinition node) =>
             IsEndlessSlot(map, node) ? Math.Min(5, Math.Max(0, Math.Min(5, node.DifficultyTier)) +
-                Math.Min(5, EndlessDepth / Math.Max(1, GameBalance.Current.EndlessDepthsPerDifficultyTier))) : node.DifficultyTier;
+                Math.Min(5, EncounterDepth(map, node) / Math.Max(1, GameBalance.Current.EndlessDepthsPerDifficultyTier))) : node.DifficultyTier;
 
         private bool TryGetEncounterTeam(MapDefinition map, MapNodeDefinition node, out TrainerTeamMember[] team, out string error)
         {
             if (!IsEndlessSlot(map, node)) return node.TryGetTrainerTeam(out team, out error);
+            if (UsesInterconnectedPostgame(map))
+            {
+                team = InterconnectedTrainerTeam(map, node);
+                error = team.Length > 0 ? string.Empty : "This convergence needs an eligible Wild roster.";
+                return team.Length > 0;
+            }
             var roster = EndlessRoster(map, node);
             if (roster.Length == 0)
             {
@@ -153,13 +178,13 @@ namespace Aevareth.Adventure
                 !HasNodeEvent(map, node) || !TryGetEncounterTeam(map, node, out var team, out _)) return false;
             monster = team[0].Monster;
             level = team[0].Level;
-            stage = monster.GetEvolutionStage(level);
+            stage = monster.ResolveEvolutionStage(level, team[0].Stage);
             return true;
         }
 
         private bool ValidateEndlessEncounter(MapDefinition map, MapNodeDefinition node, string occurrence) =>
             !IsEndlessSlot(map, node) ? string.IsNullOrEmpty(occurrence) :
-                occurrence == EndlessOccurrenceId(map) && CanOfferEndlessSlot(map, node);
+                occurrence == EndlessOccurrenceId(map, node) && CanOfferEndlessSlot(map, node);
 
         private bool ValidateEndlessCheckpoint(MapDefinition map, MapNodeDefinition node, ItemBattleCheckpoint checkpoint)
         {
@@ -178,20 +203,46 @@ namespace Aevareth.Adventure
         private void CompleteEndlessSlot(WorldProgress updated, MapDefinition map, MapNodeDefinition node,
             int? coins = null, ItemGrant[] treasure = null, int crystals = 0)
         {
+            if (IsRegionalPostgameSlot(updated, map, node))
+            {
+                CompleteRegionalPostgameSlot(updated, map, node, coins, treasure, crystals);
+                return;
+            }
             var current = updated.Endless ?? new EndlessProgress(EndlessRunSeed(map), 0, 0, node.Id);
             if (current.HasResolvedSlot(node.Id)) return;
             updated.Endless = current.ResolveSlot(node.Id);
-            updated.AddCoins(coins ?? node.RewardCoins);
-            updated.AddCrystals(crystals);
-            if (node.Trigger == NodeTrigger.Treasure)
-                foreach (var reward in treasure ?? node.ChestItems) updated.GrantRewardItem(reward.ItemId, reward.Count);
+            GrantEndlessSlotRewards(updated, map, node, coins, treasure, crystals);
             if (node.Trigger == NodeTrigger.Boss)
             {
-                updated.GrantRewardItem(ItemIds.Prism(map.Element), GameBalance.Current.GuardianPrismReward);
                 int interval = GameBalance.Current.EndlessMilestoneDepths;
                 if (interval > 0 && ((long)current.Depth + 1) % interval == 0)
                     updated.AddCrystals(GameBalance.Current.WorldCompletionCrystalReward);
             }
+            if (UsesInterconnectedPostgame(map))
+            {
+                var world = updated.Endless.GetPostgameWorld(map.Id);
+                updated.Endless = updated.Endless.WithPostgameWorld(world.RecordObjectiveSlot(node.Id));
+                OnPostgameSlotResolved(updated, map, node);
+            }
+        }
+
+        private static void GrantEndlessSlotRewards(WorldProgress updated, MapDefinition map, MapNodeDefinition node,
+            int? coins, ItemGrant[] treasure, int crystals)
+        {
+            long coinReward = coins ?? node.RewardCoins;
+            if (updated.Endless?.PostgameActive == true)
+            {
+                var rules = GameBalance.Current;
+                int depth = map.IsEndless ? updated.Endless.Depth : updated.Endless.GetPostgameWorld(map.Id)?.GetSlot(node.Id).challengeDepth ?? 0;
+                int tier = Math.Min(5, depth / Math.Max(1, rules.EndlessDepthsPerDifficultyTier));
+                coinReward += (long)rules.PostgameCoinsPerDifficultyTier * tier;
+            }
+            updated.AddCoins((int)Math.Min(int.MaxValue, coinReward));
+            updated.AddCrystals(crystals);
+            if (node.Trigger == NodeTrigger.Treasure)
+                foreach (var reward in treasure ?? node.ChestItems) updated.GrantRewardItem(reward.ItemId, reward.Count);
+            if (node.Trigger == NodeTrigger.Boss)
+                updated.GrantRewardItem(ItemIds.Prism(map.Element), GameBalance.Current.GuardianPrismReward);
         }
     }
 }

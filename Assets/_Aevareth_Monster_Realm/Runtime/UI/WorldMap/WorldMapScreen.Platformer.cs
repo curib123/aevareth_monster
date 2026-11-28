@@ -25,7 +25,7 @@ namespace Aevareth.UI
         private readonly HashSet<string> _loadingCourses = new HashSet<string>(StringComparer.Ordinal);
         private MapNodeDefinition _passageInTransit;
 
-        internal enum PassageStatus { Ready, Locked, Unavailable, Crossing }
+        internal enum PassageStatus { Ready, Locked, Unavailable, Crossing, StartEndless }
 
         [SerializeField] private int _platformerCanvasSortingOrder = 100;
         private PlatformerAdventureView _platformerView;
@@ -56,10 +56,11 @@ namespace Aevareth.UI
         public bool CanOfferPlatformerCourse => _activeCourse != null && _session != null && _currentMap != null &&
             _activeCourse.SupportsLocation(_currentMap.Id, PlatformerLocationId(_currentMap));
 
-        private string PlatformerLocationId(MapDefinition map)
+        private string PlatformerLocationId(MapDefinition map, bool campaignCheckpoint = false)
         {
             if (map?.Nodes == null) return null;
-            string saved = _session?.Progress.GetCurrentNodeId(map.Id);
+            string saved = campaignCheckpoint ? _session?.Progress.GetCampaignCheckpointId(map.Id) :
+                _session?.Progress.GetCurrentNodeId(map.Id);
             if (!string.IsNullOrEmpty(saved))
             {
                 foreach (var node in map.Nodes) if (node != null && node.Id == saved) return saved;
@@ -210,7 +211,9 @@ namespace Aevareth.UI
             if (_passageInTransit == node) status = PassageStatus.Crossing;
             else if (_session.TryGetPortalArrival(_currentMap, node, destination, true, out var arrival, out _))
             {
-                if (CanEnterThroughPassage(destination, arrival.Id)) status = PassageStatus.Ready;
+                if (CanEnterThroughPassage(destination, arrival.Id))
+                    status = destination.IsEndless && _session.IsPostgameAdventureAvailable && !_session.IsPostgameAdventureActive
+                        ? PassageStatus.StartEndless : PassageStatus.Ready;
             }
             else if (convergence && !_session.ConvergenceBossResolved(_currentMap) || !_session.IsWorldUnlocked(destination) ||
                 !_session.Progress.HasCompleted(worldId, locationId) && !_session.CanReachPlatformerLocation(_currentMap, node, out _))
@@ -221,7 +224,13 @@ namespace Aevareth.UI
         internal bool TryUsePlatformerPassage(string worldId, string locationId)
         {
             if (!Application.isPlaying || !isActiveAndEnabled || !IsPlatformerOpen || !CanProcessPlatformerStory ||
-                _currentMap.Id != worldId || _session.HasPendingBattle || _session.Encounter != null) return false;
+                _currentMap.Id != worldId) return false;
+            string blocked = GetWorldTravelBlockedReason();
+            if (blocked.Length > 0)
+            {
+                ShowFeedback(blocked);
+                return false;
+            }
             var node = FindNode(locationId);
             var destination = PassageDestination(node);
             if (destination == null)
@@ -253,6 +262,12 @@ namespace Aevareth.UI
             _passageInTransit = null;
             _worldTravelRoutine = null;
             if (source != _currentMap || !IsPlatformerOpen || IsModalOpen || _isLoading) yield break;
+            string blocked = GetWorldTravelBlockedReason();
+            if (blocked.Length > 0)
+            {
+                ShowFeedback(blocked);
+                yield break;
+            }
             if (!_session.TryGetPortalArrival(source, node, destination, true, out var arrival, out string error))
             {
                 ShowFeedback(error);

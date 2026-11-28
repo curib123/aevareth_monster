@@ -254345,6 +254345,7 @@ MonoBehaviour:
     - gameplay-chest-002
     - gameplay-wild-005
     - gameplay-guide-001
+    - postgame-divine-001
   - Map: {fileID: 11400000, guid: 3a80b3760d269ec4ea782c40f7e8a330, type: 2}
     Template: {fileID: 8996247350732100569, guid: 91730493ce9d547488f2a4e0cad26349, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Terra Crown Badlands.unity
@@ -254355,6 +254356,7 @@ MonoBehaviour:
     - gameplay-chest-002
     - gameplay-wild-001
     - gameplay-wild-002
+    - postgame-divine-001
   - Map: {fileID: 11400000, guid: eb8504cc185cfd447abb4587342d589e, type: 2}
     Template: {fileID: 5571109002682810660, guid: 620be9ee46893634498fc61046be2b7b, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Tideglass Coast.unity
@@ -254373,6 +254375,7 @@ MonoBehaviour:
     - gameplay-wild-008
     - gameplay-chest-003
     - gameplay-wild-009
+    - postgame-divine-001
   - Map: {fileID: 11400000, guid: ffef030fe3106c443a8c3a77e1f92b8d, type: 2}
     Template: {fileID: 2889719112990100240, guid: 4c6a573a78e9de14ca2d61baf1db7913, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Emberfall Peaks.unity
@@ -254393,6 +254396,7 @@ MonoBehaviour:
     - gameplay-chest-003
     - gameplay-wild-009
     - gameplay-wild-010
+    - postgame-divine-001
   - Map: {fileID: 11400000, guid: 4ad7aee3142f3a44988f1c7cd9910e51, type: 2}
     Template: {fileID: 8066372028383164280, guid: dfc285be8c973ea44b7ae08f92fad154, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Zephyr Heights.unity
@@ -254415,6 +254419,7 @@ MonoBehaviour:
     - gameplay-chest-003
     - gameplay-wild-011
     - gameplay-wild-012
+    - postgame-divine-001
   - Map: {fileID: 11400000, guid: dd558f6faec1d2f4381642adb2a403fc, type: 2}
     Template: {fileID: 5667651415221490161, guid: cea8d339086e1b54f8752514e2b3f640, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Cedarheart Grove.unity

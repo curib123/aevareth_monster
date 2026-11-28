@@ -27,6 +27,16 @@ namespace Aevareth.Adventure
         { Chapter = chapter; Population = new GameplayPopulation(wilds, trainers, chests); }
     }
 
+    [Serializable]
+    public struct PostgameLevelBand
+    {
+        [Min(1)] public int FirstTier;
+        [Range(1, MonsterGrowth.MaxLevel)] public int MinimumLevel, MaximumLevel;
+
+        public PostgameLevelBand(int firstTier, int minimumLevel, int maximumLevel)
+        { FirstTier = firstTier; MinimumLevel = minimumLevel; MaximumLevel = maximumLevel; }
+    }
+
     [CreateAssetMenu(menuName="Aevareth/Game Balance")]
     public sealed class GameBalance : ScriptableObject
     {
@@ -90,6 +100,21 @@ namespace Aevareth.Adventure
         [Min(1)] public int EndlessDepthsPerDifficultyTier = 3;
         [Range(0, MonsterGrowth.MaxLevel)] public int EndlessMaximumLevelBonus = 10;
         [Min(0)] public int EndlessMilestoneDepths = 5;
+        [Tooltip("Enemy level ranges by challenge tier after activating the interconnected postgame.")]
+        public PostgameLevelBand[] PostgameLevelBands =
+        {
+            new PostgameLevelBand(1, 75, 90), new PostgameLevelBand(6, 85, 100),
+            new PostgameLevelBand(11, 95, 100), new PostgameLevelBand(21, 100, 100), new PostgameLevelBand(51, 100, 100)
+        };
+        [Min(0), Tooltip("How often compatible Wild families enter regional encounter pools. Zero disables invasions.")]
+        public int PostgameInvasionCycles = 4;
+        [Range(0, 100), Tooltip("Additional coins per postgame difficulty tier. The bonus caps at five tiers.")]
+        public int PostgameCoinsPerDifficultyTier = 8;
+        public PostgameObjective[] PostgameObjectiveRotation =
+        {
+            new PostgameObjective(NodeTrigger.Wild, 2, 55), new PostgameObjective(NodeTrigger.Trainer, 1, 65),
+            new PostgameObjective(NodeTrigger.Treasure, 1, 35), new PostgameObjective(NodeTrigger.Boss, 1, 90, 1)
+        };
         public int RenewalMaxHpPercent=15,RenewalMaximumHeal=30,RenewalDamagePercent=30;
         public float MinimumExperienceRatio=.30f,MaximumExperienceRatio=1.5f;
         public double CaptureBase=.28,CaptureHpBonus=.50,CaptureMatchMultiplier=1.22,CaptureResistancePenalty=.12;
@@ -152,7 +177,28 @@ namespace Aevareth.Adventure
             SuperbossChallengeCrystalReward>=LegendaryChallengeCrystalReward&&SuperbossChallengeCrystalReward<=1000&&
             WorldCompletionCrystalReward>=0&&WorldCompletionCrystalReward<=1000&&
             EvolutionTwo>=2&&EvolutionThree>EvolutionTwo&&TrainingBonusLevelOne>EvolutionThree&&TrainingBonusLevelTwo>TrainingBonusLevelOne&&TrainingBonusLevelTwo<=100&&
-            ValidWildEvolutionWeights(WildEvolutionStageWeights);
+            ValidWildEvolutionWeights(WildEvolutionStageWeights)&&ValidPostgameLevelBands()&&PostgameInvasionCycles>=0&&
+            PostgameCoinsPerDifficultyTier>=0&&PostgameCoinsPerDifficultyTier<=100;
+
+        public PostgameLevelBand PostgameLevelsForTier(int tier)
+        {
+            for (int i = PostgameLevelBands.Length - 1; i > 0; i--)
+                if (tier >= PostgameLevelBands[i].FirstTier) return PostgameLevelBands[i];
+            return PostgameLevelBands[0];
+        }
+
+        private bool ValidPostgameLevelBands()
+        {
+            if (PostgameLevelBands == null || PostgameLevelBands.Length == 0 || PostgameLevelBands[0].FirstTier != 1) return false;
+            int lastTier = 0;
+            foreach (var band in PostgameLevelBands)
+            {
+                if (band.FirstTier <= lastTier || band.MinimumLevel < 1 || band.MaximumLevel < band.MinimumLevel ||
+                    band.MaximumLevel > MonsterGrowth.MaxLevel) return false;
+                lastTier = band.FirstTier;
+            }
+            return true;
+        }
 
         public static bool ValidWildEvolutionWeights(int[] weights)
         {

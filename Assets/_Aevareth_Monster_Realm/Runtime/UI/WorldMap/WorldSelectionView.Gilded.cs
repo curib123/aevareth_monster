@@ -23,16 +23,19 @@ namespace Aevareth.UI
             if(!_gilded||_gildedDestinations.Length!=3)return;
             Button first=GetNode(_inspected!=null?_inspected:_current)?.Button;
             if(first==null&&_nodes.Length>0)first=_nodes[0].Button;
+            Button action = _enterButton != null && _enterButton.isActiveAndEnabled && _enterButton.interactable ? _enterButton : null;
             foreach(var node in _nodes)
             {
                 if(node==null||node.Button==null)continue;var nav=node.Button.navigation;nav.mode=Navigation.Mode.Explicit;
                 if(nav.selectOnLeft==null)nav.selectOnLeft=_gildedDestinations[0];
                 if(nav.selectOnRight==null)nav.selectOnRight=_gildedDestinations[2];
-                if(nav.selectOnDown==_enterButton||nav.selectOnDown==null)nav.selectOnDown=_gildedDestinations[1];
+                if (nav.selectOnDown == _enterButton || nav.selectOnDown == null || action != null && node.Map == _inspected)
+                    nav.selectOnDown = action != null && node.Map == _inspected ? action : _gildedDestinations[1];
                 if(nav.selectOnUp==null)nav.selectOnUp=_recenterButton!=null?_recenterButton:_gildedSettingsButton;node.Button.navigation=nav;
             }
-            Selectable upper=first;
+            Selectable upper=action != null ? action : first;
             for(int i=0;i<3;i++)GildedLink(_gildedDestinations[i],_gildedDestinations[(i+2)%3],_gildedDestinations[(i+1)%3],upper,first);
+            GildedLink(action, _gildedDestinations[0], _gildedDestinations[2], first, _gildedDestinations[1]);
             GildedLink(_recenterButton,_gildedProfileButton,_gildedSettingsButton,_gildedSettingsButton,first);
             GildedLink(_gildedProfileButton,_gildedDestinations[0],_gildedBagButton!=null?_gildedBagButton:_gildedSettingsButton,_gildedDestinations[0],first);
             GildedLink(_gildedBagButton,_gildedProfileButton,_gildedShopButton!=null?_gildedShopButton:_gildedSettingsButton,_gildedDestinations[0],first);

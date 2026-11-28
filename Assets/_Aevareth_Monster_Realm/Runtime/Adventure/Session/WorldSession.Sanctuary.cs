@@ -57,7 +57,8 @@ namespace Aevareth.Adventure
             if (Encounter.IsTrainer)
             {
                 if (!TryGetEncounterTeam(Encounter.Map, Encounter.Node, out var trainerTeam, out string error)) throw new InvalidOperationException(error);
-                if (trainerTeam[0].Monster.Id != Encounter.Enemy.Id || trainerTeam[0].Level != Encounter.Level)
+                if (trainerTeam[0].Monster.Id != Encounter.Enemy.Id || trainerTeam[0].Level != Encounter.Level ||
+                    trainerTeam[0].Monster.ResolveEvolutionStage(trainerTeam[0].Level, trainerTeam[0].Stage) != Encounter.Stage)
                     throw new InvalidOperationException("The trainer team changed before battle.");
                 var enemies = new List<BattleEnemyMember>();
                 for (int i = 0; i < trainerTeam.Length; i++)
@@ -67,7 +68,7 @@ namespace Aevareth.Adventure
                     enemies.Add(new BattleEnemyMember(member.Monster, member.Level,
                         GameBalance.Current.EnemyStats(Encounter.Map, Encounter.Node, member.Monster, member.Level, strategy, difficulty),
                         skillSeed, strategy, pending.DifficultyTier,
-                        stage:i == 0 ? Encounter.Stage : member.Monster.ResolveEvolutionStage(member.Level)));
+                        stage:member.Monster.ResolveEvolutionStage(member.Level, member.Stage)));
                 }
                 pending.ConfigureTrainerTeam(enemies);
             }

@@ -8,6 +8,13 @@ namespace Aevareth.Adventure
     public enum NodeVisitResult { Locked, Empty, Dialogue, Battle, Portal, Adventure }
     public enum NodeFacing { Forward, Backward, Left, Right }
     public enum WildRespawnPolicy { Legacy, Once, Revisit, Cooldown, RepeatableTraining }
+    public enum PostgameTrainerRole { Regular, Elite, ElementalSpecialist, DivineChallenger }
+    [Flags]
+    public enum PostgameRegenerationPolicy
+    {
+        None = 0, WorldRevisit = 1, Cooldown = 2, WorldBoss = 4, Convergence = 8,
+        WorldObjective = 16, Milestone = 32, RotatingEvent = 64
+    }
 
     [Serializable]
     public sealed class NodeStoryPhase
@@ -23,6 +30,7 @@ namespace Aevareth.Adventure
     {
         public MonsterDefinition Monster;
         [Range(1, MonsterGrowth.MaxLevel)] public int Level = 1;
+        [Range(0, MonsterGrowth.MaxEvolutionStage)] public int Stage;
     }
 
     [Serializable]
@@ -38,6 +46,9 @@ namespace Aevareth.Adventure
         public bool StandaloneGameplay;
         [Tooltip("In an endless world this site is generated and can be completed once per convergence depth.")]
         public bool EndlessGameplay;
+        [Tooltip("Reuse this campaign site's physical interaction in the interconnected postgame.")]
+        public bool PostgameGameplay;
+        public PostgameRegenerationPolicy PostgameRegeneration = PostgameRegenerationPolicy.Convergence;
         [Min(0)] public int EndlessMinimumDepth;
         [Range(0, 100)] public int EndlessSpawnChancePercent = 100;
         [Tooltip("Optional conditions for a standalone site's discovery or availability.")]
@@ -125,6 +136,8 @@ namespace Aevareth.Adventure
         public string AdventureId;
         public string[] AdventureRequiredFlags = Array.Empty<string>();
         public EnemyStrategy Strategy = EnemyStrategy.Balanced;
+        [Tooltip("Changes the generated trainer only during the interconnected postgame.")]
+        public PostgameTrainerRole PostgameRole;
         public int DifficultyTier;
         public float CaptureResistance = 1f;
         [FormerlySerializedAs("Legendary")] public bool RequiresCapture;
@@ -158,7 +171,13 @@ namespace Aevareth.Adventure
                     error = "Every trainer team member needs a valid monster and a level from 1 to " + MonsterGrowth.MaxLevel + ".";
                     return false;
                 }
-                resolved[i] = new TrainerTeamMember { Monster = member.Monster, Level = member.Monster.ResolveEncounterLevel(member.Level) };
+                int level = member.Monster.ResolveEncounterLevel(member.Level);
+                if (member.Stage != 0 && !member.Monster.CanRestoreWildEvolutionStage(level, member.Stage))
+                {
+                    error = "A trainer's configured form must be eligible at its encounter level.";
+                    return false;
+                }
+                resolved[i] = new TrainerTeamMember { Monster = member.Monster, Level = level, Stage = member.Stage };
             }
             team = resolved;
             return true;

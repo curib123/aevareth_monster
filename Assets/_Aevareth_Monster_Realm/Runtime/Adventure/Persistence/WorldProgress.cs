@@ -124,7 +124,11 @@ namespace Aevareth.Adventure
             return !string.IsNullOrEmpty(monsterId) && _seenMonsterIds.Contains(monsterId);
         }
 
-        public string GetCurrentNodeId(string mapId)
+        public string GetCurrentNodeId(string mapId) =>
+            Endless?.PostgameActive == true && Endless.GetPostgameWorld(mapId) is PostgameWorldProgress world
+                ? world.CheckpointId : GetCampaignCheckpointId(mapId);
+
+        public string GetCampaignCheckpointId(string mapId)
         {
             return !string.IsNullOrEmpty(mapId) && _currentNodes.TryGetValue(mapId, out string nodeId)
                 ? nodeId : string.Empty;
@@ -181,6 +185,11 @@ namespace Aevareth.Adventure
 
         internal void SetCurrentNode(string mapId, string nodeId)
         {
+            if (Endless?.PostgameActive == true && Endless.GetPostgameWorld(mapId) is PostgameWorldProgress world)
+            {
+                if (world.CheckpointId != nodeId) Endless = Endless.WithPostgameWorld(world.WithCheckpoint(nodeId));
+                return;
+            }
             _currentNodes[mapId] = nodeId;
         }
 

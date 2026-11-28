@@ -31,7 +31,7 @@ namespace Aevareth.Adventure
         internal long NextEncounterRespawnUtcTicks(MapDefinition map)
         {
             if (map == null) return 0;
-            long now = EncounterUtcNow, next = 0;
+            long now = EncounterUtcNow, next = NextPostgameRespawnUtcTicks(map, now);
             foreach (var node in map.Nodes ?? Array.Empty<MapNodeDefinition>())
             {
                 if (node == null || node.IsRetired || node.RespawnPolicy != WildRespawnPolicy.Cooldown ||

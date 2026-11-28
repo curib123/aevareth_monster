@@ -147,7 +147,14 @@ namespace Aevareth.Tests.EditMode
                         Assert.That(map.EncounterPool, Has.Length.EqualTo(122), path);
                     }
                     else Assert.That(ScenarioValidation.ValidateGameplayObjectives(catalog, worldId), Is.Empty, path);
-                    foreach (var kept in map.Nodes.Take(1).Concat(map.Nodes.Where(n => n.Trigger == NodeTrigger.Portal)))
+                    var portals = map.Nodes.Where(node => !node.IsRetired && node.Trigger == NodeTrigger.Portal).ToArray();
+                    if (chapter > 1)
+                        Assert.That(portals.Count(portal => portal.TargetWorldId == catalog.Worlds[chapter - 2].Id), Is.EqualTo(1),
+                            worldId + " needs one physical passage to the previous world.");
+                    if (chapter < catalog.Worlds.Length)
+                        Assert.That(portals.Count(portal => portal.TargetWorldId == catalog.Worlds[chapter].Id), Is.EqualTo(1),
+                            worldId + " needs one physical passage to the next world.");
+                    foreach (var kept in map.Nodes.Take(1).Concat(portals))
                         Assert.That(view.SupportsLocation(worldId, kept.Id), Is.True, worldId + "/" + kept.Id + " (entry or passage) must stay authored.");
                     var controls = fields.FindProperty("_controls").objectReferenceValue as PlatformerTouchControls;
                     Assert.That(controls, Is.Not.Null, path);
@@ -178,6 +185,9 @@ namespace Aevareth.Tests.EditMode
                         Assert.That(point.GetComponent<BoxCollider2D>().isTrigger, Is.True, context);
                         if (node.Trigger == NodeTrigger.Portal)
                         {
+                            var destination = catalog.Worlds.Single(world => world.Id == node.TargetWorldId);
+                            Assert.That(coldEntry.Invoke(owner, new object[] { destination, node.TargetNodeId }), Is.True,
+                                context + " needs a saved arrival in " + destination.Id);
                             Assert.That(pointFields.FindProperty("_passage").boolValue, Is.True, context);
                             Assert.That(point.RequiresTap, Is.True, context);
                             var artwork = pointFields.FindProperty("_tapArtwork").objectReferenceValue as SpriteRenderer;

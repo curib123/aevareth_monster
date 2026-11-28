@@ -108,10 +108,10 @@ namespace Aevareth.Editor
 
         private const ImportAssetOptions PopulationReloadOptions = ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport;
 
-        private static PopulationCourse[] ReadPopulationCourses()
+        private static PopulationCourse[] ReadPopulationCourses(string[] selectedWorldIds = null)
         {
             string requested = Environment.GetEnvironmentVariable("AEVARETH_AUTHOR_WORLD") ?? string.Empty;
-            var worldIds = requested.Split(',').Select(id => id.Trim()).ToArray();
+            var worldIds = selectedWorldIds ?? requested.Split(',').Select(id => id.Trim()).ToArray();
             var maps = RealmAdventureCatalog.Load()?.Worlds;
             if (maps == null || maps.Any(map => map == null || string.IsNullOrWhiteSpace(map.Id)) ||
                 maps.Select(map => map.Id).Distinct(StringComparer.Ordinal).Count() != maps.Length)

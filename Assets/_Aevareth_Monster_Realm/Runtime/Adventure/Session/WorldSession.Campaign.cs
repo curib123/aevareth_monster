@@ -46,7 +46,8 @@ namespace Aevareth.Adventure
         }
 
         internal bool IsCampaignBossEncounter(MapDefinition map, MapNodeDefinition node) =>
-            map?.IsEndless != true && CampaignWorldIndex(map) >= 0 && node != null && CampaignBoss(map) == node;
+            map?.IsEndless != true && CampaignWorldIndex(map) >= 0 && node != null && CampaignBoss(map) == node &&
+            !IsRegionalPostgameSlot(Progress, map, node);
 
         private bool TryGetCampaignLockedReason(MapDefinition map, WorldProgress progress, out string reason)
         {
@@ -108,10 +109,22 @@ namespace Aevareth.Adventure
 
         private void AdvanceEndlessConvergence(WorldProgress updated, MapDefinition map, string checkpointId)
         {
-            var previous = Progress.Endless;
-            int depth = (previous?.Depth ?? 0) + 1;
-            updated.Endless = new EndlessProgress(previous?.RunSeed ?? SkillLearning.Seed(Progress.SkillSeed, map.Id),
-                depth, Math.Max(previous?.BestDepth ?? 0, depth), checkpointId);
+            var previous = updated.Endless ?? new EndlessProgress(SkillLearning.Seed(Progress.SkillSeed, map.Id), 0, 0, checkpointId);
+            updated.Endless = previous.Advance(checkpointId);
+            if (!updated.Endless.PostgameActive) return;
+            var origin = updated.Endless.GetPostgameWorld(map.Id);
+            if (origin != null) updated.Endless = updated.Endless.WithPostgameWorld(origin.NextObjectiveRound());
+            int depth = updated.Endless.Depth;
+            int interval = GameBalance.Current.EndlessMilestoneDepths;
+            int rotation = GameBalance.Current.PostgameInvasionCycles;
+            foreach (var world in CampaignWorlds)
+            {
+                if (world == null || world.IsEndless) continue;
+                var reason = PostgameRegenerationPolicy.Convergence;
+                if (interval > 0 && depth % interval == 0) reason |= PostgameRegenerationPolicy.Milestone;
+                if (rotation > 0 && depth % rotation == 0) reason |= PostgameRegenerationPolicy.RotatingEvent;
+                RegeneratePostgameWorld(updated, world, reason, depth);
+            }
         }
 
         internal bool TrySaveEndlessCheckpoint(MapDefinition map, int runSeed, int depth, string checkpointId)

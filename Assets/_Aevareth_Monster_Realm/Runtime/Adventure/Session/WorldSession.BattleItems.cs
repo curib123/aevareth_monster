@@ -215,7 +215,7 @@ namespace Aevareth.Adventure
                 var member=saved[i];
                 int seed=i==0?SkillLearning.Seed(checkpoint.state.seed,team[i].Monster.Id):TrainerMemberSeed(checkpoint.state.seed,team[i].Monster.Id,i);
                 if(member==null||member.monsterId!=team[i].Monster.Id||member.level!=team[i].Level||
-                    (endless&&member.stage!=team[i].Monster.GetEvolutionStage(team[i].Level))||
+                    (endless&&member.stage!=team[i].Monster.ResolveEvolutionStage(team[i].Level,team[i].Stage))||
                     (member.strategy!=strategy&&!retainedVerdantStrategy)||member.difficultyTier!=difficulty||member.skillSeed!=seed)return false;
             }
             return true;

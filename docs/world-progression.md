@@ -124,6 +124,41 @@ bonus. Monster levels stay within the normal cap.
 
 The Atlas foundations use distinct floating continents. Psionic Crystal Nexus has inverted crystal formations and psychic orbits. Eclipse Eternum pairs a radiant sanctuary with a shadow landscape beneath an eclipse. Origin Realm connects contrasting elemental terrains around an ancient stone ring. The three transparent sprites were generated with the built-in image tool from those briefs in the existing painted isometric Atlas style and are saved in `Art/Worlds/Atlas/Continents/`.
 
+## Interconnected postgame
+
+Finish all 24 campaign worlds to unlock Endless Adventure. Enter through the
+Eclipse passage to Origin or choose **Enter Endless Adventure** on Origin's
+Atlas card. The existing passages join adjacent worlds in both directions, and
+the Atlas takes you directly to any unlocked course. **Return to Campaign** on
+Origin's card restores the campaign checkpoint. Battles, pending rewards, and
+travel in progress take priority over mode changes and world travel.
+
+Save version 26 retains independent checkpoints, encounter generations and
+objective receipts for each region. An unresolved site keeps its species, form, team and
+challenge tier through retreats, world changes and reloads. Configure
+`PostgameRegeneration` on each site to choose which visits, cooldowns, bosses,
+objectives, and convergence events can refresh it. Completed objectives use their
+own receipt. Encounters that refresh early still count toward those objectives.
+
+The interconnected mode uses `PostgameLevelBands` in `GameBalance` to choose
+enemy levels. Trainer roles, generated stages, team growth and strategy use
+the existing battle path and level cap. The ordinary native roster is read from
+`EncounterPool`. Optional compatible families in `PostgameRoster` can appear
+during invasions. `PostgameDivineRoster` is reserved for hidden encounters and
+Divine Challengers. Active regional Divine sites rotate through their eligible
+families and forms while respecting normal ownership and collection rules.
+
+`PostgameObjectiveRotation` sets regional challenge targets and rewards. A map can
+override the defaults. Coin, Crystal and treasure grants use the existing save
+transaction for the encounter or objective that earns them.
+
+Run `Plan Interconnected Postgame Content` in a scoped batch Editor to check
+saved passages, proposed sites and Divine coverage. `Author Interconnected
+Postgame Content` publishes the postgame settings and missing hidden sites on the
+registered courses. Tune the resulting sites on their map assets and in their
+saved scenes. Use `PostgameAdventureCoverageTests` and
+`InterconnectedPersistenceTests` to check generated populations and persistence.
+
 ## Authoring
 
 Use `Tools/Aevareth/Atlas/Apply Story Sequence` in a closed batch Editor with an explicit `AEVARETH_TEST_SESSION`. It projects the catalog order onto the saved maps, scenes, badges, trails and passage labels. Register a new course only when its saved scene and checkpoint bindings are ready. Run `AtlasStorySequenceTests` and the relevant journey tests after changing the sequence, course availability or completion milestones.

@@ -3,6 +3,20 @@ using UnityEngine;
 
 namespace Aevareth.Adventure
 {
+    [Serializable]
+    public struct PostgameObjective
+    {
+        public NodeTrigger Trigger;
+        [Min(1)] public int Count;
+        [Min(0)] public int Coins, Crystals;
+
+        public PostgameObjective(NodeTrigger trigger, int count, int coins, int crystals = 0)
+        { Trigger = trigger; Count = count; Coins = coins; Crystals = crystals; }
+
+        public bool IsValid => Count > 0 && Coins >= 0 && Crystals >= 0 &&
+            (Trigger == NodeTrigger.Wild || Trigger == NodeTrigger.Trainer || Trigger == NodeTrigger.Treasure || Trigger == NodeTrigger.Boss);
+    }
+
     [CreateAssetMenu(menuName = "Aevareth/Map", fileName = "Map")]
     public sealed class MapDefinition : ScriptableObject
     {
@@ -38,6 +52,12 @@ namespace Aevareth.Adventure
         [Tooltip("Encounter-only stat adjustments for named challenges. Owned companions keep their species stats.")]
         public EncounterStatBudget[] ChallengeBudgets = Array.Empty<EncounterStatBudget>();
         public MonsterDefinition[] EncounterPool = Array.Empty<MonsterDefinition>();
+        [Tooltip("Optional Wild roster used by generated postgame encounters. Empty retains this world's native pool.")]
+        public MonsterDefinition[] PostgameRoster = Array.Empty<MonsterDefinition>();
+        [Tooltip("Divine families eligible for hidden postgame discoveries and Divine Challengers in this world.")]
+        public MonsterDefinition[] PostgameDivineRoster = Array.Empty<MonsterDefinition>();
+        [Tooltip("Optional rotation of repeatable postgame objectives. Empty uses Game Balance defaults.")]
+        public PostgameObjective[] PostgameObjectiveRotation = Array.Empty<PostgameObjective>();
         public MapNodeDefinition[] Nodes = Array.Empty<MapNodeDefinition>();
         public MapRouteDefinition[] Routes = Array.Empty<MapRouteDefinition>();
         public MapRouteDefinition[] FieldRoutes = Array.Empty<MapRouteDefinition>();

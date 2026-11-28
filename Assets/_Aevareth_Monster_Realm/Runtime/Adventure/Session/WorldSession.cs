@@ -15,7 +15,7 @@ namespace Aevareth.Adventure
         private const int CampaignFoundationSaveVersion = 18;
         private const int MonsterFormSaveVersion = 19;
         private const int CampaignBossGateSaveVersion = 23;
-        public const int CurrentSaveVersion = 25;
+        public const int CurrentSaveVersion = 26;
 
         [Serializable]
         private sealed class ProgressData
@@ -381,11 +381,19 @@ namespace Aevareth.Adventure
                 return false;
             }
             WorldProgress updated = Progress.Copy();
-            if (updated.CurrentMapId != map.Id && !string.IsNullOrEmpty(updated.CurrentMapId))
-                updated.ClearWildDepletion(updated.CurrentMapId, worldChanged: true);
-            if (freshVisit) updated.ClearWildDepletion(map.Id);
+            bool postgameLanding = UsesInterconnectedPostgame(map) ||
+                freshVisit && map.IsEndless && CampaignWorldIndex(map) >= 0 && IsPostgameAdventureAvailable;
+            var landing = postgameLanding ? FindNode(map, GetPostgameEntryCheckpointId(map)) : GetCurrentNode(map);
+            if (postgameLanding && landing == null) return CommerceFail("This course cannot restore its saved postgame checkpoint.");
+            PreparePostgameArrival(updated, map, freshVisit);
+            if (updated.Endless?.PostgameActive != true)
+            {
+                if (updated.CurrentMapId != map.Id && !string.IsNullOrEmpty(updated.CurrentMapId))
+                    updated.ClearWildDepletion(updated.CurrentMapId, worldChanged: true);
+                if (freshVisit) updated.ClearWildDepletion(map.Id);
+            }
             updated.SetCurrentMap(map.Id);
-            MapNodeDefinition current = GetCurrentNode(map);
+            MapNodeDefinition current = landing;
             if (current != null)
             {
                 updated.SetCurrentNode(map.Id, current.Id);
@@ -412,7 +420,7 @@ namespace Aevareth.Adventure
             if (IsTravelling || Encounter != null || HasPendingBattle)
             { LastError = "Finish the current encounter before changing worlds."; return false; }
             WorldProgress updated = Progress.Copy();
-            updated.ClearWildDepletion(updated.CurrentMapId, worldChanged: true);
+            if (!IsPostgameAdventureActive) updated.ClearWildDepletion(updated.CurrentMapId, worldChanged: true);
             updated.SetCurrentMap(activeMaps[0].Id);
             MapNodeDefinition current = GetCurrentNode(activeMaps[0]);
             if (current != null) updated.SetCurrentNode(activeMaps[0].Id, current.Id);
@@ -503,6 +511,12 @@ namespace Aevareth.Adventure
         {
             ValidateNode(map, node);
             if (node.IsRetired || !node.HasValidRespawnPolicy) return false;
+            if (IsRegionalPostgameSlot(Progress, map, node))
+            {
+                if (!CanOfferEndlessSlot(map, node) || node.EndlessGameplay &&
+                    !ScenarioConditions.Evaluate(node.GameplayRequirements, Progress, _recoveryStarter, map.Id)) return false;
+                return node.Trigger != NodeTrigger.Wild || !node.RequiresCapture || EndlessDivineSpecies(map, node) != null;
+            }
             if (ScenariosEnabled && HasScenarioNodeEvent(map, node)) return true;
             if (!string.IsNullOrEmpty(node.ScenarioEncounterId)) return false;
             if (node.StandaloneGameplay && !ScenarioConditions.Evaluate(node.GameplayRequirements, Progress, _recoveryStarter, map.Id))
@@ -512,7 +526,8 @@ namespace Aevareth.Adventure
                 if (!CanOfferEndlessSlot(map, node)) return false;
                 if (node.Trigger != NodeTrigger.Wild || !node.RequiresCapture) return true;
                 var divine = EndlessDivineSpecies(map, node);
-                return divine != null && !Progress.HasAcquiredScenarioMonster(divine.Id, _recoveryStarter);
+                return divine != null && (UsesInterconnectedPostgame(map) ||
+                    !Progress.HasAcquiredScenarioMonster(divine.Id, _recoveryStarter));
             }
             if (IsStandaloneDivineChallenge(node) && Progress.HasAcquiredScenarioMonster(node.FixedMonster.Id, _recoveryStarter))
                 return false;
@@ -564,6 +579,7 @@ namespace Aevareth.Adventure
                 return configured != null && !configured.IsRetired ? configured : null;
             }
             if (IsEndlessSlot(map, node) && node.RequiresCapture) return EndlessDivineSpecies(map, node);
+            if (IsRegionalPostgameSlot(Progress, map, node)) return EndlessWildSpecies(map, node);
             if (node.FixedMonster != null)
                 return !node.FixedMonster.IsRetired && (node.FixedMonster.Kind == MonsterKind.Wild || IsStandaloneDivineChallenge(node))
                     ? node.FixedMonster : null;
@@ -583,6 +599,14 @@ namespace Aevareth.Adventure
         private static bool IsStandaloneDivineChallenge(MapNodeDefinition node) =>
             node.StandaloneGameplay && node.Trigger == NodeTrigger.Wild && node.RequiresCapture &&
             node.FixedMonster?.Kind == MonsterKind.Divine;
+
+        internal string GetCrossWorldTravelBlockedReason()
+        {
+            if (!string.IsNullOrEmpty(_loadError)) return _loadError;
+            if (HasPendingBattle) return "Resume the saved encounter before changing worlds.";
+            if (Encounter != null) return "Finish or cancel the current encounter before travelling.";
+            return IsTravelling ? "Wait until your companion reaches the current destination." : string.Empty;
+        }
 
         public bool TryUsePortal(MapDefinition source, MapNodeDefinition node, MapDefinition destination) =>
             TryUsePortal(source, node, destination, false);
@@ -609,11 +633,8 @@ namespace Aevareth.Adventure
                 error = "Reach the passage before travelling.";
                 return false;
             }
-            if (!string.IsNullOrEmpty(_loadError))
-            {
-                error = _loadError;
-                return false;
-            }
+            error = GetCrossWorldTravelBlockedReason();
+            if (error.Length > 0) return false;
             if (!CanReachPlatformerLocation(source, node, out error)) return false;
             if (convergence && !ConvergenceBossResolved(source))
             {
@@ -649,8 +670,8 @@ namespace Aevareth.Adventure
 
             WorldProgress updated = Progress.Copy();
             var phase = GetActiveStoryPhase(source, node);
-            if (ScenariosEnabled) updated.CompleteScenarioLocation(source.Id, node.Id);
-            else if (ExplorationContent) CompleteConfiguredNode(updated, source, node);
+            if (!IsPostgameAdventureActive && ScenariosEnabled) updated.CompleteScenarioLocation(source.Id, node.Id);
+            else if (!IsPostgameAdventureActive && ExplorationContent) CompleteConfiguredNode(updated, source, node);
             if (phase != null) updated.GrantStoryFlag(phase.GrantedStoryFlag);
             if (fromPlatformer)
             {
@@ -658,7 +679,9 @@ namespace Aevareth.Adventure
                 updated.SetCurrentNode(source.Id, node.Id);
                 if (previous != node) updated.SetFacing(source.Id, FacingBetween(source, previous, node));
             }
-            updated.ClearWildDepletion(source.Id, worldChanged: source.Id != destination.Id);
+            PreparePostgameArrival(updated, destination, source.Id != destination.Id);
+            if (updated.Endless?.PostgameActive != true)
+                updated.ClearWildDepletion(source.Id, worldChanged: source.Id != destination.Id);
             updated.SetCurrentMap(destination.Id);
             updated.SetCurrentNode(destination.Id, arrival.Id);
             if (IsEndlessConvergencePassage(source, node, destination, fromPlatformer))
@@ -718,6 +741,10 @@ namespace Aevareth.Adventure
         public string GetLockedReason(MapDefinition map, MapNodeDefinition node)
         {
             ValidateNode(map, node);
+            if (IsRegionalPostgameSlot(Progress, map, node))
+                return node.EndlessGameplay && !ScenarioConditions.Evaluate(node.GameplayRequirements, Progress, _recoveryStarter, map.Id)
+                    ? "Complete the discovery requirements for this location." : GetWorldLockedReason(map);
+            if (node.EndlessGameplay && !map.IsEndless) return "Enter the interconnected postgame to visit this location.";
             bool independent = node.StandaloneGameplay && IsStandaloneGameplayNode(map, node);
             if (ScenariosEnabled && (!independent || ScenarioOwnsNode(map, node))) return GetWorldLockedReason(map);
             if (independent && !ScenarioConditions.Evaluate(node.GameplayRequirements, Progress, _recoveryStarter, map.Id))
@@ -848,7 +875,8 @@ namespace Aevareth.Adventure
                 return false;
             }
             WorldProgress updated = Progress.Copy();
-            if (GetCurrentNode(_travelMap) != TravelTarget) updated.ClearWildDepletion(_travelMap.Id);
+            if (!IsPostgameAdventureActive && GetCurrentNode(_travelMap) != TravelTarget)
+                updated.ClearWildDepletion(_travelMap.Id);
             updated.SetCurrentMap(_travelMap.Id);
             updated.SetCurrentNode(_travelMap.Id, TravelTarget.Id);
             UpdateEndlessCheckpoint(updated, _travelMap, TravelTarget.Id);
@@ -876,6 +904,11 @@ namespace Aevareth.Adventure
             MapNodeDefinition node = FindNode(map, nodeId);
             if (node == null)
                 throw new ArgumentException("The selected location does not belong to this region.", nameof(nodeId));
+            if (IsRegionalPostgameSlot(Progress, map, node) && Progress.CurrentMapId != map.Id)
+            {
+                LastError = "Enter this postgame world before visiting its encounter.";
+                return NodeVisitResult.Locked;
+            }
             if (!node.HasValidRespawnPolicy)
             {
                 LastError = "This encounter has invalid respawn settings.";
@@ -921,7 +954,8 @@ namespace Aevareth.Adventure
                 return NodeVisitResult.Locked;
             }
             LastError = _loadError ?? string.Empty;
-            if (ScenarioOwnsNode(map, node)) return VisitScenarioNode(map, node);
+            if (!PreparePostgameInteraction(map, node)) return NodeVisitResult.Locked;
+            if (!IsEndlessSlot(map, node) && ScenarioOwnsNode(map, node)) return VisitScenarioNode(map, node);
             switch (node.Trigger)
             {
                 case NodeTrigger.None:
@@ -937,8 +971,8 @@ namespace Aevareth.Adventure
                 case NodeTrigger.Boss:
                     if (!TryGetEncounterTeam(map, node, out var trainerTeam, out string trainerError))
                         throw new InvalidOperationException(trainerError);
-                    Encounter = new EncounterContext(map, node, trainerTeam[0].Monster, trainerTeam[0].Level);
-                    if (IsEndlessSlot(map, node)) Encounter.EndlessOccurrenceId = EndlessOccurrenceId(map);
+                    Encounter = new EncounterContext(map, node, trainerTeam[0].Monster, trainerTeam[0].Level, savedStage: trainerTeam[0].Stage);
+                    if (IsEndlessSlot(map, node)) Encounter.EndlessOccurrenceId = EndlessOccurrenceId(map, node);
                     return NodeVisitResult.Battle;
                 case NodeTrigger.Wild:
                     var wild = GetWildPreview(map, node, seed);
@@ -961,7 +995,7 @@ namespace Aevareth.Adventure
             bool campaignMilestone = node.Id == map.CampaignCompletionNodeId && campaign;
             if (campaignMilestone && (Progress.CurrentMapId != map.Id || GetCurrentNode(map) != node || node.Trigger == NodeTrigger.Portal))
                 return CommerceFail("Reach the current chapter's completion location.");
-            if (ScenariosEnabled && node.Trigger != NodeTrigger.None && node.Trigger != NodeTrigger.Portal &&
+            if (ScenariosEnabled && !IsEndlessSlot(map, node) && node.Trigger != NodeTrigger.None && node.Trigger != NodeTrigger.Portal &&
                 (!standalone || ScenarioOwnsNode(map, node)))
                 return CommerceFail("Complete the current scenario action to resolve this location.");
             if (node.Trigger == NodeTrigger.Treasure)
@@ -969,6 +1003,7 @@ namespace Aevareth.Adventure
                 if (!ExplorationContent && !standalone) return CommerceFail("This chest is unavailable.");
                 if (standalone && (Progress.CurrentMapId != map.Id || GetCurrentNode(map) != node))
                     return CommerceFail("Reach this chest before opening it.");
+                if (!PreparePostgameInteraction(map, node)) return false;
                 if (IsEndlessSlot(map, node) && !IsGameplayLocationCompleted(Progress, map, node) && !HasNodeEvent(map, node))
                     return CommerceFail("This chest is unavailable in the current convergence.");
             }
@@ -1055,7 +1090,7 @@ namespace Aevareth.Adventure
             string completedBeat = null;
             if (victory)
             {
-                if (battle != null)
+                if (battle != null && !UsesInterconnectedPostgame(Encounter.Map))
                     updated.RecordGameplayBattle(Encounter.Map.Id, Encounter.Node.Id, Encounter.Enemy.Id, !Encounter.IsTrainer, captured);
                 if (!endless && scenarioEncounter == null && Encounter.Node.Trigger == NodeTrigger.Wild &&
                     Encounter.Node.RespawnPolicy == WildRespawnPolicy.Legacy)

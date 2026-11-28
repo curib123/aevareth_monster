@@ -17,6 +17,7 @@ namespace Aevareth.Tests.EditMode
         private MapDefinition[] _worlds;
         private RealmAdventureCatalog _fixtureCatalog;
         private MapDefinition _fixtureOrigin;
+        private MapDefinition _fixtureLegacyPredecessor;
 
         [SetUp]
         public void SetUp()
@@ -32,6 +33,7 @@ namespace Aevareth.Tests.EditMode
         public void TearDown()
         {
             if (_fixtureOrigin != null) Object.DestroyImmediate(_fixtureOrigin);
+            if (_fixtureLegacyPredecessor != null) Object.DestroyImmediate(_fixtureLegacyPredecessor);
             if (_fixtureCatalog != null) Object.DestroyImmediate(_fixtureCatalog);
             Directory.Delete(_directory, true);
         }
@@ -362,6 +364,10 @@ namespace Aevareth.Tests.EditMode
         public void MarkedEndlessSlotsClaimOncePerDepthAndRestoreTheExactBossTeam()
         {
             var origin = UseUnpublishedOrigin();
+            _fixtureLegacyPredecessor = Object.Instantiate(_worlds[23]);
+            _fixtureLegacyPredecessor.Nodes = _fixtureLegacyPredecessor.Nodes
+                .Where(node => node != null && !node.PostgameGameplay && !node.EndlessGameplay).ToArray();
+            _fixtureCatalog.Worlds = new[] { _fixtureLegacyPredecessor, origin };
             var gate = origin.Nodes.Single(node => node.Id == "convergence-gate");
             var wild = Slot("fixture-wild", NodeTrigger.Wild);
             var trainer = Slot("fixture-trainer", NodeTrigger.Trainer);

@@ -29,7 +29,7 @@ namespace Aevareth.Adventure
             if (!TryResolveWildForm(map, node, monster, out int level, out int stage))
                 throw new InvalidOperationException("The wild encounter needs a valid species, level and form configuration.");
             var encounter = new EncounterContext(map, node, monster, level, scenarioOccurrenceId, stage);
-            if (IsEndlessSlot(map, node)) encounter.EndlessOccurrenceId = EndlessOccurrenceId(map);
+            if (IsEndlessSlot(map, node)) encounter.EndlessOccurrenceId = EndlessOccurrenceId(map, node);
             return encounter;
         }
 
@@ -37,10 +37,16 @@ namespace Aevareth.Adventure
         {
             level = stage = 0;
             if (monster == null || monster.IsRetired || !monster.HasValidLevelPolicy || !node.HasValidWildFormConfiguration) return false;
-            if (node.GuaranteedWildEvolutionStage > 0 && monster != node.FixedMonster) return false;
+            bool postgame = IsEndlessSlot(map, node) && UsesInterconnectedPostgame(map);
+            if (!postgame && node.GuaranteedWildEvolutionStage > 0 && monster != node.FixedMonster) return false;
             level = monster.ResolveEncounterLevel(IsEndlessSlot(map, node) ? EndlessEncounterLevel(map, node) : node.Level);
-            stage = node.GuaranteedWildEvolutionStage > 0 ? node.GuaranteedWildEvolutionStage :
-                monster.RollWildEvolutionStage(level, WildEncounterSeed(map, node, "form"), node.WildEvolutionStageWeights);
+            if (postgame)
+            {
+                var cover = InterconnectedCoverage(map, node);
+                if (cover.Monster == monster && monster.CanRestoreWildEvolutionStage(level, cover.Stage)) stage = cover.Stage;
+            }
+            else stage = node.GuaranteedWildEvolutionStage;
+            if (stage == 0) stage = monster.RollWildEvolutionStage(level, WildEncounterSeed(map, node, "form"), node.WildEvolutionStageWeights);
             return true;
         }
 

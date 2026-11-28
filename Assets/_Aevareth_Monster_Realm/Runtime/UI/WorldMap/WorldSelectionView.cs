@@ -170,7 +170,7 @@ namespace Aevareth.UI
                 // Authored maps are assigned by the builder before the first open.
                 if (map == null) continue;
                 bool unlocked = IsUnlocked(map);
-                bool ready = _owner != null && _owner.CanEnterPlatformerWorld(map);
+                bool ready = _owner != null && _owner.CanSelectWorldFromAtlas(map);
                 string state = !unlocked ? "LOCKED" : !ready ? "COMING SOON" :
                     current != null && current.Id == map.Id ? "CURRENT" :
                     _session != null && _session.IsWorldCompleted(map) ? "COMPLETED" : "AVAILABLE";
@@ -206,7 +206,8 @@ namespace Aevareth.UI
                 _description.text = showsConvergenceGuide || string.IsNullOrWhiteSpace(map.Description) ? map.Subtitle : map.Description;
             }
             bool unlocked = IsUnlocked(map);
-            bool ready = _owner != null && _owner.CanEnterPlatformerWorld(map);
+            bool ready = _owner != null && _owner.CanSelectWorldFromAtlas(map);
+            bool postgameHub = IsPostgameHub(map);
             if (_status != null)
             {
                 bool completed = unlocked && !map.IsEndless && _session != null && _session.IsWorldCompleted(map);
@@ -225,9 +226,12 @@ namespace Aevareth.UI
             }
             if (_enterButton != null)
             {
-                _enterButton.interactable = unlocked && ready && _available;
+                if (_gilded) _enterButton.gameObject.SetActive(postgameHub);
+                _enterButton.interactable = _available && CanUseAtlasAction(map);
                 Text label = _enterButton.GetComponentInChildren<Text>(true);
-                if (label != null) label.text = !unlocked ? "WORLD LOCKED" : ready ? "EXPLORE WORLD" : "COMING SOON";
+                if (label != null)
+                    label.text = postgameHub ? (_session.IsPostgameAdventureActive ? "Return to Campaign" : "Enter Endless Adventure") :
+                        !unlocked ? "WORLD LOCKED" : ready ? "EXPLORE WORLD" : "COMING SOON";
             }
             int discovered = 0;
             for (int i = 0; i < _portraits.Length; i++)
@@ -237,7 +241,7 @@ namespace Aevareth.UI
                 if (seen) discovered++;
                 if (_portraits[i] != null)
                 {
-                    if (_gilded) _portraits[i].transform.parent.gameObject.SetActive(!showsConvergenceGuide);
+                    if (_gilded) _portraits[i].transform.parent.gameObject.SetActive(!showsConvergenceGuide && !postgameHub);
                     _portraits[i].sprite = monster != null ? monster.Front : null;
                     _portraits[i].enabled = monster != null && monster.Front != null;
                     _portraits[i].color = seen ? Color.white : Color.black;
@@ -256,8 +260,21 @@ namespace Aevareth.UI
         {
             if (!_available || map == null || _owner == null) return;
             Inspect(map);
+            if (IsPostgameHub(map) && !_session.IsPostgameAdventureActive && _enterButton != null)
+            {
+                if (EventSystem.current != null && _enterButton.interactable)
+                    EventSystem.current.SetSelectedGameObject(_enterButton.gameObject);
+                return;
+            }
             _owner.SelectWorld(map.Id);
         }
+
+        private bool IsPostgameHub(MapDefinition map) => map?.IsEndless == true && _session != null &&
+            (_session.IsPostgameAdventureActive || _session.IsPostgameAdventureAvailable);
+
+        private bool CanUseAtlasAction(MapDefinition map) => _owner != null && map != null &&
+            (IsPostgameHub(map) && _session.IsPostgameAdventureActive ? _owner.CanReturnToCampaignFromAtlas() :
+                IsUnlocked(map) && _owner.CanSelectWorldFromAtlas(map));
 
         public void Close() => gameObject.SetActive(false);
         public void SetInteraction(bool available)
@@ -269,8 +286,7 @@ namespace Aevareth.UI
             if(_gildedShopButton!=null)_gildedShopButton.interactable=available;
             if (_homeButton != null) _homeButton.interactable = available;
             if (_companionsButton != null) _companionsButton.interactable = available;
-            if (_enterButton != null) _enterButton.interactable = available && _inspected != null && IsUnlocked(_inspected) &&
-                _owner != null && _owner.CanEnterPlatformerWorld(_inspected);
+            if (_enterButton != null) _enterButton.interactable = available && CanUseAtlasAction(_inspected);
             if (_recenterButton != null) _recenterButton.interactable=available;
             if (_worldScroll != null) _worldScroll.enabled = available && !_walking;
             ConfigureGildedNavigation();
@@ -363,7 +379,12 @@ namespace Aevareth.UI
                     return "LOCKED  /  Defeat the guardian of " + node.Map.DisplayName + " to enter.";
             return "LOCKED  /  Complete the previous world's guardian to enter.";
         }
-        private void EnterInspected() => Choose(_inspected);
+        private void EnterInspected()
+        {
+            if (!_available || _owner == null || _inspected == null) return;
+            if (IsPostgameHub(_inspected) && _session.IsPostgameAdventureActive) _owner.ReturnToCampaignFromAtlas();
+            else _owner.SelectWorld(_inspected.Id);
+        }
         private void Home() { if (_available && _owner != null) _owner.GoHome(); }
         private void Companions() { if (_available && _owner != null) _owner.OpenCompanions(); }
 

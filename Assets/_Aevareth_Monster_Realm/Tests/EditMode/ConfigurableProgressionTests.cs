@@ -61,6 +61,23 @@ namespace Aevareth.Tests.EditMode
             finally { Object.DestroyImmediate(map); }
         }
 
+        [TestCase(1, 75, 90)]
+        [TestCase(5, 75, 90)]
+        [TestCase(6, 85, 100)]
+        [TestCase(10, 85, 100)]
+        [TestCase(11, 95, 100)]
+        [TestCase(21, 100, 100)]
+        [TestCase(51, 100, 100)]
+        public void PostgameDifficultyUsesTheAuthoredBandAndKeepsTheNormalLevelCap(int tier, int minimum, int maximum)
+        {
+            var rules = Resources.Load<GameBalance>(GameBalance.ResourcePath);
+            var band = rules.PostgameLevelsForTier(tier);
+            Assert.That((band.MinimumLevel, band.MaximumLevel), Is.EqualTo((minimum, maximum)));
+            Assert.That(rules.IsValid, Is.True);
+            _rules.PostgameLevelBands[0] = new PostgameLevelBand(1, 75, MonsterGrowth.MaxLevel + 1);
+            Assert.That(_rules.IsValid, Is.False);
+        }
+
         [TestCase(1, 0)] [TestCase(2, 34)] [TestCase(3, 82)] [TestCase(10, 817)]
         [TestCase(20, 3115)] [TestCase(40, 12379)] [TestCase(80, 51578)] [TestCase(100, 82656)]
         public void DefaultCurveKeepsExistingEarnedLevels(int level, int threshold)

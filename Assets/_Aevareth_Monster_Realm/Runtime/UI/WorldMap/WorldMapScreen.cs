@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Aevareth.Adventure;
 using Aevareth.Core;
+using Aevareth.Core.Advertising;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -411,30 +412,62 @@ namespace Aevareth.UI
             return null;
         }
 
-        public bool SelectWorld(string id)
+        public bool SelectWorld(string id) => StartAtlasTravel(id, false);
+
+        internal bool ReturnToCampaignFromAtlas() => StartAtlasTravel(_session?.PostgameCampaignReturnWorldId, true);
+
+        private string GetWorldTravelBlockedReason()
+        {
+            string reason = _session.GetCrossWorldTravelBlockedReason();
+            if (reason.Length > 0) return reason;
+            return AdvertisingService.Instance != null && AdvertisingService.Instance.PendingReward
+                ? "Wait for the pending reward to finish saving." : string.Empty;
+        }
+
+        internal bool CanReturnToCampaignFromAtlas()
+        {
+            if (_session?.IsPostgameAdventureActive != true) return false;
+            var destination = FindWorld(_session.PostgameCampaignReturnWorldId);
+            return destination != null && _session.IsWorldUnlocked(destination) &&
+                CanEnterPlatformerWorldAt(destination, AtlasDestinationCheckpoint(destination, true));
+        }
+
+        internal bool CanSelectWorldFromAtlas(MapDefinition destination) => destination != null &&
+            CanEnterPlatformerWorldAt(destination, AtlasDestinationCheckpoint(destination, false));
+
+        private string AtlasDestinationCheckpoint(MapDefinition map, bool returnToCampaign)
+        {
+            if (!returnToCampaign && map?.IsEndless == true && _session?.IsPostgameAdventureAvailable == true &&
+                !_session.IsPostgameAdventureActive)
+                return _session.GetPostgameEntryCheckpointId(map);
+            return PlatformerLocationId(map, campaignCheckpoint: returnToCampaign);
+        }
+
+        private bool StartAtlasTravel(string id, bool returnToCampaign)
         {
             if (!Application.isPlaying || !isActiveAndEnabled || _isLoading || IsTravelling || IsModalOpen ||
                 _session == null || _worldSelection == null || !IsWorldSelectionOpen) return false;
-            if (_session.HasPendingBattle || _session.Encounter != null)
+            string reason = GetWorldTravelBlockedReason();
+            if (reason.Length > 0)
             {
-                ShowFeedback("Finish the current battle before travelling.");
+                ShowFeedback(reason);
                 return false;
             }
             var destination = FindWorld(id);
             if (destination == null) { ShowFeedback("This world is unavailable."); return false; }
-            _worldSelection.Inspect(destination);
+            if (!returnToCampaign) _worldSelection.Inspect(destination);
             if (!_session.IsWorldUnlocked(destination))
             {
                 ShowFeedback(_session.GetWorldLockedReason(destination));
                 return false;
             }
-            if (!CanEnterPlatformerWorld(destination))
+            if (returnToCampaign ? !CanReturnToCampaignFromAtlas() : !CanSelectWorldFromAtlas(destination))
             {
                 ShowFeedback("This platform adventure is not available yet. Your saved progress is preserved.");
                 return false;
             }
             _worldTravelOrigin = _worldSelection.AvatarPosition;
-            _worldTravelRoutine = StartCoroutine(TravelToWorld(destination));
+            _worldTravelRoutine = StartCoroutine(TravelToWorld(destination, returnToCampaign));
             return true;
         }
 
@@ -455,7 +488,7 @@ namespace Aevareth.UI
             SetTravelControls(true);
         }
 
-        private IEnumerator TravelToWorld(MapDefinition destination)
+        private IEnumerator TravelToWorld(MapDefinition destination, bool returnToCampaign)
         {
             SetTravelControls(false);
             _worldSelection.SetWalking(true);
@@ -480,22 +513,24 @@ namespace Aevareth.UI
                 yield return null;
             }
             yield return LoadPlatformerCourse(destination);
-            string savedLocation = PlatformerLocationId(destination);
-            if (!TryGetReadyCourse(destination, savedLocation, out _) || GetComponent<Canvas>() == null)
+            string savedLocation = AtlasDestinationCheckpoint(destination, returnToCampaign);
+            string error = GetWorldTravelBlockedReason();
+            bool ready = !_isLoading && !IsModalOpen && IsWorldSelectionOpen && error.Length == 0 &&
+                TryGetReadyCourse(destination, savedLocation, out _) && GetComponent<Canvas>() != null;
+            if (!ready)
             {
                 _worldTravelRoutine = null;
                 _worldSelection.SetFade(0f);
                 _worldSelection.SetAvatarPosition(_worldTravelOrigin);
                 SetTravelControls(true);
-                ShowFeedback("This platform adventure could not load. Your saved progress is preserved.");
+                ShowFeedback(error.Length == 0 ? "This platform adventure could not load. Your saved progress is preserved." : error);
                 _worldSelection.RestoreFocus(destination);
                 yield break;
             }
             bool committed = false;
-            string error = string.Empty;
             try
             {
-                committed = _session.TryEnterWorld(destination);
+                committed = returnToCampaign ? _session.TryLeavePostgameAdventure(destination) : _session.TryEnterWorld(destination);
                 error = _session.LastError;
             }
             catch (Exception exception) { error = "This world could not open: " + exception.Message; }
@@ -693,6 +728,8 @@ namespace Aevareth.UI
         private void ShowDialogue()
         {
             string dialogue = _session.GetNodeDialogue(_currentMap, _pendingNode);
+            if (_session.IsPostgameAdventureActive && _pendingNode.Id == "gameplay-guide-001")
+                dialogue = "Each world has its own challenge. Follow the passages to find different Divine encounters.";
             string player = AppRoot.Instance != null ? AppRoot.Instance.Profile.CharacterName : "Traveler";
             if (string.IsNullOrWhiteSpace(player)) player = "Traveler";
             if (_storyDialogue == null) { ShowFeedback("The dialogue presentation is unavailable. Your progress is preserved."); return; }
@@ -723,8 +760,11 @@ namespace Aevareth.UI
                 if (_storyDialogue.IsOpen) return;
                 _battleRecoveryRequired = false;
                 string name = encounter.Enemy.GetFormName(encounter.Stage);
+                string starter = AppRoot.Instance != null ? AppRoot.Instance.Profile.StarterId : null;
+                bool ownedDivine = _session.IsPostgameAdventureActive && encounter.Enemy.Kind == MonsterKind.Divine &&
+                    _session.Progress.HasAcquiredScenarioMonster(encounter.Enemy.Id, starter);
                 string introduction = encounter.Enemy.Kind == MonsterKind.Divine
-                    ? "Level " + encounter.Level + "\nA hidden Divine. Weaken it, then use a Prism."
+                    ? "Level " + encounter.Level + (ownedDivine ? "\nA Divine rematch." : "\nA hidden Divine. Weaken it, then use a Prism.")
                     : "A wild " + name + " appeared!  Level " + encounter.Level +
                         ". Prepare for battle or try to capture this companion.";
                 _storyDialogue.Open(new[] { new DialogueLine { Speaker = name,
@@ -751,14 +791,16 @@ namespace Aevareth.UI
             }
             bool boss = encounter.Node.Trigger == NodeTrigger.Boss;
             bool campaignBoss = _session.IsCampaignBossEncounter(encounter.Map, encounter.Node);
+            bool postgame = _session.IsPostgameAdventureActive && _session.IsEndlessGameplayLocation(encounter.Map, encounter.Node);
             if (_storyDialogue == null) { ShowFeedback("The encounter dialogue is unavailable. Your progress is preserved."); return; }
             if (_storyDialogue.IsOpen) return;
             _battleRecoveryRequired = false;
             var card = new DialogueLine {
-                Speaker = boss ? encounter.Node.Title : "A trainer awaits",
+                Speaker = boss ? encounter.Node.Title : postgame ? PostgameTrainerTitle(encounter.Node.PostgameRole) : "A trainer awaits",
                 Portrait = encounter.Enemy.GetFrontForStage(encounter.Stage),
                 Text = encounter.Enemy.GetFormName(encounter.Stage) + "  /  LEVEL " + encounter.Level + "\n" +
                     (campaignBoss ? "Defeat the world boss and finish your main objectives to unlock the next world." :
+                    boss && postgame && encounter.Map.IsEndless ? "Defeat the Champion to open the convergence gate." :
                     boss ? "Prepare for a boss battle." : "Ready for a trainer battle?") + FirstBattleGuidance() };
             // A Guardian speaks first when its story step is the active one; its words and the battle prompt are one conversation.
             var conversation = new List<DialogueLine>();
@@ -770,6 +812,14 @@ namespace Aevareth.UI
                 cancelled: () => CancelEncounterDialogue(encounter));
             _session.RecordEncounterSeen();
         }
+
+        private static string PostgameTrainerTitle(PostgameTrainerRole role) => role switch
+        {
+            PostgameTrainerRole.Elite => "Elite Trainer",
+            PostgameTrainerRole.ElementalSpecialist => "Elemental Specialist",
+            PostgameTrainerRole.DivineChallenger => "Divine Challenger",
+            _ => "Trainer"
+        };
 
         private void ShowScenarioEncounter(EncounterContext encounter)
         {
