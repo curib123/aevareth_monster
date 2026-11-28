@@ -205,12 +205,31 @@ namespace Aevareth.Editor
                 bool changed=RestyleCatalog(inventory.DedicatedShop,theme,true);
                 changed|=RestyleCatalog(inventory,theme,false);
                 changed|=AuthorInventorySort(inventory,theme);
+                changed|=FitCommerceHeaderWallets(root);
                 if(!changed){Debug.Log("CATALOG_PRESENTATION is already authored; tune it in the Inspector.");return;}
                 if(PrefabUtility.SaveAsPrefabAsset(root,PrefabPath)==null)throw new InvalidOperationException("Could not save the Shop and Inventory presentation.");
             }
             finally{PrefabUtility.UnloadPrefabContents(root);}
             AssetDatabase.SaveAssets();
             Debug.Log("CATALOG_PRESENTATION authored the Shop and Inventory categories and feedback.");
+        }
+
+        private static bool FitCommerceHeaderWallets(GameObject root)
+        {
+            var header = root.transform.Find("Commerce Portrait/Shared Commerce Header");
+            var coin = (RectTransform)header.Find("Real Coin Wallet");
+            var crystal = (RectTransform)header.Find("Crystal Wallet");
+            var bag = (RectTransform)header.Find("Commerce Bag");
+            if (crystal.anchorMax.x <= bag.anchorMin.x) return false;
+            var avatar = (RectTransform)header.Find("Commerce Avatar");
+            const float gap = .01f;
+            float left = avatar.anchorMax.x + gap, right = bag.anchorMin.x - gap;
+            float middle = (left + right) * .5f;
+            CommerceUi.Region(coin, left, coin.anchorMin.y, middle - gap * .5f, coin.anchorMax.y);
+            CommerceUi.Region(crystal, middle + gap * .5f, crystal.anchorMin.y, right, crystal.anchorMax.y);
+            coin.GetComponent<Image>().raycastTarget = false;
+            crystal.GetComponent<Image>().raycastTarget = false;
+            return true;
         }
 
         internal static bool RestyleCatalog(InventoryShopView view,CommerceUiTheme theme,bool shop)

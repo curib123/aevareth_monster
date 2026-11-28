@@ -24,6 +24,20 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitFor(() => !button.gameObject.activeInHierarchy, button.name + " finishes closing.");
         }
 
+        [UnityTest]
+        public IEnumerator ReopenedWalletImmediatelyShowsTheCurrentBalance()
+        {
+            yield return LoadScene(HomePath);
+            var world = AppRoot.Instance.World;
+            var label = CurrentVisibleUi<Text>("Celestial Coin Balance");
+            var header = label.GetComponentInParent<CelestialHeader>();
+            Assert.That(label.text, Is.EqualTo(world.Progress.Coins.ToString()));
+            header.gameObject.SetActive(false);
+            Assert.That(world.TryClaimPeriodicReward(PeriodicRewardKind.Daily, "wallet-while-hidden"), Is.True, world.LastError);
+            header.gameObject.SetActive(true);
+            Assert.That(label.text, Is.EqualTo(world.Progress.Coins.ToString()), "The first visible frame shows the saved total.");
+        }
+
         [UnityTest] public IEnumerator CommerceHomeBagPurchasesThenReopensSavedInventoryWithoutChangingIdentity()
         {
             _keyboard=InputSystem.AddDevice<Keyboard>();File.WriteAllText(WorldPath,"{\"version\":11,\"coins\":200}");yield return LoadScene(HomePath);

@@ -84,7 +84,7 @@ existing names and bindings, and refuses to rerun once applied so Inspector tuni
 | `CommerceShellBuilder.WireCrystalWalletBalances` | Commerce header Crystal Wallet binding in Home and World Map |
 | `PeriodicRewardsAuthoring.AuthorVictoryPresentation` | Rewards panel in the Home scene |
 | `CommerceShellBuilder.AuthorPremiumDrawPresentation` | Draw card in `CommerceShell.prefab` |
-| `CommerceShellBuilder.AuthorPremiumCatalogPresentation` | Shop and Inventory categories and feedback in `CommerceShell.prefab` |
+| `CommerceShellBuilder.AuthorPremiumCatalogPresentation` | Shop and Inventory categories, Inventory sort control, purchase feedback and wallet spacing in `CommerceShell.prefab` |
 
 ```powershell
 $env:AEVARETH_TEST_SESSION = 'premium-ui-' + [guid]::NewGuid().ToString('N')

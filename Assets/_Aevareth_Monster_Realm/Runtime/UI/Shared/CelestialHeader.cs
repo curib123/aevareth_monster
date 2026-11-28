@@ -28,7 +28,14 @@ namespace Aevareth.UI
         private int _lastCoinBalance = int.MinValue, _lastCrystalBalance = int.MinValue;
         private AevarethRollingNumber _coinRoll, _crystalRoll;
         private Sprite _lastAvatar;
-        private void OnEnable() { Bind(); RefreshAvatar(); RefreshBalances(); }
+        private void OnEnable()
+        {
+            _coinRoll.Reset();
+            _crystalRoll.Reset();
+            Bind();
+            RefreshAvatar();
+            RefreshBalances();
+        }
         private void OnDisable() => Unbind();
         private void Bind()
         {

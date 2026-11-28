@@ -51,6 +51,15 @@ namespace Aevareth.Tests.EditMode
             Assert.That(crystals, Is.Not.Null, "A visible Crystal Wallet must show its saved balance, never an empty socket.");
             Assert.That(crystals.name, Is.EqualTo("Saved Crystal Balance"));
             Assert.That(crystals.transform.parent.name, Is.EqualTo("Crystal Wallet"));
+            RectTransform Control(string field) => (RectTransform)((Button)fields.FindProperty(field).objectReferenceValue).transform;
+            var coin = (RectTransform)coins.transform.parent;
+            var crystal = (RectTransform)crystals.transform.parent;
+            var headerParts = new[] { Control("_avatar"), coin, crystal, Control("_bag"), Control("_shop"), Control("_gear") };
+            for (int i = 1; i < headerParts.Length; i++)
+                Assert.That(headerParts[i].anchorMin.x, Is.GreaterThan(headerParts[i - 1].anchorMax.x),
+                    headerParts[i].name + " should have its own space in the header.");
+            foreach (var wallet in new[] { coin, crystal })
+                Assert.That(wallet.GetComponent<Image>().raycastTarget, Is.False, wallet.name);
         }
 
         [Test]
