@@ -40,6 +40,60 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void EveryCampaignWorldHasShortGodMonDialogue()
+        {
+            var catalog = Resources.Load<StoryDialogueCatalog>(StoryDialogueCatalog.ResourcePath);
+            foreach (var world in _worlds.Where(world => !world.IsEndless))
+            {
+                var lines = catalog.Resolve("godmon/chapter/" + world.Id, null, null, null);
+                Assert.That(lines.Length, Is.EqualTo(1), world.Id);
+                Assert.That(lines[0].Speaker, Is.EqualTo("Lira"), world.Id);
+                Assert.That(lines[0].Text.Length, Is.InRange(20, 220), world.Id);
+            }
+        }
+
+        [Test]
+        public void PresentationReceiptsPersistWithoutChangingWorldOrRewardState()
+        {
+            const string receipt = "first-atlas";
+            var session = Open();
+            Assert.That(Invoke(session, "TryAcknowledgeAdventurePresentation", "not a valid identifier"), Is.False);
+            Assert.That(File.Exists(_path), Is.False);
+            Assert.That(Invoke(session, "TryAcknowledgeAdventurePresentation", receipt), Is.True, session.LastError);
+            session = Open();
+            Assert.That(Invoke(session, "HasAdventurePresentation", receipt), Is.True);
+            Assert.That(session.Progress.CurrentMapId, Is.Empty);
+            Assert.That(session.Progress.CompletedNodes, Is.Empty);
+            Assert.That(session.Progress.Coins, Is.Zero);
+            Assert.That(session.Progress.Crystals, Is.Zero);
+            Assert.That(session.IsWorldUnlocked(_worlds[1]), Is.False);
+            string saved = File.ReadAllText(_path);
+            Assert.That(Invoke(session, "TryAcknowledgeAdventurePresentation", receipt), Is.True);
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(saved));
+        }
+
+        [Test]
+        public void FirstArrivalStaysPendingAcrossReloadAndDoesNotReplayOnAVisit()
+        {
+            var verdant = _worlds[0];
+            var session = Open();
+            Assert.That(Invoke(session, "HasPendingRealmArrival", verdant), Is.False);
+            Assert.That(session.TryEnterWorld(verdant), Is.True, session.LastError);
+            session = Open();
+            Assert.That(Invoke(session, "HasPendingRealmArrival", verdant), Is.True);
+            Assert.That(Invoke(session, "TryAcknowledgeAdventurePresentation", "first-visit-" + verdant.Id), Is.True, session.LastError);
+            session = Open();
+            Assert.That(session.TryEnterWorld(verdant), Is.True, session.LastError);
+            Assert.That(Invoke(session, "HasPendingRealmArrival", verdant), Is.False);
+
+            File.WriteAllText(_path, "{\"version\":22,\"currentMapId\":\"verdant-reach\"}");
+            var returningSession = Open();
+            Assert.That(returningSession.TryEnterWorld(verdant), Is.True, returningSession.LastError);
+            Assert.That(Invoke(returningSession, "HasPendingRealmArrival", verdant), Is.False,
+                "An already visited world in an existing save has no pending first arrival.");
+        }
+
+        [Test]
         public void EveryChapterRequiresAnAuthoritativeBossVictoryBeforeItsForwardPassage()
         {
             var session = Open();

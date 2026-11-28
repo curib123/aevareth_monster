@@ -6,6 +6,9 @@ namespace Aevareth.Adventure
 {
     public sealed partial class WorldSession
     {
+        private const string EndlessWelcomeEarnedFlag = "endless-welcome-earned";
+        internal bool HasEarnedEndlessWelcome => Progress.HasStoryFlag(EndlessWelcomeEarnedFlag);
+
         public bool IsPostgameAdventureActive => Progress.Endless?.PostgameActive == true;
         public string PostgameCampaignReturnWorldId => Progress.Endless?.CampaignReturnWorldId ?? string.Empty;
         public bool IsPostgameAdventureAvailable
@@ -70,6 +73,7 @@ namespace Aevareth.Adventure
                         world.IsEndless ? previous.CheckpointId : null)).ToArray();
                 string returnWorld = CampaignWorlds.Any(world => world.Id == from && !world.IsEndless) ? from : CampaignWorlds[0].Id;
                 updated.Endless = previous.SetPostgameMode(true, returnWorld, worlds);
+                if (worlds != null) updated.GrantStoryFlag(EndlessWelcomeEarnedFlag);
             }
             var entering = updated.Endless?.PostgameActive == true && !map.IsEndless ? updated.Endless.GetPostgameWorld(map.Id) : null;
             if (entering != null && entering.InitialVisitUtcTicks == 0)

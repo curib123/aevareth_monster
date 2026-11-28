@@ -233,6 +233,7 @@ namespace Aevareth.UI
 
         private void LateUpdate()
         {
+            TryPresentAdventureGuide();
             if (_progression == null || _progression.IsPlaying) return;
             if (_progression.gameObject.activeSelf)
             {
@@ -731,13 +732,14 @@ namespace Aevareth.UI
         private void ShowDialogue()
         {
             string dialogue = _session.GetNodeDialogue(_currentMap, _pendingNode);
-            if (_session.IsPostgameAdventureActive && _pendingNode.Id == "gameplay-guide-001")
-                dialogue = "Each world has its own challenge. Follow the passages to find different Divine encounters.";
             string player = AppRoot.Instance != null ? AppRoot.Instance.Profile.CharacterName : "Traveler";
             if (string.IsNullOrWhiteSpace(player)) player = "Traveler";
             if (_storyDialogue == null) { ShowFeedback("The dialogue presentation is unavailable. Your progress is preserved."); return; }
             string phase = _session.GetActiveStoryPhase(_currentMap, _pendingNode)?.Id ?? "base";
-            _storyDialogue.Open(_storyDialogue.Resolve("node/" + _currentMap.Id + "/" + _pendingNode.Id + "/" + phase,
+            string key = _session.IsPostgameAdventureActive && _pendingNode.Id == "gameplay-guide-001"
+                ? "godmon/guide/endless-trail"
+                : "node/" + _currentMap.Id + "/" + _pendingNode.Id + "/" + phase;
+            _storyDialogue.Open(_storyDialogue.Resolve(key,
                 _pendingNode.Speaker, _pendingNode.Portrait, string.IsNullOrWhiteSpace(dialogue)
                     ? "{player}, a fellow traveler shares a moment with you." : dialogue), CompleteStoryDialogue, player, cancelled: CancelStoryDialogue);
         }
@@ -753,6 +755,7 @@ namespace Aevareth.UI
                 ShowScenarioEncounter(encounter);
                 return;
             }
+            bool postgame = _session.IsPostgameAdventureActive && _session.IsEndlessGameplayLocation(encounter.Map, encounter.Node);
             if (encounter.Node.Trigger == NodeTrigger.Wild && !encounter.IsTrainer)
             {
                 if (_storyDialogue == null)
@@ -770,10 +773,12 @@ namespace Aevareth.UI
                     ? "Level " + encounter.Level + (ownedDivine ? "\nA Divine rematch." : "\nA hidden Divine. Weaken it, then use a Prism.")
                     : "A wild " + name + " appeared!  Level " + encounter.Level +
                         ". Prepare for battle or try to capture this companion.";
-                _storyDialogue.Open(new[] { new DialogueLine { Speaker = name,
+                var wildConversation = new List<DialogueLine> { new DialogueLine { Speaker = name,
                     Portrait = encounter.Enemy.GetFrontForStage(encounter.Stage),
-                    Text = introduction } },
-                    () => FinishEncounterDialogue(encounter), cancelled: () => CancelEncounterDialogue(encounter));
+                    Text = introduction } };
+                string guide = AdventureGuideFor(encounter, false, postgame,
+                    encounter.Enemy.Kind == MonsterKind.Divine && encounter.Node.RequiresCapture && !ownedDivine);
+                OpenEncounterConversation(encounter, wildConversation, "Traveler", guide);
                 _session.RecordEncounterSeen();
                 return;
             }
@@ -794,7 +799,6 @@ namespace Aevareth.UI
             }
             bool boss = encounter.Node.Trigger == NodeTrigger.Boss;
             bool campaignBoss = _session.IsCampaignBossEncounter(encounter.Map, encounter.Node);
-            bool postgame = _session.IsPostgameAdventureActive && _session.IsEndlessGameplayLocation(encounter.Map, encounter.Node);
             if (_storyDialogue == null) { ShowFeedback("The encounter dialogue is unavailable. Your progress is preserved."); return; }
             if (_storyDialogue.IsOpen) return;
             _battleRecoveryRequired = false;
@@ -808,11 +812,15 @@ namespace Aevareth.UI
             // A Guardian speaks first when its story step is the active one; its words and the battle prompt are one conversation.
             var conversation = new List<DialogueLine>();
             if (boss && _session.ExplorationContent && !encounter.Node.StandaloneGameplay) conversation.AddRange(GuardianWords(encounter));
+            if (campaignBoss && !_session.IsWorldCompleted(encounter.Map) &&
+                !_session.Progress.HasGameplayEncounterVictory(encounter.Map.Id, encounter.Node.Id))
+                conversation.AddRange(_storyDialogue.Resolve("godmon/chapter/" + encounter.Map.Id,
+                    card.Speaker, card.Portrait, "The path to the next world runs through this challenge."));
             conversation.Add(card);
             string guardianPlayer = AppRoot.Instance != null ? AppRoot.Instance.Profile.CharacterName : "Traveler";
             if (string.IsNullOrWhiteSpace(guardianPlayer)) guardianPlayer = "Traveler";
-            _storyDialogue.Open(conversation.ToArray(), () => FinishEncounterDialogue(encounter), guardianPlayer,
-                cancelled: () => CancelEncounterDialogue(encounter));
+            OpenEncounterConversation(encounter, conversation, guardianPlayer,
+                AdventureGuideFor(encounter, campaignBoss, postgame, false));
             _session.RecordEncounterSeen();
         }
 
@@ -846,8 +854,10 @@ namespace Aevareth.UI
                 Text = introduction });
             string player = AppRoot.Instance != null ? AppRoot.Instance.Profile.CharacterName : "Traveler";
             if (string.IsNullOrWhiteSpace(player)) player = "Traveler";
-            _storyDialogue.Open(conversation.ToArray(), () => FinishEncounterDialogue(encounter), player,
-                cancelled: () => CancelEncounterDialogue(encounter));
+            bool divineCaptureOpportunity = !encounter.IsTrainer && encounter.Enemy.Kind == MonsterKind.Divine &&
+                (encounter.Node.RequiresCapture || !string.IsNullOrEmpty(definition?.CaptureOpportunityId));
+            OpenEncounterConversation(encounter, conversation, player,
+                AdventureGuideFor(encounter, false, false, divineCaptureOpportunity));
             _session.RecordEncounterSeen();
         }
 

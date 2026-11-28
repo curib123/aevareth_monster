@@ -32,7 +32,7 @@ namespace Aevareth.Adventure
         private static bool ObjectivePrerequisitesMet(GameplayObjectiveDefinition objective, string worldId, WorldProgress progress) =>
             (objective.PrerequisiteIds ?? Array.Empty<string>()).All(id => progress.HasGameplayObjective(worldId, id));
 
-        private bool RequiredGameplayObjectivesMet(MapDefinition map, WorldProgress progress)
+        internal bool RequiredGameplayObjectivesMet(MapDefinition map, WorldProgress progress)
         {
             var story = GameplayStory(map.Id);
             if (story?.GameplayObjectives == null || story.GameplayObjectives.Length == 0) return true;

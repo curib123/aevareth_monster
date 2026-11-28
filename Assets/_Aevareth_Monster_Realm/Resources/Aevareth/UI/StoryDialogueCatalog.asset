@@ -18139,6 +18139,220 @@ MonoBehaviour:
       Expression: 
       Text: Turn one sail into a sheltered signal flag and use the other to teach
         the shared-load knot.
+  - Key: godmon/chapter/astral-reverie
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Psychic monsters respond to stillness. Travelers say a Divine presence can be felt here before it can be seen.'
+  - Key: godmon/chapter/cedarheart-grove
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Wood companions change as they grow. Watch for unfamiliar forms among the old trees.'
+  - Key: godmon/chapter/clearpane-terraces
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Glass ledges reflect the passages above them. Some reflections show traces of the Divine that first shaped this place.'
+  - Key: godmon/chapter/dawnspire-sanctuary
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Light falls on shrines built for the Divine. Their guardians prize companions that stand together in battle.'
+  - Key: godmon/chapter/dragonspire-aerie
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'The cliffs hold old Dragonic roosts. Their carvings show the earliest passages joining the elemental realms.'
+  - Key: godmon/chapter/eclipse-eternum
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Light and Dark meet beneath the eclipse. Finish this last challenge and the passage to Origin Realm can open.'
+  - Key: godmon/chapter/emberfall-peaks
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Fire monsters thrive along the hot ridges. Keep a companion ready to take over if the heat wears your lead down.'
+  - Key: godmon/chapter/emberfrost-rift
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Fire and Ice meet along a single rift. The monsters here have made both forces part of their lives.'
+  - Key: godmon/chapter/frostveil-expanse
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Ice keeps the prints of the monsters that roam here. Train your companions and prepare for long, cold fights.'
+  - Key: godmon/chapter/mythveil-gardens
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'The gardens hold memories of the gods. Ancient murals show elements gathering around the same portal.'
+  - Key: godmon/chapter/neonvault-sanctum
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Tech monsters patrol the old conduits. Their builders studied Divine power to learn how the passages once worked.'
+  - Key: godmon/chapter/prismtide-lagoon
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Crystal catches the lagoon tide in bands of color. Look for companions shaped by both forces.'
+  - Key: godmon/chapter/psionic-crystal-nexus
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'The Nexus carries a pulse from every realm. Its crystal paths lead to the final convergence at Eclipse Eternum.'
+  - Key: godmon/chapter/sapphire-spires
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'The crystal spires hum when monsters gather. In the deepest notes, the people here hear echoes of the gods.'
+  - Key: godmon/chapter/steelcrest-citadel
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Metal monsters guard the foundries. A well-trained team with different skills can outlast even their toughest defenses.'
+  - Key: godmon/chapter/stormforge-reach
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Lightning travels between the towers. The monsters here have learned to turn those sudden surges into attacks.'
+  - Key: godmon/chapter/stormroot-wilds
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Storms feed the trees here, and the roots carry the charge. Choose a team ready for more than one element.'
+  - Key: godmon/chapter/terra-crown-badlands
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Wild companions roam the old stone terraces. Bring different elements to see which attacks work best against Land monsters.'
+  - Key: godmon/chapter/tideglass-coast
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'The tide leaves pools where Water companions gather. The sea once carried their calls across the open passage.'
+  - Key: godmon/chapter/twinfold-confluence
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Two currents cross here and continue onward. The nearer you come to their source, the stronger the convergence grows.'
+  - Key: godmon/chapter/umbral-hollow
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Dark monsters move through the caverns after dusk. Listen closely and you may hear signs of something older.'
+  - Key: godmon/chapter/venomfen-marsh
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Poison monsters favor the still pools. Fights here reward skills that let your companions keep going through a long battle.'
+  - Key: godmon/chapter/verdant-reach
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'The first roots of Aevareth took hold here. Get to know its Wild companions before you follow the awakened passages.'
+  - Key: godmon/chapter/zephyr-heights
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Air monsters make their homes on the high ledges. Explore the heights, and choose skills that suit the opponents you meet.'
+  - Key: godmon/guide/endless-atlas
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Use the Adventure Atlas to revisit any open realm. Select a world to see its local challenges and travel options.'
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Select Origin Realm in the Atlas to return to Campaign. Your companions, items, and progress in both adventures stay with you.'
+  - Key: godmon/guide/endless-champion
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Defeat the Champion, then use the Convergence Gate to advance the depth. Deeper challenges raise the difficulty and bring new discoveries.'
+  - Key: godmon/guide/endless-trail
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'The awakened passages run both ways. Revisit the realms to meet different Wild forms, repeat their challenges, and look for new Divine discoveries.'
+  - Key: godmon/guide/endless-trainer
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Trainers and bosses can be faced again as Endless challenges renew. Review the local tier, then choose companions and skills for the matchup.'
+  - Key: godmon/guide/endless-welcome
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Origin reconnects all twenty-five realms. Follow the passages in either direction or use the Atlas to travel directly.'
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Treasure and challenges renew as Endless Adventure advances. Your Campaign victories and companions carry forward.'
+  - Key: godmon/guide/endless-wild
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Endless habitats can bring different Wild families and evolution stages as they renew. Return after the world''s next refresh to see what has changed.'
+  - Key: godmon/guide/first-atlas
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Your victory opened the next realm. Select a world to see whether it is Current, Completed, Available, or Locked.'
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Drag the map and pinch or scroll to zoom. Enter an available world here, or walk through its passage. You can return to worlds already opened.'
+  - Key: godmon/guide/first-divine
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'The gods gave each Divine family a part of their power. Wild companions roam openly. Divine discoveries wait for the right challenge or conditions.'
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Keep it alive and check your Prism''s capture chance. If it escapes, return when the encounter becomes available. Find known families in the Divine Codex.'
+  - Key: godmon/guide/verdant-first-boss
+    Lines:
+    - Speaker: Lira
+      Portrait: {fileID: 0}
+      Expression:
+      Text: 'Your main objectives are ready. Check this guardian''s element and bring awake companions with skills suited to the matchup. A victory opens the next world.'
   - Key: node/astral-reverie/adv-astral-reverie-act-assembly-neighbor-trial-a/base
     Lines:
     - Speaker: Lyren, Star Duelist

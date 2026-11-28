@@ -596,6 +596,7 @@ namespace Aevareth.Tests.PlayMode
             yield return TapCoursePassage(course, passage, touch: true, verifyTouchTarget: true);
             yield return WaitFor(() => screen.IsPlatformerOpen && screen.CurrentMap == next && !screen.IsSelectingWorld,
                 "The earned passage opens the saved Nexus course.", 90f);
+            yield return SkipAdventureCinematic("first-visit-" + next.Id);
             Assert.That(session.IsWorldCompleted(source), Is.True);
             Assert.That(session.IsWorldUnlocked(next), Is.True);
             Assert.That(screen.IsSelectingWorld, Is.False);
@@ -639,6 +640,7 @@ namespace Aevareth.Tests.PlayMode
                 yield return TapCoursePassage(active, forward, touch: false);
                 yield return WaitFor(() => screen.IsPlatformerOpen && screen.CurrentMap == destination && !screen.IsSelectingWorld,
                     "The completed chapter travels to " + destination.DisplayName, 90f);
+                yield return SkipAdventureCinematic("first-visit-" + destination.Id);
                 AssertCampaignCourseBindings(ActiveCampaignCourse(), destination);
                 AssertPassageLanding(ActiveCampaignCourse(), destination, "arrival", firstEntry: true);
             }
@@ -646,6 +648,7 @@ namespace Aevareth.Tests.PlayMode
             var origin = screen.CurrentMap;
             Assert.That(origin.Id, Is.EqualTo("aevareth-origin-realm"));
             var originCourse = ActiveCampaignCourse();
+            yield return AcknowledgeAdventureGuide("endless-welcome", "Origin reconnects");
             Assert.That(session.IsWorldCompleted(origin), Is.False, "The endless world has no campaign completion state.");
             var gate = CoursePassage(originCourse, origin, origin);
             yield return PlacePlayerAtPassage(originCourse, gate);
@@ -690,6 +693,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(resumed.Progress.Endless.BestDepth, Is.EqualTo(1));
             Assert.That(resumed.Progress.Endless.RunSeed, Is.EqualTo(seed));
             yield return ChooseCampaignDestination(continued, "Adventure");
+            yield return AcknowledgeAdventureGuide("endless-atlas", "Adventure Atlas");
             yield return EnterWorld(origin.Id);
             Assert.That(ActiveCampaignCourse(), Is.SameAs(continued));
             Assert.That(AppRoot.Instance.World.Progress.Endless.Depth, Is.EqualTo(1));
@@ -699,8 +703,18 @@ namespace Aevareth.Tests.PlayMode
         {
             CompleteCampaignMainObjectivesFixture(map);
             WinCampaignEncounterFixture(map, map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId));
+            var session = AppRoot.Instance.World;
+            int coins = session.Progress.Coins;
+            int crystals = session.Progress.Crystals;
             screen.RefreshAdventurePresentation();
             yield return null;
+            if (map.Id == "eclipse-eternum")
+            {
+                yield return SkipAdventureCinematic("campaign-ending");
+                yield return WaitFor(() => screen.IsWorldUnlockOpen, "The final reveal should show Origin after the ending.");
+                Assert.That(session.Progress.Coins, Is.EqualTo(coins));
+                Assert.That(session.Progress.Crystals, Is.EqualTo(crystals));
+            }
             if (screen.IsWorldUnlockOpen) yield return Click(FindButton("WorldUnlockSkipButton"));
             yield return SettleCourseFixtureProgression();
             yield return WaitFor(() => screen.CanProcessPlatformerStory, "A completed boss leaves the course ready for its forward passage.");

@@ -60,6 +60,8 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(session.IsPostgameAdventureActive, Is.True);
             var originCourse = ActiveCampaignCourse();
             AssertPassageLanding(originCourse, origin, "arrival", firstEntry: true);
+            yield return SkipAdventureCinematic("first-visit-" + origin.Id);
+            yield return AcknowledgeAdventureGuide("endless-welcome", "Origin reconnects");
             yield return WaitFor(() => originCourse.GetComponentInChildren<PlatformerMotor>().Grounded,
                 "The Origin entry supports the player.");
 #if UNITY_EDITOR
@@ -78,6 +80,7 @@ namespace Aevareth.Tests.PlayMode
                 yield return ChooseCampaignDestination(previous, "Adventure");
                 if (destination == remoteWorld)
                 {
+                    yield return AcknowledgeAdventureGuide("endless-atlas", "Adventure Atlas");
                     atlas.FocusRealm(destination);
                     var verdantMarker = FindButton("WorldNode_" + destination.Id);
                     yield return WaitForAtlasNodePointer(verdantMarker);
@@ -148,6 +151,19 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(reopened.Progress.GetCurrentNodeId(remoteWorld.Id), Is.EqualTo(remoteCampaignLanding));
             Assert.That(reopened.Progress.Endless.RunSeed, Is.EqualTo(runSeed));
             Assert.That(reopened.Progress.Endless.Depth, Is.EqualTo(depth));
+            Assert.That(reopened.Progress.HasStoryFlag("adventure-presentation/endless-welcome"), Is.True);
+            Assert.That(reopened.Progress.HasStoryFlag("adventure-presentation/endless-atlas"), Is.True);
+        }
+
+        private IEnumerator AcknowledgeAdventureGuide(string receipt, string text)
+        {
+            yield return WaitFor(() => Object.FindAnyObjectByType<StoryDialogueView>()?.HasSkipAction == true,
+                "The contextual guide should appear for " + receipt);
+            Assert.That(SceneComponent<StoryDialogueView>().CurrentText, Does.Contain(text));
+            yield return Click(FindButton("Tutorial Skip"));
+            yield return WaitFor(() => AppRoot.Instance.World.Progress.HasStoryFlag("adventure-presentation/" + receipt),
+                "Skipping records the presentation without changing the journey.");
+            yield return null;
         }
 
 #if UNITY_EDITOR

@@ -1,19 +1,19 @@
-# Main story
+# GodMon — The Awakening of the Divine
 
-No main story is authored. "The Falling Star" (2026-11-13) was deleted on 2026-11-23 so a new story can be written from a clean
-slate. The earlier Concord road it replaced stays retired.
+The gods created Aevareth and its elemental realms. Divine monsters embody their power, while Wild monsters make their homes throughout the realms. When the passages awaken, the player and their first companion set out to explore, battle, and discover what is drawing the elements together.
 
-The [world progression foundation](world-progression.md) defines the 24 chapters, Eclipse Eternum as the campaign ending, and Origin Realm as the post-campaign world.
+| Chapters | Story told through play |
+| --- | --- |
+| 1–5 | Learn to battle and meet Wild companions in the first elemental realms. |
+| 6–10 | Train companions and encounter unfamiliar elements and forms. |
+| 11–16 | Follow local traces of the Divine without revealing hidden encounters. |
+| 17–22 | See elemental powers combine in ancient habitats and their guardians. |
+| 23 | The Psionic Crystal Nexus channels power from across Aevareth. |
+| 24 | Eclipse Eternum's final convergence opens Origin Realm. |
+| 25 | Origin connects the realms for Endless Adventure. |
 
-What remains, and where a new story plugs in:
+Edit `godmon/chapter/<world-id>` conversations in the existing `StoryDialogueCatalog.asset`. Each chapter carries one local line in its existing first boss invitation. Keep the line grounded in something players see or fight in that course. The Trail Guide in Verdant Reach and the existing battle, discovery, and Atlas screens provide context through player interactions.
 
-- `CampaignJournal.Objective` and `TryGetDestination` return nothing outside scenario sessions; `StoryChronicle.Entries` is empty.
-- `RealmAdventureContent.CreateDefaults` retires every non-optional quest and leaves each `RealmChapter.MainActivityIds` empty.
-  The Atlas unlocks worlds through each map's authored completion milestone. `RealmContentBuilder.Configure` refuses
-  to rebind the retired road.
-- `RealmAdventureCatalog._worldStories` is empty. `PostgameRules.FinalStoryFlags` is empty.
-- Map nodes keep their ids, triggers, positions and saved completions. Only their `AdventureId` and `AdventureRequiredFlags` story
-  links were cleared, and so were the `-star-N` and `-local-` conversations in `StoryDialogueCatalog.asset`.
-- The Concord towers and superboss still require `AdventureFlags.EpilogueDone`, so they stay closed until a new ending grants it.
+The same catalog owns the short `godmon/guide/<lesson-id>` conversations. The first-boss lesson uses the current main objective check, and the Atlas lesson follows the saved first unlock reveal. Divine guidance appears when an actual Divine capture opportunity is offered. First entry into the interconnected adventure enables the Origin welcome and the specific Atlas, habitat, trainer, and Champion guides. Existing dialogue buttons acknowledge or skip those lessons without awarding items or opening progression gates.
 
-Saved story flags from earlier versions stay in player saves. No code reads them.
+`RealmAdventureCatalog.Worlds` supplies chapter order. Saved map IDs and boss bindings link story beats to the [campaign progression and travel rules](world-progression.md). The earlier Concord and Falling Star activities remain archived for compatibility.

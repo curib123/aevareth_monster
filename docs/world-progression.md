@@ -36,6 +36,8 @@ Verdant Reach opens on a fresh save. A battle victory at the chapter's boss and 
 
 All 25 Atlas entries have independent saved platformer courses. The bosses of Twinfold Confluence, Psionic Crystal Nexus and Eclipse Eternum govern the final three unlocks. The Nexus Heart and Eclipse Seal are course checkpoints. Back passages land beside the preceding world's forward passage.
 
+[The Awakening of the Divine](main-story.md) supplies chapter dialogue through the existing boss invitation and contextual guides. The dialogue catalog can be edited independently of the requirements, rewards, encounter bindings, and passages documented here.
+
 Save version 23 retains earlier completion receipts and the access they earned. Old visits and checkpoints retain access to the worlds already reached. The migration leaves battle payouts and completion rewards to their original receipts. The retired campaign's postgame records remain separate from the Eclipse Eternum milestone.
 
 A recorded boss victory and world completion claim preserve earned access when
