@@ -6,12 +6,55 @@ using Aevareth.Core;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.TestTools;
 
 namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
+        [UnityTest, Timeout(LessonTimeoutMilliseconds)]
+        public IEnumerator VerdantMovementHintsSaveOnlyAfterPlayerMoves()
+        {
+            new JourneyProfileStore(ProfilePath).Save(LessonProfile("leafkit", HomeTutorialStatus.Pending,
+                HomeTutorialStatus.Pending, false));
+            _keyboard = InputSystem.AddDevice<Keyboard>();
+            yield return OpenMap();
+            var world = AppRoot.Instance.World;
+            var course = ActiveCampaignCourse();
+            var motor = course.GetComponentInChildren<PlatformerMotor>();
+            var body = CampaignPlayerBody(motor);
+            yield return WaitFor(() => motor.Grounded && CurrentMapScreen().CanProcessPlatformerStory,
+                "The first Verdant course should be ready for movement.");
+            yield return WaitFor(() => course.transform.Find("Platformer HUD/Safe Controls/World Name Panel/Movement Lesson").gameObject.activeInHierarchy,
+                "The saved course should show its optional lesson.");
+            Assert.That(world.Progress.HasStoryFlag("adventure-presentation/verdant-move-right"), Is.False);
+            Assert.That(world.Progress.HasStoryFlag("adventure-presentation/verdant-jump"), Is.False);
+            yield return UiAuditRecorder.Capture("verdant-movement-hint");
+
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.D));
+            float start = body.position.x;
+            yield return WaitFor(() => body.position.x > start + .5f &&
+                world.Progress.HasStoryFlag("adventure-presentation/verdant-move-right"), "Walking right should save only after the body moves.");
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.A));
+            yield return WaitFor(() => world.Progress.HasStoryFlag("adventure-presentation/verdant-move-left"), "Walking left should save independently.");
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.D, Key.LeftShift));
+            yield return WaitFor(() => world.Progress.HasStoryFlag("adventure-presentation/verdant-run"), "The real run should save.");
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.Space));
+            yield return WaitFor(() => world.Progress.HasStoryFlag("adventure-presentation/verdant-jump"), "The manually launched jump should save.");
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState());
+            yield return WaitFor(() => motor.Grounded, "Land before sliding.");
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.D, Key.LeftCtrl));
+            yield return WaitFor(() => world.Progress.HasStoryFlag("adventure-presentation/verdant-slide"), "Sliding along the ground should save.");
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState());
+            yield return null;
+            var saved = new WorldSession(WorldPath);
+            foreach (string lesson in new[] { "verdant-move-right", "verdant-move-left", "verdant-run", "verdant-jump", "verdant-slide" })
+                Assert.That(saved.Progress.HasStoryFlag("adventure-presentation/" + lesson), Is.True, lesson);
+            Assert.That(saved.Progress.DistinctGameplayWildEncounters("verdant-reach"), Is.Zero);
+        }
+
         [UnityTest]
         [Timeout(600000)]
         public IEnumerator VerdantGameplayPilotUsesAuthoredActorsAndUnlocksThePhysicalPassage()

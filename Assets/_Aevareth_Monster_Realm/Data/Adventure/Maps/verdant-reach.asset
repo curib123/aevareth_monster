@@ -7210,7 +7210,9 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Trail Guide
     Portrait: {fileID: 0}
-    Dialogue: Tap a wild monster to battle. Weaken it before using a Prism.
+    Dialogue: Welcome to Verdant Reach. Tap a nearby Wild monster to battle or a
+      chest for supplies. Defeat or capture Wild monsters to advance objectives.
+      Open Pause for Home or the Adventure Atlas.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 0

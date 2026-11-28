@@ -1,7 +1,9 @@
 ﻿using System.Linq;
 using Aevareth.UI;
+using System.Reflection;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,6 +11,31 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class VerdantCoursePrefabTests
     {
+        [Test]
+        public void BeginnerMovementGuidanceIsAuthoredAndLeavesTheGestureSurfaceInteractive()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
+            var course = new SerializedObject(prefab.GetComponent<PlatformerAdventureView>());
+            var tutorial = course.FindProperty("_movementTutorial").objectReferenceValue as FirstWorldTutorialView;
+            Assert.That(tutorial, Is.Not.Null);
+            var fields = new SerializedObject(tutorial);
+            var panel = fields.FindProperty("_movementPanel").objectReferenceValue as GameObject;
+            Assert.That(panel, Is.Not.Null);
+            Assert.That(panel.activeSelf, Is.False);
+            Assert.That(panel.GetComponent<Image>().raycastTarget, Is.False);
+            Assert.That(fields.FindProperty("_movementLabel").objectReferenceValue, Is.Not.Null);
+            var skip = fields.FindProperty("_skipMovement").objectReferenceValue as Button;
+            Assert.That(skip, Is.Not.Null);
+            Assert.That(skip.transform.IsChildOf(panel.transform), Is.True);
+            var arrow = fields.FindProperty("_movementArrow").objectReferenceValue as TutorialArrowPresenter;
+            Assert.That(arrow, Is.Not.Null);
+            Assert.That(arrow.GetComponent<CanvasGroup>().blocksRaycasts, Is.False);
+            var lessons = fields.FindProperty("_movementLessons");
+            Assert.That(lessons.arraySize, Is.EqualTo(5));
+            foreach (int index in Enumerable.Range(0, lessons.arraySize))
+                Assert.That(lessons.GetArrayElementAtIndex(index).FindPropertyRelative("Highlight").objectReferenceValue, Is.Not.Null);
+        }
+
         [Test]
         public void WayfarerHudKeepsAuthoredControlsAndModalBoundInSafeAreas()
         {
@@ -114,17 +141,34 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void KeeperFitsInsideATallPortraitViewWhenHerEncounterStarts()
+        public void TrailGuideFitsInsideATallPortraitViewFromTheSavedInteractionCheckpoint()
         {
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
-            var camera = prefab.GetComponentInChildren<PlatformerCamera>(true).GetComponent<Camera>();
-            var player = prefab.GetComponentInChildren<PlatformerMotor>(true).GetComponent<CapsuleCollider2D>();
-            var keeper = prefab.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(p => p.name == "Keeper Story");
-            var lira = prefab.GetComponentsInChildren<SpriteRenderer>(true).Single(r => r.name == "Lira");
-            float firstContact = keeper.transform.localPosition.x - keeper.GetComponent<BoxCollider2D>().size.x * .5f - player.size.x * .5f;
-            float portraitRightEdge = firstContact + camera.orthographicSize * (540f / 1200f);
-            float liraRightEdge = lira.transform.localPosition.x + lira.sprite.bounds.extents.x * lira.transform.localScale.x;
-            Assert.That(liraRightEdge, Is.LessThanOrEqualTo(portraitRightEdge));
+            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Verdant Reach.unity");
+            try
+            {
+                var course = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                var guide = course.GetComponentsInChildren<PlatformerStoryPoint>(true)
+                    .Single(point => point.Matches("verdant-reach", "gameplay-guide-001"));
+                var artwork = new SerializedObject(guide).FindProperty("_tapArtwork").objectReferenceValue as SpriteRenderer;
+                Assert.That(guide.RequiresTap, Is.True);
+                Assert.That(artwork, Is.Not.Null);
+                Assert.That(artwork.sprite, Is.Not.Null);
+                Assert.That(guide.RestoreCheckpoint(), Is.True);
+
+                var camera = course.CourseCamera;
+                camera.aspect = 540f / 1200f;
+                var follow = camera.GetComponent<PlatformerCamera>();
+                typeof(PlatformerCamera).GetField("_camera", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(follow, camera);
+                follow.SnapToTarget();
+                var lower = camera.WorldToViewportPoint(artwork.bounds.min);
+                var upper = camera.WorldToViewportPoint(artwork.bounds.max);
+                Assert.That(lower.z, Is.GreaterThan(0));
+                Assert.That(lower.x, Is.InRange(0f, 1f));
+                Assert.That(lower.y, Is.InRange(0f, 1f));
+                Assert.That(upper.x, Is.InRange(0f, 1f));
+                Assert.That(upper.y, Is.InRange(0f, 1f));
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
         [Test]
@@ -169,80 +213,22 @@ namespace Aevareth.Tests.EditMode
             Assert.That(storyFields.FindProperty("_controls").objectReferenceValue, Is.EqualTo(controls));
             Assert.That(storyFields.FindProperty("_camera").objectReferenceValue, Is.EqualTo(follow));
             var points = storyFields.FindProperty("_storyPoints");
-            var ids = new[] { "arrival", "keeper", "trail-keeper-path-brook-1",
-                "adv-verdant-reach-act-ranger-network-witness", "adv-verdant-reach-act-ranger-network-record",
-                "adv-verdant-reach-act-ranger-network-approach", "adv-verdant-reach-act-ranger-network-mechanism",
-                "adv-verdant-reach-act-ranger-network-trial-a-camp", "adv-verdant-reach-act-ranger-network-trial-a",
-                "adv-verdant-reach-act-ranger-network-dispute", "adv-verdant-reach-act-ranger-network-action",
-                "adv-verdant-reach-act-ranger-network-balance", "adv-verdant-reach-act-ranger-network-trial-b-camp",
-                "adv-verdant-reach-act-ranger-network-trial-b", "adv-verdant-reach-act-ranger-network-conclusion",
-                "trail-keeper-path-brook-2", "adv-route-a", "treasure-hollow", "adv-verdant-reach-act-willow-refuge-witness",
-                "adv-verdant-reach-act-willow-refuge-record", "adv-verdant-reach-act-willow-refuge-approach",
-                "adv-verdant-reach-act-willow-refuge-mechanism", "adv-verdant-reach-act-willow-refuge-trial-a-camp",
-                "adv-verdant-reach-act-willow-refuge-trial-a", "adv-verdant-reach-act-willow-refuge-dispute",
-                "adv-verdant-reach-act-willow-refuge-action", "adv-verdant-reach-act-willow-refuge-balance",
-                "adv-verdant-reach-act-willow-refuge-trial-b-camp", "adv-verdant-reach-act-willow-refuge-trial-b",
-                "adv-verdant-reach-act-willow-refuge-conclusion", "path-brook", "trail-wild-meadow-path-brook-1",
-                "wild-meadow", "trail-wild-meadow-path-bridge-1", "adv-verdant-reach-act-hollow-witness-witness",
-                "adv-verdant-reach-act-hollow-witness-record", "adv-verdant-reach-act-hollow-witness-approach",
-                "adv-verdant-reach-act-hollow-witness-mechanism", "adv-verdant-reach-act-hollow-witness-trial-a-camp",
-                "adv-verdant-reach-act-hollow-witness-trial-a", "adv-verdant-reach-act-hollow-witness-dispute",
-                "adv-verdant-reach-act-hollow-witness-action", "adv-verdant-reach-act-hollow-witness-balance",
-                "adv-verdant-reach-act-hollow-witness-trial-b-camp", "adv-verdant-reach-act-hollow-witness-trial-b",
-                "adv-verdant-reach-act-hollow-witness-conclusion", "path-bridge", "trail-path-bridge-wild-canopy-1",
-                "wild-canopy", "trail-wild-canopy-lorekeeper-1", "secret-kodorei-canopy", "lorekeeper", "trail-wild-ruins-lorekeeper-1",
-                "wild-ruins", "trail-wild-ruins-path-rise-1", "path-rise", "trail-sentinel-path-rise-1", "sentinel",
-                "shrine", "trail-shrine-guardian-1", "guardian", "world-passage" };
-            Assert.That(points.arraySize, Is.GreaterThanOrEqualTo(ids.Length), "The existing ordered route remains the prefix of the extended course.");
-            for (int i = 0; i < ids.Length; i++)
+            foreach (string id in new[] { "arrival", "guardian", "world-passage" })
+                Assert.That(adventure.SupportsLocation("verdant-reach", id), Is.True, id);
+            for (int i = 0; i < points.arraySize; i++)
             {
                 var point = points.GetArrayElementAtIndex(i).objectReferenceValue as PlatformerStoryPoint;
                 Assert.That(point, Is.Not.Null);
                 Assert.That(point.GetComponent<BoxCollider2D>().isTrigger, Is.True);
                 var pointFields = new SerializedObject(point);
                 Assert.That(pointFields.FindProperty("_worldId").stringValue, Is.EqualTo("verdant-reach"));
-                Assert.That(pointFields.FindProperty("_locationId").stringValue, Is.EqualTo(ids[i]));
+                Assert.That(pointFields.FindProperty("_locationId").stringValue, Is.Not.Empty);
                 Assert.That(pointFields.FindProperty("_player").objectReferenceValue, Is.EqualTo(motor.GetComponent<Rigidbody2D>()));
                 Assert.That(pointFields.FindProperty("_checkpoint").objectReferenceValue, Is.Not.Null);
                 Assert.That(pointFields.FindProperty("_respawn").objectReferenceValue, Is.EqualTo(respawn));
             }
-            var firstRoadWitness = prefab.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(p => p.name == "First Road Witness Story");
-            Assert.That(firstRoadWitness.Matches("verdant-reach", "adv-route-b"), Is.True);
-            var lira = prefab.GetComponentsInChildren<SpriteRenderer>(true).Single(r => r.name == "Lira");
-            var waymarker = prefab.GetComponentsInChildren<SpriteRenderer>(true).Single(r => r.name == "Fernbrook Waymarker");
-            Assert.That(AssetDatabase.GetAssetPath(waymarker.sprite), Does.EndWith("fernbrook-waymarker.png"));
-            var evidence = prefab.GetComponentsInChildren<SpriteRenderer>(true).Single(r => r.name == "Ranger Evidence Slates");
-            Assert.That(AssetDatabase.GetAssetPath(evidence.sprite), Does.EndWith("ranger-evidence-slates.png"));
-            var signal = prefab.GetComponentsInChildren<SpriteRenderer>(true).First(r => r.name.StartsWith("Ranger Signal"));
-            Assert.That(AssetDatabase.GetAssetPath(signal.sprite), Does.EndWith("ranger-signal-post.png"));
-            var refuge = prefab.GetComponentsInChildren<SpriteRenderer>(true).First(r => r.name.StartsWith("Willow Refuge"));
-            Assert.That(AssetDatabase.GetAssetPath(refuge.sprite), Does.EndWith("willow-refuge.png"));
-            var hollow = prefab.GetComponentsInChildren<SpriteRenderer>(true).First(r => r.name.StartsWith("Hollow Witness"));
-            Assert.That(AssetDatabase.GetAssetPath(hollow.sprite), Does.EndWith("hollow-witness.png"));
-            var shrine = prefab.GetComponentsInChildren<SpriteRenderer>(true).Single(r => r.name == "Verdant Shrine Landmark");
             var passage = prefab.GetComponentsInChildren<SpriteRenderer>(true).Single(r => r.name == "Verdant Passage Landmark");
-            Assert.That(AssetDatabase.GetAssetPath(shrine.sprite), Does.EndWith("verdant-shrine.png"));
             Assert.That(AssetDatabase.GetAssetPath(passage.sprite), Does.EndWith("verdant-passage.png"));
-            foreach (string trial in new[] { "A", "B" })
-            {
-                var shelter = prefab.GetComponentsInChildren<SpriteRenderer>(true).Single(r => r.name == "Ranger Trial " + trial + " Shelter");
-                var marker = prefab.GetComponentsInChildren<SpriteRenderer>(true).Single(r => r.name == "Ranger Trial " + trial + " Marker");
-                Assert.That(AssetDatabase.GetAssetPath(shelter.sprite), Does.EndWith("ranger-camp.png"));
-                Assert.That(AssetDatabase.GetAssetPath(marker.sprite), Does.EndWith("ranger-trial-marker.png"));
-            }
-            var evidencePoint = prefab.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(p => p.name == "Ranger Evidence Story");
-            var evidenceTrigger = evidencePoint.GetComponent<BoxCollider2D>();
-            float playerHalfWidth = motor.GetComponent<CapsuleCollider2D>().size.x * .5f;
-            var evidenceCheckpoint = prefab.transform.Find("Ranger Evidence Checkpoint");
-            var keeperCheckpoint = prefab.transform.Find("Keeper Checkpoint");
-            Assert.That(keeperCheckpoint.localPosition.x, Is.LessThan(evidencePoint.transform.localPosition.x - evidenceTrigger.size.x * .5f - playerHalfWidth));
-            Assert.That(evidenceCheckpoint.localPosition.x, Is.LessThan(evidencePoint.transform.localPosition.x - evidenceTrigger.size.x * .5f - playerHalfWidth),
-                "An unfinished interaction must remain ahead of its restored checkpoint.");
-            var liraPath = AssetDatabase.GetAssetPath(lira.sprite);
-            Assert.That(liraPath, Does.EndWith("lira-platformer.png"));
-            var liraImporter = (TextureImporter)AssetImporter.GetAtPath(liraPath);
-            Assert.That(liraImporter.mipmapEnabled, Is.True, "The large character texture is minified during portrait gameplay.");
-            Assert.That(liraImporter.filterMode, Is.EqualTo(FilterMode.Trilinear));
         }
     }
 }

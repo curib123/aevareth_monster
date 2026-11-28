@@ -21,11 +21,8 @@ MonoBehaviour:
   SkipNo: Keep learning
   FallbackSeconds: 8
   Introduction:
-  - Here we go, {player}! {companion} is your fighter, standing closest to you. {enemy}
-    waits across the field.
-  - Each panel shows a monster's name, level and HP. The top panel is {enemy}'s and
-    the lower one is {companion}'s. A monster whose HP reaches zero can no longer
-    fight.
+  - "{companion} faces {enemy}. Your HP is below and the opponent's is above. A monster faints at zero HP."
+  - Choose one action per turn. The opponent can answer while it's still standing.
   Skills:
   - The cards at the bottom are {companion}'s equipped skills. Each card shows the
     skill's element, its type and how many uses are left.
@@ -82,9 +79,7 @@ MonoBehaviour:
   - That one got away. It happens to every Wayfarer! Rest at Home to recover HP and
     skill uses, then let's try again.
   CaptureIntroduction:
-  - A wild {enemy}! Wild monsters can join your team when you capture them with a
-    Prism.
-  - A trainer's monster stays with its trainer.
+  - This Wild {enemy} can join your collection. Lower its HP without defeating it, then try a Prism.
   CaptureOpenBag:
   - Your Prisms are in the item bag. Tap the bag to open it.
   CaptureNoPrism:
@@ -94,9 +89,9 @@ MonoBehaviour:
   - Each Prism belongs to an element. One that matches the monster's element works
     best, so choose the {prism}.
   CaptureThrow:
-  - 'The capture chance is shown before you throw: it''s {chance}% right now. Weakening
-    a monster first raises the chance.'
-  - Throw it!
+  - "{prism} has a {chance}% chance now. You can throw it or weaken {enemy} further."
+  CaptureFailure:
+  - "{enemy} broke free. You can try another Prism, weaken it further or finish the battle."
   CaptureSuccess:
   - '{enemy} joined your team! Every companion you capture waits in your Codex.'
   - To bring {enemy} into battle, open the Codex at Home, choose {enemy} and add

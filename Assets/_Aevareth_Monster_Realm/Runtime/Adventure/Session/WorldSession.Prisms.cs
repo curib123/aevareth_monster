@@ -65,7 +65,7 @@ namespace Aevareth.Adventure
             var encounter=Encounter??_activeBattleEncounter;
             if(encounter==null||encounter.IsTrainer||encounter.Node==null||encounter.Node.Trigger!=NodeTrigger.Wild||encounter.Node.RequiresCapture)return false;
             var enemy=battle.EnemyMonster??encounter.Enemy;
-            return enemy!=null&&!enemy.IsRetired&&!OwnsOpponent(battle);
+            return enemy!=null&&!enemy.IsRetired&&enemy.Kind==MonsterKind.Wild&&!OwnsOpponent(battle);
         }
         /// <summary>Opens the lesson's target wounded so any Prism, or failing that a matching one, beats the tutorial chance.</summary>
         private void OpenTutorialCaptureTarget(BattleState battle)

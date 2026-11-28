@@ -1,5 +1,6 @@
 ﻿using System;
 using Aevareth.UI;
+using Aevareth.Adventure;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -13,6 +14,123 @@ namespace Aevareth.Editor
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         private const string Output = Root + "Prefabs/VerdantCourse.prefab";
+
+        [MenuItem("Tools/Aevareth/Platformer/Author Verdant Beginner Guidance")]
+        public static void AuthorBeginnerGuidance()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Exit Play Mode before authoring beginner guidance.");
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).isDirty)
+                    throw new InvalidOperationException("Preserve unsaved scenes before authoring beginner guidance.");
+
+            var course = PrefabUtility.LoadPrefabContents(Output);
+            try
+            {
+                var controls = course.transform.Find("Platformer HUD/Safe Controls");
+                var world = controls != null ? controls.Find("World Name Panel") : null;
+                var view = course.GetComponent<PlatformerAdventureView>();
+                if (world == null || view == null || !world.TryGetComponent<PlatformerObjectivePanel>(out var objectivePanel))
+                    throw new InvalidOperationException("The saved Verdant HUD is missing.");
+                var font = Required<Font>("Art/UI/Selection/Enhanced/Fonts/Cinzel.ttf");
+                var objectiveFields = new SerializedObject(objectivePanel);
+                var objectiveSlot = objectiveFields.FindProperty("_objective");
+                bool addedObjective = objectiveSlot.objectReferenceValue == null;
+                if (addedObjective)
+                {
+                    objectiveSlot.objectReferenceValue = BuildObjectiveText((RectTransform)world, font);
+                    objectiveFields.ApplyModifiedPropertiesWithoutUndo();
+                }
+                var viewFields = new SerializedObject(view);
+                if (viewFields.FindProperty("_movementTutorial").objectReferenceValue != null)
+                {
+                    if (addedObjective && PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
+                        throw new InvalidOperationException("The Verdant objective binding could not be saved.");
+                    AuthorBeginnerGuideDialogue();
+                    return;
+                }
+
+                var guidance = NewRect("Beginner Guidance", controls);
+                Stretch(guidance);
+                var tutorial = guidance.gameObject.AddComponent<FirstWorldTutorialView>();
+                var panel = NewImage("Movement Lesson", world, null, new Vector2(620f, 72f));
+                panel.color = new Color(.075f, .115f, .105f, .94f);
+                panel.raycastTarget = false;
+                panel.rectTransform.anchorMin = panel.rectTransform.anchorMax = new Vector2(.5f, 0);
+                panel.rectTransform.anchoredPosition = new Vector2(0, -27f);
+                var label = WayfarerText("Instruction", panel.transform, font, 26, FontStyle.Bold,
+                    new Vector2(-62f, 0), new Vector2(472f, 64f));
+                label.horizontalOverflow = HorizontalWrapMode.Wrap;
+                label.verticalOverflow = VerticalWrapMode.Truncate;
+                label.color = new Color(.99f, .94f, .84f);
+                var skip = NewImage("Skip Movement Lesson", panel.transform, null, new Vector2(120f, 64f));
+                skip.rectTransform.anchoredPosition = new Vector2(239f, 0);
+                skip.color = new Color(.19f, .235f, .18f);
+                var button = skip.gameObject.AddComponent<Button>();
+                button.targetGraphic = skip;
+                var caption = WayfarerText("Skip", skip.transform, font, 24, FontStyle.Normal, Vector2.zero, new Vector2(110f, 60f));
+                caption.color = label.color;
+                caption.text = "Skip";
+                panel.gameObject.SetActive(false);
+
+                var arrow = ((GameObject)PrefabUtility.InstantiatePrefab(HomeTutorialAuthoring.AuthorArrowPrefab(), guidance))
+                    .GetComponent<TutorialArrowPresenter>();
+                arrow.gameObject.SetActive(false);
+                var left = Anchor("Left Gesture", new Vector2(.20f, .24f));
+                var right = Anchor("Right Gesture", new Vector2(.80f, .24f));
+                var jump = Anchor("Jump Gesture", new Vector2(.50f, .62f));
+                var fields = new SerializedObject(tutorial);
+                fields.FindProperty("_movementPanel").objectReferenceValue = panel.gameObject;
+                fields.FindProperty("_movementLabel").objectReferenceValue = label;
+                fields.FindProperty("_skipMovement").objectReferenceValue = button;
+                fields.FindProperty("_movementArrow").objectReferenceValue = arrow;
+                var lessons = fields.FindProperty("_movementLessons");
+                lessons.arraySize = 5;
+                SetLesson(0, 2, "verdant-move-right", "Tap right to walk", "Press D or Right Arrow to walk", right);
+                SetLesson(1, 1, "verdant-move-left", "Tap left to walk", "Press A or Left Arrow to walk", left);
+                SetLesson(2, 4, "verdant-run", "Hold either side to run", "Hold Shift while moving to run", right);
+                SetLesson(3, 8, "verdant-jump", "Tap above your head to jump", "Press Space to jump", jump);
+                SetLesson(4, 16, "verdant-slide", "Swipe across the ground to slide", "Press Ctrl while moving to slide", right);
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                viewFields.FindProperty("_movementTutorial").objectReferenceValue = tutorial;
+                viewFields.ApplyModifiedPropertiesWithoutUndo();
+                if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
+                    throw new InvalidOperationException("The Verdant beginner guidance could not be saved.");
+                AuthorBeginnerGuideDialogue();
+
+                RectTransform Anchor(string name, Vector2 position)
+                {
+                    var anchor = NewRect(name, guidance);
+                    anchor.anchorMin = anchor.anchorMax = position;
+                    anchor.anchoredPosition = anchor.sizeDelta = Vector2.zero;
+                    return anchor;
+                }
+
+                void SetLesson(int index, int action, string id, string touch, string keyboard, RectTransform target)
+                {
+                    var lesson = lessons.GetArrayElementAtIndex(index);
+                    lesson.FindPropertyRelative("Action").intValue = action;
+                    lesson.FindPropertyRelative("Id").stringValue = id;
+                    lesson.FindPropertyRelative("Touch").stringValue = touch;
+                    lesson.FindPropertyRelative("Keyboard").stringValue = keyboard;
+                    lesson.FindPropertyRelative("Highlight").objectReferenceValue = target;
+                }
+            }
+            finally { PrefabUtility.UnloadPrefabContents(course); }
+        }
+
+        private static void AuthorBeginnerGuideDialogue()
+        {
+            var map = Required<MapDefinition>("Data/Adventure/Maps/verdant-reach.asset");
+            var guide = Array.Find(map.Nodes, node => node?.Id == "gameplay-guide-001");
+            if (guide == null) throw new InvalidOperationException("Verdant Reach needs its existing Trail Guide.");
+            const string dialogue = "Welcome to Verdant Reach. Tap a nearby Wild monster to battle or a chest for supplies. " +
+                "Defeat or capture Wild monsters to advance objectives. Open Pause for Home or the Adventure Atlas.";
+            if (guide.Dialogue == dialogue) return;
+            guide.Dialogue = dialogue;
+            EditorUtility.SetDirty(map);
+            AssetDatabase.SaveAssetIfDirty(map);
+        }
 
         [MenuItem("Tools/Aevareth/Author Verdant Gesture Surface")]
         public static void AuthorGestureSurface()
@@ -1101,10 +1219,7 @@ namespace Aevareth.Editor
             title.resizeTextMinSize = 32;
             title.resizeTextMaxSize = 42;
             title.text = "Verdant Reach";
-            var objective = WayfarerText("Quest Objective", worldRect, font, 28, FontStyle.Normal, new Vector2(0f, -30f), new Vector2(610f, 80f));
-            objective.resizeTextForBestFit = true;
-            objective.resizeTextMinSize = 22;
-            objective.resizeTextMaxSize = 28;
+            var objective = BuildObjectiveText(worldRect, font);
             objective.text = "Follow the forest path";
             var objectivePanel = worldPanel.gameObject.AddComponent<PlatformerObjectivePanel>();
             var objectiveFields = new SerializedObject(objectivePanel);
@@ -1298,6 +1413,15 @@ namespace Aevareth.Editor
             text.color = new Color(.28f, .16f, .09f);
             text.raycastTarget = false;
             return text;
+        }
+
+        private static Text BuildObjectiveText(RectTransform panel, Font font)
+        {
+            var objective = WayfarerText("Quest Objective", panel, font, 28, FontStyle.Normal, new Vector2(0f, -30f), new Vector2(610f, 80f));
+            objective.resizeTextForBestFit = true;
+            objective.resizeTextMinSize = 22;
+            objective.resizeTextMaxSize = 28;
+            return objective;
         }
 
         private static RectTransform NewRect(string name, Transform parent)

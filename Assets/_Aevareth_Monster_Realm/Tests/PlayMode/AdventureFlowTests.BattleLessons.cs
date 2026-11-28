@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.Core;
 using Aevareth.UI;
@@ -21,15 +20,15 @@ namespace Aevareth.Tests.PlayMode
     {
         // A cold batch Editor can spend about three minutes on its first World Map load.
         private const int LessonTimeoutMilliseconds = 480000;
+        private const string FirstLessonWild = "gameplay-wild-001";
+        private const string CaptureLessonWild = "gameplay-wild-002";
 
         private static JourneyProfile LessonProfile(string starter, HomeTutorialStatus battle, HomeTutorialStatus capture, bool items) =>
             new JourneyProfile("wanderer", starter, "Aelia", 21, JourneyOnboardingStage.Complete, JourneyProfile.TutorialPageCount,
                 HomeTutorialStatus.Completed, 0, battle, 0, capture, 0, items, 0);
 
-        private static string MeadowWorld(string experience, string extra) =>
-            "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"wild-meadow\"}]," +
-            "\"completedNodes\":[\"verdant-reach/arrival\",\"verdant-reach/keeper\",\"verdant-reach/path-brook\"]," +
-            "\"storyFlags\":[\"realm-expansion-legacy-cohort\",\"verdant-reach-welcomed\",\"lanterns-heart-failing\"]" +
+        private static string LessonWorld(string nodeId, string experience, string extra) =>
+            "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"" + nodeId + "\"}]" +
             (experience != null ? ",\"monsterExperience\":[" + experience + "]" : string.Empty) + extra + "}";
 
         private static IEnumerator ReadDialogue(StoryDialogueView dialogue, List<string> transcript)
@@ -49,10 +48,11 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator FirstBattleLessonTeachesSkillsMatchupsStatsAndRewardsThroughARealVictory()
         {
             new JourneyProfileStore(ProfilePath).Save(LessonProfile("leafkit", HomeTutorialStatus.Pending, HomeTutorialStatus.Pending, false));
-            File.WriteAllText(WorldPath, MeadowWorld("{\"monsterId\":\"leafkit\",\"experience\":" + MonsterGrowth.ExperienceForLevel(8) + "}", string.Empty));
+            File.WriteAllText(WorldPath, LessonWorld(FirstLessonWild,
+                "{\"monsterId\":\"leafkit\",\"experience\":" + MonsterGrowth.ExperienceForLevel(8) + "}", string.Empty));
             yield return LoadScene(MapPath);
             var root = AppRoot.Instance; var world = root.World; var map = CurrentMapScreen().CurrentMap;
-            var node = map.Nodes.Single(n => n.Id == "wild-meadow");
+            var node = PilotNode(map, FirstLessonWild, NodeTrigger.Wild);
             const int seed = 1;
             Assert.That(root.SavedProfile.ShouldOfferLesson(TutorialLesson.Battle), Is.True);
             Assert.That(world.VisitNode(map, node.Id, seed), Is.EqualTo(NodeVisitResult.Battle), world.LastError);
@@ -102,6 +102,7 @@ namespace Aevareth.Tests.PlayMode
             }
             Assert.That(state.IsOver, Is.True, "The guided battle finishes.");
             Assert.That(state.Victory && !state.Captured, Is.True, "Seed " + seed + " is a real first-battle victory under the normal rules.");
+            yield return FinishResultProgression();
             yield return WaitFor(() => dialogue.IsOpen && screen.ResultPanelVisible, "The guide explains the saved rewards over the real result.", 60f);
             yield return ReadDialogue(dialogue, transcript);
 
@@ -114,7 +115,7 @@ namespace Aevareth.Tests.PlayMode
             StringAssert.Contains("Victory!", all);
             Assert.That(root.SavedProfile.BattleTutorial, Is.EqualTo(HomeTutorialStatus.Completed));
             Assert.That(new JourneyProfileStore(ProfilePath).Load().BattleTutorial, Is.EqualTo(HomeTutorialStatus.Completed), "Completion is saved.");
-            Assert.That(world.Progress.HasCompleted(map.Id, node.Id), Is.True);
+            Assert.That(world.Progress.HasGameplayEncounterVictory(map.Id, node.Id), Is.True);
             Assert.That(world.Progress.Coins - coins, Is.EqualTo(node.RewardCoins), "The lesson adds no reward of its own.");
         }
 
@@ -122,10 +123,10 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator FirstCaptureLessonOpensAboveHalfChanceAndGuidesTheRealBagPrismAndThrow()
         {
             new JourneyProfileStore(ProfilePath).Save(LessonProfile("flampio", HomeTutorialStatus.Completed, HomeTutorialStatus.Pending, false));
-            File.WriteAllText(WorldPath, MeadowWorld(null, ",\"inventory\":[{\"itemId\":\"prism-water\",\"count\":3}]"));
+            File.WriteAllText(WorldPath, LessonWorld(CaptureLessonWild, null, ",\"inventory\":[{\"itemId\":\"prism-water\",\"count\":3}]"));
             yield return LoadScene(MapPath);
             var root = AppRoot.Instance; var world = root.World; var map = CurrentMapScreen().CurrentMap;
-            var node = map.Nodes.Single(n => n.Id == "wild-meadow");
+            var node = PilotNode(map, CaptureLessonWild, NodeTrigger.Wild);
             Assert.That(world.TutorialCaptureOffered, Is.True, "The owed lesson is mirrored onto the session.");
             var prism = CommerceCatalog.Load().PrismFor(MapElement.Water);
             int seed = -1;
@@ -203,10 +204,11 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator HealingLessonExplainsTheRealItemOnceAndLeavesTheChoiceToThePlayer()
         {
             new JourneyProfileStore(ProfilePath).Save(LessonProfile("flampio", HomeTutorialStatus.Completed, HomeTutorialStatus.Completed, true));
-            File.WriteAllText(WorldPath, MeadowWorld(null, ",\"inventory\":[{\"itemId\":\"vital-draught\",\"count\":1}],\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":4}]"));
+            File.WriteAllText(WorldPath, LessonWorld(FirstLessonWild, null,
+                ",\"inventory\":[{\"itemId\":\"vital-draught\",\"count\":1}],\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":4}]"));
             yield return LoadScene(MapPath);
             var root = AppRoot.Instance; var world = root.World; var map = CurrentMapScreen().CurrentMap;
-            var node = map.Nodes.Single(n => n.Id == "wild-meadow");
+            var node = PilotNode(map, FirstLessonWild, NodeTrigger.Wild);
             Assert.That(world.VisitNode(map, node.Id, 1), Is.EqualTo(NodeVisitResult.Battle), world.LastError);
             var prepared = world.CreateBattle(root.Profile.StarterId, Resources.FindObjectsOfTypeAll<MonsterDefinition>(), 1);
             Assert.That((long)prepared.PlayerHp * 2, Is.LessThan(prepared.PlayerMaxHp), "The fixture starts hurt.");

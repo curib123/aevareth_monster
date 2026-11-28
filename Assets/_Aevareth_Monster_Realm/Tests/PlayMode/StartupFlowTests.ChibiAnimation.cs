@@ -12,7 +12,7 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class StartupFlowTests
     {
         [UnityTest, Timeout(600000)]
-        public IEnumerator FirstTutorialDialogueKeepsTheChibiStandingThenWalkingAndJumping()
+        public IEnumerator VerdantMovementGuidanceLeavesTheChibiFreeToWalkAndJump()
         {
             SaveFixture(JourneyOnboardingStage.Tutorial); yield return Launch(); yield return WaitTutorial();
             var owner = Object.FindAnyObjectByType<WorldMapScreen>();
@@ -25,20 +25,16 @@ namespace Aevareth.Tests.PlayMode
                 "; awake=" + body.IsAwake() + "; simulated=" + body.simulated + "; avatar=" + avatar.isActiveAndEnabled +
                 "; animator=" + animator.isActiveAndEnabled + "; modal=" + owner.IsModalOpen + "; scale=" + Time.timeScale;
 
-            float until = Time.realtimeSinceStartup + 3f;
-            while (Time.realtimeSinceStartup < until)
-            {
-                TestContext.WriteLine("CHIBI tutorial f=" + Time.frameCount + " dt=" + Time.deltaTime.ToString("0.000") + " " + Describe());
-                yield return null;
-            }
-            Assert.That(owner.IsModalOpen, Is.True, "The first tutorial dialogue is still open.");
-            Assert.That(motor.Grounded && AdventureFlowTests.ChibiState(animator) == "Idle", Is.True,
-                "The chibi must stand in Idle behind the first dialogue. " + Describe());
+            yield return WaitFor(() => !owner.IsModalOpen && GameObject.Find("Movement Lesson") != null &&
+                motor.Grounded && AdventureFlowTests.ChibiState(animator) == "Idle",
+                "The movement hint leaves the chibi in Idle with the course open. " + Describe(), 5);
+            var world = AppRoot.Instance.World;
+            Assert.That(world.Progress.HasStoryFlag("adventure-presentation/verdant-move-right"), Is.False);
 
-            while (Object.FindAnyObjectByType<FirstWorldTutorialView>() != null) yield return FinishTutorialPage();
-            yield return WaitFor(() => !owner.IsModalOpen, "The finished tutorial must release the course.", 5);
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.RightArrow)); yield return null;
             yield return WaitFor(() => AdventureFlowTests.ChibiState(animator) == "Walk", "Walking must play Walk. " + Describe(), 5);
+            yield return WaitFor(() => world.Progress.HasStoryFlag("adventure-presentation/verdant-move-right"),
+                "The real walking action satisfies the hint.", 5);
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.RightArrow, Key.Space)); yield return null;
             yield return WaitFor(() => AdventureFlowTests.ChibiState(animator) is "Jump" or "Fall", "Jumping must leave the ground. " + Describe(), 5);
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState()); yield return null;

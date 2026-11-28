@@ -57,8 +57,8 @@ namespace Aevareth.Editor
         {
             s.Introduction = new[]
             {
-                "Here we go, {player}! {companion} is your fighter, standing closest to you. {enemy} waits across the field.",
-                "Each panel shows a monster's name, level and HP. The top panel is {enemy}'s and the lower one is {companion}'s. A monster whose HP reaches zero can no longer fight."
+                "{companion} faces {enemy}. Your HP is below and the opponent's is above. A monster faints at zero HP.",
+                "Choose one action per turn. The opponent can answer while it's still standing."
             };
             s.Skills = new[]
             {
@@ -96,17 +96,16 @@ namespace Aevareth.Editor
 
             s.CaptureIntroduction = new[]
             {
-                "A wild {enemy}! Wild monsters can join your team when you capture them with a Prism.",
-                "Trainers' monsters and Ancient Guardians cannot be captured. Legendaries need a matching Prism and must still be alive at 1% maximum HP or less, rounded up to at least 1 HP."
+                "This Wild {enemy} can join your collection. Lower its HP without defeating it, then try a Prism."
             };
             s.CaptureOpenBag = new[] { "Your Prisms are in the item bag. Tap the bag to open it." };
             s.CaptureNoPrism = new[] { "You have no Prisms right now. Pick some up in the Shop, then capture a wild monster on your next adventure." };
             s.CaptureChoosePrism = new[] { "Each Prism belongs to an element. One that matches the monster's element works best, so choose the {prism}." };
             s.CaptureThrow = new[]
             {
-                "The capture chance is shown before you throw: it's {chance}% right now. Weakening a monster first raises the chance.",
-                "Throw it!"
+                "{prism} has a {chance}% chance now. You can throw it or weaken {enemy} further."
             };
+            s.CaptureFailure = new[] { "{enemy} broke free. You can try another Prism, weaken it further or finish the battle." };
             s.CaptureSuccess = new[]
             {
                 "{enemy} joined your team! Every companion you capture waits in your Codex.",

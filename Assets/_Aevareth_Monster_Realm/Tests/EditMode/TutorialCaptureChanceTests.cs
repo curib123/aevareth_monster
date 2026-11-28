@@ -185,5 +185,20 @@ namespace Aevareth.Tests.EditMode
             var battle = Battle("start", 0);
             Assert.That(_session.IsTutorialCaptureTarget(battle), Is.False);
         }
+
+        [Test] public void AnAuthoredDivineChallengeKeepsItsNormalCaptureOpening()
+        {
+            _enemy.Kind = MonsterKind.Divine;
+            var node = _map.Nodes[0];
+            node.FixedMonster = _enemy;
+            node.StandaloneGameplay = true;
+            node.RequiresCapture = true;
+            BuyPrisms(1);
+            _session.TutorialCaptureOffered = true;
+            var battle = Battle("start", 0);
+            Assert.That(battle.EnemyMonster, Is.SameAs(_enemy));
+            Assert.That(_session.IsTutorialCaptureTarget(battle), Is.False);
+            Assert.That(battle.EnemyHp, Is.EqualTo(battle.EnemyMaxHp));
+        }
     }
 }

@@ -36,6 +36,7 @@ namespace Aevareth.UI
         private bool Blocked => _owner != null && (_owner.IsModalOpen || _owner.IsLoading || _owner.IsTravelling);
         public void BindOwner(WorldMapScreen owner) => _owner = owner;
         internal Rigidbody2D PlayerBody => _motor != null ? _motor.Body : null;
+        internal PlatformerMotor.Movement PerformedMovement => _motor != null ? _motor.PerformedMovement : PlatformerMotor.Movement.None;
 
         public void CancelHeldInput()
         {
@@ -91,7 +92,8 @@ namespace Aevareth.UI
             var keyboard = Keyboard.current;
             bool keyboardHeld = keyboard != null && (keyboard.leftArrowKey.isPressed || keyboard.aKey.isPressed ||
                 keyboard.rightArrowKey.isPressed || keyboard.dKey.isPressed || keyboard.spaceKey.isPressed ||
-                keyboard.upArrowKey.isPressed || keyboard.downArrowKey.isPressed || keyboard.wKey.isPressed || keyboard.sKey.isPressed);
+                keyboard.upArrowKey.isPressed || keyboard.downArrowKey.isPressed || keyboard.wKey.isPressed || keyboard.sKey.isPressed ||
+                keyboard.shiftKey.isPressed || keyboard.ctrlKey.isPressed);
             if (_waitForKeyboardRelease && !keyboardHeld) _waitForKeyboardRelease = false;
             bool keyboardEnabled = !_waitForKeyboardRelease && keyboard != null;
             float touchMove = 0f;
@@ -106,8 +108,11 @@ namespace Aevareth.UI
                 if (Time.unscaledTime - gesture.Started >= _holdSeconds) running = true;
             }
             if (touchMove == 0f && Time.unscaledTime < _stepUntil) touchMove = _stepDirection;
-            _motor.SetMove(Mathf.Clamp(ReadMove(keyboard, keyboardEnabled) + touchMove, -1f, 1f));
-            _motor.SetRunning(running);
+            float move = ReadMove(keyboard, keyboardEnabled);
+            _motor.SetMove(Mathf.Clamp(move + touchMove, -1f, 1f));
+            _motor.SetRunning(running || _focused && keyboardEnabled && keyboard.shiftKey.isPressed);
+            if (_focused && keyboardEnabled && keyboard.ctrlKey.wasPressedThisFrame)
+                _motor.RequestSlide(move);
             float vertical = (_up != null && _up.IsPressed ? 1f : 0f) -
                              (_down != null && _down.IsPressed ? 1f : 0f);
             if (_focused && keyboardEnabled)

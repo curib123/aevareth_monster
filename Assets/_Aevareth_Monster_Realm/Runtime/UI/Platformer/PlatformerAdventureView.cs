@@ -21,6 +21,7 @@ namespace Aevareth.UI
         [SerializeField] private GameObject _pauseRoot;
         [SerializeField] private PlatformerObjectivePanel _objectivePanel;
         [SerializeField] private PlatformerQuestGuide _questGuide;
+        [SerializeField] private FirstWorldTutorialView _movementTutorial;
         [Header("Course pacing (applied by the explicit course layout tool)")]
         [Min(0), Tooltip("Horizontal course width in world units. Zero uses the campaign curve.")]
         public float CourseWidth;
@@ -53,6 +54,7 @@ namespace Aevareth.UI
             if (_controls != null) _controls.BindOwner(owner);
             if (_objectivePanel != null) _objectivePanel.Bind(owner);
             if (_questGuide != null) _questGuide.Bind(owner, this);
+            _movementTutorial?.BindMovement(owner, _controls);
             _props = GetComponentsInChildren<PlatformerStoryProp>(true);
             foreach (var prop in _props)
                 if (prop != null) prop.BindOwner(owner);

@@ -7,6 +7,9 @@ namespace Aevareth.UI
     [RequireComponent(typeof(Rigidbody2D))]
     public sealed class PlatformerMotor : MonoBehaviour
     {
+        [System.Flags]
+        internal enum Movement { None = 0, Left = 1, Right = 2, Run = 4, Jump = 8, Slide = 16 }
+
         [SerializeField] private Rigidbody2D _body;
         [SerializeField, Min(0f)] private float _moveSpeed = 3f;
         [SerializeField, Min(0f)] private float _jumpSpeed = 8.3f;
@@ -42,7 +45,10 @@ namespace Aevareth.UI
         private float _lastGroundedAt = float.NegativeInfinity;
         private float _autoJumpBlockedUntil = float.NegativeInfinity;
         private float _slideUntil, _slideDirection;
-        private bool _inputEnabled = true;
+        private bool _inputEnabled = true, _manualJump;
+        private Vector2 _previousPosition;
+        private Movement _previousMovement;
+        internal Movement PerformedMovement { get; private set; }
 
         public bool Grounded
         {
@@ -86,7 +92,12 @@ namespace Aevareth.UI
             _slideDirection = Mathf.Sign(direction);
             _slideUntil = Time.time + _slideSeconds;
         }
-        public void RequestJump() { if (_inputEnabled) _jumpExpiresAt = Time.time + _jumpBufferSeconds; }
+        public void RequestJump()
+        {
+            if (!_inputEnabled) return;
+            _manualJump = true;
+            _jumpExpiresAt = Time.time + _jumpBufferSeconds;
+        }
 
         public void SetInputEnabled(bool enabled)
         {
@@ -103,6 +114,8 @@ namespace Aevareth.UI
             _jumpExpiresAt = _lastGroundedAt = float.NegativeInfinity;
             _autoJumpBlockedUntil = float.NegativeInfinity;
             _running = false;
+            _manualJump = false;
+            _previousMovement = Movement.None;
             _slideDirection = 0f;
             _slideUntil = 0f;
             StopHorizontal();
@@ -111,6 +124,7 @@ namespace Aevareth.UI
         private void FixedUpdate()
         {
             if (_body == null) return;
+            ObserveMovement();
             _ladders.RemoveWhere(item => item == null || !item.enabled || !item.gameObject.activeInHierarchy);
             if (_ladders.Count == 0) ExitClimb();
             if (_inputEnabled && _ladders.Count > 0 && Mathf.Abs(_vertical) > .1f) _climbing = true;
@@ -122,6 +136,8 @@ namespace Aevareth.UI
                     ExitClimb();
                     _jumpExpiresAt = _lastGroundedAt = float.NegativeInfinity;
                     _body.linearVelocity = new Vector2(_move * _moveSpeed, _jumpSpeed);
+                    if (_manualJump) _previousMovement = Movement.Jump;
+                    _manualJump = false;
                     return;
                 }
                 _body.linearVelocity = new Vector2(_move * _moveSpeed, _inputEnabled ? _vertical * _climbSpeed : 0f);
@@ -134,15 +150,38 @@ namespace Aevareth.UI
             // Jump forgiveness can look ahead, while grounded presentation needs actual support.
             bool nearGround = HasGroundWithinJumpReach();
             if (nearGround) _lastGroundedAt = Time.time;
-            if (_inputEnabled && _move > .01f && nearGround)
+            if (_inputEnabled && _move > .01f && nearGround && Time.time > _jumpExpiresAt)
                 TryRequestAutoJump();
             if (_inputEnabled && Time.time <= _jumpExpiresAt && Time.time - _lastGroundedAt <= _coyoteSeconds)
             {
                 velocity.y = _jumpSpeed;
                 _jumpExpiresAt = _lastGroundedAt = float.NegativeInfinity;
+                if (_manualJump) _previousMovement = Movement.Jump;
+                _manualJump = false;
             }
+            if (IsSliding) _previousMovement |= Movement.Slide;
+            else if (_running && Mathf.Abs(target) > 0f && Mathf.Abs(velocity.x) > _moveSpeed) _previousMovement |= Movement.Run;
+            else if (!_running && _move != 0f && Mathf.Sign(_move) == Mathf.Sign(velocity.x))
+                _previousMovement |= _move < 0f ? Movement.Left : Movement.Right;
             velocity.y = Mathf.Max(velocity.y, -_maximumFallSpeed);
             _body.linearVelocity = velocity;
+        }
+
+        private void ObserveMovement()
+        {
+            Vector2 position = _body.position;
+            Vector2 travelled = position - _previousPosition;
+            if ((_previousMovement & Movement.Jump) != 0 && travelled.y > .005f &&
+                travelled.y <= _jumpSpeed * Time.fixedDeltaTime * 1.5f)
+                PerformedMovement |= Movement.Jump;
+            if (Mathf.Abs(travelled.x) > .005f && Mathf.Abs(travelled.x) <=
+                Mathf.Max(_slideSpeed, _moveSpeed * _runMultiplier) * Time.fixedDeltaTime * 1.5f)
+            {
+                Movement horizontal = travelled.x < 0f ? Movement.Left : Movement.Right;
+                PerformedMovement |= _previousMovement & (horizontal | Movement.Run | Movement.Slide);
+            }
+            _previousPosition = position;
+            _previousMovement = Movement.None;
         }
 
         private bool HasGroundWithinJumpReach()
@@ -181,7 +220,8 @@ namespace Aevareth.UI
                 float height = bounds.max.y - feet;
                 if (height < _autoJumpMinimumHeight || height > _autoJumpMaximumHeight || !HasAutoJumpClearance(bounds)) continue;
                 _autoJumpBlockedUntil = Time.time + _autoJumpCooldown;
-                RequestJump();
+                _manualJump = false;
+                _jumpExpiresAt = Time.time + _jumpBufferSeconds;
                 return;
             }
         }

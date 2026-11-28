@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using Aevareth.UI;
+using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -167,6 +168,9 @@ namespace Aevareth.Tests.PlayMode
             }
 
             Assert.That(launched, Is.True, "Moving right into a low authored blocker should auto-jump.");
+            yield return new WaitForFixedUpdate();
+            var movements = typeof(PlatformerMotor).GetProperty("PerformedMovement", BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.That(movements.GetValue(_motor).ToString(), Does.Not.Contain("Jump"), "Automatic obstacle clearance is not a player jump.");
         }
     }
 }

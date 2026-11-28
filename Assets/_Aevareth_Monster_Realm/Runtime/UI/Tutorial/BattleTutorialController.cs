@@ -110,7 +110,7 @@ namespace Aevareth.UI
         private static bool BattleLessonApplies(EncounterContext encounter, BattleState state)
         {
             var enemy = state.EnemyMonster ?? encounter.Enemy;
-            return encounter.Node != null && encounter.Node.Trigger != NodeTrigger.Boss && !encounter.Node.RequiresCapture &&
+            return encounter.Node != null && !encounter.Node.IsRetired && encounter.Node.Trigger != NodeTrigger.Boss && !encounter.Node.RequiresCapture &&
                 enemy != null && !enemy.IsRetired;
         }
 
@@ -334,7 +334,7 @@ namespace Aevareth.UI
         private IEnumerator RunCaptureLesson(AppRoot root, BattleState state, WorldSession world)
         {
             _lesson = Lesson.Capture;
-            bool explainedBag = false, explainedPrism = false;
+            bool explainedBag = false, explainedPrism = false, explainedFailure = false;
             while (!_aborted && !_skipped && root.SavedProfile.ShouldOfferLesson(TutorialLesson.Capture))
             {
                 if (state.IsOver)
@@ -388,12 +388,21 @@ namespace Aevareth.UI
                 yield return Speak(_script.CaptureThrow, TutorialLesson.Capture);
                 if (Interrupted) break;
                 int before = state.TurnNumber;
+                int beforePrisms = world.Progress.GetItemCount(selected.Id);
                 yield return PointAt(() => items.IsOpen ? Rect(items.UseButton) : null,
                     () => !items.IsOpen || state.TurnNumber != before || state.IsOver, _script.FallbackSeconds);
                 // Persist the throw as soon as the capture is committed, before its long presentation.
                 if (state.Captured && root.SavedProfile.CaptureTutorialStep <= CaptureThrow)
                     while (root.SavedProfile.CaptureTutorialStep < CaptureCelebrate &&
                            root.AdvanceLesson(TutorialLesson.Capture, root.SavedProfile.CaptureTutorialStep)) { }
+                if (!explainedFailure && !state.IsOver && world.Progress.GetItemCount(selected.Id) < beforePrisms)
+                {
+                    yield return WaitForPlayerTurnOrEnd(state);
+                    if (Interrupted || state.IsOver) break;
+                    yield return Speak(_script.CaptureFailure, TutorialLesson.Capture);
+                    if (Interrupted) break;
+                    explainedFailure = true;
+                }
             }
             _lesson = Lesson.None;
         }

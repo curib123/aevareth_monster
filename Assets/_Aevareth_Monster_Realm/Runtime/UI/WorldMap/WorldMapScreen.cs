@@ -947,10 +947,12 @@ namespace Aevareth.UI
 
         private string FirstBattleGuidance()
         {
+            if (AppRoot.Instance?.SavedProfile.ShouldOfferLesson(TutorialLesson.Battle) == true) return string.Empty;
             foreach(var map in _maps)
                 if(map?.Nodes!=null)foreach(var node in map.Nodes)
                     if(node!=null&&(node.Trigger==NodeTrigger.Wild||node.Trigger==NodeTrigger.Trainer||node.Trigger==NodeTrigger.Boss)&&
-                        _session.Progress.HasCompleted(map.Id,node.Id))return string.Empty;
+                        (_session.Progress.HasGameplayEncounterVictory(map.Id,node.Id) ||
+                         _session.Progress.HasCompleted(map.Id,node.Id)))return string.Empty;
             return "\nChoose an equipped skill. Prisms use one item and your turn.";
         }
 

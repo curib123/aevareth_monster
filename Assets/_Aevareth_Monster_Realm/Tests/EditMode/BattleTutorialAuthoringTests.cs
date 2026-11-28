@@ -84,7 +84,7 @@ namespace Aevareth.Tests.EditMode
                 ("LevelUpExplanation", script.LevelUpExplanation), ("SkillUnlockExplanation", script.SkillUnlockExplanation),
                 ("NotWon", script.NotWon), ("CaptureIntroduction", script.CaptureIntroduction), ("CaptureOpenBag", script.CaptureOpenBag),
                 ("CaptureNoPrism", script.CaptureNoPrism), ("CaptureChoosePrism", script.CaptureChoosePrism), ("CaptureThrow", script.CaptureThrow),
-                ("CaptureSuccess", script.CaptureSuccess)
+                ("CaptureFailure", script.CaptureFailure), ("CaptureSuccess", script.CaptureSuccess)
             };
             foreach (var (name, pages) in required)
             {

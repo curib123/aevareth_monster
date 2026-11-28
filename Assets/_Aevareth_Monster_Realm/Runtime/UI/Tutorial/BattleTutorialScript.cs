@@ -58,6 +58,7 @@ namespace Aevareth.UI
         [TextArea(2, 6)] public string[] CaptureNoPrism = Array.Empty<string>();
         [TextArea(2, 6)] public string[] CaptureChoosePrism = Array.Empty<string>();
         [TextArea(2, 6)] public string[] CaptureThrow = Array.Empty<string>();
+        [TextArea(2, 6)] public string[] CaptureFailure = Array.Empty<string>();
         [TextArea(2, 6)] public string[] CaptureSuccess = Array.Empty<string>();
 
         [Header("Item lessons (one per distinct behaviour)")]
