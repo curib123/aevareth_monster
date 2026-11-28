@@ -295,6 +295,11 @@ namespace Aevareth.UI
         private void CloseDetails()
         {
             if (_session == null || !HasDetails) return;
+            AevarethCardEntrance.Dismiss(_detailsPanel.transform, ReturnFromDetails);
+        }
+
+        private void ReturnFromDetails()
+        {
             _detailsPanel.SetActive(false);
             _selection.SetActive(true);
             Refresh();
@@ -321,7 +326,8 @@ namespace Aevareth.UI
 
         private void ConfirmDraw()
         {
-            if (_session == null || HasResult || HasDetails || _drawing || _lastDrawFrame == Time.frameCount) return;
+            if (_session == null || HasResult || HasDetails || _drawing || _lastDrawFrame == Time.frameCount ||
+                AevarethCardEntrance.IsDismissing(this)) return;
             _lastDrawFrame = Time.frameCount;
             _drawing = true;
             _draw.interactable = false;
@@ -521,6 +527,7 @@ namespace Aevareth.UI
 
         internal bool CancelResult()
         {
+            if (AevarethCardEntrance.IsDismissing(this)) return true;
             if (HasDetails) { CloseDetails(); return true; }
             if (!HasResult) return false;
             if (_revealedReward.activeSelf) CloseResult();
@@ -531,6 +538,11 @@ namespace Aevareth.UI
         private void CloseResult()
         {
             if (_session == null || !HasResult) return;
+            AevarethCardEntrance.Dismiss(_result.transform, ReturnFromResult);
+        }
+
+        private void ReturnFromResult()
+        {
             ResetResult();
             if (UsesHomeModal) _selection.SetActive(true);
             Refresh();

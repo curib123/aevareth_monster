@@ -77,7 +77,7 @@ namespace Aevareth.UI
         }
         private void ReturnFromDrawHub()
         {
-            if (_drawHub.UsesHomeModal) { Close(); return; }
+            if (_drawHub.UsesHomeModal) { AevarethCardEntrance.Dismiss(_drawHub, Close); return; }
             OpenShop();
             CommerceUi.Focus(_drawHub.ShopEntry);
         }

@@ -293,9 +293,9 @@ namespace Aevareth.UI
                 _shop&&CommerceCatalog.HasConfiguredShopOffer(_monster)),"Detail");
             if(!UsesShopModal&&!_cleanInventory&&parent.Find("Detail Monster Element")!=null)
                 CommerceUi.Region((RectTransform)parent.Find("Detail Name"),_monster!=null?.45f:.30f,.78f,.82f,.96f);
-            BindButton(parent,"Close Selection",()=>{ResetSelection();ShowDetail();FocusDefault();});
+            BindButton(parent,"Close Selection",DismissSelection);
             if(_cleanInventory&&!_shop)BindButton(parent,"Close Inventory Item",()=>CancelSelection());
-            if(UsesShopModal)BindButton(parent,"Cancel Purchase",()=>{if(_unifiedShop){ResetSelection();ShowDetail();FocusDefault();}else CancelSelection();});
+            if(UsesShopModal)BindButton(parent,"Cancel Purchase",()=>CancelSelection());
             int stage=_monster!=null?_monster.GetEvolutionStage(_catalog.MonsterPurchaseLevelFor(_monster)):1;
             var artwork=parent.Find("Detail Artwork").GetComponent<Image>();SetMonsterMotion(artwork,_item==null);artwork.sprite=_item!=null?_item.Icon:_monster.GetFrontForStage(stage);artwork.enabled=artwork.sprite!=null;artwork.gameObject.SetActive(artwork.sprite!=null);
             var prism=parent.GetComponentInChildren<PrismIconGraphic>(true);if(prism!=null){bool fallback=_item!=null&&_item.IsPrism&&_item.Icon==null;prism.gameObject.SetActive(fallback);if(fallback)prism.Element=_item.PrismElement;}
@@ -365,7 +365,7 @@ namespace Aevareth.UI
         private bool IsOwned(string id){foreach(var m in _session.GetOwnedMonsters(_starter,_monsters))if(m.Id==id)return true;return false;}
         public void ConfirmPurchase()
         {
-            if(!_shop||(_item==null&&_monster==null))return;
+            if(!_shop||(_item==null&&_monster==null)||AevarethCardEntrance.IsDismissing(ActiveDetail))return;
             if(!_confirmation){_confirmation=true;ShowDetail();return;}
             if(_lastActionFrame==Time.frameCount)return;_lastActionFrame=Time.frameCount;
             bool success=_item!=null?_session.TryPurchaseItem(_catalog,_item.Id,_quantity,_transaction):_session.TryPurchaseMonster(_catalog,_monster,_starter,_maps,_transaction,_monsters);
@@ -373,12 +373,34 @@ namespace Aevareth.UI
             // Saved first; the confirmation line, rolling wallet and tile pop only present it.
             _status.text=_item!=null?"+"+_quantity+" "+_item.DisplayName:_monster.GetFormName(_monster.GetEvolutionStage(_catalog.MonsterPurchaseLevelFor(_monster)))+" joined your collection.";
             var purchased=_selectionOrigin;
-            AevarethUiRuntime.PlayCue("ui_purchase");_changed?.Invoke();ResetAfterWrite(true);CelebratePurchase(purchased);
+            AevarethUiRuntime.PlayCue("ui_purchase");_changed?.Invoke();
+            DismissAfterWrite(() => CelebratePurchase(purchased));
         }
         private bool _keepScroll;
-        private void ResetAfterWrite(bool keepScroll=false)
-        { _item=null;_monster=null;_confirmation=false;_keepScroll=keepScroll;RefreshProducts();ShowDetail();FocusDefault(); }
+        private void DismissAfterWrite(Action finished)
+        {
+            AevarethCardEntrance.Dismiss(ActiveDetail, () =>
+            {
+                _item=null;_monster=null;_confirmation=false;_keepScroll=true;
+                RefreshProducts();ShowDetail();FocusDefault();
+                finished();
+            });
+        }
+        private void DismissSelection()
+        {
+            AevarethCardEntrance.Dismiss(ActiveDetail, () => { ResetSelection(); ShowDetail(); FocusDefault(); });
+        }
         public bool CancelSelection()
-        { if(CancelMonsterItemTargets())return true;if(_item==null&&_monster==null)return false;if(_confirmation&&!_unifiedShop){_confirmation=false;ShowDetail();}else{ResetSelection();ShowDetail();}if(UsesShopModal&&(_item!=null||_monster!=null))FocusSelectionAction();else FocusDefault();return true; }
+        {
+            if(CancelMonsterItemTargets())return true;
+            if(_item==null&&_monster==null)return false;
+            if(_confirmation&&!_unifiedShop)
+            {
+                _confirmation=false;ShowDetail();
+                if(UsesShopModal)FocusSelectionAction();else FocusDefault();
+            }
+            else DismissSelection();
+            return true;
+        }
     }
 }

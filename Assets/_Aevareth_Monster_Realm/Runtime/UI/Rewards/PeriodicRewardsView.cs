@@ -114,6 +114,11 @@ namespace Aevareth.UI
         public void Close()
         {
             if (!IsOpen) return;
+            AevarethCardEntrance.Dismiss(_overlay, FinishClose);
+        }
+
+        private void FinishClose()
+        {
             StopCelebration();
             _overlay.gameObject.SetActive(false);
             AevarethUiRuntime.PlayCue("sfx_ui_modal_close");
@@ -136,7 +141,7 @@ namespace Aevareth.UI
         private void Claim(PeriodicRewardKind kind)
         {
             var world = World;
-            if (world == null) return;
+            if (world == null || !IsOpen || AevarethCardEntrance.IsDismissing(_overlay)) return;
             var before = world.GetPeriodicRewardStatus();
             bool daily = kind == PeriodicRewardKind.Daily;
             var reward = daily ? before.DailyReward : before.WeeklyReward;

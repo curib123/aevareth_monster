@@ -47,6 +47,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(session.Progress.GetFreeStatPoints(monster), Is.EqualTo(beforePoints + 3));
             Assert.That(session.Progress.GetItemCount(reset), Is.Zero);
 
+            yield return WaitFor(() => host.InventoryView.ActiveModal == null, "The consumed seed's sheet dismisses.");
             yield return Click(ActiveCommerceButton("CommerceItem_" + berry));
             yield return Click(ActiveCommerceButton("Choose Item Target"));
             var capped = FindButton("Inventory Item Target aquafin", false);

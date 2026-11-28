@@ -95,7 +95,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindButton("Claim Daily Reward", false).interactable, Is.False, "Setting the date forward while the phone stays on does not skip ahead.");
             Assert.That(FindText("Rewards Footer").text, Does.Contain("clock changed"), "The player is told why.");
 
-            yield return Click(FindButton("Close Rewards"));
+            yield return ClickToDismiss(FindButton("Close Rewards"));
             Assert.That(view.IsOpen, Is.False);
             Assert.That(badge.activeInHierarchy, Is.False, "Nothing left to claim: the badge is gone.");
 
@@ -107,6 +107,12 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(FindButton("Claim Daily Reward"));
             Assert.That(world.Progress.GetItemCount(ItemIds.VitalDraught), Is.EqualTo(1), "Day 2 is a Vital Draught.");
             Assert.That(new WorldSession(JourneySavePaths.WorldPath).Progress.GetItemCount(ItemIds.VitalDraught), Is.EqualTo(1), "It is saved.");
+
+            AevarethUiPreferences.ReducedMotion = true;
+            view.Close();
+            Assert.That(view.IsOpen, Is.False, "Reduced motion dismisses the Rewards card immediately.");
+            view.Open();
+            Assert.That(FindButton("Close Rewards").IsInteractable(), Is.True, "Reopening restores the card's controls.");
         }
     }
 }

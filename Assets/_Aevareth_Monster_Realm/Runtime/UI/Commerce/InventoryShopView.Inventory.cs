@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Aevareth.Adventure;
 using UnityEngine;
 using UnityEngine.UI;
@@ -134,7 +135,7 @@ namespace Aevareth.UI
         private void ConfirmMonsterItemUse()
         {
             if (!_monsterItemPanel.activeInHierarchy || _item == null || _monsterItemTarget == null ||
-                !_monsterItemConfirm.interactable || _lastActionFrame == Time.frameCount) return;
+                !_monsterItemConfirm.IsInteractable() || _lastActionFrame == Time.frameCount) return;
             _lastActionFrame = Time.frameCount;
             string outcome = _monsterItemTarget.DisplayName + " · " + MonsterItemPreview(_monsterItemTarget);
             if (!_session.TryUseMonsterItem(_catalog, _item.Id, _monsterItemTarget.Id, _starter, _monsters, _transaction))
@@ -149,11 +150,7 @@ namespace Aevareth.UI
             _monsterItemPanel.SetActive(false);
             var host = GetComponentInParent<CommerceHost>();
             if (_session.HasPendingProgression && host != null) host.Close();
-            else
-            {
-                ResetAfterWrite(true);
-                _status.text = outcome;
-            }
+            else DismissAfterWrite(() => _status.text = outcome);
         }
 
         private void BackFromMonsterItemTargets() => CancelMonsterItemTargets();

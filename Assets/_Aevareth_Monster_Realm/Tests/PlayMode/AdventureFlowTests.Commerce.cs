@@ -17,14 +17,22 @@ namespace Aevareth.Tests.PlayMode
     {
         private static Button ActiveCommerceButton(string name)
         {var button=Resources.FindObjectsOfTypeAll<Button>().Single(b=>b.gameObject.activeInHierarchy&&b.name==name);Assert.That(button.interactable,Is.True,name+" is ready.");return button;}
+
+        private IEnumerator ClickToDismiss(Button button)
+        {
+            yield return Click(button);
+            yield return WaitFor(() => !button.gameObject.activeInHierarchy, button.name + " finishes closing.");
+        }
+
         [UnityTest] public IEnumerator CommerceHomeBagPurchasesThenReopensSavedInventoryWithoutChangingIdentity()
         {
             _keyboard=InputSystem.AddDevice<Keyboard>();File.WriteAllText(WorldPath,"{\"version\":11,\"coins\":200}");yield return LoadScene(HomePath);
-            var host=SceneComponent<CommerceHost>();string profile=File.ReadAllText(ProfilePath);var bag=Object.FindObjectsByType<CelestialHeader>().SelectMany(header=>header.GetComponentsInChildren<Button>()).Single(button=>button.name.EndsWith("Celestial Inventory Bag"));
+            var host=SceneComponent<CommerceHost>();string profile=File.ReadAllText(ProfilePath);var bag=ActiveCommerceButton("Celestial Inventory Bag");
             yield return Click(bag);Assert.That(host.IsOpen,Is.True);Assert.That(SceneComponent<HomeScreen>().IsCollectionOpen,Is.True);
             yield return Click(ActiveCommerceButton("Commerce Shop"));var item=CommerceCatalog.Load().Items.First();yield return Click(ActiveCommerceButton("CommerceItem_"+item.Id));yield return Click(ActiveCommerceButton("Increase Quantity"));
             int before=AppRoot.Instance.World.Progress.Coins;yield return Click(ActiveCommerceButton("Confirm Purchase"));Assert.That(AppRoot.Instance.World.Progress.Coins,Is.EqualTo(before));yield return Click(ActiveCommerceButton("Confirm Purchase"));
             Assert.That(AppRoot.Instance.World.Progress.Coins,Is.EqualTo(before-item.Price*2));Assert.That(AppRoot.Instance.World.Progress.GetItemCount(item.Id),Is.EqualTo(2));
+            yield return WaitFor(() => host.InventoryView.ActiveModal == null, "The paid purchase returns to the catalog.");
             yield return UiAuditRecorder.Capture("commerce-home-confirmed-purchase");host.Close();yield return null;Assert.That(SceneComponent<HomeScreen>().IsCollectionOpen,Is.False);Assert.That(ActiveCommerceButton("ExploreButton").interactable,Is.True);
             yield return Click(bag);Assert.That(ActiveCommerceButton("CommerceItem_"+item.Id),Is.Not.Null);host.Close();yield return null;Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }
@@ -71,19 +79,19 @@ namespace Aevareth.Tests.PlayMode
         }
         [UnityTest] public IEnumerator CommerceInventoryInspectionAndMonsterPurchaseKeepPermanentFirstBondAndActiveSelection()
         {
-            File.WriteAllText(WorldPath,"{\"version\":12,\"coins\":1000,\"seenMonsterIds\":[\"aquafin\"],\"completedNodes\":[\"verdant-reach/guardian\"],\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":10}]}");
+            File.WriteAllText(WorldPath,"{\"version\":12,\"coins\":1000,\"seenMonsterIds\":[\"leafkit\"],\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":10}]}");
             var seed=new WorldSession(WorldPath);Assert.That(seed.TryPurchaseItem(CommerceCatalog.Load(),ItemIds.VitalDraught,1,"native-heal-seed"),Is.True);yield return LoadScene(MapPath);
             var host=SceneComponent<CommerceHost>();var world=AppRoot.Instance.World;string profile=File.ReadAllText(ProfilePath);host.OpenInventory();yield return null;
             string saved=File.ReadAllText(WorldPath);
             yield return Click(ActiveCommerceButton("CommerceItem_"+ItemIds.VitalDraught));
-            yield return Click(ActiveCommerceButton("Close Inventory Item"));
+            yield return ClickToDismiss(ActiveCommerceButton("Close Inventory Item"));
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
             var flampio=Resources.FindObjectsOfTypeAll<MonsterDefinition>().Single(m=>m.Id=="flampio");Assert.That(world.Progress.GetMonsterHp(flampio),Is.EqualTo(10));
             Assert.That(world.Progress.GetItemCount(ItemIds.VitalDraught),Is.EqualTo(1));
             yield return Click(ActiveCommerceButton("Commerce Shop"));
-            var offer=ActiveCommerceButton("ShopMonster_aquafin");EventSystem.current.SetSelectedGameObject(offer.gameObject);CommerceUi.Reveal(host.InventoryView.ListScroll,offer.gameObject);yield return null;yield return Click(offer);
+            var offer=ActiveCommerceButton("ShopMonster_leafkit");EventSystem.current.SetSelectedGameObject(offer.gameObject);CommerceUi.Reveal(host.InventoryView.ListScroll,offer.gameObject);yield return null;yield return Click(offer);
             int coins=world.Progress.Coins;string active=world.Progress.ActiveMonsterId;yield return Click(ActiveCommerceButton("Confirm Purchase"));yield return Click(ActiveCommerceButton("Confirm Purchase"));
-            Assert.That(world.Progress.Coins,Is.EqualTo(coins-250));Assert.That(world.Progress.GetMonsterLevel("aquafin"),Is.EqualTo(1));Assert.That(world.Progress.ActiveMonsterId,Is.EqualTo(active));Assert.That(world.GetOwnedMonsters("flampio",Resources.FindObjectsOfTypeAll<MonsterDefinition>()).Any(m=>m.Id=="aquafin"),Is.True);Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
+            Assert.That(world.Progress.Coins,Is.EqualTo(coins-250));Assert.That(world.Progress.GetMonsterLevel("leafkit"),Is.EqualTo(1));Assert.That(world.Progress.ActiveMonsterId,Is.EqualTo(active));Assert.That(world.GetOwnedMonsters("flampio",Resources.FindObjectsOfTypeAll<MonsterDefinition>()).Any(m=>m.Id=="leafkit"),Is.True);Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }
         [UnityTest] public IEnumerator CommerceAtlasAndCodexBagRestoreAtlasCameraAndReadOnlyCollection()
         {
@@ -115,15 +123,29 @@ namespace Aevareth.Tests.PlayMode
             string diagnostic=" target="+blocker.raycastTarget+" depth="+blocker.depth+" cull="+blocker.canvasRenderer.cull+" contains="+RectTransformUtility.RectangleContainsScreenPoint(blocker.rectTransform,pointer.position,canvas.worldCamera)+" filter="+blocker.Raycast(pointer.position,canvas.worldCamera)+" groups="+string.Join(",",blocker.GetComponentsInParent<CanvasGroup>(true).Select(group=>group.name+":"+group.blocksRaycasts));
             Assert.That(hits.Count,Is.GreaterThan(0));Assert.That(hits[0].gameObject.transform==view.ActiveShopModal||hits[0].gameObject.transform.IsChildOf(view.ActiveShopModal),Is.True,"The purchase overlay blocks the header. Hits: "+string.Join(", ",hits.Take(6).Select(hit=>hit.gameObject.name))+diagnostic);
             yield return Click(ActiveCommerceButton("Increase Quantity"));AssertShopModalNavigation(view.ActiveShopModal);yield return Click(ActiveCommerceButton("Confirm Purchase"));
-            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));yield return Click(ActiveCommerceButton("Cancel Purchase"));
+            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));yield return ClickToDismiss(ActiveCommerceButton("Cancel Purchase"));
             Assert.That(view.ActiveShopModal,Is.Null);Assert.That(view.ListScroll.content.anchoredPosition.y,Is.EqualTo(scroll).Within(1f));
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(tile.gameObject));Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
+
+            yield return Click(tile);
+            var confirm = ActiveCommerceButton("Confirm Purchase");
+            yield return Click(confirm);
+            var card = confirm.GetComponentInParent<AevarethCardEntrance>();
+            yield return WaitFor(() => !card.IsPlaying, "The purchase sheet finishes its entrance.");
+            Assert.That(view.CancelSelection(), Is.True);
+            Assert.That(confirm.IsInteractable(), Is.False, "The closing sheet immediately locks its controls.");
+            Assert.That(view.CancelSelection(), Is.True, "Repeated Back stays with the closing sheet.");
+            yield return null;
+            confirm.onClick.Invoke();
+            yield return WaitFor(() => view.ActiveShopModal == null, "The purchase sheet finishes closing.");
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(saved), "A delayed submit cannot spend after Cancel.");
+            Assert.That(host.IsOpen, Is.True);
             host.Close();host.OpenShop();yield return null;Assert.That(host.InventoryView,Is.SameAs(view));Assert.That(view.ActiveShopModal,Is.Null);
         }
 
         [UnityTest] public IEnumerator CleanInventoryIsReadOnlyAndKeepsModalNavigation()
         {
-            File.WriteAllText(WorldPath,"{\"version\":14,\"coins\":10000,\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":10}]}");
+            File.WriteAllText(WorldPath,"{\"version\":15,\"coins\":10000,\"crystals\":100,\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":10}]}");
             yield return LoadScene(HomePath);var host=SceneComponent<CommerceHost>();host.OpenInventory();yield return null;yield return null;
             var view=host.InventoryView;Assert.That(view.UsesCleanInventory,Is.True);
             Assert.That(view.ListScroll.content.GetComponentsInChildren<Button>(),Is.Empty);
@@ -131,20 +153,32 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(EventSystem.current.currentSelectedGameObject.transform.IsChildOf(host.NavigationRoot),Is.True,"An empty bag still has usable header/dock navigation.");
             Assert.That(host.transform.Find("Commerce Overlay").GetComponentsInChildren<GameCloseButtonGraphic>(),Is.Empty);
             var world=AppRoot.Instance.World;var catalog=CommerceCatalog.Load();
-            foreach(var item in catalog.Items)Assert.That(world.TryPurchaseItem(catalog,item.Id,2,"inventory-style-"+item.Id),Is.True,world.LastError);
-            host.OpenInventory();yield return null;var heal=catalog.Items.First(item=>item.Effect==ItemEffect.Heal);
-            string saved=File.ReadAllText(WorldPath);yield return Click(ActiveCommerceButton("CommerceItem_"+heal.Id));yield return null;
-            var modal=view.ActiveModal;Assert.That(modal,Is.Not.Null);AssertShopModalNavigation(modal);
-            Assert.That(modal.GetComponentsInChildren<Text>().Single(text=>text.name=="Owned Count").text,Is.EqualTo("2"));
+            var heal=catalog.FindItem(ItemIds.VitalDraught);
+            foreach(var item in catalog.Items)Assert.That(world.TryPurchaseItem(catalog,item.Id,item==heal?3:2,"inventory-style-"+item.Id),Is.True,world.LastError);
+            string saved=File.ReadAllText(WorldPath);
+            host.OpenInventory();yield return null;
+            var alphabetical = catalog.Items.OrderBy(item => item.DisplayName, System.StringComparer.OrdinalIgnoreCase).ToArray();
+            string[] Tiles() => view.ListScroll.content.GetComponentsInChildren<Button>().Select(button => button.name).ToArray();
+            Assert.That(Tiles(), Is.EqualTo(alphabetical.Select(item => "CommerceItem_" + item.Id)));
+            yield return Click(ActiveCommerceButton("Inventory Sort"));
+            Assert.That(Tiles(), Is.EqualTo(alphabetical.OrderByDescending(item => world.Progress.GetItemCount(item.Id))
+                .Select(item => "CommerceItem_" + item.Id)));
             foreach(var item in new[]{heal,catalog.Items.First(item=>item.IsPrism)})
             {
-                view.SelectItem(item);yield return null;AssertShopModalNavigation(modal);
+                var tile = ActiveCommerceButton("CommerceItem_" + item.Id);
+                EventSystem.current.SetSelectedGameObject(tile.gameObject);
+                CommerceUi.Reveal(view.ListScroll, tile.gameObject);
+                yield return null;
+                yield return Click(tile);yield return null;
+                var modal=view.ActiveModal;Assert.That(modal,Is.Not.Null);AssertShopModalNavigation(modal);
+                int count=item==heal?3:2;
+                Assert.That(modal.GetComponentsInChildren<Text>().Single(text=>text.name=="Owned Count").text,Is.EqualTo(count.ToString()));
                 var actions=modal.GetComponentsInChildren<Button>().Where(button=>button.IsInteractable()).ToArray();
                 Assert.That(actions.Select(button=>button.name),Is.EquivalentTo(new[]{"Close Inventory Item"}));
                 Assert.That(modal.GetComponentsInChildren<Image>().Any(image=>image.name=="Detail Artwork"),Is.True);
-                yield return Click(ActiveCommerceButton("Close Inventory Item"));Assert.That(view.ActiveModal,Is.Null);
-                Assert.That(world.Progress.GetItemCount(item.Id),Is.EqualTo(2));
-                Assert.That(new WorldSession(WorldPath).Progress.GetItemCount(item.Id),Is.EqualTo(2));
+                yield return ClickToDismiss(ActiveCommerceButton("Close Inventory Item"));Assert.That(view.ActiveModal,Is.Null);
+                Assert.That(world.Progress.GetItemCount(item.Id),Is.EqualTo(count));
+                Assert.That(new WorldSession(WorldPath).Progress.GetItemCount(item.Id),Is.EqualTo(count));
             }
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
             var monster=Resources.FindObjectsOfTypeAll<MonsterDefinition>().Single(item=>item.Id=="flampio");Assert.That(world.Progress.GetMonsterHp(monster),Is.EqualTo(10));

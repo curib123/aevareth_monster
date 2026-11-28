@@ -173,7 +173,7 @@ namespace Aevareth.Tests.PlayMode
             {
                 yield return WaitFor(() => arrow.IsShowing && arrow.Target != null, "A way out of the inventory is highlighted.");
                 yield return ClickArrowTarget(arrow, arrow.Target.name);
-                yield return null;
+                yield return WaitFor(() => commerce.InventoryView.ActiveModal == null, "The inventory sheet dismisses.");
             }
             Assert.That(commerce.IsOpen, Is.False);
 
@@ -196,7 +196,7 @@ namespace Aevareth.Tests.PlayMode
             {
                 yield return WaitFor(() => arrow.IsShowing && arrow.Target != null, "A way out of the shop is highlighted.");
                 yield return ClickArrowTarget(arrow, arrow.Target.name);
-                yield return null;
+                yield return WaitFor(() => commerce.InventoryView.ActiveModal == null, "The shop sheet dismisses.");
             }
             Assert.That(commerce.IsOpen, Is.False);
             Assert.That(world.Progress.Coins, Is.EqualTo(coins), "Nothing is bought for the player.");
@@ -213,6 +213,7 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitForDialogue(dialogue, "Daily claims advance");
             yield return TapThroughDialogue(dialogue);
             yield return ClickArrowTarget(arrow, "Close Rewards");
+            yield return WaitFor(() => !SceneComponent<PeriodicRewardsView>().IsOpen, "The Rewards card dismisses.");
             Assert.That(SceneComponent<PeriodicRewardsView>().IsOpen, Is.False);
             yield return WaitForDialogue(dialogue, "Visit Draw");
             yield return TapThroughDialogue(dialogue);
@@ -225,6 +226,7 @@ namespace Aevareth.Tests.PlayMode
             yield return TapThroughDialogue(dialogue);
             yield return ClickArrowTarget(arrow, "Draw Details Back");
             yield return ClickArrowTarget(arrow, "Close Draw Modal");
+            yield return WaitFor(() => !commerce.IsOpen, "The Draw card dismisses.");
             Assert.That(commerce.IsOpen, Is.False);
             Assert.That(world.Progress.Coins, Is.EqualTo(coins));
             Assert.That(world.Progress.Crystals, Is.EqualTo(crystals));

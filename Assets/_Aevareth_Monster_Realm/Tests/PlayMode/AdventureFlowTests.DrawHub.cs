@@ -35,7 +35,7 @@ namespace Aevareth.Tests.PlayMode
             {
                 yield return Click(FindButton("Draw Details"));
                 yield return CaptureHome(pictures, "draw-hub-details");
-                yield return Click(FindButton("Draw Details Back"));
+                yield return ClickToDismiss(FindButton("Draw Details Back"));
             }
             yield return CheckDrawOdds(homeModal, "50%");
             string ticketText = FindButton("Use Draw Tickets").GetComponentInChildren<UnityEngine.UI.Text>().text;
@@ -75,7 +75,7 @@ namespace Aevareth.Tests.PlayMode
             yield return new UnityEngine.WaitForSecondsRealtime(.15f);
             Assert.That(FindObject("Draw Result Overlay").activeInHierarchy, Is.True, "Only a manual action dismisses the result.");
             if (!string.IsNullOrEmpty(pictures)) yield return CaptureHome(pictures, "draw-hub-paid-result");
-            yield return Click(FindButton("Close Draw Result"));
+            yield return ClickToDismiss(FindButton("Close Draw Result"));
             Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(receipt), "Revealing or closing a result never runs the draw again.");
 
             yield return Click(FindButton("Draw Mode Mixed Draws"));
@@ -83,7 +83,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(new WorldSession(WorldPath).Progress.Crystals, Is.EqualTo(crystals - 18));
             if (FindObject("Skip Draw Reveal").activeInHierarchy)
                 yield return Click(FindButton("Skip Draw Reveal"));
-            yield return Click(FindButton("Close Draw Result"));
+            yield return ClickToDismiss(FindButton("Close Draw Result"));
 
             yield return Click(FindButton("Draw Mode Monster Draws"));
             yield return Click(FindButton("Use Draw Tickets"));
@@ -95,7 +95,7 @@ namespace Aevareth.Tests.PlayMode
             if (!string.IsNullOrEmpty(pictures)) yield return CaptureReveal(pictures, "draw-monster-mode");
             if (FindObject("Skip Draw Reveal").activeInHierarchy)
                 yield return Click(FindButton("Skip Draw Reveal"));
-            yield return Click(FindButton("Close Draw Result"));
+            yield return ClickToDismiss(FindButton("Close Draw Result"));
 
             yield return Click(FindButton("Draw Mode Free Daily Spin"));
             Assert.That(FindObject("Draw Payment Choices").activeInHierarchy, Is.False);
@@ -103,7 +103,7 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(FindButton("Confirm Draw"));
             if (FindObject("Skip Draw Reveal").activeInHierarchy)
                 yield return Click(FindButton("Skip Draw Reveal"));
-            yield return Click(FindButton("Close Draw Result"));
+            yield return ClickToDismiss(FindButton("Close Draw Result"));
             Assert.That(world.Progress.Crystals, Is.EqualTo(crystals - 18));
             Assert.That(FindButton("Confirm Draw", false).interactable, Is.False);
             Assert.That(FindText("Draw Status").text, Does.Contain("already claimed"));
@@ -123,10 +123,10 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(FindButton("Confirm Draw"));
             if (FindObject("Skip Draw Reveal").activeInHierarchy)
                 yield return Click(FindButton("Skip Draw Reveal"));
-            yield return Click(FindButton("Close Draw Result"));
+            yield return ClickToDismiss(FindButton("Close Draw Result"));
             Assert.That(FindButton("Confirm Draw", false).interactable, Is.False);
             Assert.That(FindText("Draw Status").text, Does.Contain("already claimed"));
-            yield return Click(FindButton(homeModal ? "Close Draw Modal" : "Draw Hub Back to Shop"));
+            yield return ClickToDismiss(FindButton(homeModal ? "Close Draw Modal" : "Draw Hub Back to Shop"));
             Assert.That(host.PageName, Is.EqualTo(homeModal ? string.Empty : "Shop"));
             if (homeModal)
             {
@@ -152,7 +152,7 @@ namespace Aevareth.Tests.PlayMode
             if (homeModal) yield return Click(FindButton("Draw Details"));
             foreach (string percentage in percentages) Assert.That(FindText("Draw Odds").text, Does.Contain(percentage));
             Assert.That(FindText("Draw Minimum Reward").text, Is.Not.Empty);
-            if (homeModal) yield return Click(FindButton("Draw Details Back"));
+            if (homeModal) yield return ClickToDismiss(FindButton("Draw Details Back"));
         }
 
         private void CheckDrawCost(bool homeModal, int crystals)

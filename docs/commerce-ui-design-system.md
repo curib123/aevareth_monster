@@ -27,6 +27,7 @@ refresh; it only toggles state objects (underlines, rings, collected marks, ches
 | Moment | Motion | Owner |
 | --- | --- | --- |
 | Card shown (Rewards, Draw, Shop sheet, Inventory sheet, Draw result/details) | Fade in and settle from 96% (98% for state changes) over the theme's `TransitionDuration`; input is accepted at once | `AevarethCardEntrance` |
+| Card dismissed | The visible card fades and scales down. Its controls lock while the underlying screen stays covered. Reduced motion closes it immediately. | `AevarethCardEntrance` and the screen that opened the card |
 | Button press | Press scale from the theme (`PressScale`, `MotionDuration`) | `AevarethButtonFeedback` |
 | Tab or category change | Underline grows from its centre; the catalog grid fades up | `WayfarerDrawView`, `InventoryShopView.Categories` |
 | Balance change | Header wallets roll to the saved total in 0.45 s; opening shows the total at once | `AevarethRollingNumber` (`CommerceHost`, `CelestialHeader`) |
