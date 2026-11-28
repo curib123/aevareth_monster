@@ -139,18 +139,25 @@ challenge tier through retreats, world changes and reloads. Configure
 `PostgameRegeneration` on each site to choose which visits, cooldowns, bosses,
 objectives, and convergence events can refresh it. Completed objectives use their
 own receipt. Encounters that refresh early still count toward those objectives.
+Use `EndlessMinimumDepth` and `EndlessSpawnChancePercent` for optional habitats.
+An empty roll can retry when its policy allows it. The first available roll
+stays in place through reloads and further eligible visits until it is resolved.
 
 The interconnected mode uses `PostgameLevelBands` in `GameBalance` to choose
 enemy levels. Trainer roles, generated stages, team growth and strategy use
 the existing battle path and level cap. The ordinary native roster is read from
 `EncounterPool`. Optional compatible families in `PostgameRoster` can appear
-during invasions. `PostgameDivineRoster` is reserved for hidden encounters and
-Divine Challengers. Active regional Divine sites rotate through their eligible
-families and forms while respecting normal ownership and collection rules.
+during invasions at the configured `PostgameInvasionCycles` interval.
+`PostgameDivineRoster` is reserved for hidden encounters and Divine Challengers.
+Active regional Divine sites rotate through their eligible families and forms
+while respecting normal ownership and collection rules.
 
 `PostgameObjectiveRotation` sets regional challenge targets and rewards. A map can
 override the defaults. Coin, Crystal and treasure grants use the existing save
-transaction for the encounter or objective that earns them.
+transaction for the encounter or objective that earns them. Set the regional
+reward amounts on the individual site. `PostgameCoinsPerDifficultyTier` caps its
+scaling at five bonus steps, and `EndlessMilestoneDepths` sets the interval for
+the Origin Champion's milestone reward.
 
 Run `Plan Interconnected Postgame Content` in a scoped batch Editor to check
 saved passages, proposed sites and Divine coverage. `Author Interconnected
@@ -158,6 +165,22 @@ Postgame Content` publishes the postgame settings and missing hidden sites on th
 registered courses. Tune the resulting sites on their map assets and in their
 saved scenes. Use `PostgameAdventureCoverageTests` and
 `InterconnectedPersistenceTests` to check generated populations and persistence.
+
+### Validation
+
+The scoped Unity 6000.5.6f1 EditMode run passed 292 checks. The regional Divine
+replay resolved battles across all 15 campaign regions with Divine sites and
+reached all 156 family and form combinations across periodic save reloads.
+Persistence checks covered unresolved encounters, absent optional rolls,
+cooldowns, independent checkpoints, and saved battles after encounter retuning.
+
+Native PlayMode verified grounded Atlas arrivals and saved checkpoints in all
+25 worlds, the final campaign passages into Origin, the Champion gate, and
+Home continuation. Camera checks passed at 9:16, 9:20 and 9:24 on the three
+convergence courses. The 25 Atlas arrivals took 2.26 to 7.72 seconds in the
+Windows Editor, including input and transition time. Unity reported 1.55 to
+1.83 GiB allocated during those samples. Android device performance remains
+unverified.
 
 ## Authoring
 
