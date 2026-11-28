@@ -74,6 +74,11 @@ namespace Aevareth.Adventure
         {
             if (string.IsNullOrEmpty(Progress.CurrentMapId)) return null;
             var map = Array.Find(CampaignWorlds, candidate => candidate?.Id == Progress.CurrentMapId);
+            return GetEndlessObjective(map);
+        }
+
+        internal string GetEndlessObjective(MapDefinition map)
+        {
             if (map?.IsEndless == true && HasPublishedEndlessSlots(map))
                 return ConvergenceBossResolved(map) ? "Enter the convergence gate." : "Defeat the convergence boss.";
             return UsesInterconnectedPostgame(map) ? GetRegionalPostgameObjective(map) : null;

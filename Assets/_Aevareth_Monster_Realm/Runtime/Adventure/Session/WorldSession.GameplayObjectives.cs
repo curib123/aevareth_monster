@@ -40,9 +40,11 @@ namespace Aevareth.Adventure
                 objective.Kind != GameplayObjectiveKind.Main || progress.HasGameplayObjective(map.Id, objective.Id));
         }
 
-        internal string GetGameplayObjective()
+        internal string GetGameplayObjective() =>
+            GetGameplayObjective(Array.Find(CampaignWorlds, world => world != null && world.Id == Progress.CurrentMapId));
+
+        internal string GetGameplayObjective(MapDefinition map)
         {
-            var map = Array.Find(CampaignWorlds, world => world != null && world.Id == Progress.CurrentMapId);
             if (map == null || map.IsEndless) return null;
             var story = GameplayStory(map.Id);
             if (story?.GameplayObjectives?.Length > 0 && GameplayObjectivesValid(map))

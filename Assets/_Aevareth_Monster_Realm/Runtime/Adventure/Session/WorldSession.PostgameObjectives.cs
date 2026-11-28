@@ -73,5 +73,13 @@ namespace Aevareth.Adventure
                 _ => null
             };
         }
+
+        internal (int Coins, int Crystals) GetRegionalPostgameObjectiveRewards(MapDefinition map)
+        {
+            var world = UsesInterconnectedPostgame(map) && !map.IsEndless ? Progress.Endless.GetPostgameWorld(map.Id) : null;
+            if (world == null || world.ObjectiveClaimed) return default;
+            var objective = PostgameObjectiveFor(map, world);
+            return (objective.Coins, objective.Crystals);
+        }
     }
 }
