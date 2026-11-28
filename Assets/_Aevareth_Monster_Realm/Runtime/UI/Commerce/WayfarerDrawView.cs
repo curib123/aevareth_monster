@@ -138,7 +138,9 @@ namespace Aevareth.UI
         {
             if (_session == null || IsPaid || HasResult || _drawing || Time.unscaledTime < _nextRefresh) return;
             _nextRefresh = Time.unscaledTime + 1f;
+            bool wasAvailable = _draw.interactable;
             Refresh();
+            if (wasAvailable != _draw.interactable) CommerceUi.Navigate(transform);
         }
 
         private void SelectMode(DrawMode mode)

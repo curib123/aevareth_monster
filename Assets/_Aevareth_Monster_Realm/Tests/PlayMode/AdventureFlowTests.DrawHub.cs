@@ -112,6 +112,11 @@ namespace Aevareth.Tests.PlayMode
             // five daily claims just after a weekly reset; otherwise the result depends on the day the test runs.
             clock.Pass(world.GetDrawQuote(DrawMode.WeeklySpecial, DrawPayment.Free, null, null, null).AvailableIn +
                 TimeSpan.FromMinutes(5));
+            var freeDraw = FindButton("Confirm Draw", false);
+            yield return WaitFor(() => freeDraw.interactable, "The next day's free spin becomes available in place.");
+            Assert.That(host.NavigationRoot.GetComponentsInChildren<UnityEngine.UI.Button>()
+                .Any(button => button != freeDraw && button.navigation.selectOnDown == freeDraw), Is.True,
+                "Controller navigation can reach the free spin as soon as it unlocks.");
             for (int day = 0; day < WayfarerDrawCatalog.WeeklyRequiredClaims; day++)
             {
                 if (day > 0) clock.Pass(TimeSpan.FromDays(1));
