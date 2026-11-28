@@ -25,3 +25,13 @@ Settings → How to Play → Replay Opening starts the opening using the current
 ## Validation
 
 Run the native EditMode and PlayMode suites in a closed batch Editor with an explicit `AEVARETH_TEST_SESSION`. Run `FirstJourneySceneBuilder.AuthorCinematics` with graphics and set `AEVARETH_PREVIEW_DIR` to an output folder outside Assets to capture the opening, ending and recovery at portrait, tall phone, tablet, and wide sizes.
+
+The November 28 verification passed 155 of 157 EditMode cases. The two baseline failures are the
+retired Concord tower count in the music test and obsolete prefab overrides across nine course
+scenes. Native PlayMode passed all 91 applicable cases from the first selection after targeted
+reruns, plus five arrow placement cases. An optional onboarding capture case was skipped.
+
+The native cases exercised the Verdant course through its unlocked passage, the final campaign
+battles and Origin Realm, and Atlas travel through all 25 worlds followed by a return to the saved
+campaign checkpoint. Raw results and captures are under `Logs/GodMonBeginner/`. Physical Android
+play, device performance and subjective audio mixing remain unverified.
