@@ -19,6 +19,8 @@ namespace Aevareth.Adventure
         [Tooltip("Authored world boss. Its battle victory contributes to the campaign unlock.")]
         public string GuardianChallengeNodeId;
         public bool IsEndless;
+        public bool OverrideGameplayPopulation;
+        public GameplayPopulation GameplayPopulationOverride;
         public MapElement Element;
         public MapElement[] ConvergingElements = Array.Empty<MapElement>();
         public Color Accent = Color.cyan;

@@ -288,7 +288,7 @@ namespace Aevareth.Adventure
             int? enemyLevel=null;
             if(node.Trigger==NodeTrigger.Wild)
             {
-                if(!node.HasValidWildEvolutionWeights)return CommerceFail("This habitat has invalid evolution stage weights.");
+                if(!node.HasValidWildFormConfiguration)return CommerceFail("This habitat has an invalid evolution form configuration.");
                 enemy=GetWildPreview(map,node,0);
             }
             else if(node.Trigger==NodeTrigger.Trainer||node.Trigger==NodeTrigger.Boss)

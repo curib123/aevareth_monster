@@ -159,10 +159,11 @@ namespace Aevareth.Adventure
         internal void SetCurrentMap(string mapId) => CurrentMapId = mapId;
 
         internal void DepleteWild(string mapId, string nodeId) => AddUnique(_depletedWildNodes, NodeKey(mapId, nodeId));
-        internal void ClearWildDepletion(string mapId)
+        internal void ClearWildDepletion(string mapId, bool worldChanged = false)
         {
             string prefix = NodeKey(mapId, string.Empty);
             _depletedWildNodes.RemoveAll(key => key.StartsWith(prefix, StringComparison.Ordinal));
+            if (worldChanged) ClearEncounterRevisitDepletion(mapId);
         }
         internal void GrantStoryFlag(string flag)
         {

@@ -348,6 +348,68 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void StandaloneDivineRequiresDiscoveryAndCaptureWithoutJoiningOrdinaryPools()
+        {
+            using (var fixture = new ScenarioFixture())
+            {
+                var wild = ScriptableObject.CreateInstance<MonsterDefinition>();
+                var divine = ScriptableObject.CreateInstance<MonsterDefinition>();
+                var other = ScriptableObject.CreateInstance<MapDefinition>();
+                try
+                {
+                    fixture.Catalog.ScenariosEnabled = false;
+                    var session = fixture.Session;
+                    session.ExplorationContent = false;
+                    wild.Id = "ordinary-wild"; wild.Element = MapElement.Grass; wild.MaxHp = 60; wild.Attack = 60;
+                    wild.SkillProgression = new[] { BattleSkills.ForElement(MapElement.Grass)[0].Id };
+                    divine.Id = "hidden-divine"; divine.Kind = MonsterKind.Divine; divine.Element = MapElement.Grass;
+                    divine.MaxHp = 4; divine.Attack = 1;
+                    divine.SkillProgression = wild.SkillProgression;
+                    var ordinary = new MapNodeDefinition { Id = "grass-habitat", Trigger = NodeTrigger.Wild, StandaloneGameplay = true };
+                    var shrine = new MapNodeDefinition { Id = "hidden-shrine" };
+                    var challenge = new MapNodeDefinition
+                    {
+                        Id = "hidden-challenge", Trigger = NodeTrigger.Wild, StandaloneGameplay = true, RequiresCapture = true,
+                        FixedMonster = divine, RespawnPolicy = WildRespawnPolicy.Revisit, Level = 1,
+                        GameplayRequirements = new ScenarioRequirements
+                        {
+                            All = new[] { new ScenarioCondition { Kind = ScenarioConditionKind.DiscoveredLocation, Key = shrine.Id } }
+                        }
+                    };
+                    var map = fixture.Map;
+                    map.Nodes = new[] { map.Nodes[0], ordinary, shrine, challenge };
+                    other.Id = "divine-revisit";
+                    other.Nodes = new[] { new MapNodeDefinition { Id = "entry" } };
+                    Assert.That(session.TryEnterWorld(map), Is.True, session.LastError);
+                    map.EncounterPool = new[] { divine, wild };
+                    Assert.That(session.GetWildPreview(map, ordinary, 12), Is.SameAs(wild));
+                    map.EncounterPool = new[] { divine };
+                    Assert.That(session.GetWildPreview(map, ordinary, 12), Is.Null);
+                    ordinary.FixedMonster = divine;
+                    Assert.That(session.GetWildPreview(map, ordinary, 12), Is.Null, "An ordinary fixed site cannot expose a Divine.");
+                    Assert.That(session.HasNodeEvent(map, challenge), Is.False);
+                    Assert.That(session.TryBeginPlatformerTravel(map, challenge.Id), Is.False);
+                    Assert.That(session.TryBeginPlatformerTravel(map, shrine.Id) && session.ArriveAtNode(), Is.True, session.LastError);
+                    Assert.That(session.GetWildPreview(map, challenge, 12), Is.SameAs(divine));
+                    Assert.That(session.TryBeginPlatformerTravel(map, challenge.Id) && session.ArriveAtNode(), Is.True, session.LastError);
+                    Assert.That(session.VisitNode(map, challenge.Id, 12), Is.EqualTo(NodeVisitResult.Battle), session.LastError);
+                    var battle = session.CreateBattle(wild.Id, new[] { wild, divine }, 42);
+                    for (int turn = 0; turn < 8 && !battle.IsOver; turn++)
+                        Assert.That(session.TryBattleAttack(battle), Is.True, session.LastError);
+                    Assert.That(battle.Victory && !battle.Captured, Is.True);
+                    Assert.That(session.Progress.HasGameplayDefeat(map.Id, divine.Id), Is.True);
+                    Assert.That(session.Progress.HasAcquiredScenarioMonster(divine.Id), Is.False);
+                    Assert.That(session.HasNodeEvent(map, challenge), Is.False);
+                    Assert.That(session.TryEnterWorld(other) && session.TryEnterWorld(map), Is.True, session.LastError);
+                    Assert.That(session.HasNodeEvent(map, challenge), Is.True, "Defeat leaves a later opportunity to capture.");
+                    InvokeProgress(session.Progress, "Capture", divine.Id);
+                    Assert.That(session.HasNodeEvent(map, challenge), Is.False, "An already acquired Divine does not offer duplicates.");
+                }
+                finally { Object.DestroyImmediate(other); Object.DestroyImmediate(divine); Object.DestroyImmediate(wild); }
+            }
+        }
+
+        [Test]
         public void EmptyScenarioActorBindingPreservesExistingPassageState()
         {
             var map = ScriptableObject.CreateInstance<MapDefinition>();

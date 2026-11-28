@@ -7,6 +7,7 @@ namespace Aevareth.Adventure
     public enum NodeTrigger { None, Npc, Trainer, Wild, Boss, Treasure, Portal }
     public enum NodeVisitResult { Locked, Empty, Dialogue, Battle, Portal, Adventure }
     public enum NodeFacing { Forward, Backward, Left, Right }
+    public enum WildRespawnPolicy { Legacy, Once, Revisit, Cooldown, RepeatableTraining }
 
     [Serializable]
     public sealed class NodeStoryPhase
@@ -33,8 +34,10 @@ namespace Aevareth.Adventure
         public Vector2 FieldPosition;
         public NodeTrigger Trigger;
         public bool IsRetired;
-        [Tooltip("Expose this wild encounter, trainer, boss or chest independently of story and scenario content.")]
+        [Tooltip("Expose this gameplay site independently of story and scenario content.")]
         public bool StandaloneGameplay;
+        [Tooltip("Optional conditions for a standalone site's discovery or availability.")]
+        public ScenarioRequirements GameplayRequirements;
         public bool IsStory;
         public bool HideUntilUnlocked;
         public string[] PrerequisiteNodeIds = Array.Empty<string>();
@@ -42,7 +45,19 @@ namespace Aevareth.Adventure
         public bool AllowReplay = true;
         [Tooltip("After the first individual is resolved, tap the reserve sign to seek another native creature.")]
         public bool PracticeReserve;
-        public bool IsFiniteWild => Trigger == NodeTrigger.Wild && !AllowReplay && !RequiresCapture;
+        [Tooltip("Respawn rules for a standalone wild or trainer encounter. Legacy keeps its authored replay behavior.")]
+        public WildRespawnPolicy RespawnPolicy;
+        [Tooltip("Seconds between a successful outcome and the next encounter when the respawn policy is Cooldown.")]
+        [Min(0)] public int RespawnCooldownSeconds;
+        public bool HasValidRespawnPolicy => RespawnPolicy == WildRespawnPolicy.Legacy ||
+            (Trigger == NodeTrigger.Wild && (StandaloneGameplay || StandaloneWildEncounter) ||
+                Trigger == NodeTrigger.Trainer && StandaloneGameplay) &&
+            string.IsNullOrEmpty(ScenarioEncounterId) && RespawnPolicy >= WildRespawnPolicy.Once &&
+            RespawnPolicy <= WildRespawnPolicy.RepeatableTraining &&
+            (RespawnPolicy != WildRespawnPolicy.Cooldown || RespawnCooldownSeconds > 0);
+        public bool IsFiniteWild => Trigger == NodeTrigger.Wild &&
+            (RespawnPolicy == WildRespawnPolicy.Once ||
+                RespawnPolicy == WildRespawnPolicy.Legacy && !AllowReplay && !RequiresCapture);
         public int RewardCoins;
         [Tooltip("Override the default chest items. The reward panel supports up to two distinct inventory items.")]
         public bool UseCustomTreasureRewards;
@@ -92,6 +107,14 @@ namespace Aevareth.Adventure
             GameBalance.ValidWildEvolutionWeights(WildEvolutionStageWeights);
         [Tooltip("Optional fixed wild species. Empty preserves legacy pool selection.")]
         public MonsterDefinition FixedMonster;
+        [Tooltip("An ordinary fixed species can reserve an eligible form. Zero rolls the habitat weights.")]
+        [Range(0, MonsterGrowth.MaxEvolutionStage)] public int GuaranteedWildEvolutionStage;
+        public bool HasValidWildFormConfiguration => HasValidWildEvolutionWeights &&
+            (GuaranteedWildEvolutionStage == 0 ||
+                Trigger == NodeTrigger.Wild && FixedMonster != null && !FixedMonster.IsRetired &&
+                FixedMonster.Kind == MonsterKind.Wild && FixedMonster.HasValidLevelPolicy &&
+                !RequiresCapture && !PracticeReserve && string.IsNullOrEmpty(ScenarioEncounterId) &&
+                FixedMonster.CanRestoreWildEvolutionStage(FixedMonster.ResolveEncounterLevel(Level), GuaranteedWildEvolutionStage));
         [Tooltip("Optional scenario encounter id. A missing or invalid referenced definition must not fall back to a random pool.")]
         public string ScenarioEncounterId;
         public int Level = 5;

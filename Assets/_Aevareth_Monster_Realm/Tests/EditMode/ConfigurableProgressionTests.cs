@@ -29,6 +29,38 @@ namespace Aevareth.Tests.EditMode
             Object.DestroyImmediate(_rules);
         }
 
+        [Test]
+        public void AuthoredPopulationBudgetsGrowAcrossChaptersAndAllowCourseOverrides()
+        {
+            var rules = Resources.Load<GameBalance>(GameBalance.ResourcePath);
+            Assert.That(rules, Is.Not.Null);
+            var map = ScriptableObject.CreateInstance<MapDefinition>();
+            try
+            {
+                var first = rules.CampaignPopulationFor(1, map);
+                Assert.That((first.WildCount, first.TrainerCount, first.ChestCount), Is.EqualTo((5, 1, 2)));
+                var previous = first;
+                for (int chapter = 2; chapter <= 24; chapter++)
+                {
+                    var current = rules.CampaignPopulationFor(chapter, map);
+                    Assert.That(current.WildCount, Is.GreaterThan(previous.WildCount), $"Chapter {chapter}");
+                    Assert.That(current.TrainerCount, Is.GreaterThanOrEqualTo(previous.TrainerCount), $"Chapter {chapter}");
+                    Assert.That(current.ChestCount, Is.GreaterThanOrEqualTo(previous.ChestCount), $"Chapter {chapter}");
+                    previous = current;
+                }
+                Assert.That((previous.WildCount, previous.TrainerCount, previous.ChestCount), Is.EqualTo((50, 15, 10)));
+
+                map.IsEndless = true;
+                var endless = rules.CampaignPopulationFor(25, map);
+                Assert.That((endless.WildCount, endless.TrainerCount, endless.ChestCount), Is.EqualTo((24, 6, 4)));
+                map.OverrideGameplayPopulation = true;
+                map.GameplayPopulationOverride = new GameplayPopulation(8, 2, 1);
+                var overridden = rules.CampaignPopulationFor(25, map);
+                Assert.That((overridden.WildCount, overridden.TrainerCount, overridden.ChestCount), Is.EqualTo((8, 2, 1)));
+            }
+            finally { Object.DestroyImmediate(map); }
+        }
+
         [TestCase(1, 0)] [TestCase(2, 34)] [TestCase(3, 82)] [TestCase(10, 817)]
         [TestCase(20, 3115)] [TestCase(40, 12379)] [TestCase(80, 51578)] [TestCase(100, 82656)]
         public void DefaultCurveKeepsExistingEarnedLevels(int level, int threshold)

@@ -25,11 +25,20 @@ namespace Aevareth.Adventure
         private EncounterContext CreateWildEncounter(MapDefinition map, MapNodeDefinition node, MonsterDefinition monster,
             string scenarioOccurrenceId = null)
         {
-            if (monster == null || monster.IsRetired || !monster.HasValidLevelPolicy || !node.HasValidWildEvolutionWeights)
-                throw new InvalidOperationException("The wild encounter needs a valid monster, level policy and evolution weights.");
-            int level = monster.ResolveEncounterLevel(node.Level);
-            int stage = monster.RollWildEvolutionStage(level, WildEncounterSeed(map, node, "form"), node.WildEvolutionStageWeights);
+            if (!TryResolveWildForm(map, node, monster, out int level, out int stage))
+                throw new InvalidOperationException("The wild encounter needs a valid species, level and form configuration.");
             return new EncounterContext(map, node, monster, level, scenarioOccurrenceId, stage);
+        }
+
+        private bool TryResolveWildForm(MapDefinition map, MapNodeDefinition node, MonsterDefinition monster, out int level, out int stage)
+        {
+            level = stage = 0;
+            if (monster == null || monster.IsRetired || !monster.HasValidLevelPolicy || !node.HasValidWildFormConfiguration) return false;
+            if (node.GuaranteedWildEvolutionStage > 0 && monster != node.FixedMonster) return false;
+            level = monster.ResolveEncounterLevel(node.Level);
+            stage = node.GuaranteedWildEvolutionStage > 0 ? node.GuaranteedWildEvolutionStage :
+                monster.RollWildEvolutionStage(level, WildEncounterSeed(map, node, "form"), node.WildEvolutionStageWeights);
+            return true;
         }
 
         /// <summary>Read-only form and level for one saved wild individual; battle entry uses the same identity.</summary>
@@ -66,12 +75,9 @@ namespace Aevareth.Adventure
                 level = stage = 0;
                 return false;
             }
-            if (!node.HasValidWildEvolutionWeights || !HasNodeEvent(map, node)) return false;
+            if (!node.HasValidWildFormConfiguration || !HasNodeEvent(map, node)) return false;
             monster = GetWildPreview(map, node, WildEncounterSeed(map, node, "species"));
-            if (monster == null || !monster.HasValidLevelPolicy) return false;
-            level = monster.ResolveEncounterLevel(node.Level);
-            stage = monster.RollWildEvolutionStage(level, WildEncounterSeed(map, node, "form"), node.WildEvolutionStageWeights);
-            return true;
+            return TryResolveWildForm(map, node, monster, out level, out stage);
         }
 
         private static MonsterDefinition FindWildPreviewMonster(MonsterDefinition[] monsters, string id)

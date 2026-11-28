@@ -24,6 +24,8 @@ namespace Aevareth.UI
             public string StaysAfterStepId;
             [Tooltip("Shown in place of the original individual after this reserve has been discovered.")]
             public GameObject PracticeSign;
+            [Min(0), Tooltip("Horizontal distance at which this actor and its interaction become active. Zero leaves them active at any distance.")]
+            public float ActivationDistance;
         }
 
         [SerializeField] private WorldMapScreen _owner;
@@ -35,6 +37,7 @@ namespace Aevareth.UI
         private int _scenarioCatalogRevision = -1;
         private bool[] _available, _needsTrigger;
         private ScenarioSpawnDefinition[] _scenarioSpawns;
+        private long _nextEncounterRespawnUtcTicks;
         private float _lastPlayerX, _reviewAt;
         private readonly Dictionary<GameObject, (SpriteRenderer[] Sprites, Renderer[] Labels)> _renderers =
             new Dictionary<GameObject, (SpriteRenderer[], Renderer[])>();
@@ -218,7 +221,8 @@ namespace Aevareth.UI
             int catalogRevision = scenarioMode ? _owner.PlatformerScenarioCatalogRevision : -1;
             bool stateChanged = !ReferenceEquals(progress, _progress) || _available == null || _available.Length != _actors.Length ||
                 _scenarioSpawns == null || _scenarioSpawns.Length != _actors.Length || _scenarioMode != scenarioMode ||
-                scenarioMode && (_scenarioRevision != RealmWorldStory.Revision || _scenarioCatalogRevision != catalogRevision);
+                scenarioMode && (_scenarioRevision != RealmWorldStory.Revision || _scenarioCatalogRevision != catalogRevision) ||
+                _owner.IsPlatformerEncounterRespawnDue(_nextEncounterRespawnUtcTicks);
             float x = _player != null ? _player.position.x : 0f;
             if (!stateChanged && Mathf.Abs(x - _lastPlayerX) < .12f && Time.unscaledTime < _reviewAt) return;
             _lastPlayerX = x;
@@ -229,6 +233,7 @@ namespace Aevareth.UI
                 _scenarioMode = scenarioMode;
                 _scenarioRevision = RealmWorldStory.Revision;
                 _scenarioCatalogRevision = catalogRevision;
+                _nextEncounterRespawnUtcTicks = _owner.NextPlatformerEncounterRespawnUtcTicks;
                 if (_available == null || _available.Length != _actors.Length || _scenarioSpawns == null ||
                     _scenarioSpawns.Length != _actors.Length)
                 {
@@ -268,7 +273,7 @@ namespace Aevareth.UI
                     bool stays = !scenarioMode && found && !string.IsNullOrEmpty(actor.StaysAfterStepId) && _owner.IsStoryStepComplete(actor.StaysAfterStepId) &&
                         !_owner.IsPlatformerCreatureLocation(actor.WorldId, actor.LocationId);
                     bool reserve = actor.PracticeSign != null && found && progress.HasCompleted(actor.WorldId, actor.LocationId) &&
-                        (!scenarioMode || _owner.IsStandalonePlatformerGameplay(actor.WorldId, actor.LocationId));
+                        _owner.HasPlatformerPracticeReserve(actor.WorldId, actor.LocationId);
                     if (actor.PracticeSign != null) actor.PracticeSign.SetActive(reserve);
                     _available[i] = found && visible && !reserve || stays;
                     _needsTrigger[i] = found ? needed && (!stays || visible) : actor.Trigger != null && actor.Trigger.enabled;
@@ -307,12 +312,14 @@ namespace Aevareth.UI
                     if (scenarioActor && actor.Trigger != null) actor.Trigger.enabled = false;
                     continue;
                 }
-                bool show = _available[i];
+                bool nearby = actor.ActivationDistance <= 0f || _player == null ||
+                    Mathf.Abs(actor.Visual.transform.position.x - x) <= actor.ActivationDistance;
+                bool show = nearby && _available[i];
                 string identity = ActorIdentity(i);
                 if (show && identity.Length > 0) show = _nearest[identity] == i;
                 if (show && (stateChanged || !actor.Visual.activeSelf)) RefreshWildArtwork(actor, _scenarioSpawns[i]);
                 if (actor.Visual.activeSelf != show) actor.Visual.SetActive(show);
-                bool enableTrigger = _needsTrigger[i] && (scenarioActor ? show : !_available[i] || show);
+                bool enableTrigger = nearby && _needsTrigger[i] && (scenarioActor ? show : !_available[i] || show);
                 if (actor.Trigger != null && actor.Trigger.enabled != enableTrigger) actor.Trigger.enabled = enableTrigger;
             }
         }

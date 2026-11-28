@@ -284,7 +284,10 @@ namespace Aevareth.Tests.EditMode
             Assert.That(new WorldSession(_savePath).Progress.HasSeenMonster(id), Is.True);
         }
 
-        [TestCase("{\"version\":16}")]
+        [Test]
+        public void FutureDiscoveriesPreserveTheSourceAndBlockWrites() =>
+            MalformedOrFutureDiscoveriesPreserveTheSourceAndBlockWrites("{\"version\":" + (WorldSession.CurrentSaveVersion + 1) + "}");
+
         [TestCase("{\"version\":5,\"seenMonsterIds\":[\"\"]}")]
         [TestCase("{\"version\":5,\"seenMonsterIds\":[\"   \"]}")]
         [TestCase("{\"version\":5,\"seenMonsterIds\":[\"leaf\\nkit\"]}")]
@@ -330,17 +333,20 @@ namespace Aevareth.Tests.EditMode
             MapDefinition map = BattleMap(NodeTrigger.Wild);
             map.EncounterPool = Enumerable.Range(0, 5).Select(index => Monster("species-" + index)).ToArray();
             var encountered = new HashSet<string>();
-            var session = new WorldSession();
-            for (int seed = 0; seed < 100; seed++)
+            for (int seed = 1; seed <= 100; seed++)
             {
-                Assert.That(session.VisitNode(map, "wild", seed), Is.EqualTo(NodeVisitResult.Battle));
+                File.WriteAllText(_savePath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"skillSeed\":" + seed + "}");
+                var session = new WorldSession(_savePath);
+                Assert.That(session.VisitNode(map, "wild", 0), Is.EqualTo(NodeVisitResult.Battle));
                 string id = session.Encounter.Enemy.Id;
                 Assert.That(map.EncounterPool.Any(monster => monster.Id == id), Is.True);
                 encountered.Add(id);
                 session.CancelEncounter();
+                Assert.That(session.VisitNode(map, "wild", 1), Is.EqualTo(NodeVisitResult.Battle));
+                Assert.That(session.Encounter.Enemy.Id, Is.EqualTo(id));
+                Assert.That(session.Progress.SeenMonsterIds, Is.Empty);
             }
             Assert.That(encountered, Has.Count.EqualTo(5));
-            Assert.That(session.Progress.SeenMonsterIds, Is.Empty);
         }
 
         private MapDefinition World(string id, string required = null)

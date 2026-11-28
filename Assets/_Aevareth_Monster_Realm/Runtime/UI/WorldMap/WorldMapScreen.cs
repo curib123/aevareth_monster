@@ -580,7 +580,7 @@ namespace Aevareth.UI
         private bool CompleteStoryDialogue()
         {
             if (_isLoading || IsTravelling || _session == null || _pendingNode == null || _pendingNode.Trigger != NodeTrigger.Npc) return false;
-            if (!_session.CompleteNode(_currentMap, _pendingNode))
+            if (!_pendingNode.StandaloneGameplay && !_session.CompleteNode(_currentMap, _pendingNode))
             {
                 _storyDialogue.ShowError(_session.LastError);
                 return false;
@@ -723,7 +723,9 @@ namespace Aevareth.UI
                 if (_storyDialogue.IsOpen) return;
                 _battleRecoveryRequired = false;
                 string name = encounter.Enemy.GetFormName(encounter.Stage);
-                string introduction = "A wild " + name + " appeared!  Level " + encounter.Level +
+                string introduction = encounter.Enemy.Kind == MonsterKind.Divine
+                    ? "Level " + encounter.Level + "\nA hidden Divine. Weaken it, then use a Prism."
+                    : "A wild " + name + " appeared!  Level " + encounter.Level +
                         ". Prepare for battle or try to capture this companion.";
                 _storyDialogue.Open(new[] { new DialogueLine { Speaker = name,
                     Portrait = encounter.Enemy.GetFrontForStage(encounter.Stage),
@@ -748,8 +750,7 @@ namespace Aevareth.UI
                 }
             }
             bool boss = encounter.Node.Trigger == NodeTrigger.Boss;
-            bool optionalGuardian = encounter.Node.Id == encounter.Map.GuardianChallengeNodeId &&
-                encounter.Node.Id != encounter.Map.CampaignGuardianNodeId;
+            bool campaignBoss = _session.IsCampaignBossEncounter(encounter.Map, encounter.Node);
             if (_storyDialogue == null) { ShowFeedback("The encounter dialogue is unavailable. Your progress is preserved."); return; }
             if (_storyDialogue.IsOpen) return;
             _battleRecoveryRequired = false;
@@ -757,11 +758,11 @@ namespace Aevareth.UI
                 Speaker = boss ? encounter.Node.Title : "A trainer awaits",
                 Portrait = encounter.Enemy.GetFrontForStage(encounter.Stage),
                 Text = encounter.Enemy.GetFormName(encounter.Stage) + "  /  LEVEL " + encounter.Level + "\n" +
-                    (optionalGuardian ? "Win this challenge to recruit the guardian." :
-                    boss ? "Defeat the guardian to complete this region." : "Win this challenge to explore further.") + FirstBattleGuidance() };
+                    (campaignBoss ? "Defeat the world boss and finish your main objectives to unlock the next world." :
+                    boss ? "Prepare for a boss battle." : "Ready for a trainer battle?") + FirstBattleGuidance() };
             // A Guardian speaks first when its story step is the active one; its words and the battle prompt are one conversation.
             var conversation = new List<DialogueLine>();
-            if (boss) conversation.AddRange(GuardianWords(encounter));
+            if (boss && _session.ExplorationContent && !encounter.Node.StandaloneGameplay) conversation.AddRange(GuardianWords(encounter));
             conversation.Add(card);
             string guardianPlayer = AppRoot.Instance != null ? AppRoot.Instance.Profile.CharacterName : "Traveler";
             if (string.IsNullOrWhiteSpace(guardianPlayer)) guardianPlayer = "Traveler";

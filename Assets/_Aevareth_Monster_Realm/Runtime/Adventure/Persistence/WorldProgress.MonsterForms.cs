@@ -40,7 +40,14 @@ namespace Aevareth.Adventure
             !string.IsNullOrEmpty(mapId) && !string.IsNullOrEmpty(nodeId) &&
             _wildEncounterGenerations.TryGetValue(NodeKey(mapId, nodeId), out var value) ? value.generation : 0;
 
-        internal void AdvanceWildEncounterGeneration(string mapId, string nodeId)
+        internal bool IsAwaitingWorldRevisit(string mapId, string nodeId) =>
+            _wildEncounterGenerations.TryGetValue(NodeKey(mapId, nodeId), out var value) && value.awaitingWorldRevisit;
+
+        internal long GetEncounterRespawnUtcTicks(string mapId, string nodeId) =>
+            _wildEncounterGenerations.TryGetValue(NodeKey(mapId, nodeId), out var value) ? value.respawnAtUtcTicks : 0;
+
+        internal void AdvanceWildEncounterGeneration(string mapId, string nodeId, bool awaitingWorldRevisit = false,
+            long respawnAtUtcTicks = 0)
         {
             if (!IsValidMonsterId(mapId) || !IsValidMonsterId(nodeId))
                 throw new ArgumentException("A wild encounter needs valid world and location identifiers.");
@@ -51,6 +58,14 @@ namespace Aevareth.Adventure
                 _wildEncounterGenerations.Add(key, value);
             }
             if (value.generation < int.MaxValue) value.generation++;
+            value.awaitingWorldRevisit = awaitingWorldRevisit;
+            value.respawnAtUtcTicks = respawnAtUtcTicks;
+        }
+
+        private void ClearEncounterRevisitDepletion(string mapId)
+        {
+            foreach (var record in _wildEncounterGenerations.Values)
+                if (record.mapId == mapId) record.awaitingWorldRevisit = false;
         }
 
         private void InitializeMonsterForms(IEnumerable<MonsterFormAnchor> forms,
@@ -82,7 +97,12 @@ namespace Aevareth.Adventure
         public string mapId;
         public string nodeId;
         public int generation;
+        public bool awaitingWorldRevisit;
+        public long respawnAtUtcTicks;
         internal WildEncounterGenerationData Copy() => new WildEncounterGenerationData
-            { mapId = mapId, nodeId = nodeId, generation = generation };
+        {
+            mapId = mapId, nodeId = nodeId, generation = generation,
+            awaitingWorldRevisit = awaitingWorldRevisit, respawnAtUtcTicks = respawnAtUtcTicks
+        };
     }
 }

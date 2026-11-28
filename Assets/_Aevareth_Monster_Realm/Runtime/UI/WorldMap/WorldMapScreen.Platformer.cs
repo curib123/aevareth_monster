@@ -384,6 +384,9 @@ namespace Aevareth.UI
         public WorldProgress PlatformerProgress => _session?.Progress;
         internal bool PlatformerScenariosEnabled => _session != null && _session.ScenariosEnabled;
         internal int PlatformerScenarioCatalogRevision => _session?.ScenarioCatalog?.Revision ?? -1;
+        internal long NextPlatformerEncounterRespawnUtcTicks => _session?.NextEncounterRespawnUtcTicks(_currentMap) ?? 0;
+        internal bool IsPlatformerEncounterRespawnDue(long deadline) =>
+            _session != null && _session.HasEncounterRespawnDeadlineElapsed(deadline);
 
         /// <summary>
         /// Read-only location of the active story objective; keeps existing quest and unlock authority. The arrow and the quest marker
@@ -466,7 +469,8 @@ namespace Aevareth.UI
             visible = passage || available && (treasure || camp || (node.Trigger == NodeTrigger.Wild
                 ? _session.HasNodeEvent(_currentMap, node)
                 : unfinished));
-            triggerNeeded = node.Trigger == NodeTrigger.Wild ? visible || node.AllowReplay && !node.RequiresCapture :
+            triggerNeeded = node.RespawnPolicy != WildRespawnPolicy.Legacy ? visible :
+                node.Trigger == NodeTrigger.Wild ? visible || node.AllowReplay && !node.RequiresCapture :
                 camp || passage || !_session.Progress.HasCompleted(worldId, node.Id) || (treasure ? unfinished : visible);
             // Offers can be accepted again after abandonment. A hidden giver never intercepts travel to a different job.
             if (activity != null && !string.IsNullOrEmpty(activity.QuestId))
@@ -483,9 +487,13 @@ namespace Aevareth.UI
         public bool IsPlatformerCreatureLocation(string worldId, string locationId) =>
             _currentMap != null && _currentMap.Id == worldId && FindNode(locationId)?.Trigger == NodeTrigger.Wild;
 
-        internal bool IsStandalonePlatformerGameplay(string worldId, string locationId) =>
-            _session != null && _currentMap != null && _currentMap.Id == worldId &&
-            _session.IsStandaloneGameplayNode(_currentMap, FindNode(locationId));
+        internal bool HasPlatformerPracticeReserve(string worldId, string locationId)
+        {
+            if (_session == null || _currentMap == null || _currentMap.Id != worldId) return false;
+            var node = FindNode(locationId);
+            return node != null && node.PracticeReserve && node.RespawnPolicy == WildRespawnPolicy.Legacy &&
+                (!_session.ScenariosEnabled && _session.ExplorationContent || _session.IsStandaloneGameplayNode(_currentMap, node));
+        }
 
         /// <summary>Uses the same saved wild individual as battle entry without changing encounter state.</summary>
         public bool TryGetPlatformerMonsterPresentation(string worldId, string locationId,
@@ -578,9 +586,7 @@ namespace Aevareth.UI
 
         internal bool TryPracticePlatformerReserve(string locationId)
         {
-            var node = FindNode(locationId);
-            if (node == null || !node.PracticeReserve || !CanProcessPlatformerStory || _session.Encounter != null ||
-                (_session.ScenariosEnabled && !_session.IsStandaloneGameplayNode(_currentMap, node)) ||
+            if (!CanProcessPlatformerStory || _session.Encounter != null || !HasPlatformerPracticeReserve(_currentMap.Id, locationId) ||
                 !_session.Progress.HasCompleted(_currentMap.Id, locationId)) return false;
             _encounterSeeds.Remove(_currentMap.Id + "/" + locationId);
             return EnterPlatformerLocation(locationId, null, true, out bool interaction, out _) && interaction;
@@ -593,8 +599,9 @@ namespace Aevareth.UI
             var node = FindNode(locationId);
             if (node == null) { ShowFeedback("This location is unavailable."); return false; }
             if (node.Trigger == NodeTrigger.Portal) { closed = true; return false; }
-            if (node.PracticeReserve && !practice && _session.Progress.HasCompleted(_currentMap.Id, node.Id) &&
-                (!_session.ScenariosEnabled || _session.IsStandaloneGameplayNode(_currentMap, node))) return true;
+            if (!practice && node.PracticeReserve && node.RespawnPolicy == WildRespawnPolicy.Legacy &&
+                _session.Progress.HasCompleted(_currentMap.Id, node.Id) &&
+                HasPlatformerPracticeReserve(_currentMap.Id, node.Id)) return true;
             try
             {
                 var previous = _session.GetCurrentNode(_currentMap);

@@ -623,13 +623,15 @@ namespace Aevareth.Editor
             var visual = new GameObject(name);visual.transform.SetParent(course.transform, false);
             var checkpoint = (Transform)new SerializedObject(point).FindProperty("_checkpoint").objectReferenceValue;
             visual.transform.localPosition = new Vector3(point.transform.localPosition.x + .5f, checkpoint.localPosition.y - .03f, 0f);
-            MonsterDefinition monster = node.Trigger == NodeTrigger.Wild ? (node.WildPool ?? Array.Empty<MonsterDefinition>()).FirstOrDefault(item => item != null) ??
+            MonsterDefinition monster = node.Trigger == NodeTrigger.Wild ? node.FixedMonster ??
+                (node.WildPool ?? Array.Empty<MonsterDefinition>()).FirstOrDefault(item => item != null) ??
                 (map.EncounterPool ?? Array.Empty<MonsterDefinition>()).FirstOrDefault(item => item != null) :
                 node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Boss ? node.TrainerMonster ?? node.TrainerTeam?.FirstOrDefault()?.Monster : null;
             bool treasure = node.Trigger == NodeTrigger.Treasure;
             bool portal = node.Trigger == NodeTrigger.Portal;
             bool marker = monster == null && !treasure && !portal && string.IsNullOrWhiteSpace(speaker) && node.Trigger == NodeTrigger.None;
-            Sprite sprite = monster != null ? monster.GetFrontForLevel(node.Level) : treasure ?
+            Sprite sprite = monster != null ? (node.GuaranteedWildEvolutionStage > 0
+                ? monster.GetFrontForStage(node.GuaranteedWildEvolutionStage) : monster.GetFrontForLevel(node.Level)) : treasure ?
                 AssetDatabase.LoadAllAssetsAtPath(CampaignRoot + "Art/UI/Adventure/V2/verdant-platformer-chest.png").OfType<Sprite>().FirstOrDefault() :
                 portal || marker ? AssetDatabase.LoadAssetAtPath<Sprite>(CampaignRoot + "Art/Worlds/Platformer/Verdant Reach/" + (portal ? "verdant-passage.png" : "fernbrook-waymarker.png")) : CampaignNpcSprite(speaker);
             if (sprite == null) throw new InvalidOperationException("A course marker needs existing authored artwork: " + node.Id);

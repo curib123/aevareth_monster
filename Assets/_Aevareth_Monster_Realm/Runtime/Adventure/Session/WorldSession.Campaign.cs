@@ -44,6 +44,9 @@ namespace Aevareth.Adventure
             return node?.Trigger == NodeTrigger.Boss && !node.IsRetired ? node : null;
         }
 
+        internal bool IsCampaignBossEncounter(MapDefinition map, MapNodeDefinition node) =>
+            CampaignWorldIndex(map) >= 0 && node != null && CampaignBoss(map) == node;
+
         private bool TryGetCampaignLockedReason(MapDefinition map, WorldProgress progress, out string reason)
         {
             reason = string.Empty;

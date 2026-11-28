@@ -31,9 +31,11 @@ A zero weight excludes that stage. Invalid node overrides block new battle entry
 Each authored world/node is an independent wild slot. Replays use a saved generation counter
 for that slot. The roll combines the journey seed, escaped world/node identity, scenario
 definition identity when present, generation, and a separate species/form purpose. It never
-consumes combat randomness. More authored slots can show multiple forms of the same species
-at the same high level; rolling independently does not guarantee a particular form in every
-small population.
+consumes combat randomness. New ordinary habitats can bind a `FixedMonster` and set
+`GuaranteedWildEvolutionStage` to reserve one eligible native family/form pair. The authoring
+coverage plan preserves existing habitats and assigns as many uncovered eligible pairs as
+the new slots' levels allow. Each reserved slot keeps the same family and form across
+generations. Unreserved slots roll their existing pools and weights.
 
 `TryGetWildEncounterPreview` reads the same individual that battle entry uses. An active
 encounter or pending battle checkpoint supplies its frozen species, level and stage. Browsing,

@@ -6,6 +6,27 @@ namespace Aevareth.Adventure
 {
     public enum EnemyStrategy { Balanced, Aggressive, Guardian, Controller, Adaptive }
 
+    [Serializable]
+    public struct GameplayPopulation
+    {
+        [Min(0)] public int WildCount, TrainerCount, ChestCount;
+
+        public GameplayPopulation(int wilds, int trainers, int chests)
+        { WildCount = wilds; TrainerCount = trainers; ChestCount = chests; }
+
+        public bool IsValid => WildCount >= 0 && TrainerCount >= 0 && ChestCount >= 0;
+    }
+
+    [Serializable]
+    public struct CampaignPopulationTarget
+    {
+        [Min(1)] public int Chapter;
+        public GameplayPopulation Population;
+
+        public CampaignPopulationTarget(int chapter, int wilds, int trainers, int chests)
+        { Chapter = chapter; Population = new GameplayPopulation(wilds, trainers, chests); }
+    }
+
     [CreateAssetMenu(menuName="Aevareth/Game Balance")]
     public sealed class GameBalance : ScriptableObject
     {
@@ -52,6 +73,19 @@ namespace Aevareth.Adventure
         [Range(0, 10)] public int OpeningEnemyHpPenaltyPerLevel=5, OpeningEnemyOffencePenaltyPerLevel=8, OpeningEnemyDefencePenaltyPerLevel=3;
         public int[] CampaignMinimumLevels={1,12,22,32,42,52,62,72,82,92};
         public int[] CampaignMaximumLevels={12,22,32,42,52,62,72,82,92,99};
+        [Header("Course population")]
+        [Tooltip("Physical gameplay slots by Atlas chapter. Intermediate chapters are interpolated.")]
+        public CampaignPopulationTarget[] CampaignPopulationTargets =
+        {
+            new CampaignPopulationTarget(1, 5, 1, 2),
+            new CampaignPopulationTarget(5, 12, 3, 3),
+            new CampaignPopulationTarget(10, 20, 5, 4),
+            new CampaignPopulationTarget(15, 30, 8, 5),
+            new CampaignPopulationTarget(20, 40, 12, 7),
+            new CampaignPopulationTarget(24, 50, 15, 10)
+        };
+        [Tooltip("Physical slots available for deterministic Origin Realm encounters.")]
+        public GameplayPopulation EndlessPopulation = new GameplayPopulation(24, 6, 4);
         public int RenewalMaxHpPercent=15,RenewalMaximumHeal=30,RenewalDamagePercent=30;
         public float MinimumExperienceRatio=.30f,MaximumExperienceRatio=1.5f;
         public double CaptureBase=.28,CaptureHpBonus=.50,CaptureMatchMultiplier=1.22,CaptureResistancePenalty=.12;
@@ -75,7 +109,7 @@ namespace Aevareth.Adventure
         [Tooltip("Crystals for defeating a Champion, Legendary or Superboss challenge. Tower-floor-only fights grant none, so the reward stays meaningfully rare.")]
         public int ChampionChallengeCrystalReward=3, LegendaryChallengeCrystalReward=5, SuperbossChallengeCrystalReward=8;
         [Header("World completion rewards")]
-        [Tooltip("Crystals granted once for a world's first full completion (its guardian defeated and its story concluded).")]
+        [Tooltip("Crystals granted once for a world's boss victory and all required gameplay objectives.")]
         public int WorldCompletionCrystalReward=20;
         public int EvolutionTwo=10,EvolutionThree=20;
         [FormerlySerializedAs("EvolutionFour")] public int TrainingBonusLevelOne=40;
@@ -125,6 +159,37 @@ namespace Aevareth.Adventure
         }
         public int CampaignMinimum(int world)=>CampaignMinimumLevels[Math.Max(0,Math.Min(9,world))];
         public int CampaignMaximum(int world)=>CampaignMaximumLevels[Math.Max(0,Math.Min(9,world))];
+        public GameplayPopulation CampaignPopulationFor(int chapter, MapDefinition map)
+        {
+            if (map == null || chapter < 1) throw new ArgumentException("A population budget needs its map and Atlas chapter.");
+            if (map.OverrideGameplayPopulation || map.IsEndless)
+            {
+                var population = map.OverrideGameplayPopulation ? map.GameplayPopulationOverride : EndlessPopulation;
+                if (!population.IsValid) throw new InvalidOperationException("Invalid population budget for " + map.Id + ".");
+                return population;
+            }
+            var targets = CampaignPopulationTargets;
+            if (targets == null || targets.Length == 0 || targets[0].Chapter != 1)
+                throw new InvalidOperationException("The campaign population curve needs a Chapter 1 target.");
+            for (int i = 0; i < targets.Length; i++)
+            {
+                var current = targets[i];
+                if (!current.Population.IsValid || i > 0 && current.Chapter <= targets[i - 1].Chapter)
+                    throw new InvalidOperationException("Campaign population targets must have valid counts and ascending chapters.");
+            }
+            for (int i = 1; i < targets.Length; i++)
+            {
+                var right = targets[i];
+                if (chapter > right.Chapter) continue;
+                var left = targets[i - 1];
+                double fraction = (double)(chapter - left.Chapter) / (right.Chapter - left.Chapter);
+                int Mix(int low, int high) => (int)Math.Round(low + (high - (double)low) * fraction, MidpointRounding.AwayFromZero);
+                return new GameplayPopulation(Mix(left.Population.WildCount, right.Population.WildCount),
+                    Mix(left.Population.TrainerCount, right.Population.TrainerCount), Mix(left.Population.ChestCount, right.Population.ChestCount));
+            }
+            return targets[targets.Length - 1].Population;
+        }
+
         public int GuardianReadyLevel(int world) => Math.Max(1, CampaignMaximum(world) - (world == 0 ? 1 : GuardianReadyGap));
         /// <summary>The lead's level after the first Guardian win in <paramref name="world"/>, ready for the next world's chapter duel.</summary>
         public int CampaignArrivalLevel(int world) => world + 1 < CampaignMinimumLevels.Length
