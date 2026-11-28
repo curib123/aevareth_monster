@@ -286,12 +286,6 @@ namespace Aevareth.Adventure
 
         public bool TrySetActiveMonster(string monsterId, string starterId, MonsterDefinition[] catalog)
         {
-            if (IsTravelling || Encounter != null || HasPendingBattle)
-            {
-                LastError = "Finish or cancel the current journey before changing companions.";
-                return false;
-            }
-
             if (!CanEditParty(starterId, catalog)) return false;
 
             bool isOwned = false;
@@ -308,9 +302,7 @@ namespace Aevareth.Adventure
             }
 
             WorldProgress updated = Progress.Copy();
-            var party = GetEquippedMonsters(starterId, catalog);
-            var ids = new List<string>();
-            foreach (var member in party) ids.Add(member.Id);
+            var ids = GetPartyIds(starterId, catalog);
             if (!ids.Contains(monsterId))
             {
                 if (ids.Count >= PartyCapacity) { LastError = "Your battle party is full."; return false; }

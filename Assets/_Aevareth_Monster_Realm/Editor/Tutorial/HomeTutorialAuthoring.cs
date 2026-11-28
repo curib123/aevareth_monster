@@ -69,6 +69,17 @@ namespace Aevareth.Editor
             CommerceShellBuilder.Guard(allowScopedSession: true);
         }
 
+        internal static void AuthorCodexGuidance()
+        {
+            var sequence = AuthorSequence();
+            var codex = sequence.Steps.Single(step => step.Id == "codex");
+            var revised = BuildSteps().Single(step => step.Id == codex.Id);
+            foreach (var context in new[] { TutorialContext.Codex, TutorialContext.CodexDetail })
+                codex.Beats.Single(beat => beat.Kind == TutorialBeatKind.Say && beat.Context == context).Lines =
+                    revised.Beats.Single(beat => beat.Kind == TutorialBeatKind.Say && beat.Context == context).Lines;
+            EditorUtility.SetDirty(sequence);
+        }
+
         // ---------------------------------------------------------------- art
 
         public static void ImportArt()
@@ -241,10 +252,10 @@ namespace Aevareth.Editor
                 Point(TutorialContext.Home, new[] { "home.codex" }, TutorialContext.Codex,
                     fallback: "The Codex is not available right now. You can open it from the bottom bar at any time."),
                 Say(TutorialContext.Codex,
-                    "This is your Codex. Wild and Divine have their own tabs. Captured / Equipped shows the companions in your care."),
+                    "This is your Codex. Browse Wild and Divine discoveries, or open My Monsters for your party and reserves."),
                 Point(TutorialContext.Codex, new[] { "codex.entry" }, TutorialContext.CodexDetail, optional: true),
                 Say(TutorialContext.CodexDetail,
-                    "The overview introduces a monster, its element and its story. Its stats and skills have their own tabs, and the forms row shows each evolution stage."),
+                    "The overview introduces each companion. Open Evolution to preview its forms, or visit Skills and Stats to see how it fights."),
                 Point(TutorialContext.CodexDetail, new[] { "codex.detailBack" }, TutorialContext.Codex, optional: true),
                 Point(TutorialContext.Codex, new[] { "codex.home" }, TutorialContext.Home)
             } },

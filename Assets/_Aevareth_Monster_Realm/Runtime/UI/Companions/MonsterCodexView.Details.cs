@@ -10,6 +10,10 @@ namespace Aevareth.UI
         [SerializeField] private Text _monsterSkillItemCount;
         [SerializeField] private SkillLearningConfirmation _skillLearningConfirmation;
         private SkillRuneLibrary _runeLibrary;
+        [SerializeField] private CanvasGroup _detailArtFade;
+        [SerializeField, Min(0f)] private float _formFadeSeconds = .18f;
+        private Coroutine _formMotion;
+        private bool ShowsEvolution => _monsterTabButtons.Length > 3 ? _monsterTab == 3 : _monsterTab == 0;
         private MonsterCodexEntry _populatedSkillsEntry;
         private int LearnSkillItemCount => _monsterSession?.Progress.GetItemCount(ItemIds.LearnSkillItem) ?? 0;
 
@@ -30,7 +34,13 @@ namespace Aevareth.UI
             _monsterSession != null && _monsterSession.Progress.GetFreeStatPoints(_entry.Monster) > 0;
         private void ShowMonsterTab(int tab)
         {
-            if(_entry==null||tab<0||tab>2||tab>0&&!_entry.CanInspect)return;
+            if(_entry==null||tab<0||tab>=_monsterTabButtons.Length||tab>0&&!_entry.CanInspect)return;
+            if (_monsterTab == 3 && tab != 3)
+            {
+                _form = 0; _back = false;
+                if (_entry.Owned) for (int i=0;i<_entry.Forms.Count;i++) if (_entry.Forms[i].Stage == _entry.CompanionStage) _form = i;
+                StopFormChange();
+            }
             ResetSkillLearning();
             _monsterTab=tab;
             RefreshDetail();
@@ -49,6 +59,7 @@ namespace Aevareth.UI
             if(!_monsterSession.TryAllocateStat(_entry.Id,stat,_monsterStarter,_catalog))
             {if(_monsterGrowthPoints!=null)_monsterGrowthPoints.text=_monsterSession.LastError;return;}
             RefreshMonsterSnapshot();
+            AevarethUiRuntime.PlayCue("ui_confirm");
         }
         private void ChooseMonsterSkill(int index)
         {
@@ -57,6 +68,7 @@ namespace Aevareth.UI
             if (index < 0 || index >= progression.Count) return;
             _pendingMonsterSkill = null;
             BattleSkill skill = progression[index];
+            AevarethUiRuntime.PlayCue("sfx_ui_tab_switch");
             string state = "Unlocks at level " + SkillLearning.UnlockLevel(_entry.Monster, skill);
             bool unlocked = _entry.Owned && _monsterSession != null && HasMonsterSkill(_entry.KnownSkills, skill);
             bool unequipped = unlocked && !HasMonsterSkill(_entry.EquippedSkills, skill);
@@ -169,9 +181,16 @@ namespace Aevareth.UI
                 ?(_entry.Owned?"Lv. "+_entry.CompanionLevel+" \u00b7 "+Elements.DisplayName(_entry.Monster.Element):_entry.CanInspect?Elements.DisplayName(_entry.Monster.Element)+" \u00b7 "+discovery:discovery)
                 :"No. "+_entry.Number.ToString("000")+" \u00b7 "+Elements.DisplayName(_entry.Monster.Element)+" \u00b7 "+(_entry.Owned?"Bonded \u00b7 Lv. "+_entry.CompanionLevel:discovery);
             if(_gilded&&!_entry.CanInspect)_detailElement.text="No. "+_entry.Number.ToString("000")+" \u00b7 Undiscovered";
+            if (_entry.Owned && _monsterSession != null && _detailActions != null)
+            {
+                string membership = _monsterSession.GetActiveMonster(_monsterStarter, _catalog)?.Id == _entry.Id ? "Lead" :
+                    _monsterSession.IsMonsterEquipped(_entry.Id, _monsterStarter, _catalog) ? "Equipped" : "Reserve";
+                _detailElement.text = "Lv. " + _entry.CompanionLevel + " · " + membership;
+            }
+            else if (divine && !_entry.Owned) _detailElement.text = _entry.Discovered ? "Divine · Discovered" : "Divine · Unseen";
             for(int i=0;i<_forms.Length;i++)
             {
-                bool available=overview&&i<_entry.Forms.Count&&(!_gilded||_entry.CanInspect);_forms[i].gameObject.SetActive(available);
+                bool available=ShowsEvolution&&i<_entry.Forms.Count&&(!_gilded||_entry.CanInspect);_forms[i].gameObject.SetActive(available);
                 if(!available)continue;
                 var label=_forms[i].GetComponentInChildren<Text>();
                 var stageCard=_entry.Forms[i];
@@ -186,7 +205,7 @@ namespace Aevareth.UI
             if(_overview!=null)_overview.gameObject.SetActive(false);
             if(_skillsTab!=null)_skillsTab.gameObject.SetActive(_monsterPresentation==null&&_entry.Owned);
             if(_readMore!=null)_readMore.gameObject.SetActive(false);
-            if(_runes!=null)_runes.gameObject.SetActive(_monsterPresentation==null&&_entry.CanInspect);
+            if(_runes!=null)_runes.gameObject.SetActive((_monsterPresentation==null||divine)&&_entry.CanInspect);
             if(_equippedRoot!=null)_equippedRoot.gameObject.SetActive(_entry.Owned&&(_monsterPresentation==null?!growth:skills));
             if(_equippedLabel!=null)_equippedLabel.gameObject.SetActive(_entry.CanInspect&&(_monsterPresentation==null?!growth:skills));
             if (_monsterSkillItemCount != null)
@@ -195,7 +214,7 @@ namespace Aevareth.UI
                 _monsterSkillItemCount.text = SkillLearningConfirmation.ItemName + " \u00d7 " + LearnSkillItemCount +
                     " \u00b7 1 per skill change";
             }
-            if(_formLabel!=null)_formLabel.gameObject.SetActive(_entry.CanInspect&&overview);
+            if(_formLabel!=null)_formLabel.gameObject.SetActive(_entry.CanInspect&&ShowsEvolution);
             if(_stats!=null)_stats.gameObject.SetActive(_entry.CanInspect&&overview&&_monsterPresentation==null);
             if(_detailBody!=null)_detailBody.gameObject.SetActive(overview);
             if(_monsterFieldNotesPanel!=null)_monsterFieldNotesPanel.gameObject.SetActive(overview);
@@ -230,7 +249,7 @@ namespace Aevareth.UI
             {
                 Art(_monsterArt,_entry.Monster.GetFrontForStage(_entry.CompanionStage),Vector2.zero,Vector2.one);_monsterArt.color=Color.black;
                 _formLabel.text="An unwritten chapter";
-                _detailBody.text="Encounter this creature during exploration to reveal its name, produced forms and field notes. Browsing never counts as a sighting.";
+                _detailBody.text="Encounter this monster to reveal its field notes.";
                 if(_stats!=null)_stats.text="Stats and skills unknown";
                 LayoutDetails(_frame.rect.size);ConfigureNavigation();return;
             }
@@ -247,11 +266,17 @@ namespace Aevareth.UI
                 var backLabel=_backArt.GetComponentInChildren<Text>(true);
                 if(backLabel!=null)backLabel.text=_back?"View front":"View back";
             }
-            _formLabel.text=_monsterPresentation!=null?"Evolution Stage":"Stage "+form.Stage+(divine?string.Empty:" · Unlocks at Lv. "+form.Level);
+            if (ShowsEvolution && _monsterTabButtons.Length > 3)
+            {
+                _formLabel.text = "Stage " + form.Stage + (_entry.Owned && form.Stage == _entry.CompanionStage ? " · Current form" :
+                    form.Unlocked ? " · Preview" : " · Unlocks at Lv. " + form.Level);
+                if (!form.Unlocked) _detailTitle.text = "Unknown form";
+            }
+            else _formLabel.text="Stage "+form.Stage+(divine?string.Empty:" · Unlocks at Lv. "+form.Level);
             bool showHabitat=overview&&form.Unlocked&&_monsterHabitatPanel!=null&&_monsterHabitat!=null&&!string.IsNullOrEmpty(_entry.HabitatSummary);
             if(_monsterHabitat!=null)_monsterHabitat.text=showHabitat?_entry.HabitatSummary:string.Empty;
             if(_monsterHabitatPanel!=null)_monsterHabitatPanel.gameObject.SetActive(showHabitat);
-            _detailBody.text=!form.Unlocked?"Reach Lv. "+form.Level+" with this companion to reveal this evolution.":"FIELD NOTES\n"+PassiveRules.Description(_entry.Monster.Passive)+
+            _detailBody.text=!form.Unlocked?"Reach Lv. "+form.Level+" with this companion to reveal this evolution.":PassiveRules.Description(_entry.Monster.Passive)+
                 (showHabitat||string.IsNullOrEmpty(_entry.HabitatSummary)?string.Empty:"\nHabitat: "+_entry.HabitatSummary+".");
             _detailBody.text+="\n\n"+ElementMatchupText.ForElement(_entry.Monster.Element);
             MonsterStats stats=_entry.Owned?_entry.CompanionStats:MonsterStats.For(_entry.Monster,form.Level);
@@ -294,8 +319,41 @@ namespace Aevareth.UI
                     _stats.text = "CURRENT \u00b7 Lv. " + _entry.CompanionLevel + (sleeping ? " \u00b7 Sleeping / recovering" : string.Empty);
                 }
             }
-            if (_monsterHpValue != null) _monsterHpValue.text = _entry.Owned ? hp + " / " + maximum : string.Empty;
+            if (_monsterHpValue != null)
+            {
+                string state = _monsterSession != null && _entry.Owned && _monsterSession.IsMonsterSleeping(_entry.Monster)
+                    ? (_monsterSession.IsMonsterRecoveringFromFaint(_entry.Monster) ? "Recovering · " : "Sleeping · ") : string.Empty;
+                _monsterHpValue.text = _entry.Owned ? state + hp + " / " + maximum : string.Empty;
+            }
             if (_monsterHpFill != null) _monsterHpFill.anchorMax = new Vector2(Mathf.Clamp01((float)hp / maximum), 1f);
+            if (_entry.Owned && _statValues.Length > 0 && _statValues[0] != null) _statValues[0].text = hp + " / " + maximum;
+        }
+
+        private void PlayFormChange()
+        {
+            if (_entry == null || !_entry.CanInspect) return;
+            AevarethUiRuntime.PlayCue("sfx_ui_page_turn");
+            StopFormChange();
+            if (Application.isPlaying && isActiveAndEnabled && _detailArtFade != null && _formFadeSeconds > 0f && !AevarethUiPreferences.ReducedMotion)
+                _formMotion = StartCoroutine(FadeForm());
+        }
+
+        private System.Collections.IEnumerator FadeForm()
+        {
+            for (float elapsed = 0f; elapsed < _formFadeSeconds; elapsed += Time.unscaledDeltaTime)
+            {
+                _detailArtFade.alpha = Mathf.Lerp(.45f, 1f, AevarethMotion.EaseOutCubic(elapsed / _formFadeSeconds));
+                yield return null;
+            }
+            _detailArtFade.alpha = 1f;
+            _formMotion = null;
+        }
+
+        private void StopFormChange()
+        {
+            if (_formMotion != null) StopCoroutine(_formMotion);
+            _formMotion = null;
+            if (_detailArtFade != null) _detailArtFade.alpha = 1f;
         }
 
         private void PopulateDetailSkills()
@@ -331,7 +389,7 @@ namespace Aevareth.UI
             if(_statsGrid==null&&!Application.isPlaying)AuthorStats();
             if(_statsGrid==null)return;
             _statsGrid.gameObject.SetActive(true);
-            _statValues[0].text=(_entry.Owned?_entry.CompanionHp+" / ":string.Empty)+stats.MaxHp;
+            if (!_entry.Owned) _statValues[0].text=stats.MaxHp.ToString();
             _statValues[1].text=stats.Offence.ToString();_statValues[2].text=stats.Defence.ToString();
             _statValues[3].text=(stats.CriticalChance*100f).ToString("0.#")+"%";
         }

@@ -56,11 +56,12 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(habitatArt.sprite, Is.Not.Null);
 
                 view.SelectForm(1);
-                Assert.That(panel.gameObject.activeSelf, Is.True, "A locked evolution does not hide its discovered family story.");
-                Assert.That(story.text, Is.EqualTo(leafkit.FamilyDescription));
+                Assert.That(panel.gameObject.activeSelf, Is.False, "Previewing an evolution opens its own tab and leaves the story on Overview.");
                 Assert.That(habitatPanel.gameObject.activeSelf, Is.False, "Locked forms retain their existing unlock message.");
                 Assert.That(notes.text, Does.Contain("Reach Lv."));
-                view.SelectForm(0);
+                view.SetTab(false);
+                Assert.That(panel.gameObject.activeSelf, Is.True, "A locked evolution does not hide its discovered family story.");
+                Assert.That(story.text, Is.EqualTo(leafkit.FamilyDescription));
                 Assert.That(habitatPanel.gameObject.activeSelf, Is.True);
                 view.SetTab(true);
                 Assert.That(panel.gameObject.activeSelf, Is.False, "Story belongs to Overview only.");

@@ -11,7 +11,7 @@ namespace Aevareth.UI
             FitTinted(image,sprite,visible,ground,maximum,Color.white,context);
 
         public static void FitTinted(Image image, Sprite sprite, Rect visible, Vector2 ground, Vector2 maximum, Color tint,
-            MonsterSizeContext context = MonsterSizeContext.Interface)
+            MonsterSizeContext context = MonsterSizeContext.Interface, int maximumStage = Adventure.MonsterGrowth.MaxEvolutionStage)
         {
             if (image == null) return;
             image.sprite = sprite; image.enabled = sprite != null;
@@ -21,7 +21,7 @@ namespace Aevareth.UI
             var sizing = MonsterStageSizing.Load();
             if (sizing != null) visible = sizing.VisibleBounds(sprite, visible);
             Vector2 pixels = sprite.rect.size;
-            Vector2 size = sizing != null ? sizing.FitSpriteSize(sprite, visible, maximum, context) :
+            Vector2 size = sizing != null ? sizing.FitSpriteSize(sprite, visible, maximum, context, maximumStage) :
                 pixels * Mathf.Min(maximum.x / (pixels.x * visible.width), maximum.y / (pixels.y * visible.height));
             RectTransform rect = image.rectTransform;
             rect.anchorMin = rect.anchorMax = Vector2.zero;
@@ -61,7 +61,7 @@ namespace Aevareth.UI
             Vector2 above = Vector2.Scale(rect.sizeDelta, visible.max - rect.pivot);
             float basis = above.y > 0f ? Mathf.Min(1f, referenceHeadroom / above.y) : 1f;
             float scale = basis * sizing.HeroMagnification(stage);
-            if (stage < Aevareth.Adventure.MonsterGrowth.MaxEvolutionStage)
+            if (stage < Adventure.MonsterGrowth.MaxEvolutionStage)
             {
                 if (below.x > 0f) scale = Mathf.Min(scale, (ground.x - clearance.xMin) / below.x);
                 if (above.x > 0f) scale = Mathf.Min(scale, (clearance.xMax - ground.x) / above.x);
@@ -73,13 +73,13 @@ namespace Aevareth.UI
 
         /// <summary>Fits within a saved parent-local slot without changing tint, input or animation scale.</summary>
         public static bool FitInRect(Image image, Sprite sprite, Rect visible, Rect slot,
-            MonsterSizeContext context = MonsterSizeContext.Interface)
+            MonsterSizeContext context = MonsterSizeContext.Interface, int maximumStage = Adventure.MonsterGrowth.MaxEvolutionStage)
         {
             if (image == null || sprite == null || slot.width <= 0 || slot.height <= 0) return false;
             var sizing = MonsterStageSizing.Load();
             if (sizing == null || !sizing.TryGetForm(sprite, out _)) return false;
             visible = sizing.VisibleBounds(sprite, visible);
-            Vector2 size = sizing.FitSpriteSize(sprite, visible, slot.size, context);
+            Vector2 size = sizing.FitSpriteSize(sprite, visible, slot.size, context, maximumStage);
             Vector2 contact = sizing.GroundContact(sprite, visible);
             var parent = image.rectTransform.parent as RectTransform;
             Vector2 ground = new Vector2(slot.center.x + size.x * (contact.x - visible.center.x),

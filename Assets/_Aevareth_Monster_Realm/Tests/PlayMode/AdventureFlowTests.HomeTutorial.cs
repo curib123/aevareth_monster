@@ -283,6 +283,34 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(root.SavedProfile.MonsterManagementTutorialStep, Is.EqualTo(3));
         }
 
+        [UnityTest]
+        public IEnumerator ManagementTipsExplainReplacementAndWakingWithoutChangingTheParty()
+        {
+            var profile = new JourneyProfile("wanderer", "flampio", "Aelia", 21, JourneyOnboardingStage.Complete,
+                JourneyProfile.TutorialPageCount, HomeTutorialStatus.Completed, itemTutorialsOffered: true,
+                monsterManagementTutorial: HomeTutorialStatus.Completed);
+            new JourneyProfileStore(ProfilePath).Save(profile);
+            File.WriteAllText(WorldPath, "{\"version\":15,\"activeMonsterId\":\"flampio\",\"capturedMonsterIds\":[\"leafkit\",\"aquafin\",\"sparkit\",\"bramblekin\"]," +
+                "\"equippedMonsterIds\":[\"flampio\",\"aquafin\",\"sparkit\",\"bramblekin\"],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":8}]," +
+                "\"monsterRecovery\":[{\"monsterId\":\"leafkit\",\"utcTicks\":" + System.DateTime.UtcNow.Ticks + "}]}");
+            yield return LoadScene(HomePath);
+            var world = AppRoot.Instance.World;
+            var party = world.Progress.EquippedMonsterIds.ToArray();
+            var reserve = SceneComponent<HomeScreen>().MonsterCatalog.Single(monster => monster.Id == "leafkit");
+            var dialogue = TutorialDialogue();
+            yield return Click(FindButton("MonsterCodexButton"));
+            yield return Click(FindButton("Captured Equipped Monsters"));
+            yield return WaitForDialogue(dialogue, "All four slots are filled.");
+            yield return TapThroughDialogue(dialogue);
+            yield return WaitFor(() => world.Progress.HasStoryFlag("adventure-presentation/codex-full-party"), "The replacement tip is remembered.");
+            yield return Click(FindButton("CodexEntry_leafkit"));
+            yield return WaitForDialogue(dialogue, "Wake ends this rest.");
+            yield return TapThroughDialogue(dialogue);
+            yield return WaitFor(() => world.Progress.HasStoryFlag("adventure-presentation/codex-wake-companion"), "The Wake tip is remembered.");
+            Assert.That(world.Progress.EquippedMonsterIds, Is.EqualTo(party));
+            Assert.That(world.IsMonsterSleeping(reserve), Is.True);
+        }
+
         [UnityTest, Timeout(300000)]
         public IEnumerator HomeTutorialStatsExplainEarnedPointsWithoutSpendingOrRepeating()
         {

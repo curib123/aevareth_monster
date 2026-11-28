@@ -62,23 +62,26 @@ namespace Aevareth.Tests.PlayMode
             var codex = SceneComponent<MonsterCodexView>();
             const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
             var partyAction = (Button)typeof(MonsterCodexView).GetField("_partyToggle", fields).GetValue(codex);
+            var wake = (Button)typeof(MonsterCodexView).GetField("_wakeDetail", fields).GetValue(codex);
             var stats = (Text)typeof(MonsterCodexView).GetField("_stats", fields).GetValue(codex);
             var hpValue = (Text)typeof(MonsterCodexView).GetField("_monsterHpValue", fields).GetValue(codex);
             var hpFill = (RectTransform)typeof(MonsterCodexView).GetField("_monsterHpFill", fields).GetValue(codex);
             int maximum = session.Progress.GetMonsterStats(fainted.Monster).MaxHp;
             Assert.That(codex.IsDetailOpen, Is.True);
-            Assert.That(partyAction.interactable, Is.False);
+            Assert.That(partyAction.interactable, Is.True, "Faint recovery does not prevent returning an equipped companion to reserves.");
+            Assert.That(wake.gameObject.activeInHierarchy, Is.False);
             Assert.That(stats.text, Does.Contain("Sleeping"));
-            Assert.That(hpValue.text, Is.EqualTo("0 / " + maximum));
+            Assert.That(hpValue.text, Is.EqualTo("Recovering · 0 / " + maximum));
 
             now = now.AddMinutes(1);
             yield return WaitFor(() => hpFill.anchorMax.x > 0f, "Open Codex details show partial recovery.", 5f);
-            Assert.That(hpValue.text, Is.EqualTo(session.Progress.GetMonsterHp(fainted.Monster) + " / " + maximum));
-            Assert.That(partyAction.interactable, Is.False);
+            Assert.That(hpValue.text, Is.EqualTo("Recovering · " + session.Progress.GetMonsterHp(fainted.Monster) + " / " + maximum));
+            Assert.That(wake.gameObject.activeInHierarchy, Is.False);
 
             now = now.AddMinutes(20);
-            yield return WaitFor(() => partyAction.interactable && !session.IsMonsterSleeping(fainted.Monster),
+            yield return WaitFor(() => !session.IsMonsterSleeping(fainted.Monster) && !stats.text.Contains("Sleeping"),
                 "The app timer wakes the companion and updates the open details.", 5f);
+            Assert.That(partyAction.interactable, Is.True);
             Assert.That(stats.text, Does.Not.Contain("Sleeping"));
             Assert.That(hpValue.text, Is.EqualTo(maximum + " / " + maximum));
             Assert.That(hpFill.anchorMax.x, Is.EqualTo(1f));

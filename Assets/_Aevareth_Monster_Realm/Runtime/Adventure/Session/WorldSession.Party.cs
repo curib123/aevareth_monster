@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Aevareth.Adventure
 {
@@ -68,17 +69,15 @@ namespace Aevareth.Adventure
         private bool IsReadyForBattle(MonsterDefinition monster) =>
             !IsMonsterInBattle(monster.Id) && !IsMonsterSleeping(monster);
 
+        private List<string> GetPartyIds(string starterId, MonsterDefinition[] catalog) =>
+            GetEquippedMonsters(starterId, catalog).Select(monster => monster.Id).ToList();
+
         public bool TryEquipMonster(string monsterId, string starterId, MonsterDefinition[] catalog)
         {
-            if (IsTravelling || Encounter != null || HasPendingBattle)
-            { LastError = "Finish or cancel the current journey before changing your party."; return false; }
             if (!CanEditParty(starterId, catalog)) return false;
-            bool owned = false;
-            foreach (var monster in GetOwnedMonsters(starterId, catalog))
-                if (monster.Id == monsterId) { owned = true; break; }
-            if (!owned) { LastError = "Choose an owned companion."; return false; }
-            var ids = new List<string>();
-            foreach (var monster in GetEquippedMonsters(starterId, catalog)) ids.Add(monster.Id);
+            if (!GetOwnedMonsters(starterId, catalog).Any(monster => monster.Id == monsterId))
+            { LastError = "Choose an owned companion."; return false; }
+            var ids = GetPartyIds(starterId, catalog);
             if (ids.Contains(monsterId)) { LastError = string.Empty; return true; }
             if (ids.Count >= PartyCapacity) { LastError = "Your battle party is full."; return false; }
             ids.Add(monsterId);
@@ -89,43 +88,61 @@ namespace Aevareth.Adventure
 
         public bool TryUnequipMonster(string monsterId, string starterId, MonsterDefinition[] catalog)
         {
-            if (IsTravelling || Encounter != null || HasPendingBattle)
-            { LastError = "Finish or cancel the current journey before changing your party."; return false; }
             if (!CanEditParty(starterId, catalog)) return false;
-            var ids = new List<string>();
-            foreach (var monster in GetEquippedMonsters(starterId, catalog)) ids.Add(monster.Id);
+            var ids = GetPartyIds(starterId, catalog);
             if (!ids.Contains(monsterId)) { LastError = "Choose an equipped companion."; return false; }
             if (ids.Count <= 1) { LastError = "Keep at least one companion in your party."; return false; }
             ids.Remove(monsterId);
             var updated = Progress.Copy(); updated.SetEquippedMonsters(ids);
-            if (updated.ActiveMonsterId == monsterId || string.IsNullOrEmpty(updated.ActiveMonsterId))
-                updated.ActiveMonsterId = ids[0];
+            SelectRemainingLead(updated, ids, starterId, catalog);
             if (!TrySave(updated)) return false;
             Progress = updated; return true;
+        }
+
+        /// <summary>Exchange a reserve for the occupant of a full party slot in one saved transaction.</summary>
+        public bool TryReplacePartyMonster(string outgoingId, string incomingId, string starterId, MonsterDefinition[] catalog)
+        {
+            if (!CanEditParty(starterId, catalog)) return false;
+            var ids = GetPartyIds(starterId, catalog);
+            int slot = ids.IndexOf(outgoingId);
+            if (ids.Count != PartyCapacity || slot < 0 || ids.Contains(incomingId))
+            { LastError = "Choose a reserve and a slot in your full party."; return false; }
+            if (!GetOwnedMonsters(starterId, catalog).Any(monster => monster.Id == incomingId))
+            { LastError = "Choose an owned reserve."; return false; }
+            ids[slot] = incomingId;
+            var updated = Progress.Copy();
+            updated.SetEquippedMonsters(ids);
+            SelectRemainingLead(updated, ids, starterId, catalog);
+            if (!TrySave(updated)) return false;
+            Progress = updated;
+            return true;
+        }
+
+        private void SelectRemainingLead(WorldProgress updated, List<string> ids, string starterId, MonsterDefinition[] catalog)
+        {
+            var active = GetActiveMonster(starterId, catalog);
+            if (active != null && ids.Contains(active.Id)) { updated.ActiveMonsterId = active.Id; return; }
+            foreach (string id in ids)
+            {
+                var candidate = Array.Find(catalog, monster => monster != null && monster.Id == id);
+                if (candidate != null && IsReadyForBattle(candidate)) { updated.ActiveMonsterId = id; return; }
+            }
+            updated.ActiveMonsterId = ids[0];
         }
 
         /// <summary>Remove a captured companion while preserving its discovery and progression.</summary>
         public bool TryRemoveMonster(string monsterId, string starterId, MonsterDefinition[] catalog)
         {
-            if (IsTravelling || Encounter != null || HasPendingBattle)
-            { LastError = "Finish or cancel the current journey before removing a companion."; return false; }
             if (!CanEditParty(starterId, catalog)) return false;
             if (string.IsNullOrEmpty(monsterId))
             { LastError = "Choose an owned companion from your collection."; return false; }
             if (monsterId == starterId)
-            { LastError = "Your starter companion cannot be removed."; return false; }
+            { LastError = "Your starter companion cannot be released."; return false; }
             if (HasPendingProgressionFor(monsterId))
-            { LastError = "Finish this companion's progression before removing it."; return false; }
-            bool owned = false;
-            foreach (var monster in GetOwnedMonsters(starterId, catalog))
-                if (monster.Id == monsterId) { owned = true; break; }
-            bool captured = false;
-            foreach (string id in Progress.CapturedMonsterIds)
-                if (id == monsterId) { captured = true; break; }
-            if (!owned || !captured)
+            { LastError = "Finish this companion's progression before releasing it."; return false; }
+            if (!WasCaptured(monsterId) || !GetOwnedMonsters(starterId, catalog).Any(monster => monster.Id == monsterId))
             { LastError = "Choose an owned companion from your collection."; return false; }
-            var ids = new List<string>();
-            foreach (var monster in GetEquippedMonsters(starterId, catalog)) ids.Add(monster.Id);
+            var ids = GetPartyIds(starterId, catalog);
             if (ids.Count == 0)
             { LastError = "A saved party companion is unavailable. Your party has been preserved."; return false; }
             bool equipped = ids.Contains(monsterId);
@@ -136,7 +153,7 @@ namespace Aevareth.Adventure
             if (!updated.RemoveCapturedMonster(monsterId))
             { LastError = "Choose an owned companion from your collection."; return false; }
             if (equipped) updated.SetEquippedMonsters(ids);
-            if (updated.ActiveMonsterId == monsterId) updated.ActiveMonsterId = ids[0];
+            if (equipped || updated.ActiveMonsterId == monsterId) SelectRemainingLead(updated, ids, starterId, catalog);
             for (int slot = 0; slot < WorldProgress.FarmCapacity; slot++)
                 if (updated.GetFarmMonster(slot) == monsterId) updated.SetFarmMonster(slot, string.Empty);
             if (!TrySave(updated)) return false;
@@ -145,6 +162,8 @@ namespace Aevareth.Adventure
 
         private bool CanEditParty(string starterId, MonsterDefinition[] catalog)
         {
+            if (IsTravelling || Encounter != null || HasPendingBattle)
+            { LastError = "Finish or cancel the current journey before changing your party."; return false; }
             if (!string.IsNullOrEmpty(_loadError)) { LastError = _loadError; return false; }
             var owned = GetOwnedMonsters(starterId, catalog);
             foreach (string id in Progress.EquippedMonsterIds)

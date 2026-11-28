@@ -29,7 +29,7 @@ namespace Aevareth.UI
             GildedActive(_gildedUnknownSigil != null ? _gildedUnknownSigil.gameObject : null, !_gildedDiscovered && !_commerceCodexGrid);
             GildedActive(_elementLabel != null ? _elementLabel.gameObject : null, _starterCarouselCard || (!_compactGilded && !_commerceCodexGrid));
             GildedActive(_condition != null ? _condition.gameObject : null,
-                _compactGilded && !_starterCarouselCard && !_commerceCodexGrid && _condition != null && !string.IsNullOrEmpty(_condition.text));
+                (_commerceCodexGrid && _gildedDiscovered || _compactGilded && !_starterCarouselCard) && _condition != null && !string.IsNullOrEmpty(_condition.text));
         }
         private static void GildedActive(GameObject target, bool active)
         { if (target != null && target.activeSelf != active) target.SetActive(active); }
@@ -38,6 +38,24 @@ namespace Aevareth.UI
             if (size.x <= 0 || size.y <= 0) return;
             _shell.Gilded = _sigil.Gilded = true;
             _shell.Neutral=_sigil.Neutral=!_gildedDiscovered;
+            if (_commerceCodexGrid)
+            {
+                _elementGlyph.color=Color.white;
+                if (!_authoredGridIcons) Region(_elementGlyph.rectTransform,.05f,.76f,.22f,.94f);
+                if(_portrait!=null&&_portrait.sprite!=null)
+                {
+                    Rect visible=new Rect(0,0,1,1);
+                    for(int i=0;i<_sprites.Length&&i<_visibleRects.Length;i++)if(_sprites[i]==_portrait.sprite){visible=_visibleRects[i];break;}
+                    // Use the full width of the Codex art well, leaving the
+                    // authored name bar clear below the silhouette's feet.
+                    // Readability boosts are capped by the remaining slot size.
+                    MonsterSilhouetteLayout.FitTinted(_portrait,_portrait.sprite,visible,
+                        new Vector2(size.x*.5f,size.y*_gridPortraitBottom),
+                        new Vector2(size.x*.94f,size.y*(.98f-_gridPortraitBottom)),
+                        _gildedDiscovered?Color.white:Color.black,MonsterSizeContext.Card, maximumStage: 1);
+                }
+                return;
+            }
             Color ink = new Color(.063f, .173f, .188f);
             _name.color = _elementLabel.color = _healthLabel.color = ink;
             _sigilGlyph.color = Color.white;
@@ -78,26 +96,6 @@ namespace Aevareth.UI
                 Region(_elementLabel.rectTransform, .28f, .28f, .61f, .46f);
                 _name.fontSize = _name.resizeTextMaxSize = 37;
                 _elementLabel.fontSize = _elementLabel.resizeTextMaxSize = 25;
-            }
-            if (_commerceCodexGrid)
-            {
-                _elementGlyph.color=Color.white;
-                if (!_authoredGridIcons) Region(_elementGlyph.rectTransform,.05f,.76f,.22f,.94f);
-                _name.alignment=TextAnchor.MiddleCenter;Region(_name.rectTransform,.05f,.075f,.95f,.235f);
-                _name.fontSize=_name.resizeTextMaxSize=32;_name.resizeTextMinSize=22;
-                if(_portrait!=null&&_portrait.sprite!=null)
-                {
-                    Rect visible=new Rect(0,0,1,1);
-                    for(int i=0;i<_sprites.Length&&i<_visibleRects.Length;i++)if(_sprites[i]==_portrait.sprite){visible=_visibleRects[i];break;}
-                    // Use the full width of the Codex art well, leaving the
-                    // authored name bar clear below the silhouette's feet.
-                    // Readability boosts are capped by the remaining slot size.
-                    MonsterSilhouetteLayout.FitTinted(_portrait,_portrait.sprite,visible,
-                        new Vector2(size.x*.5f,size.y*_gridPortraitBottom),
-                        new Vector2(size.x*.94f,size.y*(.98f-_gridPortraitBottom)),
-                        _gildedDiscovered?Color.white:Color.black,MonsterSizeContext.Card);
-                }
-                return;
             }
             _name.resizeTextMinSize = _compactGilded ? 36 : 19; _elementLabel.resizeTextMinSize = 18;
             if (_compactGilded) _condition.resizeTextMinSize = 34;

@@ -88,6 +88,45 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void ReplacementKeepsSlotOwnershipFarmExperienceAndAReadyLeadAfterReload()
+        {
+            var session = Load(new[] { "m1", "m2", "m3", "m4" }, version: 14, extra:
+                ",\"equippedMonsterIds\":[\"m0\",\"m1\",\"m2\",\"m3\"],\"monsterHealth\":[{\"monsterId\":\"m4\",\"hp\":0}]," +
+                "\"monsterExperience\":[{\"monsterId\":\"m4\",\"experience\":100}]");
+            Assert.That(session.TryAssignFarm(0, "m4", "m0", _catalog), Is.True, session.LastError);
+            var experience = session.Progress.GetMonsterExperience("m4");
+            Assert.That(session.TryReplacePartyMonster("m0", "m4", "m0", _catalog), Is.True, session.LastError);
+            var loaded = new WorldSession(_path);
+            Assert.That(loaded.GetEquippedMonsters("m0", _catalog).Select(m => m.Id), Is.EqualTo(new[] { "m4", "m1", "m2", "m3" }));
+            Assert.That(loaded.GetOwnedMonsters("m0", _catalog).Count, Is.EqualTo(5));
+            Assert.That(loaded.Progress.GetFarmMonster(0), Is.EqualTo("m4"));
+            Assert.That(loaded.Progress.GetMonsterExperience("m4"), Is.EqualTo(experience));
+            Assert.That(loaded.IsMonsterRecoveringFromFaint(_catalog[4]), Is.True);
+            Assert.That(loaded.GetActiveMonster("m0", _catalog).Id, Is.EqualTo("m1"));
+            Assert.That(loaded.GetBattleReadyMonster("m0", _catalog).Id, Is.EqualTo("m1"));
+            string saved = File.ReadAllText(_path);
+            Assert.That(loaded.TryReplacePartyMonster("m0", "m4", "m0", _catalog), Is.False);
+            Assert.That(loaded.TryReplacePartyMonster("m1", "m2", "m0", _catalog), Is.False);
+            Assert.That(loaded.TryReplacePartyMonster("m1", "m5", "m0", _catalog), Is.False);
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(saved));
+        }
+
+        [Test]
+        public void RejectedReplacementDoesNotPublishPartialState()
+        {
+            var session = Load(new[] { "m1", "m2", "m3", "m4" });
+            Assert.That(session.TryReplacePartyMonster("m0", "m4", "m0", _catalog), Is.False);
+            foreach (string id in new[] { "m1", "m2", "m3" }) Assert.That(session.TryEquipMonster(id, "m0", _catalog), Is.True);
+            var progress = session.Progress;
+            File.Delete(_path);
+            Directory.CreateDirectory(_path);
+            Assert.That(session.TryReplacePartyMonster("m1", "m4", "m0", _catalog), Is.False);
+            Assert.That(session.LastError, Is.Not.Empty);
+            Assert.That(session.Progress, Is.SameAs(progress));
+            Assert.That(session.GetEquippedMonsters("m0", _catalog).Select(m => m.Id), Is.EqualTo(new[] { "m0", "m1", "m2", "m3" }));
+        }
+
+        [Test]
         public void RemovingReservePersistsOwnershipAndClearsItsFarmSlotWithoutErasingDiscoveryOrProgress()
         {
             var session = Load(new[] { "m1", "m2" }, extra:",\"monsterExperience\":[{\"monsterId\":\"m1\",\"experience\":100}]");

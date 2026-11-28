@@ -35,6 +35,7 @@ MonoBehaviour:
       ExpectContext: 0
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
   - Id: rest
     Applies: 0
@@ -48,6 +49,7 @@ MonoBehaviour:
       ExpectContext: 0
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
     - Kind: 1
       Context: 1
@@ -57,6 +59,7 @@ MonoBehaviour:
       ExpectContext: 0
       Expect: 1
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: You can use Sleep at Home when your companion is injured.
     - Kind: 0
       Context: 1
@@ -69,6 +72,7 @@ MonoBehaviour:
       ExpectContext: 0
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
   - Id: wake
     Applies: 1
@@ -81,6 +85,7 @@ MonoBehaviour:
       ExpectContext: 0
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
     - Kind: 1
       Context: 1
@@ -90,6 +95,7 @@ MonoBehaviour:
       ExpectContext: 0
       Expect: 2
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: '{starter} will wake automatically at full HP.'
   - Id: codex
     Applies: 0
@@ -103,6 +109,7 @@ MonoBehaviour:
       ExpectContext: 0
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
     - Kind: 1
       Context: 1
@@ -112,17 +119,19 @@ MonoBehaviour:
       ExpectContext: 2
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: The Codex is not available right now. You can open it from the
         bottom bar at any time.
     - Kind: 0
       Context: 2
       Lines:
-      - This is your Codex. Wild and Divine have their own tabs. Captured / Equipped
-        shows the companions in your care.
+      - This is your Codex. Browse Wild and Divine discoveries, or open My Monsters
+        for your party and reserves.
       TargetIds: []
       ExpectContext: 0
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
     - Kind: 1
       Context: 2
@@ -132,16 +141,18 @@ MonoBehaviour:
       ExpectContext: 3
       Expect: 0
       Optional: 1
+      PreferArrowFromLeft: 0
       FallbackLine: 
     - Kind: 0
       Context: 3
       Lines:
-      - The overview introduces a monster, its element and its story. Its stats and
-        skills have their own tabs, and the forms row shows each evolution stage.
+      - The overview introduces each companion. Open Evolution to preview its forms,
+        or visit Skills and Stats to see how it fights.
       TargetIds: []
       ExpectContext: 0
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
     - Kind: 1
       Context: 3
@@ -151,6 +162,7 @@ MonoBehaviour:
       ExpectContext: 2
       Expect: 0
       Optional: 1
+      PreferArrowFromLeft: 0
       FallbackLine: 
     - Kind: 1
       Context: 2
@@ -160,6 +172,7 @@ MonoBehaviour:
       ExpectContext: 1
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
   - Id: inventory
     Applies: 0
@@ -173,6 +186,7 @@ MonoBehaviour:
       ExpectContext: 0
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
     - Kind: 1
       Context: 1
@@ -182,6 +196,7 @@ MonoBehaviour:
       ExpectContext: 4
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: The Inventory is not available right now. You can open it from
         the bag icon at the top at any time.
     - Kind: 0
@@ -194,6 +209,7 @@ MonoBehaviour:
       ExpectContext: 0
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
     - Kind: 1
       Context: 4
@@ -203,6 +219,7 @@ MonoBehaviour:
       ExpectContext: 7
       Expect: 0
       Optional: 1
+      PreferArrowFromLeft: 0
       FallbackLine: 
     - Kind: 0
       Context: 0
@@ -214,6 +231,7 @@ MonoBehaviour:
       ExpectContext: 0
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
     - Kind: 1
       Context: 7
@@ -223,7 +241,8 @@ MonoBehaviour:
       ExpectContext: 4
       Expect: 0
       Optional: 1
-      FallbackLine:
+      PreferArrowFromLeft: 0
+      FallbackLine: 
     - Kind: 1
       Context: 4
       Lines: []
@@ -233,6 +252,7 @@ MonoBehaviour:
       ExpectContext: 1
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
   - Id: shop
     Applies: 0
@@ -246,6 +266,7 @@ MonoBehaviour:
       ExpectContext: 0
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
     - Kind: 1
       Context: 1
@@ -255,6 +276,7 @@ MonoBehaviour:
       ExpectContext: 5
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: The Shop is not available right now. You can open it from the
         top bar at any time.
     - Kind: 0
@@ -266,6 +288,7 @@ MonoBehaviour:
       ExpectContext: 0
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
     - Kind: 1
       Context: 5
@@ -275,6 +298,7 @@ MonoBehaviour:
       ExpectContext: 8
       Expect: 0
       Optional: 1
+      PreferArrowFromLeft: 0
       FallbackLine: 
     - Kind: 0
       Context: 8
@@ -285,6 +309,7 @@ MonoBehaviour:
       ExpectContext: 0
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
     - Kind: 1
       Context: 8
@@ -294,7 +319,8 @@ MonoBehaviour:
       ExpectContext: 5
       Expect: 0
       Optional: 1
-      FallbackLine:
+      PreferArrowFromLeft: 0
+      FallbackLine: 
     - Kind: 1
       Context: 5
       Lines: []
@@ -304,6 +330,7 @@ MonoBehaviour:
       ExpectContext: 1
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
   - Id: continue
     Applies: 0
@@ -316,7 +343,8 @@ MonoBehaviour:
       ExpectContext: 0
       Expect: 0
       Optional: 0
-      FallbackLine:
+      PreferArrowFromLeft: 0
+      FallbackLine: 
     - Kind: 1
       Context: 1
       Lines: []
@@ -326,7 +354,7 @@ MonoBehaviour:
       Expect: 0
       Optional: 1
       PreferArrowFromLeft: 1
-      FallbackLine:
+      FallbackLine: 
     - Kind: 0
       Context: 9
       Lines:
@@ -336,7 +364,8 @@ MonoBehaviour:
       ExpectContext: 0
       Expect: 0
       Optional: 0
-      FallbackLine:
+      PreferArrowFromLeft: 0
+      FallbackLine: 
     - Kind: 1
       Context: 9
       Lines: []
@@ -345,7 +374,8 @@ MonoBehaviour:
       ExpectContext: 1
       Expect: 0
       Optional: 1
-      FallbackLine:
+      PreferArrowFromLeft: 0
+      FallbackLine: 
     - Kind: 0
       Context: 1
       Lines:
@@ -354,7 +384,8 @@ MonoBehaviour:
       ExpectContext: 0
       Expect: 0
       Optional: 0
-      FallbackLine:
+      PreferArrowFromLeft: 0
+      FallbackLine: 
     - Kind: 1
       Context: 1
       Lines: []
@@ -363,7 +394,8 @@ MonoBehaviour:
       ExpectContext: 10
       Expect: 0
       Optional: 1
-      FallbackLine:
+      PreferArrowFromLeft: 0
+      FallbackLine: 
     - Kind: 0
       Context: 10
       Lines:
@@ -373,7 +405,8 @@ MonoBehaviour:
       ExpectContext: 0
       Expect: 0
       Optional: 0
-      FallbackLine:
+      PreferArrowFromLeft: 0
+      FallbackLine: 
     - Kind: 1
       Context: 10
       Lines: []
@@ -382,7 +415,8 @@ MonoBehaviour:
       ExpectContext: 11
       Expect: 0
       Optional: 1
-      FallbackLine:
+      PreferArrowFromLeft: 0
+      FallbackLine: 
     - Kind: 0
       Context: 11
       Lines:
@@ -392,7 +426,8 @@ MonoBehaviour:
       ExpectContext: 0
       Expect: 0
       Optional: 0
-      FallbackLine:
+      PreferArrowFromLeft: 0
+      FallbackLine: 
     - Kind: 1
       Context: 11
       Lines: []
@@ -401,7 +436,8 @@ MonoBehaviour:
       ExpectContext: 10
       Expect: 0
       Optional: 1
-      FallbackLine:
+      PreferArrowFromLeft: 0
+      FallbackLine: 
     - Kind: 1
       Context: 10
       Lines: []
@@ -410,7 +446,8 @@ MonoBehaviour:
       ExpectContext: 1
       Expect: 0
       Optional: 1
-      FallbackLine:
+      PreferArrowFromLeft: 0
+      FallbackLine: 
     - Kind: 0
       Context: 1
       Lines:
@@ -420,6 +457,7 @@ MonoBehaviour:
       ExpectContext: 0
       Expect: 0
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: 
     - Kind: 1
       Context: 1
@@ -430,6 +468,7 @@ MonoBehaviour:
       ExpectContext: 0
       Expect: 3
       Optional: 0
+      PreferArrowFromLeft: 0
       FallbackLine: Your adventure is ready when you are. Choose Continue Adventure
         on Home to begin.
   ContextualSteps: []

@@ -108,13 +108,15 @@ namespace Aevareth.UI
 
         private void OnEnable()
         {
-            Listen(_close,Close);Listen(_clear,ClearFilters);
+            Listen(_close,DismissCodex);Listen(_clear,ClearFilters);
             Listen(_allMonstersTab,()=>SelectLibraryTab(LibraryTab.Wild));Listen(_ownedMonstersTab,ShowOwnedLibrary);
             Listen(_divineMonstersTab,ShowDivineLibrary);
             Listen(_partyToggle,TogglePartyMember);
+            BindPartyOverview();
+            Listen(_wakeDetail,WakeDetailMonster);Listen(_leadDetail,MakeDetailLead);
             Listen(_collectionRemoveButton,RequestCollectionRemoval);Listen(_removeConfirmButton,ConfirmCollectionRemoval);Listen(_removeCancelButton,CancelCollectionRemoval);
             Listen(_filterToggle,()=>SetFiltersOpen(!_filtersOpen));
-            Listen(_detailBack,BackToLibrary);Listen(_backArt,()=>{_back=!_back;RefreshDetail();if(_entry!=null&&_entry.CanInspect)AevarethUiRuntime.PlayCue("sfx_ui_page_turn");});
+            Listen(_detailBack,BackToLibrary);Listen(_backArt,()=>{_back=!_back;RefreshDetail();PlayFormChange();});
             Listen(_overview,()=>SetTab(false));Listen(_skillsTab,Train);
             for(int i=0;i<_monsterTabButtons.Length;i++){int tab=i;Listen(_monsterTabButtons[i],()=>ShowMonsterTab(tab));}
             for(int i=0;i<_monsterGrowthButtons.Length;i++){MonsterStat stat=(MonsterStat)i;Listen(_monsterGrowthButtons[i],()=>AllocateMonsterStat(stat));}
@@ -131,23 +133,32 @@ namespace Aevareth.UI
         }
         private void OnDisable()
         {
+            EndSighting();
+            ClosePartyExchange();
+            EndPartyTravel();
             ResetSkillLearning();
             if(_removeConfirmRoot!=null)_removeConfirmRoot.SetActive(false);
-            _pendingRemoval=null;_removalOrigin=null;_removalFromLibrary=false;
+            _pendingRemoval=null;
+            StopFormChange();
             foreach(var pair in _listeners)if(pair.Key!=null)pair.Key.onClick.RemoveListener(pair.Value);_listeners.Clear();
             if(_search!=null)_search.onValueChanged.RemoveListener(SearchChanged);
             if(_search!=null)_search.onEndEdit.RemoveListener(SearchEnded);
             if(_element!=null)_element.onValueChanged.RemoveListener(FilterChanged);
             if(_discovery!=null)_discovery.onValueChanged.RemoveListener(FilterChanged);
-            StopAllCoroutines();if(_surface!=null)_surface.alpha=1;
+            StopAllCoroutines();_gridTransition=null;if(_gridFade!=null)_gridFade.alpha=1f;
             if(!IsOpen)return;
             IsOpen=false;Action callback=_closed;_closed=null;callback?.Invoke();
         }
         public void Open(WorldSession session,string starterId,Action closed,Action<string> train=null)
         {
+            OpenJournal(session,starterId,closed,train);
+            PresentNewSighting();
+        }
+        private void OpenJournal(WorldSession session,string starterId,Action closed,Action<string> train)
+        {
             ResetSkillLearning();
             if(_removeConfirmRoot!=null)_removeConfirmRoot.SetActive(false);
-            _pendingRemoval=null;_removalOrigin=null;_removalFromLibrary=false;SetLibraryPartyNotice(string.Empty);
+            _pendingRemoval=null;SetLibraryPartyNotice(string.Empty);
             _monsterSession=session;_recoveryRevision=session?.RecoveryRevision??0;_monsterStarter=starterId;_monsterTab=0;
             _libraryTab=LibraryTab.Wild;
             _index=new MonsterCodexIndex(_catalog,_maps,session?.Progress,starterId);
@@ -156,11 +167,11 @@ namespace Aevareth.UI
             gameObject.SetActive(true);_library.SetActive(true);_detail.SetActive(false);
             _filtersOpen=false;if(_filterPanel!=null)_filterPanel.SetActive(false);
             _search.SetTextWithoutNotify(string.Empty);_element.SetValueWithoutNotify(0);_discovery.SetValueWithoutNotify(0);
-            RefreshResults();ApplyLayout();FocusFirst();if(Application.isPlaying)StartCoroutine(Reveal());else if(_surface!=null)_surface.alpha=1;
+            RefreshResults();ApplyLayout();FocusFirst();
         }
         public bool OpenDetail(WorldSession session,string starterId,string monsterId,Action closed,Action<string> train=null)
         {
-            Open(session,starterId,closed,train);
+            OpenJournal(session,starterId,closed,train);
             foreach(var entry in _index.Entries)if(entry.Id==monsterId){_directDetail=true;OpenEntry(entry);return true;}
             Close();return false;
         }
@@ -174,16 +185,31 @@ namespace Aevareth.UI
             if(!IsOpen)return;
             ResetSkillLearning();
             if(_removeConfirmRoot!=null)_removeConfirmRoot.SetActive(false);
-            _pendingRemoval=null;_removalOrigin=null;_removalFromLibrary=false;
+            _pendingRemoval=null;
             IsOpen=false;Action callback=_closed;_closed=null;
             gameObject.SetActive(false);callback?.Invoke();
         }
-        private IEnumerator Reveal()
+        private void DismissCodex() => AevarethCardEntrance.Dismiss(this, Close);
+
+        private Coroutine _gridTransition;
+        private void FadeResults()
         {
-            bool still=AevarethUiPreferences.ReducedMotion;
-            if(_surface==null||still)yield break;
-            for(float age=0;age<.16f;age+=Time.unscaledDeltaTime){_surface.alpha=Mathf.Lerp(.55f,1,age/.16f);yield return null;}
-            _surface.alpha=1;
+            if (_gridFade == null || !Application.isPlaying || !_library.activeInHierarchy) return;
+            if (_gridTransition != null) StopCoroutine(_gridTransition);
+            _gridFade.alpha = 1f;
+            if (!AevarethUiPreferences.ReducedMotion) _gridTransition = StartCoroutine(FadeGrid());
+        }
+
+        private IEnumerator FadeGrid()
+        {
+            float seconds = AevarethUiRuntime.ResolveTheme()?.MotionDuration ?? .14f;
+            for (float age = 0f; age < seconds && !AevarethUiPreferences.ReducedMotion; age += Time.unscaledDeltaTime)
+            {
+                _gridFade.alpha = Mathf.Lerp(.56f, 1f, AevarethMotion.EaseOutCubic(age / seconds));
+                yield return null;
+            }
+            _gridFade.alpha = 1f;
+            _gridTransition = null;
         }
         private void Listen(Button button,UnityAction action)
         {if(button==null)return;button.onClick.AddListener(action);_listeners.Add(new KeyValuePair<Button,UnityAction>(button,action));}
@@ -198,7 +224,7 @@ namespace Aevareth.UI
                 Mathf.Max(0,_detailScroll.verticalNormalizedPosition-page/Mathf.Max(1,overflow));
             if(overflow>0&&!Mathf.Approximately(previous,_detailScroll.verticalNormalizedPosition))AevarethUiRuntime.PlayCue("sfx_ui_page_turn");
         }
-        private void SearchChanged(string _) { RefreshResults(); }
+        private void SearchChanged(string _) { RefreshResults(); FadeResults(); }
         private void SearchEnded(string _)
         {
             if(!IsOpen||EventSystem.current==null)return;
@@ -207,7 +233,7 @@ namespace Aevareth.UI
             if(input?.cancel?.action!=null&&input.cancel.action.WasPerformedThisFrame())
             {_cancelFrame=Time.frameCount;Select(_close);}
         }
-        private void FilterChanged(int _) { RefreshResults(); }
+        private void FilterChanged(int _) { RefreshResults(); FadeResults(); }
         private void ClearFilters()
         { SetFilter(string.Empty,-1,CodexDiscovery.All);FocusFirst(); }
         private void SetFiltersOpen(bool open)
@@ -215,6 +241,7 @@ namespace Aevareth.UI
             _filtersOpen=open;
             if(!open){_element.Hide();_discovery.Hide();}
             if(_filterPanel!=null)_filterPanel.SetActive(open);
+            FadeResults();
             if(_frame!=null)LayoutLibrary(_frame.rect.size);
             ConfigureNavigation();
             Select(open?(Selectable)_element:_filterToggle);
@@ -223,48 +250,50 @@ namespace Aevareth.UI
         public void SetFilter(string search,int element,CodexDiscovery discovery)
         { _search.SetTextWithoutNotify(search??string.Empty);_element.SetValueWithoutNotify(Mathf.Clamp(element+1,0,Elements.All.Count));_discovery.SetValueWithoutNotify((int)discovery);RefreshResults(); }
         public void SelectForm(int index)
-        {if(_entry==null||!_entry.CanInspect)return;int next=Mathf.Clamp(index,0,_entry.Forms.Count-1);bool changed=_form!=next||_back;_form=next;_back=false;RefreshDetail();if(changed)AevarethUiRuntime.PlayCue("sfx_ui_page_turn");}
+        {
+            if(_entry==null||!_entry.CanInspect)return;
+            int next=Mathf.Clamp(index,0,_entry.Forms.Count-1);
+            bool changed=_form!=next||_back;
+            if (_monsterTabButtons.Length > 3 && _monsterTab != 3) ShowMonsterTab(3);
+            _form=next;_back=false;RefreshDetail();if(changed)PlayFormChange();
+        }
         public void SetTab(bool skills)
         {ShowMonsterTab(skills?1:0);}
         private void RefreshResults()
         {
             if(_index==null)return;
+            EndSighting();
+            EndPartyTravel();
             bool divineLibrary=_libraryTab==LibraryTab.Divine;
             var queried=_index.Query(_search.text,_element.value-1,(CodexDiscovery)_discovery.value);
             if(_ownedLibrary)
             {
-                var owned=new List<MonsterCodexEntry>();
-                foreach(var entry in queried)if(entry.Owned)owned.Add(entry);
-                // The saved party leads, in slot order; the other captured monsters keep their usual order after it.
-                _results=MonsterCodexIndex.PartyFirst(owned,EquippedIdsInSlotOrder());
+                var equipped=EquippedIds();
+                _results=queried.Where(entry=>entry.Owned&&!equipped.Contains(entry.Id)).ToArray();
             }
             else
             {
                 var kind=divineLibrary?MonsterKind.Divine:MonsterKind.Wild;
                 _results=queried.Where(entry=>entry.Monster.Kind==kind).ToArray();
             }
-            if(divineLibrary)
+            var families = _index.Entries.Where(entry => entry.Monster.Kind == (divineLibrary ? MonsterKind.Divine : MonsterKind.Wild));
+            int total = families.Count(), discovered = families.Count(entry => entry.Discovered);
+            _progress.text = _ownedLibrary ? _index.OwnedCount + " owned" : discovered + " / " + total + " discovered";
+            if (_progressFill != null)
             {
-                _progress.text=_results.Count+(_results.Count==1?" family":" families");
-                _progressFill.anchorMax=new Vector2(0,1);
-            }
-            else
-            {
-                var wildEntries=_index.Entries.Where(entry=>entry.Monster.Kind==MonsterKind.Wild).ToArray();
-                int discovered=wildEntries.Count(entry=>entry.Discovered);
-                _progress.text=discovered+" / "+wildEntries.Length+" discovered" + (_gilded ? string.Empty : "   ·   "+_index.OwnedCount+" bonded");
-                _progressFill.anchorMax=new Vector2(wildEntries.Length==0?0:(float)discovered/wildEntries.Length,1);
+                _progressFill.parent.gameObject.SetActive(!_ownedLibrary);
+                _progressFill.anchorMax = new Vector2(total > 0 ? (float)discovered / total : 0f, 1f);
             }
             EnsureCardCapacity(_results.Count);
-            var party=EquippedIds();
+            RefreshPartyOverview();
             for(int i=0;i<_cards.Length;i++)
             {
                 bool visible=i<_results.Count;_cards[i].gameObject.SetActive(visible);
                 if(!visible){_cards[i].Unbind(i);continue;}
                 MonsterCodexEntry entry=_results[i];_cards[i].Bind(entry,OpenEntry);
-                RefreshLibraryPartyRecovery(_cards[i],entry,party.Contains(entry.Id));
-                _cards[i].SetPartyActions(entry,_ownedLibrary&&entry.Owned,RequestLibraryRemoval,ToggleLibraryPartyMember);
-                _cards[i].SetSelected(_entry!=null&&_entry.Id==entry.Id);
+                RefreshLibraryPartyRecovery(_cards[i],entry);
+                _cards[i].SetPartyActions(entry,_ownedLibrary&&entry.Owned,WakeReserve,EquipReserve);
+                _cards[i].SetSelected(_entry!=null&&_entry.Id==entry.Id,!_ownedLibrary);
             }
             _empty.gameObject.SetActive(_results.Count==0);
             if(_pageLabel!=null)_pageLabel.gameObject.SetActive(false);
@@ -272,8 +301,7 @@ namespace Aevareth.UI
             if(_next!=null)_next.gameObject.SetActive(false);
             _resultLabel.text=_results.Count+" field entr"+(_results.Count==1?"y":"ies")+" \u00b7 select a creature to inspect";
             UpdateLibraryTabs();
-            if(_filterToggle!=null&&_filterToggle.targetGraphic!=null)
-                _filterToggle.targetGraphic.color=_element.value>0||_discovery.value>0?new Color(.83f,.68f,.39f):new Color(.32f,.43f,.59f,.9f);
+            if (_clear != null) _clear.gameObject.SetActive(_search.text.Length > 0 || _element.value > 0 || _discovery.value > 0);
             if(_frame!=null)LayoutLibrary(_frame.rect.size);
             if(_monsterScroll!=null){_monsterScroll.StopMovement();_monsterScroll.verticalNormalizedPosition=1;}
             ConfigureNavigation();
@@ -294,9 +322,11 @@ namespace Aevareth.UI
         }
         private void OpenEntry(MonsterCodexEntry entry)
         {
+            EndSighting();
             bool changed=!IsDetailOpen||_entry==null||_entry.Id!=entry.Id;
             if(_partyNotice!=null)_partyNotice.text=string.Empty;
             ResetSkillLearning();
+            StopFormChange();
             _entry=entry;_form=0;_back=false;_returnCard=null;_monsterTab=0;
             if(entry.Owned)for(int i=0;i<entry.Forms.Count;i++)if(entry.Forms[i].Stage==entry.CompanionStage){_form=i;break;}
             foreach(var card in _cards)
@@ -308,21 +338,22 @@ namespace Aevareth.UI
             _library.SetActive(false);_detail.SetActive(true);RefreshDetail();ConfigureNavigation();
             if(_detailScroll!=null){Canvas.ForceUpdateCanvases();_detailScroll.StopMovement();_detailScroll.verticalNormalizedPosition=1;}
             Select(_detailBack);_lastFocus=_detailBack!=null?_detailBack.gameObject:null;
-            if(Application.isPlaying)StartCoroutine(Reveal());
+            
             if(changed)AevarethUiRuntime.PlayCue("sfx_ui_page_turn");
         }
         public void BackToLibrary()
         {
-            if(_directDetail){Close();return;}
+            if(_directDetail){DismissCodex();return;}
             bool changed=IsDetailOpen;
             ResetSkillLearning();
             _detail.SetActive(false);_library.SetActive(true);_cancelFrame=Time.frameCount;
             RefreshResults();
             ConfigureNavigation();
             if(_monsterScroll!=null){Canvas.ForceUpdateCanvases();_monsterScroll.StopMovement();_monsterScroll.content.anchoredPosition=_libraryOffset;}
-            var target=_returnCard!=null&&_returnCard.gameObject.activeInHierarchy?_returnCard:_cards.Length>0?_cards[0].Button:_close;
+            var target=PartySlotInspect(_entry?.Id) ?? ReserveCard(_entry?.Id)?.Button ??
+                (_returnCard!=null&&_returnCard.gameObject.activeInHierarchy?_returnCard:_cards.Length>0?_cards[0].Button:_close);
             Select(target);_lastFocus=target!=null?target.gameObject:null;
-            if(changed)AevarethUiRuntime.PlayCue("sfx_ui_page_turn");
+            if(changed){FadeResults();AevarethUiRuntime.PlayCue("sfx_ui_page_turn");}
         }
         private void Art(Image image,Sprite sprite,Vector2 ground,Vector2 maximum)
         {
@@ -355,6 +386,7 @@ namespace Aevareth.UI
             PortraitResponsiveLayout.ApplyRoot(_frame, metrics);
             LayoutLibrary(metrics.LogicalSize);
             LayoutDetails(metrics.LogicalSize);
+            FitOpenOverlays();
             _lastFocus=null;
             _lastSize = ((RectTransform)transform).rect.size; _lastSafe = safe; _lastDisplay = display;
         }
@@ -383,7 +415,7 @@ namespace Aevareth.UI
                 CodexPlace(filterRoot,"CodexElementFilter",filterWidth*.5f,48f,filterWidth,96f);
                 CodexPlace(filterRoot,"CodexDiscoveryFilter",inner-filterWidth*.5f,48f,filterWidth,96f);
             }
-            float bottom=200f,top=height-475f-(_filtersOpen?120f:0f);
+            float bottom=200f,top=LayoutOwnedParty(width,height-475f-(_filtersOpen?120f:0f),inner);
             CodexPlace(root,"Codex Monster Scroll",width*.5f,(bottom+top)*.5f,inner,Mathf.Max(1f,top-bottom));
             CodexPlace(root,"CodexEmptyState",width*.5f,(bottom+top)*.5f,inner-40f,220f);
             if(_monsterScroll==null||_monsterScroll.content==null)return;
@@ -539,9 +571,9 @@ namespace Aevareth.UI
             if(_backArt!=null)PortraitResponsiveLayout.Place((RectTransform)_backArt.transform,width-78f,heroBottom+82f,104f,104f);
             LayoutPartyDetail(width*.19f,heroBottom+82f,width*.30f,76f);
             PortraitResponsiveLayout.Place(_monsterHpBar,width*.5f,heroBottom-45f,width*.84f,72f);
-            float tabTop=heroBottom-84f,tabHeight=Mathf.Max(1f,_monsterTabHeight);
+            float tabTop=heroBottom-(_entry != null && _entry.Owned ? 84f : 8f),tabHeight=Mathf.Max(1f,_monsterTabHeight);
             PortraitResponsiveLayout.Place(_monsterTabs,width*.5f,tabTop-tabHeight*.5f,width*Mathf.Clamp01(_monsterTabWidthFraction),tabHeight);
-            float bodyTop=Mathf.Max(300f,tabTop-tabHeight-16f),bodyHeight=Mathf.Max(1f,bodyTop-24f);
+            float bodyTop=Mathf.Max(25f,tabTop-tabHeight-16f),bodyHeight=Mathf.Max(1f,bodyTop-24f);
             PortraitResponsiveLayout.Place((RectTransform)_detailScroll.transform,width*.5f,(bodyTop+24f)*.5f,inner,bodyHeight);
             PortraitResponsiveLayout.Place(_monsterGrowth,width*.5f,(bodyTop+24f)*.5f,inner,bodyHeight);
             _detailArtMaximum=MonsterStageSizing.BattleReferencePortraitMaximum(
@@ -560,14 +592,25 @@ namespace Aevareth.UI
             if(_entry==null||!_entry.CanInspect)DetailFieldNotes(rowWidth,ref top);
             else if(_monsterTab==0)
             {
+                if (_detailActions != null && _detailActions.gameObject.activeSelf)
+                {
+                    float actionsHeight = _partyNotice != null && _partyNotice.gameObject.activeSelf ? 150f : 104f;
+                    PlaceTop(_detailActions, rowWidth * .5f, top, rowWidth, actionsHeight);
+                    top += actionsHeight + 12f;
+                }
                 DetailFamilyStory(rowWidth,ref top);
                 DetailAuthoredText(_stats,rowWidth,ref top);
                 if(_statsGrid!=null&&_statsGrid.gameObject.activeSelf)
                 {float gridHeight=Mathf.Max(_monsterStatsGridHeight,Mathf.Min(bodyHeight*.18f,220f));PlaceTop(_statsGrid,rowWidth*.5f,top,rowWidth,gridHeight);top+=gridHeight+24;}
+                DetailOverviewNotes(rowWidth,ref top);
+            }
+            if (_entry != null && _entry.CanInspect && ShowsEvolution)
+            {
                 DetailAuthoredText(_formLabel,rowWidth,ref top);
                 int count=0;foreach(var form in _forms)if(form!=null&&form.gameObject.activeSelf)count++;
                 float gap=10f,formWidth=(rowWidth-gap*Mathf.Max(0,count-1))/Mathf.Max(1,count);int column=0;
-                float formHeight=Mathf.Clamp(bodyHeight*.24f,240f,320f);const float labelHeight=92f;
+                // Stage cards carry the evolution story, so they grow with the free body instead of sitting small above empty space.
+                float formHeight=Mathf.Clamp(Mathf.Min(bodyHeight*.6f,formWidth*1.4f),280f,460f);const float labelHeight=84f;
                 for(int i=0;i<_forms.Length;i++)if(_forms[i]!=null&&_forms[i].gameObject.activeSelf)
                 {
                     PlaceTop((RectTransform)_forms[i].transform,formWidth*.5f+column++*(formWidth+gap),top,formWidth,formHeight);
@@ -583,7 +626,6 @@ namespace Aevareth.UI
                     }
                 }
                 if(count>0)top+=formHeight+16f;
-                DetailOverviewNotes(rowWidth,ref top);
             }
             if(_entry!=null&&_entry.CanInspect&&_monsterTab==1)
             {
@@ -688,6 +730,11 @@ namespace Aevareth.UI
             if(input?.cancel?.action!=null&&input.cancel.action.WasPerformedThisFrame()){Cancel();return;}
             GameObject focus=EventSystem.current.currentSelectedGameObject;
             if (SkillLearningOpen) { _skillLearningConfirmation.KeepFocus(focus); return; }
+            if (PartyExchangeOpen)
+            {
+                if (focus==null||!focus.activeInHierarchy||!focus.transform.IsChildOf(_exchangeRoot.transform)) Select(_exchangeCancel);
+                return;
+            }
             if(_removeConfirmRoot!=null&&_removeConfirmRoot.activeInHierarchy)
             {
                 if(focus==null||!focus.activeInHierarchy||!focus.transform.IsChildOf(_removeConfirmRoot.transform))Select(_removeCancelButton);
@@ -705,7 +752,7 @@ namespace Aevareth.UI
         private void ConfigureNavigation()
         {
             if (SkillLearningOpen) return;
-            GameObject page=_removeConfirmRoot!=null&&_removeConfirmRoot.activeInHierarchy?_removeConfirmRoot:IsDetailOpen?_detail:_library;if(page==null)return;
+            GameObject page=PartyExchangeOpen?_exchangeRoot:_removeConfirmRoot!=null&&_removeConfirmRoot.activeInHierarchy?_removeConfirmRoot:IsDetailOpen?_detail:_library;if(page==null)return;
             var controls=new List<Selectable>();
             foreach(var control in page.GetComponentsInChildren<Selectable>())if(control.IsInteractable())controls.Add(control);
             for(int i=0;i<controls.Count;i++)
@@ -730,14 +777,16 @@ namespace Aevareth.UI
         {
             if(_cancelFrame==Time.frameCount)return;_cancelFrame=Time.frameCount;
             if (SkillLearningOpen) { _skillLearningConfirmation.Cancel(); return; }
+            if (PartyExchangeOpen) { CancelPartyExchange(); return; }
             if(_removeConfirmRoot!=null&&_removeConfirmRoot.activeInHierarchy){CancelCollectionRemoval();return;}
             if (_pendingMonsterSkill != null) { ResetSkillLearning(); RefreshDetail(); return; }
             if(_search.isFocused){_search.DeactivateInputField();Select(_close);return;}
-            if(IsDetailOpen)BackToLibrary();else if(_filtersOpen)SetFiltersOpen(false);else Close();
+            if(IsDetailOpen)BackToLibrary();else if(_filtersOpen)SetFiltersOpen(false);else DismissCodex();
         }
         public void OnCancel(BaseEventData eventData){Cancel();eventData.Use();}
         private void FocusFirst()
         {
+            if(_ownedLibrary&&_partySlots.Length>0&&_partySlots[0].Entry!=null){Select(_partySlots[0].Inspect);return;}
             if(_results.Count>0&&_cards.Length>0)Select(_cards[0].Button);
             else if(_libraryTab!=LibraryTab.Wild&&_allMonstersTab!=null)Select(_allMonstersTab);
             else if(_ownedMonstersTab!=null)Select(_ownedMonstersTab);

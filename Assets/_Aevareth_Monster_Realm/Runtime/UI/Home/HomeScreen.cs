@@ -256,7 +256,7 @@ namespace Aevareth.UI
 
         public void RefreshParty() => RefreshParty(true);
 
-        private void RefreshParty(bool settleRecovery)
+        internal void RefreshParty(bool settleRecovery)
         {
             AppRoot root = GetRoot();
             JourneyProfile profile = root.Profile;

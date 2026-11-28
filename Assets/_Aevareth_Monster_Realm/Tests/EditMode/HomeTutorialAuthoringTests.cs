@@ -103,12 +103,16 @@ namespace Aevareth.Tests.EditMode
             string all = string.Join("\n", sequence.Steps.SelectMany(step => step.Beats).SelectMany(beat => beat.Lines));
             Assert.That(all, Does.Contain("Equip action"));
             Assert.That(all, Does.Contain("Use Unequip"));
-            Assert.That(all, Does.Contain("switch which one is active"));
+            Assert.That(all, Does.Contain("My Monsters"));
+            Assert.That(all, Does.Contain("Make Lead"));
+            Assert.That(all, Does.Contain("Release is in a companion"));
+            Assert.That(all, Does.Not.Contain("Captured / Equipped"));
             var dynamicIds = sequence.Steps.SelectMany(step => step.Beats).SelectMany(beat => beat.TargetIds ?? new string[0]);
             Assert.That(dynamicIds, Does.Contain("codex.partyAction"));
             Assert.That(dynamicIds, Does.Contain("home.reserve"));
             Assert.That(sequence.ContextualSteps.Select(step => step.Applies), Is.EqualTo(new[]
-                { TutorialStepCondition.UnequippedSkillVisible, TutorialStepCondition.StatPointsAvailable }));
+                { TutorialStepCondition.UnequippedSkillVisible, TutorialStepCondition.StatPointsAvailable,
+                    TutorialStepCondition.FullPartyWithReserves, TutorialStepCondition.WakeActionVisible }));
             Assert.That(sequence.Steps.SelectMany(step => step.Beats).Select(beat => beat.Expect), Does.Contain(TutorialExpectation.CompanionEquipped));
             Assert.That(sequence.Steps.SelectMany(step => step.Beats).Select(beat => beat.Expect), Does.Contain(TutorialExpectation.ActiveCompanionChanged));
 

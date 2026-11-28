@@ -40,6 +40,24 @@ namespace Aevareth.Editor
             EditorUtility.SetDirty(sequence);
         }
 
+        internal static void AuthorCodexGuidance()
+        {
+            var sequence = AuthorSequence();
+            var revised = BuildSteps();
+            if (!sequence.Steps.Select(step => step.Id).SequenceEqual(revised.Select(step => step.Id)))
+                throw new InvalidOperationException("The saved lesson order must stay compatible with journey progress.");
+            foreach (var step in revised.Skip(1))
+            {
+                var existing = sequence.Steps.Single(saved => saved.Id == step.Id);
+                existing.Beats = step.Beats;
+            }
+            var tips = sequence.ContextualSteps.ToList();
+            foreach (var tip in BuildContextualSteps())
+                if (!tips.Any(saved => saved.Id == tip.Id)) tips.Add(tip);
+            sequence.ContextualSteps = tips.ToArray();
+            EditorUtility.SetDirty(sequence);
+        }
+
         private static void Require()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
@@ -92,34 +110,35 @@ namespace Aevareth.Editor
             } },
             new TutorialStepDefinition { Id = "choose-owned", Beats = new[]
             {
-                Say(TutorialContext.Codex, "Open Captured / Equipped. Your battle party appears first, then your reserves."),
+                Say(TutorialContext.Codex, "Open My Monsters. Your four battle slots sit above your reserves."),
                 Point(TutorialContext.Codex, "codex.ownedTab", TutorialContext.CodexOwned)
             } },
             new TutorialStepDefinition { Id = "equip", Beats = new[]
             {
-                Say(TutorialContext.CodexOwned, "Use the Equip action to bring a reserve into battle. You can bring up to four companions."),
+                Say(TutorialContext.CodexOwned, "Use the Equip action on a reserve to fill an empty battle slot."),
                 Point(TutorialContext.CodexOwned, "codex.partyAction", TutorialContext.CodexOwned,
-                    TutorialExpectation.CompanionEquipped, "Equip a reserve whenever you have an open slot and a companion ready to travel.")
+                    TutorialExpectation.CompanionEquipped, "With four slots filled, Equip lets you choose a companion to replace.")
             } },
             new TutorialStepDefinition { Id = "remove", Beats = new[]
             {
-                Say(TutorialContext.CodexOwned, "Use Unequip to free a slot, then Equip to bring in another companion. Unequipped companions stay in your collection.")
+                Say(TutorialContext.CodexOwned, "Use Unequip on a party slot to return that companion to your reserves. Its training stays with it.")
             } },
             new TutorialStepDefinition { Id = "reequip", Beats = new[]
             {
-                Say(TutorialContext.CodexOwned, "Bring a mix of elements so you have options in battle. Give injured and fainted companions time to recover at Home.")
+                Say(TutorialContext.CodexOwned, "Equip brings a reserve back. If all four slots are full, choose who returns to the reserves.")
             } },
             new TutorialStepDefinition { Id = "switch-active", Beats = new[]
             {
-                Say(TutorialContext.CodexOwned, "Equipped companions travel together. Your Home party strip lets you switch which one is active for the next adventure."),
+                Say(TutorialContext.CodexOwned, "The crown marks your lead. Choose Make Lead on another ready companion, or switch from Home."),
                 Point(TutorialContext.CodexOwned, "codex.home", TutorialContext.Home),
-                Say(TutorialContext.Home, "Tap another equipped companion's card to make it your lead. During battle you can switch between ready party members."),
+                Say(TutorialContext.Home, "Tap another ready companion on the Home strip to lead your next adventure."),
                 Point(TutorialContext.Home, "home.reserve", TutorialContext.Home, TutorialExpectation.ActiveCompanionChanged,
                     "Your lead can switch once another equipped companion is ready.")
             } },
             new TutorialStepDefinition { Id = "remove-active", Beats = new[]
             {
-                Say(TutorialContext.Home, "Unequip in the Codex to change your lineup. The separate collection Remove action releases that companion permanently.")
+                Say(TutorialContext.Home, "Wake a sleeping companion when you need it. A fainted companion must recover to full HP.",
+                    "Release is in a companion’s details. Confirming it takes the companion out of your collection.")
             } }
         };
 
@@ -132,6 +151,14 @@ namespace Aevareth.Editor
             new TutorialStepDefinition { Id = "home-stat-allocation", Applies = TutorialStepCondition.StatPointsAvailable, Beats = new[]
             {
                 Say(TutorialContext.CodexDetail, "You have stat points to spend. Choose + beside the stat you want to raise, or save your points for later.")
+            } },
+            new TutorialStepDefinition { Id = "codex-full-party", Applies = TutorialStepCondition.FullPartyWithReserves, Beats = new[]
+            {
+                Say(TutorialContext.CodexOwned, "All four slots are filled. Equip a reserve, then choose who it replaces. Both companions stay yours.")
+            } },
+            new TutorialStepDefinition { Id = "codex-wake-companion", Applies = TutorialStepCondition.WakeActionVisible, Beats = new[]
+            {
+                Say(TutorialContext.CodexDetail, "Wake ends this rest. Your companion keeps its party slot or reserve place.")
             } }
         };
 

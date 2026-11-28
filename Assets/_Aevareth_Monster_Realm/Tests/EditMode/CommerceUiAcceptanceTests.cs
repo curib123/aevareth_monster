@@ -219,13 +219,17 @@ namespace Aevareth.Tests.EditMode
         {
             var scene=EditorSceneManager.OpenScene(Root+"/Scenes/Starter Selection/Starter Selection.unity");var screen=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<ChoiceSelectionScreen>(true)).Single();var back=(Button)new SerializedObject(screen).FindProperty("_backButton").objectReferenceValue;Assert.That(back==null||!back.gameObject.activeSelf,Is.True);
         }
-        [Test] public void CodexKeepsPublicWildEntriesInTwoColumnsWithMainSearchFilterAndBackHidden()
+        [Test] public void CodexKeepsPublicWildEntriesInTwoColumnsWithCompactSearchFilterAndBack()
         {
             var scene=EditorSceneManager.OpenScene(Root+"/Scenes/Home/Home.unity");var codex=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();codex.Open(_session,"leafkit",null);codex.ApplyLayout();
             int familyCount=Aevareth.Editor.ElementalWorldContent.ReadProductionMonsters().Count(family=>family.kind==MonsterKind.Wild&&!family.retired);Assert.That(codex.ResultCount,Is.EqualTo(familyCount));var cards=codex.GetComponentsInChildren<MonsterCodexCard>().ToArray();Assert.That(cards.Length,Is.EqualTo(familyCount));
             var first=(RectTransform)cards[0].transform;var second=(RectTransform)cards[1].transform;var third=(RectTransform)cards[2].transform;
             Assert.That(second.anchoredPosition.x,Is.GreaterThan(first.anchoredPosition.x));Assert.That(second.anchoredPosition.y,Is.EqualTo(first.anchoredPosition.y));Assert.That(third.anchoredPosition.y,Is.LessThan(first.anchoredPosition.y));
-            foreach(string field in new[]{"_close","_search","_clear","_filterToggle","_element","_discovery"})Assert.That(((Component)new SerializedObject(codex).FindProperty(field).objectReferenceValue).gameObject.activeSelf,Is.False,field);codex.Close();
+            var fields=new SerializedObject(codex);
+            bool Visible(string field)=>((Component)fields.FindProperty(field).objectReferenceValue).gameObject.activeInHierarchy;
+            foreach(string field in new[]{"_close","_search","_filterToggle"})Assert.That(Visible(field),Is.True,field);
+            foreach(string field in new[]{"_clear","_element","_discovery"})Assert.That(Visible(field),Is.False,field+" appears only while filtering.");
+            codex.Close();
         }
     }
 }

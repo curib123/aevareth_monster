@@ -11,16 +11,17 @@ namespace Aevareth.UI
         [SerializeField] private Button _button;
         [SerializeField] private Image _art;
         [SerializeField] private Text _number, _name, _state;
-        [SerializeField] private Text _partyState;
+        [SerializeField] private Image _recovery;
         [SerializeField] private MonsterCardPanel _panel;
         [SerializeField] private RectTransform _actions;
-        [SerializeField] private Button _removeButton, _partyButton;
+        [UnityEngine.Serialization.FormerlySerializedAs("_removeButton"), SerializeField] private Button _wakeButton;
+        [SerializeField] private Button _partyButton;
         [SerializeField] private Text _partyButtonLabel;
-        private UnityAction _clicked, _removeClicked, _partyClicked;
+        private UnityAction _clicked, _wakeClicked, _partyClicked;
         private bool _owned, _offersWake;
         public Button Button=>_button;
-        public Image Art=>_art;
-        public Button RemoveButton=>_removeButton;
+        public Image Art=>_panel!=null?_panel.Portrait:_art;
+        public Button WakeButton=>_wakeButton;
         public Button PartyButton=>_partyButton;
         internal bool OffersWake => _offersWake;
         public void Bind(MonsterCodexEntry entry,Action<MonsterCodexEntry> selected)
@@ -33,8 +34,9 @@ namespace Aevareth.UI
             if(_panel!=null)
             {
                 _panel.SetCodexLibraryCard(true);
-                _panel.Show(entry.Monster,entry.Owned?entry.CompanionLevel:1,entry.CanInspect,false,"No. "+entry.Number.ToString("000")+" · "+state,
-                    entry.CompanionStage);
+                string sighting = entry.Monster.Kind == MonsterKind.Divine && !entry.Owned
+                    ? (entry.Discovered ? "Seen" : "Unseen") : null;
+                _panel.Show(entry.Monster,entry.Owned?entry.CompanionLevel:1,entry.CanInspect,false,sighting,entry.CompanionStage);
                 _panel.HideHealth();
             }
             else
@@ -51,33 +53,33 @@ namespace Aevareth.UI
             }
             _clicked=()=>selected(entry);_button.onClick.AddListener(_clicked);
         }
-        public void SetSelected(bool selected){if(_panel!=null)_panel.SetSelected(selected||(_panel.IsGilded&&_owned));}
-        public void SetPartyState(bool visible, bool equipped, bool sleeping = false)
+        /// <summary>Gilded cards mark owned monsters; the owned library shows only ownership-neutral cards, so it passes false.</summary>
+        public void SetSelected(bool selected,bool markOwned=true){if(_panel!=null)_panel.SetSelected(_panel.IsGilded ? _owned&&markOwned : selected);}
+        /// <summary>Recovery is its own state, separate from party membership: a Wake action plus a sleep or heal badge.</summary>
+        public void SetPartyRecovery(bool visible, bool sleeping, bool recoveringFromFaint, Sprite badge)
         {
-            if(_partyState==null)return;
-            _partyState.gameObject.SetActive(visible);
-            if(visible)_partyState.text=(equipped?"EQUIPPED":"RESERVE")+(sleeping?" · SLEEPING":"");
-        }
-        public void SetPartyRecovery(bool equipped, bool sleeping, bool recoveringFromFaint)
-        {
-            _offersWake=sleeping;
-            if(_partyButtonLabel!=null)_partyButtonLabel.text=recoveringFromFaint?"Recovering":sleeping?"Wake":equipped?"Unequip":"Equip";
-            if(_partyButton!=null)_partyButton.interactable=!recoveringFromFaint;
+            _offersWake=visible&&sleeping&&!recoveringFromFaint;
+            if(_wakeButton!=null)_wakeButton.gameObject.SetActive(_offersWake);
+            if(_recovery!=null)
+            {
+                _recovery.sprite=badge;
+                _recovery.gameObject.SetActive(visible&&sleeping&&badge!=null);
+            }
         }
         public void SetPartyActions(MonsterCodexEntry entry, bool visible,
-            Action<MonsterCodexEntry,Button> remove, Action<MonsterCodexEntry,Button,bool> toggle)
+            Action<MonsterCodexEntry,Button> wake, Action<MonsterCodexEntry,Button> equip)
         {
             ClearPartyActions();
             if(_actions!=null)_actions.gameObject.SetActive(visible);
             if(!visible)return;
-            if(_removeButton!=null&&remove!=null){_removeClicked=()=>remove(entry,_removeButton);_removeButton.onClick.AddListener(_removeClicked);}
-            if(_partyButton!=null&&toggle!=null){_partyClicked=()=>toggle(entry,_partyButton,_offersWake);_partyButton.onClick.AddListener(_partyClicked);}
+            if(_wakeButton!=null&&wake!=null){_wakeClicked=()=>wake(entry,_wakeButton);_wakeButton.onClick.AddListener(_wakeClicked);}
+            if(_partyButton!=null&&equip!=null){_partyClicked=()=>equip(entry,_partyButton);_partyButton.onClick.AddListener(_partyClicked);}
         }
         private void ClearPartyActions()
         {
-            if(_removeClicked!=null&&_removeButton!=null)_removeButton.onClick.RemoveListener(_removeClicked);
+            if(_wakeClicked!=null&&_wakeButton!=null)_wakeButton.onClick.RemoveListener(_wakeClicked);
             if(_partyClicked!=null&&_partyButton!=null)_partyButton.onClick.RemoveListener(_partyClicked);
-            _removeClicked=null;_partyClicked=null;
+            _wakeClicked=null;_partyClicked=null;
         }
         public void FitPortrait(){if(_panel!=null)_panel.FitPortrait();}
         public void Unbind(int poolSlot)
@@ -85,7 +87,7 @@ namespace Aevareth.UI
             ClearPartyActions();if(_actions!=null)_actions.gameObject.SetActive(false);
             if(_clicked!=null&&_button!=null)_button.onClick.RemoveListener(_clicked);
             _clicked=null;gameObject.name="CodexPoolSlot_"+poolSlot;
-            if(_partyState!=null)_partyState.gameObject.SetActive(false);
+            if(_recovery!=null)_recovery.gameObject.SetActive(false);
             if(_panel!=null){_panel.SetCodexLibraryCard(false);_panel.Show(null,1,false,false);}
             else
             {
