@@ -173,13 +173,9 @@ namespace Aevareth.UI
         /// </summary>
         public void LayoutBattle()
         {
-            // Buff/debuff/shield details and hit counters belong in the common
-            // status HUD above Retreat/Switch, not in a subline under cards.
-            bool statusOnly=_skill!=null && (_skill.Kind==SkillKind.Buff ||
-                _skill.Kind==SkillKind.Debuff || _skill.Kind==SkillKind.Shield);
-            _role.text=_skill==null || statusOnly ? string.Empty :
+            _role.text=_skill==null ? string.Empty :
                 _skill.Type + " · " + Elements.DisplayName(_skill.Element);
-            _role.gameObject.SetActive(_skill!=null && !statusOnly);
+            _role.gameObject.SetActive(_skill!=null);
             _effect.gameObject.SetActive(false);
             if (_roleIcon != null) _roleIcon.gameObject.SetActive(false);
             if (_cornerRoleIcon != null) _cornerRoleIcon.gameObject.SetActive(false);

@@ -653,6 +653,13 @@ namespace Aevareth.UI
             if (_stageBackground != null && _stageBackground.transform.parent?.parent is RectTransform content)
                 LayoutControls(content, new Vector2(PortraitResponsiveLayout.ReferenceWidth, PortraitResponsiveLayout.ReferenceHeight));
         }
+
+        public void AuthorEnemyStatusPosition()
+        {
+            if (_referenceComposition && _enemyHealthPanel != null && _enemyHealthPanel.transform is RectTransform health &&
+                health.parent is RectTransform content)
+                PlaceEnemyStatus(content, health, PortraitResponsiveLayout.ReferenceWidth * .5f, 1f);
+        }
 #endif
 
         private void LayoutIdentityControls(RectTransform root, Vector2 size, float scale, float itemLift)
@@ -688,6 +695,7 @@ namespace Aevareth.UI
                     float statusWidth = Mathf.Max(1f, plateCenter - _playerHealthWidth * scale * .5f - statusLeft - 16f * scale);
                     float statusCenter = statusLeft + statusWidth * .5f;
                     Place(root, "PlayerBattleStatus", statusCenter, playerY - 4f * scale, statusWidth, 116f * scale);
+                    PlaceEnemyStatus(root, enemy, center, scale);
                     Place(root, "PlayerConditionIndicator", statusCenter, playerY + 75f * scale, statusWidth, 34f * scale);
                     Place(root, "EnemyConditionIndicator", enemyCenter, enemyY - enemyHeight * .5f - 26f * scale,
                         _healthPanelWidth * scale, 38f * scale);
@@ -701,6 +709,14 @@ namespace Aevareth.UI
             Place(root, "PlayerName", playerCenter + _nameOffset * scale, _playerNameY * scale + itemLift, _nameWidth * scale, 60f * scale);
             Place(root, "Player HP Track", playerCenter + _healthBarOffset * scale, _playerBarY * scale + itemLift, _healthBarWidth * scale, 44f * scale);
             Place(root, "PlayerHp", playerCenter + _healthCountOffset * scale, _playerBarY * scale + itemLift, _healthCountWidth * scale, 40f * scale);
+        }
+
+        private static void PlaceEnemyStatus(RectTransform root, RectTransform health, float center, float scale)
+        {
+            float left = health.anchoredPosition.x + health.rect.width * health.localScale.x * .5f + 16f * scale;
+            float right = center + (540f - 32f) * scale;
+            float width = Mathf.Max(1f, right - left);
+            Place(root, "EnemyBattleStatus", left + width * .5f, health.anchoredPosition.y, width, 116f * scale);
         }
 
         private void LayoutControls(RectTransform root, Vector2 size)

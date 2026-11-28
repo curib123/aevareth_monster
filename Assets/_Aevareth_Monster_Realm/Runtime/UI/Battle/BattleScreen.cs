@@ -1140,9 +1140,6 @@ namespace Aevareth.UI
             if (updateHealth)
             {
                 SetText(_enemyIntent, "INTENT: " + _battle.EnemyIntent);
-                // The legacy monster captions are deliberately hidden. Active
-                // buff/debuff/shield counters instead appear over Retreat/Switch.
-                SetText(_enemyStatus, string.Empty);
                 if (_statusPresentation == null)
                     _statusPresentation = GetComponent<SkillStatusController>();
                 if(_statusPresentation==null){Debug.LogError("Battle requires its authored skill status controller.",this);return;}
@@ -1167,15 +1164,18 @@ namespace Aevareth.UI
 
         private void RefreshStatusHud()
         {
-            if (_playerStatus == null) { RefreshConditionHud(); return; }
-            // Colours need rich text on the authored label; without it the plain wording still reads clearly.
-            bool rich = _playerStatus.supportRichText;
-            string label = _statusPresentation != null ? _statusPresentation.HudSummary(false, rich) : string.Empty;
-            string enemy = _statusPresentation != null ? _statusPresentation.HudSummary(true, rich) : string.Empty;
-            if (enemy.Length > 0) label += (label.Length > 0 ? "\n" : string.Empty) + enemy;
-            SetText(_playerStatus, label);
-            _playerStatus.gameObject.SetActive(label.Length > 0 && !_battle.IsOver);
+            UpdateStatusLabel(_playerStatus, false);
+            UpdateStatusLabel(_enemyStatus, true);
             RefreshConditionHud();
+        }
+
+        private void UpdateStatusLabel(Text target, bool enemy)
+        {
+            if (target == null) return;
+            string label = _statusPresentation != null
+                ? _statusPresentation.HudSummary(enemy, target.supportRichText) : string.Empty;
+            SetText(target, label);
+            target.gameObject.SetActive(label.Length > 0 && !_battle.IsOver);
         }
 
         private void SetDisplayedHp(int playerHp, int enemyHp)

@@ -15,7 +15,7 @@ namespace Aevareth.UI
         {
             "Enemy Status Panel", "Player Status Panel", "Battle Atmosphere",
             "BattleLocation", "EncounterType", "BattleSoundButton", "BattleMotionButton",
-            "EnemyBattleStatus", "Battle Message Panel", "BattleMessage",
+            "Battle Message Panel", "BattleMessage",
             "BattleSkillTitle", "BattleSkillEnergy", "BattleSkillHint"
         };
 

@@ -50611,6 +50611,7 @@ GameObject:
   - component: {fileID: 1788259226}
   - component: {fileID: 1788259225}
   - component: {fileID: 1788259224}
+  - component: {fileID: 1788259227}
   m_Layer: 5
   m_Name: EnemyBattleStatus
   m_TagString: Untagged
@@ -50634,8 +50635,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 540, y: 1773}
-  m_SizeDelta: {x: 900, y: 22}
+  m_AnchoredPosition: {x: 904, y: 1801.8291}
+  m_SizeDelta: {x: 288, y: 116}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1788259224
 MonoBehaviour:
@@ -50674,14 +50675,14 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 17
-    m_FontStyle: 0
+    m_FontSize: 32
+    m_FontStyle: 1
     m_BestFit: 1
-    m_MinSize: 14
-    m_MaxSize: 17
-    m_Alignment: 4
+    m_MinSize: 22
+    m_MaxSize: 32
+    m_Alignment: 3
     m_AlignByGeometry: 0
-    m_RichText: 0
+    m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
@@ -50694,6 +50695,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1788259222}
   m_CullTransparentMesh: 1
+--- !u!114 &1788259227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1788259222}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.85}
+  m_EffectDistance: {x: 2.5, y: -2.5}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1792262079
 GameObject:
   m_ObjectHideFlags: 0

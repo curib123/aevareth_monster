@@ -15,28 +15,31 @@ namespace Aevareth.Tests.EditMode
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
 
-        [Test]
-        public void BuffDebuffShieldTextStaysBesideThePlayerHealthPlate()
+        [TestCase(1080f, 1920f)]
+        [TestCase(1080f, 2400f)]
+        [TestCase(1320f, 1760f)]
+        public void BuffDebuffShieldTextStaysBesideEachHealthPlate(float width, float height)
         {
             var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
             try
             {
                 var stage = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BattleStageLayout>(true)).Single();
-                PreparePreviewCanvas(stage, 1080f, 1760f);
+                PreparePreviewCanvas(stage, width, height);
                 var content = (RectTransform)stage.transform.Find("Portrait Content");
-                content.sizeDelta = new Vector2(1080f, 1760f);
+                content.sizeDelta = new Vector2(width, height);
                 var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset");
                 stage.Configure(map, map.EncounterPool[0], map.EncounterPool[0]);
-                var hud = (RectTransform)content.Find("PlayerBattleStatus");
-                var label = hud.GetComponent<Text>();
-                Rect status = Bounds(content, hud);
-                Rect plate = Bounds(content, (RectTransform)HealthPanel(content, "Player").transform);
-                AssertInside(content, hud);
-                Assert.That(plate.xMin - status.xMax, Is.InRange(0f, plate.width * .1f),
-                    "Status text belongs next to the player health plate.");
-                Assert.That(status.center.y, Is.InRange(plate.yMin, plate.yMax));
-                Assert.That(label.raycastTarget, Is.False);
-                Assert.That(label.alignment, Is.EqualTo(TextAnchor.LowerRight));
+                foreach (string side in new[] { "Player", "Enemy" })
+                {
+                    var hud = (RectTransform)content.Find(side + "BattleStatus");
+                    Assert.That(hud, Is.Not.Null, side);
+                    Rect status = Bounds(content, hud);
+                    Rect plate = Bounds(content, (RectTransform)HealthPanel(content, side).transform);
+                    AssertInside(content, hud);
+                    float gap = side == "Player" ? plate.xMin - status.xMax : status.xMin - plate.xMax;
+                    Assert.That(gap, Is.InRange(0f, plate.width * .1f), side);
+                    Assert.That(status.center.y, Is.InRange(plate.yMin, plate.yMax), side);
+                }
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
@@ -589,8 +592,12 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(cards.Length, Is.EqualTo(4));
                 var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(
                     Root + "Data/Adventure/Maps/verdant-reach.asset");
-                screen.PreviewBattle(map, map.EncounterPool[0], map.EncounterPool[0], true,
-                    MonsterGrowth.ExperienceForLevel(MonsterGrowth.MaxLevel));
+                var player = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/barkskip.asset");
+                var skills = player.SkillProgression.Take(4).Select(BattleSkills.Find).ToArray();
+                screen.PreviewBattle(map, map.EncounterPool[0], player, true,
+                    MonsterGrowth.ExperienceForLevel(15), previewSkills: skills);
+                var rootAegis = cards.Single(card => card.GetComponent<SkillCardPanel>().Skill.Id == "grass-root-aegis");
+                Assert.That(rootAegis.transform.Find("Skill Role").GetComponent<Text>().text, Is.EqualTo("Shield · Grass"));
 
                 foreach (var card in cards)
                 {
@@ -605,11 +612,8 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(stageSkill, Is.Not.Null);
                     Assert.That(role.gameObject.activeSelf, Is.False, "No battle skill-type icon.");
                     var subtitle = labels.Single(t => t.name == "Skill Role");
-                    bool statusOnly = stageSkill.Kind == SkillKind.Buff ||
-                        stageSkill.Kind == SkillKind.Debuff || stageSkill.Kind == SkillKind.Shield;
-                    Assert.That(subtitle.gameObject.activeSelf, Is.EqualTo(!statusOnly));
-                    Assert.That(subtitle.text, Is.EqualTo(statusOnly ? string.Empty :
-                        stageSkill.Type + " · " + Elements.DisplayName(stageSkill.Element)));
+                    Assert.That(subtitle.gameObject.activeSelf, Is.True);
+                    Assert.That(subtitle.text, Is.EqualTo(stageSkill.Type + " · " + Elements.DisplayName(stageSkill.Element)));
                     Assert.That(labels.Single(t => t.name == "Skill Effect").gameObject.activeSelf, Is.False);
                     Assert.That(art.anchorMax.x, Is.LessThan(title.rectTransform.anchorMin.x));
                     Assert.That(title.rectTransform.anchorMax.x, Is.LessThan(uses.rectTransform.anchorMin.x));
