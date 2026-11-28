@@ -39,13 +39,13 @@ namespace Aevareth.Tests.PlayMode
                 yield return WaitFor(()=>Resources.FindObjectsOfTypeAll<Button>().Any(b=>b.gameObject.scene.IsValid()&&b.name=="Retry Journey Save"&&b.gameObject.activeInHierarchy),"Continuing must offer retry when conversion cannot commit.",180);
                 Assert.That(root.SavedProfile.OnboardingStage,Is.EqualTo(JourneyOnboardingStage.Complete));
                 Assert.That(session.Progress.GetItemCount(ItemIds.CaptureSigil),Is.EqualTo(2));Assert.That(session.Progress.GetItemCount(ItemIds.Prism(MapElement.Grass)),Is.Zero);
-                Assert.That(Object.FindAnyObjectByType<JourneyIntroductionView>().IsPlaying,Is.False);Assert.That(Object.FindAnyObjectByType<FirstWorldTutorialView>(),Is.Null);
+                Assert.That(Object.FindAnyObjectByType<JourneyIntroductionView>().IsPlaying,Is.False);Assert.That(GameObject.Find("Movement Lesson"),Is.Null);
                 Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
                 Directory.Delete(blocked);File.WriteAllText(blocked,original);yield return Click(FindButton("Retry Journey Save"));
                 yield return WaitFor(()=>Object.FindAnyObjectByType<WorldMapScreen>() is WorldMapScreen map&&(map.IsPlatformerOpen||map.IsWorldSelectionOpen)&&!map.IsModalOpen,"Retry must restore the completed journey's usable map, without onboarding.",4);
                 Assert.That(session.Progress.GetItemCount(ItemIds.CaptureSigil),Is.Zero);Assert.That(session.Progress.GetItemCount(ItemIds.Prism(MapElement.Grass)),Is.EqualTo(2));
                 Assert.That(session.Progress.Coins,Is.EqualTo(137));Assert.That(session.Progress.GetCurrentNodeId("verdant-reach"),Is.EqualTo("keeper"));
-                Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));Assert.That(Object.FindAnyObjectByType<JourneyIntroductionView>(),Is.Null);Assert.That(Object.FindAnyObjectByType<FirstWorldTutorialView>(),Is.Null);
+                Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));Assert.That(Object.FindAnyObjectByType<JourneyIntroductionView>(),Is.Null);Assert.That(GameObject.Find("Movement Lesson"),Is.Null);
             }
             finally
             {
@@ -80,22 +80,24 @@ namespace Aevareth.Tests.PlayMode
                 foreach(var file in Directory.GetFiles(directory))File.Delete(file);Directory.Delete(directory);
             }
         }
-        [UnityTest] public IEnumerator FinalTutorialCommitSurvivesImmediateFlowDisableAndRestoresInputOnReenable()
+        [UnityTest] public IEnumerator OpeningCommitSurvivesImmediateFlowDisableAndRestoresInputOnReenable()
         {
-            SaveFixture(JourneyOnboardingStage.Tutorial,3);yield return Launch();yield return WaitTutorial();
-            var owner=Object.FindAnyObjectByType<WorldMapScreen>();var flow=Object.FindAnyObjectByType<FirstJourneyFlow>();
-            bool motion=AevarethUiPreferences.ReducedMotion;
-            try
-            {
-                AevarethUiPreferences.ReducedMotion=true;yield return null;
-                var dialogue=Object.FindAnyObjectByType<StoryDialogueView>();
-                while(dialogue.PageIndex+1<dialogue.PageCount){yield return new WaitForSecondsRealtime(.14f);yield return Click(dialogue);}
-                yield return new WaitForSecondsRealtime(.14f);dialogue.Advance();
-                Assert.That(AppRoot.Instance.SavedProfile.OnboardingStage,Is.EqualTo(JourneyOnboardingStage.Complete));flow.gameObject.SetActive(false);yield return null;flow.gameObject.SetActive(true);
-                yield return WaitFor(()=>!owner.IsModalOpen,"Re-enabled completed flow must reconcile its saved completion and release input.",4);
-                Assert.That(owner.GetComponent<CanvasGroup>().interactable,Is.True);Assert.That(owner.IsPlatformerOpen,Is.True);Assert.That(Object.FindAnyObjectByType<FirstWorldTutorialView>(),Is.Null);
-            }
-            finally{AevarethUiPreferences.ReducedMotion=motion;}
+            SaveFixture(JourneyOnboardingStage.Introduction);
+            yield return Launch();
+            var owner = Object.FindAnyObjectByType<WorldMapScreen>();
+            var flow = Object.FindAnyObjectByType<FirstJourneyFlow>();
+            yield return WaitFor(() => flow.Introduction.IsPlaying, "The shared cinematic must be ready.");
+            flow.Introduction.SendMessage("OnApplicationFocus", true);
+            flow.Introduction.Continue();
+            Assert.That(AppRoot.Instance.SavedProfile.OnboardingStage, Is.EqualTo(JourneyOnboardingStage.Complete));
+            flow.gameObject.SetActive(false);
+            yield return null;
+            flow.gameObject.SetActive(true);
+            yield return WaitFor(() => owner.IsPlatformerOpen && !owner.IsModalOpen,
+                "Re-enabling the completed flow restores gameplay input.", 5);
+            Assert.That(owner.GetComponent<CanvasGroup>().interactable, Is.True);
+            Assert.That(Object.FindAnyObjectByType<JourneyIntroductionView>(), Is.Null);
+            Assert.That(new JourneyProfileStore(ProfilePath).Load().OnboardingStage, Is.EqualTo(JourneyOnboardingStage.Complete));
         }
     }
 }

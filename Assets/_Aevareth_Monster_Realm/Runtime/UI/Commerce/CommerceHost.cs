@@ -97,7 +97,27 @@ namespace Aevareth.UI
         public void OpenSettings()
         {
             if(!Prepare("Settings"))return;
-            _settings.Open(_theme,Close,ReturnToTitle,ReplayHomeTutorial);FocusClose();
+            _settings.Open(_theme,Close,ReturnToTitle,ReplayHomeTutorial,ReplayOpening);FocusClose();
+        }
+        private FirstJourneyFlow _openingReplay;
+
+        private void ReplayOpening()
+        {
+            if (_openingReplay != null) return;
+            var profile = AppRoot.Instance?.SavedProfile;
+            if (profile == null || !profile.IsComplete) return;
+            _openingReplay = FirstJourneyFlow.CreateOverlay();
+            if (_openingReplay == null) return;
+            Sprite hero = profile.CharacterId == "wayfarer" ? _theme.Wayfarer : _theme.Wanderer;
+            var starter = Array.Find(_monsters, monster => monster != null && monster.Id == profile.StarterId);
+            var overlay = _openingReplay;
+            overlay.Introduction.Play(() =>
+            {
+                Destroy(overlay.gameObject);
+                if (_openingReplay == overlay) _openingReplay = null;
+                _cancelFrame = Time.frameCount;
+                if (IsOpen) _settings.FocusOpeningReplay();
+            }, () => isActiveAndEnabled && !GildedLoadingScreen.IsVisible, hero, starter?.GetFrontForStage(1));
         }
         /// <summary>Settings &gt; Help &gt; Replay Home Tutorial: Home replays in place, other screens return Home first.</summary>
         private void ReplayHomeTutorial()
@@ -259,7 +279,7 @@ namespace Aevareth.UI
         }
         private void LateUpdate()
         {
-            if(!IsOpen)return;PortraitResponsiveLayout.GetDisplayBounds(GetComponent<Canvas>(),out var display,out var safe);if(_lastSize!=_overlay.rect.size||_lastSafe!=safe||_lastDisplay!=display)Fit();RefreshBalance();
+            if(!IsOpen || _openingReplay!=null)return;PortraitResponsiveLayout.GetDisplayBounds(GetComponent<Canvas>(),out var display,out var safe);if(_lastSize!=_overlay.rect.size||_lastSafe!=safe||_lastDisplay!=display)Fit();RefreshBalance();
             if(EventSystem.current==null)return;var input=EventSystem.current.currentInputModule as InputSystemUIInputModule;
             if(_openedFrame!=Time.frameCount&&input?.cancel?.action!=null&&input.cancel.action.WasPerformedThisFrame()){Cancel();return;}
             var navigation = NavigationRoot;
@@ -284,6 +304,12 @@ namespace Aevareth.UI
             Close();
         }
         public void OnCancel(BaseEventData data){Cancel();data.Use();}
-        private void OnDisable(){Close();UnbindChrome();}
+        private void OnDisable()
+        {
+            if (_openingReplay != null) Destroy(_openingReplay.gameObject);
+            _openingReplay = null;
+            Close();
+            UnbindChrome();
+        }
     }
 }

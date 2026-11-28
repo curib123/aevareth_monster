@@ -17,6 +17,10 @@ namespace Aevareth.UI
             public string ScenePath;
             [Tooltip("Checkpoints authored as overrides in the saved course scene.")]
             public string[] SceneOnlyLocations = Array.Empty<string>();
+            [Min(2), Tooltip("Duration of the first arrival in seconds.")]
+            public float ArrivalSeconds = 3f;
+            public Vector2 ArrivalCameraOffset = new Vector2(1.1f, .45f);
+            public string ArrivalSound;
         }
         [SerializeField] private CourseScene[] _courseScenes = Array.Empty<CourseScene>();
         [SerializeField] private PlatformerAdventureView _verdantCourse;
@@ -324,6 +328,7 @@ namespace Aevareth.UI
                 if (returningFromBattle && TryGetPlatformerLocation(out string worldId, out string locationId) &&
                     _session.TryConsumeBattleReturnPosition(worldId, locationId, out Vector2 position))
                     _activeCourse.RestoreBattlePosition(position);
+                TryPlayRealmArrival();
                 return;
             }
             ClosePlatformerCourse();

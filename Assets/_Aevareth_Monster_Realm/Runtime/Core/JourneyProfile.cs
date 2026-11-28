@@ -196,7 +196,7 @@ namespace Aevareth.Core
             int page=TutorialPage+1;
             return At(page==TutorialPageCount?JourneyOnboardingStage.Complete:JourneyOnboardingStage.Tutorial,page);
         }
-        /// <summary>Exploration has no introduction or tutorial yet: a confirmed journey starts straight in the first world.</summary>
+        /// <summary>Releases onboarding to the optional gameplay lessons once the opening checkpoint is ready.</summary>
         public JourneyProfile SkipFirstJourney()
         {
             if(OnboardingStage==JourneyOnboardingStage.Complete)return this;

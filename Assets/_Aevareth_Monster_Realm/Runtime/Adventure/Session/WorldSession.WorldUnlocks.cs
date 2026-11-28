@@ -4,12 +4,47 @@ namespace Aevareth.Adventure
 {
     public sealed partial class WorldSession
     {
+        private const string AdventurePresentationPrefix = "adventure-presentation/";
+        private const string RealmArrivalPrefix = "realm-arrival/";
+
+        internal static string RealmArrivalReceipt(MapDefinition map) => "first-visit-" + map.Id;
+
+        internal bool HasPendingRealmArrival(MapDefinition map) => map != null &&
+            Progress.HasStoryFlag(RealmArrivalPrefix + map.Id) && !HasAdventurePresentation(RealmArrivalReceipt(map));
+
+        private void QueueRealmArrival(WorldProgress updated, MapDefinition map)
+        {
+            if (CampaignWorldIndex(map) >= 0 && !HasReachedWorld(Progress, map.Id))
+                updated.GrantStoryFlag(RealmArrivalPrefix + map.Id);
+        }
+
+        internal bool HasVisitedWorld(MapDefinition map) => map != null && HasReachedWorld(Progress, map.Id);
+
+        internal bool HasAdventurePresentation(string id) =>
+            WorldProgress.ValidScenarioId(id) && Progress.HasStoryFlag(AdventurePresentationPrefix + id);
+
+        /// <summary>Records a presentation receipt independently of any journey outcome.</summary>
+        internal bool TryAcknowledgeAdventurePresentation(string id)
+        {
+            if (!WorldProgress.ValidScenarioId(id)) return CommerceFail("The adventure presentation is invalid.");
+            if (HasAdventurePresentation(id)) return true;
+            if (IsTravelling) return CommerceFail("Finish traveling before saving this presentation.");
+            var updated = Progress.Copy();
+            updated.GrantStoryFlag(AdventurePresentationPrefix + id);
+            if (!TrySave(updated)) return false;
+            Progress = updated;
+            return true;
+        }
+
         // Additive story flags keep schema-9 and older unlocked saves compatible. Old victories
         // have no earned notice, so opening an existing adventure never replays its whole campaign.
         private static string WorldUnlockEarnedFlag(string worldId, string nodeId)
             => "atlas-unlock-earned-" + worldId + "-" + nodeId;
 
         private static string WorldUnlockSeenFlag(MapDefinition map) => "atlas-unlock-seen-" + map.Id;
+
+        internal bool HasAcknowledgedWorldUnlock(MapDefinition map) =>
+            map != null && Progress.HasStoryFlag(WorldUnlockSeenFlag(map));
 
         private bool TryGetEarnedWorldUnlock(MapDefinition map, out string sourceId, out string nodeId)
         {

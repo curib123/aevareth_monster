@@ -7,10 +7,14 @@ namespace Aevareth.UI
     public sealed partial class WorldMapScreen
     {
         private FirstJourneyFlow _firstJourney;
+        internal Sprite FirstJourneyHero => CharacterSprite();
+        internal Sprite FirstJourneyStarter =>
+            System.Array.Find(_monsterCatalog, monster => monster != null && monster.Id == AppRoot.Instance?.SavedProfile.StarterId)
+                ?.GetFrontForStage(1);
         public JourneyIntroductionView MusicIntroduction => _firstJourney != null ? _firstJourney.Introduction : null;
         public bool MusicTutorialVisible => _firstJourney != null && _firstJourney.IsTutorialVisible;
         public WorldSession MusicSession => _session;
-        private bool IsFirstJourneyBlocking=>(_firstJourney!=null&&_firstJourney.IsBlocking)||
+        private bool IsFirstJourneyBlocking=>(_firstJourney!=null&&_firstJourney.IsBlocking)||_realmCinematic!=null||
             (_session!=null&&AppRoot.Instance!=null&&AppRoot.Instance.SavedProfile.OnboardingStage>=JourneyOnboardingStage.Introduction&&AppRoot.Instance.SavedProfile.OnboardingStage<JourneyOnboardingStage.Complete);
         internal void PrepareFirstJourneyPresentation()
         {ClosePlatformerCourse();_worldSelection?.Close();}
@@ -29,10 +33,23 @@ namespace Aevareth.UI
         {
             if(_session==null||_maps==null||_maps.Length==0||_verdantCourse==null)return false;
             if(string.IsNullOrEmpty(_session.Progress.CurrentMapId))
-            {_session.SelectMap(_maps[0]);if(_session.Progress.CurrentMapId!=_maps[0].Id)return false;}
+            { _mapIndex=0;_currentMap=_maps[0]; }
             for(int i=0;i<_maps.Length;i++)if(_maps[i]!=null&&_maps[i].Id==_session.Progress.CurrentMapId){_mapIndex=i;_currentMap=_maps[i];break;}
             if(_currentMap==null)return false;RefreshPresentation();OpenExploration();return IsPlatformerOpen;
         }
-        internal void FinishFirstJourneyPresentation(){SetTravelControls(true);_platformerView?.RestoreFocus();}
+        internal void FinishFirstJourneyPresentation()
+        {
+            SetTravelControls(true);
+            if (IsPlatformerOpen) TryPlayRealmArrival();
+            if (!IsModalOpen) _platformerView?.RestoreFocus();
+        }
+
+        internal WorldSession GetVerdantTutorialSession()
+        {
+            var profile = AppRoot.Instance?.SavedProfile;
+            return _currentMap?.Id == "verdant-reach" && _session != null && !_session.IsWorldCompleted(_currentMap) &&
+                profile != null && (profile.HomeTutorial != HomeTutorialStatus.NotOffered ||
+                profile.BattleTutorial != HomeTutorialStatus.NotOffered) ? _session : null;
+        }
     }
 }

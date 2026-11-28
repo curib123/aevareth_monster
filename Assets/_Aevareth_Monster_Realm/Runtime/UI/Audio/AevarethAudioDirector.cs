@@ -51,13 +51,6 @@ namespace Aevareth.UI
             return Mathf.Lerp(1f, Mathf.Clamp(gain, .4f, 1f), depth);
         }
 
-        private void Awake()
-        {
-            _catalog = GameMusicCatalog.Load();
-            _resolver = new MusicContextResolver();
-            RefreshPreferences();
-        }
-
         /// <summary>Optional explicit catalog for an audition/test host, without creating another manager.</summary>
         public void Configure(GameMusicCatalog catalog, bool observeScenes = true)
         {
@@ -65,15 +58,18 @@ namespace Aevareth.UI
             _catalog?.Dispose();
             _catalog = catalog ?? GameMusicCatalog.Parse(null);
             _observeScenes = observeScenes;
-            if (observeScenes) _resolver.ObserveScene(SceneManager.GetActiveScene());
+            if (observeScenes)
+                (_resolver ??= new MusicContextResolver()).ObserveScene(SceneManager.GetActiveScene());
         }
 
         private void OnEnable()
         {
+            _catalog ??= GameMusicCatalog.Load();
+            _resolver ??= new MusicContextResolver();
             AevarethUiPreferences.Changed += RefreshPreferences;
             SceneManager.activeSceneChanged += OnSceneChanged;
             SceneManager.sceneLoaded += OnSceneLoaded;
-            _resolver?.ObserveScene(SceneManager.GetActiveScene());
+            _resolver.ObserveScene(SceneManager.GetActiveScene());
             RefreshPreferences();
         }
         private void OnSceneChanged(Scene before, Scene after) => _resolver.ObserveScene(after);

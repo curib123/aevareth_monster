@@ -385,6 +385,7 @@ namespace Aevareth.Adventure
                 freshVisit && map.IsEndless && CampaignWorldIndex(map) >= 0 && IsPostgameAdventureAvailable;
             var landing = postgameLanding ? FindNode(map, GetPostgameEntryCheckpointId(map)) : GetCurrentNode(map);
             if (postgameLanding && landing == null) return CommerceFail("This course cannot restore its saved postgame checkpoint.");
+            if (freshVisit) QueueRealmArrival(updated, map);
             PreparePostgameArrival(updated, map, freshVisit);
             if (updated.Endless?.PostgameActive != true)
             {
@@ -679,6 +680,7 @@ namespace Aevareth.Adventure
                 updated.SetCurrentNode(source.Id, node.Id);
                 if (previous != node) updated.SetFacing(source.Id, FacingBetween(source, previous, node));
             }
+            if (fromPlatformer && source.Id != destination.Id) QueueRealmArrival(updated, destination);
             PreparePostgameArrival(updated, destination, source.Id != destination.Id);
             if (updated.Endless?.PostgameActive != true)
                 updated.ClearWildDepletion(source.Id, worldChanged: source.Id != destination.Id);

@@ -207,6 +207,7 @@ namespace Aevareth.UI
 
         private void OnDisable()
         {
+            CancelRealmCinematic();
             _progression?.Hide();
             _platformerDiscoveryOwner = null;
             FinishCourseSetup();

@@ -96,6 +96,7 @@ namespace Aevareth.Core
             if(_savedProfile.OnboardingStage<JourneyOnboardingStage.StarterSelection||!_savedProfile.HasCharacterDetails)return false;
             return TrySaveProfile(_profile.ConfirmStarter());
         }
+        public bool CompleteIntroduction()=>TrySaveProfile(_profile.CompleteIntroduction());
         public bool SkipFirstJourney()=>TrySaveProfile(_profile.SkipFirstJourney());
         /// <summary>Home tutorial progress commits through the same journey profile transaction as onboarding.</summary>
         public bool AdvanceHomeTutorial(int expectedStep)=>TrySaveProfile(_profile.AdvanceHomeTutorial(expectedStep));

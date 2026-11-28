@@ -19,14 +19,20 @@ namespace Aevareth.UI
         public JourneyIntroductionView Introduction => _introduction;
         public bool IsTutorialVisible => _tutorial != null && _tutorial.isActiveAndEnabled;
         public bool IsBlocking {get;private set;}
-        public static FirstJourneyFlow Create(WorldMapScreen owner,AppRoot root)
+        internal static FirstJourneyFlow CreateOverlay()
         {
             var prefab=Resources.Load<GameObject>("Aevareth/UI/FirstJourneyExperience");
-            if(prefab==null||prefab.GetComponent<FirstJourneyFlow>()==null)
-            {Debug.LogError("The first-journey presentation resource is missing. Progress has not advanced.",owner);return null;}
+            var template=prefab!=null?prefab.GetComponent<FirstJourneyFlow>():null;
+            return template!=null&&template._introduction!=null&&template._introduction.IsAuthored?Instantiate(template):null;
+        }
+
+        public static FirstJourneyFlow Create(WorldMapScreen owner,AppRoot root)
+        {
             var gate=owner.GetComponent<CanvasGroup>();
             if(gate==null){Debug.LogError("The first-journey gameplay gate must be authored. Progress has not advanced.",owner);return null;}
-            var flow=Instantiate(prefab).GetComponent<FirstJourneyFlow>();flow._owner=owner;flow._root=root;flow._gameplayGate=gate;
+            var flow=CreateOverlay();
+            if(flow==null){Debug.LogError("The first-journey presentation requires its authored bindings.",owner);return null;}
+            flow._owner=owner;flow._root=root;flow._gameplayGate=gate;
             flow._previousInteraction=flow._gameplayGate.interactable;flow._previousRaycasts=flow._gameplayGate.blocksRaycasts;
             flow._gameplayGate.interactable=flow._gameplayGate.blocksRaycasts=false;flow.IsBlocking=true;
             owner.PrepareFirstJourneyPresentation();flow._begin=flow.StartCoroutine(flow.BeginWhenReady());return flow;
@@ -64,7 +70,9 @@ namespace Aevareth.UI
             if(_root.SavedProfile.OnboardingStage==JourneyOnboardingStage.Complete){StartCoroutine(ReleaseNextFrame());return;}
             if(!_owner.TryInitializeFirstJourneyWorld())
             {_introduction.ShowRecovery("Your world could not be prepared. Retry after checking storage. If the saved world could not be read, restart to retry; the original file is preserved.",ResumeSavedStage);return;}
-            EnterFirstWorld();
+            if(_root.SavedProfile.OnboardingStage==JourneyOnboardingStage.Introduction)
+                _introduction.Play(AcknowledgeOpening,CanPlay,_owner.FirstJourneyHero,_owner.FirstJourneyStarter);
+            else EnterFirstWorld();
         }
         private bool CanPlay()=>_root!=null&&_owner!=null&&_owner.isActiveAndEnabled&&!GildedLoadingScreen.IsVisible;
         private void Update()
@@ -73,7 +81,16 @@ namespace Aevareth.UI
             // External view disable is an interruption, never an acknowledgement.
             if(_root.SavedProfile.OnboardingStage<JourneyOnboardingStage.Complete&&!_introduction.gameObject.activeSelf)ResumeSavedStage();
         }
-        // Exploration has no story yet, so a new journey skips the introduction and tutorial and starts walking in the first world.
+        private void AcknowledgeOpening()
+        {
+            if(!_root.CompleteIntroduction())
+            {
+                _introduction.ShowRecovery("Your introduction could not be saved. Retry to continue.", AcknowledgeOpening);
+                return;
+            }
+            EnterFirstWorld();
+        }
+
         private void EnterFirstWorld()
         {
             if(!CanPlay())return;

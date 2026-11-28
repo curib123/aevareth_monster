@@ -21,6 +21,8 @@ namespace Aevareth.UI
         private float _authoredOrthographicSize;
         private bool _hasAuthoredOrthographicSize;
         private Vector2 _velocity;
+        private bool _arrivalReveal;
+        private Vector2 _arrivalOffset;
 
         private void Awake() => _camera = GetComponent<Camera>();
         private void OnEnable() { _velocity = Vector2.zero; SnapToTarget(); }
@@ -36,12 +38,32 @@ namespace Aevareth.UI
 
         private void LateUpdate()
         {
-            if (_target == null || _camera == null) return;
+            if (_target == null || _camera == null || _arrivalReveal) return;
             ApplyViewportSize();
             Vector2 point = Vector2.SmoothDamp(transform.position, DesiredPosition(), ref _velocity,
                 Mathf.Max(.01f, _smoothTime));
             point = Constrain(point);
             transform.position = new Vector3(point.x, point.y, transform.position.z);
+        }
+
+        internal void BeginArrivalReveal(Vector2 offset)
+        {
+            _arrivalOffset = offset;
+            _arrivalReveal = true;
+        }
+
+        internal void SampleArrivalReveal(float progress)
+        {
+            if (!_arrivalReveal || _target == null || _camera == null) return;
+            ApplyViewportSize();
+            Vector2 point = Constrain(DesiredPosition() + _arrivalOffset * (1f - Mathf.SmoothStep(0f, 1f, progress)));
+            transform.position = new Vector3(point.x, point.y, transform.position.z);
+        }
+
+        internal void EndArrivalReveal()
+        {
+            _arrivalReveal = false;
+            SnapToTarget();
         }
 
         private void ApplyViewportSize()

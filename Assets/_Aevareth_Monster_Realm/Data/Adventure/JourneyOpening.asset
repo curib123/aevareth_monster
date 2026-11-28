@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 225d437e7ea10d347889e5d23d82ab4b, type: 3}
+  m_Name: JourneyOpening
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.JourneyCinematicSequence
+  Music: bgm_title_lanterns_at_dawn
+  Shots:
+  - Seconds: 4
+    Environment: {fileID: 21300000, guid: 8c9bcc78175d5fc459b00d830c259ba0, type: 3}
+    Landmark: {fileID: 21300000, guid: dd4b57396038a1749be1826187258955, type: 3}
+    Companion: {fileID: 21300000, guid: e8b66679ead160a40ae698b637e2ad6d, type: 3}
+    ShowFirstBond: 0
+    Silhouette: 0
+    Heading: GodMon
+    Caption: 'Monsters of the Gods
+
+      Long ago, the gods created Aevareth.'
+    Light: {r: 1, g: 1, b: 1, a: 1}
+    Motion: 0
+    Sound: sfx_intro_lantern_ignite
+  - Seconds: 4
+    Environment: {fileID: 21300000, guid: e9e6d69dc0a4a2f40986754388f48d3b, type: 3}
+    Landmark: {fileID: 0}
+    Companion: {fileID: 21300000, guid: f8499c2d1328dc74dbe0f40c84281363, type: 3}
+    ShowFirstBond: 0
+    Silhouette: 1
+    Heading: The Awakening of the Divine
+    Caption: The gods' power took living form.
+    Light: {r: 1, g: 1, b: 1, a: 1}
+    Motion: 0
+    Sound:
+  - Seconds: 4
+    Environment: {fileID: 21300000, guid: 8c9bcc78175d5fc459b00d830c259ba0, type: 3}
+    Landmark: {fileID: 21300000, guid: 235d7f07400045f0a2ec5495d3a487e4, type: 3}
+    Companion: {fileID: 21300000, guid: 081a7797a03a4fafbb5bfc6f5739153a, type: 3}
+    ShowFirstBond: 0
+    Silhouette: 0
+    Heading: Elemental Convergence
+    Caption: As the balance shifted, passages between realms began to awaken.
+    Light: {r: 1, g: 1, b: 1, a: 1}
+    Motion: 0
+    Sound: sfx_world_portal
+  - Seconds: 5
+    Environment: {fileID: 21300000, guid: 05447af8c780622409f684963e4e897d, type: 3}
+    Landmark: {fileID: 0}
+    Companion: {fileID: 0}
+    ShowFirstBond: 1
+    Silhouette: 0
+    Heading: Your first bond
+    Caption: Find new companions and grow stronger together.
+    Light: {r: 1, g: 1, b: 1, a: 1}
+    Motion: 0
+    Sound:
+  - Seconds: 3
+    Environment: {fileID: 21300000, guid: 05447af8c780622409f684963e4e897d, type: 3}
+    Landmark: {fileID: 0}
+    Companion: {fileID: 0}
+    ShowFirstBond: 0
+    Silhouette: 0
+    Heading: Verdant Reach
+    Caption: Your adventure has only begun.
+    Light: {r: 1, g: 1, b: 1, a: 1}
+    Motion: 1
+    Sound:

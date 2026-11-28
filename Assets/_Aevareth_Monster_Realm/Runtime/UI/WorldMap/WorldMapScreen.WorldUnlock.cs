@@ -22,6 +22,7 @@ namespace Aevareth.UI
                 _worldSelection == null || IsTravelling || IsModalOpen || _isLoading) return;
             MapDefinition target = _session.PendingWorldUnlock(_maps);
             if (target == null) return;
+            if (TryPlayCampaignEnding(target)) return;
             _unlockTarget = target;
             _unlockReturnPlatformer = IsPlatformerOpen;
             _unlockFocus = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;

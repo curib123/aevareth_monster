@@ -2316,6 +2316,28 @@ namespace Aevareth.Tests.PlayMode
                 "The avatar must arrive at the selected world before its platformer course opens.");
             Assert.That(screen.IsWorldSelectionOpen, Is.False);
             Assert.That(AppRoot.Instance.World.Progress.CurrentMapId, Is.EqualTo(worldId));
+            if (Object.FindAnyObjectByType<JourneyIntroductionView>()?.IsPlaying == true)
+                yield return SkipAdventureCinematic("first-visit-" + worldId);
+            yield return null;
+        }
+
+        private IEnumerator SkipAdventureCinematic(string receipt)
+        {
+            bool Seen() => AppRoot.Instance.World.Progress.HasStoryFlag("adventure-presentation/" + receipt);
+            yield return WaitFor(() => Seen() ||
+                Object.FindAnyObjectByType<JourneyIntroductionView>()?.IsPlaying == true,
+                "The adventure cinematic should appear for " + receipt);
+            if (!Seen())
+            {
+                var view = Object.FindAnyObjectByType<JourneyIntroductionView>();
+                view.SendMessage("OnApplicationFocus", true);
+                yield return WaitFor(() => Seen() || view.CanAdvancePresentation,
+                    "The loading overlay must release the cinematic.");
+                if (receipt == "campaign-ending" || receipt == "first-visit-aevareth-origin-realm")
+                    yield return UiAuditRecorder.Capture(receipt);
+                if (!Seen()) yield return Click(FindButton("IntroductionContinueButton"));
+            }
+            yield return WaitFor(Seen, "Closing the cinematic should save " + receipt);
             yield return null;
         }
 

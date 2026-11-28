@@ -52,7 +52,7 @@ namespace Aevareth.UI
         }
         public struct Snapshot
         {
-            public string SceneName, SavedMapId;
+            public string SceneName, SavedMapId, IntroCue;
             public bool TitleVisible, FieldVisible, ModalVisible, TutorialVisible, Loading;
             public bool IntroPlaying, IntroCanAdvance, ResultCommitted, EpiloguePresented;
             public float IntroSeconds;
@@ -84,7 +84,7 @@ namespace Aevareth.UI
 
         public Snapshot Capture()
         {
-            var intro = _map != null ? _map.MusicIntroduction : null;
+            var intro = JourneyIntroductionView.MusicPresentation;
             var encounter = _battle != null ? _battle.MusicEncounter : null;
             return new Snapshot
             {
@@ -98,6 +98,7 @@ namespace Aevareth.UI
                 IntroPlaying = intro != null && intro.isActiveAndEnabled && intro.IsPlaying,
                 IntroCanAdvance = intro != null && intro.CanAdvancePresentation,
                 IntroSeconds = intro != null ? intro.PlaybackSeconds : 0f,
+                IntroCue = intro?.MusicCue,
                 EncounterMap = encounter?.Map, EncounterNode = encounter?.Node,
                 ResultCommitted = _battle != null && _battle.MusicResultCommitted,
                 EpiloguePresented = _homeAdventure != null && _homeAdventure.MusicEpiloguePresented
@@ -109,7 +110,8 @@ namespace Aevareth.UI
         public static Context Resolve(Snapshot state, RealmAdventureCatalog adventure)
         {
             if (state.IntroPlaying)
-                return new Context(FirstJourney, 1f, !state.IntroCanAdvance || state.Loading, state.IntroSeconds);
+                return new Context(string.IsNullOrEmpty(state.IntroCue) ? FirstJourney : state.IntroCue,
+                    1f, !state.IntroCanAdvance || state.Loading, state.IntroSeconds);
             string cue;
             switch (state.SceneName)
             {

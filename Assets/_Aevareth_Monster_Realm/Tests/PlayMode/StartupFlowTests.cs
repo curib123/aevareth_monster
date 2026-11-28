@@ -152,17 +152,19 @@ namespace Aevareth.Tests.PlayMode
             yield return ContinueFromTitle();Assert.That(SceneManager.GetActiveScene().path,Is.EqualTo(JourneyStartup.TitleScene));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(json));
         }
 
-        [UnityTest] public IEnumerator BriefLanternIntroductionAutomaticallyEntersTheFirstFieldWithoutACrawl()
+        [UnityTest] public IEnumerator OpeningAutomaticallyEntersVerdantWhenTheLastShotFinishes()
         {
-            SaveFixture(JourneyOnboardingStage.Introduction);yield return Launch();yield return WaitFor(()=>Object.FindAnyObjectByType<JourneyIntroductionView>()?.IsPlaying==true,"The saved starter must start the introduction.");
-            var intro=Object.FindAnyObjectByType<JourneyIntroductionView>();intro.SendMessage("OnApplicationFocus",true);Assert.That(intro.TotalDurationSeconds,Is.LessThanOrEqualTo(8));
-            Assert.That(intro.GetComponentInChildren<JourneyCrawlText>(),Is.Null);
-            Assert.That(FindButton("IntroductionContinueButton").interactable,Is.True);
-            yield return Press(Key.Escape);
-            Assert.That(AppRoot.Instance.SavedProfile.OnboardingStage,Is.EqualTo(JourneyOnboardingStage.Introduction));Assert.That(SceneManager.GetActiveScene().path,Is.EqualTo(JourneyStartup.WorldScene));
-            yield return WaitFor(()=>AppRoot.Instance.SavedProfile.OnboardingStage==JourneyOnboardingStage.Tutorial,"The brief introduction must save its existing checkpoint and open the field.",12);
-            Assert.That(Object.FindAnyObjectByType<WorldMapScreen>().IsPlatformerOpen,Is.True);Assert.That(AppRoot.Instance.World.Progress.CurrentMapId,Is.EqualTo("verdant-reach"));
-            Assert.That(Object.FindAnyObjectByType<FirstWorldTutorialView>().Page,Is.Zero);
+            SaveFixture(JourneyOnboardingStage.Introduction);
+            yield return Launch();
+            yield return WaitFor(() => Object.FindAnyObjectByType<JourneyIntroductionView>()?.IsPlaying == true, "The saved starter begins the opening.");
+            var intro = Object.FindAnyObjectByType<JourneyIntroductionView>();
+            intro.SendMessage("OnApplicationFocus", true);
+            Assert.That(intro.TotalDurationSeconds, Is.EqualTo(20));
+            Assert.That(FindButton("IntroductionContinueButton").interactable, Is.True);
+            yield return WaitFor(() => AppRoot.Instance.SavedProfile.OnboardingStage == JourneyOnboardingStage.Complete,
+                "The full opening must release into gameplay.", 30);
+            Assert.That(Object.FindAnyObjectByType<WorldMapScreen>().IsPlatformerOpen, Is.True);
+            Assert.That(AppRoot.Instance.World.Progress.CurrentMapId, Is.EqualTo("verdant-reach"));
         }
 
         [UnityTest] public IEnumerator IntroductionContinueEntersTutorialImmediatelyWithoutChangingTheFirstBond()
@@ -173,8 +175,7 @@ namespace Aevareth.Tests.PlayMode
             string first=AppRoot.Instance.SavedProfile.StarterId;
             yield return Click(FindButton("IntroductionContinueButton"));yield return WaitTutorial();
             Assert.That(AppRoot.Instance.SavedProfile.StarterId,Is.EqualTo(first));
-            Assert.That(AppRoot.Instance.SavedProfile.OnboardingStage,Is.EqualTo(JourneyOnboardingStage.Tutorial));
-            Assert.That(Object.FindAnyObjectByType<FirstWorldTutorialView>().Page,Is.Zero);
+            Assert.That(AppRoot.Instance.SavedProfile.OnboardingStage,Is.EqualTo(JourneyOnboardingStage.Complete));
         }
 
         [UnityTest] public IEnumerator IntroductionPauseKeepsItsCheckpointUntilResumeAndContinue()
@@ -186,7 +187,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(intro.PlaybackSeconds,Is.EqualTo(elapsed));Assert.That(AppRoot.Instance.SavedProfile.OnboardingStage,Is.EqualTo(JourneyOnboardingStage.Introduction));
             intro.SendMessage("OnApplicationPause",false);intro.SendMessage("OnApplicationFocus",true);
             yield return Click(FindButton("IntroductionContinueButton"));yield return WaitTutorial();
-            Assert.That(AppRoot.Instance.SavedProfile.OnboardingStage,Is.EqualTo(JourneyOnboardingStage.Tutorial));
+            Assert.That(AppRoot.Instance.SavedProfile.OnboardingStage,Is.EqualTo(JourneyOnboardingStage.Complete));
         }
 
         [UnityTest] public IEnumerator RestartDuringIntroductionReplaysOnlyTheUnfinishedIntroduction()
@@ -195,41 +196,31 @@ namespace Aevareth.Tests.PlayMode
             yield return DestroyRoots();yield return Launch();var intro=Object.FindAnyObjectByType<JourneyIntroductionView>();Assert.That(intro,Is.Not.Null);Assert.That(intro.PlaybackSeconds,Is.LessThan(2));Assert.That(Object.FindAnyObjectByType<ChoiceSelectionScreen>(),Is.Null);
         }
 
-        [UnityTest] public IEnumerator TutorialPersistsEachPageAndCompletedJourneysNeverReplayIt()
+        [UnityTest] public IEnumerator LegacyTutorialCheckpointOpensVerdantWithoutReplayingTheOpening()
         {
-            SaveFixture(JourneyOnboardingStage.Tutorial);yield return Launch();yield return WaitTutorial();yield return FinishTutorialPage();Assert.That(AppRoot.Instance.SavedProfile.TutorialPage,Is.EqualTo(1));
-            yield return DestroyRoots();yield return Launch();yield return WaitTutorial();Assert.That(Object.FindAnyObjectByType<FirstWorldTutorialView>().Page,Is.EqualTo(1));
-            for(int page=1;page<4;page++){yield return FinishTutorialPage();Assert.That(AppRoot.Instance.SavedProfile.TutorialPage,Is.EqualTo(page+1));}
-            yield return WaitFor(()=>!Object.FindAnyObjectByType<WorldMapScreen>().IsModalOpen,"Tutorial completion restores gameplay.");string saved=File.ReadAllText(ProfilePath);
-            Assert.That(AppRoot.Instance.SavedProfile.ShouldOfferHomeTutorial,Is.True,"Finishing onboarding hands the pending Home tutorial to the first Home visit.");
-            yield return DestroyRoots();yield return Launch();Assert.That(Object.FindAnyObjectByType<JourneyIntroductionView>(),Is.Null);Assert.That(Object.FindAnyObjectByType<FirstWorldTutorialView>(),Is.Null);Assert.That(Object.FindAnyObjectByType<HomeScreen>(),Is.Not.Null);Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(saved));
-        }
-
-        [UnityTest] public IEnumerator TutorialDuplicateEventsAndViewReenableNeverSkipAPage()
-        {
-            SaveFixture(JourneyOnboardingStage.Tutorial);yield return Launch();yield return WaitTutorial();var dialogue=Object.FindAnyObjectByType<StoryDialogueView>();yield return FinishTutorialPage();dialogue.Advance();dialogue.Advance();Assert.That(AppRoot.Instance.SavedProfile.TutorialPage,Is.EqualTo(1));
-            var tutorial=Object.FindAnyObjectByType<FirstWorldTutorialView>();tutorial.gameObject.SetActive(false);yield return null;yield return null;Assert.That(tutorial.gameObject.activeInHierarchy,Is.True);Assert.That(tutorial.Page,Is.EqualTo(1));
-            yield return FinishTutorialPage();Assert.That(AppRoot.Instance.SavedProfile.TutorialPage,Is.EqualTo(2));
+            SaveFixture(JourneyOnboardingStage.Tutorial, 2);
+            yield return Launch();
+            yield return WaitTutorial();
+            Assert.That(AppRoot.Instance.SavedProfile.ShouldOfferHomeTutorial, Is.True);
+            string saved = File.ReadAllText(ProfilePath);
+            yield return DestroyRoots();
+            yield return Launch();
+            Assert.That(Object.FindAnyObjectByType<JourneyIntroductionView>(), Is.Null);
+            Assert.That(Object.FindAnyObjectByType<HomeScreen>(), Is.Not.Null);
+            Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(saved));
         }
 
         [UnityTest] public IEnumerator FailedIntroductionCompletionSaveRetainsTheStoryCheckpointAndCanRetry()
         {
             SaveFixture(JourneyOnboardingStage.Introduction);yield return Launch();var intro=Object.FindAnyObjectByType<JourneyIntroductionView>();string previous=File.ReadAllText(ProfilePath);
             using(var blocked=BlockProfileWrites()){intro.SendMessage("OnApplicationFocus",true);ExpectSaveError();yield return Click(FindButton("IntroductionContinueButton"));Assert.That(intro.HasFinished,Is.True);Assert.That(AppRoot.Instance.SavedProfile.OnboardingStage,Is.EqualTo(JourneyOnboardingStage.Introduction));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(previous));}
-            yield return Click(FindButton("Retry Journey Save"));yield return WaitTutorial();Assert.That(AppRoot.Instance.SavedProfile.OnboardingStage,Is.EqualTo(JourneyOnboardingStage.Tutorial));
-        }
-
-        [UnityTest] public IEnumerator FailedTutorialSaveRetainsItsPageAndSuccessfulRetryAdvancesOnce()
-        {
-            SaveFixture(JourneyOnboardingStage.Tutorial,2);yield return Launch();yield return WaitTutorial();string previous=File.ReadAllText(ProfilePath);
-            using(var blocked=BlockProfileWrites()){ExpectSaveError();yield return FinishTutorialPage();Assert.That(AppRoot.Instance.SavedProfile.TutorialPage,Is.EqualTo(2));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(previous));}
-            yield return FinishTutorialPage();Assert.That(AppRoot.Instance.SavedProfile.TutorialPage,Is.EqualTo(3));
+            yield return Click(FindButton("Retry Journey Save"));yield return WaitTutorial();Assert.That(AppRoot.Instance.SavedProfile.OnboardingStage,Is.EqualTo(JourneyOnboardingStage.Complete));
         }
 
         [UnityTest] public IEnumerator ReducedMotionUsesTheSameStationaryPrologueAndCanContinue()
         {
             bool previous=AevarethUiPreferences.ReducedMotion;AevarethUiPreferences.ReducedMotion=true;
-            try{SaveFixture(JourneyOnboardingStage.Introduction);yield return Launch();var intro=Object.FindAnyObjectByType<JourneyIntroductionView>();intro.SendMessage("OnApplicationFocus",true);Assert.That(intro.GetComponentInChildren<JourneyCrawlText>(),Is.Null);Assert.That(FindText("Cinematic Readable Story").text,Is.EqualTo(JourneyIntroductionView.Prologue));yield return Click(FindButton("IntroductionContinueButton"));yield return WaitTutorial();}
+            try{SaveFixture(JourneyOnboardingStage.Introduction);yield return Launch();var intro=Object.FindAnyObjectByType<JourneyIntroductionView>();intro.SendMessage("OnApplicationFocus",true);Assert.That(FindText("Shot Title").text,Is.EqualTo("GodMon"));yield return Click(FindButton("IntroductionContinueButton"));yield return WaitTutorial();}
             finally{AevarethUiPreferences.ReducedMotion=previous;}
         }
 
@@ -268,7 +259,7 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(FindButton("IntroductionContinueButton"));
             yield return WaitTutorial();
             Assert.That(AppRoot.Instance.SavedProfile.StarterId, Is.EqualTo(id));
-            Assert.That(AppRoot.Instance.SavedProfile.OnboardingStage, Is.EqualTo(JourneyOnboardingStage.Tutorial));
+            Assert.That(AppRoot.Instance.SavedProfile.OnboardingStage, Is.EqualTo(JourneyOnboardingStage.Complete));
             Assert.That(Object.FindAnyObjectByType<WorldMapScreen>().IsPlatformerOpen, Is.True);
         }
 
@@ -308,11 +299,23 @@ namespace Aevareth.Tests.PlayMode
         private static void SaveFixture(JourneyOnboardingStage stage,int page=0)=>new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wayfarer","aquafin","Aelia",21,stage,page));
         private static IEnumerator WaitScene(string path){yield return WaitFor(()=>SceneManager.GetActiveScene().path==path&&!GildedLoadingScreen.IsVisible,"Expected ready scene "+path);yield return null;}
         private static IEnumerator LoadSceneReady(string path){yield return SceneManager.LoadSceneAsync(path);yield return WaitScene(path);}
-        private static IEnumerator WaitTutorial(){yield return WaitFor(()=>Object.FindAnyObjectByType<FirstWorldTutorialView>()!=null&&!GildedLoadingScreen.IsVisible,"The guided tutorial must open.");yield return null;}
+        private static IEnumerator WaitTutorial()
+        {
+            yield return WaitFor(() => AppRoot.Instance.SavedProfile.OnboardingStage == JourneyOnboardingStage.Complete &&
+                Object.FindAnyObjectByType<WorldMapScreen>()?.IsPlatformerOpen == true && !GildedLoadingScreen.IsVisible,
+                "The playable first world must open.");
+            yield return null;
+            var arrival = Object.FindAnyObjectByType<JourneyIntroductionView>();
+            if (arrival != null && arrival.IsPlaying)
+            {
+                arrival.SendMessage("OnApplicationFocus", true);
+                arrival.Continue();
+            }
+            yield return WaitFor(() => !Object.FindAnyObjectByType<WorldMapScreen>().IsModalOpen, "The first field accepts gameplay input.");
+        }
         private IEnumerator Press(Key key){InputSystem.QueueStateEvent(_keyboard,new KeyboardState());yield return null;InputSystem.QueueStateEvent(_keyboard,new KeyboardState(key));yield return null;InputSystem.QueueStateEvent(_keyboard,new KeyboardState());yield return null;}
         private static IEnumerator PressPad(Gamepad pad,GamepadButton button){InputSystem.QueueStateEvent(pad,new GamepadState());yield return null;InputSystem.QueueStateEvent(pad,new GamepadState().WithButton(button));yield return null;InputSystem.QueueStateEvent(pad,new GamepadState());yield return null;}
         private IEnumerator Type(InputField input,string text){var rect=(RectTransform)input.transform;Canvas.ForceUpdateCanvases();var point=RectTransformUtility.WorldToScreenPoint(input.GetComponentInParent<Canvas>().worldCamera,rect.TransformPoint(rect.rect.center));InputSystem.QueueStateEvent(_mouse,new MouseState{position=point}.WithButton(MouseButton.Left));yield return null;InputSystem.QueueStateEvent(_mouse,new MouseState{position=point});yield return null;yield return WaitFor(()=>input.isFocused,"Native click should focus the input.");foreach(char c in text){input.ProcessEvent(new Event{type=EventType.KeyDown,character=c});yield return null;}Assert.That(input.text,Is.EqualTo(text));}
-        private static void ShortenIntro(JourneyIntroductionView intro){intro.SendMessage("OnApplicationFocus",true);foreach(var entry in new[]{("_titleSeconds",.1f),("_crawlSeconds",.6f),("_fadeSeconds",.1f)})typeof(JourneyIntroductionView).GetField(entry.Item1,BindingFlags.Instance|BindingFlags.NonPublic).SetValue(intro,entry.Item2);}
         private static void ExpectSaveError()=>LogAssert.Expect(LogType.Error,new Regex("The journey profile could not be saved:"));
         private static IDisposable BlockProfileWrites()=>new BlockedProfileStore(AppRoot.Instance);
         private sealed class BlockedProfileStore:IDisposable
