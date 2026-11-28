@@ -80,6 +80,7 @@ namespace Aevareth.UI
         {
             _session=session;_starter=starter;_monsters=monsters??Array.Empty<MonsterDefinition>();_maps=maps??Array.Empty<MapDefinition>();_catalog=catalog;_theme=theme;_changed=changed;
             _shop=false;_monsterTab=false;_item=null;_monster=null;_selectionOrigin=null;_quantity=1;_confirmation=false;_lastActionFrame=-1;
+            _category=CatalogCategory.All;BindCategories();
             _switch.onClick.RemoveListener(SwitchShop);_switch.onClick.AddListener(SwitchShop);
             _itemsTab.onClick.RemoveListener(ShowItems);_itemsTab.onClick.AddListener(ShowItems);
             _monstersTab.onClick.RemoveListener(ShowMonsterShop);_monstersTab.onClick.AddListener(ShowMonsterShop);
@@ -98,7 +99,7 @@ namespace Aevareth.UI
             if(_shopModalRoot!=null)_shopModalRoot.SetActive(false);
             if(_inventoryModalRoot!=null)_inventoryModalRoot.SetActive(false);
         }
-        private void OnDisable()=>ClosePresentation();
+        private void OnDisable(){ClosePresentation();SettleCategoryTransition();SettlePurchase();}
         private void SwitchShop()=>ShowShop(!_shop);
         private void ShowItems()=>ShowMonsters(false);
         private void ShowMonsterShop()=>ShowMonsters(true);
@@ -121,6 +122,7 @@ namespace Aevareth.UI
         { bool changed=_shop!=shop||_monsterTab;_shop=shop;_monsterTab=false;ResetSelection();RefreshProducts();ShowDetail();FocusDefault();if(changed)AevarethUiRuntime.PlayCue("sfx_ui_tab_switch"); }
         public void ShowMonsters(bool monsters)
         {
+            if(_unifiedShop&&HasCategories){ShowCategory(monsters?CatalogCategory.Companions:CatalogCategory.All);return;}
             bool changed=_monsterTab!=monsters;_monsterTab=monsters;ResetSelection();RefreshProducts();ShowDetail();
             if(_unifiedShop)
             {
@@ -164,7 +166,7 @@ namespace Aevareth.UI
             {
                 foreach(var item in _catalog.Items)
                 {
-                    if(item==null)continue;int count=_session.Progress.GetItemCount(item.Id);if(!_shop&&count<=0)continue;
+                    if(item==null||!ShowsItem(item))continue;int count=_session.Progress.GetItemCount(item.Id);if(!_shop&&count<=0)continue;
                     ItemDefinition selected=item;var button=Product("CommerceItem_"+item.Id,index++,width,height,gap,()=>SelectItem(selected));
                     SetMonsterElementIcon(button.transform,null,false,"Product");
                     var art=button.transform.Find("Product Artwork").GetComponent<Image>();SetMonsterMotion(art,false);art.sprite=item.Icon;art.enabled=art.sprite!=null;art.gameObject.SetActive(item.Icon!=null);art.color=Color.white;
@@ -173,10 +175,10 @@ namespace Aevareth.UI
                     bool crystalPriced=item.PriceCurrency==Currency.Crystals;string currencyWord=crystalPriced?"crystals":"coins";
                     bool affordable=(crystalPriced?_session.Progress.Crystals:_session.Progress.Coins)>=item.Price;
                     var state=button.transform.Find("Product State").GetComponent<Text>();state.text=_shop?item.Price+" "+currencyWord+(affordable?"":"\nNot enough "+currencyWord):"×"+count;
-                    if(_unifiedShop)BindShopTilePrice(button,item.Price,affordable?string.Empty:"Not enough "+currencyWord);
+                    if(_unifiedShop)BindShopTilePrice(button,item.Price,affordable?string.Empty:"Not enough "+currencyWord,crystalPriced);
                 }
             }
-            if(_shop&&(_monsterTab||_unifiedShop))
+            if(_shop&&(_monsterTab||_unifiedShop)&&ShowsCompanions)
             {
                 var entries=new MonsterCodexIndex(_monsters,_maps,_session.Progress,_starter).Entries;
                 foreach(var entry in entries)
@@ -202,13 +204,23 @@ namespace Aevareth.UI
                     button.transform.Find("Product Name").GetComponent<Text>().text=revealed?species.GetFormName(stage):"???";
                     string state=entry.Owned?"Owned":!string.IsNullOrEmpty(reason)?"Locked":monsterBalance<price?"Not enough "+monsterCurrencyWord:"Lv. "+_catalog.MonsterPurchaseLevelFor(species);
                     button.transform.Find("Product State").GetComponent<Text>().text=price+" "+monsterCurrencyWord+" · "+state;
-                    if(_unifiedShop)BindShopTilePrice(button,price,state);
+                    if(_unifiedShop)BindShopTilePrice(button,price,state,monsterCrystalPriced);
                 }
             }
             _list.sizeDelta=new Vector2(0,Mathf.Max(index==0?420:1,Mathf.CeilToInt(index/2f)*(height+gap)-gap));
-            _empty.gameObject.SetActive(index==0);_empty.name=_shop?"Empty Shop Category":"Empty Inventory";_empty.text=_shop?"No products available in this category.":"Your bag is empty. Find items while exploring, or visit the Shop.";
+            _empty.gameObject.SetActive(index==0);_empty.name=_shop?"Empty Shop Category":"Empty Inventory";
+            _empty.text=_shop?"No products available in this category.":_category==CatalogCategory.All||!HasBagItems()?"Your bag is empty. Find items while exploring, or visit the Shop.":"Nothing of this kind in your bag yet.";
+            RefreshCategoryTabs();
             ApplyLayout();
-            _scroll.StopMovement();_scroll.verticalNormalizedPosition=1;CommerceUi.Navigate(transform);
+            // A purchase or item use keeps the player's place in the grid; opening and changing categories start at the top.
+            if(!_keepScroll){_scroll.StopMovement();_scroll.verticalNormalizedPosition=1;}
+            _keepScroll=false;CommerceUi.Navigate(transform);
+        }
+        private bool HasBagItems()
+        {
+            if(_catalog==null||_session==null)return false;
+            foreach(var item in _catalog.Items)if(item!=null&&_session.Progress.GetItemCount(item.Id)>0)return true;
+            return false;
         }
         private void StyleShopTab(Button button,bool selected)
         {
@@ -234,7 +246,7 @@ namespace Aevareth.UI
             // Stable authored catalog identities bound the pool and retain each card's designer styling.
             if(!_productPool.TryGetValue(name,out var button)||button==null)
             {button=Instantiate(_productTemplate,_list);button.name=name;_productPool[name]=button;}
-            button.transform.SetAsLastSibling();button.gameObject.SetActive(true);button.onClick.RemoveAllListeners();button.onClick.AddListener(()=>action());
+            button.transform.SetAsLastSibling();button.transform.localScale=Vector3.one;button.gameObject.SetActive(true);button.onClick.RemoveAllListeners();button.onClick.AddListener(()=>action());
             CommerceUi.GridCell((RectTransform)button.transform,index,2,width,height,gap);return button;
         }
         public void ApplyLayout()
@@ -270,6 +282,7 @@ namespace Aevareth.UI
             _effect=null;_effectScroll=null;
             bool selected=_item!=null||_monster!=null;_detailTemplate.gameObject.SetActive(selected&&!UsesShopModal);
             if(_shopModalSheet!=null)_shopModalSheet.gameObject.SetActive(selected&&UsesShopModal);
+            if(UsesShopModal&&_status!=null)_status.gameObject.SetActive(!selected);   // the sheet shows its own status
             ApplyLayout();if(!selected){CommerceUi.Navigate(transform);return;}
             var parent=UsesShopModal?(Transform)_shopModalSheet:_detailTemplate.transform;
             SetMonsterElementIcon(parent,_monster,!_unifiedShop&&_monster!=null&&(_session.Progress.HasSeenMonster(_monster.Id)||IsOwned(_monster.Id)||
@@ -285,7 +298,9 @@ namespace Aevareth.UI
             bool seen=_monster==null||_session.Progress.HasSeenMonster(_monster.Id)||IsOwned(_monster.Id)||_shop&&CommerceCatalog.HasConfiguredShopOffer(_monster);artwork.color=seen?Color.white:Color.black;
             if(_unifiedShop)FitShopArtwork(artwork,"Detail Artwork Bounds",_monster!=null);
             parent.Find("Detail Name").GetComponent<Text>().text=_item!=null?_item.DisplayName:seen?_monster.GetFormName(stage):"???";
-            string description=_item!=null?_item.UsageDescription:seen?Elements.DisplayName(_monster.Element)+(_unifiedShop?string.Empty:" · Lv. "+_catalog.MonsterPurchaseLevelFor(_monster))+"\n"+(_session.MonsterPurchaseError(_catalog,_monster,_starter,_maps,_monsters) is string error&&error.Length>0?error:CommerceCatalog.HasConfiguredShopOffer(_monster)?"Available in shop":"Habitat unlocked"):"Discover this species in an unlocked habitat.";
+            // The Shop sheet names the element once; its status line alone explains a locked companion.
+            string description=_item!=null?_item.UsageDescription:!seen?"Discover this species in an unlocked habitat.":_unifiedShop?Elements.DisplayName(_monster.Element):
+                Elements.DisplayName(_monster.Element)+" · Lv. "+_catalog.MonsterPurchaseLevelFor(_monster)+"\n"+(_session.MonsterPurchaseError(_catalog,_monster,_starter,_maps,_monsters) is string error&&error.Length>0?error:CommerceCatalog.HasConfiguredShopOffer(_monster)?"Available in shop":"Habitat unlocked");
             _effectScroll=parent.Find("Item Effect Scroll").GetComponent<ScrollRect>();_effectScroll.gameObject.SetActive(true);
             _effect=_effectScroll.content.GetComponentInChildren<Text>(true);_effect.text=description;
             if(!UsesShopModal&&!_cleanInventory)CommerceUi.Region((RectTransform)_effectScroll.transform,.04f,_shop?.38f:.43f,.96f,.72f);
@@ -313,6 +328,7 @@ namespace Aevareth.UI
                 string selectionCurrencyWord=selectionCrystalPriced?"crystals":"coins";
                 long selectionBalance=selectionCrystalPriced?_session.Progress.Crystals:_session.Progress.Coins;
                 total.text=_unifiedShop?price.ToString():"Total: "+price+" "+selectionCurrencyWord;
+                BindCurrencyIcon(parent.Find("Purchase Coin"),selectionCrystalPriced);
                 buy.GetComponentInChildren<Text>().text=_confirmation?(_unifiedShop?"Confirm":"Confirm purchase"):"Buy";
                 if(!UsesShopModal)CommerceUi.Region((RectTransform)buy.transform,_item!=null?.51f:.38f,.035f,.95f,.275f);
                 string reason=_monster!=null?_session.MonsterPurchaseError(_catalog,_monster,_starter,_maps,_monsters):string.Empty;
@@ -349,11 +365,15 @@ namespace Aevareth.UI
             if(!_confirmation){_confirmation=true;ShowDetail();return;}
             if(_lastActionFrame==Time.frameCount)return;_lastActionFrame=Time.frameCount;
             bool success=_item!=null?_session.TryPurchaseItem(_catalog,_item.Id,_quantity,_transaction):_session.TryPurchaseMonster(_catalog,_monster,_starter,_maps,_transaction,_monsters);
-            _status.text=success?"Purchase saved.":_session.LastError;
-            if(success){AevarethUiRuntime.PlayCue("ui_purchase");_changed?.Invoke();ResetAfterWrite();}else{AevarethUiRuntime.PlayCue("sfx_shop_buy_reject");ShowDetail();}
+            if(!success){_status.text=_session.LastError;AevarethUiRuntime.PlayCue("sfx_shop_buy_reject");ShowDetail();return;}
+            // Saved first; the confirmation line, rolling wallet and tile pop only present it.
+            _status.text=_item!=null?"+"+_quantity+" "+_item.DisplayName:_monster.GetFormName(_monster.GetEvolutionStage(_catalog.MonsterPurchaseLevelFor(_monster)))+" joined your collection.";
+            var purchased=_selectionOrigin;
+            AevarethUiRuntime.PlayCue("ui_purchase");_changed?.Invoke();ResetAfterWrite(true);CelebratePurchase(purchased);
         }
-        private void ResetAfterWrite()
-        { _item=null;_monster=null;_confirmation=false;RefreshProducts();ShowDetail();FocusDefault(); }
+        private bool _keepScroll;
+        private void ResetAfterWrite(bool keepScroll=false)
+        { _item=null;_monster=null;_confirmation=false;_keepScroll=keepScroll;RefreshProducts();ShowDetail();FocusDefault(); }
         public bool CancelSelection()
         { if(CancelMonsterItemTargets())return true;if(_item==null&&_monster==null)return false;if(_confirmation&&!_unifiedShop){_confirmation=false;ShowDetail();}else{ResetSelection();ShowDetail();}if(UsesShopModal&&(_item!=null||_monster!=null))FocusSelectionAction();else FocusDefault();return true; }
     }

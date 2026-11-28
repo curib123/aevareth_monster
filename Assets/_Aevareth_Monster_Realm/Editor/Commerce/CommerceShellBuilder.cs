@@ -570,6 +570,7 @@ namespace Aevareth.Editor
             var balance = header.transform.Find("Crystal Wallet/Saved Crystal Balance");
             if (balance == null) throw new InvalidOperationException("The shared Commerce shell has no authored Crystal Wallet yet.");
             Set(data, "_crystals", balance.GetComponent<Text>());
+            data.ApplyModifiedPropertiesWithoutUndo();
             return true;
         }
 

@@ -45395,7 +45395,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 65.78756, y: 9.8681345}
+  m_AnchoredPosition: {x: 65.78756, y: 9.868134}
   m_SizeDelta: {x: 51.326828, y: 68.43577}
   m_Pivot: {x: 0.500651, y: 0.15527344}
 --- !u!114 &165110876
@@ -185288,7 +185288,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 65.78756, y: 9.8681345}
+  m_AnchoredPosition: {x: 65.78756, y: 9.868134}
   m_SizeDelta: {x: 61.967754, y: 82.62367}
   m_Pivot: {x: 0.500651, y: 0.21875}
 --- !u!114 &662363124
@@ -202363,6 +202363,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 730844780}
   m_CullTransparentMesh: 1
+--- !u!114 &730933881 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2900106735456793438, guid: b83d2b8da49cbe241b5f77a698376e78, type: 3}
+  m_PrefabInstance: {fileID: 951129229}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
 --- !u!1001 &730959659
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -212832,7 +212843,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 65.78756, y: 9.8681345}
+  m_AnchoredPosition: {x: 65.78756, y: 9.868134}
   m_SizeDelta: {x: 42.95832, y: 57.277763}
   m_Pivot: {x: 0.49934894, y: 0.09472656}
 --- !u!114 &794642243
@@ -255382,6 +255393,9 @@ MonoBehaviour:
     - gameplay-wild-005
     - gameplay-guide-001
     - postgame-divine-001
+    ArrivalSeconds: 3
+    ArrivalCameraOffset: {x: 1.1, y: 0.45}
+    ArrivalSound: 
   - Map: {fileID: 11400000, guid: 3a80b3760d269ec4ea782c40f7e8a330, type: 2}
     Template: {fileID: 8996247350732100569, guid: 91730493ce9d547488f2a4e0cad26349, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Terra Crown Badlands.unity
@@ -255393,6 +255407,9 @@ MonoBehaviour:
     - gameplay-wild-001
     - gameplay-wild-002
     - postgame-divine-001
+    ArrivalSeconds: 3
+    ArrivalCameraOffset: {x: 1.1, y: 0.45}
+    ArrivalSound: 
   - Map: {fileID: 11400000, guid: eb8504cc185cfd447abb4587342d589e, type: 2}
     Template: {fileID: 5571109002682810660, guid: 620be9ee46893634498fc61046be2b7b, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Tideglass Coast.unity
@@ -255412,6 +255429,9 @@ MonoBehaviour:
     - gameplay-chest-003
     - gameplay-wild-009
     - postgame-divine-001
+    ArrivalSeconds: 3
+    ArrivalCameraOffset: {x: 1.1, y: 0.45}
+    ArrivalSound: 
   - Map: {fileID: 11400000, guid: ffef030fe3106c443a8c3a77e1f92b8d, type: 2}
     Template: {fileID: 2889719112990100240, guid: 4c6a573a78e9de14ca2d61baf1db7913, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Emberfall Peaks.unity
@@ -255433,6 +255453,9 @@ MonoBehaviour:
     - gameplay-wild-009
     - gameplay-wild-010
     - postgame-divine-001
+    ArrivalSeconds: 3
+    ArrivalCameraOffset: {x: 1.1, y: 0.45}
+    ArrivalSound: 
   - Map: {fileID: 11400000, guid: 4ad7aee3142f3a44988f1c7cd9910e51, type: 2}
     Template: {fileID: 8066372028383164280, guid: dfc285be8c973ea44b7ae08f92fad154, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Zephyr Heights.unity
@@ -255456,6 +255479,9 @@ MonoBehaviour:
     - gameplay-wild-011
     - gameplay-wild-012
     - postgame-divine-001
+    ArrivalSeconds: 3
+    ArrivalCameraOffset: {x: 1.1, y: 0.45}
+    ArrivalSound: 
   - Map: {fileID: 11400000, guid: dd558f6faec1d2f4381642adb2a403fc, type: 2}
     Template: {fileID: 5667651415221490161, guid: cea8d339086e1b54f8752514e2b3f640, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Cedarheart Grove.unity
@@ -255476,6 +255502,9 @@ MonoBehaviour:
     - gameplay-wild-008
     - gameplay-divine-001
     - gameplay-wild-009
+    ArrivalSeconds: 3
+    ArrivalCameraOffset: {x: 1.1, y: 0.45}
+    ArrivalSound: 
   - Map: {fileID: 11400000, guid: f9abf48974880754193b8cea6f561022, type: 2}
     Template: {fileID: 3929727232943265689, guid: 3267dff69cdd7b644845f1fd6d3009c2, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Frostveil Expanse.unity
@@ -255503,6 +255532,9 @@ MonoBehaviour:
     - gameplay-wild-014
     - gameplay-divine-001
     - gameplay-wild-015
+    ArrivalSeconds: 3
+    ArrivalCameraOffset: {x: 1.1, y: 0.45}
+    ArrivalSound: 
   - Map: {fileID: 11400000, guid: 5357262367a868947a6055226c24c2e4, type: 2}
     Template: {fileID: 6121209597900976743, guid: 63c7fcf28b9e637459ba690cb55a7491, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Stormforge Reach.unity
@@ -255532,6 +255564,9 @@ MonoBehaviour:
     - gameplay-chest-004
     - gameplay-wild-016
     - gameplay-wild-017
+    ArrivalSeconds: 3
+    ArrivalCameraOffset: {x: 1.1, y: 0.45}
+    ArrivalSound: 
   - Map: {fileID: 11400000, guid: a8a3941d69007bb44a3832d4a4bbc207, type: 2}
     Template: {fileID: 1841713865321879013, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Venomfen Marsh.unity
@@ -255563,6 +255598,9 @@ MonoBehaviour:
     - gameplay-trainer-005
     - gameplay-wild-017
     - gameplay-wild-018
+    ArrivalSeconds: 3
+    ArrivalCameraOffset: {x: 1.1, y: 0.45}
+    ArrivalSound: 
   - Map: {fileID: 11400000, guid: 8fe8ee08012490047a988d92ec61e7e3, type: 2}
     Template: {fileID: 4679209771684115386, guid: 798ba88319351e84c9b2a523c2af7b8d, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Steelcrest Citadel.unity
@@ -255591,6 +255629,9 @@ MonoBehaviour:
     - gameplay-trainer-005
     - gameplay-wild-014
     - gameplay-wild-015
+    ArrivalSeconds: 3
+    ArrivalCameraOffset: {x: 1.1, y: 0.45}
+    ArrivalSound: 
   - Map: {fileID: 11400000, guid: e6307f950e236b448bdeaa1d0617a979, type: 2}
     Template: {fileID: 5765185093617294153, guid: ad7d214ec5eff6747a2040a03e87bfba, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Clearpane Terraces.unity
@@ -255622,6 +255663,9 @@ MonoBehaviour:
     - gameplay-trainer-006
     - gameplay-wild-016
     - gameplay-wild-017
+    ArrivalSeconds: 3
+    ArrivalCameraOffset: {x: 1.1, y: 0.45}
+    ArrivalSound: 
   - Map: {fileID: 11400000, guid: cb9ad0eecf8081a4fb078e6cecf6fd13, type: 2}
     Template: {fileID: 4683794949662200566, guid: 8b3ae4c05f4153448a1937bfb26287d0, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Sapphire Spires.unity
@@ -255656,6 +255700,9 @@ MonoBehaviour:
     - gameplay-trainer-006
     - gameplay-wild-018
     - gameplay-wild-019
+    ArrivalSeconds: 3
+    ArrivalCameraOffset: {x: 1.1, y: 0.45}
+    ArrivalSound: 
   - Map: {fileID: 11400000, guid: 7a2fb3cca19fb85459b49558900325c1, type: 2}
     Template: {fileID: 4623834313076219336, guid: 2a62ea62bbbcaf34c9158f2b06f8496d, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Neonvault Sanctum.unity
@@ -255693,6 +255740,9 @@ MonoBehaviour:
     - gameplay-trainer-007
     - gameplay-wild-020
     - gameplay-wild-021
+    ArrivalSeconds: 3
+    ArrivalCameraOffset: {x: 1.1, y: 0.45}
+    ArrivalSound: 
   - Map: {fileID: 11400000, guid: 7c39661b5afc55245a885f1768ab5a4f, type: 2}
     Template: {fileID: 1854812055298007370, guid: c675fb2cd7072524c8f49334a493b99f, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Dawnspire Sanctuary.unity
@@ -255732,6 +255782,9 @@ MonoBehaviour:
     - gameplay-divine-001
     - gameplay-wild-024
     - gameplay-wild-025
+    ArrivalSeconds: 3
+    ArrivalCameraOffset: {x: 1.1, y: 0.45}
+    ArrivalSound: 
   - Map: {fileID: 11400000, guid: 62875032f6f1cd64bac8aca55a097441, type: 2}
     Template: {fileID: 7887962851490356745, guid: b621db8a29f6c294d92a4a38ed78918b, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Umbral Hollow.unity
@@ -255774,6 +255827,9 @@ MonoBehaviour:
     - gameplay-trainer-006
     - gameplay-wild-026
     - gameplay-wild-027
+    ArrivalSeconds: 3
+    ArrivalCameraOffset: {x: 1.1, y: 0.45}
+    ArrivalSound: 
   - Map: {fileID: 11400000, guid: 245835c4d913b6f48bba72b49bc66de0, type: 2}
     Template: {fileID: 2645441280629900366, guid: 770afd0475b8f474bb9fac4b8abbdb61, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Astral Reverie.unity
@@ -255820,6 +255876,9 @@ MonoBehaviour:
     - gameplay-trainer-008
     - gameplay-wild-028
     - gameplay-wild-029
+    ArrivalSeconds: 3
+    ArrivalCameraOffset: {x: 1.1, y: 0.45}
+    ArrivalSound: 
   - Map: {fileID: 11400000, guid: 5e0337ae903c90a4c9dae14047375526, type: 2}
     Template: {fileID: 5432630931126771469, guid: 1df9273e56948204ca0e550a42d6ab5c, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Dragonspire Aerie.unity
@@ -255870,6 +255929,9 @@ MonoBehaviour:
     - gameplay-trainer-010
     - gameplay-wild-028
     - gameplay-wild-029
+    ArrivalSeconds: 3
+    ArrivalCameraOffset: {x: 1.1, y: 0.45}
+    ArrivalSound: 
   - Map: {fileID: 11400000, guid: ad88011f5f7f3214783008ca7f7fba27, type: 2}
     Template: {fileID: 1328576152116120313, guid: 9b16e7a1cfe360e49b5632b71f68a94f, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Mythveil Gardens.unity
@@ -255920,6 +255982,9 @@ MonoBehaviour:
     - gameplay-trainer-009
     - gameplay-wild-030
     - gameplay-wild-031
+    ArrivalSeconds: 3
+    ArrivalCameraOffset: {x: 1.1, y: 0.45}
+    ArrivalSound: 
   - Map: {fileID: 11400000, guid: 7422b1e889a0f6b479b6f2138568a66a, type: 2}
     Template: {fileID: 3345400797287485115, guid: 08c0e503703c4024996edd095e5e0247, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Emberfrost Rift.unity
@@ -255970,6 +256035,9 @@ MonoBehaviour:
     - gameplay-trainer-009
     - gameplay-wild-030
     - gameplay-wild-031
+    ArrivalSeconds: 3
+    ArrivalCameraOffset: {x: 1.1, y: 0.45}
+    ArrivalSound: 
   - Map: {fileID: 11400000, guid: 136635fbddb53c740bea36c05e8893c3, type: 2}
     Template: {fileID: 2337925271390056692, guid: 42bfa0cee5d9d4f4aa43fb4e7ffc467d, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Prismtide Lagoon.unity
@@ -256019,6 +256087,9 @@ MonoBehaviour:
     - gameplay-trainer-010
     - gameplay-wild-029
     - gameplay-wild-030
+    ArrivalSeconds: 3
+    ArrivalCameraOffset: {x: 1.1, y: 0.45}
+    ArrivalSound: 
   - Map: {fileID: 11400000, guid: 1b22282c0e068734ca0e5f2a32eb347b, type: 2}
     Template: {fileID: 9041292687332019660, guid: c7d9c5252af2cc94b948481b7bbda6bf, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Stormroot Wilds.unity
@@ -256069,6 +256140,9 @@ MonoBehaviour:
     - gameplay-trainer-010
     - gameplay-wild-029
     - gameplay-wild-030
+    ArrivalSeconds: 3
+    ArrivalCameraOffset: {x: 1.1, y: 0.45}
+    ArrivalSound: 
   - Map: {fileID: 11400000, guid: abe304303ac3a604f98b8cc919aae462, type: 2}
     Template: {fileID: 4939765895089467927, guid: dbc7dd80f60e19d46a31d9bbaf858e7d, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Twinfold Confluence.unity
@@ -256119,6 +256193,9 @@ MonoBehaviour:
     - gameplay-trainer-010
     - gameplay-wild-029
     - gameplay-wild-030
+    ArrivalSeconds: 3
+    ArrivalCameraOffset: {x: 1.1, y: 0.45}
+    ArrivalSound: 
   - Map: {fileID: 11400000, guid: f8c8779a35ca95e49995890c660bf7af, type: 2}
     Template: {fileID: 6507812422534349496, guid: 9824705eb1b706e4ebd2ed491fe522e0, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Psionic Crystal Nexus.unity
@@ -256165,6 +256242,9 @@ MonoBehaviour:
     - gameplay-trainer-008
     - gameplay-wild-027
     - gameplay-wild-028
+    ArrivalSeconds: 3
+    ArrivalCameraOffset: {x: 1.1, y: 0.45}
+    ArrivalSound: 
   - Map: {fileID: 11400000, guid: 8b951bbeb02d0c54c97dbc0e34a7b6d6, type: 2}
     Template: {fileID: 4825092251075722079, guid: f1668644ebd93e146bc05e6804534d5a, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Eclipse Eternum.unity
@@ -256211,6 +256291,9 @@ MonoBehaviour:
     - gameplay-trainer-008
     - gameplay-wild-027
     - gameplay-wild-028
+    ArrivalSeconds: 3
+    ArrivalCameraOffset: {x: 1.1, y: 0.45}
+    ArrivalSound: 
   - Map: {fileID: 11400000, guid: dc2ca5ba6dd9942468e858d46a804269, type: 2}
     Template: {fileID: 4153941192588890682, guid: 2f409e89286551c4caeeb8882dcd8335, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Aevareth Origin Realm.unity
@@ -256254,6 +256337,9 @@ MonoBehaviour:
     - origin-wild-023
     - origin-convergence-boss
     - origin-wild-024
+    ArrivalSeconds: 3
+    ArrivalCameraOffset: {x: 1.1, y: 0.45}
+    ArrivalSound: 
   _verdantCourse: {fileID: 0}
   _platformerCanvasSortingOrder: 100
   _worldUnlock: {fileID: 1574618802}
@@ -256875,7 +256961,7 @@ MonoBehaviour:
   _header: {fileID: 951129242}
   _dock: {fileID: 951129236}
   _coins: {fileID: 951129239}
-  _crystals: {fileID: 0}
+  _crystals: {fileID: 730933881}
   _close: {fileID: 951129232}
   _avatar: {fileID: 951129241}
   _bag: {fileID: 951129238}
@@ -266967,7 +267053,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 102.72051, y: 181.88324}
+  m_AnchoredPosition: {x: 102.72052, y: 181.88324}
   m_SizeDelta: {x: 131.57512, y: 131.57512}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1010825657
@@ -374631,7 +374717,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 65.78756, y: 9.8681345}
+  m_AnchoredPosition: {x: 65.78756, y: 9.868134}
   m_SizeDelta: {x: 53.08879, y: 70.78506}
   m_Pivot: {x: 0.5013021, y: 0.17480469}
 --- !u!114 &1439554920
@@ -506798,7 +506884,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 65.78756, y: 9.8681345}
+  m_AnchoredPosition: {x: 65.78756, y: 9.868134}
   m_SizeDelta: {x: 55.490627, y: 73.9875}
   m_Pivot: {x: 0.49999997, y: 0.1875}
 --- !u!114 &1852023475

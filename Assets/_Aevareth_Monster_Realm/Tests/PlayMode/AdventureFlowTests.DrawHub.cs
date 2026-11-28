@@ -31,6 +31,12 @@ namespace Aevareth.Tests.PlayMode
                 yield return Click(FindButton("Open Draw Hub"));
             }
             Assert.That(host.PageName, Is.EqualTo("Draws"));
+            if (homeModal && !string.IsNullOrEmpty(pictures))
+            {
+                yield return Click(FindButton("Draw Details"));
+                yield return CaptureHome(pictures, "draw-hub-details");
+                yield return Click(FindButton("Draw Details Back"));
+            }
             yield return CheckDrawOdds(homeModal, "50%");
             string ticketText = FindButton("Use Draw Tickets").GetComponentInChildren<UnityEngine.UI.Text>().text;
             if (homeModal) Assert.That(ticketText, Is.EqualTo("1"));
@@ -61,6 +67,7 @@ namespace Aevareth.Tests.PlayMode
             string receipt = File.ReadAllText(WorldPath);
             firstDraw.onClick.Invoke();
             Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(receipt), "A second confirm while the result is open cannot spend again.");
+            if (!string.IsNullOrEmpty(pictures)) yield return CaptureReveal(pictures, "draw-item");
             if (FindObject("Skip Draw Reveal").activeInHierarchy)
                 yield return Click(FindButton("Skip Draw Reveal"));
             Assert.That(FindText("Draw Reward Text").gameObject.activeInHierarchy, Is.True);
@@ -85,6 +92,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(new WorldSession(WorldPath).Progress.GetItemCount(WayfarerDrawCatalog.DrawTicketId),
                 Is.EqualTo(tickets - 1));
             Assert.That(world.Progress.Crystals, Is.EqualTo(crystals - 18));
+            if (!string.IsNullOrEmpty(pictures)) yield return CaptureReveal(pictures, "draw-monster-mode");
             if (FindObject("Skip Draw Reveal").activeInHierarchy)
                 yield return Click(FindButton("Skip Draw Reveal"));
             yield return Click(FindButton("Close Draw Result"));
@@ -126,6 +134,17 @@ namespace Aevareth.Tests.PlayMode
                 yield return Click(ActiveCommerceButton("Celestial Shop Button"));
                 Assert.That(host.GetComponentsInChildren<UnityEngine.UI.Button>(true).Any(button => button.name == "Open Draw Hub"), Is.False);
             }
+        }
+
+        /// <summary>Animation evidence: the gathering seal, then the reward while its motes spread.</summary>
+        private static IEnumerator CaptureReveal(string pictures, string name)
+        {
+            if (!FindObject("Skip Draw Reveal").activeInHierarchy) yield break;
+            yield return new UnityEngine.WaitForSecondsRealtime(.4f);
+            yield return CaptureHome(pictures, name + "-anticipation");
+            float waited = 0f;
+            while (!FindObject("Close Draw Result").activeInHierarchy && waited < 5f) { waited += UnityEngine.Time.unscaledDeltaTime; yield return null; }
+            yield return CaptureHome(pictures, name + "-reveal");
         }
 
         private IEnumerator CheckDrawOdds(bool homeModal, params string[] percentages)

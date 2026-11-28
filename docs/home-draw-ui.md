@@ -19,6 +19,9 @@ Use the installed Editor version recorded by `ProjectSettings/ProjectVersion.txt
 
 - Home Draw opens one modal and blocks Home input. Closing restores focus to the Draw icon.
 - Five mode icons retain Item, Monster, Mixed, Daily Spin and Weekly Special. Short labels identify the selected mode.
+- Each reward preview shows its quantity and its chance; the Odds details keep names and each companion's share. Draw is the
+  card's one ink commit action. The reveal plays anticipation, reveal and follow-through with elemental motes and layered
+  cues (see [commerce presentation](commerce-ui-design-system.md)); Continue is ready as soon as the reward appears.
 - Ticket/Crystal selection has a visible marker, exact price and owned balance. An insufficient selected payment never silently switches currency.
 - Reward previews bind item/monster/currency assets and quantities from `DrawOdds.Preview` and `EligibleMonsters`. An item overflow preview includes the item and Coin compensation. The details state shows category probabilities and each eligible monster's share.
 - Selection, details, reveal and result use one Victory-style card. Details Back returns to selection. Android Back leaves details, skips an unfinished reveal, dismisses a shown result, then closes selection on the next action.

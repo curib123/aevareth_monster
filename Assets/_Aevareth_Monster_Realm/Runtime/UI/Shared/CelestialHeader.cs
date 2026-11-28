@@ -26,6 +26,7 @@ namespace Aevareth.UI
         [Tooltip("Vertical band, as a share of the header height, that the Coin and Crystal wallets fill. Defaults to the Home header's compact band; every screen shares it.")]
         [SerializeField] private Vector2 _walletBand = new Vector2(.22f, .83f);
         private int _lastCoinBalance = int.MinValue, _lastCrystalBalance = int.MinValue;
+        private AevarethRollingNumber _coinRoll, _crystalRoll;
         private Sprite _lastAvatar;
         private void OnEnable() { Bind(); RefreshAvatar(); RefreshBalances(); }
         private void OnDisable() => Unbind();
@@ -62,6 +63,7 @@ namespace Aevareth.UI
             int balance = Aevareth.Core.AppRoot.Instance != null ? Aevareth.Core.AppRoot.Instance.World.Progress.Coins : 0;
             int crystalBalance = Aevareth.Core.AppRoot.Instance != null ? Aevareth.Core.AppRoot.Instance.World.Progress.Crystals : 0;
             if (balance != _lastCoinBalance || crystalBalance != _lastCrystalBalance) RefreshBalances();
+            else { _coinRoll.Show(_coinBalance, _lastCoinBalance); _crystalRoll.Show(_crystalBalance, _lastCrystalBalance); }
         }
         private Sprite ResolveAvatar()
         {
@@ -142,9 +144,9 @@ namespace Aevareth.UI
         public void RefreshBalances()
         {
             _lastCoinBalance = Aevareth.Core.AppRoot.Instance != null ? Aevareth.Core.AppRoot.Instance.World.Progress.Coins : 0;
-            if (_coinBalance != null) _coinBalance.text = _lastCoinBalance.ToString();
+            _coinRoll.Show(_coinBalance, _lastCoinBalance);
             _lastCrystalBalance = Aevareth.Core.AppRoot.Instance != null ? Aevareth.Core.AppRoot.Instance.World.Progress.Crystals : 0;
-            if (_crystalBalance != null) _crystalBalance.text = _lastCrystalBalance.ToString();
+            _crystalRoll.Show(_crystalBalance, _lastCrystalBalance);
         }
         public void RefreshAvatar()
         {

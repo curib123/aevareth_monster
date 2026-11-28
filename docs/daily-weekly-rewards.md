@@ -1,7 +1,9 @@
 # Daily and weekly rewards
 
-A quiet reason to visit Home each day, in the existing Wayfarer style: a **Rewards** tile on Home (with a gold badge when
-something can be claimed) opens a parchment panel with seven day tiles, a Claim button and a Weekly Chest.
+A quiet reason to visit Home each day: a **Rewards** tile on Home (with a gold badge when something can be claimed) opens
+the Victory-style rewards card: seven gift tiles (day 7 is the double-width featured gift), one Claim action, and the
+Weekly Chest with its progress track and contents. Claiming saves first; the gift then jumps, its collected mark stamps
+in and a short gold burst plays, and the chest plays its opening frames. See [commerce presentation](commerce-ui-design-system.md).
 
 ## Rules
 

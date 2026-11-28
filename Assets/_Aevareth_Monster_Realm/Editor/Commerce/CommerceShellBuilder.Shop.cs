@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using Aevareth.Adventure;
 using Aevareth.Core;
 using Aevareth.UI;
 using UnityEditor;
@@ -179,6 +180,118 @@ namespace Aevareth.Editor
             foreach(string child in new[]{"Cancel Purchase","Confirm Purchase"})BoldCommerceText(sheet.Find(child).GetComponentInChildren<Text>(true),40,34);
             foreach(var text in shop.GetComponentsInChildren<Text>(true))text.fontStyle=FontStyle.Bold;
             foreach(var text in sheet.GetComponentsInChildren<Text>(true))text.fontStyle=FontStyle.Bold;
+        }
+
+        private static readonly string[] CategoryCaptions = { "All", "Recovery", "Battle", "Prisms", "Growth", "Monsters" };
+        // Inside the catalog panel's top border (.826) and above the grid.
+        private const float CategoryTop = .820f, CategoryBottom = .733f, CatalogListTop = .725f;
+
+        /// <summary>
+        /// Explicit, additive polish of the saved Shop and Inventory: icon category tabs (the Draw mode pattern), the grid
+        /// below them, a purchase burst socket, card entrances, ink commit states and press feedback. Existing objects
+        /// and bindings are kept; reruns keep Inspector tuning.
+        /// Batch entry: -executeMethod Aevareth.Editor.CommerceShellBuilder.AuthorPremiumCatalogPresentation
+        /// </summary>
+        [MenuItem("Tools/Aevareth/Commerce/Author Premium Shop and Inventory Presentation")]
+        public static void AuthorPremiumCatalogPresentation()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();Guard(allowScopedSession:true);
+            if(!Application.isBatchMode||!JourneySavePaths.IsTestSession)throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            var root=PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                var inventory=root.GetComponentsInChildren<InventoryShopView>(true).Single(view=>view.DedicatedShop!=null);
+                var theme=CommerceUiTheme.Load();
+                bool changed=RestyleCatalog(inventory.DedicatedShop,theme,true);
+                changed|=RestyleCatalog(inventory,theme,false);
+                if(!changed){Debug.Log("CATALOG_PRESENTATION is already authored; tune it in the Inspector.");return;}
+                if(PrefabUtility.SaveAsPrefabAsset(root,PrefabPath)==null)throw new InvalidOperationException("Could not save the Shop and Inventory presentation.");
+            }
+            finally{PrefabUtility.UnloadPrefabContents(root);}
+            AssetDatabase.SaveAssets();
+            Debug.Log("CATALOG_PRESENTATION authored the Shop and Inventory categories and feedback.");
+        }
+
+        internal static bool RestyleCatalog(InventoryShopView view,CommerceUiTheme theme,bool shop)
+        {
+            var fields=new SerializedObject(view);
+            if(fields.FindProperty("_categoryTabs").arraySize>0)return false;
+            var page=(RectTransform)fields.FindProperty("_page").objectReferenceValue;
+            var scroll=(ScrollRect)fields.FindProperty("_scroll").objectReferenceValue;
+            var catalog=CommerceCatalog.Load();
+            var leafkit=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root+"/Data/Adventure/Monsters/leafkit.asset");
+            if(theme==null||theme.Bag==null||page==null||scroll==null||catalog==null||leafkit==null)
+                throw new InvalidOperationException("The saved catalog page, theme or category artwork is missing.");
+            Sprite Icon(string id)=>catalog.FindItem(id)?.Icon??throw new InvalidOperationException("Missing category icon "+id);
+            Sprite[] icons={theme.Bag,Icon(ItemIds.VitalDraught),Icon(ItemIds.EmpowerTonic),Icon(ItemIds.Prism(MapElement.Grass)),Icon(ItemIds.GrowthBerry),leafkit.GetFrontForLevel(1)};
+
+            // Icon tabs with short captions and the gold underline, as in the Draw modes; the Inventory has no companions.
+            int count=shop?CategoryCaptions.Length:CategoryCaptions.Length-1;
+            var strip=CommerceUi.Rect("Catalog Categories",page,.035f,CategoryBottom,.965f,CategoryTop);
+            strip.SetSiblingIndex(scroll.transform.GetSiblingIndex());
+            var tabs=fields.FindProperty("_categoryTabs");var indicators=fields.FindProperty("_categoryIndicators");
+            tabs.arraySize=indicators.arraySize=count;
+            for(int i=0;i<count;i++)
+            {
+                float left=i/(float)count,right=(i+1)/(float)count;
+                var tab=DrawIconButton("Catalog Category "+CategoryCaptions[i],strip,icons[i],left+.004f,0f,right-.004f,1f);
+                var icon=(Image)tab.targetGraphic;icon.name="Catalog Category Icon";
+                CommerceUi.Region(icon.rectTransform,.20f,.30f,.80f,.98f);
+                var caption=CommerceUi.Text("Catalog Category Caption",tab.transform,CategoryCaptions[i],theme,0f,.02f,1f,.30f,26);
+                Body(caption,theme,26,Fade(CommerceUi.Ink,.8f));
+                var line=BattleHudArtworkAuthoring.ResultRule("Selected Catalog Category",tab.transform,.14f,0f,.86f,CommerceUi.Gold,4f);
+                line.gameObject.SetActive(i==0);
+                tabs.GetArrayElementAtIndex(i).objectReferenceValue=tab;
+                indicators.GetArrayElementAtIndex(i).objectReferenceValue=line.gameObject;
+                Feedback(tab);
+            }
+            fields.FindProperty(shop?"_shopListTop":"_inventoryListTop").floatValue=CatalogListTop;
+            if(scroll.verticalScrollbar!=null)
+            {
+                var bar=(RectTransform)scroll.verticalScrollbar.transform;
+                bar.anchorMax=new Vector2(bar.anchorMax.x,CatalogListTop);
+            }
+            if(scroll.GetComponent<CanvasGroup>()==null)scroll.gameObject.AddComponent<CanvasGroup>();
+
+            // Tiles: steady 2-unit hairlines at small scales and press feedback (the view plays the selection cue).
+            var template=(Button)fields.FindProperty("_productTemplate").objectReferenceValue;
+            foreach(string divider in new[]{"Product Divider","Inventory Row Divider"})
+            {
+                var rule=template.transform.Find(divider) as RectTransform;
+                if(rule!=null)rule.sizeDelta=new Vector2(rule.sizeDelta.x,2f);
+            }
+            Feedback(template);
+            var empty=(Text)fields.FindProperty("_empty").objectReferenceValue;
+            if(empty!=null)Body(empty,theme,30,Fade(CommerceUi.Ink,.7f));
+
+            if(shop)
+            {
+                var sheet=(RectTransform)fields.FindProperty("_shopModalSheet").objectReferenceValue;
+                Entrance(sheet.gameObject);
+                var confirm=sheet.Find("Confirm Purchase").GetComponent<Button>();
+                confirm.image.color=Color.white;confirm.colors=CommerceUi.CommitColors();Feedback(confirm);
+                Feedback(sheet.Find("Cancel Purchase").GetComponent<Button>(),"ui_cancel");
+                Feedback(sheet.Find("Decrease Quantity").GetComponent<Button>(),"ui_click");
+                Feedback(sheet.Find("Increase Quantity").GetComponent<Button>(),"ui_click");
+                var effects=CommerceUi.Rect("Purchase Celebration",page);
+                effects.anchorMin=effects.anchorMax=effects.pivot=Vector2.one*.5f;effects.sizeDelta=Vector2.one*300f;
+                var burst=effects.gameObject.AddComponent<ProgressionCelebrationGraphic>();burst.raycastTarget=false;
+                effects.SetAsLastSibling();effects.gameObject.SetActive(false);
+                fields.FindProperty("_purchaseEffects").objectReferenceValue=burst;
+            }
+            else
+            {
+                var detail=(RectTransform)fields.FindProperty("_detailTemplate").objectReferenceValue;
+                Entrance(detail.gameObject);
+                var close=fields.FindProperty("_inventoryItemClose").objectReferenceValue as Button;
+                if(close!=null)Feedback(close,"ui_cancel");
+                foreach(string control in new[]{"_monsterItemOpen","_monsterItemConfirm"})
+                    if(fields.FindProperty(control).objectReferenceValue is Button button)Feedback(button);
+                if(fields.FindProperty("_monsterItemBack").objectReferenceValue is Button back)Feedback(back,"ui_cancel");
+                if(fields.FindProperty("_targetTemplate").objectReferenceValue is Button target)Feedback(target,"ui_click");
+            }
+            fields.ApplyModifiedPropertiesWithoutUndo();
+            return true;
         }
 
         [MenuItem("Tools/Aevareth/Project/Fit Shop Monster Dialog")]

@@ -59,7 +59,7 @@ namespace Aevareth.Editor
                 throw new InvalidOperationException("Use an empty preview output directory.");
             Directory.CreateDirectory(output);
             string fixture=Path.Combine(output,"commerce-preview-world.json");
-            File.WriteAllText(fixture,"{\"version\":14,\"coins\":100000,\"currentMapId\":\"verdant-reach\",\"activeMonsterId\":\"leafkit\",\"seenMonsterIds\":[\"aquafin\"],\"completedNodes\":[\"verdant-reach/guardian\"],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":10}]}");
+            File.WriteAllText(fixture,"{\"version\":15,\"coins\":100000,\"crystals\":100000,\"currentMapId\":\"verdant-reach\",\"activeMonsterId\":\"leafkit\",\"seenMonsterIds\":[\"aquafin\"],\"completedNodes\":[\"verdant-reach/guardian\"],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":10}]}");
             var previous=EditorSceneManager.GetSceneManagerSetup();
             try
             {
@@ -82,9 +82,15 @@ namespace Aevareth.Editor
                         RenderPreview(canvas,canvas.worldCamera,size.w,size.h,Path.Combine(output,name+"-"+size.w+"x"+size.h+".png"),host.ApplyLayout);
                 };
                 host.Preview(session,profile,0);capture("inventory-list");
+                host.InventoryView.ShowCategory(InventoryShopView.CatalogCategory.Growth);capture("inventory-category-growth");
+                host.InventoryView.ShowCategory(InventoryShopView.CatalogCategory.All);
                 host.InventoryView.SelectItem(heal);capture("inventory-heal");
                 host.InventoryView.SelectItem(prism);capture("inventory-prism");host.Close();
                 host.Preview(session,profile,1);capture("shop-items");
+                host.InventoryView.ShowCategory(InventoryShopView.CatalogCategory.Capture);capture("shop-category-prisms");
+                host.InventoryView.ShowCategory(InventoryShopView.CatalogCategory.All);
+                host.InventoryView.SelectItem(catalog.Items.First(item=>item!=null&&item.PriceCurrency==Currency.Crystals));capture("shop-crystal-price");
+                host.InventoryView.CancelSelection();
                 host.InventoryView.SelectItem(prism);capture("shop-prism");
                 host.InventoryView.ChangeQuantity(1);host.InventoryView.ConfirmPurchase();capture("shop-confirm");host.Close();
                 host.Preview(session,profile,2);capture("shop-monsters");

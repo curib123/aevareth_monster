@@ -127,7 +127,7 @@ namespace Aevareth.UI
             if (_session.HasPendingProgression && host != null) host.Close();
             else
             {
-                ResetAfterWrite();
+                ResetAfterWrite(true);
                 _status.text = outcome;
             }
         }

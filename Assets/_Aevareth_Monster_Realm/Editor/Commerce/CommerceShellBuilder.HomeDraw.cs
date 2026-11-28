@@ -262,6 +262,127 @@ namespace Aevareth.Editor
             return button;
         }
 
+        /// <summary>
+        /// Explicit, additive polish of the saved Draw card: an ink Draw action, a light Odds outline inside its full
+        /// touch target, readable captions and percentages, press feedback, short card transitions, and the elemental
+        /// reveal effect with a companion element badge. Existing objects and bindings are kept; reruns keep Inspector
+        /// tuning. Batch entry: -executeMethod Aevareth.Editor.CommerceShellBuilder.AuthorPremiumDrawPresentation
+        /// </summary>
+        [MenuItem("Tools/Aevareth/Commerce/Author Premium Draw Presentation")]
+        public static void AuthorPremiumDrawPresentation()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            Guard(allowScopedSession: true);
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            var prefab = PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                var view = prefab.GetComponentInChildren<WayfarerDrawView>(true);
+                if (view == null || !view.UsesHomeModal) throw new InvalidOperationException("Apply the Home Draw migration first.");
+                if (!RestyleDraw(view, CommerceUiTheme.Load()))
+                {
+                    Debug.Log("DRAW_PRESENTATION is already authored; tune it in the Inspector.");
+                    return;
+                }
+                if (PrefabUtility.SaveAsPrefabAsset(prefab, PrefabPath) == null)
+                    throw new InvalidOperationException("The Draw presentation could not be saved.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(prefab); }
+            AssetDatabase.SaveAssets();
+            Debug.Log("DRAW_PRESENTATION authored the premium Draw card.");
+        }
+
+        internal static bool RestyleDraw(WayfarerDrawView view, CommerceUiTheme theme)
+        {
+            var fields = new SerializedObject(view);
+            if (fields.FindProperty("_revealEffects").objectReferenceValue != null) return false;
+            var card = view.transform.Find("Home Draw Card Envelope/Home Draw Card") as RectTransform;
+            if (theme == null || theme.Heading == null || theme.Body == null || card == null)
+                throw new InvalidOperationException("The Victory theme or saved Draw card is missing.");
+            T Bound<T>(string name) where T : Object
+            {
+                var value = fields.FindProperty(name).objectReferenceValue as T;
+                if (value == null) throw new InvalidOperationException("The Draw view's " + name + " is not bound.");
+                return value;
+            }
+            var ink = CommerceUi.Ink;
+            Entrance(card.parent.gameObject);
+            Entrance(Bound<GameObject>("_result"), .98f);
+            Entrance(Bound<GameObject>("_detailsPanel"), .98f);
+
+            // Modes: captions readable at a glance; the gold underline already marks the choice.
+            var modes = fields.FindProperty("_modes");
+            for (int i = 0; i < modes.arraySize; i++)
+            {
+                var mode = (Button)modes.GetArrayElementAtIndex(i).objectReferenceValue;
+                var caption = mode.transform.Find("Draw Mode Caption")?.GetComponent<Text>();
+                if (caption != null) Body(caption, theme, 26, Fade(ink, .8f));
+                Feedback(mode);
+            }
+            ResultText(Bound<Text>("_modeLabel"), theme.Heading, 40, TextAnchor.MiddleCenter);
+
+            // Odds: a light outline inside the unchanged touch target; focus fills it with a soft gold wash.
+            var odds = Bound<Button>("_details");
+            odds.image.color = Color.clear;
+            var pill = CommerceUi.Rect("Odds Pill", odds.transform, .08f, .24f, .92f, .76f);
+            var wash = pill.gameObject.AddComponent<Image>(); wash.raycastTarget = false;
+            pill.SetAsFirstSibling();
+            foreach (string edge in new[] { "Top", "Bottom", "Left", "Right" })
+                odds.transform.Find("Result " + edge + " Edge")?.SetParent(pill, false);
+            var oddsLabel = odds.transform.Find("Label");
+            if (oddsLabel != null) { oddsLabel.SetParent(pill, false); ResultText(oddsLabel.GetComponent<Text>(), theme.Heading, 30, TextAnchor.MiddleCenter); }
+            odds.targetGraphic = wash;
+            var oddsColors = ColorBlock.defaultColorBlock;
+            oddsColors.normalColor = oddsColors.disabledColor = new Color(1f, 1f, 1f, 0f);
+            oddsColors.highlightedColor = oddsColors.selectedColor = Fade(CommerceUi.Gold, .18f);
+            oddsColors.pressedColor = Fade(CommerceUi.Gold, .32f);
+            odds.colors = oddsColors;
+            Feedback(odds, "ui_click");
+
+            // Rewards preview: a quantity badge and the chance under each reward.
+            foreach (string array in new[] { "_previewQuantities", "_previewLabels" })
+            {
+                var texts = fields.FindProperty(array);
+                for (int i = 0; i < texts.arraySize; i++)
+                {
+                    var text = (Text)texts.GetArrayElementAtIndex(i).objectReferenceValue;
+                    if (text == null) continue;
+                    bool chance = array == "_previewLabels";
+                    ResultText(text, theme.Heading, chance ? 28 : 26, chance ? TextAnchor.MiddleCenter : TextAnchor.MiddleLeft);
+                    text.color = chance ? CommerceUi.Title : Fade(ink, .85f);
+                }
+            }
+            Feedback(Bound<Button>("_useTicket"), "ui_click");
+            Feedback(Bound<Button>("_useCrystals"), "ui_click");
+            Body(Bound<Text>("_status"), theme, 27, Fade(ink, .85f));
+
+            // Draw is the screen's one commit action.
+            var draw = Bound<Button>("_draw");
+            CommitSurface(draw);
+            foreach (var text in draw.GetComponentsInChildren<Text>(true)) text.color = CommerceUi.Paper;
+
+            // Reveal: elemental rings and motes behind the seal and reward, and a companion element badge.
+            var result = Bound<GameObject>("_result").transform;
+            var effectsRect = CommerceUi.Rect("Draw Reveal Effects", result, .02f, .34f, .98f, .94f);
+            effectsRect.SetSiblingIndex(1);
+            var effects = effectsRect.gameObject.AddComponent<ProgressionCelebrationGraphic>();
+            effects.raycastTarget = false;
+            effectsRect.gameObject.SetActive(false);
+            var badge = CommerceUi.Art("Draw Reward Element", Bound<GameObject>("_revealedReward").transform, null, .04f, .84f, .17f, .99f);
+            badge.gameObject.SetActive(false);
+            ResultText(Bound<Text>("_rewardText"), theme.Heading, 40, TextAnchor.MiddleCenter);
+            Feedback(Bound<Button>("_skip"), "ui_click");
+            Feedback(Bound<Button>("_done"), "ui_click");
+            Feedback(Bound<Button>("_detailsBack"), "ui_cancel");
+            Feedback(Bound<Button>("_back"));
+
+            fields.FindProperty("_revealEffects").objectReferenceValue = effects;
+            fields.FindProperty("_rewardElement").objectReferenceValue = badge;
+            fields.ApplyModifiedPropertiesWithoutUndo();
+            return true;
+        }
+
         private static Button DrawIconButton(string name, Transform parent, Sprite sprite, float left, float bottom, float right, float top)
         {
             var rect = CommerceUi.Rect(name, parent, left, bottom, right, top);

@@ -40,6 +40,16 @@ namespace Aevareth.UI
         [SerializeField, Range(0f, .5f)] private float _revealPop = .08f;
         [SerializeField, Range(0f, 1f), Tooltip("How much a companion reward's element colours its glow.")]
         private float _elementTint = .45f;
+        [Tooltip("Elemental rings and motes that gather during the seal and spread when the reward appears.")]
+        [SerializeField] private ProgressionCelebrationGraphic _revealEffects;
+        [SerializeField, Tooltip("Element badge shown on a companion reward.")] private Image _rewardElement;
+        [SerializeField, Range(0f, 3f), Tooltip("Seconds the effect keeps spreading after the reward appears; Continue is ready at once.")]
+        private float _followThroughSeconds = 1f;
+        [SerializeField, Tooltip("Element whose motes celebrate items and currency.")] private MapElement _itemRevealElement = MapElement.Light;
+        [SerializeField] private Color _divineRevealColor = new Color(1f, .84f, .45f, .55f);
+        [SerializeField] private string _anticipationCue = "sfx_realm_seal_glow";
+        [SerializeField] private string _companionRevealCue = "sfx_summon_complete";
+        [SerializeField] private string _divineRevealCue = "sfx_codex_discovery";
 
         private static readonly DrawMode[] Modes =
             { DrawMode.Item, DrawMode.Monster, DrawMode.Mixed, DrawMode.DailySpin, DrawMode.WeeklySpecial };
@@ -53,13 +63,16 @@ namespace Aevareth.UI
         private DrawMode _mode;
         private DrawPayment _paidPayment;
         private Coroutine _reveal;
-        private Vector3 _sealScale;
+        private Vector3 _sealScale, _rewardArtScale = Vector3.one;
         private Quaternion _sealRotation;
         private bool _controlsBound;
         private bool _drawing;
         private float _nextRefresh;
         private int _lastDrawFrame = -1;
         private Color _glowColor;
+        private MonsterDefinition _revealedMonster;
+        private Coroutine _indicatorPop;
+        private Transform _poppingIndicator;
         public bool UsesHomeModal => _usesHomeModal;
         private MonsterArtworkSlot _rewardArtSlot;
         private MonsterArtworkSlot[] _previewArtSlots;
@@ -116,6 +129,7 @@ namespace Aevareth.UI
             if (_detailsBack != null) _detailsBack.onClick.AddListener(CloseDetails);
             _sealScale = _sealMotion.localScale;
             _sealRotation = _sealMotion.localRotation;
+            _rewardArtScale = _rewardArt.rectTransform.localScale;
             _previewArtSlots = new MonsterArtworkSlot[_previewIcons.Length];
             _controlsBound = true;
         }
@@ -133,6 +147,7 @@ namespace Aevareth.UI
             _mode = mode;
             AevarethUiRuntime.PlayCue("sfx_ui_tab_switch");
             Refresh();
+            PopIndicator(_modeIndicators[Array.IndexOf(Modes, mode)]);
             CommerceUi.Navigate(transform);
         }
 
@@ -141,7 +156,32 @@ namespace Aevareth.UI
             if (_session == null || !IsPaid || HasResult || HasDetails || _drawing || _paidPayment == payment) return;
             _paidPayment = payment;
             Refresh();
+            PopIndicator(payment == DrawPayment.Ticket ? _ticketSelected : _crystalSelected);
             CommerceUi.Navigate(transform);
+        }
+
+        /// <summary>The selected underline grows from its centre; the authored width is the rest state.</summary>
+        private void PopIndicator(GameObject indicator)
+        {
+            SettleIndicator();
+            if (!Application.isPlaying || indicator == null || !isActiveAndEnabled || AevarethUiPreferences.ReducedMotion) return;
+            _poppingIndicator = indicator.transform;
+            _indicatorPop = StartCoroutine(GrowIndicator(_poppingIndicator));
+        }
+
+        private void SettleIndicator()
+        {
+            if (_indicatorPop != null) StopCoroutine(_indicatorPop);
+            _indicatorPop = null;
+            if (_poppingIndicator != null) _poppingIndicator.localScale = Vector3.one;
+            _poppingIndicator = null;
+        }
+
+        private IEnumerator GrowIndicator(Transform indicator)
+        {
+            yield return AevarethMotion.GrowX(indicator, .18f);
+            _indicatorPop = null;
+            SettleIndicator();
         }
 
         private void Refresh()
@@ -199,33 +239,20 @@ namespace Aevareth.UI
                 var preview = row.Preview;
                 bool companion = row.EligibleMonsters != null && row.EligibleMonsters.Count > 0;
                 var item = _catalog.FindItem(preview.ItemId);
-                string label;
                 int quantity;
                 if (companion)
                 {
                     icon.sprite = row.EligibleMonsters[0].GetFrontForLevel(1);
-                    label = "Companion";
                     quantity = 1;
                 }
-                else if (preview.ItemCount > 0)
-                {
-                    icon.sprite = item?.Icon; label = item?.DisplayName ?? preview.ItemId; quantity = preview.ItemCount;
-                }
-                else if (preview.Tickets > 0)
-                {
-                    icon.sprite = _catalog.FindItem(WayfarerDrawCatalog.DrawTicketId)?.Icon; label = "Ticket"; quantity = preview.Tickets;
-                }
-                else if (preview.Crystals > 0)
-                {
-                    icon.sprite = _theme.Crystal; label = "Crystals"; quantity = preview.Crystals;
-                }
-                else
-                {
-                    icon.sprite = _theme.Coin; label = "Coins"; quantity = preview.Coins;
-                }
+                else if (preview.ItemCount > 0) { icon.sprite = item?.Icon; quantity = preview.ItemCount; }
+                else if (preview.Tickets > 0) { icon.sprite = _catalog.FindItem(WayfarerDrawCatalog.DrawTicketId)?.Icon; quantity = preview.Tickets; }
+                else if (preview.Crystals > 0) { icon.sprite = _theme.Crystal; quantity = preview.Crystals; }
+                else { icon.sprite = _theme.Coin; quantity = preview.Coins; }
                 icon.enabled = icon.sprite != null;
                 FitPreviewArt(i);
-                _previewLabels[i].text = label;
+                // The chance sits under each reward; names and per-companion shares stay in the Odds details.
+                _previewLabels[i].text = row.WeightPercent.ToString("0.##", CultureInfo.InvariantCulture) + "%";
                 _previewQuantities[i].text = "×" + quantity;
                 bool bonus = preview.Coins > 0 && (preview.ItemCount > 0 || preview.Tickets > 0);
                 if (i < _previewBonusIcons.Length && _previewBonusIcons[i] != null)
@@ -317,7 +344,7 @@ namespace Aevareth.UI
                 if (UsesHomeModal) _selection.SetActive(false);
                 _result.SetActive(true);
                 AevarethUiRuntime.PlayCue("ui_confirm");
-                if (AevarethUiPreferences.ReducedMotion) ShowReward();
+                if (AevarethUiPreferences.ReducedMotion) ShowReward(false);
                 else
                 {
                     CommerceUi.Navigate(_result.transform);
@@ -352,15 +379,46 @@ namespace Aevareth.UI
             if (reward.Tickets > 0) AddReward(reward.Tickets + (reward.Tickets == 1 ? " Draw Ticket" : " Draw Tickets"));
             _rewardArt.sprite = artwork;
             _rewardArt.enabled = _rewardArt.sprite != null;
-            _glowColor = _revealColor;
+            _revealedMonster = monster;
+            if (_rewardElement != null)
+            {
+                _rewardElement.sprite = monster != null ? AevarethUiRuntime.ResolveTheme()?.FindSprite("element_" + Elements.AssetKey(monster.Element)) : null;
+                _rewardElement.enabled = _rewardElement.sprite != null;
+                _rewardElement.gameObject.SetActive(_rewardElement.enabled);
+            }
+            bool divine = monster != null && monster.Kind == MonsterKind.Divine;
+            _glowColor = divine ? _divineRevealColor : _revealColor;
             if (monster != null)
             {
-                // A companion's glow leans toward its element so the reveal reads as that monster's arrival.
+                // A companion's glow leans toward its element; a Divine arrival stays mostly gold.
                 Color element = MapElementGraphic.ElementColor(monster.Element);
-                _glowColor = new Color(Mathf.Lerp(_glowColor.r, element.r, _elementTint),
-                    Mathf.Lerp(_glowColor.g, element.g, _elementTint), Mathf.Lerp(_glowColor.b, element.b, _elementTint), _glowColor.a);
+                float tint = divine ? _elementTint * .5f : _elementTint;
+                _glowColor = new Color(Mathf.Lerp(_glowColor.r, element.r, tint),
+                    Mathf.Lerp(_glowColor.g, element.g, tint), Mathf.Lerp(_glowColor.b, element.b, tint), _glowColor.a);
             }
             SetGlow(0f, 1f);
+        }
+
+        private MapElement RevealElement => _revealedMonster != null ? _revealedMonster.Element : _itemRevealElement;
+
+        private void SetEffects(float time)
+        {
+            if (_revealEffects == null) return;
+            _revealEffects.gameObject.SetActive(true);
+            _revealEffects.SetFrame(RevealElement, time, true, false);
+        }
+
+        private void HideEffects()
+        {
+            if (_revealEffects != null) _revealEffects.gameObject.SetActive(false);
+        }
+
+        /// <summary>Items keep the authored pickup cue; companions layer an arrival cue with their element's voice.</summary>
+        private void PlayRevealCues()
+        {
+            if (_revealedMonster == null) { AevarethUiRuntime.PlayCue(_revealCue); return; }
+            AevarethUiRuntime.PlayCue(_revealedMonster.Kind == MonsterKind.Divine ? _divineRevealCue : _companionRevealCue);
+            AevarethUiRuntime.PlayCue(PrismCues.Element(_revealedMonster.Element));
         }
 
         private void SetGlow(float strength, float scale)
@@ -396,32 +454,43 @@ namespace Aevareth.UI
         private static string JoinLine(string existing, string next) =>
             string.IsNullOrEmpty(existing) ? next : existing + "\n" + next;
 
+        /// <summary>
+        /// Anticipation, reveal and follow-through on one timeline: the seal swells while elemental motes gather, the
+        /// effect's flash lands on the swap, then the reward pops up from its ground line while the motes spread.
+        /// Continue is ready as soon as the reward appears; Skip ends the anticipation at once.
+        /// </summary>
         private IEnumerator Reveal()
         {
-            float duration = Mathf.Max(.1f, _revealSeconds);
-            for (float elapsed = 0; elapsed < duration; elapsed += Time.unscaledDeltaTime)
+            float anticipation = Mathf.Max(.1f, _revealSeconds), follow = Mathf.Max(0f, _followThroughSeconds);
+            const float moment = ProgressionCelebrationGraphic.DefaultEvolutionRevealMoment;
+            AevarethUiRuntime.PlayCue(_anticipationCue);
+            for (float elapsed = 0; elapsed < anticipation; elapsed += Time.unscaledDeltaTime)
             {
-                float progress = Mathf.Clamp01(elapsed / duration);
+                float progress = Mathf.Clamp01(elapsed / anticipation);
                 float swell = Mathf.Sin(Mathf.PI * progress);
                 _sealMotion.localScale = _sealScale * (1f + swell * .14f);
                 if (_mode == DrawMode.DailySpin)
                     _sealMotion.localRotation = _sealRotation * Quaternion.Euler(0f, 0f,
-                        360f * Mathf.SmoothStep(0f, 1f, elapsed / duration));
-                // Anticipation: the seal gathers a faint glow that brightens toward the reveal.
+                        360f * Mathf.SmoothStep(0f, 1f, progress));
                 SetGlow(.35f * Mathf.SmoothStep(0f, 1f, progress), 1f + swell * .05f);
+                SetEffects(moment * progress);
                 yield return null;
             }
-            ShowReward();
-            const float fadeSeconds = .22f, popSeconds = .42f;
-            for (float elapsed = 0; elapsed < popSeconds; elapsed += Time.unscaledDeltaTime)
+            ShowReward(true);
+            const float fadeSeconds = .22f, popSeconds = .45f;
+            var art = _rewardArt.rectTransform;
+            for (float elapsed = 0; elapsed < Mathf.Max(popSeconds, follow); elapsed += Time.unscaledDeltaTime)
             {
                 _rewardFade.alpha = Mathf.SmoothStep(.45f, 1f, Mathf.Clamp01(elapsed / fadeSeconds));
-                float pop = Mathf.Sin(Mathf.PI * Mathf.Clamp01(elapsed / popSeconds));
-                SetGlow(1f, 1f + pop * _revealPop);
+                SetGlow(1f, 1f + Mathf.Sin(Mathf.PI * Mathf.Clamp01(elapsed / popSeconds)) * _revealPop);
+                art.localScale = _rewardArtScale * Mathf.LerpUnclamped(.8f, 1f, AevarethMotion.EaseOutBack(elapsed / popSeconds));
+                if (follow > 0f) SetEffects(moment + (1f - moment) * Mathf.Clamp01(elapsed / follow));
                 yield return null;
             }
+            art.localScale = _rewardArtScale;
             _rewardFade.alpha = 1f;
             SetGlow(1f, 1f);
+            HideEffects();
             _reveal = null;
         }
 
@@ -429,21 +498,23 @@ namespace Aevareth.UI
         {
             if (_reveal != null) StopCoroutine(_reveal);
             _reveal = null;
-            ShowReward();
+            ShowReward(false);
         }
 
-        private void ShowReward()
+        private void ShowReward(bool animated)
         {
             if (!HasResult || _revealedReward.activeSelf) return;
             ResetSeal();
             _sealedReward.SetActive(false);
             _revealedReward.SetActive(true);
             FitRewardArt();
+            _rewardArt.rectTransform.localScale = _rewardArtScale;
             _rewardFade.alpha = 1f;
             _skip.gameObject.SetActive(false);
             _done.gameObject.SetActive(true);
             SetGlow(1f, 1f);
-            AevarethUiRuntime.PlayCue(_revealCue);
+            if (!animated) HideEffects();
+            PlayRevealCues();
             CommerceUi.Navigate(_result.transform);
             CommerceUi.Focus(_done);
         }
@@ -474,6 +545,8 @@ namespace Aevareth.UI
             if (!_controlsBound) return;
             ResetSeal();
             SetGlow(0f, 1f);
+            _rewardArt.rectTransform.localScale = _rewardArtScale;
+            HideEffects();
             _result.SetActive(false);
         }
 
@@ -485,6 +558,7 @@ namespace Aevareth.UI
 
         private void OnDisable()
         {
+            SettleIndicator();
             ResetResult();
             _session = null;
             _closed = null;

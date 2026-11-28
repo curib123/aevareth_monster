@@ -32,7 +32,7 @@ One Ticket can pay for each regular draw. The Crystal prices are 8 for Item, 12 
 
 Companion rolls select from eligible unowned species in unlocked worlds. When the collection has no room or no eligible species remain, the companion outcome grants 90 Coins. Quote previews list eligible companions with their share of the odds and show the actual item and currency amounts, including bag overflow. The reward, payment and receipt commit together before the reveal.
 
-A soft glow gathers behind the sealed reward. All outcomes use the same reveal and sound cue. Companion rewards tint the glow toward their element. The glow, cue and scale are Inspector settings on `WayfarerDrawView`.
+The reveal has an anticipation, reveal and follow-through: elemental motes gather while the seal swells, the reward appears on the effect's flash, then pops up as the motes spread. Items and currency use gold motes and the pickup cue; companions use their element's motes, an arrival cue layered with their element cue, and an element badge; a Divine companion keeps a gold glow. Timing, colors and cues are Inspector settings on `WayfarerDrawView`; see [commerce presentation](commerce-ui-design-system.md).
 
 ## Exploration and rewards
 

@@ -29,6 +29,8 @@ namespace Aevareth.Tests.PlayMode
         private static IEnumerator CaptureHome(string directory, string name)
         {
             if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) yield break;
+            // Let a card that just opened finish its short entrance before the evidence frame.
+            yield return new WaitForSecondsRealtime(.3f);
             Directory.CreateDirectory(directory);
             var camera = Camera.main; var size = new Vector2Int(1080, 1920);
             var target = new RenderTexture(size.x, size.y, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
@@ -72,6 +74,12 @@ namespace Aevareth.Tests.PlayMode
             if (!string.IsNullOrEmpty(pictures)) yield return CaptureHome(pictures, "rewards-open");
 
             yield return Click(FindButton("Claim Daily Reward"));
+            if (!string.IsNullOrEmpty(pictures))
+            {
+                // Animation evidence: the stamp and burst mid-celebration (the capture itself waits 0.3 s).
+                yield return CaptureHome(pictures, "rewards-claim-burst");
+                yield return new WaitForSecondsRealtime(1f);
+            }
             Assert.That(world.Progress.Coins, Is.EqualTo(coins + 20), "Day 1 pays 20 coins through the saved transaction.");
             Assert.That(FindText("Claim Result").text, Does.Contain("20 coins"));
             Assert.That(FindButton("Claim Daily Reward", false).interactable, Is.False);

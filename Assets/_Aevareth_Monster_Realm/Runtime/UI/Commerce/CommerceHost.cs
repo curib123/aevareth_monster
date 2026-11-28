@@ -46,7 +46,8 @@ namespace Aevareth.UI
         private bool _chromeBound;
         private WorldSession _session;
         private string _starter;
-        private int _openedFrame=-1,_cancelFrame=-1,_lastCoins=int.MinValue,_lastCrystals=int.MinValue;
+        private int _openedFrame=-1,_cancelFrame=-1;
+        private AevarethRollingNumber _coinRoll,_crystalRoll;
         private Vector2 _lastSize;
         private Rect _lastSafe;
         private Vector2 _lastDisplay;
@@ -158,7 +159,7 @@ namespace Aevareth.UI
             bool showCommerceChrome = page == "Inventory" || page == "Shop" || page == DrawPage && !homeDraw;
             _header.SetActive(showCommerceChrome);_dock.SetActive(showCommerceChrome);
             SetHomeDrawBackdrop(homeDraw);
-            _openedFrame=Time.frameCount;_lastCoins=int.MinValue;
+            _openedFrame=Time.frameCount;_coinRoll.Reset();_crystalRoll.Reset();
             _revealedFocus=null;
             _home?.RefreshPresentationModalState();Fit();RefreshBalance();AevarethUiRuntime.PlayCue("sfx_ui_modal_open");return true;
         }
@@ -247,8 +248,9 @@ namespace Aevareth.UI
         { RefreshBalance();_home?.RefreshParty();foreach(var h in GetComponentsInChildren<CelestialHeader>(true))h.RefreshBalances(); }
         private void RefreshBalance()
         {
-            if(_coins!=null&&_session!=null&&_session.Progress.Coins!=_lastCoins){_lastCoins=_session.Progress.Coins;_coins.text=_lastCoins.ToString();}
-            if(_crystals!=null&&_session!=null&&_session.Progress.Crystals!=_lastCrystals){_lastCrystals=_session.Progress.Crystals;_crystals.text=_lastCrystals.ToString();}
+            // Opening shows the saved balances at once; later spending and rewards roll toward the new totals.
+            if(_session==null)return;
+            _coinRoll.Show(_coins,_session.Progress.Coins);_crystalRoll.Show(_crystals,_session.Progress.Crystals);
         }
         private void Fit()
         {

@@ -13,6 +13,21 @@ namespace Aevareth.UI
         public static readonly Color Ink = new Color(.063f,.173f,.188f);
         public static readonly Color Gold = new Color(.73f,.58f,.33f);
         public static readonly Color Paper = new Color(.955f,.921f,.830f);
+        /// <summary>The Victory card's heading brown, used for modal titles and celebration lines.</summary>
+        public static readonly Color Title = new Color(.55f,.36f,.07f);
+        /// <summary>Warnings and unavailable states.</summary>
+        public static readonly Color Notice = new Color(.65f,.27f,.17f);
+        /// <summary>The Victory card's progress fill and track.</summary>
+        public static readonly Color Progress = new Color(.15f,.65f,.62f);
+        public static readonly Color Track = new Color(.82f,.78f,.65f,.65f);
+        /// <summary>Ink-filled commit actions (Buy, Claim, Open, Draw): rest, focus, press and unavailable tints.</summary>
+        public static ColorBlock CommitColors()
+        {
+            var colors=ColorBlock.defaultColorBlock;
+            colors.normalColor=Ink;colors.highlightedColor=colors.selectedColor=new Color(.12f,.29f,.31f);
+            colors.pressedColor=new Color(.03f,.10f,.11f);colors.disabledColor=new Color(.36f,.40f,.40f,.55f);
+            return colors;
+        }
 #if UNITY_EDITOR
         public static RectTransform Rect(string name, Transform parent, float left=0, float bottom=0, float right=1, float top=1)
         {
