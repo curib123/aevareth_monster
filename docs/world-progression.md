@@ -176,11 +176,13 @@ cooldowns, independent checkpoints, and saved battles after encounter retuning.
 
 Native PlayMode verified grounded Atlas arrivals and saved checkpoints in all
 25 worlds, the final campaign passages into Origin, the Champion gate, and
-Home continuation. Camera checks passed at 9:16, 9:20 and 9:24 on the three
-convergence courses. The 25 Atlas arrivals took 2.26 to 7.72 seconds in the
-Windows Editor, including input and transition time. Unity reported 1.55 to
-1.83 GiB allocated during those samples. Android device performance remains
-unverified.
+Home continuation. Twelve focused campaign regressions passed across two final
+runs, including both directions of the Verdant–Terra passage, interrupted travel,
+and the unlock reveal and its save acknowledgments. Camera checks passed at
+9:16, 9:20 and 9:24 on the three convergence courses. The 25 Atlas arrivals took
+2.26 to 7.72 seconds in the Windows Editor, including input and transition time.
+Unity reported 1.55 to 1.83 GiB allocated during those samples. Android device
+performance remains unverified because no device was connected.
 
 ## Authoring
 

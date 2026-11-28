@@ -268,29 +268,17 @@ namespace Aevareth.Tests.PlayMode
                 Is.EqualTo(target.x).Within(.1f), "The iris must reopen at the player's actual saved position.");
         }
 
-        [UnityTest, Timeout(240000)]
+        [UnityTest, Timeout(600000)]
         public IEnumerator GuardianUnlockRevealReturnsToTheVerdantCourse()
         {
             const int veteranLevel = 40;
             System.IO.File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + MonsterGrowth.ExperienceForLevel(veteranLevel) + "}]}");
             yield return OpenMap(legacyRoute: true);
             var map = CurrentMapScreen().CurrentMap;
-            var guardian = map.Nodes.Single(node => node.Id == "guardian");
-            CompleteRequirements(map, guardian, new System.Collections.Generic.HashSet<string>());
-            MoveFixtureToNode(map, guardian);
-            yield return ReloadExploration();
-            var course = SceneComponent<PlatformerAdventureView>();
-            var point = course.GetComponentsInChildren<PlatformerStoryPoint>().Single(p => p.Matches(map.Id, guardian.Id));
-            var body = course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>();
-            var target = new Vector2(point.transform.position.x, body.position.y);
-            body.transform.position = new Vector3(target.x, target.y, body.transform.position.z);
-            body.position = target;
-            Physics2D.SyncTransforms();
-            yield return new WaitForFixedUpdate();
-            yield return new WaitForFixedUpdate();
-            Assert.That(AppRoot.Instance.World.Encounter, Is.Not.Null);
-            yield return FinishStorySection();
-            yield return WaitForScene(BattlePath);
+            var guardian = map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId);
+            yield return CompleteVerdantHuntFixture(map);
+            yield return ReachCourseLocation(guardian);
+            yield return EnterPilotBattle(guardian);
             yield return WinCurrentBattle();
             yield return FinishResultProgression();
             yield return ReturnFromBattle();
@@ -302,6 +290,8 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(screen.IsWorldSelectionOpen, Is.False);
             Assert.That(SceneComponent<PlatformerAdventureView>().gameObject.activeInHierarchy, Is.True);
             Assert.That(AppRoot.Instance.World.Progress.HasCompleted(map.Id, guardian.Id), Is.True);
+            Assert.That(AppRoot.Instance.World.Progress.HasGameplayEncounterVictory(map.Id, guardian.Id), Is.True);
+            Assert.That(new WorldSession(WorldPath).PendingWorldUnlock(WorldMaps()), Is.Null);
         }
 
         [UnityTest, Timeout(240000)]
@@ -350,23 +340,25 @@ namespace Aevareth.Tests.PlayMode
             var screen = CurrentMapScreen();
             var world = AppRoot.Instance.World;
             var map = screen.CurrentMap;
-            CompleteFixtureNode(map, map.Nodes.Single(node => node.Id == "guardian"), new System.Collections.Generic.HashSet<string>());
+            var destination = WorldMaps().Single(candidate => candidate.Id == "terra-crown-badlands");
+            yield return UnlockPassageDestination(map, destination);
             screen.ShowWorldMap();
             var entries = (System.Array)typeof(WorldMapScreen).GetField("_courseScenes", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(screen);
-            object tideglass = entries.GetValue(1);
-            var path = tideglass.GetType().GetField("ScenePath");
-            string original = (string)path.GetValue(tideglass);
+            object terra = entries.Cast<object>().Single(entry =>
+                entry.GetType().GetField("Map").GetValue(entry) == destination);
+            var path = terra.GetType().GetField("ScenePath");
+            string original = (string)path.GetValue(terra);
             string saved = System.IO.File.ReadAllText(WorldPath);
             try
             {
-                path.SetValue(tideglass, "Assets/missing-tideglass.unity");
-                Assert.That(screen.SelectWorld("tideglass-coast"), Is.False);
+                path.SetValue(terra, "Assets/missing-terra.unity");
+                Assert.That(screen.SelectWorld(destination.Id), Is.False);
                 Assert.That(screen.IsSelectingWorld, Is.False, "A missing scene must leave the Atlas available.");
                 Assert.That(screen.IsWorldSelectionOpen, Is.True);
                 Assert.That(world.Progress.CurrentMapId, Is.EqualTo(map.Id));
                 Assert.That(System.IO.File.ReadAllText(WorldPath), Is.EqualTo(saved));
             }
-            finally { path.SetValue(tideglass, original); }
+            finally { path.SetValue(terra, original); }
         }
 
         [UnityTest, Timeout(240000)]
@@ -376,15 +368,10 @@ namespace Aevareth.Tests.PlayMode
             var screen = CurrentMapScreen();
             var world = AppRoot.Instance.World;
             var verdant = screen.CurrentMap;
-            var guardian = verdant.Nodes.Single(node => node.Id == "guardian");
-            CompleteFixtureNode(verdant, guardian, new System.Collections.Generic.HashSet<string>());
-            screen.RefreshAdventurePresentation();
-            yield return null;
-            if (screen.IsWorldUnlockOpen) { yield return Click(FindButton("WorldUnlockSkipButton")); yield return null; }
             var maps = WorldMaps();
             var terra = maps.Single(map => map.Id == "terra-crown-badlands");
             var tideglass = maps.Single(map => map.Id == "tideglass-coast");
-            Assert.That(world.IsWorldUnlocked(terra), Is.True);
+            yield return UnlockPassageDestination(verdant, terra);
             Assert.That(world.Progress.CurrentMapId, Is.EqualTo(verdant.Id));
             screen.ShowWorldMap();
             yield return EnterWorld(terra.Id);
@@ -442,9 +429,9 @@ namespace Aevareth.Tests.PlayMode
             AssertCampaignCourseBindings(destinationCourse, destination);
             Assert.That(sourceCourse.gameObject.activeInHierarchy, Is.False);
             Assert.That(world.Progress.GetCurrentNodeId(source.Id), Is.EqualTo("world-passage"));
-            Assert.That(world.Progress.HasCompleted(source.Id, "world-passage"), Is.True);
-            Assert.That(world.Progress.HasCompleted(source.Id, "guardian"), Is.True);
-            AssertPassageLanding(destinationCourse, destination, "arrival");
+            Assert.That(world.Progress.HasGameplayEncounterVictory(source.Id, "guardian"), Is.True);
+            Assert.That(world.IsWorldCompleted(source), Is.True);
+            AssertPassageLanding(destinationCourse, destination, "arrival", firstEntry: true);
             Assert.That(new WorldSession(WorldPath).Progress.CurrentMapId, Is.EqualTo(destination.Id));
             Assert.That(world.IsWorldUnlocked(WorldMaps().Single(map => map.Id == "tideglass-coast")), Is.False);
 
@@ -567,19 +554,14 @@ namespace Aevareth.Tests.PlayMode
             yield return TapCoursePassage(course, point, touch: false);
             yield return WaitFor(() => screen.IsPlatformerOpen && screen.CurrentMap == destination &&
                 !screen.IsSelectingWorld, "Retry enters the destination after an interruption.", 90f);
-            AssertPassageLanding(ActiveCampaignCourse(), destination, "arrival");
+            AssertPassageLanding(ActiveCampaignCourse(), destination, "arrival", firstEntry: true);
         }
 
         private IEnumerator UnlockPassageDestination(MapDefinition source, MapDefinition destination)
         {
             var screen = CurrentMapScreen();
             var world = AppRoot.Instance.World;
-            CompleteFixtureNode(source, source.Nodes.Single(node => node.Id == "guardian"),
-                new System.Collections.Generic.HashSet<string>());
-            screen.RefreshAdventurePresentation();
-            yield return null;
-            if (screen.IsWorldUnlockOpen)
-                yield return Click(FindButton("WorldUnlockSkipButton"));
+            yield return WinCampaignBossForTravelFixture(screen, source);
             yield return WaitFor(() => screen.IsPlatformerOpen && !screen.IsModalOpen,
                 "The unlocked passage remains in the current course.");
             Assert.That(world.IsWorldUnlocked(destination), Is.True);

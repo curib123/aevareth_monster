@@ -463,25 +463,29 @@ namespace Aevareth.Tests.PlayMode
 
         private IEnumerator PrepareLiveWorldUnlock()
         {
-            yield return OpenMap(legacyRoute:true);
-            var screen=CurrentMapScreen();
-            var session=AppRoot.Instance.World;
-            var map=screen.CurrentMap;
-            var guardian=map.Nodes.Single(node=>node.Trigger==NodeTrigger.Boss);
-            CompleteRequirements(map,guardian,new HashSet<string>());
-            MoveFixtureToNode(map,guardian);
-            yield return ReloadExploration();
-            screen=CurrentMapScreen();
-            // The loaded course can settle on a neighbouring checkpoint before this fixture runs.
-            MoveFixtureToNode(map,guardian);
-            Assert.That(session.VisitNode(map,guardian.Id,0),Is.EqualTo(NodeVisitResult.Battle),session.LastError);
-            Assert.That(session.ResolveEncounter(true,false),Is.True,session.LastError);
-            Assert.That(session.PendingWorldUnlock(WorldMaps()),Is.Not.Null);
-            var course=SceneComponent<PlatformerAdventureView>();
-            var motor=course.GetComponentInChildren<PlatformerMotor>();
-            yield return WaitFor(()=>motor.Grounded,"The checkpoint must settle on its authored platform before opening the reveal.");
+            // At the level cap, the boss result can be followed by the unlock reveal alone.
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion +
+                ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" +
+                MonsterGrowth.MaxExperience + "}]}");
+            yield return OpenMap(legacyRoute: true);
+            var screen = CurrentMapScreen();
+            var session = AppRoot.Instance.World;
+            var map = screen.CurrentMap;
+            var guardian = map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId);
+            var next = WorldMaps().Single(world => world.Id == "terra-crown-badlands");
+            yield return CompleteVerdantHuntFixture(map);
+            Assert.That(session.IsWorldUnlocked(next), Is.False, "The reveal must follow the Guardian victory.");
+
+            var course = ActiveCampaignCourse();
+            var point = course.GetComponentsInChildren<PlatformerStoryPoint>().Single(item => item.Matches(map.Id, guardian.Id));
+            Assert.That(point.RestoreCheckpoint(), Is.True, "The Guardian has an authored standing point.");
+            Physics2D.SyncTransforms();
             yield return new WaitForFixedUpdate();
+            var motor = course.GetComponentInChildren<PlatformerMotor>();
+            yield return WaitFor(() => motor.Grounded, "The checkpoint must settle on its authored platform before opening the reveal.");
             course.CourseCamera.GetComponent<PlatformerCamera>().SnapToTarget();
+            WinCampaignEncounterFixture(map, guardian);
+            Assert.That(session.PendingWorldUnlock(WorldMaps()), Is.SameAs(next));
             screen.RefreshAdventurePresentation();
             yield return null;
             Assert.That(screen.IsWorldUnlockOpen,Is.True);

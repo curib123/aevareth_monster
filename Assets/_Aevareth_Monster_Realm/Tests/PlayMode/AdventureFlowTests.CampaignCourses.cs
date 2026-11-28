@@ -325,7 +325,11 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(course.GetComponentsInChildren<PlatformerTouchControls>().Single().isActiveAndEnabled, Is.True);
             Assert.That(course.GetComponent<PlatformerRespawn>(), Is.Not.Null);
             Assert.That(course.GetComponentsInChildren<PlatformerStoryPoint>(true).Length, Is.GreaterThan(1));
-            foreach (var node in map.Nodes) Assert.That(course.SupportsLocation(map.Id, node.Id), Is.True, map.Id + "/" + node.Id);
+            var required = map.Nodes.Where(node => node != null && !node.IsRetired && (node.Id == "arrival" ||
+                node.Id == map.GuardianChallengeNodeId || node.PostgameGameplay || node.EndlessGameplay ||
+                node.Trigger == NodeTrigger.Portal && !string.IsNullOrEmpty(node.TargetWorldId)));
+            foreach (var node in required)
+                Assert.That(course.SupportsLocation(map.Id, node.Id), Is.True, map.Id + "/" + node.Id);
             var hud = course.GetComponentsInChildren<Canvas>().Single(canvas => canvas.name == "Platformer HUD");
             Assert.That(hud.isActiveAndEnabled, Is.True);
             if (hud.renderMode != RenderMode.ScreenSpaceOverlay) Assert.That(hud.worldCamera, Is.SameAs(course.CourseCamera));

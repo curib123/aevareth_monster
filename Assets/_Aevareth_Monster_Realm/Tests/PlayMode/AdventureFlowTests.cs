@@ -215,23 +215,20 @@ namespace Aevareth.Tests.PlayMode
             File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + MonsterGrowth.ExperienceForLevel(veteranLevel) + "}]}");
             yield return OpenMap(legacyRoute: true);
             MapDefinition grass = CurrentMapScreen().CurrentMap;
-            MapDefinition water = WorldMaps().Single(map => map.Element == MapElement.Water);
-            Assert.That(AppRoot.Instance.World.IsWorldUnlocked(water), Is.False);
-            MapNodeDefinition guardian = grass.Nodes.Single(node => node.Trigger == NodeTrigger.Boss);
-            CompleteRequirements(grass, guardian, new HashSet<string>());
-            MoveFixtureToNode(grass, guardian);
-            yield return ReloadExploration();
+            MapDefinition next = WorldMaps().Single(map => map.Id == "terra-crown-badlands");
+            Assert.That(AppRoot.Instance.World.IsWorldUnlocked(next), Is.False);
+            MapNodeDefinition guardian = grass.Nodes.Single(node => node.Id == grass.GuardianChallengeNodeId);
+            yield return CompleteVerdantHuntFixture(grass);
+            Assert.That(AppRoot.Instance.World.IsWorldUnlocked(next), Is.False, "The hunt still requires the Guardian victory.");
             yield return ReachCourseLocation(guardian);
-            yield return FinishTrainerIntroductionIfPresent();
-            yield return FinishStorySection();
-            yield return WaitForScene(BattlePath);
+            yield return EnterPilotBattle(guardian);
             Assert.That(CurrentBattleScreen().State.PlayerLevel, Is.EqualTo(veteranLevel));
             Assert.That(CurrentBattleScreen().State.EnemyLevel, Is.EqualTo(guardian.Level));
             yield return WinCurrentBattle();
             yield return FinishResultProgression();
             Assert.That(FindButton("BattleReturnButton").interactable, Is.True);
             Assert.That(AppRoot.Instance.World.IsWorldCompleted(grass), Is.True);
-            Assert.That(AppRoot.Instance.World.IsWorldUnlocked(water), Is.True);
+            Assert.That(AppRoot.Instance.World.IsWorldUnlocked(next), Is.True);
             yield return ReturnFromBattle();
             yield return WaitForScene(MapPath);
             if (CurrentMapScreen().IsWorldUnlockOpen)
@@ -241,15 +238,15 @@ namespace Aevareth.Tests.PlayMode
             }
             Assert.That(CurrentMapScreen().IsPlatformerOpen, Is.True);
             yield return OpenJourneyWorldSelection();
-            Assert.That(CurrentMapScreen().CanEnterPlatformerWorld(water), Is.True);
-            yield return EnterWorld(water.Id);
-            var waterCourse = ActiveCampaignCourse();
-            AssertCampaignCourseBindings(waterCourse, water);
+            Assert.That(CurrentMapScreen().CanEnterPlatformerWorld(next), Is.True);
+            yield return EnterWorld(next.Id);
+            var nextCourse = ActiveCampaignCourse();
+            AssertCampaignCourseBindings(nextCourse, next);
             var saved = new WorldSession(WorldPath);
-            Assert.That(saved.Progress.CurrentMapId, Is.EqualTo(water.Id));
-            Assert.That(saved.GetCurrentNode(water).Id, Is.EqualTo("arrival"));
-            Assert.That(saved.IsWorldUnlocked(water), Is.True);
-            yield return ChooseCampaignDestination(waterCourse, "Adventure");
+            Assert.That(saved.Progress.CurrentMapId, Is.EqualTo(next.Id));
+            Assert.That(saved.GetCurrentNode(next).Id, Is.EqualTo("arrival"));
+            Assert.That(saved.IsWorldUnlocked(next), Is.True);
+            yield return ChooseCampaignDestination(nextCourse, "Adventure");
             yield return EnterWorld(grass.Id);
             var returned = ActiveCampaignCourse();
             var motor = returned.GetComponentInChildren<PlatformerMotor>();
@@ -259,8 +256,9 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(CurrentMapScreen().IsModalOpen, Is.False);
             saved = new WorldSession(WorldPath);
             Assert.That(saved.Progress.HasCompleted(grass.Id, guardian.Id), Is.True);
+            Assert.That(saved.Progress.HasGameplayEncounterVictory(grass.Id, guardian.Id), Is.True);
             Assert.That(saved.IsWorldCompleted(grass), Is.True);
-            Assert.That(saved.GetCurrentNode(water).Id, Is.EqualTo("arrival"));
+            Assert.That(saved.GetCurrentNode(next).Id, Is.EqualTo("arrival"));
         }
 
         [UnityTest]
