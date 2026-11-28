@@ -204,9 +204,9 @@ namespace Aevareth.Editor
             new TutorialBeat { Kind = TutorialBeatKind.Say, Context = context, Lines = lines };
 
         private static TutorialBeat Point(TutorialContext context, string[] targets, TutorialContext expectContext = TutorialContext.Any,
-            TutorialExpectation expect = TutorialExpectation.None, bool optional = false, string fallback = null) =>
+            TutorialExpectation expect = TutorialExpectation.None, bool optional = false, string fallback = null, bool preferArrowFromLeft = false) =>
             new TutorialBeat { Kind = TutorialBeatKind.Point, Context = context, TargetIds = targets, ExpectContext = expectContext,
-                Expect = expect, Optional = optional, FallbackLine = fallback };
+                Expect = expect, Optional = optional, FallbackLine = fallback, PreferArrowFromLeft = preferArrowFromLeft };
 
         private static readonly string[] LeaveCommerce = { "commerce.dockHome", "commerce.close" };
 
@@ -280,7 +280,7 @@ namespace Aevareth.Editor
             new TutorialStepDefinition { Id = "continue", Beats = new[]
             {
                 Say(TutorialContext.Home, "Open Rewards to check your daily gifts and the weekly chest."),
-                Point(TutorialContext.Home, new[] { "home.rewards" }, TutorialContext.Rewards, optional: true),
+                Point(TutorialContext.Home, new[] { "home.rewards" }, TutorialContext.Rewards, optional: true, preferArrowFromLeft: true),
                 Say(TutorialContext.Rewards, "Daily claims advance your weekly chest. The calendar shows what you can claim and what you've collected."),
                 Point(TutorialContext.Rewards, new[] { "rewards.close" }, TutorialContext.Home, optional: true),
                 Say(TutorialContext.Home, "Visit Draw to browse the prizes and see the odds before you decide."),

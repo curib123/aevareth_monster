@@ -35921,41 +35921,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 'EXPLORE
-
-    Press Continue to follow the story. Talk opens an optional
-    conversation; Open claims a chest. Open the quest panel for Journal clues, Side
-    quests and guided Visits. Acknowledge a wild encounter to start battle. Progress
-    saves after completed interactions.
-
-
-    AT HOME
-
-    Put a companion to Sleep
-    at Home to recover HP over time. Wake it before battle. Open a monster''s artwork
-    for shared details, then Train for skills. Camps restore HP and move uses, and
-    resupply Prisms for free.
-
-
-    INVENTORY & SHOP
-
-    The bag shows owned items.
-    Confirm purchases to spend saved coins. Healing items target an eligible companion.
-
-
-    IN
-    BATTLE
-
-    Use up to four equipped skills, with finite uses. Accepted items
-    and Prism attempts take one turn. A wild monster is easier to capture at low
-    HP with a matching Prism. Cancelling the item
-    picker spends nothing.
-
-
-    CONTROLS
-
-    Arrows/controller move focus; Enter
-    confirms and Escape goes back. Mouse and touch work too.'
+  m_Text: "EXPLORE\nWalk the course and follow your objectives. Meet Wild monsters, open treasure chests and challenge the boss to unlock the next realm.\n\nAT HOME\nRest or wake companions in Sanctuary. Open the Codex to see skills, stats and evolution. Visit Rewards and Draw to check what's available.\n\nIN BATTLE\nSkills have limited uses. A living Wild monster is easier to catch at low HP. The bag shows each Prism's chance before you throw it.\n\nCONTROLS\nOn touch, tap a side to walk, hold to run, tap above to jump and swipe low to slide. On keyboard, use A/D, Shift, Space and Ctrl. Enter confirms and Escape goes back."
 --- !u!1 &7439968893769351437
 GameObject:
   m_ObjectHideFlags: 0

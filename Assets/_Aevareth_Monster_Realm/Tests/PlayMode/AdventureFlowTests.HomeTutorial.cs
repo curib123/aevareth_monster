@@ -74,7 +74,9 @@ namespace Aevareth.Tests.PlayMode
             // The arrow stands beside the control, never over it, and stays on screen.
             var anchor = (RectTransform)arrow.transform.Find("Anchor");
             Rect target = ScreenRect(arrow.Target), beside = ScreenRect(anchor);
-            Assert.That(beside.yMin >= target.yMax - 3f || beside.yMax <= target.yMin + 3f, Is.True, "The arrow does not cover " + targetName + ": target " + target + " arrow " + beside + " screen " + Screen.width + "x" + Screen.height + " pointsUp=" + arrow.PointsUp);
+            bool clear = arrow.PointsRight ? beside.xMax <= target.xMin + 3f :
+                beside.yMin >= target.yMax - 3f || beside.yMax <= target.yMin + 3f;
+            Assert.That(clear, Is.True, "The arrow does not cover " + targetName + ": target " + target + " arrow " + beside + " screen " + Screen.width + "x" + Screen.height + " pointsUp=" + arrow.PointsUp);
             Assert.That(new Rect(0, 0, Screen.width, Screen.height).Overlaps(beside), Is.True, targetName + ": arrow " + beside + " target " + target + " screen " + Screen.width + "x" + Screen.height + " pointsUp=" + arrow.PointsUp);
             Assert.That(TutorialDialogue().IsOpen, Is.False, "The dialogue is hidden while the arrow guides.");
             yield return Click(arrow.Target.GetComponent<Button>());

@@ -64,7 +64,7 @@ namespace Aevareth.UI
             }
         }
 #if UNITY_EDITOR
-        private const string HelpText="EXPLORE\nPress Continue to follow the story. Talk opens an optional conversation; Open claims a chest. Open the quest panel for Journal clues, Side quests and guided Visits. Acknowledge a wild encounter to start battle. Progress saves after completed interactions.\n\nAT HOME\nCompanions recover automatically. Open a monster's artwork for shared details, skills and growth. Camps restore HP and move uses, and resupply Prisms for free.\n\nINVENTORY & SHOP\nThe bag shows owned items. Confirm purchases to spend saved coins. Healing items target an eligible companion.\n\nIN BATTLE\nUse up to four equipped skills, with finite uses. Accepted items and Prism attempts take one turn. A wild monster is easier to capture at low HP with a matching Prism. Cancelling the item picker spends nothing.\n\nCONTROLS\nArrows/controller move focus; Enter confirms and Escape goes back. Mouse and touch work too.";
+        private const string HelpText = "EXPLORE\nWalk the course and follow your objectives. Meet Wild monsters, open treasure chests and challenge the boss to unlock the next realm.\n\nAT HOME\nRest or wake companions in Sanctuary. Open the Codex to see skills, stats and evolution. Visit Rewards and Draw to check what's available.\n\nIN BATTLE\nSkills have limited uses. A living Wild monster is easier to catch at low HP. The bag shows each Prism's chance before you throw it.\n\nCONTROLS\nOn touch, tap a side to walk, hold to run, tap above to jump and swipe low to slide. On keyboard, use A/D, Shift, Space and Ctrl. Enter confirms and Escape goes back.";
         private RectTransform _page;
         public void Author(CommerceUiTheme theme)
         {

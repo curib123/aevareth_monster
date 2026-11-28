@@ -95,7 +95,9 @@ namespace Aevareth.Tests.PlayMode
         {
             Rect screen = new Rect(0, 0, UnityEngine.Screen.width, UnityEngine.Screen.height);
             Rect arrowRect = Screen((RectTransform)arrow.transform.Find("Anchor")), targetRect = Screen(target);
-            Assert.That(arrowRect.yMin >= targetRect.yMax - 2f || arrowRect.yMax <= targetRect.yMin + 2f, Is.True, label + ": never covers the control. arrow=" + arrowRect + " target=" + targetRect);
+            bool clear = arrow.PointsRight ? arrowRect.xMax <= targetRect.xMin + 2f :
+                arrowRect.yMin >= targetRect.yMax - 2f || arrowRect.yMax <= targetRect.yMin + 2f;
+            Assert.That(clear, Is.True, label + ": never covers the control. arrow=" + arrowRect + " target=" + targetRect);
             Assert.That(arrowRect.xMin >= screen.xMin - 2f && arrowRect.xMax <= screen.xMax + 2f, Is.True, label + ": stays within the screen width. arrow=" + arrowRect);
             Assert.That(arrowRect.yMin >= screen.yMin - 2f && arrowRect.yMax <= screen.yMax + 2f, Is.True, label + ": stays within the screen height. arrow=" + arrowRect);
         }
@@ -125,6 +127,25 @@ namespace Aevareth.Tests.PlayMode
                         Object.Destroy(target.gameObject);
                     }
                 }
+        }
+
+        [UnityTest] public IEnumerator ArrowCanPreferFromLeftAndFallBackAboveNearTheLeftEdge()
+        {
+            var canvas = NewCanvas("Arrow Preference", RenderMode.ScreenSpaceOverlay, new Vector2(1080, 1920), out _);
+            var arrow = NewArrow(canvas);
+            var target = NewTarget(canvas, new Vector2(.75f, .5f), new Vector2(100f, 80f));
+            arrow.Show(target, preferFromLeft: true);
+            yield return Settle(arrow);
+            Assert.That(arrow.PointsRight, Is.True);
+            AssertBeside(arrow, target, "Preferred placement to the left of the button");
+            Assert.That(((RectTransform)arrow.transform.Find("Anchor")).localEulerAngles.z, Is.EqualTo(90f).Within(.1f));
+
+            target.anchorMin = target.anchorMax = new Vector2(.08f, .5f);
+            yield return null;
+            yield return null;
+            Assert.That(arrow.PointsRight, Is.False);
+            Assert.That(arrow.PointsUp, Is.False);
+            AssertBeside(arrow, target, "Vertical fallback beside the left edge");
         }
 
         [UnityTest] public IEnumerator ArrowFollowsAMovingTargetAndAnotherCanvasScale()

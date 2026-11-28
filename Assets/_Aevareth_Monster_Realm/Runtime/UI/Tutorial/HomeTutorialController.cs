@@ -258,7 +258,7 @@ namespace Aevareth.UI
                 {
                     unavailable = offContext = 0f;
                     Watch(button);
-                    _arrow.Show(rect);
+                    _arrow.Show(rect, beat.PreferArrowFromLeft);
                 }
                 else
                 {

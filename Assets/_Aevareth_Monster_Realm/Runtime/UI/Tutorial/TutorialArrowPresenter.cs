@@ -29,14 +29,15 @@ namespace Aevareth.UI
         private float _visibility;
         private float _clock;
         private bool _wanted;
-        private bool _pointsDown = true;
+        private bool _preferFromLeft;
         private bool _wasShown;
         private readonly Vector3[] _corners = new Vector3[4];
 
         public bool IsShowing => _wanted;
         public RectTransform Target => _target;
-        /// <summary>The arrow is currently pointing from below the target (the target is near the top edge).</summary>
-        public bool PointsUp => !_pointsDown;
+        /// <summary>The arrow is currently pointing from below the target.</summary>
+        public bool PointsUp { get; private set; }
+        public bool PointsRight { get; private set; }
         public float Visibility => _visibility;
 
         private void Awake()
@@ -47,11 +48,14 @@ namespace Aevareth.UI
         }
 
         /// <summary>Starts highlighting the target. Re-showing the same target keeps its animation phase.</summary>
-        public void Show(RectTransform target)
+        public void Show(RectTransform target) => Show(target, false);
+
+        public void Show(RectTransform target, bool preferFromLeft)
         {
             if (target == null) { Hide(); return; }
-            bool changed = _target != target || !_wanted;
+            bool changed = _target != target || _preferFromLeft != preferFromLeft || !_wanted;
             _target = target;
+            _preferFromLeft = preferFromLeft;
             _wanted = true;
             if (changed)
             {
@@ -139,17 +143,30 @@ namespace Aevareth.UI
             Rect safe = SafeRect(rootCanvas, localCamera);
             Vector2 size = _anchor.rect.size * _anchor.localScale.y;
             float half = size.x * .5f;
-            float x = Mathf.Clamp((min.x + max.x) * .5f, safe.xMin + _edgeMargin + half, safe.xMax - _edgeMargin - half);
-            float above = max.y + _gap + size.y + _bobAmplitude;
-            _pointsDown = above <= safe.yMax - _edgeMargin;
-            float y = _pointsDown ? max.y + _gap + _bobAmplitude : min.y - _gap - _bobAmplitude;
+            float gap = _gap + _bobAmplitude;
+            PointsRight = _preferFromLeft && min.x - gap - size.y >= safe.xMin + _edgeMargin;
+            PointsUp = false;
+            float rotation = 90f;
+            Vector2 tip;
+            if (PointsRight)
+            {
+                float y = Mathf.Clamp((min.y + max.y) * .5f, safe.yMin + _edgeMargin + half, safe.yMax - _edgeMargin - half);
+                tip = new Vector2(min.x - gap, y);
+            }
+            else
+            {
+                float x = Mathf.Clamp((min.x + max.x) * .5f, safe.xMin + _edgeMargin + half, safe.xMax - _edgeMargin - half);
+                float above = max.y + _gap + size.y + _bobAmplitude;
+                PointsUp = above > safe.yMax - _edgeMargin;
+                rotation = PointsUp ? 180f : 0f;
+                tip = new Vector2(x, PointsUp ? min.y - gap : max.y + gap);
+            }
 
             _anchor.anchorMin = _anchor.anchorMax = _root.pivot;
-            // The pivot is always the arrow tip. Authored artwork points down; below the target the whole arrow is
-            // flipped about its tip, so the tip stays next to the control and the body extends away from it.
+            // The authored arrow points down. Rotate around the tip so it always stays beside the control.
             _anchor.pivot = new Vector2(.5f, 0f);
-            _anchor.localRotation = Quaternion.Euler(0f, 0f, _pointsDown ? 0f : 180f);
-            _anchor.anchoredPosition = new Vector2(x, y);
+            _anchor.localRotation = Quaternion.Euler(0f, 0f, rotation);
+            _anchor.anchoredPosition = tip;
         }
 
         private Rect SafeRect(Canvas canvas, Camera camera)

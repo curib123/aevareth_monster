@@ -36,6 +36,8 @@ namespace Aevareth.UI
         public TutorialExpectation Expect = TutorialExpectation.None;
         [Tooltip("Point: skipped when no target is available instead of waiting for one.")]
         public bool Optional;
+        [Tooltip("Point: place the arrow to the left of the control when the safe area has room.")]
+        public bool PreferArrowFromLeft;
         [Tooltip("Point: said, then the beat is skipped, when the required target stays unavailable.")]
         [TextArea(2, 4)] public string FallbackLine;
     }

@@ -46,6 +46,8 @@ namespace Aevareth.Tests.EditMode
             }) Assert.That(all, Does.Contain(required));
             Assert.That(sequence.Steps.Single(step => step.Id == "wake").Applies, Is.EqualTo(TutorialStepCondition.OnlyWhileMonsterSleeping));
             Assert.That(sequence.Steps.Last().Beats.Last().Expect, Is.EqualTo(TutorialExpectation.NavigationStarted));
+            var fromLeft = sequence.Steps.SelectMany(step => step.Beats).Single(beat => beat.PreferArrowFromLeft);
+            Assert.That(fromLeft.TargetIds, Is.EqualTo(new[] { "home.rewards" }));
             Assert.That(sequence.Steps.Length, Is.LessThanOrEqualTo(Aevareth.Core.JourneyProfile.MaxHomeTutorialStep));
         }
 
