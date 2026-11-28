@@ -21,9 +21,15 @@ MonoBehaviour:
   RequiredWorldNodeId: 
   CampaignCompletionNodeId: world-passage
   CampaignGuardianNodeId: guardian
+  GuardianChallengeNodeId: guardian
   IsEndless: 0
+  OverrideGameplayPopulation: 0
+  GameplayPopulationOverride:
+    WildCount: 0
+    TrainerCount: 0
+    ChestCount: 0
   Element: 0
-  ConvergingElements:
+  ConvergingElements: 
   Accent: {r: 0.42, g: 0.95, b: 0.61, a: 1}
   MapArt: {fileID: 21300000, guid: 13f5c1ad70b3c4a4baf140852cd6f9e0, type: 3}
   ExplorationArt: {fileID: 21300000, guid: 13f5c1ad70b3c4a4baf140852cd6f9e0, type: 3}
@@ -89,6 +95,12 @@ MonoBehaviour:
     Position: {x: 0.5069075, y: 0.11602871}
     FieldPosition: {x: 0.5069075, y: 0.11602871}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -99,6 +111,8 @@ MonoBehaviour:
     - roaming-wild-1
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 10
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -115,19 +129,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: keeper
     Title: Lira's Plea
     Position: {x: 0.48884165, y: 0.17165072}
     FieldPosition: {x: 0.48884165, y: 0.17165072}
     Trigger: 1
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -138,6 +163,8 @@ MonoBehaviour:
     - adv-concord-epilogue
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -154,19 +181,30 @@ MonoBehaviour:
     Dialogue: Welcome back, {player}! Thank you again for helping Verdant Reach.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: wild-meadow
     Title: The Restless Monster
     Position: {x: 0.5069075, y: 0.33492824}
     FieldPosition: {x: 0.5069075, y: 0.33492824}
     Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -178,6 +216,8 @@ MonoBehaviour:
     - roaming-wild-2
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -194,21 +234,32 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool:
     - {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
     - {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: traveler
     Title: Wanderer's Rest
     Position: {x: 0.7970244, y: 0.34210527}
     FieldPosition: {x: 0.7970244, y: 0.34210527}
     Trigger: 1
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -217,6 +268,8 @@ MonoBehaviour:
     - crossroads
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -234,19 +287,30 @@ MonoBehaviour:
       Monsters that belong to trainers already have homes, so never capture those!'
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: sparring
     Title: Forest Clearing
     Position: {x: 0.2869288, y: 0.42822966}
     FieldPosition: {x: 0.2869288, y: 0.42822966}
     Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -256,6 +320,8 @@ MonoBehaviour:
     - adv-camp-sparring
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -272,19 +338,30 @@ MonoBehaviour:
     Dialogue: Want a friendly match? Show me what your monster can do!
     TrainerMonster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 4
     DifficultyTier: 1
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: wild-ruins
     Title: Ancient Grove
     Position: {x: 0.50478214, y: 0.6883971}
     FieldPosition: {x: 0.50478214, y: 0.6883971}
     Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -301,6 +378,8 @@ MonoBehaviour:
     - roaming-wild-8
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -317,21 +396,32 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool:
     - {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
     - {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 9
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: sentinel
     Title: Verdant Shrine
     Position: {x: 0.21360256, y: 0.79066986}
     FieldPosition: {x: 0.21360256, y: 0.79066986}
     Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -342,6 +432,8 @@ MonoBehaviour:
     - adv-camp-rival
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -363,19 +455,30 @@ MonoBehaviour:
       Level: 10
     - Monster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
       Level: 8
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 10
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 3
     DifficultyTier: 1
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: shrine
     Title: Skyward Chapel
     Position: {x: 0.23591924, y: 0.8385168}
     FieldPosition: {x: 0.23591924, y: 0.8385168}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -386,6 +489,8 @@ MonoBehaviour:
     - adv-grove-boundary-resolution
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 10
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -402,19 +507,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: guardian
     Title: The Crown Guardian
     Position: {x: 0.19447397, y: 0.8863636}
     FieldPosition: {x: 0.19447397, y: 0.8863636}
     Trigger: 4
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds:
@@ -431,6 +547,8 @@ MonoBehaviour:
     - adv-concord-tower-11-camp
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 250
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -447,19 +565,30 @@ MonoBehaviour:
     Dialogue: The dark light hurts... I can't think! Please help me!
     TrainerMonster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 12
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 4
     DifficultyTier: 1
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: path-brook
     Title: Fernbrook Path
     Position: {x: 0.5069075, y: 0.24940191}
     FieldPosition: {x: 0.5069075, y: 0.24940191}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -470,6 +599,8 @@ MonoBehaviour:
     - adv-lost-cartographer-evidence
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 10
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -486,19 +617,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: path-bridge
     Title: Willow Bridge
     Position: {x: 0.50371945, y: 0.41267943}
     FieldPosition: {x: 0.50371945, y: 0.41267943}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -508,6 +650,8 @@ MonoBehaviour:
     - trail-path-bridge-wild-canopy-1
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 10
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -524,19 +668,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: wild-canopy
     Title: Canopy Hollow
     Position: {x: 0.50371945, y: 0.47069377}
     FieldPosition: {x: 0.50371945, y: 0.47069377}
     Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -545,6 +700,8 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-1
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -561,21 +718,32 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool:
     - {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
     - {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: lorekeeper
     Title: Lira's Thanks
     Position: {x: 0.522848, y: 0.5771531}
     FieldPosition: {x: 0.522848, y: 0.5771531}
     Trigger: 1
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -588,6 +756,8 @@ MonoBehaviour:
     - adv-legendary-invitation
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -604,19 +774,30 @@ MonoBehaviour:
     Dialogue: Welcome back, {player}! Thank you again for helping Verdant Reach.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: path-rise
     Title: Mossy Rise
     Position: {x: 0.18916047, y: 0.7200957}
     FieldPosition: {x: 0.18916047, y: 0.7200957}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -625,6 +806,8 @@ MonoBehaviour:
     - trail-sentinel-path-rise-1
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 10
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -641,19 +824,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: villager
     Title: Birchside Neighbor
     Position: {x: 0.76620615, y: 0.63098085}
     FieldPosition: {x: 0.76620615, y: 0.63098085}
     Trigger: 1
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -662,6 +856,8 @@ MonoBehaviour:
     - lorekeeper
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -678,19 +874,30 @@ MonoBehaviour:
     Dialogue: Hello, {player}! What a lovely day for a walk. Take your time!
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: rival
     Title: Ranger's Challenge
     Position: {x: 0.47290117, y: 0.80083734}
     FieldPosition: {x: 0.47290117, y: 0.80083734}
     Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds:
@@ -701,6 +908,8 @@ MonoBehaviour:
     - adv-camp-rival
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -723,19 +932,30 @@ MonoBehaviour:
       Level: 4
     - Monster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
       Level: 4
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 8
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 1
     DifficultyTier: 1
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: crossroads
     Title: Foxglove Crossroads
     Position: {x: 0.805526, y: 0.3881579}
     FieldPosition: {x: 0.805526, y: 0.3881579}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -745,6 +965,8 @@ MonoBehaviour:
     - treasure-hollow
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 10
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -761,19 +983,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: treasure-hollow
     Title: Foxfire Cache
     Position: {x: 0.78852284, y: 0.46889952}
     FieldPosition: {x: 0.78852284, y: 0.46889952}
     Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -781,6 +1014,8 @@ MonoBehaviour:
     - crossroads
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 75
     UseCustomTreasureRewards: 1
     TreasureRewards:
@@ -801,19 +1036,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: heart-tree
     Title: The Hollow Heart
     Position: {x: 0.5302869, y: 0.8863636}
     FieldPosition: {x: 0.5302869, y: 0.8863636}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -823,6 +1069,8 @@ MonoBehaviour:
     - adv-camp-root-warden
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 10
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -839,19 +1087,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: root-warden
     Title: Warden of the Hidden Root
     Position: {x: 0.34962806, y: 0.8199761}
     FieldPosition: {x: 0.34962806, y: 0.8199761}
     Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 1
     PrerequisiteNodeIds:
@@ -862,6 +1121,8 @@ MonoBehaviour:
     - adv-camp-root-warden
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 100
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -887,19 +1148,30 @@ MonoBehaviour:
       Level: 6
     - Monster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
       Level: 6
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 18
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 1
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: hidden-root
     Title: Lanternroot Sanctuary
     Position: {x: 0.16790648, y: 0.9222488}
     FieldPosition: {x: 0.16790648, y: 0.9222488}
     Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 1
     PrerequisiteNodeIds:
@@ -908,6 +1180,8 @@ MonoBehaviour:
     - root-warden
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 120
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -925,19 +1199,30 @@ MonoBehaviour:
       sea beacon again.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: world-passage
     Title: Terra Crown Badlands
     Position: {x: 0.90541977, y: 0.86423445}
     FieldPosition: {x: 0.90541977, y: 0.86423445}
     Trigger: 6
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -945,6 +1230,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 10
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -961,19 +1248,30 @@ MonoBehaviour:
     Dialogue: Follow the lantern road to Tideglass Coast. Good luck, {player}!
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-keeper-path-brook-1
     Title: 'The Refuge Beneath the Roots: The Evidence'
     Position: {x: 0.5068567, y: 0.19620422}
     FieldPosition: {x: 0.5068567, y: 0.19620422}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -983,6 +1281,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-ranger-network-witness
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -999,19 +1299,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-main-1
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-keeper-path-brook-2
     Title: The Blocked Spring
     Position: {x: 0.5048526, y: 0.22280194}
     FieldPosition: {x: 0.5048526, y: 0.22280194}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1024,6 +1335,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-willow-refuge-witness
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1040,19 +1353,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-meadow-path-brook-1
     Title: Shelter before wild meadow
     Position: {x: 0.5047033, y: 0.29214022}
     FieldPosition: {x: 0.5047033, y: 0.29214022}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1061,6 +1385,8 @@ MonoBehaviour:
     - path-brook
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1077,19 +1403,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-camp-wild-meadow
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-meadow-path-bridge-1
     Title: 'The Refuge Beneath the Roots: The Mechanism'
     Position: {x: 0.49489272, y: 0.36028764}
     FieldPosition: {x: 0.49489272, y: 0.36028764}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1100,6 +1437,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-witness
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1116,19 +1455,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-main-3
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-meadow-path-bridge-2
     Title: Mossy Trail
     Position: {x: 0.50430113, y: 0.38623336}
     FieldPosition: {x: 0.50430113, y: 0.38623336}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1137,6 +1487,8 @@ MonoBehaviour:
     - path-bridge
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1153,19 +1505,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-ruins-lorekeeper-1
     Title: Shelter before wild ruins
     Position: {x: 0.49468285, y: 0.66623}
     FieldPosition: {x: 0.49468285, y: 0.66623}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1174,6 +1537,8 @@ MonoBehaviour:
     - trail-wild-ruins-lorekeeper-2
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1190,19 +1555,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-camp-wild-ruins
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-ruins-lorekeeper-2
     Title: Mossy Trail
     Position: {x: 0.5049801, y: 0.64425653}
     FieldPosition: {x: 0.5049801, y: 0.64425653}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1211,6 +1587,8 @@ MonoBehaviour:
     - trail-wild-ruins-lorekeeper-3
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1227,19 +1605,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-ruins-lorekeeper-3
     Title: Rootway
     Position: {x: 0.51650965, y: 0.6223116}
     FieldPosition: {x: 0.51650965, y: 0.6223116}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1248,6 +1637,8 @@ MonoBehaviour:
     - trail-wild-ruins-lorekeeper-4
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1264,19 +1655,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-ruins-lorekeeper-4
     Title: Woodland Clearing
     Position: {x: 0.52362984, y: 0.60003304}
     FieldPosition: {x: 0.52362984, y: 0.60003304}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1285,6 +1687,8 @@ MonoBehaviour:
     - lorekeeper
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1301,19 +1705,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-ruins-path-rise-1
     Title: 'The Refuge Beneath the Roots: The Last Promise'
     Position: {x: 0.38917476, y: 0.6767393}
     FieldPosition: {x: 0.38917476, y: 0.6767393}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1322,6 +1737,8 @@ MonoBehaviour:
     - trail-wild-ruins-path-rise-2
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1338,19 +1755,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-main-5
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-ruins-path-rise-2
     Title: Mossy Trail
     Position: {x: 0.27119136, y: 0.67755735}
     FieldPosition: {x: 0.27119136, y: 0.67755735}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1359,6 +1787,8 @@ MonoBehaviour:
     - path-rise
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1375,19 +1805,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-sentinel-path-rise-1
     Title: Shelter before sentinel
     Position: {x: 0.16813277, y: 0.7577652}
     FieldPosition: {x: 0.16813277, y: 0.7577652}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1396,6 +1837,8 @@ MonoBehaviour:
     - path-rise
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1412,19 +1855,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-camp-sentinel
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-sentinel-shrine-1
     Title: Fern Walk
     Position: {x: 0.21439148, y: 0.80721086}
     FieldPosition: {x: 0.21439148, y: 0.80721086}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1433,6 +1887,8 @@ MonoBehaviour:
     - trail-sentinel-shrine-2
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1449,19 +1905,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-sentinel-shrine-2
     Title: Mossy Trail
     Position: {x: 0.22931364, y: 0.8217874}
     FieldPosition: {x: 0.22931364, y: 0.8217874}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1470,6 +1937,8 @@ MonoBehaviour:
     - shrine
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1486,19 +1955,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-shrine-guardian-1
     Title: Shelter before guardian
     Position: {x: 0.22002567, y: 0.86327684}
     FieldPosition: {x: 0.22002567, y: 0.86327684}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1507,6 +1987,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1523,19 +2005,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-camp-guardian
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-path-bridge-wild-canopy-1
     Title: Shelter before wild canopy
     Position: {x: 0.503564, y: 0.44167915}
     FieldPosition: {x: 0.503564, y: 0.44167915}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1544,6 +2037,8 @@ MonoBehaviour:
     - wild-canopy
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1560,19 +2055,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-camp-wild-canopy
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-canopy-lorekeeper-1
     Title: 'The Refuge Beneath the Roots: The Shared Resolution'
     Position: {x: 0.50461566, y: 0.4949048}
     FieldPosition: {x: 0.50461566, y: 0.4949048}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1582,6 +2088,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-conclusion
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1598,19 +2106,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-main-4
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-canopy-lorekeeper-2
     Title: Mossy Trail
     Position: {x: 0.49476868, y: 0.5182976}
     FieldPosition: {x: 0.49476868, y: 0.5182976}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1619,6 +2138,8 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-3
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1635,19 +2156,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-canopy-lorekeeper-3
     Title: Rootway
     Position: {x: 0.48393697, y: 0.54170483}
     FieldPosition: {x: 0.48393697, y: 0.54170483}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1656,6 +2188,8 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-4
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1672,19 +2206,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-canopy-lorekeeper-4
     Title: Woodland Clearing
     Position: {x: 0.48822853, y: 0.5627722}
     FieldPosition: {x: 0.48822853, y: 0.5627722}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1693,6 +2238,8 @@ MonoBehaviour:
     - lorekeeper
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1709,19 +2256,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-camp-sparring
     Title: Shelter before sparring
     Position: {x: 0.505937, y: 0.2577771}
     FieldPosition: {x: 0.505937, y: 0.2577771}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1730,6 +2288,8 @@ MonoBehaviour:
     - sparring
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1746,19 +2306,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-camp-sparring
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-camp-rival
     Title: Shelter before rival
     Position: {x: 0.19668724, y: 0.712927}
     FieldPosition: {x: 0.19668724, y: 0.712927}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1767,6 +2338,8 @@ MonoBehaviour:
     - rival
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1783,19 +2356,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-camp-rival
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-camp-root-warden
     Title: Shelter before root warden
     Position: {x: 0.5082252, y: 0.85213643}
     FieldPosition: {x: 0.5082252, y: 0.85213643}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1804,6 +2388,8 @@ MonoBehaviour:
     - root-warden
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1820,19 +2406,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-camp-root-warden
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-route-a
     Title: Reach Fern Refuge first
     Position: {x: 0.50404906, y: 0.28291243}
     FieldPosition: {x: 0.50404906, y: 0.28291243}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1840,6 +2437,8 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1856,7 +2455,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-route-a
     AdventureRequiredFlags:
@@ -1864,12 +2468,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-route-b
     Title: Stabilize Willow Bridge first
     Position: {x: 0.5058931, y: 0.31646824}
     FieldPosition: {x: 0.5058931, y: 0.31646824}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1877,6 +2487,8 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1893,7 +2505,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-route-b
     AdventureRequiredFlags:
@@ -1901,12 +2518,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-ranger-network-witness
     Title: 'Act I: The Rangers'' Broken Circle: Hear the Witness'
     Position: {x: 0.5051076, y: 0.26493502}
     FieldPosition: {x: 0.5051076, y: 0.26493502}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1915,6 +2538,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-ranger-network-record
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1931,7 +2556,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-ranger-network-witness
     AdventureRequiredFlags:
@@ -1939,12 +2569,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-ranger-network-record
     Title: 'Act I: The Rangers'' Broken Circle: Inspect the Independent Record'
     Position: {x: 0.49037498, y: 0.16359651}
     FieldPosition: {x: 0.49037498, y: 0.16359651}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1953,6 +2589,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-ranger-network-approach
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1969,7 +2607,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-ranger-network-record
     AdventureRequiredFlags:
@@ -1977,12 +2620,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-ranger-network-approach
     Title: 'Act I: The Rangers'' Broken Circle: Choose Your Investigation'
     Position: {x: 0.5054397, y: 0.23040193}
     FieldPosition: {x: 0.5054397, y: 0.23040193}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1991,6 +2640,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-ranger-network-mechanism
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2007,7 +2658,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-ranger-network-approach
     AdventureRequiredFlags:
@@ -2015,12 +2671,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-ranger-network-mechanism
     Title: 'Act I: The Rangers'' Broken Circle: Restore the Working Mechanism'
     Position: {x: 0.50375754, y: 0.27658486}
     FieldPosition: {x: 0.50375754, y: 0.27658486}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2030,6 +2692,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-ranger-network-trial-a-camp
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2046,7 +2710,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-ranger-network-mechanism
     AdventureRequiredFlags:
@@ -2054,12 +2723,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-ranger-network-dispute
     Title: 'Act I: The Rangers'' Broken Circle: Test the Contradiction'
     Position: {x: 0.50592005, y: 0.3115857}
     FieldPosition: {x: 0.50592005, y: 0.3115857}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2069,6 +2744,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-ranger-network-trial-a
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2085,7 +2762,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-ranger-network-dispute
     AdventureRequiredFlags:
@@ -2094,12 +2776,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-ranger-network-action
     Title: 'Act I: The Rangers'' Broken Circle: Act on the Finding'
     Position: {x: 0.5051278, y: 0.24064814}
     FieldPosition: {x: 0.5051278, y: 0.24064814}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2108,6 +2796,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-ranger-network-balance
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2124,7 +2814,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-ranger-network-action
     AdventureRequiredFlags:
@@ -2132,12 +2827,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-ranger-network-balance
     Title: 'Act I: The Rangers'' Broken Circle: Protect the Next Traveler'
     Position: {x: 0.49412858, y: 0.17865182}
     FieldPosition: {x: 0.49412858, y: 0.17865182}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2147,6 +2848,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-ranger-network-trial-b-camp
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2163,7 +2866,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-ranger-network-balance
     AdventureRequiredFlags:
@@ -2171,12 +2879,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-ranger-network-conclusion
     Title: 'Act I: The Rangers'' Broken Circle: The Lasting Resolution'
     Position: {x: 0.49773124, y: 0.14385188}
     FieldPosition: {x: 0.49773124, y: 0.14385188}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2186,6 +2900,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-ranger-network-trial-b
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2202,7 +2918,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-ranger-network-conclusion
     AdventureRequiredFlags:
@@ -2211,12 +2932,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-ranger-network-trial-a-camp
     Title: 'Act I: The Rangers'' Broken Circle: Trial Shelter'
     Position: {x: 0.49755925, y: 0.18319483}
     FieldPosition: {x: 0.49755925, y: 0.18319483}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2225,6 +2952,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-ranger-network-trial-a
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2241,7 +2970,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-ranger-network-trial-a-camp
     AdventureRequiredFlags:
@@ -2249,12 +2983,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-ranger-network-trial-a
     Title: 'Act I: The Rangers'' Broken Circle: The Mechanism Keeper''s Trial'
     Position: {x: 0.5016724, y: 0.136064}
     FieldPosition: {x: 0.5016724, y: 0.136064}
     Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2263,6 +3003,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-ranger-network-dispute
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 45
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2279,7 +3021,12 @@ MonoBehaviour:
     Dialogue: Let's test your team on the lookout path. Ready?
     TrainerMonster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 3
     AdventureId: 
     AdventureRequiredFlags:
@@ -2287,12 +3034,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 1
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-ranger-network-trial-b-camp
     Title: 'Act I: The Rangers'' Broken Circle: Trial Shelter'
     Position: {x: 0.30171177, y: 0.42822963}
     FieldPosition: {x: 0.30171177, y: 0.42822963}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2301,6 +3054,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-ranger-network-trial-b
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2317,7 +3072,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-ranger-network-trial-b-camp
     AdventureRequiredFlags:
@@ -2325,12 +3085,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-ranger-network-trial-b
     Title: Neri's Clue
     Position: {x: 0.50448126, y: 0.27033982}
     FieldPosition: {x: 0.50448126, y: 0.27033982}
     Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2339,6 +3105,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-ranger-network-conclusion
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2355,19 +3123,30 @@ MonoBehaviour:
     Dialogue: A good helper keeps promises. Show me yours!
     TrainerMonster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 4
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 2
     DifficultyTier: 1
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-willow-refuge-witness
     Title: 'Act II: The Willow Refuge Hearing: Hear the Witness'
     Position: {x: 0.5547592, y: 0.33623555}
     FieldPosition: {x: 0.5547592, y: 0.33623555}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2376,6 +3155,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-willow-refuge-record
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2392,7 +3173,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-willow-refuge-witness
     AdventureRequiredFlags:
@@ -2400,12 +3186,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-willow-refuge-record
     Title: 'Act II: The Willow Refuge Hearing: Inspect the Independent Record'
     Position: {x: 0.5060191, y: 0.29917714}
     FieldPosition: {x: 0.5060191, y: 0.29917714}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2414,6 +3206,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-willow-refuge-approach
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2430,7 +3224,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-willow-refuge-record
     AdventureRequiredFlags:
@@ -2438,12 +3237,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-willow-refuge-approach
     Title: 'Act II: The Willow Refuge Hearing: Choose Your Investigation'
     Position: {x: 0.61563593, y: 0.33789873}
     FieldPosition: {x: 0.61563593, y: 0.33789873}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2452,6 +3257,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-willow-refuge-mechanism
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2468,7 +3275,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-willow-refuge-approach
     AdventureRequiredFlags:
@@ -2476,12 +3288,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-willow-refuge-mechanism
     Title: 'Act II: The Willow Refuge Hearing: Restore the Working Mechanism'
     Position: {x: 0.66864127, y: 0.35321745}
     FieldPosition: {x: 0.66864127, y: 0.35321745}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2491,6 +3309,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-willow-refuge-trial-a-camp
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2507,7 +3327,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-willow-refuge-mechanism
     AdventureRequiredFlags:
@@ -2515,12 +3340,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-willow-refuge-dispute
     Title: 'Act II: The Willow Refuge Hearing: Test the Contradiction'
     Position: {x: 0.7885037, y: 0.34895593}
     FieldPosition: {x: 0.7885037, y: 0.34895593}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2530,6 +3361,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-willow-refuge-trial-a
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2546,7 +3379,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-willow-refuge-dispute
     AdventureRequiredFlags:
@@ -2555,12 +3393,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-willow-refuge-action
     Title: 'Act II: The Willow Refuge Hearing: Act on the Finding'
     Position: {x: 0.7269181, y: 0.36029086}
     FieldPosition: {x: 0.7269181, y: 0.36029086}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2569,6 +3413,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-willow-refuge-balance
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2585,7 +3431,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-willow-refuge-action
     AdventureRequiredFlags:
@@ -2593,12 +3444,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-willow-refuge-balance
     Title: 'Act II: The Willow Refuge Hearing: Protect the Next Traveler'
     Position: {x: 0.50661325, y: 0.2030271}
     FieldPosition: {x: 0.50661325, y: 0.2030271}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2608,6 +3465,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-willow-refuge-trial-b-camp
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2624,7 +3483,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-willow-refuge-balance
     AdventureRequiredFlags:
@@ -2632,12 +3496,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-willow-refuge-conclusion
     Title: 'Act II: The Willow Refuge Hearing: The Lasting Resolution'
     Position: {x: 0.81138945, y: 0.34436145}
     FieldPosition: {x: 0.81138945, y: 0.34436145}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2647,6 +3517,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-willow-refuge-trial-b
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2663,7 +3535,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-willow-refuge-conclusion
     AdventureRequiredFlags:
@@ -2672,12 +3549,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-willow-refuge-trial-a-camp
     Title: 'Act II: The Willow Refuge Hearing: Trial Shelter'
     Position: {x: 0.54115915, y: 0.335864}
     FieldPosition: {x: 0.54115915, y: 0.335864}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2686,6 +3569,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-willow-refuge-trial-a
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2702,7 +3587,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-willow-refuge-trial-a-camp
     AdventureRequiredFlags:
@@ -2710,12 +3600,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-willow-refuge-trial-a
     Title: 'Act II: The Willow Refuge Hearing: The Mechanism Keeper''s Trial'
     Position: {x: 0.60670245, y: 0.33765468}
     FieldPosition: {x: 0.60670245, y: 0.33765468}
     Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2724,6 +3620,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-willow-refuge-dispute
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 55
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2740,7 +3638,12 @@ MonoBehaviour:
     Dialogue: Muddy paws, big hearts! Ready for a battle?
     TrainerMonster: {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
     AdventureId: 
     AdventureRequiredFlags:
@@ -2748,12 +3651,18 @@ MonoBehaviour:
     Strategy: 1
     DifficultyTier: 1
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-willow-refuge-trial-b-camp
     Title: 'Act II: The Willow Refuge Hearing: Trial Shelter'
     Position: {x: 0.50481343, y: 0.124042824}
     FieldPosition: {x: 0.50481343, y: 0.124042824}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2762,6 +3671,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-willow-refuge-trial-b
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2778,7 +3689,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-willow-refuge-trial-b-camp
     AdventureRequiredFlags:
@@ -2786,12 +3702,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-willow-refuge-trial-b
     Title: 'Act II: The Willow Refuge Hearing: The Neighbor''s Changed Pattern'
     Position: {x: 0.6289484, y: 0.3416011}
     FieldPosition: {x: 0.6289484, y: 0.3416011}
     Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2800,6 +3722,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-willow-refuge-conclusion
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 55
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2818,7 +3742,12 @@ MonoBehaviour:
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
       Level: 5
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
     AdventureId: 
     AdventureRequiredFlags:
@@ -2826,12 +3755,18 @@ MonoBehaviour:
     Strategy: 3
     DifficultyTier: 1
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-hollow-witness-witness
     Title: 'Act III: The Hollow Heart''s Witness: Hear the Witness'
     Position: {x: 0.4569209, y: 0.4276316}
     FieldPosition: {x: 0.4569209, y: 0.4276316}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2840,6 +3775,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-record
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2856,7 +3793,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-hollow-witness-witness
     AdventureRequiredFlags:
@@ -2864,12 +3806,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-hollow-witness-record
     Title: 'Act III: The Hollow Heart''s Witness: Inspect the Independent Record'
     Position: {x: 0.39105392, y: 0.42798525}
     FieldPosition: {x: 0.39105392, y: 0.42798525}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2878,6 +3826,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-approach
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2894,7 +3844,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-hollow-witness-record
     AdventureRequiredFlags:
@@ -2902,12 +3857,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-hollow-witness-approach
     Title: 'Act III: The Hollow Heart''s Witness: Choose Your Investigation'
     Position: {x: 0.33155596, y: 0.42822963}
     FieldPosition: {x: 0.33155596, y: 0.42822963}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2916,6 +3877,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-mechanism
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2932,7 +3895,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-hollow-witness-approach
     AdventureRequiredFlags:
@@ -2940,12 +3908,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-hollow-witness-mechanism
     Title: 'Act III: The Hollow Heart''s Witness: Restore the Working Mechanism'
     Position: {x: 0.49603888, y: 0.35480806}
     FieldPosition: {x: 0.49603888, y: 0.35480806}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2955,6 +3929,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-trial-a-camp
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2971,7 +3947,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-hollow-witness-mechanism
     AdventureRequiredFlags:
@@ -2979,12 +3960,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-hollow-witness-dispute
     Title: 'Act III: The Hollow Heart''s Witness: Test the Contradiction'
     Position: {x: 0.5052016, y: 0.3038848}
     FieldPosition: {x: 0.5052016, y: 0.3038848}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2994,6 +3981,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-trial-a
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3010,7 +3999,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-hollow-witness-dispute
     AdventureRequiredFlags:
@@ -3019,12 +4013,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-hollow-witness-action
     Title: The Dark Fragment
     Position: {x: 0.3092424, y: 0.42822963}
     FieldPosition: {x: 0.3092424, y: 0.42822963}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3033,6 +4033,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-balance
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3049,19 +4051,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-hollow-witness-balance
     Title: 'Act III: The Hollow Heart''s Witness: Protect the Next Traveler'
     Position: {x: 0.36874527, y: 0.42822963}
     FieldPosition: {x: 0.36874527, y: 0.42822963}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3071,6 +4084,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-trial-b-camp
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3087,7 +4102,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-hollow-witness-balance
     AdventureRequiredFlags:
@@ -3095,12 +4115,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-hollow-witness-conclusion
     Title: 'Act III: The Hollow Heart''s Witness: The Lasting Resolution'
     Position: {x: 0.42822248, y: 0.42791858}
     FieldPosition: {x: 0.42822248, y: 0.42791858}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3110,6 +4136,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-trial-b
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3126,7 +4154,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-hollow-witness-conclusion
     AdventureRequiredFlags:
@@ -3135,12 +4168,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-hollow-witness-trial-a-camp
     Title: 'Act III: The Hollow Heart''s Witness: Trial Shelter'
     Position: {x: 0.40518397, y: 0.4278045}
     FieldPosition: {x: 0.40518397, y: 0.4278045}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3149,6 +4188,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-trial-a
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3165,7 +4206,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-hollow-witness-trial-a-camp
     AdventureRequiredFlags:
@@ -3173,12 +4219,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-hollow-witness-trial-a
     Title: 'Act III: The Hollow Heart''s Witness: The Mechanism Keeper''s Trial'
     Position: {x: 0.5043696, y: 0.39159602}
     FieldPosition: {x: 0.5043696, y: 0.39159602}
     Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3187,6 +4239,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-dispute
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 65
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3207,7 +4261,12 @@ MonoBehaviour:
       Level: 6
     - Monster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
       Level: 4
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 6
     AdventureId: 
     AdventureRequiredFlags:
@@ -3215,12 +4274,18 @@ MonoBehaviour:
     Strategy: 2
     DifficultyTier: 1
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-hollow-witness-trial-b-camp
     Title: 'Act III: The Hollow Heart''s Witness: Trial Shelter'
     Position: {x: 0.5053223, y: 0.21520253}
     FieldPosition: {x: 0.5053223, y: 0.21520253}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3229,6 +4294,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-trial-b
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3245,7 +4312,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-act-hollow-witness-trial-b-camp
     AdventureRequiredFlags:
@@ -3253,12 +4325,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-verdant-reach-act-hollow-witness-trial-b
     Title: 'Act III: The Hollow Heart''s Witness: The Neighbor''s Changed Pattern'
     Position: {x: 0.4919083, y: 0.15554231}
     FieldPosition: {x: 0.4919083, y: 0.15554231}
     Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3267,6 +4345,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-conclusion
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 65
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3287,7 +4367,12 @@ MonoBehaviour:
       Level: 7
     - Monster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
       Level: 5
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 7
     AdventureId: 
     AdventureRequiredFlags:
@@ -3295,12 +4380,18 @@ MonoBehaviour:
     Strategy: 4
     DifficultyTier: 1
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-lost-cartographer-evidence
     Title: Mend the washed-out boardwalk
     Position: {x: 0.5020589, y: 0.18915352}
     FieldPosition: {x: 0.5020589, y: 0.18915352}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3309,6 +4400,8 @@ MonoBehaviour:
     - adv-lost-cartographer-mechanism
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3325,19 +4418,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-local-boardwalk-offer
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-lost-cartographer-mechanism
     Title: Mend the washed-out boardwalk
     Position: {x: 0.50641376, y: 0.32325697}
     FieldPosition: {x: 0.50641376, y: 0.32325697}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3346,6 +4450,8 @@ MonoBehaviour:
     - adv-lost-cartographer-resolution
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3362,7 +4468,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-local-boardwalk
     AdventureRequiredFlags:
@@ -3370,12 +4481,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-lost-cartographer-resolution
     Title: 'The Map Beneath the Moss: Your Resolution'
     Position: {x: 0.5635022, y: 0.33647442}
     FieldPosition: {x: 0.5635022, y: 0.33647442}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3384,6 +4501,8 @@ MonoBehaviour:
     - lorekeeper
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3400,7 +4519,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-lost-cartographer-resolution
     AdventureRequiredFlags:
@@ -3408,12 +4532,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-grove-boundary-evidence
     Title: 'A Line Through the Grove: Evidence'
     Position: {x: 0.58623666, y: 0.5974851}
     FieldPosition: {x: 0.58623666, y: 0.5974851}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3422,6 +4552,8 @@ MonoBehaviour:
     - adv-grove-boundary-mechanism
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3438,19 +4570,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-grove-boundary-evidence
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-grove-boundary-mechanism
     Title: 'A Line Through the Grove: Test the Evidence'
     Position: {x: 0.6497037, y: 0.6072267}
     FieldPosition: {x: 0.6497037, y: 0.6072267}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3459,6 +4602,8 @@ MonoBehaviour:
     - adv-grove-boundary-resolution
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3475,7 +4620,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-grove-boundary-mechanism
     AdventureRequiredFlags:
@@ -3483,12 +4633,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-grove-boundary-resolution
     Title: 'A Line Through the Grove: Your Resolution'
     Position: {x: 0.7127592, y: 0.61777943}
     FieldPosition: {x: 0.7127592, y: 0.61777943}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3497,6 +4653,8 @@ MonoBehaviour:
     - shrine
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3513,7 +4671,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-grove-boundary-resolution
     AdventureRequiredFlags:
@@ -3521,12 +4684,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-legendary-trace
     Title: A New Trace in Verdant Reach
     Position: {x: 0.23195587, y: 0.8284792}
     FieldPosition: {x: 0.23195587, y: 0.8284792}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3534,6 +4703,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3550,7 +4721,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-legendary-trace
     AdventureRequiredFlags:
@@ -3558,12 +4734,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-legendary-invitation
     Title: An Invitation, Not a Claim
     Position: {x: 0.51073396, y: 0.63328224}
     FieldPosition: {x: 0.51073396, y: 0.63328224}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3571,6 +4753,8 @@ MonoBehaviour:
     - lorekeeper
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3587,7 +4771,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-legendary-invitation
     AdventureRequiredFlags:
@@ -3596,12 +4785,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-legendary-resolution
     Title: A Place for the Hidden Guardian
     Position: {x: 0.20339888, y: 0.7845444}
     FieldPosition: {x: 0.20339888, y: 0.7845444}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3609,6 +4804,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3625,7 +4822,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-legendary-resolution
     AdventureRequiredFlags:
@@ -3634,12 +4836,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-champion-camp
     Title: Champion's Rest
     Position: {x: 0.29256716, y: 0.83029836}
     FieldPosition: {x: 0.29256716, y: 0.83029836}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3648,6 +4856,8 @@ MonoBehaviour:
     - adv-champion
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3664,7 +4874,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-champion-camp
     AdventureRequiredFlags:
@@ -3672,12 +4887,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-champion
     Title: 'Verdant Reach: Champion''s Accord'
     Position: {x: 0.22890262, y: 0.84912956}
     FieldPosition: {x: 0.22890262, y: 0.84912956}
     Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3685,6 +4906,8 @@ MonoBehaviour:
     - adv-champion-camp
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3712,7 +4935,12 @@ MonoBehaviour:
       Level: 51
     - Monster: {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
       Level: 51
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 85
     AdventureId: 
     AdventureRequiredFlags:
@@ -3720,12 +4948,18 @@ MonoBehaviour:
     Strategy: 4
     DifficultyTier: 3
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-elite-camp
     Title: Hidden Trial Shelter
     Position: {x: 0.35888603, y: 0.81731987}
     FieldPosition: {x: 0.35888603, y: 0.81731987}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3734,6 +4968,8 @@ MonoBehaviour:
     - adv-elite
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3750,7 +4986,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-elite-camp
     AdventureRequiredFlags:
@@ -3758,12 +4999,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-elite
     Title: 'Verdant Reach: The Hidden Trial'
     Position: {x: 0.22367619, y: 0.8570346}
     FieldPosition: {x: 0.22367619, y: 0.8570346}
     Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3771,6 +5018,8 @@ MonoBehaviour:
     - adv-elite-camp
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3798,7 +5047,12 @@ MonoBehaviour:
       Level: 51
     - Monster: {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
       Level: 51
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 85
     AdventureId: 
     AdventureRequiredFlags:
@@ -3807,12 +5061,18 @@ MonoBehaviour:
     Strategy: 3
     DifficultyTier: 3
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-legendary-camp
     Title: Guardian Investigation Camp
     Position: {x: 0.16612835, y: 0.7497151}
     FieldPosition: {x: 0.16612835, y: 0.7497151}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3821,6 +5081,8 @@ MonoBehaviour:
     - adv-legendary
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3837,7 +5099,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: verdant-reach-legendary-camp
     AdventureRequiredFlags:
@@ -3845,12 +5112,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-legendary
     Title: The Hidden Guardian of Verdant Reach
     Position: {x: 0.22169957, y: 0.81269485}
     FieldPosition: {x: 0.22169957, y: 0.81269485}
     Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3858,6 +5131,8 @@ MonoBehaviour:
     - adv-legendary-camp
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 220
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3877,8 +5152,13 @@ MonoBehaviour:
       investigation without replacing its training.
     TrainerMonster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool:
     - {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 85
     AdventureId: 
     AdventureRequiredFlags:
@@ -3888,12 +5168,18 @@ MonoBehaviour:
     Strategy: 2
     DifficultyTier: 3
     CaptureResistance: 1.65
-    Legendary: 1
+    RequiresCapture: 1
   - Id: adv-concord-tower-01-camp
     Title: Tower 1 Rest Landing
     Position: {x: 0.41420245, y: 0.80388683}
     FieldPosition: {x: 0.41420245, y: 0.80388683}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3902,6 +5188,8 @@ MonoBehaviour:
     - adv-concord-tower-01
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3918,7 +5206,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: concord-tower-01-camp
     AdventureRequiredFlags:
@@ -3926,12 +5219,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-concord-tower-01
     Title: 'Concord Tower 1: Read the Opening'
     Position: {x: 0.23136386, y: 0.8534925}
     FieldPosition: {x: 0.23136386, y: 0.8534925}
     Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3939,6 +5238,8 @@ MonoBehaviour:
     - adv-concord-tower-01-camp
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 100
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3965,7 +5266,12 @@ MonoBehaviour:
       Level: 50
     - Monster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
       Level: 50
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 84
     AdventureId: 
     AdventureRequiredFlags:
@@ -3973,12 +5279,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 3
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-concord-tower-11-camp
     Title: Tower 11 Rest Landing
     Position: {x: 0.20418338, y: 0.7057482}
     FieldPosition: {x: 0.20418338, y: 0.7057482}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3987,6 +5299,8 @@ MonoBehaviour:
     - adv-concord-tower-11
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4003,7 +5317,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: concord-tower-11-camp
     AdventureRequiredFlags:
@@ -4011,12 +5330,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-concord-tower-11
     Title: 'Concord Tower 11: Read the Opening'
     Position: {x: 0.23522824, y: 0.84629464}
     FieldPosition: {x: 0.23522824, y: 0.84629464}
     Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -4024,6 +5349,8 @@ MonoBehaviour:
     - adv-concord-tower-11-camp
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 200
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4050,7 +5377,12 @@ MonoBehaviour:
       Level: 53
     - Monster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
       Level: 53
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 89
     AdventureId: 
     AdventureRequiredFlags:
@@ -4059,12 +5391,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 4
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-concord-epilogue
     Title: The Concord Comes Home
     Position: {x: 0.50674635, y: 0.3284423}
     FieldPosition: {x: 0.50674635, y: 0.3284423}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -4072,6 +5410,8 @@ MonoBehaviour:
     - keeper
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4088,20 +5428,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: secret-kodorei-canopy
     Title: Hidden Canopy
     Position: {x: 0.50478214, y: 0.6883971}
     FieldPosition: {x: 0.50478214, y: 0.6883971}
     Trigger: 0
     IsRetired: 1
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 1
     PrerequisiteNodeIds:
@@ -4109,6 +5459,8 @@ MonoBehaviour:
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4125,19 +5477,30 @@ MonoBehaviour:
     Dialogue: Follow the rising seeds above the root arches.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 3
-    Legendary: 0
+    RequiresCapture: 0
   - Id: exploration-cache-3
     Title: Verdant Reach Cache 3
     Position: {x: 0.5069075, y: 0.11602871}
     FieldPosition: {x: 0.5069075, y: 0.11602871}
     Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds:
@@ -4146,6 +5509,8 @@ MonoBehaviour:
     - arrival
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 1
     TreasureRewards: []
@@ -4162,19 +5527,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: exploration-cache-4
     Title: Verdant Reach Cache 4
     Position: {x: 0.5069075, y: 0.11602871}
     FieldPosition: {x: 0.5069075, y: 0.11602871}
     Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds:
@@ -4183,6 +5559,8 @@ MonoBehaviour:
     - arrival
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 1
     TreasureRewards: []
@@ -4199,19 +5577,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: roaming-wild-1
     Title: Fenna Habitat
     Position: {x: 0.5069075, y: 0.11602871}
     FieldPosition: {x: 0.5069075, y: 0.11602871}
     Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -4219,6 +5608,8 @@ MonoBehaviour:
     - arrival
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 12
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4235,20 +5626,31 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool:
     - {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 2
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: roaming-wild-2
     Title: Budbuck Habitat
     Position: {x: 0.5069075, y: 0.33492824}
     FieldPosition: {x: 0.5069075, y: 0.33492824}
     Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -4256,6 +5658,8 @@ MonoBehaviour:
     - wild-meadow
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 12
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4272,20 +5676,31 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool:
     - {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 2
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: roaming-wild-3
     Title: Vinelo Habitat
     Position: {x: 0.50478214, y: 0.6883971}
     FieldPosition: {x: 0.50478214, y: 0.6883971}
     Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds:
@@ -4294,6 +5709,8 @@ MonoBehaviour:
     - wild-ruins
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 12
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4310,20 +5727,31 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool:
     - {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 9
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: roaming-wild-4
     Title: Mosshop Habitat
     Position: {x: 0.50478214, y: 0.6883971}
     FieldPosition: {x: 0.50478214, y: 0.6883971}
     Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds:
@@ -4332,6 +5760,8 @@ MonoBehaviour:
     - wild-ruins
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 12
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4348,20 +5778,31 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool:
     - {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 9
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: roaming-wild-5
     Title: Leaflet Habitat
     Position: {x: 0.50478214, y: 0.6883971}
     FieldPosition: {x: 0.50478214, y: 0.6883971}
     Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -4369,6 +5810,8 @@ MonoBehaviour:
     - wild-ruins
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 12
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4385,20 +5828,31 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool:
     - {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 9
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: roaming-wild-6
     Title: Fenna Habitat
     Position: {x: 0.50478214, y: 0.6883971}
     FieldPosition: {x: 0.50478214, y: 0.6883971}
     Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -4406,6 +5860,8 @@ MonoBehaviour:
     - wild-ruins
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 12
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4422,20 +5878,31 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool:
     - {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 9
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: roaming-wild-7
     Title: Budbuck Habitat
     Position: {x: 0.50478214, y: 0.6883971}
     FieldPosition: {x: 0.50478214, y: 0.6883971}
     Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds:
@@ -4444,6 +5911,8 @@ MonoBehaviour:
     - wild-ruins
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 12
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4460,20 +5929,31 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool:
     - {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 9
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: roaming-wild-8
     Title: Vinelo Habitat
     Position: {x: 0.50478214, y: 0.6883971}
     FieldPosition: {x: 0.50478214, y: 0.6883971}
     Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds:
@@ -4482,6 +5962,8 @@ MonoBehaviour:
     - wild-ruins
     AllowReplay: 1
     PracticeReserve: 1
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 12
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4498,15 +5980,479 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool:
     - {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 9
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
+  - Id: gameplay-wild-001
+    Title: Budbuck
+    Position: {x: 0.1, y: 0.5}
+    FieldPosition: {x: 0.1, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 10
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: verdant-reach/gameplay-wild-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+    - {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+    - {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+    - {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+    - {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-001
+    Title: Treasure Chest
+    Position: {x: 0.25, y: 0.5}
+    FieldPosition: {x: 0.25, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: cec6a609843e21048972e3dd776fc440, type: 2}
+    EventId: verdant-reach/gameplay-chest-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-002
+    Title: Vinelo
+    Position: {x: 0.3, y: 0.5}
+    FieldPosition: {x: 0.3, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 10
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: verdant-reach/gameplay-wild-002
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+    - {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+    - {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+    - {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+    - {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 6
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-001
+    Title: Trail Trainer
+    Position: {x: 0.5, y: 0.5}
+    FieldPosition: {x: 0.5, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 20
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: verdant-reach/gameplay-trainer-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+      Level: 7
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 7
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-003
+    Title: Fenna
+    Position: {x: 0.5, y: 0.5}
+    FieldPosition: {x: 0.5, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 10
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: verdant-reach/gameplay-wild-003
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+    - {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+    - {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+    - {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+    - {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 7
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-004
+    Title: Mosshop
+    Position: {x: 0.7, y: 0.5}
+    FieldPosition: {x: 0.7, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 10
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: verdant-reach/gameplay-wild-004
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+    - {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+    - {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+    - {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+    - {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 7
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-002
+    Title: Treasure Chest
+    Position: {x: 0.75, y: 0.5}
+    FieldPosition: {x: 0.75, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: cec6a609843e21048972e3dd776fc440, type: 2}
+    EventId: verdant-reach/gameplay-chest-002
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-005
+    Title: Leaflet
+    Position: {x: 0.9, y: 0.5}
+    FieldPosition: {x: 0.9, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 10
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: verdant-reach/gameplay-wild-005
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+    - {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+    - {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+    - {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+    - {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 7
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-guide-001
+    Title: Trail Guide
+    Position: {x: 0.08, y: 0.5}
+    FieldPosition: {x: 0.08, y: 0.5}
+    Trigger: 1
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: verdant-reach/gameplay-guide-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Trail Guide
+    Portrait: {fileID: 0}
+    Dialogue: Tap a wild monster to battle. Weaken it before using a Prism.
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
   Routes:
   - FromNodeId: arrival
     ToNodeId: keeper
@@ -7608,4 +9554,3 @@ MonoBehaviour:
   AdventureChapter: The Refuge Beneath the Roots
   EstimatedMinHours: 4
   EstimatedMaxHours: 5
-  GuardianChallengeNodeId: guardian

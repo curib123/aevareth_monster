@@ -41,6 +41,18 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void SingleObjectiveAssetKeepsOtherWorldsOnTheSharedCatalog()
+        {
+            Assert.That(_catalog.IsWorldStoryValid(World), Is.True);
+            Assert.That(_catalog.IsWorldStoryValid("tideglass-coast"), Is.True);
+            typeof(RealmAdventureCatalog).GetField("_worldStories", BindingFlags.Instance | BindingFlags.NonPublic)
+                .SetValue(_catalog, new[] { _world, _world });
+            Invalidate();
+            Assert.That(_catalog.IsWorldStoryValid(World), Is.False);
+            Assert.That(_catalog.IsWorldStoryValid("tideglass-coast"), Is.True);
+        }
+
+        [Test]
         public void AutomaticObjectivesValidateWithoutEnablingScenarios()
         {
             var map = ScriptableObject.CreateInstance<MapDefinition>();

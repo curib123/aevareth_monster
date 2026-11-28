@@ -38,11 +38,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f8c8779a35ca95e49995890c660bf7af, type: 2}
   - {fileID: 11400000, guid: 8b951bbeb02d0c54c97dbc0e34a7b6d6, type: 2}
   - {fileID: 11400000, guid: dc2ca5ba6dd9942468e858d46a804269, type: 2}
+  ScenariosEnabled: 0
   _chapters: []
   _activities: []
   _quests: []
   _challenges: []
-  _worldStories: []
+  _worldStories:
+  - {fileID: 11400000, guid: bcff82514d07a4b4e9cea2328f683971, type: 2}
   _chapterOrder:
   - verdant-reach
   - tideglass-coast

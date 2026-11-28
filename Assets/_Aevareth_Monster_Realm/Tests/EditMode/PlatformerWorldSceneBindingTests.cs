@@ -133,6 +133,14 @@ namespace Aevareth.Tests.EditMode
                     var tapTargets = new SerializedObject(controls).FindProperty("_tapTargets");
                     Assert.That(sceneOnly, Is.EquivalentTo(map.Nodes.Where(n => view.SupportsLocation(worldId, n.Id) && !template.SupportsLocation(worldId, n.Id)).Select(n => n.Id)),
                         worldId + " cold entry must register exactly the scene-owned overrides.");
+                    if (worldId == "verdant-reach")
+                    {
+                        var coldEntry = typeof(WorldMapScreen).GetMethod("CanEnterPlatformerWorldAt", BindingFlags.Instance | BindingFlags.NonPublic);
+                        foreach (var node in map.Nodes.Where(node => node.StandaloneGameplay))
+                            Assert.That(coldEntry.Invoke(owner, new object[] { map, node.Id }), Is.True,
+                                node.Id + " must be restorable before the course has loaded.");
+                        Assert.That(coldEntry.Invoke(owner, new object[] { map, "future-unauthored-checkpoint" }), Is.False);
+                    }
                     foreach (var node in map.Nodes.Where(n => view.SupportsLocation(worldId, n.Id)))
                     {
                         string context = worldId + "/" + node.Id;

@@ -1,8 +1,10 @@
 using System.Reflection;
+using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -39,20 +41,29 @@ namespace Aevareth.Tests.EditMode
         public void TearDown() { Object.DestroyImmediate(_ownerObject); Object.DestroyImmediate(_map); }
 
         [Test]
-        public void CourseRetainsAnimatedChestWithoutLegacyRewardOrFeedbackOverlays()
+        public void VerdantCourseBindsAnimatedGameplayChestsToTheExistingHud()
         {
-            var course = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
-            var chest = course.transform.Find("Foxfire Chest");
-            Assert.That(chest, Is.Not.Null);
-            Assert.That(chest.GetComponent<BoxCollider2D>().isTrigger, Is.True);
-            var point = chest.GetComponent<PlatformerStoryPoint>();
-            Assert.That(point.Matches("verdant-reach", "treasure-hollow"), Is.True);
-            var fields = new SerializedObject(point);
-            Assert.That(fields.FindProperty("_chest").objectReferenceValue, Is.EqualTo(chest.GetComponent<PlatformerTreasureChest>()));
-            Assert.That(fields.FindProperty("_checkpoint").objectReferenceValue, Is.Not.Null);
-            Assert.That(chest.GetComponentInChildren<Animator>().runtimeAnimatorController.animationClips.Length, Is.EqualTo(3));
-            Assert.That(course.transform.Find("Platformer HUD/Treasure Rewards"), Is.Null);
-            Assert.That(course.transform.Find("Platformer HUD/Safe Controls/Feedback Notice"), Is.Null);
+            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Verdant Reach.unity");
+            try
+            {
+                var course = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
+                foreach (string id in new[] { "gameplay-chest-001", "gameplay-chest-002" })
+                {
+                    var point = points.Single(candidate => candidate.Matches("verdant-reach", id));
+                    Assert.That(course.SupportsLocation("verdant-reach", id), Is.True);
+                    Assert.That(point.RequiresTap, Is.True);
+                    Assert.That(point.GetComponent<BoxCollider2D>().isTrigger, Is.True);
+                    var fields = new SerializedObject(point);
+                    var chest = fields.FindProperty("_chest").objectReferenceValue as PlatformerTreasureChest;
+                    Assert.That(chest, Is.Not.Null);
+                    Assert.That(fields.FindProperty("_checkpoint").objectReferenceValue, Is.Not.Null);
+                    Assert.That(chest.GetComponentInChildren<Animator>(true).runtimeAnimatorController.animationClips.Length, Is.EqualTo(3));
+                }
+                Assert.That(course.transform.Find("Platformer HUD/Treasure Rewards"), Is.Null);
+                Assert.That(course.transform.Find("Platformer HUD/Safe Controls/Feedback Notice"), Is.Null);
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
         [Test]

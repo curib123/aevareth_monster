@@ -35,7 +35,8 @@ namespace Aevareth.Adventure
             if (map.IsEndless) return false;
             if (progress.HasStoryFlag(LegacyCampaignCompletionFlag(map.Id))) return true;
             var boss = CampaignBoss(map);
-            return boss != null && progress.HasGameplayEncounterVictory(map.Id, boss.Id) && RequiredGameplayObjectivesMet(map, progress);
+            return boss != null && progress.HasGameplayEncounterVictory(map.Id, boss.Id) &&
+                (progress.HasCommerceClaim(WorldCompletionClaim(map)) || RequiredGameplayObjectivesMet(map, progress));
         }
 
         private static MapNodeDefinition CampaignBoss(MapDefinition map)

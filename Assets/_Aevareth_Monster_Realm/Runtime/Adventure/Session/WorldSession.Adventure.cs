@@ -112,11 +112,13 @@ namespace Aevareth.Adventure
             return activity.Id;
         }
 
-        /// <summary>The one-time world crystals, claimed by whichever finishes the world last: its Guardian or its final story step.</summary>
+        private static string WorldCompletionClaim(MapDefinition map) => "world-complete:" + map.Id;
+
+        /// <summary>The one-time world crystals, claimed when the last required action finishes the world.</summary>
         private void ClaimWorldCompletion(WorldProgress updated,MapDefinition map)
         {
             if(updated==null||map==null)return;
-            string worldClaim="world-complete:"+map.Id;
+            string worldClaim=WorldCompletionClaim(map);
             if(updated.HasCommerceClaim(worldClaim))return;
             // IsWorldCompleted reads the session's current Progress; briefly point it at the in-progress update
             // so this first-time check sees the milestone just earned.

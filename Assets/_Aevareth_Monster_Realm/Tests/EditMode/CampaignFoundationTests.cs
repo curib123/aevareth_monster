@@ -56,15 +56,18 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(Invoke(session, "TryUsePortal", current, passage, next, true), Is.False, current.Id);
                     Assert.That(session.CompleteNode(current, boss), Is.False, current.Id);
 
-                    Reach(session, current, boss);
-                    Assert.That(session.VisitNode(current, boss.Id, 1), Is.EqualTo(NodeVisitResult.Battle), session.LastError);
-                    Assert.That(session.ResolveEncounter(true, false), Is.False, current.Id);
-                    var battle = session.CreateBattle(lead.Id, new[] { lead }, 1);
-                    for (int turn = 0; turn < 10 && !battle.IsOver; turn++)
-                        Assert.That(session.TryBattleAttack(battle), Is.True, current.Id + ": " + session.LastError);
-                    Assert.That(battle.IsOver && battle.Victory, Is.True, current.Id);
+                    Win(current, boss);
                     session = Open();
                     Assert.That(session.Progress.HasGameplayEncounterVictory(current.Id, boss.Id), Is.True, current.Id);
+                    if (current.Id == "verdant-reach")
+                    {
+                        Assert.That(session.IsWorldCompleted(current), Is.False, "The first chapter also requires its hunt.");
+                        Assert.That(Invoke(session, "TryUsePortal", current, passage, next, true), Is.False);
+                        Win(current, current.Nodes.Single(node => node.Id == "gameplay-wild-001"));
+                        Win(current, current.Nodes.Single(node => node.Id == "gameplay-wild-002"));
+                        session = Open();
+                        Assert.That(session.Progress.HasGameplayObjective(current.Id, "verdant-hunt"), Is.True);
+                    }
                     Assert.That(session.IsWorldCompleted(current), Is.True, current.Id);
                     Assert.That(session.IsWorldUnlocked(next), Is.True, next.Id);
                     Assert.That(Invoke(session, "TryUsePortal", current, passage, next, true), Is.True,
@@ -77,6 +80,17 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.CampaignCompleted, Is.True);
             Assert.That(session.IsWorldUnlocked(_worlds[24]), Is.True);
             Assert.That(session.IsWorldCompleted(_worlds[24]), Is.False);
+
+            void Win(MapDefinition map, MapNodeDefinition node)
+            {
+                Reach(session, map, node);
+                Assert.That(session.VisitNode(map, node.Id, 1), Is.EqualTo(NodeVisitResult.Battle), session.LastError);
+                Assert.That(session.ResolveEncounter(true, false), Is.False, map.Id);
+                var battle = session.CreateBattle(lead.Id, new[] { lead }, 1);
+                for (int turn = 0; turn < 10 && !battle.IsOver; turn++)
+                    Assert.That(session.TryBattleAttack(battle), Is.True, map.Id + ": " + session.LastError);
+                Assert.That(battle.IsOver && battle.Victory, Is.True, map.Id);
+            }
         }
 
         [Test]
@@ -148,6 +162,26 @@ namespace Aevareth.Tests.EditMode
             Assert.That(File.ReadAllText(_path), Is.EqualTo(saved));
             Assert.That(session.Save(), Is.True, session.LastError);
             Assert.That(Open().Progress.HasGameplayEncounterVictory(world, boss), Is.True);
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void AuthenticatedCompletionKeepsAccessAfterAnObjectiveRevision(bool bossVictory)
+        {
+            var map = _worlds[0];
+            Assert.That(RealmAdventureCatalog.Load().WorldStories.Single(story => story.WorldId == map.Id)
+                .GameplayObjectives.Any(objective => objective.Id == "verdant-hunt" && objective.Kind == GameplayObjectiveKind.Main), Is.True);
+            string proof = bossVictory ? "[\"gameplay-proof/victory/verdant-reach/guardian\"]" : "[]";
+            File.WriteAllText(_path, "{\"version\":24,\"currentMapId\":\"verdant-reach\",\"crystals\":20," +
+                "\"completedNodes\":[\"verdant-reach/guardian\"],\"commerceClaims\":[\"world-complete:verdant-reach\"]," +
+                "\"scenarios\":{\"achievements\":" + proof + "}}");
+            var session = Open();
+            Assert.That(session.LastError, Is.Empty);
+            Assert.That(session.Progress.HasGameplayObjective(map.Id, "verdant-hunt"), Is.False);
+            Assert.That(session.IsWorldCompleted(map), Is.EqualTo(bossVictory));
+            Assert.That(session.IsWorldUnlocked(_worlds[1]), Is.EqualTo(bossVictory));
+            Assert.That(session.Save(), Is.True, session.LastError);
+            Assert.That(Open().Progress.Crystals, Is.EqualTo(20));
         }
 
         [Test]

@@ -38,6 +38,10 @@ All 25 Atlas entries have independent saved platformer courses. The bosses of Tw
 
 Save version 23 retains earlier completion receipts and the access they earned. Old visits and checkpoints retain access to the worlds already reached. The migration leaves battle payouts and completion rewards to their original receipts. The retired campaign's postgame records remain separate from the Eclipse Eternum milestone.
 
+A recorded boss victory and world completion claim preserve earned access when
+the map's objectives change later. New objective rewards still require their
+own actions and claims.
+
 ## Gameplay objectives
 
 Add objectives to the existing `RealmWorldStory.GameplayObjectives` array, with
@@ -67,6 +71,35 @@ interaction points. Mark new wilds, trainers, bosses and chests with
 also remain available. Story dialogue or a scenario encounter can use an
 explicit binding at a separate location.
 
+## Course population and encounters
+
+`GameBalance` stores the population targets by Atlas chapter. The authoring tool
+interpolates intermediate targets and honors a course's `GameplayPopulationOverride`
+when enabled. Treat these as totals for saved, playable sites. Existing actor
+bindings, the arrival checkpoint and the forward passage take precedence when
+fitting new sites against the terrain. Each managed actor has its own Inspector
+activation distance so a large course can keep distant actors and colliders idle.
+
+Use `GuaranteedWildEvolutionStage` on a fixed ordinary Wild species to reserve an
+eligible form. Unreserved sites use the habitat's `WildEvolutionStageWeights` or
+the global weights. Seeded individuals keep their form through retreat and reload.
+
+`RespawnPolicy` controls an independent Wild or trainer site. `Once` removes it
+after a successful result. `Revisit` resets it only after leaving its world.
+`Cooldown` persists the next availability time. `RepeatableTraining` can be
+replayed after a result. A retreat or a loss leaves the same encounter available.
+Version 24 stores cooldowns and revisit state in the encounter generation record.
+Earlier sites keep their authored behavior through `Legacy`.
+
+Use a fixed Divine species, `RequiresCapture` and `GameplayRequirements` for a
+standalone Divine challenge. An achievement, a discovery or another configured
+condition can reveal it. Use revisit or cooldown for retries. A victory without
+a capture grants no companion, and the location closes after acquisition. For
+ordinary trainers, tune the ordered team, strategy and replay policy on the node.
+An objective can require a specific trainer's victory while other trainers remain
+optional. Chests can use `GameplayRequirements` and a `TreasureRewardTable`.
+The saved location ID keeps its once-only loot claim across reloads.
+
 ## Endless World
 
 Origin Realm is a post-campaign entry. Its saved world configuration includes all 18 individual elements, and future encounter sets can also draw from existing Hybrid combinations. Its repeatable eastern convergence gate returns to arrival and advances the saved depth and best depth in the same travel transaction. The gate shows the next convergence number. Failed saves leave the current run and position intact; Home, Atlas re-entry and the back passage do not advance depth. The existing run seed is preserved. Its progression record belongs to `WorldProgress` and uses the existing offline save format. Origin Realm has no final completion state.
@@ -78,5 +111,15 @@ The Atlas foundations use distinct floating continents. Psionic Crystal Nexus ha
 ## Authoring
 
 Use `Tools/Aevareth/Atlas/Apply Story Sequence` in a closed batch Editor with an explicit `AEVARETH_TEST_SESSION`. It projects the catalog order onto the saved maps, scenes, badges, trails and passage labels. Register a new course only when its saved scene and checkpoint bindings are ready. Run `AtlasStorySequenceTests` and the relevant journey tests after changing the sequence, course availability or completion milestones.
+
+`Tools/Aevareth/Platformer/Plan Verdant Gameplay Population` checks the effective
+Verdant scene and prints each new site's type and grounded position. Use
+`Tools/Aevareth/Platformer/Author Verdant Gameplay Pilot` to apply the population
+and automatic objectives through a closed batch Editor. The pilot requires two
+different wild locations to be resolved by defeat or capture and a victory over
+the world boss. The trainer, Trail Guide and both chests are optional. The same
+tool registers the saved scene checkpoints so a cold restart can resume there.
+Check the saved bindings with `PlatformerTreasureTests` and
+`PlatformerWorldSceneBindingTests`.
 
 `Tools/Aevareth/Platformer/Author Convergence Worlds` authors the final three courses in a closed, clean batch Editor with `AEVARETH_TEST_SESSION`. It preserves the existing maps, Atlas artwork and all historical location IDs. Saved prefabs own the player, HUD, controls, checkpoints, boundaries and floating trails. Scenery combines the existing constituent worlds: psychic sky and crystal spires; sunlit sanctuary and moonlit roots; and elemental terrain districts around Origin's returning road. These courses keep the current exploration reset: no legacy quests, encounters or characters are restored. A repeat invocation verifies the saved courses, registry and backdrops without writing assets.

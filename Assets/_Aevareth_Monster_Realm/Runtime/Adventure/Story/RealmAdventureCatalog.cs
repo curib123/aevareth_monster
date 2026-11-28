@@ -73,7 +73,8 @@ namespace Aevareth.Adventure
             if (_worldStories == null || _worldStories.Length == 0) return true;
             EnsureMerged();
             foreach (var story in _usableStories) if (story.WorldId == worldId) return true;
-            return false;
+            // Worlds without a dedicated asset retain their catalog-wide content.
+            return !Array.Exists(_worldStories, story => story != null && story.WorldId == worldId);
         }
 
         private RealmWorldStory[] SelectUsableStories()
