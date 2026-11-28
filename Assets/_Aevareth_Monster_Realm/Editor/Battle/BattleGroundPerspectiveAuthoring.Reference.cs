@@ -40,7 +40,7 @@ namespace Aevareth.Editor
                 data.FindProperty("_finalFormDisplayScale").floatValue = .7f;
                 data.FindProperty("_finalFormBodyFraction").floatValue = .68f;
                 data.FindProperty("_finalFormApproachGap").floatValue = 80f;
-                data.FindProperty("_directStrikeFarScale").floatValue = .64f;
+                data.FindProperty("_directStrikeFarScale").floatValue = .80f;
                 data.FindProperty("_referenceShadowScale").vector2Value = new Vector2(1.15f, 1f);
                 data.FindProperty("_referenceShadowOpacity").floatValue = 1.35f;
                 data.FindProperty("_referencePlayerShadowOffset").vector2Value = new Vector2(-.02f, -.015f);

@@ -6416,7 +6416,7 @@ MonoBehaviour:
   _referenceShadowOpacity: 1.35
   _referencePlayerShadowOffset: {x: -0.02, y: -0.015}
   _referenceEnemyShadowOffset: {x: 0.01, y: -0.015}
-  _directStrikeFarScale: 0.64
+  _directStrikeFarScale: 0.8
   _elementGroundAnchors:
   - Element: 0
     Player: {x: 285, y: 805}

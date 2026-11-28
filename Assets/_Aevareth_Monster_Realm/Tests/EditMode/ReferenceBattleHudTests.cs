@@ -65,7 +65,7 @@ namespace Aevareth.Tests.EditMode
                 var stageTwoScale = settings.FindProperty("_referenceStageTwoScale");
                 var stageThreeScale = settings.FindProperty("_referenceStageThreeScale");
                 var displayScale = settings.FindProperty("_finalFormDisplayScale");
-                Assert.That(stage.DirectStrikeFarScale, Is.EqualTo(.64f).Within(.001f));
+                Assert.That(stage.DirectStrikeFarScale, Is.EqualTo(.80f).Within(.001f));
                 var extent = settings.FindProperty("_referenceMonsterExtent");
                 Assert.That(extent.floatValue, Is.EqualTo(540f));
                 Assert.That(settings.FindProperty("_referenceMonsterMagnification").floatValue, Is.EqualTo(3f));

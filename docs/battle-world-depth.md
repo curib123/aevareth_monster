@@ -17,8 +17,9 @@ both depths, preserving the far fighter's perspective.
 To refresh the measurements after an art edit, run
 `Aevareth.Editor.MonsterStageSizingAuthoring.BakeBattleFinalFormSizes`
 in a scoped batch Editor. The command writes to `MonsterStageSizing.asset`.
-Near and far positions apply their own perspective scale. Movement during a
-direct attack uses the same perspective, with elevation independent of depth.
+The far contact displays the same monster form at 80% of its near-contact
+scale. Movement during a direct attack uses the same perspective, with
+elevation independent of depth.
 
 The arena takes up the upper 75% of the playable portrait area. The lower
 25% holds the command deck with a two-by-two skill grid and the Items,
@@ -75,11 +76,11 @@ the same camera settings.
 The native layout tests exercise the entire active Stage 1–3 catalog and
 check critical shape and safe-area limits across all worlds.
 
-At 360 × 640, the 30% reduction took all 174 active final forms from
-181.1 to 126.8 pixels tall in the foreground and from 115.9 to 81.1 pixels
-at the far contact. Across these captures and four mixed pairs at 540 × 960,
-both painted dimensions measured 70% of their prior sizes. Foot positions
-and near-to-far perspective matched the full-size frames.
+In the earlier 360 × 640 comparison, the 30% reduction took all 174 active
+final forms from 181.1 to 126.8 pixels tall in the foreground and from 115.9
+to 81.1 pixels at the far contact. In those captures and four mixed pairs at
+540 × 960, both painted dimensions measured 70% of their prior sizes. Foot
+positions and near-to-far perspective matched the full-size frames.
 
 The original depth validation on November 27, 2026 produced 50 battle camera
 frames across 25 worlds and native visibility checks on both sides for 552 forms across
