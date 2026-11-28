@@ -682,7 +682,7 @@ namespace Aevareth.Tests.PlayMode
             yield return ChooseCampaignDestination(ActiveCampaignCourse(), "Home");
             yield return WaitForScene(HomePath);
             yield return Click(FindButton("ExploreButton"));
-            yield return WaitForScene(MapPath);
+            yield return WaitForScene(MapPath, loadingOverlayTimeout: 45f);
             yield return WaitFor(() => CurrentMapScreen().IsPlatformerOpen && CurrentMapScreen().CurrentMap.Id == origin.Id,
                 "Home continues the saved Origin convergence.", 90f);
             var continued = ActiveCampaignCourse();

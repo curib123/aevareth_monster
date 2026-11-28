@@ -59,9 +59,9 @@ namespace Aevareth.Tests.PlayMode
                 "The explicit Atlas action enters Origin's authored course.", 90f);
             Assert.That(session.IsPostgameAdventureActive, Is.True);
             var originCourse = ActiveCampaignCourse();
-            AssertPassageLanding(originCourse, origin, "arrival", firstEntry: true);
             yield return SkipAdventureCinematic("first-visit-" + origin.Id);
             yield return AcknowledgeAdventureGuide("endless-welcome", "Origin reconnects");
+            AssertPassageLanding(originCourse, origin, "arrival", firstEntry: true);
             yield return WaitFor(() => originCourse.GetComponentInChildren<PlatformerMotor>().Grounded,
                 "The Origin entry supports the player.");
 #if UNITY_EDITOR

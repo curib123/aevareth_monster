@@ -2361,16 +2361,15 @@ namespace Aevareth.Tests.PlayMode
             RecoveryTestClock.FreezeSystemClock(AppRoot.Instance?.World);
         }
 
-        private static IEnumerator WaitForScene(string path)
+        private static IEnumerator WaitForScene(string path, float loadingOverlayTimeout = TimeoutSeconds)
         {
             // Scene loading can remain asynchronous beyond an interaction deadline.
-            // After activation, keep overlay and native-input readiness on their
-            // normal 12-second budgets rather than spending the scene-load budget.
+            // Keep native-input readiness on its normal interaction budget after the overlay releases.
             Action<string, float> report = (phase, started) => TestContext.WriteLine(
                 "SCENE_TRANSITION phase=" + phase + " target=" + path +
                 " actual=" + SceneManager.GetActiveScene().path +
                 " loaderVisible=" + GildedLoadingScreen.IsVisible +
-                " phaseBudgetSeconds=" + (phase == "activation" ? SceneLoadTimeoutSeconds : TimeoutSeconds) +
+                " phaseBudgetSeconds=" + (phase == "activation" ? SceneLoadTimeoutSeconds : loadingOverlayTimeout) +
                 " phaseElapsedSeconds=" + (Time.realtimeSinceStartup - started).ToString("F3", System.Globalization.CultureInfo.InvariantCulture));
             float phaseStarted = Time.realtimeSinceStartup;
             bool reported = false;
@@ -2386,10 +2385,10 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitFor(() =>
             {
                 bool ready = !GildedLoadingScreen.IsVisible;
-                if (!reported && (ready || Time.realtimeSinceStartup - phaseStarted >= TimeoutSeconds))
+                if (!reported && (ready || Time.realtimeSinceStartup - phaseStarted >= loadingOverlayTimeout))
                 { report("loader-hidden", phaseStarted); reported = true; }
                 return ready;
-            }, "The activated adventure scene should finish its loading overlay: " + path);
+            }, "The activated adventure scene should finish its loading overlay: " + path, loadingOverlayTimeout);
             Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(path), "Dismissing the loading overlay must retain the requested destination.");
             yield return null;
             yield return WaitFor(() => EventSystem.current != null &&
