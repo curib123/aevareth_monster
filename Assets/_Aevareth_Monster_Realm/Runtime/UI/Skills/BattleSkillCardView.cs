@@ -18,10 +18,6 @@ namespace Aevareth.UI
         [SerializeField] private Text _effect;
         [SerializeField] private Text _affinity;
         [SerializeField] private Text _availability;
-        [SerializeField] private Image _effectivenessIcon;
-        [SerializeField] private Sprite _advantageIcon;
-        [SerializeField] private Sprite _neutralIcon;
-        [SerializeField] private Sprite _disadvantageIcon;
 
         public void Refresh(BattleState battle,int slot,BattleSkillPresentationCatalog catalog,bool selecting)
         {
@@ -33,7 +29,6 @@ namespace Aevareth.UI
                 shared.LayoutBattle();
                 if(_rune!=null)_rune.enabled=false;
                 if(_elementAccent!=null)_elementAccent.enabled=false;
-                ClearEffectivenessIndicator();
                 return;
             }
             BattleSkill skill=battle.Skills[slot];int uses=battle.GetSkillUses(slot);
@@ -51,43 +46,6 @@ namespace Aevareth.UI
                 _elementAccent.color = tint;
                 _elementAccent.enabled = true;
             }
-            UpdateEffectiveness(skill,battle.EnemyElement);
-        }
-
-        /// <summary>
-        /// The selected damaging move's element, not the attacker's native element,
-        /// determines matchup. Nondamaging moves display no matchup badge.
-        /// </summary>
-        public static bool ShouldShowEffectiveness(BattleSkill skill) => skill != null && skill.DealsDamage;
-
-        public static int EffectivenessFor(BattleSkill skill, MapElement defender)
-        {
-            return ShouldShowEffectiveness(skill) ? Elements.EffectivenessPercent(skill.Element, defender) : 100;
-        }
-
-        public void UpdateEffectiveness(BattleSkill skill, MapElement defender)
-        {
-            if (!ShouldShowEffectiveness(skill)) { ClearEffectivenessIndicator(); return; }
-            SetEffectivenessIndicator(EffectivenessFor(skill, defender));
-        }
-
-        public void UpdateEffectiveness(MapElement attacker,MapElement defender)
-        {
-            SetEffectivenessIndicator(Elements.EffectivenessPercent(attacker,defender));
-        }
-
-        private void ClearEffectivenessIndicator()
-        {
-            if (_effectivenessIcon == null) return;
-            _effectivenessIcon.sprite = null;
-            _effectivenessIcon.enabled = false;
-        }
-
-        private void SetEffectivenessIndicator(int percent)
-        {
-            if(_effectivenessIcon==null)return;
-            _effectivenessIcon.sprite=percent>100?_advantageIcon:percent<100?_disadvantageIcon:_neutralIcon;
-            _effectivenessIcon.enabled=_effectivenessIcon.sprite!=null;
         }
 
         public static string EffectHint(BattleSkill skill, int normalHitDamage, int maximumHp)
@@ -121,17 +79,6 @@ namespace Aevareth.UI
             string status = skill.Status == StatusKind.Poison ? "Poison: 5% HP/later incoming hit" :
                 skill.Status == StatusKind.Sunder ? "Sunder: −25% defence" : "Weaken: −25% offence";
             return damage + "\n" + status + " · " + turns;
-        }
-
-        public static string AffinityHint(BattleSkill skill, MapElement defender)
-        {
-            if (skill == null) return string.Empty;
-            if (skill.Kind == SkillKind.Buff) return "SELF SUPPORT";
-            if (skill.Kind == SkillKind.Shield) return "SELF SHIELD";
-            if (!ShouldShowEffectiveness(skill)) return "STATUS ONLY";
-            int effectiveness = EffectivenessFor(skill, defender);
-            return effectiveness > 100 ? "ADVANTAGE +" + (effectiveness-100) + "%" :
-                effectiveness < 100 ? "RESISTED −" + (100-effectiveness) + "%" : "NEUTRAL";
         }
 
         public static string AvailabilityHint(BattleState battle, int slot, bool selecting = false)

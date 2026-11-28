@@ -564,12 +564,11 @@ namespace Aevareth.Tests.EditMode
                     foreach (var redundant in new[]
                     {
                         "Navy Glass", "Gold Inlay", "Gilded Frame",
-                        "Skill Focus", "Skill Parchment Face", "Battle Skill Frame"
+                        "Skill Focus", "Skill Parchment Face", "Battle Skill Frame", "Effectiveness Indicator"
                     })
                         Assert.That(card.GetComponentsInChildren<Transform>(true)
                             .Any(child => child.name == redundant), Is.False,
                             card.name + " still has an extra panel: " + redundant);
-                    Assert.That(card.transform.Find("Effectiveness Indicator"), Is.Not.Null, card.name);
                     Assert.That(card.transform.Find("Skill Title"), Is.Not.Null, card.name);
                     Assert.That(card.transform.Find("Skill Role"), Is.Not.Null, card.name);
                     Assert.That(card.transform.Find("Skill Uses"), Is.Not.Null, card.name);
@@ -579,7 +578,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void ReadyBattleCardsMatchMonsterViewWithEffectivenessAtRight()
+        public void ReadyBattleCardsKeepReadableDetailsAndUseCounts()
         {
             var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
             try
@@ -600,7 +599,6 @@ namespace Aevareth.Tests.EditMode
                     var title = labels.Single(t => t.name == "Skill Title");
                     var uses = labels.Single(t => t.name == "Skill Uses");
                     var role = card.GetComponentInChildren<SkillRoleIcon>(true);
-                    var badge = card.transform.Find("Effectiveness Indicator").GetComponent<Image>();
                     var stageSkill = card.GetComponent<SkillCardPanel>().Skill;
                     var accent = card.transform.Find("Element Accent").GetComponent<Image>();
 
@@ -620,7 +618,6 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(subtitle.rectTransform.anchorMin.x,
                         Is.GreaterThan(art.anchorMax.x), "Subtitle must not overlap the circular icon.");
                     Assert.That(subtitle.GetComponent<Shadow>(), Is.Not.Null);
-                    Assert.That(uses.rectTransform.anchorMin.y, Is.GreaterThan(badge.rectTransform.anchorMax.y));
                     Assert.That(uses.text, Does.Match(@"^\d+/\d+$"));
                     Assert.That(title.color, Is.EqualTo(Color.white));
                     Assert.That(uses.color, Is.EqualTo(Color.white));
@@ -630,71 +627,7 @@ namespace Aevareth.Tests.EditMode
                     expectedAccent.a = .8f;
                     Assert.That(accent.enabled, Is.True);
                     Assert.That(accent.color, Is.EqualTo(expectedAccent));
-                    Assert.That(badge.enabled, Is.EqualTo(stageSkill.DealsDamage),
-                        "Only skills that resolve elemental damage should show a matchup badge.");
-                    if (stageSkill.DealsDamage) Assert.That(badge.sprite, Is.Not.Null);
-                    else Assert.That(badge.sprite, Is.Null);
                 }
-            }
-            finally { EditorSceneManager.ClosePreviewScene(scene); }
-        }
-
-        [Test]
-        public void OnlyDamagingSkillsShowMatchupIconsAndAllUseTheSkillElement()
-        {
-            Assert.That(BattleSkillCardView.ShouldShowEffectiveness(null), Is.False);
-            foreach (BattleSkill skill in BattleSkills.All)
-            {
-                Assert.That(BattleSkillCardView.ShouldShowEffectiveness(skill),
-                    Is.EqualTo(skill.DealsDamage), skill.Id);
-                foreach (MapElement defender in Elements.All)
-                {
-                    int expected = skill.DealsDamage ?
-                        Elements.EffectivenessPercent(skill.Element, defender) : 100;
-                    Assert.That(BattleSkillCardView.EffectivenessFor(skill, defender),
-                        Is.EqualTo(expected), skill.Id + " vs " + defender);
-                }
-            }
-
-            var leafkit = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
-                Root + "Data/Adventure/Monsters/leafkit.asset");
-            var crossElementSkill = BattleSkills.Find("electric-stormveil-surge");
-            Assert.That(leafkit, Is.Not.Null);
-            Assert.That(crossElementSkill, Is.Not.Null);
-            Assert.That(leafkit.Element, Is.Not.EqualTo(crossElementSkill.Element));
-            Assert.That(BattleSkillCardView.EffectivenessFor(crossElementSkill, MapElement.Water),
-                Is.EqualTo(Elements.EffectivenessPercent(crossElementSkill.Element, MapElement.Water)));
-        }
-
-        [Test]
-        public void BattleBadgeClearsOnBuffAndReturnsWhenNextDamageSkillIsShown()
-        {
-            var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
-            try
-            {
-                var card = scene.GetRootGameObjects()
-                    .SelectMany(root => root.GetComponentsInChildren<BattleSkillCardView>(true)).First();
-                var badge = card.transform.Find("Effectiveness Indicator").GetComponent<Image>();
-                var attack = BattleSkills.All.First(skill => skill.DealsDamage);
-                var buff = BattleSkills.All.First(skill => skill.Kind == SkillKind.Buff);
-                var shield = BattleSkills.All.First(skill => skill.Kind == SkillKind.Shield);
-
-                card.UpdateEffectiveness(attack, MapElement.Water);
-                Assert.That(badge.enabled, Is.True);
-                Assert.That(badge.sprite, Is.Not.Null);
-
-                foreach (var support in new[] { buff, shield })
-                {
-                    card.UpdateEffectiveness(support, MapElement.Water);
-                    Assert.That(badge.enabled, Is.False, support.Id);
-                    Assert.That(badge.sprite, Is.Null, "No stale advantage icon on support skills.");
-                }
-                card.UpdateEffectiveness(attack, MapElement.Fire);
-                Assert.That(badge.enabled, Is.True);
-                Assert.That(badge.sprite, Is.Not.Null);
-                card.UpdateEffectiveness((BattleSkill)null, MapElement.Fire);
-                Assert.That(badge.enabled, Is.False);
-                Assert.That(badge.sprite, Is.Null);
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
@@ -833,19 +766,8 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(rect.sizeDelta.x, Is.EqualTo(((RectTransform)cards[0].transform).sizeDelta.x).Within(.01f));
                     AssertInside(content, rect);
                     Assert.That(cards[i].transform.Find("Skill Rune").GetComponent<Image>().preserveAspect, Is.True);
-                    var indicator = cards[i].transform.Find("Effectiveness Indicator") as RectTransform;
-                    Assert.That(indicator, Is.Not.Null);
-                    AssertInside(content, indicator);
-                    Rect indicatorBounds = Bounds(content, indicator);
-                    foreach (string labelName in new[] { "Skill Title", "Skill Role", "Skill Uses", "Skill State" })
-                    {
-                        var label = cards[i].GetComponentsInChildren<Text>(true).Single(t => t.name == labelName);
-                        Assert.That(indicatorBounds.Overlaps(Bounds(content, label.rectTransform)), Is.False, labelName);
-                    }
-                    var art = (RectTransform)cards[i].GetComponentInChildren<SkillArtworkView>(true).transform;
                     var role = cards[i].GetComponentInChildren<SkillRoleIcon>(true).rectTransform;
-                    Assert.That(indicatorBounds.Overlaps(Bounds(content, art)), Is.False, "artwork");
-                    Assert.That(role.gameObject.activeSelf, Is.False, "Battle uses effectiveness instead of a skill-type icon.");
+                    Assert.That(role.gameObject.activeSelf, Is.False, "Battle uses text for the skill type.");
                 }
                 foreach(string action in new[]{"BattleItemsButton","BattleRetreatButton","BattleSwitchButton"})
                     AssertInside(content, (RectTransform)content.Find(action));

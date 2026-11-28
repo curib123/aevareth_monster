@@ -169,8 +169,7 @@ namespace Aevareth.UI
         }
         /// <summary>
         /// Battle's authored four-skill layout shares Monster View's compact fields.
-        /// Skill type and element are a text subtitle under the name; the separate
-        /// elemental-effectiveness image remains the only right-side indicator.
+        /// Skill type and element appear in the subtitle, and uses appear at the right.
         /// </summary>
         public void LayoutBattle()
         {
