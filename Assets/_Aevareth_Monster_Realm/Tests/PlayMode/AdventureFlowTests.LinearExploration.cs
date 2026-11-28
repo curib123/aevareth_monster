@@ -607,10 +607,11 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitFor(() => PassageLabel(passage).Contains("Locked"),
                 "The passage remains locked before winning the TwinFold boss.");
             yield return WinCampaignBossForTravelFixture(screen, source);
+            Assert.That(session.IsWorldUnlocked(next), Is.True, session.GetWorldLockedReason(next));
             yield return PlacePlayerAtPassage(course, passage);
             yield return WaitFor(() => PassageLabel(passage).Contains("Tap / click to travel"),
                 "The authored passage offers travel after the boss victory.");
-            yield return TapCoursePassage(course, passage, touch: true);
+            yield return TapCoursePassage(course, passage, touch: true, verifyTouchTarget: true);
             yield return WaitFor(() => screen.IsPlatformerOpen && screen.CurrentMap == next && !screen.IsSelectingWorld,
                 "The earned passage opens the saved Nexus course.", 90f);
             Assert.That(session.IsWorldCompleted(source), Is.True);
@@ -618,7 +619,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(screen.IsSelectingWorld, Is.False);
             Assert.That(course.gameObject.activeInHierarchy, Is.False);
             AssertCampaignCourseBindings(ActiveCampaignCourse(), next);
-            AssertPassageLanding(ActiveCampaignCourse(), next, "arrival");
+            AssertPassageLanding(ActiveCampaignCourse(), next, "arrival", firstEntry: true);
             var restored = new WorldSession(WorldPath);
             Assert.That(restored.Progress.CurrentMapId, Is.EqualTo(next.Id));
             Assert.That(restored.Progress.GetCurrentNodeId(source.Id), Is.EqualTo(source.CampaignCompletionNodeId));
@@ -657,7 +658,7 @@ namespace Aevareth.Tests.PlayMode
                 yield return WaitFor(() => screen.IsPlatformerOpen && screen.CurrentMap == destination && !screen.IsSelectingWorld,
                     "The completed chapter travels to " + destination.DisplayName, 90f);
                 AssertCampaignCourseBindings(ActiveCampaignCourse(), destination);
-                AssertPassageLanding(ActiveCampaignCourse(), destination, "arrival");
+                AssertPassageLanding(ActiveCampaignCourse(), destination, "arrival", firstEntry: true);
             }
 
             var origin = screen.CurrentMap;
@@ -667,11 +668,15 @@ namespace Aevareth.Tests.PlayMode
             var gate = CoursePassage(originCourse, origin, origin);
             yield return PlacePlayerAtPassage(originCourse, gate);
             Assert.That(session.Progress.Endless?.Depth ?? 0, Is.Zero, "Approaching the gate does not advance the run.");
+            Assert.That(PassageLabel(gate), Does.Contain("Locked"));
+            yield return WinCampaignBossForTravelFixture(screen, origin);
+            yield return PlacePlayerAtPassage(originCourse, gate);
+            Assert.That(PassageLabel(gate), Does.Contain("Tap / click to travel"));
             yield return TapCoursePassage(originCourse, gate, touch: true);
             yield return WaitFor(() => screen.IsPlatformerOpen && !screen.IsSelectingWorld && (session.Progress.Endless?.Depth ?? 0) == 1,
                 "The Origin gate reopens its own saved course at the next convergence.", 90f);
             Assert.That(ActiveCampaignCourse(), Is.SameAs(originCourse));
-            AssertPassageLanding(originCourse, origin, "arrival");
+            AssertPassageLanding(originCourse, origin, "arrival", firstEntry: true);
             Assert.That(session.Progress.Endless.BestDepth, Is.EqualTo(1));
             int seed = session.Progress.Endless.RunSeed;
             Assert.That(seed, Is.GreaterThan(0));
@@ -696,7 +701,7 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitFor(() => CurrentMapScreen().IsPlatformerOpen && CurrentMapScreen().CurrentMap.Id == origin.Id,
                 "Home continues the saved Origin convergence.", 90f);
             var continued = ActiveCampaignCourse();
-            AssertPassageLanding(continued, CurrentMapScreen().CurrentMap, "arrival");
+            AssertPassageLanding(continued, CurrentMapScreen().CurrentMap, "arrival", firstEntry: true);
             var resumed = new WorldSession(WorldPath);
             Assert.That(resumed.CampaignCompleted, Is.True);
             Assert.That(resumed.Progress.Endless.Depth, Is.EqualTo(1));
@@ -710,12 +715,71 @@ namespace Aevareth.Tests.PlayMode
 
         private IEnumerator WinCampaignBossForTravelFixture(WorldMapScreen screen, MapDefinition map)
         {
+            CompleteCampaignMainObjectivesFixture(map);
+            WinCampaignEncounterFixture(map, map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId));
+            screen.RefreshAdventurePresentation();
+            yield return null;
+            if (screen.IsWorldUnlockOpen) yield return Click(FindButton("WorldUnlockSkipButton"));
+            yield return SettleCourseFixtureProgression();
+            yield return WaitFor(() => screen.CanProcessPlatformerStory, "A completed boss leaves the course ready for its forward passage.");
+        }
+
+        private static IEnumerator CompleteVerdantHuntFixture(MapDefinition map)
+        {
+            Assert.That(map.Id, Is.EqualTo("verdant-reach"));
+            CompleteCampaignMainObjectivesFixture(map);
+            yield return SettleCourseFixtureProgression();
+        }
+
+        private static IEnumerator SettleCourseFixtureProgression()
+        {
+            var world = AppRoot.Instance.World;
+            if (!world.HasPendingProgression) yield break;
+            yield return WaitFor(() => !world.HasPendingProgression ||
+                Object.FindFirstObjectByType<ProgressionSequenceController>()?.IsPlaying == true,
+                "The deferred battle progression starts on the course.");
+            yield return SettleProgression();
+            yield return WaitFor(() => !world.HasPendingProgression, "The course finishes acknowledging the battle progression.");
+            yield return null;
+        }
+
+        private static void CompleteCampaignMainObjectivesFixture(MapDefinition map)
+        {
+            var story = RealmAdventureCatalog.Load().WorldStories.SingleOrDefault(item => item != null && item.WorldId == map.Id);
+            if (story?.GameplayObjectives == null) return;
+            var world = AppRoot.Instance.World;
+            foreach (var objective in story.GameplayObjectives.Where(item => item.Kind == GameplayObjectiveKind.Main &&
+                !world.Progress.HasGameplayObjective(map.Id, item.Id)))
+            {
+                foreach (var condition in objective.Requirements.All)
+                {
+                    if (condition.Kind == ScenarioConditionKind.DefeatedEncounter)
+                    {
+                        if (!world.Progress.HasGameplayEncounterVictory(map.Id, condition.Key))
+                            WinCampaignEncounterFixture(map, map.Nodes.Single(node => node.Id == condition.Key));
+                    }
+                    else if (condition.Kind == ScenarioConditionKind.DistinctWildEncountersAtLeast)
+                    {
+                        int remaining = condition.Amount - world.Progress.DistinctGameplayWildEncounters(map.Id);
+                        var wilds = map.Nodes.Where(node => node.Trigger == NodeTrigger.Wild && !node.RequiresCapture &&
+                            (node.StandaloneGameplay || node.StandaloneWildEncounter) && world.HasNodeEvent(map, node) &&
+                            !world.Progress.HasGameplayEncounterVictory(map.Id, node.Id)).Take(remaining).ToArray();
+                        Assert.That(wilds, Has.Length.EqualTo(remaining), map.Id);
+                        foreach (var wild in wilds) WinCampaignEncounterFixture(map, wild);
+                    }
+                    else Assert.Fail("Exercise the authored gameplay requirement: " + condition.Kind);
+                }
+                Assert.That(world.Progress.HasGameplayObjective(map.Id, objective.Id), Is.True, map.Id + "/" + objective.Id);
+            }
+        }
+
+        private static void WinCampaignEncounterFixture(MapDefinition map, MapNodeDefinition node)
+        {
             var root = AppRoot.Instance;
             var session = root.World;
-            var boss = map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId);
-            Assert.That(session.TryBeginPlatformerTravel(map, boss.Id), Is.True, session.LastError);
+            Assert.That(session.TryBeginPlatformerTravel(map, node.Id), Is.True, session.LastError);
             Assert.That(session.ArriveAtNode(), Is.True, session.LastError);
-            Assert.That(session.VisitNode(map, boss.Id, 1), Is.EqualTo(NodeVisitResult.Battle), session.LastError);
+            Assert.That(session.VisitNode(map, node.Id, 1), Is.EqualTo(NodeVisitResult.Battle), session.LastError);
             var catalog = Resources.FindObjectsOfTypeAll<MonsterDefinition>();
             var original = session.GetActiveMonster(root.Profile.StarterId, catalog);
             var lead = Object.Instantiate(original);
@@ -729,13 +793,12 @@ namespace Aevareth.Tests.PlayMode
                 for (int turn = 0; turn < 10 && !battle.IsOver; turn++)
                     Assert.That(session.TryBattleAttack(battle), Is.True, session.LastError);
                 Assert.That(battle.IsOver && battle.Victory, Is.True);
-                Assert.That(session.Progress.HasGameplayEncounterVictory(map.Id, boss.Id), Is.True);
+                if (session.IsPostgameAdventureActive)
+                    Assert.That(session.HasNodeEvent(map, node), Is.False, "The victory resolves its postgame slot.");
+                else
+                    Assert.That(session.Progress.HasGameplayEncounterVictory(map.Id, node.Id), Is.True);
             }
             finally { Object.Destroy(lead); }
-            screen.RefreshAdventurePresentation();
-            yield return null;
-            if (screen.IsWorldUnlockOpen) yield return Click(FindButton("WorldUnlockSkipButton"));
-            yield return WaitFor(() => !screen.IsModalOpen, "A completed boss leaves the course ready for its forward passage.");
         }
 
         private static PlatformerStoryPoint CoursePassage(PlatformerAdventureView course, MapDefinition map, MapDefinition destination)
@@ -811,15 +874,31 @@ namespace Aevareth.Tests.PlayMode
             return label.text;
         }
 
-        private IEnumerator TapCoursePassage(PlatformerAdventureView course, PlatformerStoryPoint point, bool touch)
+        private IEnumerator TapCoursePassage(PlatformerAdventureView course, PlatformerStoryPoint point, bool touch,
+            bool verifyTouchTarget = false)
         {
+            if (touch && _scrollTouch == null)
+            {
+                _scrollTouch = InputSystem.AddDevice<Touchscreen>();
+                yield return null;
+            }
+            Canvas.ForceUpdateCanvases();
             Vector3 projection = course.CourseCamera.WorldToScreenPoint(RequirePassageArtwork(point).bounds.center);
             var position = (Vector2)projection;
             Assert.That(projection.z, Is.GreaterThan(0));
             Assert.That(course.CourseCamera.pixelRect.Contains(position), Is.True, "A nearby passage is inside the course camera.");
             if (touch)
             {
-                _scrollTouch ??= InputSystem.AddDevice<Touchscreen>();
+                if (verifyTouchTarget)
+                {
+                    var controls = course.GetComponentInChildren<PlatformerTouchControls>();
+                    var events = EventSystem.current;
+                    var hits = new System.Collections.Generic.List<RaycastResult>();
+                    events.RaycastAll(new PointerEventData(events) { position = position }, hits);
+                    Assert.That(hits, Is.Not.Empty, $"No UI receives the touch at {position} for {point.name}.");
+                    Assert.That(ExecuteEvents.GetEventHandler<IPointerDownHandler>(hits[0].gameObject), Is.SameAs(controls.gameObject),
+                        $"{hits[0].gameObject.name} intercepts the touch at {position} for {point.name}.");
+                }
                 InputSystem.QueueStateEvent(_scrollTouch, new TouchState
                 {
                     touchId = 1, position = position, phase = UnityEngine.InputSystem.TouchPhase.Began
