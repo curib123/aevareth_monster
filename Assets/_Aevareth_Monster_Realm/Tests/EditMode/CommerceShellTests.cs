@@ -10,11 +10,12 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class CommerceShellTests
     {
-        [Test] public void SavedHelpExplainsContinueJournalVisitsAndSleepRecovery()
+        [Test] public void SavedHelpPointsPlayersToTheCourseSanctuaryRewardsAndDraw()
         {
             var shell=AssetDatabase.LoadAssetAtPath<GameObject>(Aevareth.Editor.CommerceShellBuilder.PrefabPath);
             string help=shell.GetComponentsInChildren<Text>(true).Single(text=>text.name=="Actual Journey Help").text;
-            Assert.That(help,Does.Contain("Press Continue").And.Contain("guided Visits").And.Contain("Sleep at Home").And.Contain("Wake it before battle"));
+            Assert.That(help,Does.Contain("Walk the course").And.Contain("Rest or wake companions in Sanctuary")
+                .And.Contain("Visit Rewards and Draw"));
             Assert.That(help,Does.Not.Contain("recover automatically"));
             Assert.That(help,Does.Not.Contain("Rest at Home").And.Not.Contain("NEARBY"));
         }
