@@ -8,6 +8,30 @@ namespace Aevareth.UI
 {
     public sealed partial class InventoryShopView
     {
+        [Header("Inventory order")]
+        [SerializeField] private Button _inventorySort;
+        [SerializeField] private Text _inventorySortLabel;
+        private bool _sortByQuantity;
+
+        private IEnumerable<(ItemDefinition item, int count)> VisibleItems()
+        {
+            var items = _catalog.Items.Where(item => item != null && ShowsItem(item))
+                .Select(item => (item, count: _session.Progress.GetItemCount(item.Id)));
+            if (_shop) return items;
+            var owned = items.Where(entry => entry.count > 0);
+            if (_inventorySort == null) return owned;
+            return _sortByQuantity
+                ? owned.OrderByDescending(entry => entry.count).ThenBy(entry => entry.item.DisplayName, StringComparer.OrdinalIgnoreCase)
+                : owned.OrderBy(entry => entry.item.DisplayName, StringComparer.OrdinalIgnoreCase);
+        }
+
+        private void ToggleInventorySort()
+        {
+            _sortByQuantity = !_sortByQuantity;
+            RefreshProducts();
+            CommerceUi.Focus(_inventorySort);
+        }
+
         [Header("Companion item use")]
         [SerializeField] private GameObject _monsterItemPanel;
         [SerializeField] private ScrollRect _monsterItemTargets;

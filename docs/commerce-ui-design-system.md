@@ -61,8 +61,9 @@ the price with its real currency icon (Coins or Crystals). The purchase sheet ke
 limit and the insufficient-currency states; a locked companion's reason appears once, on the sheet. After a purchase the
 grid keeps its place, the tile lifts and the header wallet rolls to the new total.
 
-**Inventory.** The same tabs without Monsters, item quantities, the detail sheet with growth-item use and an empty state for
-an empty bag or an empty category.
+**Inventory.** The bag opens in name order on the first visit. Tap **By name** to show the largest stacks first.
+Equal quantities stay in alphabetical order. The selected order carries across category changes. The detail sheet
+shows the owned quantity and supports growth-item use.
 
 **Rewards.** The Victory card with a 4x2 day grid (day 7 is the double-width featured gift), item art with a small coin and
 amount for bonus coins, a breathing gold ring on today's gift, collected marks, one ink Claim action that the countdown

@@ -63,7 +63,7 @@ namespace Aevareth.Tests.EditMode
             string path = Path.Combine(_folder, "world.json");
             File.WriteAllText(path, "{\"version\":15,\"coins\":500,\"crystals\":40}");
             var session = new WorldSession(path);
-            var shop = OpenDedicatedShop(session, catalog, theme);
+            var shop = OpenCatalog(session, catalog, theme, shop: true);
 
             Image TileIcon(ItemDefinition item) =>
                 shop.ListScroll.content.Find("CommerceItem_" + item.Id + "/Product Coin").GetComponent<Image>();
@@ -187,7 +187,7 @@ namespace Aevareth.Tests.EditMode
             string path = Path.Combine(_folder, "world.json");
             File.WriteAllText(path, "{\"version\":15,\"coins\":500,\"crystals\":40}");
             string before = File.ReadAllText(path);
-            var shop = OpenDedicatedShop(new WorldSession(path), catalog, theme);
+            var shop = OpenCatalog(new WorldSession(path), catalog, theme, shop: true);
             Button[] Visible() => shop.ListScroll.content.GetComponentsInChildren<Button>().ToArray();
 
             shop.ShowCategory(InventoryShopView.CatalogCategory.Capture);
@@ -199,6 +199,33 @@ namespace Aevareth.Tests.EditMode
             shop.ShowCategory(InventoryShopView.CatalogCategory.All);
             Assert.That(Visible().Length, Is.EqualTo(catalog.Items.Count(item => item != null)));
             Assert.That(File.ReadAllText(path), Is.EqualTo(before), "Browsing categories never writes the save.");
+        }
+
+        [Test]
+        public void InventorySortOrdersOwnedStacksAcrossCategoriesWithoutWriting()
+        {
+            string path = Path.Combine(_folder, "world.json");
+            File.WriteAllText(path, "{\"version\":15,\"inventory\":[{\"itemId\":\"vital-draught\",\"count\":6}," +
+                "{\"itemId\":\"growth-berry\",\"count\":3},{\"itemId\":\"purifying-draught\",\"count\":3}]}");
+            string before = File.ReadAllText(path);
+            var inventory = OpenCatalog(new WorldSession(path), CommerceCatalog.Load(), CommerceUiTheme.Load(), shop: false);
+            var fields = new SerializedObject(inventory);
+            var sort = (Button)fields.FindProperty("_inventorySort").objectReferenceValue;
+            var label = (Text)fields.FindProperty("_inventorySortLabel").objectReferenceValue;
+            string[] Visible() => inventory.ListScroll.content.GetComponentsInChildren<Button>()
+                .Select(button => button.name.Substring("CommerceItem_".Length)).ToArray();
+
+            Assert.That(sort.gameObject.activeInHierarchy, Is.True);
+            Assert.That(label.text, Is.EqualTo("By name"));
+            Assert.That(Visible(), Is.EqualTo(new[] { "growth-berry", "purifying-draught", "vital-draught" }));
+            sort.onClick.Invoke();
+            Assert.That(label.text, Is.EqualTo("By quantity"));
+            Assert.That(Visible(), Is.EqualTo(new[] { "vital-draught", "growth-berry", "purifying-draught" }));
+            inventory.ShowCategory(InventoryShopView.CatalogCategory.Recovery);
+            Assert.That(Visible(), Is.EqualTo(new[] { "vital-draught", "purifying-draught" }));
+            sort.onClick.Invoke();
+            Assert.That(Visible(), Is.EqualTo(new[] { "purifying-draught", "vital-draught" }));
+            Assert.That(File.ReadAllText(path), Is.EqualTo(before));
         }
 
         [Test]
@@ -219,14 +246,15 @@ namespace Aevareth.Tests.EditMode
             Assert.That(label.text, Is.EqualTo("90"), "Edit-time previews never animate a balance.");
         }
 
-        private InventoryShopView OpenDedicatedShop(WorldSession session, CommerceCatalog catalog, CommerceUiTheme theme)
+        private InventoryShopView OpenCatalog(WorldSession session, CommerceCatalog catalog, CommerceUiTheme theme, bool shop)
         {
             _instance = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(Aevareth.Editor.CommerceShellBuilder.PrefabPath));
-            var shop = _instance.GetComponentsInChildren<InventoryShopView>(true).Single(view => view.DedicatedShop != null).DedicatedShop;
-            for (Transform current = shop.transform; current != null; current = current.parent) current.gameObject.SetActive(true);
-            shop.Open(session, "leafkit", Array.Empty<MonsterDefinition>(), Array.Empty<MapDefinition>(), catalog, theme, null);
-            shop.ShowShop(true);
-            return shop;
+            var inventory = _instance.GetComponentsInChildren<InventoryShopView>(true).Single(candidate => candidate.DedicatedShop != null);
+            var view = shop ? inventory.DedicatedShop : inventory;
+            for (Transform current = view.transform; current != null; current = current.parent) current.gameObject.SetActive(true);
+            view.Open(session, "leafkit", Array.Empty<MonsterDefinition>(), Array.Empty<MapDefinition>(), catalog, theme, null);
+            if (shop) view.ShowShop(true);
+            return view;
         }
     }
 }

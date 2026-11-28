@@ -11,6 +11,21 @@ namespace Aevareth.Editor
 {
     public static partial class CommerceShellBuilder
     {
+        private static bool AuthorInventorySort(InventoryShopView inventory, CommerceUiTheme theme)
+        {
+            var fields = new SerializedObject(inventory);
+            if (fields.FindProperty("_inventorySort").objectReferenceValue != null) return false;
+            var title = ((Text)fields.FindProperty("_title").objectReferenceValue).rectTransform;
+            CommerceUi.Region(title, .25f, title.anchorMin.y, .75f, title.anchorMax.y);
+            var button = DrawAction("Inventory Sort", title.parent, "By name", theme, .76f, .852f, .97f, .903f, 30);
+            button.transform.SetSiblingIndex(title.GetSiblingIndex() + 1);
+            Feedback(button, "ui_click");
+            fields.FindProperty("_inventorySort").objectReferenceValue = button;
+            fields.FindProperty("_inventorySortLabel").objectReferenceValue = button.GetComponentInChildren<Text>(true);
+            fields.ApplyModifiedPropertiesWithoutUndo();
+            return true;
+        }
+
         [MenuItem("Tools/Aevareth/Project/Author Clean Inventory")]
         public static void AuthorCleanInventory()
         {

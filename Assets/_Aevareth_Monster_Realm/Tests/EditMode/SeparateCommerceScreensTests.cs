@@ -21,7 +21,7 @@ namespace Aevareth.Tests.EditMode
             var root=UnityEngine.Object.Instantiate(prefab);
             var monster=ScriptableObject.CreateInstance<MonsterDefinition>();monster.Id="leafkit";monster.DisplayName="Leafkit";
             string folder=Path.Combine(Path.GetTempPath(),"aevareth-inventory-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(folder);
-            string path=Path.Combine(folder,"world.json");File.WriteAllText(path,"{\"version\":14,\"coins\":10000,\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":10}]}");
+            string path=Path.Combine(folder,"world.json");File.WriteAllText(path,"{\"version\":15,\"coins\":10000,\"crystals\":100,\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":10}]}");
             try
             {
                 root.SetActive(true);var inventory=root.GetComponentsInChildren<InventoryShopView>(true).Single(view=>view.DedicatedShop!=null);
@@ -46,8 +46,9 @@ namespace Aevareth.Tests.EditMode
                 foreach(var item in catalog.Items)
                 {
                     inventory.SelectItem(item);
-                    Assert.That(sheet.Find("Choose Item Target").gameObject.activeSelf,Is.False,"Inventory is read-only for "+item.Id);
-                    sheet.Find("Choose Item Target").GetComponent<Button>().onClick.Invoke();
+                    var use = sheet.Find("Choose Item Target").GetComponent<Button>();
+                    Assert.That(use.gameObject.activeSelf, Is.EqualTo(WorldSession.IsMonsterItem(item.Id)), item.Id);
+                    if (!use.gameObject.activeSelf) use.onClick.Invoke();
                     inventory.ConfirmPurchase();
                     Assert.That(sheet.Find("Owned Item Targets").gameObject.activeSelf,Is.False);
                     Assert.That(sheet.Find("Battle Item Guidance").gameObject.activeSelf,Is.False);

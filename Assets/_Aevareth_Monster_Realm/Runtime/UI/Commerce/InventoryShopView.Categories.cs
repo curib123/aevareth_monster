@@ -55,6 +55,7 @@ namespace Aevareth.UI
         private void BindCategories()
         {
             if (_categoriesBound || !HasCategories) return;
+            if (_inventorySort != null) _inventorySort.onClick.AddListener(ToggleInventorySort);
             for (int i = 0; i < _categoryTabs.Length; i++)
             {
                 var category = (CatalogCategory)i;

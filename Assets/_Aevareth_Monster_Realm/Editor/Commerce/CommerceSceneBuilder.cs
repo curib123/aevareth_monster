@@ -69,7 +69,7 @@ namespace Aevareth.Editor
                 if(host==null||catalog==null||canvas.worldCamera==null)throw new InvalidOperationException("The authored commerce host, catalog, or camera is missing.");
                 var session=new WorldSession(fixture);
                 foreach(var item in catalog.Items)
-                    if(item!=null&&!session.TryPurchaseItem(catalog,item.Id,2,"preview-"+item.Id))
+                    if(item!=null&&!session.TryPurchaseItem(catalog,item.Id,item.Id==ItemIds.VitalDraught?5:2,"preview-"+item.Id))
                         throw new InvalidOperationException("Could not seed preview item "+item.Id+": "+session.LastError);
                 var profile=new JourneyProfile("wanderer","leafkit","Aelia",21,JourneyOnboardingStage.Complete);
                 var heal=catalog.Items.First(item=>item!=null&&item.Effect==ItemEffect.Heal);
@@ -82,6 +82,7 @@ namespace Aevareth.Editor
                         RenderPreview(canvas,canvas.worldCamera,size.w,size.h,Path.Combine(output,name+"-"+size.w+"x"+size.h+".png"),host.ApplyLayout);
                 };
                 host.Preview(session,profile,0);capture("inventory-list");
+                Read<Button>(host.InventoryView,"_inventorySort").onClick.Invoke();capture("inventory-quantity");
                 host.InventoryView.ShowCategory(InventoryShopView.CatalogCategory.Growth);capture("inventory-category-growth");
                 host.InventoryView.ShowCategory(InventoryShopView.CatalogCategory.All);
                 host.InventoryView.SelectItem(heal);capture("inventory-heal");

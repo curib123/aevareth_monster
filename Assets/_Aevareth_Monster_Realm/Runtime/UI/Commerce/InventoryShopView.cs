@@ -156,6 +156,11 @@ namespace Aevareth.UI
         {
             if(_shopBackdrop!=null)_shopBackdrop.SetActive(_shop);
             if(_inventoryBackdrop!=null)_inventoryBackdrop.SetActive(!_shop);
+            if (_inventorySort != null)
+            {
+                _inventorySort.gameObject.SetActive(!_shop);
+                _inventorySortLabel.text = _sortByQuantity ? "By quantity" : "By name";
+            }
             _title.text=_shop?"Shop":"Inventory";_switch.GetComponentInChildren<Text>(true).text=_shop?"Inventory":"Shop";
             if(_switchIcon!=null)_switchIcon.sprite=_shop?_inventoryIcon:_shopIcon;
             _itemsTab.gameObject.SetActive(_shop&&!_unifiedShop);_monstersTab.gameObject.SetActive(_shop&&!_unifiedShop);
@@ -164,9 +169,8 @@ namespace Aevareth.UI
             int index=0;float width=418,height=_productHeight,gap=_productGap;
             if(_catalog!=null&&(!_shop||!_monsterTab||_unifiedShop))
             {
-                foreach(var item in _catalog.Items)
+                foreach(var (item, count) in VisibleItems())
                 {
-                    if(item==null||!ShowsItem(item))continue;int count=_session.Progress.GetItemCount(item.Id);if(!_shop&&count<=0)continue;
                     ItemDefinition selected=item;var button=Product("CommerceItem_"+item.Id,index++,width,height,gap,()=>SelectItem(selected));
                     SetMonsterElementIcon(button.transform,null,false,"Product");
                     var art=button.transform.Find("Product Artwork").GetComponent<Image>();SetMonsterMotion(art,false);art.sprite=item.Icon;art.enabled=art.sprite!=null;art.gameObject.SetActive(item.Icon!=null);art.color=Color.white;

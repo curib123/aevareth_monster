@@ -204,6 +204,7 @@ namespace Aevareth.Editor
                 var theme=CommerceUiTheme.Load();
                 bool changed=RestyleCatalog(inventory.DedicatedShop,theme,true);
                 changed|=RestyleCatalog(inventory,theme,false);
+                changed|=AuthorInventorySort(inventory,theme);
                 if(!changed){Debug.Log("CATALOG_PRESENTATION is already authored; tune it in the Inspector.");return;}
                 if(PrefabUtility.SaveAsPrefabAsset(root,PrefabPath)==null)throw new InvalidOperationException("Could not save the Shop and Inventory presentation.");
             }
