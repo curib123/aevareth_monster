@@ -120,7 +120,10 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(world));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
             yield return NavigateGildedTo(FindButton("WorldNode_"+WorldMaps()[0].Id));
             yield return PressCollectionKey(Key.Enter);
-            yield return WaitFor(()=>screen.IsPlatformerOpen&&!screen.IsSelectingWorld,"Keyboard realm selection must enter the field.");
+            Assert.That(screen.IsWorldSelectionOpen && !screen.IsSelectingWorld, Is.True);
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(FindButton("WorldSelectionExploreButton").gameObject));
+            yield return PressCollectionKey(Key.Enter);
+            yield return WaitFor(()=>screen.IsPlatformerOpen&&!screen.IsSelectingWorld,"Keyboard activation of the preview action must enter the field.");
             var course=SceneComponent<PlatformerAdventureView>();
             EventSystem.current.SetSelectedGameObject(CoursePauseButton("Pause Button").gameObject);
             yield return null;

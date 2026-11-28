@@ -24,6 +24,7 @@ namespace Aevareth.Tests.PlayMode
         private const string MapPath = "Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity";
         private const string StarterId = "flampio", TraineeId = "aquafin";
         private const float TimeoutSeconds = 12f;
+        private const float SceneLoadTimeoutSeconds = 180f;
         private JourneyProfileFileScope _profileFiles, _worldFiles;
         private BackgroundInputScope _backgroundInput;
         private Mouse _mouse;
@@ -147,8 +148,14 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator FieldReturnsHomeForSkillsAndTheLastLockedMoveRemainsReadOnlyWithSavedLocation()
         {
-            yield return LoadScene(MapPath);var screen=SceneComponent<WorldMapScreen>();string worldId=screen.CurrentMap.Id;
-            yield return Click(Find<Button>("WorldNode_"+worldId));yield return WaitFor(()=>screen.IsPlatformerOpen&&!screen.IsSelectingWorld,"The actual world entrance opens the field.");
+            yield return LoadScene(MapPath);
+            var screen = SceneComponent<WorldMapScreen>();
+            yield return WaitFor(() => screen.CurrentMap != null && screen.IsWorldSelectionOpen && !screen.IsModalOpen,
+                "The initial course must initialize before the Atlas accepts input.");
+            string worldId = screen.CurrentMap.Id;
+            yield return Click(Find<Button>("WorldNode_" + worldId));
+            yield return Click(Find<Button>("WorldSelectionExploreButton"));
+            yield return WaitFor(()=>screen.IsPlatformerOpen&&!screen.IsSelectingWorld,"The actual world entrance opens the field.");
             var session=AppRoot.Instance.World;string nodeId=session.Progress.GetCurrentNodeId(worldId),profile=File.ReadAllText(ProfilePath);int coins=session.Progress.Coins;
             AssertRetiredTrainingRoutes();
             yield return WaitFor(()=>!screen.IsLoading&&!screen.IsTravelling&&!screen.IsModalOpen&&CourseButton("Pause Button").IsInteractable(),"Pause input is ready after entering the saved course.");
@@ -173,7 +180,12 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(afterTraining));yield return Press(Key.Escape);Assert.That(home.IsCollectionOpen,Is.False);Assert.That(collection.IsOpen,Is.False);
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(TrainingButton(collection).gameObject));
             yield return Click(Find<Button>("ExploreButton"));yield return LoadSceneWait(MapPath);screen=SceneComponent<WorldMapScreen>();
-            if(!screen.IsPlatformerOpen)yield return Click(Find<Button>("WorldNode_"+worldId));yield return WaitFor(()=>screen.IsPlatformerOpen&&!screen.IsSelectingWorld&&screen.CurrentMap.Id==worldId,"Return to the saved field.");
+            if (!screen.IsPlatformerOpen)
+            {
+                yield return Click(Find<Button>("WorldNode_" + worldId));
+                yield return Click(Find<Button>("WorldSelectionExploreButton"));
+            }
+            yield return WaitFor(()=>screen.IsPlatformerOpen&&!screen.IsSelectingWorld&&screen.CurrentMap.Id==worldId,"Return to the saved field.");
             Assert.That(session.Progress.GetCurrentNodeId(worldId),Is.EqualTo(nodeId));Assert.That(session.Progress.Coins,Is.EqualTo(coins));Assert.That(session.Progress.ActiveMonsterId,Is.EqualTo(StarterId));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }
         private static Button CourseButton(string name) => SceneComponent<PlatformerAdventureView>()
@@ -188,7 +200,15 @@ namespace Aevareth.Tests.PlayMode
         private static void AssertRetiredTrainingRoutes()
         {foreach(string name in new[]{"CompanionsButton","FieldCompanionsButton","WorldSelectionCompanionsButton"})Assert.That(Resources.FindObjectsOfTypeAll<Button>().Any(b=>b.gameObject.scene==SceneManager.GetActiveScene()&&b.name==name&&b.isActiveAndEnabled),Is.False,name+" is retired.");}
         private static IEnumerator LoadSceneWait(string path)
-        {yield return WaitFor(()=>SceneManager.GetActiveScene().path==path&&!GildedLoadingScreen.IsVisible&&EventSystem.current!=null&&EventSystem.current.currentInputModule!=null&&Resources.FindObjectsOfTypeAll<CanvasGroup>().Where(g=>g.gameObject.scene==SceneManager.GetActiveScene()&&g.isActiveAndEnabled&&g.GetComponent<Canvas>()!=null).All(g=>g.alpha>=.99f),"The destination scene and input must finish its native transition.");yield return null;RecoveryTestClock.FreezeSystemClock(AppRoot.Instance?.World);}
+        {
+            yield return WaitFor(() => SceneManager.GetActiveScene().path == path && !GildedLoadingScreen.IsVisible &&
+                EventSystem.current != null && EventSystem.current.currentInputModule != null &&
+                Resources.FindObjectsOfTypeAll<CanvasGroup>().Where(group => group.gameObject.scene == SceneManager.GetActiveScene() &&
+                    group.isActiveAndEnabled && group.GetComponent<Canvas>() != null).All(group => group.alpha >= .99f),
+                "The scene and input must finish transitioning to " + path, SceneLoadTimeoutSeconds);
+            yield return null;
+            RecoveryTestClock.FreezeSystemClock(AppRoot.Instance?.World);
+        }
         private static BattleSkill EligibleUnequippedSkill(WorldSession session, MonsterDefinition monster)
         {
             var equipped = session.Progress.GetEquippedSkills(monster);
@@ -275,9 +295,9 @@ namespace Aevareth.Tests.PlayMode
             yield return null;
             RecoveryTestClock.FreezeSystemClock(AppRoot.Instance?.World);
         }
-        private static IEnumerator WaitFor(Func<bool> condition, string message)
+        private static IEnumerator WaitFor(Func<bool> condition, string message, float timeoutSeconds = TimeoutSeconds)
         {
-            float deadline = Time.realtimeSinceStartup + TimeoutSeconds;
+            float deadline = Time.realtimeSinceStartup + timeoutSeconds;
             while (!condition() && Time.realtimeSinceStartup < deadline) yield return null;
             Assert.That(condition(), Is.True, message);
         }

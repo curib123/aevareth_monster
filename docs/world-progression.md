@@ -232,7 +232,9 @@ The native PlayMode run covered wheel and pinch anchors, drag cancellation,
 keyboard focus, dock recentering, Codex restoration, unlock motion and audio,
 and Endless travel and checkpoint restoration across all 25 worlds. The camera
 review compared nine baseline captures with ten final captures, including a
-known-family preview. Android device verification remains open.
+known-family preview. Three additional PlayMode checks verified keyboard access
+to settings and the course journal, and Atlas entry and return during companion
+training. Android device verification remains open.
 
 ## Authoring
 
