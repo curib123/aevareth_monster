@@ -24,23 +24,28 @@ namespace Aevareth.UI
             Button first=GetNode(_inspected!=null?_inspected:_current)?.Button;
             if(first==null&&_nodes.Length>0)first=_nodes[0].Button;
             Button action = _enterButton != null && _enterButton.isActiveAndEnabled && _enterButton.interactable ? _enterButton : null;
+            Button secondary = _atlasActivityFilter != null && _atlasActivityFilter.isActiveAndEnabled && _atlasActivityFilter.interactable
+                ? _atlasActivityFilter : null;
             foreach(var node in _nodes)
             {
                 if(node==null||node.Button==null)continue;var nav=node.Button.navigation;nav.mode=Navigation.Mode.Explicit;
                 if(nav.selectOnLeft==null)nav.selectOnLeft=_gildedDestinations[0];
                 if(nav.selectOnRight==null)nav.selectOnRight=_gildedDestinations[2];
-                if (nav.selectOnDown == _enterButton || nav.selectOnDown == null || action != null && node.Map == _inspected)
+                if (nav.selectOnDown == _enterButton || nav.selectOnDown == null || !UsesPresentedAtlas && action != null && node.Map == _inspected)
                     nav.selectOnDown = action != null && node.Map == _inspected ? action : _gildedDestinations[1];
                 if(nav.selectOnUp==null)nav.selectOnUp=_recenterButton!=null?_recenterButton:_gildedSettingsButton;node.Button.navigation=nav;
             }
             Selectable upper=action != null ? action : first;
             for(int i=0;i<3;i++)GildedLink(_gildedDestinations[i],_gildedDestinations[(i+2)%3],_gildedDestinations[(i+1)%3],upper,first);
-            GildedLink(action, _gildedDestinations[0], _gildedDestinations[2], first, _gildedDestinations[1]);
+            GildedLink(action, _gildedDestinations[0], secondary ?? _gildedDestinations[2], first, _gildedDestinations[1]);
+            GildedLink(secondary, action ?? _gildedDestinations[0], _gildedDestinations[2], first, _gildedDestinations[1]);
             GildedLink(_recenterButton,_gildedProfileButton,_gildedSettingsButton,_gildedSettingsButton,first);
             GildedLink(_gildedProfileButton,_gildedDestinations[0],_gildedBagButton!=null?_gildedBagButton:_gildedSettingsButton,_gildedDestinations[0],first);
             GildedLink(_gildedBagButton,_gildedProfileButton,_gildedShopButton!=null?_gildedShopButton:_gildedSettingsButton,_gildedDestinations[0],first);
             GildedLink(_gildedShopButton,_gildedBagButton!=null?_gildedBagButton:_gildedProfileButton,_gildedSettingsButton,_gildedDestinations[1],first);
-            GildedLink(_gildedSettingsButton,_gildedShopButton!=null?_gildedShopButton:(_gildedBagButton!=null?_gildedBagButton:_gildedProfileButton),_recenterButton!=null?_recenterButton:first,_gildedDestinations[2],first);
+            Button hub = _atlasOriginButton != null && _atlasOriginButton.gameObject.activeSelf ? _atlasOriginButton : null;
+            GildedLink(_gildedSettingsButton,_gildedShopButton!=null?_gildedShopButton:(_gildedBagButton!=null?_gildedBagButton:_gildedProfileButton),hub??_recenterButton??first,_gildedDestinations[2],first);
+            GildedLink(hub, first, _gildedSettingsButton, _gildedSettingsButton, first);
         }
         private void FitGildedGuidePortraits()
         {
@@ -71,14 +76,17 @@ namespace Aevareth.UI
             {
                 PlaceNamed(_chromeHeader, "World Selection Heading", size.x * .5f, size.y * (1 - 228f / 1672f), size.x * .57f, 74);
             }
-            float bottom = size.y * (1 - 1200f / 1672f), top = size.y * (1 - _atlasMapTop / 1672f);
+            float bottom = size.y * (1 - (UsesPresentedAtlas ? _atlasPreviewBounds.y : 1200f) / 1672f);
+            float mapTop = UsesPresentedAtlas && IsEndlessAtlas ? Mathf.Max(_atlasMapTop, _atlasOriginBounds.yMax + 12f) : _atlasMapTop;
+            float top = size.y * (1 - mapTop / 1672f);
             if (_worldScroll != null)
             {
                 PortraitResponsiveLayout.Place((RectTransform)_worldScroll.transform, size.x * .5f, (bottom + top) * .5f, size.x, top - bottom);
                 var terrain = _worldScroll.content.rect.size;
-                _worldScroll.content.localScale = Vector3.one * Mathf.Max(.75f, Mathf.Max(size.x / terrain.x, (top - bottom) / terrain.y));
+                ApplyAtlasLayoutZoom(Mathf.Max(.75f, Mathf.Max(size.x / terrain.x, (top - bottom) / terrain.y)), preserveCenter);
             }
-            if (_chromeGuide != null)
+            if (UsesPresentedAtlas) ApplyPresentedAtlasChrome(size);
+            else if (_chromeGuide != null)
             {
                 var guide = _chromeGuide.rectTransform;
                 GildedLayout.Place(guide, new Rect(25, 1200, 891, 268), size);
@@ -99,10 +107,13 @@ namespace Aevareth.UI
                     if (_portraits[i] != null) PortraitResponsiveLayout.Place((RectTransform)_portraits[i].transform.parent,
                         w * (.10f + i * .20f), h * .34f, diameter, diameter);
             }
-            GildedLayout.Place(_enterButton != null ? (RectTransform)_enterButton.transform : null, new Rect(62, 1366, 817, 94), size);
-            GildedLayout.Place(_recenterButton != null ? (RectTransform)_recenterButton.transform : null, new Rect(795, 174, 126, 126), size);
+            if (!UsesPresentedAtlas)
+            {
+                GildedLayout.Place(_enterButton != null ? (RectTransform)_enterButton.transform : null, new Rect(62, 1366, 817, 94), size);
+                GildedLayout.Place(_recenterButton != null ? (RectTransform)_recenterButton.transform : null, new Rect(795, 174, 126, 126), size);
+                if (_feedback != null) GildedLayout.Place(_feedback.rectTransform, new Rect(65, 1470, 810, 30), size);
+            }
             if (_gildedDock != null) GildedLayout.Place(_gildedDock, new Rect(0, 1504, 941, 168), size);
-            if (_feedback != null) GildedLayout.Place(_feedback.rectTransform, new Rect(65, 1470, 810, 30), size);
             _lastLayoutSize = size;
             FitGildedGuidePortraits();
             if (_worldScroll != null && _worldScroll.content != null && _worldScroll.viewport != null)

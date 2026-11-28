@@ -19,6 +19,8 @@ namespace Aevareth.UI
         [SerializeField] private bool _gilded;
         [SerializeField] private GameObject _gildedLock;
         [SerializeField] private Image _gildedElement, _gildedFace;
+        [SerializeField] private bool _artworkMarker;
+        [SerializeField] private GameObject _atlasNameplate, _atlasCompletion;
         private WorldSelectionView _owner;
         [SerializeField] private MapDefinition _map;
         private bool _hovered, _focused, _inspected;
@@ -43,7 +45,7 @@ namespace Aevareth.UI
             _owner = owner;
             _map = map;
             _locked = locked;
-            if (_gilded) ApplyCompactMarker();
+            if (_gilded && !_artworkMarker) ApplyCompactMarker();
             _elementAccent = MapElementGraphic.ElementColor(map.Element);
             _accent = locked ? new Color(0.47f, 0.52f, 0.60f) : MapElementGraphic.ElementColor(map.Element);
             if (_button != null) _button.name = "WorldNode_" + map.Id;
@@ -51,6 +53,7 @@ namespace Aevareth.UI
             if (_status != null) { _status.text = status; _status.color = locked ? new Color(0.69f, 0.75f, 0.83f) : new Color(1f, 0.89f, 0.62f); }
             if (_lock != null) _lock.gameObject.SetActive(locked);
             if (_gildedLock != null) _gildedLock.SetActive(locked);
+            if (_atlasCompletion != null) _atlasCompletion.SetActive(status == "COMPLETED" && owner?.IsEndlessAtlas != true);
             if (_terrain != null)
             {
                 Sprite art = map.MapArt;
@@ -74,18 +77,24 @@ namespace Aevareth.UI
         public void SetInspected(bool value) { _inspected = value; ApplyHighlight(!Application.isPlaying); }
         public void SetInteraction(bool available) { if (_button != null) _button.interactable = available; }
         public void OnPointerEnter(PointerEventData eventData)
-        { _hovered=true; if(!eventData.dragging && eventData.delta.sqrMagnitude>.01f) Preview(); }
+        { _hovered = true; OnPointerMove(eventData); }
         public void OnPointerMove(PointerEventData eventData)
-        { if(!eventData.dragging && eventData.delta.sqrMagnitude>.01f) Preview(); }
+        {
+            if (_owner != null && _owner.InspectedMap != _map && _owner.CanHoverAtlas(eventData) && eventData.delta.sqrMagnitude > .01f)
+                _owner.Inspect(_map);
+        }
         public void OnPointerExit(PointerEventData eventData) { _hovered = false; }
         public void OnSelect(BaseEventData eventData)
-        { _focused=true; Preview(); if(!(eventData is PointerEventData) && _owner!=null) _owner.RevealFocusedRealm(_map); }
+        {
+            _focused = true;
+            if (!(eventData is PointerEventData) && _owner != null) _owner.RevealFocusedRealm(_map);
+        }
         public void SetUnlockProgress(float amount)
         {
             float light=Mathf.Clamp01(amount);
             if(_terrain!=null)_terrain.color=Color.Lerp(Color.black,Color.white,light);
-            if(_gildedElement!=null)_gildedElement.color=Color.Lerp(Color.black,_elementAccent,light);
-            if(_gildedFace!=null)_gildedFace.color=Color.Lerp(Color.black,new Color(.063f,.173f,.188f),light);
+            if(_gildedElement!=null)_gildedElement.color=Color.Lerp(_artworkMarker ? new Color(.61f,.68f,.74f) : Color.black,_elementAccent,light);
+            if(_gildedFace!=null)_gildedFace.color=Color.Lerp(_artworkMarker ? new Color(.05f,.09f,.12f) : Color.black,new Color(.063f,.173f,.188f),light);
         }
         public void RestoreAppearance()
         { SetUnlockProgress(_locked?0:1); }
@@ -110,21 +119,19 @@ namespace Aevareth.UI
         }
         public void OnDeselect(BaseEventData eventData) { _focused = false; }
 
-        private void Preview()
-        {
-            if (_owner != null) _owner.Inspect(_map);
-            ApplyHighlight(!Application.isPlaying);
-        }
         private void Choose() { if (_owner != null) _owner.Choose(_map); }
         private void Update() => ApplyHighlight(false);
+        internal void SetAtlasNameVisible(bool visible)
+        {
+            if (_atlasNameplate != null && _atlasNameplate.activeSelf != visible) _atlasNameplate.SetActive(visible);
+        }
         private void ApplyHighlight(bool immediate)
         {
             bool emphasized = _hovered || _focused || _inspected;
             if (_guidanceGlow != null && _guided)
             {
                 bool still = AevarethUiPreferences.ReducedMotion || AevarethUiPreferences.ReducedFlash || !Application.isPlaying;
-                float pulse = still ? .6f :
-                    .48f + .18f * Mathf.Sin(Time.unscaledTime * 2f);
+                float pulse = still ? .6f : .48f + .18f * Mathf.Sin(Time.unscaledTime * 2f);
                 _guidanceGlow.color = new Color(1f, .78f, .33f, pulse);
                 _guidanceGlow.rectTransform.localScale = Vector3.one *
                     (still ? 1f : 1f + .045f * Mathf.Sin(Time.unscaledTime * 2f));

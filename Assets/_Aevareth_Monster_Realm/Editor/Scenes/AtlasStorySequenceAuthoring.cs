@@ -27,9 +27,15 @@ namespace Aevareth.Editor
 
         public static string[] StoryOrder => RealmAdventureCatalog.Load().Worlds.Select(map => map.Id).ToArray();
 
-        /// <summary>Serpentine road: rows of five, alternating direction, so each chapter sits beside the next.</summary>
+        /// <summary>The shipped placement preset takes precedence over the original marker grid.</summary>
         public static Vector2 Position(int index)
         {
+            var layout = AtlasPresentationAuthoring.Load();
+            if (layout != null)
+            {
+                var id = StoryOrder[index];
+                return layout.Islands.Single(island => island.WorldId == id).Center;
+            }
             int row = index / Columns, column = index % Columns;
             if (row % 2 == 1) column = Columns - 1 - column;
             return new Vector2(420f + column * 700f, 500f + row * 700f);
@@ -57,7 +63,7 @@ namespace Aevareth.Editor
                 int edits = AppendFoundationMarkers(view, maps);
                 edits += OrderMapLists(scene, maps);
                 edits += SequenceAtlas(view, order);
-                edits += AtlasMarkerAuthoring.StyleFoundationGuide(view);
+                if (AtlasPresentationAuthoring.Load() == null) edits += AtlasMarkerAuthoring.StyleFoundationGuide(view);
                 return edits;
             });
             changed += EditScene(HomeScene, scene => OrderMapLists(scene, maps));
@@ -217,6 +223,12 @@ namespace Aevareth.Editor
 
         private static int SequenceAtlas(WorldSelectionView view, string[] order)
         {
+            var layout = AtlasPresentationAuthoring.Load();
+            if (layout != null)
+            {
+                AtlasPresentationAuthoring.ApplyTo(view, layout, order);
+                return 1;
+            }
             var content = view.Scroll.content;
             var nodes = order.Select(id => content.GetComponentsInChildren<WorldSelectionNodeView>(true).Single(node => node.Map.Id == id)).ToArray();
             var continents = content.GetComponentsInChildren<AtlasContinent>(true);

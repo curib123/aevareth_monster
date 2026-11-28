@@ -41,7 +41,15 @@ namespace Aevareth.UI
         }
         private void CloseOwnedPages() { _codex?.Close(); _collection?.Close(); }
         private void Home() { CloseOwnedPages(); if (_worldMap != null) { _worldMap.GoHomeFromGildedUi(); return; } _home?.CloseCompanions(); _home?.GetComponent<HomeHubScreen>()?.ShowHome(); }
-        private void Adventure() { CloseOwnedPages(); if (_worldMap != null) { _worldMap.CommerceNavigationReady(); _worldMap.ShowWorldMap(); return; } _home?.OpenWorldAtlas(); }
+        private void Adventure()
+        {
+            bool restoringAtlas = _worldMap != null && _worldMap.IsWorldSelectionOpen &&
+                (_codex?.IsOpen == true || _collection?.IsOpen == true);
+            CloseOwnedPages();
+            if (_worldMap == null) { _home?.OpenWorldAtlas(); return; }
+            _worldMap.CommerceNavigationReady();
+            if (!restoringAtlas) _worldMap.ShowWorldMap();
+        }
         private void Companions() { _codex?.Close(); _home?.OpenCompanions(); }
         private void Codex() { if (_codex != null && _codex.IsOpen) return; _collection?.Close(); if (_worldMap != null) { _worldMap.OpenCodex(); return; } _home?.OpenCodex(); }
         private void LateUpdate()

@@ -300,6 +300,8 @@ namespace Aevareth.UI
 
         public void ShowWorldMap()
         {
+            if (_isLoading || IsTravelling || IsSelectingWorld || IsModalOpen) return;
+            if (IsWorldSelectionOpen && _worldSelection.TryFocusAtlasCurrent()) return;
             OpenWorldSelection();
         }
 

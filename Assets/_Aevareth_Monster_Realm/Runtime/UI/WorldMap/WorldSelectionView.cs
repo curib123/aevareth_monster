@@ -49,16 +49,19 @@ namespace Aevareth.UI
         private void OnEnable()
         {
             ApplyLayout();
+            BindAtlasNavigation();
             if (_recenterButton != null) _recenterButton.onClick.AddListener(Recenter);
             if (_enterButton != null) _enterButton.onClick.AddListener(EnterInspected);
             if (_homeButton != null) _homeButton.onClick.AddListener(Home);
             if (_companionsButton != null) _companionsButton.onClick.AddListener(Companions);
+            BindAtlasPreview(true);
         }
 
         private void LateUpdate()
         {
             RectTransform parent = transform.parent as RectTransform;
             if (parent != null && parent.rect.size != _lastLayoutSize) ApplyLayout();
+            UpdateAtlasNavigation();
         }
 
         public void ApplyLayout()
@@ -93,7 +96,7 @@ namespace Aevareth.UI
                 {
                     Vector2 terrain = _worldScroll.content.rect.size;
                     float scale = Mathf.Max(.75f, Mathf.Max(width / terrain.x, viewportHeight / terrain.y));
-                    _worldScroll.content.localScale = Vector3.one * scale;
+                    ApplyAtlasLayoutZoom(scale, preserveCenter);
                 }
             }
             if (_chromeGuide != null)
@@ -147,6 +150,8 @@ namespace Aevareth.UI
             if (_enterButton != null) _enterButton.onClick.RemoveListener(EnterInspected);
             if (_homeButton != null) _homeButton.onClick.RemoveListener(Home);
             if (_companionsButton != null) _companionsButton.onClick.RemoveListener(Companions);
+            BindAtlasPreview(false);
+            UnbindAtlasNavigation();
             _walking = false;
         }
 
@@ -185,6 +190,7 @@ namespace Aevareth.UI
             SetAvatarPosition(ArrivalPosition(current));
             gameObject.SetActive(true);
             Inspect(inspected != null ? inspected : current);
+            RefreshAtlasAtmosphere(force: true);
             ConfigureNavigation();
             RevealMap(inspected != null ? inspected : current);
             FocusRealm(inspected != null ? inspected : current);
@@ -194,86 +200,47 @@ namespace Aevareth.UI
         public void Inspect(MapDefinition map)
         {
             if (map == null || !_available || (_owner != null && _owner.IsSelectingWorld)) return;
+            bool worldChanged = _inspected != map;
             _inspected = map;
             if (_gildedGuideGlyph != null && _gildedElements != null && (int)map.Element < _gildedElements.Length)
             { _gildedGuideGlyph.sprite = _gildedElements[(int)map.Element]; _gildedGuideGlyph.color = MapElementGraphic.ElementColor(map.Element); }
             if (_title != null) _title.text = map.DisplayName;
-            bool showsConvergenceGuide = _gilded && (map.IsEndless || map.ConvergingElements?.Length > 1) &&
-                (map.EncounterPool == null || map.EncounterPool.Length == 0);
-            if (_description != null)
-            {
-                if (_gilded) _description.gameObject.SetActive(showsConvergenceGuide);
-                _description.text = showsConvergenceGuide || string.IsNullOrWhiteSpace(map.Description) ? map.Subtitle : map.Description;
-            }
             bool unlocked = IsUnlocked(map);
             bool ready = _owner != null && _owner.CanSelectWorldFromAtlas(map);
-            bool postgameHub = IsPostgameHub(map);
-            if (_status != null)
-            {
-                bool completed = unlocked && !map.IsEndless && _session != null && _session.IsWorldCompleted(map);
-                bool current = _current != null && _current.Id == map.Id;
-                if (_gilded)
-                {
-                    string element = map.IsEndless ? "Endless World" : map.ConvergingElements?.Length > 1
-                        ? string.Join(" + ", Array.ConvertAll(map.ConvergingElements, Elements.DisplayName))
-                        : Elements.DisplayName(map.Element);
-                    string status = !unlocked ? "Locked" : !ready ? "Course unavailable" : completed ? "Completed" : current ? "Current realm" : "Available";
-                    _status.text = element + " · " + status;
-                }
-                else
-                    _status.text = !unlocked ? LockedReason(map) : !ready ? "COURSE UNAVAILABLE" : completed ? "WORLD COMPLETED  /  RETURN TO EXPLORE" :
-                        current ? "YOUR CURRENT WORLD" : "AVAILABLE TO EXPLORE";
-            }
+            RefreshAtlasPreview(map, unlocked, ready);
             if (_enterButton != null)
             {
-                if (_gilded) _enterButton.gameObject.SetActive(postgameHub);
                 _enterButton.interactable = _available && CanUseAtlasAction(map);
                 Text label = _enterButton.GetComponentInChildren<Text>(true);
-                if (label != null)
-                    label.text = postgameHub ? (_session.IsPostgameAdventureActive ? "Return to Campaign" : "Enter Endless Adventure") :
-                        !unlocked ? "WORLD LOCKED" : ready ? "EXPLORE WORLD" : "COMING SOON";
+                if (label != null) label.text = !unlocked ? "Locked" : !ready ? "Course unavailable" :
+                    StartsEndlessAdventure(map) ? "Enter Endless Adventure" :
+                    LeavesEndlessFromPrimary(map) ? "Return to Campaign" :
+                    CanShowCampaignReturn(map) ? "Resume Origin" : "Enter World";
             }
-            int discovered = 0;
-            for (int i = 0; i < _portraits.Length; i++)
-            {
-                MonsterDefinition monster = map.EncounterPool != null && i < map.EncounterPool.Length ? map.EncounterPool[i] : null;
-                bool seen = monster != null && (_revealMonsters || (_session != null && _session.Progress.HasSeenMonster(monster.Id)));
-                if (seen) discovered++;
-                if (_portraits[i] != null)
-                {
-                    if (_gilded) _portraits[i].transform.parent.gameObject.SetActive(!showsConvergenceGuide && !postgameHub);
-                    _portraits[i].sprite = monster != null ? monster.Front : null;
-                    _portraits[i].enabled = monster != null && monster.Front != null;
-                    _portraits[i].color = seen ? Color.white : Color.black;
-                }
-                if (i < _names.Length && _names[i] != null) _names[i].text = seen ? monster.DisplayName : "???";
-            }
-            if (_discovery != null) _discovery.text = "WORLD COMPANIONS  /  " + discovered + " OF " +
-                (map.EncounterPool != null ? map.EncounterPool.Length : 0) + " DISCOVERED";
             FitGildedGuidePortraits();
             ConfigureGildedNavigation();
             foreach (WorldSelectionNodeView node in _nodes) if (node != null) node.SetInspected(node.Map == map);
-
+            RefreshAtlasAtmosphere();
+            if (worldChanged)
+            {
+                ShowFeedback(string.Empty);
+                AnimateAtlasPreview();
+            }
         }
 
         public void Choose(MapDefinition map)
         {
-            if (!_available || map == null || _owner == null) return;
-            Inspect(map);
-            if (IsPostgameHub(map) && !_session.IsPostgameAdventureActive && _enterButton != null)
-            {
-                if (EventSystem.current != null && _enterButton.interactable)
-                    EventSystem.current.SetSelectedGameObject(_enterButton.gameObject);
-                return;
-            }
-            _owner.SelectWorld(map.Id);
+            if (!_available || !CanUseAtlasPointer || map == null || _owner == null) return;
+            if (_atlasOverview) FocusAtlasMap(map);
+            else Inspect(map);
+            if (_enterButton != null && _enterButton.interactable && EventSystem.current != null)
+                EventSystem.current.SetSelectedGameObject(_enterButton.gameObject);
         }
 
-        private bool IsPostgameHub(MapDefinition map) => map?.IsEndless == true && _session != null &&
-            (_session.IsPostgameAdventureActive || _session.IsPostgameAdventureAvailable);
+        private bool LeavesEndlessFromPrimary(MapDefinition map) => _atlasActivityFilter == null && CanShowCampaignReturn(map);
 
         private bool CanUseAtlasAction(MapDefinition map) => _owner != null && map != null &&
-            (IsPostgameHub(map) && _session.IsPostgameAdventureActive ? _owner.CanReturnToCampaignFromAtlas() :
+            (LeavesEndlessFromPrimary(map) ? _owner.CanReturnToCampaignFromAtlas() :
                 IsUnlocked(map) && _owner.CanSelectWorldFromAtlas(map));
 
         public void Close() => gameObject.SetActive(false);
@@ -287,8 +254,10 @@ namespace Aevareth.UI
             if (_homeButton != null) _homeButton.interactable = available;
             if (_companionsButton != null) _companionsButton.interactable = available;
             if (_enterButton != null) _enterButton.interactable = available && CanUseAtlasAction(_inspected);
+            UpdateAtlasPreviewInteraction();
             if (_recenterButton != null) _recenterButton.interactable=available;
-            if (_worldScroll != null) _worldScroll.enabled = available && !_walking;
+            if (!available) ClearAtlasNavigationInput();
+            RefreshAtlasNavigationControls();
             ConfigureGildedNavigation();
         }
         public void ShowFeedback(string message) { if (_feedback != null) _feedback.text = message ?? string.Empty; }
@@ -300,7 +269,8 @@ namespace Aevareth.UI
         public void SetWalking(bool value)
         {
             _walking = value;
-            if (_worldScroll != null) _worldScroll.enabled = _available && !value;
+            if (value) ClearAtlasNavigationInput();
+            RefreshAtlasNavigationControls();
         }
         public void SetFade(float opacity)
         {
@@ -381,8 +351,8 @@ namespace Aevareth.UI
         }
         private void EnterInspected()
         {
-            if (!_available || _owner == null || _inspected == null) return;
-            if (IsPostgameHub(_inspected) && _session.IsPostgameAdventureActive) _owner.ReturnToCampaignFromAtlas();
+            if (!_available || !CanUseAtlasPointer || !CanUseAtlasAction(_inspected)) return;
+            if (LeavesEndlessFromPrimary(_inspected)) _owner.ReturnToCampaignFromAtlas();
             else _owner.SelectWorld(_inspected.Id);
         }
         private void Home() { if (_available && _owner != null) _owner.GoHome(); }
@@ -391,22 +361,32 @@ namespace Aevareth.UI
         public WorldSelectionNodeView GetNode(MapDefinition map)
         { foreach(var node in _nodes) if(node!=null && node.Map==map) return node; return null; }
         public void FocusRealm(MapDefinition map)
-        { Inspect(map); var node=GetNode(map); if(node!=null) CenterCamera(node.Position+(_gilded?new Vector2(290,0):Vector2.zero)); }
-        public void RevealFocusedRealm(MapDefinition map) { Inspect(map); RevealMap(map); }
-        public void RestoreCamera(Vector2 offset) => SetCameraOffset(offset);
+        {
+            _atlasFocusing = false;
+            Inspect(map);
+            var node = GetNode(map);
+            if (node != null) CenterCamera(node.Position + (_gilded && !UsesPresentedAtlas ? new Vector2(290f, 0f) : Vector2.zero));
+        }
+        public void RevealFocusedRealm(MapDefinition map) { Inspect(map); RevealMap(map, smooth: true); }
+        public void RestoreCamera(Vector2 offset) { _atlasFocusing = false; SetCameraOffset(offset); }
         public void SetCinematic(bool active)
         {
+            SetAtlasAtmosphereCinematic(active);
+            _atlasCinematic = active;
+            if (active) ClearAtlasNavigationInput();
+            RefreshAtlasNavigationControls();
             if(_gildedHeader!=null)_gildedHeader.gameObject.SetActive(!active);
             if(_gildedDock!=null)_gildedDock.gameObject.SetActive(!active);
             if(_recenterButton!=null) _recenterButton.gameObject.SetActive(!active);
             if(_chromeHeader!=null) _chromeHeader.gameObject.SetActive(!active);
             if(_chromeGuide!=null) _chromeGuide.gameObject.SetActive(!active);
+            SetAtlasPreviewVisibility(!active);
             if(_feedback!=null) _feedback.gameObject.SetActive(!active);
             foreach(var button in new[]{_homeButton,_companionsButton})
                 if(button!=null) button.gameObject.SetActive(!active);
         }
         private void Recenter() { if(_available) FocusRealm(_current); }
-        private void RevealMap(MapDefinition map)
+        private void RevealMap(MapDefinition map, bool smooth = false)
         {
             var node=GetNode(map);
             if(node==null || _worldScroll==null || _worldScroll.viewport==null) return;
@@ -420,7 +400,8 @@ namespace Aevareth.UI
                 if(high>size[axis]) offset[axis]-=high-size[axis];
                 else if(low<0) offset[axis]-=low;
             }
-            SetCameraOffset(offset);
+            if (smooth && UsesPresentedAtlas) MoveAtlasCamera(AtlasZoom, offset);
+            else { _atlasFocusing = false; SetCameraOffset(offset); }
         }
         private void CenterCamera(Vector2 point)
         { if(_worldScroll!=null && _worldScroll.viewport!=null)
@@ -429,12 +410,12 @@ namespace Aevareth.UI
         {
             if(_worldScroll==null || _worldScroll.content==null || _worldScroll.viewport==null) return;
             _worldScroll.StopMovement();
-            Vector2 range=Vector2.Max(Vector2.zero,Vector2.Scale(_worldScroll.content.rect.size,_worldScroll.content.localScale)-_worldScroll.viewport.rect.size);
-            _worldScroll.content.anchoredPosition=new Vector2(Mathf.Clamp(offset.x,-range.x,0),Mathf.Clamp(offset.y,-range.y,0));
+            _worldScroll.content.anchoredPosition = ClampAtlasOffset(offset, AtlasZoom);
         }
 
         private void Update()
         {
+            AnimateAtlasAtmosphere();
             if (_avatarPortrait == null) return;
             _avatarTime += Time.unscaledDeltaTime;
             float wave = Mathf.Sin(_avatarTime * (_walking ? 11f : 2.3f));
@@ -459,13 +440,19 @@ namespace Aevareth.UI
         }
         private void ConfigureNavigation()
         {
+            Button atlasHeader = _atlasOriginButton != null && _atlasOriginButton.gameObject.activeSelf
+                ? _atlasOriginButton : _gildedSettingsButton;
             for (int i = 0; i < _nodes.Length; i++)
             {
                 if (_nodes[i] == null || _nodes[i].Button == null) continue;
                 Navigation nav = _nodes[i].Button.navigation;
                 nav.mode = Navigation.Mode.Explicit;
-                nav.selectOnUp=Neighbor(i,Vector2.up) ?? _recenterButton;
-                nav.selectOnDown=Neighbor(i,Vector2.down) ?? _enterButton;
+                nav.selectOnUp = UsesPresentedAtlas
+                    ? (i + 1 < _nodes.Length ? _nodes[i + 1]?.Button : atlasHeader)
+                    : Neighbor(i, Vector2.up) ?? _recenterButton;
+                nav.selectOnDown = UsesPresentedAtlas
+                    ? (i > 0 ? _nodes[i - 1]?.Button : _enterButton)
+                    : Neighbor(i, Vector2.down) ?? _enterButton;
                 nav.selectOnLeft=Neighbor(i,Vector2.left) ?? _homeButton;
                 nav.selectOnRight=Neighbor(i,Vector2.right) ?? _companionsButton;
                 _nodes[i].Button.navigation = nav;
