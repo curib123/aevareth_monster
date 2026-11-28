@@ -75,11 +75,13 @@ namespace Aevareth.Adventure
                 if (monster == null && scenarioMonster != null && scenarioMonster.Id == saved.enemyId) monster = scenarioMonster;
                 if (monster == null && node.FixedMonster != null && node.FixedMonster.Id == saved.enemyId) monster = node.FixedMonster;
                 monster = monster ?? FindWildPreviewMonster(node.WildPool, saved.enemyId) ??
-                    FindWildPreviewMonster(map.EncounterPool, saved.enemyId);
+                    FindWildPreviewMonster(map.EncounterPool, saved.enemyId) ?? FindWildPreviewMonster(map.PostgameRoster, saved.enemyId) ??
+                    FindWildPreviewMonster(map.PostgameDivineRoster, saved.enemyId);
                 if (monster == null || monster.IsRetired) { monster = null; return false; }
                 level = saved.state.enemyLevel;
                 stage = saved.state.formVersion == 1 ? saved.state.enemyStage : monster.GetEvolutionStage(level);
-                if (monster.CanRestoreWildEvolutionStage(level, stage)) return true;
+                if (IsEndlessSlot(map, node) ? IsEndlessCandidate(monster, node.RequiresCapture ? MonsterKind.Divine : MonsterKind.Wild) &&
+                    monster.HasEvolutionStage(stage) : monster.CanRestoreWildEvolutionStage(level, stage)) return true;
                 monster = null;
                 level = stage = 0;
                 return false;

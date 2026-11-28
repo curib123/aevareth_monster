@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Text.RegularExpressions;
 using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
@@ -439,11 +440,10 @@ namespace Aevareth.Tests.EditMode
                 var original = Team(battle);
                 session = Open();
                 boss.WildPool = new[] { battle.GetEnemyTeamMember(0).Definition };
-                Assert.That(session.TryResumeItemBattle(_worlds, roster, lead.Id), Is.False);
-                boss.WildPool = Array.Empty<MonsterDefinition>();
                 Assert.That(session.TryResumeItemBattle(_worlds, roster, lead.Id), Is.True, session.LastError);
                 var resumed = session.CreateBattle(lead.Id, roster, 18);
                 Assert.That(Team(resumed), Is.EqualTo(original));
+                boss.WildPool = Array.Empty<MonsterDefinition>();
                 Win(resumed, session);
 
                 session = Open();
@@ -487,6 +487,82 @@ namespace Aevareth.Tests.EditMode
                 for (int turn = 0; turn < 16 && !battle.IsOver; turn++)
                     Assert.That(session.TryBattleAttack(battle), Is.True, session.LastError);
                 Assert.That(battle.Victory, Is.True, session.LastError);
+            }
+        }
+
+        [Test]
+        public void AcceptedRegionalWildBattleKeepsItsGenerationAndRewardAfterRetuning()
+        {
+            var origin = UseUnpublishedOrigin();
+            var map = Object.Instantiate(_worlds[0]);
+            var first = Object.Instantiate(_worlds[0].EncounterPool[0]);
+            var replacement = Object.Instantiate(_worlds[0].EncounterPool[1]);
+            var lead = Object.Instantiate(first);
+            try
+            {
+                lead.Id = "fixture-resume-lead";
+                lead.MaxHp = 25000;
+                lead.Attack = 5000;
+                first.EncounterLevelRule = EncounterLevelPolicy.Fixed;
+                first.EncounterLevelOverride = 75;
+                var wild = new MapNodeDefinition { Id = "retuned-habitat", Trigger = NodeTrigger.Wild, StandaloneGameplay = true,
+                    PostgameGameplay = true, PostgameRegeneration = PostgameRegenerationPolicy.WorldRevisit, RewardCoins = 25 };
+                map.Nodes = map.Nodes.Append(wild).ToArray();
+                map.EncounterPool = map.PostgameRoster = new[] { first };
+                _worlds[0] = map;
+                _fixtureCatalog.Worlds = _worlds;
+                origin.GuardianChallengeNodeId = "fixture-postgame-boss";
+                origin.Nodes = origin.Nodes.Append(new MapNodeDefinition { Id = origin.GuardianChallengeNodeId, Trigger = NodeTrigger.Boss,
+                    StandaloneGameplay = true, EndlessGameplay = true }).ToArray();
+                var roster = new[] { first, replacement, lead };
+
+                WriteFinishes(24);
+                var session = Open();
+                Assert.That(session.TryEnterWorld(origin), Is.True, session.LastError);
+                Assert.That(session.IsPostgameAdventureActive, Is.True);
+                Assert.That(session.TryEnterWorld(map), Is.True, session.LastError);
+                Reach(session, map, wild);
+                Assert.That(session.VisitNode(map, wild.Id, 9), Is.EqualTo(NodeVisitResult.Battle));
+                var battle = session.CreateBattle(lead.Id, roster, 9);
+                int stage = battle.EnemyStage;
+                string accepted = File.ReadAllText(_path);
+
+                first.EncounterLevelOverride = 100;
+                map.PostgameRoster = new[] { replacement };
+                wild.EndlessSpawnChancePercent = 0;
+                string wrongOccurrence = Regex.Replace(accepted, "(\"endlessOccurrenceId\"\\s*:\\s*\"[0-9]+:)[0-9]+\"", "${1}999\"");
+                Assert.That(wrongOccurrence, Is.Not.EqualTo(accepted));
+                File.WriteAllText(_path, wrongOccurrence);
+                session = Open();
+                Assert.That(session.TryResumeItemBattle(_worlds, roster, lead.Id), Is.False);
+                Assert.That(File.ReadAllText(_path), Is.EqualTo(wrongOccurrence));
+                File.WriteAllText(_path, accepted);
+
+                session = Open();
+                Assert.That(session.TryGetWildEncounterPreview(map, wild, out var preview, out int previewLevel, out int previewStage), Is.True);
+                Assert.That((preview, previewLevel, previewStage), Is.EqualTo((first, 75, stage)));
+                Assert.That(session.TryResumeItemBattle(_worlds, roster, lead.Id), Is.True, session.LastError);
+                var resumed = session.CreateBattle(lead.Id, roster, 39);
+                Assert.That((resumed.EnemyMonster, resumed.EnemyLevel, resumed.EnemyStage), Is.EqualTo((first, 75, stage)));
+                Assert.That(File.ReadAllText(_path), Is.EqualTo(accepted));
+                int before = session.Progress.Coins;
+                for (int turn = 0; turn < 16 && !resumed.IsOver; turn++)
+                    Assert.That(session.TryBattleAttack(resumed), Is.True, session.LastError);
+                Assert.That(resumed.Victory, Is.True, session.LastError);
+                Assert.That(session.Progress.Coins, Is.EqualTo(before + wild.RewardCoins));
+
+                wild.EndlessSpawnChancePercent = 100;
+                session = Open();
+                Assert.That(session.HasPendingBattle, Is.False);
+                Assert.That(session.HasNodeEvent(map, wild), Is.False, "The accepted generation was consumed once.");
+                Assert.That(session.Progress.Coins, Is.EqualTo(before + wild.RewardCoins));
+            }
+            finally
+            {
+                Object.DestroyImmediate(lead);
+                Object.DestroyImmediate(replacement);
+                Object.DestroyImmediate(first);
+                Object.DestroyImmediate(map);
             }
         }
 

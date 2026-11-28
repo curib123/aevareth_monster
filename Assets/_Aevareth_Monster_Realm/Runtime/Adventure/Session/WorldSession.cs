@@ -1240,7 +1240,7 @@ namespace Aevareth.Adventure
                 Encounter.Node != null && !string.IsNullOrWhiteSpace(Encounter.Node.Id) && Encounter.Enemy != null &&
                 ValidMonsterId(Encounter.Enemy.Id) && Encounter.Enemy.MaxHp > 0 && Encounter.Enemy.Attack > 0 &&
                 ReferenceEquals(FindNode(Encounter.Map, Encounter.Node.Id), Encounter.Node) && ValidateScenarioCheckpoint(Encounter) &&
-                ValidateEndlessEncounter(Encounter.Map, Encounter.Node, Encounter.EndlessOccurrenceId) &&
+                ValidateEndlessEncounter(Encounter) &&
                 (Encounter.Node.Trigger == NodeTrigger.Wild || Encounter.Node.Trigger == NodeTrigger.Trainer ||
                  Encounter.Node.Trigger == NodeTrigger.Boss);
         }

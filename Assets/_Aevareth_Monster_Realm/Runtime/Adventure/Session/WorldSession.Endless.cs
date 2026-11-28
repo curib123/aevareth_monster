@@ -188,22 +188,38 @@ namespace Aevareth.Adventure
             return true;
         }
 
-        private bool ValidateEndlessEncounter(MapDefinition map, MapNodeDefinition node, string occurrence) =>
-            !IsEndlessSlot(map, node) ? string.IsNullOrEmpty(occurrence) :
-                occurrence == EndlessOccurrenceId(map, node) && CanOfferEndlessSlot(map, node);
+        private bool ValidateEndlessEncounter(EncounterContext encounter)
+        {
+            var map = encounter.Map;
+            var node = encounter.Node;
+            if (!IsEndlessSlot(map, node)) return string.IsNullOrEmpty(encounter.EndlessOccurrenceId);
+            var saved = Progress.PendingItemBattle;
+            if (saved == null) return encounter.EndlessOccurrenceId == EndlessOccurrenceId(map, node) && CanOfferEndlessSlot(map, node);
+            return saved.encounterId == encounter.InstanceId && saved.enemyId == encounter.Enemy.Id &&
+                saved.endlessOccurrenceId == encounter.EndlessOccurrenceId && ValidateEndlessCheckpoint(map, node, saved);
+        }
 
         private bool ValidateEndlessCheckpoint(MapDefinition map, MapNodeDefinition node, ItemBattleCheckpoint checkpoint)
         {
-            if (!ValidateEndlessEncounter(map, node, checkpoint.endlessOccurrenceId)) return false;
-            if (!IsEndlessSlot(map, node)) return true;
-            if (checkpoint.state.version != 3 || checkpoint.state.formVersion != 1 ||
-                checkpoint.state.seed != EndlessSeed(map, node, "battle")) return false;
-            if (node.Trigger != NodeTrigger.Wild)
-                return checkpoint.state.trainer && checkpoint.state.enemyTeam != null && checkpoint.state.enemyTeam.Length > 0;
-            var enemy = GetWildPreview(map, node, 0);
-            return !checkpoint.state.trainer && enemy != null && enemy.Id == checkpoint.enemyId &&
-                TryResolveWildForm(map, node, enemy, out int level, out int stage) &&
-                checkpoint.state.enemyLevel == level && checkpoint.state.enemyStage == stage;
+            if (!IsEndlessSlot(map, node)) return string.IsNullOrEmpty(checkpoint.endlessOccurrenceId);
+            if (!checkpoint.IsValid || checkpoint.mapId != map.Id || checkpoint.nodeId != node.Id || node.IsRetired ||
+                CampaignWorldIndex(map) < 0 || IsGameplayLocationCompleted(Progress, map, node) ||
+                checkpoint.state.version != 3 || checkpoint.state.formVersion != 1) return false;
+
+            // Battle entry persisted the accepted generation before saving the battle. Later offer rolls and
+            // balance changes only govern new encounters, including generations that have not been accepted.
+            int generation = IsRegionalPostgameSlot(Progress, map, node)
+                ? Progress.Endless.GetPostgameWorld(map.Id).GetSlot(node.Id).generation : EndlessDepth;
+            string occurrence = EndlessRunSeed(map).ToString(CultureInfo.InvariantCulture) + ":" + generation.ToString(CultureInfo.InvariantCulture);
+            if (checkpoint.endlessOccurrenceId != occurrence || checkpoint.state.seed != EndlessSeed(map, node, "battle", generation))
+                return false;
+
+            var state = checkpoint.state;
+            if (node.Trigger == NodeTrigger.Wild)
+                return !state.trainer && (state.enemyTeam == null || state.enemyTeam.Length == 0) &&
+                    state.enemySkillSeed == SkillLearning.Seed(state.seed, checkpoint.enemyId);
+            return (node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Boss && node.Id == map.GuardianChallengeNodeId) &&
+                state.trainer && state.enemyTeam?.Length > 0 && state.enemyTeam[0].monsterId == checkpoint.enemyId;
         }
 
         private void CompleteEndlessSlot(WorldProgress updated, MapDefinition map, MapNodeDefinition node,

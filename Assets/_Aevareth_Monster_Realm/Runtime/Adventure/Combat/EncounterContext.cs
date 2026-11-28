@@ -29,8 +29,7 @@ namespace Aevareth.Adventure
             Level = savedLevel.HasValue ? MonsterGrowth.ClampLevel(savedLevel.Value) :
                 enemy != null ? enemy.ResolveEncounterLevel(node.Level) : MonsterGrowth.ClampLevel(node.Level);
             Stage = enemy != null ? enemy.ResolveEvolutionStage(Level, savedStage) : 1;
-            if (enemy != null && node.Trigger == NodeTrigger.Wild && Stage > enemy.GetEvolutionStage(Level) &&
-                !(restoringSavedForm && enemy.CanRestoreWildEvolutionStage(Level, Stage)))
+            if (!restoringSavedForm && enemy != null && node.Trigger == NodeTrigger.Wild && Stage > enemy.GetEvolutionStage(Level))
                 throw new ArgumentOutOfRangeException(nameof(savedStage), "A wild form must be eligible at its encounter level.");
         }
 
