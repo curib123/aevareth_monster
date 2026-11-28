@@ -140,7 +140,9 @@ namespace Aevareth.UI
         public void Show(bool challenges)
         {
             _building=true;_challenges=challenges;_evidenceQuestId=null;SetStatus(string.Empty);
-            _panel.SetMaximumLogicalHeight(challenges&&!_session.ScenariosEnabled&&!_session.PostgameUnlocked?1300:0);
+            bool postgameLocked = challenges && !_session.ScenariosEnabled &&
+                !(_session.ExplorationContent ? _session.PostgameUnlocked : _session.IsPostgameAdventureAvailable);
+            _panel.SetMaximumLogicalHeight(postgameLocked ? 1300 : 0);
             CommerceUi.Clear(_list);Canvas.ForceUpdateCanvases();int index=0;_rowTop=0;
             for(int i=0;i<_tabs.Length;i++)
             {
@@ -422,7 +424,20 @@ namespace Aevareth.UI
         }
         private void BuildChallenges(ref int index)
         {
-            if(!_session.PostgameUnlocked)
+            if (!_session.ExplorationContent)
+            {
+                var face = Row("Endless Adventure State", index++, 1);
+                float top = 18;
+                RowText("Postgame Requirement", face, "Endless Adventure", ref top, 42, true);
+                string detail = _session.IsPostgameAdventureActive
+                    ? "Travel through the Atlas or passages. Convergences renew battles, Divine discoveries, and treasure."
+                    : _session.IsPostgameAdventureAvailable
+                        ? "Enter Origin Realm through the Adventure Atlas or the passage in Eclipse Eternum."
+                        : "Finish each world's main objectives and defeat its boss. After Eclipse Eternum, the passage to Origin Realm opens.";
+                RowText("Postgame Gate Detail", face, detail, ref top, 38);
+                FinishRow(face, top + 18);
+            }
+            else if(!_session.PostgameUnlocked)
             {
                 var face=Row("Postgame Earned Gate",index++,1);float top=18;
                 RowText("Postgame Requirement",face,"Concord awaits",ref top,42,true);

@@ -16,6 +16,42 @@ namespace Aevareth.Tests.EditMode
         [Test] public void JournalExposesReadOnlySavedQuestEvidence()
         {Assert.That(typeof(AdventureJournalView).GetMethod("ShowEvidence",new[]{typeof(string)}),Is.Not.Null,"Returning players need a saved-clue route.");}
 
+        [Test] public void ModernPostgameJournalShowsTheActualCampaignGate()
+        {
+            string path = Path.Combine(Path.GetTempPath(), "godmon-journal-" + Guid.NewGuid().ToString("N") + ".json");
+            var canvas = new GameObject("Campaign Journal Canvas", typeof(RectTransform), typeof(Canvas));
+            canvas.GetComponent<Canvas>().renderMode = RenderMode.WorldSpace;
+            ((RectTransform)canvas.transform).sizeDelta = new Vector2(1080, 1920);
+            try
+            {
+                var catalog = RealmAdventureCatalog.Load();
+                var view = canvas.AddComponent<AdventureJournalView>();
+                string ReadGate()
+                {
+                    var session = new WorldSession(path) { ExplorationContent = false };
+                    view.Open(session, catalog, CommerceCatalog.Load(), "leafkit", Array.Empty<MonsterDefinition>(),
+                        null, null, null, true, null, null);
+                    view.GetComponentsInChildren<Button>().Single(button => button.name == "Journal Challenge Tab").onClick.Invoke();
+                    return view.GetComponentsInChildren<Text>().Single(label => label.name == "Postgame Gate Detail").text;
+                }
+                Assert.That(ReadGate(), Does.Contain("Eclipse Eternum").And.Contain("main objectives").And.Not.Contain("Falling Star"));
+                Assert.That(File.Exists(path), Is.False, "Viewing the gate is read only.");
+                view.Close();
+                var completions = catalog.Worlds.Where(map => !map.IsEndless)
+                    .Select(map => "\"" + map.Id + "/" + map.CampaignCompletionNodeId + "\"");
+                string save = "{\"version\":22,\"currentMapId\":\"eclipse-eternum\",\"completedNodes\":[" +
+                    string.Join(",", completions) + "]}";
+                File.WriteAllText(path, save);
+                Assert.That(ReadGate(), Does.Contain("Enter Origin Realm").And.Contain("Adventure Atlas"));
+                Assert.That(File.ReadAllText(path), Is.EqualTo(save));
+            }
+            finally
+            {
+                Object.DestroyImmediate(canvas);
+                File.Delete(path);
+            }
+        }
+
         [Test] public void EvidenceShowsOnlyCompletedChosenResponseAndBackKeepsTheSameModalWithoutWriting()
         {
             var show=typeof(AdventureJournalView).GetMethod("ShowEvidence",new[]{typeof(string)});Assert.That(show,Is.Not.Null);
