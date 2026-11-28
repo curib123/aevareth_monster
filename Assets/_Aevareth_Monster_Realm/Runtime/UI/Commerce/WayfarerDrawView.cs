@@ -69,8 +69,8 @@ namespace Aevareth.UI
 
         private bool IsPaid => _mode != DrawMode.DailySpin && _mode != DrawMode.WeeklySpecial;
         private DrawPayment Payment => IsPaid ? _paidPayment : DrawPayment.Free;
-        private bool HasResult => _result != null && _result.activeSelf;
-        private bool HasDetails => UsesHomeModal && _detailsPanel != null && _detailsPanel.activeSelf;
+        internal bool HasResult => _result != null && _result.activeSelf;
+        internal bool HasDetails => UsesHomeModal && _detailsPanel != null && _detailsPanel.activeSelf;
 
         internal void Open(WorldSession session, string starter, MapDefinition[] maps, MonsterDefinition[] monsters,
             CommerceCatalog catalog, CommerceUiTheme theme, Action closed, Action changed)

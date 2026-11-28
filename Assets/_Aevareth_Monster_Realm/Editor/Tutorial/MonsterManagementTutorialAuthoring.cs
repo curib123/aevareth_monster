@@ -31,6 +31,15 @@ namespace Aevareth.Editor
         /// <summary>Batch entry: -executeMethod Aevareth.Editor.MonsterManagementTutorialAuthoring.AuthorAllBatch</summary>
         public static void AuthorAllBatch() => AuthorAll();
 
+        internal static void UpgradeGuidance()
+        {
+            var sequence = AuthorSequence();
+            if (sequence.ContextualSteps.Length != 0) return;
+            sequence.Steps = BuildSteps();
+            sequence.ContextualSteps = BuildContextualSteps();
+            EditorUtility.SetDirty(sequence);
+        }
+
         private static void Require()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
@@ -60,6 +69,7 @@ namespace Aevareth.Editor
             sequence.SkipNo = "Keep learning";
             sequence.FallbackSeconds = 5f;
             sequence.Steps = BuildSteps();
+            sequence.ContextualSteps = BuildContextualSteps();
             AssetDatabase.CreateAsset(sequence, SequencePath);
             AssetDatabase.SaveAssets();
             return sequence;
@@ -68,50 +78,60 @@ namespace Aevareth.Editor
         private static TutorialBeat Say(TutorialContext context, params string[] lines) =>
             new TutorialBeat { Kind = TutorialBeatKind.Say, Context = context, Lines = lines };
 
-        private static TutorialBeat Point(TutorialContext context, string id, TutorialContext expected)
-            => new TutorialBeat { Kind = TutorialBeatKind.Point, Context = context, TargetIds = new[] { id }, ExpectContext = expected };
+        private static TutorialBeat Point(TutorialContext context, string id, TutorialContext expected,
+            TutorialExpectation outcome = TutorialExpectation.None, string fallback = null)
+            => new TutorialBeat { Kind = TutorialBeatKind.Point, Context = context, TargetIds = new[] { id },
+                ExpectContext = expected, Expect = outcome, FallbackLine = fallback };
 
         private static TutorialStepDefinition[] BuildSteps() => new[]
         {
             new TutorialStepDefinition { Id = "open-codex", Beats = new[]
             {
-                Say(TutorialContext.Home, "A new companion joined your team! The Codex is where you manage who travels with you."),
+                Say(TutorialContext.Home, "You have more than one companion now. Open the Codex to manage your party."),
                 Point(TutorialContext.Home, "home.codex", TutorialContext.Codex)
             } },
             new TutorialStepDefinition { Id = "choose-owned", Beats = new[]
             {
-                Say(TutorialContext.Codex, "Open Captured / Equipped to see the monsters you own. The party appears first, followed by captured reserves."),
-                Point(TutorialContext.Codex, "codex.ownedTab", TutorialContext.Codex)
+                Say(TutorialContext.Codex, "Open Captured / Equipped. Your battle party appears first, then your reserves."),
+                Point(TutorialContext.Codex, "codex.ownedTab", TutorialContext.CodexOwned)
             } },
             new TutorialStepDefinition { Id = "equip", Beats = new[]
             {
-                Say(TutorialContext.Codex, "A reserve monster is ready to join the active team. Tap its Equip action when you want to bring it along."),
-                Point(TutorialContext.Codex, "codex.partyAction", TutorialContext.Codex)
+                Say(TutorialContext.CodexOwned, "Use the Equip action to bring a reserve into battle. You can bring up to four companions."),
+                Point(TutorialContext.CodexOwned, "codex.partyAction", TutorialContext.CodexOwned,
+                    TutorialExpectation.CompanionEquipped, "Equip a reserve whenever you have an open slot and a companion ready to travel.")
             } },
             new TutorialStepDefinition { Id = "remove", Beats = new[]
             {
-                Say(TutorialContext.Codex, "The same action now says Remove. Removing takes this monster out of the active team, but keeps it safely in your collection."),
-                Point(TutorialContext.Codex, "codex.partyAction", TutorialContext.Codex)
+                Say(TutorialContext.CodexOwned, "Use Unequip to free a slot, then Equip to bring in another companion. Unequipped companions stay in your collection.")
             } },
             new TutorialStepDefinition { Id = "reequip", Beats = new[]
             {
-                Say(TutorialContext.Codex, "You can re-equip that reserve whenever you like. The active team can hold up to four companions."),
-                Point(TutorialContext.Codex, "codex.partyAction", TutorialContext.Codex)
+                Say(TutorialContext.CodexOwned, "Bring a mix of elements so you have options in battle. Give injured and fainted companions time to recover at Home.")
             } },
             new TutorialStepDefinition { Id = "switch-active", Beats = new[]
             {
-                Say(TutorialContext.Codex, "Equipped companions travel together. Your Home party strip lets you switch which one is active for the next adventure."),
-                Point(TutorialContext.Codex, "codex.home", TutorialContext.Home),
-                Say(TutorialContext.Home, "Tap the reserve companion's Home card to make it active. This changes the lead monster without removing anyone from the team."),
-                Point(TutorialContext.Home, "home.reserve", TutorialContext.Home)
+                Say(TutorialContext.CodexOwned, "Equipped companions travel together. Your Home party strip lets you switch which one is active for the next adventure."),
+                Point(TutorialContext.CodexOwned, "codex.home", TutorialContext.Home),
+                Say(TutorialContext.Home, "Tap another equipped companion's card to make it your lead. During battle you can switch between ready party members."),
+                Point(TutorialContext.Home, "home.reserve", TutorialContext.Home, TutorialExpectation.ActiveCompanionChanged,
+                    "Your lead can switch once another equipped companion is ready.")
             } },
             new TutorialStepDefinition { Id = "remove-active", Beats = new[]
             {
-                Say(TutorialContext.Home, "To remove the active companion from the party, return to the Codex and use its Remove action. Collection removal is a separate confirmation and is permanent."),
-                Point(TutorialContext.Home, "home.codex", TutorialContext.Codex),
-                Point(TutorialContext.Codex, "codex.ownedTab", TutorialContext.Codex),
-                Point(TutorialContext.Codex, "codex.partyAction", TutorialContext.Codex),
-                Say(TutorialContext.Codex, "That is the full loop: equip a reserve, re-equip it later, switch the active lead from Home, or remove it from the active team while keeping the capture."),
+                Say(TutorialContext.Home, "Unequip in the Codex to change your lineup. The separate collection Remove action releases that companion permanently.")
+            } }
+        };
+
+        private static TutorialStepDefinition[] BuildContextualSteps() => new[]
+        {
+            new TutorialStepDefinition { Id = "home-skill-loadout", Applies = TutorialStepCondition.UnequippedSkillVisible, Beats = new[]
+            {
+                Say(TutorialContext.CodexDetail, "A skill is ready to learn. Inspect its element and effect, then choose a slot if you want to use a Skill Memory Tome.")
+            } },
+            new TutorialStepDefinition { Id = "home-stat-allocation", Applies = TutorialStepCondition.StatPointsAvailable, Beats = new[]
+            {
+                Say(TutorialContext.CodexDetail, "You have stat points to spend. Choose + beside the stat you want to raise, or save your points for later.")
             } }
         };
 

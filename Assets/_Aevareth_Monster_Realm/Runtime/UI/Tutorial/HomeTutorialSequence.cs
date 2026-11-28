@@ -4,10 +4,18 @@ using UnityEngine;
 namespace Aevareth.UI
 {
     /// <summary>Where a tutorial beat belongs. Dialogue for another place is skipped; arrows wait until the player is here.</summary>
-    public enum TutorialContext { Any = 0, Home = 1, Codex = 2, CodexDetail = 3, Inventory = 4, Shop = 5, Other = 6 }
+    public enum TutorialContext
+    {
+        Any = 0, Home = 1, Codex = 2, CodexDetail = 3, Inventory = 4, Shop = 5, Other = 6,
+        InventoryDetail = 7, ShopDetail = 8, Rewards = 9, Draw = 10, DrawDetails = 11, CodexOwned = 12
+    }
 
     /// <summary>A real outcome the tutorial verifies after the player taps the highlighted control.</summary>
-    public enum TutorialExpectation { None = 0, MonsterSleepChanged = 1, MonsterAwake = 2, NavigationStarted = 3 }
+    public enum TutorialExpectation
+    {
+        None = 0, MonsterSleepChanged = 1, MonsterAwake = 2, NavigationStarted = 3,
+        CompanionEquipped = 4, ActiveCompanionChanged = 5
+    }
 
     public enum TutorialBeatKind { Say = 0, Point = 1 }
 
@@ -32,7 +40,10 @@ namespace Aevareth.UI
         [TextArea(2, 4)] public string FallbackLine;
     }
 
-    public enum TutorialStepCondition { Always = 0, OnlyWhileMonsterSleeping = 1 }
+    public enum TutorialStepCondition
+    {
+        Always = 0, OnlyWhileMonsterSleeping = 1, UnequippedSkillVisible = 2, StatPointsAvailable = 3
+    }
 
     [Serializable]
     public sealed class TutorialStepDefinition
@@ -56,5 +67,7 @@ namespace Aevareth.UI
         public string SkipNo = "No";
         [Min(1f)] public float FallbackSeconds = 4f;
         public TutorialStepDefinition[] Steps = Array.Empty<TutorialStepDefinition>();
+        [Tooltip("One-time tips shown when an authored condition becomes true on its live screen. Keep the IDs stable.")]
+        public TutorialStepDefinition[] ContextualSteps = Array.Empty<TutorialStepDefinition>();
     }
 }

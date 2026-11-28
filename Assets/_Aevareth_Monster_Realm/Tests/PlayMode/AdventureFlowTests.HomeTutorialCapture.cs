@@ -62,7 +62,7 @@ namespace Aevareth.Tests.PlayMode
                 new { step = 1, dialogue = "After a tough battle", arrow = "Home Sleep Toggle", file = "02-arrow-sleep" },
                 new { step = 3, dialogue = "Every monster has a story", arrow = "MonsterCodexButton", file = "03-arrow-codex" },
                 new { step = 4, dialogue = "Your Inventory holds", arrow = "Celestial Inventory Bag", file = "04-arrow-inventory-top-edge" },
-                new { step = 6, dialogue = "You're ready, Wayfarer", arrow = "ExploreButton", file = "05-arrow-continue" }
+                new { step = 6, dialogue = "Open Rewards", arrow = "Home Rewards Button", file = "05-arrow-rewards" }
             };
             foreach (var shot in shots)
             {

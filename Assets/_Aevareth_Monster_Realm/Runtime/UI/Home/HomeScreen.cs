@@ -44,6 +44,7 @@ namespace Aevareth.UI
         private GameObject _monsterDetailsFocus;
         [SerializeField] private CommerceHost _commerceHost;
         [SerializeField] private PeriodicRewardsView _rewards;
+        internal bool IsRewardsOpen => _rewards != null && _rewards.IsOpen;
         [SerializeField] private AdsTestPanel _adsTestPanel;
         [SerializeField] private ProgressionSequenceController _progression;
         private GameObject _progressionFocus;

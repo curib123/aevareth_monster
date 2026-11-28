@@ -9,8 +9,7 @@ using UnityEngine.UI;
 namespace Aevareth.UI
 {
     /// <summary>
-    /// Teaches the real captured-party controls once a journey owns a second monster. It never changes the party itself:
-    /// every step waits for the player to tap the highlighted Codex or Home control, and completed steps are saved.
+    /// Guides a journey through the real party controls and offers training tips when the related Codex tools are usable.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class MonsterManagementTutorialController : MonoBehaviour
@@ -28,14 +27,17 @@ namespace Aevareth.UI
         [SerializeField, Min(0f)] private float _startDelay = .8f;
 
         private readonly List<MonsterCodexCard> _cards = new List<MonsterCodexCard>();
+        private readonly List<MonsterRestCard> _reserveCards = new List<MonsterRestCard>();
+        private readonly HashSet<string> _shownTips = new HashSet<string>();
         private readonly Func<Button> _partyAction, _homeReserve;
         private TutorialProgress _progress;
         private Coroutine _run;
         private Button _watched;
         private string _managedId;
         private bool _aborted, _clicked, _skipRequested, _restartStep;
+        private bool _showingLesson;
 
-        public bool IsRunning => _run != null;
+        public bool IsRunning => _showingLesson;
         public TutorialProgress Progress => _progress;
         public HomeTutorialSequence Sequence => _sequence;
 
@@ -63,30 +65,71 @@ namespace Aevareth.UI
         private IEnumerator Boot()
         {
             yield return null;
-            while (!_aborted && (GildedLoadingScreen.IsVisible || _home == null || !_home.isActiveAndEnabled ||
-                _home.IsNavigating || HomeTutorialController.IsRunning || HomeLessonIsStillOwed() || !HasCapturedCompanion()))
-                yield return new WaitForSecondsRealtime(PollSeconds);
-            if (_aborted) { _run = null; yield break; }
-            if (_startDelay > 0f) yield return new WaitForSecondsRealtime(_startDelay);
             var root = AppRoot.Instance;
-            if (_sequence == null || _sequence.Steps == null || _sequence.Steps.Length == 0 || root == null)
+            if (_sequence == null || _sequence.Steps.Length == 0 || _home == null || _codex == null || root == null ||
+                (!root.SavedProfile.ItemTutorialsOffered && !root.SavedProfile.ShouldOfferLesson(TutorialLesson.MonsterManagement)))
             { _run = null; yield break; }
-            _progress = TutorialProgress.ForJourney(root, TutorialLesson.MonsterManagement, _sequence.Steps.Length);
-            if (_progress == null) { _run = null; yield break; }
-            if (_dialogue != null) _dialogue.Configure(_sequence);
-            _run = StartCoroutine(Run());
+
+            if (_startDelay > 0f) yield return new WaitForSecondsRealtime(_startDelay);
+            bool offeredParty = false;
+            while (isActiveAndEnabled && !_home.IsNavigating)
+            {
+                if (IsStable())
+                {
+                    var context = CurrentContext();
+                    if (!offeredParty && context == TutorialContext.Home && root.SavedProfile.ShouldOfferLesson(TutorialLesson.MonsterManagement) &&
+                        HasCapturedCompanion())
+                    {
+                        offeredParty = true;
+                        _progress = TutorialProgress.ForJourney(root, TutorialLesson.MonsterManagement, _sequence.Steps.Length);
+                        _showingLesson = true;
+                        _dialogue.Configure(_sequence);
+                        yield return Run();
+                        _showingLesson = false;
+                    }
+                    else if (context == TutorialContext.CodexDetail && root.SavedProfile.ItemTutorialsOffered)
+                    {
+                        var tip = GetContextualTip(root.World);
+                        if (tip != null)
+                        {
+                            _showingLesson = true;
+                            _dialogue.Configure(_sequence);
+                            bool acknowledged = false;
+                            _dialogue.Show(tip.Beats[0].Lines, PlayerName(), StarterName(), () => acknowledged = true, () => acknowledged = true);
+                            while (!acknowledged && _dialogue.IsOpen) yield return null;
+                            if (acknowledged)
+                            {
+                                _dialogue.Hide();
+                                _shownTips.Add(tip.Id);
+                                if (!root.World.TryAcknowledgeAdventurePresentation(tip.Id))
+                                    Debug.LogWarning("This companion tutorial acknowledgement could not be saved.");
+                            }
+                            _showingLesson = false;
+                        }
+                    }
+                }
+                yield return new WaitForSecondsRealtime(PollSeconds);
+            }
+            _run = null;
         }
 
-        private static bool HomeLessonIsStillOwed()
+        private TutorialStepDefinition GetContextualTip(WorldSession world)
         {
-            var root = AppRoot.Instance;
-            return root != null && root.SavedProfile.ShouldOfferHomeTutorial;
+            foreach (var tip in _sequence.ContextualSteps)
+            {
+                if (tip == null || string.IsNullOrEmpty(tip.Id) || tip.Beats.Length == 0 ||
+                    _shownTips.Contains(tip.Id) || world.HasAdventurePresentation(tip.Id)) continue;
+                if (tip.Applies == TutorialStepCondition.UnequippedSkillVisible && _codex.IsShowingUnlockedSkill ||
+                    tip.Applies == TutorialStepCondition.StatPointsAvailable && _codex.IsShowingStatPoints) return tip;
+            }
+            return null;
         }
 
         private void Stop()
         {
             if (_run != null) StopCoroutine(_run);
             _run = null;
+            _showingLesson = false;
             Unwatch();
             if (_arrow != null) _arrow.Hide();
             if (_dialogue != null) _dialogue.Hide();
@@ -98,9 +141,11 @@ namespace Aevareth.UI
             var steps = _sequence.Steps;
             while (!_aborted && _progress.CompletedSteps < steps.Length)
             {
-                yield return WaitUntilStable(TutorialContext.Any);
+                yield return WaitUntilStable();
                 if (_aborted) break;
                 var step = steps[_progress.CompletedSteps];
+                if (step.Beats.Length == 0) { _progress.CompleteStep(); continue; }
+                yield return GuideIntoLibrary(step.Beats[0].Context);
                 int firstPoint = FirstPointIndex(step);
                 for (int i = 0; i < step.Beats.Length && !_aborted; i++)
                 {
@@ -108,6 +153,7 @@ namespace Aevareth.UI
                     if (_restartStep)
                     {
                         _restartStep = false;
+                        yield return GuideIntoLibrary(step.Beats[0].Context);
                         i = Mathf.Max(-1, firstPoint - 1);
                     }
                 }
@@ -121,7 +167,26 @@ namespace Aevareth.UI
                 AevarethUiRuntime.PlayCue("sfx_tutorial_complete");
             }
             if (_arrow != null) _arrow.Hide();
-            _run = null;
+        }
+
+        private IEnumerator GuideIntoLibrary(TutorialContext target)
+        {
+            if (target != TutorialContext.Codex && target != TutorialContext.CodexOwned) yield break;
+            if (CurrentContext() == TutorialContext.Home)
+                yield return GuideFrom(TutorialContext.Home, TutorialContext.Codex);
+            if (target == TutorialContext.CodexOwned && CurrentContext() == TutorialContext.Codex)
+                yield return GuideFrom(TutorialContext.Codex, TutorialContext.CodexOwned);
+        }
+
+        private IEnumerator GuideFrom(TutorialContext origin, TutorialContext destination)
+        {
+            foreach (var step in _sequence.Steps)
+                foreach (var beat in step.Beats)
+                    if (beat.Kind == TutorialBeatKind.Point && beat.Context == origin && beat.ExpectContext == destination)
+                    {
+                        yield return RunPoint(beat);
+                        yield break;
+                    }
         }
 
         private static int FirstPointIndex(TutorialStepDefinition step)
@@ -141,7 +206,7 @@ namespace Aevareth.UI
         private IEnumerator RunSay(TutorialBeat beat)
         {
             if (beat.Lines == null || beat.Lines.Length == 0) yield break;
-            yield return WaitUntilStable(beat.Context);
+            yield return WaitUntilStable();
             if (_aborted || beat.Context != TutorialContext.Any && CurrentContext() != beat.Context) yield break;
             yield return Speak(beat.Lines);
         }
@@ -176,8 +241,7 @@ namespace Aevareth.UI
                 while (answer == 0 && _skipDialog.IsOpen && !_aborted) yield return null;
             }
             if (answer != 1) yield break;
-            var root = AppRoot.Instance;
-            if (root != null) root.SkipLesson(TutorialLesson.MonsterManagement);
+            _progress.Skip();
             _aborted = true;
             if (_arrow != null) _arrow.Hide();
         }
@@ -186,10 +250,19 @@ namespace Aevareth.UI
         {
             float unavailable = 0f, offContext = 0f;
             _clicked = false;
+            string activeBefore = _home.ActiveMonster?.Id;
             while (!_aborted)
             {
                 if (!IsStable()) { HideArrow(); yield return new WaitForSecondsRealtime(PollSeconds); continue; }
                 TutorialContext context = CurrentContext();
+                if (_clicked)
+                {
+                    _clicked = false;
+                    if (Met(beat, activeBefore)) break;
+                }
+                if (beat.Expect == TutorialExpectation.None && beat.ExpectContext != TutorialContext.Any &&
+                    beat.ExpectContext != beat.Context && context == beat.ExpectContext) break;
+                if (beat.Expect == TutorialExpectation.CompanionEquipped && EquippedCount() >= 2) break;
                 bool here = beat.Context == TutorialContext.Any || context == beat.Context;
                 RectTransform rect = null; Button button = null;
                 if (here) TutorialTargetRegistry.TryResolve(beat.TargetIds, out rect, out button);
@@ -205,7 +278,7 @@ namespace Aevareth.UI
                     if (here)
                     {
                         offContext = 0f; unavailable += PollSeconds;
-                        if (unavailable >= (_sequence.FallbackSeconds > 0f ? _sequence.FallbackSeconds : 4f))
+                        if (unavailable >= (beat.Optional ? .6f : _sequence.FallbackSeconds))
                         {
                             if (!beat.Optional && !string.IsNullOrEmpty(beat.FallbackLine)) yield return Speak(new[] { beat.FallbackLine });
                             break;
@@ -223,37 +296,39 @@ namespace Aevareth.UI
                         if (offContext >= (_sequence.FallbackSeconds > 0f ? _sequence.FallbackSeconds : 4f)) { _restartStep = true; break; }
                     }
                 }
-                if (_clicked)
-                {
-                    _clicked = false;
-                    yield return null;
-                    if (Met(beat)) break;
-                }
                 yield return new WaitForSecondsRealtime(PollSeconds);
             }
             HideArrow();
         }
 
-        private bool Met(TutorialBeat beat) =>
-            beat.ExpectContext == TutorialContext.Any || CurrentContext() == beat.ExpectContext;
+        private bool Met(TutorialBeat beat, string activeBefore)
+        {
+            if (beat.ExpectContext != TutorialContext.Any && CurrentContext() != beat.ExpectContext) return false;
+            if (beat.Expect == TutorialExpectation.CompanionEquipped)
+                return AppRoot.Instance.World.IsMonsterEquipped(_managedId, AppRoot.Instance.SavedProfile.StarterId, Catalog());
+            if (beat.Expect == TutorialExpectation.ActiveCompanionChanged)
+                return _home.ActiveMonster != null && _home.ActiveMonster.Id != activeBefore;
+            return true;
+        }
 
         private bool IsStable() => !GildedLoadingScreen.IsVisible && _home != null && _home.isActiveAndEnabled &&
             !_home.IsNavigating && !HomeTutorialController.IsRunning && _dialogue != null && _dialogue.IsAvailable &&
             (_skipDialog == null || !_skipDialog.IsOpen);
 
-        private IEnumerator WaitUntilStable(TutorialContext required)
+        private IEnumerator WaitUntilStable()
         {
-            while (!_aborted && (!IsStable() || required != TutorialContext.Any && CurrentContext() != required))
+            while (!_aborted && !IsStable())
                 yield return new WaitForSecondsRealtime(PollSeconds);
         }
 
         private TutorialContext CurrentContext()
         {
-            if (_codex != null && _codex.IsOpen) return _codex.IsDetailOpen ? TutorialContext.CodexDetail : TutorialContext.Codex;
+            if (_codex != null && _codex.IsOpen)
+                return _codex.IsDetailOpen ? TutorialContext.CodexDetail : _codex.IsOwnedLibraryOpen ? TutorialContext.CodexOwned : TutorialContext.Codex;
             if (_commerce != null && _commerce.IsOpen)
                 return _commerce.PageName == "Inventory" ? TutorialContext.Inventory :
                     _commerce.PageName == "Shop" ? TutorialContext.Shop : TutorialContext.Other;
-            return TutorialContext.Home;
+            return _home != null && _home.IsCollectionOpen ? TutorialContext.Other : TutorialContext.Home;
         }
 
         private void Watch(Button button)
@@ -273,7 +348,7 @@ namespace Aevareth.UI
         private void HideArrow()
         {
             Unwatch();
-            if (_arrow != null) _arrow.Hide();
+            if (_arrow != null && !HomeTutorialController.IsRunning) _arrow.Hide();
         }
 
         private void OnTargetClicked() => _clicked = true;
@@ -286,33 +361,40 @@ namespace Aevareth.UI
             return owned != null && owned.Count > 1;
         }
 
-        private MonsterDefinition[] Catalog()
+        private int EquippedCount()
         {
-            return _home != null && _home.MonsterCatalog != null ? _home.MonsterCatalog : FindCatalog();
+            var root = AppRoot.Instance;
+            return root != null ? root.World.GetEquippedMonsters(root.SavedProfile.StarterId, Catalog()).Count : 0;
         }
 
-        private static MonsterDefinition[] FindCatalog()
-        {
-            // The Home presenter owns the real catalog; a null catalog simply makes the milestone check wait.
-            return Array.Empty<MonsterDefinition>();
-        }
+        private MonsterDefinition[] Catalog() => _home != null ? _home.MonsterCatalog : Array.Empty<MonsterDefinition>();
 
         private Button ResolvePartyAction()
         {
-            if (_codex == null || !_codex.IsOpen || _codex.IsDetailOpen) return null;
+            var root = AppRoot.Instance;
+            if (_codex == null || !_codex.IsOwnedLibraryOpen || root == null) return null;
+            var world = root.World;
+            string starter = root.SavedProfile.StarterId;
+            var equipped = world.GetEquippedMonsters(starter, Catalog());
             _codex.GetComponentsInChildren(true, _cards);
-            Button fallback = null;
-            string starter = AppRoot.Instance != null ? AppRoot.Instance.SavedProfile.StarterId : string.Empty;
             foreach (MonsterCodexCard card in _cards)
             {
                 if (card == null || !card.gameObject.activeInHierarchy || card.PartyButton == null ||
-                    !card.PartyButton.isActiveAndEnabled || !card.PartyButton.IsInteractable()) continue;
+                    !card.PartyButton.isActiveAndEnabled || !card.PartyButton.IsInteractable() ||
+                    !TutorialTargetRegistry.IsOnScreen(card.PartyButton.transform as RectTransform)) continue;
                 string id = IdFor(card);
-                if (!string.IsNullOrEmpty(_managedId) && id == _managedId) return card.PartyButton;
-                if (fallback == null && !string.IsNullOrEmpty(id) && id != starter)
-                { _managedId = id; fallback = card.PartyButton; }
+                if (string.IsNullOrEmpty(id) || card.OffersWake ||
+                    ContainsMonster(equipped, id)) continue;
+                _managedId = id;
+                return card.PartyButton;
             }
-            return fallback;
+            return null;
+        }
+
+        private static bool ContainsMonster(IReadOnlyList<MonsterDefinition> monsters, string id)
+        {
+            foreach (var monster in monsters) if (monster.Id == id) return true;
+            return false;
         }
 
         private Button ResolveHomeReserve()
@@ -320,10 +402,16 @@ namespace Aevareth.UI
             if (_home == null || !_home.isActiveAndEnabled || _home.IsCollectionOpen) return null;
             MonsterDefinition active = _home.ActiveMonster;
             MonsterRestCard fallback = null;
-            foreach (MonsterRestCard card in _home.GetComponentsInChildren<MonsterRestCard>(true))
+            var root = AppRoot.Instance;
+            if (root == null) return null;
+            var equipped = root.World.GetEquippedMonsters(root.SavedProfile.StarterId, Catalog());
+            _home.GetComponentsInChildren(true, _reserveCards);
+            foreach (MonsterRestCard card in _reserveCards)
             {
                 var button = card != null ? card.GetComponent<Button>() : null;
-                if (button == null || !button.isActiveAndEnabled || !button.IsInteractable() || card.Monster == null || card.Monster == active) continue;
+                if (button == null || !button.isActiveAndEnabled || !button.IsInteractable() || card.Monster == null || card.Monster == active ||
+                    root.World.IsMonsterSleeping(card.Monster) || !ContainsMonster(equipped, card.Monster.Id) ||
+                    !TutorialTargetRegistry.IsOnScreen(button.transform as RectTransform)) continue;
                 if (!string.IsNullOrEmpty(_managedId) && card.Monster.Id == _managedId) return button;
                 fallback ??= card;
             }

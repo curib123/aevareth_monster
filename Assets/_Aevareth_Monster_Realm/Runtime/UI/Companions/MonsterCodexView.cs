@@ -99,6 +99,7 @@ namespace Aevareth.UI
         private Vector2 _detailArtMaximum = new Vector2(440f, 420f);
         public bool IsOpen { get; private set; }
         public bool IsDetailOpen=>IsOpen&&_detail!=null&&_detail.activeSelf;
+        internal bool IsOwnedLibraryOpen => IsOpen && !IsDetailOpen && _ownedLibrary;
         public int ResultCount=>_results.Count;
         public int PageCount=>1;
         public RectTransform LibraryRoot=>_library!=null?(RectTransform)_library.transform:null;

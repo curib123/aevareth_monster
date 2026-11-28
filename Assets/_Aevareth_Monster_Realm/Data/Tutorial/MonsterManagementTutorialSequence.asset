@@ -28,8 +28,7 @@ MonoBehaviour:
     - Kind: 0
       Context: 1
       Lines:
-      - A new companion joined your team! The Codex is where you manage who travels
-        with you.
+      - You have more than one companion now. Open the Codex to manage your party.
       TargetIds: []
       ExpectContext: 0
       Expect: 0
@@ -50,8 +49,7 @@ MonoBehaviour:
     - Kind: 0
       Context: 2
       Lines:
-      - Open Captured / Equipped to see the monsters you own. The party appears first,
-        followed by captured reserves.
+      - Open Captured / Equipped. Your battle party appears first, then your reserves.
       TargetIds: []
       ExpectContext: 0
       Expect: 0
@@ -62,7 +60,7 @@ MonoBehaviour:
       Lines: []
       TargetIds:
       - codex.ownedTab
-      ExpectContext: 2
+      ExpectContext: 12
       Expect: 0
       Optional: 0
       FallbackLine: 
@@ -70,43 +68,35 @@ MonoBehaviour:
     Applies: 0
     Beats:
     - Kind: 0
-      Context: 2
+      Context: 12
       Lines:
-      - A reserve monster is ready to join the active team. Tap its Equip action
-        when you want to bring it along.
+      - Use the Equip action to bring a reserve into battle. You can bring up to
+        four companions.
       TargetIds: []
       ExpectContext: 0
       Expect: 0
       Optional: 0
       FallbackLine: 
     - Kind: 1
-      Context: 2
+      Context: 12
       Lines: []
       TargetIds:
       - codex.partyAction
-      ExpectContext: 2
-      Expect: 0
+      ExpectContext: 12
+      Expect: 4
       Optional: 0
-      FallbackLine: 
+      FallbackLine: Equip a reserve whenever you have an open slot and a companion
+        ready to travel.
   - Id: remove
     Applies: 0
     Beats:
     - Kind: 0
-      Context: 2
+      Context: 12
       Lines:
-      - The same action now says Remove. Removing takes this monster out of the active
-        team, but keeps it safely in your collection.
+      - Use Unequip to free a slot, then Equip to bring in another companion. Unequipped
+        companions stay in your collection.
       TargetIds: []
       ExpectContext: 0
-      Expect: 0
-      Optional: 0
-      FallbackLine: 
-    - Kind: 1
-      Context: 2
-      Lines: []
-      TargetIds:
-      - codex.partyAction
-      ExpectContext: 2
       Expect: 0
       Optional: 0
       FallbackLine: 
@@ -114,21 +104,12 @@ MonoBehaviour:
     Applies: 0
     Beats:
     - Kind: 0
-      Context: 2
+      Context: 12
       Lines:
-      - You can re-equip that reserve whenever you like. The active team can hold
-        up to four companions.
+      - Bring a mix of elements so you have options in battle. Give injured and fainted
+        companions time to recover at Home.
       TargetIds: []
       ExpectContext: 0
-      Expect: 0
-      Optional: 0
-      FallbackLine: 
-    - Kind: 1
-      Context: 2
-      Lines: []
-      TargetIds:
-      - codex.partyAction
-      ExpectContext: 2
       Expect: 0
       Optional: 0
       FallbackLine: 
@@ -136,7 +117,7 @@ MonoBehaviour:
     Applies: 0
     Beats:
     - Kind: 0
-      Context: 2
+      Context: 12
       Lines:
       - Equipped companions travel together. Your Home party strip lets you switch
         which one is active for the next adventure.
@@ -146,7 +127,7 @@ MonoBehaviour:
       Optional: 0
       FallbackLine: 
     - Kind: 1
-      Context: 2
+      Context: 12
       Lines: []
       TargetIds:
       - codex.home
@@ -157,8 +138,8 @@ MonoBehaviour:
     - Kind: 0
       Context: 1
       Lines:
-      - Tap the reserve companion's Home card to make it active. This changes the
-        lead monster without removing anyone from the team.
+      - Tap another equipped companion's card to make it your lead. During battle
+        you can switch between ready party members.
       TargetIds: []
       ExpectContext: 0
       Expect: 0
@@ -170,54 +151,44 @@ MonoBehaviour:
       TargetIds:
       - home.reserve
       ExpectContext: 1
-      Expect: 0
+      Expect: 5
       Optional: 0
-      FallbackLine: 
+      FallbackLine: Your lead can switch once another equipped companion is ready.
   - Id: remove-active
     Applies: 0
     Beats:
     - Kind: 0
       Context: 1
       Lines:
-      - To remove the active companion from the party, return to the Codex and use
-        its Remove action. Collection removal is a separate confirmation and is permanent.
+      - Unequip in the Codex to change your lineup. The separate collection Remove
+        action releases that companion permanently.
       TargetIds: []
       ExpectContext: 0
       Expect: 0
       Optional: 0
       FallbackLine: 
-    - Kind: 1
-      Context: 1
-      Lines: []
-      TargetIds:
-      - home.codex
-      ExpectContext: 2
-      Expect: 0
-      Optional: 0
-      FallbackLine: 
-    - Kind: 1
-      Context: 2
-      Lines: []
-      TargetIds:
-      - codex.ownedTab
-      ExpectContext: 2
-      Expect: 0
-      Optional: 0
-      FallbackLine: 
-    - Kind: 1
-      Context: 2
-      Lines: []
-      TargetIds:
-      - codex.partyAction
-      ExpectContext: 2
-      Expect: 0
-      Optional: 0
-      FallbackLine: 
+  ContextualSteps:
+  - Id: home-skill-loadout
+    Applies: 2
+    Beats:
     - Kind: 0
-      Context: 2
+      Context: 3
       Lines:
-      - 'That is the full loop: equip a reserve, re-equip it later, switch the active
-        lead from Home, or remove it from the active team while keeping the capture.'
+      - A skill is ready to learn. Inspect its element and effect, then choose a
+        slot if you want to use a Skill Memory Tome.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+  - Id: home-stat-allocation
+    Applies: 3
+    Beats:
+    - Kind: 0
+      Context: 3
+      Lines:
+      - You have stat points to spend. Choose + beside the stat you want to raise,
+        or save your points for later.
       TargetIds: []
       ExpectContext: 0
       Expect: 0

@@ -183,7 +183,7 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitForDialogue(dialogue, "Pick an item");
             yield return TapThroughDialogue(dialogue);
             yield return WaitFor(() => arrow.IsShowing || dialogue.IsOpen, "Shop guidance continues.");
-            if (arrow.IsShowing && arrow.Target.name.StartsWith("ShopMonster_"))
+            if (arrow.IsShowing && (arrow.Target.name.StartsWith("ShopMonster_") || arrow.Target.name.StartsWith("CommerceItem_")))
             {
                 yield return ClickArrowTarget(arrow, arrow.Target.name);
                 yield return WaitForDialogue(dialogue, "The details show");
@@ -200,7 +200,36 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(world.Progress.Coins, Is.EqualTo(coins), "Nothing is bought for the player.");
             Assert.That(world.Progress.GetItemCount("prism-land"), Is.EqualTo(inventoryBefore));
 
-            // Step 6: Continue Adventure uses the real transition, then completion is saved.
+            // Inspect the live Rewards and Draw screens without claiming or spending anything.
+            int crystals = world.Progress.Crystals;
+            int tickets = world.Progress.GetItemCount(WayfarerDrawCatalog.DrawTicketId);
+            var rewardsBefore = world.GetPeriodicRewardStatus();
+            yield return WaitForDialogue(dialogue, "Open Rewards");
+            yield return TapThroughDialogue(dialogue);
+            yield return ClickArrowTarget(arrow, "Home Rewards Button");
+            Assert.That(SceneComponent<PeriodicRewardsView>().IsOpen, Is.True);
+            yield return WaitForDialogue(dialogue, "Daily claims advance");
+            yield return TapThroughDialogue(dialogue);
+            yield return ClickArrowTarget(arrow, "Close Rewards");
+            Assert.That(SceneComponent<PeriodicRewardsView>().IsOpen, Is.False);
+            yield return WaitForDialogue(dialogue, "Visit Draw");
+            yield return TapThroughDialogue(dialogue);
+            yield return ClickArrowTarget(arrow, "Home Draw Button");
+            Assert.That(commerce.PageName, Is.EqualTo("Draws"));
+            yield return WaitForDialogue(dialogue, "Browse Item");
+            yield return TapThroughDialogue(dialogue);
+            yield return ClickArrowTarget(arrow, "Draw Details");
+            yield return WaitForDialogue(dialogue, "The odds list");
+            yield return TapThroughDialogue(dialogue);
+            yield return ClickArrowTarget(arrow, "Draw Details Back");
+            yield return ClickArrowTarget(arrow, "Close Draw Modal");
+            Assert.That(commerce.IsOpen, Is.False);
+            Assert.That(world.Progress.Coins, Is.EqualTo(coins));
+            Assert.That(world.Progress.Crystals, Is.EqualTo(crystals));
+            Assert.That(world.Progress.GetItemCount(WayfarerDrawCatalog.DrawTicketId), Is.EqualTo(tickets));
+            Assert.That(world.GetPeriodicRewardStatus().WeekClaims, Is.EqualTo(rewardsBefore.WeekClaims));
+
+            // Continue Adventure uses the real transition, then completion is saved.
             yield return WaitForDialogue(dialogue, "You're ready, Wayfarer!");
             Assert.That(AppRoot.Instance.SavedProfile.HomeTutorial, Is.EqualTo(HomeTutorialStatus.Pending), "Not complete until the player goes.");
             yield return TapThroughDialogue(dialogue);
@@ -224,6 +253,55 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitForDialogue(dialogue, "Sleeping recovers HP");
             Assert.That(SceneComponent<HomeTutorialController>().Arrow.IsShowing, Is.False);
             Assert.That(SceneComponent<HomeScreen>().IsActiveMonsterSleeping, Is.False);
+        }
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator HomeTutorialManagementResumesInTheRealOwnedTabAndEquipsAReserve()
+        {
+            var saved = new JourneyProfile("wanderer", "flampio", "Aelia", 21, JourneyOnboardingStage.Complete,
+                JourneyProfile.TutorialPageCount, HomeTutorialStatus.Completed, monsterManagementTutorialStep: 2);
+            new JourneyProfileStore(ProfilePath).Save(saved);
+            File.WriteAllText(WorldPath, "{\"version\":14,\"capturedMonsterIds\":[\"leafkit\"],\"equippedMonsterIds\":[\"flampio\"]}");
+            yield return LoadScene(HomePath);
+            var arrow = SceneComponent<HomeTutorialController>().Arrow;
+            var dialogue = TutorialDialogue();
+            yield return ClickArrowTarget(arrow, "MonsterCodexButton");
+            yield return ClickArrowTarget(arrow, "Captured Equipped Monsters");
+            yield return WaitForDialogue(dialogue, "Use the Equip action");
+            yield return TapThroughDialogue(dialogue);
+            var root = AppRoot.Instance;
+            var catalog = SceneComponent<HomeScreen>().MonsterCatalog;
+            Assert.That(root.World.IsMonsterEquipped("leafkit", root.Profile.StarterId, catalog), Is.False);
+            Assert.That(root.SavedProfile.MonsterManagementTutorialStep, Is.EqualTo(2));
+            yield return ClickArrowTarget(arrow, "Collection Party Toggle");
+            yield return WaitForDialogue(dialogue, "Use Unequip");
+            Assert.That(root.World.IsMonsterEquipped("leafkit", root.Profile.StarterId, catalog), Is.True);
+            Assert.That(root.SavedProfile.MonsterManagementTutorialStep, Is.EqualTo(3));
+        }
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator HomeTutorialStatsExplainEarnedPointsWithoutSpendingOrRepeating()
+        {
+            SeedHomeTutorial(HomeTutorialStatus.Completed);
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion +
+                ",\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + MonsterGrowth.ExperienceForLevel(15) + "}]}");
+            yield return LoadScene(HomePath);
+            var world = AppRoot.Instance.World;
+            var active = SceneComponent<HomeScreen>().ActiveMonster;
+            int freePoints = world.Progress.GetFreeStatPoints(active);
+            Assert.That(freePoints, Is.Positive);
+            yield return Click(FindButton("Companion Nameplate"));
+            Assert.That(TutorialDialogue().IsOpen, Is.False);
+            yield return Click(FindButton("Monster Growth Tab"));
+            var dialogue = TutorialDialogue();
+            yield return WaitForDialogue(dialogue, "You have stat points to spend");
+            yield return TapThroughDialogue(dialogue);
+            yield return WaitFor(() => world.Progress.HasStoryFlag("adventure-presentation/home-stat-allocation"), "The tip is acknowledged.");
+            Assert.That(world.Progress.GetFreeStatPoints(active), Is.EqualTo(freePoints));
+            yield return Click(FindButton("Monster Overview Tab"));
+            yield return Click(FindButton("Monster Growth Tab"));
+            yield return new WaitForSecondsRealtime(1f);
+            Assert.That(dialogue.IsOpen, Is.False);
         }
 
         [UnityTest, Timeout(300000)]
@@ -325,6 +403,33 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(HomeTutorialLauncher.ReplayPending, Is.False, "The one-shot request is consumed.");
             Assert.That(SceneComponent<HomeTutorialController>().Progress.Persistent, Is.False);
             Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profileBefore));
+        }
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator HomeTutorialHelpReplaysOpeningAndReturnsWithoutChangingEitherSave()
+        {
+            SeedHomeTutorial(HomeTutorialStatus.NotOffered);
+            yield return LoadScene(HomePath);
+            var world = SceneComponent<HomeScreen>();
+            string profileBefore = File.ReadAllText(ProfilePath);
+            string worldBefore = File.Exists(WorldPath) ? File.ReadAllText(WorldPath) : null;
+
+            yield return Click(CurrentVisibleUi<Button>("PresentationSettingsButton"));
+            yield return Click(FindButton("How to Play"));
+            yield return Click(FindButton("Replay Opening"));
+            var intro = Object.FindAnyObjectByType<JourneyIntroductionView>();
+            Assert.That(intro, Is.Not.Null);
+            intro.SendMessage("OnApplicationFocus", true);
+            Assert.That(intro.IsPlaying, Is.True);
+            Assert.That(intro.TotalDurationSeconds, Is.InRange(15f, 25f));
+            yield return Click(FindButton("IntroductionContinueButton"));
+            yield return WaitFor(() => intro == null, "Skipping closes the replay overlay.");
+
+            Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(HomePath));
+            Assert.That(world.IsNavigating, Is.False);
+            Assert.That(SceneComponent<SharedSettingsView>().IsHelpOpen, Is.True);
+            Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profileBefore));
+            Assert.That(File.Exists(WorldPath) ? File.ReadAllText(WorldPath) : null, Is.EqualTo(worldBefore));
         }
 
         private static T SceneComponent<T>(string name) where T : Component => FindComponent<T>(name);

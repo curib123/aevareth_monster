@@ -67028,6 +67028,63 @@ MonoBehaviour:
   m_EffectColor: {r: 0.01, g: 0.02, b: 0.03, a: 0.9}
   m_EffectDistance: {x: 1, y: -2}
   m_UseGraphicAlpha: 1
+--- !u!1 &288498501 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1787898159544328520, guid: b83d2b8da49cbe241b5f77a698376e78, type: 3}
+  m_PrefabInstance: {fileID: 1654143380}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &288498502 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 684424465681970222, guid: b83d2b8da49cbe241b5f77a698376e78, type: 3}
+  m_PrefabInstance: {fileID: 1654143380}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &288498503 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2401696533239276314, guid: b83d2b8da49cbe241b5f77a698376e78, type: 3}
+  m_PrefabInstance: {fileID: 1654143380}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &288498504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 288498501}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22e5546c2f44a18438acfc62b8e5dadc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.TutorialTarget
+  _id: draw.detailsBack
+  _anchor: {fileID: 0}
+--- !u!114 &288498505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 288498502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22e5546c2f44a18438acfc62b8e5dadc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.TutorialTarget
+  _id: draw.details
+  _anchor: {fileID: 0}
+--- !u!114 &288498506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 288498503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22e5546c2f44a18438acfc62b8e5dadc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.TutorialTarget
+  _id: draw.close
+  _anchor: {fileID: 0}
 --- !u!1 &288640235
 GameObject:
   m_ObjectHideFlags: 0
@@ -264118,6 +264175,7 @@ GameObject:
   - component: {fileID: 1061304366}
   - component: {fileID: 1061304365}
   - component: {fileID: 1061304364}
+  - component: {fileID: 1061304367}
   m_Layer: 5
   m_Name: Close Rewards
   m_TagString: Untagged
@@ -264227,6 +264285,20 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1061304367
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1061304362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22e5546c2f44a18438acfc62b8e5dadc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.TutorialTarget
+  _id: rewards.close
+  _anchor: {fileID: 0}
 --- !u!1 &1062047321
 GameObject:
   m_ObjectHideFlags: 0
@@ -312863,6 +312935,7 @@ GameObject:
   - component: {fileID: 1247973307}
   - component: {fileID: 1247973306}
   - component: {fileID: 1247973304}
+  - component: {fileID: 1247973308}
   m_Layer: 5
   m_Name: Home Draw Button
   m_TagString: Untagged
@@ -312972,6 +313045,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1247973303}
   m_CullTransparentMesh: 1
+--- !u!114 &1247973308
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1247973303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22e5546c2f44a18438acfc62b8e5dadc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.TutorialTarget
+  _id: home.draw
+  _anchor: {fileID: 0}
 --- !u!1 &1248109351
 GameObject:
   m_ObjectHideFlags: 0
@@ -329494,6 +329581,7 @@ GameObject:
   - component: {fileID: 1298273477}
   - component: {fileID: 1298273476}
   - component: {fileID: 1298273475}
+  - component: {fileID: 1298273478}
   m_Layer: 5
   m_Name: AdventureDockButton
   m_TagString: Untagged
@@ -329606,6 +329694,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1298273473}
   m_CullTransparentMesh: 1
+--- !u!114 &1298273478
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1298273473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22e5546c2f44a18438acfc62b8e5dadc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.TutorialTarget
+  _id: home.atlas
+  _anchor: {fileID: 0}
 --- !u!1 &1299246549
 GameObject:
   m_ObjectHideFlags: 0
@@ -422482,6 +422584,7 @@ GameObject:
   - component: {fileID: 1638534982}
   - component: {fileID: 1638534984}
   - component: {fileID: 1638534985}
+  - component: {fileID: 1638534986}
   m_Layer: 5
   m_Name: Home Rewards Button
   m_TagString: Untagged
@@ -422614,6 +422717,20 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &1638534986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1638534980}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22e5546c2f44a18438acfc62b8e5dadc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.TutorialTarget
+  _id: home.rewards
+  _anchor: {fileID: 0}
 --- !u!1 &1638631465
 GameObject:
   m_ObjectHideFlags: 0
@@ -425327,6 +425444,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3099033293927530460, guid: b83d2b8da49cbe241b5f77a698376e78, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2026817435}
+    - targetCorrespondingSourceObject: {fileID: 2401696533239276314, guid: b83d2b8da49cbe241b5f77a698376e78, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 288498506}
+    - targetCorrespondingSourceObject: {fileID: 684424465681970222, guid: b83d2b8da49cbe241b5f77a698376e78, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 288498505}
+    - targetCorrespondingSourceObject: {fileID: 1787898159544328520, guid: b83d2b8da49cbe241b5f77a698376e78, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 288498504}
   m_SourcePrefab: {fileID: 100100000, guid: b83d2b8da49cbe241b5f77a698376e78, type: 3}
 --- !u!224 &1654143381 stripped
 RectTransform:

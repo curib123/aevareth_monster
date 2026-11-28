@@ -29,8 +29,8 @@ MonoBehaviour:
       Lines:
       - Welcome home, Wayfarer! This is your sanctuary, where you can care for your
         companions and prepare for the adventures ahead.
-      - '{starter} waits here between journeys. The bar along the top holds your
-        Inventory and Shop, and the bar below leads to your Codex and your next adventure.'
+      - '{starter} waits here between journeys. Use the Home dock to switch between
+        your sanctuary, the Codex, and the Adventure Atlas.'
       TargetIds: []
       ExpectContext: 0
       Expect: 0
@@ -76,7 +76,7 @@ MonoBehaviour:
     - Kind: 0
       Context: 1
       Lines:
-      - 'If Wake is available, tap it to end {starter}''s rest early.'
+      - If Wake is available, tap it to end {starter}'s rest early.
       TargetIds: []
       ExpectContext: 0
       Expect: 0
@@ -117,10 +117,8 @@ MonoBehaviour:
     - Kind: 0
       Context: 2
       Lines:
-      - This is your Codex. All Monsters lists every companion in the realm, and
-        silhouettes mark the ones you have yet to meet. Captured / Equipped shows
-        the monsters in your care.
-      - Let's take a closer look at one of them.
+      - This is your Codex. Wild and Divine have their own tabs. Captured / Equipped
+        shows the companions in your care.
       TargetIds: []
       ExpectContext: 0
       Expect: 0
@@ -202,12 +200,12 @@ MonoBehaviour:
       Lines: []
       TargetIds:
       - inventory.prism
-      ExpectContext: 4
+      ExpectContext: 7
       Expect: 0
       Optional: 1
       FallbackLine: 
     - Kind: 0
-      Context: 4
+      Context: 0
       Lines:
       - Prism Orbs let you capture eligible wild monsters during battle. Weaken a
         wild monster first and the capture chance improves. The chance is always
@@ -218,10 +216,18 @@ MonoBehaviour:
       Optional: 0
       FallbackLine: 
     - Kind: 1
-      Context: 4
+      Context: 7
       Lines: []
       TargetIds:
       - commerce.closeDetail
+      ExpectContext: 4
+      Expect: 0
+      Optional: 1
+      FallbackLine:
+    - Kind: 1
+      Context: 4
+      Lines: []
+      TargetIds:
       - commerce.dockHome
       - commerce.close
       ExpectContext: 1
@@ -254,9 +260,8 @@ MonoBehaviour:
     - Kind: 0
       Context: 5
       Lines:
-      - Pick an item to see what it does, then confirm to buy it with your coins.
-        Nothing is bought until you confirm.
-      - The shop also offers companions you've discovered in unlocked worlds.
+      - Pick an item to see its effect, price and currency. You spend only when you
+        confirm a purchase.
       TargetIds: []
       ExpectContext: 0
       Expect: 0
@@ -266,26 +271,34 @@ MonoBehaviour:
       Context: 5
       Lines: []
       TargetIds:
-      - shop.monster
-      ExpectContext: 5
+      - shop.product
+      ExpectContext: 8
       Expect: 0
       Optional: 1
       FallbackLine: 
     - Kind: 0
-      Context: 5
+      Context: 8
       Lines:
-      - The details show what an item does, or a monster's level and price. Cancel
-        whenever you like. Coins are only spent when you confirm a purchase.
+      - The details show what you're buying and the total cost. You can close them
+        and keep browsing.
       TargetIds: []
       ExpectContext: 0
       Expect: 0
       Optional: 0
       FallbackLine: 
     - Kind: 1
-      Context: 5
+      Context: 8
       Lines: []
       TargetIds:
       - commerce.closeDetail
+      ExpectContext: 5
+      Expect: 0
+      Optional: 1
+      FallbackLine:
+    - Kind: 1
+      Context: 5
+      Lines: []
+      TargetIds:
       - commerce.dockHome
       - commerce.close
       ExpectContext: 1
@@ -298,8 +311,110 @@ MonoBehaviour:
     - Kind: 0
       Context: 1
       Lines:
-      - You're ready, Wayfarer! Your first adventure awaits in Verdant Reach. Explore,
-        discover new companions, and begin your journey across the elemental worlds!
+      - Open Rewards to check your daily gifts and the weekly chest.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine:
+    - Kind: 1
+      Context: 1
+      Lines: []
+      TargetIds:
+      - home.rewards
+      ExpectContext: 9
+      Expect: 0
+      Optional: 1
+      FallbackLine:
+    - Kind: 0
+      Context: 9
+      Lines:
+      - Daily claims advance your weekly chest. The calendar shows what you can claim
+        and what you've collected.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine:
+    - Kind: 1
+      Context: 9
+      Lines: []
+      TargetIds:
+      - rewards.close
+      ExpectContext: 1
+      Expect: 0
+      Optional: 1
+      FallbackLine:
+    - Kind: 0
+      Context: 1
+      Lines:
+      - Visit Draw to browse the prizes and see the odds before you decide.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine:
+    - Kind: 1
+      Context: 1
+      Lines: []
+      TargetIds:
+      - home.draw
+      ExpectContext: 10
+      Expect: 0
+      Optional: 1
+      FallbackLine:
+    - Kind: 0
+      Context: 10
+      Lines:
+      - Browse Item, Monster and Mixed Draws, plus Daily Spin and Weekly Special.
+        Paid draws show the ticket or Crystal cost before you draw.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine:
+    - Kind: 1
+      Context: 10
+      Lines: []
+      TargetIds:
+      - draw.details
+      ExpectContext: 11
+      Expect: 0
+      Optional: 1
+      FallbackLine:
+    - Kind: 0
+      Context: 11
+      Lines:
+      - The odds list the possible prizes for this draw. A draw reveals your result
+        after you choose to use it.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine:
+    - Kind: 1
+      Context: 11
+      Lines: []
+      TargetIds:
+      - draw.detailsBack
+      ExpectContext: 10
+      Expect: 0
+      Optional: 1
+      FallbackLine:
+    - Kind: 1
+      Context: 10
+      Lines: []
+      TargetIds:
+      - draw.close
+      ExpectContext: 1
+      Expect: 0
+      Optional: 1
+      FallbackLine:
+    - Kind: 0
+      Context: 1
+      Lines:
+      - You're ready, Wayfarer! Continue Adventure returns to your course. Open Adventure
+        for the Atlas and your unlocked worlds.
       TargetIds: []
       ExpectContext: 0
       Expect: 0
@@ -310,8 +425,10 @@ MonoBehaviour:
       Lines: []
       TargetIds:
       - home.continue
+      - home.atlas
       ExpectContext: 0
       Expect: 3
       Optional: 0
       FallbackLine: Your adventure is ready when you are. Choose Continue Adventure
         on Home to begin.
+  ContextualSteps: []

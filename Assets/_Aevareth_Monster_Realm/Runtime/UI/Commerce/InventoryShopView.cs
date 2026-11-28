@@ -48,6 +48,7 @@ namespace Aevareth.UI
         public bool UsesCleanInventory => _cleanInventory;
         public Transform ActiveModal => ActiveShopModal != null ? ActiveShopModal :
             _inventoryModalRoot != null && _inventoryModalRoot.activeInHierarchy ? _inventoryModalRoot.transform : null;
+        internal bool IsDetailOpen => ActiveModal != null || _detail != null && _detail.gameObject.activeInHierarchy;
         [SerializeField] private RectTransform _shopModalSheet;
         [SerializeField] private Text _shopModalStatus;
         public Transform ActiveShopModal => _shopModalRoot != null && _shopModalRoot.activeInHierarchy ? _shopModalRoot.transform : null;

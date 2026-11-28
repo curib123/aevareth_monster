@@ -56,6 +56,9 @@ namespace Aevareth.UI
         public bool IsOpen => _overlay!=null&&_overlay.gameObject.activeSelf;
         /// <summary>The visible commerce page, or empty when closed.</summary>
         public string PageName => IsOpen&&_page!=null?_page:string.Empty;
+        internal bool IsDrawOpen => PageName == DrawPage;
+        internal bool IsDrawDetailsOpen => IsDrawOpen && _drawHub != null && _drawHub.HasDetails;
+        internal bool IsDrawResultOpen => IsDrawOpen && _drawHub != null && _drawHub.HasResult;
         public bool CoversInput => IsOpen||_cancelFrame==Time.frameCount;
         public InventoryShopView InventoryView => _page=="Shop"&&_inventory!=null&&_inventory.DedicatedShop!=null?_inventory.DedicatedShop:_inventory;
         public Transform NavigationRoot => !IsOpen ? null :

@@ -48,6 +48,21 @@ namespace Aevareth.Editor
         /// <summary>Batch entry: -executeMethod Aevareth.Editor.HomeTutorialAuthoring.AuthorAllBatch</summary>
         public static void AuthorAllBatch() => AuthorAll();
 
+        [MenuItem("Tools/Aevareth/Tutorial/Upgrade Home Guidance")]
+        public static void UpgradeGuidanceBatch()
+        {
+            Require();
+            var sequence = AuthorSequence();
+            if (!sequence.Steps.SelectMany(step => step.Beats).Any(beat => beat.Context == TutorialContext.Rewards))
+            {
+                sequence.Steps = BuildSteps();
+                EditorUtility.SetDirty(sequence);
+            }
+            AuthorHomeScene(AssetDatabase.LoadAssetAtPath<GameObject>(ArrowPrefabPath), sequence);
+            MonsterManagementTutorialAuthoring.UpgradeGuidance();
+            AssetDatabase.SaveAssets();
+        }
+
         private static void Require()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
@@ -193,7 +208,7 @@ namespace Aevareth.Editor
             new TutorialBeat { Kind = TutorialBeatKind.Point, Context = context, TargetIds = targets, ExpectContext = expectContext,
                 Expect = expect, Optional = optional, FallbackLine = fallback };
 
-        private static readonly string[] LeaveCommerce = { "commerce.closeDetail", "commerce.dockHome", "commerce.close" };
+        private static readonly string[] LeaveCommerce = { "commerce.dockHome", "commerce.close" };
 
         private static TutorialStepDefinition[] BuildSteps() => new[]
         {
@@ -201,7 +216,7 @@ namespace Aevareth.Editor
             {
                 Say(TutorialContext.Home,
                     "Welcome home, Wayfarer! This is your sanctuary, where you can care for your companions and prepare for the adventures ahead.",
-                    "{starter} waits here between journeys. The bar along the top holds your Inventory and Shop, and the bar below leads to your Codex and your next adventure.")
+                    "{starter} waits here between journeys. Use the Home dock to switch between your sanctuary, the Codex, and the Adventure Atlas.")
             } },
             new TutorialStepDefinition { Id = "rest", Beats = new[]
             {
@@ -226,8 +241,7 @@ namespace Aevareth.Editor
                 Point(TutorialContext.Home, new[] { "home.codex" }, TutorialContext.Codex,
                     fallback: "The Codex is not available right now. You can open it from the bottom bar at any time."),
                 Say(TutorialContext.Codex,
-                    "This is your Codex. All Monsters lists every companion in the realm, and silhouettes mark the ones you have yet to meet. Captured / Equipped shows the monsters in your care.",
-                    "Let's take a closer look at one of them."),
+                    "This is your Codex. Wild and Divine have their own tabs. Captured / Equipped shows the companions in your care."),
                 Point(TutorialContext.Codex, new[] { "codex.entry" }, TutorialContext.CodexDetail, optional: true),
                 Say(TutorialContext.CodexDetail,
                     "The overview introduces a monster, its element and its story. Its stats and skills have their own tabs, and the forms row shows each evolution stage."),
@@ -243,9 +257,10 @@ namespace Aevareth.Editor
                 Say(TutorialContext.Inventory,
                     "Every item you carry is listed with its count, and its description is one tap away. Nothing here is used up by looking.",
                     "Prism Orbs are the ones to watch."),
-                Point(TutorialContext.Inventory, new[] { "inventory.prism" }, TutorialContext.Inventory, optional: true),
-                Say(TutorialContext.Inventory,
+                Point(TutorialContext.Inventory, new[] { "inventory.prism" }, TutorialContext.InventoryDetail, optional: true),
+                Say(TutorialContext.Any,
                     "Prism Orbs let you capture eligible wild monsters during battle. Weaken a wild monster first and the capture chance improves. The chance is always shown before you throw."),
+                Point(TutorialContext.InventoryDetail, new[] { "commerce.closeDetail" }, TutorialContext.Inventory, optional: true),
                 Point(TutorialContext.Inventory, LeaveCommerce, TutorialContext.Home)
             } },
             new TutorialStepDefinition { Id = "shop", Beats = new[]
@@ -255,18 +270,29 @@ namespace Aevareth.Editor
                 Point(TutorialContext.Home, new[] { "home.shop" }, TutorialContext.Shop,
                     fallback: "The Shop is not available right now. You can open it from the top bar at any time."),
                 Say(TutorialContext.Shop,
-                    "Pick an item to see what it does, then confirm to buy it with your coins. Nothing is bought until you confirm.",
-                    "Rare monsters can wait here too, where the shop offers them."),
-                Point(TutorialContext.Shop, new[] { "shop.monster" }, TutorialContext.Shop, optional: true),
-                Say(TutorialContext.Shop,
-                    "The details show what an item does, or a monster's level and price. Cancel whenever you like. Coins are only spent when you confirm a purchase."),
+                    "Pick an item to see its effect, price and currency. You spend only when you confirm a purchase."),
+                Point(TutorialContext.Shop, new[] { "shop.product" }, TutorialContext.ShopDetail, optional: true),
+                Say(TutorialContext.ShopDetail,
+                    "The details show what you're buying and the total cost. You can close them and keep browsing."),
+                Point(TutorialContext.ShopDetail, new[] { "commerce.closeDetail" }, TutorialContext.Shop, optional: true),
                 Point(TutorialContext.Shop, LeaveCommerce, TutorialContext.Home)
             } },
             new TutorialStepDefinition { Id = "continue", Beats = new[]
             {
+                Say(TutorialContext.Home, "Open Rewards to check your daily gifts and the weekly chest."),
+                Point(TutorialContext.Home, new[] { "home.rewards" }, TutorialContext.Rewards, optional: true),
+                Say(TutorialContext.Rewards, "Daily claims advance your weekly chest. The calendar shows what you can claim and what you've collected."),
+                Point(TutorialContext.Rewards, new[] { "rewards.close" }, TutorialContext.Home, optional: true),
+                Say(TutorialContext.Home, "Visit Draw to browse the prizes and see the odds before you decide."),
+                Point(TutorialContext.Home, new[] { "home.draw" }, TutorialContext.Draw, optional: true),
+                Say(TutorialContext.Draw, "Browse Item, Monster and Mixed Draws, plus Daily Spin and Weekly Special. Paid draws show the ticket or Crystal cost before you draw."),
+                Point(TutorialContext.Draw, new[] { "draw.details" }, TutorialContext.DrawDetails, optional: true),
+                Say(TutorialContext.DrawDetails, "The odds list the possible prizes for this draw. A draw reveals your result after you choose to use it."),
+                Point(TutorialContext.DrawDetails, new[] { "draw.detailsBack" }, TutorialContext.Draw, optional: true),
+                Point(TutorialContext.Draw, new[] { "draw.close" }, TutorialContext.Home, optional: true),
                 Say(TutorialContext.Home,
-                    "You're ready, Wayfarer! Your first adventure awaits in Verdant Reach. Explore, discover new companions, and begin your journey across the elemental worlds!"),
-                Point(TutorialContext.Home, new[] { "home.continue" }, expect: TutorialExpectation.NavigationStarted,
+                    "You're ready, Wayfarer! Continue Adventure returns to your course. Open Adventure for the Atlas and your unlocked worlds."),
+                Point(TutorialContext.Home, new[] { "home.continue", "home.atlas" }, expect: TutorialExpectation.NavigationStarted,
                     fallback: "Your adventure is ready when you are. Choose Continue Adventure on Home to begin.")
             } }
         };
@@ -408,6 +434,17 @@ namespace Aevareth.Editor
                 changed |= AddTargetAt(canvas, "Hub Safe Area/Home Hub/Home Quick Actions/Celestial Inventory Bag", "home.bag");
                 changed |= AddTargetAt(canvas, "Hub Safe Area/Hub Header/Celestial Shop Button", "home.shop");
                 changed |= AddTargetAt(canvas, "Hub Safe Area/Home Hub/ExploreButton", "home.continue");
+                var rewardsView = canvas.GetComponentInChildren<PeriodicRewardsView>(true);
+                var hubView = canvasObject.GetComponent<HomeHubScreen>();
+                var commerceView = canvasObject.GetComponent<CommerceHost>();
+                var drawView = new SerializedObject(commerceView).FindProperty("_drawHub").objectReferenceValue as WayfarerDrawView;
+                changed |= AddButtonTarget(hubView, "_adventureButton", "home.atlas");
+                changed |= AddButtonTarget(rewardsView, "_launcher", "home.rewards");
+                changed |= AddButtonTarget(rewardsView, "_close", "rewards.close");
+                changed |= AddButtonTarget(commerceView, "_homeDrawButton", "home.draw");
+                changed |= AddButtonTarget(drawView, "_details", "draw.details");
+                changed |= AddButtonTarget(drawView, "_detailsBack", "draw.detailsBack");
+                changed |= AddButtonTarget(drawView, "_back", "draw.close");
                 // The Codex leaves through its own dock: the Home destination (the old close button is retired in the Gilded UI).
                 changed |= AddTargetAt(canvas, "Monster Codex Screen/Codex Portrait/Codex Library/Celestial Codex Navigation/Codex HomeButton", "codex.home");
                 changed |= AddTargetAt(canvas, "Monster Codex Screen/Codex Portrait/Codex Details/CodexDetailBack", "codex.detailBack");
@@ -503,6 +540,13 @@ namespace Aevareth.Editor
             fields.FindProperty("_id").stringValue = id;
             fields.ApplyModifiedPropertiesWithoutUndo();
             return true;
+        }
+
+        private static bool AddButtonTarget(Component owner, string field, string id)
+        {
+            var button = owner != null ? new SerializedObject(owner).FindProperty(field)?.objectReferenceValue as Button : null;
+            if (button == null) throw new InvalidOperationException("Missing Home tutorial button " + id + ".");
+            return AddTarget(button.gameObject, id);
         }
 
         private static RectTransform NewRect(string name, Transform parent)

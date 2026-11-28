@@ -15,7 +15,6 @@ namespace Aevareth.UI
     public sealed class HomeTutorialController : MonoBehaviour
     {
         private const float PollSeconds = .1f;
-        private const string WorldMapMarker = "World Map";
 
         [SerializeField] private HomeTutorialSequence _sequence;
         [SerializeField] private TutorialDialogueAdapter _dialogue;
@@ -28,7 +27,7 @@ namespace Aevareth.UI
 
         private static HomeTutorialController _active;
         private readonly List<MonsterCodexCard> _cards = new List<MonsterCodexCard>();
-        private readonly Func<Button> _codexEntry, _inventoryPrism, _shopMonster;
+        private readonly Func<Button> _codexEntry, _inventoryPrism, _shopProduct;
         private TutorialProgress _progress;
         private Coroutine _run;
         private Button _watched;
@@ -45,7 +44,7 @@ namespace Aevareth.UI
         {
             _codexEntry = ResolveCodexEntry;
             _inventoryPrism = () => ResolveRow("CommerceItem_", "prism");
-            _shopMonster = () => ResolveRow("ShopMonster_", null);
+            _shopProduct = () => ResolveRow("CommerceItem_", null) ?? ResolveRow("ShopMonster_", null);
         }
 
         private void OnEnable()
@@ -72,7 +71,7 @@ namespace Aevareth.UI
             if (_home != null) _home.NavigationStarted += OnNavigationStarted;
             TutorialTargetRegistry.RegisterResolver("codex.entry", _codexEntry);
             TutorialTargetRegistry.RegisterResolver("inventory.prism", _inventoryPrism);
-            TutorialTargetRegistry.RegisterResolver("shop.monster", _shopMonster);
+            TutorialTargetRegistry.RegisterResolver("shop.product", _shopProduct);
             HomeTutorialLauncher.Attach(Replay);
         }
 
@@ -83,7 +82,7 @@ namespace Aevareth.UI
             if (_home != null) _home.NavigationStarted -= OnNavigationStarted;
             TutorialTargetRegistry.UnregisterResolver("codex.entry", _codexEntry);
             TutorialTargetRegistry.UnregisterResolver("inventory.prism", _inventoryPrism);
-            TutorialTargetRegistry.UnregisterResolver("shop.monster", _shopMonster);
+            TutorialTargetRegistry.UnregisterResolver("shop.product", _shopProduct);
             HomeTutorialLauncher.Detach(Replay);
         }
 
@@ -120,6 +119,7 @@ namespace Aevareth.UI
         private void Begin(TutorialProgress progress)
         {
             Stop();
+            if (_dialogue != null) _dialogue.Configure(_sequence);
             _progress = progress; _aborted = _finishedByNavigation = _skipRequested = _restartStep = false;
             _run = StartCoroutine(Run());
         }
@@ -247,6 +247,8 @@ namespace Aevareth.UI
             {
                 if (!IsStable()) { HideArrow(); yield return new WaitForSecondsRealtime(PollSeconds); continue; }
                 var context = CurrentContext();
+                if (beat.Expect == TutorialExpectation.None && beat.ExpectContext != TutorialContext.Any &&
+                    beat.ExpectContext != beat.Context && context == beat.ExpectContext) break;
                 bool here = beat.Context == TutorialContext.Any || context == beat.Context;
                 RectTransform rect = null; Button button = null;
                 if (here) TutorialTargetRegistry.TryResolve(beat.TargetIds, out rect, out button);
@@ -332,8 +334,7 @@ namespace Aevareth.UI
         private void OnNavigationStarted(string path)
         {
             // Only a real transition toward the world counts (never Title). Persist now: this scene is about to unload.
-            if (!_awaitingNavigation || _progress == null || string.IsNullOrEmpty(path) ||
-                path.IndexOf(WorldMapMarker, StringComparison.Ordinal) < 0) return;
+            if (!_awaitingNavigation || _progress == null || path != JourneyStartup.WorldScene) return;
             _awaitingNavigation = false;
             _finishedByNavigation = true;
             _progress.CompleteStep();
@@ -346,16 +347,21 @@ namespace Aevareth.UI
 
         private TutorialContext CurrentContext()
         {
-            if (_codex != null && _codex.IsOpen) return _codex.IsDetailOpen ? TutorialContext.CodexDetail : TutorialContext.Codex;
+            if (_home != null && _home.IsRewardsOpen) return TutorialContext.Rewards;
             if (_commerce != null && _commerce.IsOpen)
             {
+                if (_commerce.IsDrawOpen)
+                    return _commerce.IsDrawResultOpen ? TutorialContext.Other :
+                        _commerce.IsDrawDetailsOpen ? TutorialContext.DrawDetails : TutorialContext.Draw;
+                bool detail = _commerce.InventoryView != null && _commerce.InventoryView.IsDetailOpen;
                 switch (_commerce.PageName)
                 {
-                    case "Inventory": return TutorialContext.Inventory;
-                    case "Shop": return TutorialContext.Shop;
+                    case "Inventory": return detail ? TutorialContext.InventoryDetail : TutorialContext.Inventory;
+                    case "Shop": return detail ? TutorialContext.ShopDetail : TutorialContext.Shop;
                     default: return TutorialContext.Other;
                 }
             }
+            if (_codex != null && _codex.IsOpen) return _codex.IsDetailOpen ? TutorialContext.CodexDetail : TutorialContext.Codex;
             return _home != null && _home.IsCollectionOpen ? TutorialContext.Other : TutorialContext.Home;
         }
 
@@ -432,7 +438,7 @@ namespace Aevareth.UI
             {
                 if (!row.gameObject.activeSelf || !row.name.StartsWith(prefix, StringComparison.Ordinal)) continue;
                 if (contains != null && row.name.IndexOf(contains, StringComparison.OrdinalIgnoreCase) < 0) continue;
-                return row.GetComponent<Button>();
+                if (row is RectTransform rect && TutorialTargetRegistry.IsOnScreen(rect)) return row.GetComponent<Button>();
             }
             return null;
         }

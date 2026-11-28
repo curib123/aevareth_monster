@@ -25,7 +25,7 @@ namespace Aevareth.Tests.EditMode
 
         private static HomeTutorialSequence Sequence() => AssetDatabase.LoadAssetAtPath<HomeTutorialSequence>(HomeTutorialAuthoring.SequencePath);
 
-        [Test] public void SequenceCoversTheSixLessonsInOrderWithAuthoredDialogue()
+        [Test] public void SequenceRetainsSavedLessonOrderAndCoversTheCurrentHomeScreens()
         {
             var sequence = Sequence();
             Assert.That(sequence, Is.Not.Null);
@@ -40,7 +40,9 @@ namespace Aevareth.Tests.EditMode
                 "Every monster has a story! Open your Codex to discover their abilities, evolution stages, and the companions you've encountered.",
                 "Your Inventory holds the items you've collected. You can find Prism Orbs, useful supplies, and adventure rewards here.",
                 "Need supplies for your journey? Visit the Shop to find helpful items and special monsters waiting to join your adventure.",
-                "You're ready, Wayfarer! Your first adventure awaits in Verdant Reach. Explore, discover new companions, and begin your journey across the elemental worlds!"
+                "Daily claims advance your weekly chest.",
+                "Paid draws show the ticket or Crystal cost",
+                "Continue Adventure returns to your course."
             }) Assert.That(all, Does.Contain(required));
             Assert.That(sequence.Steps.Single(step => step.Id == "wake").Applies, Is.EqualTo(TutorialStepCondition.OnlyWhileMonsterSleeping));
             Assert.That(sequence.Steps.Last().Beats.Last().Expect, Is.EqualTo(TutorialExpectation.NavigationStarted));
@@ -50,7 +52,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void EveryPointBeatNamesATargetThatIsAuthoredOrResolvedDynamically()
         {
             var sequence = Sequence();
-            var dynamic = new HashSet<string> { "codex.entry", "inventory.prism", "shop.monster" };
+            var dynamic = new HashSet<string> { "codex.entry", "inventory.prism", "shop.product" };
             var authored = new HashSet<string>();
             var scene = EditorSceneManager.OpenScene(HomeTutorialAuthoring.HomeScenePath);
             foreach (var root in scene.GetRootGameObjects())
@@ -81,7 +83,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(PrefabUtility.IsPartOfPrefabInstance(((TutorialArrowPresenter)fields.FindProperty("_arrow").objectReferenceValue).gameObject), Is.True,
                 "The arrow is the saved prefab, not a runtime copy.");
 
-            string[] expected = { "home.sleep", "home.codex", "home.bag", "home.shop", "home.continue", "codex.home", "codex.detailBack" };
+            string[] expected = { "home.sleep", "home.codex", "home.bag", "home.shop", "home.rewards", "rewards.close",
+                "home.draw", "draw.details", "draw.detailsBack", "draw.close", "home.continue", "home.atlas", "codex.home", "codex.detailBack" };
             var authored = roots.SelectMany(root => root.GetComponentsInChildren<TutorialTarget>(true)).ToArray();
             foreach (string id in expected) Assert.That(authored.Any(target => target.Id == id), Is.True, id);
             foreach (var target in authored) Assert.That(target.GetComponent<Button>(), Is.Not.Null, target.name + " must be a real existing button.");
@@ -97,11 +100,15 @@ namespace Aevareth.Tests.EditMode
                 { "open-codex", "choose-owned", "equip", "remove", "reequip", "switch-active", "remove-active" }));
             string all = string.Join("\n", sequence.Steps.SelectMany(step => step.Beats).SelectMany(beat => beat.Lines));
             Assert.That(all, Does.Contain("Equip action"));
-            Assert.That(all, Does.Contain("Remove"));
+            Assert.That(all, Does.Contain("Use Unequip"));
             Assert.That(all, Does.Contain("switch which one is active"));
             var dynamicIds = sequence.Steps.SelectMany(step => step.Beats).SelectMany(beat => beat.TargetIds ?? new string[0]);
             Assert.That(dynamicIds, Does.Contain("codex.partyAction"));
             Assert.That(dynamicIds, Does.Contain("home.reserve"));
+            Assert.That(sequence.ContextualSteps.Select(step => step.Applies), Is.EqualTo(new[]
+                { TutorialStepCondition.UnequippedSkillVisible, TutorialStepCondition.StatPointsAvailable }));
+            Assert.That(sequence.Steps.SelectMany(step => step.Beats).Select(beat => beat.Expect), Does.Contain(TutorialExpectation.CompanionEquipped));
+            Assert.That(sequence.Steps.SelectMany(step => step.Beats).Select(beat => beat.Expect), Does.Contain(TutorialExpectation.ActiveCompanionChanged));
 
             var scene = EditorSceneManager.OpenScene(MonsterManagementTutorialAuthoring.HomeScenePath);
             try

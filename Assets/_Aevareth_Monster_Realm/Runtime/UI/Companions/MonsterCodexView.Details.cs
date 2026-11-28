@@ -12,6 +12,22 @@ namespace Aevareth.UI
         private SkillRuneLibrary _runeLibrary;
         private MonsterCodexEntry _populatedSkillsEntry;
         private int LearnSkillItemCount => _monsterSession?.Progress.GetItemCount(ItemIds.LearnSkillItem) ?? 0;
+
+        internal bool IsShowingUnlockedSkill
+        {
+            get
+            {
+                if (!IsDetailOpen || _monsterTab != 1 || _entry == null || !_entry.Owned || _monsterSession == null ||
+                    SkillLearningOpen || !string.IsNullOrEmpty(_pendingMonsterSkill) ||
+                    _monsterSession.HasPendingProgressionFor(_entry.Id)) return false;
+                foreach (var skill in _entry.KnownSkills)
+                    if (!HasMonsterSkill(_entry.EquippedSkills, skill)) return true;
+                return false;
+            }
+        }
+
+        internal bool IsShowingStatPoints => IsDetailOpen && _monsterTab == 2 && _entry != null && _entry.Owned &&
+            _monsterSession != null && _monsterSession.Progress.GetFreeStatPoints(_entry.Monster) > 0;
         private void ShowMonsterTab(int tab)
         {
             if(_entry==null||tab<0||tab>2||tab>0&&!_entry.CanInspect)return;

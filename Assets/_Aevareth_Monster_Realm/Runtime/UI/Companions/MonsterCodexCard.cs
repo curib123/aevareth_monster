@@ -22,6 +22,7 @@ namespace Aevareth.UI
         public Image Art=>_art;
         public Button RemoveButton=>_removeButton;
         public Button PartyButton=>_partyButton;
+        internal bool OffersWake => _offersWake;
         public void Bind(MonsterCodexEntry entry,Action<MonsterCodexEntry> selected)
         {
             _owned=entry.Owned;
