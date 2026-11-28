@@ -72,7 +72,7 @@ namespace Aevareth.Tests.PlayMode
             yield return Launch();Assert.That(SceneManager.GetActiveScene().path,Is.EqualTo(JourneyStartup.StarterScene));
             Assert.That(AppRoot.Instance.Profile.CharacterId,Is.EqualTo("wayfarer"));Assert.Throws<InvalidOperationException>(()=>AppRoot.Instance.SelectCharacter("wanderer"));
         }
-        [UnityTest, Timeout(600000)] public IEnumerator LegacyReturningJourneyStartsAtHomeAndContinuesAtItsSavedCheckpoint()
+        [UnityTest, Timeout(600000)] public IEnumerator LegacyReturningJourneyKeepsItsUnsupportedCheckpointWhenContinueOpensTheAtlas()
         {
             File.WriteAllText(ProfilePath,"{\"version\":2,\"characterId\":\"wanderer\",\"starterId\":\"leafkit\",\"characterName\":\"Aelia\",\"characterAge\":21}");
             File.WriteAllText(WorldPath,"{\"version\":11,\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"keeper\"}],\"coins\":137}");
@@ -93,15 +93,11 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(FindButton("ExploreButton"));
             yield return WaitFor(()=>SceneManager.GetActiveScene().path==JourneyStartup.WorldScene&&!GildedLoadingScreen.IsVisible,
                 "Continue Adventure must open the saved world.",300);
-            yield return WaitFor(()=>Object.FindAnyObjectByType<WorldMapScreen>()?.IsPlatformerOpen==true,
-                "Continue Adventure must resume the authored platformer course.",180);
-            var course=Object.FindAnyObjectByType<PlatformerAdventureView>();
-            Assert.That(course,Is.Not.Null);
-            var checkpoint=course.transform.Find("Keeper Checkpoint");
-            Assert.That(checkpoint,Is.Not.Null);
-            var body=course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>();
-            Assert.That(body.position.x,Is.EqualTo(checkpoint.position.x).Within(.1f));
-            Assert.That(body.position.y,Is.EqualTo(checkpoint.position.y).Within(.2f));
+            yield return WaitFor(()=>Object.FindAnyObjectByType<WorldMapScreen>()?.IsWorldSelectionOpen==true,
+                "An archived checkpoint opens the Adventure Atlas.");
+            var map = Object.FindAnyObjectByType<WorldMapScreen>();
+            Assert.That(map.CanEnterPlatformerWorld(map.CurrentMap), Is.False);
+            Assert.That(Object.FindAnyObjectByType<JourneyIntroductionView>(), Is.Null);
             Assert.That(AppRoot.Instance.World.Progress.GetCurrentNodeId("verdant-reach"),Is.EqualTo("keeper"));
             Assert.That(AppRoot.Instance.World.Progress.Coins,Is.EqualTo(137));
         }
@@ -110,12 +106,12 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest, Timeout(600000)] public IEnumerator PendingBattleSurvivesRestartAtHomeAndResumesOnContinue()
         {
             SaveFixture(JourneyOnboardingStage.Complete);
-            File.WriteAllText(WorldPath,"{\"version\":12,\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"wild-meadow\"}],\"completedNodes\":[\"verdant-reach/arrival\",\"verdant-reach/keeper\",\"verdant-reach/path-brook\"],\"storyFlags\":[\"verdant-reach-welcomed\",\"lanterns-heart-failing\"]}");
+            File.WriteAllText(WorldPath,"{\"version\":12,\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"gameplay-wild-001\"}]}");
             var map=UnityEditor.AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset");
             var catalog=UnityEditor.AssetDatabase.FindAssets("t:MonsterDefinition",new[]{"Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters"})
                 .Select(UnityEditor.AssetDatabase.GUIDToAssetPath).Select(UnityEditor.AssetDatabase.LoadAssetAtPath<MonsterDefinition>).Where(monster=>monster!=null).ToArray();
-            var session=new WorldSession(WorldPath);session.SelectMap(map);
-            Assert.That(session.VisitNode(map,"wild-meadow",1),Is.EqualTo(NodeVisitResult.Battle),session.LastError);
+            var session=new WorldSession(WorldPath) { ExplorationContent = false };session.SelectMap(map);
+            Assert.That(session.VisitNode(map,"gameplay-wild-001",1),Is.EqualTo(NodeVisitResult.Battle),session.LastError);
             var battle=session.CreateBattle("aquafin",catalog,1);
             int turn=battle.TurnNumber,playerHp=battle.PlayerHp,enemyHp=battle.EnemyHp;
             string checkpoint=JsonUtility.ToJson(JsonUtility.FromJson<PendingBattleSaveProbe>(File.ReadAllText(WorldPath)).pendingItemBattle);

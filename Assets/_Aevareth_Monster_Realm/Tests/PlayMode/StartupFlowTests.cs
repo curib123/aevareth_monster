@@ -301,10 +301,13 @@ namespace Aevareth.Tests.PlayMode
         private static IEnumerator LoadSceneReady(string path){yield return SceneManager.LoadSceneAsync(path);yield return WaitScene(path);}
         private static IEnumerator WaitTutorial()
         {
-            yield return WaitFor(() => AppRoot.Instance.SavedProfile.OnboardingStage == JourneyOnboardingStage.Complete &&
-                Object.FindAnyObjectByType<WorldMapScreen>()?.IsPlatformerOpen == true && !GildedLoadingScreen.IsVisible,
-                "The playable first world must open.");
-            yield return null;
+            yield return WaitFor(() =>
+            {
+                var map = Object.FindAnyObjectByType<WorldMapScreen>();
+                return AppRoot.Instance.SavedProfile.OnboardingStage == JourneyOnboardingStage.Complete &&
+                    map != null && map.IsPlatformerOpen && !GildedLoadingScreen.IsVisible &&
+                    (!map.IsModalOpen || Object.FindAnyObjectByType<JourneyIntroductionView>()?.IsPlaying == true);
+            }, "The first world must reach its arrival card or gameplay.");
             var arrival = Object.FindAnyObjectByType<JourneyIntroductionView>();
             if (arrival != null && arrival.IsPlaying)
             {

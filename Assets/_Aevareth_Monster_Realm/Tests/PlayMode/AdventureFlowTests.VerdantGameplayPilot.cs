@@ -158,6 +158,7 @@ namespace Aevareth.Tests.PlayMode
             yield return TapCoursePassage(course, passage, touch: true);
             yield return WaitFor(() => screen.IsPlatformerOpen && screen.CurrentMap == next && !screen.IsSelectingWorld,
                 "The physical Verdant passage loads the unlocked course.", 90f);
+            yield return SkipAdventureCinematic("first-visit-" + next.Id);
             AssertPassageLanding(ActiveCampaignCourse(), next, portal.TargetNodeId, firstEntry: true);
             var saved = new WorldSession(WorldPath);
             Assert.That(saved.Progress.CurrentMapId, Is.EqualTo(next.Id));
@@ -198,6 +199,9 @@ namespace Aevareth.Tests.PlayMode
             yield return FinishTrainerIntroductionIfPresent();
             yield return FinishStorySection();
             yield return WaitForScene(BattlePath);
+            yield return WaitFor(() => CurrentBattleScreen().AwaitingPlayerChoice &&
+                FindButton("BattleRetreatButton", false).IsInteractable(),
+                "The opening deployment must release battle controls.");
         }
 
         private IEnumerator WinAndReturnFromPilotBattle()

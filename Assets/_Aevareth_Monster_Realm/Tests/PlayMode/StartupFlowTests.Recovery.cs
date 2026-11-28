@@ -93,8 +93,9 @@ namespace Aevareth.Tests.PlayMode
             flow.gameObject.SetActive(false);
             yield return null;
             flow.gameObject.SetActive(true);
-            yield return WaitFor(() => owner.IsPlatformerOpen && !owner.IsModalOpen,
-                "Re-enabling the completed flow restores gameplay input.", 5);
+            yield return WaitTutorial();
+            yield return null;
+            Assert.That(owner.IsPlatformerOpen && !owner.IsModalOpen, Is.True);
             Assert.That(owner.GetComponent<CanvasGroup>().interactable, Is.True);
             Assert.That(Object.FindAnyObjectByType<JourneyIntroductionView>(), Is.Null);
             Assert.That(new JourneyProfileStore(ProfilePath).Load().OnboardingStage, Is.EqualTo(JourneyOnboardingStage.Complete));
