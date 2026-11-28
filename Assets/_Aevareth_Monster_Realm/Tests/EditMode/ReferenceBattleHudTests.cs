@@ -636,6 +636,50 @@ namespace Aevareth.Tests.EditMode
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
+        [TestCase(1080f, 1920f)]
+        [TestCase(1320f, 1760f)]
+        public void EveryBattleSkillHasAVisibleTypeAndElementSubtitle(float width, float height)
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
+            try
+            {
+                var stage = scene.GetRootGameObjects()
+                    .SelectMany(root => root.GetComponentsInChildren<BattleStageLayout>(true)).Single();
+                PreparePreviewCanvas(stage, width, height);
+                var content = (RectTransform)stage.transform.Find("Portrait Content");
+                content.sizeDelta = new Vector2(width, height);
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset");
+                var monster = map.EncounterPool[0];
+                stage.Configure(map, monster, monster);
+
+                var panel = content.GetComponentInChildren<BattleSkillPanel>(true);
+                var subtitles = Enumerable.Range(0, 4).Select(slot =>
+                    panel.MoveButton(slot).transform.Find("Skill Role").GetComponent<Text>()).ToArray();
+                var catalog = BattleSkills.All;
+                Assert.That(catalog, Is.Not.Empty);
+                for (int start = 0; start < catalog.Count; start += subtitles.Length)
+                {
+                    var skills = catalog.Skip(start).Take(subtitles.Length).ToArray();
+                    var battle = BattleLab.Create(monster, monster, 0, 100, 100, skills, skills);
+                    panel.Configure(battle, null, null);
+                    for (int slot = 0; slot < skills.Length; slot++)
+                    {
+                        var skill = skills[slot];
+                        var subtitle = subtitles[slot];
+                        Assert.That(subtitle.isActiveAndEnabled, Is.True, skill.Id);
+                        Assert.That(subtitle.text, Is.EqualTo(skill.Type + " · " + Elements.DisplayName(skill.Element)), skill.Id);
+                        var generator = subtitle.cachedTextGenerator;
+                        var settings = subtitle.GetGenerationSettings(subtitle.rectTransform.rect.size);
+                        Assert.That(generator.Populate(subtitle.text, settings), Is.True, skill.Id);
+                        Assert.That(generator.lineCount, Is.EqualTo(1), skill.Id);
+                        Assert.That(generator.characterCountVisible, Is.GreaterThanOrEqualTo(subtitle.text.Length), skill.Id);
+                    }
+                }
+                TestContext.WriteLine($"Verified {catalog.Count} battle skill subtitles at {width} × {height}.");
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
         [Test]
         public void BattleCardsRetainCustomAndDepletedStates()
         {
