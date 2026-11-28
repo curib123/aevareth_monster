@@ -102,9 +102,25 @@ The saved location ID keeps its once-only loot claim across reloads.
 
 ## Endless World
 
-Origin Realm is a post-campaign entry. Its saved world configuration includes all 18 individual elements, and future encounter sets can also draw from existing Hybrid combinations. Its repeatable eastern convergence gate returns to arrival and advances the saved depth and best depth in the same travel transaction. The gate shows the next convergence number. Failed saves leave the current run and position intact; Home, Atlas re-entry and the back passage do not advance depth. The existing run seed is preserved. Its progression record belongs to `WorldProgress` and uses the existing offline save format. Origin Realm has no final completion state.
+Origin Realm opens after the Eclipse Eternum finale. Each convergence has
+repeatable wild encounters, mixed trainer fights, treasure, and a Convergence
+Champion. Defeating the Champion opens the eastern gate. The gate advances depth
+and best depth and returns to arrival in one travel transaction. Home, Atlas
+re-entry and the back passage preserve the current convergence. Origin Realm has
+no final completion state.
 
-Future exploration, elemental challenges and repeatable trainer, wild, boss and Guardian encounters can draw on the existing map, encounter and battle systems. Repeatable content can use the endless checkpoint and records for deterministic resume, personal bests, achievements and milestone reward claims. Use encounter composition and bounded challenge modifiers for difficulty. Keep `MonsterGrowth.MaxLevel` and owned-monster stats independent of endless rank so all elements remain viable.
+The run seed, depth and stable site ID determine availability, monster forms,
+opponent teams, and loot. Optional Divine sites rotate through their authored
+pools. Captured families retain their existing acquisition restrictions. Depth
+changes reset site availability, while the current depth's completed sites and
+checkpoint survive a reload. The suspended battle keeps its original encounter
+identity. Failed saves leave the run and its rewards intact.
+
+`Author Origin Realm Gameplay` fills the registered scene with fixed interaction
+slots. Tune `EndlessMinimumDepth`, `EndlessSpawnChancePercent`, base level,
+strategy, and encounter pool on each marked Origin node. `GameBalance` controls
+team growth, difficulty tiers, milestone reward intervals, and the upper level
+bonus. Monster levels stay within the normal cap.
 
 The Atlas foundations use distinct floating continents. Psionic Crystal Nexus has inverted crystal formations and psychic orbits. Eclipse Eternum pairs a radiant sanctuary with a shadow landscape beneath an eclipse. Origin Realm connects contrasting elemental terrains around an ancient stone ring. The three transparent sprites were generated with the built-in image tool from those briefs in the existing painted isometric Atlas style and are saved in `Art/Worlds/Atlas/Continents/`.
 

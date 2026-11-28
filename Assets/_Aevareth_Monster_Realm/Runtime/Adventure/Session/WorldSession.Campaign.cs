@@ -46,7 +46,7 @@ namespace Aevareth.Adventure
         }
 
         internal bool IsCampaignBossEncounter(MapDefinition map, MapNodeDefinition node) =>
-            CampaignWorldIndex(map) >= 0 && node != null && CampaignBoss(map) == node;
+            map?.IsEndless != true && CampaignWorldIndex(map) >= 0 && node != null && CampaignBoss(map) == node;
 
         private bool TryGetCampaignLockedReason(MapDefinition map, WorldProgress progress, out string reason)
         {
@@ -120,7 +120,12 @@ namespace Aevareth.Adventure
                 Progress.CurrentMapId != map.Id || IsTravelling || Encounter != null || HasPendingBattle)
                 return CommerceFail("Enter the unlocked endless world before saving a run.");
             int bestDepth = Math.Max(Progress.Endless?.BestDepth ?? 0, depth);
-            var checkpoint = new EndlessProgress(runSeed, depth, bestDepth, checkpointId);
+            var old = Progress.Endless;
+            if (HasPublishedEndlessSlots(map) &&
+                (runSeed != EndlessRunSeed(map) || depth != EndlessDepth))
+                return CommerceFail("Advance this run through the convergence gate.");
+            var checkpoint = old != null && old.RunSeed == runSeed && old.Depth == depth
+                ? old.WithCheckpoint(checkpointId) : new EndlessProgress(runSeed, depth, bestDepth, checkpointId);
             if (!checkpoint.IsValid) return CommerceFail("The endless checkpoint is invalid.");
             var updated = Progress.Copy();
             updated.Endless = checkpoint;

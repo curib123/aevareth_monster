@@ -104,7 +104,8 @@ namespace Aevareth.Adventure
         }
 
         private ItemBattleCheckpoint MakeBattleCheckpoint(BattleState battle)=>new ItemBattleCheckpoint{mapId=Encounter.Map.Id,nodeId=Encounter.Node.Id,enemyId=Encounter.Enemy.Id,
-            companionId=battle.PlayerMonster.Id,starterId=Encounter.StarterId,encounterId=Encounter.InstanceId,scenarioOccurrenceId=Encounter.ScenarioOccurrenceId,state=battle.CaptureSnapshot()};
+            companionId=battle.PlayerMonster.Id,starterId=Encounter.StarterId,encounterId=Encounter.InstanceId,scenarioOccurrenceId=Encounter.ScenarioOccurrenceId,
+            endlessOccurrenceId=Encounter.EndlessOccurrenceId,state=battle.CaptureSnapshot()};
 
         private void PersistBattleParty(WorldProgress progress,BattleState battle,bool finished)
         {
@@ -147,6 +148,8 @@ namespace Aevareth.Adventure
                 return CommerceFail("The saved battle's world or companions are unavailable. Your save is preserved.");
             if(saved.state.formVersion==1 && Progress.GetMonsterStage(companion)!=saved.state.playerStage)
                 return CommerceFail("The saved battle's companion form changed. Your save is preserved.");
+            if(!ValidateEndlessCheckpoint(map,node,saved))
+                return CommerceFail("The saved convergence encounter changed. Your save is preserved.");
             int encounterLevel=saved.state.enemyLevel;
             if(saved.state.version==3&&saved.state.trainer&&!ValidateSavedTrainerTeam(map,node,saved,out encounterLevel))
                 return CommerceFail("The saved trainer team is unavailable or changed. Your save is preserved.");
@@ -174,6 +177,7 @@ namespace Aevareth.Adventure
                 node.Trigger==NodeTrigger.Wild&&!enemy.CanRestoreWildEvolutionStage(encounterLevel,savedStage)))
                 return CommerceFail("The saved battle's opponent form is unavailable. Your save is preserved.");
             var encounter=new EncounterContext(map,node,enemy,encounterLevel,saved.scenarioOccurrenceId,savedStage,restoringSavedForm:true);encounter.InstanceId=string.IsNullOrEmpty(saved.encounterId)?"legacy-"+SkillLearning.Seed(saved.state.seed,saved.mapId+"/"+saved.nodeId):saved.encounterId;encounter.BindCompanion(companion.Id,starterId);encounter.CompanionDefinition=companion;
+            encounter.EndlessOccurrenceId=saved.endlessOccurrenceId;
             if(encounter.IsTrainer!=saved.state.trainer)return CommerceFail("The saved battle's encounter rules changed. Your save is preserved.");
             EncounterContext previous=Encounter;Encounter=encounter;
             if(!IsValidPendingEncounter()){Encounter=previous;return CommerceFail("The saved battle's encounter is unavailable. Your save is preserved.");}
@@ -187,29 +191,32 @@ namespace Aevareth.Adventure
             catch(ArgumentException error){Encounter=previous;return CommerceFail("The saved battle could not resume: "+error.Message);}
         }
 
-        private static bool ValidateSavedTrainerTeam(MapDefinition map,MapNodeDefinition node,ItemBattleCheckpoint checkpoint,out int firstLevel)
+        private bool ValidateSavedTrainerTeam(MapDefinition map,MapNodeDefinition node,ItemBattleCheckpoint checkpoint,out int firstLevel)
         {
             firstLevel=checkpoint.state.enemyLevel;
-            if(node==null||!node.TryGetTrainerTeam(out var team,out _)||team.Length==0)return false;
+            if(node==null||!TryGetEncounterTeam(map,node,out var team,out _)||team.Length==0)return false;
             if(team[0].Monster.Id!=checkpoint.enemyId)return false;
             firstLevel=team[0].Level;
             var saved=checkpoint.state.enemyTeam;
             if(saved==null||saved.Length==0)return team.Length==1&&checkpoint.state.enemyLevel==firstLevel;
+            bool endless = IsEndlessSlot(map, node);
             // A trainer that gained reserves keeps an already-started single-opponent battle intact.
             // RestorePartySnapshot retains that accepted roster; later encounters use the authored team.
-            bool expandedSingle = node.Trigger == NodeTrigger.Trainer && saved.Length == 1 && team.Length > 1;
+            bool expandedSingle = !endless && node.Trigger == NodeTrigger.Trainer && saved.Length == 1 && team.Length > 1;
             if(saved.Length!=team.Length&&!expandedSingle)return false;
             // Verdant's single Guardian used the Guardian strategy before its opening encounter was retuned.
             bool retainedVerdantStrategy = map.Id == "verdant-reach" && node.Id == "guardian" && node.Trigger == NodeTrigger.Boss &&
                 node.TrainerMonster?.Id == "tuskroot" && node.Strategy == EnemyStrategy.Adaptive && saved.Length == 1 && team.Length == 1 &&
                 checkpoint.enemyId == "tuskroot" && saved[0]?.strategy == (int)EnemyStrategy.Guardian;
-            int difficulty=Math.Max(0,Math.Min(5,node.DifficultyTier));
+            int difficulty=Math.Max(0,Math.Min(5,EncounterDifficulty(map,node)));
+            int strategy=(int)EncounterStrategy(map,node);
             for(int i=0;i<saved.Length;i++)
             {
                 var member=saved[i];
                 int seed=i==0?SkillLearning.Seed(checkpoint.state.seed,team[i].Monster.Id):TrainerMemberSeed(checkpoint.state.seed,team[i].Monster.Id,i);
                 if(member==null||member.monsterId!=team[i].Monster.Id||member.level!=team[i].Level||
-                    (member.strategy!=(int)node.Strategy&&!retainedVerdantStrategy)||member.difficultyTier!=difficulty||member.skillSeed!=seed)return false;
+                    (endless&&member.stage!=team[i].Monster.GetEvolutionStage(team[i].Level))||
+                    (member.strategy!=strategy&&!retainedVerdantStrategy)||member.difficultyTier!=difficulty||member.skillSeed!=seed)return false;
             }
             return true;
         }

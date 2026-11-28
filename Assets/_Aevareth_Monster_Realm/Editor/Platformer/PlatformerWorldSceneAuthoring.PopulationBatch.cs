@@ -34,7 +34,8 @@ namespace Aevareth.Editor
 
             var courses = ReadPopulationCourses();
             var initialMaps = courses.Select(course => (Map: course.Map, Nodes: course.Map.Nodes,
-                Override: course.Map.OverrideGameplayPopulation, Population: course.Map.GameplayPopulationOverride)).ToArray();
+                Override: course.Map.OverrideGameplayPopulation, Population: course.Map.GameplayPopulationOverride,
+                EncounterPool: course.Map.EncounterPool, GuardianId: course.Map.GuardianChallengeNodeId)).ToArray();
             var backups = new Dictionary<string, byte[]>(StringComparer.Ordinal);
             var newLoot = new List<string>();
             var initialSetup = EditorSceneManager.GetSceneManagerSetup();
@@ -47,10 +48,11 @@ namespace Aevareth.Editor
                     {
                         var view = FindPopulationCourseView(preview, course);
                         bool hadOverride = course.Map.OverrideGameplayPopulation;
-                        FitCampaignGameplayPopulation(view, course.Map, course.Chapter);
+                        if (!course.Map.IsEndless) FitCampaignGameplayPopulation(view, course.Map, course.Chapter);
                         course.PopulationFitChanged = hadOverride != course.Map.OverrideGameplayPopulation;
                         EnsurePopulationLoot(view, course, newLoot);
-                        course.Plan = PlanGameplayPopulation(view, course.Map, course.Chapter);
+                        course.Plan = course.Map.IsEndless ? PlanOriginGameplayPopulation(view, course.Map, course.Chapter) :
+                            PlanGameplayPopulation(view, course.Map, course.Chapter);
                         Debug.Log($"GAMEPLAY_POPULATION_BATCH_PLAN chapter={course.Chapter} world={course.Map.Id} " +
                             $"new={course.Plan.Length} fit={course.PopulationFitChanged} scene={course.ScenePath}");
                     }
@@ -82,6 +84,8 @@ namespace Aevareth.Editor
                     state.Map.Nodes = state.Nodes;
                     state.Map.OverrideGameplayPopulation = state.Override;
                     state.Map.GameplayPopulationOverride = state.Population;
+                    state.Map.EncounterPool = state.EncounterPool;
+                    state.Map.GuardianChallengeNodeId = state.GuardianId;
                 }
                 foreach (var backup in backups)
                 {

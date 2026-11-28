@@ -126,19 +126,27 @@ namespace Aevareth.Tests.EditMode
                     // valid (AGENTS.md). Every physical point must still name a real node once, and entry and passages remain.
                     Assert.That(pointLocations, Is.Unique, path + " must name each location once, including alternative locations.");
                     Assert.That(pointLocations, Is.SubsetOf(map.Nodes.Select(n => n.Id)), path + " has a location that is not on its map.");
-                    if (!map.IsEndless)
+                    var catalog = RealmAdventureCatalog.Load();
+                    int chapter = System.Array.IndexOf(catalog.Worlds, map) + 1;
+                    var budget = GameBalance.Current.CampaignPopulationFor(chapter, map);
+                    var active = map.Nodes.Where(node => !node.IsRetired && (node.StandaloneGameplay || node.StandaloneWildEncounter) &&
+                        view.SupportsLocation(worldId, node.Id)).ToArray();
+                    Assert.That(active.Count(node => node.Trigger == NodeTrigger.Wild && !node.RequiresCapture), Is.EqualTo(budget.WildCount), path);
+                    Assert.That(active.Count(node => node.Trigger == NodeTrigger.Trainer), Is.EqualTo(budget.TrainerCount), path);
+                    Assert.That(active.Count(node => node.Trigger == NodeTrigger.Treasure), Is.EqualTo(budget.ChestCount), path);
+                    Assert.That(active.Where(node => node.Trigger == NodeTrigger.Wild).All(node => node.HasValidWildFormConfiguration), Is.True, path);
+                    if (map.IsEndless)
                     {
-                        var catalog = RealmAdventureCatalog.Load();
-                        int chapter = System.Array.IndexOf(catalog.Worlds, map) + 1;
-                        var budget = GameBalance.Current.CampaignPopulationFor(chapter, map);
-                        var active = map.Nodes.Where(node => !node.IsRetired && (node.StandaloneGameplay || node.StandaloneWildEncounter) &&
-                            view.SupportsLocation(worldId, node.Id)).ToArray();
-                        Assert.That(active.Count(node => node.Trigger == NodeTrigger.Wild && !node.RequiresCapture), Is.EqualTo(budget.WildCount), path);
-                        Assert.That(active.Count(node => node.Trigger == NodeTrigger.Trainer), Is.EqualTo(budget.TrainerCount), path);
-                        Assert.That(active.Count(node => node.Trigger == NodeTrigger.Treasure), Is.EqualTo(budget.ChestCount), path);
-                        Assert.That(active.Where(node => node.Trigger == NodeTrigger.Wild).All(node => node.HasValidWildFormConfiguration), Is.True, path);
-                        Assert.That(ScenarioValidation.ValidateGameplayObjectives(catalog, worldId), Is.Empty, path);
+                        Assert.That(active.All(node => node.EndlessGameplay), Is.True, path);
+                        Assert.That(active.Count(node => node.Trigger == NodeTrigger.Boss && node.Id == map.GuardianChallengeNodeId), Is.EqualTo(1), path);
+                        var divine = active.Where(node => node.RequiresCapture).SelectMany(node => node.WildPool).ToArray();
+                        Assert.That(divine.Select(monster => monster.Id), Is.Unique, path);
+                        Assert.That(divine.All(monster => !monster.IsRetired && monster.Kind == MonsterKind.Divine), Is.True, path);
+                        Assert.That(divine, Has.Length.EqualTo(52), path);
+                        Assert.That(map.EncounterPool.All(monster => !monster.IsRetired && monster.Kind == MonsterKind.Wild), Is.True, path);
+                        Assert.That(map.EncounterPool, Has.Length.EqualTo(122), path);
                     }
+                    else Assert.That(ScenarioValidation.ValidateGameplayObjectives(catalog, worldId), Is.Empty, path);
                     foreach (var kept in map.Nodes.Take(1).Concat(map.Nodes.Where(n => n.Trigger == NodeTrigger.Portal)))
                         Assert.That(view.SupportsLocation(worldId, kept.Id), Is.True, worldId + "/" + kept.Id + " (entry or passage) must stay authored.");
                     var controls = fields.FindProperty("_controls").objectReferenceValue as PlatformerTouchControls;

@@ -86,6 +86,10 @@ namespace Aevareth.Adventure
         };
         [Tooltip("Physical slots available for deterministic Origin Realm encounters.")]
         public GameplayPopulation EndlessPopulation = new GameplayPopulation(24, 6, 4);
+        [Min(1)] public int EndlessDepthsPerTeamMember = 2;
+        [Min(1)] public int EndlessDepthsPerDifficultyTier = 3;
+        [Range(0, MonsterGrowth.MaxLevel)] public int EndlessMaximumLevelBonus = 10;
+        [Min(0)] public int EndlessMilestoneDepths = 5;
         public int RenewalMaxHpPercent=15,RenewalMaximumHeal=30,RenewalDamagePercent=30;
         public float MinimumExperienceRatio=.30f,MaximumExperienceRatio=1.5f;
         public double CaptureBase=.28,CaptureHpBonus=.50,CaptureMatchMultiplier=1.22,CaptureResistancePenalty=.12;
@@ -231,9 +235,10 @@ namespace Aevareth.Adventure
             return Math.Min(cap,Math.Max(1,curved));
         }
         public int RepeatCoins(bool trainer,bool boss)=>boss?RepeatBossCoins:trainer?RepeatTrainerCoins:RepeatWildCoins;
-        public MonsterStats EnemyStats(MapDefinition map, MapNodeDefinition node, MonsterDefinition monster, int level)
+        public MonsterStats EnemyStats(MapDefinition map, MapNodeDefinition node, MonsterDefinition monster, int level,
+            EnemyStrategy? strategy = null, int? difficulty = null)
         {
-            var stats = EnemyStats(monster, level, node.Strategy, node.DifficultyTier);
+            var stats = EnemyStats(monster, level, strategy ?? node.Strategy, difficulty ?? node.DifficultyTier);
             if (node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Boss)
             {
                 foreach (var budget in map.ChallengeBudgets ?? Array.Empty<EncounterStatBudget>())

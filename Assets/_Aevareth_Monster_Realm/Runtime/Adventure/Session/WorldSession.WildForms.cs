@@ -9,6 +9,7 @@ namespace Aevareth.Adventure
         // advances its saved generation in the same transaction as its battle result.
         private int WildEncounterSeed(MapDefinition map, MapNodeDefinition node, string purpose)
         {
+            if (IsEndlessSlot(map, node)) return EndlessSeed(map, node, purpose);
             string location = WorldProgress.NodeKey(map.Id, node.Id);
             var definition = ScenarioEncounterFor(map, node);
             int generation = Progress.GetWildEncounterGeneration(map.Id, node.Id);
@@ -27,7 +28,9 @@ namespace Aevareth.Adventure
         {
             if (!TryResolveWildForm(map, node, monster, out int level, out int stage))
                 throw new InvalidOperationException("The wild encounter needs a valid species, level and form configuration.");
-            return new EncounterContext(map, node, monster, level, scenarioOccurrenceId, stage);
+            var encounter = new EncounterContext(map, node, monster, level, scenarioOccurrenceId, stage);
+            if (IsEndlessSlot(map, node)) encounter.EndlessOccurrenceId = EndlessOccurrenceId(map);
+            return encounter;
         }
 
         private bool TryResolveWildForm(MapDefinition map, MapNodeDefinition node, MonsterDefinition monster, out int level, out int stage)
@@ -35,7 +38,7 @@ namespace Aevareth.Adventure
             level = stage = 0;
             if (monster == null || monster.IsRetired || !monster.HasValidLevelPolicy || !node.HasValidWildFormConfiguration) return false;
             if (node.GuaranteedWildEvolutionStage > 0 && monster != node.FixedMonster) return false;
-            level = monster.ResolveEncounterLevel(node.Level);
+            level = monster.ResolveEncounterLevel(IsEndlessSlot(map, node) ? EndlessEncounterLevel(map, node) : node.Level);
             stage = node.GuaranteedWildEvolutionStage > 0 ? node.GuaranteedWildEvolutionStage :
                 monster.RollWildEvolutionStage(level, WildEncounterSeed(map, node, "form"), node.WildEvolutionStageWeights);
             return true;
@@ -59,7 +62,7 @@ namespace Aevareth.Adventure
             var saved = Progress.PendingItemBattle;
             if (saved != null && saved.mapId == map.Id && saved.nodeId == node.Id)
             {
-                if (!saved.IsValid || saved.state.trainer) return false;
+                if (!saved.IsValid || saved.state.trainer || !ValidateEndlessCheckpoint(map, node, saved)) return false;
                 monster = FindWildPreviewMonster(_battleCollectionCatalog, saved.enemyId) ??
                     FindWildPreviewMonster(_recoveryCatalog, saved.enemyId);
                 var scenarioMonster = ScenarioEncounterFor(map, node)?.Monster;

@@ -15,6 +15,8 @@ namespace Aevareth.Tests.EditMode
     {
         private string _directory, _path;
         private MapDefinition[] _worlds;
+        private RealmAdventureCatalog _fixtureCatalog;
+        private MapDefinition _fixtureOrigin;
 
         [SetUp]
         public void SetUp()
@@ -27,7 +29,12 @@ namespace Aevareth.Tests.EditMode
         }
 
         [TearDown]
-        public void TearDown() => Directory.Delete(_directory, true);
+        public void TearDown()
+        {
+            if (_fixtureOrigin != null) Object.DestroyImmediate(_fixtureOrigin);
+            if (_fixtureCatalog != null) Object.DestroyImmediate(_fixtureCatalog);
+            Directory.Delete(_directory, true);
+        }
 
         [Test]
         public void EveryChapterRequiresAnAuthoritativeBossVictoryBeforeItsForwardPassage()
@@ -202,7 +209,7 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void EndlessCheckpointRoundTripsAndBestDepthSurvivesAnotherRun()
         {
-            var origin = _worlds[24];
+            var origin = UseUnpublishedOrigin();
             var session = Open();
             Assert.That(Invoke(session, "TrySaveEndlessCheckpoint", origin, 179, 15, "fire/bridge"), Is.False);
             string priorFinishes = string.Join(",", _worlds.Take(24).Select(map =>
@@ -273,9 +280,9 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void EndlessGateCommitsDepthAndLandingTogetherAndPreservesThemWhenSavingFails()
         {
+            var origin = UseUnpublishedOrigin();
             WriteFinishes(24);
             var session = Open();
-            var origin = _worlds[24];
             var gate = origin.Nodes.Single(node => node.Id == "convergence-gate");
             Assert.That(session.TryEnterWorld(origin), Is.True, session.LastError);
             Assert.That(session.TryUsePortal(origin, gate, origin), Is.False, "Only the authored platformer gate loops within a world.");
@@ -331,7 +338,7 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void EndlessGateRejectsAnUnfinishedCampaignAndDepthOverflowWithoutChangingTheSave()
         {
-            var origin = _worlds[24];
+            var origin = UseUnpublishedOrigin();
             var gate = origin.Nodes.Single(node => node.Id == "convergence-gate");
             File.WriteAllText(_path, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"currentMapId\":\"" + origin.Id + "\"}");
             var session = Open();
@@ -351,6 +358,144 @@ namespace Aevareth.Tests.EditMode
             Assert.That(File.ReadAllText(_path), Is.EqualTo(saved));
         }
 
+        [Test]
+        public void MarkedEndlessSlotsClaimOncePerDepthAndRestoreTheExactBossTeam()
+        {
+            var origin = UseUnpublishedOrigin();
+            var gate = origin.Nodes.Single(node => node.Id == "convergence-gate");
+            var wild = Slot("fixture-wild", NodeTrigger.Wild);
+            var trainer = Slot("fixture-trainer", NodeTrigger.Trainer);
+            var boss = Slot("fixture-boss", NodeTrigger.Boss);
+            var chest = Slot("fixture-chest", NodeTrigger.Treasure);
+            var divine = Slot("fixture-divine", NodeTrigger.Wild);
+            divine.RequiresCapture = true;
+            chest.UseCustomTreasureRewards = true;
+            origin.GuardianChallengeNodeId = boss.Id;
+            origin.Nodes = origin.Nodes.Concat(new[] { wild, trainer, boss, chest, divine }).ToArray();
+            origin.EncounterPool = _worlds.Take(24).SelectMany(map => map.EncounterPool)
+                .Where(monster => monster != null && !monster.IsRetired && monster.Kind == MonsterKind.Wild)
+                .Distinct().Take(12).ToArray();
+            var lead = ScriptableObject.CreateInstance<MonsterDefinition>();
+            lead.Id = "origin-fixture-lead";
+            lead.MaxHp = 25000;
+            lead.Attack = 5000;
+            lead.Defence = 100;
+            lead.SkillProgression = new[] { "grass-leaf-dart" };
+            var firstDivine = Object.Instantiate(lead);
+            var secondDivine = Object.Instantiate(lead);
+            firstDivine.Id = "origin-divine-one";
+            secondDivine.Id = "origin-divine-two";
+            firstDivine.Kind = secondDivine.Kind = MonsterKind.Divine;
+            divine.WildPool = new[] { firstDivine, secondDivine };
+            origin.EncounterPool = origin.EncounterPool.Concat(divine.WildPool).ToArray();
+            var roster = origin.EncounterPool.Append(lead).ToArray();
+            try
+            {
+                WriteFinishes(24);
+                var session = Open();
+                Assert.That(session.TryEnterWorld(origin), Is.True, session.LastError);
+                Assert.That(Invoke(session, "TryUsePortal", origin, gate, origin, true), Is.False);
+                Assert.That(session.LastError, Does.Contain("boss"));
+                Assert.That(session.GetQuestObjective(), Does.Contain("boss"));
+                Reach(session, origin, chest);
+                int beforeChest = session.Progress.Coins;
+                Assert.That(session.CompleteNode(origin, chest), Is.True, session.LastError);
+                session = Open();
+                Assert.That(session.CompleteNode(origin, chest), Is.True, session.LastError);
+                Assert.That(session.Progress.Coins, Is.EqualTo(beforeChest + chest.RewardCoins));
+                Assert.That(session.HasNodeEvent(origin, chest), Is.False);
+                Assert.That(session.Progress.HasCompleted(origin.Id, chest.Id), Is.False);
+
+                Assert.That(session.TryGetWildEncounterPreview(origin, wild, out var species, out int level, out int form), Is.True);
+                Assert.That(species.Kind, Is.EqualTo(MonsterKind.Wild));
+                Assert.That(session.TryGetWildEncounterPreview(origin, divine, out var divineAtFirstDepth, out _, out _), Is.True);
+                Assert.That(divine.WildPool, Does.Contain(divineAtFirstDepth));
+                Reach(session, origin, wild);
+                Assert.That(session.VisitNode(origin, wild.Id, 91), Is.EqualTo(NodeVisitResult.Battle));
+                Assert.That((session.Encounter.Enemy, session.Encounter.Level, session.Encounter.Stage), Is.EqualTo((species, level, form)));
+                session.CancelEncounter();
+                session = Open();
+                Assert.That(session.VisitNode(origin, wild.Id, 17), Is.EqualTo(NodeVisitResult.Battle));
+                Assert.That((session.Encounter.Enemy, session.Encounter.Level, session.Encounter.Stage), Is.EqualTo((species, level, form)));
+                Win(session.CreateBattle(lead.Id, roster, 17), session);
+                Assert.That(session.HasNodeEvent(origin, wild), Is.False);
+
+                Reach(session, origin, trainer);
+                Assert.That(session.VisitNode(origin, trainer.Id, 4), Is.EqualTo(NodeVisitResult.Battle));
+                Win(session.CreateBattle(lead.Id, roster, 4), session);
+                Assert.That(session.HasNodeEvent(origin, trainer), Is.False);
+
+                Reach(session, origin, boss);
+                Assert.That(session.VisitNode(origin, boss.Id, 238), Is.EqualTo(NodeVisitResult.Battle));
+                Assert.That(session.ResolveEncounter(true, false), Is.False);
+                var battle = session.CreateBattle(lead.Id, roster, 238);
+                Assert.That(battle.EnemyTeamCount, Is.EqualTo(2));
+                var original = Team(battle);
+                session = Open();
+                boss.WildPool = new[] { battle.GetEnemyTeamMember(0).Definition };
+                Assert.That(session.TryResumeItemBattle(_worlds, roster, lead.Id), Is.False);
+                boss.WildPool = Array.Empty<MonsterDefinition>();
+                Assert.That(session.TryResumeItemBattle(_worlds, roster, lead.Id), Is.True, session.LastError);
+                var resumed = session.CreateBattle(lead.Id, roster, 18);
+                Assert.That(Team(resumed), Is.EqualTo(original));
+                Win(resumed, session);
+
+                session = Open();
+                Assert.That(session.HasNodeEvent(origin, boss), Is.False);
+                Assert.That(session.GetQuestObjective(), Does.Contain("gate"));
+                Assert.That(Invoke(session, "TryUsePortal", origin, gate, origin, true), Is.True, session.LastError);
+                session = Open();
+                Assert.That(session.Progress.Endless.Depth, Is.EqualTo(1));
+                Assert.That(session.TryGetWildEncounterPreview(origin, divine, out var divineAtSecondDepth, out _, out _), Is.True);
+                Assert.That(divineAtSecondDepth, Is.Not.SameAs(divineAtFirstDepth));
+                typeof(WorldProgress).GetMethod("Capture", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .Invoke(session.Progress, new object[] { divineAtSecondDepth.Id });
+                Assert.That(session.HasNodeEvent(origin, divine), Is.False);
+                Assert.That(session.IsWorldCompleted(origin), Is.False);
+                Assert.That(session.HasNodeEvent(origin, wild) && session.HasNodeEvent(origin, trainer) &&
+                    session.HasNodeEvent(origin, chest) && session.HasNodeEvent(origin, boss), Is.True);
+                Assert.That(Invoke(session, "TryUsePortal", origin, gate, origin, true), Is.False);
+                Reach(session, origin, chest);
+                beforeChest = session.Progress.Coins;
+                Assert.That(session.CompleteNode(origin, chest), Is.True, session.LastError);
+                Assert.That(session.Progress.Coins, Is.EqualTo(beforeChest + chest.RewardCoins));
+            }
+            finally
+            {
+                Object.DestroyImmediate(secondDivine);
+                Object.DestroyImmediate(firstDivine);
+                Object.DestroyImmediate(lead);
+            }
+
+            static MapNodeDefinition Slot(string id, NodeTrigger trigger) => new MapNodeDefinition
+            {
+                Id = id, Trigger = trigger, StandaloneGameplay = true, EndlessGameplay = true, Level = 48, RewardCoins = 17
+            };
+
+            static (string Id, int Level, int Stage)[] Team(BattleState battle) =>
+                Enumerable.Range(0, battle.EnemyTeamCount).Select(battle.GetEnemyTeamMember)
+                    .Select(member => (member.Definition.Id, member.Level, member.Stage)).ToArray();
+
+            static void Win(BattleState battle, WorldSession session)
+            {
+                for (int turn = 0; turn < 16 && !battle.IsOver; turn++)
+                    Assert.That(session.TryBattleAttack(battle), Is.True, session.LastError);
+                Assert.That(battle.Victory, Is.True, session.LastError);
+            }
+        }
+
+        private MapDefinition UseUnpublishedOrigin()
+        {
+            _fixtureCatalog = Object.Instantiate(RealmAdventureCatalog.Load());
+            _worlds = (MapDefinition[])_fixtureCatalog.Worlds.Clone();
+            _fixtureOrigin = Object.Instantiate(_worlds[24]);
+            _fixtureOrigin.Nodes = _fixtureOrigin.Nodes.Where(node => !node.EndlessGameplay).ToArray();
+            _fixtureOrigin.GuardianChallengeNodeId = null;
+            _worlds[24] = _fixtureOrigin;
+            _fixtureCatalog.Worlds = _worlds;
+            return _fixtureOrigin;
+        }
+
         private void WriteFinishes(int count)
         {
             string finishes = string.Join(",", _worlds.Take(count).Select(map =>
@@ -358,7 +503,13 @@ namespace Aevareth.Tests.EditMode
             File.WriteAllText(_path, "{\"version\":22,\"skillSeed\":735,\"completedNodes\":[" + finishes + "]}");
         }
 
-        private WorldSession Open() => new WorldSession(_path) { ExplorationContent = false };
+        private WorldSession Open()
+        {
+            var session = new WorldSession(_path) { ExplorationContent = false };
+            if (_fixtureCatalog != null)
+                typeof(WorldSession).GetField("_adventureCatalog", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(session, _fixtureCatalog);
+            return session;
+        }
 
         private static MapNodeDefinition CompletionNode(MapDefinition map) => map.Nodes.Single(node => node.Id == map.CampaignCompletionNodeId);
 

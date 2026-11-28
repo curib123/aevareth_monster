@@ -255173,7 +255173,46 @@ MonoBehaviour:
   - Map: {fileID: 11400000, guid: dc2ca5ba6dd9942468e858d46a804269, type: 2}
     Template: {fileID: 4153941192588890682, guid: 2f409e89286551c4caeeb8882dcd8335, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Aevareth Origin Realm.unity
-    SceneOnlyLocations: []
+    SceneOnlyLocations:
+    - origin-wild-001
+    - origin-trainer-001
+    - origin-wild-002
+    - origin-wild-003
+    - origin-wild-004
+    - origin-divine-001
+    - origin-chest-001
+    - origin-wild-005
+    - origin-trainer-002
+    - origin-wild-006
+    - origin-wild-007
+    - origin-wild-008
+    - origin-divine-002
+    - origin-wild-009
+    - origin-trainer-003
+    - origin-wild-010
+    - origin-chest-002
+    - origin-wild-011
+    - origin-wild-012
+    - origin-wild-013
+    - origin-divine-003
+    - origin-trainer-004
+    - origin-wild-014
+    - origin-wild-015
+    - origin-wild-016
+    - origin-chest-003
+    - origin-wild-017
+    - origin-divine-004
+    - origin-trainer-005
+    - origin-wild-018
+    - origin-wild-019
+    - origin-wild-020
+    - origin-wild-021
+    - origin-trainer-006
+    - origin-wild-022
+    - origin-chest-004
+    - origin-wild-023
+    - origin-convergence-boss
+    - origin-wild-024
   _verdantCourse: {fileID: 0}
   _platformerCanvasSortingOrder: 100
   _worldUnlock: {fileID: 1574618802}

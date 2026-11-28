@@ -36,6 +36,10 @@ namespace Aevareth.Adventure
         public bool IsRetired;
         [Tooltip("Expose this gameplay site independently of story and scenario content.")]
         public bool StandaloneGameplay;
+        [Tooltip("In an endless world this site is generated and can be completed once per convergence depth.")]
+        public bool EndlessGameplay;
+        [Min(0)] public int EndlessMinimumDepth;
+        [Range(0, 100)] public int EndlessSpawnChancePercent = 100;
         [Tooltip("Optional conditions for a standalone site's discovery or availability.")]
         public ScenarioRequirements GameplayRequirements;
         public bool IsStory;

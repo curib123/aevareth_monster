@@ -8,6 +8,13 @@ namespace Aevareth.Adventure
         private void CompleteConfiguredNode(WorldProgress updated, MapDefinition map, MapNodeDefinition node)
         {
             var table = node.RandomTreasureRewards;
+            bool endless = IsEndlessSlot(map, node) && node.Trigger == NodeTrigger.Treasure;
+            if (endless && IsGameplayLocationCompleted(updated, map, node)) return;
+            if (endless && table == null)
+            {
+                CompleteEndlessSlot(updated, map, node);
+                return;
+            }
             if (node.Trigger != NodeTrigger.Treasure || table == null || updated.HasCompleted(map.Id, node.Id))
             {
                 updated.Complete(map, node);
@@ -15,7 +22,9 @@ namespace Aevareth.Adventure
             }
             // The existing persisted campaign seed and stable node key make retries/reloads identical.
             // Rolling never changes shared RNG state or adds another save document/claim authority.
-            var random = new Random(SkillLearning.Seed(updated.SkillSeed, "treasure:" + WorldProgress.NodeKey(map.Id, node.Id)));
+            int seed = endless ? EndlessSeed(map, node, "treasure") :
+                SkillLearning.Seed(updated.SkillSeed, "treasure:" + WorldProgress.NodeKey(map.Id, node.Id));
+            var random = new Random(seed);
             int coins = random.Next(table.MinimumCoins, table.MaximumCoins + 1);
             int crystals = random.Next(table.MinimumCrystals, table.MaximumCrystals + 1);
             int totalWeight = 0;
@@ -36,7 +45,8 @@ namespace Aevareth.Adventure
                     break;
                 }
             }
-            updated.Complete(map, node, coins, grants.ToArray(), crystals);
+            if (endless) CompleteEndlessSlot(updated, map, node, coins, grants.ToArray(), crystals);
+            else updated.Complete(map, node, coins, grants.ToArray(), crystals);
         }
     }
 }

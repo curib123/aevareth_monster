@@ -212,7 +212,7 @@ namespace Aevareth.UI
             {
                 if (CanEnterThroughPassage(destination, arrival.Id)) status = PassageStatus.Ready;
             }
-            else if (!_session.IsWorldUnlocked(destination) ||
+            else if (convergence && !_session.ConvergenceBossResolved(_currentMap) || !_session.IsWorldUnlocked(destination) ||
                 !_session.Progress.HasCompleted(worldId, locationId) && !_session.CanReachPlatformerLocation(_currentMap, node, out _))
                 status = PassageStatus.Locked;
             return true;
@@ -398,7 +398,7 @@ namespace Aevareth.UI
             worldId = _currentMap != null ? _currentMap.Id : null;
             locationId = null;
             if (_session == null || _currentMap == null) return false;
-            var target = ExplorationGuidance.Destination(_session, _currentMap);
+            var target = _session.EndlessObjectiveDestination(_currentMap) ?? ExplorationGuidance.Destination(_session, _currentMap);
             if (target == null || string.IsNullOrEmpty(target.Id)) return false;
             locationId = target.Id;
             return true;
@@ -452,6 +452,13 @@ namespace Aevareth.UI
             var node = FindNode(locationId);
             if (node == null) return false;
             if (node.IsRetired) return true;
+            if (_currentMap.IsEndless && node.EndlessGameplay)
+            {
+                triggerNeeded = _session.HasNodeEvent(_currentMap, node) && _session.IsUnlocked(_currentMap, node);
+                visible = triggerNeeded || node.Trigger == NodeTrigger.Treasure &&
+                    WorldSession.IsGameplayLocationCompleted(_session.Progress, _currentMap, node);
+                return true;
+            }
             var activity = _session.GetAdventureActivity(_currentMap, node);
             bool camp = activity?.Kind == AdventureKind.Camp;
             bool treasure = node.Trigger == NodeTrigger.Treasure;
@@ -501,8 +508,10 @@ namespace Aevareth.UI
         {
             monster = null;
             level = stage = 0;
-            return _session != null && _currentMap != null && _currentMap.Id == worldId &&
-                _session.TryGetWildEncounterPreview(_currentMap, FindNode(locationId), out monster, out level, out stage);
+            if (_session == null || _currentMap == null || _currentMap.Id != worldId) return false;
+            var node = FindNode(locationId);
+            return _session.TryGetWildEncounterPreview(_currentMap, node, out monster, out level, out stage) ||
+                _session.TryGetEndlessTrainerPreview(_currentMap, node, out monster, out level, out stage);
         }
 
         public bool TryGetPlatformerLocation(out string worldId, out string locationId)
@@ -512,9 +521,12 @@ namespace Aevareth.UI
             return !string.IsNullOrEmpty(worldId) && !string.IsNullOrEmpty(locationId);
         }
 
-        public bool IsPlatformerTreasureCollected(string worldId, string locationId) =>
-            _session != null && _currentMap != null && _currentMap.Id == worldId &&
-            FindNode(locationId)?.Trigger == NodeTrigger.Treasure && _session.Progress.HasCompleted(worldId, locationId);
+        public bool IsPlatformerTreasureCollected(string worldId, string locationId)
+        {
+            if (_session == null || _currentMap == null || _currentMap.Id != worldId) return false;
+            var node = FindNode(locationId);
+            return node?.Trigger == NodeTrigger.Treasure && WorldSession.IsGameplayLocationCompleted(_session.Progress, _currentMap, node);
+        }
 
         /// <summary>Opens the existing treasure event and reports only rewards committed by its save transaction.</summary>
         public bool TryCollectPlatformerTreasure(string locationId, out bool collected, out string title, out string rewards)
@@ -530,9 +542,9 @@ namespace Aevareth.UI
             var node = FindNode(locationId);
             if (node == null || node.Trigger != NodeTrigger.Treasure) return false;
             var before = _session.Progress;
-            bool wasComplete = before.HasCompleted(_currentMap.Id, node.Id);
+            bool wasComplete = WorldSession.IsGameplayLocationCompleted(before, _currentMap, node);
             int coins = before.Coins;
-            if (!TryEnterPlatformerLocation(locationId) || !_session.Progress.HasCompleted(_currentMap.Id, node.Id))
+            if (!TryEnterPlatformerLocation(locationId) || !WorldSession.IsGameplayLocationCompleted(_session.Progress, _currentMap, node))
                 return false;
             title = node.Title;
             collected = !wasComplete;

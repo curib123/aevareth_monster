@@ -12,6 +12,7 @@ namespace Aevareth.Adventure
         public int Stage { get; }
         internal string InstanceId { get; set; }=Guid.NewGuid().ToString("N");
         internal string ScenarioOccurrenceId { get; set; } = string.Empty;
+        internal string EndlessOccurrenceId { get; set; } = string.Empty;
         public string CompanionId { get; private set; } = string.Empty;
         internal string StarterId { get; private set; } = string.Empty;
         internal MonsterDefinition CompanionDefinition { get; set; }

@@ -15,12 +15,18 @@ MonoBehaviour:
   Id: aevareth-origin-realm
   DisplayName: 'Aevareth: Origin Realm'
   Subtitle: Ancient formations join converging elemental lands.
-  Description:
+  Description: 
   RequiredWorldId: eclipse-eternum
   RequiredWorldNodeId: campaign-completion
-  CampaignCompletionNodeId:
-  CampaignGuardianNodeId:
+  CampaignCompletionNodeId: 
+  CampaignGuardianNodeId: 
+  GuardianChallengeNodeId: origin-convergence-boss
   IsEndless: 1
+  OverrideGameplayPopulation: 0
+  GameplayPopulationOverride:
+    WildCount: 0
+    TrainerCount: 0
+    ChestCount: 0
   Element: 17
   ConvergingElements: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a0000000b0000000c0000000d0000000e0000000f0000001000000012000000
   Accent: {r: 0.3, g: 0.84, b: 0.77, a: 1}
@@ -33,13 +39,143 @@ MonoBehaviour:
   CommonWildOffencePercent: 100
   ChallengeBudgets: []
   EncounterPool:
+  - {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
+  - {fileID: 11400000, guid: ccf05766343b48daa2af0e0ad6a27a21, type: 2}
+  - {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
+  - {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
+  - {fileID: 11400000, guid: a6ff0fb022ff483e897abe20179892b7, type: 2}
+  - {fileID: 11400000, guid: a4616aa877b444a097a792503fdd8473, type: 2}
+  - {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+  - {fileID: 11400000, guid: dad40347b781d6f44826613c83c14ff3, type: 2}
+  - {fileID: 11400000, guid: 205664fe8e6c4d8fbeb3b6abd1e0c247, type: 2}
+  - {fileID: 11400000, guid: 315aa56b07fc49fe8481bf4811d41b39, type: 2}
+  - {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+  - {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+  - {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+  - {fileID: 11400000, guid: dff7897e8eda4c11a1fb3460f3acbc1b, type: 2}
+  - {fileID: 11400000, guid: 24bea239214847feaf666ce8b8de0ce0, type: 2}
+  - {fileID: 11400000, guid: 5e3d2a8671d08004f9a3c2956fa956f8, type: 2}
+  - {fileID: 11400000, guid: 91c0fd213d134e60bb1737544f571e85, type: 2}
+  - {fileID: 11400000, guid: e7e87a074b42439ea05794bd9f5f2f79, type: 2}
+  - {fileID: 11400000, guid: a0ff53d31a2f4924b5b7dbc40c202c6c, type: 2}
+  - {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
+  - {fileID: 11400000, guid: e48e3514709a45eba5426d248308fc41, type: 2}
   - {fileID: 11400000, guid: 90f492694400afc48a2e5a40b3ec50ff, type: 2}
+  - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+  - {fileID: 11400000, guid: 04309ae4c138f8a45aeacdd1d6e43c77, type: 2}
+  - {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+  - {fileID: 11400000, guid: b844fa30b08f433ea62b1f9232edb2d8, type: 2}
+  - {fileID: 11400000, guid: 3b534ceed55a2f64aa0bc82e2390e860, type: 2}
+  - {fileID: 11400000, guid: 036283872fe344c282bfafd559dd50a2, type: 2}
+  - {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
+  - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+  - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+  - {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+  - {fileID: 11400000, guid: c8b37e139ddd48379f72225c493a055e, type: 2}
+  - {fileID: 11400000, guid: 75660eaa71ff441dad02120bed5f7140, type: 2}
+  - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+  - {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+  - {fileID: 11400000, guid: 1c4e00850cb546d9a056cdd57eff56b2, type: 2}
+  - {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+  - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+  - {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
+  - {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
+  - {fileID: 11400000, guid: f199031086cb4474bb83ad6bb2b23c28, type: 2}
+  - {fileID: 11400000, guid: cc05026594fd4e76b9d9fe602f5ef332, type: 2}
+  - {fileID: 11400000, guid: 2d9866061e6a4470a51465c2daddeff7, type: 2}
+  - {fileID: 11400000, guid: 303183b7f79d4ff6ac294a2db0e138c2, type: 2}
+  - {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
+  - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+  - {fileID: 11400000, guid: 0eb653f30c2d40cf803f8a3379f14dde, type: 2}
+  - {fileID: 11400000, guid: c6ab343a221946cca6dde4834f961727, type: 2}
+  - {fileID: 11400000, guid: f9dc6b710a624b00bcc45de9e50f6a88, type: 2}
+  - {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
+  - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+  - {fileID: 11400000, guid: 3ab2f7e6f9ea4795a4b58f5b510586b6, type: 2}
+  - {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+  - {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
+  - {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+  - {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
+  - {fileID: 11400000, guid: 533664a18db1478f8a41469802de79d8, type: 2}
+  - {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+  - {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+  - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+  - {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+  - {fileID: 11400000, guid: 71e228a7ffcd473ca6366c203820ff8b, type: 2}
+  - {fileID: 11400000, guid: b6f6c35a63b2434eb2141adcebe5596d, type: 2}
+  - {fileID: 11400000, guid: 091ddb3a7b0ad394b83a517efb43568d, type: 2}
+  - {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
+  - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+  - {fileID: 11400000, guid: b4290cd6261b4d3b81cbdf58586f06c2, type: 2}
+  - {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+  - {fileID: 11400000, guid: 80f4615577014733b38d4417a50ce6da, type: 2}
+  - {fileID: 11400000, guid: c2d1636eb4364c62b0425121319da91d, type: 2}
+  - {fileID: 11400000, guid: 90bcdd59adbe2634c92ac3d07e10e023, type: 2}
+  - {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+  - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+  - {fileID: 11400000, guid: 773f352a8b4e4d4493634fffd69cbf47, type: 2}
+  - {fileID: 11400000, guid: 92855daaf66649b584b9fda578e55611, type: 2}
+  - {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+  - {fileID: 11400000, guid: d87ae97163164ba3b30c244307f12214, type: 2}
+  - {fileID: 11400000, guid: cc8a0b207c7e8904183a6bd4795e9fec, type: 2}
+  - {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+  - {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
+  - {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
+  - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+  - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+  - {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+  - {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
+  - {fileID: 11400000, guid: 821beddcf2cf37b4f83e540fe026edec, type: 2}
+  - {fileID: 11400000, guid: 522d14509b1e47b7a76339c159551536, type: 2}
+  - {fileID: 11400000, guid: f60dd48421c448c468b0b2adec03f223, type: 2}
+  - {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
+  - {fileID: 11400000, guid: 6a52a7b24436af54c8d67adb0fcd9ae1, type: 2}
+  - {fileID: 11400000, guid: 2759d41a75584ca7b9364f75f66d0a36, type: 2}
+  - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+  - {fileID: 11400000, guid: 660b3f80ac4107e48b16fa7cca63c09c, type: 2}
+  - {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+  - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+  - {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+  - {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+  - {fileID: 11400000, guid: 0f0b4c319acf48c2b2313ce3f96b7643, type: 2}
+  - {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
+  - {fileID: 11400000, guid: acee674a39a20e54cab1a99dab7c4732, type: 2}
+  - {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
+  - {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
+  - {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
+  - {fileID: 11400000, guid: 38a485af9d0a4a2fa83e4c7a271f5b37, type: 2}
+  - {fileID: 11400000, guid: df4a79fc5e9a3b741a3fa61d2c299de8, type: 2}
+  - {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
+  - {fileID: 11400000, guid: 5ea488131bff48d5bdb9eccaf4a95af2, type: 2}
+  - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+  - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+  - {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+  - {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+  - {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
+  - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+  - {fileID: 11400000, guid: 7a8bf36152bd4057999c5e427f04bca1, type: 2}
+  - {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+  - {fileID: 11400000, guid: 3352273844ee4bb2991309cf63864616, type: 2}
+  - {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
+  - {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+  - {fileID: 11400000, guid: 12840ad3a9d34a4dbd535b9f0396a42f, type: 2}
+  - {fileID: 11400000, guid: 18a4559ab1a895e4d87b64103c54c9c3, type: 2}
+  - {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
   Nodes:
   - Id: arrival
     Title: Arrival
     Position: {x: 0.05, y: 0.5}
     FieldPosition: {x: 0.05, y: 0.5}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    EndlessGameplay: 0
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -49,38 +185,51 @@ MonoBehaviour:
     - convergence-gate
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
-    EventId:
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: passage-next-landing
     Title: Passage landing
     Position: {x: 0.96, y: 0.5}
     FieldPosition: {x: 0.96, y: 0.5}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    EndlessGameplay: 0
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -90,38 +239,51 @@ MonoBehaviour:
     - convergence-gate
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
-    EventId:
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: passage-back
     Title: Eclipse Eternum
     Position: {x: 0.01, y: 0.5}
     FieldPosition: {x: 0.01, y: 0.5}
     Trigger: 6
+    IsRetired: 0
+    StandaloneGameplay: 0
+    EndlessGameplay: 0
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -131,38 +293,51 @@ MonoBehaviour:
     - convergence-gate
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
-    EventId:
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
     TargetWorldId: eclipse-eternum
     TargetNodeId: passage-next-landing
-    Speaker:
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: convergence-gate
     Title: Next convergence
     Position: {x: 0.98, y: 0.5}
     FieldPosition: {x: 0.98, y: 0.5}
     Trigger: 6
+    IsRetired: 0
+    StandaloneGameplay: 0
+    EndlessGameplay: 0
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -172,35 +347,2080 @@ MonoBehaviour:
     - passage-back
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
-    EventId:
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
     TargetWorldId: aevareth-origin-realm
     TargetNodeId: arrival
-    Speaker:
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
+  - Id: origin-wild-001
+    Title: Wild Habitat
+    Position: {x: 0.020833334, y: 0.5}
+    FieldPosition: {x: 0.020833334, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-wild-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 88
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-trainer-001
+    Title: Convergence Trainer
+    Position: {x: 0.058333334, y: 0.5}
+    FieldPosition: {x: 0.058333334, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 40
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-trainer-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 92
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 1
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-wild-002
+    Title: Wild Habitat
+    Position: {x: 0.0625, y: 0.5}
+    FieldPosition: {x: 0.0625, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 1
+    EndlessSpawnChancePercent: 70
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-wild-002
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-wild-003
+    Title: Wild Habitat
+    Position: {x: 0.104166664, y: 0.5}
+    FieldPosition: {x: 0.104166664, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 2
+    EndlessSpawnChancePercent: 70
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-wild-003
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 92
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-wild-004
+    Title: Wild Habitat
+    Position: {x: 0.14583333, y: 0.5}
+    FieldPosition: {x: 0.14583333, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-wild-004
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 94
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-divine-001
+    Title: Divine Discovery
+    Position: {x: 0.17, y: 0.5}
+    FieldPosition: {x: 0.17, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 1
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-divine-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f43c70059481a40418e436963ad47c0b, type: 2}
+    - {fileID: 11400000, guid: 28d102aa60cd802478a8220bbafbfe98, type: 2}
+    - {fileID: 11400000, guid: 07e7b5da088b2534cb79a3022bdec2cd, type: 2}
+    - {fileID: 11400000, guid: 17725029d7f15834cbc295bcddc86c05, type: 2}
+    - {fileID: 11400000, guid: 850a5399a6a397243a78e7271bbb0644, type: 2}
+    - {fileID: 11400000, guid: 255e76097cd3e9146a90d6a82646e8c5, type: 2}
+    - {fileID: 11400000, guid: bc9066ad0c553134b93569947331960f, type: 2}
+    - {fileID: 11400000, guid: bba6ac2f5ef171040bef7c78144e97d6, type: 2}
+    - {fileID: 11400000, guid: e1659990f996dd04ca440243a44b0aaf, type: 2}
+    - {fileID: 11400000, guid: 21556e0dbbd0c73488ce407fbd7ce011, type: 2}
+    - {fileID: 11400000, guid: c7a0630496cb7f64ba6ad88930b49fad, type: 2}
+    - {fileID: 11400000, guid: 06e898a0769be254582ac0a1c49d2ec6, type: 2}
+    - {fileID: 11400000, guid: 2cff5dbd96f7380489ffada5bb1001c8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 96
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 1
+  - Id: origin-chest-001
+    Title: Convergence Chest
+    Position: {x: 0.1875, y: 0.5}
+    FieldPosition: {x: 0.1875, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 95abf94394394444aad5fc366325776d, type: 2}
+    EventId: aevareth-origin-realm/origin-chest-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-wild-005
+    Title: Wild Habitat
+    Position: {x: 0.1875, y: 0.5}
+    FieldPosition: {x: 0.1875, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 70
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-wild-005
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 96
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-trainer-002
+    Title: Convergence Trainer
+    Position: {x: 0.225, y: 0.5}
+    FieldPosition: {x: 0.225, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 1
+    EndlessSpawnChancePercent: 75
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 40
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-trainer-002
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: ccf05766343b48daa2af0e0ad6a27a21, type: 2}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 94
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 1
+    DifficultyTier: 1
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-wild-006
+    Title: Wild Habitat
+    Position: {x: 0.22916667, y: 0.5}
+    FieldPosition: {x: 0.22916667, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 1
+    EndlessSpawnChancePercent: 70
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-wild-006
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 88
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-wild-007
+    Title: Wild Habitat
+    Position: {x: 0.27083334, y: 0.5}
+    FieldPosition: {x: 0.27083334, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-wild-007
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-wild-008
+    Title: Wild Habitat
+    Position: {x: 0.3125, y: 0.5}
+    FieldPosition: {x: 0.3125, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 3
+    EndlessSpawnChancePercent: 70
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-wild-008
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 92
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-divine-002
+    Title: Divine Discovery
+    Position: {x: 0.35000002, y: 0.5}
+    FieldPosition: {x: 0.35000002, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 3
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-divine-002
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 05037c05ba588d449b091e19a1550207, type: 2}
+    - {fileID: 11400000, guid: 15f7a2513e151264d8b290e034c82a48, type: 2}
+    - {fileID: 11400000, guid: 9212a7c26f6c48243ae570ec37b0557f, type: 2}
+    - {fileID: 11400000, guid: 5d74d01727243f54da8e4f9fc992811e, type: 2}
+    - {fileID: 11400000, guid: ff69e57b59bdedb429c9cc00903efd63, type: 2}
+    - {fileID: 11400000, guid: c52e4b80c29270e458f656c322a67355, type: 2}
+    - {fileID: 11400000, guid: 31267eb3cafe86241abe3135d6bb0281, type: 2}
+    - {fileID: 11400000, guid: e4ded1534f52d994f97fe147f92b7c73, type: 2}
+    - {fileID: 11400000, guid: e083f6058d4415e4bb65443f4bf3bb29, type: 2}
+    - {fileID: 11400000, guid: 3d72548aa2d1fd646903ddcbd3eb94c0, type: 2}
+    - {fileID: 11400000, guid: 8b8f818a6f4dac0489dfd84474ec1b4e, type: 2}
+    - {fileID: 11400000, guid: b696def78facbfc498c4919acd458ba1, type: 2}
+    - {fileID: 11400000, guid: 71b7c44c50ebedf478b499d38c5faa2b, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 96
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 1
+  - Id: origin-wild-009
+    Title: Wild Habitat
+    Position: {x: 0.35416666, y: 0.5}
+    FieldPosition: {x: 0.35416666, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 70
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-wild-009
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 94
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-trainer-003
+    Title: Convergence Trainer
+    Position: {x: 0.39166665, y: 0.5}
+    FieldPosition: {x: 0.39166665, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 2
+    EndlessSpawnChancePercent: 75
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 40
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-trainer-003
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 96
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 2
+    DifficultyTier: 1
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-wild-010
+    Title: Wild Habitat
+    Position: {x: 0.39583334, y: 0.5}
+    FieldPosition: {x: 0.39583334, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-wild-010
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 96
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-chest-002
+    Title: Convergence Chest
+    Position: {x: 0.4375, y: 0.5}
+    FieldPosition: {x: 0.4375, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 1
+    EndlessSpawnChancePercent: 70
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 95abf94394394444aad5fc366325776d, type: 2}
+    EventId: aevareth-origin-realm/origin-chest-002
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-wild-011
+    Title: Wild Habitat
+    Position: {x: 0.4375, y: 0.5}
+    FieldPosition: {x: 0.4375, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 2
+    EndlessSpawnChancePercent: 70
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-wild-011
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 88
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-wild-012
+    Title: Wild Habitat
+    Position: {x: 0.47916666, y: 0.5}
+    FieldPosition: {x: 0.47916666, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 3
+    EndlessSpawnChancePercent: 70
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-wild-012
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-wild-013
+    Title: Wild Habitat
+    Position: {x: 0.5208333, y: 0.5}
+    FieldPosition: {x: 0.5208333, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-wild-013
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 92
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-divine-003
+    Title: Divine Discovery
+    Position: {x: 0.53000003, y: 0.5}
+    FieldPosition: {x: 0.53000003, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 5
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-divine-003
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 32fe0ed28207c8e47adc97bfa3548299, type: 2}
+    - {fileID: 11400000, guid: 2cfb718ec8055c0419e67e926630bae5, type: 2}
+    - {fileID: 11400000, guid: bf61430a050a11c4b8112ade9311d55e, type: 2}
+    - {fileID: 11400000, guid: d99d476405b8d854ba6924dc4c9dc8f8, type: 2}
+    - {fileID: 11400000, guid: 69277f126d4acc84da91bf005fd7f73f, type: 2}
+    - {fileID: 11400000, guid: e801eed1123944e429ce8ee9941dcef1, type: 2}
+    - {fileID: 11400000, guid: 9e918d67c29cea440bd95fe01900c38d, type: 2}
+    - {fileID: 11400000, guid: a069d0118c2cdf74f8cdbddef50420da, type: 2}
+    - {fileID: 11400000, guid: a88dfaf9108a0734bb9f5fe8c64316ac, type: 2}
+    - {fileID: 11400000, guid: 67d327e41b9ea7d43b360f32a1f27c6d, type: 2}
+    - {fileID: 11400000, guid: 36ec81307e0162046b5bd7a6b308fb38, type: 2}
+    - {fileID: 11400000, guid: 658a080e76698a048be69b26dee70baa, type: 2}
+    - {fileID: 11400000, guid: 514ed86e68846494a9c1de0f6730475a, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 96
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 1
+  - Id: origin-trainer-004
+    Title: Convergence Trainer
+    Position: {x: 0.55833334, y: 0.5}
+    FieldPosition: {x: 0.55833334, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 75
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 40
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-trainer-004
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 92
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 3
+    DifficultyTier: 1
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-wild-014
+    Title: Wild Habitat
+    Position: {x: 0.5625, y: 0.5}
+    FieldPosition: {x: 0.5625, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 1
+    EndlessSpawnChancePercent: 70
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-wild-014
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 94
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-wild-015
+    Title: Wild Habitat
+    Position: {x: 0.6041667, y: 0.5}
+    FieldPosition: {x: 0.6041667, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 2
+    EndlessSpawnChancePercent: 70
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-wild-015
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 96
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-wild-016
+    Title: Wild Habitat
+    Position: {x: 0.6458333, y: 0.5}
+    FieldPosition: {x: 0.6458333, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-wild-016
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 88
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-chest-003
+    Title: Convergence Chest
+    Position: {x: 0.6875, y: 0.5}
+    FieldPosition: {x: 0.6875, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 2
+    EndlessSpawnChancePercent: 70
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 95abf94394394444aad5fc366325776d, type: 2}
+    EventId: aevareth-origin-realm/origin-chest-003
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-wild-017
+    Title: Wild Habitat
+    Position: {x: 0.6875, y: 0.5}
+    FieldPosition: {x: 0.6875, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 70
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-wild-017
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-divine-004
+    Title: Divine Discovery
+    Position: {x: 0.71000004, y: 0.5}
+    FieldPosition: {x: 0.71000004, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 7
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-divine-004
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 1205839ee5fe81e48aa05e4c41e75083, type: 2}
+    - {fileID: 11400000, guid: 33e68548d0d8ab948ae6d3edb913c0bb, type: 2}
+    - {fileID: 11400000, guid: 64a4f9bc8f1e5514f83a27b99d07a5bd, type: 2}
+    - {fileID: 11400000, guid: fed0fa0dd7452f74181912fbeb1fbb0d, type: 2}
+    - {fileID: 11400000, guid: 1cc9d7dc2f54cf744975bcb469f7bb06, type: 2}
+    - {fileID: 11400000, guid: a72818e02070c734c9d0f42bea5a62e7, type: 2}
+    - {fileID: 11400000, guid: c791a5d54deae1f418720a514950c694, type: 2}
+    - {fileID: 11400000, guid: 90b447fc2682825468bd42268e901e2d, type: 2}
+    - {fileID: 11400000, guid: 61a4eb41329f3b84da95631f823d5f6e, type: 2}
+    - {fileID: 11400000, guid: c1877413885e94a479784f50c294e492, type: 2}
+    - {fileID: 11400000, guid: 169f0ca1fe0644747b55d49916de7763, type: 2}
+    - {fileID: 11400000, guid: 959578293dc612a42931abc9228a9257, type: 2}
+    - {fileID: 11400000, guid: f8dbaf2d57b2d74448a446c2340fc06b, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 96
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 1
+  - Id: origin-trainer-005
+    Title: Convergence Trainer
+    Position: {x: 0.725, y: 0.5}
+    FieldPosition: {x: 0.725, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 1
+    EndlessSpawnChancePercent: 75
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 40
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-trainer-005
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: a6ff0fb022ff483e897abe20179892b7, type: 2}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 94
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    DifficultyTier: 1
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-wild-018
+    Title: Wild Habitat
+    Position: {x: 0.7291667, y: 0.5}
+    FieldPosition: {x: 0.7291667, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 1
+    EndlessSpawnChancePercent: 70
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-wild-018
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 92
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-wild-019
+    Title: Wild Habitat
+    Position: {x: 0.7708333, y: 0.5}
+    FieldPosition: {x: 0.7708333, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-wild-019
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 94
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-wild-020
+    Title: Wild Habitat
+    Position: {x: 0.8125, y: 0.5}
+    FieldPosition: {x: 0.8125, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 3
+    EndlessSpawnChancePercent: 70
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-wild-020
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 96
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-wild-021
+    Title: Wild Habitat
+    Position: {x: 0.8541667, y: 0.5}
+    FieldPosition: {x: 0.8541667, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 70
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-wild-021
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 88
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-trainer-006
+    Title: Convergence Trainer
+    Position: {x: 0.89166665, y: 0.5}
+    FieldPosition: {x: 0.89166665, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 2
+    EndlessSpawnChancePercent: 75
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 40
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-trainer-006
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: a4616aa877b444a097a792503fdd8473, type: 2}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 96
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 1
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-wild-022
+    Title: Wild Habitat
+    Position: {x: 0.8958333, y: 0.5}
+    FieldPosition: {x: 0.8958333, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-wild-022
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-chest-004
+    Title: Convergence Chest
+    Position: {x: 0.9375, y: 0.5}
+    FieldPosition: {x: 0.9375, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 3
+    EndlessSpawnChancePercent: 70
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 95abf94394394444aad5fc366325776d, type: 2}
+    EventId: aevareth-origin-realm/origin-chest-004
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-wild-023
+    Title: Wild Habitat
+    Position: {x: 0.9375, y: 0.5}
+    FieldPosition: {x: 0.9375, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 2
+    EndlessSpawnChancePercent: 70
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-wild-023
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 92
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-convergence-boss
+    Title: Convergence Champion
+    Position: {x: 0.94, y: 0.5}
+    FieldPosition: {x: 0.94, y: 0.5}
+    Trigger: 4
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 85
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-convergence-boss
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 90f492694400afc48a2e5a40b3ec50ff, type: 2}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 100
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    DifficultyTier: 2
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: origin-wild-024
+    Title: Wild Habitat
+    Position: {x: 0.9791667, y: 0.5}
+    FieldPosition: {x: 0.9791667, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    EndlessMinimumDepth: 3
+    EndlessSpawnChancePercent: 70
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: aevareth-origin-realm/origin-wild-024
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 94
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
   Routes: []
   FieldRoutes: []
-  AdventureChapter:
+  AdventureChapter: 
   EstimatedMinHours: 0
   EstimatedMaxHours: 0

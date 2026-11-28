@@ -41,11 +41,14 @@ namespace Aevareth.Adventure
                 assigned.MaterializeSkills(member);
                 assigned.SetRecovery(member.Id, RecoveryNow, assigned.RecoveryFraction(member.Id), true);
             }
+            if (IsEndlessSlot(Encounter.Map, Encounter.Node)) seed = EndlessSeed(Encounter.Map, Encounter.Node, "battle");
+            var strategy = EncounterStrategy(Encounter.Map, Encounter.Node);
+            int difficulty = EncounterDifficulty(Encounter.Map, Encounter.Node);
             var pending=new BattleState(monster, Encounter.Enemy, Encounter.IsTrainer, seed,
                 assigned.GetMonsterLevel(monster.Id), Encounter.Level, assigned.GetMonsterHp(monster),
                 assigned.GetMonsterStats(monster), assigned.GetEquippedSkills(monster), assigned.GetBattleSkillUses(monster), SkillLearning.Seed(seed, Encounter.Enemy.Id),
-                GameBalance.Current.EnemyStats(Encounter.Map, Encounter.Node, Encounter.Enemy, Encounter.Level),
-                Encounter.Node.Strategy,Encounter.Node.DifficultyTier,Encounter.Node.CaptureResistance,inventoryCaptureOnly:true,
+                GameBalance.Current.EnemyStats(Encounter.Map, Encounter.Node, Encounter.Enemy, Encounter.Level, strategy, difficulty),
+                strategy,difficulty,Encounter.Node.CaptureResistance,inventoryCaptureOnly:true,
                 playerStage:assigned.GetMonsterStage(monster),enemyStage:Encounter.Stage);
             var party = new List<BattlePartyMember>();
             AddBattlePartyMember(party, monster, assigned);
@@ -53,7 +56,7 @@ namespace Aevareth.Adventure
             pending.ConfigurePlayerParty(party);
             if (Encounter.IsTrainer)
             {
-                if (!Encounter.Node.TryGetTrainerTeam(out var trainerTeam, out string error)) throw new InvalidOperationException(error);
+                if (!TryGetEncounterTeam(Encounter.Map, Encounter.Node, out var trainerTeam, out string error)) throw new InvalidOperationException(error);
                 if (trainerTeam[0].Monster.Id != Encounter.Enemy.Id || trainerTeam[0].Level != Encounter.Level)
                     throw new InvalidOperationException("The trainer team changed before battle.");
                 var enemies = new List<BattleEnemyMember>();
@@ -62,8 +65,8 @@ namespace Aevareth.Adventure
                     var member = trainerTeam[i];
                     int skillSeed = i == 0 ? pending.EnemySkillSeed : TrainerMemberSeed(seed, member.Monster.Id, i);
                     enemies.Add(new BattleEnemyMember(member.Monster, member.Level,
-                        GameBalance.Current.EnemyStats(Encounter.Map, Encounter.Node, member.Monster, member.Level),
-                        skillSeed, Encounter.Node.Strategy, pending.DifficultyTier,
+                        GameBalance.Current.EnemyStats(Encounter.Map, Encounter.Node, member.Monster, member.Level, strategy, difficulty),
+                        skillSeed, strategy, pending.DifficultyTier,
                         stage:i == 0 ? Encounter.Stage : member.Monster.ResolveEvolutionStage(member.Level)));
                 }
                 pending.ConfigureTrainerTeam(enemies);
