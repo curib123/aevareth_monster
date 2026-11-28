@@ -3,6 +3,8 @@ using System.IO;
 using System.Linq;
 using Aevareth.Adventure;
 using NUnit.Framework;
+using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace Aevareth.Tests.EditMode
 {
@@ -19,13 +21,7 @@ namespace Aevareth.Tests.EditMode
             try
             {
                 string path = Path.Combine(directory, "world.json");
-                string receipts = string.Join(",", worlds.Where(map => !map.IsEndless)
-                    .Select(map => "\"" + map.Id + "/" + map.CampaignCompletionNodeId + "\""));
-                File.WriteAllText(path, "{\"version\":22,\"skillSeed\":317,\"completedNodes\":[" + receipts + "]}");
-                var session = new WorldSession(path) { ExplorationContent = false };
-                Assert.That(session.IsPostgameAdventureAvailable, Is.True, session.LastError);
-                Assert.That(session.TryEnterWorld(worlds.Single(map => map.IsEndless)), Is.True, session.LastError);
-                Assert.That(session.IsPostgameAdventureActive, Is.True);
+                var session = StartPostgame(path, worlds, () => DateTime.UtcNow);
 
                 foreach (var map in worlds.Where(map => !map.IsEndless))
                 {
@@ -56,6 +52,73 @@ namespace Aevareth.Tests.EditMode
                     Enumerable.Range(1, MonsterGrowth.MaxEvolutionStage).All(family.HasEvolutionStage)), Is.True);
             }
             finally { Directory.Delete(directory, true); }
+        }
+
+        [Test, Timeout(180000)]
+        public void RegionalDivineCooldownsCycleThroughAllAuthoredFormsUsingActualBattleResults()
+        {
+            var worlds = RealmAdventureCatalog.Load().Worlds;
+            string directory = Path.Combine(Path.GetTempPath(), "aevareth-divine-rotation-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(directory);
+            var lead = ScriptableObject.CreateInstance<MonsterDefinition>();
+            lead.Id = "postgame-rotation-lead";
+            lead.DisplayName = "Rotation Lead";
+            lead.MaxHp = 25000;
+            lead.Attack = 5000;
+            lead.Defence = 100;
+            lead.SkillProgression = new[] { "grass-leaf-dart" };
+            try
+            {
+                string path = Path.Combine(directory, "world.json");
+                DateTime now = new DateTime(2026, 10, 1, 12, 0, 0, DateTimeKind.Utc);
+                var session = StartPostgame(path, worlds, () => now);
+                var all = new System.Collections.Generic.HashSet<(string Family, int Stage)>();
+                foreach (var map in worlds.Where(map => !map.IsEndless && map.PostgameDivineRoster.Length > 0))
+                {
+                    Assert.That(session.TryEnterWorld(map), Is.True, session.LastError);
+                    var site = map.Nodes.First(node => node.RequiresCapture && (node.PostgameGameplay || node.EndlessGameplay));
+                    Assert.That(site.RespawnCooldownSeconds, Is.GreaterThan(0), map.Id);
+                    var expected = map.PostgameDivineRoster.SelectMany(family =>
+                        Enumerable.Range(1, MonsterGrowth.MaxEvolutionStage).Select(stage => (family.Id, stage))).ToArray();
+                    var observed = new System.Collections.Generic.HashSet<(string Family, int Stage)>();
+                    for (int round = 0; round < expected.Length; round++)
+                    {
+                        Assert.That(session.TryGetWildEncounterPreview(map, site, out var family, out int level, out int stage), Is.True, map.Id);
+                        Assert.That(observed.Add((family.Id, stage)), Is.True, map.Id + "/" + family.Id + "/" + stage);
+                        Assert.That(session.TryBeginPlatformerTravel(map, site.Id), Is.True, session.LastError);
+                        Assert.That(session.ArriveAtNode(), Is.True, session.LastError);
+                        Assert.That(session.VisitNode(map, site.Id, 1), Is.EqualTo(NodeVisitResult.Battle), session.LastError);
+                        Assert.That((session.Encounter.Enemy.Id, session.Encounter.Level, session.Encounter.Stage), Is.EqualTo((family.Id, level, stage)));
+                        var battle = session.CreateBattle(lead.Id, new[] { lead }, 1);
+                        for (int turn = 0; turn < 10 && !battle.IsOver; turn++)
+                            Assert.That(session.TryBattleAttack(battle), Is.True, session.LastError);
+                        Assert.That(battle.IsOver && battle.Victory, Is.True, family.Id);
+                        Assert.That(session.HasNodeEvent(map, site), Is.False, "A completed Divine waits for its cooldown.");
+                        if (round % 7 == 0) session = new WorldSession(path, () => now) { ExplorationContent = false };
+                        now = now.AddSeconds(site.RespawnCooldownSeconds + 1);
+                    }
+                    Assert.That(observed, Is.EquivalentTo(expected), map.Id);
+                    all.UnionWith(observed);
+                }
+                Assert.That(all, Has.Count.EqualTo(156));
+            }
+            finally
+            {
+                Object.DestroyImmediate(lead);
+                Directory.Delete(directory, true);
+            }
+        }
+
+        private static WorldSession StartPostgame(string path, MapDefinition[] worlds, Func<DateTime> clock)
+        {
+            string receipts = string.Join(",", worlds.Where(map => !map.IsEndless)
+                .Select(map => "\"" + map.Id + "/" + map.CampaignCompletionNodeId + "\""));
+            File.WriteAllText(path, "{\"version\":22,\"skillSeed\":317,\"completedNodes\":[" + receipts + "]}");
+            var session = new WorldSession(path, clock) { ExplorationContent = false };
+            Assert.That(session.IsPostgameAdventureAvailable, Is.True, session.LastError);
+            Assert.That(session.TryEnterWorld(worlds.Single(map => map.IsEndless)), Is.True, session.LastError);
+            Assert.That(session.IsPostgameAdventureActive, Is.True);
+            return session;
         }
     }
 }
