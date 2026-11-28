@@ -329,12 +329,14 @@ namespace Aevareth.Tests.PlayMode
                     Physics2D.SyncTransforms();
                     for (int i = 0; i < 4; i++) yield return new WaitForFixedUpdate();
                     motor.SetMove(1f);
-                    for (int i = 0; i < 35; i++)
+                    float goal = midpoint + 1f;
+                    int steps = Mathf.CeilToInt(2f / Time.fixedDeltaTime);
+                    for (int i = 0; i < steps && body.position.x <= goal; i++)
                     {
                         yield return new WaitForFixedUpdate();
                         Assert.That(body.position.y, Is.EqualTo(ground).Within(.1f), "Gap " + gap);
                     }
-                    Assert.That(body.position.x, Is.GreaterThan(midpoint + 1f), "Gap " + gap);
+                    Assert.That(body.position.x, Is.GreaterThan(goal), "Gap " + gap);
                 }
             }
             finally { Object.Destroy(course); }

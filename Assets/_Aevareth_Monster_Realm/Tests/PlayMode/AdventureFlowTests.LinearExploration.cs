@@ -748,14 +748,49 @@ namespace Aevareth.Tests.PlayMode
             return point;
         }
 
-        private static IEnumerator PlacePlayerAtPassage(PlatformerAdventureView course, PlatformerStoryPoint point)
+        private IEnumerator PlacePlayerAtPassage(PlatformerAdventureView course, PlatformerStoryPoint point)
         {
             Assert.That(point.RestoreCheckpoint(), Is.True, "The passage has an authored nearby landing.");
             Physics2D.SyncTransforms();
-            course.CourseCamera.GetComponent<PlatformerCamera>().SnapToTarget();
             yield return new WaitForFixedUpdate();
+            yield return WalkCourseIntoInteractionRange(course, point);
             yield return null;
+            course.CourseCamera.GetComponent<PlatformerCamera>().SnapToTarget();
             RequirePassageArtwork(point);
+        }
+
+        private static IEnumerator WalkCourseIntoInteractionRange(PlatformerAdventureView course, PlatformerStoryPoint point,
+            float minimumMovement = 0f)
+        {
+            var motor = course.GetComponentInChildren<PlatformerMotor>();
+            var body = CampaignPlayerBody(motor);
+            var guide = point.GuidePosition;
+            float range = (float)typeof(PlatformerStoryPoint)
+                .GetField("_interactionDistance", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(point);
+            if (minimumMovement == 0f && Vector2.Distance(body.position, guide) <= range) yield break;
+
+            float start = body.position.x;
+            Assert.That(Mathf.Abs(guide.x - start), Is.GreaterThan(minimumMovement), point.name + " has an approach from its landing.");
+            var controls = course.GetComponentInChildren<PlatformerTouchControls>();
+            // The batch Editor has no keyboard focus. Supply movement to the authored motor and keep its physics active.
+            bool restoreControls = controls.enabled;
+            controls.enabled = false;
+            motor.SetInputEnabled(true);
+            motor.SetMove(Mathf.Sign(guide.x - start));
+            try
+            {
+                bool Reached() => Mathf.Abs(body.position.x - start) >= minimumMovement &&
+                    Vector2.Distance(body.position, guide) <= range * .75f;
+                float deadline = Time.realtimeSinceStartup + TimeoutSeconds;
+                while (!Reached() && Time.realtimeSinceStartup < deadline) yield return null;
+                Assert.That(Reached(), Is.True, $"Walk to {point.name}. Started at x={start}, stopped at {body.position}, " +
+                    $"goal {guide}, interaction range {range}, grounded {motor.Grounded}.");
+            }
+            finally
+            {
+                motor.ClearInput();
+                controls.enabled = restoreControls;
+            }
         }
 
         private static SpriteRenderer RequirePassageArtwork(PlatformerStoryPoint point)
@@ -806,13 +841,25 @@ namespace Aevareth.Tests.PlayMode
             yield return null;
         }
 
-        private static void AssertPassageLanding(PlatformerAdventureView course, MapDefinition map, string nodeId)
+        private static void AssertPassageLanding(PlatformerAdventureView course, MapDefinition map, string nodeId, bool firstEntry = false)
         {
             var world = AppRoot.Instance.World;
             Assert.That(world.Progress.GetCurrentNodeId(map.Id), Is.EqualTo(nodeId));
             var body = CampaignPlayerBody(course.GetComponentInChildren<PlatformerMotor>());
-            Assert.That(Vector2.Distance(body.position, CampaignCheckpoint(course, map.Id, nodeId)),
-                Is.LessThan(.25f), "The player lands at the saved checkpoint.");
+            Vector2 landing = CampaignCheckpoint(course, map.Id, nodeId);
+            if (firstEntry)
+            {
+                var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(candidate => candidate.Matches(map.Id, nodeId));
+                var entry = (Transform)typeof(PlatformerStoryPoint)
+                    .GetField("_entry", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(point);
+                if (entry != null)
+                {
+                    Assert.That(entry.IsChildOf(course.transform), Is.True, "The entry belongs to the destination course.");
+                    landing = entry.position;
+                }
+            }
+            Assert.That(Vector2.Distance(body.position, landing), Is.LessThan(.25f),
+                "The player lands at the authored position for the saved destination.");
             Vector3 position = course.CourseCamera.transform.position;
             var camera = course.CourseCamera.GetComponent<PlatformerCamera>();
             camera.SnapToTarget();

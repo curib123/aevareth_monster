@@ -1,0 +1,186 @@
+using System.Collections;
+using System.IO;
+using System.Linq;
+using Aevareth.Adventure;
+using Aevareth.Core;
+using Aevareth.UI;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+
+namespace Aevareth.Tests.PlayMode
+{
+    public sealed partial class AdventureFlowTests
+    {
+        [UnityTest]
+        [Timeout(600000)]
+        public IEnumerator VerdantGameplayPilotUsesAuthoredActorsAndUnlocksThePhysicalPassage()
+        {
+            // The veteran fixture exercises normal battle actions without pacing the test around training.
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion +
+                ",\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" +
+                MonsterGrowth.ExperienceForLevel(25) + "}],\"statAllocations\":[{\"monsterId\":\"flampio\",\"defence\":20}]}");
+            yield return OpenMap();
+            var screen = CurrentMapScreen();
+            var map = screen.CurrentMap;
+            var world = AppRoot.Instance.World;
+            Assert.That(map.Id, Is.EqualTo("verdant-reach"));
+            var wilds = Enumerable.Range(1, 5).Select(i => PilotNode(map, $"gameplay-wild-{i:000}", NodeTrigger.Wild)).ToArray();
+            var trainer = PilotNode(map, "gameplay-trainer-001", NodeTrigger.Trainer);
+            var chest = PilotNode(map, "gameplay-chest-001", NodeTrigger.Treasure);
+            var secondChest = PilotNode(map, "gameplay-chest-002", NodeTrigger.Treasure);
+            var boss = map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId);
+            var portal = map.Nodes.Single(node => node.Trigger == NodeTrigger.Portal && !string.IsNullOrEmpty(node.TargetWorldId));
+            var next = WorldMaps().Single(candidate => candidate.Id == portal.TargetWorldId);
+            Assert.That(portal.TargetNodeId, Is.EqualTo("arrival"));
+            var course = ActiveCampaignCourse();
+            Assert.That(screen.IsPlatformerOpen, Is.True);
+            Assert.That(course.CourseCamera.isActiveAndEnabled, Is.True);
+            Assert.That(screen.GetComponent<Canvas>().worldCamera, Is.SameAs(course.CourseCamera));
+            foreach (var node in wilds.Append(trainer).Append(chest).Append(secondChest).Append(boss))
+                Assert.That(course.SupportsLocation(map.Id, node.Id), Is.True, node.Id);
+            Assert.That(world.IsWorldUnlocked(next), Is.False);
+
+            var passage = CoursePassage(course, map, next);
+            yield return PlacePlayerAtPassage(course, passage);
+            Assert.That(PassageLabel(passage), Does.Contain("Locked"));
+            yield return UiAuditRecorder.Capture("verdant-pilot-passage-locked");
+            yield return TapCoursePassage(course, passage, touch: false);
+            Assert.That(screen.CurrentMap, Is.SameAs(map), "A physical tap cannot skip the locked chapter.");
+            yield return WaitFor(() => SceneComponent<StoryDialogueView>().CurrentText.Contains(world.GetWorldLockedReason(next)),
+                "The locked passage explains the progression requirement.");
+            yield return FinishStorySection();
+
+            var first = wilds[0];
+            var second = wilds[1];
+            Assert.That(first.FixedMonster, Is.Not.Null, first.Id);
+            Assert.That(second.FixedMonster, Is.Not.Null, second.Id);
+            Assert.That(first.FixedMonster, Is.Not.SameAs(second.FixedMonster));
+            yield return OpenPilotWildBattle(map, first);
+            yield return UiAuditRecorder.Capture("verdant-pilot-first-wild-battle");
+            yield return ConfirmBattleRetreat();
+            yield return WaitForBattleAction();
+            yield return ReturnFromBattle();
+            yield return WaitForScene(MapPath);
+            Assert.That(world.Progress.GetWildEncounterGeneration(map.Id, first.Id), Is.Zero);
+            Assert.That(world.Progress.DistinctGameplayWildEncounters(map.Id), Is.Zero);
+
+            yield return OpenPilotWildBattle(map, first);
+            yield return WinAndReturnFromPilotBattle();
+            Assert.That(world.Progress.GetWildEncounterGeneration(map.Id, first.Id), Is.EqualTo(1));
+            Assert.That(world.Progress.HasGameplayEncounterVictory(map.Id, first.Id), Is.True);
+            Assert.That(world.Progress.DistinctGameplayWildEncounters(map.Id), Is.EqualTo(1));
+            Assert.That(world.Progress.HasGameplayObjective(map.Id, "verdant-hunt"), Is.False);
+
+            yield return OpenPilotWildBattle(map, second);
+            yield return WinAndReturnFromPilotBattle();
+            Assert.That(world.Progress.GetWildEncounterGeneration(map.Id, second.Id), Is.EqualTo(1));
+            Assert.That(world.Progress.HasGameplayEncounterVictory(map.Id, second.Id), Is.True);
+            Assert.That(world.Progress.DistinctGameplayWildEncounters(map.Id), Is.EqualTo(2));
+            Assert.That(world.Progress.HasGameplayObjective(map.Id, "verdant-hunt"), Is.True);
+            Assert.That(world.IsWorldUnlocked(next), Is.False, "The completed hunt still requires the guardian.");
+
+            int coins = world.Progress.Coins;
+            yield return WalkToPilotActorAndTap(map, chest);
+            yield return WaitFor(() => world.Progress.HasCompleted(map.Id, chest.Id), "The chest animation awards its supplies.");
+            Assert.That(world.Progress.Coins - coins, Is.InRange(chest.RandomTreasureRewards.MinimumCoins,
+                chest.RandomTreasureRewards.MaximumCoins));
+            Assert.That(world.Progress.HasGameplayObjective(map.Id, "verdant-trail-supplies"), Is.True);
+            Assert.That(world.Progress.HasGameplayObjective(map.Id, "verdant-second-cache"), Is.False);
+            yield return WaitFor(() => SceneComponent<StoryDialogueView>().IsOpen, "The chest presents its saved reward card.");
+            yield return UiAuditRecorder.Capture("verdant-pilot-chest-reward");
+            yield return FinishStorySection();
+
+            yield return WalkToPilotActorAndTap(map, trainer);
+            yield return EnterPilotBattle(trainer);
+            yield return WinAndReturnFromPilotBattle();
+            Assert.That(world.Progress.HasGameplayEncounterVictory(map.Id, trainer.Id), Is.True);
+            Assert.That(world.IsWorldUnlocked(next), Is.False);
+
+            yield return ReachCourseLocation(boss);
+            yield return EnterPilotBattle(boss);
+            yield return WinAndReturnFromPilotBattle();
+            Assert.That(world.Progress.HasGameplayEncounterVictory(map.Id, boss.Id), Is.True);
+            Assert.That(world.IsWorldCompleted(map), Is.True);
+            Assert.That(world.IsWorldUnlocked(next), Is.True);
+
+            screen = CurrentMapScreen();
+            if (screen.IsWorldUnlockOpen) yield return Click(FindButton("WorldUnlockSkipButton"));
+            yield return WaitFor(() => screen.CanProcessPlatformerStory, "The guardian victory returns control to the course.");
+            course = ActiveCampaignCourse();
+            passage = CoursePassage(course, map, next);
+            yield return PlacePlayerAtPassage(course, passage);
+            Assert.That(PassageLabel(passage), Does.Contain("Tap / click to travel"));
+            yield return UiAuditRecorder.Capture("verdant-pilot-passage-ready");
+            yield return TapCoursePassage(course, passage, touch: true);
+            yield return WaitFor(() => screen.IsPlatformerOpen && screen.CurrentMap == next && !screen.IsSelectingWorld,
+                "The physical Verdant passage loads the unlocked course.", 90f);
+            AssertPassageLanding(ActiveCampaignCourse(), next, portal.TargetNodeId, firstEntry: true);
+            var saved = new WorldSession(WorldPath);
+            Assert.That(saved.Progress.CurrentMapId, Is.EqualTo(next.Id));
+            Assert.That(saved.Progress.GetCurrentNodeId(next.Id), Is.EqualTo(portal.TargetNodeId));
+            Assert.That(saved.Progress.HasGameplayObjective(map.Id, "verdant-hunt"), Is.True);
+            Assert.That(saved.Progress.HasGameplayObjective(map.Id, "verdant-trail-supplies"), Is.True);
+            Assert.That(saved.Progress.HasGameplayEncounterVictory(map.Id, boss.Id), Is.True);
+        }
+
+        private static MapNodeDefinition PilotNode(MapDefinition map, string id, NodeTrigger trigger)
+        {
+            var node = map.Nodes.SingleOrDefault(candidate => candidate.Id == id);
+            Assert.That(node, Is.Not.Null, "The saved Verdant pilot needs " + id);
+            Assert.That(node.StandaloneGameplay && node.Trigger == trigger, Is.True, id);
+            return node;
+        }
+
+        private IEnumerator OpenPilotWildBattle(MapDefinition map, MapNodeDefinition node)
+        {
+            var world = AppRoot.Instance.World;
+            Assert.That(world.TryGetWildEncounterPreview(map, node, out var monster, out int level, out int stage), Is.True);
+            Assert.That(monster, Is.SameAs(node.FixedMonster));
+            Assert.That(stage, Is.EqualTo(node.GuaranteedWildEvolutionStage));
+            yield return WalkToPilotActorAndTap(map, node);
+            yield return WaitFor(() => world.Encounter != null, "Tap starts the authored wild encounter at " + node.Id);
+            Assert.That(world.Encounter.Enemy, Is.SameAs(monster));
+            Assert.That(world.Encounter.Level, Is.EqualTo(level));
+            Assert.That(world.Encounter.Stage, Is.EqualTo(stage));
+            yield return EnterPilotBattle(node);
+        }
+
+        private IEnumerator EnterPilotBattle(MapNodeDefinition node)
+        {
+            var world = AppRoot.Instance.World;
+            var screen = CurrentMapScreen();
+            yield return WaitFor(() => world.Encounter?.Node == node && !screen.IsPlatformerDiscoveryPlaying &&
+                SceneComponent<StoryDialogueView>().IsOpen, "The saved actor opens the battle invitation at " + node.Id);
+            yield return FinishTrainerIntroductionIfPresent();
+            yield return FinishStorySection();
+            yield return WaitForScene(BattlePath);
+        }
+
+        private IEnumerator WinAndReturnFromPilotBattle()
+        {
+            yield return WinCurrentBattle();
+            yield return FinishResultProgression();
+            yield return ReturnFromBattle();
+            yield return WaitForScene(MapPath);
+        }
+
+        private IEnumerator WalkToPilotActorAndTap(MapDefinition map, MapNodeDefinition node)
+        {
+            var screen = CurrentMapScreen();
+            var course = ActiveCampaignCourse();
+            var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(candidate => candidate.Matches(map.Id, node.Id));
+            Assert.That(point.RequiresTap, Is.True, node.Id);
+            Assert.That(point.RestoreCheckpoint(), Is.True, "The saved encounter has a nearby standing point.");
+            Physics2D.SyncTransforms();
+            yield return new WaitForFixedUpdate();
+            yield return WaitFor(() => screen.CanProcessPlatformerStory, "The active course accepts input at " + node.Id);
+
+            yield return WalkCourseIntoInteractionRange(course, point, .3f);
+            yield return null;
+            course.CourseCamera.GetComponent<PlatformerCamera>().SnapToTarget();
+            yield return UiAuditRecorder.Capture("verdant-pilot-" + node.Id);
+            yield return TapCoursePassage(course, point, touch: false);
+        }
+    }
+}
