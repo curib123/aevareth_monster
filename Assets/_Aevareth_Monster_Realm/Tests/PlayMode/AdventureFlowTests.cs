@@ -113,27 +113,37 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(AppRoot.Instance.World.Progress.CurrentMapId, Is.Empty);
             Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(initializedSave));
             EventSystem.current.SetSelectedGameObject(FindButton("WorldNode_" + maps[0].Id).gameObject);
-            yield return PressCollectionKey(Key.RightArrow);
+            yield return PressCollectionKey(Key.UpArrow);
             Assert.That(FindText("WorldDescriptionTitle").text, Is.EqualTo(maps[1].DisplayName));
-            Assert.That(FindText("WorldDescription").text, Is.EqualTo(maps[1].Description));
-            yield return Hover(FindButton("WorldNode_" + maps[1].Id));
+            Assert.That(FindText("WorldDescription").text, Is.EqualTo(AppRoot.Instance.World.GetWorldLockedReason(maps[1])));
+            var atlas = SceneComponent<WorldSelectionView>();
+            var locked = FindButton("WorldNode_" + maps[1].Id);
+            yield return WaitForAtlasNodePointer(locked);
+            yield return Hover(locked);
             Assert.That(FindText("WorldDescriptionTitle").text, Is.EqualTo(maps[1].DisplayName));
-            Assert.That(FindText("WorldDescription").text, Is.EqualTo(maps[1].Description));
+            Assert.That(FindText("WorldDescription").text, Is.EqualTo(AppRoot.Instance.World.GetWorldLockedReason(maps[1])));
             var tideglass = maps.Single(map => map.Id == "tideglass-coast");
-            yield return Hover(FindButton("WorldNode_" + tideglass.Id));
+            atlas.FocusRealm(tideglass);
+            var tideglassButton = FindButton("WorldNode_" + tideglass.Id);
+            yield return WaitForAtlasNodePointer(tideglassButton);
+            atlas.Inspect(maps[1]);
+            yield return Hover(tideglassButton);
+            Assert.That(atlas.InspectedMap, Is.SameAs(tideglass));
             for (int index = 0; index < 5; index++)
             {
                 Assert.That(FindImage("WorldMonsterPortrait" + index).sprite, Is.SameAs(tideglass.EncounterPool[index].Front));
                 Assert.That(FindImage("WorldMonsterPortrait" + index).color, Is.EqualTo(Color.black));
-                Assert.That(FindText("WorldMonsterName" + index).text, Is.EqualTo("???"));
+                Assert.That(FindText("WorldMonsterName" + index).gameObject.activeSelf, Is.False);
             }
             Assert.That(FindButton("WorldSelectionExploreButton", false).interactable, Is.False);
-            Vector2 avatar = SceneComponent<WorldSelectionView>().AvatarPosition;
-            yield return Click(FindButton("WorldNode_" + maps[1].Id));
+            Vector2 avatar = atlas.AvatarPosition;
+            atlas.FocusRealm(maps[1]);
+            yield return WaitForAtlasNodePointer(locked);
+            yield return Click(locked);
             Assert.That(screen.IsWorldSelectionOpen, Is.True);
             Assert.That(screen.IsSelectingWorld || screen.IsPlatformerOpen, Is.False);
             Assert.That(SceneComponent<WorldSelectionView>().AvatarPosition, Is.EqualTo(avatar));
-            Assert.That(FindText("World Selection Feedback").text, Does.Contain("Verdant Reach"));
+            Assert.That(FindText("WorldDescription").text, Does.Contain("Verdant Reach"));
             Assert.That(AppRoot.Instance.World.Progress.CurrentMapId, Is.Empty);
             Assert.That(AppRoot.Instance.World.Progress.SeenMonsterIds, Is.Empty);
             Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(initializedSave), "Inspecting or choosing a locked world must not change initialized companion progress.");
@@ -149,11 +159,12 @@ namespace Aevareth.Tests.PlayMode
             WorldSelectionView selection = SceneComponent<WorldSelectionView>();
             Vector2 before = selection.Scroll.content.anchoredPosition;
             EventSystem.current.SetSelectedGameObject(FindButton("WorldNode_" + maps[0].Id).gameObject);
-            for (int row = 0; row < 4; row++) yield return PressCollectionKey(Key.UpArrow);
-            for (int column = 0; column < 4; column++) yield return PressCollectionKey(Key.RightArrow);
+            for (int chapter = 1; chapter < maps.Length; chapter++) yield return PressCollectionKey(Key.UpArrow);
             Assert.That(selection.InspectedMap, Is.SameAs(maps.Last()));
+            var last = FindButton("WorldNode_" + maps.Last().Id);
+            yield return WaitForAtlasNodePointer(last);
             Assert.That(Vector2.Distance(before, selection.Scroll.content.anchoredPosition), Is.GreaterThan(1f));
-            var target = (RectTransform)FindButton("WorldNode_" + maps.Last().Id).transform;
+            var target = (RectTransform)last.transform;
             Assert.That(selection.Scroll.viewport.rect.Contains(selection.Scroll.viewport.InverseTransformPoint(
                 target.TransformPoint(target.rect.center))), Is.True);
             yield return PressCollectionKey(Key.Enter);
@@ -172,9 +183,15 @@ namespace Aevareth.Tests.PlayMode
             WorldSelectionView selection = SceneComponent<WorldSelectionView>();
             MapDefinition first = WorldMaps()[0];
             Vector2 origin = selection.AvatarPosition;
-            yield return Click(FindButton("WorldNode_" + first.Id));
+            var firstNode = FindButton("WorldNode_" + first.Id);
+            yield return WaitForAtlasNodePointer(firstNode);
+            yield return Click(firstNode);
+            Assert.That(selection.InspectedMap, Is.SameAs(first));
+            Assert.That(screen.IsSelectingWorld, Is.False, "Inspecting an island is read-only.");
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(initializedSave));
+            yield return Click(FindButton("WorldSelectionExploreButton"));
             yield return WaitFor(() => screen.IsSelectingWorld && Vector2.Distance(selection.AvatarPosition, origin) > 0.1f,
-                "Selecting a world must visibly move the character before committing the destination.");
+                "Entering a world must visibly move the character before committing the destination.");
             Assert.That(screen.IsPlatformerOpen, Is.False);
             Assert.That(AppRoot.Instance.World.Progress.CurrentMapId, Is.Empty);
             Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(initializedSave));
@@ -2268,20 +2285,12 @@ namespace Aevareth.Tests.PlayMode
             // Center through the same authored atlas action as Recenter, away from the overlaid guide panel.
             atlas.FocusRealm(destination);
             atlas.RestoreFocus(destination);
-            yield return null;
             Button button = FindButton("WorldNode_" + worldId);
-            var hits = new List<RaycastResult>();
-            yield return WaitFor(() =>
-            {
-                Canvas.ForceUpdateCanvases();
-                var rect = (RectTransform)button.transform;
-                var pointer = new PointerEventData(EventSystem.current)
-                { position = RectTransformUtility.WorldToScreenPoint(button.GetComponentInParent<Canvas>().worldCamera,
-                    rect.TransformPoint(rect.rect.center)) };
-                hits.Clear(); EventSystem.current.RaycastAll(pointer, hits);
-                return hits.Count > 0 && hits[0].gameObject.GetComponentInParent<Button>() == button;
-            }, "The selected realm node must receive native pointer input: " + worldId);
+            yield return WaitForAtlasNodePointer(button);
             yield return Click(button);
+            Assert.That(atlas.InspectedMap, Is.SameAs(destination));
+            Assert.That(screen.IsSelectingWorld, Is.False, "Selecting an island only updates its preview.");
+            yield return Click(FindButton("WorldSelectionExploreButton"));
             float entryStarted = Time.realtimeSinceStartup;
             float entryUnscaled = Time.unscaledTime;
             int entryFrame = Time.frameCount;
@@ -2410,6 +2419,25 @@ namespace Aevareth.Tests.PlayMode
             InputSystem.QueueStateEvent(_mouse, new MouseState { position = point });
             yield return null;
             yield return null;
+        }
+
+        private static IEnumerator WaitForAtlasNodePointer(Button button)
+        {
+            var hits = new List<RaycastResult>();
+            var rect = (RectTransform)button.transform;
+            var canvas = button.GetComponentInParent<Canvas>();
+            Vector2? previous = null;
+            yield return WaitFor(() =>
+            {
+                Canvas.ForceUpdateCanvases();
+                Vector2 point = RectTransformUtility.WorldToScreenPoint(canvas.worldCamera, rect.TransformPoint(rect.rect.center));
+                bool still = previous.HasValue && Vector2.Distance(previous.Value, point) < .5f;
+                previous = point;
+                if (!still) return false;
+                hits.Clear();
+                EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = point }, hits);
+                return hits.Count > 0 && hits[0].gameObject.GetComponentInParent<Button>() == button;
+            }, "The focused Atlas marker settles and accepts native pointer input: " + button.name);
         }
 
         private static string WorldNodeStatus(MapDefinition map) => FindButton("WorldNode_" + map.Id)

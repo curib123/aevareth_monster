@@ -63,7 +63,11 @@ namespace Aevareth.Tests.PlayMode
         {
             yield return LoadScene(MapPath);
             var screen = CurrentMapScreen();
-            yield return Click(FindButton("WorldNode_verdant-reach"));
+            var verdant = FindButton("WorldNode_verdant-reach");
+            yield return WaitForAtlasNodePointer(verdant);
+            yield return Click(verdant);
+            Assert.That(screen.IsWorldSelectionOpen && !screen.IsSelectingWorld, Is.True);
+            yield return Click(FindButton("WorldSelectionExploreButton"));
             yield return WaitFor(() => !screen.IsSelectingWorld, "Atlas travel must finish.");
             Assert.That(screen.IsWorldSelectionOpen, Is.False);
             var course = SceneComponent<PlatformerAdventureView>();
@@ -157,49 +161,57 @@ namespace Aevareth.Tests.PlayMode
             {
                 ("psionic-crystal-nexus", "Psychic + Crystal"),
                 ("eclipse-eternum", "Light + Dark"),
-                ("aevareth-origin-realm", "Endless World")
+                ("aevareth-origin-realm", "Origin")
             })
             {
                 var map = WorldMaps().Single(candidate => candidate.Id == id);
                 atlas.FocusRealm(map);
-                yield return Click(atlas.GetNode(map).Button);
+                var marker = atlas.GetNode(map).Button;
+                yield return WaitForAtlasNodePointer(marker);
+                yield return Click(marker);
 
                 Assert.That(atlas.InspectedMap, Is.SameAs(map));
                 Assert.That(FindText("WorldDescriptionTitle").text, Is.EqualTo(map.DisplayName));
                 Assert.That(status.isActiveAndEnabled, Is.True);
-                Assert.That(status.text, Is.EqualTo(label + " · Locked"));
+                Assert.That(status.text, Does.Contain(label).And.EndWith("Locked"));
                 Assert.That(description.isActiveAndEnabled, Is.True);
-                Assert.That(description.text, Is.EqualTo(map.Subtitle).And.Not.Empty);
-                Assert.That(previewWell.activeInHierarchy, Is.False);
+                Assert.That(description.text, Is.EqualTo(AppRoot.Instance.World.GetWorldLockedReason(map)).And.Not.Empty);
+                Assert.That(previewWell.activeInHierarchy, Is.EqualTo((map.EncounterPool ?? Array.Empty<MonsterDefinition>())
+                    .Any(monster => monster != null && !monster.IsRetired && monster.Kind == MonsterKind.Wild && monster.Front != null)));
                 var continent = continents.Single(candidate => candidate.Map == map);
                 Assert.That(continent.Artwork, Is.SameAs(map.MapArt));
-                Assert.That(continent.GetComponent<Image>().color, Is.EqualTo(Color.black));
+                var seal = (Color)typeof(AtlasContinent).GetField("_sealedColor", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(continent);
+                Assert.That(continent.GetComponent<Image>().color, Is.EqualTo(seal));
+                Assert.That(seal.grayscale, Is.GreaterThan(.45f), "Locked islands retain recognizable artwork.");
                 Assert.That(screen.IsWorldSelectionOpen, Is.True);
                 Assert.That(screen.IsSelectingWorld || screen.IsPlatformerOpen, Is.False);
                 Assert.That(atlas.AvatarPosition, Is.EqualTo(avatar));
             }
 
             atlas.Inspect(WorldMaps().Single(map => map.Id == "verdant-reach"));
-            Assert.That(description.isActiveAndEnabled, Is.False);
+            Assert.That(description.isActiveAndEnabled, Is.True);
             Assert.That(previewWell.activeInHierarchy, Is.True);
             Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(saved));
             Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profile));
         }
 
         [UnityTest]
-        public IEnumerator WorldAtlasCodexPreservesTheManuallyPannedCameraWithoutUtilityButtons()
+        public IEnumerator WorldAtlasCodexPreservesTheManuallyPannedCameraAndZoom()
         {
             _keyboard=InputSystem.AddDevice<Keyboard>();
             yield return LoadScene(MapPath);
             var atlas=SceneComponent<WorldSelectionView>();
-            atlas.SetCinematic(true);atlas.SetCinematic(false);
-            foreach(string name in new[]{"Realm Journal Button","WorldSelectionRecenterButton"})
+            atlas.SetCinematic(true);
+            atlas.SetCinematic(false);
+            foreach(string name in new[]{"Realm Journal Button","WorldSelectionRecenterButton","Atlas Overview","Atlas Current"})
                 Assert.That(Resources.FindObjectsOfTypeAll<Button>().Any(button=>button.name==name&&
                     button.gameObject.scene==atlas.gameObject.scene&&button.gameObject.activeInHierarchy),Is.False,
                     name+" must remain hidden after an Atlas cinematic.");
+            atlas.SetAtlasZoom(atlas.AtlasMaximumZoom);
             atlas.RestoreCamera(new Vector2(-1450,-180));
             yield return null;
             Vector2 camera=atlas.Scroll.content.anchoredPosition;
+            float zoom = atlas.AtlasZoom;
             MapDefinition inspected=atlas.InspectedMap;
             string saved=File.ReadAllText(WorldPath),profile=File.ReadAllText(ProfilePath);
             Vector2 avatar=atlas.AvatarPosition;
@@ -210,10 +222,18 @@ namespace Aevareth.Tests.PlayMode
             yield return PressCollectionKey(Key.Escape);
             yield return WaitFor(()=>!CurrentMapScreen().IsModalOpen,"Closing the Codex must restore the same atlas.");
             Assert.That(atlas.Scroll.content.anchoredPosition,Is.EqualTo(camera));
+            Assert.That(atlas.AtlasZoom, Is.EqualTo(zoom));
             Assert.That(atlas.InspectedMap,Is.SameAs(inspected));
             Assert.That(atlas.AvatarPosition,Is.EqualTo(avatar));
             Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
+
+            yield return Click(FindButton("MonsterCodexButton"));
+            yield return Click(FindButton("Codex AdventureDockButton"));
+            yield return WaitFor(()=>!CurrentMapScreen().IsModalOpen,"Leaving the Codex by the Adventure dock restores the same atlas.");
+            Assert.That(atlas.Scroll.content.anchoredPosition, Is.EqualTo(camera));
+            Assert.That(atlas.AtlasZoom, Is.EqualTo(zoom));
+            Assert.That(atlas.InspectedMap, Is.SameAs(inspected));
         }
 
         [UnityTest]

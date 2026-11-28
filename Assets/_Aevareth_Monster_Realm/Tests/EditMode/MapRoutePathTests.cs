@@ -334,6 +334,35 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
+        [Test]
+        public void SavedAtlasStrokeHasAFeatheredCoreAndLeavesPointerInputToTheMap()
+        {
+            var routeObject = new GameObject("Atlas route", typeof(RectTransform), typeof(MapRouteGraphic));
+            var mesh = new Mesh();
+            try
+            {
+                var graphic = routeObject.GetComponent<MapRouteGraphic>();
+                graphic.Configure(new[] { new Vector2(40f, 80f), new Vector2(240f, 120f), new Vector2(350f, 340f) }, Color.white);
+                graphic.ConfigureAtlasStroke(8f);
+                string saved = JsonUtility.ToJson(graphic);
+                graphic.ConfigureAtlasStroke(0f);
+                JsonUtility.FromJsonOverwrite(saved, graphic);
+
+                Populate(graphic, mesh);
+
+                Assert.That(mesh.vertexCount, Is.EqualTo(12));
+                Assert.That(mesh.triangles, Has.Length.EqualTo(36));
+                Assert.That(mesh.colors32[0].a, Is.Zero);
+                Assert.That(mesh.colors32[1].a, Is.EqualTo(255));
+                Assert.That(graphic.raycastTarget, Is.False);
+            }
+            finally
+            {
+                Object.DestroyImmediate(mesh);
+                Object.DestroyImmediate(routeObject);
+            }
+        }
+
         private static void Populate(MapRouteGraphic graphic, Mesh mesh)
         {
             using (var vertices = new VertexHelper())

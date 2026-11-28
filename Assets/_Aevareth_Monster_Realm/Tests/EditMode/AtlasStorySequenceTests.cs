@@ -65,14 +65,22 @@ namespace Aevareth.Tests.EditMode
                 for (int i = 0; i < markers.Length; i++)
                 {
                     Assert.That(markers[i].Position, Is.EqualTo(AtlasStorySequenceAuthoring.Position(i)), Order[i]);
-                    if (i > 0) Assert.That(Vector2.Distance(markers[i].Position, markers[i - 1].Position), Is.LessThanOrEqualTo(700.01f), Order[i]);
                     var badge = markers[i].transform.Find("World Island Visual/" + AtlasStorySequenceAuthoring.BadgeName);
                     Assert.That(badge, Is.Not.Null, Order[i]);
                     Assert.That(badge.GetComponentInChildren<Text>(true).text, Is.EqualTo(markers[i].Map.IsEndless ? "Endless" : (i + 1).ToString()));
                     Assert.That(badge.GetComponent<Image>().raycastTarget, Is.False);
                     var island = continents.Single(item => item.Map.Id == Order[i]);
                     Assert.That(Vector2.Distance(((RectTransform)island.transform).anchoredPosition, markers[i].Position), Is.LessThan(350f), Order[i]);
-                    Assert.That(markers[i].Position.y + 255f <= content.rect.height && markers[i].Position.x + 335f <= content.rect.width, Is.True, Order[i]);
+                    var hit = (RectTransform)markers[i].transform;
+                    Vector2 min = markers[i].Position + hit.rect.min;
+                    Vector2 max = markers[i].Position + hit.rect.max;
+                    Assert.That(content.rect.Contains(min) && content.rect.Contains(max), Is.True, Order[i]);
+                    for (int next = i + 1; next < markers.Length; next++)
+                    {
+                        var neighbor = (RectTransform)markers[next].transform;
+                        var other = new Rect(markers[next].Position + neighbor.rect.min, neighbor.rect.size);
+                        Assert.That(new Rect(min, hit.rect.size).Overlaps(other), Is.False, Order[i] + "/" + Order[next]);
+                    }
                     if (i < 22) continue;
                     var art = AssetDatabase.LoadAssetAtPath<Sprite>(Root + "Art/Worlds/Atlas/Continents/" + Order[i] + ".png");
                     Assert.That(art, Is.Not.Null, Order[i]);
@@ -81,12 +89,14 @@ namespace Aevareth.Tests.EditMode
                 }
                 var trails = content.GetComponentsInChildren<MapRouteGraphic>(true);
                 Assert.That(trails, Has.Length.EqualTo(markers.Length - 1));
+                Assert.That(content.rect.height, Is.GreaterThan(content.rect.width * 2));
                 for (int i = 1; i < markers.Length; i++)
                 {
                     var trail = new SerializedObject(trails.Single(item => item.name == "Golden World Trail " + i));
                     var offset = new Vector2(96f, -88f);
                     Assert.That(trail.FindProperty("_from").vector2Value, Is.EqualTo(markers[i - 1].Position + offset), "trail " + i);
                     Assert.That(trail.FindProperty("_to").vector2Value, Is.EqualTo(markers[i].Position + offset), "trail " + i);
+                    Assert.That(trail.FindProperty("_atlasStrokeWidth").floatValue, Is.GreaterThan(0), "trail " + i);
                 }
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }

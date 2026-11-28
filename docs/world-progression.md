@@ -184,6 +184,56 @@ and the unlock reveal and its save acknowledgments. Camera checks passed at
 Unity reported 1.55 to 1.83 GiB allocated during those samples. Android device
 performance remains unverified because no device was connected.
 
+## Adventure Map Atlas
+
+The baseline spread 25 islands over five aligned rows of five. The opening view
+mixed chapters 1 and 2 with chapters 9 and 10, clipped the eastern islands, and
+hid locked terrain behind black silhouettes. Verdant and Terra overlapped at
+their visible edges. The saved trail objects emitted no strokes. The new route
+winds upward through five regions and retains the painted island artwork.
+
+Tune centers, visible island widths, region labels, mist, route styling, margin,
+and clearance in `Assets/_Aevareth_Monster_Realm/Data/Adventure/AtlasLayout.asset`.
+The authoring tool preserves each sprite's aspect ratio and lays out its visible
+alpha bounds. It reserves space for marker hit areas and nameplates, then checks
+board boundaries, spacing, region labels, and path samples near unrelated islands.
+The published layout leaves at least 32.5 design units between the reserved
+island areas. The overview uses a side legend for regions and reveals full world
+names as the player zooms in.
+`World Map.unity` owns the saved islands, map controls, guide, and atmosphere.
+Tune zoom and motion on `WorldSelectionView` in the Inspector.
+
+Drag to pan and zoom with the mouse wheel or a two-finger pinch. Zoom out to
+fit the full route, then tap any island to focus it. Tap the Adventure icon in
+the dock to refocus the current world. Select an island to inspect its status,
+levels, and discoveries, then use **Enter World** to travel. In Endless
+Adventure, **Origin** focuses the hub. The preview's **Activities** control
+cycles through **Encounters**, **Challenges**, and **Rewards**. Origin's card
+offers **Resume Origin** and **Return to Campaign**.
+The catalog defines the world order, and `WorldSession` owns unlocks, passages,
+travel eligibility, and the activity details shown in the guide.
+
+Use a closed batch Editor with `AEVARETH_TEST_SESSION`. Run
+`-executeMethod Aevareth.Editor.AtlasPresentationAuthoring.Apply` to publish the
+saved layout. The command is listed under **Tools → Aevareth → Atlas → Apply
+Winding Atlas Layout**. Run `-executeMethod Aevareth.Editor.AtlasPresentationPreview.Capture`
+to render the saved scene at minimum, default, and maximum zoom in 540×960 and
+540×1200. Set `AEVARETH_ATLAS_PREVIEW_DIR` to an output folder under `Logs`.
+The default is `Logs/AtlasPresentation`. Set `AEVARETH_ATLAS_PREVIEW_REGIONS=1`
+for additional views of the middle Atlas, Eclipse, and Origin. Set
+`AEVARETH_ATLAS_PREVIEW_DISCOVERIES=1` for a preview with known family names.
+The capture tool writes PNGs and a JSON receipt from a disposable Editor scene.
+The `Logs/AtlasPresentation/Before` and `Logs/AtlasPresentation/Final` receipts
+record the zoom and dimensions of each view. The baseline used simulated minimum
+and maximum framing because the original Atlas shipped with fixed zoom.
+
+The final layout passed 86 focused EditMode checks and 15 Atlas PlayMode checks.
+The native PlayMode run covered wheel and pinch anchors, drag cancellation,
+keyboard focus, dock recentering, Codex restoration, unlock motion and audio,
+and Endless travel and checkpoint restoration across all 25 worlds. The camera
+review compared nine baseline captures with ten final captures, including a
+known-family preview. Android device verification remains open.
+
 ## Authoring
 
 Use `Tools/Aevareth/Atlas/Apply Story Sequence` in a closed batch Editor with an explicit `AEVARETH_TEST_SESSION`. It projects the catalog order onto the saved maps, scenes, badges, trails and passage labels. Register a new course only when its saved scene and checkpoint bindings are ready. Run `AtlasStorySequenceTests` and the relevant journey tests after changing the sequence, course availability or completion milestones.

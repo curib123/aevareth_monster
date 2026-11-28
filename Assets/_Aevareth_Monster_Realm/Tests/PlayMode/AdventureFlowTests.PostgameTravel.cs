@@ -43,8 +43,9 @@ namespace Aevareth.Tests.PlayMode
             var atlas = SceneComponent<WorldSelectionView>();
             atlas.FocusRealm(origin);
             atlas.RestoreFocus(origin);
-            yield return null;
-            yield return Click(FindButton("WorldNode_" + origin.Id));
+            var originMarker = FindButton("WorldNode_" + origin.Id);
+            yield return WaitForAtlasNodePointer(originMarker);
+            yield return Click(originMarker);
             Assert.That(atlas.InspectedMap, Is.SameAs(origin));
             Assert.That(screen.IsSelectingWorld || session.IsPostgameAdventureActive, Is.False,
                 "Inspecting Origin leaves the campaign active until the player chooses the mode.");
@@ -75,6 +76,32 @@ namespace Aevareth.Tests.PlayMode
                 double departure = Time.realtimeSinceStartupAsDouble;
 #endif
                 yield return ChooseCampaignDestination(previous, "Adventure");
+                if (destination == remoteWorld)
+                {
+                    atlas.FocusRealm(destination);
+                    var verdantMarker = FindButton("WorldNode_" + destination.Id);
+                    yield return WaitForAtlasNodePointer(verdantMarker);
+                    yield return Click(verdantMarker);
+                    Assert.That(atlas.InspectedMap, Is.SameAs(remoteWorld),
+                        "Tapping the settled Verdant marker must select its preview.");
+                    Assert.That(screen.CurrentMap, Is.SameAs(origin));
+                    Assert.That(screen.IsSelectingWorld, Is.False);
+                    string saved = File.ReadAllText(WorldPath);
+                    var filter = FindButton("Atlas Activity Filter");
+                    Assert.That(filter.GetComponentInChildren<Text>(true).text, Is.EqualTo("Activities"));
+                    Assert.That(FindText("WorldStatus").text, Does.Contain($"Endless {depth + 1}").And.Contain("Lv. "));
+                    Assert.That(FindText("World Discovery Count").text, Does.Contain("Families"));
+                    yield return Click(filter);
+                    Assert.That(atlas.InspectedMap, Is.SameAs(remoteWorld));
+                    Assert.That(FindText("World Discovery Count").text, Does.Contain("Wild sites"));
+                    yield return Click(filter);
+                    Assert.That(FindText("World Discovery Count").text, Does.Contain("Trainers"));
+                    yield return Click(filter);
+                    Assert.That(FindText("World Discovery Count").text, Does.Contain("unopened"));
+                    yield return Click(filter);
+                    Assert.That(FindText("World Discovery Count").text, Does.Contain("Families"));
+                    Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(saved), "Preview filters must never alter saved travel or rewards.");
+                }
                 yield return EnterWorld(destination.Id);
                 var course = ActiveCampaignCourse();
                 Assert.That(visited.Add(course), Is.True, destination.Id + " opens its own authored course.");
@@ -106,9 +133,10 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(session.Progress.Endless.Depth, Is.EqualTo(depth));
 
             screen.ShowWorldMap();
-            action = FindButton("WorldSelectionExploreButton");
-            Assert.That(action.GetComponentInChildren<Text>(true).text, Is.EqualTo("Return to Campaign"));
-            yield return Click(action);
+            Assert.That(FindButton("WorldSelectionExploreButton").GetComponentInChildren<Text>(true).text, Is.EqualTo("Resume Origin"));
+            var returnAction = FindButton("Atlas Activity Filter");
+            Assert.That(returnAction.GetComponentInChildren<Text>(true).text, Is.EqualTo("Return to Campaign"));
+            yield return Click(returnAction);
             yield return WaitFor(() => screen.IsPlatformerOpen && screen.CurrentMap == campaignWorld && !screen.IsSelectingWorld,
                 "Leaving Endless restores the campaign's saved course.", 90f);
             Assert.That(session.IsPostgameAdventureActive, Is.False);
