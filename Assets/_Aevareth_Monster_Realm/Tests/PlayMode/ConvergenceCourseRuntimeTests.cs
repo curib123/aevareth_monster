@@ -1,9 +1,13 @@
+#if UNITY_EDITOR
 using System.Collections;
+using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using Aevareth.Core;
 using Aevareth.UI;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
@@ -18,6 +22,7 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator SavedCoursesCanBeWalkedBothWaysAndKeepPortraitSceneryCovered()
         {
             Assert.That(JourneySavePaths.IsTestSession, Is.True, "Use a closed, scoped batch Editor.");
+            var verifiedFeathers = new HashSet<Sprite>();
             foreach (string name in new[] { "Psionic Crystal Nexus", "Eclipse Eternum", "Aevareth Origin Realm" })
             {
                 string path = Root + name + ".unity";
@@ -109,7 +114,15 @@ namespace Aevareth.Tests.PlayMode
                                     if (blend == null) continue;
                                     Assert.That(blend.sprite, Is.Not.Null);
                                     Assert.That(blend.flipX, Is.EqualTo(tile.flipX));
-                                    Assert.That(blend.bounds.min.y, Is.LessThanOrEqualTo(y - halfY + .02f), name + " finishes the scenery's lower cut edge.");
+                                    Assert.That(blend.bounds.max.y, Is.GreaterThanOrEqualTo(tile.bounds.min.y), name + " joins its scenery strip.");
+                                    Assert.That(blend.bounds.min.y, Is.LessThan(tile.bounds.min.y), name + " extends below its scenery strip.");
+                                    // Eclipse reuses Umbral's feathered foreground over its full-height far painting.
+                                    if (name == "Eclipse Eternum" && tile.sprite.name == "Foreground")
+                                    {
+                                        if (verifiedFeathers.Add(blend.sprite)) AssertTransparentFeather(blend.sprite);
+                                    }
+                                    else Assert.That(blend.bounds.min.y, Is.LessThanOrEqualTo(y - halfY + .02f),
+                                        name + " finishes the scenery's lower cut edge.");
                                 }
                             }
                         }
@@ -126,7 +139,23 @@ namespace Aevareth.Tests.PlayMode
             }
         }
 
+        private static void AssertTransparentFeather(Sprite blend)
+        {
+            var image = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            try
+            {
+                Assert.That(ImageConversion.LoadImage(image, File.ReadAllBytes(AssetDatabase.GetAssetPath(blend))), Is.True);
+                var pixels = image.GetPixels32();
+                Assert.That(pixels.Take(image.width * 4).All(pixel => pixel.a <= 2), Is.True,
+                    "The foreground has a transparent bottom under its last painted rows.");
+                Assert.That(pixels.Skip(pixels.Length - image.width).Any(pixel => pixel.a >= 128), Is.True,
+                    "The feather starts with painted pixels from the foreground strip.");
+            }
+            finally { Object.Destroy(image); }
+        }
+
         private static T Read<T>(object target, string field) => (T)target.GetType()
             .GetField(field, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(target);
     }
 }
+#endif

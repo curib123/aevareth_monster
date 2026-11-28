@@ -37,19 +37,19 @@ namespace Aevareth.Editor
                     var course = scene.GetRootGameObjects().SelectMany(root =>
                         root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
                     var far = course.transform.Find(ElementalPresentationRoot + "/Far Parallax");
-                    float padding = PadConvergenceFarLandscape(course, far);
-                    if (padding <= 0f) continue;
+                    Vector2 padding = PadConvergenceFarLandscape(course, far);
+                    if (padding == Vector2.zero) continue;
                     PrefabUtility.RecordPrefabInstancePropertyModifications(far);
                     EditorSceneManager.MarkSceneDirty(scene);
                     if (!EditorSceneManager.SaveScene(scene))
                         throw new InvalidOperationException("Could not save the far landscape in " + scene.path);
-                    Debug.Log("CONVERGENCE_FAR_LANDSCAPE world=" + ConvergenceWorldIds[i] + " lowerPadding=" + padding.ToString("F3"));
+                    Debug.Log($"CONVERGENCE_FAR_LANDSCAPE world={ConvergenceWorldIds[i]} lowerPadding={padding.x:F3} upperPadding={padding.y:F3}");
                 }
                 finally { EditorSceneManager.CloseScene(scene, true); }
             }
         }
 
-        private static float PadConvergenceFarLandscape(PlatformerAdventureView course, Transform far)
+        private static Vector2 PadConvergenceFarLandscape(PlatformerAdventureView course, Transform far)
         {
             var camera = course.CourseCamera;
             var follow = camera != null ? camera.GetComponent<PlatformerCamera>() : null;
@@ -78,15 +78,20 @@ namespace Aevareth.Editor
             const float narrowPortraitAspect = 540f / 1440f;
             float halfHeight = Mathf.Max(camera.orthographicSize,
                 settings.FindProperty("_minimumHorizontalHalfSpan").floatValue / narrowPortraitAspect);
-            // The backdrop already covers the upper view. Extend its lower edge past the lowest viewport
-            // bound while keeping the upper edge and all horizontal repeat positions fixed.
-            float lowerEdge = Mathf.Min(level.yMin, level.center.y - halfHeight) - .1f;
-            float padding = measured.min.y - lowerEdge;
-            if (padding <= .001f) return 0f;
+            float lowestCenter = Mathf.Min(level.yMin + halfHeight, level.center.y);
+            float highestCenter = Mathf.Max(level.yMax - halfHeight, level.center.y);
+            float factor = farBindings.Max(layer => layer.FindPropertyRelative("Factor").vector2Value.y);
+            float cameraStart = camera.transform.position.y;
+            const float margin = .2f;
+            float lowerEdge = lowestCenter - halfHeight - margin - Mathf.Max(0f, lowestCenter - cameraStart) * factor;
+            float upperEdge = highestCenter + halfHeight + margin + Mathf.Max(0f, cameraStart - highestCenter) * factor;
+            float lowerPadding = Mathf.Max(0f, measured.min.y - lowerEdge);
+            float upperPadding = Mathf.Max(0f, upperEdge - measured.max.y);
+            if (lowerPadding + upperPadding <= .001f) return Vector2.zero;
             Vector3 scale = far.localScale;
-            far.localScale = new Vector3(scale.x, scale.y * (measured.size.y + padding) / measured.size.y, scale.z);
-            far.position += Vector3.up * (measured.max.y - tiles[0].bounds.max.y);
-            return padding;
+            far.localScale = new Vector3(scale.x, scale.y * (measured.size.y + lowerPadding + upperPadding) / measured.size.y, scale.z);
+            far.position += Vector3.up * (measured.max.y + upperPadding - tiles[0].bounds.max.y);
+            return new Vector2(lowerPadding, upperPadding);
         }
 
         [MenuItem("Tools/Aevareth/Platformer/Author Convergence Worlds")]
