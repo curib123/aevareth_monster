@@ -267,7 +267,8 @@ namespace Aevareth.UI
                     // A finished step can leave a friendly character standing quietly.
                     bool stays = !scenarioMode && found && !string.IsNullOrEmpty(actor.StaysAfterStepId) && _owner.IsStoryStepComplete(actor.StaysAfterStepId) &&
                         !_owner.IsPlatformerCreatureLocation(actor.WorldId, actor.LocationId);
-                    bool reserve = !scenarioMode && actor.PracticeSign != null && found && progress.HasCompleted(actor.WorldId, actor.LocationId);
+                    bool reserve = actor.PracticeSign != null && found && progress.HasCompleted(actor.WorldId, actor.LocationId) &&
+                        (!scenarioMode || _owner.IsStandalonePlatformerGameplay(actor.WorldId, actor.LocationId));
                     if (actor.PracticeSign != null) actor.PracticeSign.SetActive(reserve);
                     _available[i] = found && visible && !reserve || stays;
                     _needsTrigger[i] = found ? needed && (!stays || visible) : actor.Trigger != null && actor.Trigger.enabled;

@@ -82,6 +82,111 @@ namespace Aevareth.Tests.EditMode
             if (!string.IsNullOrEmpty(_directory) && Directory.Exists(_directory)) Directory.Delete(_directory, true);
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void GameplayObjectivesTrackRealOutcomesAndPayOnceAcrossReload(bool scenariosEnabled)
+        {
+            var enemy = ScriptableObject.CreateInstance<MonsterDefinition>();
+            try
+            {
+                enemy.Id = "fixture-objective-wild";
+                enemy.DisplayName = "Fixture wild";
+                enemy.MaxHp = 1;
+                enemy.Attack = 1;
+                enemy.SkillProgression = _hero.SkillProgression;
+                _hero.Attack = 500;
+                var field = _map.Nodes[1];
+                field.Trigger = NodeTrigger.Wild;
+                field.StandaloneWildEncounter = true;
+                field.AllowReplay = true;
+                field.FixedMonster = enemy;
+                field.Level = 1;
+                _map.EncounterPool = new[] { enemy };
+                _catalog.Worlds = new[] { _map };
+                _catalog.ScenariosEnabled = scenariosEnabled;
+                _story.Scenarios = Array.Empty<ScenarioQuestDefinition>();
+                _story.ScenarioEndings = Array.Empty<ScenarioEndingDefinition>();
+                _story.ScenarioRewards = new[] { new ScenarioReward { Id = "fixture-auto-reward", Coins = 7 } };
+                _story.GameplayObjectives = new[]
+                {
+                    new GameplayObjectiveDefinition
+                    {
+                        Id = "finish-hunt", Title = "Resolve the wild encounter.", Kind = GameplayObjectiveKind.Main,
+                        PrerequisiteIds = new[] { "hunt" }, RewardId = "fixture-auto-reward",
+                        Requirements = new ScenarioRequirements { All = new[] {
+                            new ScenarioCondition { Kind = ScenarioConditionKind.DistinctWildEncountersAtLeast, Amount = 1 } } }
+                    },
+                    new GameplayObjectiveDefinition
+                    {
+                        Id = "hunt", Title = "Defeat the wild monster.", Kind = GameplayObjectiveKind.Main,
+                        Requirements = new ScenarioRequirements
+                        {
+                            All = new[] { new ScenarioCondition { Kind = ScenarioConditionKind.DefeatedMonster, Key = enemy.Id } },
+                            Any = new[] { new ScenarioCondition { Kind = ScenarioConditionKind.DiscoveredLocation, Key = field.Id },
+                                new ScenarioCondition { Kind = ScenarioConditionKind.Flag, Key = "fixture-unused-alternative" } }
+                        }
+                    },
+                    new GameplayObjectiveDefinition
+                    {
+                        Id = "owned", Title = "Collect the first companion.", Kind = GameplayObjectiveKind.Hidden,
+                        PrerequisiteIds = new[] { "hunt" }, Requirements = new ScenarioRequirements
+                        {
+                            All = new[] { new ScenarioCondition { Kind = ScenarioConditionKind.CapturedMonster, Key = HeroId } }
+                        }
+                    }
+                };
+                _catalog.Chapters = Array.Empty<RealmChapter>();
+                Write(new SaveFixture { version = WorldSession.CurrentSaveVersion });
+                var monsters = new[] { _hero, enemy };
+                var world = new WorldSession(_path) { ExplorationContent = false };
+                Assert.That(world.TryInitializeAdventure(_catalog, _commerce, HeroId, monsters, new[] { _map }), Is.True, world.LastError);
+                Assert.That(world.GetQuestObjective(), Is.EqualTo("Defeat the wild monster."));
+                Move(world, field.Id);
+                Assert.That(world.Progress.HasGameplayDiscovery(WorldId, field.Id), Is.True);
+
+                Assert.That(world.VisitNode(_map, field.Id, 42), Is.EqualTo(NodeVisitResult.Battle), world.LastError);
+                Assert.That(world.ResolveEncounter(true, false), Is.False, "An unplayed encounter cannot issue objective credit.");
+                var retreat = world.CreateBattle(HeroId, monsters, 42);
+                Assert.That(world.TryBattleRetreat(retreat), Is.True, world.LastError);
+                Assert.That(world.Progress.DistinctGameplayWildEncounters(WorldId), Is.Zero);
+                Assert.That(world.Progress.HasGameplayObjective(WorldId, "hunt"), Is.False);
+                Assert.That(world.VisitNode(_map, field.Id, 42), Is.EqualTo(NodeVisitResult.Battle), world.LastError);
+                var victory = world.CreateBattle(HeroId, monsters, 42);
+                string saved = _path + ".before-failed-victory";
+                File.Move(_path, saved);
+                Directory.CreateDirectory(_path);
+                try
+                {
+                    Assert.That(world.TryBattleAttack(victory), Is.False);
+                    Assert.That(world.Progress.DistinctGameplayWildEncounters(WorldId), Is.Zero);
+                    Assert.That(world.Progress.HasGameplayObjective(WorldId, "finish-hunt"), Is.False);
+                    Assert.That(world.Progress.Coins, Is.Zero);
+                }
+                finally
+                {
+                    Directory.Delete(_path);
+                    File.Move(saved, _path);
+                }
+                for (int turn = 0; turn < 8 && !victory.IsOver; turn++)
+                    Assert.That(world.TryBattleAttack(victory), Is.True, world.LastError);
+                Assert.That(victory.Victory, Is.True);
+                Assert.That(world.Progress.HasGameplayDefeat(WorldId, enemy.Id), Is.True);
+                Assert.That(world.Progress.HasGameplayCapture(WorldId, enemy.Id), Is.False);
+                Assert.That(world.Progress.DistinctGameplayWildEncounters(WorldId), Is.EqualTo(1));
+                Assert.That(world.Progress.HasGameplayObjective(WorldId, "hunt"), Is.True);
+                Assert.That(world.Progress.HasGameplayObjective(WorldId, "finish-hunt"), Is.True);
+                Assert.That(world.Progress.HasGameplayObjective(WorldId, "owned"), Is.True);
+                Assert.That(world.Progress.Coins, Is.EqualTo(7 + field.RewardCoins));
+
+                var restored = new WorldSession(_path) { ExplorationContent = false };
+                Assert.That(restored.TryInitializeAdventure(_catalog, _commerce, HeroId, monsters, new[] { _map }), Is.True, restored.LastError);
+                Assert.That(restored.TryEnterWorld(_map), Is.True, restored.LastError);
+                Assert.That(restored.Progress.Coins, Is.EqualTo(world.Progress.Coins));
+                Assert.That(restored.Progress.DistinctGameplayWildEncounters(WorldId), Is.EqualTo(1));
+            }
+            finally { Object.DestroyImmediate(enemy); }
+        }
+
         [Test]
         public void InitializationSelectsOneMainQuestAndRejectsACompetingMainQuest()
         {
@@ -260,7 +365,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(world.TryTrackScenario(SideId, "track-side"), Is.True, world.LastError);
             Assert.That(world.TrySelectScenarioEnding(EndingGroup, "select-ending"), Is.True, world.LastError);
             var saved = Read();
-            Assert.That(saved.version, Is.EqualTo(17));
+            Assert.That(saved.version, Is.EqualTo(WorldSession.CurrentSaveVersion));
             Assert.That(saved.experienceCurve.SameCurve(ExperienceCurveProfile.Default), Is.True);
             var restored = Open();
             Assert.That(restored.Progress.MainScenarioId, Is.EqualTo(NextId));
@@ -311,7 +416,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(File.ReadAllText(_path), Is.EqualTo(original), "Opening a legacy save must not replace it.");
             Assert.That(world.Save(), Is.True, world.LastError);
             var saved = Read();
-            Assert.That(saved.version, Is.EqualTo(17));
+            Assert.That(saved.version, Is.EqualTo(WorldSession.CurrentSaveVersion));
             Assert.That(saved.experienceCurve.SameCurve(ExperienceCurveProfile.Default), Is.True);
             Assert.That(saved.commerceClaims, Does.Contain("fixture-existing-claim"));
             Assert.That(saved.commerceClaims, Does.Contain("node-reward:" + WorldId + "/guardian"));
@@ -323,7 +428,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(restored.Progress.Coins, Is.EqualTo(123));
             Assert.That(restored.Progress.Crystals, Is.EqualTo(4));
             Assert.That(restored.Progress.CompletedNodes, Is.EquivalentTo(new[] { WorldId + "/guardian" }));
-            Assert.That(restored.Progress.StoryFlags, Is.EquivalentTo(flags));
+            Assert.That(restored.Progress.StoryFlags, Is.SupersetOf(flags));
         }
 
         [Test]

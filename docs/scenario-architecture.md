@@ -14,11 +14,11 @@ Keep it false until the new definitions and their saved course bindings pass nat
 That switch controls the retained legacy adventure; changing it no longer clears a player's
 completed locations, story flags, checkpoints or encounters.
 
-When scenarios are enabled, the session uses the new definitions independently of the legacy
-switch. It suppresses the old quest catalog, story phases, journal storyline, postgame controls,
-random encounter pools, legacy actor bindings and implicit node/story rewards. Existing legacy
-commands and data remain available for compatibility when scenario mode is off. No retained
-story, monster, artwork or scene file is deleted merely because the new mode exists.
+When scenarios are enabled, the session uses their definitions independently of the legacy
+switch. Explicit bindings and active steps own their locations. The scenario mode suppresses
+unbound legacy narrative actors. Authored standalone encounters, chests and applicable world
+bosses continue to use ordinary gameplay commands and rewards. The world progression rules
+also apply when a scenario is active. See [world progression](world-progression.md).
 
 New scenario IDs must not reuse retained legacy quest IDs. Keep IDs stable when changing text,
 stats, rewards or visuals. Disabling or deleting an active saved quest/stage deliberately fails
@@ -156,7 +156,8 @@ the presenter and rechecks the same definition when activated.
 At most one eligible `PrimaryNpc` is selected in the current world, by descending priority and
 then ordinal stable ID. The primary must belong to the active main quest. Optional NPCs remain
 independent. Missing, disabled or stale-stage actors have both their visuals and triggers disabled.
-Unbound legacy NPCs stay hidden in scenario mode; passage actors retain their travel role.
+Unbound legacy NPCs stay hidden in scenario mode. Passage actors retain their travel role,
+and standalone gameplay actors keep their normal visibility and interaction rules.
 
 Initial authoring constraint: independently active quests use distinct logical `LocationId` values.
 Reuse inside one quest or between main quests is allowed, since only one main quest is active.

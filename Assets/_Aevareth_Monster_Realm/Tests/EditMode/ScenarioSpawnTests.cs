@@ -281,6 +281,72 @@ namespace Aevareth.Tests.EditMode
             finally { Object.DestroyImmediate(ownerObject); Object.DestroyImmediate(map); }
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void StandaloneGameplaySurvivesStoryAndScenarioModeChanges(bool scenariosEnabled)
+        {
+            using (var fixture = new ScenarioFixture())
+            {
+                var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
+                var ownerObject = new GameObject("Standalone course owner");
+                ownerObject.SetActive(false);
+                try
+                {
+                    fixture.Catalog.ScenariosEnabled = scenariosEnabled;
+                    var session = fixture.Session;
+                    session.ExplorationContent = false;
+                    monster.Id = "gameplay-monster";
+                    monster.MaxHp = 20;
+                    monster.Attack = 5;
+                    var wild = new MapNodeDefinition { Id = "wild", Trigger = NodeTrigger.Wild,
+                        StandaloneWildEncounter = true, FixedMonster = monster };
+                    var trainer = new MapNodeDefinition { Id = "trainer", Trigger = NodeTrigger.Trainer,
+                        StandaloneGameplay = true, TrainerMonster = monster };
+                    var chest = new MapNodeDefinition { Id = "chest", Trigger = NodeTrigger.Treasure, StandaloneGameplay = true,
+                        AllowReplay = false, RewardCoins = 17, GrantedStoryFlag = "retained-story-flag" };
+                    var legacy = new MapNodeDefinition { Id = "legacy", Trigger = NodeTrigger.Trainer, TrainerMonster = monster };
+                    var broken = new MapNodeDefinition { Id = "broken", Trigger = NodeTrigger.Wild, StandaloneGameplay = true,
+                        ScenarioEncounterId = "missing-definition", FixedMonster = monster };
+                    var map = fixture.Map;
+                    map.Nodes = new[] { map.Nodes[0], map.Nodes[1], map.Nodes[2], wild, trainer, chest, legacy, broken };
+                    session.SelectMap(map);
+                    var owner = ownerObject.AddComponent<WorldMapScreen>();
+                    Set(owner, "_session", session);
+                    Set(owner, "_currentMap", map);
+                    foreach (var node in new[] { wild, trainer, chest })
+                    {
+                        Assert.That(owner.TryGetPlatformerActorState(map.Id, node.Id, out bool visible, out bool reachable), Is.True);
+                        Assert.That(visible && reachable, Is.True, node.Id);
+                    }
+                    Assert.That(session.HasNodeEvent(map, legacy), Is.False);
+                    Assert.That(session.HasNodeEvent(map, broken), Is.False);
+                    Assert.That(session.CompleteNode(map, chest), Is.False, "Treasure requires its reached location.");
+                    foreach (var node in new[] { wild, trainer })
+                    {
+                        Reach(node);
+                        Assert.That(session.VisitNode(map, node.Id, 12), Is.EqualTo(NodeVisitResult.Battle), session.LastError);
+                        Assert.That(session.Encounter.Enemy, Is.SameAs(monster));
+                        Assert.That(session.CompleteNode(map, node), Is.False, "Only battle can complete a gameplay encounter.");
+                        session.CancelEncounter();
+                    }
+                    Reach(chest);
+                    Assert.That(session.VisitNode(map, chest.Id, 12), Is.EqualTo(NodeVisitResult.Empty), session.LastError);
+                    Assert.That(session.Progress.Coins, Is.EqualTo(17));
+                    Assert.That(session.Progress.HasStoryFlag(chest.GrantedStoryFlag), Is.False);
+                    Assert.That(session.HasNodeEvent(map, chest), Is.False);
+                    Assert.That(session.CompleteNode(map, chest), Is.True);
+                    Assert.That(session.Progress.Coins, Is.EqualTo(17));
+
+                    void Reach(MapNodeDefinition node)
+                    {
+                        Assert.That(session.TryBeginPlatformerTravel(map, node.Id), Is.True, session.LastError);
+                        Assert.That(session.ArriveAtNode(), Is.True, session.LastError);
+                    }
+                }
+                finally { Object.DestroyImmediate(ownerObject); Object.DestroyImmediate(monster); }
+            }
+        }
+
         [Test]
         public void EmptyScenarioActorBindingPreservesExistingPassageState()
         {

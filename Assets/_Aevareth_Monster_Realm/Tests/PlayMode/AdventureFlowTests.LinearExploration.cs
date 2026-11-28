@@ -590,8 +590,7 @@ namespace Aevareth.Tests.PlayMode
         {
             var earlier = RealmAdventureCatalog.Load().Worlds.Take(21);
             string completions = string.Join(",", earlier.Select(map => "\"" + map.Id + "/" + map.CampaignCompletionNodeId + "\""));
-            System.IO.File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion +
-                ",\"currentMapId\":\"twinfold-confluence\",\"completedNodes\":[" + completions + "]}");
+            System.IO.File.WriteAllText(WorldPath, "{\"version\":22,\"currentMapId\":\"twinfold-confluence\",\"completedNodes\":[" + completions + "]}");
             yield return OpenMap();
             var screen = CurrentMapScreen();
             var session = AppRoot.Instance.World;
@@ -605,11 +604,15 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(passage.TryTap(), Is.False, "The course finish requires the player to be near the passage.");
             yield return PlacePlayerAtPassage(course, passage);
             Assert.That(session.IsWorldCompleted(source), Is.False, "Standing at the passage does not finish the chapter.");
+            yield return WaitFor(() => PassageLabel(passage).Contains("Locked"),
+                "The passage remains locked before winning the TwinFold boss.");
+            yield return WinCampaignBossForTravelFixture(screen, source);
+            yield return PlacePlayerAtPassage(course, passage);
             yield return WaitFor(() => PassageLabel(passage).Contains("Tap / click to travel"),
-                "The authored passage offers travel into the completed Nexus course.");
+                "The authored passage offers travel after the boss victory.");
             yield return TapCoursePassage(course, passage, touch: true);
             yield return WaitFor(() => screen.IsPlatformerOpen && screen.CurrentMap == next && !screen.IsSelectingWorld,
-                "The passage commits Chapter 22 and opens the saved Nexus course.", 90f);
+                "The earned passage opens the saved Nexus course.", 90f);
             Assert.That(session.IsWorldCompleted(source), Is.True);
             Assert.That(session.IsWorldUnlocked(next), Is.True);
             Assert.That(screen.IsSelectingWorld, Is.False);
@@ -640,10 +643,13 @@ namespace Aevareth.Tests.PlayMode
                 body.transform.position = new Vector3(body.position.x, body.position.y, body.transform.position.z);
                 Physics2D.SyncTransforms();
                 yield return new WaitForFixedUpdate();
-                yield return WaitFor(() => session.IsWorldCompleted(map), "Walking into the saved milestone completes " + map.DisplayName);
+                yield return WaitFor(() => session.Progress.GetCurrentNodeId(map.Id) == map.CampaignCompletionNodeId,
+                    "Walking into the saved milestone restores the checkpoint in " + map.DisplayName);
+                Assert.That(session.IsWorldCompleted(map), Is.False);
+                Assert.That(session.IsWorldUnlocked(destination), Is.False);
+                yield return WinCampaignBossForTravelFixture(screen, map);
+                Assert.That(session.IsWorldCompleted(map), Is.True);
                 Assert.That(session.IsWorldUnlocked(destination), Is.True);
-                if (screen.IsWorldUnlockOpen) yield return Click(FindButton("WorldUnlockSkipButton"));
-                yield return WaitFor(() => !screen.IsModalOpen, "The milestone leaves the course ready for its forward passage.");
                 Assert.That(session.CampaignCompleted, Is.EqualTo(id == "eclipse-eternum"));
                 var forward = CoursePassage(active, map, destination);
                 yield return PlacePlayerAtPassage(active, forward);
@@ -700,6 +706,36 @@ namespace Aevareth.Tests.PlayMode
             yield return EnterWorld(origin.Id);
             Assert.That(ActiveCampaignCourse(), Is.SameAs(continued));
             Assert.That(AppRoot.Instance.World.Progress.Endless.Depth, Is.EqualTo(1));
+        }
+
+        private IEnumerator WinCampaignBossForTravelFixture(WorldMapScreen screen, MapDefinition map)
+        {
+            var root = AppRoot.Instance;
+            var session = root.World;
+            var boss = map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId);
+            Assert.That(session.TryBeginPlatformerTravel(map, boss.Id), Is.True, session.LastError);
+            Assert.That(session.ArriveAtNode(), Is.True, session.LastError);
+            Assert.That(session.VisitNode(map, boss.Id, 1), Is.EqualTo(NodeVisitResult.Battle), session.LastError);
+            var catalog = Resources.FindObjectsOfTypeAll<MonsterDefinition>();
+            var original = session.GetActiveMonster(root.Profile.StarterId, catalog);
+            var lead = Object.Instantiate(original);
+            lead.MaxHp = 25000;
+            lead.Attack = 5000;
+            lead.Defence = 100;
+            try
+            {
+                var battle = session.CreateBattle(root.Profile.StarterId,
+                    catalog.Select(monster => monster.Id == lead.Id ? lead : monster).ToArray(), 1);
+                for (int turn = 0; turn < 10 && !battle.IsOver; turn++)
+                    Assert.That(session.TryBattleAttack(battle), Is.True, session.LastError);
+                Assert.That(battle.IsOver && battle.Victory, Is.True);
+                Assert.That(session.Progress.HasGameplayEncounterVictory(map.Id, boss.Id), Is.True);
+            }
+            finally { Object.Destroy(lead); }
+            screen.RefreshAdventurePresentation();
+            yield return null;
+            if (screen.IsWorldUnlockOpen) yield return Click(FindButton("WorldUnlockSkipButton"));
+            yield return WaitFor(() => !screen.IsModalOpen, "A completed boss leaves the course ready for its forward passage.");
         }
 
         private static PlatformerStoryPoint CoursePassage(PlatformerAdventureView course, MapDefinition map, MapDefinition destination)

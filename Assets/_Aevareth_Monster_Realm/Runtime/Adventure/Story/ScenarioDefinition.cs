@@ -10,7 +10,9 @@ namespace Aevareth.Adventure
     public enum ScenarioConditionKind
     {
         Flag, QuestActive, QuestCompleted, ChoiceEquals, WorldUnlocked, OwnsMonster,
-        ItemAtLeast, CounterAtLeast, Achievement, CaptureOpportunity, QuestFailed, PlayerExperienceAtLeast, MonsterPreviouslyAcquired
+        ItemAtLeast, CounterAtLeast, Achievement, CaptureOpportunity, QuestFailed, PlayerExperienceAtLeast, MonsterPreviouslyAcquired,
+        DefeatedMonster, CapturedMonster, ResolvedMonster, DefeatedEncounter, DistinctWildEncountersAtLeast,
+        OpenedTreasure, DiscoveredLocation, GameplayObjectiveCompleted
     }
 
     [Serializable]

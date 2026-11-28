@@ -25,7 +25,7 @@ namespace Aevareth.UI
         private readonly HashSet<string> _loadingCourses = new HashSet<string>(StringComparer.Ordinal);
         private MapNodeDefinition _passageInTransit;
 
-        internal enum PassageStatus { Ready, Finish, Locked, Unavailable, Crossing }
+        internal enum PassageStatus { Ready, Locked, Unavailable, Crossing }
 
         [SerializeField] private int _platformerCanvasSortingOrder = 100;
         private PlatformerAdventureView _platformerView;
@@ -211,20 +211,12 @@ namespace Aevareth.UI
             else if (_session.TryGetPortalArrival(_currentMap, node, destination, true, out var arrival, out _))
             {
                 if (CanEnterThroughPassage(destination, arrival.Id)) status = PassageStatus.Ready;
-                else if (CanFinishWithoutPassage(destination, node))
-                {
-                    title = "Complete " + _currentMap.DisplayName;
-                    status = PassageStatus.Finish;
-                }
             }
             else if (!_session.IsWorldUnlocked(destination) ||
                 !_session.Progress.HasCompleted(worldId, locationId) && !_session.CanReachPlatformerLocation(_currentMap, node, out _))
                 status = PassageStatus.Locked;
             return true;
         }
-
-        private bool CanFinishWithoutPassage(MapDefinition destination, MapNodeDefinition node) =>
-            FindCourseScene(destination) == null && _session.CanCompleteCampaignPassage(_currentMap, node);
 
         internal bool TryUsePlatformerPassage(string worldId, string locationId)
         {
@@ -245,20 +237,8 @@ namespace Aevareth.UI
             }
             if (!CanEnterThroughPassage(destination, arrival.Id))
             {
-                if (!CanFinishWithoutPassage(destination, node))
-                {
-                    ShowFeedback(destination.DisplayName + " does not have an available landing for this passage.");
-                    return false;
-                }
-                if (!_session.TryCompleteCampaignPassage(_currentMap, node))
-                {
-                    ShowFeedback(_session.LastError);
-                    return false;
-                }
-                _lastNodeCommandFrame = Time.frameCount;
-                RefreshPresentation();
-                if (!IsWorldUnlockOpen) ShowFeedback(_currentMap.DisplayName + " completed.");
-                return true;
+                ShowFeedback(destination.DisplayName + " does not have an available landing for this passage.");
+                return false;
             }
             _lastNodeCommandFrame = Time.frameCount;
             _passageInTransit = node;
@@ -474,9 +454,10 @@ namespace Aevareth.UI
             bool treasure = node.Trigger == NodeTrigger.Treasure;
             // A passage keeps its artwork and tap target across story locks and return visits.
             bool passage = node.Trigger == NodeTrigger.Portal;
-            if (_session.ScenariosEnabled)
+            bool standalone = _session.IsStandaloneGameplayNode(_currentMap, node);
+            if ((_session.ScenariosEnabled || !_session.ExplorationContent) && !standalone)
             {
-                // New scenario actors must bind an explicit role. Old unbound NPC and encounter triggers cannot stay invisible but active.
+                // Legacy actors stay dormant when only their retained location is present.
                 visible = triggerNeeded = passage;
                 return true;
             }
@@ -501,6 +482,10 @@ namespace Aevareth.UI
         /// </summary>
         public bool IsPlatformerCreatureLocation(string worldId, string locationId) =>
             _currentMap != null && _currentMap.Id == worldId && FindNode(locationId)?.Trigger == NodeTrigger.Wild;
+
+        internal bool IsStandalonePlatformerGameplay(string worldId, string locationId) =>
+            _session != null && _currentMap != null && _currentMap.Id == worldId &&
+            _session.IsStandaloneGameplayNode(_currentMap, FindNode(locationId));
 
         /// <summary>Uses the same saved wild individual as battle entry without changing encounter state.</summary>
         public bool TryGetPlatformerMonsterPresentation(string worldId, string locationId,
@@ -593,9 +578,9 @@ namespace Aevareth.UI
 
         internal bool TryPracticePlatformerReserve(string locationId)
         {
-            if (_session != null && _session.ScenariosEnabled) return false;
             var node = FindNode(locationId);
             if (node == null || !node.PracticeReserve || !CanProcessPlatformerStory || _session.Encounter != null ||
+                (_session.ScenariosEnabled && !_session.IsStandaloneGameplayNode(_currentMap, node)) ||
                 !_session.Progress.HasCompleted(_currentMap.Id, locationId)) return false;
             _encounterSeeds.Remove(_currentMap.Id + "/" + locationId);
             return EnterPlatformerLocation(locationId, null, true, out bool interaction, out _) && interaction;
@@ -608,7 +593,8 @@ namespace Aevareth.UI
             var node = FindNode(locationId);
             if (node == null) { ShowFeedback("This location is unavailable."); return false; }
             if (node.Trigger == NodeTrigger.Portal) { closed = true; return false; }
-            if (!_session.ScenariosEnabled && node.PracticeReserve && !practice && _session.Progress.HasCompleted(_currentMap.Id, node.Id)) return true;
+            if (node.PracticeReserve && !practice && _session.Progress.HasCompleted(_currentMap.Id, node.Id) &&
+                (!_session.ScenariosEnabled || _session.IsStandaloneGameplayNode(_currentMap, node))) return true;
             try
             {
                 var previous = _session.GetCurrentNode(_currentMap);

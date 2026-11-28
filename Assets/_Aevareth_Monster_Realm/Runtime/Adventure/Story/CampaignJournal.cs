@@ -9,7 +9,7 @@ namespace Aevareth.Adventure
         public static string Title => "Journey Journal";
 
         public static string ObjectiveFor(WorldSession session) => session == null ? string.Empty :
-            session.ScenariosEnabled ? session.GetMainScenarioObjective() : Objective(session.Progress);
+            session.GetGameplayObjective() ?? (session.ScenariosEnabled ? session.GetMainScenarioObjective() : Objective(session.Progress));
 
         public static bool TryGetDestinationFor(WorldSession session, out string mapId, out string nodeId)
         {

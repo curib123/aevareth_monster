@@ -269,7 +269,7 @@ namespace Aevareth.Adventure
                 }
                 GrantNodeCommerceReward(map,node,treasureItems);
             }
-            if (!string.IsNullOrWhiteSpace(node.GrantedStoryFlag))
+            if (!node.StandaloneGameplay && !string.IsNullOrWhiteSpace(node.GrantedStoryFlag))
                 GrantStoryFlag(node.GrantedStoryFlag);
         }
 

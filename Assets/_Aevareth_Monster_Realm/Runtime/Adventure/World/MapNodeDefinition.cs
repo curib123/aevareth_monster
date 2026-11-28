@@ -33,6 +33,8 @@ namespace Aevareth.Adventure
         public Vector2 FieldPosition;
         public NodeTrigger Trigger;
         public bool IsRetired;
+        [Tooltip("Expose this wild encounter, trainer, boss or chest independently of story and scenario content.")]
+        public bool StandaloneGameplay;
         public bool IsStory;
         public bool HideUntilUnlocked;
         public string[] PrerequisiteNodeIds = Array.Empty<string>();

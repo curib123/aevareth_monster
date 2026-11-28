@@ -33,11 +33,15 @@ namespace Aevareth.Adventure
         private bool IsCampaignWorldCompleted(MapDefinition map, WorldProgress progress)
         {
             if (map.IsEndless) return false;
-            if (progress.HasCompleted(map.Id, map.CampaignCompletionNodeId)) return true;
-            if (ScenariosEnabled && progress.IsScenarioWorldCompleted(map.Id) &&
-                TryGetCampaignLockedReason(map, progress, out string reason) && reason.Length == 0) return true;
-            return progress.HasCompleted(map.Id, map.CampaignGuardianNodeId) &&
-                (!ExplorationContent || HasCompletedWorldStory(map.Id));
+            if (progress.HasStoryFlag(LegacyCampaignCompletionFlag(map.Id))) return true;
+            var boss = CampaignBoss(map);
+            return boss != null && progress.HasGameplayEncounterVictory(map.Id, boss.Id) && RequiredGameplayObjectivesMet(map, progress);
+        }
+
+        private static MapNodeDefinition CampaignBoss(MapDefinition map)
+        {
+            var node = map != null ? FindNode(map, map.GuardianChallengeNodeId) : null;
+            return node?.Trigger == NodeTrigger.Boss && !node.IsRetired ? node : null;
         }
 
         private bool TryGetCampaignLockedReason(MapDefinition map, WorldProgress progress, out string reason)
@@ -45,18 +49,11 @@ namespace Aevareth.Adventure
             reason = string.Empty;
             int index = CampaignWorldIndex(map);
             if (index < 0) return false;
-            if (map.IsEndless)
-            {
-                var finale = CampaignPredecessor(map);
-                if (finale == null) reason = "The final chapter is unavailable.";
-                else if (!IsCampaignWorldCompleted(finale, progress))
-                    reason = "Complete " + finale.DisplayName + " to unlock this world.";
-                return true;
-            }
             if (index == 0 || progress.HasStoryFlag(LegacyCampaignAccessFlag(map.Id))) return true;
             var previous = CampaignWorlds[index - 1];
-            if (!IsCampaignWorldCompleted(previous, progress))
-                reason = "Complete " + previous.DisplayName + " to unlock this world.";
+            if (previous == null) reason = "The previous world is unavailable.";
+            else if (!IsCampaignWorldCompleted(previous, progress))
+                reason = "Complete the required objectives and defeat the boss of " + previous.DisplayName + " to unlock this world.";
             return true;
         }
 
@@ -68,44 +65,36 @@ namespace Aevareth.Adventure
         }
 
         private static string LegacyCampaignAccessFlag(string mapId) => "campaign-legacy-access:" + mapId;
+        private static string LegacyCampaignCompletionFlag(string mapId) => "campaign-legacy-completion:" + mapId;
 
-        private static void MigrateCampaignAccess(WorldProgress progress)
+        private static void MigrateCampaignAccess(WorldProgress progress, int version)
         {
             var worlds = RealmAdventureCatalog.Load()?.Worlds ?? Array.Empty<MapDefinition>();
-            foreach (var world in worlds)
+            bool hadCampaign = version >= CampaignFoundationSaveVersion;
+            for (int index = 0; index < worlds.Length; index++)
             {
-                // The 22 previously released worlds end at a passage. Only old crossing checkpoints
-                // can credit a finish; an ordinary visit only preserves the world it actually reached.
-                if (world == null || FindNode(world, world.CampaignCompletionNodeId)?.Trigger != NodeTrigger.Portal ||
-                    !HasReachedWorld(progress, world.Id)) continue;
-                progress.GrantStoryFlag(LegacyCampaignAccessFlag(world.Id));
-                if (progress.GetCurrentNodeId(world.Id) == world.CampaignCompletionNodeId)
-                    progress.RecordCompletedNode(world.Id, world.CampaignCompletionNodeId);
+                var world = worlds[index];
+                if (world == null) continue;
+                bool hadPassage = FindNode(world, world.CampaignCompletionNodeId)?.Trigger == NodeTrigger.Portal;
+                if ((hadCampaign || hadPassage) && HasReachedWorld(progress, world.Id))
+                    progress.GrantStoryFlag(LegacyCampaignAccessFlag(world.Id));
+                if (world.IsEndless) continue;
+                var boss = CampaignBoss(world);
+                if (boss != null && progress.HasCompleted(world.Id, boss.Id) &&
+                    progress.HasStoryFlag(WorldUnlockEarnedFlag(world.Id, boss.Id)))
+                    progress.RecordGameplayEncounterVictory(world.Id, boss.Id);
+
+                // Retain finished chapters and the access they had already earned. A position
+                // at a gate records a visit, while a completion record belongs to the old rules.
+                bool finished = (hadCampaign || hadPassage) && progress.HasCompleted(world.Id, world.CampaignCompletionNodeId) ||
+                    progress.HasCompleted(world.Id, world.CampaignGuardianNodeId);
+                if (hadCampaign && !finished && progress.IsScenarioWorldCompleted(world.Id))
+                    finished = index == 0 || progress.HasStoryFlag(LegacyCampaignAccessFlag(world.Id));
+                if (!finished) continue;
+                progress.GrantStoryFlag(LegacyCampaignCompletionFlag(world.Id));
+                if (index + 1 < worlds.Length && worlds[index + 1] != null)
+                    progress.GrantStoryFlag(LegacyCampaignAccessFlag(worlds[index + 1].Id));
             }
-        }
-
-        internal bool CanCompleteCampaignPassage(MapDefinition map, MapNodeDefinition node) =>
-            map != null && node?.Trigger == NodeTrigger.Portal && map.CampaignCompletionNodeId == node.Id &&
-            !ScenariosEnabled && (!ExplorationContent || string.IsNullOrEmpty(map.CampaignGuardianNodeId)) &&
-            CampaignWorldIndex(map) >= 0 && !IsCampaignWorldCompleted(map, Progress) && Progress.CurrentMapId == map.Id &&
-            CanReachPlatformerLocation(map, node, out _);
-
-        internal bool TryCompleteCampaignPassage(MapDefinition map, MapNodeDefinition node)
-        {
-            if (!CanCompleteCampaignPassage(map, node)) return CommerceFail("Finish the current course at its passage.");
-            var updated = Progress.Copy();
-            RecordCampaignCompletion(updated, map, node);
-            updated.SetCurrentNode(map.Id, node.Id);
-            if (!TrySave(updated)) return false;
-            Progress = updated;
-            return true;
-        }
-
-        private void RecordCampaignCompletion(WorldProgress updated, MapDefinition map, MapNodeDefinition node)
-        {
-            updated.RecordCompletedNode(map.Id, node.Id);
-            updated.GrantStoryFlag(WorldUnlockEarnedFlag(map.Id, node.Id));
-            SnapshotWorldUnlockHistory(Progress, updated, map.Id, node.Id);
         }
 
         private bool IsEndlessConvergencePassage(MapDefinition source, MapNodeDefinition node,
@@ -123,7 +112,7 @@ namespace Aevareth.Adventure
 
         internal bool TrySaveEndlessCheckpoint(MapDefinition map, int runSeed, int depth, string checkpointId)
         {
-            if (map == null || !map.IsEndless || CampaignWorldIndex(map) < 0 || !CampaignCompleted ||
+            if (map == null || !map.IsEndless || CampaignWorldIndex(map) < 0 || !IsWorldUnlocked(map) ||
                 Progress.CurrentMapId != map.Id || IsTravelling || Encounter != null || HasPendingBattle)
                 return CommerceFail("Enter the unlocked endless world before saving a run.");
             int bestDepth = Math.Max(Progress.Endless?.BestDepth ?? 0, depth);

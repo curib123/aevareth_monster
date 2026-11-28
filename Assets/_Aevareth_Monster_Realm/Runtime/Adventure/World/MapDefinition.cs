@@ -12,11 +12,11 @@ namespace Aevareth.Adventure
         [TextArea] public string Description;
         public string RequiredWorldId;
         public string RequiredWorldNodeId;
-        [Tooltip("Saved location that completes this campaign chapter. Endless worlds leave this empty.")]
+        [Tooltip("Retained chapter checkpoint. Used for travel and historical save migration.")]
         public string CampaignCompletionNodeId;
         [Tooltip("Optional guardian milestone for the retained exploration content.")]
         public string CampaignGuardianNodeId;
-        [Tooltip("Authored Guardian challenge available during ordinary platformer travel.")]
+        [Tooltip("Authored world boss. Its battle victory contributes to the campaign unlock.")]
         public string GuardianChallengeNodeId;
         public bool IsEndless;
         public MapElement Element;

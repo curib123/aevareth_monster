@@ -708,7 +708,7 @@ namespace Aevareth.UI
         {
             EncounterContext encounter = _session != null ? _session.Encounter : null;
             if (encounter == null) return;
-            if (_session.ScenariosEnabled)
+            if (!string.IsNullOrEmpty(encounter.ScenarioOccurrenceId))
             {
                 ShowScenarioEncounter(encounter);
                 return;

@@ -19,7 +19,7 @@ namespace Aevareth.Adventure
             if (string.IsNullOrWhiteSpace(sourceId)) return false;
             if (string.IsNullOrWhiteSpace(nodeId)) nodeId = "guardian";
             if (Progress.HasStoryFlag(WorldUnlockEarnedFlag(sourceId, nodeId))) return true;
-            nodeId = source?.CampaignGuardianNodeId;
+            nodeId = CampaignBoss(source)?.Id;
             return !string.IsNullOrWhiteSpace(nodeId) && Progress.HasStoryFlag(WorldUnlockEarnedFlag(sourceId, nodeId));
         }
 

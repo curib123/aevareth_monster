@@ -72,6 +72,7 @@ namespace Aevareth.Adventure
             if(session==null||map==null||node==null)return false;
             var activity=session.GetAdventureActivity(map,node);
             if(activity?.Kind==AdventureKind.Camp)return !session.IsAdventureComplete(activity.Id);
+            if(activity==null && session.IsStandaloneGameplayNode(map,node))return session.HasNodeEvent(map,node);
             return FreshEvent(session,map,node);
         }
 

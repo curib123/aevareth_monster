@@ -119,7 +119,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void ChapterMilestonesUnlockTheNextWorldAndExistingPassagesHaveRealLandings()
+        public void CampaignWorldsHaveAnActiveBossAndPassagesHaveRealLandings()
         {
             Assert.That(Map(Order[0]).RequiredWorldId, Is.Empty);
             for (int i = 1; i < Order.Length; i++)
@@ -129,6 +129,10 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(map.RequiredWorldId, Is.EqualTo(previous.Id), map.Id);
                 Assert.That(map.RequiredWorldNodeId, Is.EqualTo(previous.CampaignCompletionNodeId), map.Id);
                 Assert.That(previous.Nodes.Count(node => node.Id == previous.CampaignCompletionNodeId), Is.EqualTo(1), previous.Id);
+                var boss = previous.Nodes.Single(node => node.Id == previous.GuardianChallengeNodeId);
+                Assert.That(boss.Trigger, Is.EqualTo(NodeTrigger.Boss), previous.Id);
+                Assert.That(boss.IsRetired, Is.False, previous.Id);
+                Assert.That(boss.TryGetTrainerTeam(out _, out string error), Is.True, previous.Id + ": " + error);
                 var passage = previous.Nodes.Single(node => node.Id == (i <= 22 ? previous.CampaignCompletionNodeId : "world-passage"));
                 Assert.That(passage.Trigger, Is.EqualTo(NodeTrigger.Portal), previous.Id);
                 Assert.That(passage.TargetWorldId, Is.EqualTo(map.Id), previous.Id);

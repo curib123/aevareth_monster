@@ -11,6 +11,7 @@ namespace Aevareth.Adventure
         {
             var errors = new List<string>();
             if (catalog == null) { errors.Add("The scenario catalog is missing."); return errors; }
+            errors.AddRange(ValidateGameplayObjectives(catalog, null, monsters, commerce));
             if (!catalog.HasValidWorldStories()) errors.Add("World story assets have duplicate identities or invalid world ownership.");
             CheckIds(catalog.Scenarios, row => row?.Id, "quest", errors);
             CheckIds(catalog.ScenarioRewards, row => row?.Id, "reward", errors);
@@ -141,6 +142,9 @@ namespace Aevareth.Adventure
                 CheckEffects(reward.Flags, reward.WorldUnlocks, null, owner, errors);
                 CheckWorldCompletions(null, reward.WorldCompletions, owner, errors);
                 CheckTokens(reward.Achievements, owner + " achievement", errors);
+                foreach (string achievement in reward.Achievements ?? Array.Empty<string>())
+                    if (achievement != null && achievement.StartsWith(WorldProgress.GameplayProofPrefix, StringComparison.Ordinal))
+                        errors.Add(owner + " uses a reserved gameplay proof identity.");
                 CheckTokens(reward.CaptureOpportunities, owner + " capture opportunity", errors);
             }
 
@@ -155,6 +159,105 @@ namespace Aevareth.Adventure
                 CheckReward(ending.RewardId, owner, catalog, errors);
             }
             return errors;
+        }
+
+        /// <summary>Validates world-scoped automatic objectives independently of the scenario opt-in.</summary>
+        public static IReadOnlyList<string> ValidateGameplayObjectives(RealmAdventureCatalog catalog, string worldId = null) =>
+            ValidateGameplayObjectives(catalog, worldId, null, null);
+
+        private static IReadOnlyList<string> ValidateGameplayObjectives(RealmAdventureCatalog catalog, string worldId,
+            MonsterDefinition[] monsters, CommerceCatalog commerce)
+        {
+            var errors = new List<string>();
+            if (catalog == null) { errors.Add("The gameplay objective catalog is missing."); return errors; }
+            foreach (var story in catalog.WorldStories)
+            {
+                if (story == null || worldId != null && story.WorldId != worldId ||
+                    story.GameplayObjectives == null || story.GameplayObjectives.Length == 0) continue;
+                string owner = "Gameplay objectives for " + story.WorldId;
+                if (story.GameplayProgressionVersion != 1) errors.Add(owner + " use an unsupported configuration version.");
+                var map = Array.Find(catalog.Worlds ?? Array.Empty<MapDefinition>(), candidate => candidate != null && candidate.Id == story.WorldId);
+                if (!ValidId(story.WorldId) || map == null) errors.Add(owner + " reference an unknown world.");
+                int worldOwners = 0;
+                foreach (var candidate in catalog.WorldStories)
+                    if (candidate != null && candidate.WorldId == story.WorldId) worldOwners++;
+                if (worldOwners > 1) errors.Add(owner + " have duplicate world assets.");
+
+                CheckIds(story.GameplayObjectives, objective => objective?.Id, owner, errors);
+                var index = new Dictionary<string, GameplayObjectiveDefinition>(StringComparer.Ordinal);
+                var edges = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+                foreach (var objective in story.GameplayObjectives)
+                {
+                    if (objective == null || !ValidId(objective.Id) || index.ContainsKey(objective.Id)) continue;
+                    index.Add(objective.Id, objective);
+                    edges.Add(objective.Id, new List<string>());
+                }
+                foreach (var objective in index.Values)
+                {
+                    string label = owner + "/" + objective.Id;
+                    if (string.IsNullOrWhiteSpace(objective.Title)) errors.Add(label + " needs a title.");
+                    if (!Enum.IsDefined(typeof(GameplayObjectiveKind), objective.Kind)) errors.Add(label + " has an invalid kind.");
+                    CheckTokens(objective.PrerequisiteIds, label + " prerequisite", errors);
+                    foreach (string id in objective.PrerequisiteIds ?? Array.Empty<string>())
+                        CheckGameplayDependency(objective, id, true, label, index, edges, errors);
+
+                    var conditions = objective.Requirements;
+                    if ((conditions?.All?.Length ?? 0) + (conditions?.Any?.Length ?? 0) + (conditions?.None?.Length ?? 0) == 0)
+                        errors.Add(label + " needs at least one completion requirement.");
+                    CheckRequirements(conditions, label, catalog, monsters, commerce, errors);
+                    foreach (var condition in Clauses(conditions))
+                    {
+                        if (!ScenarioConditions.IsValid(condition)) continue;
+                        if (condition.Kind == ScenarioConditionKind.GameplayObjectiveCompleted)
+                            CheckGameplayDependency(objective, condition.Key, Contains(conditions.All, condition), label, index, edges, errors);
+                        else CheckGameplayCondition(condition, map, monsters, label, errors);
+                    }
+
+                    CheckReward(objective.RewardId, label, catalog, errors, story.WorldId);
+                    var reward = catalog.FindScenarioReward(objective.RewardId);
+                    if (reward != null && ((reward.WorldUnlocks?.Length ?? 0) > 0 || (reward.WorldCompletions?.Length ?? 0) > 0))
+                        errors.Add(label + " must leave world unlocks and completions to campaign progression.");
+                }
+                if (HasCycle(edges)) errors.Add(owner + " contain a mandatory prerequisite cycle.");
+            }
+            return errors;
+        }
+
+        private static void CheckGameplayDependency(GameplayObjectiveDefinition objective, string id, bool mandatory, string owner,
+            Dictionary<string, GameplayObjectiveDefinition> index, Dictionary<string, List<string>> edges, List<string> errors)
+        {
+            if (!ValidId(id) || !index.TryGetValue(id, out var dependency))
+            { errors.Add(owner + " requires an unknown objective " + (id ?? "<null>") + " in its own world."); return; }
+            if (id == objective.Id) errors.Add(owner + " references its own completion.");
+            if (objective.Kind == GameplayObjectiveKind.Main && dependency.Kind != GameplayObjectiveKind.Main)
+                errors.Add(owner + " cannot depend on an optional or hidden objective.");
+            if (mandatory) edges[objective.Id].Add(id);
+        }
+
+        private static void CheckGameplayCondition(ScenarioCondition condition, MapDefinition map, MonsterDefinition[] monsters,
+            string owner, List<string> errors)
+        {
+            switch (condition.Kind)
+            {
+                case ScenarioConditionKind.DefeatedMonster:
+                case ScenarioConditionKind.CapturedMonster:
+                case ScenarioConditionKind.ResolvedMonster:
+                    if (monsters != null && Array.Find(monsters,
+                        monster => monster != null && !monster.IsRetired && monster.Id == condition.Key) == null)
+                        errors.Add(owner + " requires an unknown or retired monster " + condition.Key + ".");
+                    break;
+                case ScenarioConditionKind.DefeatedEncounter:
+                case ScenarioConditionKind.OpenedTreasure:
+                case ScenarioConditionKind.DiscoveredLocation:
+                    var node = map == null ? null : Array.Find(map.Nodes ?? Array.Empty<MapNodeDefinition>(),
+                        location => location != null && !location.IsRetired && location.Id == condition.Key);
+                    if (node == null) errors.Add(owner + " requires an unknown or retired location " + condition.Key + ".");
+                    else if (condition.Kind == ScenarioConditionKind.OpenedTreasure && node.Trigger != NodeTrigger.Treasure ||
+                        condition.Kind == ScenarioConditionKind.DefeatedEncounter && node.Trigger != NodeTrigger.Wild &&
+                        node.Trigger != NodeTrigger.Trainer && node.Trigger != NodeTrigger.Boss)
+                        errors.Add(owner + " uses an incompatible location for " + condition.Kind + ": " + condition.Key + ".");
+                    break;
+            }
         }
 
         private static void CheckGraph(ScenarioQuestDefinition quest, RealmAdventureCatalog catalog, MapDefinition[] maps,

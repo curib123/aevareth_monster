@@ -26,6 +26,8 @@ namespace Aevareth.Adventure
                 if (item == null || item.Count <= 0 || string.IsNullOrWhiteSpace(item.ItemId) || commerce == null || commerce.FindItem(item.ItemId) == null) return false;
             foreach (var values in new[] { Flags, Achievements, WorldUnlocks, WorldCompletions, CaptureOpportunities })
                 foreach (string value in values ?? Array.Empty<string>()) if (!WorldProgress.ValidScenarioId(value)) return false;
+            foreach (string achievement in Achievements ?? Array.Empty<string>())
+                if (achievement.StartsWith(WorldProgress.GameplayProofPrefix, StringComparison.Ordinal)) return false;
             foreach (string world in WorldUnlocks ?? Array.Empty<string>()) if (!RealmAdventureCatalog.IsKnownCampaignWorld(world)) return false;
             foreach (string world in WorldCompletions ?? Array.Empty<string>()) if (!RealmAdventureCatalog.IsKnownCampaignWorld(world)) return false;
             return true;

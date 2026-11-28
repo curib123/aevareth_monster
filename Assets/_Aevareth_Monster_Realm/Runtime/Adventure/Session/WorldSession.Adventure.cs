@@ -156,6 +156,7 @@ namespace Aevareth.Adventure
         {
             if(map==null||node==null)return null;_adventureMaps[map.Id]=map;
             if(ScenariosEnabled)return GetScenarioActivity(map,node);
+            if(node.StandaloneGameplay)return null;
             var catalog=AdventureCatalog;var activity=catalog!=null?(!string.IsNullOrWhiteSpace(node.AdventureId)?catalog.FindActivity(node.AdventureId):catalog.FindAt(map.Id,node.Id)):null;
             if(activity==null||activity.MapId!=map.Id||activity.NodeId!=node.Id||catalog.IsRetired(activity))return null;
             return activity.Kind==AdventureKind.Camp||!IsAdventureComplete(activity.Id)?activity:null;

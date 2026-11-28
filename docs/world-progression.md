@@ -1,6 +1,6 @@
 # World progression
 
-`RealmAdventureCatalog.asset` holds the ordered `Worlds` list for the Atlas and campaign. A world's position in that list determines its chapter number. The 24 campaign maps declare their completion locations in `MapDefinition`. The last entry declares itself endless and has no campaign completion location.
+`RealmAdventureCatalog.asset` holds the ordered `Worlds` list for the Atlas and campaign. A world's position in that list determines its chapter number. Each campaign map uses its existing `GuardianChallengeNodeId` to identify the world boss. The last entry declares itself endless.
 
 | Entry | Phase | World | Element |
 | --- | --- | --- | --- |
@@ -32,11 +32,40 @@
 
 ## Campaign and travel
 
-Verdant Reach opens on a fresh save. Finishing a chapter unlocks its successor. On a playable course, using the forward passage records completion and changes worlds in the existing travel transaction. The original Guardian gates still apply when that exploration mode is enabled. Returning to earlier worlds uses their existing saved course checkpoints. Arrival alone never completes a chapter.
+Verdant Reach opens on a fresh save. A battle victory at the chapter's boss and completion of its main gameplay objectives unlock its successor. The Atlas and forward passage read the same unlock rule. The existing course checkpoints and passages handle travel.
 
-All 25 Atlas entries have independent saved platformer courses. Twinfold Confluence's passage completes Chapter 22 and enters Psionic Crystal Nexus. Reaching the Nexus Heart records Chapter 23; reaching the Eclipse Seal records the campaign ending and opens Origin Realm. Their forward passages require these milestones. Arrival alone never grants completion. Back passages land beside the preceding world's forward passage.
+All 25 Atlas entries have independent saved platformer courses. The bosses of Twinfold Confluence, Psionic Crystal Nexus and Eclipse Eternum govern the final three unlocks. The Nexus Heart and Eclipse Seal are course checkpoints. Back passages land beside the preceding world's forward passage.
 
-Save progress uses stable world and location IDs. Existing visits, earned milestones, checkpoints and retained story state survive the reorder. The retired campaign's postgame records remain separate from the Eclipse Eternum milestone. Future narrative can reuse the authored completion points in Chapters 23 and 24.
+Save version 23 retains earlier completion receipts and the access they earned. Old visits and checkpoints retain access to the worlds already reached. The migration leaves battle payouts and completion rewards to their original receipts. The retired campaign's postgame records remain separate from the Eclipse Eternum milestone.
+
+## Gameplay objectives
+
+Add objectives to the existing `RealmWorldStory.GameplayObjectives` array, with
+`GameplayProgressionVersion` set to 1. Give each objective a stable ID within
+its world, a short title and a kind. Main objectives count toward chapter
+completion. Optional and hidden objectives use the same automatic evaluation.
+Use `PrerequisiteIds` for sequential objectives and leave it empty for parallel
+objectives. The existing `ScenarioRequirements` supports `All`, `Any` and
+`None` clauses.
+
+The condition selector includes species defeat, capture or either outcome,
+distinct wild locations resolved, victory at a battle location, chest opening,
+location discovery and another objective's completion. Use one victory clause
+per required trainer, grouped under `All` or `Any`. Use the existing item-count
+condition for collection objectives. An already acquired companion satisfies a
+capture objective. Each wild location contributes one distinct credit across
+replays. Retreats and defeats contribute no battle credit.
+
+Assign an existing reward bundle by ID. Objective rewards, their permanent
+claims and the triggering action share one save transaction. `Tools / Aevareth /
+Validation / Scenario Content` validates gameplay objectives even when
+scenarios are disabled.
+
+Standalone gameplay nodes bind to the existing saved course actors and
+interaction points. Mark new wilds, trainers, bosses and chests with
+`StandaloneGameplay`. Existing standalone wilds and the configured world boss
+also remain available. Story dialogue or a scenario encounter can use an
+explicit binding at a separate location.
 
 ## Endless World
 

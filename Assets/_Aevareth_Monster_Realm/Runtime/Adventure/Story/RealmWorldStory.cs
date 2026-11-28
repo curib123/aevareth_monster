@@ -3,6 +3,17 @@ using UnityEngine;
 
 namespace Aevareth.Adventure
 {
+    public enum GameplayObjectiveKind { Main, Optional, Hidden }
+
+    [Serializable]
+    public sealed class GameplayObjectiveDefinition
+    {
+        public string Id, Title, RewardId;
+        public GameplayObjectiveKind Kind;
+        public ScenarioRequirements Requirements = new ScenarioRequirements();
+        public string[] PrerequisiteIds = Array.Empty<string>();
+    }
+
     /// <summary>Authored story content owned by one world; progress remains in WorldProgress.</summary>
     [CreateAssetMenu(menuName = "Aevareth/World Story", fileName = "WorldStory")]
     public sealed class RealmWorldStory : ScriptableObject
@@ -17,6 +28,8 @@ namespace Aevareth.Adventure
         public ScenarioEncounterDefinition[] ScenarioEncounters = Array.Empty<ScenarioEncounterDefinition>();
         public ScenarioReward[] ScenarioRewards = Array.Empty<ScenarioReward>();
         public ScenarioEndingDefinition[] ScenarioEndings = Array.Empty<ScenarioEndingDefinition>();
+        public int GameplayProgressionVersion = 1;
+        public GameplayObjectiveDefinition[] GameplayObjectives = Array.Empty<GameplayObjectiveDefinition>();
 
         internal static int Revision { get; private set; }
         private void OnValidate() => Revision++;

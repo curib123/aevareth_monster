@@ -41,6 +41,95 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void AutomaticObjectivesValidateWithoutEnablingScenarios()
+        {
+            var map = ScriptableObject.CreateInstance<MapDefinition>();
+            try
+            {
+                map.Id = World;
+                map.Nodes = new[] { new MapNodeDefinition { Id = "chest", Trigger = NodeTrigger.Treasure } };
+                _catalog.Worlds = new[] { map };
+                _world.ScenarioRewards = new[] { new ScenarioReward { Id = "reward", Coins = 10 } };
+                _world.GameplayObjectives = new[]
+                {
+                    new GameplayObjectiveDefinition
+                    {
+                        Id = "find-chest", Title = "Find the chest", RewardId = "reward",
+                        Requirements = new ScenarioRequirements
+                        {
+                            All = new[] { new ScenarioCondition { Kind = ScenarioConditionKind.OpenedTreasure, Key = "chest" } }
+                        }
+                    },
+                    new GameplayObjectiveDefinition
+                    {
+                        Id = "extra", Title = "Find a companion", Kind = GameplayObjectiveKind.Optional,
+                        PrerequisiteIds = new[] { "find-chest" },
+                        Requirements = new ScenarioRequirements
+                        {
+                            Any = new[]
+                            {
+                                new ScenarioCondition { Kind = ScenarioConditionKind.CapturedMonster, Key = "leafkit" },
+                                new ScenarioCondition { Kind = ScenarioConditionKind.DistinctWildEncountersAtLeast, Amount = 2 }
+                            }
+                        }
+                    }
+                };
+                Invalidate();
+                Assert.That(_catalog.ScenariosEnabled, Is.False);
+                Assert.That(ScenarioValidation.ValidateGameplayObjectives(_catalog, World), Is.Empty);
+                Assert.That(ScenarioValidation.Validate(_catalog), Is.Empty);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(map); }
+        }
+
+        [Test]
+        public void InvalidObjectiveConfigurationCannotBlockAnUnrelatedWorld()
+        {
+            var map = ScriptableObject.CreateInstance<MapDefinition>();
+            try
+            {
+                map.Id = World;
+                map.Nodes = new[] { new MapNodeDefinition { Id = "trainer", Trigger = NodeTrigger.Trainer } };
+                _catalog.Worlds = new[] { map };
+                _world.GameplayProgressionVersion = 9;
+                _world.ScenarioRewards = new[]
+                {
+                    new ScenarioReward
+                    {
+                        Id = "reward", MonsterExperience = 10, ExperienceMode = RewardMonsterExperienceMode.Contributors,
+                        WorldUnlocks = new[] { "tideglass-coast" }
+                    }
+                };
+                _world.GameplayObjectives = new[]
+                {
+                    new GameplayObjectiveDefinition
+                    {
+                        Id = "main", Title = "Main", RewardId = "reward",
+                        PrerequisiteIds = new[] { "extra", "missing" },
+                        Requirements = new ScenarioRequirements
+                        {
+                            All = new[] { new ScenarioCondition { Kind = ScenarioConditionKind.OpenedTreasure, Key = "trainer" } }
+                        }
+                    },
+                    new GameplayObjectiveDefinition
+                    {
+                        Id = "extra", Kind = GameplayObjectiveKind.Hidden, PrerequisiteIds = new[] { "main" }
+                    },
+                    new GameplayObjectiveDefinition { Id = "extra" }
+                };
+                Invalidate();
+                string errors = string.Join("\n", ScenarioValidation.ValidateGameplayObjectives(_catalog, World));
+                Assert.That(errors, Does.Contain("unsupported configuration version")
+                    .And.Contain("duplicate").And.Contain("needs a title").And.Contain("needs at least one completion requirement")
+                    .And.Contain("unknown objective missing").And.Contain("mandatory prerequisite cycle")
+                    .And.Contain("cannot depend on an optional or hidden objective").And.Contain("incompatible location")
+                    .And.Contain("without a guaranteed battle result").And.Contain("must leave world unlocks"));
+                Assert.That(ScenarioValidation.ValidateGameplayObjectives(_catalog, "tideglass-coast"), Is.Empty);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(map); }
+        }
+
+        [Test]
         public void ConditionsShareAllAnyNoneSemanticsAndDoNotTreatOldExperienceAsOwnership()
         {
             var progress = new WorldProgress();

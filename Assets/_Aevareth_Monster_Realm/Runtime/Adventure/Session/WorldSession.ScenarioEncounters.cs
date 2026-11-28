@@ -80,9 +80,7 @@ namespace Aevareth.Adventure
         private bool HasScenarioNodeEvent(MapDefinition map, MapNodeDefinition node)
         {
             if (node.Trigger == NodeTrigger.Portal) return true;
-            var quest = GetScenarioQuestAtLocation(map.Id, node.Id);
-            var step = quest != null ? GetActiveScenarioNode(quest.Id) : null;
-            if (step != null && step.Kind != ScenarioNodeKind.Encounter && step.Kind != ScenarioNodeKind.Complete) return true;
+            if (HasScenarioInteraction(map, node)) return true;
             if (!string.IsNullOrEmpty(node.ScenarioEncounterId))
             {
                 var definition = ScenarioEncounterFor(map, node);
@@ -92,6 +90,16 @@ namespace Aevareth.Adventure
             }
             return false;
         }
+
+        private bool HasScenarioInteraction(MapDefinition map, MapNodeDefinition node)
+        {
+            var quest = GetScenarioQuestAtLocation(map.Id, node.Id);
+            var step = quest != null ? GetActiveScenarioNode(quest.Id) : null;
+            return step != null && step.Kind != ScenarioNodeKind.Encounter && step.Kind != ScenarioNodeKind.Complete;
+        }
+
+        private bool ScenarioOwnsNode(MapDefinition map, MapNodeDefinition node) =>
+            ScenariosEnabled && (!string.IsNullOrEmpty(node.ScenarioEncounterId) || HasScenarioInteraction(map, node));
 
         private NodeVisitResult VisitScenarioNode(MapDefinition map, MapNodeDefinition node)
         {
