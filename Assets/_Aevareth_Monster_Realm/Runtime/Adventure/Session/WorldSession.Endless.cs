@@ -19,8 +19,11 @@ namespace Aevareth.Adventure
         private int EndlessRunSeed(MapDefinition map) => Progress.Endless?.RunSeed ?? SkillLearning.Seed(Progress.SkillSeed, map.Id);
 
         private int EndlessSeed(MapDefinition map, MapNodeDefinition node, string purpose) =>
+            EndlessSeed(map, node, purpose, EncounterGeneration(map, node));
+
+        private int EndlessSeed(MapDefinition map, MapNodeDefinition node, string purpose, int generation) =>
             SkillLearning.Seed(EndlessRunSeed(map), WorldProgress.NodeKey(map.Id, node.Id) + "/endless/" +
-                EncounterGeneration(map, node).ToString(CultureInfo.InvariantCulture) + "/" + purpose);
+                generation.ToString(CultureInfo.InvariantCulture) + "/" + purpose);
 
         private string EndlessOccurrenceId(MapDefinition map) =>
             EndlessRunSeed(map).ToString(CultureInfo.InvariantCulture) + ":" + EndlessDepth.ToString(CultureInfo.InvariantCulture);
@@ -32,8 +35,11 @@ namespace Aevareth.Adventure
 
         private bool EndlessSiteOffered(MapDefinition map, MapNodeDefinition node) =>
             node.Trigger == NodeTrigger.Boss || node.EndlessMinimumDepth <= EndlessDepth &&
-                (node.EndlessSpawnChancePercent == 100 ||
-                    new Random(EndlessSeed(map, node, "availability")).Next(100) < node.EndlessSpawnChancePercent);
+                PassesEndlessOfferRoll(map, node, EncounterGeneration(map, node));
+
+        private bool PassesEndlessOfferRoll(MapDefinition map, MapNodeDefinition node, int generation) =>
+            node.EndlessSpawnChancePercent == 100 ||
+            new Random(EndlessSeed(map, node, "availability", generation)).Next(100) < node.EndlessSpawnChancePercent;
 
         private bool CanOfferEndlessSlot(MapDefinition map, MapNodeDefinition node) =>
             IsEndlessSlot(map, node) && CampaignWorldIndex(map) >= 0 &&

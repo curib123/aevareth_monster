@@ -28,9 +28,13 @@ namespace Aevareth.Tests.EditMode
             var cooldown = Node("timed-cache", NodeTrigger.Treasure, PostgameRegenerationPolicy.Cooldown);
             cooldown.RespawnCooldownSeconds = 60;
             var unresolved = Node("stable-wild", NodeTrigger.Wild, PostgameRegenerationPolicy.WorldRevisit);
+            // Seed 41 produces absent/present rolls for 6 and 11, and present/absent/present for 10.
+            var optionalRevisit = Optional("optional-wild-6", NodeTrigger.Wild, PostgameRegenerationPolicy.WorldRevisit);
+            var optionalCooldown = Optional("optional-wild-10", NodeTrigger.Treasure, PostgameRegenerationPolicy.Cooldown);
+            var unvisitedCooldown = Optional("optional-wild-11", NodeTrigger.Wild, PostgameRegenerationPolicy.Cooldown);
             first.Id = "fixture-first";
             first.Nodes = new[] { new MapNodeDefinition { Id = "arrival" }, new MapNodeDefinition { Id = "campaign-stop" },
-                revisit, cooldown, unresolved };
+                revisit, cooldown, unresolved, optionalRevisit, optionalCooldown, unvisitedCooldown };
             first.EncounterPool = new[] { species };
             second.Id = "fixture-second";
             second.Nodes = new[] { new MapNodeDefinition { Id = "arrival" } };
@@ -54,16 +58,22 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(session.TryEnterWorld(first), Is.True, session.LastError);
                 Assert.That(session.Progress.GetCurrentNodeId(first.Id), Is.EqualTo("arrival"));
                 Assert.That(session.TryGetWildEncounterPreview(first, unresolved, out var wild, out int level, out int stage), Is.True);
+                Assert.That(session.HasNodeEvent(first, optionalRevisit), Is.False);
+                Assert.That(session.HasNodeEvent(first, unvisitedCooldown), Is.False);
+                Assert.That(session.HasNodeEvent(first, optionalCooldown), Is.True);
                 OpenChest(session, revisit);
                 OpenChest(session, cooldown);
+                OpenChest(session, optionalCooldown);
                 int claimedCoins = session.Progress.Coins;
                 session = Open();
                 Assert.That(session.HasNodeEvent(first, revisit) || session.HasNodeEvent(first, cooldown), Is.False);
                 Assert.That(session.TryEnterWorld(first), Is.True, session.LastError);
                 Assert.That(session.GetPostgameWorldGeneration(first), Is.Zero);
+                Assert.That(session.HasNodeEvent(first, optionalRevisit), Is.False, "Same-world entry preserves the unoffered generation.");
                 Assert.That(session.TryEnterWorld(second), Is.True, session.LastError);
                 Assert.That(session.TryEnterWorld(first), Is.True, session.LastError);
                 Assert.That(session.HasNodeEvent(first, revisit), Is.True);
+                Assert.That(session.HasNodeEvent(first, optionalRevisit), Is.True, "A real revisit can retry the absent optional slot.");
                 Assert.That(session.HasNodeEvent(first, cooldown), Is.False);
                 Assert.That(session.GetPostgameWorldGeneration(first), Is.EqualTo(1));
                 Assert.That(session.GetPostgameWorldGeneration(second), Is.Zero);
@@ -73,19 +83,25 @@ namespace Aevareth.Tests.EditMode
 
                 utc = utc.AddSeconds(61);
                 Assert.That(session.HasNodeEvent(first, cooldown), Is.True);
+                Assert.That(session.HasNodeEvent(first, unvisitedCooldown), Is.True, "An initially absent slot can mature on cooldown alone.");
+                Assert.That(session.HasNodeEvent(first, optionalCooldown), Is.False, "The first timed retry remains absent.");
                 Assert.That(session.GetPostgameWorldGeneration(first), Is.EqualTo(1), "A read does not reset the stored chest.");
                 OpenChest(session, cooldown);
                 Assert.That(session.GetPostgameWorldGeneration(first), Is.EqualTo(2));
                 Assert.That(session.Progress.Coins, Is.EqualTo(claimedCoins + cooldown.RewardCoins));
+                utc = utc.AddSeconds(60);
+                Assert.That(session.HasNodeEvent(first, optionalCooldown), Is.True, "The next timed retry makes this slot available.");
+                OpenChest(session, optionalCooldown);
+                Assert.That(session.Progress.Coins, Is.EqualTo(claimedCoins + cooldown.RewardCoins + optionalCooldown.RewardCoins));
                 session = Open();
-                Assert.That(session.HasNodeEvent(first, cooldown), Is.False);
-                Assert.That(session.Progress.GetCurrentNodeId(first.Id), Is.EqualTo(cooldown.Id));
+                Assert.That(session.HasNodeEvent(first, optionalCooldown), Is.False);
+                Assert.That(session.Progress.GetCurrentNodeId(first.Id), Is.EqualTo(optionalCooldown.Id));
                 Assert.That(session.TryLeavePostgameAdventure(first), Is.True, session.LastError);
                 Assert.That(session.Progress.GetCurrentNodeId(first.Id), Is.EqualTo("campaign-stop"));
                 Assert.That(session.TryEnterWorld(origin), Is.True, session.LastError);
                 Assert.That(session.TryEnterWorld(first), Is.True, session.LastError);
-                Assert.That(session.Progress.GetCurrentNodeId(first.Id), Is.EqualTo(cooldown.Id));
-                Assert.That(session.HasNodeEvent(first, cooldown), Is.False);
+                Assert.That(session.Progress.GetCurrentNodeId(first.Id), Is.EqualTo(optionalCooldown.Id));
+                Assert.That(session.HasNodeEvent(first, optionalCooldown), Is.False);
                 Assert.That(session.Progress.GetCampaignCheckpointId(first.Id), Is.EqualTo("campaign-stop"));
             }
             finally
@@ -117,6 +133,14 @@ namespace Aevareth.Tests.EditMode
                 Id = id, Trigger = trigger, StandaloneGameplay = true, PostgameGameplay = true,
                 PostgameRegeneration = policy, RewardCoins = 27
             };
+
+            static MapNodeDefinition Optional(string id, NodeTrigger trigger, PostgameRegenerationPolicy policy)
+            {
+                var node = Node(id, trigger, policy);
+                node.EndlessSpawnChancePercent = 80;
+                node.RespawnCooldownSeconds = 60;
+                return node;
+            }
         }
     }
 }

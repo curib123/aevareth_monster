@@ -128,6 +128,7 @@ namespace Aevareth.Adventure
         [SerializeField] private string checkpointId;
         [SerializeField] private int generation;
         [SerializeField] private int initialChallengeDepth;
+        [SerializeField] private long initialVisitUtcTicks;
         [SerializeField] private PostgameSlotProgress[] slots;
         [SerializeField] private int objectiveRound;
         [SerializeField] private bool objectiveClaimed;
@@ -136,6 +137,7 @@ namespace Aevareth.Adventure
         internal string WorldId => worldId;
         internal string CheckpointId => checkpointId ?? string.Empty;
         internal int Generation => generation;
+        internal long InitialVisitUtcTicks => initialVisitUtcTicks;
         internal int ObjectiveRound => objectiveRound;
         internal bool ObjectiveClaimed => objectiveClaimed;
         internal bool HasObjectiveSlot(string slotId) => objectiveSlots != null && Array.IndexOf(objectiveSlots, slotId) >= 0;
@@ -153,20 +155,21 @@ namespace Aevareth.Adventure
             new PostgameWorldProgress(worldId, nodeId, nextGeneration, nextSlots)
             {
                 objectiveRound = this.objectiveRound, objectiveClaimed = this.objectiveClaimed, objectiveSlots = this.objectiveSlots,
-                initialChallengeDepth = this.initialChallengeDepth
+                initialChallengeDepth = this.initialChallengeDepth, initialVisitUtcTicks = this.initialVisitUtcTicks
             };
 
         internal PostgameWorldProgress WithCheckpoint(string nodeId) => Copy(nodeId, generation, slots);
 
-        internal PostgameWorldProgress WithInitialChallengeDepth(int depth)
+        internal PostgameWorldProgress WithInitialVisit(int depth, long utcTicks)
         {
             var copy = Copy(checkpointId, generation, slots);
-            copy.initialChallengeDepth = depth;
+            if (string.IsNullOrEmpty(checkpointId)) copy.initialChallengeDepth = depth;
+            copy.initialVisitUtcTicks = utcTicks;
             return copy;
         }
 
-        internal PostgameWorldProgress AdvanceGeneration() =>
-            Copy(checkpointId, generation + 1, slots);
+        internal PostgameWorldProgress AdvanceGeneration(int latestSlotGeneration) =>
+            Copy(checkpointId, Math.Max(generation + 1, latestSlotGeneration), slots);
 
         internal PostgameWorldProgress RecordObjectiveSlot(string slotId)
         {
@@ -216,14 +219,16 @@ namespace Aevareth.Adventure
             get
             {
                 if (!WorldProgress.ValidScenarioId(worldId) || !WorldProgress.ValidScenarioId(checkpointId, true) ||
-                    generation < 0 || objectiveRound < 0 || initialChallengeDepth < 0) return false;
+                    generation < 0 || objectiveRound < 0 || initialChallengeDepth < 0 ||
+                    initialVisitUtcTicks < 0 || initialVisitUtcTicks > DateTime.MaxValue.Ticks) return false;
                 var seen = new HashSet<string>(StringComparer.Ordinal);
                 foreach (string slotId in objectiveSlots ?? Array.Empty<string>())
                     if (!WorldProgress.ValidScenarioId(slotId) || !seen.Add(slotId)) return false;
                 seen.Clear();
                 foreach (var slot in slots ?? Array.Empty<PostgameSlotProgress>())
                     if (!WorldProgress.ValidScenarioId(slot.slotId) || !seen.Add(slot.slotId) ||
-                        slot.generation < 0 || slot.generation > generation || slot.challengeDepth < 0 ||
+                        slot.generation < 0 || slot.generation > generation || slot.challengeDepth < 0 || slot.nextChallengeDepth < 0 ||
+                        slot.generationUtcTicks < 0 || slot.generationUtcTicks > DateTime.MaxValue.Ticks ||
                         slot.resolvedAtUtcTicks < 0 || slot.resolvedAtUtcTicks > DateTime.MaxValue.Ticks) return false;
                 return true;
             }
@@ -235,6 +240,8 @@ namespace Aevareth.Adventure
     {
         public string slotId;
         public int generation, challengeDepth;
+        public int nextChallengeDepth;
+        public long generationUtcTicks;
         public long resolvedAtUtcTicks;
         public bool Resolved => resolvedAtUtcTicks > 0;
     }

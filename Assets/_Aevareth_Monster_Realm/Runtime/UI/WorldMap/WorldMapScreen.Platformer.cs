@@ -540,8 +540,12 @@ namespace Aevareth.UI
         {
             if (_session == null || _currentMap == null || _currentMap.Id != worldId) return false;
             var node = FindNode(locationId);
-            return node?.Trigger == NodeTrigger.Treasure && WorldSession.IsGameplayLocationCompleted(_session.Progress, _currentMap, node);
+            return node?.Trigger == NodeTrigger.Treasure && TreasureUnavailable(node);
         }
+
+        private bool TreasureUnavailable(MapNodeDefinition node) => _session.IsEndlessGameplayLocation(_currentMap, node)
+            ? !_session.HasNodeEvent(_currentMap, node)
+            : WorldSession.IsGameplayLocationCompleted(_session.Progress, _currentMap, node);
 
         /// <summary>Opens the existing treasure event and reports only rewards committed by its save transaction.</summary>
         public bool TryCollectPlatformerTreasure(string locationId, out bool collected, out string title, out string rewards)
@@ -557,7 +561,7 @@ namespace Aevareth.UI
             var node = FindNode(locationId);
             if (node == null || node.Trigger != NodeTrigger.Treasure) return false;
             var before = _session.Progress;
-            bool wasComplete = WorldSession.IsGameplayLocationCompleted(before, _currentMap, node);
+            bool wasComplete = TreasureUnavailable(node);
             int coins = before.Coins;
             if (!TryEnterPlatformerLocation(locationId) || !WorldSession.IsGameplayLocationCompleted(_session.Progress, _currentMap, node))
                 return false;

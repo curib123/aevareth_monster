@@ -72,28 +72,49 @@ namespace Aevareth.Adventure
                 updated.Endless = previous.SetPostgameMode(true, returnWorld, worlds);
             }
             var entering = updated.Endless?.PostgameActive == true && !map.IsEndless ? updated.Endless.GetPostgameWorld(map.Id) : null;
-            if (entering != null && string.IsNullOrEmpty(entering.CheckpointId))
-                updated.Endless = updated.Endless.WithPostgameWorld(entering.WithInitialChallengeDepth(updated.Endless.Depth));
-            if (activate && updated.Endless?.PostgameActive == true && !string.IsNullOrEmpty(from) && from != map.Id && !map.IsEndless)
+            if (entering != null && entering.InitialVisitUtcTicks == 0)
+                updated.Endless = updated.Endless.WithPostgameWorld(
+                    entering.WithInitialVisit(updated.Endless.Depth, Math.Max(1L, EncounterUtcNow)));
+            if (activate && !string.IsNullOrEmpty(entering?.CheckpointId) && !string.IsNullOrEmpty(from) && from != map.Id)
                 RegeneratePostgameWorld(updated, map, PostgameRegenerationPolicy.WorldRevisit, updated.Endless.Depth);
         }
 
-        private PostgameSlotProgress EffectivePostgameSlot(MapDefinition map, MapNodeDefinition node)
+        private PostgameSlotProgress EffectivePostgameSlot(MapDefinition map, MapNodeDefinition node) =>
+            EffectivePostgameSlot(map, node, Progress.Endless.GetPostgameWorld(map.Id), EncounterUtcNow, out _);
+
+        private PostgameSlotProgress EffectivePostgameSlot(MapDefinition map, MapNodeDefinition node, PostgameWorldProgress world,
+            long now, out long nextCheck)
         {
-            var world = Progress.Endless.GetPostgameWorld(map.Id);
             var slot = world.GetSlot(node.Id);
-            long deadline = PostgameCooldownDeadline(node, slot);
-            if (world.Generation == int.MaxValue || deadline == 0 || EncounterUtcNow < deadline) return slot;
-            return FreshPostgameSlot(node, slot.generation + 1, EndlessDepth);
+            nextCheck = 0;
+            if (world.Generation == int.MaxValue || (node.PostgameRegeneration & PostgameRegenerationPolicy.Cooldown) == 0 ||
+                node.RespawnCooldownSeconds <= 0 || node.EndlessMinimumDepth > EndlessDepth ||
+                node.EndlessSpawnChancePercent <= 0 || (!slot.Resolved && !WasAbsentPostgameOffer(map, node, slot))) return slot;
+
+            long anchor = slot.Resolved ? slot.resolvedAtUtcTicks :
+                slot.generationUtcTicks > 0 ? slot.generationUtcTicks : world.InitialVisitUtcTicks;
+            if (anchor == 0 || anchor == DateTime.MaxValue.Ticks) return slot;
+            long period = node.RespawnCooldownSeconds * TimeSpan.TicksPerSecond;
+            long elapsed = Math.Min((long)int.MaxValue - slot.generation, Math.Max(0L, now - anchor) / period);
+            // A visible cooldown offer remains the first successful roll, even after more time passes.
+            for (long cycle = 1; cycle <= elapsed; cycle++)
+            {
+                int generation = (int)(slot.generation + cycle);
+                if (PassesEndlessOfferRoll(map, node, generation))
+                    return FreshPostgameSlot(node, generation, Math.Max(slot.challengeDepth, slot.nextChallengeDepth), anchor + cycle * period);
+            }
+            if (slot.generation + elapsed < int.MaxValue && now < DateTime.MaxValue.Ticks)
+                nextCheck = Math.Min(DateTime.MaxValue.Ticks, anchor + (elapsed + 1) * period);
+            return slot;
         }
 
-        private static long PostgameCooldownDeadline(MapNodeDefinition node, PostgameSlotProgress slot) =>
-            !slot.Resolved || (node.PostgameRegeneration & PostgameRegenerationPolicy.Cooldown) == 0 || node.RespawnCooldownSeconds <= 0
-                ? 0 : Math.Min(DateTime.MaxValue.Ticks,
-                    slot.resolvedAtUtcTicks + node.RespawnCooldownSeconds * TimeSpan.TicksPerSecond);
+        private bool WasAbsentPostgameOffer(MapDefinition map, MapNodeDefinition node, PostgameSlotProgress slot) =>
+            node.Trigger != NodeTrigger.Boss && node.EndlessMinimumDepth <= EndlessDepth &&
+            node.EndlessSpawnChancePercent > 0 && node.EndlessSpawnChancePercent < 100 &&
+            !PassesEndlessOfferRoll(map, node, slot.generation);
 
-        private static PostgameSlotProgress FreshPostgameSlot(MapNodeDefinition node, int generation, int depth) =>
-            new PostgameSlotProgress { slotId = node.Id, generation = generation, challengeDepth = depth };
+        private static PostgameSlotProgress FreshPostgameSlot(MapNodeDefinition node, int generation, int depth, long utcTicks) =>
+            new PostgameSlotProgress { slotId = node.Id, generation = generation, challengeDepth = depth, generationUtcTicks = utcTicks };
 
         private bool PreparePostgameInteraction(MapDefinition map, MapNodeDefinition node)
         {
@@ -103,7 +124,7 @@ namespace Aevareth.Adventure
             var next = EffectivePostgameSlot(map, node);
             if (old.generation == next.generation) return true;
             var updated = Progress.Copy();
-            updated.Endless = updated.Endless.WithPostgameWorld(world.WithSlot(next).AdvanceGeneration());
+            updated.Endless = updated.Endless.WithPostgameWorld(world.WithSlot(next).AdvanceGeneration(next.generation));
             if (!TrySave(updated)) return false;
             Progress = updated;
             return true;
@@ -125,15 +146,23 @@ namespace Aevareth.Adventure
             var world = updated.Endless?.GetPostgameWorld(map.Id);
             if (world == null || world.Generation == int.MaxValue) return;
             var initial = world;
+            int latestSlotGeneration = 0;
+            long now = Math.Max(1L, EncounterUtcNow);
             foreach (var node in map.Nodes ?? Array.Empty<MapNodeDefinition>())
             {
                 if (!IsRegionalPostgameSlot(updated, map, node) || node.IsRetired || !WorldProgress.ValidScenarioId(node.Id) || node.Id == exceptSlot ||
                     (node.PostgameRegeneration & trigger) == 0) continue;
                 var slot = world.GetSlot(node.Id);
-                if (!slot.Resolved) continue;
-                world = world.WithSlot(FreshPostgameSlot(node, slot.generation + 1, challengeDepth));
+                var refreshed = EffectivePostgameSlot(map, node, world, now, out _);
+                if (refreshed.generation == slot.generation)
+                {
+                    if (!slot.Resolved && !WasAbsentPostgameOffer(map, node, slot)) continue;
+                    refreshed = FreshPostgameSlot(node, slot.generation + 1, challengeDepth, now);
+                }
+                latestSlotGeneration = Math.Max(latestSlotGeneration, refreshed.generation);
+                world = world.WithSlot(refreshed);
             }
-            if (!ReferenceEquals(initial, world)) world = world.AdvanceGeneration();
+            if (!ReferenceEquals(initial, world)) world = world.AdvanceGeneration(latestSlotGeneration);
             if ((trigger & (PostgameRegenerationPolicy.Convergence | PostgameRegenerationPolicy.Milestone)) != 0)
                 world = world.NextObjectiveRound();
             if (!ReferenceEquals(initial, world)) updated.Endless = updated.Endless.WithPostgameWorld(world);
@@ -147,7 +176,7 @@ namespace Aevareth.Adventure
             foreach (var node in map.Nodes ?? Array.Empty<MapNodeDefinition>())
             {
                 if (!IsRegionalPostgameSlot(Progress, map, node) || node.IsRetired) continue;
-                long deadline = PostgameCooldownDeadline(node, world.GetSlot(node.Id));
+                EffectivePostgameSlot(map, node, world, now, out long deadline);
                 if (deadline > now && (next == 0 || deadline < next)) next = deadline;
             }
             return next;
@@ -160,6 +189,7 @@ namespace Aevareth.Adventure
             var slot = world.GetSlot(node.Id);
             if (slot.Resolved) return;
             slot.resolvedAtUtcTicks = Math.Max(1L, EncounterUtcNow);
+            slot.nextChallengeDepth = EndlessDepth;
             updated.Endless = updated.Endless.WithPostgameWorld(world.WithSlot(slot).RecordObjectiveSlot(node.Id));
             GrantEndlessSlotRewards(updated, map, node, coins, treasure, crystals);
             if (node.Trigger == NodeTrigger.Boss)
