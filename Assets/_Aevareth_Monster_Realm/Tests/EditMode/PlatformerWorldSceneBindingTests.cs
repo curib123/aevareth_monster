@@ -126,6 +126,19 @@ namespace Aevareth.Tests.EditMode
                     // valid (AGENTS.md). Every physical point must still name a real node once, and entry and passages remain.
                     Assert.That(pointLocations, Is.Unique, path + " must name each location once, including alternative locations.");
                     Assert.That(pointLocations, Is.SubsetOf(map.Nodes.Select(n => n.Id)), path + " has a location that is not on its map.");
+                    if (!map.IsEndless)
+                    {
+                        var catalog = RealmAdventureCatalog.Load();
+                        int chapter = System.Array.IndexOf(catalog.Worlds, map) + 1;
+                        var budget = GameBalance.Current.CampaignPopulationFor(chapter, map);
+                        var active = map.Nodes.Where(node => !node.IsRetired && (node.StandaloneGameplay || node.StandaloneWildEncounter) &&
+                            view.SupportsLocation(worldId, node.Id)).ToArray();
+                        Assert.That(active.Count(node => node.Trigger == NodeTrigger.Wild && !node.RequiresCapture), Is.EqualTo(budget.WildCount), path);
+                        Assert.That(active.Count(node => node.Trigger == NodeTrigger.Trainer), Is.EqualTo(budget.TrainerCount), path);
+                        Assert.That(active.Count(node => node.Trigger == NodeTrigger.Treasure), Is.EqualTo(budget.ChestCount), path);
+                        Assert.That(active.Where(node => node.Trigger == NodeTrigger.Wild).All(node => node.HasValidWildFormConfiguration), Is.True, path);
+                        Assert.That(ScenarioValidation.ValidateGameplayObjectives(catalog, worldId), Is.Empty, path);
+                    }
                     foreach (var kept in map.Nodes.Take(1).Concat(map.Nodes.Where(n => n.Trigger == NodeTrigger.Portal)))
                         Assert.That(view.SupportsLocation(worldId, kept.Id), Is.True, worldId + "/" + kept.Id + " (entry or passage) must stay authored.");
                     var controls = fields.FindProperty("_controls").objectReferenceValue as PlatformerTouchControls;
@@ -133,21 +146,16 @@ namespace Aevareth.Tests.EditMode
                     var tapTargets = new SerializedObject(controls).FindProperty("_tapTargets");
                     Assert.That(sceneOnly, Is.EquivalentTo(map.Nodes.Where(n => view.SupportsLocation(worldId, n.Id) && !template.SupportsLocation(worldId, n.Id)).Select(n => n.Id)),
                         worldId + " cold entry must register exactly the scene-owned overrides.");
-                    if (worldId == "verdant-reach")
-                    {
-                        var coldEntry = typeof(WorldMapScreen).GetMethod("CanEnterPlatformerWorldAt", BindingFlags.Instance | BindingFlags.NonPublic);
-                        foreach (var node in map.Nodes.Where(node => node.StandaloneGameplay))
-                            Assert.That(coldEntry.Invoke(owner, new object[] { map, node.Id }), Is.True,
-                                node.Id + " must be restorable before the course has loaded.");
-                        Assert.That(coldEntry.Invoke(owner, new object[] { map, "future-unauthored-checkpoint" }), Is.False);
-                    }
+                    var coldEntry = typeof(WorldMapScreen).GetMethod("CanEnterPlatformerWorldAt", BindingFlags.Instance | BindingFlags.NonPublic);
+                    foreach (string id in sceneOnly)
+                        Assert.That(coldEntry.Invoke(owner, new object[] { map, id }), Is.True,
+                            worldId + "/" + id + " must be restorable before the course has loaded.");
+                    Assert.That(coldEntry.Invoke(owner, new object[] { map, "future-unauthored-checkpoint" }), Is.False);
                     foreach (var node in map.Nodes.Where(n => view.SupportsLocation(worldId, n.Id)))
                     {
                         string context = worldId + "/" + node.Id;
-                        // Verdant owns its story presenter and additive discoveries in the saved scene.
-                        // Generated worlds own the same content in their registered course prefab.
-                        if (worldId != "verdant-reach")
-                            Assert.That(template.SupportsLocation(worldId, node.Id), Is.True, context + " is absent from the saved template.");
+                        Assert.That(template.SupportsLocation(worldId, node.Id) || sceneOnly.Contains(node.Id), Is.True,
+                            context + " needs a registered checkpoint in its template or saved scene.");
                         Assert.That(view.SupportsLocation(worldId, node.Id), Is.True, context + " is absent from the saved scene.");
                         var matching = points.Where(point => point.Matches(worldId, node.Id)).ToArray();
                         Assert.That(matching.Length, Is.EqualTo(1), context + " needs one unambiguous checkpoint.");

@@ -15,12 +15,18 @@ MonoBehaviour:
   Id: eclipse-eternum
   DisplayName: Eclipse Eternum
   Subtitle: Radiant sanctuaries and shadow beneath an eclipse.
-  Description:
+  Description: 
   RequiredWorldId: psionic-crystal-nexus
   RequiredWorldNodeId: campaign-completion
   CampaignCompletionNodeId: campaign-completion
-  CampaignGuardianNodeId:
+  CampaignGuardianNodeId: 
+  GuardianChallengeNodeId: guardian
   IsEndless: 0
+  OverrideGameplayPopulation: 1
+  GameplayPopulationOverride:
+    WildCount: 33
+    TrainerCount: 8
+    ChestCount: 5
   Element: 17
   ConvergingElements: 0600000007000000
   Accent: {r: 0.9, g: 0.63, b: 0.33, a: 1}
@@ -44,6 +50,12 @@ MonoBehaviour:
     Position: {x: 0.05, y: 0.5}
     FieldPosition: {x: 0.05, y: 0.5}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -54,38 +66,48 @@ MonoBehaviour:
     - passage-next-landing
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
-    EventId:
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: campaign-completion
     Title: Eclipse Seal
     Position: {x: 0.9, y: 0.5}
     FieldPosition: {x: 0.9, y: 0.5}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -96,38 +118,48 @@ MonoBehaviour:
     - passage-next-landing
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
-    EventId:
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: passage-back
     Title: Psionic Crystal Nexus
     Position: {x: 0.02, y: 0.5}
     FieldPosition: {x: 0.02, y: 0.5}
     Trigger: 6
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -138,38 +170,48 @@ MonoBehaviour:
     - passage-next-landing
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
-    EventId:
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
     TargetWorldId: psionic-crystal-nexus
     TargetNodeId: passage-next-landing
-    Speaker:
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: world-passage
     Title: 'Aevareth: Origin Realm'
     Position: {x: 0.98, y: 0.5}
     FieldPosition: {x: 0.98, y: 0.5}
     Trigger: 6
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds:
@@ -181,38 +223,48 @@ MonoBehaviour:
     - passage-next-landing
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
-    EventId:
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
     TargetWorldId: aevareth-origin-realm
     TargetNodeId: arrival
-    Speaker:
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: passage-next-landing
     Title: Passage landing
     Position: {x: 0.96, y: 0.5}
     FieldPosition: {x: 0.96, y: 0.5}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -223,44 +275,56 @@ MonoBehaviour:
     - world-passage
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
-    EventId:
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: guardian
     Title: Duskip Challenge
     Position: {x: 0.88, y: 0.5}
     FieldPosition: {x: 0.88, y: 0.5}
     Trigger: 4
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -277,9 +341,11 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
     WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
     Level: 100
     AdventureId: 
@@ -287,43 +353,51 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: habitat-eclipsedrake
     Title: Nocto Habitat
     Position: {x: 0.19741848, y: 0.5}
     FieldPosition: {x: 0.19741848, y: 0.5}
     Trigger: 3
     IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
     EventId: eclipse-eternum/habitat-eclipsedrake
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 95
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -335,36 +409,44 @@ MonoBehaviour:
     FieldPosition: {x: 0.2414402, y: 0.5}
     Trigger: 3
     IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
     EventId: eclipse-eternum/habitat-umbrahale
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 96
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -376,36 +458,44 @@ MonoBehaviour:
     FieldPosition: {x: 0.37812498, y: 0.5}
     Trigger: 3
     IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
     EventId: eclipse-eternum/habitat-duskphinx
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 97
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -417,36 +507,44 @@ MonoBehaviour:
     FieldPosition: {x: 0.5254076, y: 0.5}
     Trigger: 3
     IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
     EventId: eclipse-eternum/habitat-novarook
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 98
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -458,36 +556,2288 @@ MonoBehaviour:
     FieldPosition: {x: 0.5846467, y: 0.5}
     Trigger: 3
     IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
     EventId: eclipse-eternum/habitat-mooncoil
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 99
-    AdventureId:
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-001
+    Title: Eclipse Vanguard
+    Position: {x: 0.0625, y: 0.5}
+    FieldPosition: {x: 0.0625, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 66
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-trainer-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
+      Level: 97
+    - Monster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
+      Level: 98
+    - Monster: {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+      Level: 99
+    - Monster: {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+      Level: 100
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 97
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-001
+    Title: Treasure Chest
+    Position: {x: 0.1, y: 0.5}
+    FieldPosition: {x: 0.1, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 0789b66bde7cd2749a0b40b291927b44, type: 2}
+    EventId: eclipse-eternum/gameplay-chest-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-001
+    Title: Solafo
+    Position: {x: 0.16666667, y: 0.5}
+    FieldPosition: {x: 0.16666667, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 95
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-002
+    Title: Trail Trainer
+    Position: {x: 0.1875, y: 0.5}
+    FieldPosition: {x: 0.1875, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 66
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-trainer-002
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+      Level: 97
+    - Monster: {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+      Level: 98
+    - Monster: {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+      Level: 99
+    - Monster: {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+      Level: 100
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 97
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 1
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-002
+    Title: Nocto
+    Position: {x: 0.1969697, y: 0.5}
+    FieldPosition: {x: 0.1969697, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-002
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    GuaranteedWildEvolutionStage: 2
+    ScenarioEncounterId: 
+    Level: 96
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-003
+    Title: Luneti
+    Position: {x: 0.22727273, y: 0.5}
+    FieldPosition: {x: 0.22727273, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-003
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    GuaranteedWildEvolutionStage: 3
+    ScenarioEncounterId: 
+    Level: 97
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-004
+    Title: Vesperi
+    Position: {x: 0.25757575, y: 0.5}
+    FieldPosition: {x: 0.25757575, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-004
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 98
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-005
+    Title: Duskip
+    Position: {x: 0.28787878, y: 0.5}
+    FieldPosition: {x: 0.28787878, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 3
+    RespawnCooldownSeconds: 120
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-005
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    GuaranteedWildEvolutionStage: 2
+    ScenarioEncounterId: 
+    Level: 99
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-002
+    Title: Treasure Chest
+    Position: {x: 0.3, y: 0.5}
+    FieldPosition: {x: 0.3, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All:
+      - Kind: 17
+        Key: 
+        Value: 
+        Amount: 2
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 0789b66bde7cd2749a0b40b291927b44, type: 2}
+    EventId: eclipse-eternum/gameplay-chest-002
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-003
+    Title: Sparring Trainer
+    Position: {x: 0.3125, y: 0.5}
+    FieldPosition: {x: 0.3125, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 4
+    RespawnCooldownSeconds: 0
+    RewardCoins: 66
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-trainer-003
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+      Level: 98
+    - Monster: {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+      Level: 99
+    - Monster: {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+      Level: 100
+    - Monster: {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+      Level: 100
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 98
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 2
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-006
+    Title: Solafo
+    Position: {x: 0.3181818, y: 0.5}
+    FieldPosition: {x: 0.3181818, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-006
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    GuaranteedWildEvolutionStage: 2
+    ScenarioEncounterId: 
+    Level: 100
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-007
+    Title: Nocto
+    Position: {x: 0.34848484, y: 0.5}
+    FieldPosition: {x: 0.34848484, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-007
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    GuaranteedWildEvolutionStage: 3
+    ScenarioEncounterId: 
+    Level: 100
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-008
+    Title: Luneti
+    Position: {x: 0.37878788, y: 0.5}
+    FieldPosition: {x: 0.37878788, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-008
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 100
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-009
+    Title: Vesperi
+    Position: {x: 0.4090909, y: 0.5}
+    FieldPosition: {x: 0.4090909, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-009
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    GuaranteedWildEvolutionStage: 2
+    ScenarioEncounterId: 
+    Level: 100
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-004
+    Title: Trail Trainer
+    Position: {x: 0.4375, y: 0.5}
+    FieldPosition: {x: 0.4375, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 66
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-trainer-004
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+      Level: 98
+    - Monster: {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+      Level: 99
+    - Monster: {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+      Level: 100
+    - Monster: {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+      Level: 100
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 98
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 3
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-010
+    Title: Duskip
+    Position: {x: 0.43939394, y: 0.5}
+    FieldPosition: {x: 0.43939394, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 3
+    RespawnCooldownSeconds: 120
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-010
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    GuaranteedWildEvolutionStage: 3
+    ScenarioEncounterId: 
+    Level: 100
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-011
+    Title: Solafo
+    Position: {x: 0.46969697, y: 0.5}
+    FieldPosition: {x: 0.46969697, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-011
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    GuaranteedWildEvolutionStage: 3
+    ScenarioEncounterId: 
+    Level: 100
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-012
+    Title: Nocto
+    Position: {x: 0.5, y: 0.5}
+    FieldPosition: {x: 0.5, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-012
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 100
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-003
+    Title: Treasure Chest
+    Position: {x: 0.5, y: 0.5}
+    FieldPosition: {x: 0.5, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All:
+      - Kind: 16
+        Key: gameplay-trainer-001
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 0789b66bde7cd2749a0b40b291927b44, type: 2}
+    EventId: eclipse-eternum/gameplay-chest-003
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-013
+    Title: Luneti
+    Position: {x: 0.530303, y: 0.5}
+    FieldPosition: {x: 0.530303, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-013
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    GuaranteedWildEvolutionStage: 2
+    ScenarioEncounterId: 
+    Level: 100
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-014
+    Title: Vesperi
+    Position: {x: 0.56060606, y: 0.5}
+    FieldPosition: {x: 0.56060606, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-014
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    GuaranteedWildEvolutionStage: 3
+    ScenarioEncounterId: 
+    Level: 100
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-005
+    Title: Trail Trainer
+    Position: {x: 0.5625, y: 0.5}
+    FieldPosition: {x: 0.5625, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 66
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-trainer-005
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+      Level: 98
+    - Monster: {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+      Level: 99
+    - Monster: {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+      Level: 100
+    - Monster: {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+      Level: 100
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 98
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-015
+    Title: Duskip
+    Position: {x: 0.59090906, y: 0.5}
+    FieldPosition: {x: 0.59090906, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 3
+    RespawnCooldownSeconds: 120
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-015
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 100
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-016
+    Title: Wild Habitat
+    Position: {x: 0.6212121, y: 0.5}
+    FieldPosition: {x: 0.6212121, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-016
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 100
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-017
+    Title: Wild Habitat
+    Position: {x: 0.6515151, y: 0.5}
+    FieldPosition: {x: 0.6515151, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-017
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 100
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-018
+    Title: Wild Habitat
+    Position: {x: 0.6818182, y: 0.5}
+    FieldPosition: {x: 0.6818182, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-018
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 100
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-006
+    Title: Sparring Trainer
+    Position: {x: 0.6875, y: 0.5}
+    FieldPosition: {x: 0.6875, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 4
+    RespawnCooldownSeconds: 0
+    RewardCoins: 66
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-trainer-006
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+      Level: 99
+    - Monster: {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+      Level: 100
+    - Monster: {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+      Level: 100
+    - Monster: {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+      Level: 100
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 99
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-004
+    Title: Treasure Chest
+    Position: {x: 0.7, y: 0.5}
+    FieldPosition: {x: 0.7, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All:
+      - Kind: 16
+        Key: guardian
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 0789b66bde7cd2749a0b40b291927b44, type: 2}
+    EventId: eclipse-eternum/gameplay-chest-004
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-019
+    Title: Wild Habitat
+    Position: {x: 0.7121212, y: 0.5}
+    FieldPosition: {x: 0.7121212, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-019
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 100
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-020
+    Title: Wild Habitat
+    Position: {x: 0.74242425, y: 0.5}
+    FieldPosition: {x: 0.74242425, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 3
+    RespawnCooldownSeconds: 120
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-020
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 100
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-021
+    Title: Wild Habitat
+    Position: {x: 0.77272725, y: 0.5}
+    FieldPosition: {x: 0.77272725, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-021
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 100
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-022
+    Title: Wild Habitat
+    Position: {x: 0.8030303, y: 0.5}
+    FieldPosition: {x: 0.8030303, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-022
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 100
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-007
+    Title: Trail Trainer
+    Position: {x: 0.8125, y: 0.5}
+    FieldPosition: {x: 0.8125, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 66
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-trainer-007
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+      Level: 99
+    - Monster: {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+      Level: 100
+    - Monster: {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+      Level: 100
+    - Monster: {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+      Level: 100
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 99
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 1
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-023
+    Title: Wild Habitat
+    Position: {x: 0.8333333, y: 0.5}
+    FieldPosition: {x: 0.8333333, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-023
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 100
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-024
+    Title: Wild Habitat
+    Position: {x: 0.8636364, y: 0.5}
+    FieldPosition: {x: 0.8636364, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-024
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 100
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-025
+    Title: Wild Habitat
+    Position: {x: 0.8939394, y: 0.5}
+    FieldPosition: {x: 0.8939394, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 3
+    RespawnCooldownSeconds: 120
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-025
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 100
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-005
+    Title: Treasure Chest
+    Position: {x: 0.9, y: 0.5}
+    FieldPosition: {x: 0.9, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All:
+      - Kind: 20
+        Key: trail-hunt
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 0789b66bde7cd2749a0b40b291927b44, type: 2}
+    EventId: eclipse-eternum/gameplay-chest-005
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-divine-001
+    Title: Gildy
+    Position: {x: 0.91, y: 0.5}
+    FieldPosition: {x: 0.91, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All:
+      - Kind: 18
+        Key: gameplay-chest-001
+        Value: 
+        Amount: 0
+      - Kind: 16
+        Key: gameplay-trainer-001
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 3
+    RespawnCooldownSeconds: 120
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-divine-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 07e7b5da088b2534cb79a3022bdec2cd, type: 2}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 100
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 1
+  - Id: gameplay-wild-026
+    Title: Wild Habitat
+    Position: {x: 0.92424244, y: 0.5}
+    FieldPosition: {x: 0.92424244, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-026
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 100
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-008
+    Title: Trail Trainer
+    Position: {x: 0.9375, y: 0.5}
+    FieldPosition: {x: 0.9375, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 66
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-trainer-008
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+      Level: 99
+    - Monster: {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+      Level: 100
+    - Monster: {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+      Level: 100
+    - Monster: {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+      Level: 100
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 99
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 2
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-027
+    Title: Wild Habitat
+    Position: {x: 0.95454544, y: 0.5}
+    FieldPosition: {x: 0.95454544, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-027
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 100
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-028
+    Title: Wild Habitat
+    Position: {x: 0.9848485, y: 0.5}
+    FieldPosition: {x: 0.9848485, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: eclipse-eternum/gameplay-wild-028
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+    - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+    - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+    - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+    - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 100
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -495,7 +2845,6 @@ MonoBehaviour:
     RequiresCapture: 0
   Routes: []
   FieldRoutes: []
-  AdventureChapter:
+  AdventureChapter: 
   EstimatedMinHours: 0
   EstimatedMaxHours: 0
-  GuardianChallengeNodeId: guardian

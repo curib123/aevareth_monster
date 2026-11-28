@@ -19,10 +19,16 @@ MonoBehaviour:
   RequiredWorldId: mythveil-gardens
   RequiredWorldNodeId: world-passage
   CampaignCompletionNodeId: world-passage
-  CampaignGuardianNodeId:
+  CampaignGuardianNodeId: 
+  GuardianChallengeNodeId: guardian
   IsEndless: 0
+  OverrideGameplayPopulation: 1
+  GameplayPopulationOverride:
+    WildCount: 36
+    TrainerCount: 9
+    ChestCount: 6
   Element: 17
-  ConvergingElements:
+  ConvergingElements: 
   Accent: {r: 0.9, g: 0.28, b: 0.42, a: 1}
   MapArt: {fileID: 21300000, guid: 59acaccfc626b4d48b178723328f8350, type: 3}
   ExplorationArt: {fileID: -1452760452, guid: 462f790ccf46a0c44ad1f59bdf986ace, type: 3}
@@ -44,6 +50,12 @@ MonoBehaviour:
     Position: {x: 0.03, y: 0.5}
     FieldPosition: {x: 0.03, y: 0.5}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -53,6 +65,8 @@ MonoBehaviour:
     - world-passage
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -69,8 +83,11 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
     Level: 5
     AdventureId: 
@@ -78,12 +95,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: passage-back
     Title: Mythveil Gardens
     Position: {x: 0.01, y: 0.5}
     FieldPosition: {x: 0.01, y: 0.5}
     Trigger: 6
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -93,6 +116,8 @@ MonoBehaviour:
     - world-passage
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -109,8 +134,11 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
     Level: 5
     AdventureId: 
@@ -118,12 +146,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: passage-next-landing
     Title: Passage landing
     Position: {x: 0.96, y: 0.5}
     FieldPosition: {x: 0.96, y: 0.5}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -133,6 +167,8 @@ MonoBehaviour:
     - world-passage
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -149,8 +185,11 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
     Level: 5
     AdventureId: 
@@ -158,12 +197,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: world-passage
     Title: Prismtide Lagoon
     Position: {x: 0.98, y: 0.5}
     FieldPosition: {x: 0.98, y: 0.5}
     Trigger: 6
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -173,6 +218,8 @@ MonoBehaviour:
     - passage-next-landing
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -189,8 +236,11 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
     Level: 5
     AdventureId: 
@@ -198,18 +248,26 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: guardian
     Title: Chillip Challenge
     Position: {x: 0.88, y: 0.5}
     FieldPosition: {x: 0.88, y: 0.5}
     Trigger: 4
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -226,9 +284,11 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
     WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
     Level: 84
     AdventureId: 
@@ -236,43 +296,51 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: habitat-rimeflare
     Title: Chillip Habitat
     Position: {x: 0.17160326, y: 0.5}
     FieldPosition: {x: 0.17160326, y: 0.5}
     Trigger: 3
     IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
     EventId: emberfrost-rift/habitat-rimeflare
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 79
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -284,36 +352,44 @@ MonoBehaviour:
     FieldPosition: {x: 0.2414402, y: 0.5}
     Trigger: 3
     IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
     EventId: emberfrost-rift/habitat-frostmane
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 80
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -325,36 +401,44 @@ MonoBehaviour:
     FieldPosition: {x: 0.37812498, y: 0.5}
     Trigger: 3
     IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
     EventId: emberfrost-rift/habitat-torchfrost
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 81
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -366,36 +450,44 @@ MonoBehaviour:
     FieldPosition: {x: 0.5254076, y: 0.5}
     Trigger: 3
     IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
     EventId: emberfrost-rift/habitat-rimecoil
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 82
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -407,36 +499,2477 @@ MonoBehaviour:
     FieldPosition: {x: 0.61046195, y: 0.5}
     Trigger: 3
     IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
     EventId: emberfrost-rift/habitat-snowbrand
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 83
-    AdventureId:
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-001
+    Title: Trail Captain
+    Position: {x: 0.055555556, y: 0.5}
+    FieldPosition: {x: 0.055555556, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-trainer-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+      Level: 81
+    - Monster: {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+      Level: 82
+    - Monster: {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+      Level: 83
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 81
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-001
+    Title: Treasure Chest
+    Position: {x: 0.083333336, y: 0.5}
+    FieldPosition: {x: 0.083333336, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 336b8ac5289d9fc42b40b8a6bfe93298, type: 2}
+    EventId: emberfrost-rift/gameplay-chest-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-001
+    Title: Frostilo
+    Position: {x: 0.15277778, y: 0.5}
+    FieldPosition: {x: 0.15277778, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 79
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-002
+    Title: Trail Trainer
+    Position: {x: 0.16666667, y: 0.5}
+    FieldPosition: {x: 0.16666667, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-trainer-002
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+      Level: 81
+    - Monster: {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+      Level: 82
+    - Monster: {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+      Level: 83
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 81
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 1
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-002
+    Title: Frosto
+    Position: {x: 0.18055555, y: 0.5}
+    FieldPosition: {x: 0.18055555, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-002
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    GuaranteedWildEvolutionStage: 2
+    ScenarioEncounterId: 
+    Level: 80
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-003
+    Title: Chillip
+    Position: {x: 0.20833333, y: 0.5}
+    FieldPosition: {x: 0.20833333, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-003
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    GuaranteedWildEvolutionStage: 3
+    ScenarioEncounterId: 
+    Level: 81
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-004
+    Title: Flurilo
+    Position: {x: 0.2361111, y: 0.5}
+    FieldPosition: {x: 0.2361111, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-004
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 82
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-002
+    Title: Treasure Chest
+    Position: {x: 0.25, y: 0.5}
+    FieldPosition: {x: 0.25, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All:
+      - Kind: 17
+        Key: 
+        Value: 
+        Amount: 2
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 336b8ac5289d9fc42b40b8a6bfe93298, type: 2}
+    EventId: emberfrost-rift/gameplay-chest-002
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-005
+    Title: Floelet
+    Position: {x: 0.2638889, y: 0.5}
+    FieldPosition: {x: 0.2638889, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 3
+    RespawnCooldownSeconds: 120
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-005
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    GuaranteedWildEvolutionStage: 2
+    ScenarioEncounterId: 
+    Level: 83
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-003
+    Title: Sparring Trainer
+    Position: {x: 0.2777778, y: 0.5}
+    FieldPosition: {x: 0.2777778, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 4
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-trainer-003
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+      Level: 82
+    - Monster: {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+      Level: 83
+    - Monster: {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+      Level: 84
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 82
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 2
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-006
+    Title: Frostilo
+    Position: {x: 0.29166666, y: 0.5}
+    FieldPosition: {x: 0.29166666, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-006
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    GuaranteedWildEvolutionStage: 2
+    ScenarioEncounterId: 
+    Level: 84
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-007
+    Title: Frosto
+    Position: {x: 0.31944445, y: 0.5}
+    FieldPosition: {x: 0.31944445, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-007
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    GuaranteedWildEvolutionStage: 3
+    ScenarioEncounterId: 
+    Level: 85
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-008
+    Title: Chillip
+    Position: {x: 0.3472222, y: 0.5}
+    FieldPosition: {x: 0.3472222, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-008
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 86
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-009
+    Title: Flurilo
+    Position: {x: 0.375, y: 0.5}
+    FieldPosition: {x: 0.375, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-009
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    GuaranteedWildEvolutionStage: 2
+    ScenarioEncounterId: 
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-004
+    Title: Trail Trainer
+    Position: {x: 0.3888889, y: 0.5}
+    FieldPosition: {x: 0.3888889, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-trainer-004
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+      Level: 82
+    - Monster: {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+      Level: 83
+    - Monster: {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+      Level: 84
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 82
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 3
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-010
+    Title: Floelet
+    Position: {x: 0.4027778, y: 0.5}
+    FieldPosition: {x: 0.4027778, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 3
+    RespawnCooldownSeconds: 120
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-010
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    GuaranteedWildEvolutionStage: 3
+    ScenarioEncounterId: 
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-003
+    Title: Treasure Chest
+    Position: {x: 0.41666666, y: 0.5}
+    FieldPosition: {x: 0.41666666, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All:
+      - Kind: 16
+        Key: gameplay-trainer-001
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 336b8ac5289d9fc42b40b8a6bfe93298, type: 2}
+    EventId: emberfrost-rift/gameplay-chest-003
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-011
+    Title: Frostilo
+    Position: {x: 0.43055555, y: 0.5}
+    FieldPosition: {x: 0.43055555, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-011
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    GuaranteedWildEvolutionStage: 3
+    ScenarioEncounterId: 
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-012
+    Title: Frosto
+    Position: {x: 0.45833334, y: 0.5}
+    FieldPosition: {x: 0.45833334, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-012
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-013
+    Title: Chillip
+    Position: {x: 0.4861111, y: 0.5}
+    FieldPosition: {x: 0.4861111, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-013
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    GuaranteedWildEvolutionStage: 2
+    ScenarioEncounterId: 
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-005
+    Title: Trail Trainer
+    Position: {x: 0.5, y: 0.5}
+    FieldPosition: {x: 0.5, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-trainer-005
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+      Level: 82
+    - Monster: {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+      Level: 83
+    - Monster: {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+      Level: 84
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 82
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-014
+    Title: Flurilo
+    Position: {x: 0.5138889, y: 0.5}
+    FieldPosition: {x: 0.5138889, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-014
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    GuaranteedWildEvolutionStage: 3
+    ScenarioEncounterId: 
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-015
+    Title: Floelet
+    Position: {x: 0.5416667, y: 0.5}
+    FieldPosition: {x: 0.5416667, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 3
+    RespawnCooldownSeconds: 120
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-015
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-016
+    Title: Wild Habitat
+    Position: {x: 0.5694444, y: 0.5}
+    FieldPosition: {x: 0.5694444, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-016
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-004
+    Title: Treasure Chest
+    Position: {x: 0.5833333, y: 0.5}
+    FieldPosition: {x: 0.5833333, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All:
+      - Kind: 16
+        Key: guardian
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 336b8ac5289d9fc42b40b8a6bfe93298, type: 2}
+    EventId: emberfrost-rift/gameplay-chest-004
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-017
+    Title: Wild Habitat
+    Position: {x: 0.5972222, y: 0.5}
+    FieldPosition: {x: 0.5972222, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-017
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-006
+    Title: Sparring Trainer
+    Position: {x: 0.6111111, y: 0.5}
+    FieldPosition: {x: 0.6111111, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 4
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-trainer-006
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+      Level: 83
+    - Monster: {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+      Level: 84
+    - Monster: {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+      Level: 85
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 83
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-018
+    Title: Wild Habitat
+    Position: {x: 0.625, y: 0.5}
+    FieldPosition: {x: 0.625, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-018
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-019
+    Title: Wild Habitat
+    Position: {x: 0.6527778, y: 0.5}
+    FieldPosition: {x: 0.6527778, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-019
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-020
+    Title: Wild Habitat
+    Position: {x: 0.6805556, y: 0.5}
+    FieldPosition: {x: 0.6805556, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 3
+    RespawnCooldownSeconds: 120
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-020
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-021
+    Title: Wild Habitat
+    Position: {x: 0.7083333, y: 0.5}
+    FieldPosition: {x: 0.7083333, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-021
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-007
+    Title: Trail Trainer
+    Position: {x: 0.7222222, y: 0.5}
+    FieldPosition: {x: 0.7222222, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-trainer-007
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+      Level: 83
+    - Monster: {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+      Level: 84
+    - Monster: {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+      Level: 85
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 83
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 1
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-022
+    Title: Wild Habitat
+    Position: {x: 0.7361111, y: 0.5}
+    FieldPosition: {x: 0.7361111, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-022
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-005
+    Title: Treasure Chest
+    Position: {x: 0.75, y: 0.5}
+    FieldPosition: {x: 0.75, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All:
+      - Kind: 20
+        Key: trail-hunt
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 336b8ac5289d9fc42b40b8a6bfe93298, type: 2}
+    EventId: emberfrost-rift/gameplay-chest-005
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-023
+    Title: Wild Habitat
+    Position: {x: 0.7638889, y: 0.5}
+    FieldPosition: {x: 0.7638889, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-023
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-024
+    Title: Wild Habitat
+    Position: {x: 0.7916667, y: 0.5}
+    FieldPosition: {x: 0.7916667, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-024
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-025
+    Title: Wild Habitat
+    Position: {x: 0.8194444, y: 0.5}
+    FieldPosition: {x: 0.8194444, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 3
+    RespawnCooldownSeconds: 120
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-025
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-008
+    Title: Trail Trainer
+    Position: {x: 0.8333333, y: 0.5}
+    FieldPosition: {x: 0.8333333, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-trainer-008
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+      Level: 83
+    - Monster: {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+      Level: 84
+    - Monster: {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+      Level: 85
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 83
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 2
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-026
+    Title: Wild Habitat
+    Position: {x: 0.8472222, y: 0.5}
+    FieldPosition: {x: 0.8472222, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-026
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-027
+    Title: Wild Habitat
+    Position: {x: 0.875, y: 0.5}
+    FieldPosition: {x: 0.875, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-027
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-028
+    Title: Wild Habitat
+    Position: {x: 0.9027778, y: 0.5}
+    FieldPosition: {x: 0.9027778, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-028
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-006
+    Title: Treasure Chest
+    Position: {x: 0.9166667, y: 0.5}
+    FieldPosition: {x: 0.9166667, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 336b8ac5289d9fc42b40b8a6bfe93298, type: 2}
+    EventId: emberfrost-rift/gameplay-chest-006
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-029
+    Title: Wild Habitat
+    Position: {x: 0.9305556, y: 0.5}
+    FieldPosition: {x: 0.9305556, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-029
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-009
+    Title: Sparring Trainer
+    Position: {x: 0.9444444, y: 0.5}
+    FieldPosition: {x: 0.9444444, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 4
+    RespawnCooldownSeconds: 0
+    RewardCoins: 56
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-trainer-009
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+      Level: 84
+    - Monster: {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+      Level: 85
+    - Monster: {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+      Level: 86
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 84
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 3
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-030
+    Title: Wild Habitat
+    Position: {x: 0.9583333, y: 0.5}
+    FieldPosition: {x: 0.9583333, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 3
+    RespawnCooldownSeconds: 120
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-030
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-031
+    Title: Wild Habitat
+    Position: {x: 0.9861111, y: 0.5}
+    FieldPosition: {x: 0.9861111, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfrost-rift/gameplay-wild-031
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+    - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+    - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+    - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+    - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 87
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -447,4 +2980,3 @@ MonoBehaviour:
   AdventureChapter: 
   EstimatedMinHours: 0
   EstimatedMaxHours: 0
-  GuardianChallengeNodeId: guardian

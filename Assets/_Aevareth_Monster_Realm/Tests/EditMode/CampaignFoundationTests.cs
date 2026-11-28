@@ -59,14 +59,29 @@ namespace Aevareth.Tests.EditMode
                     Win(current, boss);
                     session = Open();
                     Assert.That(session.Progress.HasGameplayEncounterVictory(current.Id, boss.Id), Is.True, current.Id);
-                    if (current.Id == "verdant-reach")
+                    var objectives = RealmAdventureCatalog.Load().WorldStories.SingleOrDefault(story => story.WorldId == current.Id)
+                        ?.GameplayObjectives.Where(objective => objective.Kind == GameplayObjectiveKind.Main).ToArray();
+                    if (objectives?.Length > 0)
                     {
-                        Assert.That(session.IsWorldCompleted(current), Is.False, "The first chapter also requires its hunt.");
+                        Assert.That(session.IsWorldCompleted(current), Is.False, current.Id + " also requires its gameplay objectives.");
                         Assert.That(Invoke(session, "TryUsePortal", current, passage, next, true), Is.False);
-                        Win(current, current.Nodes.Single(node => node.Id == "gameplay-wild-001"));
-                        Win(current, current.Nodes.Single(node => node.Id == "gameplay-wild-002"));
+                        foreach (var objective in objectives)
+                        foreach (var requirement in objective.Requirements.All)
+                        {
+                            if (requirement.Kind == ScenarioConditionKind.DefeatedEncounter)
+                                Win(current, current.Nodes.Single(node => node.Id == requirement.Key));
+                            else if (requirement.Kind == ScenarioConditionKind.DistinctWildEncountersAtLeast)
+                            {
+                                var wilds = current.Nodes.Where(node => node.Trigger == NodeTrigger.Wild && !node.RequiresCapture &&
+                                    (node.StandaloneGameplay || node.StandaloneWildEncounter) && session.HasNodeEvent(current, node))
+                                    .Take(requirement.Amount).ToArray();
+                                Assert.That(wilds, Has.Length.EqualTo(requirement.Amount), current.Id);
+                                foreach (var wild in wilds) Win(current, wild);
+                            }
+                            else Assert.Fail("The campaign simulation must exercise the authored requirement in " + current.Id + ": " + requirement.Kind);
+                        }
                         session = Open();
-                        Assert.That(session.Progress.HasGameplayObjective(current.Id, "verdant-hunt"), Is.True);
+                        Assert.That(objectives.All(objective => session.Progress.HasGameplayObjective(current.Id, objective.Id)), Is.True, current.Id);
                     }
                     Assert.That(session.IsWorldCompleted(current), Is.True, current.Id);
                     Assert.That(session.IsWorldUnlocked(next), Is.True, next.Id);

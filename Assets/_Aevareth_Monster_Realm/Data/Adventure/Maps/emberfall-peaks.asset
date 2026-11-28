@@ -21,9 +21,15 @@ MonoBehaviour:
   RequiredWorldNodeId: sigil-passage
   CampaignCompletionNodeId: world-passage
   CampaignGuardianNodeId: guardian
+  GuardianChallengeNodeId: guardian
   IsEndless: 0
+  OverrideGameplayPopulation: 0
+  GameplayPopulationOverride:
+    WildCount: 0
+    TrainerCount: 0
+    ChestCount: 0
   Element: 2
-  ConvergingElements:
+  ConvergingElements: 
   Accent: {r: 1, g: 0.43, b: 0.2, a: 1}
   MapArt: {fileID: 21300000, guid: e8f50c00c1083e74e864fe1e2590192c, type: 3}
   ExplorationArt: {fileID: 21300000, guid: e8f50c00c1083e74e864fe1e2590192c, type: 3}
@@ -45,6 +51,12 @@ MonoBehaviour:
     Position: {x: 0.5859375, y: 0.075520836}
     FieldPosition: {x: 0.5859375, y: 0.075520836}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -56,6 +68,8 @@ MonoBehaviour:
     - roaming-wild-1
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -72,19 +86,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 10
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: keeper
     Title: Kael's Cold Hearth
     Position: {x: 0.51660156, y: 0.14767249}
     FieldPosition: {x: 0.51660156, y: 0.14767249}
     Trigger: 1
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -94,6 +119,8 @@ MonoBehaviour:
     - return-passage
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -110,19 +137,30 @@ MonoBehaviour:
     Dialogue: Welcome back, {player}! Thank you again for helping Emberfall Peaks.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 10
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: path-brook
     Title: Cinder Switchback
     Position: {x: 0.426496, y: 0.22503139}
     FieldPosition: {x: 0.426496, y: 0.22503139}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -133,6 +171,8 @@ MonoBehaviour:
     - adv-kiln-crew-evidence
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -149,19 +189,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 10
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: wild-meadow
     Title: Sparksong Caldera
     Position: {x: 0.32152456, y: 0.322866}
     FieldPosition: {x: 0.32152456, y: 0.322866}
     Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -172,6 +223,8 @@ MonoBehaviour:
     - roaming-wild-2
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -188,21 +241,32 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool:
     - {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
     - {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 23
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 2
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: path-bridge
     Title: Obsidian Bridge
     Position: {x: 0.40103492, y: 0.38764498}
     FieldPosition: {x: 0.40103492, y: 0.38764498}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -211,6 +275,8 @@ MonoBehaviour:
     - trail-path-bridge-wild-canopy-1
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -227,19 +293,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 10
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: wild-canopy
     Title: Ashflower Terrace
     Position: {x: 0.28140852, y: 0.459633}
     FieldPosition: {x: 0.28140852, y: 0.459633}
     Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -251,6 +328,8 @@ MonoBehaviour:
     - adv-shared-furnace-evidence
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -267,21 +346,32 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool:
     - {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
     - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 26
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 2
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: lorekeeper
     Title: Kael's Warm Thanks
     Position: {x: 0.16632165, y: 0.53274155}
     FieldPosition: {x: 0.16632165, y: 0.53274155}
     Trigger: 1
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -293,6 +383,8 @@ MonoBehaviour:
     - adv-legendary-invitation
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -309,19 +401,30 @@ MonoBehaviour:
     Dialogue: Welcome back, {player}! Thank you again for helping Emberfall Peaks.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 10
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: wild-ruins
     Title: Kiln of First Flame
     Position: {x: 0.32783654, y: 0.6175783}
     FieldPosition: {x: 0.32783654, y: 0.6175783}
     Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -338,6 +441,8 @@ MonoBehaviour:
     - roaming-wild-9
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -354,21 +459,32 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool:
     - {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
     - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 29
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 2
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: path-rise
     Title: Lavafall Stair
     Position: {x: 0.4546095, y: 0.671583}
     FieldPosition: {x: 0.4546095, y: 0.671583}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -379,6 +495,8 @@ MonoBehaviour:
     - adv-ash-relic-evidence
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -395,19 +513,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 10
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: sentinel
     Title: Flameward Sentinel
     Position: {x: 0.3581953, y: 0.7462167}
     FieldPosition: {x: 0.3581953, y: 0.7462167}
     Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -416,6 +545,8 @@ MonoBehaviour:
     - trail-sentinel-shrine-1
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -439,19 +570,30 @@ MonoBehaviour:
       Level: 20
     - Monster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
       Level: 20
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 31
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 3
     DifficultyTier: 1
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: shrine
     Title: The Ember Altar
     Position: {x: 0.40494135, y: 0.8245689}
     FieldPosition: {x: 0.40494135, y: 0.8245689}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -461,6 +603,8 @@ MonoBehaviour:
     - adv-ash-relic-resolution
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -477,19 +621,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 10
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: guardian
     Title: Caldera Crown Guardian
     Position: {x: 0.5078125, y: 0.90690106}
     FieldPosition: {x: 0.5078125, y: 0.90690106}
     Trigger: 4
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds:
@@ -506,6 +661,8 @@ MonoBehaviour:
     - adv-concord-tower-13-camp
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 250
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -522,19 +679,30 @@ MonoBehaviour:
     Dialogue: The cold light burns me... Help me!
     TrainerMonster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 32
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 2
     DifficultyTier: 1
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-keeper-path-brook-1
     Title: Kael's Cold Hearth
     Position: {x: 0.49587402, y: 0.17756993}
     FieldPosition: {x: 0.49587402, y: 0.17756993}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -544,6 +712,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-witness
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -560,19 +730,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-keeper-path-brook-2
     Title: 'A Hearth for Every Refuge: The First Road'
     Position: {x: 0.4657817, y: 0.20405927}
     FieldPosition: {x: 0.4657817, y: 0.20405927}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -585,6 +766,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-witness
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -601,19 +784,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-main-2
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-path-brook-wild-meadow-1
     Title: Shelter before wild meadow
     Position: {x: 0.35566714, y: 0.26515743}
     FieldPosition: {x: 0.35566714, y: 0.26515743}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -622,6 +816,8 @@ MonoBehaviour:
     - wild-meadow
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -638,19 +834,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-camp-wild-meadow
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-meadow-path-bridge-1
     Title: 'A Hearth for Every Refuge: The Mechanism'
     Position: {x: 0.33400932, y: 0.34942013}
     FieldPosition: {x: 0.33400932, y: 0.34942013}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -661,6 +868,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-witness
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -677,19 +886,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-main-3
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-meadow-path-bridge-2
     Title: Warmstone Trail
     Position: {x: 0.36754343, y: 0.36851594}
     FieldPosition: {x: 0.36754343, y: 0.36851594}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -698,6 +918,8 @@ MonoBehaviour:
     - path-bridge
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -714,19 +936,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-path-bridge-wild-canopy-1
     Title: Shelter before wild canopy
     Position: {x: 0.36805323, y: 0.43447873}
     FieldPosition: {x: 0.36805323, y: 0.43447873}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -735,6 +968,8 @@ MonoBehaviour:
     - wild-canopy
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -751,19 +986,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-camp-wild-canopy
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-canopy-lorekeeper-1
     Title: 'A Hearth for Every Refuge: The Shared Resolution'
     Position: {x: 0.25052705, y: 0.46913946}
     FieldPosition: {x: 0.25052705, y: 0.46913946}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -773,6 +1019,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-conclusion
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -789,19 +1037,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-main-4
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-canopy-lorekeeper-2
     Title: Warmstone Trail
     Position: {x: 0.2199783, y: 0.47912267}
     FieldPosition: {x: 0.2199783, y: 0.47912267}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -810,6 +1069,8 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-3
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -826,19 +1087,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-canopy-lorekeeper-3
     Title: Cinder Walk
     Position: {x: 0.19355617, y: 0.49319664}
     FieldPosition: {x: 0.19355617, y: 0.49319664}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -847,6 +1119,8 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-4
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -863,19 +1137,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-canopy-lorekeeper-4
     Title: Kilnside Turn
     Position: {x: 0.174498, y: 0.51087487}
     FieldPosition: {x: 0.174498, y: 0.51087487}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -884,6 +1169,8 @@ MonoBehaviour:
     - lorekeeper
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -900,19 +1187,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-lorekeeper-wild-ruins-1
     Title: Basalt Steps
     Position: {x: 0.1967927, y: 0.5516045}
     FieldPosition: {x: 0.1967927, y: 0.5516045}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -921,6 +1219,8 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-2
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -937,19 +1237,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-lorekeeper-wild-ruins-2
     Title: Warmstone Trail
     Position: {x: 0.23108386, y: 0.56698066}
     FieldPosition: {x: 0.23108386, y: 0.56698066}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -958,6 +1269,8 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-3
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -974,19 +1287,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-lorekeeper-wild-ruins-3
     Title: Cinder Walk
     Position: {x: 0.26574954, y: 0.5818805}
     FieldPosition: {x: 0.26574954, y: 0.5818805}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -995,6 +1319,8 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-4
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1011,19 +1337,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-lorekeeper-wild-ruins-4
     Title: Shelter before wild ruins
     Position: {x: 0.29337513, y: 0.6025997}
     FieldPosition: {x: 0.29337513, y: 0.6025997}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1032,6 +1369,8 @@ MonoBehaviour:
     - wild-ruins
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1048,19 +1387,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-camp-wild-ruins
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-ruins-path-rise-1
     Title: 'A Hearth for Every Refuge: The Last Promise'
     Position: {x: 0.36907345, y: 0.6366829}
     FieldPosition: {x: 0.36907345, y: 0.6366829}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1069,6 +1419,8 @@ MonoBehaviour:
     - trail-wild-ruins-path-rise-2
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1085,19 +1437,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-main-5
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-ruins-path-rise-2
     Title: Warmstone Trail
     Position: {x: 0.41201478, y: 0.65393984}
     FieldPosition: {x: 0.41201478, y: 0.65393984}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1106,6 +1469,8 @@ MonoBehaviour:
     - path-rise
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1122,19 +1487,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-path-rise-sentinel-1
     Title: Shelter before sentinel
     Position: {x: 0.4264187, y: 0.710661}
     FieldPosition: {x: 0.4264187, y: 0.710661}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1143,6 +1519,8 @@ MonoBehaviour:
     - sentinel
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1159,19 +1537,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-camp-sentinel
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-sentinel-shrine-1
     Title: Basalt Steps
     Position: {x: 0.317558, y: 0.77368855}
     FieldPosition: {x: 0.317558, y: 0.77368855}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1180,6 +1569,8 @@ MonoBehaviour:
     - trail-sentinel-shrine-2
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1196,19 +1587,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-sentinel-shrine-2
     Title: Warmstone Trail
     Position: {x: 0.36218834, y: 0.79782933}
     FieldPosition: {x: 0.36218834, y: 0.79782933}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1217,6 +1619,8 @@ MonoBehaviour:
     - shrine
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1233,19 +1637,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-shrine-guardian-1
     Title: Shelter before guardian
     Position: {x: 0.49151996, y: 0.8483951}
     FieldPosition: {x: 0.49151996, y: 0.8483951}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1254,6 +1669,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1270,19 +1687,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-camp-guardian
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: traveler
     Title: A Traveler's Lantern
     Position: {x: 0.35248888, y: 0.26931036}
     FieldPosition: {x: 0.35248888, y: 0.26931036}
     Trigger: 1
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1291,6 +1719,8 @@ MonoBehaviour:
     - trail-traveler-path-brook-1
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1308,19 +1738,30 @@ MonoBehaviour:
       capture a trainer''s monster!'
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 13
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-meadow-traveler-1
     Title: Basalt Steps
     Position: {x: 0.32299533, y: 0.31161326}
     FieldPosition: {x: 0.32299533, y: 0.31161326}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1329,6 +1770,8 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-2
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1345,19 +1788,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-meadow-traveler-2
     Title: Warmstone Trail
     Position: {x: 0.32993385, y: 0.30090117}
     FieldPosition: {x: 0.32993385, y: 0.30090117}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1366,6 +1820,8 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-3
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1382,19 +1838,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-meadow-traveler-3
     Title: Cinder Walk
     Position: {x: 0.3368724, y: 0.29018903}
     FieldPosition: {x: 0.3368724, y: 0.29018903}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1403,6 +1870,8 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-4
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1419,19 +1888,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-meadow-traveler-4
     Title: Kilnside Turn
     Position: {x: 0.34453464, y: 0.27970392}
     FieldPosition: {x: 0.34453464, y: 0.27970392}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1440,6 +1920,8 @@ MonoBehaviour:
     - traveler
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1456,19 +1938,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: treasure-cache
     Title: The Keeper's Hidden Cache
     Position: {x: 0.20808499, y: 0.48455787}
     FieldPosition: {x: 0.20808499, y: 0.48455787}
     Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds:
@@ -1477,6 +1970,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-4
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 120
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1493,19 +1988,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 13
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-canopy-treasure-cache-1
     Title: Basalt Steps
     Position: {x: 0.26629183, y: 0.46407405}
     FieldPosition: {x: 0.26629183, y: 0.46407405}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1514,6 +2020,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-2
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1530,19 +2038,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-canopy-treasure-cache-2
     Title: Warmstone Trail
     Position: {x: 0.25140956, y: 0.46885106}
     FieldPosition: {x: 0.25140956, y: 0.46885106}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1551,6 +2070,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-3
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1567,19 +2088,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-canopy-treasure-cache-3
     Title: Cinder Walk
     Position: {x: 0.23657642, y: 0.47369847}
     FieldPosition: {x: 0.23657642, y: 0.47369847}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1588,6 +2120,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-4
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1604,19 +2138,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-wild-canopy-treasure-cache-4
     Title: Kilnside Turn
     Position: {x: 0.2217433, y: 0.47854587}
     FieldPosition: {x: 0.2217433, y: 0.47854587}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1625,6 +2170,8 @@ MonoBehaviour:
     - treasure-cache
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1641,19 +2188,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: sparring
     Title: The Pilgrim's Challenge
     Position: {x: 0.24573818, y: 0.5724871}
     FieldPosition: {x: 0.24573818, y: 0.5724871}
     Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1663,6 +2221,8 @@ MonoBehaviour:
     - adv-camp-sparring
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1685,19 +2245,30 @@ MonoBehaviour:
       Level: 16
     - Monster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
       Level: 16
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 26
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 4
     DifficultyTier: 1
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-lorekeeper-sparring-1
     Title: Basalt Steps
     Position: {x: 0.18097545, y: 0.5418129}
     FieldPosition: {x: 0.18097545, y: 0.5418129}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1706,6 +2277,8 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-2
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1722,19 +2295,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-lorekeeper-sparring-2
     Title: Warmstone Trail
     Position: {x: 0.19562925, y: 0.5508843}
     FieldPosition: {x: 0.19562925, y: 0.5508843}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1743,6 +2327,8 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-3
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1759,19 +2345,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-lorekeeper-sparring-3
     Title: Cinder Walk
     Position: {x: 0.21089703, y: 0.55939525}
     FieldPosition: {x: 0.21089703, y: 0.55939525}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1780,6 +2377,8 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-4
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1796,19 +2395,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-lorekeeper-sparring-4
     Title: Kilnside Turn
     Position: {x: 0.2283176, y: 0.5659412}
     FieldPosition: {x: 0.2283176, y: 0.5659412}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1817,6 +2427,8 @@ MonoBehaviour:
     - sparring
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1833,19 +2445,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-traveler-path-brook-1
     Title: Basalt Steps
     Position: {x: 0.36171445, y: 0.2572556}
     FieldPosition: {x: 0.36171445, y: 0.2572556}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1854,6 +2477,8 @@ MonoBehaviour:
     - trail-traveler-path-brook-2
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1870,19 +2495,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-traveler-path-brook-2
     Title: Warmstone Trail
     Position: {x: 0.3769429, y: 0.24863052}
     FieldPosition: {x: 0.3769429, y: 0.24863052}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1891,6 +2527,8 @@ MonoBehaviour:
     - trail-traveler-path-brook-3
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1907,19 +2545,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-traveler-path-brook-3
     Title: Cinder Walk
     Position: {x: 0.39339933, y: 0.24070705}
     FieldPosition: {x: 0.39339933, y: 0.24070705}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1928,6 +2577,8 @@ MonoBehaviour:
     - trail-traveler-path-brook-4
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1944,19 +2595,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-traveler-path-brook-4
     Title: Kilnside Turn
     Position: {x: 0.40993103, y: 0.23285374}
     FieldPosition: {x: 0.40993103, y: 0.23285374}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -1965,6 +2627,8 @@ MonoBehaviour:
     - path-brook
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1981,19 +2645,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-sparring-wild-ruins-1
     Title: Basalt Steps
     Position: {x: 0.26363993, y: 0.5802983}
     FieldPosition: {x: 0.26363993, y: 0.5802983}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2002,6 +2677,8 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-2
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2018,19 +2695,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-sparring-wild-ruins-2
     Title: Warmstone Trail
     Position: {x: 0.2779801, y: 0.5910535}
     FieldPosition: {x: 0.2779801, y: 0.5910535}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2039,6 +2727,8 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-3
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2055,19 +2745,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-sparring-wild-ruins-3
     Title: Cinder Walk
     Position: {x: 0.2923203, y: 0.6018086}
     FieldPosition: {x: 0.2923203, y: 0.6018086}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2076,6 +2777,8 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-4
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2092,19 +2795,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: trail-sparring-wild-ruins-4
     Title: Kilnside Turn
     Position: {x: 0.30887157, y: 0.610707}
     FieldPosition: {x: 0.30887157, y: 0.610707}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2113,6 +2827,8 @@ MonoBehaviour:
     - wild-ruins
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2129,19 +2845,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: return-passage
     Title: Tideglass Coast
     Position: {x: 0.5588327, y: 0.09929699}
     FieldPosition: {x: 0.5588327, y: 0.09929699}
     Trigger: 6
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2149,6 +2876,8 @@ MonoBehaviour:
     - keeper
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2165,19 +2894,30 @@ MonoBehaviour:
     Dialogue: Return along the lantern road to the previous realm.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: world-passage
     Title: Zephyr Heights
     Position: {x: 0.506697, y: 0.8884566}
     FieldPosition: {x: 0.506697, y: 0.8884566}
     Trigger: 6
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2185,6 +2925,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2201,19 +2943,30 @@ MonoBehaviour:
     Dialogue: The sigil answers your bond. Follow its light toward the next realm.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-camp-sparring
     Title: Shelter before sparring
     Position: {x: 0.23016122, y: 0.47579494}
     FieldPosition: {x: 0.23016122, y: 0.47579494}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2222,6 +2975,8 @@ MonoBehaviour:
     - sparring
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2238,19 +2993,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-camp-sparring
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-route-a
     Title: Warm the miners' refuge
     Position: {x: 0.51660156, y: 0.13517088}
     FieldPosition: {x: 0.51660156, y: 0.13517088}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2258,6 +3024,8 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2274,7 +3042,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-route-a
     AdventureRequiredFlags:
@@ -2282,12 +3055,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-route-b
     Title: Warm the upper nursery
     Position: {x: 0.37012944, y: 0.25191107}
     FieldPosition: {x: 0.37012944, y: 0.25191107}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2295,6 +3074,8 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2311,7 +3092,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-route-b
     AdventureRequiredFlags:
@@ -2319,12 +3105,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-mine-breath-witness
     Title: 'Act I: The Mine That Must Breathe: Hear the Witness'
     Position: {x: 0.41821352, y: 0.22894257}
     FieldPosition: {x: 0.41821352, y: 0.22894257}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2333,6 +3125,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-record
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2349,7 +3143,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-mine-breath-witness
     AdventureRequiredFlags:
@@ -2357,12 +3156,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-mine-breath-record
     Title: 'Act I: The Mine That Must Breathe: Inspect the Independent Record'
     Position: {x: 0.5235491, y: 0.12850043}
     FieldPosition: {x: 0.5235491, y: 0.12850043}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2371,6 +3176,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-approach
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2387,7 +3194,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-mine-breath-record
     AdventureRequiredFlags:
@@ -2395,12 +3207,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-mine-breath-approach
     Title: 'Act I: The Mine That Must Breathe: Choose Your Investigation'
     Position: {x: 0.34135062, y: 0.28386432}
     FieldPosition: {x: 0.34135062, y: 0.28386432}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2409,6 +3227,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-mechanism
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2425,7 +3245,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-mine-breath-approach
     AdventureRequiredFlags:
@@ -2433,12 +3258,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-mine-breath-mechanism
     Title: 'Act I: The Mine That Must Breathe: Restore the Working Mechanism'
     Position: {x: 0.38517112, y: 0.2446688}
     FieldPosition: {x: 0.38517112, y: 0.2446688}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2448,6 +3279,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-trial-a-camp
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2464,7 +3297,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-mine-breath-mechanism
     AdventureRequiredFlags:
@@ -2472,12 +3310,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-mine-breath-dispute
     Title: 'Act I: The Mine That Must Breathe: Test the Contradiction'
     Position: {x: 0.32294726, y: 0.33121267}
     FieldPosition: {x: 0.32294726, y: 0.33121267}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2487,6 +3331,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-trial-a
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2503,7 +3349,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-mine-breath-dispute
     AdventureRequiredFlags:
@@ -2512,12 +3363,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-mine-breath-action
     Title: 'Act I: The Mine That Must Breathe: Act on the Finding'
     Position: {x: 0.33354053, y: 0.29533303}
     FieldPosition: {x: 0.33354053, y: 0.29533303}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2526,6 +3383,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-balance
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2542,7 +3401,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-mine-breath-action
     AdventureRequiredFlags:
@@ -2550,12 +3414,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-mine-breath-balance
     Title: 'Act I: The Mine That Must Breathe: Protect the Next Traveler'
     Position: {x: 0.40078998, y: 0.23717034}
     FieldPosition: {x: 0.40078998, y: 0.23717034}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2565,6 +3435,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-trial-b-camp
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2581,7 +3453,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-mine-breath-balance
     AdventureRequiredFlags:
@@ -2589,12 +3466,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-mine-breath-extension-1
     Title: 'Act I: The Mine That Must Breathe: The Overlooked Margin'
     Position: {x: 0.44691634, y: 0.2151988}
     FieldPosition: {x: 0.44691634, y: 0.2151988}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2604,6 +3487,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-trial-b
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2620,7 +3505,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-mine-breath-extension-1
     AdventureRequiredFlags:
@@ -2629,12 +3519,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-mine-breath-extension-2
     Title: 'Act I: The Mine That Must Breathe: Read the Margin''s Requirement'
     Position: {x: 0.32604748, y: 0.3069012}
     FieldPosition: {x: 0.32604748, y: 0.3069012}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2643,6 +3539,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-conclusion
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2659,7 +3557,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-mine-breath-extension-2
     AdventureRequiredFlags:
@@ -2667,12 +3570,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-mine-breath-conclusion
     Title: The Fading Hearth
     Position: {x: 0.3250814, y: 0.3437327}
     FieldPosition: {x: 0.3250814, y: 0.3437327}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2681,6 +3590,8 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2697,19 +3608,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-mine-breath-trial-a-camp
     Title: 'Act I: The Mine That Must Breathe: Trial Shelter'
     Position: {x: 0.43677843, y: 0.22017582}
     FieldPosition: {x: 0.43677843, y: 0.22017582}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2718,6 +3640,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-trial-a
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2734,7 +3658,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-mine-breath-trial-a-camp
     AdventureRequiredFlags:
@@ -2742,12 +3671,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-mine-breath-trial-a
     Title: 'Act I: The Mine That Must Breathe: The Mechanism Keeper''s Trial'
     Position: {x: 0.47979122, y: 0.19562776}
     FieldPosition: {x: 0.47979122, y: 0.19562776}
     Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2756,6 +3691,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-dispute
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 63
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2776,7 +3713,12 @@ MonoBehaviour:
       Level: 24
     - Monster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
       Level: 18
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 24
     AdventureId: 
     AdventureRequiredFlags:
@@ -2784,12 +3726,18 @@ MonoBehaviour:
     Strategy: 2
     DifficultyTier: 1
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-mine-breath-trial-b-camp
     Title: 'Act I: The Mine That Must Breathe: Trial Shelter'
     Position: {x: 0.3435905, y: 0.35487607}
     FieldPosition: {x: 0.3435905, y: 0.35487607}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2798,6 +3746,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-trial-b
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2814,7 +3764,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-mine-breath-trial-b-camp
     AdventureRequiredFlags:
@@ -2822,12 +3777,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-mine-breath-trial-b
     Title: Anya's Clue
     Position: {x: 0.38668427, y: 0.37944457}
     FieldPosition: {x: 0.38668427, y: 0.37944457}
     Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2836,6 +3797,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-extension-1
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2858,19 +3821,30 @@ MonoBehaviour:
       Level: 16
     - Monster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
       Level: 16
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 25
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 4
     DifficultyTier: 1
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-witness
     Title: 'Act II: The Ashflower Cradle: Hear the Witness'
     Position: {x: 0.5512682, y: 0.10593251}
     FieldPosition: {x: 0.5512682, y: 0.10593251}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2879,6 +3853,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-record
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2895,7 +3871,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-nursery-cradle-witness
     AdventureRequiredFlags:
@@ -2903,12 +3884,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-record
     Title: 'Act II: The Ashflower Cradle: Inspect the Independent Record'
     Position: {x: 0.5022105, y: 0.17030914}
     FieldPosition: {x: 0.5022105, y: 0.17030914}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2917,6 +3904,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-approach
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2933,7 +3922,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-nursery-cradle-record
     AdventureRequiredFlags:
@@ -2941,12 +3935,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-approach
     Title: 'Act II: The Ashflower Cradle: Choose Your Investigation'
     Position: {x: 0.456349, y: 0.20962904}
     FieldPosition: {x: 0.456349, y: 0.20962904}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2955,6 +3955,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-mechanism
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2971,7 +3973,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-nursery-cradle-approach
     AdventureRequiredFlags:
@@ -2979,12 +3986,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-mechanism
     Title: 'Act II: The Ashflower Cradle: Restore the Working Mechanism'
     Position: {x: 0.527716, y: 0.12513325}
     FieldPosition: {x: 0.527716, y: 0.12513325}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -2994,6 +4007,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-trial-a-camp
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3010,7 +4025,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-nursery-cradle-mechanism
     AdventureRequiredFlags:
@@ -3018,12 +4038,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-dispute
     Title: 'Act II: The Ashflower Cradle: Test the Contradiction'
     Position: {x: 0.5084978, y: 0.16302916}
     FieldPosition: {x: 0.5084978, y: 0.16302916}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3033,6 +4059,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-trial-a
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3049,7 +4077,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-nursery-cradle-dispute
     AdventureRequiredFlags:
@@ -3058,12 +4091,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-action
     Title: 'Act II: The Ashflower Cradle: Act on the Finding'
     Position: {x: 0.5630642, y: 0.0955851}
     FieldPosition: {x: 0.5630642, y: 0.0955851}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3072,6 +4111,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-balance
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3088,7 +4129,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-nursery-cradle-action
     AdventureRequiredFlags:
@@ -3096,12 +4142,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-balance
     Title: 'Act II: The Ashflower Cradle: Protect the Next Traveler'
     Position: {x: 0.40670112, y: 0.39443445}
     FieldPosition: {x: 0.40670112, y: 0.39443445}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3111,6 +4163,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-trial-b-camp
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3127,7 +4181,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-nursery-cradle-balance
     AdventureRequiredFlags:
@@ -3135,12 +4194,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-extension-1
     Title: 'Act II: The Ashflower Cradle: The Overlooked Margin'
     Position: {x: 0.514785, y: 0.15574919}
     FieldPosition: {x: 0.514785, y: 0.15574919}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3150,6 +4215,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-trial-b
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3166,7 +4233,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-nursery-cradle-extension-1
     AdventureRequiredFlags:
@@ -3175,12 +4247,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-extension-2
     Title: 'Act II: The Ashflower Cradle: Read the Margin''s Requirement'
     Position: {x: 0.57831305, y: 0.082208924}
     FieldPosition: {x: 0.57831305, y: 0.082208924}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3189,6 +4267,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-conclusion
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3205,7 +4285,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-nursery-cradle-extension-2
     AdventureRequiredFlags:
@@ -3213,12 +4298,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-conclusion
     Title: 'Act II: The Ashflower Cradle: The Lasting Resolution'
     Position: {x: 0.5437536, y: 0.112173535}
     FieldPosition: {x: 0.5437536, y: 0.112173535}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3227,6 +4318,8 @@ MonoBehaviour:
     - trail-wild-meadow-path-bridge-1
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3243,7 +4336,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-nursery-cradle-conclusion
     AdventureRequiredFlags:
@@ -3251,12 +4349,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-trial-a-camp
     Title: 'Act II: The Ashflower Cradle: Trial Shelter'
     Position: {x: 0.4076928, y: 0.4028088}
     FieldPosition: {x: 0.4076928, y: 0.4028088}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3265,6 +4369,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-trial-a
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3281,7 +4387,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-nursery-cradle-trial-a-camp
     AdventureRequiredFlags:
@@ -3289,12 +4400,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-trial-a
     Title: Rhea's Fiery Duel
     Position: {x: 0.37711716, y: 0.37397766}
     FieldPosition: {x: 0.37711716, y: 0.37397766}
     Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3303,6 +4420,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-dispute
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3325,19 +4444,30 @@ MonoBehaviour:
       Level: 16
     - Monster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
       Level: 16
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 26
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 3
     DifficultyTier: 1
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-trial-b-camp
     Title: 'Act II: The Ashflower Cradle: Trial Shelter'
     Position: {x: 0.48622435, y: 0.18840463}
     FieldPosition: {x: 0.48622435, y: 0.18840463}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3346,6 +4476,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-trial-b
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3362,7 +4494,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-nursery-cradle-trial-b-camp
     AdventureRequiredFlags:
@@ -3370,12 +4507,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-trial-b
     Title: 'Act II: The Ashflower Cradle: The Neighbor''s Changed Pattern'
     Position: {x: 0.53946066, y: 0.115642555}
     FieldPosition: {x: 0.53946066, y: 0.115642555}
     Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3384,6 +4527,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-extension-1
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 73
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3406,7 +4551,12 @@ MonoBehaviour:
       Level: 17
     - Monster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
       Level: 17
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 27
     AdventureId: 
     AdventureRequiredFlags:
@@ -3414,12 +4564,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 1
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-public-flue-witness
     Title: 'Act III: The Caldera''s Public Flue: Hear the Witness'
     Position: {x: 0.33333886, y: 0.44445407}
     FieldPosition: {x: 0.33333886, y: 0.44445407}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3428,6 +4584,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-record
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3444,7 +4602,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-public-flue-witness
     AdventureRequiredFlags:
@@ -3452,12 +4615,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-public-flue-record
     Title: 'Act III: The Caldera''s Public Flue: Inspect the Independent Record'
     Position: {x: 0.20201957, y: 0.48816434}
     FieldPosition: {x: 0.20201957, y: 0.48816434}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3466,6 +4635,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-approach
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3482,7 +4653,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-public-flue-record
     AdventureRequiredFlags:
@@ -3490,12 +4666,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-public-flue-approach
     Title: 'Act III: The Caldera''s Public Flue: Choose Your Investigation'
     Position: {x: 0.35317168, y: 0.360332}
     FieldPosition: {x: 0.35317168, y: 0.360332}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3504,6 +4686,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-mechanism
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3520,7 +4704,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-public-flue-approach
     AdventureRequiredFlags:
@@ -3528,12 +4717,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-public-flue-mechanism
     Title: 'Act III: The Caldera''s Public Flue: Restore the Working Mechanism'
     Position: {x: 0.29293916, y: 0.45624545}
     FieldPosition: {x: 0.29293916, y: 0.45624545}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3543,6 +4738,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-trial-a-camp
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3559,7 +4756,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-public-flue-mechanism
     AdventureRequiredFlags:
@@ -3567,12 +4769,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-public-flue-dispute
     Title: 'Act III: The Caldera''s Public Flue: Test the Contradiction'
     Position: {x: 0.18509278, y: 0.49822894}
     FieldPosition: {x: 0.18509278, y: 0.49822894}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3582,6 +4790,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-trial-a
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3598,7 +4808,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-public-flue-dispute
     AdventureRequiredFlags:
@@ -3607,12 +4822,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-public-flue-action
     Title: 'Act III: The Caldera''s Public Flue: Act on the Finding'
     Position: {x: 0.34491032, y: 0.44112894}
     FieldPosition: {x: 0.34491032, y: 0.44112894}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3621,6 +4842,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-balance
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3637,7 +4860,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-public-flue-action
     AdventureRequiredFlags:
@@ -3645,12 +4873,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-public-flue-balance
     Title: 'Act III: The Caldera''s Public Flue: Protect the Next Traveler'
     Position: {x: 0.40868452, y: 0.41118312}
     FieldPosition: {x: 0.40868452, y: 0.41118312}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3660,6 +4894,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-trial-b-camp
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3676,7 +4912,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-public-flue-balance
     AdventureRequiredFlags:
@@ -3684,12 +4925,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-public-flue-extension-1
     Title: The Dark Fragment
     Position: {x: 0.17736062, y: 0.5035593}
     FieldPosition: {x: 0.17736062, y: 0.5035593}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3699,6 +4946,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-trial-b
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3715,19 +4964,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-public-flue-extension-2
     Title: 'Act III: The Caldera''s Public Flue: Read the Margin''s Requirement'
     Position: {x: 0.30446976, y: 0.45285794}
     FieldPosition: {x: 0.30446976, y: 0.45285794}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3736,6 +4996,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-conclusion
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3752,7 +5014,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-public-flue-extension-2
     AdventureRequiredFlags:
@@ -3760,12 +5027,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-public-flue-conclusion
     Title: 'Act III: The Caldera''s Public Flue: The Lasting Resolution'
     Position: {x: 0.57068866, y: 0.088897005}
     FieldPosition: {x: 0.57068866, y: 0.088897005}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3774,6 +5047,8 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-1
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3790,7 +5065,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-public-flue-conclusion
     AdventureRequiredFlags:
@@ -3798,12 +5078,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-public-flue-trial-a-camp
     Title: 'Act III: The Caldera''s Public Flue: Trial Shelter'
     Position: {x: 0.17364855, y: 0.5372772}
     FieldPosition: {x: 0.17364855, y: 0.5372772}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3812,6 +5098,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-trial-a
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3828,7 +5116,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-public-flue-trial-a-camp
     AdventureRequiredFlags:
@@ -3836,12 +5129,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-public-flue-trial-a
     Title: 'Act III: The Caldera''s Public Flue: The Mechanism Keeper''s Trial'
     Position: {x: 0.39427853, y: 0.42312562}
     FieldPosition: {x: 0.39427853, y: 0.42312562}
     Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3850,6 +5149,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-dispute
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 83
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3872,7 +5173,12 @@ MonoBehaviour:
       Level: 18
     - Monster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
       Level: 18
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 29
     AdventureId: 
     AdventureRequiredFlags:
@@ -3880,12 +5186,18 @@ MonoBehaviour:
     Strategy: 4
     DifficultyTier: 1
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-public-flue-trial-b-camp
     Title: 'Act III: The Caldera''s Public Flue: Trial Shelter'
     Position: {x: 0.18808669, y: 0.54621506}
     FieldPosition: {x: 0.18808669, y: 0.54621506}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3894,6 +5206,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-trial-b
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3910,7 +5224,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-act-public-flue-trial-b-camp
     AdventureRequiredFlags:
@@ -3918,12 +5237,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-emberfall-peaks-act-public-flue-trial-b
     Title: 'Act III: The Caldera''s Public Flue: The Neighbor''s Changed Pattern'
     Position: {x: 0.35648176, y: 0.43780383}
     FieldPosition: {x: 0.35648176, y: 0.43780383}
     Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3932,6 +5257,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-extension-1
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 83
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3954,7 +5281,12 @@ MonoBehaviour:
       Level: 19
     - Monster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
       Level: 19
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 30
     AdventureId: 
     AdventureRequiredFlags:
@@ -3962,12 +5294,18 @@ MonoBehaviour:
     Strategy: 1
     DifficultyTier: 1
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-kiln-crew-evidence
     Title: 'Footprints in the Warm Ash: Evidence'
     Position: {x: 0.40420812, y: 0.41795397}
     FieldPosition: {x: 0.40420812, y: 0.41795397}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -3976,6 +5314,8 @@ MonoBehaviour:
     - adv-kiln-crew-mechanism
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3992,19 +5332,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-kiln-crew-evidence
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-kiln-crew-mechanism
     Title: 'Footprints in the Warm Ash: Test the Evidence'
     Position: {x: 0.1716354, y: 0.5181904}
     FieldPosition: {x: 0.1716354, y: 0.5181904}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -4013,6 +5364,8 @@ MonoBehaviour:
     - adv-kiln-crew-resolution
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4029,7 +5382,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-kiln-crew-mechanism
     AdventureRequiredFlags:
@@ -4037,12 +5395,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-kiln-crew-resolution
     Title: 'Footprints in the Warm Ash: Your Resolution'
     Position: {x: 0.20295615, y: 0.55542}
     FieldPosition: {x: 0.20295615, y: 0.55542}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -4051,6 +5415,8 @@ MonoBehaviour:
     - wild-canopy
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4067,7 +5433,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-kiln-crew-resolution
     AdventureRequiredFlags:
@@ -4075,12 +5446,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-shared-furnace-evidence
     Title: Clear the shelter flue
     Position: {x: 0.2569583, y: 0.5767032}
     FieldPosition: {x: 0.2569583, y: 0.5767032}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -4089,6 +5466,8 @@ MonoBehaviour:
     - adv-shared-furnace-mechanism
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4105,19 +5484,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-local-shelter-flue-offer
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-shared-furnace-mechanism
     Title: Clear the shelter flue
     Position: {x: 0.31835404, y: 0.61414266}
     FieldPosition: {x: 0.31835404, y: 0.61414266}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -4126,6 +5516,8 @@ MonoBehaviour:
     - adv-shared-furnace-resolution
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4142,7 +5534,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-local-shelter-flue
     AdventureRequiredFlags:
@@ -4150,12 +5547,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-shared-furnace-resolution
     Title: 'The Furnace with Two Doors: Your Resolution'
     Position: {x: 0.37938413, y: 0.43088308}
     FieldPosition: {x: 0.37938413, y: 0.43088308}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -4164,6 +5567,8 @@ MonoBehaviour:
     - path-rise
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4180,7 +5585,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-shared-furnace-resolution
     AdventureRequiredFlags:
@@ -4188,12 +5598,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-ash-relic-evidence
     Title: 'The Clay That Carries Fire: Evidence'
     Position: {x: 0.39331108, y: 0.737072}
     FieldPosition: {x: 0.39331108, y: 0.737072}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -4202,6 +5618,8 @@ MonoBehaviour:
     - adv-ash-relic-mechanism
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4218,19 +5636,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-ash-relic-evidence
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-ash-relic-mechanism
     Title: 'The Clay That Carries Fire: Test the Evidence'
     Position: {x: 0.33131737, y: 0.7565693}
     FieldPosition: {x: 0.33131737, y: 0.7565693}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -4239,6 +5668,8 @@ MonoBehaviour:
     - adv-ash-relic-resolution
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4255,7 +5686,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-ash-relic-mechanism
     AdventureRequiredFlags:
@@ -4263,12 +5699,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-ash-relic-resolution
     Title: 'The Clay That Carries Fire: Your Resolution'
     Position: {x: 0.359234, y: 0.6314352}
     FieldPosition: {x: 0.359234, y: 0.6314352}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -4277,6 +5719,8 @@ MonoBehaviour:
     - shrine
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4293,7 +5737,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-ash-relic-resolution
     AdventureRequiredFlags:
@@ -4301,12 +5750,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-legendary-trace
     Title: A New Trace in Emberfall Peaks
     Position: {x: 0.44033587, y: 0.8333648}
     FieldPosition: {x: 0.44033587, y: 0.8333648}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -4314,6 +5769,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4330,7 +5787,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-legendary-trace
     AdventureRequiredFlags:
@@ -4338,12 +5800,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-legendary-invitation
     Title: An Invitation, Not a Claim
     Position: {x: 0.27081, y: 0.5856759}
     FieldPosition: {x: 0.27081, y: 0.5856759}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -4351,6 +5819,8 @@ MonoBehaviour:
     - lorekeeper
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4367,7 +5837,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-legendary-invitation
     AdventureRequiredFlags:
@@ -4376,12 +5851,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-legendary-resolution
     Title: A Place for the Hidden Guardian
     Position: {x: 0.39012104, y: 0.81812596}
     FieldPosition: {x: 0.39012104, y: 0.81812596}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -4389,6 +5870,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4405,7 +5888,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-legendary-resolution
     AdventureRequiredFlags:
@@ -4414,12 +5902,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-champion-camp
     Title: Champion's Rest
     Position: {x: 0.35122198, y: 0.793692}
     FieldPosition: {x: 0.35122198, y: 0.793692}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -4428,6 +5922,8 @@ MonoBehaviour:
     - adv-champion
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4444,7 +5940,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-champion-camp
     AdventureRequiredFlags:
@@ -4452,12 +5953,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-champion
     Title: 'Emberfall Peaks: Champion''s Accord'
     Position: {x: 0.47640446, y: 0.84090847}
     FieldPosition: {x: 0.47640446, y: 0.84090847}
     Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -4465,6 +5972,8 @@ MonoBehaviour:
     - adv-champion-camp
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4491,7 +6000,12 @@ MonoBehaviour:
       Level: 52
     - Monster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
       Level: 52
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 87
     AdventureId: 
     AdventureRequiredFlags:
@@ -4499,12 +6013,18 @@ MonoBehaviour:
     Strategy: 4
     DifficultyTier: 3
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-elite-camp
     Title: Hidden Trial Shelter
     Position: {x: 0.3189495, y: 0.76533955}
     FieldPosition: {x: 0.3189495, y: 0.76533955}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -4513,6 +6033,8 @@ MonoBehaviour:
     - adv-elite
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4529,7 +6051,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-elite-camp
     AdventureRequiredFlags:
@@ -4537,12 +6064,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-elite
     Title: 'Emberfall Peaks: The Hidden Trial'
     Position: {x: 0.45235872, y: 0.8358793}
     FieldPosition: {x: 0.45235872, y: 0.8358793}
     Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -4550,6 +6083,8 @@ MonoBehaviour:
     - adv-elite-camp
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4577,7 +6112,12 @@ MonoBehaviour:
       Level: 52
     - Monster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
       Level: 52
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 87
     AdventureId: 
     AdventureRequiredFlags:
@@ -4586,12 +6126,18 @@ MonoBehaviour:
     Strategy: 3
     DifficultyTier: 3
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-legendary-camp
     Title: Guardian Investigation Camp
     Position: {x: 0.38199028, y: 0.74068296}
     FieldPosition: {x: 0.38199028, y: 0.74068296}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -4600,6 +6146,8 @@ MonoBehaviour:
     - adv-legendary
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4616,7 +6164,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: emberfall-peaks-legendary-camp
     AdventureRequiredFlags:
@@ -4624,12 +6177,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-legendary
     Title: The Hidden Guardian of Emberfall Peaks
     Position: {x: 0.502385, y: 0.86952287}
     FieldPosition: {x: 0.502385, y: 0.86952287}
     Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -4637,6 +6196,8 @@ MonoBehaviour:
     - adv-legendary-camp
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 220
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4656,8 +6217,13 @@ MonoBehaviour:
       investigation without replacing its training.
     TrainerMonster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool:
     - {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 87
     AdventureId: 
     AdventureRequiredFlags:
@@ -4667,12 +6233,18 @@ MonoBehaviour:
     Strategy: 2
     DifficultyTier: 3
     CaptureResistance: 1.65
-    Legendary: 1
+    RequiresCapture: 1
   - Id: adv-concord-tower-03-camp
     Title: Tower 3 Rest Landing
     Position: {x: 0.4230108, y: 0.71846515}
     FieldPosition: {x: 0.4230108, y: 0.71846515}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -4681,6 +6253,8 @@ MonoBehaviour:
     - adv-concord-tower-03
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4697,7 +6271,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: concord-tower-03-camp
     AdventureRequiredFlags:
@@ -4705,12 +6284,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-concord-tower-03
     Title: 'Concord Tower 3: Break the Setup'
     Position: {x: 0.50325197, y: 0.86114234}
     FieldPosition: {x: 0.50325197, y: 0.86114234}
     Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -4718,6 +6303,8 @@ MonoBehaviour:
     - adv-concord-tower-03-camp
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 120
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4745,7 +6332,12 @@ MonoBehaviour:
       Level: 51
     - Monster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
       Level: 51
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 85
     AdventureId: 
     AdventureRequiredFlags:
@@ -4754,12 +6346,18 @@ MonoBehaviour:
     Strategy: 2
     DifficultyTier: 3
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-concord-tower-13-camp
     Title: Tower 13 Rest Landing
     Position: {x: 0.46030065, y: 0.6918682}
     FieldPosition: {x: 0.46030065, y: 0.6918682}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -4768,6 +6366,8 @@ MonoBehaviour:
     - adv-concord-tower-13
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4784,7 +6384,12 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: concord-tower-13-camp
     AdventureRequiredFlags:
@@ -4792,12 +6397,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: adv-concord-tower-13
     Title: 'Concord Tower 13: Break the Setup'
     Position: {x: 0.5014663, y: 0.8535525}
     FieldPosition: {x: 0.5014663, y: 0.8535525}
     Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -4805,6 +6416,8 @@ MonoBehaviour:
     - adv-concord-tower-13-camp
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 220
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4832,7 +6445,12 @@ MonoBehaviour:
       Level: 54
     - Monster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
       Level: 54
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 90
     AdventureId: 
     AdventureRequiredFlags:
@@ -4841,13 +6459,18 @@ MonoBehaviour:
     Strategy: 2
     DifficultyTier: 4
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: secret-fengyra-refuge
     Title: Ashen Phoenix Roost
     Position: {x: 0.32783654, y: 0.6175783}
     FieldPosition: {x: 0.32783654, y: 0.6175783}
     Trigger: 0
     IsRetired: 1
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 1
     PrerequisiteNodeIds:
@@ -4855,6 +6478,8 @@ MonoBehaviour:
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4871,19 +6496,30 @@ MonoBehaviour:
     Dialogue: Warm ash drifts upward through the broken chimney.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 3
-    Legendary: 0
+    RequiresCapture: 0
   - Id: exploration-cache-2
     Title: Emberfall Peaks Cache 2
     Position: {x: 0.5859375, y: 0.075520836}
     FieldPosition: {x: 0.5859375, y: 0.075520836}
     Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds:
@@ -4892,6 +6528,8 @@ MonoBehaviour:
     - arrival
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 1
     TreasureRewards: []
@@ -4908,19 +6546,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: exploration-cache-3
     Title: Emberfall Peaks Cache 3
     Position: {x: 0.5859375, y: 0.075520836}
     FieldPosition: {x: 0.5859375, y: 0.075520836}
     Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds:
@@ -4929,6 +6578,8 @@ MonoBehaviour:
     - arrival
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 1
     TreasureRewards: []
@@ -4945,19 +6596,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: exploration-cache-4
     Title: Emberfall Peaks Cache 4
     Position: {x: 0.5859375, y: 0.075520836}
     FieldPosition: {x: 0.5859375, y: 0.075520836}
     Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds:
@@ -4966,6 +6628,8 @@ MonoBehaviour:
     - arrival
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 1
     TreasureRewards: []
@@ -4982,19 +6646,30 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: roaming-wild-1
     Title: Flaro Habitat
     Position: {x: 0.5859375, y: 0.075520836}
     FieldPosition: {x: 0.5859375, y: 0.075520836}
     Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -5002,6 +6677,8 @@ MonoBehaviour:
     - arrival
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 18
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5018,20 +6695,31 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool:
     - {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 22
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: roaming-wild-2
     Title: Sootcalf Habitat
     Position: {x: 0.32152456, y: 0.322866}
     FieldPosition: {x: 0.32152456, y: 0.322866}
     Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -5039,6 +6727,8 @@ MonoBehaviour:
     - wild-meadow
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 18
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5055,20 +6745,31 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool:
     - {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 23
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: roaming-wild-3
     Title: Seari Habitat
     Position: {x: 0.32783654, y: 0.6175783}
     FieldPosition: {x: 0.32783654, y: 0.6175783}
     Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -5076,6 +6777,8 @@ MonoBehaviour:
     - wild-ruins
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 18
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5092,20 +6795,31 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool:
     - {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 29
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: roaming-wild-4
     Title: Emberpip Habitat
     Position: {x: 0.32783654, y: 0.6175783}
     FieldPosition: {x: 0.32783654, y: 0.6175783}
     Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -5113,6 +6827,8 @@ MonoBehaviour:
     - wild-ruins
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 18
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5129,20 +6845,31 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool:
     - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 29
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: roaming-wild-5
     Title: Flintkit Habitat
     Position: {x: 0.32783654, y: 0.6175783}
     FieldPosition: {x: 0.32783654, y: 0.6175783}
     Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -5150,6 +6877,8 @@ MonoBehaviour:
     - wild-ruins
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 18
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5166,20 +6895,31 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool:
     - {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 29
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: roaming-wild-6
     Title: Flaro Habitat
     Position: {x: 0.32783654, y: 0.6175783}
     FieldPosition: {x: 0.32783654, y: 0.6175783}
     Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -5187,6 +6927,8 @@ MonoBehaviour:
     - wild-ruins
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 18
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5203,20 +6945,31 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool:
     - {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 29
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: roaming-wild-7
     Title: Sootcalf Habitat
     Position: {x: 0.32783654, y: 0.6175783}
     FieldPosition: {x: 0.32783654, y: 0.6175783}
     Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds:
@@ -5225,6 +6978,8 @@ MonoBehaviour:
     - wild-ruins
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 18
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5241,20 +6996,31 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool:
     - {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 29
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: roaming-wild-8
     Title: Seari Habitat
     Position: {x: 0.32783654, y: 0.6175783}
     FieldPosition: {x: 0.32783654, y: 0.6175783}
     Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds:
@@ -5263,6 +7029,8 @@ MonoBehaviour:
     - wild-ruins
     AllowReplay: 1
     PracticeReserve: 1
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 18
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5279,20 +7047,31 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool:
     - {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 29
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: roaming-wild-9
     Title: Emberpip Habitat
     Position: {x: 0.32783654, y: 0.6175783}
     FieldPosition: {x: 0.32783654, y: 0.6175783}
     Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -5300,6 +7079,8 @@ MonoBehaviour:
     - wild-ruins
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 18
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5316,15 +7097,852 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool:
     - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 29
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
+  - Id: gameplay-wild-001
+    Title: Sootcalf
+    Position: {x: 0.05, y: 0.5}
+    FieldPosition: {x: 0.05, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 16
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfall-peaks/gameplay-wild-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    - {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    - {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    - {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 23
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-002
+    Title: Seari
+    Position: {x: 0.15, y: 0.5}
+    FieldPosition: {x: 0.15, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 16
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfall-peaks/gameplay-wild-002
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    - {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    - {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    - {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    GuaranteedWildEvolutionStage: 2
+    ScenarioEncounterId: 
+    Level: 24
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-001
+    Title: Trail Trainer
+    Position: {x: 0.16666667, y: 0.5}
+    FieldPosition: {x: 0.16666667, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfall-peaks/gameplay-trainer-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+      Level: 25
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 25
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-001
+    Title: Treasure Chest
+    Position: {x: 0.16666667, y: 0.5}
+    FieldPosition: {x: 0.16666667, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: fa4c9c50256c0fc4290d5d99723e09e8, type: 2}
+    EventId: emberfall-peaks/gameplay-chest-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-003
+    Title: Flaro
+    Position: {x: 0.25, y: 0.5}
+    FieldPosition: {x: 0.25, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 16
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfall-peaks/gameplay-wild-003
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    - {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    - {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    - {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    GuaranteedWildEvolutionStage: 3
+    ScenarioEncounterId: 
+    Level: 25
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-004
+    Title: Emberpip
+    Position: {x: 0.35, y: 0.5}
+    FieldPosition: {x: 0.35, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 16
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfall-peaks/gameplay-wild-004
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    - {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    - {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    - {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 26
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-005
+    Title: Flintkit
+    Position: {x: 0.45, y: 0.5}
+    FieldPosition: {x: 0.45, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 3
+    RespawnCooldownSeconds: 120
+    RewardCoins: 16
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfall-peaks/gameplay-wild-005
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    - {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    - {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    - {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    GuaranteedWildEvolutionStage: 2
+    ScenarioEncounterId: 
+    Level: 27
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-002
+    Title: Trail Trainer
+    Position: {x: 0.5, y: 0.5}
+    FieldPosition: {x: 0.5, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfall-peaks/gameplay-trainer-002
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+      Level: 25
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 25
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 1
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-002
+    Title: Treasure Chest
+    Position: {x: 0.5, y: 0.5}
+    FieldPosition: {x: 0.5, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All:
+      - Kind: 17
+        Key: 
+        Value: 
+        Amount: 2
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: fa4c9c50256c0fc4290d5d99723e09e8, type: 2}
+    EventId: emberfall-peaks/gameplay-chest-002
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-006
+    Title: Sootcalf
+    Position: {x: 0.55, y: 0.5}
+    FieldPosition: {x: 0.55, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 16
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfall-peaks/gameplay-wild-006
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    - {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    - {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    - {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    GuaranteedWildEvolutionStage: 2
+    ScenarioEncounterId: 
+    Level: 28
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-007
+    Title: Seari
+    Position: {x: 0.65, y: 0.5}
+    FieldPosition: {x: 0.65, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 16
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfall-peaks/gameplay-wild-007
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    - {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    - {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    - {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    GuaranteedWildEvolutionStage: 3
+    ScenarioEncounterId: 
+    Level: 29
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-008
+    Title: Flaro
+    Position: {x: 0.75, y: 0.5}
+    FieldPosition: {x: 0.75, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 16
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfall-peaks/gameplay-wild-008
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    - {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    - {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    - {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 30
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-003
+    Title: Sparring Trainer
+    Position: {x: 0.8333333, y: 0.5}
+    FieldPosition: {x: 0.8333333, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 4
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfall-peaks/gameplay-trainer-003
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+      Level: 26
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 26
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 2
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-003
+    Title: Treasure Chest
+    Position: {x: 0.8333333, y: 0.5}
+    FieldPosition: {x: 0.8333333, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All:
+      - Kind: 16
+        Key: gameplay-trainer-001
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: fa4c9c50256c0fc4290d5d99723e09e8, type: 2}
+    EventId: emberfall-peaks/gameplay-chest-003
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-009
+    Title: Emberpip
+    Position: {x: 0.85, y: 0.5}
+    FieldPosition: {x: 0.85, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 16
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfall-peaks/gameplay-wild-009
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    - {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    - {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    - {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    GuaranteedWildEvolutionStage: 2
+    ScenarioEncounterId: 
+    Level: 31
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-010
+    Title: Flintkit
+    Position: {x: 0.95, y: 0.5}
+    FieldPosition: {x: 0.95, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 3
+    RespawnCooldownSeconds: 120
+    RewardCoins: 16
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: emberfall-peaks/gameplay-wild-010
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    - {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    - {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    - {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    GuaranteedWildEvolutionStage: 3
+    ScenarioEncounterId: 
+    Level: 31
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
   Routes:
   - FromNodeId: arrival
     ToNodeId: keeper
@@ -9608,4 +12226,3 @@ MonoBehaviour:
   AdventureChapter: A Hearth for Every Refuge
   EstimatedMinHours: 5
   EstimatedMaxHours: 7
-  GuardianChallengeNodeId: guardian

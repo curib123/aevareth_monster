@@ -19,10 +19,16 @@ MonoBehaviour:
   RequiredWorldId: emberfrost-rift
   RequiredWorldNodeId: world-passage
   CampaignCompletionNodeId: world-passage
-  CampaignGuardianNodeId:
+  CampaignGuardianNodeId: 
+  GuardianChallengeNodeId: guardian
   IsEndless: 0
+  OverrideGameplayPopulation: 1
+  GameplayPopulationOverride:
+    WildCount: 36
+    TrainerCount: 10
+    ChestCount: 5
   Element: 17
-  ConvergingElements:
+  ConvergingElements: 
   Accent: {r: 0.9, g: 0.28, b: 0.42, a: 1}
   MapArt: {fileID: 21300000, guid: 54ccbb709ea921345a735b90b0ffbfc4, type: 3}
   ExplorationArt: {fileID: -1812566906, guid: 535d634e9eefa014fabd7fcb445b3131, type: 3}
@@ -45,6 +51,12 @@ MonoBehaviour:
     Position: {x: 0.03, y: 0.5}
     FieldPosition: {x: 0.03, y: 0.5}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -54,6 +66,8 @@ MonoBehaviour:
     - world-passage
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -70,8 +84,11 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
     Level: 5
     AdventureId: 
@@ -79,12 +96,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: passage-back
     Title: Emberfrost Rift
     Position: {x: 0.01, y: 0.5}
     FieldPosition: {x: 0.01, y: 0.5}
     Trigger: 6
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -94,6 +117,8 @@ MonoBehaviour:
     - world-passage
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -110,8 +135,11 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
     Level: 5
     AdventureId: 
@@ -119,12 +147,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: passage-next-landing
     Title: Passage landing
     Position: {x: 0.96, y: 0.5}
     FieldPosition: {x: 0.96, y: 0.5}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -134,6 +168,8 @@ MonoBehaviour:
     - world-passage
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -150,8 +186,11 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
     Level: 5
     AdventureId: 
@@ -159,12 +198,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: world-passage
     Title: Stormroot Wilds
     Position: {x: 0.98, y: 0.5}
     FieldPosition: {x: 0.98, y: 0.5}
     Trigger: 6
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -174,6 +219,8 @@ MonoBehaviour:
     - passage-next-landing
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -190,8 +237,11 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
     Level: 5
     AdventureId: 
@@ -199,18 +249,26 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: guardian
     Title: Hornip Challenge
     Position: {x: 0.88, y: 0.5}
     FieldPosition: {x: 0.88, y: 0.5}
     Trigger: 4
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -227,9 +285,11 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
     WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
     Level: 88
     AdventureId: 
@@ -237,43 +297,51 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: habitat-prismwyrm
     Title: Laguno Habitat
     Position: {x: 0.17160326, y: 0.5}
     FieldPosition: {x: 0.17160326, y: 0.5}
     Trigger: 3
     IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
     EventId: prismtide-lagoon/habitat-prismwyrm
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 82
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -285,36 +353,44 @@ MonoBehaviour:
     FieldPosition: {x: 0.2414402, y: 0.5}
     Trigger: 3
     IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
     EventId: prismtide-lagoon/habitat-shrineback
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 83
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -326,36 +402,44 @@ MonoBehaviour:
     FieldPosition: {x: 0.32649457, y: 0.5}
     Trigger: 3
     IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
     EventId: prismtide-lagoon/habitat-coralaria
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 84
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -367,36 +451,44 @@ MonoBehaviour:
     FieldPosition: {x: 0.447962, y: 0.5}
     Trigger: 3
     IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
     EventId: prismtide-lagoon/habitat-tidepelt
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 85
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -408,36 +500,44 @@ MonoBehaviour:
     FieldPosition: {x: 0.53301626, y: 0.5}
     Trigger: 3
     IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
     EventId: prismtide-lagoon/habitat-finflare
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 86
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -449,36 +549,2460 @@ MonoBehaviour:
     FieldPosition: {x: 0.61046195, y: 0.5}
     Trigger: 3
     IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
     EventId: prismtide-lagoon/habitat-inkspire
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 87
-    AdventureId:
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-001
+    Title: Trail Captain
+    Position: {x: 0.05, y: 0.5}
+    FieldPosition: {x: 0.05, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 58
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-trainer-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+      Level: 84
+    - Monster: {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+      Level: 85
+    - Monster: {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+      Level: 86
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 84
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 1
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-001
+    Title: Treasure Chest
+    Position: {x: 0.1, y: 0.5}
+    FieldPosition: {x: 0.1, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 3bc818dc7dea73f4a99db2cd487726b4, type: 2}
+    EventId: prismtide-lagoon/gameplay-chest-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-002
+    Title: Trail Trainer
+    Position: {x: 0.15, y: 0.5}
+    FieldPosition: {x: 0.15, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 58
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-trainer-002
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+      Level: 84
+    - Monster: {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+      Level: 85
+    - Monster: {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+      Level: 86
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 84
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 2
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-001
+    Title: Merila
+    Position: {x: 0.18055555, y: 0.5}
+    FieldPosition: {x: 0.18055555, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 82
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-002
+    Title: Hornip
+    Position: {x: 0.20833333, y: 0.5}
+    FieldPosition: {x: 0.20833333, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-002
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    GuaranteedWildEvolutionStage: 2
+    ScenarioEncounterId: 
+    Level: 83
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-003
+    Title: Inklet
+    Position: {x: 0.2361111, y: 0.5}
+    FieldPosition: {x: 0.2361111, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-003
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    GuaranteedWildEvolutionStage: 3
+    ScenarioEncounterId: 
+    Level: 84
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-003
+    Title: Sparring Trainer
+    Position: {x: 0.25, y: 0.5}
+    FieldPosition: {x: 0.25, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 4
+    RespawnCooldownSeconds: 0
+    RewardCoins: 58
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-trainer-003
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+      Level: 85
+    - Monster: {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+      Level: 86
+    - Monster: {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+      Level: 87
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 85
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 3
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-004
+    Title: Laguno
+    Position: {x: 0.2638889, y: 0.5}
+    FieldPosition: {x: 0.2638889, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-004
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 85
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-005
+    Title: Torilo
+    Position: {x: 0.29166666, y: 0.5}
+    FieldPosition: {x: 0.29166666, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 3
+    RespawnCooldownSeconds: 120
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-005
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    GuaranteedWildEvolutionStage: 2
+    ScenarioEncounterId: 
+    Level: 86
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-002
+    Title: Treasure Chest
+    Position: {x: 0.3, y: 0.5}
+    FieldPosition: {x: 0.3, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All:
+      - Kind: 17
+        Key: 
+        Value: 
+        Amount: 2
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 3bc818dc7dea73f4a99db2cd487726b4, type: 2}
+    EventId: prismtide-lagoon/gameplay-chest-002
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-006
+    Title: Surfilo
+    Position: {x: 0.31944445, y: 0.5}
+    FieldPosition: {x: 0.31944445, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-006
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    GuaranteedWildEvolutionStage: 3
+    ScenarioEncounterId: 
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-007
+    Title: Merila
+    Position: {x: 0.3472222, y: 0.5}
+    FieldPosition: {x: 0.3472222, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-007
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    GuaranteedWildEvolutionStage: 2
+    ScenarioEncounterId: 
+    Level: 88
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-004
+    Title: Trail Trainer
+    Position: {x: 0.35, y: 0.5}
+    FieldPosition: {x: 0.35, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 58
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-trainer-004
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+      Level: 85
+    - Monster: {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+      Level: 86
+    - Monster: {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+      Level: 87
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 85
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-008
+    Title: Hornip
+    Position: {x: 0.375, y: 0.5}
+    FieldPosition: {x: 0.375, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-008
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    GuaranteedWildEvolutionStage: 3
+    ScenarioEncounterId: 
+    Level: 89
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-009
+    Title: Inklet
+    Position: {x: 0.4027778, y: 0.5}
+    FieldPosition: {x: 0.4027778, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-009
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-010
+    Title: Laguno
+    Position: {x: 0.43055555, y: 0.5}
+    FieldPosition: {x: 0.43055555, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 3
+    RespawnCooldownSeconds: 120
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-010
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    GuaranteedWildEvolutionStage: 2
+    ScenarioEncounterId: 
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-005
+    Title: Trail Trainer
+    Position: {x: 0.45, y: 0.5}
+    FieldPosition: {x: 0.45, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 58
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-trainer-005
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+      Level: 85
+    - Monster: {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+      Level: 86
+    - Monster: {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+      Level: 87
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 85
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-011
+    Title: Torilo
+    Position: {x: 0.45833334, y: 0.5}
+    FieldPosition: {x: 0.45833334, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-011
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    GuaranteedWildEvolutionStage: 3
+    ScenarioEncounterId: 
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-012
+    Title: Surfilo
+    Position: {x: 0.4861111, y: 0.5}
+    FieldPosition: {x: 0.4861111, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-012
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-003
+    Title: Treasure Chest
+    Position: {x: 0.5, y: 0.5}
+    FieldPosition: {x: 0.5, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All:
+      - Kind: 16
+        Key: gameplay-trainer-001
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 3bc818dc7dea73f4a99db2cd487726b4, type: 2}
+    EventId: prismtide-lagoon/gameplay-chest-003
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-013
+    Title: Merila
+    Position: {x: 0.5138889, y: 0.5}
+    FieldPosition: {x: 0.5138889, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-013
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    GuaranteedWildEvolutionStage: 3
+    ScenarioEncounterId: 
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-014
+    Title: Hornip
+    Position: {x: 0.5416667, y: 0.5}
+    FieldPosition: {x: 0.5416667, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-014
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-006
+    Title: Sparring Trainer
+    Position: {x: 0.55, y: 0.5}
+    FieldPosition: {x: 0.55, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 4
+    RespawnCooldownSeconds: 0
+    RewardCoins: 58
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-trainer-006
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+      Level: 86
+    - Monster: {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+      Level: 87
+    - Monster: {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+      Level: 88
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 86
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 1
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-015
+    Title: Inklet
+    Position: {x: 0.5694444, y: 0.5}
+    FieldPosition: {x: 0.5694444, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 3
+    RespawnCooldownSeconds: 120
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-015
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    GuaranteedWildEvolutionStage: 2
+    ScenarioEncounterId: 
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-016
+    Title: Laguno
+    Position: {x: 0.5972222, y: 0.5}
+    FieldPosition: {x: 0.5972222, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-016
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    GuaranteedWildEvolutionStage: 3
+    ScenarioEncounterId: 
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-017
+    Title: Torilo
+    Position: {x: 0.625, y: 0.5}
+    FieldPosition: {x: 0.625, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-017
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-007
+    Title: Trail Trainer
+    Position: {x: 0.65, y: 0.5}
+    FieldPosition: {x: 0.65, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 58
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-trainer-007
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+      Level: 86
+    - Monster: {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+      Level: 87
+    - Monster: {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+      Level: 88
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 86
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 2
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-018
+    Title: Surfilo
+    Position: {x: 0.6527778, y: 0.5}
+    FieldPosition: {x: 0.6527778, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-018
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    GuaranteedWildEvolutionStage: 2
+    ScenarioEncounterId: 
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-019
+    Title: Wild Habitat
+    Position: {x: 0.6805556, y: 0.5}
+    FieldPosition: {x: 0.6805556, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-019
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-004
+    Title: Treasure Chest
+    Position: {x: 0.7, y: 0.5}
+    FieldPosition: {x: 0.7, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All:
+      - Kind: 16
+        Key: guardian
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 3bc818dc7dea73f4a99db2cd487726b4, type: 2}
+    EventId: prismtide-lagoon/gameplay-chest-004
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-020
+    Title: Wild Habitat
+    Position: {x: 0.7083333, y: 0.5}
+    FieldPosition: {x: 0.7083333, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 3
+    RespawnCooldownSeconds: 120
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-020
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-021
+    Title: Wild Habitat
+    Position: {x: 0.7361111, y: 0.5}
+    FieldPosition: {x: 0.7361111, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-021
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-008
+    Title: Trail Trainer
+    Position: {x: 0.75, y: 0.5}
+    FieldPosition: {x: 0.75, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 58
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-trainer-008
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+      Level: 86
+    - Monster: {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+      Level: 87
+    - Monster: {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+      Level: 88
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 86
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 3
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-022
+    Title: Wild Habitat
+    Position: {x: 0.7638889, y: 0.5}
+    FieldPosition: {x: 0.7638889, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-022
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-023
+    Title: Wild Habitat
+    Position: {x: 0.7916667, y: 0.5}
+    FieldPosition: {x: 0.7916667, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-023
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-024
+    Title: Wild Habitat
+    Position: {x: 0.8194444, y: 0.5}
+    FieldPosition: {x: 0.8194444, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-024
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-025
+    Title: Wild Habitat
+    Position: {x: 0.8472222, y: 0.5}
+    FieldPosition: {x: 0.8472222, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 3
+    RespawnCooldownSeconds: 120
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-025
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-009
+    Title: Sparring Trainer
+    Position: {x: 0.85, y: 0.5}
+    FieldPosition: {x: 0.85, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 4
+    RespawnCooldownSeconds: 0
+    RewardCoins: 58
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-trainer-009
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+      Level: 87
+    - Monster: {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+      Level: 88
+    - Monster: {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+      Level: 89
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-026
+    Title: Wild Habitat
+    Position: {x: 0.875, y: 0.5}
+    FieldPosition: {x: 0.875, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-026
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-005
+    Title: Treasure Chest
+    Position: {x: 0.9, y: 0.5}
+    FieldPosition: {x: 0.9, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All:
+      - Kind: 20
+        Key: trail-hunt
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 3bc818dc7dea73f4a99db2cd487726b4, type: 2}
+    EventId: prismtide-lagoon/gameplay-chest-005
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-027
+    Title: Wild Habitat
+    Position: {x: 0.9027778, y: 0.5}
+    FieldPosition: {x: 0.9027778, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-027
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-028
+    Title: Wild Habitat
+    Position: {x: 0.9305556, y: 0.5}
+    FieldPosition: {x: 0.9305556, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-028
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-010
+    Title: Trail Trainer
+    Position: {x: 0.95, y: 0.5}
+    FieldPosition: {x: 0.95, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 58
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-trainer-010
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+      Level: 87
+    - Monster: {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+      Level: 88
+    - Monster: {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+      Level: 89
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-029
+    Title: Wild Habitat
+    Position: {x: 0.9583333, y: 0.5}
+    FieldPosition: {x: 0.9583333, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-029
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-030
+    Title: Wild Habitat
+    Position: {x: 0.9861111, y: 0.5}
+    FieldPosition: {x: 0.9861111, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 3
+    RespawnCooldownSeconds: 120
+    RewardCoins: 48
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: prismtide-lagoon/gameplay-wild-030
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+    - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+    - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+    - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+    - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+    - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 90
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -489,4 +3013,3 @@ MonoBehaviour:
   AdventureChapter: 
   EstimatedMinHours: 0
   EstimatedMaxHours: 0
-  GuardianChallengeNodeId: guardian

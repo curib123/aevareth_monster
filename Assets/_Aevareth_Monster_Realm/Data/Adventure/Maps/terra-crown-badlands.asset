@@ -19,10 +19,16 @@ MonoBehaviour:
   RequiredWorldId: verdant-reach
   RequiredWorldNodeId: world-passage
   CampaignCompletionNodeId: world-passage
-  CampaignGuardianNodeId:
+  CampaignGuardianNodeId: 
+  GuardianChallengeNodeId: guardian
   IsEndless: 0
+  OverrideGameplayPopulation: 0
+  GameplayPopulationOverride:
+    WildCount: 0
+    TrainerCount: 0
+    ChestCount: 0
   Element: 10
-  ConvergingElements:
+  ConvergingElements: 
   Accent: {r: 0.76, g: 0.53, b: 0.27, a: 1}
   MapArt: {fileID: 21300000, guid: c2fe5a6a0c85ad04fb77c76cf25742b3, type: 3}
   ExplorationArt: {fileID: -1646483418, guid: d510257fadbd0a141a1fdcd1b721e812, type: 3}
@@ -44,6 +50,12 @@ MonoBehaviour:
     Position: {x: 0.03, y: 0.5}
     FieldPosition: {x: 0.03, y: 0.5}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -53,6 +65,8 @@ MonoBehaviour:
     - world-passage
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -69,8 +83,11 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
     Level: 5
     AdventureId: 
@@ -78,12 +95,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: passage-back
     Title: Verdant Reach
     Position: {x: 0.01, y: 0.5}
     FieldPosition: {x: 0.01, y: 0.5}
     Trigger: 6
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -93,6 +116,8 @@ MonoBehaviour:
     - world-passage
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -109,8 +134,11 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
     Level: 5
     AdventureId: 
@@ -118,12 +146,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: passage-next-landing
     Title: Passage landing
     Position: {x: 0.96, y: 0.5}
     FieldPosition: {x: 0.96, y: 0.5}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -133,6 +167,8 @@ MonoBehaviour:
     - world-passage
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -149,8 +185,11 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
     Level: 5
     AdventureId: 
@@ -158,12 +197,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: world-passage
     Title: Tideglass Coast
     Position: {x: 0.98, y: 0.5}
     FieldPosition: {x: 0.98, y: 0.5}
     Trigger: 6
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -173,6 +218,8 @@ MonoBehaviour:
     - passage-next-landing
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -189,8 +236,11 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
     Level: 5
     AdventureId: 
@@ -198,18 +248,26 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: guardian
     Title: Rosekit Challenge
     Position: {x: 0.88, y: 0.5}
     FieldPosition: {x: 0.88, y: 0.5}
     Trigger: 4
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -226,9 +284,11 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 11400000, guid: 6a52a7b24436af54c8d67adb0fcd9ae1, type: 2}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
     WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
     Level: 16
     AdventureId: 
@@ -236,43 +296,51 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: habitat-shalecrest
     Title: Rosekit Habitat
     Position: {x: 0.16304348, y: 0.5}
     FieldPosition: {x: 0.16304348, y: 0.5}
     Trigger: 3
     IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
     EventId: terra-crown-badlands/habitat-shalecrest
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: 6a52a7b24436af54c8d67adb0fcd9ae1, type: 2}
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 5
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -284,36 +352,44 @@ MonoBehaviour:
     FieldPosition: {x: 0.25, y: 0.5}
     Trigger: 3
     IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
     EventId: terra-crown-badlands/habitat-siltwhisk
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: 660b3f80ac4107e48b16fa7cca63c09c, type: 2}
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 6
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -325,36 +401,44 @@ MonoBehaviour:
     FieldPosition: {x: 0.36956522, y: 0.5}
     Trigger: 3
     IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
     EventId: terra-crown-badlands/habitat-dunelarva
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: 3b534ceed55a2f64aa0bc82e2390e860, type: 2}
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 7
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -366,36 +450,44 @@ MonoBehaviour:
     FieldPosition: {x: 0.5217391, y: 0.5}
     Trigger: 3
     IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
     EventId: terra-crown-badlands/habitat-relicub
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: cc8a0b207c7e8904183a6bd4795e9fec, type: 2}
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 8
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -407,36 +499,350 @@ MonoBehaviour:
     FieldPosition: {x: 0.6086956, y: 0.5}
     Trigger: 3
     IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
     EventId: terra-crown-badlands/habitat-dawnfen
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: 04309ae4c138f8a45aeacdd1d6e43c77, type: 2}
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 9
-    AdventureId:
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-001
+    Title: Trail Trainer
+    Position: {x: 0.25, y: 0.5}
+    FieldPosition: {x: 0.25, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 22
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: terra-crown-badlands/gameplay-trainer-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 6a52a7b24436af54c8d67adb0fcd9ae1, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 6a52a7b24436af54c8d67adb0fcd9ae1, type: 2}
+      Level: 7
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 7
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-001
+    Title: Treasure Chest
+    Position: {x: 0.25, y: 0.5}
+    FieldPosition: {x: 0.25, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 87c3ccef0674ca34280896ba41bbd150, type: 2}
+    EventId: terra-crown-badlands/gameplay-chest-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-002
+    Title: Trail Trainer
+    Position: {x: 0.75, y: 0.5}
+    FieldPosition: {x: 0.75, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 22
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: terra-crown-badlands/gameplay-trainer-002
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 660b3f80ac4107e48b16fa7cca63c09c, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 660b3f80ac4107e48b16fa7cca63c09c, type: 2}
+      Level: 7
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 7
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-002
+    Title: Treasure Chest
+    Position: {x: 0.75, y: 0.5}
+    FieldPosition: {x: 0.75, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All:
+      - Kind: 17
+        Key: 
+        Value: 
+        Amount: 2
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 87c3ccef0674ca34280896ba41bbd150, type: 2}
+    EventId: terra-crown-badlands/gameplay-chest-002
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-001
+    Title: Wild Habitat
+    Position: {x: 0.78571427, y: 0.5}
+    FieldPosition: {x: 0.78571427, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 12
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: terra-crown-badlands/gameplay-wild-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 6a52a7b24436af54c8d67adb0fcd9ae1, type: 2}
+    - {fileID: 11400000, guid: 660b3f80ac4107e48b16fa7cca63c09c, type: 2}
+    - {fileID: 11400000, guid: 3b534ceed55a2f64aa0bc82e2390e860, type: 2}
+    - {fileID: 11400000, guid: cc8a0b207c7e8904183a6bd4795e9fec, type: 2}
+    - {fileID: 11400000, guid: 04309ae4c138f8a45aeacdd1d6e43c77, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-002
+    Title: Wild Habitat
+    Position: {x: 0.9285714, y: 0.5}
+    FieldPosition: {x: 0.9285714, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 12
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: terra-crown-badlands/gameplay-wild-002
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 6a52a7b24436af54c8d67adb0fcd9ae1, type: 2}
+    - {fileID: 11400000, guid: 660b3f80ac4107e48b16fa7cca63c09c, type: 2}
+    - {fileID: 11400000, guid: 3b534ceed55a2f64aa0bc82e2390e860, type: 2}
+    - {fileID: 11400000, guid: cc8a0b207c7e8904183a6bd4795e9fec, type: 2}
+    - {fileID: 11400000, guid: 04309ae4c138f8a45aeacdd1d6e43c77, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 6
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -447,4 +853,3 @@ MonoBehaviour:
   AdventureChapter: 
   EstimatedMinHours: 0
   EstimatedMaxHours: 0
-  GuardianChallengeNodeId: guardian

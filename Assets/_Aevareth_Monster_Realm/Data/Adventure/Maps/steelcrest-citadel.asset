@@ -19,10 +19,16 @@ MonoBehaviour:
   RequiredWorldId: venomfen-marsh
   RequiredWorldNodeId: world-passage
   CampaignCompletionNodeId: world-passage
-  CampaignGuardianNodeId:
+  CampaignGuardianNodeId: 
+  GuardianChallengeNodeId: guardian
   IsEndless: 0
+  OverrideGameplayPopulation: 0
+  GameplayPopulationOverride:
+    WildCount: 0
+    TrainerCount: 0
+    ChestCount: 0
   Element: 13
-  ConvergingElements:
+  ConvergingElements: 
   Accent: {r: 0.66, g: 0.71, b: 0.78, a: 1}
   MapArt: {fileID: 21300000, guid: 2e6de5b656d837447bdc84f1719ea180, type: 3}
   ExplorationArt: {fileID: 1958456582, guid: bd6c330ea9b0b854cb75a4e6ae5d6e67, type: 3}
@@ -44,6 +50,12 @@ MonoBehaviour:
     Position: {x: 0.03, y: 0.5}
     FieldPosition: {x: 0.03, y: 0.5}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -53,6 +65,8 @@ MonoBehaviour:
     - world-passage
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -69,8 +83,11 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
     Level: 5
     AdventureId: 
@@ -78,12 +95,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: passage-back
     Title: Venomfen Marsh
     Position: {x: 0.01, y: 0.5}
     FieldPosition: {x: 0.01, y: 0.5}
     Trigger: 6
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -93,6 +116,8 @@ MonoBehaviour:
     - world-passage
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -109,8 +134,11 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
     Level: 5
     AdventureId: 
@@ -118,12 +146,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: passage-next-landing
     Title: Passage landing
     Position: {x: 0.96, y: 0.5}
     FieldPosition: {x: 0.96, y: 0.5}
     Trigger: 0
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -133,6 +167,8 @@ MonoBehaviour:
     - world-passage
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -149,8 +185,11 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
     Level: 5
     AdventureId: 
@@ -158,12 +197,18 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: world-passage
     Title: Clearpane Terraces
     Position: {x: 0.98, y: 0.5}
     FieldPosition: {x: 0.98, y: 0.5}
     Trigger: 6
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
@@ -173,6 +218,8 @@ MonoBehaviour:
     - passage-next-landing
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -189,8 +236,11 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
     Level: 5
     AdventureId: 
@@ -198,18 +248,26 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: guardian
     Title: Rivetty Challenge
     Position: {x: 0.88, y: 0.5}
     FieldPosition: {x: 0.88, y: 0.5}
     Trigger: 4
+    IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 0
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -226,9 +284,11 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 11400000, guid: 821beddcf2cf37b4f83e540fe026edec, type: 2}
     TrainerTeam: []
+    StandaloneWildEncounter: 0
     WildPool: []
     WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
     Level: 48
     AdventureId: 
@@ -236,43 +296,51 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
-    Legendary: 0
+    RequiresCapture: 0
   - Id: habitat-cogwyrm
     Title: Coggo Habitat
     Position: {x: 0.17160326, y: 0.5}
     FieldPosition: {x: 0.17160326, y: 0.5}
     Trigger: 3
     IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
     EventId: steelcrest-citadel/habitat-cogwyrm
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: a0ff53d31a2f4924b5b7dbc40c202c6c, type: 2}
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 43
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -284,36 +352,44 @@ MonoBehaviour:
     FieldPosition: {x: 0.2414402, y: 0.5}
     Trigger: 3
     IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
     EventId: steelcrest-citadel/habitat-bronzetalon
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: dff7897e8eda4c11a1fb3460f3acbc1b, type: 2}
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 44
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -325,36 +401,44 @@ MonoBehaviour:
     FieldPosition: {x: 0.37812498, y: 0.5}
     Trigger: 3
     IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
     EventId: steelcrest-citadel/habitat-hammerclad
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: f9dc6b710a624b00bcc45de9e50f6a88, type: 2}
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 45
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -366,36 +450,44 @@ MonoBehaviour:
     FieldPosition: {x: 0.5254076, y: 0.5}
     Trigger: 3
     IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
     EventId: steelcrest-citadel/habitat-rivetsnout
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: 821beddcf2cf37b4f83e540fe026edec, type: 2}
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 46
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -407,36 +499,1303 @@ MonoBehaviour:
     FieldPosition: {x: 0.61046195, y: 0.5}
     Trigger: 3
     IsRetired: 0
+    StandaloneGameplay: 0
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
     AllowReplay: 1
     PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
     EventId: steelcrest-citadel/habitat-anviljack
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: ccf05766343b48daa2af0e0ad6a27a21, type: 2}
-    WildEvolutionStageWeights:
+    WildEvolutionStageWeights: 
     FixedMonster: {fileID: 0}
-    ScenarioEncounterId:
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
     Level: 47
-    AdventureId:
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-001
+    Title: Trail Captain
+    Position: {x: 0.1, y: 0.5}
+    FieldPosition: {x: 0.1, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 38
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: steelcrest-citadel/gameplay-trainer-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: a0ff53d31a2f4924b5b7dbc40c202c6c, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: a0ff53d31a2f4924b5b7dbc40c202c6c, type: 2}
+      Level: 45
+    - Monster: {fileID: 11400000, guid: dff7897e8eda4c11a1fb3460f3acbc1b, type: 2}
+      Level: 46
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 45
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 1
+    DifficultyTier: 1
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-001
+    Title: Treasure Chest
+    Position: {x: 0.125, y: 0.5}
+    FieldPosition: {x: 0.125, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: a3c87eed7665c3b4eadb33c6c6ddebd4, type: 2}
+    EventId: steelcrest-citadel/gameplay-chest-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-001
+    Title: Anvilio
+    Position: {x: 0.275, y: 0.5}
+    FieldPosition: {x: 0.275, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 28
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: steelcrest-citadel/gameplay-wild-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a0ff53d31a2f4924b5b7dbc40c202c6c, type: 2}
+    - {fileID: 11400000, guid: dff7897e8eda4c11a1fb3460f3acbc1b, type: 2}
+    - {fileID: 11400000, guid: f9dc6b710a624b00bcc45de9e50f6a88, type: 2}
+    - {fileID: 11400000, guid: 821beddcf2cf37b4f83e540fe026edec, type: 2}
+    - {fileID: 11400000, guid: ccf05766343b48daa2af0e0ad6a27a21, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: ccf05766343b48daa2af0e0ad6a27a21, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 43
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-002
+    Title: Trail Trainer
+    Position: {x: 0.3, y: 0.5}
+    FieldPosition: {x: 0.3, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 38
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: steelcrest-citadel/gameplay-trainer-002
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: dff7897e8eda4c11a1fb3460f3acbc1b, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: dff7897e8eda4c11a1fb3460f3acbc1b, type: 2}
+      Level: 45
+    - Monster: {fileID: 11400000, guid: f9dc6b710a624b00bcc45de9e50f6a88, type: 2}
+      Level: 46
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 45
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 2
+    DifficultyTier: 1
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-002
+    Title: Bronziko
+    Position: {x: 0.325, y: 0.5}
+    FieldPosition: {x: 0.325, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 28
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: steelcrest-citadel/gameplay-wild-002
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a0ff53d31a2f4924b5b7dbc40c202c6c, type: 2}
+    - {fileID: 11400000, guid: dff7897e8eda4c11a1fb3460f3acbc1b, type: 2}
+    - {fileID: 11400000, guid: f9dc6b710a624b00bcc45de9e50f6a88, type: 2}
+    - {fileID: 11400000, guid: 821beddcf2cf37b4f83e540fe026edec, type: 2}
+    - {fileID: 11400000, guid: ccf05766343b48daa2af0e0ad6a27a21, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: dff7897e8eda4c11a1fb3460f3acbc1b, type: 2}
+    GuaranteedWildEvolutionStage: 2
+    ScenarioEncounterId: 
+    Level: 44
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-003
+    Title: Coggo
+    Position: {x: 0.375, y: 0.5}
+    FieldPosition: {x: 0.375, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 28
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: steelcrest-citadel/gameplay-wild-003
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a0ff53d31a2f4924b5b7dbc40c202c6c, type: 2}
+    - {fileID: 11400000, guid: dff7897e8eda4c11a1fb3460f3acbc1b, type: 2}
+    - {fileID: 11400000, guid: f9dc6b710a624b00bcc45de9e50f6a88, type: 2}
+    - {fileID: 11400000, guid: 821beddcf2cf37b4f83e540fe026edec, type: 2}
+    - {fileID: 11400000, guid: ccf05766343b48daa2af0e0ad6a27a21, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: a0ff53d31a2f4924b5b7dbc40c202c6c, type: 2}
+    GuaranteedWildEvolutionStage: 3
+    ScenarioEncounterId: 
+    Level: 45
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-002
+    Title: Treasure Chest
+    Position: {x: 0.375, y: 0.5}
+    FieldPosition: {x: 0.375, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All:
+      - Kind: 17
+        Key: 
+        Value: 
+        Amount: 2
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: a3c87eed7665c3b4eadb33c6c6ddebd4, type: 2}
+    EventId: steelcrest-citadel/gameplay-chest-002
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-004
+    Title: Rivilo
+    Position: {x: 0.425, y: 0.5}
+    FieldPosition: {x: 0.425, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 28
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: steelcrest-citadel/gameplay-wild-004
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a0ff53d31a2f4924b5b7dbc40c202c6c, type: 2}
+    - {fileID: 11400000, guid: dff7897e8eda4c11a1fb3460f3acbc1b, type: 2}
+    - {fileID: 11400000, guid: f9dc6b710a624b00bcc45de9e50f6a88, type: 2}
+    - {fileID: 11400000, guid: 821beddcf2cf37b4f83e540fe026edec, type: 2}
+    - {fileID: 11400000, guid: ccf05766343b48daa2af0e0ad6a27a21, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: f9dc6b710a624b00bcc45de9e50f6a88, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 46
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-005
+    Title: Rivetty
+    Position: {x: 0.475, y: 0.5}
+    FieldPosition: {x: 0.475, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 3
+    RespawnCooldownSeconds: 120
+    RewardCoins: 28
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: steelcrest-citadel/gameplay-wild-005
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a0ff53d31a2f4924b5b7dbc40c202c6c, type: 2}
+    - {fileID: 11400000, guid: dff7897e8eda4c11a1fb3460f3acbc1b, type: 2}
+    - {fileID: 11400000, guid: f9dc6b710a624b00bcc45de9e50f6a88, type: 2}
+    - {fileID: 11400000, guid: 821beddcf2cf37b4f83e540fe026edec, type: 2}
+    - {fileID: 11400000, guid: ccf05766343b48daa2af0e0ad6a27a21, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 821beddcf2cf37b4f83e540fe026edec, type: 2}
+    GuaranteedWildEvolutionStage: 2
+    ScenarioEncounterId: 
+    Level: 47
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-003
+    Title: Sparring Trainer
+    Position: {x: 0.5, y: 0.5}
+    FieldPosition: {x: 0.5, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 4
+    RespawnCooldownSeconds: 0
+    RewardCoins: 38
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: steelcrest-citadel/gameplay-trainer-003
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: f9dc6b710a624b00bcc45de9e50f6a88, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: f9dc6b710a624b00bcc45de9e50f6a88, type: 2}
+      Level: 46
+    - Monster: {fileID: 11400000, guid: 821beddcf2cf37b4f83e540fe026edec, type: 2}
+      Level: 47
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 46
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 3
+    DifficultyTier: 1
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-006
+    Title: Anvilio
+    Position: {x: 0.525, y: 0.5}
+    FieldPosition: {x: 0.525, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 28
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: steelcrest-citadel/gameplay-wild-006
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a0ff53d31a2f4924b5b7dbc40c202c6c, type: 2}
+    - {fileID: 11400000, guid: dff7897e8eda4c11a1fb3460f3acbc1b, type: 2}
+    - {fileID: 11400000, guid: f9dc6b710a624b00bcc45de9e50f6a88, type: 2}
+    - {fileID: 11400000, guid: 821beddcf2cf37b4f83e540fe026edec, type: 2}
+    - {fileID: 11400000, guid: ccf05766343b48daa2af0e0ad6a27a21, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: ccf05766343b48daa2af0e0ad6a27a21, type: 2}
+    GuaranteedWildEvolutionStage: 2
+    ScenarioEncounterId: 
+    Level: 48
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-007
+    Title: Bronziko
+    Position: {x: 0.575, y: 0.5}
+    FieldPosition: {x: 0.575, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 28
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: steelcrest-citadel/gameplay-wild-007
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a0ff53d31a2f4924b5b7dbc40c202c6c, type: 2}
+    - {fileID: 11400000, guid: dff7897e8eda4c11a1fb3460f3acbc1b, type: 2}
+    - {fileID: 11400000, guid: f9dc6b710a624b00bcc45de9e50f6a88, type: 2}
+    - {fileID: 11400000, guid: 821beddcf2cf37b4f83e540fe026edec, type: 2}
+    - {fileID: 11400000, guid: ccf05766343b48daa2af0e0ad6a27a21, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: dff7897e8eda4c11a1fb3460f3acbc1b, type: 2}
+    GuaranteedWildEvolutionStage: 3
+    ScenarioEncounterId: 
+    Level: 49
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-008
+    Title: Coggo
+    Position: {x: 0.625, y: 0.5}
+    FieldPosition: {x: 0.625, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 28
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: steelcrest-citadel/gameplay-wild-008
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a0ff53d31a2f4924b5b7dbc40c202c6c, type: 2}
+    - {fileID: 11400000, guid: dff7897e8eda4c11a1fb3460f3acbc1b, type: 2}
+    - {fileID: 11400000, guid: f9dc6b710a624b00bcc45de9e50f6a88, type: 2}
+    - {fileID: 11400000, guid: 821beddcf2cf37b4f83e540fe026edec, type: 2}
+    - {fileID: 11400000, guid: ccf05766343b48daa2af0e0ad6a27a21, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: a0ff53d31a2f4924b5b7dbc40c202c6c, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 50
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-003
+    Title: Treasure Chest
+    Position: {x: 0.625, y: 0.5}
+    FieldPosition: {x: 0.625, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All:
+      - Kind: 16
+        Key: gameplay-trainer-001
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: a3c87eed7665c3b4eadb33c6c6ddebd4, type: 2}
+    EventId: steelcrest-citadel/gameplay-chest-003
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-009
+    Title: Rivilo
+    Position: {x: 0.675, y: 0.5}
+    FieldPosition: {x: 0.675, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 28
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: steelcrest-citadel/gameplay-wild-009
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a0ff53d31a2f4924b5b7dbc40c202c6c, type: 2}
+    - {fileID: 11400000, guid: dff7897e8eda4c11a1fb3460f3acbc1b, type: 2}
+    - {fileID: 11400000, guid: f9dc6b710a624b00bcc45de9e50f6a88, type: 2}
+    - {fileID: 11400000, guid: 821beddcf2cf37b4f83e540fe026edec, type: 2}
+    - {fileID: 11400000, guid: ccf05766343b48daa2af0e0ad6a27a21, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: f9dc6b710a624b00bcc45de9e50f6a88, type: 2}
+    GuaranteedWildEvolutionStage: 2
+    ScenarioEncounterId: 
+    Level: 51
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-004
+    Title: Trail Trainer
+    Position: {x: 0.7, y: 0.5}
+    FieldPosition: {x: 0.7, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 38
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: steelcrest-citadel/gameplay-trainer-004
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 821beddcf2cf37b4f83e540fe026edec, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 821beddcf2cf37b4f83e540fe026edec, type: 2}
+      Level: 46
+    - Monster: {fileID: 11400000, guid: ccf05766343b48daa2af0e0ad6a27a21, type: 2}
+      Level: 47
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 46
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    DifficultyTier: 1
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-010
+    Title: Rivetty
+    Position: {x: 0.725, y: 0.5}
+    FieldPosition: {x: 0.725, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 3
+    RespawnCooldownSeconds: 120
+    RewardCoins: 28
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: steelcrest-citadel/gameplay-wild-010
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a0ff53d31a2f4924b5b7dbc40c202c6c, type: 2}
+    - {fileID: 11400000, guid: dff7897e8eda4c11a1fb3460f3acbc1b, type: 2}
+    - {fileID: 11400000, guid: f9dc6b710a624b00bcc45de9e50f6a88, type: 2}
+    - {fileID: 11400000, guid: 821beddcf2cf37b4f83e540fe026edec, type: 2}
+    - {fileID: 11400000, guid: ccf05766343b48daa2af0e0ad6a27a21, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 821beddcf2cf37b4f83e540fe026edec, type: 2}
+    GuaranteedWildEvolutionStage: 3
+    ScenarioEncounterId: 
+    Level: 51
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-011
+    Title: Anvilio
+    Position: {x: 0.775, y: 0.5}
+    FieldPosition: {x: 0.775, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 28
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: steelcrest-citadel/gameplay-wild-011
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a0ff53d31a2f4924b5b7dbc40c202c6c, type: 2}
+    - {fileID: 11400000, guid: dff7897e8eda4c11a1fb3460f3acbc1b, type: 2}
+    - {fileID: 11400000, guid: f9dc6b710a624b00bcc45de9e50f6a88, type: 2}
+    - {fileID: 11400000, guid: 821beddcf2cf37b4f83e540fe026edec, type: 2}
+    - {fileID: 11400000, guid: ccf05766343b48daa2af0e0ad6a27a21, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: ccf05766343b48daa2af0e0ad6a27a21, type: 2}
+    GuaranteedWildEvolutionStage: 3
+    ScenarioEncounterId: 
+    Level: 51
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-012
+    Title: Bronziko
+    Position: {x: 0.825, y: 0.5}
+    FieldPosition: {x: 0.825, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 28
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: steelcrest-citadel/gameplay-wild-012
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a0ff53d31a2f4924b5b7dbc40c202c6c, type: 2}
+    - {fileID: 11400000, guid: dff7897e8eda4c11a1fb3460f3acbc1b, type: 2}
+    - {fileID: 11400000, guid: f9dc6b710a624b00bcc45de9e50f6a88, type: 2}
+    - {fileID: 11400000, guid: 821beddcf2cf37b4f83e540fe026edec, type: 2}
+    - {fileID: 11400000, guid: ccf05766343b48daa2af0e0ad6a27a21, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: dff7897e8eda4c11a1fb3460f3acbc1b, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 51
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-013
+    Title: Coggo
+    Position: {x: 0.875, y: 0.5}
+    FieldPosition: {x: 0.875, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 28
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: steelcrest-citadel/gameplay-wild-013
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a0ff53d31a2f4924b5b7dbc40c202c6c, type: 2}
+    - {fileID: 11400000, guid: dff7897e8eda4c11a1fb3460f3acbc1b, type: 2}
+    - {fileID: 11400000, guid: f9dc6b710a624b00bcc45de9e50f6a88, type: 2}
+    - {fileID: 11400000, guid: 821beddcf2cf37b4f83e540fe026edec, type: 2}
+    - {fileID: 11400000, guid: ccf05766343b48daa2af0e0ad6a27a21, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: a0ff53d31a2f4924b5b7dbc40c202c6c, type: 2}
+    GuaranteedWildEvolutionStage: 2
+    ScenarioEncounterId: 
+    Level: 51
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-004
+    Title: Treasure Chest
+    Position: {x: 0.875, y: 0.5}
+    FieldPosition: {x: 0.875, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All:
+      - Kind: 16
+        Key: guardian
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: a3c87eed7665c3b4eadb33c6c6ddebd4, type: 2}
+    EventId: steelcrest-citadel/gameplay-chest-004
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-005
+    Title: Trail Trainer
+    Position: {x: 0.9, y: 0.5}
+    FieldPosition: {x: 0.9, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 38
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: steelcrest-citadel/gameplay-trainer-005
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: ccf05766343b48daa2af0e0ad6a27a21, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: ccf05766343b48daa2af0e0ad6a27a21, type: 2}
+      Level: 46
+    - Monster: {fileID: 11400000, guid: a0ff53d31a2f4924b5b7dbc40c202c6c, type: 2}
+      Level: 47
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 46
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 1
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-014
+    Title: Rivilo
+    Position: {x: 0.925, y: 0.5}
+    FieldPosition: {x: 0.925, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 28
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: steelcrest-citadel/gameplay-wild-014
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a0ff53d31a2f4924b5b7dbc40c202c6c, type: 2}
+    - {fileID: 11400000, guid: dff7897e8eda4c11a1fb3460f3acbc1b, type: 2}
+    - {fileID: 11400000, guid: f9dc6b710a624b00bcc45de9e50f6a88, type: 2}
+    - {fileID: 11400000, guid: 821beddcf2cf37b4f83e540fe026edec, type: 2}
+    - {fileID: 11400000, guid: ccf05766343b48daa2af0e0ad6a27a21, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: f9dc6b710a624b00bcc45de9e50f6a88, type: 2}
+    GuaranteedWildEvolutionStage: 3
+    ScenarioEncounterId: 
+    Level: 51
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-015
+    Title: Rivetty
+    Position: {x: 0.975, y: 0.5}
+    FieldPosition: {x: 0.975, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 3
+    RespawnCooldownSeconds: 120
+    RewardCoins: 28
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: steelcrest-citadel/gameplay-wild-015
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: a0ff53d31a2f4924b5b7dbc40c202c6c, type: 2}
+    - {fileID: 11400000, guid: dff7897e8eda4c11a1fb3460f3acbc1b, type: 2}
+    - {fileID: 11400000, guid: f9dc6b710a624b00bcc45de9e50f6a88, type: 2}
+    - {fileID: 11400000, guid: 821beddcf2cf37b4f83e540fe026edec, type: 2}
+    - {fileID: 11400000, guid: ccf05766343b48daa2af0e0ad6a27a21, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 821beddcf2cf37b4f83e540fe026edec, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 51
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -447,4 +1806,3 @@ MonoBehaviour:
   AdventureChapter: 
   EstimatedMinHours: 0
   EstimatedMaxHours: 0
-  GuardianChallengeNodeId: guardian

@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27124593991d4ee89925b0aadfc4672d, type: 3}
+  m_Name: emberfrost-rift-treasure
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.TreasureRewardTable
+  MinimumCoins: 125
+  MaximumCoins: 173
+  MinimumCrystals: 1
+  MaximumCrystals: 4
+  ItemRolls: 2
+  Entries:
+  - ItemId: vital-draught
+    UseWorldPrism: 0
+    Weight: 2
+    MinimumCount: 1
+    MaximumCount: 1
+  - ItemId: greater-vital-draught
+    UseWorldPrism: 0
+    Weight: 6
+    MinimumCount: 1
+    MaximumCount: 1
+  - ItemId: 
+    UseWorldPrism: 1
+    Weight: 4
+    MinimumCount: 1
+    MaximumCount: 1
+  - ItemId: growth-berry
+    UseWorldPrism: 0
+    Weight: 2
+    MinimumCount: 1
+    MaximumCount: 1
+  - ItemId: draw-ticket
+    UseWorldPrism: 0
+    Weight: 2
+    MinimumCount: 1
+    MaximumCount: 1
+  - ItemId: spirit-fruit
+    UseWorldPrism: 0
+    Weight: 3
+    MinimumCount: 1
+    MaximumCount: 1
+  - ItemId: elder-nectar
+    UseWorldPrism: 0
+    Weight: 2
+    MinimumCount: 1
+    MaximumCount: 1
+  - ItemId: training-reset-seed
+    UseWorldPrism: 0
+    Weight: 1
+    MinimumCount: 1
+    MaximumCount: 1
+  - ItemId: astral-feast
+    UseWorldPrism: 0
+    Weight: 1
+    MinimumCount: 1
+    MaximumCount: 1

@@ -45,6 +45,29 @@ MonoBehaviour:
   _challenges: []
   _worldStories:
   - {fileID: 11400000, guid: bcff82514d07a4b4e9cea2328f683971, type: 2}
+  - {fileID: 11400000, guid: 7d75f69a58616114cb55b15dc975a767, type: 2}
+  - {fileID: 11400000, guid: f129c7e558098f645970e7aabf711c6a, type: 2}
+  - {fileID: 11400000, guid: 247f92d21e9043c4fbfeb42f3aff0964, type: 2}
+  - {fileID: 11400000, guid: e4036bb2b371276459a8e70747102df7, type: 2}
+  - {fileID: 11400000, guid: 2e81b2a676e9afe49b825a54b0eda771, type: 2}
+  - {fileID: 11400000, guid: b4c43afa5d2f5c747a2e9688bf50ec3a, type: 2}
+  - {fileID: 11400000, guid: 059a38bb60655404fa177527c604e69d, type: 2}
+  - {fileID: 11400000, guid: 9b2c5355bc065b44b8bbb47655d6f11f, type: 2}
+  - {fileID: 11400000, guid: 57a48e4ad768fdd499d520ff87930909, type: 2}
+  - {fileID: 11400000, guid: 14f128f20f7355d459ca9dac01710e5b, type: 2}
+  - {fileID: 11400000, guid: 9d08caff0cf65014d8394278fa13ff8d, type: 2}
+  - {fileID: 11400000, guid: 6d2bcf0426f45f540ac9665580195539, type: 2}
+  - {fileID: 11400000, guid: 4c84bb957db1ac04b9254db6cb3a3c56, type: 2}
+  - {fileID: 11400000, guid: fe8f46fb7895ce14599e43ececc11c49, type: 2}
+  - {fileID: 11400000, guid: 0dba97bd38c061e4ea35bf1b0ea4e73d, type: 2}
+  - {fileID: 11400000, guid: 992dcdb0eac0f9949b98ce055f9a5fef, type: 2}
+  - {fileID: 11400000, guid: 3df4e87b18bbab8448fa36b1cca37e9b, type: 2}
+  - {fileID: 11400000, guid: 37560943eb4b15b41a1584a580c474d0, type: 2}
+  - {fileID: 11400000, guid: c55d3d49b4e89344f972ba6910d143e1, type: 2}
+  - {fileID: 11400000, guid: 8e0d4dd0c2f75e346a859aa8c2b7bffe, type: 2}
+  - {fileID: 11400000, guid: b690f9b49cf40d448bf9aaf03aade952, type: 2}
+  - {fileID: 11400000, guid: 521d29e74515fc045993b06c8f225f5a, type: 2}
+  - {fileID: 11400000, guid: 026756aa9883bc445a6894f4a9f1286c, type: 2}
   _chapterOrder:
   - verdant-reach
   - tideglass-coast

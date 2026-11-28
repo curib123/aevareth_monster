@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3775a374d1eda9d45a49e5f6ae037bae, type: 3}
+  m_Name: sapphire-spires
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.RealmWorldStory
+  WorldId: sapphire-spires
+  Chapters: []
+  Activities: []
+  Quests: []
+  Challenges: []
+  Scenarios: []
+  ScenarioSpawns: []
+  ScenarioEncounters: []
+  ScenarioRewards: []
+  ScenarioEndings: []
+  GameplayProgressionVersion: 1
+  GameplayObjectives:
+  - Id: trail-hunt
+    Title: Resolve 3 different wild encounters.
+    RewardId: 
+    Kind: 0
+    Requirements:
+      All:
+      - Kind: 17
+        Key: 
+        Value: 
+        Amount: 3
+      Any: []
+      None: []
+    PrerequisiteIds: []
+  - Id: trail-captain
+    Title: Defeat the Trail Captain.
+    RewardId: 
+    Kind: 0
+    Requirements:
+      All:
+      - Kind: 16
+        Key: gameplay-trainer-001
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    PrerequisiteIds: []
+  - Id: trail-supplies
+    Title: Open the trail chest.
+    RewardId: 
+    Kind: 1
+    Requirements:
+      All:
+      - Kind: 18
+        Key: gameplay-chest-001
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    PrerequisiteIds: []
+  - Id: divine-discovery
+    Title: Capture Gemmi.
+    RewardId: 
+    Kind: 2
+    Requirements:
+      All:
+      - Kind: 14
+        Key: divine-mosaicguard
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    PrerequisiteIds: []

@@ -122,4 +122,20 @@ tool registers the saved scene checkpoints so a cold restart can resume there.
 Check the saved bindings with `PlatformerTreasureTests` and
 `PlatformerWorldSceneBindingTests`.
 
+`Tools/Aevareth/Platformer/Preflight Campaign Gameplay Population` reports the
+saved actors, requested additions, measured ground capacity, and loot availability
+for each registered course. Set `AEVARETH_AUTHOR_WORLD` to a comma-separated list
+of successor world IDs. `Author Selected Campaign Gameplay` applies the chosen
+worlds in Atlas order. It uses the effective saved scene, reuses the saved chest
+template, preserves existing actors and registers the new return checkpoints in
+the Atlas. It stores a map population override when the initial target exceeds
+the measured corridor. Per-world targets reflect the space each course provides.
+
+Later trainers use larger teams and a mix of strategies. The Trail Captain
+contributes to chapter completion from chapter 5. Sparring Trainers can replay.
+Some treasure opens after a trainer, boss, or hunt objective. An optional Divine
+site can appear after the trail chest and the first trainer, and acquisition
+requires a successful capture. Eclipse Eternum uses a mixed-element Vanguard
+battle as its required trainer challenge alongside the existing guardian.
+
 `Tools/Aevareth/Platformer/Author Convergence Worlds` authors the final three courses in a closed, clean batch Editor with `AEVARETH_TEST_SESSION`. It preserves the existing maps, Atlas artwork and all historical location IDs. Saved prefabs own the player, HUD, controls, checkpoints, boundaries and floating trails. Scenery combines the existing constituent worlds: psychic sky and crystal spires; sunlit sanctuary and moonlit roots; and elemental terrain districts around Origin's returning road. These courses keep the current exploration reset: no legacy quests, encounters or characters are restored. A repeat invocation verifies the saved courses, registry and backdrops without writing assets.
