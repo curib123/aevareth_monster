@@ -68,8 +68,9 @@ an empty bag or an empty category.
 amount for bonus coins, a breathing gold ring on today's gift, collected marks, one ink Claim action that the countdown
 replaces once claimed, a one-line claim summary, and the weekly chest with its progress track, contents and Open action.
 
-**Draw.** Five icon modes with readable captions, each reward preview with its quantity and chance, ticket or crystal
-payment, an ink Draw action, the odds details, and the elemental reveal with a companion element badge.
+**Draw.** Five icon modes share the card. Each reward preview shows its artwork, a quantity row with any overflow
+Coins, then its chance. The Odds button opens the full breakdown. Draw uses the selected ticket or crystal payment
+and reveals the saved reward with a companion element badge when applicable.
 
 ## Authoring and tuning
 

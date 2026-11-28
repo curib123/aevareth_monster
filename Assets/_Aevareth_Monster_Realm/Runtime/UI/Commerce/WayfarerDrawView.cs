@@ -435,7 +435,7 @@ namespace Aevareth.UI
         private void OnRectTransformDimensionsChange()
         {
             if (_theme != null && _revealedReward != null && _revealedReward.activeInHierarchy) FitRewardArt();
-            if (_previewArtSlots == null || !HasDetails) return;
+            if (_previewArtSlots == null || _selection == null || !_selection.activeInHierarchy) return;
             for (int i = 0; i < _previewIcons.Length; i++)
                 if (_previewIcons[i].isActiveAndEnabled) FitPreviewArt(i);
         }

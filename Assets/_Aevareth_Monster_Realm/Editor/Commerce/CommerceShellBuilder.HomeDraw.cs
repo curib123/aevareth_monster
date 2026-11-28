@@ -176,6 +176,7 @@ namespace Aevareth.Editor
             BuildHomeDrawResult(card, fields, theme, icon);
             fields.FindProperty("_usesHomeModal").boolValue = true;
             fields.ApplyModifiedPropertiesWithoutUndo();
+            ArrangeDrawPreviewAmounts(view);
             view.gameObject.SetActive(false);
             return true;
         }
@@ -280,7 +281,9 @@ namespace Aevareth.Editor
             {
                 var view = prefab.GetComponentInChildren<WayfarerDrawView>(true);
                 if (view == null || !view.UsesHomeModal) throw new InvalidOperationException("Apply the Home Draw migration first.");
-                if (!RestyleDraw(view, CommerceUiTheme.Load()))
+                bool changed = RestyleDraw(view, CommerceUiTheme.Load());
+                changed |= ArrangeDrawPreviewAmounts(view);
+                if (!changed)
                 {
                     Debug.Log("DRAW_PRESENTATION is already authored; tune it in the Inspector.");
                     return;
@@ -291,6 +294,33 @@ namespace Aevareth.Editor
             finally { PrefabUtility.UnloadPrefabContents(prefab); }
             AssetDatabase.SaveAssets();
             Debug.Log("DRAW_PRESENTATION authored the premium Draw card.");
+        }
+
+        private static bool ArrangeDrawPreviewAmounts(WayfarerDrawView view)
+        {
+            var fields = new SerializedObject(view);
+            var icons = fields.FindProperty("_previewIcons");
+            RectTransform Part(string field, int index) =>
+                ((Graphic)fields.FindProperty(field).GetArrayElementAtIndex(index).objectReferenceValue).rectTransform;
+            bool changed = false;
+            for (int i = 0; i < icons.arraySize; i++)
+            {
+                var art = Part("_previewIcons", i);
+                var quantity = Part("_previewQuantities", i);
+                if (quantity.parent != art.parent) continue;
+                var bonus = Part("_previewBonusIcons", i);
+                var bonusQuantity = Part("_previewBonusQuantities", i);
+                var amounts = Row("Draw Preview Amounts", art.parent, .02f, .25f, .98f, .49f, TextAnchor.MiddleCenter);
+                CommerceUi.Region(art, .15f, .51f, .85f, .99f);
+                CommerceUi.Region(Part("_previewLabels", i), .02f, 0f, .98f, .24f);
+                quantity.SetParent(amounts, false);
+                bonus.SetParent(amounts, false);
+                bonusQuantity.SetParent(amounts, false);
+                var coinSize = bonus.gameObject.AddComponent<LayoutElement>();
+                coinSize.preferredWidth = coinSize.preferredHeight = 26f;
+                changed = true;
+            }
+            return changed;
         }
 
         internal static bool RestyleDraw(WayfarerDrawView view, CommerceUiTheme theme)

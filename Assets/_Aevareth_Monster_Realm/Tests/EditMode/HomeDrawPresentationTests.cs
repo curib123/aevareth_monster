@@ -158,6 +158,7 @@ namespace Aevareth.Tests.EditMode
                 AssertTouchTargets(card, selectionControls);
                 Assert.That(Bounds(card, Control("_details").transform).Overlaps(Bounds(card, selection.transform.Find("Draw Reward Previews"))),
                     Is.False, "The Odds target stays clear of the reward preview grid.");
+                AssertPreviewAmountsFit(data, card);
 
                 selection.SetActive(false); details.SetActive(true);
                 AssertTouchTargets(card, Control("_back"), Control("_detailsBack"));
@@ -167,6 +168,49 @@ namespace Aevareth.Tests.EditMode
                 AssertTouchTargets(card, Control("_back"), done);
             }
             finally { for (int i = 0; i < states.Length; i++) states[i].SetActive(wasActive[i]); }
+        }
+
+        private static void AssertPreviewAmountsFit(SerializedObject data, RectTransform card)
+        {
+            Graphic Part(string field, int index) =>
+                (Graphic)data.FindProperty(field).GetArrayElementAtIndex(index).objectReferenceValue;
+            for (int i = 0; i < data.FindProperty("_previewIcons").arraySize; i++)
+            {
+                var art = Part("_previewIcons", i);
+                var count = (Text)Part("_previewQuantities", i);
+                var coin = Part("_previewBonusIcons", i);
+                var bonus = (Text)Part("_previewBonusQuantities", i);
+                var chance = (Text)Part("_previewLabels", i);
+                count.text = "×160";
+                chance.text = "60%";
+                bonus.text = "+24";
+                coin.gameObject.SetActive(true);
+                bonus.gameObject.SetActive(true);
+                var tile = (RectTransform)art.transform.parent;
+                var amountRow = (RectTransform)count.transform.parent;
+                LayoutRebuilder.ForceRebuildLayoutImmediate(amountRow);
+                var amount = Bounds(card, count.transform);
+                var currency = Bounds(card, coin.transform);
+                var overflow = Bounds(card, bonus.transform);
+                var artwork = Bounds(card, art.transform);
+                var odds = Bounds(card, chance.transform);
+                foreach (var part in new[] { amount, currency, overflow })
+                {
+                    Assert.That(part.width, Is.GreaterThan(0f), tile.name);
+                    Assert.That(part.height, Is.GreaterThan(0f), tile.name);
+                    Assert.That(part.yMax, Is.LessThanOrEqualTo(artwork.yMin), tile.name + " count clears the art.");
+                    Assert.That(part.yMin, Is.GreaterThanOrEqualTo(odds.yMax), tile.name + " count clears the odds.");
+                }
+                Assert.That(amount.xMax, Is.LessThan(currency.xMin), tile.name);
+                Assert.That(currency.xMax, Is.LessThan(overflow.xMin), tile.name);
+                Assert.That(amount.xMin, Is.GreaterThanOrEqualTo(Bounds(card, tile).xMin), tile.name);
+                Assert.That(overflow.xMax, Is.LessThanOrEqualTo(Bounds(card, tile).xMax), tile.name);
+                coin.gameObject.SetActive(false);
+                bonus.gameObject.SetActive(false);
+                LayoutRebuilder.ForceRebuildLayoutImmediate(amountRow);
+                Assert.That(Bounds(card, count.transform).center.x, Is.EqualTo(artwork.center.x).Within(1f),
+                    tile.name + " centers its quantity when there is no overflow.");
+            }
         }
 
         private static void AssertTouchTargets(RectTransform card, params Button[] controls)

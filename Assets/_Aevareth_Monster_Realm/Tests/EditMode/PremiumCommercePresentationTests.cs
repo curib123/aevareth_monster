@@ -128,8 +128,13 @@ namespace Aevareth.Tests.EditMode
             Assert.That(fields.FindProperty("_rewardElement").objectReferenceValue, Is.Not.Null);
             Assert.That(((Button)fields.FindProperty("_draw").objectReferenceValue).colors.normalColor, Is.EqualTo(CommerceUi.Ink));
             var odds = (Button)fields.FindProperty("_details").objectReferenceValue;
-            Assert.That(odds.image.color.a, Is.Zero, "Odds keeps its full touch target behind a light outline.");
-            Assert.That(odds.image.raycastTarget, Is.True);
+            var hit = odds.GetComponent<Image>();
+            Assert.That(hit.color.a, Is.Zero, "Odds keeps its full touch target behind a light outline.");
+            Assert.That(hit.raycastTarget, Is.True);
+            Assert.That(odds.targetGraphic, Is.SameAs(odds.transform.Find("Odds Pill").GetComponent<Image>()));
+            Assert.That(odds.targetGraphic.raycastTarget, Is.False);
+            Assert.That(odds.colors.normalColor.a, Is.Zero);
+            Assert.That(odds.colors.selectedColor.a, Is.GreaterThan(0f));
             Assert.That(view.transform.Find("Home Draw Card Envelope").GetComponent<AevarethCardEntrance>(), Is.Not.Null);
             Assert.That(result.GetComponent<AevarethCardEntrance>(), Is.Not.Null);
         }

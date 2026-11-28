@@ -4,7 +4,7 @@ Draw uses the existing five-mode catalog, `WorldSession.TryDraw` and commerce re
 
 ## Apply the authored layout
 
-The runtime accepts both the existing saved Shop layout and the new Home modal. The explicit migration is the activation step; there is no import, startup or Play Mode migration. Run it once in the actual project checkout, with the interactive Unity Editor closed and a fresh `AEVARETH_TEST_SESSION` token. The source-only implementation session could not execute this step or rewrite saved scenes/prefabs.
+The saved Home scene opens the Draw modal from its own icon. Older layouts can use the explicit migration below in the project checkout, with the interactive Unity Editor closed and a fresh `AEVARETH_TEST_SESSION` token.
 
 ```powershell
 $env:AEVARETH_TEST_SESSION = 'home-draw-author-' + [guid]::NewGuid().ToString('N')
@@ -44,7 +44,7 @@ Capture Home, selection, details and result at 360x640, 1080x1920 and 1080x2400,
 
 ## Evidence status
 
-This change was prepared with source inspection, C# syntax parsing, serialized-field contract checks, diff checks and PNG/import-metadata inspection. These are not Unity compilation, executed EditMode/PlayMode tests, rendered UI verification or Android device evidence. Saved-layout migration and those native checks remain required before merge.
+Unity PlayMode exercised the Home launcher, Odds, all five draw modes, ticket and crystal payments, and manual dismissal and focus return. Camera captures cover the item and companion reveals at 1080×1920 and the selection card at 540×960, 540×1200 and 660×880. Physical Android and notched-screen validation remain open.
 
 The generated Draw icon passes the existing Android icon validator's `verify` function with max size 256, ASTC 5x5, compression quality 70 and crunch disabled. The repository-wide UI preflight still has a baseline mismatch: it expects 24 Commerce item icons, while the base revision already contains 31 (32 with Draw). Seven existing icon importers also use quality 50 against the checker’s quality-70 policy. The existing checker and those assets are unchanged here.
 
