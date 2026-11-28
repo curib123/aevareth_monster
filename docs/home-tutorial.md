@@ -109,5 +109,9 @@ Use a clean batch Editor and an explicit `AEVARETH_TEST_SESSION` token. `HomeTut
 real controls, including the Rewards calendar, Draw odds, owned party navigation, Stats tip and Help replays.
 `TutorialArrowPlacementTests` checks placement and accessibility behavior across canvas modes and layouts.
 
+The November 28 beginner verification passed all 18 focused Home EditMode cases and all 10 selected Home
+PlayMode cases. The native camera test produced seven portrait captures. It confirmed both Help replay buttons
+fit side by side. The Rewards arrow can visually overlap the adjacent Inventory bag at this portrait size.
+
 Set `AEVARETH_TUTORIAL_CAPTURE_DIR` when running `HomeTutorialCameraPreviewsAreRecordedWhenRequested` to capture
 1080 × 1920 camera previews. Run responsive and physical Android checks separately for device evidence.
