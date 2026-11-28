@@ -8977,6 +8977,14 @@ PrefabInstance:
       propertyPath: '_tapTargets.Array.data[40]'
       value: 
       objectReference: {fileID: 1796841290}
+    - target: {fileID: 1359696920963757111, guid: 2f409e89286551c4caeeb8882dcd8335, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.5317459
+      objectReference: {fileID: 0}
+    - target: {fileID: 1359696920963757111, guid: 2f409e89286551c4caeeb8882dcd8335, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.2969842
+      objectReference: {fileID: 0}
     - target: {fileID: 4153941192588890682, guid: 2f409e89286551c4caeeb8882dcd8335, type: 3}
       propertyPath: _storyPoints.Array.size
       value: 43

@@ -7,6 +7,7 @@ using Aevareth.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
@@ -19,6 +20,74 @@ namespace Aevareth.Editor
         private const string ConvergenceMarker = "Authored Convergence Course";
         private static string ConvergencePrefab(int i) => CampaignRoot + "Prefabs/" + ConvergenceNames[i].Replace(" ", "") + "Course.prefab";
         private static string ConvergenceScene(int i) => PlatformerScenes + "/" + ConvergenceNames[i] + ".unity";
+
+        [MenuItem("Tools/Aevareth/Platformer/Author Convergence Far Landscape Coverage")]
+        public static void AuthorConvergenceFarLandscapeCoverage()
+        {
+            RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || PrefabStageUtility.GetCurrentPrefabStage() != null ||
+                Enumerable.Range(0, ConvergenceWorldIds.Length).Any(i => SceneManager.GetSceneByPath(ConvergenceScene(i)).isLoaded))
+                throw new InvalidOperationException("Use a closed, clean batch Editor with AEVARETH_TEST_SESSION and no convergence scene or Prefab Mode open.");
+
+            for (int i = 0; i < ConvergenceWorldIds.Length; i++)
+            {
+                var scene = EditorSceneManager.OpenScene(ConvergenceScene(i), OpenSceneMode.Additive);
+                try
+                {
+                    var course = scene.GetRootGameObjects().SelectMany(root =>
+                        root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                    var far = course.transform.Find(ElementalPresentationRoot + "/Far Parallax");
+                    float padding = PadConvergenceFarLandscape(course, far);
+                    if (padding <= 0f) continue;
+                    PrefabUtility.RecordPrefabInstancePropertyModifications(far);
+                    EditorSceneManager.MarkSceneDirty(scene);
+                    if (!EditorSceneManager.SaveScene(scene))
+                        throw new InvalidOperationException("Could not save the far landscape in " + scene.path);
+                    Debug.Log("CONVERGENCE_FAR_LANDSCAPE world=" + ConvergenceWorldIds[i] + " lowerPadding=" + padding.ToString("F3"));
+                }
+                finally { EditorSceneManager.CloseScene(scene, true); }
+            }
+        }
+
+        private static float PadConvergenceFarLandscape(PlatformerAdventureView course, Transform far)
+        {
+            var camera = course.CourseCamera;
+            var follow = camera != null ? camera.GetComponent<PlatformerCamera>() : null;
+            var parallax = course.GetComponent<PlatformerParallax>();
+            if (far == null || follow == null || parallax == null || !camera.orthographic ||
+                Quaternion.Angle(far.rotation, Quaternion.identity) > .01f)
+                throw new InvalidOperationException("Preserve the convergence course's authored camera and far landscape.");
+
+            var tiles = far.Cast<Transform>().Select(tile => tile.GetComponent<SpriteRenderer>()).ToArray();
+            var layers = new SerializedObject(parallax).FindProperty("_layers");
+            var farBindings = Enumerable.Range(0, layers.arraySize).Select(layers.GetArrayElementAtIndex)
+                .Where(layer => layer.FindPropertyRelative("Transform").objectReferenceValue is Transform tile && tile.parent == far).ToArray();
+            if (tiles.Length != 3 || tiles.Any(tile => tile == null || tile.sprite == null || tile.bounds.size.y <= .001f) ||
+                farBindings.Length != tiles.Length || tiles.Any(tile => farBindings.Count(layer =>
+                    layer.FindPropertyRelative("Transform").objectReferenceValue == tile.transform) != 1) ||
+                farBindings.Any(layer => !(layer.FindPropertyRelative("Factor").vector2Value.y is >= 0f and <= 1f)))
+                throw new InvalidOperationException("Preserve the convergence course's three authored repeat tiles and vertical parallax.");
+
+            Bounds measured = tiles[0].bounds;
+            if (tiles.Any(tile => Mathf.Abs(tile.bounds.min.y - measured.min.y) > .005f ||
+                Mathf.Abs(tile.bounds.max.y - measured.max.y) > .005f))
+                throw new InvalidOperationException("Keep the authored far landscape tiles level at their seams.");
+
+            var settings = new SerializedObject(follow);
+            Rect level = settings.FindProperty("_bounds").rectValue;
+            const float narrowPortraitAspect = 540f / 1440f;
+            float halfHeight = Mathf.Max(camera.orthographicSize,
+                settings.FindProperty("_minimumHorizontalHalfSpan").floatValue / narrowPortraitAspect);
+            // The backdrop already covers the upper view. Extend its lower edge past the lowest viewport
+            // bound while keeping the upper edge and all horizontal repeat positions fixed.
+            float lowerEdge = Mathf.Min(level.yMin, level.center.y - halfHeight) - .1f;
+            float padding = measured.min.y - lowerEdge;
+            if (padding <= .001f) return 0f;
+            Vector3 scale = far.localScale;
+            far.localScale = new Vector3(scale.x, scale.y * (measured.size.y + padding) / measured.size.y, scale.z);
+            far.position += Vector3.up * (measured.max.y - tiles[0].bounds.max.y);
+            return padding;
+        }
 
         [MenuItem("Tools/Aevareth/Platformer/Author Convergence Worlds")]
         public static void AuthorConvergenceWorlds()
