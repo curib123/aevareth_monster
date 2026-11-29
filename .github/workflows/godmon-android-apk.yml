@@ -1,0 +1,125 @@
+name: GodMon Android APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: godmon-android-apk-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  playtest:
+    name: Build isolated Android playtest APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Check Unity activation configuration
+        shell: bash
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$UNITY_EMAIL" || -z "$UNITY_PASSWORD" || ( -z "$UNITY_LICENSE" && -z "$UNITY_SERIAL" ) ]]; then
+            echo "::error::Configure Unity activation in repository Actions secrets: UNITY_EMAIL, UNITY_PASSWORD and UNITY_LICENSE (Personal) or UNITY_SERIAL (Professional). See https://game.ci/docs/github/activation/."
+            exit 1
+          fi
+
+      - name: Prepare hosted runner disk space
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Unity's Android SDK/NDK are supplied by the build container.
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/share/boost
+          df -h .
+
+      - name: Checkout complete game source and assets
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          lfs: true
+          persist-credentials: false
+
+      - name: Verify Git LFS objects
+        shell: bash
+        run: |
+          set -euo pipefail
+          git lfs fsck --objects HEAD
+          df -h .
+          du -sh Assets
+
+      - name: Build APK using the existing Unity playtest builder
+        uses: game-ci/unity-builder@v6
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          GAME_CI_DOCKER_SHM_SIZE: 2g
+          # GameCI v6 forwards these into the container before Unity initializes.
+          GAME_CI_DOCKER_ENV: |
+            AEVARETH_TEST_SESSION=github-${{ github.run_id }}-${{ github.run_attempt }}
+            AEVARETH_PLAYTEST_APK=/github/workspace/build/Android/GodMon.apk
+            AEVARETH_PLAYTEST_RECEIPT=/github/workspace/build/Android/build-receipt.json
+            AEVARETH_ANDROID_CHEAT_BUILD=0
+            AEVARETH_ADVENTURE_PROFILE=0
+        with:
+          targetPlatform: Android
+          unityVersion: auto
+          buildMethod: Aevareth.Editor.AndroidPlaytestBuild.Build
+          buildName: GodMon
+          buildsPath: build
+          dockerWorkspacePath: /github/workspace
+          androidExportType: androidPackage
+          versioning: None
+
+      - name: Validate APK and build receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from zipfile import ZipFile
+          apk = Path("build/Android/GodMon.apk")
+          receipt = json.loads(Path("build/Android/build-receipt.json").read_text())
+          assert apk.is_file() and apk.stat().st_size > 0, "Missing APK"
+          assert receipt["result"] == "Succeeded", receipt.get("result")
+          assert receipt["errors"] == 0, receipt.get("errors")
+          assert receipt["applicationId"] == "com.aevareth.monster.adventure.test", receipt.get("applicationId")
+          assert receipt["apkFileBytes"] == apk.stat().st_size, "APK/receipt size mismatch"
+          with ZipFile(apk) as archive:
+              names = set(archive.namelist())
+              assert "AndroidManifest.xml" in names, "Missing Android manifest"
+              assert "classes.dex" in names, "Missing Android bytecode"
+              assert "lib/arm64-v8a/libil2cpp.so" in names, "Missing ARM64 IL2CPP library"
+              assert archive.testzip() is None, "Corrupt APK archive"
+          print(f"Verified {apk} ({apk.stat().st_size:,} bytes)")
+          PY
+          cd build/Android
+          sha256sum GodMon.apk > GodMon.apk.sha256
+
+      - name: Upload installable APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GodMon-Android-APK-${{ github.run_number }}
+          path: |
+            build/Android/GodMon.apk
+            build/Android/GodMon.apk.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+      - name: Retain Unity build receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: GodMon-Android-build-receipt-${{ github.run_number }}
+          path: build/Android/build-receipt.json
+          if-no-files-found: ignore
+          retention-days: 7
