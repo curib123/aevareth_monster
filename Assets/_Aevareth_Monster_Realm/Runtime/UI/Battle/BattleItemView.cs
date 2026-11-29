@@ -139,7 +139,11 @@ namespace Aevareth.UI
             if (item.IsPrism)
             {
                 float chance = _previewSession != null ? (float)_previewBattle.PrismChance(item.PrismElement) : _owner.PrismCaptureChance(item);
-                _selectedEffect.text = Mathf.RoundToInt(chance * 100f) + "% capture chance";
+                var opponent = (_previewSession != null ? _previewBattle : _owner.State)?.EnemyMonster;
+                string percent = opponent != null && opponent.Kind == MonsterKind.Divine
+                    ? (chance * 100f).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture)
+                    : Mathf.RoundToInt(chance * 100f).ToString();
+                _selectedEffect.text = percent + "% capture chance";
             }
             bool chooseTarget = _previewSession == null && _owner.State != null && _owner.State.PlayerPartyCount > 1 &&
                 item.TargetsCompanion;
