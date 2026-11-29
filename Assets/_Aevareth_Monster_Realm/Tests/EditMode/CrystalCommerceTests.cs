@@ -143,11 +143,12 @@ namespace Aevareth.Tests.EditMode
                 string captured="[";for(int i=1;i<owned.Count;i++)captured+=(i>1?",":"")+"\""+owned[i].Id+"\"";captured+="]";
                 File.WriteAllText(_path,"{\"version\":15,\"coins\":0,\"crystals\":0,\"activeMonsterId\":\"hero\",\"capturedMonsterIds\":"+captured+"}");
                 _session=new WorldSession(_path);
-                Assert.That(_session.TryClaimCodexRewards(_catalog,"hero",owned.ToArray(),"codex-claim"),Is.True,_session.LastError);
+                var activeCatalog=owned.Concat(new[]{_enemy}).ToArray();
+                Assert.That(_session.TryClaimCodexRewards(_catalog,"hero",activeCatalog,"codex-claim"),Is.True,_session.LastError);
                 Assert.That(_session.Progress.Crystals,Is.EqualTo(GameBalance.Current.CodexRewardCrystals[0]));
                 var reopened=new WorldSession(_path);
                 Assert.That(reopened.Progress.Crystals,Is.EqualTo(GameBalance.Current.CodexRewardCrystals[0]));
-                Assert.That(reopened.TryClaimCodexRewards(_catalog,"hero",owned.ToArray(),"codex-claim-2"),Is.True,reopened.LastError);
+                Assert.That(reopened.TryClaimCodexRewards(_catalog,"hero",activeCatalog,"codex-claim-2"),Is.True,reopened.LastError);
                 Assert.That(new WorldSession(_path).Progress.Crystals,Is.EqualTo(GameBalance.Current.CodexRewardCrystals[0]),"The 10-companion milestone pays once; claiming again grants nothing further.");
             }
             finally { foreach(var m in owned) if(m!=_hero) Object.DestroyImmediate(m); }

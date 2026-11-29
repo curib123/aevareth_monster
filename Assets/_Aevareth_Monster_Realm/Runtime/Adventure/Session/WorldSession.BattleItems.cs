@@ -58,6 +58,11 @@ namespace Aevareth.Adventure
             var preview=deferPresentation?battle.CreateCinematicPreview():battle.CopyForTransaction();
             if(!preview.TryUseItem(item,targetIndex))return CommerceFail("This item cannot be used now.");
             var updated=Progress.Copy();if(!updated.ChangeItem(item.Id,-1))return CommerceFail("No items remaining.");
+            if(item.Effect==ItemEffect.Capture && Encounter.Enemy.Kind==MonsterKind.Divine)
+            {
+                updated.RecordDivineCaptureAttempt(Encounter.Enemy.Id,preview.Captured);
+                preview.SetDivineCaptureFailures(updated.GetDivineCaptureFailures(Encounter.Enemy.Id));
+            }
             updated.RecordCommerceReceipt(transactionId,operation);return CommitBattleTurn(battle,preview,updated,deferPresentation);
         }
 
@@ -105,7 +110,10 @@ namespace Aevareth.Adventure
 
         private ItemBattleCheckpoint MakeBattleCheckpoint(BattleState battle)=>new ItemBattleCheckpoint{mapId=Encounter.Map.Id,nodeId=Encounter.Node.Id,enemyId=Encounter.Enemy.Id,
             companionId=battle.PlayerMonster.Id,starterId=Encounter.StarterId,encounterId=Encounter.InstanceId,scenarioOccurrenceId=Encounter.ScenarioOccurrenceId,
-            endlessOccurrenceId=Encounter.EndlessOccurrenceId,state=battle.CaptureSnapshot()};
+            endlessOccurrenceId=Encounter.EndlessOccurrenceId,
+            legacyCampaignBalance=Progress.PendingItemBattle?.legacyCampaignBalance==true &&
+                Progress.PendingItemBattle.mapId==Encounter.Map.Id && Progress.PendingItemBattle.nodeId==Encounter.Node.Id,
+            state=battle.CaptureSnapshot()};
 
         private void PersistBattleParty(WorldProgress progress,BattleState battle,bool finished)
         {
@@ -146,8 +154,12 @@ namespace Aevareth.Adventure
             MonsterDefinition companion=OwnedCommerceMonster(saved.companionId,starterId,monsters);
             if(map==null||node==null||node.IsRetired||enemy==null||enemy.IsRetired||companion==null||!IsWorldUnlocked(map)||Progress.GetMonsterLevel(companion.Id)!=saved.state.playerLevel)
                 return CommerceFail("The saved battle's world or companions are unavailable. Your save is preserved.");
+            if(saved.legacyCampaignBalance&&saved.state.formVersion==0)
+                saved=RestoreLegacyBattleForms(saved,enemy,companion,monsters);
             if(saved.state.formVersion==1 && Progress.GetMonsterStage(companion)!=saved.state.playerStage)
                 return CommerceFail("The saved battle's companion form changed. Your save is preserved.");
+            if(saved.state.divineCaptureFailures!=Progress.GetDivineCaptureFailures(enemy.Id))
+                return CommerceFail("The saved capture protection does not match this battle. Your save is preserved.");
             if(!ValidateEndlessCheckpoint(map,node,saved))
                 return CommerceFail("The saved convergence encounter changed. Your save is preserved.");
             bool endless = IsEndlessSlot(map, node);
@@ -177,9 +189,9 @@ namespace Aevareth.Adventure
                 ? saved.state.enemyTeam!=null&&saved.state.enemyTeam.Length>0?saved.state.enemyTeam[0].stage:saved.state.enemyStage
                 : 0;
             if(savedStage!=0&&(!enemy.HasEvolutionStage(savedStage)||
-                !endless&&node.Trigger==NodeTrigger.Wild&&!enemy.CanRestoreWildEvolutionStage(encounterLevel,savedStage)))
+                !endless&&node.Trigger==NodeTrigger.Wild&&!CanRestoreCheckpointWildForm(saved,enemy,encounterLevel,savedStage)))
                 return CommerceFail("The saved battle's opponent form is unavailable. Your save is preserved.");
-            var encounter=new EncounterContext(map,node,enemy,encounterLevel,saved.scenarioOccurrenceId,savedStage,restoringSavedForm:endless);encounter.InstanceId=string.IsNullOrEmpty(saved.encounterId)?"legacy-"+SkillLearning.Seed(saved.state.seed,saved.mapId+"/"+saved.nodeId):saved.encounterId;encounter.BindCompanion(companion.Id,starterId);encounter.CompanionDefinition=companion;
+            var encounter=new EncounterContext(map,node,enemy,encounterLevel,saved.scenarioOccurrenceId,savedStage,restoringSavedForm:endless||saved.legacyCampaignBalance);encounter.InstanceId=string.IsNullOrEmpty(saved.encounterId)?"legacy-"+SkillLearning.Seed(saved.state.seed,saved.mapId+"/"+saved.nodeId):saved.encounterId;encounter.BindCompanion(companion.Id,starterId);encounter.CompanionDefinition=companion;
             encounter.EndlessOccurrenceId=saved.endlessOccurrenceId;
             if(encounter.IsTrainer!=saved.state.trainer)return CommerceFail("The saved battle's encounter rules changed. Your save is preserved.");
             EncounterContext previous=Encounter;Encounter=encounter;
@@ -217,7 +229,11 @@ namespace Aevareth.Adventure
             if(node==null||!TryGetEncounterTeam(map,node,out var team,out _)||team.Length==0)return false;
             if(team[0].Monster.Id!=checkpoint.enemyId)return false;
             firstLevel=team[0].Level;
-            if(saved==null||saved.Length==0)return team.Length==1&&checkpoint.state.enemyLevel==firstLevel;
+            if(saved==null||saved.Length==0)
+            {
+                if(checkpoint.legacyCampaignBalance)firstLevel=checkpoint.state.enemyLevel;
+                return team.Length==1&&checkpoint.state.enemyLevel==firstLevel;
+            }
             // A trainer that gained reserves keeps an already-started single-opponent battle intact.
             // RestorePartySnapshot retains that accepted roster; later encounters use the authored team.
             bool expandedSingle = node.Trigger == NodeTrigger.Trainer && saved.Length == 1 && team.Length > 1;
@@ -232,10 +248,40 @@ namespace Aevareth.Adventure
             {
                 var member=saved[i];
                 int seed=i==0?SkillLearning.Seed(checkpoint.state.seed,team[i].Monster.Id):TrainerMemberSeed(checkpoint.state.seed,team[i].Monster.Id,i);
-                if(member==null||member.monsterId!=team[i].Monster.Id||member.level!=team[i].Level||
-                    (member.strategy!=strategy&&!retainedVerdantStrategy)||member.difficultyTier!=difficulty||member.skillSeed!=seed)return false;
+                if(member==null||member.monsterId!=team[i].Monster.Id||member.skillSeed!=seed||
+                    checkpoint.state.formVersion==1&&!team[i].Monster.HasEvolutionStage(member.stage)||
+                    !checkpoint.legacyCampaignBalance && (member.level!=team[i].Level||
+                    (member.strategy!=strategy&&!retainedVerdantStrategy)||member.difficultyTier!=difficulty))return false;
             }
+            if(checkpoint.legacyCampaignBalance)firstLevel=saved[0].level;
             return true;
+        }
+
+        private static bool CanRestoreCheckpointWildForm(ItemBattleCheckpoint checkpoint,MonsterDefinition monster,int level,int stage) =>
+            monster.CanRestoreWildEvolutionStage(level,stage) || checkpoint.legacyCampaignBalance && monster.HasEvolutionStage(stage) &&
+            stage<=LegacyCheckpointStage(monster,level);
+
+        private static int LegacyCheckpointStage(MonsterDefinition monster,int level) =>
+            monster.LockedEvolutionStage>0 ? monster.GetEvolutionStage(level) :
+            Math.Min(Math.Max(1,monster.EvolutionFront?.Length??1),MonsterGrowth.LegacyEvolutionStageForLevel(level));
+
+        private ItemBattleCheckpoint RestoreLegacyBattleForms(ItemBattleCheckpoint checkpoint,MonsterDefinition enemy,
+            MonsterDefinition companion,MonsterDefinition[] catalog)
+        {
+            var copy=checkpoint.Copy();var state=copy.state;
+            state.formVersion=1;state.playerStage=Progress.GetMonsterStage(companion);state.enemyStage=LegacyCheckpointStage(enemy,state.enemyLevel);
+            foreach(var member in state.playerParty??Array.Empty<BattlePartyFighterSnapshot>())
+            {
+                var monster=FindWildPreviewMonster(catalog,member.monsterId);
+                if(monster!=null)member.stage=Progress.GetMonsterStage(monster);
+            }
+            foreach(var member in state.enemyTeam??Array.Empty<BattleEnemyFighterSnapshot>())
+            {
+                var monster=FindWildPreviewMonster(catalog,member.monsterId);
+                if(monster!=null)member.stage=LegacyCheckpointStage(monster,member.level);
+            }
+            if(state.enemyTeam!=null&&state.enemyTeam.Length>0)state.enemyStage=state.enemyTeam[state.activeEnemyIndex].stage;
+            return copy;
         }
 
     }

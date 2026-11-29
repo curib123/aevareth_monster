@@ -31,10 +31,19 @@ namespace Aevareth.Adventure
         public EnemyStrategy Strategy { get; private set; }
         public int DifficultyTier { get; private set; }
         public float CaptureResistance { get; private set; }
+        public int DivineCaptureFailures { get; private set; }
+        public EndlessChallengeKind Challenge { get; private set; }
+        internal void SetEndlessChallenge(EndlessChallengeKind challenge)
+        {
+            Challenge=challenge;
+            if(challenge!=EndlessChallengeKind.None)LastMessage+="\n"+EndlessChallenge.Description(challenge);
+        }
+        internal void SetDivineCaptureFailures(int failures) => DivineCaptureFailures =
+            Math.Max(0,Math.Min(WorldProgress.MaximumDivineCaptureFailures,failures));
         private bool IsRemovedOpponent => _enemyDefinition != null && _enemyDefinition.IsRetired;
         public double PrismChance(MapElement prism) => IsOver || NeedsPlayerReplacement || _isTrainer || IsRemovedOpponent ? 0 :
             PrismRules.Evaluate(prism, EnemyElement, EnemyHp, EnemyMaxHp, CaptureResistance, _rules,
-                _enemyDefinition.Kind == MonsterKind.Divine);
+                _enemyDefinition.Kind == MonsterKind.Divine,DivineCaptureFailures);
         public IReadOnlyList<BattleSkill> EnemySkills => _enemySkills;
         public int PlayerAttack => Offence(_player);
         public int EnemyAttack => Offence(_enemy);
@@ -59,7 +68,8 @@ namespace Aevareth.Adventure
         public string EnemyStatusSummary => StatusSummary(_enemy);
         public float SkillEffectiveness => _rules.Effectiveness(PlayerElement, EnemyElement) / 100f;
         public double CaptureChance => _isTrainer || IsOver || IsRemovedOpponent || EnemyHp <= 0 ?
-            0 : _rules.version >= 3 && _enemyDefinition.Kind == MonsterKind.Divine ? PrismRules.DivineChance(EnemyHp, EnemyMaxHp, false) :
+            0 : _rules.version >= 3 && _enemyDefinition.Kind == MonsterKind.Divine ?
+            PrismRules.ProtectedDivineChance(EnemyHp, EnemyMaxHp, false, _rules.divineCaptureProtection ? DivineCaptureFailures : 0) :
             0.2 + 0.65 * (1.0 - (double)EnemyHp / EnemyMaxHp);
         public bool IsOver { get; private set; }
         public bool Victory { get; private set; }
@@ -618,6 +628,7 @@ namespace Aevareth.Adventure
         private void PlanEnemyIntent()
         {
             if(_rules.version==1){PlanLegacyEnemyIntent();return;}
+            if(_rules.useUtilityTactics&&DifficultyTier>=2){PlanUtilityEnemyIntent();return;}
             BattleSkill best = null;
             int bestScore = 0;
             foreach (BattleSkill skill in _enemySkills)

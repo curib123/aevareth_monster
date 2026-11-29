@@ -37,7 +37,9 @@ namespace Aevareth.Tests.EditMode
         {
             var ctor = typeof(WorldSession).GetConstructor(new[] { typeof(string), typeof(Func<DateTime>) });
             Assert.That(ctor, Is.Not.Null, "Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.");
-            return (WorldSession)ctor.Invoke(new object[] { _path, (Func<DateTime>)(() => _now) });
+            var session = (WorldSession)ctor.Invoke(new object[] { _path, (Func<DateTime>)(() => _now) });
+            session.TryUpdateRecovery("leafkit", null);
+            return session;
         }
         private bool Tick(WorldSession session, params MonsterDefinition[] catalog)
         {
@@ -96,6 +98,36 @@ namespace Aevareth.Tests.EditMode
             _now = _now.AddMinutes(1); Assert.That(Tick(session, monster), Is.True);
             Assert.That(session.Progress.GetMonsterHp(monster), Is.EqualTo(600));
             Assert.That(session.RecoverySecondsRemaining(monster), Is.Zero);
+        }
+        [Test] public void SleepAndWakeRejectUnownedCompanionsWithoutCreatingRecoveryRecords()
+        {
+            Legacy(400); var starter = Monster(); var unowned = Monster("unowned"); var session = Session();
+            Assert.That(Tick(session, starter, unowned), Is.True);
+            string saved = File.ReadAllText(_path); var progress = session.Progress;
+            Assert.That(session.TrySetMonsterSleeping(unowned, true), Is.False);
+            Assert.That(session.TrySetMonsterSleeping(unowned, false), Is.False);
+            Assert.That(session.LastError, Does.Contain("owned"));
+            Assert.That(session.Progress, Is.SameAs(progress));
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(saved));
+        }
+        [Test] public void FreeSpringRestoresAnEntirelyFaintedPartyWithoutMoneyOrPaddockAssignments()
+        {
+            Legacy(0); var starter = Monster(); var reserve = Monster("aquafin");
+            File.WriteAllText(_path, File.ReadAllText(_path).Replace("\"monsterHealth\":[", "\"monsterHealth\":[{\"monsterId\":\"aquafin\",\"hp\":0},"));
+            var session = Session(); var catalog = new[] { starter, reserve };
+            Assert.That(Tick(session, catalog), Is.True);
+            Assert.That(session.TryEquipMonster(reserve.Id, starter.Id, catalog), Is.True, session.LastError);
+            Assert.That(session.GetBattleReadyMonster(starter.Id, catalog), Is.Null);
+            int coins = session.Progress.Coins, crystals = session.Progress.Crystals;
+            Assert.That(session.TryRecoverCompanions(starter.Id, catalog), Is.True, session.LastError);
+            foreach (var monster in catalog)
+            {
+                Assert.That(session.Progress.GetMonsterHp(monster), Is.EqualTo(session.Progress.GetMonsterStats(monster).MaxHp));
+                Assert.That(session.IsMonsterRecoveringFromFaint(monster), Is.False);
+            }
+            Assert.That(session.GetBattleReadyMonster(starter.Id, catalog), Is.Not.Null);
+            Assert.That(session.Progress.Coins, Is.EqualTo(coins)); Assert.That(session.Progress.Crystals, Is.EqualTo(crystals));
+            Assert.That(new WorldSession(_path).Progress.GetMonsterHp(starter), Is.EqualTo(session.Progress.GetMonsterStats(starter).MaxHp));
         }
         [Test] public void NewSessionsPreserveSleepAndWakeChoices()
         {
@@ -205,6 +237,26 @@ namespace Aevareth.Tests.EditMode
             _now = _now.AddMinutes(1); Tick(session, monster, reserve);
             Assert.That(session.Progress.GetMonsterHp(monster), Is.EqualTo(200));
         }
+        [Test] public void ExplicitRecoveryCannotHealAnUnequippedReserveDuringAnActiveOrSuspendedBattle()
+        {
+            Legacy(200); var starter = Monster(); var reserve = Monster("aquafin");
+            File.WriteAllText(_path, File.ReadAllText(_path).Replace("\"monsterHealth\":[", "\"monsterHealth\":[{\"monsterId\":\"aquafin\",\"hp\":100},"));
+            var session = Session(); var catalog = new[] { starter, reserve };
+            Assert.That(Tick(session, catalog), Is.True);
+            Assert.That(session.TrySetMonsterSleeping(reserve, true), Is.True);
+            Battle(session, starter, reserve);
+            Assert.That(session.IsMonsterInBattle(reserve.Id), Is.False);
+            string saved = File.ReadAllText(_path);
+            _now = _now.AddMinutes(1);
+            Assert.That(session.TrySetMonsterSleeping(reserve, false), Is.False);
+            Assert.That(session.TryRecoverCompanions(starter.Id, catalog), Is.False);
+            Assert.That(session.Progress.GetMonsterHp(reserve), Is.EqualTo(100));
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(saved));
+            var reopened = Session();
+            Assert.That(reopened.TrySetMonsterSleeping(reserve, false), Is.False);
+            Assert.That(reopened.TryRecoverCompanions(starter.Id, catalog), Is.False);
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(saved));
+        }
         [Test] public void ReserveWakingOfflineDoesNotChangeTheSuspendedRoster()
         {
             Legacy(200);
@@ -310,7 +362,8 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void EvolutionKeepsTheInjuredHpRatioInsteadOfAddingTheMaximumIncrease()
         {
-            Legacy(100, 9,MonsterGrowth.ExperienceForLevel(10)-1); var monster = Monster(); monster.EvolutionFront = new Sprite[5];
+            int milestone = GameBalance.Current.EvolutionTwo;
+            Legacy(100, milestone - 1,MonsterGrowth.ExperienceForLevel(milestone)-1); var monster = Monster(); monster.EvolutionFront = new Sprite[5];
             var session = Session(); Tick(session, monster); int oldMaximum = session.Progress.GetMonsterStats(monster).MaxHp;
             var battle = Battle(session, monster, decisive: true);
             // A decisive actual battle crosses the first evolution threshold.

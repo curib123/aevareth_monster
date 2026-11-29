@@ -119,7 +119,8 @@ namespace Aevareth.Adventure
             var covered = UsesInterconnectedPostgame(map) ? InterconnectedCoverage(map, node).Monster : null;
             if (covered != null) return covered;
             var roster = UsesInterconnectedPostgame(map) ? InterconnectedRoster(map, node) : EndlessRoster(map, node);
-            return roster.Length == 0 ? null : roster[new Random(EndlessSeed(map, node, "species")).Next(roster.Length)];
+            int seed=SkillLearning.Seed(EndlessRunSeed(map),WorldProgress.NodeKey(map.Id,node.Id)+"/species-bag");
+            return EncounterShuffleBag.Pick(roster,seed,EncounterGeneration(map,node));
         }
 
         private int EndlessEncounterLevel(MapDefinition map, MapNodeDefinition node)
@@ -133,9 +134,21 @@ namespace Aevareth.Adventure
         private EnemyStrategy EncounterStrategy(MapDefinition map, MapNodeDefinition node)
         {
             if (!IsEndlessSlot(map, node)) return node.Strategy;
-            if (UsesInterconnectedPostgame(map)) return InterconnectedStrategy(map, node);
-            return node.Trigger == NodeTrigger.Boss && EndlessDepth >= 4 ? EnemyStrategy.Adaptive : node.Strategy;
+            var fallback=UsesInterconnectedPostgame(map)?InterconnectedStrategy(map,node):
+                node.Trigger==NodeTrigger.Boss&&EndlessDepth>=4?EnemyStrategy.Adaptive:node.Strategy;
+            return EndlessChallenge.Strategy(EncounterChallenge(map,node),fallback);
         }
+
+        private EndlessChallengeKind EncounterChallenge(MapDefinition map,MapNodeDefinition node) => !IsEndlessSlot(map,node) ?
+            EndlessChallengeKind.None : EndlessChallenge.For(EncounterDepth(map,node),
+                SkillLearning.Seed(EndlessRunSeed(map),map.Id+"/challenge"));
+
+        public string GetEndlessChallengeDescription(MapDefinition map,MapNodeDefinition node) =>
+            map==null||node==null?string.Empty:EndlessChallenge.Description(EncounterChallenge(map,node));
+
+        private MonsterStats EncounterEnemyStats(MonsterDefinition monster,int level,EnemyStrategy strategy,int difficulty) =>
+            EndlessChallenge.Apply(GameBalance.Current.EnemyStats(Encounter.Map,Encounter.Node,monster,level,strategy,difficulty),
+                EncounterChallenge(Encounter.Map,Encounter.Node));
 
         private int EncounterDifficulty(MapDefinition map, MapNodeDefinition node) =>
             IsEndlessSlot(map, node) ? Math.Min(5, Math.Max(0, Math.Min(5, node.DifficultyTier)) +

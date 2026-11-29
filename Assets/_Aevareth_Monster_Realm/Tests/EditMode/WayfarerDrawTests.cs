@@ -107,7 +107,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void MonsterDrawUsesEligibleUnownedSpeciesAndCompensatesAnExhaustedPool()
+        public void MonsterDrawUsesUnownedWildSpeciesThenDisablesWithoutChargingTheExhaustedPool()
         {
             int seed = Enumerable.Range(1, 1000).First(value => PaidRoll(value, 0) < 80 && PaidRoll(value, 1) < 80);
             var world = Session(seed, crystals: 24);
@@ -128,16 +128,24 @@ namespace Aevareth.Tests.EditMode
             Assert.That(world.Progress.HasSeenMonster(early.Id), Is.True);
             var quote = world.GetDrawQuote(DrawMode.Monster, DrawPayment.Crystals, "starter", maps, roster);
             var exhausted = quote.Odds.Single(row => row.Kind == DrawRewardKind.Companion);
-            Assert.That(exhausted.Label, Does.Contain("90 Coins"));
+            Assert.That(quote.Available, Is.False);
+            Assert.That(quote.Error, Does.Contain("No unowned Wild"));
             Assert.That(exhausted.EligibleMonsters, Is.Empty);
-            Assert.That(exhausted.Preview.Coins, Is.EqualTo(90));
+            Assert.That(exhausted.Preview.Coins, Is.Zero);
             Assert.That(exhausted.WeightPercent, Is.EqualTo(80));
+            string saved = File.ReadAllText(_path);
             Assert.That(world.TryDraw(DrawMode.Monster, DrawPayment.Crystals, "starter", maps, roster, "monster-two", out var second),
-                Is.True, world.LastError);
-            Assert.That(second.MonsterId, Is.Empty);
-            Assert.That(second.Coins, Is.EqualTo(90));
-            Assert.That(second, Is.EqualTo(exhausted.Preview));
+                Is.False);
+            Assert.That(second.MonsterId, Is.Null.Or.Empty);
+            Assert.That(second.Coins, Is.Zero);
+            Assert.That(world.Progress.Crystals, Is.EqualTo(12));
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(saved));
             Assert.That(world.Progress.CapturedMonsterIds, Is.EqualTo(new[] { early.Id }));
+            Assert.That(world.GetDrawQuote(DrawMode.Item, DrawPayment.Crystals, "starter", maps, roster).Available, Is.True);
+            Assert.That(world.GetDrawQuote(DrawMode.Mixed, DrawPayment.Crystals, "starter", maps, roster).Available, Is.True);
+            Assert.That(world.TryDraw(DrawMode.Monster, DrawPayment.Crystals, "starter", maps, roster, "monster-one", out var retry), Is.True);
+            Assert.That(retry, Is.EqualTo(first), "A receipt remains retryable after its award exhausts the pool.");
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(saved));
         }
 
         [Test]
@@ -149,10 +157,12 @@ namespace Aevareth.Tests.EditMode
             var retired = Monster("retired-common");
             retired.IsRetired = true;
             var secret = Monster("secret", MonsterAcquisitionMethods.SecretEncounter);
+            var divine = Monster("divine-wild-flags", MonsterAcquisitionMethods.WildEncounter);
+            divine.Kind = MonsterKind.Divine;
             var locked = Monster("locked");
-            var maps = new[] { Map("open-world", commonB, commonA, retired, secret), Map("locked-world", locked) };
+            var maps = new[] { Map("open-world", commonB, commonA, retired, secret, divine), Map("locked-world", locked) };
             maps[1].RequiredWorldId = maps[0].Id;
-            var roster = new[] { commonB, retired, locked, secret, commonA };
+            var roster = new[] { commonB, retired, locked, secret, commonA, divine };
             string initial = File.ReadAllText(_path);
             var quote = world.GetDrawQuote(DrawMode.Monster, DrawPayment.Crystals, "starter", maps, roster);
             var commons = quote.Odds.Single(row => row.Kind == DrawRewardKind.Companion);
@@ -206,15 +216,34 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void CompensationPreviewReportsOnlyTheCoinsThatFit()
+        public void MixedCompensationPreviewReportsOnlyTheCoinsThatFit()
         {
-            var world = Session(PaidSeed(roll => roll < 80), crystals: 12, coins: int.MaxValue - 2);
-            var quote = Quote(world, DrawMode.Monster, DrawPayment.Crystals);
+            var world = Session(PaidSeed(roll => roll >= 81 && roll < 96), crystals: 12, coins: int.MaxValue - 2);
+            var quote = Quote(world, DrawMode.Mixed, DrawPayment.Crystals);
             var preview = quote.Odds.Single(row => row.Kind == DrawRewardKind.Companion).Preview;
             Assert.That(preview.Coins, Is.EqualTo(2));
-            Assert.That(Draw(world, DrawMode.Monster, DrawPayment.Crystals, "coin-cap-preview", out var reward), Is.True, world.LastError);
+            Assert.That(Draw(world, DrawMode.Mixed, DrawPayment.Crystals, "coin-cap-preview", out var reward), Is.True, world.LastError);
             Assert.That(reward, Is.EqualTo(preview));
             Assert.That(world.Progress.Coins, Is.EqualTo(int.MaxValue));
+        }
+
+        [TestCase(DrawPayment.Ticket)]
+        [TestCase(DrawPayment.Crystals)]
+        public void DivineOnlyHabitatDisablesMonsterDrawAndPreservesTheSelectedPayment(DrawPayment payment)
+        {
+            var world = Session(49, crystals: 24, tickets: 2);
+            var divine = Monster("divine-only", MonsterAcquisitionMethods.Legacy);
+            divine.Kind = MonsterKind.Divine;
+            var roster = new[] { divine };
+            var maps = new[] { Map("open-world", divine) };
+            string saved = File.ReadAllText(_path);
+            Assert.That(world.GetDrawQuote(DrawMode.Monster, payment, "starter", maps, roster).Available, Is.False);
+            Assert.That(world.TryDraw(DrawMode.Monster, payment, "starter", maps, roster, "no-wild", out _), Is.False);
+            Assert.That(world.Progress.Crystals, Is.EqualTo(24));
+            Assert.That(world.Progress.GetItemCount(WayfarerDrawCatalog.DrawTicketId), Is.EqualTo(2));
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(saved));
+            Assert.That(world.GetDrawQuote(DrawMode.Item, payment, "starter", maps, roster).Available, Is.True);
+            Assert.That(world.GetDrawQuote(DrawMode.Mixed, payment, "starter", maps, roster).Available, Is.True);
         }
 
         [Test]

@@ -356,7 +356,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 0
     RespawnCooldownSeconds: 0
-    RewardCoins: 75
+    RewardCoins: 22
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -420,7 +420,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 0
     RespawnCooldownSeconds: 0
-    RewardCoins: 40
+    RewardCoins: 12
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -780,7 +780,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 0
     RespawnCooldownSeconds: 0
-    RewardCoins: 40
+    RewardCoins: 12
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -1012,7 +1012,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 0
     RespawnCooldownSeconds: 0
-    RewardCoins: 75
+    RewardCoins: 22
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -6737,7 +6737,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 2
     RespawnCooldownSeconds: 0
-    RewardCoins: 10
+    RewardCoins: 12
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -6850,7 +6850,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 2
     RespawnCooldownSeconds: 0
-    RewardCoins: 10
+    RewardCoins: 12
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -6909,7 +6909,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 1
     RespawnCooldownSeconds: 0
-    RewardCoins: 20
+    RewardCoins: 22
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -6966,7 +6966,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 2
     RespawnCooldownSeconds: 0
-    RewardCoins: 10
+    RewardCoins: 12
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -7025,7 +7025,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 2
     RespawnCooldownSeconds: 0
-    RewardCoins: 10
+    RewardCoins: 12
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -7138,7 +7138,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 2
     RespawnCooldownSeconds: 0
-    RewardCoins: 10
+    RewardCoins: 12
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}

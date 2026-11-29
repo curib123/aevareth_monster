@@ -31,9 +31,12 @@ namespace Aevareth.Adventure
 
         public bool TrySetMonsterSleeping(MonsterDefinition monster, bool sleeping)
         {
-            if (monster == null || string.IsNullOrEmpty(monster.Id)) return FarmError("Choose a companion.");
-            if (IsMonsterInBattle(monster.Id)) return FarmError("This companion is in battle.");
             if (!string.IsNullOrEmpty(_loadError)) return FarmError(_loadError);
+            if (monster == null || monster.IsRetired || !ValidMonsterId(monster.Id) ||
+                (monster.Id != _recoveryStarter && !WasCaptured(monster.Id)))
+                return FarmError("Choose an owned companion from your collection.");
+            if (IsTravelling || Encounter != null || HasPendingBattle)
+                return FarmError("Finish the current journey or battle before changing recovery.");
 
             long now = RecoveryNow;
             var updated = Progress.Copy();
@@ -93,8 +96,8 @@ namespace Aevareth.Adventure
             if (!string.IsNullOrEmpty(_loadError)) { LastError = _loadError; return false; }
             long now = RecoveryNow;
             var updated = Progress.Copy();
-            bool changed = false;
-            var owned = GetOwnedMonsters(_recoveryStarter, _recoveryCatalog);
+            var owned = new List<MonsterDefinition>(GetOwnedMonsters(_recoveryStarter, _recoveryCatalog));
+            bool changed = RestoreReleasedDivineCompanions(updated, owned);
             foreach (var monster in owned)
             {
                 bool inBattle = TryBattleMemberHp(monster.Id,out int battleHp);
@@ -107,6 +110,25 @@ namespace Aevareth.Adventure
                 RecoveryRevision++;
             }
             return true;
+        }
+
+        private bool RestoreReleasedDivineCompanions(WorldProgress updated, List<MonsterDefinition> owned)
+        {
+            if (IsTravelling || Encounter != null || HasPendingBattle) return false;
+            bool changed = false;
+            var ownedIds = new HashSet<string>(updated.CapturedMonsterIds, StringComparer.Ordinal);
+            foreach (var monster in _recoveryCatalog)
+            {
+                if (monster == null || monster.IsRetired || monster.Kind != MonsterKind.Divine || monster.Id == _recoveryStarter ||
+                    ownedIds.Contains(monster.Id) || !updated.HasAcquiredScenarioMonster(monster.Id, _recoveryStarter) ||
+                    CollectionCapacityError(monster, _recoveryStarter, _recoveryCatalog, updated).Length > 0) continue;
+                // Release retained the acquired companion's experience, forms, skills and health. Restore only its ownership.
+                if (!updated.Capture(monster.Id)) continue;
+                ownedIds.Add(monster.Id);
+                owned.Add(monster);
+                changed = true;
+            }
+            return changed;
         }
 
         /// <summary>Settles the retained story milestone automatically when returning Home.</summary>

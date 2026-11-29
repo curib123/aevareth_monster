@@ -40,7 +40,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void SearchCombinesCaseInsensitiveNameElementAndDiscoveryFilters()
         { Assert.That(Query("  AQUA ",1,"Discovered").Count,Is.EqualTo(1));Assert.That(Query("aqua",0).Count,Is.Zero);Assert.That(Query("missing").Count,Is.Zero); }
         [Test] public void ProducedFormsAndHabitatsUseExistingDefinitions()
-        { var known=Query("Leafkit")[0];var forms=(IList)Value(known,"Forms");Assert.That(forms.Count,Is.EqualTo(3));Assert.That(Value(forms[2],"Level"),Is.EqualTo(20));Assert.That(Value(forms[2],"Stage"),Is.EqualTo(3));Assert.That(Value(known,"HabitatSummary"),Is.EqualTo("Verdant Reach")); }
+        { var known=Query("Leafkit")[0];var forms=(IList)Value(known,"Forms");Assert.That(forms.Count,Is.EqualTo(3));Assert.That(Value(forms[2],"Level"),Is.EqualTo(GameBalance.Current.EvolutionThree));Assert.That(Value(forms[2],"Stage"),Is.EqualTo(3));Assert.That(Value(known,"HabitatSummary"),Is.EqualTo("Verdant Reach")); }
         [Test] public void UnreachedEvolutionStagesStayLockedForOwnedAndSeenSpecies()
         {
             foreach(string name in new[]{"Leafkit","Aquafin"})

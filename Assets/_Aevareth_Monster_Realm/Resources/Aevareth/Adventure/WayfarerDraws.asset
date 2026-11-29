@@ -46,7 +46,7 @@ MonoBehaviour:
   - Mode: 1
     CrystalCost: 12
     TicketCost: 1
-    MinimumReward: One eligible companion or at least 90 Coins.
+    MinimumReward: One eligible Wild companion or 160 Coins. Requires an available unowned companion.
     Entries:
     - Label: Companion
       Weight: 80

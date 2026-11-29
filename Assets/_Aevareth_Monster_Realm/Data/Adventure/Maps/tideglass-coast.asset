@@ -198,7 +198,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 0
     RespawnCooldownSeconds: 0
-    RewardCoins: 40
+    RewardCoins: 16
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -314,7 +314,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 0
     RespawnCooldownSeconds: 0
-    RewardCoins: 75
+    RewardCoins: 30
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -331,10 +331,10 @@ MonoBehaviour:
     TrainerMonster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
-      Level: 16
+      Level: 15
       Stage: 0
     - Monster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
-      Level: 12
+      Level: 11
       Stage: 0
     StandaloneWildEncounter: 0
     WildPool: []
@@ -342,7 +342,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 0}
     GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
-    Level: 16
+    Level: 15
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 4
@@ -384,7 +384,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 0
     RespawnCooldownSeconds: 0
-    RewardCoins: 40
+    RewardCoins: 16
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -408,7 +408,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 0}
     GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
-    Level: 19
+    Level: 17
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 1
@@ -462,10 +462,10 @@ MonoBehaviour:
     TrainerMonster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
-      Level: 21
+      Level: 19
       Stage: 0
     - Monster: {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
-      Level: 15
+      Level: 13
       Stage: 0
     StandaloneWildEncounter: 0
     WildPool: []
@@ -473,7 +473,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 0}
     GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
-    Level: 21
+    Level: 19
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 3
@@ -595,7 +595,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 0}
     GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
-    Level: 22
+    Level: 20
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 2
@@ -746,7 +746,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 0
     RespawnCooldownSeconds: 0
-    RewardCoins: 40
+    RewardCoins: 16
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -770,7 +770,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 0}
     GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
-    Level: 16
+    Level: 15
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 1
@@ -978,7 +978,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 0
     RespawnCooldownSeconds: 0
-    RewardCoins: 75
+    RewardCoins: 30
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -995,10 +995,10 @@ MonoBehaviour:
     TrainerMonster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
-      Level: 18
+      Level: 17
       Stage: 0
     - Monster: {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
-      Level: 13
+      Level: 12
       Stage: 0
     StandaloneWildEncounter: 0
     WildPool: []
@@ -1006,7 +1006,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 0}
     GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
-    Level: 18
+    Level: 17
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 1
@@ -3381,10 +3381,10 @@ MonoBehaviour:
     TrainerMonster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
-      Level: 14
+      Level: 13
       Stage: 0
     - Monster: {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
-      Level: 10
+      Level: 9
       Stage: 0
     StandaloneWildEncounter: 0
     WildPool: []
@@ -3392,7 +3392,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 0}
     GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
-    Level: 14
+    Level: 13
     AdventureId: 
     AdventureRequiredFlags:
     - adventure-complete-tideglass-coast-act-harbor-ledger-mechanism
@@ -3501,10 +3501,10 @@ MonoBehaviour:
     TrainerMonster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
-      Level: 15
+      Level: 14
       Stage: 0
     - Monster: {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
-      Level: 11
+      Level: 10
       Stage: 0
     StandaloneWildEncounter: 0
     WildPool: []
@@ -3512,7 +3512,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 0}
     GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
-    Level: 15
+    Level: 14
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 3
@@ -4140,10 +4140,10 @@ MonoBehaviour:
     TrainerMonster: {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
-      Level: 16
+      Level: 15
       Stage: 0
     - Monster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
-      Level: 12
+      Level: 11
       Stage: 0
     StandaloneWildEncounter: 0
     WildPool: []
@@ -4151,7 +4151,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 0}
     GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
-    Level: 16
+    Level: 15
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 2
@@ -4259,10 +4259,10 @@ MonoBehaviour:
     TrainerMonster: {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
-      Level: 17
+      Level: 16
       Stage: 0
     - Monster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
-      Level: 12
+      Level: 11
       Stage: 0
     StandaloneWildEncounter: 0
     WildPool: []
@@ -4270,7 +4270,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 0}
     GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
-    Level: 17
+    Level: 16
     AdventureId: 
     AdventureRequiredFlags:
     - adventure-complete-tideglass-coast-act-reef-air-balance
@@ -4897,10 +4897,10 @@ MonoBehaviour:
     TrainerMonster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
-      Level: 19
+      Level: 17
       Stage: 0
     - Monster: {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
-      Level: 14
+      Level: 12
       Stage: 0
     StandaloneWildEncounter: 0
     WildPool: []
@@ -4908,7 +4908,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 0}
     GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
-    Level: 19
+    Level: 17
     AdventureId: 
     AdventureRequiredFlags:
     - adventure-complete-tideglass-coast-act-wreck-voices-mechanism
@@ -5017,10 +5017,10 @@ MonoBehaviour:
     TrainerMonster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
-      Level: 20
+      Level: 18
       Stage: 0
     - Monster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
-      Level: 15
+      Level: 13
       Stage: 0
     StandaloneWildEncounter: 0
     WildPool: []
@@ -5028,7 +5028,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 0}
     GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
-    Level: 20
+    Level: 18
     AdventureId: 
     AdventureRequiredFlags:
     - adventure-complete-tideglass-coast-act-wreck-voices-balance
@@ -6485,7 +6485,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 0
     RespawnCooldownSeconds: 0
-    RewardCoins: 15
+    RewardCoins: 16
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -6541,7 +6541,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 0
     RespawnCooldownSeconds: 0
-    RewardCoins: 15
+    RewardCoins: 16
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -6564,7 +6564,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 0}
     GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
-    Level: 13
+    Level: 12
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
@@ -6597,7 +6597,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 0
     RespawnCooldownSeconds: 0
-    RewardCoins: 15
+    RewardCoins: 16
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -6620,7 +6620,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 0}
     GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
-    Level: 19
+    Level: 17
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
@@ -6653,7 +6653,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 0
     RespawnCooldownSeconds: 0
-    RewardCoins: 15
+    RewardCoins: 16
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -6676,7 +6676,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 0}
     GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
-    Level: 19
+    Level: 17
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
@@ -6709,7 +6709,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 0
     RespawnCooldownSeconds: 0
-    RewardCoins: 15
+    RewardCoins: 16
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -6732,7 +6732,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 0}
     GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
-    Level: 19
+    Level: 17
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
@@ -6765,7 +6765,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 0
     RespawnCooldownSeconds: 0
-    RewardCoins: 15
+    RewardCoins: 16
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -6788,7 +6788,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 0}
     GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
-    Level: 19
+    Level: 17
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
@@ -6822,7 +6822,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 0
     RespawnCooldownSeconds: 0
-    RewardCoins: 15
+    RewardCoins: 16
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -6845,7 +6845,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 0}
     GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
-    Level: 19
+    Level: 17
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
@@ -6879,7 +6879,7 @@ MonoBehaviour:
     PracticeReserve: 1
     RespawnPolicy: 0
     RespawnCooldownSeconds: 0
-    RewardCoins: 15
+    RewardCoins: 16
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -6902,7 +6902,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 0}
     GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
-    Level: 19
+    Level: 17
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
@@ -6934,7 +6934,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 2
     RespawnCooldownSeconds: 0
-    RewardCoins: 14
+    RewardCoins: 16
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -6961,7 +6961,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
     GuaranteedWildEvolutionStage: 1
     ScenarioEncounterId: 
-    Level: 13
+    Level: 12
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
@@ -6993,7 +6993,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 2
     RespawnCooldownSeconds: 0
-    RewardCoins: 14
+    RewardCoins: 16
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -7018,9 +7018,9 @@ MonoBehaviour:
     - {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
     WildEvolutionStageWeights: 
     FixedMonster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
-    GuaranteedWildEvolutionStage: 2
+    GuaranteedWildEvolutionStage: 1
     ScenarioEncounterId: 
-    Level: 14
+    Level: 13
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
@@ -7106,7 +7106,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 1
     RespawnCooldownSeconds: 0
-    RewardCoins: 24
+    RewardCoins: 30
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -7163,7 +7163,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 2
     RespawnCooldownSeconds: 0
-    RewardCoins: 14
+    RewardCoins: 16
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -7190,7 +7190,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
     GuaranteedWildEvolutionStage: 1
     ScenarioEncounterId: 
-    Level: 15
+    Level: 14
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
@@ -7222,7 +7222,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 2
     RespawnCooldownSeconds: 0
-    RewardCoins: 14
+    RewardCoins: 16
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -7249,7 +7249,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
     GuaranteedWildEvolutionStage: 2
     ScenarioEncounterId: 
-    Level: 16
+    Level: 15
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
@@ -7281,7 +7281,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 2
     RespawnCooldownSeconds: 0
-    RewardCoins: 14
+    RewardCoins: 16
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -7308,7 +7308,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
     GuaranteedWildEvolutionStage: 2
     ScenarioEncounterId: 
-    Level: 17
+    Level: 16
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
@@ -7398,7 +7398,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 2
     RespawnCooldownSeconds: 0
-    RewardCoins: 14
+    RewardCoins: 16
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -7425,7 +7425,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
     GuaranteedWildEvolutionStage: 1
     ScenarioEncounterId: 
-    Level: 18
+    Level: 17
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
@@ -7457,7 +7457,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 2
     RespawnCooldownSeconds: 0
-    RewardCoins: 14
+    RewardCoins: 16
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -7484,7 +7484,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
     GuaranteedWildEvolutionStage: 2
     ScenarioEncounterId: 
-    Level: 19
+    Level: 17
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
@@ -7516,7 +7516,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 1
     RespawnCooldownSeconds: 0
-    RewardCoins: 24
+    RewardCoins: 30
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -7573,7 +7573,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 2
     RespawnCooldownSeconds: 0
-    RewardCoins: 14
+    RewardCoins: 16
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -7598,9 +7598,9 @@ MonoBehaviour:
     - {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
     WildEvolutionStageWeights: 
     FixedMonster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
-    GuaranteedWildEvolutionStage: 3
+    GuaranteedWildEvolutionStage: 2
     ScenarioEncounterId: 
-    Level: 20
+    Level: 17
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
@@ -7690,7 +7690,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 2
     RespawnCooldownSeconds: 0
-    RewardCoins: 14
+    RewardCoins: 16
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -7715,9 +7715,9 @@ MonoBehaviour:
     - {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
     WildEvolutionStageWeights: 
     FixedMonster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
-    GuaranteedWildEvolutionStage: 3
+    GuaranteedWildEvolutionStage: 2
     ScenarioEncounterId: 
-    Level: 21
+    Level: 17
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0

@@ -30,7 +30,7 @@ namespace Aevareth.Tests.PlayMode
 
         private void SeedEvolutionBattle() => File.WriteAllText(WorldPath,
             "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+
-            (MonsterGrowth.ExperienceForLevel(20)-1)+"}]}");
+            (MonsterGrowth.ExperienceForLevel(GameBalance.Current.EvolutionThree)-1)+"}]}");
 
         [UnityTest]
         public IEnumerator CommittedProgressionAnimatesEvolutionWithoutChangingSavedRewards()
@@ -357,7 +357,7 @@ namespace Aevareth.Tests.PlayMode
             var first=ActiveDefinition();
             var second=Resources.FindObjectsOfTypeAll<MonsterDefinition>().First(monster=>monster.Id=="aquafin");
             int evolutionThreshold = MonsterGrowth.ExperienceForLevel(GameBalance.Current.EvolutionTwo);
-            var records = new[] { MonsterProgressionRecord.Preview(first, 0, MonsterGrowth.ExperienceForLevel(21) + 17),
+            var records = new[] { MonsterProgressionRecord.Preview(first, 0, MonsterGrowth.ExperienceForLevel(GameBalance.Current.EvolutionThree + 1) + 17),
                 MonsterProgressionRecord.Preview(second, evolutionThreshold - 20, evolutionThreshold + 20) };
             string saved=File.ReadAllText(WorldPath);
             Assert.That(records[0].Evolutions.Count, Is.GreaterThanOrEqualTo(2), "The first fighter evolves twice in a row.");

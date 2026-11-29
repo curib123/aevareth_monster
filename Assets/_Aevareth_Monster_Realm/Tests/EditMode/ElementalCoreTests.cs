@@ -13,8 +13,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Enum.GetValues(typeof(MapElement)).Length,Is.EqualTo(Elements.All.Count));
             Assert.That((int)MapElement.Grass,Is.Zero); Assert.That((int)MapElement.Water,Is.EqualTo(1)); Assert.That((int)MapElement.Fire,Is.EqualTo(2));
         }
-        [TestCase(1,1)] [TestCase(9,1)] [TestCase(10,2)] [TestCase(19,2)] [TestCase(20,3)]
-        [TestCase(39,3)] [TestCase(40,4)] [TestCase(79,4)] [TestCase(80,5)] [TestCase(100,5)]
+        [TestCase(1,1)] [TestCase(14,1)] [TestCase(15,2)] [TestCase(20,2)]
+        [TestCase(39,2)] [TestCase(40,3)] [TestCase(79,3)] [TestCase(80,3)] [TestCase(100,3)]
         public void ProducedFormsUseTheRequestedEvolutionMilestones(int level,int stage)
         {
             var m=ScriptableObject.CreateInstance<MonsterDefinition>();
@@ -29,7 +29,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(MonsterGrowth.LevelFromExperience(MonsterGrowth.MaxExperience),Is.EqualTo(100));
         }
         [TestCase(1,0)] [TestCase(9,8)] [TestCase(10,14)] [TestCase(20,29)] [TestCase(40,54)] [TestCase(80,99)]
-        public void PointBudgetIncludesEachLevelAndActualEvolutionOnce(int level,int expected)
+        public void PointBudgetPreservesHistoricalTrainingMilestonesAcrossTheEvolutionRetune(int level,int expected)
         {
             MethodInfo method=typeof(MonsterGrowth).GetMethod("PointBudget");
             Assert.That(method,Is.Not.Null,"Level and evolution stat points need one deterministic budget.");

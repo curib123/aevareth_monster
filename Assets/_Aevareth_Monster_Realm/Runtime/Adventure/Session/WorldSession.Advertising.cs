@@ -67,6 +67,7 @@ namespace Aevareth.Adventure
             var updated = Progress.Copy();
             if (kind == (int)AdOpportunity.Recovery)
             {
+                if (IsTravelling || Encounter != null || HasPendingBattle) return false;
                 if (!offerId.StartsWith(RecoveryOfferPrefix, StringComparison.Ordinal) || offerId.Length <= RecoveryOfferPrefix.Length + 9) return false;
                 string dayClaim = RecoveryDayClaimPrefix + offerId.Substring(RecoveryOfferPrefix.Length, 8);
                 if (Progress.HasCommerceClaim(dayClaim)) return false;

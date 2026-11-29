@@ -6,10 +6,11 @@ namespace Aevareth.Adventure
     {
         public static double Chance(MapElement prism,MapElement target,int hp,int maximum,float resistance)
             =>Evaluate(prism,target,hp,maximum,resistance,CombatRuleSnapshot.From(GameBalance.Current));
-        internal static double Evaluate(MapElement prism,MapElement target,int hp,int maximum,float resistance,CombatRuleSnapshot rules,bool divine=false)
+        internal static double Evaluate(MapElement prism,MapElement target,int hp,int maximum,float resistance,CombatRuleSnapshot rules,bool divine=false,int failedAttempts=0)
         {
             if(!Elements.IsValid(prism)||!Elements.IsValid(target)||hp<=0||maximum<=0||hp>maximum||float.IsNaN(resistance)||float.IsInfinity(resistance))return 0;
-            if(divine&&rules.version>=3)return DivineChance(hp,maximum,prism==target);
+            if(divine&&rules.version>=3)return ProtectedDivineChance(hp,maximum,prism==target,
+                rules.divineCaptureProtection ? failedAttempts : 0);
             double value=rules.captureBase+rules.captureHpBonus*(1.0-(double)hp/maximum)-
                 rules.captureResistancePenalty*Math.Max(0,Math.Min(3,resistance)-1);
             if(prism==target)value*=rules.captureMatchMultiplier;
@@ -27,6 +28,15 @@ namespace Aevareth.Adventure
                 health>=.10 ? .10+(.08/.15)*(.25-health) :
                 health>=.01 ? .18+(.07/.09)*(.10-health) : .25;
             return Math.Min(.25,chance)*(matching?1:.6);
+        }
+
+        /// <summary>Each accepted failed Prism adds 5% of the base odds, capped at ten percentage points.</summary>
+        public static double ProtectedDivineChance(int hp,int maximum,bool matching,int failedAttempts)
+        {
+            double baseline=DivineChance(hp,maximum,matching);
+            if(baseline<=0)return 0;
+            double bonus=Math.Min(.10,baseline*.05*Math.Max(0,failedAttempts));
+            return Math.Min(.35,baseline+bonus);
         }
     }
 }

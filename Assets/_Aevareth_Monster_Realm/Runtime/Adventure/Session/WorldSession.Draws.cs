@@ -109,6 +109,8 @@ namespace Aevareth.Adventure
 
             bool includesMonsters = Array.Exists(pool.Entries, entry => entry.Kind == DrawRewardKind.Companion);
             if (includesMonsters) eligible = EligibleDrawMonsters(starterId, maps, monsters);
+            if (error.Length == 0 && pool.Mode == DrawMode.Monster && eligible.Count == 0)
+                error = "No unowned Wild companions are available. Unlock another habitat or choose an Item or Mixed draw.";
             var commerce = CommerceCatalog.Load();
             if (commerce != null && !commerce.IsValid) commerce = null;
             var odds = new List<DrawOdds>(pool.Entries.Length);
@@ -122,6 +124,8 @@ namespace Aevareth.Adventure
                 {
                     candidates = eligible.AsReadOnly();
                     if (candidates.Count > 0) label += " (" + candidates.Count + " available)";
+                    else if (pool.Mode == DrawMode.Monster)
+                        label = "No eligible Wild companions";
                     else
                     {
                         preview = new DrawResult(pool.Mode, coins: Math.Min(entry.Amount, coinRoom));
@@ -185,7 +189,7 @@ namespace Aevareth.Adventure
 
             foreach (var monster in monsters)
             {
-                if (monster == null || monster.IsRetired ||
+                if (monster == null || monster.IsRetired || monster.Kind != MonsterKind.Wild ||
                     !habitats.Remove(monster.Id) || monster.Id == starterId || WasCaptured(monster.Id) ||
                     (monster.AcquisitionMethods & (MonsterAcquisitionMethods.SecretEncounter | MonsterAcquisitionMethods.GuardianVictory)) != 0 ||
                     CollectionCapacityError(monster, starterId, monsters).Length > 0) continue;

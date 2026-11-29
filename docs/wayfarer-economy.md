@@ -30,7 +30,7 @@ One Ticket can pay for each regular draw. The Crystal prices are 8 for Item, 12 
 | Daily Spin | 55% twelve Coins, 30% Berry, 12% Fruit, 3% Ticket |
 | Weekly Special | 35% Nectar, 25% Feast, 20% two Tickets, 15% 160 Coins, 5% two Tomes |
 
-Companion rolls select from eligible unowned species in unlocked worlds. When the collection has no room or no eligible species remain, the companion outcome grants 90 Coins. Quote previews list eligible companions with their share of the odds and show the actual item and currency amounts, including bag overflow. The reward, payment and receipt commit together before the reveal.
+Companion rolls select eligible unowned Wild families in unlocked worlds; Divine families are excluded. When no eligible family remains or the collection is full, the Monster draw is unavailable before any Ticket, Crystals or draw sequence is spent. Item draws remain available and Mixed draws keep their 90-Coin fallback for an unavailable companion outcome. Quote previews list eligible companions with their share of the odds and show the actual item and currency amounts, including bag overflow. The reward, payment and receipt commit together before the reveal.
 
 The reveal has an anticipation, reveal and follow-through: elemental motes gather while the seal swells, the reward appears on the effect's flash, then pops up as the motes spread. Items and currency use gold motes and the pickup cue; companions use their element's motes, an arrival cue layered with their element cue, and an element badge; a Divine companion keeps a gold glow. Timing, colors and cues are Inspector settings on `WayfarerDrawView`; see [commerce presentation](commerce-ui-design-system.md).
 
@@ -40,9 +40,9 @@ The ten saved chest tables retain their recovery and Prism drops and add growth 
 
 The existing development-only verified ad flow can supplement a completed battle reward with one Berry per protected day and a completed chest reward with one Ticket per protected week. These extras use the same atomic callback receipt. All regular chapter progress, items and draws have offline routes.
 
-## Balance evidence
+## Historical ten-world balance evidence
 
-The prices above were set from `WayfarerEconomyAudit.Run` (12 fresh offline campaigns: three starters under Main Story with and without the Shop, Balanced and Optional Quests). Every campaign completes all ten worlds, and the Shop-disabled runs finish with zero Coin spending, so essential progression needs no purchases, draws or ads. The lead companion gains about ten levels per world and ends at level 100 with 7,100 to 9,400 Coins and about 200 Crystals unspent.
+The prices above were originally set from `WayfarerEconomyAudit.Run` (12 fresh offline campaigns: three starters under Main Story with and without the Shop, Balanced and Optional Quests). Those historical runs completed the former ten-world campaign, and the Shop-disabled runs finished with zero Coin spending. The lead gained about ten levels per world and ended at level 100 with 7,100 to 9,400 Coins and about 200 Crystals unspent. These figures do not validate the current 24-world curve or the new party EXP distribution; measure those with a new campaign playtest. Current source and transaction checks are documented in [gameplay balance](gameplay-balance.md).
 
 | Measurement | First prices (Berry 24, Tome 30, Ticket 85) | Current prices |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ The prices above were set from `WayfarerEconomyAudit.Run` (12 fresh offline camp
 
 The Tome is a deliberate decision at about 15% of a world's Coin income, and a Seed is an occasional respec at about 10%. Paid draws stay slightly below the value of buying their contents directly, so draws never undercut the Shop. Crystal draw costs are unchanged: Crystals are earned only (there are no real-money purchases), and draws are their main sink.
 
-Rewards grant EXP as a share of a level span, so the levels they provide do not depend on prices. A player who claims every daily gift, Daily Spin and Weekly Special receives about three current level spans of food per week, including the Tickets those rewards contain. That rewards regular play without replacing the campaign's ten levels per world.
+Rewards grant EXP as a share of a level span, so the levels they provide do not depend on prices. In the historical audit, a player claiming every daily gift, Daily Spin and Weekly Special received about three current level spans of food per week, including the Tickets those rewards contained.
 
 ## Authoring
 

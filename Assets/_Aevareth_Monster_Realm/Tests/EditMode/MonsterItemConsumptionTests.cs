@@ -91,14 +91,15 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void FoodQueuesTheExistingEvolutionAndSkillPresentationAndAutoFillsAnEmptySlot()
         {
-            var session = Load(Berry, MonsterGrowth.ExperienceForLevel(10) - 1);
-            BattleSkill unlocked = SkillLearning.Progression(_hero).Single(skill => SkillLearning.UnlockLevel(_hero, skill) == 10);
-            Assert.That(session.Progress.GetEquippedSkills(_hero)[2], Is.Null);
+            int milestone = GameBalance.Current.EvolutionTwo;
+            var session = Load(Berry, MonsterGrowth.ExperienceForLevel(milestone) - 1);
+            BattleSkill unlocked = SkillLearning.Progression(_hero).Single(skill => SkillLearning.UnlockLevel(_hero, skill) == milestone);
+            Assert.That(session.Progress.GetEquippedSkills(_hero)[3], Is.Null);
             Assert.That(Use(session, Berry, "earn-growth"), Is.True, session.LastError);
 
             var reopened = new WorldSession(_path);
-            Assert.That(reopened.Progress.GetMonsterLevel(HeroId), Is.EqualTo(10));
-            Assert.That(reopened.Progress.GetEquippedSkills(_hero)[2], Is.SameAs(unlocked));
+            Assert.That(reopened.Progress.GetMonsterLevel(HeroId), Is.EqualTo(milestone));
+            Assert.That(reopened.Progress.GetEquippedSkills(_hero)[3], Is.SameAs(unlocked));
             var receipt = reopened.GetPendingProgression(Monsters).Single();
             Assert.That(receipt.MonsterId, Is.EqualTo(HeroId));
             Assert.That(receipt.NewSkills, Does.Contain(unlocked));
@@ -108,15 +109,16 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void FeastCrossesTwoLevelsAndPendingProgressTracksASecondFeedingAfterReload()
         {
-            int start = MonsterGrowth.ExperienceForLevel(10) - 10;
+            int milestone = GameBalance.Current.EvolutionTwo;
+            int start = MonsterGrowth.ExperienceForLevel(milestone) - 30;
             var session = Load(Feast, start, additionalItem: Berry);
             Assert.That(Use(session, Feast, "first-feast"), Is.True, session.LastError);
             var reopened = new WorldSession(_path);
             int afterFeast = start + 2 * MonsterGrowth.ExperienceToNextLevel(start);
             Assert.That(reopened.Progress.GetMonsterExperience(HeroId), Is.EqualTo(afterFeast));
-            Assert.That(reopened.Progress.GetMonsterLevel(HeroId), Is.EqualTo(11));
+            Assert.That(reopened.Progress.GetMonsterLevel(HeroId), Is.EqualTo(milestone + 1));
             var firstReceipt = reopened.GetPendingProgression(Monsters).Single();
-            Assert.That(firstReceipt.Levels.Select(step => step.Level), Is.EqualTo(new[] { 10, 11 }));
+            Assert.That(firstReceipt.Levels.Select(step => step.Level), Is.EqualTo(new[] { milestone, milestone + 1 }));
             Assert.That(firstReceipt.AfterStats.MaxHp, Is.EqualTo(reopened.Progress.GetMonsterStats(_hero).MaxHp));
             Assert.That(firstReceipt.Evolutions.Select(evolution => evolution.Stage), Is.EqualTo(new[] { 2 }));
 
@@ -124,12 +126,12 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Use(reopened, Berry, "follow-up-berry"), Is.True, reopened.LastError);
             var final = new WorldSession(_path);
             Assert.That(final.LastError, Is.Empty);
-            Assert.That(final.Progress.GetMonsterLevel(HeroId), Is.EqualTo(11));
+            Assert.That(final.Progress.GetMonsterLevel(HeroId), Is.EqualTo(milestone + 1));
             var finalReceipt = final.GetPendingProgression(Monsters).Single();
             Assert.That(finalReceipt.BeforeExperience, Is.EqualTo(start));
             Assert.That(finalReceipt.AfterExperience, Is.EqualTo(afterFeast + berryExperience));
             Assert.That(finalReceipt.AfterExperience, Is.EqualTo(final.Progress.GetMonsterExperience(HeroId)));
-            Assert.That(finalReceipt.Levels.Select(step => step.Level), Is.EqualTo(new[] { 10, 11 }));
+            Assert.That(finalReceipt.Levels.Select(step => step.Level), Is.EqualTo(new[] { milestone, milestone + 1 }));
         }
 
         [TestCase(0)]

@@ -26,6 +26,9 @@ namespace Aevareth.Editor
             fields.FindProperty("RepeatWildCoins").intValue = RepeatWildCoins;
             fields.FindProperty("RepeatTrainerCoins").intValue = RepeatTrainerCoins;
             fields.FindProperty("RepeatBossCoins").intValue = RepeatBossCoins;
+            fields.FindProperty("CampaignWildCoinStep").intValue = 2;
+            fields.FindProperty("CampaignTrainerCoinStep").intValue = 4;
+            fields.FindProperty("CampaignBossCoinStep").intValue = 8;
             fields.FindProperty("MaxItemStack").intValue = MaxItemStack;
             fields.ApplyModifiedPropertiesWithoutUndo();
             if (!balance.IsValid) throw new InvalidOperationException("The rebalanced game balance is invalid.");

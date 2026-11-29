@@ -203,6 +203,7 @@ namespace Aevareth.Adventure
             copy.Periodic = Periodic.Clone();
             copy.InitializeScenarios(ExportScenarios());
             copy.Endless = Endless;
+            copy.InitializeCaptureProtection(DivineCaptureFailures);
             return copy;
         }
 

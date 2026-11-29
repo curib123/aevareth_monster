@@ -166,7 +166,7 @@ namespace Aevareth.Adventure
                     Entry("Growth Berry ×2", 50, item, 2, GrowthBerry), Entry("Spirit Fruit", 25, item, 1, SpiritFruit),
                     Entry("Draw Ticket", 15, tickets, 1), Entry("Elder Nectar", 8, item, 1, ElderNectar),
                     Entry("Astral Feast", 2, item, 1, AstralFeast)),
-                Pool(DrawMode.Monster, 12, 1, "One eligible companion or at least 90 Coins.",
+                Pool(DrawMode.Monster, 12, 1, "One eligible Wild companion or 160 Coins. Requires an available unowned companion.",
                     Entry(companion, 80, DrawRewardKind.Companion, 90), Entry(coinReward, 20, DrawRewardKind.Coins, 160)),
                 Pool(DrawMode.Mixed, 10, 1, "A growth item, an eligible companion, or Coins in its place.",
                     Entry("Growth Berry ×2", 42, item, 2, GrowthBerry), Entry("Spirit Fruit", 24, item, 1, SpiritFruit),

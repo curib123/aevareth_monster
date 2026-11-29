@@ -35,11 +35,11 @@ namespace Aevareth.Tests.EditMode
         }
 
         [TestCase(1, 1)]
-        [TestCase(9, 1)]
-        [TestCase(10, 2)]
+        [TestCase(14, 1)]
+        [TestCase(15, 2)]
         [TestCase(19, 2)]
-        [TestCase(20, 3)]
-        [TestCase(39, 3)]
+        [TestCase(20, 2)]
+        [TestCase(39, 2)]
         [TestCase(40, 3)]
         [TestCase(79, 3)]
         [TestCase(80, 3)]
@@ -183,7 +183,7 @@ namespace Aevareth.Tests.EditMode
         public void CoverageReservesEveryPairThenLeavesExtraSlotsWeighted(int familyCount)
         {
             var families = Enumerable.Range(0, familyCount).Select(index => Monster("family-" + index)).ToArray();
-            var levels = Enumerable.Repeat(20, familyCount * 3 + 2).ToArray();
+            var levels = Enumerable.Repeat(40, familyCount * 3 + 2).ToArray();
             var plan = PlatformerWorldSceneAuthoring.PlanWildCoverage(families, levels, Array.Empty<MapNodeDefinition>());
             var reserved = plan.Where(entry => entry.Family != null).ToArray();
             Assert.That(reserved, Has.Length.EqualTo(familyCount * 3));
@@ -197,7 +197,7 @@ namespace Aevareth.Tests.EditMode
         public void LimitedPopulationSpreadsSlotsAcrossFamiliesAndAvailableStages()
         {
             var families = Enumerable.Range(0, 5).Select(index => Monster("family-" + index)).ToArray();
-            var levels = Enumerable.Repeat(20, families.Length).ToArray();
+            var levels = Enumerable.Repeat(40, families.Length).ToArray();
             var plan = PlatformerWorldSceneAuthoring.PlanWildCoverage(families, levels, null);
             Assert.That(plan.Select(entry => entry.Family), Is.EquivalentTo(families));
             Assert.That(plan.Select(entry => entry.Stage).Distinct(), Is.EquivalentTo(new[] { 1, 2, 3 }));
@@ -208,9 +208,9 @@ namespace Aevareth.Tests.EditMode
         {
             var flexible = Monster("a-fixed");
             flexible.EncounterLevelRule = EncounterLevelPolicy.Fixed;
-            flexible.EncounterLevelOverride = 20;
+            flexible.EncounterLevelOverride = 40;
             var authored = Monster("z-authored");
-            var levels = new[] { 20, 1, 10, 1, 1, 1 };
+            var levels = new[] { 40, 1, 15, 1, 1, 1 };
             var plan = PlatformerWorldSceneAuthoring.PlanWildCoverage(new[] { flexible, authored }, levels, null);
             Assert.That(plan[0], Is.EqualTo((authored, 3)));
             Assert.That(plan[2], Is.EqualTo((authored, 2)));
@@ -227,9 +227,9 @@ namespace Aevareth.Tests.EditMode
             retired.IsRetired = true;
             var existing = new[] {
                 new MapNodeDefinition { Trigger = NodeTrigger.Wild, WildPool = new[] { _monster }, Level = 5 },
-                new MapNodeDefinition { Trigger = NodeTrigger.Wild, FixedMonster = _monster, Level = 10, GuaranteedWildEvolutionStage = 2 }
+                new MapNodeDefinition { Trigger = NodeTrigger.Wild, FixedMonster = _monster, Level = 15, GuaranteedWildEvolutionStage = 2 }
             };
-            var plan = PlatformerWorldSceneAuthoring.PlanWildCoverage(new[] { divine, retired, _monster }, new[] { 20, 20 }, existing);
+            var plan = PlatformerWorldSceneAuthoring.PlanWildCoverage(new[] { divine, retired, _monster }, new[] { 40, 40 }, existing);
             Assert.That(plan.Where(entry => entry.Family != null).ToArray(), Is.EqualTo(new[] { (_monster, 3) }));
             Assert.That(existing[0].WildPool, Is.EqualTo(new[] { _monster }));
             Assert.That(existing[0].Level, Is.EqualTo(5));
