@@ -54,13 +54,15 @@ def check() -> None:
         if len(parts) != 2:
             raise ValueError(f"{path}: no serialized packables")
         packables = parts[1].split("\n    bindAsDefault:", 1)[0]
-        ids = re.findall(
-            r"^    - \{fileID: -?[1-9]\d*, guid: ([0-9a-f]{32}), type: 3\}$",
+        references = re.findall(
+            r"^    - \{fileID: (-?[1-9]\d*), guid: ([0-9a-f]{32}), type: 3\}$",
             packables, re.MULTILINE,
         )
+        ids = [guid for _, guid in references]
         if not ids or len(set(ids)) != len(ids) or len(ids) != len(re.findall(r"^    - ", packables, re.MULTILINE)):
             raise ValueError(f"{path}: missing/duplicate monster sprites")
         expected: set[str] = set()
+        sprite_ids: dict[str, set[str]] = {}
         for relative in expected_batches[path.stem]:
             sprite = ROOT / relative
             if not sprite.is_file():
@@ -70,9 +72,20 @@ def check() -> None:
             if len(guid) != 1 or guid[0] in expected:
                 raise ValueError(f"{sprite}: missing/duplicate sprite GUID")
             expected.add(guid[0])
+            mode = re.findall(r"^  spriteMode: ([12])$", sprite_metadata, re.MULTILINE)
+            if mode == ["1"]:
+                sprite_ids[guid[0]] = {"21300000"}
+            elif mode == ["2"] and "  spriteSheet:\n" in sprite_metadata:
+                sheet = sprite_metadata.split("  spriteSheet:\n", 1)[1].split("\n    outline:", 1)[0]
+                sprite_ids[guid[0]] = set(re.findall(r"^      internalID: (-?[1-9]\d*)$", sheet, re.MULTILINE))
+            else:
+                raise ValueError(f"{sprite}: missing/invalid sprite importer mode")
         if set(ids) != expected:
             raise ValueError(f"{path}: canonical membership mismatch; missing={sorted(expected - set(ids))}, "
                              f"extra={sorted(set(ids) - expected)}")
+        for file_id, guid in references:
+            if file_id not in sprite_ids[guid]:
+                raise ValueError(f"{path}: fileID {file_id} does not resolve to a current sprite for GUID {guid}")
         if all_guids.intersection(ids):
             raise ValueError(f"{path}: monster duplicated between atlas batches")
         all_guids.update(ids)

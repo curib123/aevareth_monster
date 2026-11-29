@@ -118,7 +118,7 @@ class AssetPreflightTests(unittest.TestCase):
                    "Assets/_Aevareth_Monster_Realm/Art/Monsters/probe/stage_2/front.png"]
         for i, name in enumerate(sprites):
             self.write(self.root / name, "fixture: source preflight does not decode images")
-            self.write(self.root / (name + ".meta"), f"guid: {self.guid(i + 1)}\n")
+            self.write(self.root / (name + ".meta"), f"guid: {self.guid(i + 1)}\nTextureImporter:\n  spriteMode: 1\n")
         manifest = {"monsters": [{"stages": [{"assets": {"front": path}} for path in sprites]}]}
         self.write(self.assets / "Art/Monsters/manifest.json", json.dumps(manifest))
         batches = {"batches": [{"id": "batch-001", "cells": [{"sourcePath": path} for path in sprites] + [{"sourcePath": "retired.png"}]}]}
@@ -153,6 +153,24 @@ class AssetPreflightTests(unittest.TestCase):
         paths = self.atlas_fixture()
         self.write(paths[1], paths[1].read_text().replace(self.guid(2), self.guid(1)))
         with self.assertRaisesRegex(ValueError, "duplicate"):
+            self.check_atlas(paths)
+
+    def test_atlas_rejects_wrong_sprite_local_id(self):
+        paths = self.atlas_fixture()
+        self.write(paths[1], paths[1].read_text().replace("fileID: 21300000", "fileID: 999999999", 1))
+        with self.assertRaisesRegex(ValueError, "fileID"):
+            self.check_atlas(paths)
+
+    def test_atlas_uses_current_slice_id_not_stale_importer_table(self):
+        paths = self.atlas_fixture()
+        metadata = self.assets / "Art/Monsters/probe/stage_1/front.png.meta"
+        self.write(metadata, f"guid: {self.guid(1)}\nTextureImporter:\n  spriteMode: 2\n"
+                   "  internalIDToNameTable:\n  - first:\n      213: 999999999\n    second: retired\n"
+                   "  spriteSheet:\n    sprites:\n    - serializedVersion: 2\n      internalID: -7\n    outline: []\n")
+        self.write(paths[1], paths[1].read_text().replace("fileID: 21300000", "fileID: -7", 1))
+        self.check_atlas(paths)
+        self.write(paths[1], paths[1].read_text().replace("fileID: -7", "fileID: 999999999", 1))
+        with self.assertRaisesRegex(ValueError, "fileID"):
             self.check_atlas(paths)
 
 
