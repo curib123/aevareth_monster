@@ -199,6 +199,36 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.EnemyMonster, Is.SameAs(_enemy));
             Assert.That(_session.IsTutorialCaptureTarget(battle), Is.False);
             Assert.That(battle.EnemyHp, Is.EqualTo(battle.EnemyMaxHp));
+            Assert.That(_session.PrismCaptureChance(battle, Prism), Is.EqualTo(.01).Within(1e-9));
+            Assert.That(_session.TryUseBattleItem(battle, Prism, "divine-attempt"), Is.True, _session.LastError);
+            Assert.That(battle.Captured, Is.False, "Seed zero fails the full-health Divine throw.");
+            Assert.That(battle.TurnNumber, Is.EqualTo(1));
+            Assert.That(_session.Progress.GetItemCount(Prism.Id), Is.Zero);
+            Assert.That(_session.HasUsedTutorialCapture, Is.False);
+            var reopened = new WorldSession(_path);
+            Assert.That(reopened.TryResumeItemBattle(new[] { _map }, Monsters, "hero"), Is.True, reopened.LastError);
+            var restored = reopened.CreateBattle("hero", Monsters, 99);
+            Assert.That(restored.PrismChance(MapElement.Grass), Is.EqualTo(battle.PrismChance(MapElement.Grass)));
+            Assert.That(restored.TurnNumber, Is.EqualTo(1));
+        }
+
+        [Test] public void DivineCaptureCanSucceedAndCannotBeRepeated()
+        {
+            _enemy.Kind = MonsterKind.Divine;
+            var node = _map.Nodes[0];
+            node.FixedMonster = _enemy;
+            node.StandaloneGameplay = true;
+            node.RequiresCapture = true;
+            BuyPrisms(1);
+            int seed = 0;
+            while (seed < 10000 && new System.Random(seed).NextDouble() >= .01) seed++;
+            Assert.That(seed, Is.LessThan(10000));
+            var battle = Battle("start", seed);
+            Assert.That(_session.PrismCaptureChance(battle, Prism), Is.EqualTo(.01).Within(1e-9));
+            Assert.That(_session.TryUseBattleItem(battle, Prism, "divine-lucky"), Is.True, _session.LastError);
+            Assert.That(battle.Captured && battle.Victory, Is.True);
+            Assert.That(new WorldSession(_path).Progress.CapturedMonsterIds, Does.Contain("enemy"));
+            Assert.That(_session.PrismCaptureChance(battle, Prism), Is.Zero);
         }
     }
 }
