@@ -20,6 +20,12 @@ reload failures, empty-installation recovery, prepared versus committed journals
 unreadable journal paths, legacy recovery, three-slot retention, retained migration
 and corruption evidence, and rejected rotation writes. Snapshots compare original
 bytes. AppRoot checks also exercise cached-session invalidation and recovery retry.
+Export regressions reject unresolved, invalid and unreadable recovery before any
+destination write, preserve exact source and backup bytes, and allow normal export,
+committed cleanup and export after successful recovery. Persisted-progress authority
+checks distinguish fresh and valid loaded journeys from failed loads, prepared
+transactions and obsolete sessions without treating rejected gameplay actions as
+storage failures.
 
 `HostAdapters.cs` supplies minimal Unity lifecycle types and an explicitly scoped
 default save location. Unscoped default paths throw; the harness cannot select real

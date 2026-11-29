@@ -64,7 +64,9 @@ namespace Aevareth.Core.Advertising
         public void RetryReward()
         {
             if (_journal == null || !PendingReward || AppRoot.Instance == null) return;
-            RewardStatus = _journal.Recover(AppRoot.Instance.World) ? "Verified test reward saved" : "Verified reward pending; retrying safely";
+            var world = AppRoot.Instance.World;
+            RewardStatus = !world.CanReadPersistedProgress ? "Verified reward waiting for journey recovery" :
+                _journal.Recover(world) ? "Verified test reward saved" : "Verified reward pending; retrying safely";
             if (_configuration != null && _configuration.DiagnosticLogging) Debug.Log("Development ads: " + RewardStatus, this);
         }
         private void OnApplicationPause(bool paused) { _paused = paused; UpdateEnvironment(); }

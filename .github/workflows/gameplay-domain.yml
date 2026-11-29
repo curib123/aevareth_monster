@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   production-source:
-    name: Gameplay, saves and ads (source checks, not Unity)
+    name: Gameplay, saves, ads and picker (source checks, not Unity)
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
@@ -28,12 +28,26 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
       - name: Validate gameplay and combat transactions
         run: dotnet run --project tools/tests/gameplay-domain/GameplayDomain.csproj --no-launch-profile
       - name: Validate save failure recovery and backup retention
         run: dotnet run --project tools/tests/save-domain/SaveDomain.csproj --no-launch-profile
       - name: Validate development ad callback lifecycle
         run: dotnet run --project tools/tests/advertising-domain/AdvertisingDomain.csproj --no-launch-profile
+      - name: Validate reward receipt recovery against saved journeys
+        run: dotnet run --project tools/tests/advertising-receipts/AdvertisingReceipts.csproj --no-launch-profile
+      - name: Validate Android picker transfer lifecycle with host adapters
+        run: python tools/tests/android-save-picker/run_tests.py
+      - name: Validate picker request correlation and cache ownership
+        run: dotnet run --project tools/tests/save-picker-domain/SavePickerDomain.csproj --no-launch-profile
+      - name: Validate isolated skill prototypes and production generation
+        run: |
+          dotnet run --project tools/tests/skill-prototypes-domain/SkillPrototypesDomain.csproj --no-launch-profile
+          python -I tools/skills/skill_pipeline.py --check
       - name: Validate campaign assets
         run: python tools/tests/validate_gameplay_assets.py
       - name: Verify asset preflights reject broken references

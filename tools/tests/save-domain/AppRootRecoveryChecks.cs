@@ -82,6 +82,7 @@ internal static class AppRootRecoveryChecks
         using (var fixture = new Fixture())
         {
             WorldSession originalSession = fixture.Root.World;
+            Require(originalSession.CanReadPersistedProgress, "The valid current session must expose readable persisted progress.");
             WorldSession importedSession = null;
             var where = fixture.Location(step =>
             {
@@ -101,6 +102,8 @@ internal static class AppRootRecoveryChecks
                 "A failed rollback must leave the running root blocked without reading the partial pair.");
             Require(!blockedSession.Save() && !fixture.Root.SaveProfile(), "The blocked root still permits a save.");
             Require(!originalSession.Save() && !importedSession.Save(), "An obsolete cached session wrote across pending recovery.");
+            Require(!blockedSession.CanReadPersistedProgress && !originalSession.CanReadPersistedProgress &&
+                !importedSession.CanReadPersistedProgress, "Recovery or an obsolete session exposed authoritative progress.");
             Same(interrupted, where, "A blocked or obsolete session changed the interrupted files.");
 
             fixture.Root.ReloadJourneyFromDisk();
@@ -109,9 +112,12 @@ internal static class AppRootRecoveryChecks
             Require(fixture.Root.SavedProfile.CharacterName == "Keeper" && fixture.Root.World.Progress.Coins == 73,
                 "Recovery did not restore both original documents.");
             Require(fixture.Root.World.Save(), "The recovered current session remained blocked.");
+            Require(fixture.Root.World.CanReadPersistedProgress, "Successful recovery did not restore authoritative progress reads.");
             string[] recovered = Snapshot(where);
             Require(!originalSession.Save() && !importedSession.Save() && !blockedSession.Save(),
                 "An obsolete session became writable after the recovery journal was removed.");
+            Require(!originalSession.CanReadPersistedProgress && !importedSession.CanReadPersistedProgress &&
+                !blockedSession.CanReadPersistedProgress, "Recovery made stale session data authoritative again.");
             Same(recovered, where, "An obsolete session changed recovered progress.");
         }
     }
@@ -135,6 +141,7 @@ internal static class AppRootRecoveryChecks
             Require(fixture.Root.World.LoadedSaveVersion == 0 && fixture.Root.World.Progress.Coins == 0,
                 "Startup read world progress despite unresolved recovery.");
             Require(!fixture.Root.World.Save() && !fixture.Root.SaveProfile(), "Blocked startup permitted autosave.");
+            Require(!fixture.Root.World.CanReadPersistedProgress, "Blocked startup exposed its empty fallback as authoritative progress.");
             Same(interrupted, where, "Startup changed an unverified pair or incomplete backup.");
         }
     }
@@ -153,6 +160,7 @@ internal static class AppRootRecoveryChecks
             Require(fixture.Root.SavedProfile.CharacterName == "Visitor" && fixture.Root.World.Progress.Coins == 19,
                 "The successful transaction did not reload the incoming journey.");
             Require(fixture.Root.World.Save(), "A committed cleanup marker stranded current gameplay.");
+            Require(fixture.Root.World.CanReadPersistedProgress, "Committed cleanup blocked current progress reads.");
             byte[] importedProfile = File.ReadAllBytes(where.ProfilePath);
             fixture.Root.SetCharacterDetails("Visitor", 21);
             Require(fixture.Root.SaveProfile() && !importedProfile.SequenceEqual(File.ReadAllBytes(where.ProfilePath)),
@@ -182,6 +190,7 @@ internal static class AppRootRecoveryChecks
                 Require(fixture.Root.SavedProfile.CharacterName == "Visitor" && fixture.Root.World.Progress.Coins == 19,
                     "The transaction-owned reload was blocked by its own prepared journal.");
                 Require(!fixture.Root.World.Save(), "A prepared transaction exposed a writable world before its commit.");
+                Require(!fixture.Root.World.CanReadPersistedProgress, "A prepared transaction exposed authoritative progress before its commit.");
                 byte[] importedProfile = File.ReadAllBytes(SaveLocation.Default.ProfilePath);
                 fixture.Root.SetCharacterDetails("Visitor", 21);
                 Require(!fixture.Root.SaveProfile(), "A prepared transaction exposed a writable profile before its commit.");
@@ -193,6 +202,7 @@ internal static class AppRootRecoveryChecks
                 "A successful transaction reload incorrectly rolled back or repeated.");
             Require(!File.Exists(where.JournalPath) && fixture.Root.World.Save(),
                 "The validated new session did not become writable after commit.");
+            Require(fixture.Root.World.CanReadPersistedProgress, "A committed transaction did not make its loaded progress authoritative.");
             Require(fixture.Root.SaveProfile() && fixture.Root.ProfileLoadError.Length == 0,
                 "The prepared profile guard did not clear after the successful commit.");
             Require(!originalSession.Save(), "A successful transaction re-enabled its obsolete session.");
@@ -210,6 +220,7 @@ internal static class AppRootRecoveryChecks
             Require(fixture.Root.ProfileLoadError.Length > 0 && !fixture.Root.SavedProfile.HasCharacter &&
                 fixture.Root.World.LoadedSaveVersion == 0, "A journal-path directory was treated as an absent journal.");
             Require(!fixture.Root.World.Save() && !fixture.Root.SaveProfile(), "An unreadable journal permitted a save.");
+            Require(!fixture.Root.World.CanReadPersistedProgress, "An unreadable journal permitted authoritative progress reads.");
             Same(original, where, "Startup changed progress while the journal path was unreadable.");
         }
     }

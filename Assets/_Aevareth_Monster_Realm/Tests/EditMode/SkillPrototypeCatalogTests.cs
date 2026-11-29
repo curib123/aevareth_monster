@@ -10,7 +10,7 @@ using Object = UnityEngine.Object;
 
 namespace Aevareth.Tests.EditMode
 {
-    /// <summary>The developer-only catalog of 94 prototype skills: its shape, its isolation from the game, and that every
+    /// <summary>The developer-only catalog: 94 existing definitions and six isolated LogicOnly preparations, and that every
     /// definition resolves a bounded, valid turn in the Editor lab.</summary>
     public sealed class SkillPrototypeCatalogTests
     {
@@ -26,10 +26,12 @@ namespace Aevareth.Tests.EditMode
             _assets.Clear();
         }
 
-        [Test] public void CatalogHoldsNinetyFourOriginalDefinitionsInTheRequestedShape()
+        [Test] public void OriginalNinetyFourDefinitionsKeepTheirShapeAlongsideSixPreparations()
         {
-            Assert.That(_catalog.Count, Is.EqualTo(94));
-            var byKind = _catalog.GroupBy(p => p.Skill.Kind).ToDictionary(g => g.Key, g => g.Count());
+            Assert.That(_catalog.Count, Is.EqualTo(100));
+            var original = _catalog.Where(p => p.Record.wave != 4).ToArray();
+            Assert.That(original, Has.Length.EqualTo(94));
+            var byKind = original.GroupBy(p => p.Skill.Kind).ToDictionary(g => g.Key, g => g.Count());
             Assert.That(byKind[SkillKind.Ranged], Is.EqualTo(36)); Assert.That(byKind[SkillKind.Direct], Is.EqualTo(25));
             Assert.That(byKind[SkillKind.Buff], Is.EqualTo(10)); Assert.That(byKind[SkillKind.Debuff], Is.EqualTo(11));
             Assert.That(byKind[SkillKind.Shield], Is.EqualTo(12));
@@ -40,10 +42,10 @@ namespace Aevareth.Tests.EditMode
                 ["Land"] = 6, ["Dragonic"] = 6, ["Mythic"] = 6,
             };
             foreach (string element in expectedByElement.Keys)
-                Assert.That(_catalog.Count(p => p.Record.element == element), Is.EqualTo(expectedByElement[element]), element);
-            Assert.That(_catalog.Select(p => p.Skill.Id).Distinct().Count(), Is.EqualTo(94));
-            Assert.That(_catalog.Select(p => p.Skill.DisplayName).Distinct().Count(), Is.EqualTo(94));
-            Assert.That(_catalog.Select(p => p.Record.animation).Distinct().Count(), Is.EqualTo(94), "Every skill has its own choreography.");
+                Assert.That(original.Count(p => p.Record.element == element), Is.EqualTo(expectedByElement[element]), element);
+            Assert.That(_catalog.Select(p => p.Skill.Id).Distinct().Count(), Is.EqualTo(100));
+            Assert.That(_catalog.Select(p => p.Skill.DisplayName).Distinct().Count(), Is.EqualTo(100));
+            Assert.That(_catalog.Select(p => p.Record.animation).Distinct().Count(), Is.EqualTo(100), "Every skill has its own choreography.");
             foreach (var prototype in _catalog)
             {
                 Assert.That(prototype.Readiness, Is.Not.EqualTo(SkillReadiness.ProductionReady));
@@ -61,9 +63,9 @@ namespace Aevareth.Tests.EditMode
         {
             var wave = _catalog.Where(p => p.Record.wave == 1).ToArray();
             Assert.That(wave.Length, Is.EqualTo(75));
-            Assert.That(_catalog.Where(p => p.Record.wave != 1).Select(p => p.Record.id),
+            Assert.That(_catalog.Where(p => p.Record.wave != 1 && p.Record.wave != 4).Select(p => p.Record.id),
                 Is.EqualTo(new[] { "proto-land-leafsplit-volley" }.Concat(_catalog.Where(p => p.Record.wave == 3).Select(p => p.Record.id))),
-                "Only the approved Leafsplit Volley and locked native wave remain outside wave one.");
+                "The original waves retain Leafsplit Volley and the eighteen native entries; wave four is isolated preparation.");
             var expectedByElement = new Dictionary<string, int>
             {
                 ["Grass"] = 6, ["Air"] = 8, ["Electric"] = 8, ["Fire"] = 8, ["Ice"] = 8,
@@ -80,6 +82,44 @@ namespace Aevareth.Tests.EditMode
             Assert.That(wave.All(p => p.Readiness == SkillReadiness.ReadyForVisualProduction || p.Readiness == SkillReadiness.Tested), Is.True);
             var tested = typeof(ModularCombatEffectTests).GetMethods().SelectMany(m => m.GetCustomAttributes(typeof(TestAttribute), false).Length > 0 ? new[] { m } : Array.Empty<MethodInfo>()).Count();
             Assert.That(tested, Is.GreaterThanOrEqualTo(10), "The original wave-one mechanics have dedicated lab tests.");
+        }
+
+        [Test] public void SixMissingElementsHaveOneIsolatedLogicOnlySignatureEach()
+        {
+            var expected = new[]
+            {
+                ("proto-metal-seam-wedge", MapElement.Metal, SkillKind.Direct, 120, 15, 10),
+                ("proto-crystal-facet-alignment", MapElement.Crystal, SkillKind.Buff, 0, 5, 5),
+                ("proto-wood-sapwood-mend", MapElement.Wood, SkillKind.Buff, 0, 3, 15),
+                ("proto-glass-razor-refract", MapElement.Glass, SkillKind.Ranged, 85, 25, 1),
+                ("proto-hybrid-graft-draw", MapElement.Hybrid, SkillKind.Direct, 110, 15, 10),
+                ("proto-tech-pulse-jammer", MapElement.Tech, SkillKind.Ranged, 75, 20, 1)
+            };
+            var prepared = _catalog.Where(p => p.Record.wave == 4).ToArray();
+            Assert.That(prepared.Select(p => (p.Skill.Id, p.Skill.Element, p.Skill.Kind, p.Skill.PowerPercent, p.Skill.MaxUses, p.Skill.UnlockLevel)),
+                Is.EqualTo(expected));
+            foreach (var prototype in prepared)
+            {
+                string productionId = prototype.Skill.Id.Substring(SkillPrototypeCatalog.IdPrefix.Length);
+                Assert.That(prototype.Readiness, Is.EqualTo(SkillReadiness.LogicOnly));
+                Assert.That(prototype.Record.animation, Does.StartWith("Design (~"));
+                Assert.That(prototype.Record.animation, Does.Contain("Signature:").And.Contain("Finish:"));
+                Assert.That(prototype.Record.placeholder, Does.Contain("not authored"));
+                Assert.That(BattleSkillPipeline.Find(productionId), Is.Null, "Logic-only designs have no generated production entry.");
+                Assert.That(BattleSkills.Find(productionId), Is.Null);
+                Assert.That(BattleSkills.NativeLearnset(prototype.Skill.Element), Is.Empty);
+                var monster = Monster(prototype.Skill.Id, prototype.Skill.Element);
+                monster.SkillProgression = new[] { prototype.Skill.Id, productionId };
+                Assert.That(SkillLearning.Eligible(prototype.Skill, monster, 100, MonsterStats.For(monster, 100)), Is.False);
+            }
+            Assert.That(prepared[0].Skill.Effects.PiercePercent, Is.EqualTo(20));
+            Assert.That(prepared[1].Skill.SupportCriticalPoints, Is.EqualTo(15));
+            Assert.That(prepared[1].Skill.DurationHits, Is.EqualTo(2));
+            Assert.That(prepared[2].Skill.SupportDefencePercent, Is.EqualTo(15));
+            Assert.That(prepared[2].Skill.Effects.SelfHealPercent, Is.EqualTo(10));
+            Assert.That(prepared[3].Skill.Effects.ShieldPiercePercent, Is.EqualTo(15));
+            Assert.That(prepared[4].Skill.Effects.LifestealPercent, Is.EqualTo(10));
+            Assert.That(prepared[5].Skill.Effects.DisruptUses, Is.EqualTo(1));
         }
 
         [Test] public void AuthoredPrototypesHaveTheirOwnSequenceWithASignatureAndAFinish()

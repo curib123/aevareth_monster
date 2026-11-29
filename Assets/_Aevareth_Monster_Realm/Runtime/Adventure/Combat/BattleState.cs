@@ -214,7 +214,8 @@ namespace Aevareth.Adventure
             int support = skill.Kind == SkillKind.Shield && _player.Shield > oldShield ? 1 :
                 skill.Kind == SkillKind.Buff && skill.Status != StatusKind.None && oldStatus == 0 && _player.StatusTurns[(int)skill.Status] > 0 ? 2 :
                 (skill.Kind == SkillKind.Debuff && skill.Status != StatusKind.None && oldStatus == 0 && _enemy.StatusTurns[(int)skill.Status] > 0 || newCondition) ? 4 : 0;
-            if(skill.Kind == SkillKind.Debuff && skill.Status == StatusKind.Poison && _enemy.StatusTurns[(int)StatusKind.Poison] > 0)
+            if(skill.Kind == SkillKind.Debuff && skill.Status == StatusKind.Poison && LastPlayerDebuffApplied == true &&
+                _enemy.StatusTurns[(int)StatusKind.Poison] > 0)
                 _enemyPoisonOwnerIndex = actor;
             CompleteTurn();
             RecordPartyOutcome(actor, true, support);

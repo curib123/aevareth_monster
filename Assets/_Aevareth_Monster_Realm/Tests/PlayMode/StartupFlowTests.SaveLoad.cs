@@ -217,6 +217,45 @@ namespace Aevareth.Tests.PlayMode
             finally{SaveFilePicker.Dialog=null;File.Delete(destination);}
         }
 
+        [UnityTest] public IEnumerator SettingsBlocksExportDuringRecoveryAndAllowsCommittedCleanup()
+        {
+            yield return OpenSettings();
+            var section=Section;
+            string directory=TempFile("export-recovery");
+            var where=new SaveLocation(directory,true);
+            Directory.CreateDirectory(directory);
+            File.Copy(ProfilePath,where.ProfilePath);File.Copy(WorldPath,where.WorldPath);
+            string[] before={File.ReadAllText(where.ProfilePath),File.ReadAllText(where.WorldPath)};
+            var fake=new FakeDialog{ExportDestination=Path.Combine(directory,"export.aevsave")};
+            SaveFilePicker.Dialog=fake;section.Location=where;
+            try
+            {
+                section.Refresh();Assert.That(section.ExportButton.interactable,Is.True);
+                Directory.CreateDirectory(where.BackupRoot);
+                string prepared="{\"format\":1,\"backup\":\"retained\",\"expectedDigest\":\""+new string('0',64)+"\",\"committed\":false}";
+                File.WriteAllText(where.JournalPath,prepared);
+                // The button was enabled before recovery became pending; the action must check again.
+                section.ExportButton.onClick.Invoke();yield return null;
+                Assert.That(fake.Opens,Is.Zero,"An unresolved journey must not open the export picker.");
+                Assert.That(File.Exists(fake.ExportDestination),Is.False);
+                Assert.That(section.ExportButton.interactable,Is.False);
+                Assert.That(section.StatusLabel.text,Does.StartWith("Autosave paused"));
+                Assert.That(section.FeedbackLabel.text,Does.Contain("needs recovery"));
+                section.Refresh();Assert.That(section.ExportButton.interactable,Is.False);
+
+                string committed=prepared.Replace("\"committed\":false","\"committed\":true");
+                File.WriteAllText(where.JournalPath,committed);
+                section.Refresh();Assert.That(section.ExportButton.interactable,Is.True);
+                yield return Click(section.ExportButton);
+                Assert.That(fake.Opens,Is.EqualTo(1));
+                Assert.That(section.FeedbackLabel.text,Is.EqualTo("Save exported."));
+                Assert.That(PortableJourneySaves.ReadPreview(where,fake.ExportDestination).Success,Is.True);
+                Assert.That(new[]{File.ReadAllText(where.ProfilePath),File.ReadAllText(where.WorldPath)},Is.EqualTo(before));
+                Assert.That(File.ReadAllText(where.JournalPath),Is.EqualTo(committed),"Export preserves recovery evidence for cleanup.");
+            }
+            finally{section.Location=null;SaveFilePicker.Dialog=null;Directory.Delete(directory,true);}
+        }
+
         [UnityTest] public IEnumerator SettingsImportConfirmsThenReplacesProgressAndCancelKeepsIt()
         {
             SeedLiveSave("Traveller");string package=TempFile("other.aevsave");Assert.That(PortableJourneySaves.Export(SaveLocation.Default,package).Success,Is.True);string[] exported=LiveDocuments();

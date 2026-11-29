@@ -23,6 +23,7 @@ internal static class CombatAuditChecks
         }
         finally { Directory.Delete(directory, true); }
         Console.WriteLine("PASS combat audit: " + _checks + " knockout, EXP order, support and transaction assertions.");
+        CombatInteractionChecks.Run();
     }
 
     private static void Check(bool condition, string message)

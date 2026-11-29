@@ -1,0 +1,156 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Text.Json.Nodes;
+using Aevareth.Adventure;
+using UnityEngine;
+
+internal static class Program
+{
+    private static int _checks;
+
+    public static void Main(string[] args)
+    {
+        string repository = Path.GetFullPath(args.Length == 0 ? Directory.GetCurrentDirectory() : args[0]);
+        Application.dataPath = Path.Combine(repository, "Assets");
+        Resources.Root = Path.Combine(Application.dataPath, "_Aevareth_Monster_Realm", "Resources");
+        var catalog = SkillPrototypeCatalog.Load();
+        var prepared = catalog.Where(p => p.Record.wave == 4).ToArray();
+        string[] expected = { "proto-metal-seam-wedge", "proto-crystal-facet-alignment", "proto-wood-sapwood-mend",
+            "proto-glass-razor-refract", "proto-hybrid-graft-draw", "proto-tech-pulse-jammer" };
+        Check(catalog.Count == 100 && catalog.Count(p => p.Record.wave != 4) == 94, "94 existing plus six prepared records");
+        Check(catalog.Count(p => p.Record.wave == 1) == 75 && catalog.Count(p => p.Record.wave == 3) == 18, "existing wave sizes preserved");
+        Check(prepared.Select(p => p.Skill.Id).SequenceEqual(expected), "exact six-element preparation scope");
+        Check(prepared.Select(p => p.Skill.Element).Distinct().Count() == 6, "one preparation per missing element");
+        Check(BattleSkills.All.Count == 107 && BattleSkillPipeline.All.Count == 93 && BattleSkillPipeline.Promoted.Count == 93,
+            "production catalogs remain unchanged");
+        Check(catalog.Select(p => p.Record.animation).Distinct().Count() == 100, "all original animation designs stay distinct");
+
+        foreach (var prototype in prepared)
+        {
+            string productionId = prototype.Skill.Id.Substring(SkillPrototypeCatalog.IdPrefix.Length);
+            Check(prototype.Readiness == SkillReadiness.LogicOnly, prototype.Skill.Id + " is not ready for production");
+            Check(prototype.Record.animation.StartsWith("Design (~", StringComparison.Ordinal) &&
+                prototype.Record.animation.Contains("Signature:") && prototype.Record.animation.Contains("Finish:"), "explicit original movement design");
+            Check(prototype.Record.sfx.Contains("Five original phases") && prototype.Record.placeholder.Contains("not authored"), "honest audio and asset state");
+            Check(BattleSkills.Find(prototype.Skill.Id) == null && BattleSkills.Find(productionId) == null &&
+                BattleSkillPipeline.Find(productionId) == null && !BattleSkillPipeline.IsPromoted(productionId), "prototype and proposed id stay out of production");
+            Check(BattleSkills.NativeLearnset(prototype.Skill.Element).Count == 0, "preparation does not masquerade as a shipped native arsenal");
+            var hero = Monster("lab-hero", prototype.Skill.Element); var enemy = Monster("lab-enemy", MapElement.Grass);
+            hero.SkillProgression = new[] { prototype.Skill.Id, productionId };
+            var stats = new MonsterStats(1000, 100, 0, 0);
+            Check(!SkillLearning.Eligible(prototype.Skill, hero, 100, stats), "prototypes cannot become learned moves");
+            ThrowsArgument(() => new BattleState(hero, enemy, false, 0, 100, 100, playerStats: stats,
+                equippedSkills: new[] { prototype.Skill }, enemyEquipment: new[] { BattleSkills.Find("grass-leaf-dart") }),
+                "normal battle rejects the prototype");
+            var battle = BattleLab.Create(hero, enemy, 3, 30, 30, new[] { prototype.Skill }, new[] { BattleSkills.Find("grass-leaf-dart") },
+                playerStats: stats, enemyStats: new MonsterStats(10000, 1, 0, 0));
+            Check(battle.TryUseSkill(0), prototype.Skill.Id + " resolves through the real lab and battle engine");
+            Check(battle.GetSkillUses(0) == prototype.Skill.MaxUses - 1, "exactly one usage spent");
+            Check(battle.LastPlayerHits == (prototype.Skill.DealsDamage ? 1 : 0), "exactly the designed number of hits");
+            Check(battle.PlayerHp > 0 && battle.PlayerHp <= battle.PlayerMaxHp && battle.EnemyHp > 0 && battle.EnemyHp <= battle.EnemyMaxHp,
+                "resolved HP stays bounded");
+            Check(battle.CaptureSnapshot().IsValid, "lab turn produces structurally valid combat state");
+            ThrowsArgument(() => BattleState.RestoreSnapshot(battle.CaptureSnapshot(), hero, enemy, stats),
+                "prototype state cannot resume as a production save");
+
+            foreach (string folder in new[] { "Data/Adventure/Monsters", "Resources" })
+            {
+                string directory = Path.Combine(Application.dataPath, "_Aevareth_Monster_Realm", folder);
+                Check(!Directory.EnumerateFiles(directory, "*", SearchOption.AllDirectories)
+                    .Where(path => path.EndsWith(".asset", StringComparison.Ordinal) || path.EndsWith(".json", StringComparison.Ordinal))
+                    .Any(path => File.ReadAllText(path).Contains(productionId)), "no new id in active monster or shipped resource data");
+            }
+        }
+
+        var metal = prepared[0].Skill; var crystal = prepared[1].Skill; var wood = prepared[2].Skill;
+        var glass = prepared[3].Skill; var hybrid = prepared[4].Skill; var tech = prepared[5].Skill;
+        Check((metal.PowerPercent, metal.MaxUses, metal.UnlockLevel, metal.Effects.PiercePercent) == (120, 15, 10, 20), "Metal armor-pressure bounds");
+        Check((crystal.SupportCriticalPoints, crystal.DurationHits, crystal.MaxUses, crystal.UnlockLevel) == (15, 2, 5, 5), "Crystal precision bounds");
+        Check((wood.SupportDefencePercent, wood.Effects.SelfHealPercent, wood.DurationHits, wood.MaxUses, wood.UnlockLevel) == (15, 10, 2, 3, 15), "Wood recovery bounds");
+        Check((glass.PowerPercent, glass.Effects.ShieldPiercePercent, glass.MaxUses, glass.UnlockLevel) == (85, 15, 25, 1), "Glass bypass bounds");
+        Check((hybrid.PowerPercent, hybrid.Effects.LifestealPercent, hybrid.MaxUses, hybrid.UnlockLevel) == (110, 10, 15, 10), "Hybrid drain bounds");
+        Check((tech.PowerPercent, tech.Effects.DisruptUses, tech.MaxUses, tech.UnlockLevel) == (75, 1, 20, 1), "Tech disruption bounds");
+        ResolvedSignatures(metal, crystal, wood, glass, hybrid, tech);
+        ParserRejections(Path.Combine(Application.dataPath, SkillPrototypeCatalog.RelativePath));
+        Console.WriteLine("PASS skill preparation: " + _checks + " assertions; 100 parsed records, 6 LogicOnly signatures, 107 unchanged production skills.");
+        Console.WriteLine("Actual prototype parser and combat sources compiled with data adapters; Unity EditMode, asset import, audiovisual output and Android were not run.");
+    }
+
+    private static BattleState Lab(BattleSkill skill, BattleSkill enemySkill = null, int enemyDefence = 0, int enemyOffence = 1, int enemyMaxHp = 10000)
+    {
+        var hero = Monster("signature-hero", skill.Element); var enemy = Monster("signature-target", MapElement.Grass);
+        return BattleLab.Create(hero, enemy, 3, 30, 30, new[] { skill }, new[] { enemySkill ?? BattleSkills.Find("grass-leaf-dart") },
+            playerStats: new MonsterStats(1000, 100, 0, 0), enemyStats: new MonsterStats(enemyMaxHp, enemyOffence, enemyDefence, 0));
+    }
+
+    private static void ResolvedSignatures(BattleSkill metal, BattleSkill crystal, BattleSkill wood, BattleSkill glass, BattleSkill hybrid, BattleSkill tech)
+    {
+        var unpierced = new BattleSkill("proto-control-hit", "Control", MapElement.Metal, 0, metal.PowerPercent, SkillKind.Direct, maxUses: metal.MaxUses);
+        var control = Lab(unpierced, enemyDefence: 200); var battle = Lab(metal, enemyDefence: 200);
+        control.TryUseSkill(0); battle.TryUseSkill(0);
+        Check(battle.LastPlayerDamage > control.LastPlayerDamage && battle.LastPlayerHits == 1, "Metal pierces defence in one resolved contact");
+
+        battle = Lab(crystal); Check(battle.TryUseSkill(0), "Crystal activation");
+        Check(Math.Abs(battle.PlayerCriticalChance - .15f) < .00001f && battle.GetStatusHits(false, StatusKind.Focus) == 2,
+            "Crystal grants exactly the critical bonus and outgoing hit budget");
+        battle.Attack(false); Check(battle.GetStatusHits(false, StatusKind.Focus) == 1, "first outgoing attack spends one Focus hit");
+        battle.Attack(false); Check(battle.GetStatusHits(false, StatusKind.Focus) == 0 && battle.PlayerCriticalChance == 0, "second attack expires Focus");
+
+        foreach (var skill in new[] { wood, hybrid })
+        {
+            battle = Lab(skill, enemyOffence: 500); battle.Attack(false);
+            int missingHp = battle.PlayerMaxHp - battle.PlayerHp;
+            Check(missingHp > 0 && !battle.IsOver, "controlled wounded caster");
+            Check(battle.TryUseSkill(0), skill.DisplayName + " resolves");
+            int expectedHeal = skill == wood ? Math.Min(missingHp, battle.PlayerMaxHp / 10) : Math.Min(missingHp, battle.LastPlayerDamage / 10);
+            Check(battle.LastPlayerHealing == expectedHeal && expectedHeal > 0, skill.DisplayName + " heals only its specified resolved amount");
+            if (skill == wood)
+                Check(battle.GetStatusHits(false, StatusKind.Guard) == 1, "Wood Guard spends its first incoming hit on the counterattack");
+        }
+
+        var shield = new BattleSkill("proto-control-shield", "Control Shield", MapElement.Grass, 0, 0, SkillKind.Shield,
+            durationTurns: 5, maxUses: 5, shieldHpPercent: 50);
+        foreach (var skill in new[] { glass, hybrid, tech })
+        {
+            battle = Lab(skill, shield, enemyMaxHp: 1000);
+            for (int turn = 0; turn < 10 && battle.EnemyShield == 0 && !battle.IsOver; turn++) battle.Attack(false);
+            Check(battle.EnemyShield > 0, "opponent actually raises a shield");
+            Check(battle.TryUseSkill(0) && battle.LastPlayerShieldAbsorbed > 0, skill.DisplayName + " meets real protection");
+            Check(battle.LastPlayerDamage > 0 == (skill == glass), "only Glass bypasses the intact shield");
+            Check(battle.LastPlayerHealing == 0 && battle.LastPlayerDisrupted == 0, "blocked HP damage grants no drain or disruption");
+        }
+
+        battle = Lab(tech); Check(battle.EnemyIntentSkill != null, "opponent plans an eligible skill");
+        Check(battle.TryUseSkill(0) && battle.LastPlayerDisrupted == 1 && battle.LastEnemyActed, "Tech removes one extra use without canceling the enemy turn");
+        var lastUse = new BattleSkill("proto-control-final-use", "Final Use", MapElement.Grass, 0, 90, maxUses: 1);
+        battle = Lab(tech, lastUse);
+        Check(battle.TryUseSkill(0) && battle.LastPlayerDisrupted == 0 && battle.LastEnemySkill == lastUse, "Tech cannot delete an opponent's final usable charge");
+    }
+
+    private static void ParserRejections(string path)
+    {
+        var json = JsonNode.Parse(File.ReadAllText(path));
+        var record = json["skills"].AsArray().Last();
+        record["readiness"] = "ProductionReady";
+        ThrowsInvalidData(() => SkillPrototypeCatalog.Parse(json.ToJsonString()), "lab refuses production-ready claims");
+        record["readiness"] = "LogicOnly"; record["disrupt"] = 2;
+        ThrowsInvalidData(() => SkillPrototypeCatalog.Parse(json.ToJsonString()), "lab rejects out-of-range disruption");
+        record["disrupt"] = 1; record["id"] = "tech-pulse-jammer";
+        ThrowsInvalidData(() => SkillPrototypeCatalog.Parse(json.ToJsonString()), "lab requires prototype id isolation");
+    }
+
+    private static MonsterDefinition Monster(string id, MapElement element)
+    {
+        var monster = ScriptableObject.CreateInstance<MonsterDefinition>(); monster.Id = monster.DisplayName = id; monster.Element = element;
+        monster.MaxHp = 1000; monster.Attack = 100; monster.Defence = 0; monster.CritPercent = 0;
+        monster.SkillProgression = new[] { "grass-leaf-dart" }; return monster;
+    }
+
+    private static void ThrowsArgument(Action action, string message)
+    { bool rejected = false; try { action(); } catch (ArgumentException) { rejected = true; } Check(rejected, message); }
+    private static void ThrowsInvalidData(Action action, string message)
+    { bool rejected = false; try { action(); } catch (InvalidDataException) { rejected = true; } Check(rejected, message); }
+    private static void Check(bool condition, string message)
+    { _checks++; if (!condition) throw new InvalidOperationException(message); }
+}

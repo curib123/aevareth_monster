@@ -84,9 +84,9 @@ namespace Aevareth.Core
         // ---- Autosave status -----------------------------------------------------------------------
         public static AutosaveStatus GetAutosaveStatus(SaveLocation where)
         {
-            string error = string.Empty;
+            string error = RecoveryError(where);
             var root = AppRoot.Instance;
-            if (root != null && SamePath(where.ProfilePath, JourneySavePaths.ProfilePath))
+            if (string.IsNullOrEmpty(error) && root != null && SamePath(where.ProfilePath, JourneySavePaths.ProfilePath))
                 error = !string.IsNullOrEmpty(root.ProfileLoadError) ? root.ProfileLoadError : root.World.LastError;
             if (!string.IsNullOrEmpty(error))
                 return new AutosaveStatus(HasSave(where), false, null, "Autosave paused: saved data needs attention");
@@ -109,13 +109,15 @@ namespace Aevareth.Core
         {
             try
             {
+                string recoveryError = RecoveryError(where);
+                if (!string.IsNullOrEmpty(recoveryError)) throw new SaveFileException(SaveProblem.StorageFailure, recoveryError);
                 if (string.IsNullOrWhiteSpace(destination)) throw new SaveFileException(SaveProblem.StorageFailure, "Choose where to save the file.");
                 if (!File.Exists(where.ProfilePath)) throw new SaveFileException(SaveProblem.NoSave, "There is no saved journey to export yet.");
                 string full = Path.GetFullPath(destination);
                 if (SamePath(full, where.ProfilePath) || SamePath(full, where.WorldPath))
                     throw new SaveFileException(SaveProblem.StorageFailure, "A save cannot be exported over the active game save.");
 
-                // Autosave writes are atomic, so each document is a complete committed snapshot.
+                // Recovery must be settled before independently valid documents are trusted as one journey.
                 byte[] profile = File.ReadAllBytes(where.ProfilePath);
                 byte[] world = File.Exists(where.WorldPath) ? File.ReadAllBytes(where.WorldPath) : Array.Empty<byte>();
                 SavePreview preview = ValidateDocuments(where, profile, world, null);

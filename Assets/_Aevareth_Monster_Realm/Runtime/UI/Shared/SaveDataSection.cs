@@ -51,7 +51,7 @@ namespace Aevareth.UI
             _status.text = status.Message;
             if (!_hasBaseColor) { _baseColor = _status.color; _hasBaseColor = true; }
             _status.color = status.Healthy ? _baseColor : new Color(.62f, .18f, .12f);
-            _export.interactable = status.HasSave;
+            _export.interactable = status.HasSave && string.IsNullOrEmpty(PortableJourneySaves.RecoveryError(Location));
             _feedback.text = string.Empty;
         }
 
@@ -61,6 +61,13 @@ namespace Aevareth.UI
         private void Export()
         {
             if (SaveFilePicker.IsBusy) return;
+            string recoveryError = PortableJourneySaves.RecoveryError(Location);
+            if (!string.IsNullOrEmpty(recoveryError))
+            {
+                Refresh();
+                _feedback.text = "Export failed: " + recoveryError;
+                return;
+            }
             SaveFileFlow.Export(result =>
             {
                 if (this == null) return;
@@ -91,6 +98,7 @@ namespace Aevareth.UI
             var result = SaveFileFlow.Apply(path, Location);
             if (!result.Success)
             {
+                Refresh();
                 ShowError(result.Message + (result.RollbackFailed ? string.Empty : "\nYour previous progress is unchanged."));
                 return;
             }
