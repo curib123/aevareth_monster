@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <DefineConstants>UNITY_ANDROID;DEVELOPMENT_BUILD;AEVARETH_ADS_NETWORK_TESTS</DefineConstants>
+    <NoWarn>0067;0649</NoWarn>
+    <GameSourceRoot Condition="'$(GameSourceRoot)' == ''">../../../Assets/_Aevareth_Monster_Realm/Runtime/Core/Advertising</GameSourceRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(GameSourceRoot)/AdController.cs" />
+    <Compile Include="$(GameSourceRoot)/AdsConfiguration.cs" />
+    <Compile Include="$(GameSourceRoot)/IAdProvider.cs" />
+    <Compile Include="$(GameSourceRoot)/LevelPlayTestAdProvider.cs" />
+  </ItemGroup>
+</Project>

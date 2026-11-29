@@ -104,3 +104,41 @@ callbacks, process restart, persistence, background/resume, frequency caps and
 both suite-only and normal test sessions. Live monetization requires separate
 authorization and implementation, privacy/consent work, Google Play declarations
 and release validation. No live-ad switch is provided here.
+
+## Lifecycle audit corrections, 2026-11-29
+
+The controller now owns initialization coalescing, timeout and bounded retry;
+the SDK provider no longer blocks a timed-out retry behind its own stale
+initializing flag. SDK readiness is rechecked before refusing a load, so a
+formerly ready ad can be reloaded after expiration or resume.
+
+Display, close and failure events use the auction that originally started the
+request. Unknown or missing auction IDs cannot cancel a newer show. The same
+rule applies to interstitial events and their impression cap. Verified rewards
+still work before or after close and during a subsequent show, exactly once.
+
+The controller retains at most 32 pending reward callbacks. Closed impressions
+have a five-minute late-reward window; at capacity further rewarded shows wait
+for settlement or expiry. Request settlement, failure, timeout, expiry and
+disposal release provider correlation records too. This bounds skipped-ad
+history without evicting an earlier pending callback to admit a newer show.
+These limits apply only to the existing development integration.
+
+The LevelPlay initialization listeners are global and expose no attempt ID.
+Late success establishes the single initialized SDK instance; failure after
+success is ignored. A failure from an older attempt before initialization
+succeeds cannot be distinguished from the current attempt by this API. No SDK
+cancel/reset API is invented or assumed. Official API references:
+[initialization](https://docs.unity.com/en-us/grow/levelplay/sdk/unity/package-integration)
+and [asynchronous reward/close callbacks](https://docs.unity.com/en-us/grow/levelplay/sdk/unity/migrate-rewarded-ad-unit-api).
+
+The dependency-free
+[advertising domain harness](../tools/tests/advertising-domain/README.md)
+compiles the production controller/provider with a fake SDK event source.
+Before these corrections it reproduced ten failing scenarios, including all
+three audited defects. After correction, all eleven scenarios passed with
+472 assertions. Native controller regression cases were also added, but the
+Unity Editor and actual Android SDK execution were unavailable for this change.
+The native results earlier in this document are historical evidence, not a new
+Unity test run. Release ads, credentials, privacy gates and saved configuration
+remain unchanged.
