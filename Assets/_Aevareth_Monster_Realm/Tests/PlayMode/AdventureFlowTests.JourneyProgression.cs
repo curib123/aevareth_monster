@@ -15,8 +15,9 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator HomeRestPreservesExperienceAndFoodPresentsSkillAndEvolutionOnce()
         {
-            int experience = MonsterGrowth.ExperienceForLevel(10) - 1;
-            File.WriteAllText(WorldPath, "{\"version\":16,\"completedNodes\":[\"verdant-reach/guardian\"]," +
+            int milestone = GameBalance.Current.EvolutionTwo;
+            int experience = MonsterGrowth.ExperienceForLevel(milestone) - 1;
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"completedNodes\":[\"verdant-reach/guardian\"]," +
                 "\"inventory\":[{\"itemId\":\"" + ItemIds.GrowthBerry + "\",\"count\":1}]," +
                 "\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + experience + "}]}");
             yield return LoadScene(HomePath);
@@ -31,9 +32,9 @@ namespace Aevareth.Tests.PlayMode
             var commerce = CommerceCatalog.Load();
             int earned = MonsterGrowth.LevelFromExperience(experience +
                 session.GetMonsterItemExperience(commerce.FindItem(ItemIds.GrowthBerry), monster));
-            Assert.That(earned, Is.EqualTo(10));
+            Assert.That(earned, Is.EqualTo(milestone));
             var unlocks = SkillLearning.Progression(monster)
-                .Where(move => SkillLearning.UnlockLevel(monster, move) > 9 && SkillLearning.UnlockLevel(monster, move) <= earned)
+                .Where(move => SkillLearning.UnlockLevel(monster, move) >= milestone && SkillLearning.UnlockLevel(monster, move) <= earned)
                 .OrderBy(move => SkillLearning.UnlockLevel(monster, move)).ToArray();
             Assert.That(unlocks, Is.Not.Empty);
             Assert.That(unlocks.Length, Is.LessThanOrEqualTo(slots.Count(id => id == null)),
@@ -44,9 +45,9 @@ namespace Aevareth.Tests.PlayMode
 
             var controller = SceneComponent<ProgressionSequenceController>();
             yield return WaitFor(() => controller.Phase == ProgressionPhase.Evolution, "Food must play the earned evolution.");
-            Assert.That(controller.DisplayedPortrait, Is.SameAs(monster.GetFrontForLevel(9)));
+            Assert.That(controller.DisplayedPortrait, Is.SameAs(monster.GetFrontForLevel(milestone - 1)));
             yield return WaitFor(() => controller.Phase == ProgressionPhase.EvolutionComplete, "The cinematic must reveal the produced form.");
-            int evolvedAt = Enumerable.Range(10, earned - 9)
+            int evolvedAt = Enumerable.Range(milestone, earned - milestone + 1)
                 .First(level => monster.GetEvolutionStage(level) > monster.GetEvolutionStage(level - 1));
             Assert.That(controller.DisplayedPortrait, Is.SameAs(monster.GetFrontForLevel(evolvedAt)));
             yield return WaitFor(() => controller.Phase == ProgressionPhase.SkillUnlocked, "Home must show the unlock earned through food.");

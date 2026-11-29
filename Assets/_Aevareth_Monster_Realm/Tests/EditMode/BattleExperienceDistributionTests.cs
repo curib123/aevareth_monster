@@ -21,14 +21,18 @@ namespace Aevareth.Tests.EditMode
         {
             var m=ScriptableObject.CreateInstance<MonsterDefinition>();m.Id=m.DisplayName=id;
             m.MaxHp=hp;m.Attack=attack;m.Defence=3;
-            m.SkillProgression=BattleSkills.ForElement(m.Element).Select(skill=>skill.Id).ToArray();return m;
+            m.SkillProgression=PartyEquipment().Select(skill=>skill.Id).ToArray();return m;
         }
-        private BattleState Party(int seed=72)
+        private static BattleSkill[] PartyEquipment() => new[] { BattleSkills.Find("grass-leaf-dart"),
+            BattleSkills.Find("grass-seed-lance"), BattleSkills.Find("grass-thornbind"), BattleSkills.Find("grass-root-aegis") };
+        private BattleState Party(int seed=72,int leadLevel=15,int reserveLevel=15)
         {
-            var battle=new BattleState(_lead,_enemy,false,seed,15,1,playerStats:MonsterStats.For(_lead,1));
+            var battle=new BattleState(_lead,_enemy,false,seed,leadLevel,1,playerStats:MonsterStats.For(_lead,1),
+                equippedSkills:leadLevel>=15?PartyEquipment():new[]{PartyEquipment()[0]});
             battle.ConfigurePlayerParty(new[] {
-                new BattlePartyMember(_lead,15,120,MonsterStats.For(_lead,1),BattleSkills.ForElement(_lead.Element)),
-                new BattlePartyMember(_reserve,15,120,MonsterStats.For(_reserve,1),BattleSkills.ForElement(_reserve.Element)) });
+                new BattlePartyMember(_lead,leadLevel,120,MonsterStats.For(_lead,1),battle.Skills),
+                new BattlePartyMember(_reserve,reserveLevel,120,MonsterStats.For(_reserve,1),
+                    reserveLevel>=15?PartyEquipment():new[]{PartyEquipment()[0]}) });
             return battle;
         }
         private static BattleState Resume(BattleState battle, MonsterDefinition enemy, MonsterDefinition[] definitions)
@@ -48,12 +52,12 @@ namespace Aevareth.Tests.EditMode
             Assert.That(awards.All(value=>value>=0),Is.True);
         }
         [Test]
-        public void SwitchingAndReceivingDamageAloneDoesNotAwardTheInactiveReserve()
+        public void InactiveReserveReceivesOnlyTheSharedPartyPortion()
         {
             var battle=Party();battle.Attack(false);Assert.That(battle.TrySwitchPlayer(1),Is.True);
             Assert.That(battle.GetPartyContribution(1).MeaningfulActions,Is.Zero);
             var awards=BattleExperienceDistribution.Calculate(100,battle,new WorldProgress());
-            Assert.That(awards,Is.EqualTo(new[]{100,0}));
+            Assert.That(awards,Is.EqualTo(new[]{80,20}));
         }
         [Test]
         public void ShieldSupportAndItsAbsorbedDamageCanEarnExperienceWithoutDealingDamage()
@@ -120,19 +124,86 @@ namespace Aevareth.Tests.EditMode
             var restore=typeof(BattleState).GetMethod("RestorePartySnapshot",BindingFlags.Static|BindingFlags.NonPublic);
             var restored=(BattleState)restore.Invoke(null,new object[]{state,_enemy,new[]{_lead,_reserve}});
             var awards=BattleExperienceDistribution.Calculate(100,restored,new WorldProgress());
-            Assert.That(awards[1]>0,Is.EqualTo(eligible));Assert.That(awards.Sum(),Is.EqualTo(100));
+            Assert.That(awards[1]>20,Is.EqualTo(eligible));Assert.That(awards.Sum(),Is.EqualTo(100));
         }
         [Test]
-        public void SuccessfulFirstTurnCaptureAwardsOnlyTheCapturingFighter()
+        public void SuccessfulFirstTurnCaptureSharesWithThePartyAndCreditsTheCapturingFighter()
         {
             bool captured=false;
             for(int seed=0;seed<100&&!captured;seed++)
             {
                 var battle=Party(seed);battle.TryCapture();if(!battle.Captured)continue;
                 captured=true;var awards=BattleExperienceDistribution.Calculate(73,battle,new WorldProgress());
-                Assert.That(awards,Is.EqualTo(new[]{73,0}));
+                Assert.That(awards,Is.EqualTo(new[]{59,14}));
             }
             Assert.That(captured,Is.True,"The deterministic seed range must include a successful capture.");
+        }
+        [Test]
+        public void CappedContributorCannotStrandTheContributionPool()
+        {
+            var battle=Party();battle.Attack(false);
+            var progress=new WorldProgress();
+            typeof(WorldProgress).GetMethod("AddMonsterExperience",BindingFlags.Instance|BindingFlags.NonPublic)
+                .Invoke(progress,new object[]{_lead,MonsterGrowth.MaxExperience,true});
+            Assert.That(BattleExperienceDistribution.Calculate(100,battle,progress),Is.EqualTo(new[]{0,100}));
+        }
+        [Test]
+        public void VictoryWithoutContributionRecordsSharesTheWholePoolDeterministically()
+        {
+            var battle=Party();
+            Assert.That(BattleExperienceDistribution.Calculate(7,battle,new WorldProgress()),Is.EqualTo(new[]{4,3}));
+            Assert.That(BattleExperienceDistribution.Calculate(7,battle,new WorldProgress()),Is.EqualTo(new[]{4,3}));
+        }
+        [TestCase(30,10)] [TestCase(99,1)]
+        public void CatchUpIsCappedAtDoubleWeightAndDoesNotCreateExperience(int leadLevel,int reserveLevel)
+        {
+            var battle=Party(72,leadLevel,reserveLevel);
+            var awards=BattleExperienceDistribution.Calculate(300,battle,new WorldProgress());
+            Assert.That(awards,Is.EqualTo(new[]{100,200}));
+            Assert.That(awards.Sum(),Is.EqualTo(300));
+        }
+        [Test]
+        public void CatchUpAlsoWeightsEqualContributionsWithinTheSamePool()
+        {
+            var battle=Party(72,30,10);
+            var state=(BattleSnapshot)typeof(BattleState).GetMethod("CaptureSnapshot",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(battle,null);
+            foreach(var member in state.playerParty){member.meaningfulActions=1;member.damageDealt=10;}
+            var restored=(BattleState)typeof(BattleState).GetMethod("RestorePartySnapshot",BindingFlags.Static|BindingFlags.NonPublic)
+                .Invoke(null,new object[]{state,_enemy,new[]{_lead,_reserve}});
+            Assert.That(BattleExperienceDistribution.Calculate(300,restored,new WorldProgress()),Is.EqualTo(new[]{100,200}));
+        }
+        [Test]
+        public void FrozenMaximumLevelMemberReceivesNoExperience()
+        {
+            var battle=Party(72,MonsterGrowth.MaxLevel,15);
+            Assert.That(BattleExperienceDistribution.Calculate(100,battle,new WorldProgress()),Is.EqualTo(new[]{0,100}));
+        }
+        [Test]
+        public void FourMemberPartySeparatesSharedAndContributionPools()
+        {
+            var third=Monster("third",120,12);var fourth=Monster("fourth",120,12);
+            try
+            {
+                var members=new[]{_lead,_reserve,third,fourth};
+                var battle=new BattleState(_lead,_enemy,false,72,15,1,playerStats:MonsterStats.For(_lead,1),equippedSkills:PartyEquipment());
+                battle.ConfigurePlayerParty(members.Select(member=>new BattlePartyMember(member,15,120,MonsterStats.For(member,1),PartyEquipment())).ToArray());
+                var state=(BattleSnapshot)typeof(BattleState).GetMethod("CaptureSnapshot",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(battle,null);
+                int[] damage={60,30,10,0};
+                for(int i=0;i<members.Length;i++){state.playerParty[i].damageDealt=damage[i];state.playerParty[i].meaningfulActions=damage[i]>0?1:0;}
+                var restored=(BattleState)typeof(BattleState).GetMethod("RestorePartySnapshot",BindingFlags.Static|BindingFlags.NonPublic)
+                    .Invoke(null,new object[]{state,_enemy,members});
+                Assert.That(BattleExperienceDistribution.Calculate(1000,restored,new WorldProgress()),Is.EqualTo(new[]{460,280,160,100}));
+            }
+            finally { Object.DestroyImmediate(third);Object.DestroyImmediate(fourth); }
+        }
+        [Test]
+        public void RewardsStopAtTheCombinedRemainingCapacityEvenForTheLargestPool()
+        {
+            var battle=Party();var progress=new WorldProgress();
+            var add=typeof(WorldProgress).GetMethod("AddMonsterExperience",BindingFlags.Instance|BindingFlags.NonPublic);
+            add.Invoke(progress,new object[]{_lead,MonsterGrowth.MaxExperience-2,true});
+            add.Invoke(progress,new object[]{_reserve,MonsterGrowth.MaxExperience-3,true});
+            Assert.That(BattleExperienceDistribution.Calculate(int.MaxValue,battle,progress),Is.EqualTo(new[]{2,3}));
         }
         [Test]
         public void InterruptedBattleRestoresTheSameContributionsAndExperienceShares()

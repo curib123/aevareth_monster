@@ -91,11 +91,13 @@ namespace Aevareth.Tests.EditMode
             var prisms=typeof(GameBalance).GetField("CodexRewardPrisms");
             Assert.That(coins,Is.Not.Null);Assert.That(prisms,Is.Not.Null);
             var oldCoins=coins.GetValue(balance);var oldPrisms=prisms.GetValue(balance);
-            var extras=Enumerable.Range(1,9).Select(i=>{var m=ScriptableObject.CreateInstance<MonsterDefinition>();m.Id="tuned-owned-"+i;m.DisplayName=m.Id;return m;}).ToArray();
+            var extras=Enumerable.Range(1,10).Select(i=>{var m=ScriptableObject.CreateInstance<MonsterDefinition>();m.Id="tuned-owned-"+i;m.DisplayName=m.Id;return m;}).ToArray();
             try
             {
-                coins.SetValue(balance,new[]{60,250,500});prisms.SetValue(balance,new[]{2,10,20});
-                File.WriteAllText(_path,"{\"version\":13,\"coins\":10,\"capturedMonsterIds\":["+string.Join(",",extras.Select(m=>"\""+m.Id+"\""))+"]}");
+                var tunedCoins=(int[])((int[])oldCoins).Clone();tunedCoins[0]=60;
+                var tunedPrisms=(int[])((int[])oldPrisms).Clone();tunedPrisms[0]=2;
+                coins.SetValue(balance,tunedCoins);prisms.SetValue(balance,tunedPrisms);
+                File.WriteAllText(_path,"{\"version\":13,\"coins\":10,\"capturedMonsterIds\":["+string.Join(",",extras.Take(9).Select(m=>"\""+m.Id+"\""))+"]}");
                 _world=new WorldSession(_path);var monsters=new[]{_monster}.Concat(extras).ToArray();
                 Assert.That(Call("TryClaimCodexRewards",_commerce,"leafkit",monsters,"tuned-claim"),Is.EqualTo(true));
                 Assert.That(_world.Progress.Coins,Is.EqualTo(70));Assert.That(_world.Progress.GetItemCount(ItemIds.Prism(MapElement.Grass)),Is.EqualTo(1));
@@ -108,10 +110,10 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void CodexOwnershipRewardIsOncePerMilestoneAcrossNewConfirmationIds()
         {
-            var extras=Enumerable.Range(1,9).Select(i=>{var m=ScriptableObject.CreateInstance<MonsterDefinition>();m.Id="owned-"+i;m.DisplayName=m.Id;return m;}).ToArray();
+            var extras=Enumerable.Range(1,10).Select(i=>{var m=ScriptableObject.CreateInstance<MonsterDefinition>();m.Id="owned-"+i;m.DisplayName=m.Id;return m;}).ToArray();
             try
             {
-                File.WriteAllText(_path,"{\"version\":13,\"coins\":10,\"capturedMonsterIds\":["+string.Join(",",extras.Select(m=>"\""+m.Id+"\""))+"]}");_world=new WorldSession(_path);var monsters=new[]{_monster}.Concat(extras).ToArray();
+                File.WriteAllText(_path,"{\"version\":13,\"coins\":10,\"capturedMonsterIds\":["+string.Join(",",extras.Take(9).Select(m=>"\""+m.Id+"\""))+"]}");_world=new WorldSession(_path);var monsters=new[]{_monster}.Concat(extras).ToArray();
                 Assert.That(Call("TryClaimCodexRewards",_commerce,"leafkit",monsters,"claim-codex"),Is.EqualTo(true));Assert.That(_world.Progress.Coins,Is.EqualTo(110));Assert.That(Call("TryClaimCodexRewards",_commerce,"leafkit",monsters,"claim-again"),Is.EqualTo(true));Assert.That(_world.Progress.Coins,Is.EqualTo(110));Assert.That(new WorldSession(_path).Progress.Coins,Is.EqualTo(110));
             }
             finally{foreach(var monster in extras)Object.DestroyImmediate(monster);}

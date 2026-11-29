@@ -74,13 +74,44 @@ namespace Aevareth.Tests.EditMode
 
         [TestCase(30, 1)]
         [TestCase(31, 2)]
-        [TestCase(32, 3)]
-        [TestCase(39, 3)]
+        [TestCase(32, 2)]
+        [TestCase(39, 2)]
         [TestCase(40, 3)]
         public void CapturedFormCannotAdvanceBeyondItsLevelEligibility(int level, int expected)
         {
             var session = Write(Fixture(level, 1, 30));
             Assert.That(session.Progress.GetMonsterStage(_monster), Is.EqualTo(expected));
+        }
+
+        [TestCase(10, 2)]
+        [TestCase(14, 2)]
+        [TestCase(20, 3)]
+        [TestCase(39, 3)]
+        public void EarlierSavesRetainEarnedFormsAfterEvolutionPacingChanges(int level, int expected)
+        {
+            var fixture = Fixture(level, 1, 1);
+            fixture.version = 26;
+            fixture.monsterForms = null;
+            var session = Write(fixture);
+            string source = File.ReadAllText(_path);
+            Assert.That(session.LastError, Is.Empty);
+            Assert.That(session.Progress.GetMonsterStage(_monster), Is.EqualTo(expected));
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(source), "Loading must not replace the original save.");
+            Assert.That(session.Save(), Is.True, session.LastError);
+            Assert.That(new WorldSession(_path).Progress.GetMonsterStage(_monster), Is.EqualTo(expected));
+        }
+
+        [TestCase(30, 1)]
+        [TestCase(31, 2)]
+        [TestCase(32, 3)]
+        public void EarlierCaptureAnchorsPreserveTheirActualEarnedStage(int level, int expected)
+        {
+            var fixture = Fixture(level, 1, 30);
+            fixture.version = 26;
+            var session = Write(fixture);
+            Assert.That(session.Progress.GetMonsterStage(_monster), Is.EqualTo(expected));
+            Assert.That(session.Save(), Is.True, session.LastError);
+            Assert.That(new WorldSession(_path).Progress.GetMonsterStage(_monster), Is.EqualTo(expected));
         }
 
         [Test]

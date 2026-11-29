@@ -15,7 +15,8 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator HomeInventoryConfirmsCompanionItemsAndPresentsSavedGrowth()
         {
             const string berry = "growth-berry", reset = "training-reset-seed", recipient = "flampio";
-            int initialExperience = MonsterGrowth.ExperienceForLevel(10) - 1;
+            int initialLevel = GameBalance.Current.EvolutionTwo - 1;
+            int initialExperience = MonsterGrowth.ExperienceForLevel(initialLevel + 1) - 1;
             File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"inventory\":[{\"itemId\":\"" + berry + "\",\"count\":2}," +
                 "{\"itemId\":\"" + reset + "\",\"count\":1}],\"capturedMonsterIds\":[\"aquafin\"]," +
                 "\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + initialExperience + "}," +
@@ -57,7 +58,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(gain, Is.Positive);
             yield return Click(ActiveCommerceButton("Inventory Item Target " + recipient));
             int resultLevel = MonsterGrowth.LevelFromExperience(initialExperience + gain);
-            Assert.That(FindText("Inventory Companion Item Summary").text, Does.Contain($"+{gain} EXP · Lv. 9 → {resultLevel}"));
+            Assert.That(FindText("Inventory Companion Item Summary").text, Does.Contain($"+{gain} EXP · Lv. {initialLevel} → {resultLevel}"));
             Assert.That(session.Progress.GetItemCount(berry), Is.EqualTo(2));
             yield return Click(ActiveCommerceButton("Confirm Companion Item Use"));
 

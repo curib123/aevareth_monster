@@ -45,13 +45,13 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void MultipleLevelsKeepExcessExpAndEveryEvolutionAndManualPoint()
         {
-            int before = MonsterGrowth.ExperienceForLevel(9), after = MonsterGrowth.ExperienceForLevel(21) + 17;
+            int before = MonsterGrowth.ExperienceForLevel(9), after = MonsterGrowth.ExperienceForLevel(41) + 17;
             object record = Create(before, after);
-            Assert.That(List(record, "Levels").Count, Is.EqualTo(12));
+            Assert.That(List(record, "Levels").Count, Is.EqualTo(32));
             Assert.That(List(record, "Evolutions").Count, Is.EqualTo(2));
             Assert.That(Value(record, "AfterExperience"), Is.EqualTo(after));
-            Assert.That(Value(record, "PointsEarned"), Is.EqualTo(22));
-            Assert.That(Value(record, "FreeStatPoints"), Is.EqualTo(MonsterGrowth.PointBudget(21)));
+            Assert.That(Value(record, "PointsEarned"), Is.EqualTo(47));
+            Assert.That(Value(record, "FreeStatPoints"), Is.EqualTo(MonsterGrowth.PointBudget(41)));
         }
         [TestCase(2,1,104)][TestCase(3,2,109)][TestCase(5,2,119)]
         public void OnlySupportedFormsEvolveAndEarnedTrainingPointsArePreserved(int forms, int expected, int points)

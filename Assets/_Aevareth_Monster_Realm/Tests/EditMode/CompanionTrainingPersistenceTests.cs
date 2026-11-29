@@ -197,7 +197,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.TryAllocateStat(_monster.Id, MonsterStat.Hp, _monster.Id, catalog), Is.False);
         }
         [Test]
-        public void FailedEvolutionVictoryCannotGrantOrConsumeItsDerivedPointsBeforeTheSuccessfulRetry()
+        public void FailedTrainingMilestoneVictoryCannotGrantOrConsumeItsDerivedPointsBeforeTheSuccessfulRetry()
         {
             var session = Session(9,MonsterGrowth.ExperienceForLevel(10)-1); var map = Map(); map.Nodes[0].Level = 10;
             Assert.That(session.VisitNode(map, "wild", 0), Is.EqualTo(NodeVisitResult.Battle));
@@ -341,9 +341,9 @@ namespace Aevareth.Tests.EditMode
         public void ConsumableExperiencePersistsEvolutionAndSkillEventsUntilEachIsHandled()
         {
             SetSimultaneousUnlocks();
-            for (int i = 1; i <= 5; i++) _monster.SkillUnlockLevels[i] = 10;
+            for (int i = 1; i <= 5; i++) _monster.SkillUnlockLevels[i] = GameBalance.Current.EvolutionTwo;
             var catalog = new[] { _monster };
-            int startExperience = MonsterGrowth.ExperienceForLevel(10) - 1;
+            int startExperience = MonsterGrowth.ExperienceForLevel(GameBalance.Current.EvolutionTwo) - 1;
             File.WriteAllText(_path, "{\"version\":" + WorldSession.CurrentSaveVersion +
                 ",\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" + startExperience + "}]," +
                 "\"inventory\":[{\"itemId\":\"growth-berry\",\"count\":1}]}");
@@ -352,7 +352,7 @@ namespace Aevareth.Tests.EditMode
                 _monster.Id, catalog, "earned-evolution"), Is.True, session.LastError);
             var reloaded = new WorldSession(_path);
             var record = reloaded.GetPendingProgression(catalog).Single();
-            Assert.That(record.FinalLevel, Is.EqualTo(10));
+            Assert.That(record.FinalLevel, Is.EqualTo(GameBalance.Current.EvolutionTwo));
             Assert.That(record.NewSkills.Count, Is.EqualTo(5));
             Assert.That(record.Evolutions.Count, Is.Positive);
             foreach (var evolution in record.Evolutions)
