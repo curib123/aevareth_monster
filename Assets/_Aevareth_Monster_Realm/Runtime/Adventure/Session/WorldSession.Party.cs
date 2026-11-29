@@ -7,14 +7,8 @@ namespace Aevareth.Adventure
     public sealed partial class WorldSession
     {
         public const int PartyCapacity = 4;
-#if AEVARETH_ANDROID_CHEAT_TEST
-        // All 80 species are preloaded in the separate Android test APK.
+        // Room for every active family and future roster growth; party size is independent.
         public const int CollectionCapacity = 1000;
-        public const int ElementCollectionCapacity = 1000;
-#else
-        public const int CollectionCapacity = 50;
-        public const int ElementCollectionCapacity = 5;
-#endif
         private MonsterDefinition[] _battleCollectionCatalog;
 
         private static bool IsRetiredMonster(string id, MonsterDefinition[] catalog) =>
@@ -192,17 +186,7 @@ namespace Aevareth.Adventure
                 if (!IsRetiredMonster(id, catalog)) ids.Add(id);
             if (ids.Contains(candidate.Id)) return string.Empty;
             if (ids.Count >= CollectionCapacity) return "Your monster collection is full.";
-            var byId = new Dictionary<string, MonsterDefinition>(StringComparer.Ordinal);
-            if (catalog != null) foreach (var monster in catalog)
-                if (monster != null && ValidMonsterId(monster.Id) && !byId.ContainsKey(monster.Id)) byId.Add(monster.Id, monster);
-            int sameElement = 0;
-            foreach (string id in ids)
-            {
-                // Unknown legacy entries count conservatively so they cannot bypass the cap.
-                if (!byId.TryGetValue(id, out var owned) || !Elements.IsValid(owned.Element) || owned.Element == candidate.Element)
-                    sameElement++;
-            }
-            return sameElement >= ElementCollectionCapacity ? "You already own five monsters of this element." : string.Empty;
+            return string.Empty;
         }
 
         private static MonsterDefinition[] CollectionCatalogFromMaps(MapDefinition[] maps, MonsterDefinition candidate)
