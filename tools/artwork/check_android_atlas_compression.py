@@ -2,6 +2,7 @@
 """Read-only serialized-source checks for Aevareth's Android monster atlases."""
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -11,15 +12,26 @@ ATLAS_DIR = ROOT / "Assets/_Aevareth_Monster_Realm/Art/Atlases/Monsters"
 
 
 def check() -> None:
+    manifest = json.loads((ROOT / "Assets/_Aevareth_Monster_Realm/Art/Monsters/manifest.json").read_text(encoding="utf-8"))
+    current_paths = {path for monster in manifest["monsters"] for stage in monster["stages"]
+                     for path in stage["assets"].values()}
+    batches = json.loads((ROOT / "tools/artwork/monster-batches/manifest.json").read_text(encoding="utf-8"))["batches"]
+    expected_batches = {batch["id"]: {cell["sourcePath"] for cell in batch["cells"]} & current_paths
+                        for batch in batches}
+    if not expected_batches or len(expected_batches) != len(batches):
+        raise ValueError("Missing/duplicate canonical batch IDs")
     files = sorted(ATLAS_DIR.glob("batch-*.spriteatlas"))
-    if [p.name for p in files] != [f"batch-{i:03d}.spriteatlas" for i in range(1, 5)]:
-        raise ValueError("Expected the four canonical batch-001..004 monster atlases")
+    if {path.stem for path in files} != set(expected_batches):
+        raise ValueError("Authored monster atlas batches differ from the batch manifest")
     all_guids: set[str] = set()
+    atlas_guids: set[str] = set()
     for path in files:
         source = path.read_text(encoding="utf-8")
         metadata = Path(str(path) + ".meta").read_text(encoding="utf-8")
-        if not re.search(r"^guid: [0-9a-f]{32}$", metadata, re.MULTILINE):
-            raise ValueError(f"{path}: lost .meta GUID")
+        atlas_guid = re.findall(r"^guid: ([0-9a-f]{32})$", metadata, re.MULTILINE)
+        if len(atlas_guid) != 1 or atlas_guid[0] in atlas_guids:
+            raise ValueError(f"{path}: missing/duplicate .meta GUID")
+        atlas_guids.add(atlas_guid[0])
         if source.count("m_BuildTarget: Android") != 1:
             raise ValueError(f"{path}: expected one Android platform override")
         android = source.split("m_BuildTarget: Android", 1)[1].split("    packingSettings:", 1)[0]
@@ -43,15 +55,28 @@ def check() -> None:
             raise ValueError(f"{path}: no serialized packables")
         packables = parts[1].split("\n    bindAsDefault:", 1)[0]
         ids = re.findall(
-            r"^    - \{fileID: -?\d+, guid: ([0-9a-f]{32}), type: 3\}$",
+            r"^    - \{fileID: -?[1-9]\d*, guid: ([0-9a-f]{32}), type: 3\}$",
             packables, re.MULTILINE,
         )
-        if len(ids) != 100 or len(set(ids)) != 100:
-            raise ValueError(f"{path}: expected 100 unique monster sprites")
+        if not ids or len(set(ids)) != len(ids) or len(ids) != len(re.findall(r"^    - ", packables, re.MULTILINE)):
+            raise ValueError(f"{path}: missing/duplicate monster sprites")
+        expected: set[str] = set()
+        for relative in expected_batches[path.stem]:
+            sprite = ROOT / relative
+            if not sprite.is_file():
+                raise ValueError(f"{path}: missing canonical sprite {relative}")
+            sprite_metadata = Path(str(sprite) + ".meta").read_text(encoding="utf-8")
+            guid = re.findall(r"^guid: ([0-9a-f]{32})$", sprite_metadata, re.MULTILINE)
+            if len(guid) != 1 or guid[0] in expected:
+                raise ValueError(f"{sprite}: missing/duplicate sprite GUID")
+            expected.add(guid[0])
+        if set(ids) != expected:
+            raise ValueError(f"{path}: canonical membership mismatch; missing={sorted(expected - set(ids))}, "
+                             f"extra={sorted(set(ids) - expected)}")
         if all_guids.intersection(ids):
             raise ValueError(f"{path}: monster duplicated between atlas batches")
         all_guids.update(ids)
-    print("PASS: four Android ASTC 5x5 monster atlases, 400 unique sprites, all atlas GUIDs retained.")
+    print(f"PASS: {len(files)} Android ASTC 5x5 monster atlases, {len(all_guids)} unique canonical sprites, valid atlas GUIDs.")
 
 
 if __name__ == "__main__":
