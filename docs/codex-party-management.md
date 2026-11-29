@@ -91,10 +91,11 @@ progress, skip, resume and replay are unchanged; no step requires releasing a mo
 
 ## Ownership limits against the roster
 
-The roster holds 174 active families, 122 Wild and 52 Divine (44 retired definitions keep their saved ids). The limits in
-`WorldSession` are a party of 4, a collection of 50 and 5 companions per element. A player can discover every family but can
-own at most 50 of 174 at once, and no more than 5 of the 14 elements that have more than 5 families (Hybrid has 32). The total
-of 50 is the limit that binds first, since 19 elements at 5 each would allow 95. These limits are unchanged.
+The roster holds 174 active families, 122 Wild and 52 Divine (44 retired definitions keep their saved ids). The collection
+safety ceiling is now 1,000 unique families, including the starter; there is no per-element cap. Every active family can fit
+in the collection, with room for future additions. Captures, purchases and draws share this policy. The four-slot battle party,
+unique ownership, retired-monster checks and save format are unchanged. Historical unknown IDs count toward the ceiling and
+are retained. Regression tests cover the former caps, the new ceiling and save preservation. Native execution is pending.
 
 ## Verification
 
