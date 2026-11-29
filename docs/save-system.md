@@ -106,6 +106,19 @@ check the recovery guard before writing; replacing the active journey invalidate
 previously cached sessions. A later reload or restart retries recovery. A valid
 committed journal awaiting cleanup permits normal loading and autosaving.
 
+Export checks the same recovery state before reading either document. An unresolved,
+invalid or unreadable journal cannot be packaged into a seemingly valid portable
+save, even when each individual document is valid. Settings disables Export while
+recovery is pending and rechecks at the action boundary if its displayed state is
+out of date. A committed journal awaiting cleanup remains exportable; export does
+not change the source documents, retained backups or recovery journal.
+
+`WorldSession.CanReadPersistedProgress` identifies a successfully loaded, current
+journey for decisions based on persisted claims or receipts. It rejects blocked and
+obsolete sessions, including the empty fallback after a failed load. New journeys
+and committed cleanup remain readable; ordinary rejected gameplay actions do not
+change this authority.
+
 Explicit portable-operation backups are never deleted automatically.
 `PortableJourneySaves.ListBackups/RestoreBackup` expose them (no UI yet).
 

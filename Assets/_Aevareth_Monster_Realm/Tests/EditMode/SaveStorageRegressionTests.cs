@@ -65,6 +65,10 @@ namespace Aevareth.Tests.EditMode
         private static string Backup(Fixture fixture) => Path.Combine(fixture.Location.BackupRoot,
             PortableJourneySaves.ListBackups(fixture.Location).Single());
         private static string AutosavePath(string path, int index) => path + ".backup-autosave-" + index;
+        private static string[] BackupBytes(SaveLocation where) => Directory.Exists(where.BackupRoot)
+            ? Directory.GetFiles(where.BackupRoot, "*", SearchOption.AllDirectories).OrderBy(path => path, StringComparer.Ordinal)
+                .Select(path => path + ":" + Convert.ToBase64String(File.ReadAllBytes(path))).ToArray()
+            : Array.Empty<string>();
         private static string RecoveryError(SaveLocation where) => (string)typeof(PortableJourneySaves)
             .GetMethod("RecoveryError", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, new object[] { where });
         private static WorldSession GuardedWorld(SaveLocation where, string loadError = null) =>
@@ -82,6 +86,94 @@ namespace Aevareth.Tests.EditMode
                 var result = PortableJourneySaves.StartNew(where);
                 Require(!result.Success && !result.RollbackFailed, "Preparation must fail without attempting rollback.");
                 Same(before, where, "Failed backup preparation removed or changed live progress.");
+            }
+        }
+
+        [Test] public void UnresolvedRollbackCannotExportAMixedJourneyOrReplaceAnExistingExport()
+        {
+            using (var fixture = new Fixture(fault: step =>
+            { if (step == "apply-world" || step == "rollback-profile") throw new IOException("Injected " + step); }))
+            {
+                Require(PortableJourneySaves.Import(fixture.Location, fixture.PackagePath).RollbackFailed,
+                    "The regression must leave the imported profile with the original world.");
+                Require(new JourneyProfileStore(fixture.Location.ProfilePath).Load().CharacterName == "Visitor" &&
+                    new WorldSession(fixture.Location.WorldPath).Progress.Coins == 73, "The fixture must contain two different journeys.");
+                string[] documents = Snapshot(fixture.Location), backups = BackupBytes(fixture.Location);
+                string target = Path.Combine(fixture.Root, "export.aevsave");
+                var result = PortableJourneySaves.Export(fixture.Location, target);
+                Require(!result.Success && result.Message == RecoveryError(fixture.Location),
+                    "Export must reject the unresolved pair with the recovery reason.");
+                Require(!File.Exists(target), "A rejected export must not create a portable package.");
+                File.WriteAllText(target, "keep previous export");
+                Require(!PortableJourneySaves.Export(fixture.Location, target).Success &&
+                    File.ReadAllText(target) == "keep previous export", "Recovery must also protect an existing export destination.");
+                Require(!PortableJourneySaves.GetAutosaveStatus(fixture.Location).Healthy,
+                    "The status must report unresolved recovery even without a running AppRoot.");
+                Same(documents, fixture.Location, "A rejected export changed the mixed live documents.");
+                Require(backups.SequenceEqual(BackupBytes(fixture.Location)), "Export changed the retained original pair or recovery journal.");
+                Require(PortableJourneySaves.RecoverInterruptedTransaction(fixture.WithoutFaults()), "The rejected export must leave recovery possible.");
+                Require(PortableJourneySaves.Export(fixture.Location, target).Success, "Export must resume after successful recovery.");
+            }
+        }
+
+        [Test] public void InvalidAndUnreadableRecoveryBlockExportBeforeAnyDestinationWrite()
+        {
+            foreach (bool unreadable in new[] { false, true })
+            using (var fixture = new Fixture())
+            {
+                Directory.CreateDirectory(fixture.Location.BackupRoot);
+                if (unreadable) Directory.CreateDirectory(fixture.Location.JournalPath);
+                else File.WriteAllText(fixture.Location.JournalPath, "{\"format\":1,\"committed\":true,\"expectedDigest\":\"invalid\"}");
+                string[] documents = Snapshot(fixture.Location);
+                string target = Path.Combine(fixture.Root, "export.aevsave");
+                File.WriteAllText(target, "keep export");
+                var result = PortableJourneySaves.Export(fixture.Location, target);
+                Require(!result.Success && result.Message == RecoveryError(fixture.Location), "Invalid or unreadable recovery must block export.");
+                Require(File.ReadAllText(target) == "keep export", "Recovery rejection replaced an existing destination.");
+                Require(!PortableJourneySaves.GetAutosaveStatus(fixture.Location).Healthy, "Unreadable recovery must pause the displayed status.");
+                Same(documents, fixture.Location, "Export changed documents while recovery was invalid or unreadable.");
+            }
+        }
+
+        [Test] public void NormalAndCommittedCleanupExportsPreserveExactDocumentsAndBackups()
+        {
+            foreach (bool committed in new[] { false, true })
+            using (var fixture = new Fixture(fault: step => { if (committed) FailAt(step, "commit-journal-delete"); }))
+            {
+                if (committed) Require(PortableJourneySaves.Import(fixture.Location, fixture.PackagePath).Success,
+                    "The fixture must leave a committed journal awaiting cleanup.");
+                string[] documents = Snapshot(fixture.Location), backups = BackupBytes(fixture.Location);
+                string target = Path.Combine(fixture.Root, "export.aevsave");
+                Require(PortableJourneySaves.Export(fixture.Location, target).Success, "A verified current journey must remain exportable.");
+                var imported = new SaveLocation(Path.Combine(fixture.Root, "export-check"), true);
+                Require(PortableJourneySaves.Import(imported, target).Success, "The exported current journey must import successfully.");
+                Same(documents, imported, "The portable package changed the committed document bytes.");
+                Same(documents, fixture.Location, "Export changed its source journey.");
+                Require(backups.SequenceEqual(BackupBytes(fixture.Location)), "Export must not delete or rewrite backups or committed journals.");
+                Require(PortableJourneySaves.GetAutosaveStatus(fixture.Location).Healthy, "Committed cleanup must not mark a healthy journey as paused.");
+            }
+        }
+
+        [Test] public void PersistedProgressReadSafetyDistinguishesLoadFailureFromRejectedActions()
+        {
+            using (var fixture = new Fixture(seed: false))
+            {
+                var fresh = GuardedWorld(fixture.Location);
+                Require(fresh.LoadedSaveVersion == 0 && fresh.CanReadPersistedProgress,
+                    "A valid new journey must permit persisted-progress decisions.");
+                Require(fresh.Save(), "The new journey must save successfully.");
+                var loaded = GuardedWorld(fixture.Location);
+                Require(loaded.LoadedSaveVersion == WorldSession.CurrentSaveVersion && loaded.CanReadPersistedProgress,
+                    "A valid loaded journey must permit persisted-progress decisions.");
+                Require(!loaded.TryAllocateStat("missing", MonsterStat.Offence, "leafkit", Array.Empty<MonsterDefinition>()) &&
+                    !string.IsNullOrEmpty(loaded.LastError) && loaded.CanReadPersistedProgress,
+                    "An ordinary rejected action must not make valid progress unreadable.");
+                File.WriteAllText(fixture.Location.WorldPath, "{\"version\":99}");
+                var invalid = GuardedWorld(fixture.Location);
+                Require(!string.IsNullOrEmpty(invalid.LastError) && !invalid.CanReadPersistedProgress,
+                    "A failed world load must not expose its empty fallback as authoritative progress.");
+                var blocked = GuardedWorld(fixture.Location, "Recovery is pending.");
+                Require(!blocked.CanReadPersistedProgress, "A blocked load must remain unsafe for persisted-progress decisions.");
             }
         }
 
