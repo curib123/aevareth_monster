@@ -62,7 +62,7 @@ jobs:
           artifactsPath: artifacts/editmode
           customParameters: >-
             -aevarethTestSession ci-${{ github.run_id }}-${{ github.run_attempt }}-edit
-            ${{ (github.event_name == 'workflow_dispatch' && inputs.suite == 'full') && '-testFilter .*' || '-testFilter Aevareth.Tests.EditMode.MonsterPartyTests;Aevareth.Tests.EditMode.AdvertisingTests;Aevareth.Tests.EditMode.AndroidReleaseBuildTests;Aevareth.Tests.EditMode.TestSessionStorageTests' }}
+            ${{ (github.event_name == 'workflow_dispatch' && inputs.suite == 'full') && ' ' || '-testFilter Aevareth.Tests.EditMode.MonsterPartyTests;Aevareth.Tests.EditMode.AdvertisingTests;Aevareth.Tests.EditMode.AndroidReleaseBuildTests;Aevareth.Tests.EditMode.TestSessionStorageTests' }}
       - name: Retain EditMode results
         if: always()
         uses: actions/upload-artifact@v4
