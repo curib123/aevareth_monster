@@ -136,6 +136,32 @@ namespace Aevareth.Tests.EditMode
             _provider.Emit(AdSignal.DisplayFailed, id: id); _provider.Emit(AdSignal.Rewarded, id: id);
             Assert.That(rewards, Is.Zero);
         }
+        [Test] public void LateFailureRevokesOnlyItsOwnReward()
+        {
+            Ready(); int first = 0, second = 0; _controller.ShowRewarded(_ => first++, true);
+            string previous = _provider.LastRequest;
+            _provider.Emit(AdSignal.Closed, id: previous);
+            _controller.Load(AdFormat.Rewarded); _controller.ShowRewarded(_ => second++, true);
+            string current = _provider.LastRequest;
+            _provider.Emit(AdSignal.DisplayFailed, id: previous);
+            _provider.Emit(AdSignal.Rewarded, id: previous);
+            Assert.That(first, Is.Zero);
+            Assert.That(_controller.Busy, Is.True);
+            _provider.Emit(AdSignal.Closed, AdFormat.Interstitial, current);
+            Assert.That(_controller.Busy, Is.True, "Wrong ad format cannot close the active ad.");
+            _provider.Emit(AdSignal.Rewarded, id: current);
+            Assert.That(second, Is.EqualTo(1));
+        }
+
+        [Test] public void InterstitialTimeoutUsesItsOwnFormat()
+        {
+            Ready(AdFormat.Interstitial);
+            Assert.That(_controller.ShowManualInterstitial(true), Is.True);
+            _now = 301; _controller.Tick();
+            Assert.That(_controller.Busy, Is.False);
+            Assert.That(_controller.Status, Does.Contain("timed out"));
+        }
+
         [Test] public void DuplicateRequestsUnsafePresentationAndPauseAreRejected()
         {
             Ready(); Assert.That(_controller.ShowRewarded(_ => { }, false), Is.False);
