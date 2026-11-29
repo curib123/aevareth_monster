@@ -47,7 +47,7 @@ namespace Aevareth.UI
         [SerializeField, Range(.5f, 2f)] private float _playerSizeMultiplier = .9f;
         [Header("Authored battlefield composition")]
         [SerializeField] private bool _referenceComposition;
-        [Tooltip("Ground contacts within the battlefield, measured from its bottom left.")]
+        [Tooltip("Original battlefield contacts used to calibrate monster sizes. Painted placement is authored separately below.")]
         [SerializeField] private Vector2 _referencePlayerContact = new Vector2(.285f, .19f);
         [SerializeField] private Vector2 _referenceEnemyContact = new Vector2(.80f, .41f);
         [SerializeField, Min(0f)] private float _referenceGroundClearance = 44f;
@@ -88,7 +88,7 @@ namespace Aevareth.UI
             public Vector2 Enemy;
             public bool PaintingContacts;
         }
-        [Tooltip("Optional per-element ground contacts in the 1080 x 1920 arena. Missing entries retain the existing painting-specific placements.")]
+        [Tooltip("Per-element ground contacts in 1080 x 1920 coordinates. Painting Contacts projects them through the source painting's cover crop without changing monster sizes.")]
         [SerializeField] private ElementGroundAnchor[] _elementGroundAnchors = Array.Empty<ElementGroundAnchor>();
         [Header("Compact health layout (1080 reference)")]
         [SerializeField] private MonsterHealthPanel _enemyHealthPanel, _playerHealthPanel;
@@ -242,6 +242,20 @@ namespace Aevareth.UI
                     _enemyShadow, _enemyHalo, band);
                 Fit(_playerArt, _playerSprite, playerGround, stageOneMaximum * ReferenceEvolutionScale(_playerStage),
                     _playerShadow, _playerHalo, band);
+                if (paintingContacts && _environmentMotion != null && _environmentMotion.PaintingTransform != null && map?.BattleArt != null)
+                {
+                    // Fit at the original calibration contacts first: final-form gains also depend on their spacing.
+                    // Only placement follows the new painting, so a world or crop change cannot resize a fighter.
+                    playerGround = _environmentMotion.ProjectPaintingContact(authoredPlayer, arena);
+                    enemyGround = _environmentMotion.ProjectPaintingContact(authoredEnemy, arena);
+                    float halfSlot = stageOneExtent * Mathf.Max(_referenceStageTwoScale, _referenceStageThreeScale) * .5f;
+                    // Tall cover crops narrow the landing surfaces. Stay on their flat inner area with a
+                    // shared growth envelope, so evolving or switching a monster does not move its feet.
+                    playerGround.x = Mathf.Clamp(playerGround.x, band.xMin + halfSlot, band.xMax - halfSlot);
+                    enemyGround.x = Mathf.Clamp(enemyGround.x, band.xMin + halfSlot * farScale, band.xMax - halfSlot * farScale);
+                    PlaceOnPainting(_playerArt, playerGround, band);
+                    PlaceOnPainting(_enemyArt, enemyGround, band);
+                }
             }
             else FitLegacyFighters(element, arena, content, size, displayBounds, enemyGround, playerGround);
             PortraitResponsiveLayout.Stretch(_stageBackground.rectTransform);
@@ -821,7 +835,6 @@ namespace Aevareth.UI
                 : pixels * scale;
             MonsterBattlePresentation presentation = Presentation(art);
             int stage = art == _enemyArt ? _enemyStage : _playerStage;
-            Rect frameBody = visible;
             Vector2 finalGain = Vector2.one;
             Vector2 coreX = default;
             if (referenceBand.HasValue && stage == MonsterGrowth.MaxEvolutionStage)
@@ -834,19 +847,11 @@ namespace Aevareth.UI
                     measure, referenceBand.Value, farScale);
                 fittedSize = Vector2.Scale(fittedSize, finalGain) * _finalFormDisplayScale;
                 coreX = measure.OpticalSpan > 0f ? measure.CoreX : new Vector2(visible.xMin, visible.xMax);
-                // Keep the resting tip crop through camera motion; pulling it back into frame would pop on release.
-                Rect band = referenceBand.Value;
-                float left = rect.pivot.x + (band.xMin - ground.x) / fittedSize.x;
-                float right = rect.pivot.x + (band.xMax - ground.x) / fittedSize.x;
-                if (Visual(art) != null && Visual(art).FlipX) (left, right) = (1f - right, 1f - left);
-                frameBody.xMin = Mathf.Clamp(left, visible.xMin, coreX.x);
-                frameBody.xMax = Mathf.Clamp(right, coreX.y, visible.xMax);
             }
-            if (art == _enemyArt) _enemyFrameBody = frameBody;
-            else _playerFrameBody = frameBody;
             SetDirectBody(art, visible, contact, coreX, finalGain);
             rect.sizeDelta = fittedSize;
             rect.anchoredPosition = ground + Vector2.up * HoverHeight(art, presentation);
+            RefreshFrameBody(art, ground, referenceBand);
             rect.localScale = Vector3.one;
             art.preserveAspect = Mathf.Approximately(finalGain.x, finalGain.y);
             art.type = Image.Type.Simple;
@@ -866,6 +871,37 @@ namespace Aevareth.UI
             }
             PlaceGround(halo, ground, new Vector2(width * 0.92f, width * 0.21f));
             Visual(art)?.Synchronize();
+        }
+
+        private void PlaceOnPainting(Image art, Vector2 ground, Rect band)
+        {
+            if (art == null || art.sprite == null) return;
+            art.rectTransform.anchoredPosition = ground + Vector2.up * HoverHeight(art, Presentation(art));
+            RefreshFrameBody(art, ground, band);
+            Visual(art)?.Synchronize();
+        }
+
+        private void RefreshFrameBody(Image art, Vector2 ground, Rect? referenceBand)
+        {
+            Rect visible = VisibleRect(art.sprite);
+            Rect frameBody = visible;
+            int stage = art == _enemyArt ? _enemyStage : _playerStage;
+            if (referenceBand.HasValue && stage == MonsterGrowth.MaxEvolutionStage)
+            {
+                MonsterStageSizing.BattleFinalFormMeasure measure = default;
+                _monsterSizing?.TryGetBattleFinalFormMeasure(art.sprite, out measure);
+                Vector2 coreX = measure.OpticalSpan > 0f ? measure.CoreX : new Vector2(visible.xMin, visible.xMax);
+                RectTransform rect = art.rectTransform;
+                Rect band = referenceBand.Value;
+                // Recalculate at the placed contact, preserving the resting tip crop during camera motion.
+                float left = rect.pivot.x + (band.xMin - ground.x) / rect.rect.width;
+                float right = rect.pivot.x + (band.xMax - ground.x) / rect.rect.width;
+                if (Visual(art) != null && Visual(art).FlipX) (left, right) = (1f - right, 1f - left);
+                frameBody.xMin = Mathf.Clamp(left, visible.xMin, coreX.x);
+                frameBody.xMax = Mathf.Clamp(right, coreX.y, visible.xMax);
+            }
+            if (art == _enemyArt) _enemyFrameBody = frameBody;
+            else _playerFrameBody = frameBody;
         }
 
         private Vector2 FinalFormMagnification(Vector2 nearSize, Rect visible, Vector2 contact, float hover,

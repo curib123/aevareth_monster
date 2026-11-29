@@ -124,14 +124,9 @@ namespace Aevareth.Editor
                 bool found = existing.TryGetValue(map.Id, out int index);
                 var look = looks.GetArrayElementAtIndex(found ? index : looks.arraySize++);
                 look.FindPropertyRelative("MapId").stringValue = map.Id;
-                look.FindPropertyRelative("Horizon").floatValue = map.Id switch
-                {
-                    "stormroot-wilds" or "umbral-hollow" => .60f,
-                    "aevareth-origin-realm" or "venomfen-marsh" or "dawnspire-sanctuary" => .63f,
-                    "astral-reverie" or "eclipse-eternum" or "emberfall-peaks" or "emberfrost-rift" or
-                    "prismtide-lagoon" or "sapphire-spires" => .70f,
-                    _ => .67f
-                };
+                // The 3:4 reference paintings share low foreground and raised right landing surfaces.
+                // Favor the foreground when short viewports must crop their top and bottom.
+                look.FindPropertyRelative("Horizon").floatValue = .56f;
                 if (found) continue;
                 Color ambient = map.Id switch
                 {
@@ -150,7 +145,8 @@ namespace Aevareth.Editor
 
         private static void BindDistinctPainting(MapDefinition map)
         {
-            string path = BattleArtDirectory + map.Id + "-battle.png";
+            string suffix = map.Id is "verdant-reach" or "eclipse-eternum" or "aevareth-origin-realm" ? "-arena.png" : "-battle.png";
+            string path = BattleArtDirectory + map.Id + suffix;
             var importer = AssetImporter.GetAtPath(path) as TextureImporter;
             if (importer == null) throw new FileNotFoundException("Missing reviewed Battle World painting.", path);
             if (importer.textureType != TextureImporterType.Sprite || importer.spriteImportMode != SpriteImportMode.Single)

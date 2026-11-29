@@ -141,7 +141,7 @@ namespace Aevareth.Tests.EditMode
         [TestCase("leafkit", "verdant-reach", 1080f, 1920f)]
         [TestCase("leafkit", "verdant-reach", 1080f, 2400f)]
         [TestCase("coilfin", "stormforge-reach", 1080f, 1920f)]
-        public void PortraitFightersUseReferenceContactsAndVisibleDepth(string family, string world, float width, float height)
+        public void PortraitFightersUsePaintedContactsAndRetainVisibleDepth(string family, string world, float width, float height)
         {
             var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
             try
@@ -158,7 +158,6 @@ namespace Aevareth.Tests.EditMode
                 Vector2 nearContact = stage.ProjectToParent(stage.PlayerGround, content);
                 Vector2 farContact = stage.ProjectToParent(stage.EnemyGround, content);
                 float deckTop = content.rect.height * .25f;
-                float fieldHeight = content.rect.height - deckTop;
                 Rect health = Bounds(content, (RectTransform)HealthPanel(content, "Player").transform);
                 var images = content.GetComponentsInChildren<Image>(true);
                 Rect near = VisibleBounds(stage, content, images.Single(image => image.name == "Player Back Art"));
@@ -169,16 +168,22 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(farContact.x, Is.GreaterThan(content.rect.width * .5f));
                 Assert.That(nearContact.y, Is.LessThan(farContact.y), "The opponent stands farther up the battlefield.");
                 Assert.That(nearContact.y, Is.GreaterThan(health.yMax), "The near feet clear the player health panel.");
-                Assert.That(nearContact.x / content.rect.width, Is.EqualTo(.285f).Within(.015f));
-                Assert.That((nearContact.y - deckTop) / fieldHeight, Is.EqualTo(.19f).Within(.015f));
-                Assert.That(farContact.x / content.rect.width, Is.EqualTo(.80f).Within(.015f));
-                Assert.That((farContact.y - deckTop) / fieldHeight, Is.EqualTo(.41f).Within(.015f));
+                // Source contacts follow the actual cover crop. A tall crop can nudge the near
+                // landing inward to reserve the same growth envelope for every monster.
+                Vector2 paintedNear = ProjectPaintingPoint(stage, content, new Vector2(.285f, .19f));
+                Vector2 paintedFar = ProjectPaintingPoint(stage, content, new Vector2(.74f, .49f));
+                Assert.That(nearContact.x, Is.EqualTo(Mathf.Max(paintedNear.x, 268.5f)).Within(.1f));
+                Assert.That(nearContact.y, Is.EqualTo(paintedNear.y).Within(.1f));
+                Assert.That(farContact.x, Is.EqualTo(paintedFar.x).Within(.1f));
+                Assert.That(farContact.y, Is.EqualTo(paintedFar.y).Within(.1f));
+                Assert.That(nearContact.y, Is.GreaterThan(deckTop));
                 Assert.That(depthRatio, Is.EqualTo(1f / stage.DirectStrikeFarScale).Within(.01f));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
         [TestCase(1760f, 540f)]
+        [TestCase(1920f, 540f)]
         [TestCase(1920f, 100f)]
         [TestCase(2400f, 540f)]
         public void EveryCanonicalFormKeepsBothVisibleBodiesAtStableReferenceContactsWithSharedDepth(float height, float referenceExtent)
@@ -218,8 +223,23 @@ namespace Aevareth.Tests.EditMode
                     {
                         int stageIndex = form + 1;
                         Sprite source = monster.EvolutionFront[form];
+                        SetPaintingContacts(false);
+                        stage.Configure(map, monster, monster, levels[form], levels[form], stageIndex, stageIndex);
+                        Vector2 originalNearSize = near.rectTransform.sizeDelta, originalFarSize = far.rectTransform.sizeDelta;
+                        Rect originalNearBody = VisibleBounds(stage, content, near), originalFarBody = VisibleBounds(stage, content, far);
+                        var nearRenderer = near.GetComponent<BattleMonsterVisual>().Renderer;
+                        var farRenderer = far.GetComponent<BattleMonsterVisual>().Renderer;
+                        Vector3 originalNearScale = nearRenderer.transform.lossyScale, originalFarScale = farRenderer.transform.lossyScale;
+                        bool originalNearFlip = nearRenderer.flipX, originalFarFlip = farRenderer.flipX;
+                        SetPaintingContacts(true);
                         stage.Configure(map, monster, monster, levels[form], levels[form], stageIndex, stageIndex);
                         string label = monster.Id + "/stage-" + stageIndex;
+                        Assert.That(Vector2.Distance(near.rectTransform.sizeDelta, originalNearSize), Is.LessThan(.001f), label + " preserves near socket size.");
+                        Assert.That(Vector2.Distance(far.rectTransform.sizeDelta, originalFarSize), Is.LessThan(.001f), label + " preserves far socket size.");
+                        Assert.That(Vector3.Distance(nearRenderer.transform.lossyScale, originalNearScale), Is.LessThan(.00001f), label + " preserves near rendered proportion.");
+                        Assert.That(Vector3.Distance(farRenderer.transform.lossyScale, originalFarScale), Is.LessThan(.00001f), label + " preserves far rendered proportion.");
+                        Assert.That(nearRenderer.flipX, Is.EqualTo(originalNearFlip), label);
+                        Assert.That(farRenderer.flipX, Is.EqualTo(originalFarFlip), label);
                         foreach (Image art in new[] { near, far })
                         {
                             Assert.That(art.sprite, Is.SameAs(source), label);
@@ -228,6 +248,8 @@ namespace Aevareth.Tests.EditMode
                         Vector2 nearContact = stage.ProjectToParent(stage.PlayerGround, content);
                         Vector2 farContact = stage.ProjectToParent(stage.EnemyGround, content);
                         Rect nearBody = VisibleBounds(stage, content, near), farBody = VisibleBounds(stage, content, far);
+                        Assert.That(Vector2.Distance(nearBody.size, originalNearBody.size), Is.LessThan(.02f), label + " preserves near painted width and height.");
+                        Assert.That(Vector2.Distance(farBody.size, originalFarBody.size), Is.LessThan(.02f), label + " preserves far painted width and height.");
                         float nearExtent = BodyExtent(nearBody), farExtent = BodyExtent(farBody);
                         if (form == 0)
                         {
@@ -271,6 +293,14 @@ namespace Aevareth.Tests.EditMode
                 CheckMixedPair(ordered.First(), ordered.Last());
                 CheckMixedPair(ordered.Last(), ordered.First());
                 Debug.Log($"BATTLE_ACTIVE_FORMS_CHECKED: {families.Length} families, {families.Length * levels.Length} forms on both sides at 1080x{height}, reference extent {referenceExtent}.");
+
+                void SetPaintingContacts(bool enabled)
+                {
+                    var anchors = settings.FindProperty("_elementGroundAnchors");
+                    for (int i = 0; i < anchors.arraySize; i++)
+                        anchors.GetArrayElementAtIndex(i).FindPropertyRelative("PaintingContacts").boolValue = enabled;
+                    settings.ApplyModifiedPropertiesWithoutUndo();
+                }
 
                 void CheckMixedPair((MonsterDefinition monster, Vector2 near, Vector2 far) player,
                     (MonsterDefinition monster, Vector2 near, Vector2 far) enemy)
@@ -1003,6 +1033,8 @@ namespace Aevareth.Tests.EditMode
                         foreach (var painting in stage.GetComponentsInChildren<BattleBackdropMesh>(true))
                         {
                             Rect view = Bounds(content, (RectTransform)painting.transform);
+                            Assert.That(view.xMin, Is.EqualTo(0f).Within(.1f), painting.name);
+                            Assert.That(view.xMax, Is.EqualTo(width).Within(.1f), painting.name);
                             Assert.That(view.yMin, Is.EqualTo(deckBounds.yMax).Within(.1f), painting.name);
                             Assert.That(view.yMax, Is.EqualTo(height + upperInset).Within(.1f), painting.name);
                         }
@@ -1037,6 +1069,16 @@ namespace Aevareth.Tests.EditMode
         }
 
         private static float BodyExtent(Rect body) => Mathf.Max(body.width, body.height);
+
+        private static Vector2 ProjectPaintingPoint(BattleStageLayout stage, RectTransform content, Vector2 source)
+        {
+            var painting = stage.GetComponentsInChildren<BattleBackdropMesh>(true)
+                .Single(plane => plane.Depth == BattleBackdropMesh.Plane.Battlefield);
+            var rect = (RectTransform)painting.transform;
+            Vector2 view = painting.ProjectPaintingPoint(source);
+            Vector3 world = rect.TransformPoint(rect.rect.min + Vector2.Scale(view, rect.rect.size));
+            return (Vector2)content.InverseTransformPoint(world) - content.rect.min;
+        }
 
         private static void AssertIdleBounds(BattleStageLayout stage, RectTransform content, Image art, Rect full,
             bool finalStage, float lower, float upper, string label)

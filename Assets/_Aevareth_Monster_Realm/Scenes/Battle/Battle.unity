@@ -2265,79 +2265,79 @@ MonoBehaviour:
   _element: 0
   _worldLooks:
   - MapId: verdant-reach
-    Horizon: 0.67
+    Horizon: 0.56
     Air: {r: 0.78580004, g: 0.958, b: 0.7942, a: 1}
   - MapId: terra-crown-badlands
-    Horizon: 0.67
+    Horizon: 0.56
     Air: {r: 0.8992, g: 0.80259997, b: 0.6934, a: 1}
   - MapId: tideglass-coast
-    Horizon: 0.67
+    Horizon: 0.56
     Air: {r: 0.73120004, g: 0.9202, b: 1, a: 1}
   - MapId: emberfall-peaks
-    Horizon: 0.7
+    Horizon: 0.56
     Air: {r: 1, g: 0.78580004, b: 0.685, a: 1}
   - MapId: zephyr-heights
-    Horizon: 0.67
+    Horizon: 0.56
     Air: {r: 0.811, g: 0.979, b: 0.9286, a: 1}
   - MapId: cedarheart-grove
-    Horizon: 0.67
+    Horizon: 0.56
     Air: {r: 0.8488, g: 0.73120004, b: 0.6808, a: 1}
   - MapId: frostveil-expanse
-    Horizon: 0.67
+    Horizon: 0.56
     Air: {r: 0.874, g: 0.9622, b: 1, a: 1}
   - MapId: stormforge-reach
-    Horizon: 0.67
+    Horizon: 0.56
     Air: {r: 1, g: 0.9328, b: 0.66400003, a: 1}
   - MapId: venomfen-marsh
-    Horizon: 0.63
+    Horizon: 0.56
     Air: {r: 0.8992, g: 0.9748, b: 0.73120004, a: 1}
   - MapId: steelcrest-citadel
-    Horizon: 0.67
+    Horizon: 0.56
     Air: {r: 0.8572, g: 0.8782, b: 0.9076, a: 1}
   - MapId: clearpane-terraces
-    Horizon: 0.67
+    Horizon: 0.56
     Air: {r: 0.6724, g: 0.8992, b: 0.874, a: 1}
   - MapId: sapphire-spires
-    Horizon: 0.7
+    Horizon: 0.56
     Air: {r: 0.748, g: 0.79, b: 0.99160004, a: 1}
   - MapId: neonvault-sanctum
-    Horizon: 0.67
+    Horizon: 0.56
     Air: {r: 0.9076, g: 0.70600003, b: 1, a: 1}
   - MapId: dawnspire-sanctuary
-    Horizon: 0.63
+    Horizon: 0.56
     Air: {r: 1, g: 0.979, b: 0.853, a: 1}
   - MapId: umbral-hollow
-    Horizon: 0.6
+    Horizon: 0.56
     Air: {r: 0.9076, g: 0.8446, b: 0.99160004, a: 1}
   - MapId: astral-reverie
-    Horizon: 0.7
+    Horizon: 0.56
     Air: {r: 1, g: 0.8278, b: 0.9454, a: 1}
   - MapId: dragonspire-aerie
-    Horizon: 0.67
+    Horizon: 0.56
     Air: {r: 0.6808, g: 0.8614, b: 0.78580004, a: 1}
   - MapId: mythveil-gardens
-    Horizon: 0.67
+    Horizon: 0.56
     Air: {r: 0.9664, g: 0.86980003, b: 0.9076, a: 1}
   - MapId: emberfrost-rift
-    Horizon: 0.7
+    Horizon: 0.56
     Air: {r: 0.94, g: 0.89, b: 0.9, a: 1}
   - MapId: prismtide-lagoon
-    Horizon: 0.7
+    Horizon: 0.56
     Air: {r: 0.74, g: 0.93, b: 0.99, a: 1}
   - MapId: stormroot-wilds
-    Horizon: 0.6
+    Horizon: 0.56
     Air: {r: 0.89, g: 0.8, b: 0.67, a: 1}
   - MapId: twinfold-confluence
-    Horizon: 0.67
+    Horizon: 0.56
     Air: {r: 0.96, g: 0.87, b: 0.81, a: 1}
   - MapId: psionic-crystal-nexus
-    Horizon: 0.67
+    Horizon: 0.56
     Air: {r: 0.82, g: 0.79, b: 0.99, a: 1}
   - MapId: eclipse-eternum
-    Horizon: 0.7
+    Horizon: 0.56
     Air: {r: 0.87, g: 0.76, b: 0.91, a: 1}
   - MapId: aevareth-origin-realm
-    Horizon: 0.63
+    Horizon: 0.56
     Air: {r: 0.97, g: 0.88, b: 0.72, a: 1}
   _paintingZoom: 1
   _viewportHorizon: 0.66
@@ -6419,80 +6419,80 @@ MonoBehaviour:
   _directStrikeFarScale: 0.8
   _elementGroundAnchors:
   - Element: 0
-    Player: {x: 285, y: 805}
-    Enemy: {x: 835, y: 1265}
-    PaintingContacts: 0
+    Player: {x: 307.8, y: 364.8}
+    Enemy: {x: 799.2, y: 940.8}
+    PaintingContacts: 1
   - Element: 1
-    Player: {x: 285, y: 805}
-    Enemy: {x: 835, y: 1265}
-    PaintingContacts: 0
+    Player: {x: 307.8, y: 364.8}
+    Enemy: {x: 799.2, y: 940.8}
+    PaintingContacts: 1
   - Element: 2
-    Player: {x: 285, y: 805}
-    Enemy: {x: 835, y: 1265}
-    PaintingContacts: 0
+    Player: {x: 307.8, y: 364.8}
+    Enemy: {x: 799.2, y: 940.8}
+    PaintingContacts: 1
   - Element: 3
-    Player: {x: 285, y: 805}
-    Enemy: {x: 835, y: 1265}
-    PaintingContacts: 0
+    Player: {x: 307.8, y: 364.8}
+    Enemy: {x: 799.2, y: 940.8}
+    PaintingContacts: 1
   - Element: 4
-    Player: {x: 285, y: 805}
-    Enemy: {x: 835, y: 1265}
-    PaintingContacts: 0
+    Player: {x: 307.8, y: 364.8}
+    Enemy: {x: 799.2, y: 940.8}
+    PaintingContacts: 1
   - Element: 5
-    Player: {x: 285, y: 805}
-    Enemy: {x: 835, y: 1265}
-    PaintingContacts: 0
+    Player: {x: 307.8, y: 364.8}
+    Enemy: {x: 799.2, y: 940.8}
+    PaintingContacts: 1
   - Element: 6
-    Player: {x: 285, y: 805}
-    Enemy: {x: 835, y: 1265}
-    PaintingContacts: 0
+    Player: {x: 307.8, y: 364.8}
+    Enemy: {x: 799.2, y: 940.8}
+    PaintingContacts: 1
   - Element: 7
-    Player: {x: 285, y: 805}
-    Enemy: {x: 835, y: 1265}
-    PaintingContacts: 0
+    Player: {x: 307.8, y: 364.8}
+    Enemy: {x: 799.2, y: 940.8}
+    PaintingContacts: 1
   - Element: 8
-    Player: {x: 285, y: 805}
-    Enemy: {x: 835, y: 1265}
-    PaintingContacts: 0
+    Player: {x: 307.8, y: 364.8}
+    Enemy: {x: 799.2, y: 940.8}
+    PaintingContacts: 1
   - Element: 9
-    Player: {x: 285, y: 805}
-    Enemy: {x: 835, y: 1265}
-    PaintingContacts: 0
+    Player: {x: 307.8, y: 364.8}
+    Enemy: {x: 799.2, y: 940.8}
+    PaintingContacts: 1
   - Element: 10
-    Player: {x: 323.6557, y: 403.0622}
-    Enemy: {x: 744.8672, y: 940.47845}
+    Player: {x: 307.8, y: 364.8}
+    Enemy: {x: 799.2, y: 940.8}
     PaintingContacts: 1
   - Element: 11
-    Player: {x: 323.6557, y: 403.0622}
-    Enemy: {x: 744.8672, y: 940.47845}
+    Player: {x: 307.8, y: 364.8}
+    Enemy: {x: 799.2, y: 940.8}
     PaintingContacts: 1
   - Element: 12
-    Player: {x: 323.6557, y: 403.0622}
-    Enemy: {x: 744.8672, y: 940.47845}
+    Player: {x: 307.8, y: 364.8}
+    Enemy: {x: 799.2, y: 940.8}
     PaintingContacts: 1
   - Element: 13
-    Player: {x: 323.6557, y: 403.0622}
-    Enemy: {x: 744.8672, y: 940.47845}
+    Player: {x: 307.8, y: 364.8}
+    Enemy: {x: 799.2, y: 940.8}
     PaintingContacts: 1
   - Element: 14
-    Player: {x: 323.6557, y: 403.0622}
-    Enemy: {x: 744.8672, y: 940.47845}
+    Player: {x: 307.8, y: 364.8}
+    Enemy: {x: 799.2, y: 940.8}
     PaintingContacts: 1
   - Element: 15
-    Player: {x: 323.6557, y: 403.0622}
-    Enemy: {x: 744.8672, y: 940.47845}
+    Player: {x: 307.8, y: 364.8}
+    Enemy: {x: 799.2, y: 940.8}
     PaintingContacts: 1
   - Element: 16
-    Player: {x: 323.6557, y: 403.0622}
-    Enemy: {x: 744.8672, y: 940.47845}
+    Player: {x: 307.8, y: 364.8}
+    Enemy: {x: 799.2, y: 940.8}
     PaintingContacts: 1
   - Element: 18
-    Player: {x: 323.6557, y: 403.0622}
-    Enemy: {x: 744.8672, y: 940.47845}
+    Player: {x: 307.8, y: 364.8}
+    Enemy: {x: 799.2, y: 940.8}
     PaintingContacts: 1
   - Element: 17
-    Player: {x: 323.6557, y: 403.0622}
-    Enemy: {x: 744.8672, y: 940.47845}
+    Player: {x: 307.8, y: 364.8}
+    Enemy: {x: 799.2, y: 940.8}
     PaintingContacts: 1
   _enemyHealthPanel: {fileID: 198835908}
   _playerHealthPanel: {fileID: 1996009514}
@@ -30716,7 +30716,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 05447af8c780622409f684963e4e897d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: aa4007499c295dffa0bfdf4c8804a7c4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -57248,7 +57248,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 05447af8c780622409f684963e4e897d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: aa4007499c295dffa0bfdf4c8804a7c4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -57338,7 +57338,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 05447af8c780622409f684963e4e897d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: aa4007499c295dffa0bfdf4c8804a7c4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -57428,7 +57428,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 05447af8c780622409f684963e4e897d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: aa4007499c295dffa0bfdf4c8804a7c4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

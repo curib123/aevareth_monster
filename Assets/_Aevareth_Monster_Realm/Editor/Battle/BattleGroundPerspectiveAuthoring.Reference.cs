@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.IO;
+using Aevareth.Adventure;
 using Aevareth.Core;
 using Aevareth.UI;
 using UnityEditor;
@@ -14,6 +15,51 @@ namespace Aevareth.Editor
 {
     public static partial class BattleGroundPerspectiveAuthoring
     {
+        [MenuItem("Tools/Aevareth/Battle/Author Reference Painting Contacts")]
+        public static void AuthorReferencePaintingContacts()
+        {
+            if (!JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Author painting contacts in a scoped batch Editor.");
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            string before = File.ReadAllText(ScenePath);
+            var maps = RealmAdventureCatalog.Load().Worlds.Where(map => map != null).ToArray();
+            var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var stage = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleStageLayout>(true)).Single();
+                var data = new SerializedObject(stage);
+                var anchors = data.FindProperty("_elementGroundAnchors");
+                foreach (var element in maps.Select(map => map.Element).Distinct())
+                {
+                    int index = Enumerable.Range(0, anchors.arraySize).Where(i =>
+                        anchors.GetArrayElementAtIndex(i).FindPropertyRelative("Element").intValue == (int)element).DefaultIfEmpty(-1).First();
+                    var anchor = anchors.GetArrayElementAtIndex(index >= 0 ? index : anchors.arraySize++);
+                    anchor.FindPropertyRelative("Element").intValue = (int)element;
+                    anchor.FindPropertyRelative("Player").vector2Value = new Vector2(307.8f, 364.8f);
+                    anchor.FindPropertyRelative("Enemy").vector2Value = new Vector2(799.2f, 940.8f);
+                    anchor.FindPropertyRelative("PaintingContacts").boolValue = true;
+                }
+                data.ApplyModifiedPropertiesWithoutUndo();
+                var motion = (BattleEnvironmentMotion)data.FindProperty("_environmentMotion").objectReferenceValue;
+                var environment = new SerializedObject(motion);
+                PopulateLooks(environment.FindProperty("_worldLooks"), maps);
+                environment.ApplyModifiedPropertiesWithoutUndo();
+                var savedObjects = new HashSet<string> { LocalId(stage), LocalId(motion) };
+                Sprite defaultPainting = maps.Single(map => map.Id == "verdant-reach").BattleArt;
+                foreach (var plane in stage.GetComponentsInChildren<BattleBackdropMesh>(true))
+                {
+                    var image = plane.GetComponent<Image>();
+                    image.sprite = defaultPainting;
+                    savedObjects.Add(LocalId(image));
+                }
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save reference painting contacts.");
+                MergeLayerBlocks(before, savedObjects, new HashSet<string>());
+                Debug.Log("BATTLE_PAINTING_CONTACTS_AUTHORED: updated placement and crop profiles; monster sizing retained.");
+            }
+            finally { EditorSceneManager.CloseScene(scene, true); }
+        }
+
         [MenuItem("Tools/Aevareth/Battle/Author Battle World Composition")]
         public static void AuthorReferenceComposition()
         {
