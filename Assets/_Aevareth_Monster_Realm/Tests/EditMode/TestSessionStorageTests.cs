@@ -36,6 +36,25 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void ExplicitHostedBatchArgumentUsesTheSameStorageValidation()
+        {
+            var read = Paths.GetMethod("ReadBatchSessionArgument", BindingFlags.NonPublic | BindingFlags.Static);
+            Assert.That(read, Is.Not.Null);
+            Assert.That(read.Invoke(null, new object[] { new[] { "Unity", "-batchmode" } }), Is.Null);
+            string token = (string)read.Invoke(null, new object[] { new[] { "Unity", "-aevarethTestSession", "ci-123" } });
+            Assert.That(token, Is.EqualTo("ci-123"));
+            Assert.That(ResolveDirectory(token), Does.EndWith(Path.Combine("AevarethTests", token)));
+            foreach (var args in new[] {
+                new[] { "-aevarethTestSession" },
+                new[] { "-aevarethTestSession", "-batchmode" },
+                new[] { "-aevarethTestSession", "first", "-aevarethTestSession", "second" } })
+            {
+                var error = Assert.Throws<TargetInvocationException>(() => read.Invoke(null, new object[] { args }));
+                Assert.That(error.InnerException, Is.TypeOf<InvalidOperationException>());
+            }
+        }
+
+        [Test]
         public void ExplicitSessionStaysUnderThisProjectsTempDirectory()
         {
             string expected = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Temp", "AevarethTests", "safe_session-123"));
