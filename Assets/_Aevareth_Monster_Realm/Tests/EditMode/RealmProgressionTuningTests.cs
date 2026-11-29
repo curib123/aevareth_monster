@@ -153,6 +153,23 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void AcceptedDivineBattlesRetainTheirVersionedCaptureRules()
+        {
+            _enemy.Kind=MonsterKind.Divine;
+            var battle=new BattleState(_hero,_enemy,false,1,1,1,captureResistance:2f);
+            var capture=typeof(BattleState).GetMethod("CaptureSnapshot",BindingFlags.NonPublic|BindingFlags.Instance);
+            var restore=typeof(BattleState).GetMethod("RestoreSnapshot",BindingFlags.NonPublic|BindingFlags.Static);
+            var snapshot=(BattleSnapshot)capture.Invoke(battle,null);
+            Assert.That(snapshot.rules.version,Is.EqualTo(3));
+            var resumed=(BattleState)restore.Invoke(null,new object[]{snapshot,_hero,_enemy,MonsterStats.For(_hero,1)});
+            Assert.That(resumed.PrismChance(_enemy.Element),Is.EqualTo(battle.PrismChance(_enemy.Element)));
+            snapshot.rules.version=2;
+            var legacy=(BattleState)restore.Invoke(null,new object[]{snapshot,_hero,_enemy,MonsterStats.For(_hero,1)});
+            Assert.That(legacy.PrismChance(_enemy.Element),Is.EqualTo(PrismRules.Chance(
+                _enemy.Element,_enemy.Element,legacy.EnemyHp,legacy.EnemyMaxHp,2f)));
+        }
+
+        [Test]
         public void LegacyCaptureRarityDoesNotChangeRestoredOdds()
         {
             var battle = new BattleState(_hero, _enemy, false, 1, 1, 1, captureResistance: 2f);
