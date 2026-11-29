@@ -22,6 +22,13 @@ of what has already been shown lives only in memory for the journey, so browsing
 
 ## My Monsters
 
+The collection supports 1,000 unique families without an element cap. The active
+party remains four. Divine companions can be unequipped but cannot be released;
+their detail view hides Release and the command also rejects it. Normal recovery
+updates restore active Divine companions released by older versions only when
+retained acquisition history proves ownership. Recovery and release changes use
+the existing atomic session save. See [gameplay balance](gameplay-balance.md).
+
 **Battle Party.** Four plated slots and `n / 4`. A slot shows the companion's art, element, name, level, a thin HP bar and a
 crown. An empty slot is a quiet plate with a plus; tapping it moves focus to the first reserve's Equip.
 

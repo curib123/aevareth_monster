@@ -30,6 +30,51 @@
 | 24 | Greater Elemental Convergence | Eclipse Eternum | Advanced Hybrid · Light + Dark |
 | Endless World | Endless Convergence | Aevareth: Origin Realm | All 18 individual elements |
 
+## Campaign level curve
+
+The production balance and all 24 campaign maps use the Atlas order above. For
+one-based chapter `c`, the boss level is `12 + round(88 * (c - 1) / 23)` with
+half-up rounding. The first boss is level 12; the final boss reaches level 100.
+The old ten-element ordering no longer sets campaign levels or clamps later
+worlds to the tenth entry.
+
+| Chapter | 1 | 6 | 10 | 12 | 16 | 18 | 23 | 24 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Boss level | 12 | 31 | 46 | 54 | 69 | 77 | 96 | 100 |
+
+Ordinary habitats start eight levels below the boss and stop at least three
+levels below it. Ordinary trainer teams stop one level below the boss; explicitly
+elite trainers can reach two levels above it, with an absolute cap of 100.
+Named story encounters occupy positions within the chapter range. Verdant's
+authored opening levels, weaker trainer reserves and later return duel remain
+intact. Optional legacy postgame challenges, fixed Divine policies and Origin
+Realm retain their separate encounter rules.
+
+`GameBalance.CampaignBossLevel`, `CampaignEncounterLevel` and `CampaignCoins`
+take one-based chapters. The retained `CampaignMinimum` and `CampaignMaximum`
+methods take zero-based world indices. `CampaignLevels.Apply` is the explicit,
+idempotent authoring pass for saved nodes, trainer member levels, valid reserved
+forms and ordinary coin payouts. `RealmLevelTuningBuilder` applies it across the
+catalog; population and habitat generators use the same balance authority.
+It preserves node IDs, routes, references, sprite metadata and encounter teams.
+
+Save schema 27 preserves earned companion forms and accepted battle snapshots
+from the previous balance. New encounters use the updated authored levels;
+resuming an accepted encounter keeps its saved level, form, team and combat
+state. These numbers are a starting balance, not a claim of device playtesting.
+`CampaignBalanceTests` checks production assets and authoring idempotence;
+`tools/tests/gameplay-domain/ProgressionDomainChecks.cs` exercises the domain
+curve and migration without a Unity renderer.
+
+Reproduce the serialized-source checks with
+`python tools/tests/validate_gameplay_assets.py --baseline 1d22d9c5e4b58d876f2a7036282814c175df70f4`.
+The pinned baseline is the commit before the balance pass. The check reads all
+maps and verifies unchanged IDs, GUIDs, routes and unrelated fields, as well as
+the new level, form and coin bounds. Omit `--baseline` to validate only the
+current authored balance. Run the data-only C# checks with
+`dotnet run --project tools/tests/gameplay-domain/GameplayDomain.csproj` using
+.NET 8. Neither command claims a Unity import, native test run or device playtest.
+
 ## Campaign and travel
 
 Verdant Reach opens on a fresh save. A battle victory at the chapter's boss and completion of its main gameplay objectives unlock its successor. The Atlas and forward passage read the same unlock rule. The existing course checkpoints and passages handle travel.

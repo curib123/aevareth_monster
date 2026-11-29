@@ -130,6 +130,29 @@ uses a retired Guardian, the game clears that fight through an atomic save and l
 retry the same node with its current opponents. Completed boss nodes and travel checkpoints
 retain their saved progress. See [Guardian retirement](guardian-companion-rewards.md).
 
+## Gameplay balance and capture protection (world schema 27)
+
+The loader anchors forms earned under the earlier level-10/20 evolution curve
+before new encounters use level 15/40. Captured-form anchors, released companions'
+retained records, EXP and allocated or unspent training points survive migration.
+An accepted earlier battle carries `legacyCampaignBalance` until it ends, retaining
+its saved trainer levels, species order, forms, strategy, skill uses and RNG even
+after another schema-27 checkpoint. Inferred legacy wild previews and restoration
+use the same stage helper. Old rule snapshots leave the new utility-AI and Divine
+capture-protection flags false; newly created battles enable them.
+
+`divineCaptureFailures` stores bounded, unique per-family counters. A Prism attempt
+changes the counter in the same transaction as its inventory deduction, receipt
+and battle checkpoint. Successful capture clears it, failed writes publish no
+change, and retries reuse the accepted receipt. Resume checks the battle's frozen
+counter against progress. Invalid counter records protect the source document
+from overwrite. Endless challenge identity and already adjusted stats are frozen
+in the battle snapshot; restoration never applies the modifier a second time.
+
+The production-source .NET harness exercises these transactions with a field-based
+JSON adapter. It does not replace native Unity `JsonUtility`, EditMode, PlayMode or
+portable-save validation; see [gameplay balance](gameplay-balance.md).
+
 ## Home tutorial progress
 
 The interactive Home tutorial stores `homeTutorialStatus` and `homeTutorialStep` in the journey profile

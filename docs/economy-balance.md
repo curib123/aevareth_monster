@@ -7,7 +7,7 @@ below (it never touches older item prices, icons, one-time rewards or saves).
 
 ## Principles
 
-1. Wins are the unit of value. A wild win pays 12 coins; everything is priced in "wins to afford".
+1. Wins are the unit of value. A chapter-one wild win pays 12 coins; campaign income rises with chapter while shop prices remain fixed.
 2. Everyday help is cheap (at most three wild wins), strong help is a short goal (five), premium help is a real purchase (ten).
 3. A stronger tier always costs more than the lesser tier, and healing costs about the same per percent of HP at every tier.
 4. Bringing a monster back costs more than healing the same amount, because it saves a monster rather than a few HP.
@@ -18,12 +18,18 @@ below (it never touches older item prices, icons, one-time rewards or saves).
 
 | Source | Coins | Notes |
 | --- | --- | --- |
-| Repeat wild battle | 12 (was 10) | `RepeatWildCoins` |
-| Repeat trainer battle | 22 (was 18) | `RepeatTrainerCoins`, must be at least the wild payout |
-| Repeat boss battle | 40 (was 30) | `RepeatBossCoins`, must be at least the trainer payout |
-| First clears, chests, quests | unchanged | One-time; players who already claimed them are never paid again |
-| Codex milestones | 100 / 250 / 500 | unchanged |
+| Ordinary campaign wild battle | `12 + 2 × (chapter - 1)` | 12 at chapter one, 58 at chapter 24; first wins and repeats |
+| Ordinary campaign trainer battle | `22 + 4 × (chapter - 1)` | 22 at chapter one, 114 at chapter 24; first wins and repeats |
+| Campaign boss repeat | `40 + 8 × (chapter - 1)` | 40 at chapter one, 224 at chapter 24; new standalone bosses also use this first-clear rate |
+| Authored story trainer/boss first clears, tutorial, chests, quests | retained | Existing receipts prevent paying a one-time reward again |
+| Codex milestones | 100 / 250 / 500 / 750 / 1,000 / 1,500 / 2,000 / 3,000 | 10 / 25 / 50 / 75 / 100 / 125 / 150 / complete active collection; original three claims retain their IDs |
 | Daily and weekly rewards | see `docs/daily-weekly-rewards.md` | about 330 coins of value in a perfect week |
+
+`RepeatWildCoins`, `RepeatTrainerCoins` and `RepeatBossCoins` remain the base
+rates for non-campaign encounters. `CampaignWildCoinStep`,
+`CampaignTrainerCoinStep` and `CampaignBossCoinStep` control chapter growth.
+Postgame and Origin encounters keep their own generated rewards. The shop table
+below measures affordability against the opening 12-coin wild payout.
 
 ## Shop prices
 

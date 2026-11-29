@@ -13,9 +13,9 @@ from Stage 1 through that monster's maximum eligible stage. The default mileston
 
 | Actual encounter level | Eligible ordinary forms |
 | --- | --- |
-| 1–9 | Stage 1 |
-| 10–19 | Stages 1–2 |
-| 20–100 | Stages 1–3 |
+| 1–14 | Stage 1 |
+| 15–39 | Stages 1–2 |
+| 40–100 | Stages 1–3 |
 
 Families with fewer forms stop at their available form count. `LockedEvolutionStage` still
 selects a fixed encounter form within the three-stage range. The monster's encounter-level
@@ -64,12 +64,13 @@ species continue to use their configured fixed form.
 
 The collection still stores one companion per species. Capturing an already owned species,
 or reacquiring one with retained progression, does not replace its trained level or form.
-Legacy companions without an anchor continue their existing level-based evolution. Home,
+Schema 27 gives legacy companions an anchor for the form they already earned. Home,
 collection, Sanctuary, battle, capture results and Codex default portraits read the actual
 owned form. Codex form browsing remains a read-only preview.
 
-Stats, learned and equipped skills, and stat-point budgets remain level-based. Levels 40 and
-80 still award their historical training bonuses for eligible families. Catch-up evolution
+Stats, learned and equipped skills, and stat-point budgets remain level-based. The stat-point
+milestones remain 10, 20, 40 and 80 independently of the visual evolution thresholds, preserving
+both allocated and unspent points in existing saves. Catch-up evolution
 does not award another five-point milestone bonus. Durable progression receipts record the
 new stages and can resume without granting EXP or points again.
 
@@ -81,6 +82,16 @@ anchors. Schema 22 maps old Stage 4 and 5 anchors and suspended battle forms to 
 progression retains supported evolution and skill reveals. The loader checks historical form
 values before mapping them. Invalid records block normal writes and leave the original file in
 place. See [save compatibility](save-system.md#three-stage-evolution-and-retired-guardians-world-schema-22).
+
+Schema 27 moves ordinary evolution from levels 10/20 to 15/40. On loading an
+earlier save, the existing captured-form anchor and the earlier thresholds
+determine the form actually earned; it is stored at the saved current level.
+A level-30 Stage 1 capture stays Stage 1 until another level is earned, while a
+companion that already reached Stage 3 keeps it. Retained experience and form
+records also cover released companions when they are acquired again. Migration
+does not write the file during load and is idempotent across transactional copies
+and saves. Accepted pre-change battles keep their saved opponent forms and
+levels, including legacy checkpoints without explicit form fields.
 
 Battle snapshots retain their existing single/party versions and add `formVersion = 1`,
 `playerStage`, `enemyStage`, and per-party/per-team stages. Legacy `formVersion = 0` checkpoints
