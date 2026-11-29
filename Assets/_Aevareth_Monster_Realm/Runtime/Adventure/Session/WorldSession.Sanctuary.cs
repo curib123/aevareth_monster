@@ -47,7 +47,7 @@ namespace Aevareth.Adventure
             var pending=new BattleState(monster, Encounter.Enemy, Encounter.IsTrainer, seed,
                 assigned.GetMonsterLevel(monster.Id), Encounter.Level, assigned.GetMonsterHp(monster),
                 assigned.GetMonsterStats(monster), assigned.GetEquippedSkills(monster), assigned.GetBattleSkillUses(monster), SkillLearning.Seed(seed, Encounter.Enemy.Id),
-                GameBalance.Current.EnemyStats(Encounter.Map, Encounter.Node, Encounter.Enemy, Encounter.Level, strategy, difficulty),
+                EncounterEnemyStats(Encounter.Enemy,Encounter.Level,strategy,difficulty),
                 strategy,difficulty,Encounter.Node.CaptureResistance,inventoryCaptureOnly:true,
                 playerStage:assigned.GetMonsterStage(monster),enemyStage:Encounter.Stage);
             var party = new List<BattlePartyMember>();
@@ -66,12 +66,14 @@ namespace Aevareth.Adventure
                     var member = trainerTeam[i];
                     int skillSeed = i == 0 ? pending.EnemySkillSeed : TrainerMemberSeed(seed, member.Monster.Id, i);
                     enemies.Add(new BattleEnemyMember(member.Monster, member.Level,
-                        GameBalance.Current.EnemyStats(Encounter.Map, Encounter.Node, member.Monster, member.Level, strategy, difficulty),
+                        EncounterEnemyStats(member.Monster,member.Level,strategy,difficulty),
                         skillSeed, strategy, pending.DifficultyTier,
                         stage:member.Monster.ResolveEvolutionStage(member.Level, member.Stage)));
                 }
                 pending.ConfigureTrainerTeam(enemies);
             }
+            pending.SetDivineCaptureFailures(assigned.GetDivineCaptureFailures(Encounter.Enemy.Id));
+            pending.SetEndlessChallenge(EncounterChallenge(Encounter.Map,Encounter.Node));
             OpenTutorialCaptureTarget(pending);
             if(!PrepareScenarioBattle(assigned))throw new InvalidOperationException(LastError);
             assigned.PendingItemBattle=MakeBattleCheckpoint(pending);
@@ -133,7 +135,8 @@ namespace Aevareth.Adventure
         }
         private bool CanManageFarm()
         {
-            if (Encounter != null || IsTravelling || HasPendingItemBattle) return FarmError("Finish your current journey action before tending the farm.");
+            if (!string.IsNullOrEmpty(_loadError)) return FarmError(_loadError);
+            if (Encounter != null || IsTravelling || HasPendingBattle) return FarmError("Finish your current journey action before tending the farm.");
             return true;
         }
         private bool FarmError(string message) { LastError = message; return false; }

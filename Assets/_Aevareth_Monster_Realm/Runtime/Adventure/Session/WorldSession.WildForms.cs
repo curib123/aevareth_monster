@@ -1,5 +1,6 @@
 using System;
 using System.Globalization;
+using System.Linq;
 
 namespace Aevareth.Adventure
 {
@@ -21,6 +22,27 @@ namespace Aevareth.Adventure
             if (definition != null) location += "/scenario/" + Uri.EscapeDataString(definition.Id);
             return SkillLearning.Seed(Progress.SkillSeed, location + "/wild/" +
                 generation.ToString(CultureInfo.InvariantCulture) + "/" + purpose);
+        }
+
+        private MonsterDefinition BaggedWildSpecies(MapDefinition map,MapNodeDefinition node,MonsterDefinition[] pool)
+        {
+            string signature=string.Join("/",pool.Select(monster=>monster.Id).Distinct().OrderBy(id=>id,StringComparer.Ordinal));
+            int regionalSeed=SkillLearning.Seed(Progress.SkillSeed,map.Id+"/wild-bag/"+signature);
+            int ordinal=0;
+            foreach(var site in map.Nodes??Array.Empty<MapNodeDefinition>())
+            {
+                if(site==node)break;
+                if(site==null||site.IsRetired||site.Trigger!=NodeTrigger.Wild||site.FixedMonster!=null||
+                    !string.IsNullOrEmpty(site.ScenarioEncounterId))continue;
+                var candidates=site.WildPool!=null&&site.WildPool.Length>0?site.WildPool:map.EncounterPool;
+                string other=string.Join("/",(candidates??Array.Empty<MonsterDefinition>())
+                    .Where(monster=>monster!=null&&!monster.IsRetired&&monster.Kind==MonsterKind.Wild)
+                    .Select(monster=>monster.Id).Distinct().OrderBy(id=>id,StringComparer.Ordinal));
+                if(other==signature)ordinal++;
+            }
+            var first=EncounterShuffleBag.Pick(pool,regionalSeed,ordinal);
+            int seed=SkillLearning.Seed(Progress.SkillSeed,WorldProgress.NodeKey(map.Id,node.Id)+"/species-bag");
+            return EncounterShuffleBag.Pick(pool,seed,Progress.GetWildEncounterGeneration(map.Id,node.Id),first?.Id);
         }
 
         private EncounterContext CreateWildEncounter(MapDefinition map, MapNodeDefinition node, MonsterDefinition monster,
@@ -79,9 +101,10 @@ namespace Aevareth.Adventure
                     FindWildPreviewMonster(map.PostgameDivineRoster, saved.enemyId);
                 if (monster == null || monster.IsRetired) { monster = null; return false; }
                 level = saved.state.enemyLevel;
-                stage = saved.state.formVersion == 1 ? saved.state.enemyStage : monster.GetEvolutionStage(level);
+                stage = saved.state.formVersion == 1 ? saved.state.enemyStage :
+                    saved.legacyCampaignBalance ? LegacyCheckpointStage(monster, level) : monster.GetEvolutionStage(level);
                 if (IsEndlessSlot(map, node) ? IsEndlessCandidate(monster, node.RequiresCapture ? MonsterKind.Divine : MonsterKind.Wild) &&
-                    monster.HasEvolutionStage(stage) : monster.CanRestoreWildEvolutionStage(level, stage)) return true;
+                    monster.HasEvolutionStage(stage) : CanRestoreCheckpointWildForm(saved, monster, level, stage)) return true;
                 monster = null;
                 level = stage = 0;
                 return false;

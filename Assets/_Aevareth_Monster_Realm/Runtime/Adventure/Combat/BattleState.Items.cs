@@ -9,10 +9,12 @@ namespace Aevareth.Adventure
         public string mapId,nodeId,enemyId,companionId,starterId,encounterId;
         public string scenarioOccurrenceId;
         public string endlessOccurrenceId;
+        // Set only while migrating an accepted pre-rebalance checkpoint; cleared with that battle.
+        public bool legacyCampaignBalance;
         public BattleSnapshot state;
         public bool IsValid => Token(mapId)&&Token(nodeId)&&Token(enemyId)&&Token(companionId)&&Token(starterId)&&state!=null&&state.IsValid&&(state.version==1||Token(encounterId))&&WorldProgress.ValidScenarioId(scenarioOccurrenceId,true)&&WorldProgress.ValidScenarioId(endlessOccurrenceId,true);
         private static bool Token(string value) => !string.IsNullOrEmpty(value)&&value.Length<=128;
-        public ItemBattleCheckpoint Copy() => new ItemBattleCheckpoint{mapId=mapId,nodeId=nodeId,enemyId=enemyId,companionId=companionId,starterId=starterId,encounterId=encounterId,scenarioOccurrenceId=scenarioOccurrenceId,endlessOccurrenceId=endlessOccurrenceId,state=state?.Copy()};
+        public ItemBattleCheckpoint Copy() => new ItemBattleCheckpoint{mapId=mapId,nodeId=nodeId,enemyId=enemyId,companionId=companionId,starterId=starterId,encounterId=encounterId,scenarioOccurrenceId=scenarioOccurrenceId,endlessOccurrenceId=endlessOccurrenceId,legacyCampaignBalance=legacyCampaignBalance,state=state?.Copy()};
     }
     [Serializable]
     public sealed class BattleFighterSnapshot
@@ -108,6 +110,8 @@ namespace Aevareth.Adventure
         // Separate from the single/party checkpoint format; zero is a legacy level-derived form.
         public int formVersion,playerStage,enemyStage;
         public int strategy,difficultyTier;
+        public int divineCaptureFailures;
+        public int endlessChallenge;
         public float captureResistance=1;
         public BattleStatsSnapshot playerStats,enemyStats;
         public CombatRuleSnapshot rules;
@@ -122,6 +126,8 @@ namespace Aevareth.Adventure
         public BattleEnemyFighterSnapshot[] enemyTeam;
         public int activeEnemyIndex;
         public bool IsValid => (version==1||version==2||version==3)&&ValidStage(playerStage)&&ValidStage(enemyStage)&&
+            divineCaptureFailures>=0&&divineCaptureFailures<=WorldProgress.MaximumDivineCaptureFailures&&
+            endlessChallenge>=0&&endlessChallenge<=(int)EndlessChallengeKind.Precision&&
             (version==1||(strategy>=0&&strategy<=4&&difficultyTier>=0&&difficultyTier<=5&&!float.IsNaN(captureResistance)&&!float.IsInfinity(captureResistance)&&captureResistance>=0&&captureResistance<=3&&playerStats!=null&&playerStats.IsValid&&enemyStats!=null&&enemyStats.IsValid&&rules!=null&&rules.IsValid))&&randomPosition>=0&&randomPosition<=1000000&&turn>=0&&playerLevel>=1&&playerLevel<=100&&enemyLevel>=1&&enemyLevel<=100&&enemySkillSeed>=0&&
             player!=null&&player.Valid(version==3&&needsPlayerReplacement)&&enemy!=null&&enemy.IsValid&&
             ValidMoves(playerMoves,0)&&playerMoves.Length>0&&ValidMoves(enemyMoves,0)&&
@@ -388,7 +394,7 @@ namespace Aevareth.Adventure
             ActivePlayerIndex=source.ActivePlayerIndex;NeedsPlayerReplacement=source.NeedsPlayerReplacement;_enemyPoisonOwnerIndex=source._enemyPoisonOwnerIndex;
             _enemyTeam=source._enemyTeam;_enemyDefinition=source._enemyDefinition;ActiveEnemyIndex=source.ActiveEnemyIndex;
             EnemyLevel=source.EnemyLevel;EnemyStage=source.EnemyStage;EnemySkillSeed=source.EnemySkillSeed;Strategy=source.Strategy;DifficultyTier=source.DifficultyTier;
-            CaptureResistance=source.CaptureResistance;_enemySkills=source._enemySkills;
+            CaptureResistance=source.CaptureResistance;DivineCaptureFailures=source.DivineCaptureFailures;Challenge=source.Challenge;_enemySkills=source._enemySkills;
             LastEnemyReplaced=source.LastEnemyReplaced;LastDefeatedEnemy=source.LastDefeatedEnemy;_lastEnemyPoisonOwnerIndex=source._lastEnemyPoisonOwnerIndex;
             IsOver=source.IsOver;Victory=source.Victory;Captured=source.Captured;LastMessage=source.LastMessage;TurnNumber=source.TurnNumber;
             EnemyIntent=source.EnemyIntent;EnemyIntentSkill=source.EnemyIntentSkill;LastPlayerSkill=source.LastPlayerSkill;LastEnemySkill=source.LastEnemySkill;
@@ -408,7 +414,7 @@ namespace Aevareth.Adventure
             var snapshot=new BattleSnapshot{seed=_random.Seed,randomPosition=_random.Position,turn=TurnNumber,playerLevel=PlayerLevel,enemyLevel=EnemyLevel,enemySkillSeed=EnemySkillSeed,
                 formVersion=1,playerStage=PlayerStage,enemyStage=EnemyStage,
                 trainer=_isTrainer,message=LastMessage,player=SnapshotFighter(_player),enemy=SnapshotFighter(_enemy),
-                strategy=(int)Strategy,difficultyTier=DifficultyTier,captureResistance=CaptureResistance,
+                strategy=(int)Strategy,difficultyTier=DifficultyTier,captureResistance=CaptureResistance,divineCaptureFailures=DivineCaptureFailures,endlessChallenge=(int)Challenge,
                 playerStats=BattleStatsSnapshot.From(_player.Stats),enemyStats=BattleStatsSnapshot.From(_enemy.Stats),rules=_rules.Copy(),
                 playerMoves=SnapshotMoves(Skills,_playerUses),enemyMoves=SnapshotMoves(_enemySkills,_enemyUses)};
             if(_playerParty!=null)
@@ -455,6 +461,8 @@ namespace Aevareth.Adventure
             RestoreFighter(state.player,battle._player);RestoreFighter(state.enemy,battle._enemy);
             RestoreMoves(state.playerMoves,battle.Skills,battle._playerUses);RestoreMoves(state.enemyMoves,battle._enemySkills,battle._enemyUses);
             battle._random=BattleRandom.Restore(state.seed,state.randomPosition);battle.TurnNumber=state.turn;battle.LastMessage=state.message;
+            battle.SetDivineCaptureFailures(state.divineCaptureFailures);
+            battle.Challenge=(EndlessChallengeKind)state.endlessChallenge;
             battle.SnapshotPlayerPhase();battle.PlanEnemyIntent();return battle;
         }
         internal static BattleState RestorePartySnapshot(BattleSnapshot state,MonsterDefinition enemy,IReadOnlyList<MonsterDefinition> definitions)
@@ -519,6 +527,8 @@ namespace Aevareth.Adventure
                 battle.ActivateEnemyFighter(state.activeEnemyIndex);
             }
             battle._random=BattleRandom.Restore(state.seed,state.randomPosition);battle.TurnNumber=state.turn;battle.LastMessage=state.message;
+            battle.SetDivineCaptureFailures(state.divineCaptureFailures);
+            battle.Challenge=(EndlessChallengeKind)state.endlessChallenge;
             battle.SnapshotPlayerPhase();battle.PlanEnemyIntent();return battle;
         }
         private static IReadOnlyList<BattleSkill> SavedSkills(BattleMoveSnapshot[] saved,MonsterDefinition monster,int level,MonsterStats stats)

@@ -7,14 +7,7 @@ namespace Aevareth.Adventure
     public sealed partial class WorldSession
     {
         public const int PartyCapacity = 4;
-#if AEVARETH_ANDROID_CHEAT_TEST
-        // All 80 species are preloaded in the separate Android test APK.
         public const int CollectionCapacity = 1000;
-        public const int ElementCollectionCapacity = 1000;
-#else
-        public const int CollectionCapacity = 50;
-        public const int ElementCollectionCapacity = 5;
-#endif
         private MonsterDefinition[] _battleCollectionCatalog;
 
         private static bool IsRetiredMonster(string id, MonsterDefinition[] catalog) =>
@@ -140,8 +133,11 @@ namespace Aevareth.Adventure
             { LastError = "Your starter companion cannot be released."; return false; }
             if (HasPendingProgressionFor(monsterId))
             { LastError = "Finish this companion's progression before releasing it."; return false; }
-            if (!WasCaptured(monsterId) || !GetOwnedMonsters(starterId, catalog).Any(monster => monster.Id == monsterId))
+            var ownedMonster = GetOwnedMonsters(starterId, catalog).FirstOrDefault(monster => monster.Id == monsterId);
+            if (!WasCaptured(monsterId) || ownedMonster == null)
             { LastError = "Choose an owned companion from your collection."; return false; }
+            if (ownedMonster.Kind == MonsterKind.Divine)
+            { LastError = "Divine companions cannot be released. Unequip this companion to keep it in your collection."; return false; }
             var ids = GetPartyIds(starterId, catalog);
             if (ids.Count == 0)
             { LastError = "A saved party companion is unavailable. Your party has been preserved."; return false; }
@@ -192,17 +188,7 @@ namespace Aevareth.Adventure
                 if (!IsRetiredMonster(id, catalog)) ids.Add(id);
             if (ids.Contains(candidate.Id)) return string.Empty;
             if (ids.Count >= CollectionCapacity) return "Your monster collection is full.";
-            var byId = new Dictionary<string, MonsterDefinition>(StringComparer.Ordinal);
-            if (catalog != null) foreach (var monster in catalog)
-                if (monster != null && ValidMonsterId(monster.Id) && !byId.ContainsKey(monster.Id)) byId.Add(monster.Id, monster);
-            int sameElement = 0;
-            foreach (string id in ids)
-            {
-                // Unknown legacy entries count conservatively so they cannot bypass the cap.
-                if (!byId.TryGetValue(id, out var owned) || !Elements.IsValid(owned.Element) || owned.Element == candidate.Element)
-                    sameElement++;
-            }
-            return sameElement >= ElementCollectionCapacity ? "You already own five monsters of this element." : string.Empty;
+            return string.Empty;
         }
 
         private static MonsterDefinition[] CollectionCatalogFromMaps(MapDefinition[] maps, MonsterDefinition candidate)

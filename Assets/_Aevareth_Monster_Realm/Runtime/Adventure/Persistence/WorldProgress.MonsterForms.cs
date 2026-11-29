@@ -21,7 +21,27 @@ namespace Aevareth.Adventure
             // A captured form keeps its identity; each later earned level can advance at most one form.
             int stage = Math.Max(anchor.stage, Math.Min(eligibleStage,
                 anchor.stage + Math.Max(0, currentLevel - anchor.level)));
+            // Legacy level-derived anchors may belong to species with fewer than three authored forms.
+            stage = Math.Min(stage, Math.Max(1, Math.Min(MonsterGrowth.MaxEvolutionStage, monster.EvolutionFront?.Length ?? 1)));
             return monster.ResolveCompanionEvolutionStage(currentLevel, stage);
+        }
+
+        /// <summary>Freeze forms earned under the earlier 10/20 thresholds before applying the 15/40 curve.</summary>
+        internal void MigrateLegacyEvolutionStages()
+        {
+            // Released companions retain experience and form records; they must keep their earned form on reacquisition.
+            var ids = new HashSet<string>(_monsterExperience.Keys, StringComparer.Ordinal);
+            ids.UnionWith(_monsterForms.Keys);
+            foreach (string id in ids)
+            {
+                int level = GetMonsterLevel(id);
+                int eligible = MonsterGrowth.LegacyEvolutionStageForLevel(level);
+                int stage = eligible;
+                if (_monsterForms.TryGetValue(id, out var anchor))
+                    stage = Math.Max(anchor.stage, Math.Min(eligible, anchor.stage + Math.Max(0, level - anchor.level)));
+                _monsterForms[id] = new MonsterFormAnchor
+                    { monsterId = id, stage = Math.Min(MonsterGrowth.MaxEvolutionStage, stage), level = level };
+            }
         }
 
         internal void SetCapturedMonsterForm(MonsterDefinition monster, int stage, int actualAcquiredLevel)

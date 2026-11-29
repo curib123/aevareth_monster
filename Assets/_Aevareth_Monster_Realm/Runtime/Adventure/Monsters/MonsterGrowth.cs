@@ -21,12 +21,15 @@ namespace Aevareth.Adventure
             return Math.Min(Math.Max(1, stageCount), stage);
         }
 
+        // Save migration and the established stat-point budget retain the earlier earned milestones.
+        internal static int LegacyEvolutionStageForLevel(int level) => level >= 20 ? 3 : level >= 10 ? 2 : 1;
+
         public static int PointBudget(int level, int stageCount = 5)
         {
             int value = ClampLevel(level);
             var rules = GameBalance.Current;
-            // The removed forms' level milestones still contribute to the historical training budget.
-            int milestones = EvolutionStageForLevel(value) - 1;
+            // Visual evolution pacing must not take away either spent or unspent training points.
+            int milestones = LegacyEvolutionStageForLevel(value) - 1;
             if (value >= rules.TrainingBonusLevelOne) milestones++;
             if (value >= rules.TrainingBonusLevelTwo) milestones++;
             return value - 1 + 5 * Math.Min(Math.Max(1, stageCount) - 1, milestones);

@@ -471,9 +471,9 @@ namespace Aevareth.UI
             var reward=Row("Owned Codex Milestones",index++,1);float rewardTop=18;
             RowText("Codex Rewards Title",reward,"Bonded Codex milestones",ref rewardTop,42,true);
             int owned=_session.GetOwnedMonsters(_starter,_monsters).Count;
-            RowText("Codex Rewards Progress",reward,owned+" species bonded \u00b7 Milestones: 10, 25, 50",ref rewardTop,36);
-            bool claimable=false;int nextMilestone=0;foreach(int threshold in new[]{10,25,50})
-                if(!_session.Progress.HasCommerceClaim("codex-owned-"+threshold)){if(owned>=threshold)claimable=true;else if(nextMilestone==0)nextMilestone=threshold;}
+            RowText("Codex Rewards Progress",reward,owned+" families bonded",ref rewardTop,36);
+            bool claimable=false;int nextMilestone=0;foreach(var milestone in CodexMilestones.ForCatalog(_monsters))
+                if(!_session.Progress.HasCommerceClaim(milestone.ClaimId)){if(owned>=milestone.RequiredOwned)claimable=true;else if(nextMilestone==0||milestone.RequiredOwned<nextMilestone)nextMilestone=milestone.RequiredOwned;}
             var claim=CloneButton("Claim Codex Milestones",reward,claimable?"Claim rewards":nextMilestone>0?"Next reward: "+nextMilestone+" bonded":"All rewards claimed",_theme,0,0,1,1,ClaimCodex,true,42);
             claim.interactable=claimable;PlaceRow((RectTransform)claim.transform,rewardTop,144);FinishRow(reward,rewardTop+162);
         }

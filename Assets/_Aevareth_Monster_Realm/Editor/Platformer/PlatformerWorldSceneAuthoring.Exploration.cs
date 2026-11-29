@@ -115,8 +115,8 @@ namespace Aevareth.Editor
                     var node = new MapNodeDefinition { Id = "roaming-wild-" + (n + 1), Title = commons[n % commons.Length].DisplayName + " Habitat",
                         Trigger = NodeTrigger.Wild, AllowReplay = true, PrerequisiteNodeIds = new[] { milestone },
                         NeighborNodeIds = new[] { milestone }, WildPool = new[] { commons[n % commons.Length] },
-                        Level = n == 0 ? Math.Max(2, GameBalance.Current.CampaignMinimum(index)) : gate.Level,
-                        RewardCoins = 12 + index * 3, CaptureResistance = 1f };
+                        Level = n == 0 ? Math.Max(2, GameBalance.Current.CampaignMinimum(CampaignLevels.Chapter(map) - 1)) : gate.Level,
+                        RewardCoins = GameBalance.Current.CampaignCoins(CampaignLevels.Chapter(map), NodeTrigger.Wild), CaptureResistance = 1f };
                     AddExplorationNode(map, node);
                     float preferred = n < ExistingOptionalWildlifeCount ?
                         (n == 0 ? 3.5f : n == 3 ? Mathf.Lerp(west + 18f, -12f, .5f) : Mathf.Lerp(18f, east - 20f, .2f + n * .23f)) :
@@ -200,7 +200,7 @@ namespace Aevareth.Editor
                         Id = id, Title = native.DisplayName + " Habitat", Position = gate.Position, FieldPosition = gate.FieldPosition,
                         Trigger = NodeTrigger.Wild, AllowReplay = true, PrerequisiteNodeIds = new[] { gate.Id },
                         NeighborNodeIds = new[] { gate.Id }, WildPool = new[] { native }, Level = gate.Level,
-                        RewardCoins = 12 + index * 3, CaptureResistance = 1f
+                        RewardCoins = GameBalance.Current.CampaignCoins(CampaignLevels.Chapter(map), NodeTrigger.Wild), CaptureResistance = 1f
                     };
                     AddExplorationNode(map, node);
                     changed = true;
@@ -250,7 +250,7 @@ namespace Aevareth.Editor
                 node.WildPool == null || node.WildPool.Length != 1 || node.WildPool[0] != native || node.Level != gate.Level ||
                 node.PrerequisiteNodeIds == null || !node.PrerequisiteNodeIds.SequenceEqual(new[] { gate.Id }) ||
                 node.NeighborNodeIds == null || !node.NeighborNodeIds.SequenceEqual(new[] { gate.Id }) ||
-                node.RewardCoins != 12 + index * 3 || !Mathf.Approximately(node.CaptureResistance, 1f))
+                node.RewardCoins != GameBalance.Current.CampaignCoins(CampaignLevels.Chapter(map), NodeTrigger.Wild) || !Mathf.Approximately(node.CaptureResistance, 1f))
                 throw new InvalidOperationException("Preserve the existing authored wildlife node instead of rewriting it: " + node.Id);
         }
 

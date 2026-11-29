@@ -15,7 +15,8 @@ namespace Aevareth.Adventure
         private const int CampaignFoundationSaveVersion = 18;
         private const int MonsterFormSaveVersion = 19;
         private const int CampaignBossGateSaveVersion = 23;
-        public const int CurrentSaveVersion = 26;
+        private const int GameplayBalanceSaveVersion = 27;
+        public const int CurrentSaveVersion = 27;
 
         [Serializable]
         private sealed class ProgressData
@@ -34,6 +35,7 @@ namespace Aevareth.Adventure
             public ExperienceData[] monsterExperience;
             public MonsterFormAnchor[] monsterForms;
             public WildEncounterGenerationData[] wildEncounterGenerations;
+            public DivineCaptureFailureData[] divineCaptureFailures;
             public HealthData[] monsterHealth;
             public string[] farmSlots;
             public AllocationData[] statAllocations;
@@ -182,7 +184,8 @@ namespace Aevareth.Adventure
                     (data.version >= CampaignFoundationSaveVersion && !EndlessProgress.ValidSave(data.endless)) ||
                     (data.version >= MonsterFormSaveVersion &&
                         (!ValidMonsterForms(data.monsterForms, data.monsterExperience, sourceCurve) ||
-                         !ValidWildEncounterGenerations(data.wildEncounterGenerations))))
+                         !ValidWildEncounterGenerations(data.wildEncounterGenerations))) ||
+                    (data.version >= GameplayBalanceSaveVersion && !WorldProgress.ValidCaptureProtection(data.divineCaptureFailures)))
                     throw new InvalidDataException("The world progress format is invalid or unsupported.");
 
                 var positions = new List<KeyValuePair<string, string>>();
@@ -205,6 +208,7 @@ namespace Aevareth.Adventure
                     foreach (var form in data.monsterForms) form.stage = Math.Min(form.stage, MonsterGrowth.MaxEvolutionStage);
                 var pendingBattle = data.version >= 12 ? ReadPendingItemBattle(data) : null;
                 pendingBattle?.state.ClampRemovedForms();
+                if(data.version<GameplayBalanceSaveVersion && pendingBattle!=null)pendingBattle.legacyCampaignBalance=true;
                 Progress = new WorldProgress(data.currentMapId,
                     data.completedNodes ?? Array.Empty<string>(), data.storyFlags ?? Array.Empty<string>(),
                     data.capturedMonsterIds ?? Array.Empty<string>(), data.version >= 2 ? data.coins : 0, positions,
@@ -230,6 +234,8 @@ namespace Aevareth.Adventure
                     data.version >= MonsterFormSaveVersion ? data.monsterForms : null,
                     data.version >= MonsterFormSaveVersion ? data.wildEncounterGenerations : null);
                 Progress.Periodic = ReadPeriodic(data.periodicRewards);
+                if(data.version<GameplayBalanceSaveVersion)Progress.MigrateLegacyEvolutionStages();
+                if(data.version>=GameplayBalanceSaveVersion)Progress.InitializeCaptureProtection(data.divineCaptureFailures);
                 if (data.version >= 17) Progress.InitializeScenarios(data.scenarios);
                 if (data.version < 17) MigratePermanentRewardClaims(Progress);
                 if(data.version<=12)Progress.GrantStoryFlag("realm-expansion-legacy-cohort");
@@ -580,13 +586,12 @@ namespace Aevareth.Adventure
             MonsterDefinition[] pool = node.WildPool != null && node.WildPool.Length > 0 ? node.WildPool : map.EncounterPool;
             if (node.PracticeReserve && Progress.HasCompleted(map.Id, node.Id)) pool = map.EncounterPool;
             // All views and retries resolve the same individual, independent of a screen's transient seed.
-            seed = WildEncounterSeed(map, node, "species");
             if (pool == null || pool.Length == 0) throw new InvalidOperationException("The region needs a wild encounter pool.");
             foreach (MonsterDefinition monster in pool)
                 if (monster == null || !ValidMonsterId(monster.Id)) throw new InvalidOperationException("Every encounter pool entry needs a valid monster.");
             var available = Array.Exists(pool, monster => monster.IsRetired || monster.Kind != MonsterKind.Wild)
                 ? Array.FindAll(pool, monster => !monster.IsRetired && monster.Kind == MonsterKind.Wild) : pool;
-            return available.Length > 0 ? available[new System.Random(seed).Next(available.Length)] : null;
+            return BaggedWildSpecies(map,node,available);
         }
 
         private static bool IsStandaloneDivineChallenge(MapNodeDefinition node) =>
@@ -1094,9 +1099,9 @@ namespace Aevareth.Adventure
                 if (scenarioEncounter != null && rewardAllowed)
                     updated.AddCoins(scenarioEncounter.RespawnPolicy == ScenarioEncounterRespawnPolicy.RepeatableTraining &&
                         Progress.GetScenarioCounter("encounter-resolved:" + scenarioEncounter.Id) > 0
-                        ? GameBalance.Current.RepeatCoins(Encounter.IsTrainer, Encounter.Node.Trigger == NodeTrigger.Boss) : Math.Max(0, Encounter.Node.RewardCoins));
+                        ? RepeatEncounterCoins() : Math.Max(0, Encounter.Node.RewardCoins));
                 if (!endless && scenarioEncounter == null && rewardAllowed && !firstVictory && !terminalEncounter)
-                    updated.AddCoins(GameBalance.Current.RepeatCoins(Encounter.IsTrainer, Encounter.Node.Trigger == NodeTrigger.Boss));
+                    updated.AddCoins(RepeatEncounterCoins());
                 NodeStoryPhase phase = GetActiveStoryPhase(Encounter.Map, Encounter.Node);
                 if (endless) CompleteEndlessSlot(updated, Encounter.Map, Encounter.Node);
                 else if (scenarioEncounter != null) updated.CompleteScenarioLocation(Encounter.Map.Id, Encounter.Node.Id);
@@ -1228,6 +1233,14 @@ namespace Aevareth.Adventure
             return true;
         }
 
+        private int RepeatEncounterCoins()
+        {
+            int chapter=ScenarioCatalog.CampaignChapterIndex(Encounter.Map.Id)+1;
+            return chapter>=1&&chapter<=GameBalance.CampaignChapterCount ?
+                GameBalance.Current.CampaignCoins(chapter,Encounter.Node.Trigger) :
+                GameBalance.Current.RepeatCoins(Encounter.IsTrainer,Encounter.Node.Trigger==NodeTrigger.Boss);
+        }
+
         private bool IsValidPendingEncounter()
         {
             return Encounter != null && Encounter.Map != null && !string.IsNullOrWhiteSpace(Encounter.Map.Id) &&
@@ -1308,6 +1321,7 @@ namespace Aevareth.Adventure
                     monsterExperience = ToExperience(progress.MonsterExperience),
                     monsterForms = new List<MonsterFormAnchor>(progress.MonsterForms).ToArray(),
                     wildEncounterGenerations = new List<WildEncounterGenerationData>(progress.WildEncounterGenerations).ToArray(),
+                    divineCaptureFailures = new List<DivineCaptureFailureData>(progress.DivineCaptureFailures).ToArray(),
                     monsterHealth = ToHealth(progress),
                     farmSlots = progress.CopyFarmSlots(),
                     statAllocations = ToAllocations(progress),

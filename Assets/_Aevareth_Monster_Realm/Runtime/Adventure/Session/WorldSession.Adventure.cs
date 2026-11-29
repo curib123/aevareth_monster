@@ -305,13 +305,14 @@ namespace Aevareth.Adventure
         {
             if(!CanManageCommerce()||commerce==null||!commerce.IsValid)return false;
             const string operation="adventure-codex-rewards";if(!CheckCommerceReceipt(transactionId,operation,out bool done))return false;if(done)return true;
-            int count=GetOwnedMonsters(starterId,monsters).Count;var updated=Progress.Copy();int[] thresholds={10,25,50};
+            int count=GetOwnedMonsters(starterId,monsters).Count;var updated=Progress.Copy();
             var coins=GameBalance.Current.CodexRewardCoins;var prisms=GameBalance.Current.CodexRewardPrisms;var crystals=GameBalance.Current.CodexRewardCrystals;
-            for(int i=0;i<thresholds.Length;i++)if(count>=thresholds[i]&&!updated.HasCommerceClaim("codex-owned-"+thresholds[i]))
+            foreach(var milestone in CodexMilestones.ForCatalog(monsters))if(count>=milestone.RequiredOwned&&!updated.HasCommerceClaim(milestone.ClaimId))
             {
+                int i=milestone.RewardIndex;
                 updated.AddCoins(coins[i]);updated.AddCrystals(crystals[i]);
                 for(int j=0;j<prisms[i];j++)if(!updated.ChangeItem(ItemIds.Prism(Elements.All[j%Elements.All.Count]),1))return CommerceFail("Make room for your Codex reward, then claim again.");
-                updated.ClaimCommerce("codex-owned-"+thresholds[i]);updated.GrantStoryFlag("adventure-codex-"+thresholds[i]);
+                updated.ClaimCommerce(milestone.ClaimId);updated.GrantStoryFlag("adventure-"+milestone.ClaimId.Replace("-owned-","-"));
             }
             updated.RecordCommerceReceipt(transactionId,operation);return CommitCommerce(updated);
         }

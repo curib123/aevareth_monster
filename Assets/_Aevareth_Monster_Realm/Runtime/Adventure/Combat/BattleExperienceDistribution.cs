@@ -2,9 +2,11 @@
 
 namespace Aevareth.Adventure
 {
-    /// <summary>Splits one existing encounter reward among companions with meaningful battle outcomes.</summary>
+    /// <summary>Shares one fixed reward: 40% for the party and 60% for meaningful battle outcomes.</summary>
     public static class BattleExperienceDistribution
     {
+        public const int SharedPartyPercent = 40;
+
         internal static int EncounterReward(BattleState battle, NodeTrigger trigger, bool repeat = false)
         {
             if (!battle.Victory || (trigger != NodeTrigger.Wild && trigger != NodeTrigger.Trainer && trigger != NodeTrigger.Boss))
@@ -36,7 +38,8 @@ namespace Aevareth.Adventure
             if (reward <= 0) return result;
             if (!battle.HasTrackedPlayerParty)
             {
-                if (result.Length > 0 && progress.GetMonsterExperience(battle.GetPartyMember(0).Id) < MonsterGrowth.MaxExperience)
+                if (result.Length > 0 && battle.GetPartyMember(0).Level < MonsterGrowth.MaxLevel &&
+                    progress.GetMonsterExperience(battle.GetPartyMember(0).Id) < MonsterGrowth.MaxExperience)
                     result[0] = Math.Min(reward, MonsterGrowth.MaxExperience - progress.GetMonsterExperience(battle.GetPartyMember(0).Id));
                 return result;
             }
@@ -44,25 +47,45 @@ namespace Aevareth.Adventure
             for (int i = 0; i < battle.EnemyTeamCount; i++)
                 encounterHealth = Math.Min(1000000L, encounterHealth + Math.Max(0, battle.GetEnemyTeamMember(i).MaxHp));
             encounterHealth = Math.Max(1, encounterHealth);
-            var weights = new long[result.Length];
+            var sharedWeights = new long[result.Length];
+            var contributionWeights = new long[result.Length];
             var capacity = new int[result.Length];
+            int highestLevel = 1;
+            for (int i = 0; i < result.Length; i++)
+                highestLevel = Math.Max(highestLevel, battle.GetPartyMember(i).Level);
             for (int i = 0; i < result.Length; i++)
             {
                 var member = battle.GetPartyMember(i);
+                int experience = progress.GetMonsterExperience(member.Id);
+                if (member.Level >= MonsterGrowth.MaxLevel || experience >= MonsterGrowth.MaxExperience) continue;
+                capacity[i] = MonsterGrowth.MaxExperience - experience;
+                // Catch-up changes shares within the pool, never the reward itself. Frozen battle levels also make
+                // an interrupted encounter reproducible. The +10 softens early gaps; no member gets over 2x weight.
+                int catchUpWeight = Math.Min(200, (highestLevel + 10) * 100 / (Math.Max(1, member.Level) + 10));
+                sharedWeights[i] = catchUpWeight;
                 var contribution = battle.GetPartyContribution(i);
                 long health = Math.Max(1, Math.Min(1000000, member.MaxHp));
                 long defended = (long)contribution.DamageReceived + contribution.ShieldAbsorbed;
-                // Taking a substantial hit is a real defensive contribution; trivial switch-ins are not.
-                if ((contribution.MeaningfulActions <= 0 && defended < Math.Max(1, (health + 3) / 4)) ||
-                    progress.GetMonsterExperience(member.Id) >= MonsterGrowth.MaxExperience) continue;
-                capacity[i] = MonsterGrowth.MaxExperience - progress.GetMonsterExperience(member.Id);
+                // Inactive companions still receive the party share. Substantial hits, rather than trivial
+                // switch-ins, qualify a defender for the additional contribution share.
+                if (contribution.MeaningfulActions <= 0 && defended < Math.Max(1, (health + 3) / 4)) continue;
                 long damage = Math.Min(encounterHealth, (long)contribution.DamageDealt + contribution.DamageToShield);
                 long defence = Math.Min(health, defended);
                 long healing = Math.Min(health, contribution.HealingPerformed);
                 long support = Math.Min(3, contribution.SupportActions) * Math.Max(1, encounterHealth / 4);
                 // Defensive and healing credit is bounded per fighter to prevent stalling for EXP.
-                weights[i] = Math.Max(1, damage * 4 + defence * 2 + healing * 3 + support * 4);
+                contributionWeights[i] = Math.Max(1, damage * 4 + defence * 2 + healing * 3 + support * 4) * catchUpWeight;
             }
+            int sharedReward = (int)((long)reward * SharedPartyPercent / 100);
+            int remaining = Distribute(sharedReward, sharedWeights, capacity, result);
+            remaining += Distribute(reward - sharedReward, contributionWeights, capacity, result);
+            // Capped contributors (or a victory without a recorded action) cannot strand the remaining reward.
+            Distribute(remaining, sharedWeights, capacity, result);
+            return result;
+        }
+
+        private static int Distribute(int reward, long[] weights, int[] capacity, int[] result)
+        {
             var remainders = new long[result.Length];
             int remaining = reward;
             while (remaining > 0)
@@ -91,7 +114,7 @@ namespace Aevareth.Adventure
                 }
                 if (granted == 0) break;
             }
-            return result;
+            return remaining;
         }
     }
 }

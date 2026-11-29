@@ -108,7 +108,7 @@ namespace Aevareth.UI
             if(_partyToggleIcon!=null)_partyToggleIcon.sprite=equipped?_partyUnequipIcon:_partyEquipIcon;
             if (_wakeDetail != null) _wakeDetail.gameObject.SetActive(sleeping && !_monsterSession.IsMonsterRecoveringFromFaint(_entry.Monster));
             if (_leadDetail != null) _leadDetail.gameObject.SetActive(equipped && !sleeping && _monsterSession.GetActiveMonster(_monsterStarter, _catalog)?.Id != _entry.Id);
-            if (_collectionRemoveButton != null) _collectionRemoveButton.gameObject.SetActive(_entry.Id != _monsterStarter &&
+            if (_collectionRemoveButton != null) _collectionRemoveButton.gameObject.SetActive(_entry.Id != _monsterStarter && _entry.Monster.Kind != MonsterKind.Divine &&
                 (!equipped || party.Count > 1) && !_monsterSession.HasPendingProgressionFor(_entry.Id));
             if(_partyNotice!=null)_partyNotice.gameObject.SetActive(!string.IsNullOrEmpty(_partyNotice.text));
         }

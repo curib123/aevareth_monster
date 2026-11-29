@@ -148,7 +148,9 @@ namespace Aevareth.Editor
                         var position = new Vector2(habitatX[i] / passageX, .5f);
                         node = new MapNodeDefinition { Id = habitatIds[i], Position = position, FieldPosition = position,
                             EventId = id + "/" + habitatIds[i], Trigger = NodeTrigger.Wild, AllowReplay = true,
-                            StandaloneWildEncounter = true, WildPool = new[] { monster }, Level = firstLevel + i };
+                            StandaloneWildEncounter = true, WildPool = new[] { monster },
+                            Level = GameBalance.Current.CampaignEncounterLevel(CampaignLevels.Chapter(map), NodeTrigger.Wild, i),
+                            RewardCoins = GameBalance.Current.CampaignCoins(CampaignLevels.Chapter(map), NodeTrigger.Wild) };
                         map.Nodes = map.Nodes.Append(node).ToArray();
                         mapChanged = true;
                     }

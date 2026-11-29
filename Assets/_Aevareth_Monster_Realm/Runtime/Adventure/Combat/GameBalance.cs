@@ -41,6 +41,7 @@ namespace Aevareth.Adventure
     public sealed class GameBalance : ScriptableObject
     {
         public const string ResourcePath="Aevareth/Adventure/GameBalance";
+        public const int CampaignChapterCount = 24;
         private static GameBalance _current;
         public static GameBalance Current
         {
@@ -81,8 +82,8 @@ namespace Aevareth.Adventure
         [Tooltip("Balanced tier-zero opponents taper toward full stats over these first levels. Zero disables the allowance.")]
         [Range(0, 10)] public int OpeningEnemyGraceLevels=5;
         [Range(0, 10)] public int OpeningEnemyHpPenaltyPerLevel=5, OpeningEnemyOffencePenaltyPerLevel=8, OpeningEnemyDefencePenaltyPerLevel=3;
-        public int[] CampaignMinimumLevels={1,12,22,32,42,52,62,72,82,92};
-        public int[] CampaignMaximumLevels={12,22,32,42,52,62,72,82,92,99};
+        public int[] CampaignMinimumLevels = DefaultCampaignLevels(false);
+        public int[] CampaignMaximumLevels = DefaultCampaignLevels(true);
         [Header("Course population")]
         [Tooltip("Physical gameplay slots by Atlas chapter. Intermediate chapters are interpolated.")]
         public CampaignPopulationTarget[] CampaignPopulationTargets =
@@ -120,6 +121,8 @@ namespace Aevareth.Adventure
         public double CaptureBase=.28,CaptureHpBonus=.50,CaptureMatchMultiplier=1.22,CaptureResistancePenalty=.12;
         public double CaptureMinimum=.05,CaptureMaximum=.95;
         public int FreePrismFloor=3,PrismPrice=30,RepeatWildCoins=12,RepeatTrainerCoins=22,RepeatBossCoins=40;
+        [Tooltip("Additional battle coins per campaign chapter after the first; applies to ordinary first wins and replays.")]
+        public int CampaignWildCoinStep=2,CampaignTrainerCoinStep=4,CampaignBossCoinStep=8;
         [Tooltip("Crystal price of the Aegis Elixir (Shield 30% of max HP for 5 turns).")]
         public int AegisElixirPrice=8;
         [Tooltip("Most of any one item the bag can carry. Larger stacks from older saves are kept but cannot grow.")]
@@ -128,19 +131,19 @@ namespace Aevareth.Adventure
         public int GuardianPrismReward=1, LanternTonicReward=1, LanternVialReward=1;
         [Tooltip("Crystals granted once for the lanterns-beacon-restored story milestone.")]
         public int LanternCrystalReward=5;
-        [Tooltip("Coin rewards for the existing 10, 25, and 50 companion milestones.")]
-        public int[] CodexRewardCoins={100,250,500};
-        [Tooltip("Prisms distributed across elements for the existing 10, 25, and 50 companion milestones.")]
-        public int[] CodexRewardPrisms={5,10,20};
-        [Tooltip("Crystal rewards for the existing 10, 25, and 50 companion milestones.")]
-        public int[] CodexRewardCrystals={3,5,10};
+        [Tooltip("Coin rewards for 10, 25, 50, 75, 100, 125, 150 companions and the complete active collection.")]
+        public int[] CodexRewardCoins={100,250,500,750,1000,1500,2000,3000};
+        [Tooltip("Prisms distributed across elements for the eight companion milestones.")]
+        public int[] CodexRewardPrisms={5,10,20,25,30,35,40,50};
+        [Tooltip("Crystal rewards for the eight companion milestones.")]
+        public int[] CodexRewardCrystals={3,5,10,15,20,25,30,50};
         [Header("Adventure challenge Crystal rewards")]
         [Tooltip("Crystals for defeating a Champion, Legendary or Superboss challenge. Tower-floor-only fights grant none, so the reward stays meaningfully rare.")]
         public int ChampionChallengeCrystalReward=3, LegendaryChallengeCrystalReward=5, SuperbossChallengeCrystalReward=8;
         [Header("World completion rewards")]
         [Tooltip("Crystals granted once for a world's boss victory and all required gameplay objectives.")]
         public int WorldCompletionCrystalReward=20;
-        public int EvolutionTwo=10,EvolutionThree=20;
+        public int EvolutionTwo=15,EvolutionThree=40;
         [FormerlySerializedAs("EvolutionFour")] public int TrainingBonusLevelOne=40;
         [FormerlySerializedAs("EvolutionFive")] public int TrainingBonusLevelTwo=80;
         [Tooltip("Wild form weights for stages 1 to 3. Stages above the individual's level are excluded. Habitat overrides live on the map node.")]
@@ -169,6 +172,7 @@ namespace Aevareth.Adventure
             Finite(CaptureMatchMultiplier)&&CaptureMatchMultiplier>=1&&CaptureMatchMultiplier<=3&&
             Finite(CaptureResistancePenalty)&&CaptureResistancePenalty>=0&&CaptureResistancePenalty<=1&&Finite(CaptureMinimum)&&Finite(CaptureMaximum)&&CaptureMinimum>0&&CaptureMaximum<1&&CaptureMaximum>=CaptureMinimum&&
             FreePrismFloor>=1&&FreePrismFloor<=10&&PrismPrice>0&&RepeatWildCoins>=0&&RepeatTrainerCoins>=RepeatWildCoins&&RepeatBossCoins>=RepeatTrainerCoins&&MaxItemStack>=1&&MaxItemStack<=9999&&
+            CampaignWildCoinStep>=0&&CampaignWildCoinStep<=100&&CampaignTrainerCoinStep>=CampaignWildCoinStep&&CampaignTrainerCoinStep<=100&&CampaignBossCoinStep>=CampaignTrainerCoinStep&&CampaignBossCoinStep<=100&&
             AegisElixirPrice>0&&AegisElixirPrice<=1000&&
             GuardianPrismReward>=0&&GuardianPrismReward<=1000&&LanternTonicReward>=0&&LanternTonicReward<=1000&&LanternVialReward>=0&&LanternVialReward<=1000&&
             LanternCrystalReward>=0&&LanternCrystalReward<=1000&&
@@ -176,7 +180,7 @@ namespace Aevareth.Adventure
             ChampionChallengeCrystalReward>=0&&ChampionChallengeCrystalReward<=1000&&LegendaryChallengeCrystalReward>=ChampionChallengeCrystalReward&&LegendaryChallengeCrystalReward<=1000&&
             SuperbossChallengeCrystalReward>=LegendaryChallengeCrystalReward&&SuperbossChallengeCrystalReward<=1000&&
             WorldCompletionCrystalReward>=0&&WorldCompletionCrystalReward<=1000&&
-            EvolutionTwo>=2&&EvolutionThree>EvolutionTwo&&TrainingBonusLevelOne>EvolutionThree&&TrainingBonusLevelTwo>TrainingBonusLevelOne&&TrainingBonusLevelTwo<=100&&
+            EvolutionTwo>=2&&EvolutionThree>EvolutionTwo&&EvolutionThree<=MonsterGrowth.MaxLevel&&TrainingBonusLevelOne>20&&TrainingBonusLevelTwo>TrainingBonusLevelOne&&TrainingBonusLevelTwo<=100&&
             ValidWildEvolutionWeights(WildEvolutionStageWeights)&&ValidPostgameLevelBands()&&PostgameInvasionCycles>=0&&
             PostgameCoinsPerDifficultyTier>=0&&PostgameCoinsPerDifficultyTier<=100;
 
@@ -207,8 +211,39 @@ namespace Aevareth.Adventure
             foreach (int weight in weights) if (weight < 0 || weight > 10000) return false;
             return true;
         }
-        public int CampaignMinimum(int world)=>CampaignMinimumLevels[Math.Max(0,Math.Min(9,world))];
-        public int CampaignMaximum(int world)=>CampaignMaximumLevels[Math.Max(0,Math.Min(9,world))];
+        private static int[] DefaultCampaignLevels(bool maximum)
+        {
+            var levels = new int[CampaignChapterCount];
+            for (int world = 0; world < levels.Length; world++)
+            {
+                int boss = 12 + (int)Math.Round(88.0 * world / (CampaignChapterCount - 1), MidpointRounding.AwayFromZero);
+                levels[world] = maximum ? boss : world == 0 ? 1 : Math.Max(1, boss - 8);
+            }
+            return levels;
+        }
+
+        // World-index access is retained for existing callers. Chapter-facing APIs below are one-based.
+        public int CampaignMinimum(int world)=>CampaignMinimumLevels[Math.Max(0,Math.Min(CampaignMinimumLevels.Length-1,world))];
+        public int CampaignMaximum(int world)=>CampaignMaximumLevels[Math.Max(0,Math.Min(CampaignMaximumLevels.Length-1,world))];
+        public int CampaignBossLevel(int chapter) => CampaignMaximum(Math.Max(1, chapter) - 1);
+
+        /// <summary>Shared level envelope for authored and newly generated campaign encounters.</summary>
+        public int CampaignEncounterLevel(int chapter, NodeTrigger trigger, int offset = 0, bool elite = false)
+        {
+            int boss = CampaignBossLevel(chapter);
+            if (trigger == NodeTrigger.Boss) return boss;
+            int minimum = trigger == NodeTrigger.Trainer ? boss - (elite ? 2 : 5) : CampaignMinimum(Math.Max(1, chapter) - 1);
+            int maximum = trigger == NodeTrigger.Trainer ? boss + (elite ? 2 : -1) : boss - 3;
+            return (int)Math.Max(1, Math.Min(Math.Min(MonsterGrowth.MaxLevel, maximum), (long)minimum + offset));
+        }
+
+        public int CampaignCoins(int chapter, NodeTrigger trigger)
+        {
+            int world = Math.Max(1, Math.Min(CampaignChapterCount, chapter)) - 1;
+            int coins = trigger == NodeTrigger.Boss ? RepeatBossCoins : trigger == NodeTrigger.Trainer ? RepeatTrainerCoins : RepeatWildCoins;
+            int step = trigger == NodeTrigger.Boss ? CampaignBossCoinStep : trigger == NodeTrigger.Trainer ? CampaignTrainerCoinStep : CampaignWildCoinStep;
+            return (int)Math.Min(int.MaxValue, coins + (long)world * step);
+        }
         public GameplayPopulation CampaignPopulationFor(int chapter, MapDefinition map)
         {
             if (map == null || chapter < 1) throw new ArgumentException("A population budget needs its map and Atlas chapter.");
@@ -246,8 +281,8 @@ namespace Aevareth.Adventure
             ? Math.Min(MonsterGrowth.MaxLevel - 1, CampaignMinimum(world + 1) + NextWorldArrivalOffset) : MonsterGrowth.MaxLevel - 1;
         private bool ValidCampaignRanges()
         {
-            if(CampaignMinimumLevels==null||CampaignMaximumLevels==null||CampaignMinimumLevels.Length!=10||CampaignMaximumLevels.Length!=10||CampaignMinimumLevels[0]!=1)return false;
-            for(int i=0;i<10;i++)if(CampaignMinimumLevels[i]<1||CampaignMaximumLevels[i]<CampaignMinimumLevels[i]||CampaignMaximumLevels[i]>100||i>0&&(CampaignMinimumLevels[i]<CampaignMinimumLevels[i-1]||CampaignMaximumLevels[i]<CampaignMaximumLevels[i-1]))return false;
+            if(CampaignMinimumLevels==null||CampaignMaximumLevels==null||CampaignMinimumLevels.Length!=CampaignChapterCount||CampaignMaximumLevels.Length!=CampaignChapterCount||CampaignMinimumLevels[0]!=1)return false;
+            for(int i=0;i<CampaignChapterCount;i++)if(CampaignMinimumLevels[i]<1||CampaignMaximumLevels[i]<CampaignMinimumLevels[i]||CampaignMaximumLevels[i]>100||i>0&&(CampaignMinimumLevels[i]<CampaignMinimumLevels[i-1]||CampaignMaximumLevels[i]<=CampaignMaximumLevels[i-1]))return false;
             return true;
         }
         private bool ValidExperienceMilestones()
@@ -264,7 +299,7 @@ namespace Aevareth.Adventure
         }
         private static bool ValidCodexRewards(int[] rewards,int maximum)
         {
-            if(rewards==null||rewards.Length!=3)return false;
+            if(rewards==null||rewards.Length!=8)return false;
             foreach(int reward in rewards)if(reward<0||reward>maximum)return false;
             return true;
         }

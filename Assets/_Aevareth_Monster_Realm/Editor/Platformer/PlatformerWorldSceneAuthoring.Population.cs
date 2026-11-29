@@ -383,9 +383,14 @@ namespace Aevareth.Editor
             var boss = map.Nodes.FirstOrDefault(node => node.Id == map.GuardianChallengeNodeId);
             int regionLevel = map.Nodes.FirstOrDefault(node => node.Id == "wild-meadow")?.Level ??
                 Math.Max(1, (boss?.Level ?? GameBalance.Current.CampaignMinimum(chapter - 1) + 8) - 8);
-            int baseline = saved.Where(IsOrdinaryWildSite).Select(node => node.Level).DefaultIfEmpty(regionLevel).Min();
+            int baseline = map.IsEndless || chapter == 1
+                ? saved.Where(IsOrdinaryWildSite).Select(node => node.Level).DefaultIfEmpty(regionLevel).Min()
+                : GameBalance.Current.CampaignMinimum(chapter - 1);
             var levels = slots.Where(slot => slot.Trigger == NodeTrigger.Wild && !slot.Divine)
-                .Select(slot => Mathf.Clamp(baseline + Math.Min(slot.Number - 1, chapter == 1 ? 2 : 8), 1, MonsterGrowth.MaxLevel)).ToArray();
+                .Select(slot => map.IsEndless
+                    ? Mathf.Clamp(baseline + Math.Min(slot.Number - 1, 8), 1, MonsterGrowth.MaxLevel)
+                    : chapter == 1 ? Math.Min(GameBalance.Current.CampaignBossLevel(chapter) - 3, baseline + Math.Min(slot.Number - 1, 2))
+                    : GameBalance.Current.CampaignEncounterLevel(chapter, NodeTrigger.Wild, slot.Number - 1)).ToArray();
             var coverage = PlanWildCoverage(roster, levels, saved.Where(IsOrdinaryWildSite));
             var economy = slots.Any(slot => slot.Trigger == NodeTrigger.Treasure)
                 ? TreasureRewardAuthoring.LoadWorldTable(map) : null;
@@ -432,12 +437,12 @@ namespace Aevareth.Editor
                     node.GuaranteedWildEvolutionStage = stage;
                     node.RespawnPolicy = chapter >= 4 && number % 5 == 0 ? WildRespawnPolicy.Cooldown : WildRespawnPolicy.Revisit;
                     if (node.RespawnPolicy == WildRespawnPolicy.Cooldown) node.RespawnCooldownSeconds = 120;
-                    node.RewardCoins = 8 + chapter * 2;
+                    node.RewardCoins = map.IsEndless ? 8 + chapter * 2 : GameBalance.Current.CampaignCoins(chapter, NodeTrigger.Wild);
                     if (!node.HasValidWildFormConfiguration) throw new InvalidOperationException("Invalid planned wild form: " + id);
                 }
                 else if (trigger == NodeTrigger.Trainer)
                 {
-                    ConfigureTrailTrainer(node, roster, baseline, chapter, number, map.Id == "eclipse-eternum" && number == 1);
+                    ConfigureTrailTrainer(node, roster, baseline, chapter, number, map.Id == "eclipse-eternum" && number == 1, map.IsEndless);
                     if (!node.TryGetTrainerTeam(out _, out string error)) throw new InvalidOperationException(id + ": " + error);
                 }
                 else if (trigger == NodeTrigger.Treasure)
@@ -517,11 +522,12 @@ namespace Aevareth.Editor
             node.Trigger == NodeTrigger.Wild && !node.RequiresCapture && node.FixedMonster?.Kind != MonsterKind.Divine;
 
         private static void ConfigureTrailTrainer(MapNodeDefinition node, MonsterDefinition[] roster, int baseline, int chapter, int number,
-            bool eclipseVanguard)
+            bool eclipseVanguard, bool endless)
         {
             bool repeatable = chapter >= 4 && number % 3 == 0;
             node.Title = repeatable ? "Sparring Trainer" : chapter >= 5 && number == 1 ? "Trail Captain" : "Trail Trainer";
-            node.Level = Mathf.Clamp(baseline + 2 + Math.Min(4, number / 3), 1, MonsterGrowth.MaxLevel);
+            node.Level = endless ? Mathf.Clamp(baseline + 2 + Math.Min(4, number / 3), 1, MonsterGrowth.MaxLevel)
+                : GameBalance.Current.CampaignEncounterLevel(chapter, NodeTrigger.Trainer, number / 3);
             if (eclipseVanguard)
             {
                 var counterparts = new[] { MapElement.Light, MapElement.Dark }.Select(element => CampaignAuthoringRoster()
@@ -533,14 +539,14 @@ namespace Aevareth.Editor
             node.TrainerTeam = Enumerable.Range(0, teamSize).Select(member => new TrainerTeamMember
             {
                 Monster = roster[(number - 1 + member) % roster.Length],
-                Level = Mathf.Clamp(node.Level + member, 1, MonsterGrowth.MaxLevel)
+                Level = Mathf.Clamp(node.Level + member, 1, endless ? MonsterGrowth.MaxLevel : GameBalance.Current.CampaignBossLevel(chapter) - 1)
             }).ToArray();
             node.TrainerMonster = node.TrainerTeam[0].Monster;
             node.Strategy = eclipseVanguard ? EnemyStrategy.Adaptive : chapter < 3 ? EnemyStrategy.Balanced : (EnemyStrategy)((chapter + number) % 5);
             node.DifficultyTier = Math.Min(3, (chapter - 1) / 6);
             node.AllowReplay = repeatable;
             node.RespawnPolicy = repeatable ? WildRespawnPolicy.RepeatableTraining : WildRespawnPolicy.Once;
-            node.RewardCoins = 18 + chapter * 2;
+            node.RewardCoins = endless ? 18 + chapter * 2 : GameBalance.Current.CampaignCoins(chapter, NodeTrigger.Trainer);
         }
 
         private static void ConfigureTrailChest(MapNodeDefinition node, MapDefinition map, GameplayPopulation target, int number)
