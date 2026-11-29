@@ -1,0 +1,40 @@
+name: GodMon gameplay regression checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  production-source:
+    name: Gameplay, saves and ads (source checks, not Unity)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate gameplay and combat transactions
+        run: dotnet run --project tools/tests/gameplay-domain/GameplayDomain.csproj --no-launch-profile
+      - name: Validate save failure recovery and backup retention
+        run: dotnet run --project tools/tests/save-domain/SaveDomain.csproj --no-launch-profile
+      - name: Validate development ad callback lifecycle
+        run: dotnet run --project tools/tests/advertising-domain/AdvertisingDomain.csproj --no-launch-profile
+      - name: Validate campaign assets
+        run: python tools/tests/validate_gameplay_assets.py
+      - name: Verify asset preflights reject broken references
+        run: python -m unittest discover -s tools/tests -p test_asset_preflights.py -v
