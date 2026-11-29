@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace Aevareth.Editor
 {
-    /// <summary>Explicit signed APK build entry point for the current project.</summary>
+    /// <summary>Explicit signed APK or Android App Bundle build entry point for the current project.</summary>
     public static class AndroidReleaseBuild
     {
         public static void Build()
@@ -21,11 +21,12 @@ namespace Aevareth.Editor
             string output = Path.GetFullPath(Required("AEVARETH_ANDROID_OUTPUT"));
             string receipt = Path.GetFullPath(Required("AEVARETH_ANDROID_RECEIPT"));
             string assets = Path.GetFullPath(Application.dataPath) + Path.DirectorySeparatorChar;
-            if (!output.EndsWith(".apk", StringComparison.OrdinalIgnoreCase) || File.Exists(output) ||
+            bool appBundle = output.EndsWith(".aab", StringComparison.OrdinalIgnoreCase);
+            if ((!appBundle && !output.EndsWith(".apk", StringComparison.OrdinalIgnoreCase)) || File.Exists(output) ||
                 output.StartsWith(assets, StringComparison.OrdinalIgnoreCase) ||
                 !receipt.EndsWith(".json", StringComparison.OrdinalIgnoreCase) || File.Exists(receipt) ||
                 receipt.StartsWith(assets, StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("Use new APK and receipt paths outside Assets.");
+                throw new InvalidOperationException("Use new APK or AAB and receipt paths outside Assets.");
 
             string keystore = Path.GetFullPath(Required("AEVARETH_ANDROID_KEYSTORE"));
             string alias = Required("AEVARETH_ANDROID_KEY_ALIAS");
@@ -68,7 +69,7 @@ namespace Aevareth.Editor
                 PlayerSettings.Android.keyaliasPass = password;
                 // Gradle failure diagnostics can include inherited process environment.
                 Environment.SetEnvironmentVariable("AEVARETH_ANDROID_KEY_PASSWORD", null, EnvironmentVariableTarget.Process);
-                EditorUserBuildSettings.buildAppBundle = false;
+                EditorUserBuildSettings.buildAppBundle = appBundle;
                 EditorUserBuildSettings.exportAsGoogleAndroidProject = false;
                 EditorUserBuildSettings.development = false;
                 EditorUserBuildSettings.allowDebugging = false;
@@ -90,11 +91,11 @@ namespace Aevareth.Editor
                     backend = PlayerSettings.GetScriptingBackend(NamedBuildTarget.Android).ToString(),
                     architectures = PlayerSettings.Android.targetArchitectures.ToString(),
                     applicationId = PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android),
-                    version = version, versionCode = versionCode, minSdk = 26, targetSdk = 36,
+                    version = version, versionCode = versionCode, minSdk = 26, targetSdk = 36, appBundle = appBundle,
                     graphicsApis = PlayerSettings.GetGraphicsAPIs(BuildTarget.Android).Select(api => api.ToString()).ToArray(),
                     scenes = scenes, developmentBuild = false, customSigning = true,
                     bytes = report.summary.totalSize, seconds = report.summary.totalTime.TotalSeconds,
-                    errors = report.summary.totalErrors, warnings = report.summary.totalWarnings, apk = output,
+                    errors = report.summary.totalErrors, warnings = report.summary.totalWarnings, apk = appBundle ? null : output, artifact = output,
                     messages = report.steps.SelectMany(step => step.messages)
                         .Where(message => message.type == LogType.Warning || message.type == LogType.Error || message.type == LogType.Exception)
                         .Select(message => message.type + ": " + (message.content ?? string.Empty).Replace(password, "[REDACTED]")).Distinct().ToArray()
@@ -176,9 +177,9 @@ namespace Aevareth.Editor
         [Serializable]
         private sealed class Receipt
         {
-            public string completedUtc, unity, platform, result, backend, architectures, applicationId, version, apk;
+            public string completedUtc, unity, platform, result, backend, architectures, applicationId, version, apk, artifact;
             public string[] scenes, graphicsApis, messages;
-            public bool developmentBuild, customSigning;
+            public bool developmentBuild, customSigning, appBundle;
             public ulong bytes;
             public double seconds;
             public int errors, warnings, versionCode, minSdk, targetSdk;
