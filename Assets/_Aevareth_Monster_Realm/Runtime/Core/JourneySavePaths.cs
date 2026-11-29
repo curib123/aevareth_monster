@@ -13,7 +13,36 @@ namespace Aevareth.Core
         internal const string LegacyDesktopCompany = "DefaultCompany";
 
 #if UNITY_EDITOR
-        private static readonly string Session = Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION");
+        private static readonly string Session = ReadSession();
+
+        private static string ReadSession()
+        {
+            string session = Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION");
+            if (!string.IsNullOrEmpty(session) || !Application.isBatchMode) return session;
+
+            // Hosted test runners can forward explicit CLI arguments without forwarding arbitrary environment variables.
+            session = ReadBatchSessionArgument(Environment.GetCommandLineArgs());
+            if (!string.IsNullOrEmpty(session))
+            {
+                ResolveDirectory(session); // Apply the same path and symlink checks before publishing the token.
+                Environment.SetEnvironmentVariable("AEVARETH_TEST_SESSION", session, EnvironmentVariableTarget.Process);
+            }
+            return session;
+        }
+
+        private static string ReadBatchSessionArgument(string[] arguments)
+        {
+            string session = null;
+            for (int i = 0; i < arguments.Length; i++)
+            {
+                if (arguments[i] != "-aevarethTestSession") continue;
+                if (session != null || i + 1 >= arguments.Length || string.IsNullOrEmpty(arguments[i + 1]) ||
+                    arguments[i + 1].StartsWith("-", StringComparison.Ordinal))
+                    throw new InvalidOperationException("Supply exactly one explicit -aevarethTestSession token.");
+                session = arguments[++i];
+            }
+            return session;
+        }
         public static bool IsTestSession => !string.IsNullOrEmpty(Session);
         public static string DirectoryPath { get; } = ResolveDirectory(Session);
 
