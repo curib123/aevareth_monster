@@ -1,0 +1,109 @@
+name: GodMon Unity validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Native validation scope
+        type: choice
+        options:
+          - focused
+          - full
+        default: focused
+  pull_request:
+    branches: [main]
+    paths:
+      - 'Assets/**'
+      - 'Packages/**'
+      - 'ProjectSettings/**'
+      - '.github/workflows/godmon-unity-validation.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: godmon-unity-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  editmode:
+    name: Native EditMode
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Check Unity activation configuration
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$UNITY_EMAIL" || -z "$UNITY_PASSWORD" || ( -z "$UNITY_LICENSE" && -z "$UNITY_SERIAL" ) ]]; then
+            echo "::error::Configure Unity activation secrets before native validation."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - name: Verify checked-out LFS objects
+        run: git lfs fsck --objects HEAD
+      - name: Run isolated EditMode tests
+        uses: game-ci/unity-test-runner@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        with:
+          unityVersion: auto
+          testMode: EditMode
+          artifactsPath: artifacts/editmode
+          customParameters: >-
+            -aevarethTestSession ci-${{ github.run_id }}-${{ github.run_attempt }}-edit
+            ${{ (github.event_name == 'workflow_dispatch' && inputs.suite == 'full') && '-testFilter .*' || '-testFilter Aevareth.Tests.EditMode.MonsterPartyTests;Aevareth.Tests.EditMode.AdvertisingTests;Aevareth.Tests.EditMode.AndroidReleaseBuildTests;Aevareth.Tests.EditMode.TestSessionStorageTests' }}
+      - name: Retain EditMode results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: GodMon-EditMode-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/editmode
+          if-no-files-found: warn
+          retention-days: 14
+
+  playmode:
+    name: Native PlayMode (full manual validation)
+    if: always() && !cancelled() && github.event_name == 'workflow_dispatch' && inputs.suite == 'full'
+    needs: editmode
+    # Preserve failure evidence from both suites, even if EditMode reports failures.
+    # Do not run a second Unity job concurrently against the same license.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - name: Verify checked-out LFS objects
+        run: git lfs fsck --objects HEAD
+      - name: Run isolated PlayMode tests
+        uses: game-ci/unity-test-runner@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        with:
+          unityVersion: auto
+          testMode: PlayMode
+          artifactsPath: artifacts/playmode
+          customParameters: -aevarethTestSession ci-${{ github.run_id }}-${{ github.run_attempt }}-play
+      - name: Retain PlayMode results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: GodMon-PlayMode-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/playmode
+          if-no-files-found: warn
+          retention-days: 14
