@@ -109,6 +109,49 @@ namespace Aevareth.Tests.EditMode
             Assert.That(PrismRules.Chance(MapElement.Grass, MapElement.Grass, 0, 100, 1f), Is.Zero);
         }
 
+        [TestCase(100, .01)] [TestCase(75, .03)] [TestCase(50, .05)]
+        [TestCase(25, .10)] [TestCase(10, .18)] [TestCase(1, .25)]
+        public void DivineCaptureCurveMatchesHealthAndPrism(int hp,double expected)
+        {
+            Assert.That(PrismRules.DivineChance(hp,100,true),Is.EqualTo(expected).Within(1e-9));
+            Assert.That(PrismRules.DivineChance(hp,100,false),Is.EqualTo(expected*.6).Within(1e-9));
+        }
+
+        [Test]
+        public void DivineCaptureOddsStayPositiveAndMonotonicUntilDefeat()
+        {
+            double previous=0;
+            for(int hp=1000;hp>=1;hp--)
+            {
+                double chance=PrismRules.DivineChance(hp,1000,true);
+                Assert.That(chance,Is.GreaterThanOrEqualTo(previous-1e-12).And.LessThanOrEqualTo(.25));
+                previous=chance;
+            }
+            Assert.That(PrismRules.DivineChance(0,100,true),Is.Zero);
+            Assert.That(PrismRules.DivineChance(101,100,true),Is.Zero);
+            Assert.That(PrismRules.DivineChance(1,0,true),Is.Zero);
+        }
+
+        [Test]
+        public void DivineBattleUsesActualSpeciesKindAndBlocksTrainerOrRetiredOpponents()
+        {
+            _enemy.Kind=MonsterKind.Wild;
+            var wild=new BattleState(_hero,_enemy,false,1,1,1,captureResistance:2f);
+            Assert.That(wild.PrismChance(_enemy.Element),Is.EqualTo(PrismRules.Chance(
+                _enemy.Element,_enemy.Element,wild.EnemyHp,wild.EnemyMaxHp,2f)));
+            _enemy.Kind=MonsterKind.Divine;
+            var divine=new BattleState(_hero,_enemy,false,1,1,1,captureResistance:2f);
+            var other=_enemy.Element==MapElement.Fire?MapElement.Grass:MapElement.Fire;
+            Assert.That(divine.PrismChance(_enemy.Element),Is.EqualTo(.01).Within(1e-9));
+            Assert.That(divine.PrismChance(other),Is.EqualTo(.006).Within(1e-9));
+            Assert.That(divine.CaptureChance,Is.EqualTo(.006).Within(1e-9));
+            var trainer=new BattleState(_hero,_enemy,true,1,1,1);
+            Assert.That(trainer.PrismChance(_enemy.Element),Is.Zero);
+            Assert.That(trainer.CaptureChance,Is.Zero);
+            _enemy.IsRetired=true;
+            Assert.That(divine.PrismChance(_enemy.Element),Is.Zero);
+        }
+
         [Test]
         public void LegacyCaptureRarityDoesNotChangeRestoredOdds()
         {
