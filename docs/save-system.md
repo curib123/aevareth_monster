@@ -223,6 +223,22 @@ Versions 1-3 load unchanged: already-complete journeys become `NotOffered` (Repl
 are streamed (8 MB cap) between the document URI and the app's private cache,
 which `SaveFileFlow` deletes afterwards. Errors never include file paths.
 
+Provider opening and file copying run on a worker thread; the main thread owns
+the final callback and Activity completion. Each request carries a unique ID,
+so an obsolete Activity result cannot complete a newer import or export. Unity
+passes the exact private-cache directory to Java; validation and cleanup use
+that same path rather than assuming Android and Unity cache APIs return identical
+paths.
+
+Failed, oversized, canceled and undeliverable imports delete their partial
+temporary files. Back or Activity destruction cancels the provider request,
+closes the active descriptor and interrupts the worker. A recreated Activity
+keeps a still-open SAF request; recreation during a copy cancels that copy so
+the player can retry. C# retains at most eight completed import previews,
+preserves owned files on duplicate callbacks, removes obsolete results and
+cleans abandoned picker files when its owner is created. Cleanup is restricted
+to picker-named files in the supplied private-cache directory.
+
 ## Re-authoring
 
 Menu: *Tools > Aevareth > Save Data*. Both commands are explicit, additive and
@@ -243,6 +259,12 @@ idempotent, and are meant for a closed batch Editor with
   temporary file I/O, fault injection and bounded-retention checks, plus actual
   `AppRoot` startup/reload authority with adapted Unity lifecycle methods. See the
   [save-domain README](../tools/tests/save-domain/README.md) for scope and limitations.
+* Actual-source picker checks:
+  `dotnet run --project tools/tests/save-picker-domain/SavePickerDomain.csproj --no-launch-profile`
+  and `python tools/tests/android-save-picker/run_tests.py`. The C# bridge runs with
+  Unity/JNI adapters, and the Java Activity runs with Android/Unity host adapters;
+  both use real temporary file I/O. They cover correlation, ownership, asynchronous
+  transfer, cancellation and cleanup, without claiming native Android execution.
 
 Not covered by automation: the Android Storage Access Framework dialogs
 (requires a device), and visual review on physical screens.
