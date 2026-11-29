@@ -174,8 +174,9 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
-        [Test]
-        public void OutputInsideAssetsIsRejectedWithoutChangingProjectSettings()
+        [TestCase(".apk")]
+        [TestCase(".aab")]
+        public void OutputInsideAssetsIsRejectedWithoutChangingProjectSettings(string extension)
         {
             ValidationSession.RequireSafeStorage();
             var before = new SettingsSnapshot();
@@ -188,7 +189,7 @@ namespace Aevareth.Tests.EditMode
             {
                 using (new EnvironmentScope(new Dictionary<string, string>
                 {
-                    ["AEVARETH_ANDROID_OUTPUT"] = Path.Combine(Application.dataPath, "invalid-" + token + ".apk"),
+                    ["AEVARETH_ANDROID_OUTPUT"] = Path.Combine(Application.dataPath, "invalid-" + token + extension),
                     ["AEVARETH_ANDROID_RECEIPT"] = Path.Combine(directory, "receipt-" + token + ".json"),
                     ["AEVARETH_ANDROID_KEYSTORE"] = fakeKey,
                     ["AEVARETH_ANDROID_KEY_ALIAS"] = "invalid-test-alias",
@@ -215,6 +216,7 @@ namespace Aevareth.Tests.EditMode
             var before = new SettingsSnapshot();
             UIOrientation orientation = PlayerSettings.defaultInterfaceOrientation;
             bool development = EditorUserBuildSettings.development;
+            bool bundle = EditorUserBuildSettings.buildAppBundle;
             try
             {
                 Action failAfterChanges = () =>
@@ -222,18 +224,21 @@ namespace Aevareth.Tests.EditMode
                     PlayerSettings.defaultInterfaceOrientation = orientation == UIOrientation.Portrait
                         ? UIOrientation.LandscapeLeft : UIOrientation.Portrait;
                     EditorUserBuildSettings.development = !development;
+                    EditorUserBuildSettings.buildAppBundle = !bundle;
                     throw new InvalidOperationException("Expected test failure");
                 };
                 var error = Assert.Throws<TargetInvocationException>(() =>
                     transaction.Invoke(null, new object[] { failAfterChanges }));
                 Assert.That(error.InnerException, Is.TypeOf<InvalidOperationException>());
                 Assert.That(error.InnerException.Message, Is.EqualTo("Expected test failure"));
+                Assert.That(EditorUserBuildSettings.buildAppBundle, Is.EqualTo(bundle));
                 before.AssertUnchanged();
             }
             finally
             {
                 PlayerSettings.defaultInterfaceOrientation = orientation;
                 EditorUserBuildSettings.development = development;
+                EditorUserBuildSettings.buildAppBundle = bundle;
             }
         }
 
