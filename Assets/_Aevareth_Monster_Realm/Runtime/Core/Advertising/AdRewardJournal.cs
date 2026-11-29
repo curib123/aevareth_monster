@@ -13,11 +13,11 @@ namespace Aevareth.Core.Advertising
         [Serializable] private sealed class ReceiptQueue { public List<Receipt> receipts = new List<Receipt>(); }
         private readonly string _path;
         private ReceiptQueue _pending;
-        public bool HasPending => _pending != null && _pending.receipts.Count > 0 || File.Exists(_path) || File.Exists(_path + ".tmp");
+        public bool HasPending => _pending?.receipts != null && _pending.receipts.Count > 0 || File.Exists(_path) || File.Exists(_path + ".tmp");
         public AdRewardJournal(string directory) { _path = Path.Combine(directory, "development-ad-reward.json"); }
         public bool Record(string offerId, string impressionId)
         {
-            if (!AdsSafety.DevelopmentEnvironment) return false;
+            if (!AdsSafety.DevelopmentEnvironment || string.IsNullOrEmpty(offerId) || string.IsNullOrEmpty(impressionId)) return false;
             try
             {
                 ReadPending();
@@ -32,8 +32,13 @@ namespace Aevareth.Core.Advertising
         {
             if (_pending != null) return;
             string source = File.Exists(_path) ? _path : _path + ".tmp";
-            _pending = File.Exists(source) ? JsonUtility.FromJson<ReceiptQueue>(File.ReadAllText(source)) : new ReceiptQueue();
-            if (_pending == null || _pending.receipts == null) throw new ArgumentException("Invalid development reward receipt queue.");
+            var pending = File.Exists(source) ? JsonUtility.FromJson<ReceiptQueue>(File.ReadAllText(source)) : new ReceiptQueue();
+            if (pending == null || pending.receipts == null) throw new ArgumentException("Invalid development reward receipt queue.");
+            foreach (var receipt in pending.receipts)
+                if (receipt == null || string.IsNullOrEmpty(receipt.offerId) || string.IsNullOrEmpty(receipt.impressionId))
+                    throw new ArgumentException("Invalid development reward receipt.");
+            // A malformed file remains untouched and retryable; never publish a partly validated queue.
+            _pending = pending;
         }
         private bool WritePending()
         {
@@ -55,7 +60,9 @@ namespace Aevareth.Core.Advertising
         }
         public bool Recover(WorldSession world)
         {
-            if (!AdsSafety.DevelopmentEnvironment || world == null) return false;
+            // Missing offers are meaningful only after the current journey has loaded successfully.
+            // Recovery-blocked and obsolete sessions expose no authority to discard verified receipts.
+            if (!AdsSafety.DevelopmentEnvironment || world == null || !world.CanReadPersistedProgress) return false;
             try
             {
                 if (_pending != null && !WritePending()) return false;

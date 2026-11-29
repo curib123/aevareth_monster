@@ -241,6 +241,37 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Commit(world, "ads-offer:unit", "impression-a"), Is.True); Assert.That(world.Progress.Coins, Is.EqualTo(25));
             Assert.That(new WorldSession(_worldPath).LoadedSaveVersion, Is.EqualTo(WorldSession.CurrentSaveVersion));
         }
+        [Test] public void RecoveryBlockedWorldPreservesVerifiedRewardUntilItsJourneyLoads()
+        {
+            OfferWorld(); var journal = new AdRewardJournal(_directory);
+            Assert.That(journal.Record("ads-offer:unit", "recovery-proof"), Is.True);
+            var blocked = (WorldSession)Activator.CreateInstance(typeof(WorldSession), BindingFlags.Instance | BindingFlags.NonPublic,
+                null, new object[] { _worldPath, new Func<DateTime>(() => DateTime.UtcNow), "Recovery pending", null }, null);
+            Assert.That(blocked.CanReadPersistedProgress, Is.False);
+            Assert.That(journal.Recover(blocked), Is.False);
+            Assert.That(journal.HasPending, Is.True);
+            Assert.That(Directory.GetFiles(_directory, "*.stale-*"), Is.Empty);
+            var recovered = new WorldSession(_worldPath);
+            Assert.That(journal.Recover(recovered), Is.True);
+            Assert.That(recovered.Progress.Coins, Is.EqualTo(25));
+            Assert.That(journal.HasPending, Is.False);
+        }
+        [TestCase("{\"receipts\":null}")]
+        [TestCase("{\"receipts\":[null]}")]
+        [TestCase("{\"receipts\":[{\"offerId\":\"\",\"impressionId\":\"proof\"}]}")]
+        public void MalformedReceiptQueueCannotPoisonPendingStateAndCanBeRetriedAfterRepair(string malformed)
+        {
+            var world = OfferWorld(); string path = Path.Combine(_directory, "development-ad-reward.json");
+            File.WriteAllText(path, malformed); var journal = new AdRewardJournal(_directory);
+            Assert.That(journal.Record("ads-offer:unit", "new-proof"), Is.False);
+            Assert.That(journal.HasPending, Is.True);
+            Assert.That(journal.Recover(world), Is.False);
+            Assert.That(File.ReadAllText(path), Is.EqualTo(malformed));
+            File.WriteAllText(path, "{\"receipts\":[{\"offerId\":\"ads-offer:unit\",\"impressionId\":\"repaired-proof\"}]}");
+            Assert.That(journal.Recover(world), Is.True);
+            Assert.That(world.Progress.Coins, Is.EqualTo(25));
+            Assert.That(journal.HasPending, Is.False);
+        }
         [Test] public void OrdinaryChestCreatesOneOptionalOfferAfterItsNormalRewardIsSaved()
         {
             var map = ScriptableObject.CreateInstance<MapDefinition>();
