@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -26,6 +27,7 @@ namespace Aevareth.Tests.EditMode
             public string LastRequest;
             public bool FailInit, FailLoad, Silent;
             public bool[] Ready = new bool[2];
+            public readonly HashSet<string> Forgotten = new HashSet<string>();
             public void Initialize(AdsConfiguration config, AdsPrivacy privacy, bool suiteOnly)
             { InitCalls++; if (!Silent) Emit(FailInit ? AdSignal.InitFailed : AdSignal.Initialized); }
             public void Load(AdFormat format)
@@ -34,6 +36,7 @@ namespace Aevareth.Tests.EditMode
             public void Show(AdFormat format, string requestId) { Shows++; LastRequest = requestId; Ready[(int)format] = false; }
             public void Emit(AdSignal signal, AdFormat format = AdFormat.Rewarded, string id = "") => Event?.Invoke(new AdEvent(signal, format, id));
             public void LaunchTestSuite() { }
+            public void ForgetRequest(string requestId) => Forgotten.Add(requestId);
             public void Dispose() { Event = null; }
         }
         private AdsConfiguration _config;
@@ -108,6 +111,25 @@ namespace Aevareth.Tests.EditMode
             _provider.Silent = false; _now = 34; _controller.Tick();
             Assert.That(_controller.Available(AdFormat.Rewarded), Is.True);
         }
+        [TestCase(AdFormat.Rewarded)] [TestCase(AdFormat.Interstitial)]
+        public void ExpiredSdkReadinessDoesNotBlockReload(AdFormat format)
+        {
+            Ready(format); _provider.Ready[(int)format] = false;
+            Assert.That(_controller.Available(format), Is.False);
+            int calls = _provider.LoadCalls;
+            _controller.Load(format);
+            Assert.That(_provider.LoadCalls, Is.EqualTo(calls + 1));
+            Assert.That(_controller.Available(format), Is.True);
+        }
+        [Test] public void SilentInitializationRetriesRemainBoundedAndLateFailureCannotUndoSuccess()
+        {
+            _provider.Silent = true; _controller.SetEnvironment(true, false); _controller.Initialize(default);
+            foreach (double time in new[] { 31d, 34d, 65d, 70d, 101d, 110d, 141d, 1000d })
+            { _now = time; _controller.Tick(); }
+            Assert.That(_provider.InitCalls, Is.EqualTo(4));
+            _provider.Emit(AdSignal.Initialized); _provider.Emit(AdSignal.InitFailed);
+            Assert.That(_controller.Initialized, Is.True);
+        }
         [TestCase(AdSignal.Closed)] [TestCase(AdSignal.DisplayFailed)]
         public void IncompleteViewsNeverGrantRewards(AdSignal signal)
         {
@@ -135,6 +157,47 @@ namespace Aevareth.Tests.EditMode
             Ready(); int rewards = 0; _controller.ShowRewarded(_ => rewards++, true); string id = _provider.LastRequest;
             _provider.Emit(AdSignal.DisplayFailed, id: id); _provider.Emit(AdSignal.Rewarded, id: id);
             Assert.That(rewards, Is.Zero);
+        }
+        [Test] public void OldDisplayFailureDiscardsOnlyItsOriginalCompletion()
+        {
+            Ready(); int first = 0, second = 0;
+            _controller.ShowRewarded(_ => first++, true); string old = _provider.LastRequest;
+            _provider.Emit(AdSignal.Closed, id: old);
+            _controller.Load(AdFormat.Rewarded); _controller.ShowRewarded(_ => second++, true); string current = _provider.LastRequest;
+            _provider.Emit(AdSignal.DisplayFailed, id: old); _provider.Emit(AdSignal.Rewarded, id: old);
+            Assert.That(first, Is.Zero); Assert.That(_controller.Busy, Is.True);
+            Assert.That(_provider.Forgotten, Does.Contain(old));
+            _provider.Emit(AdSignal.Rewarded, id: current); _provider.Emit(AdSignal.Closed, id: current);
+            _provider.Emit(AdSignal.Rewarded, id: current);
+            Assert.That(second, Is.EqualTo(1)); Assert.That(_controller.Busy, Is.False);
+            Assert.That(_provider.Forgotten, Does.Contain(current));
+        }
+        [Test] public void WrongAdFormatCannotCloseTheActivePresentation()
+        {
+            Ready(); _controller.ShowRewarded(_ => { }, true); string id = _provider.LastRequest;
+            _provider.Emit(AdSignal.Closed, AdFormat.Interstitial, id);
+            Assert.That(_controller.Busy, Is.True);
+            _provider.Emit(AdSignal.Closed, AdFormat.Rewarded, id);
+            Assert.That(_controller.Busy, Is.False);
+        }
+        [Test] public void PendingLateRewardsAreBoundedAndExpiryReleasesProviderState()
+        {
+            Ready(); int rewards = 0; string first = null;
+            for (int i = 0; i < 32; i++)
+            {
+                _controller.Load(AdFormat.Rewarded);
+                Assert.That(_controller.ShowRewarded(_ => rewards++, true), Is.True);
+                if (first == null) first = _provider.LastRequest;
+                _provider.Emit(AdSignal.Closed, id: _provider.LastRequest);
+            }
+            _controller.Load(AdFormat.Rewarded);
+            Assert.That(_controller.ShowRewarded(_ => rewards++, true), Is.False);
+            _now = 301; _controller.Tick();
+            Assert.That(_provider.Forgotten.Count, Is.EqualTo(32));
+            _provider.Emit(AdSignal.Rewarded, id: first); Assert.That(rewards, Is.Zero);
+            Assert.That(_controller.ShowRewarded(_ => rewards++, true), Is.True);
+            _provider.Emit(AdSignal.Rewarded, id: _provider.LastRequest);
+            Assert.That(rewards, Is.EqualTo(1));
         }
         [Test] public void DuplicateRequestsUnsafePresentationAndPauseAreRejected()
         {

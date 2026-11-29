@@ -289,6 +289,70 @@ namespace Aevareth.Tests.EditMode
             Assert.That(snapshot.IsValid, Is.True, "Copying or validating a checkpoint must not mutate it.");
         }
 
+        [TestCase(false, false, false)] [TestCase(false, false, true)]
+        [TestCase(false, true, false)] [TestCase(false, true, true)]
+        [TestCase(true, false, false)] [TestCase(true, false, true)]
+        [TestCase(true, true, false)] [TestCase(true, true, true)]
+        public void SimultaneousTrainerKnockoutsResolveBothTeams(bool burn, bool playerReserve, bool trainerReserve)
+        {
+            var next = Monster("next-enemy", 1000, 100);
+            try
+            {
+                var stats = new MonsterStats(1000, burn ? 1 : 100, 0, 0);
+                var skills = new[] { BattleSkills.Find("grass-leaf-dart") };
+                var battle = new BattleState(_lead, _enemy, true, 123, 50, 50,
+                    playerStats: stats, enemyStats: stats, equippedSkills: skills, enemyEquipment: skills);
+                var party = new[] { new BattlePartyMember(_lead, 50, 1000, stats, skills),
+                    new BattlePartyMember(_reserve, 50, 1000, stats, skills) };
+                battle.ConfigurePlayerParty(party.Take(playerReserve ? 2 : 1).ToArray());
+                var team = new[] { new BattleEnemyMember(_enemy, 50, stats, battle.EnemySkillSeed, skills: skills),
+                    new BattleEnemyMember(next, 50, stats, 42, skills: skills) };
+                battle.ConfigureTrainerTeam(team.Take(trainerReserve ? 2 : 1).ToArray());
+                var capture = typeof(BattleState).GetMethod("CaptureSnapshot", BindingFlags.Instance | BindingFlags.NonPublic);
+                var restore = typeof(BattleState).GetMethod("RestorePartySnapshot", BindingFlags.Static | BindingFlags.NonPublic);
+                var state = (BattleSnapshot)capture.Invoke(battle, null);
+                state.player.hp = burn ? 51 : 10; state.enemy.hp = burn ? 51 : 20;
+                if (burn)
+                {
+                    state.player.condition = state.enemy.condition = (int)ElementalCondition.Burn;
+                    state.player.conditionTurns = state.enemy.conditionTurns = 2;
+                }
+                else { state.enemy.shield = 50; state.enemy.shieldTurns = 2; state.enemy.shieldReflect = 30; }
+                state.playerParty[0].fighter = state.player;
+                state.enemyTeam[0].fighter = state.enemy;
+                Assert.That(state.IsValid, Is.True);
+                var definitions = new[] { _lead, _reserve, _enemy, next };
+                battle = (BattleState)restore.Invoke(null, new object[] { state, _enemy, definitions });
+                battle.Attack(false);
+                Assert.That(battle.PlayerHp, Is.Zero);
+                Assert.That(battle.GetEnemyTeamMember(0).Hp, Is.Zero);
+                if (!trainerReserve)
+                {
+                    Assert.That(battle.IsOver && battle.Victory, Is.True, "The final-opponent mutual knockout retains victory.");
+                    return;
+                }
+                Assert.That(battle.ActiveEnemyIndex, Is.EqualTo(1));
+                if (!playerReserve)
+                {
+                    Assert.That(battle.IsOver && !battle.Victory, Is.True);
+                    return;
+                }
+                Assert.That(battle.IsOver, Is.False);
+                Assert.That(battle.NeedsPlayerReplacement, Is.True);
+                state = (BattleSnapshot)capture.Invoke(battle, null);
+                var loaded = JsonUtility.FromJson<BattleSnapshot>(JsonUtility.ToJson(state));
+                Assert.That(loaded.IsValid, Is.True, "Both knockout outcomes must survive the checkpoint.");
+                var resumed = (BattleState)restore.Invoke(null, new object[] { loaded, _enemy, definitions });
+                int turn = resumed.TurnNumber, hp = resumed.GetPartyMember(1).Hp;
+                Assert.That(resumed.TrySwitchPlayer(1), Is.True);
+                Assert.That(resumed.TurnNumber, Is.EqualTo(turn));
+                Assert.That(resumed.PlayerHp, Is.EqualTo(hp));
+                Assert.That(resumed.LastEnemyActed, Is.False);
+                Assert.That(((BattleSnapshot)capture.Invoke(resumed, null)).IsValid, Is.True);
+            }
+            finally { Object.DestroyImmediate(next); }
+        }
+
         [Test] public void WildPartyCheckpointSurvivesUnityJsonRoundTripWithoutAnEnemyTeam()
         {
             var battle = Party();

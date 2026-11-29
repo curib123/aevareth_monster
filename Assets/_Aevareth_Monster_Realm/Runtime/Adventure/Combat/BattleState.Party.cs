@@ -182,6 +182,11 @@ namespace Aevareth.Adventure
             actor.DamageToShield = Saturate((long)actor.DamageToShield + LastPlayerShieldAbsorbed);
             actor.HealingPerformed = Saturate((long)actor.HealingPerformed + LastPlayerHealing);
             var defender = _playerParty[ActivePlayerIndex];
+            if (LastEnemyReflected > 0)
+            {
+                defender.DamageDealt = Saturate((long)defender.DamageDealt + LastEnemyReflected);
+                defender.MeaningfulActions = Saturate((long)defender.MeaningfulActions + 1);
+            }
             defender.DamageReceived = Saturate((long)defender.DamageReceived + LastEnemyDamage + LastEnemyPoisonDamage);
             defender.ShieldAbsorbed = Saturate((long)defender.ShieldAbsorbed + LastEnemyShieldAbsorbed);
             if (LastPlayerPoisonDamage > 0 && _lastEnemyPoisonOwnerIndex >= 0 && _lastEnemyPoisonOwnerIndex < _playerParty.Count)

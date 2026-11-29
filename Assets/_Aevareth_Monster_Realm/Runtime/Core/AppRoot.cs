@@ -14,6 +14,8 @@ namespace Aevareth.Core
         private JourneyProfileStore _profileStore;
         private WorldSession _world;
         private float _nextRecoveryTick;
+        private string _saveRecoveryError = string.Empty;
+        private int _journeyGeneration;
         public string ProfileLoadError {get;private set;}=string.Empty;
         public JourneyProfile SavedProfile=>_savedProfile;
 
@@ -22,7 +24,7 @@ namespace Aevareth.Core
         {
             get
             {
-                var world = _world ?? (_world = new WorldSession(JourneySavePaths.WorldPath) { ExplorationContent = false });
+                var world = _world ?? (_world = CreateWorldSession());
                 // The capture lesson's target exists only while that lesson is owed and can run (after the battle lesson).
                 world.TutorialCaptureOffered = _savedProfile.ShouldOfferLesson(TutorialLesson.Capture) &&
                     !_savedProfile.ShouldOfferLesson(TutorialLesson.Battle);
@@ -55,8 +57,7 @@ namespace Aevareth.Core
 #endif
             _profileStore = new JourneyProfileStore(JourneySavePaths.ProfilePath);
             // A previous import/new-game that stopped part-way is rolled back before anything is read.
-            if (PortableJourneySaves.RecoverInterruptedTransaction(SaveLocation.Default))
-                Debug.LogWarning("An interrupted save operation was rolled back to your previous progress.", this);
+            if (!PrepareJourneyLoad()) return;
             try
             {
                 _profile = _profileStore.Load();
@@ -110,6 +111,7 @@ namespace Aevareth.Core
         private bool TrySaveProfile(JourneyProfile profile)
         {
             if(!string.IsNullOrEmpty(ProfileLoadError))return false;
+            if (!string.IsNullOrEmpty(PortableJourneySaves.RecoveryError(SaveLocation.Default))) return false;
             if(ReferenceEquals(profile,_savedProfile))return true;
 #if AEVARETH_ADVENTURE_PROFILE
             double writeStarted = AdventurePlaytestProfile.Now;
@@ -134,14 +136,47 @@ namespace Aevareth.Core
         }
 
         /// <summary>Reloads imported/new journey documents after the previous save was safely backed up.</summary>
-        public void ReloadJourneyFromDisk()
+        public void ReloadJourneyFromDisk() => ReloadJourneyFromDisk(false);
+
+        internal void ReloadJourneyFromDisk(bool fromSaveTransaction)
         {
+            // Apply owns the prepared journal while validating its new pair or reloading its rollback.
+            if (!fromSaveTransaction && !PrepareJourneyLoad()) return;
+            _journeyGeneration++;
+            _saveRecoveryError = string.Empty;
             _profileStore = new JourneyProfileStore(JourneySavePaths.ProfilePath);
             _profile = _profileStore.Load();
             _savedProfile = _profile;
             ProfileLoadError = _profileStore.LastLoadError;
-            _world = new WorldSession(JourneySavePaths.WorldPath) { ExplorationContent = false };
+            _world = CreateWorldSession();
             _nextRecoveryTick = Time.unscaledTime + 1f;
+        }
+
+        private WorldSession CreateWorldSession()
+        {
+            int generation = _journeyGeneration;
+            return new WorldSession(JourneySavePaths.WorldPath, () => DateTime.UtcNow, _saveRecoveryError, () =>
+                generation != _journeyGeneration ? "Your journey changed. Reopen this screen to continue." :
+                PortableJourneySaves.RecoveryError(SaveLocation.Default)) { ExplorationContent = false };
+        }
+
+        private bool PrepareJourneyLoad()
+        {
+            var where = SaveLocation.Default;
+            if (PortableJourneySaves.RecoverInterruptedTransaction(where))
+                Debug.LogWarning("An interrupted save operation was rolled back to your previous progress.", this);
+            string error = PortableJourneySaves.RecoveryError(where);
+            if (error.Length == 0) { _saveRecoveryError = string.Empty; return true; }
+            BlockJourneyForRecovery(error);
+            return false;
+        }
+
+        internal void BlockJourneyForRecovery(string error)
+        {
+            _journeyGeneration++;
+            _saveRecoveryError = ProfileLoadError = error;
+            _profile = _savedProfile = new JourneyProfile();
+            _world = CreateWorldSession();
         }
 
         private void Update()

@@ -20,17 +20,29 @@ EXP, allocated points, unspent points and the historical training-point budget
 are preserved. Captured forms retain their existing anchor behavior. See
 [wild evolution stages](wild-evolution-stages.md).
 
-`BattleExperienceDistribution` divides the existing battle reward into 40% shared
+Encounter EXP uses the strongest frozen level in the accepted battle party.
+Changing the lead, immediately switching, or adding weak reserves cannot inflate
+the encounter budget. `BattleExperienceDistribution` divides that fixed reward into 40% shared
 among the ready companions in the frozen battle roster and 60% based on meaningful
 contribution. An inactive roster member can receive the shared portion. Damage,
 shield damage, substantial defended damage, healing and distinct support actions
 contribute to the second portion, with bounded credit to discourage stalling.
+Successfully applied elemental conditions receive the existing bounded debuff
+support credit; blocked, resisted and repeated applications cannot farm that
+credit. Reflected damage is attributed to the shielding companion within the
+same capped damage contribution.
 Lower-level members receive a weight of
 `min(2, (highest party level + 10) / (member level + 10))`, quantized to integer
 percentage weights, inside each pool. The total grant never grows because of
 catch-up. Deterministic remainder distribution and capacity redistribution avoid
 losing EXP to rounding or already capped recipients. Sleeping or otherwise
 unready reserves outside the saved battle roster do not receive battle EXP.
+
+Trainer double knockouts resolve both teams before saving the next turn. If both
+teams have reserves, the player must choose a replacement without spending a turn
+or granting an extra enemy attack. If only the trainer has reserves, the battle
+ends in defeat. Defeating the trainer's last monster retains the existing victory
+rule even when the player's active monster also faints.
 
 The collection holds up to 1,000 unique families, with no per-element restriction.
 The equipped party remains four. Codex milestones are 10, 25, 50, 75, 100, 125, 150

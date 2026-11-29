@@ -29,6 +29,7 @@ namespace Aevareth.Core.Advertising
             Emit(AdSignal.Closed, format, requestId);
         }
         public void LaunchTestSuite() { }
+        public void ForgetRequest(string requestId) { }
         private void Emit(AdSignal signal, AdFormat format = AdFormat.Rewarded, string id = "") => Event?.Invoke(new AdEvent(signal, format, id, "Editor mock: " + signal));
         public void Dispose() { Event = null; Array.Clear(_ready, 0, 2); }
     }

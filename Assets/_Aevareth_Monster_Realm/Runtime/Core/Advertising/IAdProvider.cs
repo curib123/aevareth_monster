@@ -19,6 +19,8 @@ namespace Aevareth.Core.Advertising
         void Load(AdFormat format);
         bool IsReady(AdFormat format);
         void Show(AdFormat format, string requestId);
+        // Called after settlement, failure or expiry; later SDK events cannot belong to another request.
+        void ForgetRequest(string requestId);
         void LaunchTestSuite();
     }
 
@@ -30,6 +32,7 @@ namespace Aevareth.Core.Advertising
         public void Load(AdFormat format) { }
         public bool IsReady(AdFormat format) => false;
         public void Show(AdFormat format, string requestId) { }
+        public void ForgetRequest(string requestId) { }
         public void LaunchTestSuite() { }
         public void Dispose() { }
     }

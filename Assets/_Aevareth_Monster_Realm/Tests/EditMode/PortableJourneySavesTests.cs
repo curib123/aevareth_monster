@@ -356,15 +356,16 @@ namespace Aevareth.Tests.EditMode
             Assert.That(PortableJourneySaves.RecoverInterruptedTransaction(mine), Is.False, "Recovery is idempotent.");
         }
 
-        [Test] public void AnImportThatFinishedWritingIsNotUndoneByRecovery()
+        [Test] public void ALegacyImportThatFinishedWritingIsNotUndoneByRecovery()
         {
             var other = Loc("o"); Seed(other); string file = Export(other);
-            string frozen = Path.Combine(_root, "frozen-committed-state");
-            SaveLocation mine = null;
-            mine = Loc("mine", false, () => { if (!Directory.Exists(frozen)) CopyTree(mine.Directory, frozen); return string.Empty; });
+            var mine = Loc("mine");
             Seed(mine, Profile.Replace("Aelia", "Keeper"), null);
             Assert.That(PortableJourneySaves.Import(mine, file).Success, Is.True);
-            Directory.Delete(mine.Directory, true); CopyTree(frozen, mine.Directory); // journal still present
+            // Journals before format 1 used the intended digest as their commit acknowledgement.
+            string digest = PortableJourneySaves.Digest(File.ReadAllBytes(mine.ProfilePath), File.ReadAllBytes(mine.WorldPath));
+            File.WriteAllText(mine.JournalPath, "{\"backup\":\"" + PortableJourneySaves.ListBackups(mine)[0] +
+                "\",\"expectedDigest\":\"" + digest + "\",\"kind\":\"before-import\"}");
             Assert.That(PortableJourneySaves.RecoverInterruptedTransaction(mine), Is.False);
             Assert.That(Snapshot(mine), Is.EqualTo(Snapshot(other)));
             Assert.That(File.Exists(mine.JournalPath), Is.False);

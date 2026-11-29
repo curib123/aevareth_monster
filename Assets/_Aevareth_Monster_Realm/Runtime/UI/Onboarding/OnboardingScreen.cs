@@ -86,7 +86,12 @@ namespace Aevareth.UI
         private void StartNew()
         {
             var result = PortableJourneySaves.StartNew(Location);
-            if (!result.Success) { ShowError("Could not start a new game", result.Message + "\nYour previous progress is unchanged."); return; }
+            if (!result.Success)
+            {
+                ShowError("Could not start a new game", result.Message +
+                    (result.RollbackFailed ? string.Empty : "\nYour previous progress is unchanged."));
+                return;
+            }
             Navigate(JourneyStartup.CharacterScene);
         }
 
@@ -152,7 +157,7 @@ namespace Aevareth.UI
             var result = SaveFileFlow.Apply(path, Location);
             if (!result.Success)
             {
-                ShowImportError(result.Message + "\nYour previous progress is unchanged.");
+                ShowImportError(result.Message + (result.RollbackFailed ? string.Empty : "\nYour previous progress is unchanged."));
                 return;
             }
             Navigate(JourneyStartup.SceneFor(GetOrCreateAppRoot().SavedProfile));

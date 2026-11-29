@@ -25,13 +25,18 @@ namespace Aevareth.Tests.PlayMode
                 !string.Equals(_profilePath, JourneySavePaths.WorldPath, StringComparison.OrdinalIgnoreCase))
                 throw new InvalidOperationException("Direct Editor validation may scope only its Temp journey documents.");
 #endif
-            _protectedPaths = new[] { _profilePath, _profilePath + ".bak", _profilePath + ".recovery-backup", _profilePath + ".battle-backup" };
+            // Routine backup slots are overwritten in place; remembering only their names cannot restore them.
+            _protectedPaths = new[]
+            {
+                _profilePath, _profilePath + ".bak", _profilePath + ".recovery-backup", _profilePath + ".battle-backup",
+                _profilePath + ".backup-autosave-1", _profilePath + ".backup-autosave-2", _profilePath + ".backup-autosave-3"
+            };
             _existingStoreBackups = new HashSet<string>(StoreBackups(), StringComparer.OrdinalIgnoreCase);
             _backupDirectory = Path.Combine(Path.GetTempPath(), "aevareth-profile-test-backup-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(_backupDirectory);
             File.WriteAllText(Path.Combine(_backupDirectory, "restore-path.txt"), _profilePath);
 
-            // Copy every existing file before clearing either one. A failed copy leaves originals intact.
+            // Copy every existing file before clearing any of them. A failed copy leaves originals intact.
             foreach (string path in _protectedPaths.Where(File.Exists))
             {
                 string copy = Path.Combine(_backupDirectory, Path.GetFileName(path));

@@ -12,21 +12,6 @@ ASSETS = ROOT / "Assets" / "_Aevareth_Monster_Realm"
 PRESETS = ASSETS / "Art" / "VFX" / "Cinematic" / "Presets"
 SKILLS = ASSETS / "Prefabs" / "Skills"
 
-ELEMENTS = (
-    ("Grass", 0), ("Water", 1), ("Fire", 2), ("Air", 3), ("Electric", 4),
-    ("Ice", 5), ("Light", 6), ("Dark", 7), ("Poison", 8), ("Psychic", 9),
-    ("Land", 10), ("Dragonic", 11), ("Mythic", 12),
-)
-# Only Vine Lash uses this legacy prototype's exact preset binding.
-# Other seven completed skills have distinct authoring layouts; inspect
-# their real sprite/audio bindings with Unity's eight-skill baseline audit.
-DEMOS = (("grass-vine-lash", "Grass"),)
-PRODUCTION_IDS = (
-    "grass-leaf-dart", "grass-vine-lash", "grass-grove-focus",
-    "grass-root-aegis", "grass-thornbind",
-    "grass-seed-lance", "water-pressure-needle",
-)
-
 
 def require(condition: bool, message: str) -> None:
     if not condition:
@@ -45,8 +30,14 @@ def guid_for(path: Path) -> str:
 
 
 def check(elements_only: bool = False) -> None:
+    definition = read(ASSETS / "Runtime/Adventure/Monsters/MonsterDefinition.cs")
+    enum = re.search(r"\benum MapElement\s*\{([^}]+)\}", definition)
+    require(enum is not None, "Missing MapElement enum")
+    elements = [(name, int(index)) for name, index in re.findall(r"(\w+)\s*=\s*(\d+)", enum[1])]
+    require(bool(elements) and [index for _, index in elements] == list(range(len(elements))),
+            "MapElement must retain its contiguous serialized indices")
     palettes: dict[str, str] = {}
-    for name, index in ELEMENTS:
+    for name, index in elements:
         asset = PRESETS / f"{name}.asset"
         content = read(asset)
         require(re.search(rf"^  Element: {index}\s*$", content, re.MULTILINE) is not None,
@@ -54,7 +45,7 @@ def check(elements_only: bool = False) -> None:
         for field in ("Primary", "Secondary", "ImpactMask", "DeliveryMask"):
             require(f"  {field}: " in content, f"{asset}: missing {field}")
         palettes[name] = guid_for(asset)
-    require(len(set(palettes.values())) == len(ELEMENTS),
+    require(len(set(palettes.values())) == len(elements),
             "Duplicate elemental preset GUIDs")
 
     passive = SKILLS / "ElectricPassiveIndicator.prefab"
@@ -76,42 +67,53 @@ def check(elements_only: bool = False) -> None:
         r"^  - \{fileID: 11400000, guid: ([0-9a-f]{32}), type: 2\}$",
         section[0], re.MULTILINE,
     )
-    require(refs == [palettes[name] for name, _ in ELEMENTS],
-            "Passive palettes must reference all thirteen presets in enum order")
+    require(refs == [palettes[name] for name, _ in elements],
+            "Passive palettes must reference every current element in enum order")
     for field in ("Sigil", "Spark"):
         require(re.search(rf"^  {field}: \{{fileID: [1-9][0-9]*\}}$", text, re.MULTILINE)
                 is not None, f"Passive prefab: missing {field} binding")
 
     if elements_only:
-        print("PASS: 13 reusable elemental presets and all saved passive palettes; retained Electric bindings preserved.")
+        print(f"PASS: {len(elements)} reusable elemental presets and all saved passive palettes; retained Electric bindings preserved.")
         return
 
     used = set(palettes.values())
     require(passive_guid not in used, "Passive prefab reuses an elemental preset GUID")
     used.add(passive_guid)
-    finished = {path.stem for path in SKILLS.glob("*.prefab")
-                if path.stem != "ElectricPassiveIndicator"}
-    require(finished == set(PRODUCTION_IDS),
-            "The skill prefab directory must contain exactly the eight finished skills.")
-    for skill_id in PRODUCTION_IDS:
-        asset = SKILLS / f"{skill_id}.prefab"
+    prefabs: dict[str, Path] = {}
+    for asset in sorted(SKILLS.glob("*.prefab")):
+        if asset == passive:
+            continue
         identifier = guid_for(asset)
         require(identifier not in used, f"{asset}: duplicate GUID")
         used.add(identifier)
+        if asset.stem == "MonsterEnergyVfx":
+            require("Aevareth.UI.MonsterEnergyVfx" in read(asset), f"{asset}: missing shared energy component")
+            continue
+        prefabs[identifier] = asset
 
-    for skill_id, name in DEMOS:
-        asset = SKILLS / f"{skill_id}.prefab"
-        content = read(asset)
-        binding = f"  ElementPreset: {{fileID: 11400000, guid: {palettes[name]}, type: 2}}"
-        require(binding in content, f"{asset}: incorrect elemental preset binding")
-        require("SkillAuthoredSequence" in content,
-                f"{asset}: missing authored sequence")
-    print("PASS: 13 reusable presets, 8 canonical skill prefabs, and the retained Vine Lash cinematic prototype.")
+    catalog = read(ASSETS / "Data/Adventure/Skills/ElementalSkillPresentations.asset")
+    refs = re.findall(r"^  - \{fileID: (-?\d+), guid: ([0-9a-f]{32}), type: 3\}$", catalog, re.MULTILINE)
+    require(bool(refs) and len(refs) == len(re.findall(r"^  - ", catalog, re.MULTILINE))
+            and all(int(file_id) != 0 for file_id, _ in refs)
+            and len({guid for _, guid in refs}) == len(refs),
+            "Skill presentation catalog has missing or duplicate prefab references")
+    require({guid for _, guid in refs} == set(prefabs),
+            "Skill presentation catalog and authored prefab membership differ")
+    for file_id, guid in refs:
+        asset = prefabs[guid]
+        component = re.search(rf"^--- !u!114 &{re.escape(file_id)}\n(.*?)(?=^--- |\Z)",
+                              read(asset), re.MULTILINE | re.DOTALL)
+        require(component is not None and "Aevareth.UI.BattleSkillPresentation" in component[1],
+                f"{asset}: catalog fileID does not resolve to its presentation component")
+        ids = re.findall(r"^  _skillId: ([^\n]+)$", component[1], re.MULTILINE)
+        require(ids == [asset.stem], f"{asset}: incorrect or missing presentation skill ID")
+    print(f"PASS: {len(elements)} reusable presets, ordered passive palettes and {len(refs)} catalog-backed skill prefabs.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--elements-only", action="store_true", help="Check current elemental foundations without the retained eight-skill prototype audit.")
+    parser.add_argument("--elements-only", action="store_true", help="Check current elemental foundations without the production skill catalog.")
     args = parser.parse_args()
     try:
         check(args.elements_only)

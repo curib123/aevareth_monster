@@ -215,5 +215,106 @@ namespace Aevareth.Tests.EditMode
             Assert.That(restored.GetPartyContribution(0).SupportActions,Is.EqualTo(battle.GetPartyContribution(0).SupportActions));
             Assert.That(restored.GetPartyContribution(1).DamageDealt,Is.EqualTo(battle.GetPartyContribution(1).DamageDealt));
         }
+
+        [TestCase(20, 50)] [TestCase(50, 50)] [TestCase(100, 50)]
+        [TestCase(20, 100)] [TestCase(50, 100)] [TestCase(100, 100)]
+        public void StartingWithAWeakLeadCannotInflateTheEncounterPool(int enemyLevel, int strongLevel)
+        {
+            BattleState Win(bool weakLead, bool resume)
+            {
+                var low = new MonsterStats(100, 1, 0, 0); var high = new MonsterStats(1000, 100, 0, 0);
+                var skills = new[] { BattleSkills.Find("grass-leaf-dart") };
+                var battle = new BattleState(weakLead ? _reserve : _lead, _enemy, false, 123,
+                    weakLead ? 1 : strongLevel, enemyLevel, playerStats: weakLead ? low : high,
+                    enemyStats: new MonsterStats(200, 1, 0, 0), equippedSkills: skills, enemyEquipment: skills, difficultyTier: 3);
+                var weak = new BattlePartyMember(_reserve, 1, 100, low, skills);
+                var strong = new BattlePartyMember(_lead, strongLevel, 1000, high, skills);
+                battle.ConfigurePlayerParty(weakLead ? new[] { weak, strong } : new[] { strong, weak });
+                if (weakLead) Assert.That(battle.TrySwitchPlayer(1), Is.True);
+                if (resume) battle = Resume(battle, _enemy, new[] { _lead, _reserve });
+                while (!battle.IsOver && battle.TurnNumber < 10) battle.Attack(false);
+                Assert.That(battle.Victory, Is.True);
+                return battle;
+            }
+            var reward = typeof(BattleExperienceDistribution).GetMethod("EncounterReward", BindingFlags.Static | BindingFlags.NonPublic);
+            int Expected(BattleState battle) => (int)reward.Invoke(null, new object[] { battle, NodeTrigger.Wild, false });
+            int normal = Expected(Win(false, false));
+            Assert.That(Expected(Win(true, false)), Is.EqualTo(normal));
+            Assert.That(Expected(Win(true, true)), Is.EqualTo(normal));
+            Assert.That(normal, Is.EqualTo(MonsterGrowth.RewardExperience(enemyLevel, false, false, strongLevel, 3)));
+        }
+
+        private BattleState ConditionParty(string move, int seed = 1)
+        {
+            _lead.SkillProgression = new[] { move };
+            var stats = new MonsterStats(1000, 10, 0, 0);
+            var support = new[] { BattleSkills.Find(move) };
+            var attack = new[] { BattleSkills.Find("grass-leaf-dart") };
+            var battle = new BattleState(_lead, _enemy, false, seed, 50, 50, playerStats: stats,
+                enemyStats: new MonsterStats(2000, 1, 0, 0), equippedSkills: support, enemyEquipment: attack);
+            battle.ConfigurePlayerParty(new[] { new BattlePartyMember(_lead, 50, 1000, stats, support),
+                new BattlePartyMember(_reserve, 50, 1000, stats, attack) });
+            return battle;
+        }
+
+        [Test]
+        public void SuccessfulConditionSupportEarnsCreditOnceAndSurvivesReload()
+        {
+            var battle = ConditionParty("dark-hollow-curse");
+            Assert.That(battle.TryUseSkill(0), Is.True);
+            Assert.That(battle.EnemyCondition, Is.EqualTo(ElementalCondition.Curse));
+            Assert.That(battle.GetPartyContribution(0).SupportActions, Is.EqualTo(1));
+            Assert.That(battle.GetPartyContribution(0).MeaningfulActions, Is.EqualTo(1));
+            battle = Resume(battle, _enemy, new[] { _lead, _reserve });
+            Assert.That(battle.TryUseSkill(0), Is.True);
+            Assert.That(battle.GetPartyContribution(0).SupportActions, Is.EqualTo(1));
+            Assert.That(battle.GetPartyContribution(0).MeaningfulActions, Is.EqualTo(1), "Refreshing the same condition cannot farm contribution.");
+            Assert.That(battle.TrySwitchPlayer(1), Is.True); battle.Attack(false);
+            var awards = BattleExperienceDistribution.Calculate(100, battle, new WorldProgress());
+            Assert.That(awards[0], Is.GreaterThan(20));
+            Assert.That(awards.Sum(), Is.EqualTo(100));
+        }
+
+        [TestCase(false)] [TestCase(true)]
+        public void BlockedOrResistedConditionDoesNotEarnSupportCredit(bool blocked)
+        {
+            int seed = blocked ? 1 : Enumerable.Range(0, 1000).First(value => new System.Random(value).NextDouble() >= .95);
+            var battle = ConditionParty("dark-hollow-curse", seed);
+            if (blocked)
+            {
+                var state = (BattleSnapshot)typeof(BattleState).GetMethod("CaptureSnapshot", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(battle, null);
+                state.enemy.shield = 100; state.enemy.shieldTurns = 2;
+                battle = (BattleState)typeof(BattleState).GetMethod("RestorePartySnapshot", BindingFlags.Static | BindingFlags.NonPublic)
+                    .Invoke(null, new object[] { state, _enemy, new[] { _lead, _reserve } });
+            }
+            Assert.That(battle.TryUseSkill(0), Is.True);
+            Assert.That(battle.EnemyCondition, Is.EqualTo(ElementalCondition.None));
+            Assert.That(battle.GetPartyContribution(0).SupportActions, Is.Zero);
+            Assert.That(battle.GetPartyContribution(0).MeaningfulActions, Is.Zero);
+        }
+
+        [Test]
+        public void DamagingConditionCreditsBothDamageAndSuccessfulSupport()
+        {
+            var battle = ConditionParty("water-waterlogged-drag");
+            Assert.That(battle.TryUseSkill(0), Is.True);
+            Assert.That(battle.EnemyCondition, Is.EqualTo(ElementalCondition.Soaked));
+            Assert.That(battle.GetPartyContribution(0).SupportActions, Is.EqualTo(1));
+            Assert.That(battle.GetPartyContribution(0).DamageDealt, Is.GreaterThan(0));
+        }
+
+        [Test]
+        public void ReflectedDamageIsCreditedToTheShieldingCompanionWithinTheSamePool()
+        {
+            var battle = ConditionParty("fire-ember-mantle");
+            var state = (BattleSnapshot)typeof(BattleState).GetMethod("CaptureSnapshot", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(battle, null);
+            state.enemyStats.offence = 100;
+            battle = (BattleState)typeof(BattleState).GetMethod("RestorePartySnapshot", BindingFlags.Static | BindingFlags.NonPublic)
+                .Invoke(null, new object[] { state, _enemy, new[] { _lead, _reserve } });
+            Assert.That(battle.TryUseSkill(0), Is.True);
+            Assert.That(battle.LastEnemyReflected, Is.GreaterThan(0));
+            Assert.That(battle.GetPartyContribution(0).DamageDealt, Is.EqualTo(battle.LastEnemyReflected));
+            Assert.That(BattleExperienceDistribution.Calculate(100, battle, new WorldProgress()).Sum(), Is.EqualTo(100));
+        }
     }
 }

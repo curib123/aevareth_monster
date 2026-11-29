@@ -75,6 +75,9 @@ namespace Aevareth.Adventure
 
         private readonly string _savePath;
         private readonly string _loadError;
+        private readonly Func<string> _saveRecoveryCheck;
+        private bool _needsMigrationBackup;
+        private string _migrationBackupPath;
         private readonly ExperienceCurveProfile _sessionExperienceCurve = GameBalance.Current.ExperienceCurve.Copy();
         private MapDefinition _travelMap;
         private NodeFacing _travelFacing;
@@ -139,13 +142,21 @@ namespace Aevareth.Adventure
 
         public WorldSession(string savePath) : this(savePath, () => DateTime.UtcNow) { }
 
-        public WorldSession(string savePath, Func<DateTime> utcNow)
+        public WorldSession(string savePath, Func<DateTime> utcNow) : this(savePath, utcNow, null, null) { }
+
+        internal WorldSession(string savePath, Func<DateTime> utcNow, string recoveryError, Func<string> saveRecoveryCheck)
         {
             _utcNow = utcNow ?? throw new ArgumentNullException(nameof(utcNow));
+            _saveRecoveryCheck = saveRecoveryCheck;
             if (string.IsNullOrWhiteSpace(savePath))
                 throw new ArgumentException("A world progress file path is required.", nameof(savePath));
 
             _savePath = Path.GetFullPath(savePath);
+            if (!string.IsNullOrEmpty(recoveryError))
+            {
+                _loadError = LastError = recoveryError;
+                return;
+            }
             if (!File.Exists(_savePath))
                 return;
 
@@ -191,6 +202,7 @@ namespace Aevareth.Adventure
                 var positions = new List<KeyValuePair<string, string>>();
                 var facings = new List<KeyValuePair<string, NodeFacing>>();
                 LoadedSaveVersion=data.version;
+                _needsMigrationBackup = data.version != CurrentSaveVersion || curveChanged;
                 if (data.version >= 2 && data.currentNodes != null)
                     foreach (PositionData position in data.currentNodes)
                     {
@@ -1280,6 +1292,12 @@ namespace Aevareth.Adventure
 
         private bool TrySave(WorldProgress progress, bool recoveryCheckpoint = false, bool battleCheckpoint = false)
         {
+            string recoveryError = _saveRecoveryCheck?.Invoke();
+            if (!string.IsNullOrEmpty(recoveryError))
+            {
+                LastError = recoveryError;
+                return false;
+            }
             if (!_sessionExperienceCurve.SameCurve(GameBalance.Current.ExperienceCurve))
                 return CommerceFail("Restart the journey session after changing the EXP curve. The current save is preserved.");
             if (!string.IsNullOrEmpty(_loadError))
@@ -1356,9 +1374,11 @@ namespace Aevareth.Adventure
 
                 if (File.Exists(_savePath))
                 {
-                    File.Copy(_savePath, battleCheckpoint ? _savePath + ".battle-backup" :
-                        recoveryCheckpoint ? _savePath + ".recovery-backup" :
-                        _savePath + ".backup-" + Guid.NewGuid().ToString("N"), recoveryCheckpoint || battleCheckpoint);
+                    if (_needsMigrationBackup && _migrationBackupPath == null)
+                        _migrationBackupPath = JourneyFileReplacement.BackupRetained(_savePath, "migration");
+                    if (battleCheckpoint || recoveryCheckpoint)
+                        JourneyFileReplacement.CopyAtomic(_savePath, _savePath + (battleCheckpoint ? ".battle-backup" : ".recovery-backup"));
+                    else JourneyFileReplacement.BackupAutosave(_savePath);
                     try { JourneyFileReplacement.ReplaceExisting(temporaryPath, _savePath); }
                     catch (PlatformNotSupportedException exception)
                     { throw new IOException("Atomic save replacement is unavailable. The previous journey has been preserved.", exception); }
@@ -1366,6 +1386,7 @@ namespace Aevareth.Adventure
                 else
                     File.Move(temporaryPath, _savePath);
 
+                _needsMigrationBackup = false;
                 LastError = string.Empty;
                 return true;
             }

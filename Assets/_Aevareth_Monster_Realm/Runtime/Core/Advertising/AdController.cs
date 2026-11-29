@@ -6,6 +6,8 @@ namespace Aevareth.Core.Advertising
     /// <summary>One event-driven lifecycle for both formats. Time/connectivity are supplied by the persistent host.</summary>
     public sealed class AdController : IDisposable
     {
+        internal const int MaximumPendingRewards = 32;
+        internal const double LateRewardGraceSeconds = 300;
         private readonly IAdProvider _provider;
         private readonly AdsConfiguration _config;
         private readonly Func<double> _clock;
@@ -17,8 +19,10 @@ namespace Aevareth.Core.Advertising
         private AdsPrivacy _privacy;
         private int _initAttempts;
         private double _initDeadline, _initRetryAt = double.PositiveInfinity;
-        private readonly Dictionary<string, Action<string>> _completions = new Dictionary<string, Action<string>>();
+        private readonly Dictionary<string, PendingReward> _completions = new Dictionary<string, PendingReward>();
+        private readonly List<string> _expiredRewards = new List<string>();
         private string _requestId;
+        private AdFormat _showFormat;
         private bool _displayed;
         private double _showDeadline;
         private double _lastInterstitial = double.NegativeInfinity;
@@ -28,6 +32,13 @@ namespace Aevareth.Core.Advertising
         public string Status { get; private set; } = "Disabled or waiting for tester initialization";
         public event Action Changed;
         public bool IsMock => _provider.IsMock;
+        private readonly struct PendingReward
+        {
+            public readonly Action<string> Complete;
+            public readonly double ExpiresAt;
+            public PendingReward(Action<string> complete, double expiresAt)
+            { Complete = complete; ExpiresAt = expiresAt; }
+        }
         public AdController(IAdProvider provider, AdsConfiguration config, Func<double> clock, bool enabled)
         {
             _provider = provider; _config = config; _clock = clock; _enabled = enabled;
@@ -57,17 +68,23 @@ namespace Aevareth.Core.Advertising
         private double Timeout => Math.Max(5, _config.RequestTimeoutSeconds);
         private bool RequestPolicy => IsMock || AdsSafety.NetworkAllowed(_config, _privacy, _online);
         public bool Available(AdFormat format) => _enabled && !_disposed && Initialized && !_suiteOnly && !Busy && !_paused && RequestPolicy &&
-            (_online || IsMock) && _ready[(int)format] && _provider.IsReady(format);
+            (_online || IsMock) && (format != AdFormat.Rewarded || _completions.Count < MaximumPendingRewards) &&
+            _ready[(int)format] && _provider.IsReady(format);
         public void Load(AdFormat format)
         {
             int i = (int)format;
-            if (!_enabled || _disposed || !Initialized || _suiteOnly || Busy || _paused || !RequestPolicy || (!_online && !IsMock) || _loading[i] || _ready[i]) return;
+            if (!_enabled || _disposed || !Initialized || _suiteOnly || Busy || _paused || !RequestPolicy || (!_online && !IsMock) || _loading[i]) return;
+            // Loaded availability can expire inside the SDK without another load-failed event.
+            if (_ready[i] && _provider.IsReady(format)) return;
+            _ready[i] = false;
             _loading[i] = true; _retryAt[i] = double.PositiveInfinity; _deadline[i] = _clock() + Timeout;
             try { _provider.Load(format); }
             catch (Exception) { OnEvent(new AdEvent(AdSignal.LoadFailed, format, detail: "Provider load exception")); }
         }
         public bool ShowRewarded(Action<string> verifiedReward, bool safeToPresent)
         {
+            if (_disposed || !_enabled) return false;
+            ExpirePendingRewards();
             if (verifiedReward == null || !safeToPresent || !Available(AdFormat.Rewarded)) return false;
             // Never replace a previous completion callback with one from a new screen.
             return Show(AdFormat.Rewarded, verifiedReward);
@@ -81,8 +98,8 @@ namespace Aevareth.Core.Advertising
         private bool Show(AdFormat format, Action<string> completion = null)
         {
             Busy = true; _ready[(int)format] = false; _requestId = Guid.NewGuid().ToString("N");
-            _displayed = false; _showDeadline = _clock() + 300;
-            if (completion != null) _completions.Add(_requestId, completion);
+            _showFormat = format; _displayed = false; _showDeadline = _clock() + 300;
+            if (completion != null) _completions.Add(_requestId, new PendingReward(completion, double.PositiveInfinity));
             Status = "Showing test " + format; Notify();
             try { _provider.Show(format, _requestId); }
             catch (Exception) { OnEvent(new AdEvent(AdSignal.DisplayFailed, format, _requestId, "Provider show exception")); }
@@ -102,7 +119,8 @@ namespace Aevareth.Core.Advertising
         {
             if (_disposed || !_enabled || _paused || (!_online && !IsMock)) return;
             double now = _clock();
-            if (Busy && now >= _showDeadline) OnEvent(new AdEvent(AdSignal.DisplayFailed, AdFormat.Rewarded, _requestId, "Presentation timed out"));
+            if (Busy && now >= _showDeadline) OnEvent(new AdEvent(AdSignal.DisplayFailed, _showFormat, _requestId, "Presentation timed out"));
+            ExpirePendingRewards();
             if (_initializing && now >= _initDeadline) OnEvent(new AdEvent(AdSignal.InitFailed, detail: "Initialization timed out"));
             if (!Initialized && !_initializing && now >= _initRetryAt)
             { _initRetryAt = double.PositiveInfinity; Initialize(_privacy, _suiteOnly); }
@@ -111,6 +129,16 @@ namespace Aevareth.Core.Advertising
                 if (_loading[i] && now >= _deadline[i]) OnEvent(new AdEvent(AdSignal.LoadFailed, (AdFormat)i, detail: "Load timed out"));
                 if (!_loading[i] && now >= _retryAt[i]) Load((AdFormat)i);
             }
+        }
+        private void ExpirePendingRewards()
+        {
+            double now = _clock();
+            _expiredRewards.Clear();
+            foreach (var pending in _completions)
+                if (now >= pending.Value.ExpiresAt) _expiredRewards.Add(pending.Key);
+            foreach (string id in _expiredRewards)
+            { _completions.Remove(id); _provider.ForgetRequest(id); }
+            _expiredRewards.Clear();
         }
         private double Backoff(int attempt) => _clock() + Math.Min(60, Math.Max(1, _config.RetryBaseSeconds) * Math.Pow(2, attempt - 1));
         private void OnEvent(AdEvent e)
@@ -136,20 +164,25 @@ namespace Aevareth.Core.Advertising
                     break;
                 default:
                     if (e.Signal == AdSignal.Rewarded && e.Format == AdFormat.Rewarded &&
-                        !string.IsNullOrEmpty(e.RequestId) && _completions.TryGetValue(e.RequestId, out var callback))
+                        !string.IsNullOrEmpty(e.RequestId) && _completions.TryGetValue(e.RequestId, out var pending))
                     {
                         _completions.Remove(e.RequestId);
-                        callback.Invoke(e.RequestId);
+                        if (e.RequestId != _requestId) _provider.ForgetRequest(e.RequestId);
+                        if (_clock() < pending.ExpiresAt) pending.Complete.Invoke(e.RequestId);
                     }
-                    if (string.IsNullOrEmpty(_requestId) || e.RequestId != _requestId) return;
+                    if (e.Signal == AdSignal.DisplayFailed && e.Format == AdFormat.Rewarded &&
+                        !string.IsNullOrEmpty(e.RequestId) && _completions.Remove(e.RequestId))
+                        _provider.ForgetRequest(e.RequestId);
+                    if (string.IsNullOrEmpty(_requestId) || e.RequestId != _requestId || e.Format != _showFormat) return;
                     if (e.Signal == AdSignal.Displayed && e.Format == AdFormat.Interstitial && !_displayed)
                     { _displayed = true; _lastInterstitial = _clock(); _interstitialCount++; }
                     if (e.Signal == AdSignal.Closed || e.Signal == AdSignal.DisplayFailed)
                     {
-                        Busy = false;
-                        if (e.Signal == AdSignal.DisplayFailed) { _completions.Remove(_requestId); _requestId = null; }
-                        // Keep this impression's completion handler for SDKs delivering reward after close.
-                        // Auction IDs keep late rewards attached to their original request.
+                        Busy = false; _requestId = null;
+                        // Close may precede reward. Keep only this request's bounded late-callback window.
+                        if (e.Signal == AdSignal.Closed && _completions.TryGetValue(e.RequestId, out var awaiting))
+                            _completions[e.RequestId] = new PendingReward(awaiting.Complete, _clock() + LateRewardGraceSeconds);
+                        else { _completions.Remove(e.RequestId); _provider.ForgetRequest(e.RequestId); }
                     }
                     break;
             }

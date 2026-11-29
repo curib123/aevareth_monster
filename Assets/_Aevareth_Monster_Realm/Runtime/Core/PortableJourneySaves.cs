@@ -22,6 +22,7 @@ namespace Aevareth.Core
         private const string WorldName = "world-progress.json";
         private const string BackupMarker = "backup.complete";
         private const string EmptyDigest = "empty";
+        internal const string RecoveryPendingMessage = "Your saved journey needs recovery. Restart to retry; your backup has been preserved.";
 
         [Serializable]
         private sealed class Package
@@ -41,7 +42,18 @@ namespace Aevareth.Core
 
         [Serializable] private sealed class ProfileProbe { public int version; public string characterName; }
         [Serializable] private sealed class WorldProbe { public int version; public string currentMapId; }
-        [Serializable] private sealed class Journal { public string backup; public string expectedDigest; public string kind; }
+        [Serializable] private sealed class Journal
+        {
+            public int format;
+            public string backup, expectedDigest, kind;
+            public bool emptyOriginal, committed;
+        }
+        [Serializable] private sealed class BackupManifest
+        {
+            public int format;
+            public bool hasProfile, hasWorld;
+            public string digest;
+        }
 
         private sealed class SaveFileException : Exception
         {
@@ -172,16 +184,14 @@ namespace Aevareth.Core
         {
             try
             {
-                if (string.IsNullOrEmpty(backupName) || backupName != Path.GetFileName(backupName))
+                if (!ValidBackupName(backupName))
                     throw new SaveFileException(SaveProblem.Missing, "That backup does not exist.");
                 string dir = Path.Combine(where.BackupRoot, backupName);
                 if (!File.Exists(Path.Combine(dir, BackupMarker))) throw new SaveFileException(SaveProblem.Missing, "That backup does not exist.");
-                string p = Path.Combine(dir, ProfileName), w = Path.Combine(dir, WorldName);
-                byte[] profile = File.Exists(p) ? File.ReadAllBytes(p) : null;
-                byte[] world = File.Exists(w) ? File.ReadAllBytes(w) : Array.Empty<byte>();
+                ReadBackup(dir, out byte[] profile, out byte[] world);
                 if (profile == null) throw new SaveFileException(SaveProblem.Missing, "That backup holds no journey profile.");
-                ValidateDocuments(where, profile, world, null);
-                return Apply(where, "before-restore", Digest(profile, world), profile, world);
+                ValidateDocuments(where, profile, world ?? Array.Empty<byte>(), null);
+                return Apply(where, "before-restore", Digest(profile, world ?? Array.Empty<byte>()), profile, world);
             }
             catch (Exception ex) { return Fail(ex, "The backup could not be restored."); }
         }
@@ -189,98 +199,185 @@ namespace Aevareth.Core
         // ---- Interrupted transaction recovery ---------------------------------------------------------
         /// <summary>
         /// Call before the live documents are read. If a previous import/new-game stopped part-way, the
-        /// retained backup is restored unless the live documents already equal the intended result.
+        /// retained backup is restored unless the transaction has durably committed. Older journals
+        /// retain their historical intended-digest recovery rule.
         /// </summary>
         public static bool RecoverInterruptedTransaction(SaveLocation where)
         {
             try
             {
-                if (!File.Exists(where.JournalPath)) return false;
-                var journal = JsonUtility.FromJson<Journal>(File.ReadAllText(where.JournalPath, Encoding.UTF8));
-                if (journal == null || string.IsNullOrEmpty(journal.backup))
-                { File.Delete(where.JournalPath); return false; }
-                if (LiveDigest(where) == journal.expectedDigest)
-                { File.Delete(where.JournalPath); return false; }
-                string dir = Path.Combine(where.BackupRoot, Path.GetFileName(journal.backup));
-                if (!File.Exists(Path.Combine(dir, BackupMarker))) return false; // Keep the journal; never guess.
-                RestoreFromBackup(where, dir);
+                var journal = ReadJournal(where);
+                if (!ValidJournal(journal)) return false;
+                if (journal.format == 1 ? journal.committed : LiveDigest(where) == journal.expectedDigest)
+                {
+                    where.BeforeFileOperation?.Invoke("recovery-journal-delete");
+                    File.Delete(where.JournalPath);
+                    return false;
+                }
+                if (journal.emptyOriginal) RestoreDocuments(where, null, null);
+                else RestoreFromBackup(where, Path.Combine(where.BackupRoot, journal.backup));
+                where.BeforeFileOperation?.Invoke("recovery-journal-delete");
                 File.Delete(where.JournalPath);
                 return true;
             }
-            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is ArgumentException)
+            catch (Exception ex) when (ex is IOException || ex is InvalidDataException || ex is UnauthorizedAccessException || ex is ArgumentException)
             {
                 Debug.LogWarning("An interrupted save operation could not be recovered yet: " + ex.Message);
                 return false;
             }
         }
 
+        /// <summary>A committed journal awaiting cleanup is safe to load; an unfinished or unreadable one is not.</summary>
+        internal static string RecoveryError(SaveLocation where)
+        {
+            try
+            {
+                var journal = ReadJournal(where);
+                if (journal == null) return string.Empty;
+                if (ValidJournal(journal) && (journal.format == 1 ? journal.committed : LiveDigest(where) == journal.expectedDigest))
+                    return string.Empty;
+            }
+            catch (Exception exception) when (exception is IOException || exception is InvalidDataException || exception is UnauthorizedAccessException || exception is ArgumentException) { }
+            return RecoveryPendingMessage;
+        }
+
+        private static Journal ReadJournal(SaveLocation where)
+        {
+            // File.Exists also returns false for unreadable files. Only an absent path means no transaction.
+            try
+            {
+                return JsonUtility.FromJson<Journal>(File.ReadAllText(where.JournalPath, Encoding.UTF8)) ??
+                    throw new InvalidDataException("The save recovery journal is invalid.");
+            }
+            catch (FileNotFoundException) { return null; }
+            catch (DirectoryNotFoundException) { return null; }
+        }
+
+        private static bool ValidJournal(Journal journal)
+        {
+            if (journal == null || journal.format < 0 || journal.format > 1 || !ValidDigest(journal.expectedDigest)) return false;
+            if (journal.format == 0) return !journal.emptyOriginal && !journal.committed && ValidBackupName(journal.backup);
+            return journal.emptyOriginal ? string.IsNullOrEmpty(journal.backup) : ValidBackupName(journal.backup);
+        }
+
+        private static bool ValidDigest(string value)
+        {
+            if (value == EmptyDigest) return true;
+            if (value == null || value.Length != 64) return false;
+            foreach (char digit in value)
+                if (!(digit >= '0' && digit <= '9') && !(digit >= 'a' && digit <= 'f') && !(digit >= 'A' && digit <= 'F')) return false;
+            return true;
+        }
+
         // ---- Transaction core ---------------------------------------------------------------------------
         private static SaveOperationResult Apply(SaveLocation where, string label, string expectedDigest, byte[] profile, byte[] world)
         {
             string backup = null;
-            bool journaled = false;
+            bool journaled = false, mutationStarted = false, committed = false;
             try
             {
-                if (HasSave(where))
+                if (ReadJournal(where) != null)
+                    throw new IOException("An earlier save operation still needs recovery.");
+                // Read both originals before preparing a backup. No preparation failure may alter live files.
+                byte[] originalProfile = ReadIfExists(where.ProfilePath), originalWorld = ReadIfExists(where.WorldPath);
+                bool hadSave = originalProfile != null || originalWorld != null;
+                if (hadSave)
                 {
                     backup = Path.Combine(where.BackupRoot, label + "-" + DateTime.UtcNow.ToString("yyyyMMddTHHmmssfff", CultureInfo.InvariantCulture) + "-" + Guid.NewGuid().ToString("N").Substring(0, 8));
                     Directory.CreateDirectory(backup);
-                    CopyIfExists(where.ProfilePath, Path.Combine(backup, ProfileName));
-                    CopyIfExists(where.WorldPath, Path.Combine(backup, WorldName));
-                    File.WriteAllText(Path.Combine(backup, BackupMarker), DateTime.UtcNow.ToString("o", CultureInfo.InvariantCulture));
-                    WriteAtomic(where.JournalPath, Encoding.UTF8.GetBytes(JsonUtility.ToJson(new Journal
-                    { backup = Path.GetFileName(backup), expectedDigest = expectedDigest, kind = label })));
-                    journaled = true;
+                    where.BeforeFileOperation?.Invoke("backup-profile");
+                    if (originalProfile != null) WriteAtomic(Path.Combine(backup, ProfileName), originalProfile);
+                    where.BeforeFileOperation?.Invoke("backup-world");
+                    if (originalWorld != null) WriteAtomic(Path.Combine(backup, WorldName), originalWorld);
+                    where.BeforeFileOperation?.Invoke("backup-marker");
+                    WriteAtomic(Path.Combine(backup, BackupMarker), Encoding.UTF8.GetBytes(JsonUtility.ToJson(new BackupManifest
+                    {
+                        format = 1, hasProfile = originalProfile != null, hasWorld = originalWorld != null,
+                        digest = Digest(originalProfile ?? Array.Empty<byte>(), originalWorld ?? Array.Empty<byte>())
+                    })));
                 }
-
-                if (profile == null) { DeleteIfExists(where.ProfilePath); DeleteIfExists(where.WorldPath); }
-                else
-                {
-                    WriteAtomic(where.ProfilePath, profile);
-                    if (world != null && world.Length > 0) WriteAtomic(where.WorldPath, world);
-                    else DeleteIfExists(where.WorldPath);
-                }
+                var journal = new Journal { format = 1, backup = backup == null ? null : Path.GetFileName(backup),
+                    emptyOriginal = !hadSave, expectedDigest = expectedDigest, kind = label };
+                where.BeforeFileOperation?.Invoke("journal");
+                WriteAtomic(where.JournalPath, Encoding.UTF8.GetBytes(JsonUtility.ToJson(journal)));
+                journaled = true;
+                mutationStarted = true;
+                where.BeforeFileOperation?.Invoke("apply-profile");
+                ReplaceDocument(where.ProfilePath, profile);
+                where.BeforeFileOperation?.Invoke("apply-world");
+                ReplaceDocument(where.WorldPath, profile == null || world == null || world.Length == 0 ? null : world);
 
                 string reloadError = where.Reload != null ? where.Reload() : string.Empty;
                 if (!string.IsNullOrEmpty(reloadError))
                     throw new SaveFileException(SaveProblem.InvalidProgress, "The saved game could not be reloaded.");
-                if (journaled) DeleteIfExists(where.JournalPath);
+                journal.committed = true;
+                where.BeforeFileOperation?.Invoke("commit-journal");
+                WriteAtomic(where.JournalPath, Encoding.UTF8.GetBytes(JsonUtility.ToJson(journal)));
+                committed = true;
+                where.BeforeFileOperation?.Invoke("commit-journal-delete");
+                DeleteIfExists(where.JournalPath);
                 return new SaveOperationResult();
             }
             catch (Exception ex)
             {
+                // Cleanup cannot turn a durably committed transaction into a rollback. Startup removes its journal.
+                if (committed) return new SaveOperationResult();
+                if (!mutationStarted) return Fail(ex, "Your progress was kept; the operation could not start.");
                 bool rollbackFailed = false;
-                if (backup != null)
+                if (journaled)
                 {
                     try
                     {
-                        RestoreFromBackup(where, backup);
-                        where.Reload?.Invoke();
+                        if (backup != null) RestoreFromBackup(where, backup);
+                        else RestoreDocuments(where, null, null);
+                        string reloadError = where.Reload?.Invoke();
+                        if (!string.IsNullOrEmpty(reloadError)) throw new IOException("The restored journey could not be reloaded.");
                         DeleteIfExists(where.JournalPath);
                     }
                     catch (Exception) { rollbackFailed = true; } // The journal stays so the next launch retries.
                 }
-                else if (profile != null)
-                {
-                    // There was nothing to restore, so remove anything partially written.
-                    try { DeleteIfExists(where.ProfilePath); DeleteIfExists(where.WorldPath); where.Reload?.Invoke(); }
-                    catch (Exception) { rollbackFailed = true; }
-                }
-                string message = ex is SaveFileException sf ? sf.Message : "Your progress was kept; the operation could not finish.";
+                string message = rollbackFailed ? "The operation could not finish. Restart to recover your saved progress." :
+                    ex is SaveFileException sf ? sf.Message : "Your progress was kept; the operation could not finish.";
+                var root = AppRoot.Instance;
+                if (rollbackFailed && root != null && SamePath(where.ProfilePath, JourneySavePaths.ProfilePath))
+                    root.BlockJourneyForRecovery(RecoveryPendingMessage);
                 return new SaveOperationResult(SaveProblem.RolledBack, message, rollbackFailed);
             }
         }
 
         private static void RestoreFromBackup(SaveLocation where, string backup)
         {
-            RestoreOne(Path.Combine(backup, ProfileName), where.ProfilePath);
-            RestoreOne(Path.Combine(backup, WorldName), where.WorldPath);
+            ReadBackup(backup, out byte[] profile, out byte[] world);
+            RestoreDocuments(where, profile, world);
         }
 
-        private static void RestoreOne(string backup, string live)
+        private static void RestoreDocuments(SaveLocation where, byte[] profile, byte[] world)
         {
-            if (File.Exists(backup)) WriteAtomic(live, File.ReadAllBytes(backup));
-            else DeleteIfExists(live);
+            where.BeforeFileOperation?.Invoke("rollback-profile");
+            ReplaceDocument(where.ProfilePath, profile);
+            where.BeforeFileOperation?.Invoke("rollback-world");
+            ReplaceDocument(where.WorldPath, world);
+        }
+
+        private static void ReadBackup(string directory, out byte[] profile, out byte[] world)
+        {
+            string marker = Path.Combine(directory, BackupMarker);
+            if (!File.Exists(marker)) throw new InvalidDataException("The backup is incomplete.");
+            // Read and validate the whole pair before replacing either live document.
+            profile = ReadIfExists(Path.Combine(directory, ProfileName));
+            world = ReadIfExists(Path.Combine(directory, WorldName));
+            string text = File.ReadAllText(marker, Encoding.UTF8).Trim();
+            if (!text.StartsWith("{", StringComparison.Ordinal))
+            {
+                if ((profile == null && world == null) || !DateTime.TryParse(text, CultureInfo.InvariantCulture,
+                    DateTimeStyles.RoundtripKind, out _)) throw new InvalidDataException("The backup marker is invalid.");
+                return; // Retain completed backups made before manifests were introduced.
+            }
+            var manifest = JsonUtility.FromJson<BackupManifest>(text);
+            if (manifest == null || manifest.format != 1 || manifest.hasProfile != (profile != null) ||
+                manifest.hasWorld != (world != null) || !string.Equals(manifest.digest,
+                    Digest(profile ?? Array.Empty<byte>(), world ?? Array.Empty<byte>()), StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException("The backup is incomplete or damaged.");
         }
 
         private static string LiveDigest(SaveLocation where)
@@ -398,8 +495,21 @@ namespace Aevareth.Core
         private static bool SamePath(string a, string b) =>
             string.Equals(Path.GetFullPath(a), Path.GetFullPath(b), StringComparison.OrdinalIgnoreCase);
 
-        private static void CopyIfExists(string from, string to) { if (File.Exists(from)) File.Copy(from, to, false); }
-        private static void DeleteIfExists(string path) { if (File.Exists(path)) File.Delete(path); }
+        private static bool ValidBackupName(string name) => !string.IsNullOrEmpty(name) && name != "." && name != ".." &&
+            name == Path.GetFileName(name) && name.IndexOf('/') < 0 && name.IndexOf('\\') < 0;
+        private static byte[] ReadIfExists(string path)
+        {
+            try { return File.ReadAllBytes(path); }
+            catch (FileNotFoundException) { return null; }
+            catch (DirectoryNotFoundException) { return null; }
+        }
+        private static void ReplaceDocument(string path, byte[] bytes)
+        { if (bytes == null) DeleteIfExists(path); else WriteAtomic(path, bytes); }
+        private static void DeleteIfExists(string path)
+        {
+            try { File.Delete(path); }
+            catch (DirectoryNotFoundException) { }
+        }
 
         private static void WriteAtomic(string path, byte[] bytes)
         {
@@ -416,11 +526,17 @@ namespace Aevareth.Core
                 if (File.Exists(path))
                 {
                     try { JourneyFileReplacement.ReplaceExisting(temporary, path); }
-                    catch (PlatformNotSupportedException) { File.Copy(temporary, path, true); }
+                    catch (PlatformNotSupportedException exception)
+                    { throw new IOException("Atomic save replacement is unavailable. The previous journey has been preserved.", exception); }
                 }
                 else File.Move(temporary, path);
             }
-            finally { try { if (File.Exists(temporary)) File.Delete(temporary); } catch (IOException) { } }
+            finally
+            {
+                try { if (File.Exists(temporary)) File.Delete(temporary); }
+                catch (IOException) { }
+                catch (UnauthorizedAccessException) { }
+            }
         }
     }
 }

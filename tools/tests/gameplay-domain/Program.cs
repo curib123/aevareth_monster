@@ -14,6 +14,7 @@ internal static class Program
         ProgressionDomainChecks.Run();
         CollectionDomainChecks.Run();
         BattleDomainChecks.Run();
+        CombatAuditChecks.Run();
         CaptureEncounterDomainChecks.Run();
         if(Array.IndexOf(args,"--damage-study")>=0)BattleDomainChecks.RunDamageSimulation();
     }
