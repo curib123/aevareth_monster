@@ -233,33 +233,45 @@ namespace Aevareth.Tests.EditMode
             Assert.That(File.ReadAllText(_path),Is.EqualTo(before));
         }
 
+        // Unknown historical IDs count toward the safety ceiling but never toward a per-element cap.
+        private static string[] FullCollectionIds() => Enumerable.Range(1, WorldSession.CollectionCapacity - 1)
+            .Select(i => "legacy-" + i).ToArray();
+
         [Test]
-        public void StarterCountsTowardElementAndTotalCapsAndOldOverLimitOwnershipSurvives()
+        public void CollectionAllowsEveryActiveFamilyAndMoreThanFiveOfOneElement()
         {
             var fiveGrass = Load(new[] { "m1", "m2", "m3", "m4" });
-            Assert.That(fiveGrass.CollectionCapacityError(_catalog[50], "m0", _catalog), Does.Contain("five"));
-            Assert.That(fiveGrass.CollectionCapacityError(_catalog[5], "m0", _catalog), Is.Empty);
-            var full = Load(Enumerable.Range(1, 49).Select(i => "m" + i).ToArray());
-            Assert.That(full.CollectionCapacityError(_catalog[50], "m0", _catalog), Does.Contain("full"));
-            var legacy = Load(Enumerable.Range(1, 50).Select(i => "m" + i).ToArray());
-            Assert.That(legacy.Save(), Is.True, legacy.LastError);
-            Assert.That(new WorldSession(_path).Progress.CapturedMonsterIds.Count, Is.EqualTo(50));
+            Assert.That(fiveGrass.CollectionCapacityError(_catalog[50], "m0", _catalog), Is.Empty);
+            var overOldLimit = Load(Enumerable.Range(1, 173).Select(i => "legacy-" + i).ToArray());
+            Assert.That(overOldLimit.CollectionCapacityError(_catalog[50], "m0", _catalog), Is.Empty);
+            Assert.That(overOldLimit.Save(), Is.True, overOldLimit.LastError);
+            Assert.That(new WorldSession(_path).Progress.CapturedMonsterIds.Count, Is.EqualTo(173));
         }
 
         [Test]
-        public void FullElementRejectsMonsterPurchaseWithoutSpending()
+        public void StarterCountsTowardSafetyCeilingAndLegacyOwnershipSurvives()
         {
-            var session = Load(new[] { "m1", "m2", "m3", "m4" }, extra: ",\"seenMonsterIds\":[\"m50\"]");
+            var full = Load(FullCollectionIds());
+            Assert.That(full.CollectionCapacityError(_catalog[50], "m0", _catalog), Does.Contain("full"));
+            var legacy = Load(FullCollectionIds().Concat(new[] { "m50" }).ToArray());
+            Assert.That(legacy.Save(), Is.True, legacy.LastError);
+            Assert.That(new WorldSession(_path).Progress.CapturedMonsterIds.Count, Is.EqualTo(WorldSession.CollectionCapacity));
+        }
+
+        [Test]
+        public void FullCollectionRejectsMonsterPurchaseWithoutSpending()
+        {
+            var session = Load(FullCollectionIds(), extra: ",\"seenMonsterIds\":[\"m50\"]");
             string before = File.ReadAllText(_path);
             Assert.That(session.TryPurchaseMonster(_commerce, _catalog[50], "m0", new[] { _map }, "purchase", _catalog), Is.False);
-            Assert.That(session.LastError, Does.Contain("five"));
+            Assert.That(session.LastError, Does.Contain("full"));
             Assert.That(File.ReadAllText(_path), Is.EqualTo(before));
         }
 
         [Test]
-        public void FullElementRejectsPrismBeforeSpendingOrAdvancingTurn()
+        public void FullCollectionRejectsPrismBeforeSpendingOrAdvancingTurn()
         {
-            var session = Load(new[] { "m1", "m2", "m3", "m4" });
+            var session = Load(FullCollectionIds());
             string prismId = ItemIds.Prism(MapElement.Grass);
             Assert.That(session.TryPurchaseItem(_commerce, prismId, 1, "buy-prism"), Is.True, session.LastError);
             session.SelectMap(_map);
@@ -267,7 +279,7 @@ namespace Aevareth.Tests.EditMode
             var battle = session.CreateBattle("m0", _catalog, 42);
             int before = session.Progress.GetItemCount(prismId), turn = battle.TurnNumber;
             Assert.That(session.TryUseBattleItem(battle, _commerce.FindItem(prismId), "capture-full"), Is.False);
-            Assert.That(session.LastError, Does.Contain("five"));
+            Assert.That(session.LastError, Does.Contain("full"));
             Assert.That(session.Progress.GetItemCount(prismId), Is.EqualTo(before));
             Assert.That(battle.TurnNumber, Is.EqualTo(turn));
         }
