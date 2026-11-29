@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "request": "Replace all 25 battle-only backgrounds using the supplied diagonal foreground-left / elevated-right reference. Preserve existing monster PNGs, size calculations, proportions, identities and gameplay.",
+  "generator": "image_gen built-in",
+  "target_world_count": 25,
+  "source_aspect_ratio": "3:4",
+  "contacts_from_bottom_left": {
+    "player": [
+      0.285,
+      0.19
+    ],
+    "enemy": [
+      0.74,
+      0.49
+    ]
+  },
+  "source_policy": "Original generated PNG bytes copied unchanged; existing GUIDs retained unless the previous painting also served narrative scenes.",
+  "worlds": [
+    {
+      "order": 1,
+      "id": "verdant-reach",
+      "display_name": "Verdant Reach",
+      "element": "Grass",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/Battle/V3/verdant-reach-arena.png",
+      "guid": "aa4007499c295dffa0bfdf4c8804a7c4",
+      "width": 1086,
+      "height": 1448,
+      "sha256": "40b7d307d1a98e36108c235eadf7acc0d59e72f228babe109e482dbb8222b305",
+      "generated_source": "exec-426b12e5-7a43-44e3-a080-6c967512c967.png",
+      "review": "Painting inspected for reference composition, distinct world identity, clear lower-left and elevated-right ground, and absence of monsters or UI. Native Unity rendering remains a separate validation step.",
+      "prompt": "Use case: stylized-concept. Edit the supplied fantasy battle reference into a clean, production-ready BACKGROUND PLATE for GodMon world 01 VERDANT REACH. The reference is for the environment art style and diagonal two-depth battle composition. Remove BOTH monsters and all interface, dark side borders, overlays and framing. Output one uninterrupted opaque PNG painting, portrait 3:4, ideally 1536x2048. Preserve the rich colorful painterly anime fantasy style, crisp detailed foliage, pale ancient stone ruins, distant floating castles, blue sky, magnificent central waterfalls and atmospheric depth. Recompose to two EMPTY usable fighting surfaces: a spacious warm grassy stone-and-earth foreground landing clearing centered at x28.5%, y81% from the top; an elevated broad mossy stone platform on the RIGHT with its empty flat top centered at x74%, y51% from the top. The right platform should extend from x51% through the right edge with a visible rock cliff face beneath. Foreground fighting area spans x5%-62% in lower quarter. Keep both flat surfaces clear, wide, and visually readable for existing monster PNGs of different sizes. Background ruins and waterfalls in middle/top, dark framing foliage only at outer edges. Upper half detailed but lighter and distant; no trunk or pillar through the empty fighter areas. Unified slightly elevated three-quarter camera like the supplied painting. Beautiful natural connected environment, not two artificial circles or UI pedestals. No characters, creatures, silhouettes, people, text, letters, labels, logos, HUD, borders or watermark. These exact empty-ground placements are the main composition requirement."
+    }
+  ]
+}
