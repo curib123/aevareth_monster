@@ -59,7 +59,7 @@ namespace Aevareth.Adventure
         public string EnemyStatusSummary => StatusSummary(_enemy);
         public float SkillEffectiveness => _rules.Effectiveness(PlayerElement, EnemyElement) / 100f;
         public double CaptureChance => _isTrainer || IsOver || IsRemovedOpponent || EnemyHp <= 0 ?
-            0 : _enemyDefinition.Kind == MonsterKind.Divine ? PrismRules.DivineChance(EnemyHp, EnemyMaxHp, false) :
+            0 : _rules.version >= 3 && _enemyDefinition.Kind == MonsterKind.Divine ? PrismRules.DivineChance(EnemyHp, EnemyMaxHp, false) :
             0.2 + 0.65 * (1.0 - (double)EnemyHp / EnemyMaxHp);
         public bool IsOver { get; private set; }
         public bool Victory { get; private set; }
