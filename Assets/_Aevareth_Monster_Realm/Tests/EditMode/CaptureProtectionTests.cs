@@ -62,6 +62,65 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
+        [TestCase(false, false)] [TestCase(false, true)]
+        [TestCase(true, false)] [TestCase(true, true)]
+        public void PrismReceiptRetriesAreExactAndLegacyReceiptsRemainReadable(bool captured, bool legacy)
+        {
+            string folder=Path.Combine(Path.GetTempPath(),"AevarethPrismReceipt",Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(folder);string path=Path.Combine(folder,"world.json");
+            var hero=Monster("receipt-hero");var enemy=Monster("receipt-divine");enemy.Kind=MonsterKind.Divine;enemy.Attack=1;
+            var map=ScriptableObject.CreateInstance<MapDefinition>();
+            try
+            {
+                map.Id="receipt-world";map.EncounterPool=new[]{enemy};
+                map.Nodes=new[]{new MapNodeDefinition{Id="wild",Trigger=NodeTrigger.Wild,FixedMonster=enemy,RequiresCapture=true,StandaloneGameplay=true}};
+                string prismId=ItemIds.Prism(MapElement.Grass),token="capture-retry";var monsters=new[]{hero,enemy};
+                File.WriteAllText(path,"{\"version\":"+WorldSession.CurrentSaveVersion+",\"skillSeed\":7,\"activeMonsterId\":\"receipt-hero\","+
+                    "\"inventory\":[{\"itemId\":\""+prismId+"\",\"count\":3}]}");
+                var world=new WorldSession(path);world.SelectMap(map);
+                Assert.That(world.VisitNode(map,"wild",0),Is.EqualTo(NodeVisitResult.Battle),world.LastError);
+                int seed=captured?Enumerable.Range(0,10000).First(value=>new System.Random(value).NextDouble()<.01):0;
+                var battle=world.CreateBattle(hero.Id,monsters,seed);int turn=battle.TurnNumber;
+                string operation="battle-item:"+prismId+":"+world.Encounter.InstanceId+":"+turn+":-1";
+                Assert.That(world.TryCapturePrism(battle,prismId,token,turn),Is.True,world.LastError);
+                Assert.That(battle.Captured,Is.EqualTo(captured));
+                int acceptedTurn=battle.TurnNumber,acceptedHp=battle.PlayerHp;
+                string accepted=File.ReadAllText(path);
+                StringAssert.Contains(operation,accepted);
+                Assert.That(world.TryCapturePrism(battle,prismId,token,turn),Is.True,world.LastError);
+                Assert.That(world.TryCapturePrism(battle,prismId,token,turn+1),Is.False);
+                Assert.That(world.TryCapturePrism(battle,ItemIds.Prism(MapElement.Fire),token,turn),Is.False);
+                Assert.That(world.TryCapturePrism(battle,prismId,token,turn),Is.True,world.LastError);
+                Assert.That(battle.TurnNumber,Is.EqualTo(acceptedTurn));Assert.That(battle.PlayerHp,Is.EqualTo(acceptedHp));
+                Assert.That(world.Progress.GetItemCount(prismId),Is.EqualTo(2));Assert.That(File.ReadAllText(path),Is.EqualTo(accepted));
+                if(legacy)File.WriteAllText(path,accepted.Replace(operation,operation.Substring(0,operation.Length-3)));
+                var loaded=new WorldSession(path);
+                Assert.That(loaded.LastError,Is.Empty);
+                Assert.That(loaded.Progress.GetItemCount(prismId),Is.EqualTo(2));
+                Assert.That(loaded.Progress.GetDivineCaptureFailures(enemy.Id),Is.EqualTo(captured?0:1));
+                if(captured)
+                {
+                    Assert.That(loaded.Progress.CapturedMonsterIds,Does.Contain(enemy.Id));
+                    Assert.That(loaded.HasPendingItemBattle,Is.False);
+                    return;
+                }
+                Assert.That(loaded.TryResumeItemBattle(new[]{map},monsters,hero.Id),Is.True,loaded.LastError);
+                var resumed=loaded.CreateBattle(hero.Id,monsters,999);accepted=File.ReadAllText(path);
+                Assert.That(loaded.TryCapturePrism(resumed,prismId,token,turn),Is.True,loaded.LastError);
+                Assert.That(loaded.TryCapturePrism(resumed,prismId,"unused-stale-request",turn),Is.False);
+                Assert.That(loaded.TryCapturePrism(resumed,prismId,token,turn+1),Is.False);
+                Assert.That(resumed.TurnNumber,Is.EqualTo(acceptedTurn));Assert.That(resumed.PlayerHp,Is.EqualTo(acceptedHp));
+                Assert.That(loaded.Progress.GetItemCount(prismId),Is.EqualTo(2));
+                Assert.That(loaded.Progress.GetDivineCaptureFailures(enemy.Id),Is.EqualTo(1));
+                Assert.That(File.ReadAllText(path),Is.EqualTo(accepted));
+            }
+            finally
+            {
+                Object.DestroyImmediate(hero);Object.DestroyImmediate(enemy);Object.DestroyImmediate(map);
+                Directory.Delete(folder,true);
+            }
+        }
+
         [Test] public void WeightedBagsCoverEveryFamilyAndDoNotChangeOnRepeatedReads()
         {
             var pool=Enumerable.Range(0,6).Select(index=>Monster("bag-family-"+index)).ToArray();

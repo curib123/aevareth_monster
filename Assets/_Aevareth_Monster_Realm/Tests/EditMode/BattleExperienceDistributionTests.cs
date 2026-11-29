@@ -257,6 +257,45 @@ namespace Aevareth.Tests.EditMode
             return battle;
         }
 
+        [TestCase(4, false, false)] [TestCase(4, false, true)]
+        [TestCase(0, true, false)] [TestCase(0, true, true)]
+        public void PoisonCreditChangesOwnerOnlyAfterSuccessfulRefresh(int seed, bool applied, bool reload)
+        {
+            var poison = new[] { BattleSkills.Find("poison-venomglass-dart") };
+            var attack = new[] { BattleSkills.Find("grass-leaf-dart") };
+            _lead.Element = _reserve.Element = MapElement.Poison;
+            _lead.SkillProgression = _reserve.SkillProgression = new[] { poison[0].Id };
+            var catalog = new[] { _lead, _reserve, _enemy };
+            var stats = new MonsterStats(10000, 100, 0, 0);
+            var battle = new BattleState(_lead, _enemy, false, seed, 50, 50, playerStats: stats,
+                enemyStats: new MonsterStats(10000, 1, 0, 0), equippedSkills: poison, enemyEquipment: attack);
+            battle.ConfigurePlayerParty(new[] { new BattlePartyMember(_lead, 50, stats.MaxHp, stats, poison),
+                new BattlePartyMember(_reserve, 50, stats.MaxHp, stats, poison) });
+            Assert.That(battle.TryUseSkill(0) && battle.LastPlayerDebuffApplied == true, Is.True);
+            Assert.That(battle.TrySwitchPlayer(1), Is.True);
+            if (reload) battle = Resume(battle, _enemy, catalog);
+            int originalDamage = battle.GetPartyContribution(0).DamageDealt;
+            Assert.That(battle.TryUseSkill(0), Is.True);
+            Assert.That(battle.LastPlayerDebuffApplied, Is.EqualTo(applied));
+            Assert.That(battle.LastPlayerPoisonDamage, Is.GreaterThan(0));
+            Assert.That(battle.GetPartyContribution(0).DamageDealt - originalDamage, Is.EqualTo(battle.LastPlayerPoisonDamage),
+                "The old Poison ticks before a successful refresh replaces it.");
+            var state = (BattleSnapshot)typeof(BattleState).GetMethod("CaptureSnapshot", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(battle, null);
+            Assert.That(state.IsValid, Is.True);
+            Assert.That(state.enemyPoisonOwnerIndex, Is.EqualTo(applied ? 1 : 0));
+            Assert.That(battle.GetStatusHits(true, StatusKind.Poison), Is.EqualTo(applied ? 3 : 2));
+            if (reload) battle = Resume(battle, _enemy, catalog);
+            originalDamage = battle.GetPartyContribution(0).DamageDealt;
+            int newCasterDamage = battle.GetPartyContribution(1).DamageDealt;
+            battle.Attack(false);
+            Assert.That(battle.LastPlayerPoisonDamage, Is.GreaterThan(0));
+            Assert.That(battle.GetPartyContribution(0).DamageDealt - originalDamage, Is.EqualTo(applied ? 0 : battle.LastPlayerPoisonDamage));
+            Assert.That(battle.GetPartyContribution(1).DamageDealt - newCasterDamage,
+                Is.EqualTo(battle.LastPlayerDamage + (applied ? battle.LastPlayerPoisonDamage : 0)));
+            Assert.That(BattleExperienceDistribution.Calculate(1000, battle, new WorldProgress()).Sum(), Is.EqualTo(1000));
+        }
+
         [Test]
         public void SuccessfulConditionSupportEarnsCreditOnceAndSurvivesReload()
         {

@@ -93,7 +93,11 @@ namespace Aevareth.Adventure
             if(item==null||!item.IsPrism||battle==null)return CommerceFail("Choose an elemental Prism for this battle.");
             var encounter=Encounter??_activeBattleEncounter;
             if(encounter==null||!ReferenceEquals(battle,_activeBattle))return CommerceFail("This battle is unavailable.");
-            string operation="battle-item:"+item.Id+":"+encounter.InstanceId+":"+expectedTurn;
+            string legacyOperation="battle-item:"+item.Id+":"+encounter.InstanceId+":"+expectedTurn;
+            string operation=legacyOperation+":-1";
+            // Accepted receipts from before targeted battle items omitted the target suffix.
+            if(ValidCommerceToken(transactionId)&&Progress.FindCommerceReceipt(transactionId,out string previous)&&previous==legacyOperation)
+                operation=legacyOperation;
             if(!CheckCommerceReceipt(transactionId,operation,out bool done))return false;if(done)return true;
             if(expectedTurn!=battle.TurnNumber)return CommerceFail("This capture confirmation belongs to an earlier turn.");
             return TryUseBattleItem(battle,item,transactionId);
