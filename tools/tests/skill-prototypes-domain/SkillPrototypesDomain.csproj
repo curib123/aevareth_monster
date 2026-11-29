@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <DefineConstants>$(DefineConstants);UNITY_EDITOR</DefineConstants>
+    <NoWarn>0649;0414</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../gameplay-domain/UnityDataStubs.cs" />
+    <Compile Include="../../../Assets/_Aevareth_Monster_Realm/Runtime/Adventure/**/*.cs" />
+    <Compile Include="../../../Assets/_Aevareth_Monster_Realm/Runtime/Core/JourneyFileReplacement.cs" />
+    <Compile Include="../../../Assets/_Aevareth_Monster_Realm/Runtime/Core/JourneySavePaths.cs" />
+    <Compile Include="../../../Assets/_Aevareth_Monster_Realm/Runtime/Core/Advertising/AdsConfiguration.cs" />
+    <Compile Include="../../../Assets/_Aevareth_Monster_Realm/Editor/Content/CampaignLevels.cs" />
+  </ItemGroup>
+</Project>
