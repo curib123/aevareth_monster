@@ -19,6 +19,7 @@ namespace Aevareth.Core.Advertising
         private double _initDeadline, _initRetryAt = double.PositiveInfinity;
         private readonly Dictionary<string, Action<string>> _completions = new Dictionary<string, Action<string>>();
         private string _requestId;
+        private AdFormat _requestFormat;
         private bool _displayed;
         private double _showDeadline;
         private double _lastInterstitial = double.NegativeInfinity;
@@ -81,7 +82,7 @@ namespace Aevareth.Core.Advertising
         private bool Show(AdFormat format, Action<string> completion = null)
         {
             Busy = true; _ready[(int)format] = false; _requestId = Guid.NewGuid().ToString("N");
-            _displayed = false; _showDeadline = _clock() + 300;
+            _requestFormat = format; _displayed = false; _showDeadline = _clock() + 300;
             if (completion != null) _completions.Add(_requestId, completion);
             Status = "Showing test " + format; Notify();
             try { _provider.Show(format, _requestId); }
@@ -102,7 +103,7 @@ namespace Aevareth.Core.Advertising
         {
             if (_disposed || !_enabled || _paused || (!_online && !IsMock)) return;
             double now = _clock();
-            if (Busy && now >= _showDeadline) OnEvent(new AdEvent(AdSignal.DisplayFailed, AdFormat.Rewarded, _requestId, "Presentation timed out"));
+            if (Busy && now >= _showDeadline) OnEvent(new AdEvent(AdSignal.DisplayFailed, _requestFormat, _requestId, "Presentation timed out"));
             if (_initializing && now >= _initDeadline) OnEvent(new AdEvent(AdSignal.InitFailed, detail: "Initialization timed out"));
             if (!Initialized && !_initializing && now >= _initRetryAt)
             { _initRetryAt = double.PositiveInfinity; Initialize(_privacy, _suiteOnly); }
@@ -135,19 +136,22 @@ namespace Aevareth.Core.Advertising
                     if (++_attempts[i] <= _config.MaximumRetries) _retryAt[i] = Backoff(_attempts[i]);
                     break;
                 default:
+                    // A delayed failure must revoke its own callback even after another ad starts.
+                    if (e.Signal == AdSignal.DisplayFailed && e.Format == AdFormat.Rewarded &&
+                        !string.IsNullOrEmpty(e.RequestId)) _completions.Remove(e.RequestId);
                     if (e.Signal == AdSignal.Rewarded && e.Format == AdFormat.Rewarded &&
                         !string.IsNullOrEmpty(e.RequestId) && _completions.TryGetValue(e.RequestId, out var callback))
                     {
                         _completions.Remove(e.RequestId);
                         callback.Invoke(e.RequestId);
                     }
-                    if (string.IsNullOrEmpty(_requestId) || e.RequestId != _requestId) return;
+                    if (string.IsNullOrEmpty(_requestId) || e.RequestId != _requestId || e.Format != _requestFormat) return;
                     if (e.Signal == AdSignal.Displayed && e.Format == AdFormat.Interstitial && !_displayed)
                     { _displayed = true; _lastInterstitial = _clock(); _interstitialCount++; }
                     if (e.Signal == AdSignal.Closed || e.Signal == AdSignal.DisplayFailed)
                     {
                         Busy = false;
-                        if (e.Signal == AdSignal.DisplayFailed) { _completions.Remove(_requestId); _requestId = null; }
+                        _requestId = null;
                         // Keep this impression's completion handler for SDKs delivering reward after close.
                         // Auction IDs keep late rewards attached to their original request.
                     }
