@@ -1,0 +1,100 @@
+name: GodMon Mobile WebGL
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/godmon-mobile-web.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: godmon-mobile-web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: Build mobile WebGL playtest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Check Unity activation configuration
+        shell: bash
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$UNITY_EMAIL" || -z "$UNITY_PASSWORD" || ( -z "$UNITY_LICENSE" && -z "$UNITY_SERIAL" ) ]]; then
+            echo "::error::Unity activation is missing. Configure the existing repository Actions secrets using https://game.ci/docs/github/activation/."
+            exit 1
+          fi
+      - name: Prepare disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/share/boost
+          df -h .
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          lfs: true
+          persist-credentials: false
+      - name: Verify Git LFS objects
+        run: git lfs fsck --objects HEAD
+      - name: Build using the existing mobile Web profile
+        uses: game-ci/unity-builder@v6
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          GAME_CI_DOCKER_SHM_SIZE: 2g
+          GAME_CI_DOCKER_ENV: |
+            AEVARETH_TEST_SESSION=web-${{ github.run_id }}-${{ github.run_attempt }}
+        with:
+          targetPlatform: WebGL
+          buildProfile: Assets/Settings/Build Profiles/Web - Mobile - Development.asset
+          unityVersion: auto
+          buildName: GodMon
+          buildsPath: build
+          versioning: None
+      - name: Validate browser build and prepare hosting artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, json, os, shutil
+          candidates = [p for p in Path("build").rglob("index.html")
+                        if (p.parent / "Build").is_dir()]
+          assert len(candidates) == 1, f"Expected one Unity WebGL index, found {candidates}"
+          root = candidates[0].parent
+          files = sorted(p for p in root.rglob("*") if p.is_file())
+          names = [p.name for p in files]
+          assert any(n.endswith(".loader.js") for n in names), "Missing Unity loader"
+          assert any(n.endswith((".wasm", ".wasm.gz", ".wasm.br", ".wasm.unityweb")) for n in names), "Missing WebAssembly"
+          assert any(n.endswith((".data", ".data.gz", ".data.br", ".data.unityweb")) for n in names), "Missing game data"
+          assert all(p.stat().st_size > 0 for p in files if p.parent == root / "Build"), "Empty game build file"
+          out = Path("artifacts/godmon-web")
+          shutil.copytree(root, out)
+          receipt = {
+              "commit": os.environ["GITHUB_SHA"],
+              "totalBytes": sum(p.stat().st_size for p in files),
+              "largestFileBytes": max(p.stat().st_size for p in files),
+              "files": [{"path": p.relative_to(root).as_posix(), "bytes": p.stat().st_size} for p in files],
+              "validation": "Artifact structure only; mobile browser execution not yet verified."
+          }
+          Path("artifacts/build-receipt.json").write_text(json.dumps(receipt, indent=2))
+          print(json.dumps({k: v for k, v in receipt.items() if k != "files"}, indent=2))
+          PY
+      - name: Upload WebGL website and build receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: GodMon-Mobile-WebGL-${{ github.run_number }}
+          path: artifacts/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
