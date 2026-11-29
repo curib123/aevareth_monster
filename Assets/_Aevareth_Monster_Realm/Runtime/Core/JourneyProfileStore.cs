@@ -36,6 +36,7 @@ namespace Aevareth.Core
 
         public string FilePath { get; }
         public string LastLoadError {get;private set;}=string.Empty;
+        private int _loadedVersion;
 
         public JourneyProfileStore(string filePath)
         {
@@ -48,6 +49,7 @@ namespace Aevareth.Core
         public JourneyProfile Load()
         {
             LastLoadError=string.Empty;
+            _loadedVersion = 0;
             if (!File.Exists(FilePath))
                 return new JourneyProfile();
 
@@ -58,6 +60,7 @@ namespace Aevareth.Core
                 ProfileData data = JsonUtility.FromJson<ProfileData>(json);
                 if (data == null || data.version<1 || data.version>JourneyProfile.CurrentSchemaVersion)
                 {LastLoadError="The saved journey format could not be read. The original file has been preserved.";return new JourneyProfile();}
+                _loadedVersion = data.version;
 
                 // Legacy choices remain intact until the owner explicitly saves the missing details.
                 JourneyProfile profile=data.version == 1
@@ -147,24 +150,28 @@ namespace Aevareth.Core
 
                 if (File.Exists(FilePath))
                 {
-                    // Preserve the complete old document, including unknown or corrupted data.
-                    string backupPath = FilePath + ".backup-" +
-                        DateTime.UtcNow.ToString("yyyyMMddTHHmmssfff") + "-" + Guid.NewGuid().ToString("N");
-                    File.Copy(FilePath, backupPath);
+                    // Migration/corruption evidence is retained independently of the bounded routine copies.
+                    var previous = new JourneyProfileStore(FilePath);
+                    previous.Load();
+                    if (!string.IsNullOrEmpty(previous.LastLoadError)) JourneyFileReplacement.BackupRetained(FilePath, "corrupt");
+                    else if (previous._loadedVersion != JourneyProfile.CurrentSchemaVersion)
+                        JourneyFileReplacement.BackupRetained(FilePath, "migration");
+                    else JourneyFileReplacement.BackupAutosave(FilePath);
                     try
                     {
                         JourneyFileReplacement.ReplaceExisting(temporaryPath, FilePath);
                     }
-                    catch (PlatformNotSupportedException)
+                    catch (PlatformNotSupportedException exception)
                     {
-                        // Some player filesystems cannot replace atomically; the backup is retained.
-                        File.Copy(temporaryPath, FilePath, true);
+                        throw new IOException("Atomic profile replacement is unavailable. The previous journey has been preserved.", exception);
                     }
                 }
                 else
                 {
                     File.Move(temporaryPath, FilePath);
                 }
+                LastLoadError = string.Empty;
+                _loadedVersion = profile.SchemaVersion;
             }
             finally
             {

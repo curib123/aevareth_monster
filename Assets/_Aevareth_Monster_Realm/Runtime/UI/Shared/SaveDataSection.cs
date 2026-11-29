@@ -89,7 +89,11 @@ namespace Aevareth.UI
             string path = _pendingImport;
             _pendingImport = null;
             var result = SaveFileFlow.Apply(path, Location);
-            if (!result.Success) { ShowError(result.Message + "\nYour previous progress is unchanged."); return; }
+            if (!result.Success)
+            {
+                ShowError(result.Message + (result.RollbackFailed ? string.Empty : "\nYour previous progress is unchanged."));
+                return;
+            }
             Refresh();
             _feedback.text = "Save loaded.";
             if (NavigationSuppressedForTests) return;

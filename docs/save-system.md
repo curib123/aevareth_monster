@@ -7,7 +7,7 @@ network or broad Android storage permissions.
 
 | Concern | Owner |
 | --- | --- |
-| Character, starter, onboarding stage, Home tutorial status/step | `JourneyProfileStore` (`journey-profile.json`, schema 4) via `AppRoot` |
+| Character, starter, onboarding stage and tutorial progress | `JourneyProfileStore` (`journey-profile.json`, schema 6) via `AppRoot` |
 | World, party, monsters, skills, inventory, quests, pending battle | `WorldSession` / `WorldProgress` (`world-progress.json`) |
 | Storage location, `AEVARETH_TEST_SESSION` isolation | `JourneySavePaths` |
 | Portable export/import, New Game, backups, crash recovery | `PortableJourneySaves` (Core) |
@@ -34,6 +34,20 @@ background writer and no application-pause flush is required: nothing
 important is held only in memory. Settings shows an autosave indicator
 ("Autosave on - saved Nov 9, 14:03", or a warning if saved data needs
 attention). There is deliberately no manual Save button.
+
+Routine world and profile saves keep three previous committed documents in named
+`.backup-autosave-1`, `-2` and `-3` slots beside each live document. Slot 1 is the
+most recent previous value. Three copies allow recovery from recent mistakes while
+keeping routine storage bounded, even when movement or recovery saves happen often.
+Rotation copies through flushed temporary files and atomic replacement; a failed
+backup rejects the save before replacing the live document.
+
+World battle and recovery checkpoints retain their existing single `.battle-backup`
+and `.recovery-backup` slots. Before a schema or EXP-curve migration is first saved,
+the old document is also retained as `.backup-migration-*`; an unreadable profile
+replaced through the profile store is retained as `.backup-corrupt-*`. These and
+explicit portable-operation backups are outside routine rotation. Previously created
+timestamped backups are left untouched: there is no automatic sweep of legacy files.
 
 ## Title screen
 
@@ -64,17 +78,35 @@ Failures are classified (`SaveProblem`) with path-free messages.
 
 Import, New Game and backup restore share one transaction:
 
-1. Copy both live documents to `SaveBackups/<kind>-<time>-<id>` and write a
-   `backup.complete` marker.
-2. Write `SaveBackups/pending-transaction.json` (backup name + intended digest).
-3. Replace both documents atomically one at a time, reload the session.
-4. Reload failure or any exception: restore the backup, reload again.
-5. Delete the journal.
+1. Read both original documents, then copy them atomically to
+   `SaveBackups/<kind>-<time>-<id>`. Write `backup.complete` last; its manifest records
+   which documents existed and the SHA-256 digest of the pair. A preparation failure
+   leaves both live documents and the running session unchanged.
+2. Persist a format-1 `SaveBackups/pending-transaction.json` with the backup name,
+   intended digest and prepared state. An empty installation also gets a journal,
+   explicitly recording that its original state contained neither document.
+3. Replace the two live documents atomically one at a time, then reload the session.
+   The transaction owns this reload while the journal remains prepared.
+4. On a write, reload or commit-marker failure, validate the complete backup before
+   restoring either document, restore the original pair, and reload again. Only a
+   completed rollback removes its journal. An incomplete backup is never restored.
+5. After a successful reload, atomically mark the journal committed, then delete it.
+   Failure to delete a committed journal cannot undo the completed operation.
 
-If the process dies in the middle, `AppRoot.Awake` calls
-`RecoverInterruptedTransaction` before anything is read: if the live documents
-already equal the intended result the journal is dropped, otherwise the backup is
-restored. Backups are never deleted automatically.
+Before activating saved progress, `AppRoot.Awake` and ordinary reloads call
+`RecoverInterruptedTransaction`. A prepared format-1 journal always restores its
+original pair, even if both intended documents reached disk before the interruption.
+A committed journal needs cleanup only; subsequent autosaves remain authoritative.
+Legacy journals retain their original intended-digest recovery rule, and completed
+legacy timestamp-marker backups remain readable.
+
+An unresolved, invalid or unreadable journal keeps both profile and world data
+inactive and autosave paused until recovery can finish. Cached world sessions also
+check the recovery guard before writing; replacing the active journey invalidates
+previously cached sessions. A later reload or restart retries recovery. A valid
+committed journal awaiting cleanup permits normal loading and autosaving.
+
+Explicit portable-operation backups are never deleted automatically.
 `PortableJourneySaves.ListBackups/RestoreBackup` expose them (no UI yet).
 
 ## Scenario progress and EXP curve (world schema 17)
@@ -99,9 +131,8 @@ from surviving pre-17 completion evidence and recognizes the earlier exploration
 without inventing erased story choices or paying retired rewards again. See
 `docs/scenario-architecture.md` for activation, migration limits and validation requirements.
 
-If atomic replacement is unsupported, the world session now refuses the write and retains the
-previous document rather than overwriting it with a non-atomic copy. Profile and portable-save
-fallback paths retain their earlier behavior and require their existing native regression checks.
+If atomic replacement is unsupported, world, profile, backup and portable-save writes fail
+without falling back to an overwrite copy. The previous document remains available for retry.
 
 ## Wild and captured forms (world schema 19)
 
@@ -190,9 +221,15 @@ idempotent, and are meant for a closed batch Editor with
 
 ## Tests
 
-* EditMode `PortableJourneySavesTests`, `SaveDataUiBindingTests`
+* EditMode `PortableJourneySavesTests`, `SaveStorageRegressionTests`, `SaveDataUiBindingTests`
 * PlayMode `StartupFlowTests.SaveLoad.cs` (title and Settings flows on the real
   saved scenes)
+* Dependency-free .NET source checks:
+  `dotnet run --project tools/tests/save-domain/SaveDomain.csproj --no-launch-profile`
+  from the repository root. These run the shared storage regression fixture with real
+  temporary file I/O, fault injection and bounded-retention checks, plus actual
+  `AppRoot` startup/reload authority with adapted Unity lifecycle methods. See the
+  [save-domain README](../tools/tests/save-domain/README.md) for scope and limitations.
 
 Not covered by automation: the Android Storage Access Framework dialogs
 (requires a device), and visual review on physical screens.

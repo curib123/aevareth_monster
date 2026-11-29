@@ -83,6 +83,8 @@ namespace Aevareth.Core
         public bool IsTestSession { get; }
         /// <summary>Re-reads the live documents into the running session; returns an error or empty.</summary>
         public Func<string> Reload { get; }
+        // Explicit temporary-location tests can fail a storage boundary without touching real saves.
+        internal Action<string> BeforeFileOperation { get; }
 
         public string BackupRoot => Path.Combine(Directory, "SaveBackups");
         public string JournalPath => Path.Combine(BackupRoot, "pending-transaction.json");
@@ -96,6 +98,9 @@ namespace Aevareth.Core
             IsTestSession = isTestSession;
             Reload = reload;
         }
+
+        internal SaveLocation(string directory, bool isTestSession, Func<string> reload, Action<string> beforeFileOperation)
+            : this(directory, isTestSession, reload) => BeforeFileOperation = beforeFileOperation;
 
         /// <summary>The player's real storage (or the explicit Editor test-session storage).</summary>
         public static SaveLocation Default
@@ -114,7 +119,7 @@ namespace Aevareth.Core
         {
             var root = AppRoot.Instance;
             if (root == null) return string.Empty;
-            root.ReloadJourneyFromDisk();
+            root.ReloadJourneyFromDisk(true);
             if (!string.IsNullOrEmpty(root.ProfileLoadError)) return root.ProfileLoadError;
             return root.World.LastError ?? string.Empty;
         }
