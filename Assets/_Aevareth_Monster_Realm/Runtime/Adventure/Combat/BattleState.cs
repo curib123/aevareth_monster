@@ -33,7 +33,8 @@ namespace Aevareth.Adventure
         public float CaptureResistance { get; private set; }
         private bool IsRemovedOpponent => _enemyDefinition != null && _enemyDefinition.IsRetired;
         public double PrismChance(MapElement prism) => IsOver || NeedsPlayerReplacement || _isTrainer || IsRemovedOpponent ? 0 :
-            PrismRules.Evaluate(prism, EnemyElement, EnemyHp, EnemyMaxHp, CaptureResistance, _rules);
+            PrismRules.Evaluate(prism, EnemyElement, EnemyHp, EnemyMaxHp, CaptureResistance, _rules,
+                _enemyDefinition.Kind == MonsterKind.Divine);
         public IReadOnlyList<BattleSkill> EnemySkills => _enemySkills;
         public int PlayerAttack => Offence(_player);
         public int EnemyAttack => Offence(_enemy);
@@ -58,7 +59,8 @@ namespace Aevareth.Adventure
         public string EnemyStatusSummary => StatusSummary(_enemy);
         public float SkillEffectiveness => _rules.Effectiveness(PlayerElement, EnemyElement) / 100f;
         public double CaptureChance => _isTrainer || IsOver || IsRemovedOpponent || EnemyHp <= 0 ?
-            0 : 0.2 + 0.65 * (1.0 - (double)EnemyHp / EnemyMaxHp);
+            0 : _enemyDefinition.Kind == MonsterKind.Divine ? PrismRules.DivineChance(EnemyHp, EnemyMaxHp, false) :
+            0.2 + 0.65 * (1.0 - (double)EnemyHp / EnemyMaxHp);
         public bool IsOver { get; private set; }
         public bool Victory { get; private set; }
         public bool Captured { get; private set; }
