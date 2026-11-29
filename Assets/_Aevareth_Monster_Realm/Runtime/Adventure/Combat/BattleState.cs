@@ -201,6 +201,7 @@ namespace Aevareth.Adventure
             }
             int actor = ActivePlayerIndex;
             int oldShield = _player.Shield;
+            ElementalCondition oldCondition = _enemy.Condition;
             int oldStatus = skill.Status == StatusKind.None ? 0 :
                 (skill.Kind == SkillKind.Debuff ? _enemy : _player).StatusTurns[(int)skill.Status];
             BeginTurn();
@@ -208,9 +209,11 @@ namespace Aevareth.Adventure
             _playerUses[skill.Id]--;
             LastMessage = _player.Name + " used " + skill.DisplayName + ".";
             ResolveMove(_player, _enemy, skill, true);
+            bool newCondition = skill.Effects != null && skill.Effects.Applies != ElementalCondition.None &&
+                _enemy.Condition == skill.Effects.Applies && oldCondition != _enemy.Condition;
             int support = skill.Kind == SkillKind.Shield && _player.Shield > oldShield ? 1 :
                 skill.Kind == SkillKind.Buff && skill.Status != StatusKind.None && oldStatus == 0 && _player.StatusTurns[(int)skill.Status] > 0 ? 2 :
-                skill.Kind == SkillKind.Debuff && skill.Status != StatusKind.None && oldStatus == 0 && _enemy.StatusTurns[(int)skill.Status] > 0 ? 4 : 0;
+                (skill.Kind == SkillKind.Debuff && skill.Status != StatusKind.None && oldStatus == 0 && _enemy.StatusTurns[(int)skill.Status] > 0 || newCondition) ? 4 : 0;
             if(skill.Kind == SkillKind.Debuff && skill.Status == StatusKind.Poison && _enemy.StatusTurns[(int)StatusKind.Poison] > 0)
                 _enemyPoisonOwnerIndex = actor;
             CompleteTurn();
@@ -594,11 +597,17 @@ namespace Aevareth.Adventure
         {
             if (EnemyHp <= 0)
             {
-                if (AdvanceEnemyTeam()) return true;
-                Victory = true;
-                LastMessage += " Victory! " + _enemy.Name + " was defeated.";
-                FinishBattle();
-                return true;
+                if (!AdvanceEnemyTeam())
+                {
+                    // Retain the final-opponent victory rule when both fighters faint together.
+                    Victory = true;
+                    LastMessage += " Victory! " + _enemy.Name + " was defeated.";
+                    FinishBattle();
+                    return true;
+                }
+                // Reflection or end-of-round damage can also defeat the player. Resolve that knockout
+                // before checkpointing the next opponent, so a fainted fighter cannot remain active.
+                if (PlayerHp > 0) return true;
             }
             if (PlayerHp > 0) return false;
             if (HasAvailableReplacement())

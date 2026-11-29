@@ -12,7 +12,11 @@ namespace Aevareth.Adventure
             if (!battle.Victory || (trigger != NodeTrigger.Wild && trigger != NodeTrigger.Trainer && trigger != NodeTrigger.Boss))
                 return 0;
 
-            int leadLevel = battle.GetPartyMember(0).Level;
+            // Freeze the budget against the strongest accepted party member. Reordering companions or
+            // switching away from a weak lead must not increase the reward for the same encounter.
+            int partyLevel = 1;
+            for (int i = 0; i < battle.PlayerPartyCount; i++)
+                partyLevel = Math.Max(partyLevel, battle.GetPartyMember(i).Level);
             bool isTrainer = trigger == NodeTrigger.Trainer || trigger == NodeTrigger.Boss;
             bool isBoss = trigger == NodeTrigger.Boss;
             long total = 0;
@@ -20,7 +24,7 @@ namespace Aevareth.Adventure
             for (int i = 0; i < battle.EnemyTeamCount; i++)
             {
                 var enemy = battle.GetEnemyTeamMember(i);
-                int reward = MonsterGrowth.RewardExperience(enemy.Level, isTrainer, isBoss, leadLevel, enemy.DifficultyTier, repeat);
+                int reward = MonsterGrowth.RewardExperience(enemy.Level, isTrainer, isBoss, partyLevel, enemy.DifficultyTier, repeat);
                 total += reward;
                 highest = Math.Max(highest, reward);
             }
