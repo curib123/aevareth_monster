@@ -670,6 +670,7 @@ MonoBehaviour:
   _authoredGridIcons: 0
   _gridPortraitBottom: 0.24
   _starterCarouselCard: 1
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 2032206030}
   _button: {fileID: 59247558}
   _portrait: {fileID: 742474281}
@@ -9396,6 +9397,7 @@ MonoBehaviour:
   _authoredGridIcons: 0
   _gridPortraitBottom: 0.24
   _starterCarouselCard: 1
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 629884472}
   _button: {fileID: 1404121266}
   _portrait: {fileID: 1014039768}
@@ -12517,6 +12519,7 @@ MonoBehaviour:
   _authoredGridIcons: 0
   _gridPortraitBottom: 0.24
   _starterCarouselCard: 1
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 680419657}
   _button: {fileID: 1665447004}
   _portrait: {fileID: 1682015948}

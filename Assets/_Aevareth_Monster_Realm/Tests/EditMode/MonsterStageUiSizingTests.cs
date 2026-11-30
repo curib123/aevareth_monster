@@ -263,7 +263,8 @@ namespace Aevareth.Tests.EditMode
                 var sizing=MonsterStageSizing.Load();
                 Rect visible=sizing.VisibleBounds(portrait.sprite,new Rect(0,0,1,1));
                 Vector2 maximum=new Vector2(620f*.90f,730f*.62f);
-                Vector2 expected=sizing.FitSpriteSize(portrait.sprite,visible,maximum,MonsterSizeContext.Card);
+                Assert.That(fields.FindProperty("_starterPortraitMagnification").floatValue,Is.EqualTo(1.5f));
+                Vector2 expected=sizing.FitSpriteSize(portrait.sprite,visible,maximum,MonsterSizeContext.Card)*1.5f;
                 Assert.That(Vector2.Distance(portrait.rectTransform.sizeDelta,expected),Is.LessThan(.1f));
             }
             finally { Object.DestroyImmediate(root); }

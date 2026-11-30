@@ -6,9 +6,15 @@ Source and saved-scene audit baseline: `3f59ffed3529b3b274020b213f1805125d90252d
 This change covers Starter Selection presentation and an optional inspection state. Leafkit, Aquafin and Flampio,
 their art, stats, skills, recommendation, carousel behavior, permanent-choice rules and save authorities are retained.
 
-The implementation environment has no Unity Editor or Android device. C# syntax and source-contract inspection are
-available; Unity compilation, explicit scene authoring, native tests, rendered previews and device interaction remain
-activation and verification steps. Source parsing must not be reported as a Unity build or native test pass.
+The original implementation was prepared without a Unity Editor or Android device;
+its initial evidence was C# syntax and source-contract inspection.
+
+The 2026-11-30 portrait-size update compiled in Unity 6000.5.6f1 and passed all
+10 focused EditMode checks for starter bindings, artwork size, browsing, details
+and phone/tablet layouts. Eighteen native camera previews cover all three choices
+in browse/details states at 540 × 960, 540 × 1200 and 660 × 880. All nine details
+frames are pixel-identical to the earlier captures. Capture preserved the source
+hashes. PlayMode and device validation were not run for this size update.
 
 ## Findings and design decisions
 
@@ -30,6 +36,11 @@ a visible level-one bug. Actual detail stats use `ChoiceSelectionScreen.Starting
 The main view retains the terrace, elemental card, monster artwork, name, element, selection marker, recommendation,
 existing chevrons and swipe behavior. A short `2 / 2` heading identifies the second setup step. Details, the counter,
 permanence notice, validation area and Begin together have distinct bands below the artwork. No new artwork is required.
+
+The three saved starter cards use an Inspector-authored `1.5` portrait magnification.
+Their visible artwork is 1.5× the previous size, with the same feet, proportions and
+card layout. This tuning applies to the starter carousel; the details portrait uses
+its existing authored slot.
 
 ### Details state
 

@@ -88,6 +88,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(monster.Id, Is.EqualTo(ids.GetArrayElementAtIndex(i).stringValue));
                 var card = (MonsterCardPanel)cards.GetArrayElementAtIndex(i).objectReferenceValue;
                 Assert.That(card.Portrait.sprite, Is.SameAs(monster.GetFrontForLevel(1)), "A first companion is a known choice, never an undiscovered Codex placeholder.");
+                Assert.That(new SerializedObject(card).FindProperty("_starterPortraitMagnification").floatValue, Is.EqualTo(1.5f));
             }
         }
         [Test] public void HeaderAvatarRemainsCircularOnTabletHosts()

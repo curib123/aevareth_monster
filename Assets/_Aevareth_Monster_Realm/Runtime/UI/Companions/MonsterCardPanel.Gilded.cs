@@ -12,6 +12,8 @@ namespace Aevareth.UI
         [SerializeField] private bool _authoredGridIcons;
         [SerializeField, Range(0f, .9f)] private float _gridPortraitBottom = .24f;
         [SerializeField] private bool _starterCarouselCard;
+        [Tooltip("Uniform starter-selection artwork scale about the visible feet.")]
+        [SerializeField, Min(.1f)] private float _starterPortraitMagnification = 1.5f;
         [SerializeField] private Text _gildedUnknownSigil;
         private bool _gildedDiscovered = true;
         public bool IsGilded => _gilded;
@@ -69,7 +71,7 @@ namespace Aevareth.UI
                     Rect visible=new Rect(0,0,1,1);for(int i=0;i<_sprites.Length&&i<_visibleRects.Length;i++)if(_sprites[i]==_portrait.sprite){visible=_visibleRects[i];break;}
                     MonsterSilhouetteLayout.FitTinted(_portrait,_portrait.sprite,visible,
                         new Vector2(size.x*.5f,size.y*.26f),
-                        new Vector2(size.x*.90f,size.y*.62f),Color.white,MonsterSizeContext.Card);
+                        new Vector2(size.x*.90f,size.y*.62f)*_starterPortraitMagnification,Color.white,MonsterSizeContext.Card);
                 }
                 return;
             }
