@@ -60,7 +60,9 @@ resolvers when their scene closes. `HomeScreen` raises `NavigationStarted(path)`
 * **Skip** uses the shared confirmation dialog for Home and party management. Confirming saves the skip. Declining
   returns to the current dialogue. Android Back and Escape open the same confirmation. The training tips can be
   dismissed directly.
-* **Resume** starts at the first unfinished step. The party lesson guides the player back to the relevant Codex
+* **Resume** starts at the first unfinished step while the app keeps running (a scene reload mid-lesson). A guide is shown once, so
+  a lesson left half-way when the app closes is retired as skipped at the next launch (`AppRoot.Awake` calls
+  `JourneyProfile.RetireStartedLessons`); a lesson that never started is still owed. The party lesson guides the player back to the relevant Codex
   tab after a scene reload.
 * **Replay Home Tutorial** is under Settings > Help. The action opens Home first when needed. It resumes a pending
   tour or starts a session-only replay. Normal gameplay controls, such as the player's own Sleep tap, still work.

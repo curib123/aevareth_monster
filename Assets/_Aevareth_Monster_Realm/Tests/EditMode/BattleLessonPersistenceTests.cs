@@ -75,6 +75,34 @@ namespace Aevareth.Tests.EditMode
             Assert.That(management.LevelUpTutorialStep, Is.Zero, "Lessons keep separate progress.");
         }
 
+        [Test] public void ALessonThatStartedButDidNotFinishIsRetiredInsteadOfResuming()
+        {
+            var home = NewJourneyAtHome();
+            var started = home.AdvanceLesson(TutorialLesson.Battle, 0).AdvanceLesson(TutorialLesson.Battle, 1);
+            Assert.That(started.ShouldOfferLesson(TutorialLesson.Battle), Is.True);
+            var retired = started.RetireStartedLessons(TutorialLesson.Battle, TutorialLesson.Capture);
+            Assert.That(retired.BattleTutorial, Is.EqualTo(HomeTutorialStatus.Skipped));
+            Assert.That(retired.ShouldOfferLesson(TutorialLesson.Battle), Is.False, "A guide is shown once.");
+            Assert.That(retired.ShouldOfferLesson(TutorialLesson.Capture), Is.True, "A lesson that never started is still owed.");
+            Assert.That(retired.RetireStartedLessons(TutorialLesson.Battle, TutorialLesson.Capture), Is.SameAs(retired));
+            var finished = home.CompleteLesson(TutorialLesson.Capture, 3).RetireStartedLessons(TutorialLesson.Capture);
+            Assert.That(finished.CaptureTutorial, Is.EqualTo(HomeTutorialStatus.Completed));
+        }
+
+        [Test] public void LaunchRetiresEveryHalfWayLessonIncludingTheHomeTour()
+        {
+            var profile = NewJourneyAtHome().AdvanceHomeTutorial(0).AdvanceLesson(TutorialLesson.MonsterManagement, 0);
+            Assert.That(profile.ShouldOfferHomeTutorial, Is.True);
+            var all = (TutorialLesson[])Enum.GetValues(typeof(TutorialLesson));
+            var launched = profile.RetireStartedLessons(all);
+            Assert.That(launched.HomeTutorial, Is.EqualTo(HomeTutorialStatus.Skipped));
+            Assert.That(launched.MonsterManagementTutorial, Is.EqualTo(HomeTutorialStatus.Skipped));
+            Assert.That(launched.ShouldOfferHomeTutorial, Is.False);
+            Assert.That(launched.BattleTutorial, Is.EqualTo(HomeTutorialStatus.Pending), "Lessons that never started are untouched.");
+            var store = Store(); store.Save(launched);
+            Assert.That(store.Load().HomeTutorial, Is.EqualTo(HomeTutorialStatus.Skipped), "The retirement survives a restart.");
+        }
+
         [Test] public void CompletingOrSkippingOneLessonLeavesTheOthersOwed()
         {
             var profile = NewJourneyAtHome().AdvanceLesson(TutorialLesson.Battle, 0);

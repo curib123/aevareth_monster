@@ -19,6 +19,15 @@ namespace Aevareth.Tests.PlayMode
             new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer", "flampio", "Aelia", 21,
                 JourneyOnboardingStage.Complete, JourneyProfile.TutorialPageCount, status, step));
 
+        /// <summary>Seeds a Home tutorial that is already <paramref name="step"/> steps in, inside a running session. A half-way lesson found at
+        /// launch is retired (each guide is shown once), so the steps are advanced through the live profile, as the controller does.</summary>
+        private static void SeedHomeTutorialMidSession(int step)
+        {
+            SeedHomeTutorial(HomeTutorialStatus.Pending);
+            var root = new GameObject("Tutorial fixture AppRoot").AddComponent<AppRoot>();
+            for (int i = 0; i < step; i++) Assert.That(root.AdvanceHomeTutorial(i), Is.True);
+        }
+
         private static StoryDialogueView TutorialDialogue() => SceneComponent<StoryDialogueView>();
 
         // One accepted tap per step, exactly like the player's tap-to-continue.
@@ -249,7 +258,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator HomeTutorialExplainsRecoveryWithoutAskingAFullHpCompanionToSleep()
         {
-            SeedHomeTutorial(HomeTutorialStatus.Pending, 1);
+            SeedHomeTutorialMidSession(1);
             yield return LoadScene(HomePath);
             var dialogue = TutorialDialogue();
             yield return WaitForDialogue(dialogue, "After a tough battle");
@@ -263,9 +272,13 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator HomeTutorialManagementResumesInTheRealOwnedTabAndEquipsAReserve()
         {
             var saved = new JourneyProfile("wanderer", "flampio", "Aelia", 21, JourneyOnboardingStage.Complete,
-                JourneyProfile.TutorialPageCount, HomeTutorialStatus.Completed, monsterManagementTutorialStep: 2);
+                JourneyProfile.TutorialPageCount, HomeTutorialStatus.Completed);
             new JourneyProfileStore(ProfilePath).Save(saved);
             File.WriteAllText(WorldPath, "{\"version\":14,\"capturedMonsterIds\":[\"leafkit\"],\"equippedMonsterIds\":[\"flampio\"]}");
+            // The lesson is two steps in, inside a running session (a lesson found half-way at launch is retired).
+            var running = new GameObject("Tutorial fixture AppRoot").AddComponent<AppRoot>();
+            Assert.That(running.AdvanceLesson(TutorialLesson.MonsterManagement, 0), Is.True);
+            Assert.That(running.AdvanceLesson(TutorialLesson.MonsterManagement, 1), Is.True);
             yield return LoadScene(HomePath);
             var arrow = SceneComponent<HomeTutorialController>().Arrow;
             var dialogue = TutorialDialogue();
@@ -379,16 +392,28 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator InterruptedTutorialResumesAtTheSavedStepAndNeverDuplicates()
         {
             // Welcome, rest and wake were completed before the app was interrupted.
-            SeedHomeTutorial(HomeTutorialStatus.Pending, 3);
+            SeedHomeTutorialMidSession(3);
             yield return LoadScene(HomePath);
             var dialogue = TutorialDialogue();
             yield return WaitForDialogue(dialogue, "Every monster has a story!");
             Assert.That(Object.FindObjectsByType<HomeTutorialController>(FindObjectsInactive.Include).Length, Is.EqualTo(1));
             Assert.That(Object.FindObjectsByType<TutorialArrowPresenter>(FindObjectsInactive.Include).Length, Is.EqualTo(1));
-            // Reloading Home mid-lesson (an Android restart) resumes the same step, not an extra one.
+            // Reloading Home mid-lesson resumes the same step, not an extra one. (A real restart retires the guide instead.)
             yield return LoadScene(HomePath);
             yield return WaitForDialogue(TutorialDialogue(), "Every monster has a story!");
             Assert.That(AppRoot.Instance.SavedProfile.HomeTutorialStep, Is.EqualTo(3));
+        }
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator ATutorialLeftHalfWayWhenTheAppClosedIsRetiredAtLaunchInsteadOfResuming()
+        {
+            SeedHomeTutorial(HomeTutorialStatus.Pending, 3); // An earlier session stopped here.
+            yield return LoadScene(HomePath);
+            yield return new WaitForSecondsRealtime(2f);
+            Assert.That(TutorialDialogue().IsOpen, Is.False, "Each guide is shown once.");
+            Assert.That(SceneComponent<HomeTutorialController>().IsActive, Is.False);
+            Assert.That(AppRoot.Instance.SavedProfile.HomeTutorial, Is.EqualTo(HomeTutorialStatus.Skipped));
+            Assert.That(new JourneyProfileStore(ProfilePath).Load().HomeTutorial, Is.EqualTo(HomeTutorialStatus.Skipped), "The retirement is saved.");
         }
 
         [UnityTest, Timeout(300000)]

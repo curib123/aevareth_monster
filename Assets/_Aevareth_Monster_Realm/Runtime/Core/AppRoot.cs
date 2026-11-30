@@ -63,6 +63,8 @@ namespace Aevareth.Core
                 _profile = _profileStore.Load();
                 _savedProfile = _profile;
                 ProfileLoadError=_profileStore.LastLoadError;
+                // A lesson an earlier session left half-way is retired, not resumed.
+                RetireStartedLessons((TutorialLesson[])Enum.GetValues(typeof(TutorialLesson)));
             }
             catch (Exception exception)
             {
@@ -107,6 +109,8 @@ namespace Aevareth.Core
         public bool AdvanceLesson(TutorialLesson lesson,int expectedStep)=>TrySaveProfile(_profile.AdvanceLesson(lesson,expectedStep));
         public bool CompleteLesson(TutorialLesson lesson,int finalStep)=>TrySaveProfile(_profile.CompleteLesson(lesson,finalStep));
         public bool SkipLesson(TutorialLesson lesson)=>TrySaveProfile(_profile.SkipLesson(lesson));
+        /// <summary>Each guide is shown once: lessons left half-way are retired instead of resuming.</summary>
+        public bool RetireStartedLessons(params TutorialLesson[] lessons)=>TrySaveProfile(_profile.RetireStartedLessons(lessons));
         public bool MarkItemTutorialSeen(int lesson)=>TrySaveProfile(_profile.MarkItemTutorialSeen(lesson));
         private bool TrySaveProfile(JourneyProfile profile)
         {

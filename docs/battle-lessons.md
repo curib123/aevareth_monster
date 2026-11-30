@@ -22,7 +22,7 @@ The lesson starts in the first eligible wild or trainer battle. Boss battles and
 | finish | Real experience and coins from the saved result | none | rewards dialogue acknowledged |
 
 * With no attack ready, the guide says so and lets the player use an item or retreat; it never invents a move.
-* A defeat or retreat keeps the saved step for the next battle (a defeat adds a short encouraging line).
+* A defeat or retreat ends the guide: the next battle retires an unfinished battle or capture lesson as skipped, because each guide is shown once (a defeat adds a short encouraging line).
 * A victory before the last step still finishes the lesson; an early knockout explains its attack on the result screen.
 
 ## First capture (`TutorialLesson.Capture`)
