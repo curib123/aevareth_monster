@@ -3411,7 +3411,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &350190154
 RectTransform:
   m_ObjectHideFlags: 0
@@ -7125,7 +7125,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1142699747
 RectTransform:
   m_ObjectHideFlags: 0
@@ -17290,6 +17290,7 @@ MonoBehaviour:
   _portraits: []
   _previousArrow: {fileID: 350190155}
   _nextArrow: {fileID: 1142699748}
+  _showNavigationArrows: 0
 --- !u!114 &2117006789
 MonoBehaviour:
   m_ObjectHideFlags: 0

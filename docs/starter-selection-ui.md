@@ -17,6 +17,14 @@ in browse/details states at 540 × 960, 540 × 1200 and 660 × 880. All nine det
 frames are pixel-identical to the captures before narrowing the cards. Capture
 preserved the source hashes. PlayMode and device validation were not run for these updates.
 
+The later arrow-removal update passed 11 focused EditMode and three PlayMode
+checks, including native pointer swipes through all three choices, keyboard
+selection/confirmation and Details reopening. Eighteen camera previews show that
+only the side-arrow areas changed in browse mode; all nine Details frames are
+pixel-identical to the preceding captures. The saved scene retains every object
+and reference; both arrow objects are inactive and their Inspector visibility is
+off. Android device validation was not run for this update.
+
 ## Findings and design decisions
 
 | Verified baseline | Revised presentation |
@@ -35,7 +43,9 @@ a visible level-one bug. Actual detail stats use `ChoiceSelectionScreen.Starting
 ### Browse state
 
 The main view retains the terrace, elemental card, monster artwork, name, element, selection marker, recommendation,
-existing chevrons and swipe behavior. A short `2 / 2` heading identifies the second setup step. Details, the counter,
+and swipe behavior. The left/right arrow controls are hidden in the saved scene,
+and the carousel respects its Inspector-authored arrow visibility when refreshing.
+A short `2 / 2` heading identifies the second setup step. Details, the counter,
 permanence notice, validation area and Begin together have distinct bands below the artwork. No new artwork is required.
 
 The three saved starter cards use an Inspector-authored `1.5` portrait magnification.
@@ -81,6 +91,10 @@ The existing menu is **Tools > Aevareth > Onboarding > Author Starter Stats, Ski
 Its batch/test-session guard also applies to menu invocation. The narrow batch entry is
 `Aevareth.Editor.StarterInsightAuthoring.ApplyBatch`.
 
+For the saved arrow visibility alone, use **Tools > Aevareth > Onboarding > Hide
+Starter Carousel Arrows**, or the guarded batch entry
+`Aevareth.Editor.StarterInsightAuthoring.HideCarouselArrows`.
+
 From the project root in the native Unity environment:
 
 ```powershell
@@ -106,7 +120,7 @@ $env:AEVARETH_TEST_SESSION = 'starter-edit-' + [guid]::NewGuid().ToString('N')
 & $aevarethEditor -batchmode -nographics -projectPath $aevarethProject -runTests -testPlatform EditMode -testFilter "Aevareth.Tests.EditMode.StarterInsightTests;Aevareth.Tests.EditMode.StarterCarouselArrowTests;Aevareth.Tests.EditMode.StarterSelectionPresentationTests;Aevareth.Tests.EditMode.CelestialHomeStarterTests;Aevareth.Tests.EditMode.CharacterKeyboardLayoutTests;Aevareth.Tests.EditMode.CharacterSelectionPresentationTests" -testResults Logs/StarterUi/edit.xml -logFile Logs/StarterUi/edit.log
 python -I tools/unity/check_unity_log.py Logs/StarterUi/edit.log
 $env:AEVARETH_TEST_SESSION = 'starter-play-' + [guid]::NewGuid().ToString('N')
-& $aevarethEditor -batchmode -projectPath $aevarethProject -runTests -testPlatform PlayMode -testFilter "StartupFlowTests[.](StarterDetails|StarterChevron|RealmStarterHorizontal|Character|FailedStarterSavePreservesTheSavedCharacterAndAllowsRetry|BackAndTitleContinue)" -testResults Logs/StarterUi/play.xml -logFile Logs/StarterUi/play.log
+& $aevarethEditor -batchmode -projectPath $aevarethProject -runTests -testPlatform PlayMode -testFilter "StartupFlowTests[.](StarterDetails|StarterSwipes|RealmStarterHorizontal|Character|FailedStarterSavePreservesTheSavedCharacterAndAllowsRetry|BackAndTitleContinue)" -testResults Logs/StarterUi/play.xml -logFile Logs/StarterUi/play.log
 python -I tools/unity/check_unity_log.py Logs/StarterUi/play.log
 ```
 

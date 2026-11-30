@@ -79,7 +79,9 @@ namespace Aevareth.Tests.EditMode
                 var details = Read<Button>(_screen, "_starterDetailsButton");
                 var confirm = Read<Button>(_screen, "_confirmButton");
                 var carousel = Read<CompanionCarousel>(_screen, "_companionCarousel");
-                var browseActions = new[] { details, confirm, carousel.PreviousArrow, carousel.NextArrow };
+                var browseActions = new[] { details, confirm };
+                Assert.That(carousel.PreviousArrow.gameObject.activeSelf, Is.False);
+                Assert.That(carousel.NextArrow.gameObject.activeSelf, Is.False);
                 foreach (var action in browseActions) AssertTouchTarget(action);
                 AssertDisjoint(browseActions.Select(action => action.transform).ToArray());
                 var choices = ReadArray<Button>(_screen, "_choiceButtons");

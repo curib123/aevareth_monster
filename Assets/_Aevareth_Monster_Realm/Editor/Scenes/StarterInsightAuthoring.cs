@@ -54,6 +54,27 @@ namespace Aevareth.Editor
 
         public static void ApplyBatch() => Author();
 
+        [MenuItem("Tools/Aevareth/Onboarding/Hide Starter Carousel Arrows")]
+        public static void HideCarouselArrows()
+        {
+            RequireBatchSession();
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var previous = EditorSceneManager.GetSceneManagerSetup();
+            try
+            {
+                var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+                var carousel = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<CompanionCarousel>(true)).Single();
+                Require(carousel.PreviousArrow != null && carousel.NextArrow != null, "The existing starter arrows are required.");
+                var fields = new SerializedObject(carousel);
+                fields.FindProperty("_showNavigationArrows").boolValue = false;
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                carousel.ApplyNavigationHints();
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the starter arrow visibility.");
+            }
+            finally { StartupSceneBuilder.RestoreScenes(previous); }
+        }
+
         internal static bool UpgradeScene(Scene scene)
         {
             Require(scene.IsValid() && scene.isLoaded, "The saved Starter Selection scene must be open.");

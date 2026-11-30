@@ -37,6 +37,7 @@ namespace Aevareth.UI
         private bool _pendingFocus;
         private bool _pendingImmediate;
         [SerializeField] private Button _previousArrow, _nextArrow;
+        [SerializeField] private bool _showNavigationArrows;
         public Button PreviousArrow => _previousArrow;
         public Button NextArrow => _nextArrow;
 
@@ -75,9 +76,10 @@ namespace Aevareth.UI
             CacheReferences();
             if (_selectionScreen == null || _viewport == null || _cards == null || _cards.Length < 2) return;
             if (_previousArrow == null || _nextArrow == null) return;
+            _previousArrow.gameObject.SetActive(_showNavigationArrows); _nextArrow.gameObject.SetActive(_showNavigationArrows);
+            if (!_showNavigationArrows) return;
             _previousArrow.onClick.RemoveListener(PreviousChoice);_previousArrow.onClick.AddListener(PreviousChoice);
             _nextArrow.onClick.RemoveListener(NextChoice);_nextArrow.onClick.AddListener(NextChoice);
-            _previousArrow.gameObject.SetActive(true); _nextArrow.gameObject.SetActive(true);
             AnchorArrow(_previousArrow, false); AnchorArrow(_nextArrow, true);
             int index = _selectionScreen.SelectedIndex;
             Button current = index >= 0 && index < _cards.Length ? _cards[index].GetComponent<Button>() : null;
@@ -106,6 +108,7 @@ namespace Aevareth.UI
             if(_nextArrow==null)_nextArrow=CreateArrow(_viewport,"Starter Next Arrow",">",1);
             AuthorArrowGlyph(_previousArrow,false);AuthorArrowGlyph(_nextArrow,true);
             AnchorArrow(_previousArrow,false);AnchorArrow(_nextArrow,true);
+            ApplyNavigationHints();
         }
         private void AuthorArrowGlyph(Button arrow,bool right)
         {
