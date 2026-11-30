@@ -62,7 +62,7 @@ namespace Aevareth.UI
         [Tooltip("Stage 3 reference size relative to Stage 1, before accounting for the painted body.")]
         [SerializeField, Min(1f)] private float _referenceStageThreeScale = 1.5f;
         [Tooltip("Uniform scale applied to the fitted Stage 3 fighter about its ground contact.")]
-        [SerializeField, Range(.1f, 1f)] private float _finalFormDisplayScale = .7f;
+        [SerializeField, Range(.1f, 1.5f)] private float _finalFormDisplayScale = 1.05f;
         [Tooltip("Horizontal size target for lighter Stage 3 silhouettes. Painted height fills the fighter slot.")]
         [SerializeField, Range(.1f, 1f)] private float _finalFormBodyFraction = .68f;
         [Tooltip("Horizontal space between final-form bodies for a direct attack, in arena units.")]
@@ -916,16 +916,42 @@ namespace Aevareth.UI
             float verticalRoom = Mathf.Min(VerticalExtentAt(PlayerGround.y, band, bottom, top),
                 VerticalExtentAt(EnemyGround.y, band, bottom, top) / farScale);
             float heightGain = Mathf.Min(slotHeight / bodySize.y, verticalRoom);
-            if (measure.OpticalSpan <= 0f) return new Vector2(1f, heightGain);
+            Vector2 gain = new Vector2(1f, heightGain);
+            Vector2 core = measure.OpticalSpan > 0f ? measure.CoreX : new Vector2(visible.xMin, visible.xMax);
+            if (measure.OpticalSpan > 0f)
+            {
+                float magnification = slotHeight * _finalFormBodyFraction / (Mathf.Max(nearSize.x, nearSize.y) * measure.OpticalSpan);
+                float coreRadius = nearSize.x * Mathf.Max(contact.x - core.x, core.y - contact.x);
+                float nearWidth = Mathf.Min(PlayerGround.x - band.xMin, band.xMax - PlayerGround.x);
+                float farWidth = Mathf.Min(EnemyGround.x - band.xMin, band.xMax - EnemyGround.x);
+                float safe = Mathf.Min(verticalRoom, Mathf.Min(nearWidth, farWidth / farScale) / coreRadius);
+                float lane = (EnemyGround.x - PlayerGround.x - _finalFormApproachGap) / (coreRadius * (1f + farScale));
+                gain.x = Mathf.Max(1f, Mathf.Min(magnification, safe, lane));
+            }
 
-            float magnification = slotHeight * _finalFormBodyFraction / (Mathf.Max(nearSize.x, nearSize.y) * measure.OpticalSpan);
-            float coreRadius = nearSize.x * Mathf.Max(contact.x - measure.CoreX.x, measure.CoreX.y - contact.x);
-            float nearWidth = Mathf.Min(PlayerGround.x - band.xMin, band.xMax - PlayerGround.x);
-            float farWidth = Mathf.Min(EnemyGround.x - band.xMin, band.xMax - EnemyGround.x);
-            float safe = Mathf.Min(verticalRoom, Mathf.Min(nearWidth, farWidth / farScale) / coreRadius);
-            // Leave room between the painted bodies for the direct-strike approach.
-            float lane = (EnemyGround.x - PlayerGround.x - _finalFormApproachGap) / (coreRadius * (1f + farScale));
-            return new Vector2(Mathf.Max(1f, Mathf.Min(magnification, safe, lane)), heightGain);
+            Vector2 fitted = Vector2.Scale(nearSize, gain);
+            float radius = fitted.x * Mathf.Max(contact.x - core.x, core.y - contact.x);
+            float fittedLift = fitted.y * visible.height * hover;
+            var body = Rect.MinMaxRect(-radius, (visible.yMin - contact.y) * fitted.y + fittedLift,
+                radius, (visible.yMax - contact.y) * fitted.y + fittedLift);
+            float limit = RoomAt(PlayerGround, EnemyGround);
+            if (_environmentMotion != null && _environmentMotion.PaintingTransform != null && _map?.BattleArt != null &&
+                TryGroundAnchors(_map.Element, out Vector2 paintedPlayer, out Vector2 paintedEnemy))
+            {
+                var arena = (RectTransform)_stageBackground.transform.parent;
+                paintedPlayer = _environmentMotion.ProjectPaintingContact(paintedPlayer, arena);
+                paintedEnemy = _environmentMotion.ProjectPaintingContact(paintedEnemy, arena);
+                float halfSlot = slotHeight * Mathf.Max(_referenceStageTwoScale, _referenceStageThreeScale) / _referenceStageThreeScale * .5f;
+                paintedPlayer.x = Mathf.Clamp(paintedPlayer.x, band.xMin + halfSlot, band.xMax - halfSlot);
+                paintedEnemy.x = Mathf.Clamp(paintedEnemy.x, band.xMin + halfSlot * farScale, band.xMax - halfSlot * farScale);
+                // Reserve both placements so painting changes and mixed matchups cannot resize the other fighter.
+                limit = Mathf.Min(limit, RoomAt(paintedPlayer, paintedEnemy));
+            }
+            return gain * Mathf.Min(1f, Mathf.Max(.01f, limit) / _finalFormDisplayScale);
+
+            float RoomAt(Vector2 player, Vector2 enemy) => Mathf.Min(ExtentAt(player, band, body),
+                ExtentAt(enemy, band, body) / farScale,
+                (enemy.x - player.x - _finalFormApproachGap) / (radius * (1f + farScale)));
         }
 
         public Vector2 VisualCenter(Image art) => VisualPoint(art, 0.5f);

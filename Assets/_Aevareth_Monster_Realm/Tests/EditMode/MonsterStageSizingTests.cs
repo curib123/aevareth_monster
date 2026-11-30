@@ -90,11 +90,14 @@ namespace Aevareth.Tests.EditMode
                         }
                         else
                         {
-                            Assert.That(nearSize.y, Is.EqualTo(firstNear * finalHeightRatio).Within(.03f), monster.Id + " near final form");
-                            Assert.That(farSize.y, Is.EqualTo(firstFar * finalHeightRatio).Within(.03f), monster.Id + " far final form");
+                            float previousHeightRatio = settings.FindProperty("_referenceStageThreeScale").floatValue * .7f;
+                            Assert.That(nearSize.y, Is.InRange(firstNear * previousHeightRatio + .001f,
+                                firstNear * finalHeightRatio + .03f), monster.Id + " near final form");
+                            Assert.That(farSize.y, Is.InRange(firstFar * previousHeightRatio + .001f,
+                                firstFar * finalHeightRatio + .03f), monster.Id + " far final form");
                         }
-                        Assert.That(near.rectTransform.anchoredPosition, Is.EqualTo(layout.PlayerGround));
-                        Assert.That(far.rectTransform.anchoredPosition, Is.EqualTo(layout.EnemyGround));
+                        Assert.That(Vector2.Distance(near.rectTransform.anchoredPosition, layout.PlayerGround), Is.LessThan(.001f));
+                        Assert.That(Vector2.Distance(far.rectTransform.anchoredPosition, layout.EnemyGround), Is.LessThan(.001f));
                         if (stage > 1) Assert.That(near.transform.parent.localScale, Is.EqualTo(cameraScale));
                         cameraScale = near.transform.parent.localScale;
                     }

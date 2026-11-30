@@ -10,9 +10,12 @@ fit can reduce that target to leave room for Stage 3. Stage 2 uses 1.3×
 the resulting Stage 1 size. The Stage 3 reference slot is 1.5× the Stage 1
 slot. Each final form's painted height fills that reference slot. Painted
 area, body height and attack clearance determine the fitted width.
-The battle scene displays Stage 3 at 70% of both fitted dimensions, anchored
-at its ground contact or authored hover. The same multiplier applies at
-both depths, preserving the far fighter's perspective.
+The battle scene targets Stage 3 at 105% of both fitted dimensions, anchored
+at its ground contact or authored hover. This targets a 50% increase over the
+previous 70% display size. Final forms are uniformly limited by the health plates,
+screen edges and direct-attack clearance at both the calibration and painted
+contacts. The same fit applies at both depths, preserving proportions and
+perspective; Stage 1 and Stage 2 sizes stay unchanged.
 
 To refresh the measurements after an art edit, run
 `Aevareth.Editor.MonsterStageSizingAuthoring.BakeBattleFinalFormSizes`
@@ -75,6 +78,17 @@ active Stage 3 form on both sides in Verdant Reach and four mixed pairs at
 the same camera settings.
 The native layout tests exercise the entire active Stage 1–3 catalog and
 check critical shape and safe-area limits across all worlds.
+
+The 2026-11-30 size increase passed 59 focused EditMode checks across the
+roster, seven viewport/safe-area cases, painted contacts, shared depth,
+direct-strike clearance, cinematic containment and saved script bindings.
+The existing `EveryKnownSkillResolvesItsCanonicalSharedRune` failure remains:
+`grass-leafsplit-volley` resolves to the Leaf Dart rune. Native camera evidence
+contains 21 updated Verdant Reach frames and seven Stage 3 comparisons.
+At 540 × 960, those seven final forms grow by 24.4–50%; all 14 Stage 1/2
+frames are pixel-identical to the prior captures. Source hashes are unchanged
+by capture. Evidence is local under `Logs/Stage3Growth-20261130-1796019469112/`.
+PlayMode and device validation were not run for this size change.
 
 In the earlier 360 × 640 comparison, the 30% reduction took all 174 active
 final forms from 181.1 to 126.8 pixels tall in the foreground and from 115.9

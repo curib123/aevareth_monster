@@ -73,7 +73,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(stageOneScale.floatValue, Is.EqualTo(authoredStageOneScale));
                 Assert.That(stageTwoScale.floatValue, Is.EqualTo(1.3f));
                 Assert.That(stageThreeScale.floatValue, Is.EqualTo(1.5f));
-                const float authoredDisplayScale = .7f;
+                const float authoredDisplayScale = .7f * 1.5f;
                 Assert.That(displayScale.floatValue, Is.EqualTo(authoredDisplayScale));
 
                 extent.floatValue = referenceExtent;
@@ -86,10 +86,10 @@ namespace Aevareth.Tests.EditMode
                 stageOneScale.floatValue = authoredStageOneScale;
                 stageTwoScale.floatValue = 1.3f;
                 stageThreeScale.floatValue = 1.5f;
-                displayScale.floatValue = 1f;
+                displayScale.floatValue = .7f;
                 settings.ApplyModifiedPropertiesWithoutUndo();
                 stage.Configure(map, monster, monster, 100, 100, 3, 3);
-                Rect fullNear = VisibleBounds(stage, content, near), fullFar = VisibleBounds(stage, content, far);
+                Rect previousNear = VisibleBounds(stage, content, near), previousFar = VisibleBounds(stage, content, far);
                 displayScale.floatValue = authoredDisplayScale;
                 settings.ApplyModifiedPropertiesWithoutUndo();
                 CheckPair(1, 2);
@@ -125,10 +125,11 @@ namespace Aevareth.Tests.EditMode
                     Rect painted = VisibleBounds(stage, content, art);
                     if (form == 3)
                     {
-                        Rect full = art == near ? fullNear : fullFar;
-                        Assert.That(painted.width, Is.EqualTo(full.width * authoredDisplayScale).Within(.02f));
-                        Assert.That(painted.height, Is.EqualTo(full.height * authoredDisplayScale).Within(.02f));
-                        Assert.That(painted.yMin, Is.EqualTo(full.yMin).Within(.02f));
+                        Rect previous = art == near ? previousNear : previousFar;
+                        Assert.That(painted.height, Is.GreaterThan(previous.height + .01f));
+                        Assert.That(painted.height, Is.LessThanOrEqualTo(previous.height * 1.5f + .02f));
+                        Assert.That(painted.width / previous.width, Is.EqualTo(painted.height / previous.height).Within(.001f));
+                        Assert.That(painted.yMin, Is.EqualTo(previous.yMin).Within(.02f));
                     }
                     else
                         Assert.That(BodyExtent(painted) / baseline,
@@ -267,10 +268,11 @@ namespace Aevareth.Tests.EditMode
                         bool finalForm = stageIndex == MonsterGrowth.MaxEvolutionStage;
                         if (finalForm)
                         {
-                            Assert.That(nearBody.height, Is.EqualTo(firstNearExtent * finalHeightRatio).Within(.03f),
-                                label + " foreground paint fills the scaled Stage 3 slot height.");
-                            Assert.That(farBody.height, Is.EqualTo(firstFarExtent * finalHeightRatio).Within(.03f),
-                                label + " background paint fills the scaled Stage 3 slot height.");
+                            float previousHeightRatio = settings.FindProperty("_referenceStageThreeScale").floatValue * .7f;
+                            Assert.That(nearBody.height, Is.InRange(firstNearExtent * previousHeightRatio + .001f,
+                                firstNearExtent * finalHeightRatio + .03f), label + " foreground grows within the Stage 3 target.");
+                            Assert.That(farBody.height, Is.InRange(firstFarExtent * previousHeightRatio + .001f,
+                                firstFarExtent * finalHeightRatio + .03f), label + " background grows within the Stage 3 target.");
                             Assert.That(farBody.width / nearBody.width, Is.EqualTo(stage.DirectStrikeFarScale).Within(.001f), label);
                             finals.Add((monster, nearBody.size, farBody.size));
                         }
@@ -369,6 +371,10 @@ namespace Aevareth.Tests.EditMode
                 var stage = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BattleStageLayout>(true)).Single();
                 PreparePreviewCanvas(stage, 1080f, 1760f);
                 UseFullSizeFinalForms(stage);
+                // A narrow authored lane keeps this fixture exercising cropped tips after the uniform fit limit.
+                var settings = new SerializedObject(stage);
+                settings.FindProperty("_finalFormApproachGap").floatValue = 16f;
+                settings.ApplyModifiedPropertiesWithoutUndo();
                 var content = (RectTransform)stage.transform.Find("Portrait Content");
                 content.sizeDelta = new Vector2(1080f, 1760f);
                 var map = RealmAdventureCatalog.Load().Worlds.Single(candidate => candidate.Id == "verdant-reach");
@@ -1194,7 +1200,8 @@ namespace Aevareth.Tests.EditMode
         {
             // Exercise containment with large bodies and cropped tips.
             var settings = new SerializedObject(stage);
-            settings.FindProperty("_finalFormDisplayScale").floatValue = 1f;
+            var scale = settings.FindProperty("_finalFormDisplayScale");
+            scale.floatValue = Mathf.Max(1f, scale.floatValue);
             settings.ApplyModifiedPropertiesWithoutUndo();
         }
 

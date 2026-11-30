@@ -83,7 +83,7 @@ namespace Aevareth.Editor
                 data.FindProperty("_referenceStageOneScale").floatValue = .80f;
                 data.FindProperty("_referenceStageTwoScale").floatValue = 1.3f;
                 data.FindProperty("_referenceStageThreeScale").floatValue = 1.5f;
-                data.FindProperty("_finalFormDisplayScale").floatValue = .7f;
+                data.FindProperty("_finalFormDisplayScale").floatValue = 1.05f;
                 data.FindProperty("_finalFormBodyFraction").floatValue = .68f;
                 data.FindProperty("_finalFormApproachGap").floatValue = 80f;
                 data.FindProperty("_directStrikeFarScale").floatValue = .80f;
