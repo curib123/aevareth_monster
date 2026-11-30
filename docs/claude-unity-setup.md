@@ -100,17 +100,24 @@ for inspection, and ask before using `execute_code`, `manage_gameobject`, `manag
 ## Unity-native checks (no Playwright, no MCP needed)
 
 ```bash
-# Use the 6000.5.6f1-x86_64 install; the sibling 6000.5.6f1 folder lacks UnityPackageManager.exe and exits before loading (2026-11-21).
+# Use the 6000.5.6f1-x86_64 install if it exists: on 2026-11-21 the sibling 6000.5.6f1 folder lacked UnityPackageManager.exe and exited
+# before loading. On 2026-11-30 this machine had only 6000.5.6f1, and it ran tests and the Android build normally.
 U="/c/Program Files/Unity/Hub/Editor/6000.5.6f1-x86_64/Editor/Unity.exe"; P=C:/Users/<you>/aevareth_monster
-# EditMode (add -nographics); for PlayMode use -testPlatform PlayMode
+# EditMode (add -nographics); for PlayMode use -testPlatform PlayMode WITHOUT -nographics and wrap it in `timeout 900`:
+# with -nographics the run stalled after "RunStarted" on 2026-11-30, and a fixture failure can leave the Editor running until killed.
 AEVARETH_TEST_SESSION=<token> "$U" -batchmode -nographics -projectPath $P -runTests -testPlatform EditMode -testFilter "Class;Class.Method" -testResults <xml> -logFile <log>
 python -I tools/unity/summarize_test_results.py <xml>     # counts and every non-passing test; exit 1 on failures
 python -I tools/unity/check_unity_log.py <log>            # compile errors and exceptions; known environment noise listed separately
-# Android build (about 12 minutes; both output paths must not exist; Editor closed)
+# Android build (12 to 30 minutes, 30 on 2026-11-30 for a 768 MB APK; both output paths must not exist; Editor closed)
 AEVARETH_TEST_SESSION=<token> AEVARETH_PLAYTEST_APK=<new .apk> AEVARETH_PLAYTEST_RECEIPT=<new .json> "$U" -batchmode -nographics -quit -projectPath $P -buildTarget Android -executeMethod Aevareth.Editor.AndroidPlaytestBuild.Build -logFile <log>
 ```
 
 Write results and logs outside the repo root. `main` carries a known baseline of failing tests; compare by test name, not by "all green".
+The EditMode baseline (2026-11-30: 4,234 tests, 407 failed, 8 inconclusive) is listed by name in
+[known-failing-editmode-20261130.txt](known-failing-editmode-20261130.txt). The failures are old tests pinned to superseded content:
+the exploration reset ([exploration-reset.md](exploration-reset.md)), the promoted-only skill catalog (`BattleSkills.All` is 107, the
+Land, Dragonic and Mythic skills wait for art; `grass-grove-focus` is retired and maps to `grass-grovebark-bulwark`), and balance
+numbers. Five more only need a graphics device. Refresh the list after each cleanup, and never add a name to it silently.
 
 ## Playwright notes
 
