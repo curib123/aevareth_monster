@@ -1,6 +1,7 @@
 using System.Collections;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using Aevareth.Adventure;
 using Aevareth.Core;
 using Aevareth.UI;
@@ -27,6 +28,9 @@ namespace Aevareth.Tests.PlayMode
             var body = CampaignPlayerBody(motor);
             yield return WaitFor(() => motor.Grounded && CurrentMapScreen().CanProcessPlatformerStory,
                 "The first Verdant course should be ready for movement.");
+            var arrival = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(point => point.Matches("verdant-reach", "arrival"));
+            var entry = typeof(PlatformerStoryPoint).GetField("_checkpoint", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(arrival) as Transform;
+            Assert.That(body.position.x, Is.EqualTo(entry.position.x).Within(.1f), "The first objective starts near the village, without a long boundary walk.");
             yield return WaitFor(() => course.transform.Find("Platformer HUD/Safe Controls/World Name Panel/Movement Lesson").gameObject.activeInHierarchy,
                 "The saved course should show its optional lesson.");
             Assert.That(world.Progress.HasStoryFlag("adventure-presentation/verdant-move-right"), Is.False);
@@ -53,6 +57,25 @@ namespace Aevareth.Tests.PlayMode
             foreach (string lesson in new[] { "verdant-move-right", "verdant-move-left", "verdant-run", "verdant-jump", "verdant-slide" })
                 Assert.That(saved.Progress.HasStoryFlag("adventure-presentation/" + lesson), Is.True, lesson);
             Assert.That(saved.Progress.DistinctGameplayWildEncounters("verdant-reach"), Is.Zero);
+        }
+
+        [UnityTest]
+        public IEnumerator VerdantVillageArrivalKeepsTheSeparatePassageEntryAndDoesNotWriteProgress()
+        {
+            yield return OpenMap();
+            var course = ActiveCampaignCourse();
+            var body = CampaignPlayerBody(course.GetComponentInChildren<PlatformerMotor>());
+            var arrival = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(point => point.Matches("verdant-reach", "arrival"));
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            var checkpoint = (Transform)typeof(PlatformerStoryPoint).GetField("_checkpoint", flags).GetValue(arrival);
+            var boundary = (Transform)typeof(PlatformerStoryPoint).GetField("_entry", flags).GetValue(arrival);
+            string saved = File.ReadAllText(WorldPath);
+            Assert.That(course.TryRestoreSavedLocation(), Is.True);
+            Assert.That(body.position.x, Is.EqualTo(checkpoint.position.x).Within(.01f));
+            var restore = typeof(PlatformerAdventureView).GetMethod("TryRestoreSavedLocation", flags);
+            Assert.That(restore.Invoke(course, new object[] { true }), Is.EqualTo(true));
+            Assert.That(body.position.x, Is.EqualTo(boundary.position.x).Within(.01f));
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(saved));
         }
 
         [UnityTest]

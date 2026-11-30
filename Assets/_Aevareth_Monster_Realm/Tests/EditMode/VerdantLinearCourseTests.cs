@@ -14,6 +14,45 @@ namespace Aevareth.Tests.EditMode
         private const string World = "verdant-reach";
 
         [Test]
+        public void OpeningHuntNeedsAtMostSixSecondsOfWalkingAndKeepsActorsAndCheckpointsAligned()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(VerdantLinearCourseAuthoring.ScenePath);
+            try
+            {
+                var course = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
+                var arrival = points.Single(point => point.Matches(World, "arrival"));
+                Assert.That(new SerializedObject(course).FindProperty("_arrivalAtCheckpoint").boolValue, Is.True);
+                var spawn = new SerializedObject(arrival).FindProperty("_checkpoint").objectReferenceValue as Transform;
+                Assert.That(spawn, Is.Not.Null);
+                var first = points.Single(point => point.Matches(World, "gameplay-wild-001"));
+                var second = points.Single(point => point.Matches(World, "gameplay-wild-002"));
+                var firstCheckpoint = new SerializedObject(first).FindProperty("_checkpoint").objectReferenceValue as Transform;
+                float distance = first.transform.position.x - spawn.position.x + second.transform.position.x - firstCheckpoint.position.x;
+                float speed = course.GetComponentInChildren<PlatformerMotor>(true).MoveSpeed;
+                Assert.That(first.transform.position.x - spawn.position.x, Is.GreaterThanOrEqualTo(6f), "Leave room to learn the movement controls before a battle.");
+                Assert.That(second.transform.position.x - first.transform.position.x, Is.GreaterThanOrEqualTo(4f), "The two automatic encounter triggers need separate approaches.");
+                Assert.That(distance / speed, Is.LessThanOrEqualTo(6f), "The opening hunt should not start with a long empty walk.");
+                foreach (var point in new[] { first, second })
+                {
+                    var checkpoint = new SerializedObject(point).FindProperty("_checkpoint").objectReferenceValue as Transform;
+                    var visual = course.GetComponentsInChildren<Transform>(true).Single(value => value.name == "Course Visual - " + (point == first ? "gameplay-wild-001" : "gameplay-wild-002"));
+                    Assert.That(checkpoint.position.x, Is.EqualTo(point.transform.position.x - 1.4f).Within(.01f));
+                    Assert.That(visual.position.x, Is.EqualTo(point.transform.position.x + .5f).Within(.01f));
+                    Assert.That(checkpoint.position.y, Is.EqualTo(VerdantLinearCourseAuthoring.GroundCheckpointY).Within(.01f));
+                    var box = point.GetComponent<BoxCollider2D>();
+                    foreach (var other in points.Where(value => value != point))
+                    {
+                        var otherBox = other.GetComponent<BoxCollider2D>();
+                        float gap = Mathf.Abs(other.transform.position.x - point.transform.position.x) - (box.size.x + otherBox.size.x) * .5f;
+                        Assert.That(gap, Is.GreaterThanOrEqualTo(-.001f), point.name + " overlaps " + other.name);
+                    }
+                }
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [Test]
         public void RaisedPlatformsVinesAndWalksAreSceneryOnly()
         {
             var course = PrefabUtility.LoadPrefabContents(VerdantLinearCourseAuthoring.CoursePath);

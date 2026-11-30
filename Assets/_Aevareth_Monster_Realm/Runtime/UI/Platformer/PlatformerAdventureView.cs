@@ -15,6 +15,8 @@ namespace Aevareth.UI
         [SerializeField] private PlatformerCamera _camera;
         [SerializeField] private PlatformerStoryPoint[] _storyPoints = Array.Empty<PlatformerStoryPoint>();
         [SerializeField] private string _placeholderWorldId, _placeholderEntryId;
+        [Tooltip("Regular arrival starts at the nearby checkpoint; passage arrivals still use their authored boundary entry.")]
+        [SerializeField] private bool _arrivalAtCheckpoint;
         [FormerlySerializedAs("_locationsButton"), SerializeField] private Button _homeButton;
         [SerializeField] private Button _worldsButton, _journalButton;
         [SerializeField] private Button _pauseButton, _pauseBackdropButton, _codexButton;
@@ -194,7 +196,8 @@ namespace Aevareth.UI
             {
                 if (point == null || !point.Matches(worldId, locationId)) continue;
                 _controls?.CancelHeldInput();
-                if (!point.RestoreEntry()) return false;
+                bool checkpointArrival = _arrivalAtCheckpoint && !suppressArrivalInteraction && locationId == "arrival";
+                if (!(checkpointArrival ? point.RestoreCheckpoint() : point.RestoreEntry())) return false;
                 Physics2D.SyncTransforms();
                 if (suppressArrivalInteraction) point.SuppressReturnUntilExit(_controls != null ? _controls.PlayerBody : null);
                 if (_camera != null) _camera.SnapToTarget();

@@ -991,7 +991,7 @@ Transform:
   m_GameObject: {fileID: 113519999}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 41, y: 1.3187156, z: 0}
+  m_LocalPosition: {x: 11.5, y: 1.3187156, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1201,7 +1201,7 @@ Transform:
   m_GameObject: {fileID: 126191217}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12, y: 1.3187156, z: 0}
+  m_LocalPosition: {x: 5.5, y: 1.3187156, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8203,7 +8203,7 @@ Transform:
   m_GameObject: {fileID: 963608817}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 39.6, y: 0.34871557, z: 0}
+  m_LocalPosition: {x: 10.099998, y: 0.34871557, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -13394,7 +13394,7 @@ Transform:
   m_GameObject: {fileID: 1514501444}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12.5, y: 0.31871557, z: 0}
+  m_LocalPosition: {x: 6, y: 0.31871557, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -13877,7 +13877,7 @@ Transform:
   m_GameObject: {fileID: 1579907821}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.6, y: 0.34871557, z: 0}
+  m_LocalPosition: {x: 4.1000004, y: 0.34871557, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14515,7 +14515,7 @@ Transform:
   m_GameObject: {fileID: 1651208389}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 41.5, y: 0.31871557, z: 0}
+  m_LocalPosition: {x: 12, y: 0.31871557, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -17191,6 +17191,10 @@ PrefabInstance:
     - target: {fileID: 2754772347860227595, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
       propertyPath: StoryWalkBudget
       value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 2754772347860227595, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+      propertyPath: _arrivalAtCheckpoint
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2754772347860227595, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
       propertyPath: _storyPoints.Array.size

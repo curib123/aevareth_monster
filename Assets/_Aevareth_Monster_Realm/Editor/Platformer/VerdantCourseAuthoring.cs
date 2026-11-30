@@ -1,6 +1,8 @@
 ﻿using System;
 using Aevareth.UI;
 using Aevareth.Adventure;
+using Aevareth.Core;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -14,6 +16,46 @@ namespace Aevareth.Editor
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         private const string Output = Root + "Prefabs/VerdantCourse.prefab";
+
+        [MenuItem("Tools/Aevareth/Platformer/Shorten Verdant Opening Walk")]
+        public static void ShortenOpeningWalk()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed, clean batch Editor with AEVARETH_TEST_SESSION.");
+            JourneySavePaths.ResolveDirectory(Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION"));
+            var previous = EditorSceneManager.GetSceneManagerSetup();
+            try
+            {
+                var scene = EditorSceneManager.OpenScene(VerdantLinearCourseAuthoring.ScenePath, OpenSceneMode.Single);
+                var course = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
+                var visuals = course.GetComponentsInChildren<Transform>(true);
+                var fields = new SerializedObject(course);
+                fields.FindProperty("_arrivalAtCheckpoint").boolValue = true;
+                bool changed = fields.ApplyModifiedPropertiesWithoutUndo();
+                if (changed) PrefabUtility.RecordPrefabInstancePropertyModifications(course);
+                foreach (var site in new[] { (Id: "gameplay-wild-001", X: 5.5f), (Id: "gameplay-wild-002", X: 11.5f) })
+                {
+                    var point = points.Single(value => value.Matches("verdant-reach", site.Id));
+                    var checkpoint = new SerializedObject(point).FindProperty("_checkpoint").objectReferenceValue as Transform;
+                    var visual = visuals.Single(value => value.name == "Course Visual - " + site.Id);
+                    if (checkpoint == null || checkpoint.IsChildOf(point.transform) || visual.IsChildOf(point.transform))
+                        throw new InvalidOperationException("The existing wild trigger, checkpoint and actor must have independent authored positions.");
+                    float shift = site.X - point.transform.position.x;
+                    if (Mathf.Abs(shift) < .001f) continue;
+                    foreach (var target in new[] { point.transform, checkpoint, visual })
+                        target.position += Vector3.right * shift;
+                    changed = true;
+                }
+                if (changed)
+                {
+                    EditorSceneManager.MarkSceneDirty(scene);
+                    if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the shorter Verdant opening.");
+                }
+            }
+            finally { StartupSceneBuilder.RestoreScenes(previous); }
+        }
 
         [MenuItem("Tools/Aevareth/Platformer/Author Verdant Beginner Guidance")]
         public static void AuthorBeginnerGuidance()
