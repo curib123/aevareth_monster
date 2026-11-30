@@ -106,6 +106,10 @@ Journey profile schema **5** (`journey-profile.json`) adds `battleTutorialStatus
 The dialogue's **Skip lesson** opens a confirmation (warm parchment, never black). Yes saves `Skipped` for that lesson and keeps
 the rest of the battle quiet; No returns to the same lines. Android Back asks the same question.
 
+The confirmation is a nested canvas with Override Sorting on (order 31200, above the guide arrow and every Battle sprite; the
+story dialogue at 31500 is hidden while it is asked). The saved Battle and Home scenes had Override Sorting off, so the
+monsters' sprites drew over it; `TutorialSkipDialogSortingTests` now guards both scenes.
+
 ## Authoring
 
 `Tools/Aevareth/Tutorial/Author Battle Lessons` (batch: `Aevareth.Editor.BattleTutorialAuthoring.AuthorAllBatch`, closed Editor,

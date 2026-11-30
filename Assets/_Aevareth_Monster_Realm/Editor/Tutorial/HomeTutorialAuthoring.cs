@@ -528,7 +528,11 @@ namespace Aevareth.Editor
             foreach (var label in dialog.GetComponentsInChildren<Text>(true))
                 if (label.name == "Label" && label.transform.parent.name != "Primary Action") label.color = CommerceUi.Ink;
             var nested = dialog.gameObject.AddComponent<Canvas>();
-            nested.overrideSorting = true; nested.sortingOrder = SkipDialogSortingOrder;
+            nested.sortingOrder = SkipDialogSortingOrder;
+            // The Canvas setter is ignored while the dialog is inactive and not yet nested, which left it under the Battle monsters.
+            var nestedFields = new SerializedObject(nested);
+            nestedFields.FindProperty("m_OverrideSorting").boolValue = true;
+            nestedFields.ApplyModifiedPropertiesWithoutUndo();
             dialog.gameObject.AddComponent<GraphicRaycaster>();
             return dialog;
         }
