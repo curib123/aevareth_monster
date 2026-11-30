@@ -29,46 +29,6 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void AuthoredCameraWaitsForContactAndReturnsToRest()
-        {
-            const float release=.35f,contact=.68f,recovery=.84f;
-            float first=BattleCinematicPlayer.CinematicCameraWeight(
-                0f,release,contact,recovery,true,true);
-            float charge=BattleCinematicPlayer.CinematicCameraWeight(
-                .18f,release,contact,recovery,true,true);
-            float launch=BattleCinematicPlayer.CinematicCameraWeight(
-                release,release,contact,recovery,true,true);
-            float impact=BattleCinematicPlayer.CinematicCameraWeight(
-                contact,release,contact,recovery,true,true);
-            float hold=BattleCinematicPlayer.CinematicCameraWeight(
-                recovery,release,contact,recovery,true,true);
-            float tail=BattleCinematicPlayer.CinematicCameraWeight(
-                .95f,release,contact,recovery,true,true);
-            Assert.That(first,Is.Zero);
-            Assert.That(charge,Is.Zero);
-            Assert.That(launch,Is.Zero);
-            Assert.That(impact,Is.GreaterThan(launch));
-            Assert.That(hold,Is.EqualTo(1f).Within(.001f));
-            Assert.That(tail,Is.LessThan(hold));
-            Assert.That(BattleCinematicPlayer.CinematicCameraWeight(
-                1f,release,contact,recovery,true,true),Is.Zero);
-        }
-
-        [Test]
-        public void SupportSkillCameraKeepsTheWaitingOpponentStill()
-        {
-            const float release=.35f,contact=.68f,recovery=.84f;
-            float support=BattleCinematicPlayer.CinematicCameraWeight(
-                contact,release,contact,recovery,false,true);
-            float attack=BattleCinematicPlayer.CinematicCameraWeight(
-                contact,release,contact,recovery,true,true);
-            Assert.That(support,Is.Zero);
-            Assert.That(attack,Is.GreaterThan(support));
-            Assert.That(BattleCinematicPlayer.CinematicCameraWeight(
-                1f,release,contact,recovery,false,true),Is.Zero);
-        }
-
-        [Test]
         public void AllExistingSkillsHaveHeadroomForFivePhaseAudioMix()
         {
             foreach(string id in SkillExecutionCinemachineAuthoring.SkillIds)

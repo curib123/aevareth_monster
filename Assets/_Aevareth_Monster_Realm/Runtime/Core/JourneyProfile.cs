@@ -239,6 +239,14 @@ namespace Aevareth.Core
             if(lesson==TutorialLesson.Home)return SkipHomeTutorial();
             return LessonStatus(lesson)!=HomeTutorialStatus.Pending?this:WithLesson(lesson,HomeTutorialStatus.Skipped,LessonStep(lesson));
         }
+        /// <summary>Each guide is shown once: a lesson that started (a step is saved) but never finished is skipped instead of resuming.</summary>
+        public JourneyProfile RetireStartedLessons(params TutorialLesson[] lessons)
+        {
+            var profile=this;
+            foreach(var lesson in lessons)
+                if(profile.LessonStatus(lesson)==HomeTutorialStatus.Pending&&profile.LessonStep(lesson)>0)profile=profile.SkipLesson(lesson);
+            return profile;
+        }
         /// <summary>Marks one item lesson as shown; repeated or out-of-range requests return this profile unchanged.</summary>
         public JourneyProfile MarkItemTutorialSeen(int lesson)
         {

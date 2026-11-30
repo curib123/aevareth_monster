@@ -22,7 +22,7 @@ The lesson starts in the first eligible wild or trainer battle. Boss battles and
 | finish | Real experience and coins from the saved result | none | rewards dialogue acknowledged |
 
 * With no attack ready, the guide says so and lets the player use an item or retreat; it never invents a move.
-* A defeat or retreat keeps the saved step for the next battle (a defeat adds a short encouraging line).
+* A defeat or retreat ends the guide: the next battle retires an unfinished battle or capture lesson as skipped, because each guide is shown once (a defeat adds a short encouraging line).
 * A victory before the last step still finishes the lesson; an early knockout explains its attack on the result screen.
 
 ## First capture (`TutorialLesson.Capture`)
@@ -105,6 +105,10 @@ Journey profile schema **5** (`journey-profile.json`) adds `battleTutorialStatus
 
 The dialogue's **Skip lesson** opens a confirmation (warm parchment, never black). Yes saves `Skipped` for that lesson and keeps
 the rest of the battle quiet; No returns to the same lines. Android Back asks the same question.
+
+The confirmation is a nested canvas with Override Sorting on (order 31200, above the guide arrow and every Battle sprite; the
+story dialogue at 31500 is hidden while it is asked). The saved Battle and Home scenes had Override Sorting off, so the
+monsters' sprites drew over it; `TutorialSkipDialogSortingTests` now guards both scenes.
 
 ## Authoring
 

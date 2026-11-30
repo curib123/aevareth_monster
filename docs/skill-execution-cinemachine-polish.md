@@ -37,6 +37,13 @@ and never changes cast-count or hit-counter values.
   skill releases, maximum framed contact, deterministic short shake,
   and eased return to idle. Support skills are quieter than attacks.
   The camera remains bounded to preserve foreground monster visibility.
+  **Superseded 2026-11-30:** an impact belongs to the struck monster alone. The shared arena (and with it both monsters)
+  no longer zooms, pans or tilts for a hit, so the authored camera curves are no longer applied to the arena in battle
+  (`BattleCinematicPlayer` restores the arena every frame; the data stays on the prefabs). The target's own reaction and
+  shake are unchanged. A single-strike Direct attacker holds its contact pose for `ImpactReactionTime` (.17 of the cast)
+  while the target reacts, then fits its return into the time left; Multi-Hit attackers keep their resolved strike
+  timing. Measured in a live Editor (`AdventureFlowTests.OnlyTheStruckMonsterMovesDuringAnImpact`): before, the arena
+  panned 10 to 52 px, zoomed up to 11% and the attacker shifted up to 105 px during the hit window; now 0 and 0.
 - **VFX:** use existing artists' sprite frames, with small, clamped
   CPU particle accents and contact-gated impact bursts. Particle visuals
   never create a gameplay hit or consume a status counter.

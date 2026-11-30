@@ -314,6 +314,10 @@ Requirements:
 
 Do not move the entire battle arena simply to simulate caster movement.
 
+**Impact isolation (2026-11-30):** only the monster that is struck reacts to an impact. The shared arena never zooms, pans
+or tilts for a hit, and a single-strike Direct caster holds its contact pose through the target's reaction
+(`BattleCinematicPlayer.ImpactReactionTime`) before it recovers. Camera accents on contact are therefore not used for attacks.
+
 ## 12. Original Skill Sound Effects
 
 Each completed skill requires unique, synchronized audio.

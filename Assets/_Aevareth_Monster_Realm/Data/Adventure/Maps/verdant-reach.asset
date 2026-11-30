@@ -83,6 +83,10 @@ MonoBehaviour:
     HpPercent: 48
     OffencePercent: 78
     DefencePercent: 100
+  - NodeId: gameplay-trainer-001
+    HpPercent: 40
+    OffencePercent: 72
+    DefencePercent: 100
   EncounterPool:
   - {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
   - {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
@@ -6926,7 +6930,7 @@ MonoBehaviour:
     TrainerMonster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
-      Level: 7
+      Level: 5
       Stage: 0
     StandaloneWildEncounter: 0
     WildPool: []
@@ -6934,7 +6938,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 0}
     GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
-    Level: 7
+    Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0

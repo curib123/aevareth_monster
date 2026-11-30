@@ -87,6 +87,9 @@ namespace Aevareth.UI
             var encounter = _battle.MusicEncounter;
             if (_aborted || state == null || world == null || encounter == null) { _run = null; yield break; }
 
+            // Each guide is shown once: a battle or capture lesson an earlier battle left half-way (a defeat or retreat) is retired.
+            root.RetireStartedLessons(TutorialLesson.Battle, TutorialLesson.Capture);
+
             // A capture already saved in the world completes the capture lesson even if its last profile write was lost.
             if (root.SavedProfile.ShouldOfferLesson(TutorialLesson.Capture) && world.HasUsedTutorialCapture)
                 root.CompleteLesson(TutorialLesson.Capture, CaptureStepCount);
@@ -198,7 +201,7 @@ namespace Aevareth.UI
             _lesson = Lesson.None;
         }
 
-        /// <summary>Only a real victory completes the lesson; a defeat or retreat keeps the saved step for the next battle.</summary>
+        /// <summary>Only a real victory completes the lesson. A defeat or retreat leaves it unfinished and the next battle retires it (each guide is shown once).</summary>
         private IEnumerator FinishBattleLesson(AppRoot root, BattleState state)
         {
             if (state.Captured)

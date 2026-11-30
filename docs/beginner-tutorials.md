@@ -25,3 +25,11 @@ the contextual item lessons, and the two milestone lessons above. No new
 mechanics or save-format changes are needed beyond the versioned lesson status
 and step fields. Evolution remains explained by the existing progression
 presentation rather than introducing a separate interruptive tutorial.
+
+## One-time guides (2026-11-30)
+
+Every guide is shown once. A lesson that has started (a step is saved) but not finished is retired as skipped instead of
+resuming: at app launch for all lessons (`AppRoot.Awake`), and at the start of each battle for the battle and capture lessons
+(`BattleTutorialController.Run`), so a retreat or defeat ends the guide. Lessons that never started stay owed, item cues were
+already one saved bit each, and Settings > Help > Replay Home Tutorial stays as a deliberate, session-only player action.
+`BattleLessonPersistenceTests` covers the rule.
