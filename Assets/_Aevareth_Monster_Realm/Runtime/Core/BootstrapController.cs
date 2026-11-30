@@ -11,11 +11,14 @@ namespace Aevareth.Core
     public sealed class BootstrapController : MonoBehaviour
     {
         [SerializeField] private AppRoot _appRootPrefab;
+        [Tooltip("The loading cover authored into this scene: it is the first thing drawn, then carries the load into the title.")]
+        [SerializeField] private GildedLoadingScreen _cover;
         [SerializeField] private string _onboardingScenePath =
             "Assets/_Aevareth_Monster_Realm/Scenes/Onboarding/Onboarding.unity";
 
         private IEnumerator Start()
         {
+            GildedLoadingScreen.Adopt(_cover);
             if (AppRoot.Instance == null)
             {
                 if (_appRootPrefab == null)

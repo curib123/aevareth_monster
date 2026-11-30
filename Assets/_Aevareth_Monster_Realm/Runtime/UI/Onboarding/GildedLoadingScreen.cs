@@ -105,6 +105,15 @@ namespace Aevareth.UI
             return _instance;
         }
 
+        /// <summary>Takes a cover authored into the first scene as the shared one, so the first load is already on screen.</summary>
+        internal static void Adopt(GildedLoadingScreen cover)
+        {
+            if (cover == null) return;
+            if (_instance != null) { Destroy(cover.gameObject); return; }
+            _instance = cover;
+            DontDestroyOnLoad(cover.gameObject);
+        }
+
         private void BindOperation(AsyncOperation operation)
         {
             if (_operation != null) _operation.completed -= Finished;

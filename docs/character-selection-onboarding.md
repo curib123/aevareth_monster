@@ -16,7 +16,7 @@ changes in this work. All asset paths are under `Assets/_Aevareth_Monster_Realm/
 
 | Stage | Current behavior and authority |
 | --- | --- |
-| Title | Bootstrap always opens Title, including with an existing save. New Game and Load Game are authored controls; initial focus always selects New Game. Load Game opens autosave/file choices. Starting over or importing requires confirmation and preserves a backup. |
+| Title | Bootstrap always opens Title, including with an existing save. New Game and Load Game are authored controls; initial focus always selects New Game. Load Game opens autosave/file choices. Starting over or importing requires confirmation and preserves a backup. The Gilded loading cover is authored into the Bootstrap scene (`BootstrapCoverAuthoring`), so it is the first frame after the splash and the same cover carries the load into Title instead of a blank screen. |
 | Character Creation | Two existing identities, Wanderer and Wayfarer. Name is trimmed to 1–24 characters; age must be 1–120. Save & continue validates and successfully saves before entering Starter Selection. A failed write stays on the current checkpoint. |
 | Starter Selection | Leafkit, Aquafin, and Flampio remain available. Browsing is an unsaved draft; Begin together commits the selected starter. Saved character identity/details are already permanent, and Back cannot reopen Character Creation. |
 | First world | Introduction/Tutorial checkpoints route to the World scene. `FirstJourneyFlow.EnterFirstWorld` opens the authored course and calls `SkipFirstJourney`, committing Complete. The retained cinematic and old four-page tutorial are deliberately bypassed. Interrupted/failed entry uses existing recovery. |
