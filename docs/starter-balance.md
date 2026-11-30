@@ -171,3 +171,14 @@ Inspector tuning instead of restoring the retired dense layout. The larger carou
 Source changes alone do not migrate the saved scene. See [Starter selection UI](starter-selection-ui.md) for the
 audit, activation command, focused test gates and preview workflow. No game balance, skills, starter IDs,
 recommendation rules or save transactions change with this presentation work.
+
+## Verdant trail trainer, 2026-11-30
+
+Wild monsters and trainers now start when touched, so the first Verdant fights cannot be skipped. Measured through the real session
+path (map budgets included) with each starter at level 3 knowing only its opening skill and a seeded bot (24 seeds): the five placed
+wild habitats were already easy (all wins, 82 to 99% HP left, two to three turns), but the level-7 Trail Trainer had no stat
+budget and beat every starter 24 of 24, and Aquafin and Flampio could not beat it even at level 3 to 4. It is now level 5 with the
+early-trial budget (HP 40, offence 72, defence 100, the same as the ranger and willow trials): every starter wins 24 of 24 with 58 to
+85% HP left in about six turns. `VerdantBeginnerCurveTests` keeps this (at least 23 of 24 wins, 75% HP left against wilds, 45%
+against the trainer). Wild levels, the level-12 Guardian and its 59/40/60 budget are unchanged: with only one skill the bot is not a
+valid measure of the Guardian for Aquafin and Flampio, so it was not retuned.
