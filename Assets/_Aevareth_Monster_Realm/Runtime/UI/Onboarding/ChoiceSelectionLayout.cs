@@ -30,6 +30,8 @@ namespace Aevareth.UI
         [SerializeField] private RectTransform _ageInput;
         [SerializeField] private RectTransform _carouselViewport;
         [SerializeField] private RectTransform _carouselContent;
+        [Tooltip("Starter card width as a fraction of the carousel viewport.")]
+        [SerializeField, Range(.5f, 1f)] private float _starterCardWidthFraction = .68f;
         [SerializeField] private RectTransform _swipeHint;
         [SerializeField] private RectTransform[] _cards;
         [SerializeField] private RectTransform[] _portraits;
@@ -389,7 +391,7 @@ namespace Aevareth.UI
         {
             if(_carouselContent==null||_cards==null||_cards.Length==0)return;
             float width=_carouselViewport.rect.width,height=_carouselViewport.rect.height;_lastCarouselSize=_carouselViewport.rect.size;
-            float cardWidth=width*.80f,gap=width*.045f;
+            float cardWidth=width*_starterCardWidthFraction,gap=width*.045f;
             var scroll=_carouselViewport.GetComponent<ScrollRect>();float position=scroll!=null?Mathf.Clamp01(scroll.horizontalNormalizedPosition):0;
             _carouselContent.anchorMin=_carouselContent.anchorMax=new Vector2(0,.5f);_carouselContent.pivot=new Vector2(0,.5f);
             _carouselContent.sizeDelta=new Vector2(width+(_cards.Length-1)*(cardWidth+gap),height);

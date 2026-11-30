@@ -9,12 +9,13 @@ their art, stats, skills, recommendation, carousel behavior, permanent-choice ru
 The original implementation was prepared without a Unity Editor or Android device;
 its initial evidence was C# syntax and source-contract inspection.
 
-The 2026-11-30 portrait-size update compiled in Unity 6000.5.6f1 and passed all
-10 focused EditMode checks for starter bindings, artwork size, browsing, details
-and phone/tablet layouts. Eighteen native camera previews cover all three choices
+The 2026-11-30 portrait-size and card-width updates compiled in Unity 6000.5.6f1.
+The card-width update passed all 11 focused EditMode checks for starter bindings,
+artwork size, browsing, arrows, details and phone/tablet layouts. Eighteen native
+camera previews cover all three choices
 in browse/details states at 540 × 960, 540 × 1200 and 660 × 880. All nine details
-frames are pixel-identical to the earlier captures. Capture preserved the source
-hashes. PlayMode and device validation were not run for this size update.
+frames are pixel-identical to the captures before narrowing the cards. Capture
+preserved the source hashes. PlayMode and device validation were not run for these updates.
 
 ## Findings and design decisions
 
@@ -38,8 +39,10 @@ existing chevrons and swipe behavior. A short `2 / 2` heading identifies the sec
 permanence notice, validation area and Begin together have distinct bands below the artwork. No new artwork is required.
 
 The three saved starter cards use an Inspector-authored `1.5` portrait magnification.
-Their visible artwork is 1.5× the previous size, with the same feet, proportions and
-card layout. This tuning applies to the starter carousel; the details portrait uses
+Their visible artwork is 1.5× the original size, with the same feet and proportions.
+The Inspector-authored card width is `0.68` of the carousel viewport, 15% narrower
+than the earlier `0.80` width. Card height and the artwork's height-limited fit stay
+unchanged. This tuning applies to the starter carousel; the details portrait uses
 its existing authored slot.
 
 ### Details state

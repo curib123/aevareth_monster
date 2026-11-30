@@ -374,6 +374,7 @@ MonoBehaviour:
   _ageInput: {fileID: 0}
   _carouselViewport: {fileID: 2117006787}
   _carouselContent: {fileID: 1779156031}
+  _starterCardWidthFraction: 0.68
   _swipeHint: {fileID: 1958090598}
   _cards:
   - {fileID: 59247554}
