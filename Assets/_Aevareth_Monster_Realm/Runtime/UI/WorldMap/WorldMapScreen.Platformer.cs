@@ -28,6 +28,7 @@ namespace Aevareth.UI
         private readonly Dictionary<string, PlatformerAdventureView> _loadedCourses = new Dictionary<string, PlatformerAdventureView>(StringComparer.Ordinal);
         private readonly HashSet<string> _loadingCourses = new HashSet<string>(StringComparer.Ordinal);
         private MapNodeDefinition _passageInTransit;
+        private PortalTransitionPresenter _portal;
 
         internal enum PassageStatus { Ready, Locked, Unavailable, Crossing, StartEndless }
 
@@ -255,36 +256,65 @@ namespace Aevareth.UI
             }
             _lastNodeCommandFrame = Time.frameCount;
             _passageInTransit = node;
+            BeginPortalTransition(node, destination);
             _worldTravelRoutine = StartCoroutine(TravelThroughPassage(_currentMap, node, destination));
             return true;
+        }
+
+        // The vortex blooms from the portal the player touched; the sound is the existing world portal cue.
+        private void BeginPortalTransition(MapNodeDefinition node, MapDefinition destination)
+        {
+            var camera = _activeCourse != null ? _activeCourse.CourseCamera : null;
+            Vector2 screen = camera != null && _activeCourse.TryGetStoryPointFocus(_currentMap.Id, node.Id, out Vector3 world)
+                ? (Vector2)camera.WorldToScreenPoint(world) : new Vector2(Screen.width, Screen.height) * .5f;
+            _portal = PortalTransitionPresenter.Begin(destination.Element, screen);
+            AevarethUiRuntime.PlayCue("sfx_world_portal");
+        }
+
+        // Reveals the destination from where the player lands, or recedes where the portal was if the journey did not continue.
+        private void EndPortalTransition(bool reveal)
+        {
+            var portal = _portal;
+            _portal = null;
+            if (portal == null) return;
+            var camera = _activeCourse != null ? _activeCourse.CourseCamera : null;
+            if (!reveal) portal.Cancel();
+            else if (camera != null && _activeCourse.TryGetPlayerPosition(out Vector2 player)) portal.Open(camera.WorldToScreenPoint(player));
+            else portal.Open(new Vector2(Screen.width, Screen.height) * .5f);
         }
 
         private IEnumerator TravelThroughPassage(MapDefinition source, MapNodeDefinition node, MapDefinition destination)
         {
             yield return null;
             yield return LoadPlatformerCourse(destination);
+            // The old course stays until the vortex fully covers it, so the swap below is never seen.
+            while (_portal != null && !_portal.IsCovered) yield return null;
             _passageInTransit = null;
             _worldTravelRoutine = null;
-            if (source != _currentMap || !IsPlatformerOpen || IsModalOpen || _isLoading) yield break;
+            if (source != _currentMap || !IsPlatformerOpen || IsModalOpen || _isLoading) { EndPortalTransition(false); yield break; }
             string blocked = GetWorldTravelBlockedReason();
             if (blocked.Length > 0)
             {
+                EndPortalTransition(false);
                 ShowFeedback(blocked);
                 yield break;
             }
             if (!_session.TryGetPortalArrival(source, node, destination, true, out var arrival, out string error))
             {
+                EndPortalTransition(false);
                 ShowFeedback(error);
                 yield break;
             }
             if (!TryGetReadyCourse(destination, arrival.Id, out var course) ||
                 !CanEnterThroughPassage(destination, arrival.Id) || GetComponent<Canvas>() == null)
             {
+                EndPortalTransition(false);
                 ShowFeedback(destination.DisplayName + " could not restore its landing. Your journey is still here.");
                 yield break;
             }
             if (!_session.TryUsePortal(source, node, destination, true))
             {
+                EndPortalTransition(false);
                 ShowFeedback(_session.LastError);
                 yield break;
             }
@@ -302,6 +332,7 @@ namespace Aevareth.UI
             OpenPlatformerCourse(false, passageArrival: true);
             RefreshPresentation();
             RestoreMapFocus();
+            EndPortalTransition(true);
         }
 
         public void OpenPlatformerCourse()

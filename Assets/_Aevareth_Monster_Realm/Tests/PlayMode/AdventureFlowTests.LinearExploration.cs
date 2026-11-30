@@ -451,6 +451,45 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(screen.IsSelectingWorld, Is.False, "Landing inside the return trigger cannot send the player back.");
         }
 
+        [UnityTest, Timeout(300000)]
+        public IEnumerator PassageBloomsAPortalOverTheOldCourseSwapsBehindItAndUnwindsOnTheNewOne()
+        {
+            yield return OpenMap(legacyRoute: true);
+            var screen = CurrentMapScreen();
+            var world = AppRoot.Instance.World;
+            var source = screen.CurrentMap;
+            var destination = WorldMaps().Single(map => map.Id == "terra-crown-badlands");
+            var sourceCourse = ActiveCampaignCourse();
+            var outward = CoursePassage(sourceCourse, source, destination);
+            yield return UnlockPassageDestination(source, destination);
+            yield return PlacePlayerAtPassage(sourceCourse, outward);
+            Assert.That(PortalTransitionPresenter.IsShowing, Is.False, "No overlay while the player only stands at the passage.");
+            string before = System.IO.File.ReadAllText(WorldPath);
+
+            yield return TapCoursePassage(sourceCourse, outward, touch: false);
+            Assert.That(PortalTransitionPresenter.IsShowing, Is.True, "Tapping the passage blooms the portal at once.");
+            var portal = Object.FindAnyObjectByType<PortalTransitionPresenter>();
+            Assert.That(portal.GetComponentInChildren<PortalVortexGraphic>().raycastTarget, Is.True, "The closing cover swallows touches.");
+            // The old course is never swapped out before the vortex has fully covered it, and nothing is saved while it closes.
+            bool swapped = false;
+            float deadline = Time.realtimeSinceStartup + 90f;
+            while (!swapped && Time.realtimeSinceStartup < deadline)
+            {
+                if (screen.CurrentMap == destination)
+                {
+                    swapped = true;
+                    Assert.That(portal.IsCovered, Is.True, "The swap happens behind a fully covered screen.");
+                }
+                else Assert.That(System.IO.File.ReadAllText(WorldPath), Is.EqualTo(before), "Nothing is saved while the vortex closes.");
+                yield return null;
+            }
+            Assert.That(swapped, Is.True, "The passage reaches its destination.");
+            yield return WaitFor(() => !PortalTransitionPresenter.IsShowing, "The unwinding vortex removes itself.", 10f);
+            Assert.That(screen.IsPlatformerOpen, Is.True);
+            Assert.That(sourceCourse.gameObject.activeInHierarchy, Is.False);
+            Assert.That(new WorldSession(WorldPath).Progress.CurrentMapId, Is.EqualTo(destination.Id), "The journey was saved exactly once, after the cover.");
+        }
+
         [UnityTest, Timeout(240000)]
         public IEnumerator GuardianChallengeOpensWhenThePlayerTouchesItsAuthoredTrigger()
         {
