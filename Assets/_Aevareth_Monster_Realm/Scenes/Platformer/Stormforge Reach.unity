@@ -214,7 +214,7 @@ MonoBehaviour:
   _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
-  _tapToInteract: 1
+  _tapToInteract: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
 --- !u!4 &5587776
@@ -603,7 +603,7 @@ MonoBehaviour:
   _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
-  _tapToInteract: 1
+  _tapToInteract: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
 --- !u!4 &63603919
@@ -1093,7 +1093,7 @@ MonoBehaviour:
   _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
-  _tapToInteract: 1
+  _tapToInteract: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
 --- !u!4 &158712238
@@ -1914,7 +1914,7 @@ MonoBehaviour:
   _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
-  _tapToInteract: 1
+  _tapToInteract: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
 --- !u!4 &309838920
@@ -2286,7 +2286,7 @@ MonoBehaviour:
   _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
-  _tapToInteract: 1
+  _tapToInteract: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
 --- !u!4 &406372671
@@ -2581,7 +2581,7 @@ MonoBehaviour:
   _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
-  _tapToInteract: 1
+  _tapToInteract: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
 --- !u!4 &444379332
@@ -2798,7 +2798,7 @@ MonoBehaviour:
   _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
-  _tapToInteract: 1
+  _tapToInteract: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
 --- !u!4 &451327857
@@ -2911,7 +2911,7 @@ MonoBehaviour:
   _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
-  _tapToInteract: 1
+  _tapToInteract: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
 --- !u!4 &464119031
@@ -3024,7 +3024,7 @@ MonoBehaviour:
   _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
-  _tapToInteract: 1
+  _tapToInteract: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
 --- !u!4 &481917644
@@ -3519,7 +3519,7 @@ MonoBehaviour:
   _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
-  _tapToInteract: 1
+  _tapToInteract: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
 --- !u!4 &615203913
@@ -4338,7 +4338,7 @@ MonoBehaviour:
   _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
-  _tapToInteract: 1
+  _tapToInteract: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
 --- !u!4 &686320902
@@ -5518,7 +5518,7 @@ MonoBehaviour:
   _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
-  _tapToInteract: 1
+  _tapToInteract: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
 --- !u!4 &960492623
@@ -5985,7 +5985,7 @@ MonoBehaviour:
   _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
-  _tapToInteract: 1
+  _tapToInteract: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
 --- !u!4 &1049221546
@@ -6573,7 +6573,7 @@ MonoBehaviour:
   _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
-  _tapToInteract: 1
+  _tapToInteract: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
 --- !u!4 &1101519794
@@ -9174,7 +9174,7 @@ MonoBehaviour:
   _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
-  _tapToInteract: 1
+  _tapToInteract: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
 --- !u!4 &1553364784
@@ -11394,7 +11394,7 @@ MonoBehaviour:
   _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
-  _tapToInteract: 1
+  _tapToInteract: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
 --- !u!4 &1701402376
@@ -11861,7 +11861,7 @@ MonoBehaviour:
   _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
-  _tapToInteract: 1
+  _tapToInteract: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
 --- !u!4 &1800820612
@@ -11974,7 +11974,7 @@ MonoBehaviour:
   _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
-  _tapToInteract: 1
+  _tapToInteract: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
 --- !u!4 &1819050532
@@ -12191,7 +12191,7 @@ MonoBehaviour:
   _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
-  _tapToInteract: 1
+  _tapToInteract: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
 --- !u!4 &1856934972
@@ -12304,7 +12304,7 @@ MonoBehaviour:
   _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
-  _tapToInteract: 1
+  _tapToInteract: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
 --- !u!4 &1862566579
@@ -14013,7 +14013,7 @@ MonoBehaviour:
   _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
-  _tapToInteract: 1
+  _tapToInteract: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
 --- !u!4 &2126721030

@@ -448,7 +448,7 @@ namespace Aevareth.Editor
                     map.Id, node.Id, node.TrainerMonster, node.Level);
                 PolishCampaignActorLabels(view, map, node.Id);
                 var interaction = new SerializedObject(point);
-                interaction.FindProperty("_tapToInteract").boolValue = true;
+                interaction.FindProperty("_tapToInteract").boolValue = node.RequiresTap;
                 interaction.FindProperty("_tapArtwork").objectReferenceValue = renderer;
                 interaction.FindProperty("_onlyWhenAvailable").boolValue = true;
                 interaction.ApplyModifiedPropertiesWithoutUndo();

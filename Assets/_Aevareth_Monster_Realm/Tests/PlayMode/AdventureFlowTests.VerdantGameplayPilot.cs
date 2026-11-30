@@ -183,7 +183,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(monster, Is.SameAs(node.FixedMonster));
             Assert.That(stage, Is.EqualTo(node.GuaranteedWildEvolutionStage));
             yield return WalkToPilotActorAndTap(map, node);
-            yield return WaitFor(() => world.Encounter != null, "Tap starts the authored wild encounter at " + node.Id);
+            yield return WaitFor(() => world.Encounter != null, "Touching the habitat starts the authored wild encounter at " + node.Id);
             Assert.That(world.Encounter.Enemy, Is.SameAs(monster));
             Assert.That(world.Encounter.Level, Is.EqualTo(level));
             Assert.That(world.Encounter.Stage, Is.EqualTo(stage));
@@ -217,7 +217,7 @@ namespace Aevareth.Tests.PlayMode
             var screen = CurrentMapScreen();
             var course = ActiveCampaignCourse();
             var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(candidate => candidate.Matches(map.Id, node.Id));
-            Assert.That(point.RequiresTap, Is.True, node.Id);
+            Assert.That(point.RequiresTap, Is.EqualTo(node.RequiresTap), node.Id);
             Assert.That(point.RestoreCheckpoint(), Is.True, "The saved encounter has a nearby standing point.");
             Physics2D.SyncTransforms();
             yield return new WaitForFixedUpdate();
@@ -227,7 +227,32 @@ namespace Aevareth.Tests.PlayMode
             yield return null;
             course.CourseCamera.GetComponent<PlatformerCamera>().SnapToTarget();
             yield return UiAuditRecorder.Capture("verdant-pilot-" + node.Id);
-            yield return TapCoursePassage(course, point, touch: false);
+            if (point.RequiresTap) yield return TapCoursePassage(course, point, touch: false);
+            else yield return WalkCourseOntoTrigger(course, point); // Wild monsters, trainers and guardians trigger on contact.
+        }
+
+        private static IEnumerator WalkCourseOntoTrigger(PlatformerAdventureView course, PlatformerStoryPoint point)
+        {
+            var motor = course.GetComponentInChildren<PlatformerMotor>();
+            var body = CampaignPlayerBody(motor);
+            var trigger = point.GetComponent<BoxCollider2D>();
+            var player = body.GetComponent<Collider2D>();
+            var controls = course.GetComponentInChildren<PlatformerTouchControls>();
+            bool restoreControls = controls.enabled;
+            controls.enabled = false;
+            motor.SetInputEnabled(true);
+            motor.SetMove(Mathf.Sign(trigger.bounds.center.x - body.position.x));
+            try
+            {
+                float deadline = Time.realtimeSinceStartup + TimeoutSeconds;
+                while (!trigger.bounds.Intersects(player.bounds) && Time.realtimeSinceStartup < deadline) yield return null;
+                Assert.That(trigger.bounds.Intersects(player.bounds), Is.True, "Walking reaches the trigger of " + point.name);
+            }
+            finally
+            {
+                motor.ClearInput();
+                controls.enabled = restoreControls;
+            }
         }
     }
 }

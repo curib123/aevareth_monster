@@ -73,6 +73,9 @@ namespace Aevareth.Adventure
         public bool IsFiniteWild => Trigger == NodeTrigger.Wild &&
             (RespawnPolicy == WildRespawnPolicy.Once ||
                 RespawnPolicy == WildRespawnPolicy.Legacy && !AllowReplay && !RequiresCapture);
+        /// <summary>Only chests and non-canon (non-story) NPCs wait for a deliberate tap. Wild monsters, trainers, guardians and
+        /// canon NPCs trigger when the player touches them.</summary>
+        public bool RequiresTap => Trigger == NodeTrigger.Treasure || Trigger == NodeTrigger.Npc && !IsStory;
         public int RewardCoins;
         [Tooltip("Override the default chest items. The reward panel supports up to two distinct inventory items.")]
         public bool UseCustomTreasureRewards;

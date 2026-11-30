@@ -702,7 +702,7 @@ namespace Aevareth.Editor
                 var visual = ExplorationVisual(view.gameObject, map, node.Id);
                 var art = visual.GetComponentInChildren<SpriteRenderer>(true);
                 var fields = new SerializedObject(point);
-                fields.FindProperty("_tapToInteract").boolValue = true;
+                fields.FindProperty("_tapToInteract").boolValue = node.RequiresTap;
                 fields.FindProperty("_onlyWhenAvailable").boolValue = true;
                 fields.FindProperty("_tapArtwork").objectReferenceValue = art;
                 fields.ApplyModifiedPropertiesWithoutUndo();

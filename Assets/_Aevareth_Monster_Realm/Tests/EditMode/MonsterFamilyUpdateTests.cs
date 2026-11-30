@@ -118,7 +118,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(habitat.AllowReplay && habitat.StandaloneWildEncounter, Is.True, habitat.Id);
                     Assert.That(view.SupportsLocation(map.Id, habitat.Id), Is.True, habitat.Id);
                     var point = points.Single(value => value.Matches(map.Id, habitat.Id));
-                    Assert.That(point.RequiresTap, Is.True, habitat.Id);
+                    Assert.That(point.RequiresTap, Is.False, habitat.Id + " triggers on contact.");
                     Assert.That(Enumerable.Range(0, taps.arraySize).Any(index => taps.GetArrayElementAtIndex(index).objectReferenceValue == point), Is.True, habitat.Id);
                     var renderer = (SpriteRenderer)new SerializedObject(point).FindProperty("_tapArtwork").objectReferenceValue;
                     Assert.That(renderer.sprite, Is.SameAs(monster.GetFrontForLevel(habitat.Level)), habitat.Id);
@@ -169,7 +169,7 @@ namespace Aevareth.Tests.EditMode
                         .GetComponent<PlatformerAdventureView>();
                     Assert.That(course.SupportsLocation(world.Id, node.Id), Is.True, world.Id);
                     var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(value => value.Matches(world.Id, node.Id));
-                    Assert.That(point.RequiresTap, Is.True, world.Id);
+                    Assert.That(point.RequiresTap, Is.False, world.Id + " guardian triggers on contact.");
                     var visual = (SpriteRenderer)new SerializedObject(point).FindProperty("_tapArtwork").objectReferenceValue;
                     Assert.That(visual.sprite, Is.SameAs(boss.GetFrontForLevel(boss.ResolveEncounterLevel(node.Level))), world.Id);
 
