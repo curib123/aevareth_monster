@@ -86,20 +86,20 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator ReplacedSupportFadesOutBeforeTheReplacementIsRevealed()
         {
-            yield return OpenAuthoredSkillBattle("bramblekin", "grass-root-aegis", 40, 0, false, new[] { "grass-grove-focus" });
+            yield return OpenAuthoredSkillBattle("mosshellet", "grass-root-aegis", 40, 0, false, new[] { "grass-grovebark-bulwark" });
             var screen = CurrentBattleScreen(); var battle = screen.State;
             var statuses = screen.GetComponent<SkillStatusController>();
             var cinematic = SceneComponent<BattleCinematicPlayer>();
             Assert.That(cinematic.ReducedMotion, Is.False, "This check covers the full-motion fade.");
-            int buffSlot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == "grass-grove-focus");
+            int buffSlot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == "grass-grovebark-bulwark");
             int shieldSlot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == "grass-root-aegis");
             yield return Click(FindButton("BattleMoveButton" + buffSlot)); yield return WaitForBattleAction();
-            var buff = statuses.Find(false, StatusKind.Empower);
+            var buff = statuses.Find(false, StatusKind.Guard);
             Assert.That(buff, Is.Not.Null);
             var playerPanel = screen.GetComponentsInChildren<MonsterHealthPanel>(true).Single(panel => panel.name == "Player Health Panel");
             Assert.That(playerPanel.EffectIcon.gameObject.activeSelf, Is.True);
             Assert.That(playerPanel.EffectIcon.Role, Is.EqualTo(SkillRole.Buff));
-            int hits = battle.GetStatusHits(false, StatusKind.Empower);
+            int hits = battle.GetStatusHits(false, StatusKind.Guard);
 
             yield return Click(FindButton("BattleMoveButton" + shieldSlot));
             bool fadeBeganBeforeImpact = false, overlapped = false, buffGoneAtReveal = false;
@@ -121,11 +121,11 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(fadeBeganBeforeImpact, Is.True, "The old buff fades during the cast, ahead of the impact marker.");
             Assert.That(overlapped, Is.False, "The old effect is gone before the shield is revealed; the two are never drawn together.");
             Assert.That(buffGoneAtReveal, Is.True);
-            Assert.That(statuses.Find(false, StatusKind.Empower), Is.Null);
+            Assert.That(statuses.Find(false, StatusKind.Guard), Is.Null);
             Assert.That(statuses.Find(false, StatusKind.None), Is.Not.Null);
             Assert.That(statuses.ActiveCount, Is.EqualTo(1));
             Assert.That(buff.IsReplacing, Is.False, "The pooled view is clean after the replacement.");
-            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.Zero, "Combat already replaced the buff; presentation only followed.");
+            Assert.That(battle.GetStatusHits(false, StatusKind.Guard), Is.Zero, "Combat already replaced the buff; presentation only followed.");
             Assert.That(hits, Is.GreaterThan(0));
             yield return ConfirmBattleRetreat(); yield return WaitForBattleAction();
             Assert.That(statuses.ActiveCount, Is.Zero);
@@ -136,10 +136,10 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator ABuffReplacesTheActiveShieldOnScreenWithoutOverlap()
         {
-            yield return OpenAuthoredSkillBattle("bramblekin", "grass-root-aegis", 40, 0, false, new[] { "grass-grove-focus" });
+            yield return OpenAuthoredSkillBattle("mosshellet", "grass-root-aegis", 40, 0, false, new[] { "grass-grovebark-bulwark" });
             var screen = CurrentBattleScreen(); var battle = screen.State;
             var statuses = screen.GetComponent<SkillStatusController>();
-            int buffSlot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == "grass-grove-focus");
+            int buffSlot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == "grass-grovebark-bulwark");
             int shieldSlot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == "grass-root-aegis");
             yield return Click(FindButton("BattleMoveButton" + shieldSlot)); yield return WaitForBattleAction();
             Assume.That(battle.PlayerShield, Is.GreaterThan(0), "The opponent's attack must leave the shield standing for this check.");
@@ -151,15 +151,15 @@ namespace Aevareth.Tests.PlayMode
             float deadline = Time.realtimeSinceStartup + 30f;
             while (Time.realtimeSinceStartup < deadline && !FindButton("BattleRetreatButton", false).interactable)
             {
-                if (statuses.Find(false, StatusKind.Empower) != null && shield.gameObject.activeSelf) overlapped = true;
+                if (statuses.Find(false, StatusKind.Guard) != null && shield.gameObject.activeSelf) overlapped = true;
                 yield return null;
             }
             yield return WaitForBattleAction();
             Assert.That(overlapped, Is.False, "The shield is gone before the buff is revealed.");
             Assert.That(battle.PlayerShield, Is.Zero, "Combat replaced the shield: its protection ends with it.");
-            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.GreaterThan(0));
+            Assert.That(battle.GetStatusHits(false, StatusKind.Guard), Is.GreaterThan(0));
             Assert.That(statuses.Find(false, StatusKind.None), Is.Null);
-            Assert.That(statuses.Find(false, StatusKind.Empower), Is.Not.Null);
+            Assert.That(statuses.Find(false, StatusKind.Guard), Is.Not.Null);
             Assert.That(statuses.ActiveCount, Is.EqualTo(1));
             yield return ConfirmBattleRetreat(); yield return WaitForBattleAction();
             Assert.That(statuses.ActiveCount, Is.Zero);

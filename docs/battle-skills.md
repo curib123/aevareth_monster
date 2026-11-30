@@ -595,6 +595,28 @@ replaced view fades out; a debuff never pre-fades a shield, because the shield m
 covers every transition on both sides, blocked and unblocked debuffs, items, conditions, fresh budgets, legacy
 checkpoints, opponent tactics and the presentation.
 
+### Health-panel effect icon, 2026-11-30
+
+Each battle health panel carries one `Battle Effect Icon` (`SkillRoleIcon`, bound to `MonsterHealthPanel._effectIcon`, saved in
+`Battle.unity`) beside the HP text. It shows Buff, Debuff or Shield for that fighter's single active effect and is hidden
+otherwise. `BattleScreen.RefreshHealthEffectIcons` runs from `RefreshStatusHud` and every `LateUpdate`, and reads
+`SkillStatusController.HudRole`, which looks only at the views presented so far. The icon therefore changes at the same
+confirmed marker as the status art and never reads the next atomic combat snapshot. An elemental condition has no status
+view, so it shows the Debuff icon while its label is active. The icon is a plain tinted glyph (`_useArtwork` off, tint
+follows the HP text colour), ignores raycasts and is cleared in `OnDisable`.
+
+Authoring is `Tools/Aevareth/Battle/Author Health Effect Indicators` (closed batch Editor with `AEVARETH_TEST_SESSION`). It
+adds the icon only where a panel has none, narrows the name label to 80% width, and keeps Inspector styling on re-runs.
+Coverage: `BattleStatusHudTests` (saved layout at four resolutions, every effect on both sides, expiry, conditions),
+`SingleStatusSlotTests` (a blocked debuff leaves the Shield icon) and the PlayMode replacement flows in
+`AdventureFlowTests.SkillStatus` (Mosshellet, Grovebark Bulwark then Root Aegis; the icon is Buff, then Shield at the
+reveal, then hidden after retreat; 2 of 2 passed in a graphics batch Editor). Camera captures were taken in a batch
+Editor; not checked on a device.
+
+The PlayMode fixture `OpenAuthoredSkillBattle` needs campaign access to its habitat's world: its save now carries
+`campaign-legacy-access:<mapId>`. Without it `VisitNode` returned Locked, the fixture assertion failed and the batch run never
+finished. Run PlayMode batches with graphics (no `-nographics`) and a shell timeout.
+
 ## One Buff, one Debuff, one Shield per monster, 2026-11-11
 
 *Superseded on 2026-11-12 by the one-effect rule above; kept as history.*

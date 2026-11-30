@@ -29,7 +29,8 @@ namespace Aevareth.Tests.PlayMode
                 "\"" + (additionalSkills != null && i < additionalSkills.Length ? additionalSkills[i] : string.Empty) + "\""));
             File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion +
                 ",\"currentMapId\":\"" + mapId + "\",\"currentNodes\":[{\"mapId\":\"" + mapId + "\",\"nodeId\":\"" + nodeId + "\"}]," +
-                "\"completedNodes\":[\"verdant-reach/world-passage\"],\"activeMonsterId\":\"" + monsterId + "\"," +
+                // Campaign worlds unlock after the previous boss; the legacy access flag opens this habitat's world for the fixture.
+                "\"completedNodes\":[\"verdant-reach/world-passage\"],\"storyFlags\":[\"campaign-legacy-access:" + mapId + "\"],\"activeMonsterId\":\"" + monsterId + "\"," +
                 "\"capturedMonsterIds\":[\"" + monsterId + "\"" + companion + "],\"equippedMonsterIds\":[\"" + monsterId + "\"" + companion + "]," +
                 "\"monsterExperience\":[{\"monsterId\":\"" + monsterId + "\",\"experience\":" + MonsterGrowth.ExperienceForLevel(level) + "}]," +
                 "\"equippedSkills\":[{\"monsterId\":\"" + monsterId + "\",\"skillIds\":[\"" + skillId + "\"," + extraSkills + "]}]," +
