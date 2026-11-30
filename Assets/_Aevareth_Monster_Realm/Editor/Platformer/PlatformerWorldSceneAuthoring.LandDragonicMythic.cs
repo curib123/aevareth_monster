@@ -192,7 +192,7 @@ namespace Aevareth.Editor
                     point.transform.localPosition += offset;
                     checkpoint.localPosition += offset;
                     renderer.transform.parent.parent.localPosition += offset;
-                    interaction.FindProperty("_tapToInteract").boolValue = true;
+                    interaction.FindProperty("_tapToInteract").boolValue = node.RequiresTap;
                     interaction.FindProperty("_tapArtwork").objectReferenceValue = renderer;
                     interaction.FindProperty("_onlyWhenAvailable").boolValue = true;
                     interaction.ApplyModifiedPropertiesWithoutUndo();

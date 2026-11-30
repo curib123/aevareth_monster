@@ -92,7 +92,7 @@ namespace Aevareth.Tests.EditMode
                         var guardian = points.Single(point => point.Matches(map.Id, map.GuardianChallengeNodeId));
                         var input = (PlatformerTouchControls)fields.FindProperty("_controls").objectReferenceValue;
                         var taps = new SerializedObject(input).FindProperty("_tapTargets");
-                        Assert.That(guardian.RequiresTap, Is.True, path);
+                        Assert.That(guardian.RequiresTap, Is.False, path + " guardian triggers on contact.");
                         Assert.That(Enumerable.Range(0, taps.arraySize).Count(i => taps.GetArrayElementAtIndex(i).objectReferenceValue == guardian),
                             Is.EqualTo(1), path);
                         var presenter = view.GetComponents<PlatformerStoryPresentation>().Single();

@@ -554,3 +554,28 @@ collider for each frame. `Residents/` and `Scenery/` hold the affected
 locations' before-and-after camera previews. The portrait renders use the
 Unity desktop Editor at Android aspect ratios. Physical Android hardware was
 outside this audit.
+
+## Contact triggers for encounters, 2026-11-30
+
+Wild monsters, trainers, guardians and canon (story) NPCs now start when the player walks into them; the tap is gone for
+those. Only chests, passages, Legendary reveals, the practice-reserve sign and non-canon NPCs still need a deliberate tap in
+range. The rule lives in one place, `MapNodeDefinition.RequiresTap` (`Treasure`, or `Npc` without `IsStory`).
+
+- **Runtime:** unchanged. `PlatformerStoryPoint` already activates any point whose `RequiresTap` is false from
+  `OnTriggerEnter2D/Stay2D`; the trigger box is 1.4 by 2.2 units, so the player has to touch the monster or trainer. After a
+  battle the player returns to the checkpoint beside the trigger and retriggers only after leaving and re-entering it
+  (`SuppressReturnUntilExit`). `ContainsTap` rejects non-tap points, so leftover `_tapTargets` entries and `_tapArtwork`
+  bindings are inert and were kept.
+- **Saved data:** 776 `_tapToInteract` flags were turned off in the 25 platformer scenes and 24 course prefabs (601 wild,
+  150 trainer, 25 guardian). 105 stay on (104 chests, 1 non-canon NPC). Only those flag lines changed.
+- **Authoring:** the guardian (`Campaign`), gameplay population (`Population`) and habitat (`LandDragonicMythic`) authoring
+  now write `_tapToInteract = node.RequiresTap`, so a rebuild keeps the rule.
+- **Tests:** `AutomaticEncounterTriggerTests` checks the rule and that every saved story point in every course agrees with
+  its node (8 + 49 cases, all pass). PlayMode `WildHabitatStartsItsEncounterWhenThePlayerWalksIntoItWithoutATap` and
+  `GuardianChallengeOpensWhenThePlayerTouchesItsAuthoredTrigger` walk the real player into the trigger (standing near does
+  nothing; touching starts the encounter) and pass in a graphics batch Editor. Their saves carry
+  `campaign-legacy-access:terra-crown-badlands`, because Terra is locked until Verdant's boss is beaten. Assertions that
+  expected a tap (`MonsterFamilyUpdateTests`, `PlatformerWorldSceneBindingTests`, the Verdant pilot walk helper) now expect
+  contact.
+- **Not verified:** touch feel on a device. A monster or trainer standing on the main route now starts its fight when
+  touched; spacing and jump clearance were not retuned.

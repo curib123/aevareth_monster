@@ -452,11 +452,12 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest, Timeout(240000)]
-        public IEnumerator GuardianChallengeOpensOnlyAfterTappingAuthoredCourseArtwork()
+        public IEnumerator GuardianChallengeOpensWhenThePlayerTouchesItsAuthoredTrigger()
         {
             var verdant = RealmAdventureCatalog.Load().Worlds[0];
             System.IO.File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion +
-                ",\"currentMapId\":\"terra-crown-badlands\",\"completedNodes\":[\"" + verdant.Id + "/" + verdant.CampaignCompletionNodeId + "\"]}");
+                ",\"currentMapId\":\"terra-crown-badlands\",\"completedNodes\":[\"" + verdant.Id + "/" + verdant.CampaignCompletionNodeId + "\"]," +
+                "\"storyFlags\":[\"campaign-legacy-access:terra-crown-badlands\"]}");
             yield return OpenMap();
             var world = AppRoot.Instance.World;
             var screen = CurrentMapScreen();
@@ -466,7 +467,8 @@ namespace Aevareth.Tests.PlayMode
             var guardian = terra.Nodes.Single(node => node.Id == terra.GuardianChallengeNodeId);
             var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(value => value.Matches(terra.Id, guardian.Id));
             Assert.That(world.ExplorationContent, Is.False);
-            Assert.That(point.TryTap(), Is.False, "A Guardian challenge requires a nearby player.");
+            Assert.That(point.RequiresTap, Is.False, "A Guardian challenge is never tapped; it triggers on contact.");
+            Assert.That(point.TryTap(), Is.False);
             yield return PlacePlayerAtPassage(course, point);
             var body = CampaignPlayerBody(course.GetComponentInChildren<PlatformerMotor>());
             var trigger = point.GetComponent<BoxCollider2D>();
@@ -475,18 +477,35 @@ namespace Aevareth.Tests.PlayMode
             yield return new WaitForFixedUpdate();
             yield return null;
             Assert.That(trigger.bounds.Intersects(body.GetComponent<Collider2D>().bounds), Is.True);
-            Assert.That(world.Encounter, Is.Null, "Walking into the interaction area leaves the Guardian challenge optional.");
-            Assert.That(screen.CanProcessPlatformerStory, Is.True);
-            course.CourseCamera.GetComponent<PlatformerCamera>().SnapToTarget();
-            _scrollTouch ??= InputSystem.AddDevice<Touchscreen>();
-            yield return null;
-            yield return TapCoursePassage(course, point, touch: true);
-            yield return null;
+            yield return WaitFor(() => world.Encounter != null, "Touching the Guardian starts its challenge. " + world.LastError);
             Assert.That(world.Encounter, Is.Not.Null, world.LastError);
             Assert.That(world.Encounter.Enemy, Is.SameAs(guardian.TrainerMonster));
-            Assert.That(world.Encounter.Stage, Is.EqualTo(3));
-            Assert.That(SceneComponent<StoryDialogueView>().CurrentText, Does.Contain("recruit the guardian"));
+            Assert.That(world.Encounter.Stage, Is.EqualTo(guardian.TrainerMonster.GetEvolutionStage(world.Encounter.Level)),
+                "A node without a saved form resolves the Guardian's form from its level.");
+            Assert.That(SceneComponent<StoryDialogueView>().IsOpen, Is.True, "The Guardian's invitation opens after contact.");
             Assert.That(world.Progress.HasCompleted(terra.Id, terra.CampaignCompletionNodeId), Is.False);
+        }
+
+        [UnityTest, Timeout(240000)]
+        public IEnumerator WildHabitatStartsItsEncounterWhenThePlayerWalksIntoItWithoutATap()
+        {
+            var verdant = RealmAdventureCatalog.Load().Worlds[0];
+            System.IO.File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion +
+                ",\"currentMapId\":\"terra-crown-badlands\",\"completedNodes\":[\"" + verdant.Id + "/" + verdant.CampaignCompletionNodeId + "\"]," +
+                "\"storyFlags\":[\"campaign-legacy-access:terra-crown-badlands\"]}");
+            yield return OpenMap();
+            var world = AppRoot.Instance.World;
+            var terra = CurrentMapScreen().CurrentMap;
+            var course = ActiveCampaignCourse();
+            var habitat = terra.Nodes.First(node => node.Trigger == NodeTrigger.Wild && node.StandaloneWildEncounter &&
+                course.SupportsLocation(terra.Id, node.Id));
+            var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(value => value.Matches(terra.Id, habitat.Id));
+            Assert.That(point.RequiresTap, Is.False, "A wild habitat triggers on contact.");
+            yield return PlacePlayerAtPassage(course, point);
+            Assert.That(world.Encounter, Is.Null, "Standing near a habitat does not start it.");
+            yield return WalkCourseOntoTrigger(course, point);
+            yield return WaitFor(() => world.Encounter != null, "Touching the habitat starts its wild encounter. " + world.LastError);
+            Assert.That(world.Encounter.Node, Is.SameAs(habitat));
         }
 
         [UnityTest, Timeout(240000)]
