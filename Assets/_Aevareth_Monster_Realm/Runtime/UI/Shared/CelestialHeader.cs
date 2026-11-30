@@ -78,7 +78,7 @@ namespace Aevareth.UI
             if (_wayfarerAvatar != null && Aevareth.Core.AppRoot.Instance != null && Aevareth.Core.AppRoot.Instance.Profile.CharacterId == "wayfarer") return _wayfarerAvatar;
             return _fallbackAvatar;
         }
-        private bool BagInHeader => _bagButton != null && _bagButton.transform.parent == transform;
+        private bool BagInHeader => _bagButton != null && _bagButton.gameObject.activeSelf && _bagButton.transform.parent == transform;
         private float ShopCenter => BagInHeader ? .81f : .80f;
         private void OnRectTransformDimensionsChange() => FitAvatar();
         private void FitAvatar()

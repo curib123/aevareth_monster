@@ -51,3 +51,28 @@ Run the existing native fixtures `NavigationArtworkTests`, `CommerceHeaderTests`
 Capture Home at phone and tall-phone resolutions, inspect pressed/disabled states, and check the shared navigation and Battle Items usage. Confirm the Rewards badge remains legible and Sleep/Wake behavior is unchanged.
 
 No Unity Editor is available in this implementation environment. The saved Rewards assignment, native tests, Unity import/render verification and Android device checks have not run here. Existing repository-wide UI-icon and cinematic preflight baseline mismatches are documented in `docs/home-draw-ui.md`; those validation rules and unrelated artwork are unchanged.
+
+## Shared Home, Codex and Atlas header, 2026-11-30
+
+Codex and Adventure Atlas show Shop and Settings beside the wallets, matching Home.
+Their header inventory shortcuts and the Codex library's back icon are inactive in
+the saved scenes. Home's separate inventory action and the shared monster details'
+back control remain available. Header layout and navigation skip the hidden bag;
+leaving Codex search returns focus to a visible library control.
+
+`CelestialChromeBuilder.AuthorHomeStyleHeaders` is the narrow explicit batch
+authoring entry. It requires a closed, clean Editor and `AEVARETH_TEST_SESSION`,
+preserves the existing objects and references, and updates only the Home and World
+Map scenes. No artwork or gameplay/save formats change.
+
+Native Unity 6000.5.6f1 authoring is byte-identical on a second invocation. Twelve
+camera previews cover Home, both Codex copies and Atlas at 540 × 960, 540 × 1200 and
+660 × 880; all three Home frames are pixel-identical to the preceding captures.
+Saved object IDs and serialized references are unchanged. These are native Editor
+camera previews; Android device verification has not run for this header update.
+
+All 15 focused EditMode checks pass across the shared header, commerce bindings,
+Home action stack and current Home navigation fixtures. Five focused PlayMode
+checks pass for Home Shop/Inventory access, Atlas Shop access, Codex directional
+focus, filters/Escape and the World Map Codex returning to Atlas. Logs report no
+compile errors or unexpected exceptions.

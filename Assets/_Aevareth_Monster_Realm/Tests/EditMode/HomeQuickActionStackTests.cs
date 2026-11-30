@@ -127,7 +127,8 @@ namespace Aevareth.Tests.EditMode
                 var codexHeader = _canvas.GetComponentsInChildren<CelestialHeader>(true).First(item => item.name != "Hub Header");
                 Assert.That(new SerializedObject(codexHeader).FindProperty("_walletBand").vector2Value, Is.EqualTo(HomeQuickActionStackAuthoring.WalletBand),
                     "The Codex header matches the Home header.");
-                Assert.That(codexHeader.GetComponentsInChildren<Button>(true).Any(button => button.name.EndsWith("Celestial Inventory Bag")), Is.True, "The Codex keeps its own inventory shortcut.");
+                var codexBag = new SerializedObject(codexHeader).FindProperty("_bagButton").objectReferenceValue as Button;
+                Assert.That(codexBag.gameObject.activeSelf, Is.False, "The Codex header matches Home's Shop and Settings actions.");
             }
             finally { camera.targetTexture = null; Object.DestroyImmediate(target); }
         }

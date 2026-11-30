@@ -14176,6 +14176,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 1524686647}
   _button: {fileID: 80617756}
   _portrait: {fileID: 1188326606}
@@ -19396,8 +19397,8 @@ RectTransform:
   - {fileID: 1686474999}
   m_Father: {fileID: 296796422}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.81, y: 0.525}
-  m_AnchorMax: {x: 0.81, y: 0.525}
+  m_AnchorMin: {x: 0.8, y: 0.525}
+  m_AnchorMax: {x: 0.8, y: 0.525}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 113.399994, y: 113.399994}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -21141,6 +21142,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 657345665}
   _button: {fileID: 100472943}
   _portrait: {fileID: 1645137619}
@@ -27219,6 +27221,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 1494151608}
   _button: {fileID: 110938473}
   _portrait: {fileID: 1577287258}
@@ -37949,6 +37952,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 1771247724}
   _button: {fileID: 146393650}
   _portrait: {fileID: 583028493}
@@ -56169,6 +56173,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 479736818}
   _button: {fileID: 227498230}
   _portrait: {fileID: 1191765327}
@@ -71158,6 +71163,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 1223757923}
   _button: {fileID: 293316117}
   _portrait: {fileID: 1579661268}
@@ -100378,6 +100384,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 473519085}
   _button: {fileID: 428498532}
   _portrait: {fileID: 1892483868}
@@ -107158,6 +107165,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 1532500623}
   _button: {fileID: 444777281}
   _portrait: {fileID: 503833066}
@@ -116720,6 +116728,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 610538146}
   _button: {fileID: 475139431}
   _portrait: {fileID: 365791439}
@@ -123041,6 +123050,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 469253325}
   _button: {fileID: 487511531}
   _portrait: {fileID: 1163634367}
@@ -128896,6 +128906,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 1988789091}
   _button: {fileID: 497994540}
   _portrait: {fileID: 198087301}
@@ -134587,6 +134598,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 384806718}
   _button: {fileID: 506693717}
   _portrait: {fileID: 680268173}
@@ -146354,6 +146366,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 1943420780}
   _button: {fileID: 556276567}
   _portrait: {fileID: 990929611}
@@ -157724,6 +157737,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 822981934}
   _button: {fileID: 602687516}
   _portrait: {fileID: 1330823148}
@@ -169541,6 +169555,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 397510251}
   _button: {fileID: 649431323}
   _portrait: {fileID: 1277513038}
@@ -193477,6 +193492,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 818500592}
   _button: {fileID: 773006191}
   _portrait: {fileID: 624975727}
@@ -198284,6 +198300,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 1168504348}
   _button: {fileID: 780603999}
   _portrait: {fileID: 1974850535}
@@ -222739,6 +222756,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 2060792145}
   _button: {fileID: 890546838}
   _portrait: {fileID: 2074070308}
@@ -235178,6 +235196,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 122438238}
   _button: {fileID: 936687078}
   _portrait: {fileID: 1189928002}
@@ -243107,6 +243126,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 838582273}
   _button: {fileID: 963013102}
   _portrait: {fileID: 1562392694}
@@ -257784,8 +257804,8 @@ RectTransform:
   - {fileID: 1639071112}
   m_Father: {fileID: 296796422}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.4086894, y: 0.22}
-  m_AnchorMax: {x: 0.6355, y: 0.83}
+  m_AnchorMin: {x: 0.45868942, y: 0.22}
+  m_AnchorMax: {x: 0.73550004, y: 0.83}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -258859,6 +258879,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 1800088065}
   _button: {fileID: 1003137885}
   _portrait: {fileID: 6239917}
@@ -264341,6 +264362,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 1300084979}
   _button: {fileID: 1012264674}
   _portrait: {fileID: 538789492}
@@ -290503,6 +290525,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 719489992}
   _button: {fileID: 1149578115}
   _portrait: {fileID: 43870119}
@@ -298322,6 +298345,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 859348957}
   _button: {fileID: 1170883153}
   _portrait: {fileID: 1087923231}
@@ -305915,6 +305939,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 883849060}
   _button: {fileID: 1188792399}
   _portrait: {fileID: 808246020}
@@ -310500,6 +310525,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 111915059}
   _button: {fileID: 1190247390}
   _portrait: {fileID: 1049969479}
@@ -326632,6 +326658,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 1518578929}
   _button: {fileID: 1252197003}
   _portrait: {fileID: 190981889}
@@ -343525,7 +343552,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1301910685
 RectTransform:
   m_ObjectHideFlags: 0
@@ -361084,6 +361111,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 1494298863}
   _button: {fileID: 1414853956}
   _portrait: {fileID: 304201545}
@@ -365780,6 +365808,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 1350840446}
   _button: {fileID: 1416895586}
   _portrait: {fileID: 1195699247}
@@ -376509,7 +376538,7 @@ RectTransform:
   m_Father: {fileID: 296796422}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.1698788, y: 0.22}
-  m_AnchorMax: {x: 0.3966894, y: 0.83}
+  m_AnchorMax: {x: 0.4466894, y: 0.83}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -383815,6 +383844,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 1309868806}
   _button: {fileID: 1497495676}
   _portrait: {fileID: 469069594}
@@ -390165,6 +390195,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 901553825}
   _button: {fileID: 1511545719}
   _portrait: {fileID: 1911576715}
@@ -396111,6 +396142,7 @@ MonoBehaviour:
   _authoredGridIcons: 0
   _gridPortraitBottom: 0.24
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 353326017}
   _button: {fileID: 1523888639}
   _portrait: {fileID: 194872203}
@@ -402821,6 +402853,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 1381808649}
   _button: {fileID: 1540264461}
   _portrait: {fileID: 762581811}
@@ -411455,6 +411488,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 2118794382}
   _button: {fileID: 1564657824}
   _portrait: {fileID: 1589978321}
@@ -415762,6 +415796,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 694392483}
   _button: {fileID: 1565036476}
   _portrait: {fileID: 733154422}
@@ -425883,6 +425918,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 1662620889}
   _button: {fileID: 1602350569}
   _portrait: {fileID: 451162518}
@@ -430721,6 +430757,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 345438449}
   _button: {fileID: 1610448630}
   _portrait: {fileID: 37970447}
@@ -448494,6 +448531,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 350977897}
   _button: {fileID: 1690612748}
   _portrait: {fileID: 657354190}
@@ -456509,6 +456547,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 1278973697}
   _button: {fileID: 1709778901}
   _portrait: {fileID: 1461934082}
@@ -467002,6 +467041,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 118804435}
   _button: {fileID: 1748442374}
   _portrait: {fileID: 576445672}
@@ -485377,7 +485417,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1841368091
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -486172,6 +486212,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 538160991}
   _button: {fileID: 1844669781}
   _portrait: {fileID: 984674926}
@@ -493877,6 +493918,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 905610525}
   _button: {fileID: 1864954606}
   _portrait: {fileID: 798603856}
@@ -500000,6 +500042,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 405734400}
   _button: {fileID: 1877565587}
   _portrait: {fileID: 1102695282}
@@ -511888,6 +511931,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 1255112534}
   _button: {fileID: 1931425917}
   _portrait: {fileID: 1690754091}
@@ -522112,6 +522156,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 397904679}
   _button: {fileID: 1970931057}
   _portrait: {fileID: 1940299275}
@@ -531953,6 +531998,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 98244594}
   _button: {fileID: 2005519334}
   _portrait: {fileID: 870556138}
@@ -537630,6 +537676,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 48078443}
   _button: {fileID: 2017861285}
   _portrait: {fileID: 645865875}
@@ -543401,6 +543448,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 397070590}
   _button: {fileID: 2027439518}
   _portrait: {fileID: 1968722951}
@@ -550443,6 +550491,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 374527551}
   _button: {fileID: 2043201305}
   _portrait: {fileID: 233069732}
@@ -565206,6 +565255,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 410919161}
   _button: {fileID: 2111153904}
   _portrait: {fileID: 1156205950}
@@ -571401,6 +571451,7 @@ MonoBehaviour:
   _authoredGridIcons: 1
   _gridPortraitBottom: 0.325
   _starterCarouselCard: 0
+  _starterPortraitMagnification: 1.5
   _gildedUnknownSigil: {fileID: 436158524}
   _button: {fileID: 2118896245}
   _portrait: {fileID: 1081725023}

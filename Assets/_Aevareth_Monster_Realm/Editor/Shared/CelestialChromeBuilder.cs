@@ -20,6 +20,44 @@ namespace Aevareth.Editor
         internal static readonly Color Paper = new Color(.88f, .93f, 1f);
         private static AevarethUiTheme Theme => AssetDatabase.LoadAssetAtPath<AevarethUiTheme>(Root + "/Resources/Aevareth/UI/AevarethUiTheme.asset");
 
+        [MenuItem("Tools/Aevareth/Project/Match Codex and Atlas Headers to Home")]
+        public static void AuthorHomeStyleHeaders()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || PrefabStageUtility.GetCurrentPrefabStage() != null)
+                throw new System.InvalidOperationException("Use a closed, clean batch Editor with an explicit AEVARETH_TEST_SESSION.");
+            JourneySavePaths.ResolveDirectory(System.Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION"));
+            foreach (string path in new[] { Root + "/Scenes/Home/Home.unity", Root + "/Scenes/World Map/World Map.unity" })
+            {
+                var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+                try
+                {
+                    var roots = scene.GetRootGameObjects();
+                    var headers = roots.SelectMany(root => root.GetComponentsInChildren<CelestialHeader>(true)).ToArray();
+                    var codex = roots.SelectMany(root => root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+                    var close = new SerializedObject(codex).FindProperty("_close").objectReferenceValue as Button;
+                    if (headers.Length != 2 || close == null)
+                        throw new System.InvalidOperationException("The saved screen and Codex headers are required: " + path);
+                    foreach (var header in headers)
+                    {
+                        var fields = new SerializedObject(header);
+                        var bag = fields.FindProperty("_bagButton").objectReferenceValue as Button;
+                        if (bag == null || fields.FindProperty("_shopButton").objectReferenceValue == null ||
+                            fields.FindProperty("_settingsButton").objectReferenceValue == null)
+                            throw new System.InvalidOperationException("The saved header actions are incomplete: " + header.name);
+                        if (bag.transform.parent == header.transform) bag.gameObject.SetActive(false);
+                        header.RefreshAvatar();
+                    }
+                    close.gameObject.SetActive(false);
+                    var atlas = roots.SelectMany(root => root.GetComponentsInChildren<WorldSelectionView>(true)).SingleOrDefault();
+                    if (atlas != null) atlas.ApplyLayout();
+                    EditorSceneManager.MarkSceneDirty(scene);
+                    if (!EditorSceneManager.SaveScene(scene)) throw new System.InvalidOperationException("Could not save " + path);
+                }
+                finally { EditorSceneManager.CloseScene(scene, true); }
+            }
+        }
+
         [MenuItem("Tools/Aevareth/Project/Author Fantasy Navigation Artwork")]
         public static void AuthorFantasyNavigationArtwork()
         {

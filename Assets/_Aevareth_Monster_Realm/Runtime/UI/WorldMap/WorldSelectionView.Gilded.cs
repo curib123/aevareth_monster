@@ -26,6 +26,7 @@ namespace Aevareth.UI
             Button action = _enterButton != null && _enterButton.isActiveAndEnabled && _enterButton.interactable ? _enterButton : null;
             Button secondary = _atlasActivityFilter != null && _atlasActivityFilter.isActiveAndEnabled && _atlasActivityFilter.interactable
                 ? _atlasActivityFilter : null;
+            Button bag = _gildedBagButton != null && _gildedBagButton.gameObject.activeSelf ? _gildedBagButton : null;
             foreach(var node in _nodes)
             {
                 if(node==null||node.Button==null)continue;var nav=node.Button.navigation;nav.mode=Navigation.Mode.Explicit;
@@ -40,11 +41,11 @@ namespace Aevareth.UI
             GildedLink(action, _gildedDestinations[0], secondary ?? _gildedDestinations[2], first, _gildedDestinations[1]);
             GildedLink(secondary, action ?? _gildedDestinations[0], _gildedDestinations[2], first, _gildedDestinations[1]);
             GildedLink(_recenterButton,_gildedProfileButton,_gildedSettingsButton,_gildedSettingsButton,first);
-            GildedLink(_gildedProfileButton,_gildedDestinations[0],_gildedBagButton!=null?_gildedBagButton:_gildedSettingsButton,_gildedDestinations[0],first);
-            GildedLink(_gildedBagButton,_gildedProfileButton,_gildedShopButton!=null?_gildedShopButton:_gildedSettingsButton,_gildedDestinations[0],first);
-            GildedLink(_gildedShopButton,_gildedBagButton!=null?_gildedBagButton:_gildedProfileButton,_gildedSettingsButton,_gildedDestinations[1],first);
+            GildedLink(_gildedProfileButton,_gildedDestinations[0],bag??_gildedShopButton??_gildedSettingsButton,_gildedDestinations[0],first);
+            GildedLink(bag,_gildedProfileButton,_gildedShopButton!=null?_gildedShopButton:_gildedSettingsButton,_gildedDestinations[0],first);
+            GildedLink(_gildedShopButton,bag??_gildedProfileButton,_gildedSettingsButton,_gildedDestinations[1],first);
             Button hub = _atlasOriginButton != null && _atlasOriginButton.gameObject.activeSelf ? _atlasOriginButton : null;
-            GildedLink(_gildedSettingsButton,_gildedShopButton!=null?_gildedShopButton:(_gildedBagButton!=null?_gildedBagButton:_gildedProfileButton),hub??_recenterButton??first,_gildedDestinations[2],first);
+            GildedLink(_gildedSettingsButton,_gildedShopButton??bag??_gildedProfileButton,hub??_recenterButton??first,_gildedDestinations[2],first);
             GildedLink(hub, first, _gildedSettingsButton, _gildedSettingsButton, first);
         }
         private void FitGildedGuidePortraits()

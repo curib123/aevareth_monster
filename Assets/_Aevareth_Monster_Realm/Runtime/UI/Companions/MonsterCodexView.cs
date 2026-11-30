@@ -231,7 +231,7 @@ namespace Aevareth.UI
             var input=EventSystem.current.currentInputModule as InputSystemUIInputModule;
             // InputField handles Escape before the parent's LateUpdate. Consume that same Cancel.
             if(input?.cancel?.action!=null&&input.cancel.action.WasPerformedThisFrame())
-            {_cancelFrame=Time.frameCount;Select(_close);}
+            {_cancelFrame=Time.frameCount;FocusFirst();}
         }
         private void FilterChanged(int _) { RefreshResults(); FadeResults(); }
         private void ClearFilters()
@@ -780,7 +780,7 @@ namespace Aevareth.UI
             if (PartyExchangeOpen) { CancelPartyExchange(); return; }
             if(_removeConfirmRoot!=null&&_removeConfirmRoot.activeInHierarchy){CancelCollectionRemoval();return;}
             if (_pendingMonsterSkill != null) { ResetSkillLearning(); RefreshDetail(); return; }
-            if(_search.isFocused){_search.DeactivateInputField();Select(_close);return;}
+            if(_search.isFocused){_search.DeactivateInputField();FocusFirst();return;}
             if(IsDetailOpen)BackToLibrary();else if(_filtersOpen)SetFiltersOpen(false);else DismissCodex();
         }
         public void OnCancel(BaseEventData eventData){Cancel();eventData.Use();}
