@@ -97,6 +97,7 @@ namespace Aevareth.UI
             if (_service == null || !_service.CanOfferReward || !SafeSurface || AppRoot.Instance == null) return;
             var world = AppRoot.Instance.World;
             var monster = _home != null ? _home.ActiveMonster : world.AdActiveMonster;
+            if (!world.CanPrepareAdReward(_kind, _service.Configuration, monster)) { Refresh(); return; }
             if (_offer == null && !world.TryPrepareAdReward(_kind, _service.Configuration, monster, out _offer)) return;
             _accepted = true; _button.interactable = false;
             if (!_service.TryReward(_kind, _offer, true)) { _accepted = false; Refresh(); }

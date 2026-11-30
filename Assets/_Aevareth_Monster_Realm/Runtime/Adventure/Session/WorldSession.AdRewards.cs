@@ -108,7 +108,11 @@ namespace Aevareth.Adventure
             id = null;
             if (!AdsSafety.DevelopmentEnvironment || config == null || Encounter != null || HasPendingBattle || IsTravelling || !CanReadPersistedProgress) return false;
             id = AdRewardOfferId(kind, config);
-            if (id != null) return true;
+            if (id != null)
+            {
+                if (CanPrepareAdReward(kind, config, monster)) return true;
+                id = null; return false;
+            }
             if (kind != AdOpportunity.ShopBonus && kind != AdOpportunity.DrawTicket && kind != AdOpportunity.CaptureBonus && kind != AdOpportunity.Recovery) return false;
             var rule = AdPlacementRegistry.Find(config, kind);
             var updated = Progress.Copy();
@@ -133,12 +137,12 @@ namespace Aevareth.Adventure
         {
             if (!AdsSafety.DevelopmentEnvironment || config == null || Encounter != null || HasPendingBattle || IsTravelling || !CanReadPersistedProgress ||
                 !AdPeriod(Progress, out var now, out long day, out long week) || !AdLimits(Progress, kind, config, day, week, now.Ticks)) return false;
-            if (AdRewardOfferId(kind, config) != null) return true;
-            if (kind == AdOpportunity.ShopBonus || kind == AdOpportunity.DrawTicket) return true;
-            if (kind != AdOpportunity.Recovery && kind != AdOpportunity.CaptureBonus || monster == null ||
-                OwnedCommerceMonster(monster.Id, _recoveryStarter, _recoveryCatalog) == null) return false;
-            return kind != AdOpportunity.Recovery || IsMonsterSleeping(monster) &&
-                !Progress.HasCommerceClaim(RecoveryDayClaimPrefix + now.ToString("yyyyMMdd", CultureInfo.InvariantCulture));
+            if (kind == AdOpportunity.Recovery && (monster == null || OwnedCommerceMonster(monster.Id, _recoveryStarter, _recoveryCatalog) == null ||
+                !IsMonsterSleeping(monster) || Progress.HasCommerceClaim(RecoveryDayClaimPrefix + now.ToString("yyyyMMdd", CultureInfo.InvariantCulture)))) return false;
+            string existing = AdRewardOfferId(kind, config);
+            if (existing != null) return kind != AdOpportunity.Recovery || GetAdRewardOffer(existing)?.monster == monster.Id;
+            if (kind == AdOpportunity.ShopBonus || kind == AdOpportunity.DrawTicket || kind == AdOpportunity.Recovery) return true;
+            return kind == AdOpportunity.CaptureBonus && monster != null && OwnedCommerceMonster(monster.Id, _recoveryStarter, _recoveryCatalog) != null;
         }
         private bool CommitAdReward(string offerId, string impressionId, AdRewardOffer offer)
         {

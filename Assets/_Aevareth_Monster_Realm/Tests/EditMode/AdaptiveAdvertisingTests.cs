@@ -12,6 +12,7 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 
 namespace Aevareth.Tests.EditMode
@@ -160,6 +161,18 @@ namespace Aevareth.Tests.EditMode
             Assert.That(world.Progress.Coins, Is.EqualTo(before)); Assert.That(Commit(world, id, ""), Is.False);
             Assert.That(Commit(world, "ads-offer:invented", "callback"), Is.False);
         }
+        [Test] public void CachedRecoveryOfferWaitsForItsQuotedSleepingCompanion()
+        {
+            var world = World(); Assert.That(world.TrySetMonsterSleeping(_monster, true), Is.True);
+            Assert.That(world.TryPrepareAdReward(AdOpportunity.Recovery, _config, _monster, out string quoted), Is.True);
+            Assert.That(world.TrySetMonsterSleeping(_monster, false), Is.True);
+            Assert.That(world.CanPrepareAdReward(AdOpportunity.Recovery, _config, _monster), Is.False);
+            Assert.That(world.TryPrepareAdReward(AdOpportunity.Recovery, _config, _monster, out string unavailable), Is.False);
+            Assert.That(unavailable, Is.Null);
+            Assert.That(world.TrySetMonsterSleeping(_monster, true), Is.True);
+            Assert.That(world.TryPrepareAdReward(AdOpportunity.Recovery, _config, _monster, out string restored), Is.True);
+            Assert.That(restored, Is.EqualTo(quoted));
+        }
         [Test] public void SharedDrawTicketIsLimitedToOneProtectedWeek()
         {
             var world = World(); Assert.That(world.TryPrepareAdReward(AdOpportunity.DrawTicket, _config, _monster, out string id), Is.True);
@@ -255,6 +268,27 @@ namespace Aevareth.Tests.EditMode
             Assert.That(analytics.Snapshot.Metrics.Count(row => row.Event == "impression"), Is.EqualTo(2));
             for (int i = 0; i < 1000; i++) analytics.Record("offer", "ShopBonus", true);
             Assert.That(analytics.Snapshot.Recent.Count, Is.EqualTo(32)); Assert.That(analytics.Snapshot.Metrics.Count, Is.EqualTo(4));
+        }
+        [Test] public void AdditiveCourseKeepsItsParentScenesCriticalPresentationGuards()
+        {
+            var parent = EditorSceneManager.OpenScene(AdsDevelopmentAuthoring.HomePath, OpenSceneMode.Single);
+            var course = EditorSceneManager.OpenScene(AdaptiveAdsAuthoring.Root + "/Scenes/World Map/World Map.unity", OpenSceneMode.Additive);
+            try
+            {
+                var parentRoot = new GameObject("Ads guard test service"); parentRoot.SetActive(false);
+                SceneManager.MoveGameObjectToScene(parentRoot, parent);
+                var parentDialogue = parent.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<StoryDialogueView>(true)).First();
+                var service = parentRoot.AddComponent<AdvertisingService>();
+                var courseDialogue = course.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<StoryDialogueView>(true)).First();
+                typeof(AdvertisingService).GetMethod("CachePresentation", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .Invoke(service, new object[] { course });
+                var guards = (StoryDialogueView[])typeof(AdvertisingService).GetField("_dialogues", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(service);
+                Assert.That(guards, Does.Contain(parentDialogue)); Assert.That(guards, Does.Contain(courseDialogue));
+            }
+            finally
+            {
+                EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            }
         }
         [Test] public void AuthoredButtonsHaveRealBindingsAndStartHiddenInAllThreeScenes()
         {

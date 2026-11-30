@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.IO;
 using System.Linq;
+using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.Core;
 using Aevareth.Core.Advertising;
@@ -45,6 +46,10 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(new WorldSession(WorldPath).Progress.Coins, Is.EqualTo(before + 10));
             Assert.That(ads.Frequency.State.SuppressUntil - ads.Now, Is.GreaterThanOrEqualTo(299));
             button.onClick.Invoke(); Assert.That(AppRoot.Instance.World.Progress.Coins, Is.EqualTo(before + 10));
+            clock.Pass(TimeSpan.FromSeconds(61)); ads.Controller.Load(AdFormat.Rewarded);
+            Assert.That(ads.Controller.ShowRewarded(_ => { }, true), Is.True);
+            Assert.That(ads.Analytics.Snapshot.Metrics.Single(row => row.Event == "impression" && row.Placement == "diagnostic").Count, Is.EqualTo(1));
+            Assert.That(ads.Analytics.Snapshot.Metrics.Single(row => row.Event == "impression" && row.Placement == "ShopBonus").Count, Is.EqualTo(2));
             host.Close(); yield return null; Assert.That(ads.Controller.Busy, Is.False);
         }
         [UnityTest, Timeout(300000)]

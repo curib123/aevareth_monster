@@ -56,7 +56,9 @@ namespace Aevareth.Core.Advertising
         private void CachePresentation(Scene scene)
         {
             if (!scene.IsValid() || !scene.isLoaded) return;
-            var roots = scene.GetRootGameObjects();
+            var roots = Enumerable.Range(0, SceneManager.sceneCount).Select(SceneManager.GetSceneAt)
+                .Where(loaded => loaded.IsValid() && loaded.isLoaded)
+                .SelectMany(loaded => loaded.GetRootGameObjects()).ToArray();
             _dialogues = roots.SelectMany(root => root.GetComponentsInChildren<StoryDialogueView>(true)).ToArray();
             _managementLessons = roots.SelectMany(root => root.GetComponentsInChildren<MonsterManagementTutorialController>(true)).ToArray();
             _battleLessons = roots.SelectMany(root => root.GetComponentsInChildren<BattleTutorialController>(true)).ToArray();
@@ -233,6 +235,7 @@ namespace Aevareth.Core.Advertising
         private void PresentationChanged()
         {
             if (Controller.Busy) return;
+            _placement = "diagnostic"; _rewardShowing = false;
             var next = _afterAd; _afterAd = null;
             next?.Invoke();
         }

@@ -29,9 +29,13 @@ All offers are optional. Each successful view consumes one of eight protected-da
 
 Home prioritizes world, Origin, Endless, quest and chest offers before recovery. No additional reward popup is introduced. Ads never grant a companion directly. Tickets use the existing draw pools, which exclude Divine, Guardian and secret families and respect unlocked worlds/capacity. Existing inventory overflow conversion remains authoritative. Older verified development offers retain their original small coin/food/ticket protocol for save compatibility.
 
+Cached recovery quotes require their quoted companion to remain owned, injured and sleeping. Eligibility is checked again when the action is tapped; waking or completing recovery hides the offer without consuming it.
+
 ## Forced-ad policy
 
 Every applicable condition must pass: complete onboarding and no tutorial/dialogue/progression animation, no active travel/encounter/battle/save recovery, cached ad availability, connectivity (or explicit Editor mock), no other ad or pending reward, healthy persisted frequency state and a natural transition.
+
+Critical presentation guards include every loaded scene, preserving parent-screen dialogue and tutorial protection when a course loads additively.
 
 * First 600 active seconds of a new journey: no forced ad. Each process session also has a 180-second warm-up.
 * At least 240 seconds between interstitials and five completed ordinary victories since the previous one.
@@ -55,7 +59,7 @@ Local analytics distinguish MOCK from SDK events. They count offers, opt-ins, co
 
 The current focused PlayMode selection passed all 10 checks: service lifetime/cleanup, pause/resume, four mock outcomes, the old debug-panel reward flow, optional Shop rewards and shared Draw Ticket flow, and the existing draw journey. Real pointer input and native runtime camera captures were used for the new menu flows.
 
-The final advertising-only EditMode run passed **81/81** cases, including all twelve placements, SDK request/unit correlation, skipped/duplicate callbacks, restart/save recovery, capped bonus EXP, frequency simulations, test/live rejection and authored bindings. Across the broader 287 distinct checks, the latest results are **285 passed, two failed**. One failure is the recorded periodic-table assertion: it expects 180?420 coins of weekly value while the unchanged table is worth 580. The other is the global serialized-reference audit, which identifies missing local references in the untouched Astral Reverie and Dawnspire Sanctuary scenes and their existing course prefab; those inputs are byte-unchanged from the starting commit. The global no-missing-scripts check passed. The existing null-receipt baseline failure was corrected. A separate control execution of the untouched reference failure was not run.
+The final advertising-only EditMode run passed **83/83** cases, including all twelve placements, SDK request/unit correlation, skipped/duplicate callbacks, restart/save recovery, capped bonus EXP, frequency simulations, test/live rejection, authored bindings, additive-scene guards and cached recovery eligibility. Across the broader 289 distinct EditMode checks, the latest results are **287 passed, two failed**. One failure is the recorded periodic-table assertion: it expects 180 to 420 coins of weekly value while the unchanged table is worth 580. The other is the global serialized-reference audit, which identifies missing local references in the untouched Astral Reverie and Dawnspire Sanctuary scenes and their existing course prefab; those inputs are byte-unchanged from the starting commit. The global no-missing-scripts check passed. The existing null-receipt baseline failure was corrected. A separate control execution of the untouched reference failure was not run.
 
 Native saved-screen camera fixtures cover Home, Shop, Inventory, Draw, daily/weekly Rewards, Victory and reserved banner space at 540x960, 540x1200 and 660x880. They are presentation evidence; they do not represent SDK/device impressions. Runtime Shop/Draw captures are Editor PlayMode evidence.
 

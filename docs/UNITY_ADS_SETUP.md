@@ -26,10 +26,10 @@ Runtime owners: `AdvertisingService` is the existing AdsManager on AppRoot; `AdC
 
 ## Isolated Android build
 
-Use the installed Unity 6000.5.6f1 Editor with Android SDK, NDK and JDK:
+Close the interactive Editor, then use the installed Unity 6000.5.6f1 Editor with Android SDK, NDK and JDK. Use a fresh short test token to avoid Windows path limits:
 
 ```powershell
-$env:AEVARETH_TEST_SESSION = 'ads-apk-your-unique-token'
+$env:AEVARETH_TEST_SESSION = 'ab-' + [guid]::NewGuid().ToString('N').Substring(0,12)
 $env:AEVARETH_ADS_APK = 'C:/absolute/new/output/GodMonAdsTest.apk'
 & 'C:/Program Files/Unity/Hub/Editor/6000.5.6f1/Editor/Unity.exe' `
   -batchmode -quit -projectPath 'C:/Users/studi/aevareth_monster' `
