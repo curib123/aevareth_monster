@@ -84,6 +84,19 @@ namespace Aevareth.UI
 
         private const string HelpfulColor = "#A4EDA0", HarmfulColor = "#FF9C8C";
 
+        /// <summary>The confirmed, currently displayed effect; never reads a future atomic combat snapshot.</summary>
+        public SkillRole? HudRole(bool enemy)
+        {
+            int start = enemy ? SlotsPerFighter : 0;
+            for (int i = start; i < start + SlotsPerFighter; i++)
+            {
+                var view = _views[i];
+                if (view != null && view.gameObject.activeSelf && view.HasStatus)
+                    return view.IsShield ? SkillRole.Shield : view.IsBeneficial ? SkillRole.Buff : SkillRole.Debuff;
+            }
+            return null;
+        }
+
         public int PooledCount
         {
             get { int count = 0; for (int i = 0; i < _views.Length; i++) if (_views[i] != null) count++; return count; }

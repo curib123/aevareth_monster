@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using Aevareth.UI;
+using Aevareth.Core;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -19,6 +20,61 @@ namespace Aevareth.Editor
         private const int FontSize = 32, MinimumFontSize = 22;
         private static readonly Color OutlineColor = new Color(0f, 0f, 0f, .85f);
         private static readonly Vector2 OutlineDistance = new Vector2(2.5f, -2.5f);
+
+        [MenuItem("Tools/Aevareth/Battle/Author Health Effect Indicators")]
+        public static void AuthorHealthEffectIndicators()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || PrefabStageUtility.GetCurrentPrefabStage() != null)
+                throw new InvalidOperationException("Use a closed, clean batch Editor with AEVARETH_TEST_SESSION.");
+            JourneySavePaths.ResolveDirectory(Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION"));
+            var previous = EditorSceneManager.GetSceneManagerSetup();
+            try
+            {
+                var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+                var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var fields = new SerializedObject(screen);
+                bool changed = false;
+                foreach (string side in new[] { "_playerHealthPanel", "_enemyHealthPanel" })
+                {
+                    var panel = fields.FindProperty(side).objectReferenceValue as MonsterHealthPanel;
+                    if (panel == null || panel.NameLabel == null || panel.HealthLabel == null)
+                        throw new InvalidOperationException("Both authored battle health panels are required.");
+                    if (panel.EffectIcon != null)
+                    {
+                        if (panel.EffectIcon.transform.parent != panel.transform)
+                            throw new InvalidOperationException("The effect indicator must belong to its health panel.");
+                        continue; // Preserve Inspector styling on repeat authoring.
+                    }
+                    if (panel.transform.Find("Battle Effect Icon") != null)
+                        throw new InvalidOperationException("An unbound effect indicator already exists.");
+                    var node = new GameObject("Battle Effect Icon", typeof(RectTransform), typeof(CanvasRenderer), typeof(SkillRoleIcon));
+                    node.transform.SetParent(panel.transform, false);
+                    var icon = node.GetComponent<SkillRoleIcon>();
+                    CommerceUi.Region(icon.rectTransform, .835f, .50f, .955f, .94f);
+                    icon.color = panel.HealthLabel.color; icon.raycastTarget = false;
+                    var iconFields = new SerializedObject(icon);
+                    iconFields.FindProperty("_useArtwork").boolValue = false;
+                    iconFields.ApplyModifiedPropertiesWithoutUndo();
+                    icon.SetRole(Aevareth.Adventure.SkillRole.Buff);
+                    node.SetActive(false);
+                    var panelFields = new SerializedObject(panel);
+                    panelFields.FindProperty("_effectIcon").objectReferenceValue = icon;
+                    panelFields.ApplyModifiedPropertiesWithoutUndo();
+                    var name = panel.NameLabel.rectTransform;
+                    name.anchorMax = new Vector2(.80f, name.anchorMax.y);
+                    PrefabUtility.RecordPrefabInstancePropertyModifications(panel);
+                    PrefabUtility.RecordPrefabInstancePropertyModifications(name);
+                    changed = true;
+                }
+                if (changed)
+                {
+                    EditorSceneManager.MarkSceneDirty(scene);
+                    if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the health effect indicators.");
+                }
+            }
+            finally { StartupSceneBuilder.RestoreScenes(previous); }
+        }
 
         [MenuItem("Tools/Aevareth/Project/Make Battle Status Text Readable")]
         public static void Apply()

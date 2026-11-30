@@ -451,6 +451,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.TryUseSkill(2), Is.True);
             _view.PresentActivation(battle, battle.Skills[2], false);
             Assert.That(_view.Find(true, StatusKind.None), Is.SameAs(shield), "The blocked debuff leaves the shield's own art.");
+            Assert.That(_view.HudRole(true), Is.EqualTo(SkillRole.Shield), "The HP panel must not advertise a blocked debuff.");
             Assert.That(_view.Find(true, StatusKind.Weaken), Is.Null);
             _view.Synchronize(battle);
             Assert.That(_view.Find(true, StatusKind.None), Is.SameAs(shield));

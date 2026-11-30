@@ -158,6 +158,7 @@ namespace Aevareth.UI
             if (_skillEffect != null) _skillEffect.ResetEffect();
             if (_cinematicPlayer != null) _cinematicPlayer.ResetPresentation();
             if (_statusPresentation != null) _statusPresentation.Clear();
+            _playerHealthPanel?.SetEffect(null); _enemyHealthPanel?.SetEffect(null);
             _playerItemEnergy?.Stop(); _enemyItemEnergy?.Stop();
             StopAllCoroutines();
             _resultSequence = null;
@@ -211,6 +212,7 @@ namespace Aevareth.UI
                 CancelRetreat();
             if (_statusPresentation != null)
                 _statusPresentation.Sample(Time.unscaledTime, ReducedMotion, AevarethUiPreferences.ReducedFlash);
+            RefreshHealthEffectIcons();
             if (_playerPassive != null) _playerPassive.Sample(Time.unscaledTime, ReducedMotion, AevarethUiPreferences.ReducedFlash);
             if (_enemyPassive != null) _enemyPassive.Sample(Time.unscaledTime, ReducedMotion, AevarethUiPreferences.ReducedFlash);
         }
@@ -1167,6 +1169,20 @@ namespace Aevareth.UI
             UpdateStatusLabel(_playerStatus, false);
             UpdateStatusLabel(_enemyStatus, true);
             RefreshConditionHud();
+            RefreshHealthEffectIcons();
+        }
+
+        private void RefreshHealthEffectIcons()
+        {
+            UpdateEffectIcon(_playerHealthPanel, false, _playerCondition);
+            UpdateEffectIcon(_enemyHealthPanel, true, _enemyCondition);
+        }
+
+        private void UpdateEffectIcon(MonsterHealthPanel panel, bool enemy, Text condition)
+        {
+            SkillRole? role = _statusPresentation?.HudRole(enemy);
+            if (!role.HasValue && condition != null && condition.gameObject.activeSelf) role = SkillRole.Debuff;
+            panel?.SetEffect(role);
         }
 
         private void UpdateStatusLabel(Text target, bool enemy)

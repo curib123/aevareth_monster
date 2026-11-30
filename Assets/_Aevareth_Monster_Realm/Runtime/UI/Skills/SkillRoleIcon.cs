@@ -10,12 +10,14 @@ namespace Aevareth.UI
     {
         [SerializeField] private SkillRole _role;
         [SerializeField] private Color _artworkTint = Color.white;
+        [SerializeField] private bool _useArtwork = true;
         public SkillRole Role => _role;
 
         private Sprite Artwork
         {
             get
             {
+                if (!_useArtwork) return null;
                 var theme = CommerceUiTheme.Load();
                 int index = (int)_role;
                 return theme != null && theme.SkillRoles != null && index >= 0 && index < theme.SkillRoles.Length

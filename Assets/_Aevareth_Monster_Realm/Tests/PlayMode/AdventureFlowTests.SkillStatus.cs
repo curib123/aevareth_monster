@@ -96,6 +96,9 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(FindButton("BattleMoveButton" + buffSlot)); yield return WaitForBattleAction();
             var buff = statuses.Find(false, StatusKind.Empower);
             Assert.That(buff, Is.Not.Null);
+            var playerPanel = screen.GetComponentsInChildren<MonsterHealthPanel>(true).Single(panel => panel.name == "Player Health Panel");
+            Assert.That(playerPanel.EffectIcon.gameObject.activeSelf, Is.True);
+            Assert.That(playerPanel.EffectIcon.Role, Is.EqualTo(SkillRole.Buff));
             int hits = battle.GetStatusHits(false, StatusKind.Empower);
 
             yield return Click(FindButton("BattleMoveButton" + shieldSlot));
@@ -105,6 +108,11 @@ namespace Aevareth.Tests.PlayMode
             {
                 if (buff.IsReplacing && !cinematic.HasImpacted) fadeBeganBeforeImpact = true;
                 bool shieldShown = statuses.Find(false, StatusKind.None) != null;
+                if (shieldShown)
+                {
+                    Assert.That(playerPanel.EffectIcon.gameObject.activeSelf, Is.True);
+                    Assert.That(playerPanel.EffectIcon.Role, Is.EqualTo(SkillRole.Shield), "The indicator changes at the same confirmed marker as the effect.");
+                }
                 if (shieldShown && buff.gameObject.activeSelf) overlapped = true;
                 if (shieldShown && !buff.gameObject.activeSelf) buffGoneAtReveal = true;
                 yield return null;
@@ -121,6 +129,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(hits, Is.GreaterThan(0));
             yield return ConfirmBattleRetreat(); yield return WaitForBattleAction();
             Assert.That(statuses.ActiveCount, Is.Zero);
+            Assert.That(playerPanel.EffectIcon.gameObject.activeSelf, Is.False);
         }
 
         /// <summary>One active effect per monster, live: a buff replaces the active shield and the two are never drawn together.</summary>
