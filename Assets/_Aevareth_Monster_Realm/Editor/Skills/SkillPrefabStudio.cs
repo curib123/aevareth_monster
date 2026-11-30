@@ -169,11 +169,8 @@ namespace Aevareth.Editor
                         receiver.color = Color.Lerp(receiver.color, BattleSkillGraphic.ElementColor(skill.Element), kick * .35f);
                 }
             }
-            float strength = instance.CameraStrength * BattleCinematicPlayer.ContactCameraWeight(
-                time, instance.ContactTime, instance.Duration, attacking);
-            cameraFrame.Zoom = Mathf.Lerp(1, cameraFrame.Zoom, strength);
-            cameraFrame.Pan *= strength;
-            cameraFrame.Tilt *= strength;
+            // An impact belongs to the struck monster alone: like the battle, the preview's shared camera stays at rest.
+            cameraFrame.Zoom = 1f; cameraFrame.Pan = Vector2.zero; cameraFrame.Tilt = 0f;
             return cameraFrame;
         }
 

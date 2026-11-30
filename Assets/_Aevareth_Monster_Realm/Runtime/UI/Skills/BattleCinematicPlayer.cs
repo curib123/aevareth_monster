@@ -24,6 +24,8 @@ namespace Aevareth.UI
         public const float ContactTime = 0.53f;
         /// <summary>Normal attack hold baked into skill cues. Authored Multi-Hit keeps this timing in every mode;
         /// other attacks retain their critical/reduced-motion timing, and self buffs/shields have no hold.</summary>
+        /// <summary>How long, as a share of the cast, the struck monster's reaction lasts after contact.</summary>
+        public const float ImpactReactionTime = 0.17f;
         public const float ImpactHoldSeconds = 0.065f;
         public const float CriticalImpactHoldSeconds = 0.10f;
 
@@ -278,11 +280,10 @@ namespace Aevareth.UI
                     SecondsUntilImpact = contacted ? 0f : Mathf.Max(0f, duration * contactTime - elapsed);
                     ApplyVoiceEnvelopes(_active.CanonicalTime(time));
                     ApplyChoreography(skill, _active.CanonicalTime(time), enemyCaster, attacking, critical, blocked);
-                    ApplyContactCamera(attacking);
+                    // An impact belongs to the struck monster alone: the shared arena (both monsters) never zooms, pans or tilts.
+                    _arenaPose.Restore(_arena);
                     _active.Sample(from, to, time, _reducedMotion, blocked);
-                    _layout?.ConstrainCinematicFrame(_caster, HasImpacted && !_reducedMotion &&
-                        ContactCameraWeight(NormalizedTime, _active.ContactTime, _active.Duration, attacking) > 0f,
-                        HasImpacted && attacking ? _target : null);
+                    _layout?.ConstrainCinematicFrame(_caster, false, HasImpacted && attacking ? _target : null);
                     if (_feedback != null && contacted)
                     {
                         float recovery = Mathf.Clamp01((time - recoveryTime) / (1f - recoveryTime));
@@ -352,57 +353,6 @@ namespace Aevareth.UI
                 instance.gameObject.SetActive(false);
             }
             _active = null;
-        }
-
-        /// <summary>Shared arena motion is a brief contact accent, never a caster windup.</summary>
-        public static float ContactCameraWeight(float time, float contactTime, float duration, bool attacking)
-        {
-            if (!attacking || time <= contactTime || time >= 1f) return 0f;
-            float end = Mathf.Min(1f, contactTime + .24f / Mathf.Max(.01f, duration));
-            float progress = Mathf.InverseLerp(contactTime, end, time);
-            return Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0f, .18f, progress)) *
-                (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.3f, 1f, progress)));
-        }
-
-        /// <summary>
-        /// The authored Cinemachine/Timeline camera waits for attack contact,
-        /// accents the hit, then returns smoothly. This is visual only; it never
-        /// changes the battle clock, camera component, or portrait HUD.
-        /// </summary>
-        public static float CinematicCameraWeight(float time, float release, float contact,
-            float recovery, bool attacking, bool authored)
-        {
-            time = Mathf.Clamp01(time);
-            if (time <= 0f || time >= 1f) return 0f;
-            if (!authored) return ContactCameraWeight(time, contact, 2.6f, attacking);
-            // Shared framing must not move the waiting opponent during windup
-            // or a self/support cast. Local caster anticipation remains authored.
-            if (!attacking || time < contact) return 0f;
-            float returnStart = Mathf.Max(contact + .02f, recovery);
-            if (time <= returnStart) return attacking ? 1f : .52f;
-            return (attacking ? 1f : .52f) *
-                (1f-Mathf.SmoothStep(0f,1f,
-                    Mathf.InverseLerp(returnStart,1f,time)));
-        }
-
-        private void ApplyContactCamera(bool attacking)
-        {
-            if (_reducedMotion) { _arenaPose.Restore(_arena); return; }
-            bool authored = _active != null && _active.AuthoredSequence != null;
-            float weight = authored ?
-                CinematicCameraWeight(NormalizedTime, _active.ReleaseTime,
-                    _active.ContactTime, _active.RecoveryTime, attacking, true) :
-                HasImpacted ? ContactCameraWeight(NormalizedTime, _active.ContactTime,
-                    _active.Duration, attacking) : 0f;
-            if (weight <= 0f) { _arenaPose.Restore(_arena); return; }
-            // Subtle 2D arena motion, not a separate rendering camera.
-            // The pre-contact move never pushes a monster out of portrait framing.
-            _arena.anchoredPosition = Vector2.Lerp(_arenaPose.Position,
-                _arena.anchoredPosition, weight);
-            _arena.localScale = Vector3.Lerp(_arenaPose.Scale,
-                _arena.localScale, weight);
-            _arena.localRotation = Quaternion.Slerp(_arenaPose.Rotation,
-                _arena.localRotation, weight);
         }
 
         private void ApplyChoreography(BattleSkill skill, float time, bool enemyCaster, bool attacking, bool critical, bool blocked)
@@ -485,6 +435,18 @@ namespace Aevareth.UI
             if (_layout != null) _layout.SyncGrounding();
         }
 
+        /// <summary>The caster's curve time once its target has been hit. A caster with no travel to finish holds the contact pose.
+        /// A single-strike Direct attacker holds it for <see cref="ImpactReactionTime"/>, then fits the rest of its return into the
+        /// time left, so it still ends exactly at rest. Multi-Hit strikes keep their resolved timing.</summary>
+        private float CasterClock(BattleSkill skill, SkillAuthoredSequence score, float t)
+        {
+            float contact = _active.ContactTime;
+            if (!score.CasterAnimatesAfterContact) return contact;
+            if ((skill.Effects?.Hits ?? 1) > 1) return t;
+            float hold = Mathf.Min(ImpactReactionTime, (1f - contact) * .5f);
+            return t <= contact + hold ? contact : contact + (t - contact - hold) * (1f - contact) / (1f - contact - hold);
+        }
+
         private void ApplySequenceChoreography(BattleSkill skill, bool enemyCaster, bool attacking, bool critical, bool blocked)
         {
             var score = _active.AuthoredSequence;
@@ -497,10 +459,9 @@ namespace Aevareth.UI
                 Vector2.ClampMagnitude(cameraFrame.Pan,64f)*strength;
             _arena.localRotation = _arenaPose.Rotation *
                 Quaternion.Euler(0,0,Mathf.Clamp(cameraFrame.Tilt,-1.5f,1.5f)*strength);
-            // Once the target is reacting, the caster holds its at-contact pose instead of
-            // continuing its own windup/recovery curve: an impact animation belongs to the
-            // struck monster alone, so the attacker must not keep visibly moving alongside it.
-            float casterTime = HasImpacted && attacking && !score.CasterAnimatesAfterContact ? _active.ContactTime : t;
+            // An impact animation belongs to the struck monster alone: while the target reacts, the attacker holds its
+            // at-contact pose instead of continuing its own windup/recovery curve.
+            float casterTime = HasImpacted && attacking ? CasterClock(skill, score, t) : t;
             _caster.rectTransform.anchoredPosition += Vector2.up * score.CasterLift.Evaluate(casterTime) + _strikeDelta * score.CasterAdvance.Evaluate(casterTime);
             _caster.rectTransform.localRotation = _casterPose.Rotation * Quaternion.Euler(0, 0, score.CasterLean.Evaluate(casterTime) * direction);
             if (score.CasterOpacity != null)
@@ -530,7 +491,7 @@ namespace Aevareth.UI
                 // the original impact animation finished playing.
                 float kick = 1f-Mathf.SmoothStep(0,1,
                     Mathf.InverseLerp(_active.ContactTime,
-                        Mathf.Min(1f,_active.ContactTime+.17f),t));
+                        Mathf.Min(1f,_active.ContactTime+ImpactReactionTime),t));
                 if (score.AuthoredTargetReaction)
                 {
                     float weight = blocked ? .18f : critical ? 1.2f : 1f;

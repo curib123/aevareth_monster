@@ -142,7 +142,7 @@ namespace Aevareth.Tests.PlayMode
                     }
                     Assert.That(movedCaster, Is.True, "Removing the shared windup must preserve the caster's own animation.");
                     Assert.That(reactedTarget, Is.True, "An attack still gives the receiver a local reaction after contact.");
-                    Assert.That(accentedCamera, Is.True, "The shared camera still accents the attack after contact.");
+                    Assert.That(accentedCamera, Is.False, "An impact belongs to the struck monster alone: the shared arena never moves for a hit.");
                     Assert.That(commits, Is.EqualTo(1));
                     AssertPose(_arena, arenaHome, arenaScale, arenaRotation);
                     AssertWorldCorners(source.rectTransform, sourceCorners, "The caster must return to its original world pose.");
