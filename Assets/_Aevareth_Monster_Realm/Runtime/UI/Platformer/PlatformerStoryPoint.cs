@@ -121,6 +121,9 @@ namespace Aevareth.UI
         public Vector2 GuidePosition => new Vector2(transform.position.x,
             _checkpoint != null ? _checkpoint.position.y : transform.position.y);
 
+        /// <summary>The centre of this point's artwork (the portal), for screen effects that start from it.</summary>
+        internal Vector3 FocusPosition => _tapArtwork != null && _tapArtwork.gameObject.activeInHierarchy ? _tapArtwork.bounds.center : transform.position;
+
         public bool Matches(string worldId, string locationId) =>
             string.Equals(_worldId, worldId, System.StringComparison.Ordinal) &&
             (string.Equals(_locationId, locationId, System.StringComparison.Ordinal) ||

@@ -149,6 +149,15 @@ namespace Aevareth.UI
             return false;
         }
 
+        internal bool TryGetStoryPointFocus(string worldId, string locationId, out Vector3 position)
+        {
+            position = default;
+            if (_storyPoints == null) return false;
+            foreach (var point in _storyPoints)
+                if (point != null && point.Matches(worldId, locationId)) { position = point.FocusPosition; return true; }
+            return false;
+        }
+
         internal bool TryGetPlayerPosition(out Vector2 position)
         {
             var body = _controls != null ? _controls.PlayerBody : null;

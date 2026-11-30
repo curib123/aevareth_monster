@@ -229,7 +229,7 @@ namespace Aevareth.UI
             if (_session != null && _session.IsTravelling) _session.CancelTravel();
         }
 
-        private void OnDestroy() { FinishCourseSetup(); ClosePlatformerCourse(); }
+        private void OnDestroy() { FinishCourseSetup(); ClosePlatformerCourse(); if (_portal != null) _portal.Dismiss(); }
 
         private void LateUpdate()
         {
@@ -482,6 +482,7 @@ namespace Aevareth.UI
             _worldTravelRoutine = null;
             bool wasPassage = _passageInTransit != null;
             _passageInTransit = null;
+            if (_portal != null) { _portal.Dismiss(); _portal = null; }
             if (!wasPassage && _worldSelection != null)
             {
                 _worldSelection.SetAvatarPosition(_worldTravelOrigin);
