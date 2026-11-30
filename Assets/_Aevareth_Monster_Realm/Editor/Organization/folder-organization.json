@@ -1,6 +1,13 @@
 {
   "obsolete": [
     {
+      "asset": "Runtime/Core/Advertising/LevelPlayTestAdProvider.cs",
+      "guid": "2d251bb371d7dbe4c9d2a242aa97615a",
+      "replacement": "Runtime/Core/Advertising/UnityAdsProvider.cs",
+      "reason": "The supplied direct Unity Ads Game ID and placements use the official direct SDK; shipping both SDK packages is unsupported.",
+      "retainedFor": "The dependency-free advertising-domain fixture still exercises the prior LevelPlay callback correlation. Compile only with AEVARETH_LEVELPLAY_COMPATIBILITY and fake SDK or a separately installed LevelPlay package."
+    },
+    {
       "asset": "Tests/Fixtures/LegacySettingsHost.prefab",
       "guid": "04d562700a9fa7c49918287d71972852",
       "replacement": "Prefabs/UI/CommerceShell.prefab",

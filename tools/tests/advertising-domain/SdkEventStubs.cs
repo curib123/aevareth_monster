@@ -8,6 +8,7 @@ namespace UnityEngine
     public sealed class CreateAssetMenuAttribute : Attribute { public string menuName; }
     public sealed class TooltipAttribute : Attribute { public TooltipAttribute(string value) { } }
     public sealed class MinAttribute : Attribute { public MinAttribute(float value) { } }
+    public sealed class HeaderAttribute : Attribute { public HeaderAttribute(string value) { } }
     public sealed class RangeAttribute : Attribute { public RangeAttribute(float min, float max) { } }
 }
 

@@ -3,9 +3,10 @@ using UnityEngine;
 
 namespace Aevareth.Core.Advertising
 {
-    public enum AdFormat { Rewarded, Interstitial }
+    public enum AdFormat { Rewarded, Interstitial, Banner }
     public enum AdSignal { Initialized, InitFailed, Loaded, LoadFailed, Displayed, Rewarded, Closed, DisplayFailed }
-    public enum AdOpportunity { BattleVictory, ExplorationChest, Recovery }
+    public enum AdOpportunity { BattleVictory, ExplorationChest, Recovery, DrawTicket, DailyReward, WeeklyReward,
+        ShopBonus, CaptureBonus, WorldCompletion, QuestCompletion, EndlessReward, OriginReward }
     public enum MockAdOutcome { Completed, Skipped, Failed, Unavailable }
 
     [CreateAssetMenu(menuName = "Aevareth/Development Ads Configuration")]
@@ -14,6 +15,29 @@ namespace Aevareth.Core.Advertising
         public const string ResourcePath = "Aevareth/DevelopmentAds";
         [Tooltip("Never enables production ads. Device tests additionally require AEVARETH_ADS_NETWORK_TESTS and a Development Build.")]
         public bool EnableNetworkTests;
+        public string AndroidGameId = "";
+        public string OrganizationCoreId = "";
+        public string BannerAdUnit = "";
+        public bool TestMode = true;
+        [Tooltip("Live ads are unsupported and rejected by both runtime and build validation.")]
+        public bool LiveAdsEnabled;
+        [Header("Adaptive frequency (active gameplay, seconds)")]
+        [Min(600)] public float NewPlayerGraceSeconds = 600;
+        [Min(240)] public float MinimumInterstitialSeconds = 240;
+        [Min(5)] public int MinimumBattlesBetweenInterstitials = 5;
+        [Range(0, 6)] public int MaximumInterstitialsPerHour = 6;
+        [Min(300)] public float RewardedInterstitialSuppressionSeconds = 300;
+        [Min(30)] public float MinimumAdGapSeconds = 60;
+        [Min(30)] public float FailureCooldownSeconds = 60;
+        [Min(300)] public float DeclinedOfferSuppressionSeconds = 600;
+        [Min(60)] public float RewardOfferCooldownSeconds = 120;
+        [Range(1, 12)] public int RewardedDailyLimit = 8;
+        public bool AutomaticInterstitials = true;
+        public bool BannersEnabled = true;
+        public bool LocalAnalytics = true;
+        public string ExperimentVariant = "control";
+        public AdPlacementRule[] Placements = AdPlacementRegistry.Defaults();
+        // Retained for the isolated LevelPlay compatibility fixture, never used by the active provider.
         public string AndroidAppKey = "";
         public string RewardedAdUnit = "";
         public string InterstitialAdUnit = "";
@@ -31,6 +55,9 @@ namespace Aevareth.Core.Advertising
         // There is deliberately no live-ad or automatic-interstitial setting.
         public bool HasCredentials => !string.IsNullOrWhiteSpace(AndroidAppKey) &&
             !string.IsNullOrWhiteSpace(RewardedAdUnit) && !string.IsNullOrWhiteSpace(InterstitialAdUnit);
+        public bool HasUnityCredentials => !string.IsNullOrWhiteSpace(AndroidGameId) &&
+            !string.IsNullOrWhiteSpace(RewardedAdUnit) && !string.IsNullOrWhiteSpace(InterstitialAdUnit) &&
+            !string.IsNullOrWhiteSpace(BannerAdUnit);
     }
 
     /// <summary>Explicit tester choices, kept in memory; character age is fictional and is never used as consent.</summary>
@@ -66,6 +93,7 @@ namespace Aevareth.Core.Advertising
 #endif
         }
         public static bool ValidateNetworkConfiguration(AdsConfiguration config) => config != null &&
-            config.EnableNetworkTests && config.HasCredentials && config.DashboardForcesUnityTestAds;
+            config.EnableNetworkTests && config.TestMode && !config.LiveAdsEnabled &&
+            (config.HasUnityCredentials || config.HasCredentials && config.DashboardForcesUnityTestAds);
     }
 }

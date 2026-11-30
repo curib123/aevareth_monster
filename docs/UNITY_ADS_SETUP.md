@@ -1,3 +1,17 @@
+# Unity Ads test monetization
+
+The current integration uses official `com.unity.ads` **4.22.0** (Unity 6000.0+), with Android Game ID `800460123`, organization `18968478028879`, and `BP_Rewarded_Android`, `BP_Interstitial_Android`, `BP_Banner_Android`. The Stats API key is unset. No device advertising ID or dashboard secret is stored.
+
+`UnityAdsProvider` always initializes with literal `testMode: true`. Network requests require an isolated `.adstest` Android Development Build, `AEVARETH_ADS_NETWORK_TESTS`, the saved test configuration, connectivity and explicit tester privacy choices. Release builds use the disabled provider. Build validation rejects live settings; production monetization requires a separately authorized change. A dashboard override must never force live ads.
+
+Unity's [migration guidance](https://docs.unity.com/en-us/grow/levelplay/sdk/unity/migrate-from-unity-ads-to-levelplay) recommends LevelPlay bidding for revenue performance and warns against installing both packages. The supplied direct Game ID is not a LevelPlay App Key. LevelPlay and its native mediation/adapter dependencies have been removed from the active build; the previous provider remains only for the dependency-free compatibility fixture, explicitly labeled obsolete. The existing `IAdProvider` boundary remains the mediation extension point.
+
+This SDK/configuration change compiled in the closed batch Editor. The existing native advertising suite passed 39 of 40 cases; its one malformed-null receipt failure matches the recorded baseline and is addressed with the reward integration. The LevelPlay compatibility harness passed 472 assertions using the installed .NET 10 SDK override. No network ad request or device impression was made.
+
+The following prior setup is retained as historical documentation until the adaptive integration report replaces it; its blank credentials, manual-only policy and LevelPlay dependency instructions no longer describe the current configuration.
+
+---
+
 # Unity Ads development setup
 
 This integration is for isolated development tests only. The saved configuration

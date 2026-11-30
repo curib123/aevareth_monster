@@ -12,10 +12,174 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7cd96bd91e42894e89fa79c7bd1355a, type: 3}
   m_Name: DevelopmentAds
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Core.Advertising.AdsConfiguration
-  EnableNetworkTests: 0
-  AndroidAppKey: 
-  RewardedAdUnit: 
-  InterstitialAdUnit: 
+  EnableNetworkTests: 1
+  AndroidGameId: 800460123
+  OrganizationCoreId: 18968478028879
+  BannerAdUnit: BP_Banner_Android
+  TestMode: 1
+  LiveAdsEnabled: 0
+  NewPlayerGraceSeconds: 600
+  MinimumInterstitialSeconds: 240
+  MinimumBattlesBetweenInterstitials: 5
+  MaximumInterstitialsPerHour: 6
+  RewardedInterstitialSuppressionSeconds: 300
+  MinimumAdGapSeconds: 60
+  FailureCooldownSeconds: 60
+  DeclinedOfferSuppressionSeconds: 600
+  RewardOfferCooldownSeconds: 120
+  RewardedDailyLimit: 8
+  AutomaticInterstitials: 1
+  BannersEnabled: 1
+  LocalAnalytics: 1
+  ExperimentVariant: control
+  Placements:
+  - Placement: 0
+    Enabled: 1
+    Coins: 0
+    CoinCap: 100
+    BattleCoinBonus: 1
+    ExperiencePercent: 25
+    RecoveryPercent: 5
+    ItemId:
+    ItemCount: 0
+    DailyLimit: 3
+    WeeklyLimit: 0
+    CooldownSeconds: 120
+  - Placement: 1
+    Enabled: 1
+    Coins: 5
+    CoinCap: 25
+    BattleCoinBonus: 0
+    ExperiencePercent: 0
+    RecoveryPercent: 5
+    ItemId:
+    ItemCount: 0
+    DailyLimit: 2
+    WeeklyLimit: 0
+    CooldownSeconds: 120
+  - Placement: 2
+    Enabled: 1
+    Coins: 0
+    CoinCap: 100
+    BattleCoinBonus: 0
+    ExperiencePercent: 0
+    RecoveryPercent: 5
+    ItemId:
+    ItemCount: 0
+    DailyLimit: 1
+    WeeklyLimit: 0
+    CooldownSeconds: 120
+  - Placement: 3
+    Enabled: 1
+    Coins: 0
+    CoinCap: 100
+    BattleCoinBonus: 0
+    ExperiencePercent: 0
+    RecoveryPercent: 5
+    ItemId: draw-ticket
+    ItemCount: 1
+    DailyLimit: 1
+    WeeklyLimit: 1
+    CooldownSeconds: 120
+  - Placement: 4
+    Enabled: 1
+    Coins: 5
+    CoinCap: 100
+    BattleCoinBonus: 0
+    ExperiencePercent: 0
+    RecoveryPercent: 5
+    ItemId:
+    ItemCount: 0
+    DailyLimit: 1
+    WeeklyLimit: 0
+    CooldownSeconds: 120
+  - Placement: 5
+    Enabled: 1
+    Coins: 15
+    CoinCap: 100
+    BattleCoinBonus: 0
+    ExperiencePercent: 0
+    RecoveryPercent: 5
+    ItemId:
+    ItemCount: 0
+    DailyLimit: 1
+    WeeklyLimit: 1
+    CooldownSeconds: 120
+  - Placement: 6
+    Enabled: 1
+    Coins: 10
+    CoinCap: 100
+    BattleCoinBonus: 0
+    ExperiencePercent: 0
+    RecoveryPercent: 5
+    ItemId:
+    ItemCount: 0
+    DailyLimit: 1
+    WeeklyLimit: 0
+    CooldownSeconds: 120
+  - Placement: 7
+    Enabled: 1
+    Coins: 0
+    CoinCap: 100
+    BattleCoinBonus: 0
+    ExperiencePercent: 0
+    RecoveryPercent: 5
+    ItemId:
+    ItemCount: 1
+    DailyLimit: 1
+    WeeklyLimit: 0
+    CooldownSeconds: 120
+  - Placement: 8
+    Enabled: 1
+    Coins: 25
+    CoinCap: 100
+    BattleCoinBonus: 0
+    ExperiencePercent: 0
+    RecoveryPercent: 5
+    ItemId:
+    ItemCount: 0
+    DailyLimit: 1
+    WeeklyLimit: 0
+    CooldownSeconds: 120
+  - Placement: 9
+    Enabled: 1
+    Coins: 5
+    CoinCap: 100
+    BattleCoinBonus: 0
+    ExperiencePercent: 0
+    RecoveryPercent: 5
+    ItemId:
+    ItemCount: 0
+    DailyLimit: 2
+    WeeklyLimit: 0
+    CooldownSeconds: 120
+  - Placement: 10
+    Enabled: 1
+    Coins: 10
+    CoinCap: 100
+    BattleCoinBonus: 0
+    ExperiencePercent: 0
+    RecoveryPercent: 5
+    ItemId:
+    ItemCount: 0
+    DailyLimit: 2
+    WeeklyLimit: 0
+    CooldownSeconds: 120
+  - Placement: 11
+    Enabled: 1
+    Coins: 15
+    CoinCap: 100
+    BattleCoinBonus: 0
+    ExperiencePercent: 0
+    RecoveryPercent: 5
+    ItemId:
+    ItemCount: 0
+    DailyLimit: 2
+    WeeklyLimit: 0
+    CooldownSeconds: 120
+  AndroidAppKey:
+  RewardedAdUnit: BP_Rewarded_Android
+  InterstitialAdUnit: BP_Interstitial_Android
   DashboardForcesUnityTestAds: 0
   DiagnosticLogging: 0
   BattleBonusCoins: 15

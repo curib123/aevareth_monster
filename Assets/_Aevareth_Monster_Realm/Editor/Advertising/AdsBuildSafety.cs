@@ -18,6 +18,8 @@ namespace Aevareth.Editor
             if (networkSymbol && (!development || !applicationId.EndsWith(".adstest", StringComparison.Ordinal)))
                 throw new BuildFailedException("AEVARETH_ADS_NETWORK_TESTS requires a Development Build with a separate .adstest application ID.");
             var config = Resources.Load<AdsConfiguration>(AdsConfiguration.ResourcePath);
+            if (config != null && (!config.TestMode || config.LiveAdsEnabled))
+                throw new BuildFailedException("Production monetization is not authorized. Unity Ads must remain test-only.");
             if (networkSymbol && config != null && config.EnableNetworkTests && !AdsSafety.ValidateNetworkConfiguration(config))
                 throw new BuildFailedException("Device ad tests require real development IDs and dashboard Force test mode ON for all devices. Leave network tests disabled until configured.");
         }

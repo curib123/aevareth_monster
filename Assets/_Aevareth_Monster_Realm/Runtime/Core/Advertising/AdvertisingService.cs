@@ -26,7 +26,7 @@ namespace Aevareth.Core.Advertising
 #if UNITY_EDITOR
             if (AdsSafety.DevelopmentEnvironment) _provider = new EditorMockAdProvider();
 #elif UNITY_ANDROID && DEVELOPMENT_BUILD && AEVARETH_ADS_NETWORK_TESTS
-            if (AdsSafety.DevelopmentEnvironment) _provider = new LevelPlayTestAdProvider();
+            if (AdsSafety.DevelopmentEnvironment) _provider = new UnityAdsProvider();
 #endif
             Controller = new AdController(_provider, _configuration, () => Time.realtimeSinceStartupAsDouble, AdsSafety.DevelopmentEnvironment);
             if (AdsSafety.DevelopmentEnvironment) _journal = new AdRewardJournal(JourneySavePaths.DirectoryPath);

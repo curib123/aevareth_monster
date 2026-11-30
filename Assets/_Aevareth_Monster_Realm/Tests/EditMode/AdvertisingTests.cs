@@ -397,7 +397,9 @@ namespace Aevareth.Tests.EditMode
         [Test] public void NativeSavedPanelAndAppRootHaveCompleteBindingsAndSafeConfiguration()
         {
             var config = AssetDatabase.LoadAssetAtPath<AdsConfiguration>(AdsDevelopmentAuthoring.ConfigurationPath);
-            Assert.That(config, Is.Not.Null); Assert.That(config.EnableNetworkTests, Is.False); Assert.That(config.HasCredentials, Is.False);
+            Assert.That(config, Is.Not.Null); Assert.That(config.EnableNetworkTests, Is.True); Assert.That(config.HasUnityCredentials, Is.True);
+            Assert.That(config.TestMode, Is.True); Assert.That(config.LiveAdsEnabled, Is.False);
+            Assert.That(config.AndroidGameId, Is.EqualTo("800460123"));
             var root = AssetDatabase.LoadAssetAtPath<GameObject>(AdsDevelopmentAuthoring.AppRootPath);
             Assert.That(root.GetComponents<AdvertisingService>().Length, Is.EqualTo(1));
             var scene = EditorSceneManager.OpenScene(AdsDevelopmentAuthoring.HomePath, OpenSceneMode.Additive);

@@ -16,6 +16,27 @@ namespace Aevareth.Editor
         public const string ConfigurationPath = Root + "/Resources/Aevareth/DevelopmentAds.asset";
         public const string HomePath = Root + "/Scenes/Home/Home.unity";
         public const string AppRootPath = Root + "/Prefabs/Core/AppRoot.prefab";
+        [MenuItem("Tools/Aevareth/Ads/Configure Unity Test Ads")]
+        public static void ConfigureUnityTestAds()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            CommerceShellBuilder.Guard(allowScopedSession: true);
+            var config = AssetDatabase.LoadAssetAtPath<AdsConfiguration>(ConfigurationPath);
+            if (config == null) throw new InvalidOperationException("Keep the existing development ads asset and GUID.");
+            config.AndroidGameId = "800460123";
+            config.OrganizationCoreId = "18968478028879";
+            config.RewardedAdUnit = "BP_Rewarded_Android";
+            config.InterstitialAdUnit = "BP_Interstitial_Android";
+            config.BannerAdUnit = "BP_Banner_Android";
+            config.TestMode = true;
+            config.LiveAdsEnabled = false;
+            config.EnableNetworkTests = true;
+            config.Placements = AdPlacementRegistry.Defaults();
+            EditorUtility.SetDirty(config);
+            AssetDatabase.SaveAssets();
+            ProjectFolderOrganizer.Organize();
+            Debug.Log("UNITY_ADS_TEST_CONFIGURED: SDK test mode required; release network requests remain disabled.");
+        }
         [MenuItem("Tools/Aevareth/Ads/Author Development Integration")]
         public static void Author()
         {

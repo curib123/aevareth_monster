@@ -9,10 +9,8 @@ android {
     }
 }
 
-// Pinned official LevelPlay Network Manager dependencies. Do not install a second resolver/SDK copy.
+// Unity Ads' official UPM package supplies its native SDK. Never add a second copy or mediation adapter here.
 repositories { google(); mavenCentral() }
 dependencies {
-    api 'com.unity3d.ads-mediation:mediation-sdk:9.7.0'
-    api 'com.unity3d.ads-mediation:unityads-adapter:5.15.0'
     api 'com.google.android.gms:play-services-ads-identifier:18.1.0'
 }

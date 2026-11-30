@@ -2,6 +2,10 @@ using System;
 
 namespace Aevareth.Core.Advertising
 {
+    public interface IBannerAdProvider
+    {
+        void HideBanner();
+    }
     public readonly struct AdEvent
     {
         public readonly AdSignal Signal;
