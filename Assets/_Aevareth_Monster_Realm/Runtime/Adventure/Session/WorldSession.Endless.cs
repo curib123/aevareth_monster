@@ -266,7 +266,7 @@ namespace Aevareth.Adventure
             }
         }
 
-        private static void GrantEndlessSlotRewards(WorldProgress updated, MapDefinition map, MapNodeDefinition node,
+        private void GrantEndlessSlotRewards(WorldProgress updated, MapDefinition map, MapNodeDefinition node,
             int? coins, ItemGrant[] treasure, int crystals)
         {
             long coinReward = coins ?? node.RewardCoins;
@@ -283,6 +283,7 @@ namespace Aevareth.Adventure
                 foreach (var reward in treasure ?? node.ChestItems) updated.GrantRewardItem(reward.ItemId, reward.Count);
             if (node.Trigger == NodeTrigger.Boss)
                 updated.GrantRewardItem(ItemIds.Prism(map.Element), GameBalance.Current.GuardianPrismReward);
+            AddEarnedAdOffer(updated, map.IsEndless ? Core.Advertising.AdOpportunity.OriginReward : Core.Advertising.AdOpportunity.EndlessReward);
         }
     }
 }

@@ -108,6 +108,7 @@ namespace Aevareth.Adventure
                 state.WeekClaims = Math.Min(7, state.WeekClaims + 1);
             }
             else state.LastWeeklyWeek = status.Week;
+            AddEarnedAdOffer(updated, kind == PeriodicRewardKind.Daily ? Core.Advertising.AdOpportunity.DailyReward : Core.Advertising.AdOpportunity.WeeklyReward);
             updated.RecordCommerceReceipt(transactionId, operation);
             return CommitCommerce(updated);
         }

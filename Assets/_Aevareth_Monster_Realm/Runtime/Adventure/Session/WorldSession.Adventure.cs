@@ -127,6 +127,7 @@ namespace Aevareth.Adventure
             if(!worldDone)return;
             updated.AddCrystals(GameBalance.Current.WorldCompletionCrystalReward);
             updated.ClaimCommerce(worldClaim);
+            AddEarnedAdOffer(updated, Core.Advertising.AdOpportunity.WorldCompletion);
         }
         public string LastAdventureResponse(string id)=>id==_adventureResponseId?_adventureResponse??string.Empty:string.Empty;
         private bool AdventureFail(string id,string text){_adventureResponseId=id;_adventureResponse=text;return CommerceFail(text);}
@@ -254,6 +255,7 @@ namespace Aevareth.Adventure
             updated.GrantStoryFlag(AdventureFlags.Done(activityId));updated.GrantStoryFlag(AdventureFlags.Choice(activityId,choiceId));
             if (job != null && activityId == job.ActivityIds[job.ActivityIds.Length - 1])
             {
+                AddEarnedAdOffer(updated, Core.Advertising.AdOpportunity.QuestCompletion);
                 updated.RemoveStoryFlag(LocalJobActiveFlag(job.Id));
                 updated.RemoveStoryFlag(TrackedFlag(job.Id));
             }

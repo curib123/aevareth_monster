@@ -59,6 +59,8 @@ namespace Aevareth.Adventure
         internal void RecordCommerceReceipt(string id,string operation) => _commerceTransactions.Add(id,operation);
         internal IEnumerable<KeyValuePair<string,string>> CommerceTransactions => _commerceTransactions;
         internal IEnumerable<string> CommerceClaims => _commerceClaims;
+        internal int CommerceTransactionCount => _commerceTransactions.Count;
+        internal int CommerceClaimCount => _commerceClaims.Count;
 
         internal void GrantNodeCommerceReward(MapDefinition map,MapNodeDefinition node,ItemGrant[] treasureItems = null)
         {

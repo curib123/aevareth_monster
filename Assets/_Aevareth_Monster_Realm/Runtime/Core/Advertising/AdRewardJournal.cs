@@ -10,7 +10,7 @@ namespace Aevareth.Core.Advertising
     public sealed class AdRewardJournal
     {
         [Serializable] private sealed class Receipt { public string offerId, impressionId; }
-        [Serializable] private sealed class ReceiptQueue { public List<Receipt> receipts = new List<Receipt>(); }
+        [Serializable] private sealed class ReceiptQueue { public List<Receipt> receipts; }
         private readonly string _path;
         private ReceiptQueue _pending;
         public bool HasPending => _pending?.receipts != null && _pending.receipts.Count > 0 || File.Exists(_path) || File.Exists(_path + ".tmp");
@@ -32,7 +32,11 @@ namespace Aevareth.Core.Advertising
         {
             if (_pending != null) return;
             string source = File.Exists(_path) ? _path : _path + ".tmp";
-            var pending = File.Exists(source) ? JsonUtility.FromJson<ReceiptQueue>(File.ReadAllText(source)) : new ReceiptQueue();
+            string json = File.Exists(source) ? File.ReadAllText(source) : null;
+            // JsonUtility treats an explicit null list like an empty list on some Unity versions.
+            if (json != null && !System.Text.RegularExpressions.Regex.IsMatch(json, "\"receipts\"\\s*:\\s*\\["))
+                throw new ArgumentException("Invalid development reward receipt queue.");
+            var pending = json != null ? JsonUtility.FromJson<ReceiptQueue>(json) : new ReceiptQueue { receipts = new List<Receipt>() };
             if (pending == null || pending.receipts == null) throw new ArgumentException("Invalid development reward receipt queue.");
             foreach (var receipt in pending.receipts)
                 if (receipt == null || string.IsNullOrEmpty(receipt.offerId) || string.IsNullOrEmpty(receipt.impressionId))

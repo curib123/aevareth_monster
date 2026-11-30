@@ -66,8 +66,12 @@ namespace Aevareth.UI
         private AdsPrivacy Privacy => new AdsPrivacy(_adultTester != null && _adultTester.isOn && _deviceAccess != null && _deviceAccess.isOn,
             _deviceAccess != null && _deviceAccess.isOn, false, true, _adultTester == null || !_adultTester.isOn);
         private void Initialize() { if (SafeHome) _service?.InitializeForTester(false, Privacy); }
-        private void InitializeSuite() { if (SafeHome) _service?.InitializeForTester(true, Privacy); }
-        private void Suite() { if (SafeHome) _service?.Controller.LaunchTestSuite(); }
+        private void InitializeSuite()
+        {
+            if (!SafeHome || _service == null || !_service.Controller.Initialized) return;
+            Close(); _home.GetComponent<CommerceHost>()?.OpenShop();
+        }
+        private void Suite() { if (SafeHome) _service?.Banner?.Tick(false); Refresh(); }
         private void Retry() { _service?.RetryReward(); Refresh(); }
         private void LoadRewarded() { _service?.Controller.Load(AdFormat.Rewarded); }
         private void LoadInterstitial() { _service?.Controller.Load(AdFormat.Interstitial); }
@@ -91,7 +95,7 @@ namespace Aevareth.UI
         private void RecoveryBonus()
         {
             if (!SafeHome || !IsOpen || _service == null || !_service.Controller.Available(AdFormat.Rewarded)) return;
-            if (AppRoot.Instance.World.TryPrepareDevelopmentRecovery(_home.ActiveMonster, _service.Configuration, out string id))
+            if (AppRoot.Instance.World.TryPrepareAdReward(AdOpportunity.Recovery, _service.Configuration, _home.ActiveMonster, out string id))
                 _service.TryReward(AdOpportunity.Recovery, id, true);
             Refresh();
         }
@@ -110,9 +114,10 @@ namespace Aevareth.UI
             if (_chestBonus != null) _chestBonus.interactable = rewarded && AppRoot.Instance.World.DevelopmentAdOffer(AdOpportunity.ExplorationChest) != null;
             if (_recoveryBonus != null) _recoveryBonus.interactable = rewarded && _home.IsActiveMonsterSleeping;
             foreach (var button in new[] { _completed, _skipped, _failed, _unavailable }) if (button != null) button.interactable = controller.IsMock;
-            if (_status != null) _status.text = controller.Status + "\nRewarded: " + controller.Available(AdFormat.Rewarded) +
-                " | Interstitial: " + controller.Available(AdFormat.Interstitial) + "\n" + _service.RewardStatus +
-                "\nTest saves only. Automatic interstitials disabled.\nDiagnostics show ads without granting coins. Earn a victory/chest offer in gameplay first.";
+            if (_status != null) _status.text = "TEST ONLY · live OFF · " + (controller.IsMock ? "MOCK" : "Unity SDK") + "\n" + controller.Status +
+                "\nR " + controller.Available(AdFormat.Rewarded) + " · I " + controller.Available(AdFormat.Interstitial) +
+                " · Banner " + (_service.Banner != null && _service.Banner.Visible) + "\n" + _service.Eligibility +
+                "\n" + _service.RewardStatus + "\n" + _service.Analytics?.Inspect();
         }
         private void OnDisable()
         {

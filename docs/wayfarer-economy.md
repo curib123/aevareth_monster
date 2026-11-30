@@ -38,7 +38,7 @@ The reveal has an anticipation, reveal and follow-through: elemental motes gathe
 
 The ten saved chest tables retain their recovery and Prism drops and add growth food and Tickets. Later worlds introduce more valuable items and a small Crystal roll. Main story chapters award one increasingly valuable food, with Tickets in alternating chapters. Local jobs award a Ticket and a Tome or Seed. Existing completed nodes, activities and rewards keep their saved claim state. Daily gift day one adds a Berry and day four adds a Ticket.
 
-The existing development-only verified ad flow can supplement a completed battle reward with one Berry per protected day and a completed chest reward with one Ticket per protected week. These extras use the same atomic callback receipt. All regular chapter progress, items and draws have offline routes.
+The test-only adaptive ad flow adds bounded optional bonuses without reducing ordinary rewards. Draw modes share one ad-supported Ticket per protected week; normal battle bonuses add capped coins and a modest share of earned EXP. Older verified development receipts retain their original Berry/Ticket supplements for compatibility. All regular chapter progress, items and draws have offline routes. See [the placement and validation report](ADS_TEST_REPORT.md).
 
 ## Historical ten-world balance evidence
 

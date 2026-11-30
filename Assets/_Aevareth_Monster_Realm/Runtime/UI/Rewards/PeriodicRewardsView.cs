@@ -63,6 +63,7 @@ namespace Aevareth.UI
         private Action _restoreCelebration;
 
         public bool IsOpen => _overlay != null && _overlay.gameObject.activeSelf;
+        public bool CanOfferAdBonus => IsOpen && _celebration == null && !AevarethCardEntrance.IsDismissing(_overlay);
         public Button Launcher => _launcher;
 
         private void OnEnable()
@@ -133,7 +134,26 @@ namespace Aevareth.UI
             data.Use();
         }
 
-        private WorldSession World => AppRoot.Instance != null ? AppRoot.Instance.World : null;
+#if UNITY_EDITOR
+        private WorldSession _previewWorld;
+        public void Preview(WorldSession world)
+        {
+            if (Application.isPlaying) return;
+            _previewWorld = world;
+            if (_overlay != null) _overlay.gameObject.SetActive(true);
+            Refresh();
+        }
+#endif
+        private WorldSession World
+        {
+            get
+            {
+#if UNITY_EDITOR
+                if (!Application.isPlaying && _previewWorld != null) return _previewWorld;
+#endif
+                return AppRoot.Instance != null ? AppRoot.Instance.World : null;
+            }
+        }
 
         private void ClaimDaily() => Claim(PeriodicRewardKind.Daily);
         private void ClaimWeekly() => Claim(PeriodicRewardKind.Weekly);

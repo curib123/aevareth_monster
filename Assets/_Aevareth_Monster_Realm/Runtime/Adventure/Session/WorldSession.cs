@@ -1185,8 +1185,9 @@ namespace Aevareth.Adventure
                 }
             }
             if(!endless && scenarioEncounter == null && !ApplyAdventureBattleResult(updated,Encounter,battle,victory,captured))return false;
-            if (victory && !captured && rewardAllowed)
-                AddDevelopmentAdOffer(updated, Core.Advertising.AdOpportunity.BattleVictory);
+            bool ordinaryAdBattle = battle != null && Encounter.Node.Trigger != NodeTrigger.Boss && Encounter.Enemy.Kind != MonsterKind.Divine;
+            if (victory && !captured && rewardAllowed && ordinaryAdBattle)
+                AddEarnedAdOffer(updated, Core.Advertising.AdOpportunity.BattleVictory, Math.Max(0, updated.Coins - Progress.Coins), battle);
             if (!endless && victory && (!Encounter.IsTrainer || Encounter.Node.RespawnPolicy != WildRespawnPolicy.Legacy))
                 RecordEncounterRespawn(updated, Encounter);
             if (!TrySave(updated, battleCheckpoint: battle != null))
@@ -1197,6 +1198,7 @@ namespace Aevareth.Adventure
             if (completedBeat != null) _pendingStoryChanges.Add(completedBeat);
             LastBattleProgression = progression.AsReadOnly();
             Encounter = null;
+            if (victory && ordinaryAdBattle) AdBattleCompleted?.Invoke();
             return true;
         }
 

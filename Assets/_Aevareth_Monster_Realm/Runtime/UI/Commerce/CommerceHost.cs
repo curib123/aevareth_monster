@@ -21,6 +21,7 @@ namespace Aevareth.UI
         [SerializeField] private HomeScreen _home;
         [SerializeField] private WorldMapScreen _worldMap;
         [SerializeField] private RectTransform _overlay,_frame;
+        [SerializeField] private AdBannerSlot _adBanner;
         [SerializeField] private GameObject _header,_dock;
         [SerializeField] private Text _coins;
         /// <summary>Optional: the Crystal Wallet is authored alongside the Coin wallet once art exists. Null is safe; the balance simply stays hidden until then.</summary>
@@ -57,6 +58,7 @@ namespace Aevareth.UI
         public bool IsOpen => _overlay!=null&&_overlay.gameObject.activeSelf;
         /// <summary>The visible commerce page, or empty when closed.</summary>
         public string PageName => IsOpen&&_page!=null?_page:string.Empty;
+        public bool AdDetailOpen => InventoryView != null && InventoryView.IsDetailOpen;
         internal bool IsDrawOpen => PageName == DrawPage;
         internal bool IsDrawDetailsOpen => IsDrawOpen && _drawHub != null && _drawHub.HasDetails;
         internal bool IsDrawResultOpen => IsDrawOpen && _drawHub != null && _drawHub.HasResult;
@@ -233,6 +235,8 @@ namespace Aevareth.UI
             SetHomeDrawBackdrop(false);
             _home?.RefreshPresentationModalState();_worldMap?.CommerceClosed();
             if(_returnFocus!=null&&_returnFocus.activeInHierarchy&&EventSystem.current!=null)EventSystem.current.SetSelectedGameObject(_returnFocus);
+            if (_home != null && (_page == "Shop" || _page == "Inventory"))
+                Aevareth.Core.Advertising.AdvertisingService.Instance?.QueueHomeTransition(Aevareth.Core.Advertising.AdTransition.MenuClosed);
         }
         private void SetHomeDrawBackdrop(bool shown)
         {
@@ -256,6 +260,12 @@ namespace Aevareth.UI
         {
             if(_overlay==null)return;var canvas=GetComponent<Canvas>();PortraitResponsiveLayout.GetDisplayBounds(canvas,out var display,out var safe);
             var metrics=PortraitResponsiveLayout.Calculate(_overlay.rect.size,display,safe);PortraitResponsiveLayout.ApplyRoot(_frame,metrics);
+            if (_adBanner != null && _adBanner.ReservedPixels > 0 && _frame != null)
+            {
+                float reserve = _adBanner.ReservedPixels / Mathf.Max(.01f, canvas != null ? canvas.scaleFactor : 1f);
+                _frame.sizeDelta -= new Vector2(0, reserve / Mathf.Max(.01f, _frame.localScale.y));
+                _frame.anchoredPosition += new Vector2(0, reserve * .5f);
+            }
             _lastSize=_overlay.rect.size;_lastSafe=safe;_lastDisplay=display;
             InventoryView?.ApplyLayout();
             FitIdentity();

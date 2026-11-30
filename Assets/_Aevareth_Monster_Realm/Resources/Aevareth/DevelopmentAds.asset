@@ -19,6 +19,7 @@ MonoBehaviour:
   TestMode: 1
   LiveAdsEnabled: 0
   NewPlayerGraceSeconds: 600
+  MinimumSessionSeconds: 180
   MinimumInterstitialSeconds: 240
   MinimumBattlesBetweenInterstitials: 5
   MaximumInterstitialsPerHour: 6

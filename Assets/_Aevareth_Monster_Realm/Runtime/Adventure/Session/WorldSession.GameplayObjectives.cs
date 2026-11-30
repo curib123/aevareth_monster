@@ -76,6 +76,7 @@ namespace Aevareth.Adventure
                     string entitlement = "gameplay-objective/" + WorldProgress.NodeKey(map.Id, objective.Id);
                     if (!ApplyScenarioReward(updated, objective.RewardId, entitlement)) return false;
                     updated.RecordGameplayObjective(map.Id, objective.Id);
+                    AddEarnedAdOffer(updated, Core.Advertising.AdOpportunity.QuestCompletion);
                     changed = any = true;
                 }
             } while (changed);

@@ -104,6 +104,12 @@ namespace Aevareth.UI
         private Color[] _captureRingColors;
 
         public BattleState State => _battle;
+        public bool CanOfferAdBonus => _resolved && !_saveFailed && !_loading && !_busy && !ProgressionPlaying &&
+            !_resultRequiresProgression && _resultSequence == null && _battle != null && _battle.IsOver && _battle.Victory &&
+            !_battle.Captured && _encounter != null && _encounter.Node.Trigger != NodeTrigger.Boss &&
+            _encounter.Enemy.Kind != MonsterKind.Divine && _resultPanel != null && _resultPanel.activeInHierarchy &&
+            !(GetComponent<BattleTutorialController>()?.IsRunning ?? false);
+        private bool _adExitConsidered, _adExitPending;
         public bool ReducedMotion => _cinematicPlayer != null && _cinematicPlayer.ReducedMotion;
 
         /// <summary>Binds the selected world's art to the saved fullscreen painting.</summary>
@@ -1081,7 +1087,7 @@ namespace Aevareth.UI
 
         public void ReturnToMap()
         {
-            if (!isActiveAndEnabled || _loading || _busy || _resultRequiresProgression || ProgressionPlaying ||
+            if (!isActiveAndEnabled || _loading || _busy || _adExitPending || _resultRequiresProgression || ProgressionPlaying ||
                 (_battle != null && !_battle.IsOver)) return;
             if (_saveFailed)
             {
@@ -1094,6 +1100,14 @@ namespace Aevareth.UI
                 }
                 ShowResult();
                 if (_resultRequiresProgression || ProgressionPlaying) return;
+            }
+            if (!_adExitConsidered && CanOfferAdBonus)
+            {
+                _adExitConsidered = true; _adExitPending = true;
+                var ads = Aevareth.Core.Advertising.AdvertisingService.Instance;
+                if (ads != null && ads.TryTransition(Aevareth.Core.Advertising.AdTransition.VictoryExit, true,
+                    () => { _adExitPending = false; ReturnToMap(); })) return;
+                _adExitPending = false;
             }
             if (_battle == null && _encounter != null) _world.CancelEncounter();
             string destination = _battle != null && !_battle.Victory && NeedsFarmRecovery()

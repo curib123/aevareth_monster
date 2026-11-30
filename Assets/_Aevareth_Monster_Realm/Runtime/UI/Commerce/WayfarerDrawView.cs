@@ -74,6 +74,7 @@ namespace Aevareth.UI
         private Coroutine _indicatorPop;
         private Transform _poppingIndicator;
         public bool UsesHomeModal => _usesHomeModal;
+        public bool CanOfferAdBonus => IsPaid && !_drawing && !HasResult && !HasDetails;
         private MonsterArtworkSlot _rewardArtSlot;
         private MonsterArtworkSlot[] _previewArtSlots;
 
@@ -186,7 +187,7 @@ namespace Aevareth.UI
             SettleIndicator();
         }
 
-        private void Refresh()
+        internal void Refresh()
         {
             var quote = _session.GetDrawQuote(_mode, Payment, _starter, _maps, _monsters);
             for (int i = 0; i < _modeIndicators.Length; i++)

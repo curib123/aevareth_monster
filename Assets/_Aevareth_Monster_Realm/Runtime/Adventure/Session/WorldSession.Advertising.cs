@@ -12,15 +12,13 @@ namespace Aevareth.Adventure
         private const string RecoveryDayClaimPrefix = "ads-recovery-day:";
         private void AddDevelopmentAdOffer(WorldProgress updated, AdOpportunity kind)
         {
-            if (!AdsSafety.DevelopmentEnvironment) return;
-            var config = Resources.Load<AdsConfiguration>(AdsConfiguration.ResourcePath);
-            if (config == null) return;
-            int coins = kind == AdOpportunity.BattleVictory ? Math.Min(100, Math.Max(1, config.BattleBonusCoins)) : Math.Min(25, Math.Max(1, config.ChestBonusCoins));
-            updated.RecordCommerceReceipt(AdOfferPrefix + Guid.NewGuid().ToString("N"), ((int)kind) + ":" + coins + ":");
+            AddEarnedAdOffer(updated, kind);
         }
         public string DevelopmentAdOffer(AdOpportunity kind)
         {
             if (!AdsSafety.DevelopmentEnvironment) return null;
+            string current = AdRewardOfferId(kind, Resources.Load<AdsConfiguration>(AdsConfiguration.ResourcePath));
+            if (current != null) return current;
             string recoveryToday = RecoveryOfferPrefix + new DateTime(RecoveryNow, DateTimeKind.Utc).ToString("yyyyMMdd") + ":";
             foreach (var receipt in Progress.CommerceTransactions)
                 if (receipt.Key.StartsWith(AdOfferPrefix, StringComparison.Ordinal) && receipt.Value.StartsWith(((int)kind) + ":", StringComparison.Ordinal) &&
@@ -62,6 +60,7 @@ namespace Aevareth.Adventure
             if (Progress.HasCommerceClaim(offerId)) return true;
             string proofId = "ads-proof:" + impressionId;
             if (Progress.HasCommerceClaim(proofId)) return false;
+            if (definition.StartsWith("ad2:", StringComparison.Ordinal)) return CommitAdReward(offerId, impressionId, AdRewardOffer.Decode(definition));
             var parts = definition.Split(':');
             if (parts.Length != 3 || !int.TryParse(parts[0], out int kind) || !int.TryParse(parts[1], out int value) || value < 1) return false;
             var updated = Progress.Copy();

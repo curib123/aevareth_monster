@@ -662,6 +662,7 @@ namespace Aevareth.UI
             if (_storyDialogue != null && _storyDialogue.CoversInput) return;
             if (_isLoading || IsTravelling || IsFirstJourneyBlocking&&!_battleRecoveryRequired || _encounterRoutine!=null || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput)) return;
             MaybeLater();
+            AdvertisingService.Instance?.QueueHomeTransition();
             Navigate(_homeScenePath);
         }
 

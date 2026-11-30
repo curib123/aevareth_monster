@@ -31,6 +31,7 @@ namespace Aevareth.Core.Advertising
         public bool Busy { get; private set; }
         public string Status { get; private set; } = "Disabled or waiting for tester initialization";
         public event Action Changed;
+        public event Action<AdEvent> AcceptedEvent;
         public bool IsMock => _provider.IsMock;
         private readonly struct PendingReward
         {
@@ -95,6 +96,7 @@ namespace Aevareth.Core.Advertising
                 _clock() - _lastInterstitial < Math.Max(30, _config.InterstitialCooldownSeconds)) return false;
             return Show(AdFormat.Interstitial);
         }
+        public bool ShowScheduledInterstitial(bool eligible) => eligible && Available(AdFormat.Interstitial) && Show(AdFormat.Interstitial);
         private bool Show(AdFormat format, Action<string> completion = null)
         {
             Busy = true; _ready[(int)format] = false; _requestId = Guid.NewGuid().ToString("N");
@@ -144,6 +146,7 @@ namespace Aevareth.Core.Advertising
         private void OnEvent(AdEvent e)
         {
             if (_disposed || !_enabled) return;
+            if (e.Format == AdFormat.Banner) return;
             int i = (int)e.Format;
             switch (e.Signal)
             {
@@ -156,26 +159,35 @@ namespace Aevareth.Core.Advertising
                     _initializing = false;
                     if (++_initAttempts <= _config.MaximumRetries) _initRetryAt = Backoff(_initAttempts);
                     break;
-                case AdSignal.Loaded: _loading[i] = false; _ready[i] = true; _attempts[i] = 0; _retryAt[i] = double.PositiveInfinity; break;
+                case AdSignal.Loaded:
+                    if (!_loading[i]) return;
+                    _loading[i] = false; _ready[i] = true; _attempts[i] = 0; _retryAt[i] = double.PositiveInfinity; break;
                 case AdSignal.LoadFailed:
                     if (!_loading[i]) return;
                     _loading[i] = _ready[i] = false;
                     if (++_attempts[i] <= _config.MaximumRetries) _retryAt[i] = Backoff(_attempts[i]);
                     break;
                 default:
-                    if (e.Signal == AdSignal.Rewarded && e.Format == AdFormat.Rewarded &&
-                        !string.IsNullOrEmpty(e.RequestId) && _completions.TryGetValue(e.RequestId, out var pending))
+                    if (e.Signal == AdSignal.Rewarded)
                     {
+                        if (e.Format != AdFormat.Rewarded || string.IsNullOrEmpty(e.RequestId) ||
+                            !_completions.TryGetValue(e.RequestId, out var pending)) return;
                         _completions.Remove(e.RequestId);
                         if (e.RequestId != _requestId) _provider.ForgetRequest(e.RequestId);
-                        if (_clock() < pending.ExpiresAt) pending.Complete.Invoke(e.RequestId);
+                        if (_clock() >= pending.ExpiresAt) return;
+                        pending.Complete.Invoke(e.RequestId);
+                        AcceptedEvent?.Invoke(e); Notify(); return;
                     }
                     if (e.Signal == AdSignal.DisplayFailed && e.Format == AdFormat.Rewarded &&
                         !string.IsNullOrEmpty(e.RequestId) && _completions.Remove(e.RequestId))
                         _provider.ForgetRequest(e.RequestId);
                     if (string.IsNullOrEmpty(_requestId) || e.RequestId != _requestId || e.Format != _showFormat) return;
-                    if (e.Signal == AdSignal.Displayed && e.Format == AdFormat.Interstitial && !_displayed)
-                    { _displayed = true; _lastInterstitial = _clock(); _interstitialCount++; }
+                    if (e.Signal == AdSignal.Displayed)
+                    {
+                        if (_displayed) return;
+                        _displayed = true;
+                        if (e.Format == AdFormat.Interstitial) { _lastInterstitial = _clock(); _interstitialCount++; }
+                    }
                     if (e.Signal == AdSignal.Closed || e.Signal == AdSignal.DisplayFailed)
                     {
                         Busy = false; _requestId = null;
@@ -186,13 +198,14 @@ namespace Aevareth.Core.Advertising
                     }
                     break;
             }
-            Status = e.Signal + (string.IsNullOrEmpty(e.Detail) ? "" : ": " + e.Detail); Notify();
+            Status = e.Signal + (string.IsNullOrEmpty(e.Detail) ? "" : ": " + e.Detail);
+            AcceptedEvent?.Invoke(e); Notify();
         }
         private void Notify() => Changed?.Invoke();
         public void Dispose()
         {
             if (_disposed) return;
-            _disposed = true; _provider.Event -= OnEvent; _provider.Dispose(); _completions.Clear(); Changed = null;
+            _disposed = true; _provider.Event -= OnEvent; _provider.Dispose(); _completions.Clear(); Changed = null; AcceptedEvent = null;
             Busy = false; Initialized = false;
         }
     }

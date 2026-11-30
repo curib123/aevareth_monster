@@ -117,6 +117,7 @@ namespace Aevareth.UI
 
         private void LateUpdate()
         {
+            Aevareth.Core.Advertising.AdvertisingService.Instance?.HomeReady(this);
             if (_progression == null || _progression.IsPlaying) return;
             if (_progression.gameObject.activeSelf)
             {

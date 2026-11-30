@@ -32,6 +32,7 @@ namespace Aevareth.Tests.PlayMode
         private const float SceneLoadTimeoutSeconds = 180f;
         private JourneyProfileFileScope _profileFiles;
         private JourneyProfileFileScope _worldFiles;
+        private AdTestStorageScope _adFiles;
         private BackgroundInputScope _inputScope;
         private Mouse _mouse;
         private Keyboard _keyboard;
@@ -54,6 +55,7 @@ namespace Aevareth.Tests.PlayMode
                 // Each scope preserves the original document and existing store backups independently.
                 _profileFiles = new JourneyProfileFileScope(ProfilePath);
                 _worldFiles = new JourneyProfileFileScope(WorldPath);
+                _adFiles = new AdTestStorageScope();
                 new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer", "flampio", "Aelia", 21, JourneyOnboardingStage.Complete));
                 _inputScope = new BackgroundInputScope();
                 _mouse = InputSystem.AddDevice<Mouse>();
@@ -2556,6 +2558,8 @@ namespace Aevareth.Tests.PlayMode
                 _worldFiles = null;
                 _profileFiles?.Dispose();
                 _profileFiles = null;
+                _adFiles?.Dispose();
+                _adFiles = null;
             }
         }
 

@@ -23,6 +23,7 @@ namespace Aevareth.Core.Advertising
         public bool LiveAdsEnabled;
         [Header("Adaptive frequency (active gameplay, seconds)")]
         [Min(600)] public float NewPlayerGraceSeconds = 600;
+        [Min(120)] public float MinimumSessionSeconds = 180;
         [Min(240)] public float MinimumInterstitialSeconds = 240;
         [Min(5)] public int MinimumBattlesBetweenInterstitials = 5;
         [Range(0, 6)] public int MaximumInterstitialsPerHour = 6;

@@ -49,6 +49,8 @@ namespace Aevareth.Adventure
             foreach (string id in reward.WorldCompletions ?? Array.Empty<string>()) updated.CompleteScenarioWorld(id);
             foreach (string id in reward.CaptureOpportunities ?? Array.Empty<string>()) updated.GrantScenarioCaptureOpportunity(id);
             updated.ClaimCommerce(claim);
+            if (entitlement.StartsWith("quest:", StringComparison.Ordinal) && entitlement.EndsWith("/complete", StringComparison.Ordinal))
+                AddEarnedAdOffer(updated, Core.Advertising.AdOpportunity.QuestCompletion);
             return true;
         }
 

@@ -16,11 +16,14 @@ namespace Aevareth.Tests.PlayMode
     {
         private GameObject _root;
         private AdsConfiguration _configuration;
+        private AdTestStorageScope _storage;
+        [SetUp] public void Setup() { _storage = new AdTestStorageScope(); }
         [UnityTearDown] public IEnumerator Cleanup()
         {
             if (_root != null) Object.Destroy(_root);
             if (_configuration != null) Object.Destroy(_configuration);
             yield return null;
+            _storage?.Dispose(); _storage = null;
         }
         [UnityTest] public IEnumerator AuthoredServiceSurvivesSceneChangesAndCleansUpCallbacks()
         {

@@ -49,11 +49,11 @@ namespace Aevareth.Core.Advertising
             }
             else Advertisement.Load(Unit(format), new LoadListener(this, format, generation));
         }
-        private void Loaded(AdFormat format, int generation, bool success)
+        private void Loaded(AdFormat format, int generation, bool success, string detail = "")
         {
             if (_disposed || generation != _loads[(int)format]) return;
             _ready[(int)format] = success;
-            Emit(success ? AdSignal.Loaded : AdSignal.LoadFailed, format);
+            Emit(success ? AdSignal.Loaded : AdSignal.LoadFailed, format, detail: detail);
         }
         public bool IsReady(AdFormat format) => !_disposed && _initialized && _config.TestMode && !_config.LiveAdsEnabled &&
             !Advertisement.isShowing && _ready[(int)format];
@@ -69,9 +69,9 @@ namespace Aevareth.Core.Advertising
                 });
             else Advertisement.Show(Unit(format), new ShowListener(this, format, requestId));
         }
-        private void Signal(string id, AdFormat format, AdSignal signal)
-        { if (!_disposed && _requests.Contains(id)) Emit(signal, format, id); }
-        public void HideBanner() { if (_initialized && !_disposed) Advertisement.Banner.Hide(); }
+        private void Signal(string id, AdFormat format, AdSignal signal, string detail = "")
+        { if (!_disposed && _requests.Contains(id)) Emit(signal, format, id, detail); }
+        public void HideBanner() { if (_initialized && !_disposed) { Advertisement.Banner.Hide(); _ready[(int)AdFormat.Banner] = Advertisement.Banner.isLoaded; } }
         public void ForgetRequest(string requestId) { _requests.Remove(requestId); }
         public void LaunchTestSuite() { } // The direct SDK has no LevelPlay integration suite.
         private void Emit(AdSignal signal, AdFormat format = AdFormat.Rewarded, string id = "", string detail = "")
@@ -88,7 +88,7 @@ namespace Aevareth.Core.Advertising
             public LoadListener(UnityAdsProvider host, AdFormat format, int generation) { _host = host; _format = format; _generation = generation; }
             public void OnUnityAdsAdLoaded(string unit) { if (unit == _host.Unit(_format)) _host.Loaded(_format, _generation, true); }
             public void OnUnityAdsFailedToLoad(string unit, UnityAdsLoadError error, string message)
-            { if (unit == _host.Unit(_format)) _host.Loaded(_format, _generation, false); }
+            { if (unit == _host.Unit(_format)) _host.Loaded(_format, _generation, false, error.ToString()); }
         }
         private sealed class ShowListener : IUnityAdsShowListener
         {
@@ -97,7 +97,7 @@ namespace Aevareth.Core.Advertising
             public void OnUnityAdsShowStart(string unit) { if (unit == _host.Unit(_format)) _host.Signal(_id, _format, AdSignal.Displayed); }
             public void OnUnityAdsShowClick(string unit) { }
             public void OnUnityAdsShowFailure(string unit, UnityAdsShowError error, string message)
-            { if (unit == _host.Unit(_format)) { _host.Signal(_id, _format, AdSignal.DisplayFailed); _host.ForgetRequest(_id); } }
+            { if (unit == _host.Unit(_format)) { _host.Signal(_id, _format, AdSignal.DisplayFailed, error.ToString()); _host.ForgetRequest(_id); } }
             public void OnUnityAdsShowComplete(string unit, UnityAdsShowCompletionState state)
             {
                 if (unit != _host.Unit(_format)) return;
