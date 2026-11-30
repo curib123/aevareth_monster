@@ -123,15 +123,15 @@
  "platform_walking_edge_y_from_top": 250.0,
  "terrain_walking_edge_y_from_top": 134.0,
  "battle": {
-  "width": 941,
-  "height": 1672,
+  "width": 1086,
+  "height": 1448,
   "player_contact_from_top": {
-   "x": 282.0,
-   "y": 1321.0
+   "x": 309.51,
+   "y": 1172.88
   },
   "enemy_contact_from_top": {
-   "x": 649.0,
-   "y": 853.0
+   "x": 803.64,
+   "y": 738.48
   }
  }
 }

@@ -184,3 +184,5 @@ Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/nav_art_sleep.p
 # Battle action replacements share the Home artwork style and retain their existing sprite GUIDs.
 Assets/_Aevareth_Monster_Realm/Art/UI/Battle/battle_action_retreat_icon.png -filter -diff -merge -text
 Assets/_Aevareth_Monster_Realm/Art/UI/Battle/battle_action_switch_icon.png -filter -diff -merge -text
+Assets/_Aevareth_Monster_Realm/Art/Battle/V3/*.png filter=lfs diff=lfs merge=lfs -text
+Assets/_Aevareth_Monster_Realm/Art/Battle/water-battle.png filter=lfs diff=lfs merge=lfs -text

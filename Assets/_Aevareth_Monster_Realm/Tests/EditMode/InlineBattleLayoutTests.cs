@@ -144,7 +144,7 @@ namespace Aevareth.Tests.EditMode
         [TestCase("umbral-hollow")]
         [TestCase("venomfen-marsh")]
         [TestCase("astral-reverie")]
-        public void ArenasUseTheirSavedGroundContactsForMonstersAndShadows(string world)
+        public void LegacyArenaCoordinatesRemainAvailableForMonstersAndShadows(string world)
         {
             var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
             try
@@ -165,8 +165,13 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(playerGround.x,Is.InRange(0f,1080f)); Assert.That(playerGround.y,Is.InRange(0f,1920f));
                 Assert.That(enemyGround.x,Is.InRange(0f,1080f)); Assert.That(enemyGround.y,Is.InRange(0f,1920f));
                 Assert.That(enemyGround.y,Is.GreaterThan(playerGround.y),world+" must place the enemy farther into the scene.");
-                // Exercise the retained painting-specific anchors independently of the active reference composition.
-                var legacy=new SerializedObject(stage);legacy.FindProperty("_referenceComposition").boolValue=false;legacy.ApplyModifiedPropertiesWithoutUndo();
+                // Exercise raw arena-coordinate compatibility independently of the current painted projection.
+                var legacy=new SerializedObject(stage);
+                legacy.FindProperty("_referenceComposition").boolValue=false;
+                var legacyAnchors=legacy.FindProperty("_elementGroundAnchors");
+                for(int i=0;i<legacyAnchors.arraySize;i++)
+                    legacyAnchors.GetArrayElementAtIndex(i).FindPropertyRelative("PaintingContacts").boolValue=false;
+                legacy.ApplyModifiedPropertiesWithoutUndo();
                 stage.Configure(map,map.EncounterPool[0],map.EncounterPool[0]);
                 var images=stage.GetComponentsInChildren<Image>(true);
                 var player=images.Single(i=>i.name=="Player Back Art");

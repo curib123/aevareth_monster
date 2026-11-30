@@ -189,7 +189,7 @@ namespace Aevareth.Tests.EditMode
         public void NewWorldUsesAnExistingCalmMusicCue(string id, string cue) => Assert.That(MusicContextResolver.WorldCue(id), Is.EqualTo(cue));
 
         [Test]
-        public void BattleContactsUseTheDeliveredPaintingMeasurements()
+        public void BattleContactsUseTheReferenceLandingSurfaces()
         {
             var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
             try
@@ -202,8 +202,10 @@ namespace Aevareth.Tests.EditMode
                     var anchor = Enumerable.Range(0, anchors.arraySize).Select(index => anchors.GetArrayElementAtIndex(index)).Single(item => item.FindPropertyRelative("Element").intValue == element);
                     var measured = PlatformerWorldArtImport.ReadAdditionalLayout(NewIds[i]).battle;
                     var size = new Vector2(measured.width, measured.height);
-                    Assert.That(anchor.FindPropertyRelative("Player").vector2Value, Is.EqualTo(BattleStageLayout.PaintingContact(measured.player_contact_from_top, size)));
-                    Assert.That(anchor.FindPropertyRelative("Enemy").vector2Value, Is.EqualTo(BattleStageLayout.PaintingContact(measured.enemy_contact_from_top, size)));
+                    Assert.That(Vector2.Distance(anchor.FindPropertyRelative("Player").vector2Value,
+                        BattleStageLayout.PaintingContact(measured.player_contact_from_top, size)), Is.LessThan(.001f));
+                    Assert.That(Vector2.Distance(anchor.FindPropertyRelative("Enemy").vector2Value,
+                        BattleStageLayout.PaintingContact(measured.enemy_contact_from_top, size)), Is.LessThan(.001f));
                     Assert.That(anchor.FindPropertyRelative("PaintingContacts").boolValue, Is.True);
                 }
             }

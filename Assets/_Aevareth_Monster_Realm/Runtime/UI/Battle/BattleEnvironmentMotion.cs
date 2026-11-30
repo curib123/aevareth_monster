@@ -81,7 +81,11 @@ namespace Aevareth.UI
         {
             if (!(PaintingTransform?.parent is RectTransform canvas)) return;
             Vector3 deckEdge = content.TransformPoint(content.rect.min + Vector2.up * deckHeight);
-            float bottom = Mathf.InverseLerp(canvas.rect.yMin, canvas.rect.yMax, canvas.InverseTransformPoint(deckEdge).y);
+            Vector3 farEdge = content.TransformPoint(new Vector2(content.rect.xMax, content.rect.yMax));
+            Vector3 lower = canvas.InverseTransformPoint(deckEdge), upper = canvas.InverseTransformPoint(farEdge);
+            float bottom = Mathf.InverseLerp(canvas.rect.yMin, canvas.rect.yMax, lower.y);
+            float left = Mathf.InverseLerp(canvas.rect.xMin, canvas.rect.xMax, lower.x);
+            float right = Mathf.InverseLerp(canvas.rect.xMin, canvas.rect.xMax, upper.x);
             FitPlane(_backdrop);
             FitPlane(_midground);
             FitPlane(_background);
@@ -91,8 +95,9 @@ namespace Aevareth.UI
             {
                 if (plane == null) return;
                 var rect = (RectTransform)plane.transform;
-                rect.anchorMin = new Vector2(0f, bottom);
-                rect.anchorMax = Vector2.one;
+                // Keep the painted landing surfaces inside the portrait battlefield on wide displays.
+                rect.anchorMin = new Vector2(left, bottom);
+                rect.anchorMax = new Vector2(right, 1f);
                 rect.offsetMin = rect.offsetMax = Vector2.zero;
             }
         }
