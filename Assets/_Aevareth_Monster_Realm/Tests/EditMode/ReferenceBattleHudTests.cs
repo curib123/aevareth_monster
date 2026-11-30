@@ -999,7 +999,8 @@ namespace Aevareth.Tests.EditMode
                 var screen = stage.GetComponent<BattleScreen>();
                 screen.PreparePresentation(AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset"));
                 var background = (Image)new SerializedObject(screen).FindProperty("_background").objectReferenceValue;
-                Assert.That(background.rectTransform.rect.width, Is.GreaterThanOrEqualTo(displayWidth - .1f));
+                // Wide displays keep the painting inside the portrait battlefield so painted contacts stay on screen.
+                Assert.That(background.rectTransform.rect.width, Is.EqualTo(width).Within(.1f));
                 var content = (RectTransform)stage.transform.Find("Portrait Content");
                 AssertStageBindings(stage, content);
                 var maps = RealmAdventureCatalog.Load().Worlds.Where(map => map != null && map.BattleArt != null).ToArray();
@@ -1058,8 +1059,9 @@ namespace Aevareth.Tests.EditMode
                         string label = map.Id + "/" + (nearFinal ? "near-final" : "far-final") + "/" + name;
                         bool isFinal = (name == "Player Back Art") == nearFinal;
                         AssertIdleBounds(stage, content, art, visible, isFinal, lower, upper, label);
-                        Assert.That(art.rectTransform.anchoredPosition,
-                            Is.EqualTo(name == "Enemy Front Art" ? stage.EnemyGround : stage.PlayerGround), label);
+                        // Painted contacts come from transform math, so compare within a sub-pixel tolerance.
+                        Assert.That(Vector2.Distance(art.rectTransform.anchoredPosition,
+                            name == "Enemy Front Art" ? stage.EnemyGround : stage.PlayerGround), Is.LessThan(.001f), label);
                     }
                     AssertImpactPoses(stage, content, lower, upper);
                 }
@@ -1202,6 +1204,8 @@ namespace Aevareth.Tests.EditMode
             // never activates that driver; geometry assertions need a non-singular world canvas.
             var canvas=stage.GetComponent<Canvas>();canvas.renderMode=RenderMode.WorldSpace;
             var rect=(RectTransform)canvas.transform;rect.localScale=Vector3.one;rect.localPosition=Vector3.zero;rect.sizeDelta=new Vector2(width,height);
+            // The saved content keeps a stale driven transform; painting planes follow its real footprint, so apply the production layout.
+            stage.GetComponent<PortraitFrame>().ApplyLayout();
         }
 
         private static void AssertStageBindings(BattleStageLayout stage, RectTransform content)
