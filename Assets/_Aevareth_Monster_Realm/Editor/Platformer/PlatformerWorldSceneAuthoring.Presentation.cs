@@ -241,7 +241,7 @@ namespace Aevareth.Editor
                 string selected = trainer || npc ? characterSprite : node.Trigger == NodeTrigger.Portal ? "Landmark" :
                     node.Trigger == NodeTrigger.None && string.IsNullOrWhiteSpace(speaker) ? "Decoration" : null;
                 if (selected == null) continue;
-                Sprite sprite = sprites[selected];
+                Sprite sprite = trainer ? TrainerCharacterSprite(map, node, speaker) : sprites[selected];
                 art.GetComponent<SpriteRenderer>().sprite = sprite;
                 art.GetComponent<SpriteRenderer>().color = Color.white;
                 var artwork = art.parent;artwork.localScale = Vector3.one;artwork.localPosition = Vector3.zero;

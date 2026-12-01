@@ -626,11 +626,11 @@ namespace Aevareth.Editor
             MonsterDefinition monster = node.Trigger == NodeTrigger.Wild ? node.FixedMonster ??
                 (node.WildPool ?? Array.Empty<MonsterDefinition>()).FirstOrDefault(item => item != null) ??
                 (map.EncounterPool ?? Array.Empty<MonsterDefinition>()).FirstOrDefault(item => item != null) :
-                node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Boss ? node.TrainerMonster ?? node.TrainerTeam?.FirstOrDefault()?.Monster : null;
+                node.Trigger == NodeTrigger.Boss ? node.TrainerMonster ?? node.TrainerTeam?.FirstOrDefault()?.Monster : null;
             bool treasure = node.Trigger == NodeTrigger.Treasure;
             bool portal = node.Trigger == NodeTrigger.Portal;
             bool marker = monster == null && !treasure && !portal && string.IsNullOrWhiteSpace(speaker) && node.Trigger == NodeTrigger.None;
-            Sprite sprite = monster != null ? (node.GuaranteedWildEvolutionStage > 0
+            Sprite sprite = node.Trigger == NodeTrigger.Trainer ? TrainerCharacterSprite(map, node, speaker) : monster != null ? (node.GuaranteedWildEvolutionStage > 0
                 ? monster.GetFrontForStage(node.GuaranteedWildEvolutionStage) : monster.GetFrontForLevel(node.Level)) : treasure ?
                 AssetDatabase.LoadAllAssetsAtPath(CampaignRoot + "Art/UI/Adventure/V2/verdant-platformer-chest.png").OfType<Sprite>().FirstOrDefault() :
                 portal || marker ? AssetDatabase.LoadAssetAtPath<Sprite>(CampaignRoot + "Art/Worlds/Platformer/Verdant Reach/" + (portal ? "verdant-passage.png" : "fernbrook-waymarker.png")) : CampaignNpcSprite(speaker);
@@ -642,7 +642,7 @@ namespace Aevareth.Editor
             var sizing = monster != null ? MonsterStageSizing.Load() : null;
             if (sizing != null) visible = sizing.VisibleBounds(sprite, visible);
             Vector2 contact = sizing != null ? sizing.GroundContact(sprite, visible) : new Vector2(visible.center.x, visible.yMin);
-            Bounds bounds = sprite.bounds;float height = monster != null ? 2.1f : portal ? 2.4f : treasure ? 1.2f : marker ? 1f : 1.8f;
+            Bounds bounds = sprite.bounds;float height = monster != null ? 2.1f : node.Trigger == NodeTrigger.Trainer ? 1.9f : portal ? 2.4f : treasure ? 1.2f : marker ? 1f : 1.8f;
             float scale = height / Mathf.Max(.01f, bounds.size.y * visible.height);artRoot.transform.localScale = Vector3.one * scale;
             artRoot.transform.localPosition = new Vector3(-(bounds.min.x + bounds.size.x * contact.x) * scale,
                 -(bounds.min.y + bounds.size.y * contact.y) * scale, 0f);

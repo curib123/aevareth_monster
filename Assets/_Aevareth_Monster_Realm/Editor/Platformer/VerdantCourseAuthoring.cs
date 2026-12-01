@@ -1060,10 +1060,11 @@ namespace Aevareth.Editor
                 {
                     var node = Array.Find(map.Nodes, n => n != null && n.Id == ids[i]);
                     var monster = node?.TrainerMonster != null ? node.TrainerMonster : node?.WildPool != null && node.WildPool.Length > 0 ? node.WildPool[0] : null;
-                    if (monster?.Front == null) throw new InvalidOperationException("The monster artwork is missing at " + ids[i]);
-                    float scale = (i == 13 ? 2.2f : 1.6f) / monster.Front.bounds.size.y;
-                    Scenery(names[i] + " Companion", course.transform, monster.Front,
-                        new Vector3(positions[i] + .6f, ground + monster.Front.bounds.extents.y * scale, 0f), new Vector3(scale, scale, 1f), 3);
+                    var sprite = node?.Trigger == NodeTrigger.Trainer ? PlatformerWorldSceneAuthoring.TrainerCharacterSprite(map, node, node.Speaker) : monster?.Front;
+                    if (sprite == null) throw new InvalidOperationException("The encounter artwork is missing at " + ids[i]);
+                    float scale = (node.Trigger == NodeTrigger.Trainer ? 1.9f : i == 13 ? 2.2f : 1.6f) / sprite.bounds.size.y;
+                    Scenery(names[i] + (node.Trigger == NodeTrigger.Trainer ? " Trainer" : " Companion"), course.transform, sprite,
+                        new Vector3(positions[i] + .6f, ground + sprite.bounds.extents.y * scale, 0f), new Vector3(scale, scale, 1f), 3);
                 }
             }
             view.ApplyModifiedPropertiesWithoutUndo();
