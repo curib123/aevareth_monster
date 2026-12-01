@@ -1,5 +1,23 @@
 # Adaptive advertising implementation report
 
+## Production integration follow-up, 2026-12-02
+
+Work started on main `64a0b92ba`. The user confirmed the existing Android Game ID `800460123` and `BP_Rewarded_Android`, `BP_Interstitial_Android`, `BP_Banner_Android` units for production. The saved asset now selects live release delivery. Editor mocks and Android Development Builds always use test ads, regardless of that release selection. Disabling test delivery leaves development ads off; it never falls back to live delivery. Existing Inspector flags switch modes without source edits.
+
+The persistent service prepares ads automatically at the first safe point after onboarding/tutorials. Release builds now include the official provider, supplemental reward transactions and durable receipt recovery, which were previously gated to development. Explicit privacy choices remain respected; unresolved choices leave Unity's consent mechanism in control. The adapter snapshots its initialized Game ID, effective test mode and distinct units, rejects mutated configuration, and retains original callback/request correlation. No live ad request was made during this work.
+
+The explicit Editor authoring command removed Home's player-facing diagnostic hierarchy and no longer recreates it. Build processing strips diagnostic roots from all builds; the retained marker disables old diagnostic roots at runtime. The compatibility script keeps its GUID and has an obsolete label and documented retention condition. The structural comparison removed exactly 279 diagnostic objects, retained 18,353 original objects, and found only the two expected retained-record changes: the removed root's parent binding and Home's old diagnostic reference. All other retained serialized values/references and all existing configuration IDs, placement rewards and frequency tuning are preserved.
+
+Final focused native tests passed **91/91 EditMode** and **9/9 PlayMode** checks. Coverage includes the development/release mode matrix and disabled-test case, SDK identity and callback matching, duplicate/skipped/failed rewards, durable recovery, limits/cooldowns, banner safety, authored bindings, automatic Home preparation without diagnostic controls, optional Shop rewards and the shared weekly Draw Ticket. PlayMode uses pointer input and produced a runtime Home camera capture. Both test logs contain zero compile errors and zero unexpected exceptions; the recorded batch licensing and Windows Application Control/Burst messages remain environmental.
+
+Native camera fixtures generated 21 images of Home, Shop, Inventory, Draw, periodic Rewards, Victory and the reserved banner footer at 540x960, 540x1200 and 660x880. Representative images across all three shapes and the runtime Home capture were visually inspected: optional actions fit beside regular controls and the mock banner keeps navigation clear. These are Editor presentation fixtures, not SDK impressions or device evidence.
+
+Android release and development player script compilations succeeded with 30 assemblies each. The production changes do not change packages, native dependencies, Gradle configuration, game save formats or regular economy. The earlier APK documented below predates this follow-up. No new APK packaging result, full-repository suite result or physical-device result is claimed for this follow-up. No Android device is attached: dashboard overrides, real SDK test/live fill and physical banner placement remain unverified.
+
+Local follow-up evidence is under `Logs/AdsProduction-20261202/`, with compiled assemblies and saved-screen fixtures under `Logs/AdsValidation/`. Each native run uses a fresh explicit `AEVARETH_TEST_SESSION`, preserving production save locations and preference keys.
+
+## Earlier adaptive implementation, 2026-12-01
+
 Date: 2026-12-01, Asia/Manila. Unity 6000.5.6f1, current checkout. Work began from main `b78c27037`; SDK/configuration commit `e744f4119`. No live advertisement was requested.
 
 ## Audit and preserved authority

@@ -17,43 +17,34 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
 #if UNITY_EDITOR
-        [UnityTest]
-        public IEnumerator DevelopmentAdsPanelBlocksHomeActionsAndSavesOnlyCompletedOptionalRewards()
+        [UnityTest, Timeout(300000)]
+        public IEnumerator HomeAutomaticallyPreparesTestAdsWithoutPlayerFacingDiagnostics()
         {
             SeedHomeTutorial(HomeTutorialStatus.Completed);
-            File.WriteAllText(WorldPath, "{\"version\":15,\"coins\":10,\"commerceTransactions\":[{\"id\":\"ads-offer:panel-victory\",\"operation\":\"0:15:\"}]}");
+            File.WriteAllText(WorldPath, "{\"version\":15,\"coins\":100}");
             var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/Core/AppRoot.prefab");
             Assert.That(prefab, Is.Not.Null);
             Object.Instantiate(prefab);
             yield return LoadScene(HomePath);
-            yield return WaitFor(() => !HomeTutorialController.IsRunning && !GildedLoadingScreen.IsVisible, "Home is idle before ad tests.");
-            var panel = Object.FindAnyObjectByType<AdsTestPanel>();
+            yield return WaitFor(() => !HomeTutorialController.IsRunning && !GildedLoadingScreen.IsVisible &&
+                AdvertisingService.Instance != null && AdvertisingService.Instance.CanOfferReward, "Home prepares optional test ads automatically.");
             var home = Object.FindAnyObjectByType<HomeScreen>();
             var service = AdvertisingService.Instance;
-            Assert.That(panel, Is.Not.Null); Assert.That(service.Controller.IsMock, Is.True);
-            Assert.That(service.Controller.Initialized, Is.False, "Home never initializes ads automatically.");
-            panel.Open(); yield return null;
-            Assert.That(panel.IsOpen, Is.True); Assert.That(home.IsCollectionOpen, Is.True);
-            Assert.That(home.CanOpenPresentationSettings, Is.False);
-            service.InitializeForTester(false, default);
-            var buttons = panel.GetComponentsInChildren<Button>(true);
-            var bonus = buttons.Single(button => button.name == "Victory bonus");
-            service.SetMockOutcome(MockAdOutcome.Skipped);
-            service.Controller.Load(AdFormat.Rewarded);
-            bonus.onClick.Invoke(); yield return null;
-            Assert.That(AppRoot.Instance.World.Progress.Coins, Is.EqualTo(10));
-            Assert.That(AppRoot.Instance.World.DevelopmentAdOffer(AdOpportunity.BattleVictory), Is.Not.Null);
-            service.SetMockOutcome(MockAdOutcome.Completed);
-            service.Controller.Load(AdFormat.Rewarded);
-            bonus.onClick.Invoke(); yield return null;
-            Assert.That(AppRoot.Instance.World.Progress.Coins, Is.EqualTo(25));
-            Assert.That(new WorldSession(WorldPath).Progress.Coins, Is.EqualTo(25));
-            Assert.That(AppRoot.Instance.World.DevelopmentAdOffer(AdOpportunity.BattleVictory), Is.Null);
-            bonus.onClick.Invoke();
-            Assert.That(AppRoot.Instance.World.Progress.Coins, Is.EqualTo(25));
-            Assert.That(service.PendingReward, Is.False);
-            panel.Close(); yield return null;
-            Assert.That(home.IsCollectionOpen, Is.False); Assert.That(home.CanOpenPresentationSettings, Is.True);
+            Assert.That(service.Controller.IsMock && service.Controller.Initialized, Is.True);
+            Assert.That(home.GetComponentInChildren<AdsTestPanel>(true), Is.Null);
+            Assert.That(home.GetComponentInChildren<DevelopmentAdsOnly>(true), Is.Null);
+            Assert.That(home.GetComponentsInChildren<Button>(true).Any(button => button.name.Contains("Ads Test")), Is.False);
+            Assert.That(home.CanOpenPresentationSettings, Is.True);
+            int coins = AppRoot.Instance.World.Progress.Coins;
+            yield return CaptureHome("Logs/AdsProduction-20261202/Runtime", "home-no-test-controls");
+            var host = home.GetComponent<CommerceHost>();
+            host.OpenShop(); yield return null;
+            var offer = host.InventoryView.GetComponentsInChildren<AdRewardButton>(true).Single();
+            offer.Refresh();
+            Assert.That(offer.GetComponentsInChildren<Button>(true).Single().gameObject.activeInHierarchy, Is.True);
+            Assert.That(AppRoot.Instance.World.Progress.Coins, Is.EqualTo(coins), "Initialization and offers never grant rewards automatically.");
+            Assert.That(service.Controller.Busy, Is.False, "Opening a shop never forces a fullscreen ad.");
+            host.Close();
         }
 #endif
         [UnityTest, Timeout(600000)]

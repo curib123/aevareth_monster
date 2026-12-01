@@ -1,6 +1,13 @@
 {
   "obsolete": [
     {
+      "asset": "Runtime/UI/Advertising/AdsTestPanel.cs",
+      "guid": "27b3c6c5353b94845917c150bbce2482",
+      "replacement": "Runtime/Core/Advertising/AdvertisingService.cs",
+      "reason": "Automatic advertising initialization and normal optional reward actions replace the player-facing diagnostic sheet.",
+      "retainedFor": "Compatibility with older authored diagnostic scenes until those external references are migrated. No shipping scene or authoring command may instantiate this sheet."
+    },
+    {
       "asset": "Runtime/Core/Advertising/LevelPlayTestAdProvider.cs",
       "guid": "2d251bb371d7dbe4c9d2a242aa97615a",
       "replacement": "Runtime/Core/Advertising/UnityAdsProvider.cs",

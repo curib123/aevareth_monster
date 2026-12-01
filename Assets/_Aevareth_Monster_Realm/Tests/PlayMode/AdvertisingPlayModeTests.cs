@@ -33,6 +33,7 @@ namespace Aevareth.Tests.PlayMode
             _root.AddComponent<AppRoot>();
             var service = _root.AddComponent<AdvertisingService>();
             _configuration = ScriptableObject.CreateInstance<AdsConfiguration>();
+            _configuration.EnableNetworkTests = true;
             typeof(AdvertisingService).GetField("_configuration", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(service, _configuration);
             _root.SetActive(true); yield return null;
             service.InitializeForTester(false, default);

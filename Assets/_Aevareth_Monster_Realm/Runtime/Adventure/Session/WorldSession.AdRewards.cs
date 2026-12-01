@@ -64,7 +64,7 @@ namespace Aevareth.Adventure
         }
         public string AdRewardOfferId(AdOpportunity kind, AdsConfiguration config)
         {
-            if (!AdsSafety.DevelopmentEnvironment || !AdPeriod(Progress, out var now, out long day, out long week) ||
+            if (!AdsSafety.SupportedEnvironment || !AdPeriod(Progress, out var now, out long day, out long week) ||
                 !AdLimits(Progress, kind, config, day, week, now.Ticks)) return null;
             return _adOpenOffers[(int)kind];
         }
@@ -73,7 +73,7 @@ namespace Aevareth.Adventure
 
         private void AddEarnedAdOffer(WorldProgress state, AdOpportunity kind, int earnedCoins = 0, BattleState battle = null)
         {
-            if (!AdsSafety.DevelopmentEnvironment) return;
+            if (!AdsSafety.SupportedEnvironment) return;
             var config = Resources.Load<AdsConfiguration>(AdsConfiguration.ResourcePath);
             var rule = AdPlacementRegistry.Find(config, kind);
             if (rule == null || !AdPeriod(state, out var now, out long day, out long week) || !AdLimits(state, kind, config, day, week, now.Ticks)) return;
@@ -106,7 +106,7 @@ namespace Aevareth.Adventure
         public bool TryPrepareAdReward(AdOpportunity kind, AdsConfiguration config, MonsterDefinition monster, out string id)
         {
             id = null;
-            if (!AdsSafety.DevelopmentEnvironment || config == null || Encounter != null || HasPendingBattle || IsTravelling || !CanReadPersistedProgress) return false;
+            if (!AdsSafety.SupportedEnvironment || config == null || Encounter != null || HasPendingBattle || IsTravelling || !CanReadPersistedProgress) return false;
             id = AdRewardOfferId(kind, config);
             if (id != null)
             {
@@ -135,7 +135,7 @@ namespace Aevareth.Adventure
         }
         public bool CanPrepareAdReward(AdOpportunity kind, AdsConfiguration config, MonsterDefinition monster)
         {
-            if (!AdsSafety.DevelopmentEnvironment || config == null || Encounter != null || HasPendingBattle || IsTravelling || !CanReadPersistedProgress ||
+            if (!AdsSafety.SupportedEnvironment || config == null || Encounter != null || HasPendingBattle || IsTravelling || !CanReadPersistedProgress ||
                 !AdPeriod(Progress, out var now, out long day, out long week) || !AdLimits(Progress, kind, config, day, week, now.Ticks)) return false;
             if (kind == AdOpportunity.Recovery && (monster == null || OwnedCommerceMonster(monster.Id, _recoveryStarter, _recoveryCatalog) == null ||
                 !IsMonsterSleeping(monster) || Progress.HasCommerceClaim(RecoveryDayClaimPrefix + now.ToString("yyyyMMdd", CultureInfo.InvariantCulture)))) return false;

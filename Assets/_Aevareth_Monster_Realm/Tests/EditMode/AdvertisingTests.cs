@@ -220,7 +220,7 @@ namespace Aevareth.Tests.EditMode
             _provider.Emit(AdSignal.Closed, AdFormat.Interstitial, _provider.LastRequest);
             _now = 500; _controller.Load(AdFormat.Interstitial); Assert.That(_controller.ShowManualInterstitial(true), Is.False);
         }
-        [Test] public void ProductionControllerNeverInitializesLoadsShowsOrRewards()
+        [Test] public void DisabledControllerNeverInitializesLoadsShowsOrRewards()
         {
             _controller.Dispose(); _controller = new AdController(_provider, _config, () => _now, false);
             _controller.Initialize(default); _controller.Load(AdFormat.Rewarded); _controller.Tick();
@@ -394,22 +394,23 @@ namespace Aevareth.Tests.EditMode
             journal = new AdRewardJournal(_directory); journal.Record("ads-offer:other-journey", "impression-b");
             Assert.That(journal.Recover(world), Is.True); Assert.That(world.Progress.Coins, Is.EqualTo(25)); Assert.That(journal.HasPending, Is.False);
         }
-        [Test] public void NativeSavedPanelAndAppRootHaveCompleteBindingsAndSafeConfiguration()
+        [Test] public void SavedHomeHasNoDiagnosticControlsAndTheSingleAppRootServiceIsConfigured()
         {
             var config = AssetDatabase.LoadAssetAtPath<AdsConfiguration>(AdsDevelopmentAuthoring.ConfigurationPath);
             Assert.That(config, Is.Not.Null); Assert.That(config.EnableNetworkTests, Is.True); Assert.That(config.HasUnityCredentials, Is.True);
-            Assert.That(config.TestMode, Is.True); Assert.That(config.LiveAdsEnabled, Is.False);
+            Assert.That(config.TestMode, Is.False); Assert.That(config.LiveAdsEnabled, Is.True);
+            Assert.That(AdsSafety.UseTestAds(config, true), Is.True, "Release credentials cannot enable live ads in development.");
+            Assert.That(AdsSafety.ValidateNetworkConfiguration(config, false), Is.True);
             Assert.That(config.AndroidGameId, Is.EqualTo("800460123"));
             var root = AssetDatabase.LoadAssetAtPath<GameObject>(AdsDevelopmentAuthoring.AppRootPath);
             Assert.That(root.GetComponents<AdvertisingService>().Length, Is.EqualTo(1));
             var scene = EditorSceneManager.OpenScene(AdsDevelopmentAuthoring.HomePath, OpenSceneMode.Additive);
             try
             {
-                var panel = scene.GetRootGameObjects().SelectMany(o => o.GetComponentsInChildren<AdsTestPanel>(true)).Single();
-                var data = new SerializedObject(panel); var iterator = data.GetIterator();
-                while (iterator.NextVisible(true))
-                    if (iterator.propertyType == SerializedPropertyType.ObjectReference) Assert.That(iterator.objectReferenceValue, Is.Not.Null, iterator.name);
-                Assert.That(panel.GetComponent<DevelopmentAdsOnly>(), Is.Not.Null); Assert.That(panel.IsOpen, Is.False);
+                Assert.That(scene.GetRootGameObjects().SelectMany(o => o.GetComponentsInChildren<AdsTestPanel>(true)), Is.Empty);
+                Assert.That(scene.GetRootGameObjects().SelectMany(o => o.GetComponentsInChildren<DevelopmentAdsOnly>(true)), Is.Empty);
+                Assert.That(scene.GetRootGameObjects().SelectMany(o => o.GetComponentsInChildren<UnityEngine.UI.Button>(true))
+                    .Any(button => button.name.Contains("Ads Test")), Is.False);
             }
             finally { EditorSceneManager.CloseScene(scene, true); }
         }
@@ -424,12 +425,13 @@ namespace Aevareth.Tests.EditMode
             try
             {
                 var home = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<HomeScreen>(true)).Single();
-                Assert.That(home.GetComponentInChildren<AdsTestPanel>(true), Is.Not.Null);
+                var diagnostic = new GameObject("Diagnostic build guard fixture", typeof(DevelopmentAdsOnly), typeof(AdsTestPanel));
+                diagnostic.transform.SetParent(home.transform, false);
                 AdsBuildSafety.StripDevelopmentUi(scene);
                 Assert.That(home, Is.Not.Null);
                 Assert.That(home.GetComponentInChildren<AdsTestPanel>(true), Is.Null);
                 Assert.That(home.GetComponentInChildren<DevelopmentAdsOnly>(true), Is.Null);
-                Assert.That(new SerializedObject(home).FindProperty("_adsTestPanel").objectReferenceValue, Is.Null);
+                Assert.That(new SerializedObject(home).FindProperty("_adsTestPanel"), Is.Null);
                 Assert.That(home.CanOpenPresentationSettings, Is.True);
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }

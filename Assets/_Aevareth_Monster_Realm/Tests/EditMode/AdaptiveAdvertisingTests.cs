@@ -58,13 +58,79 @@ namespace Aevareth.Tests.EditMode
             .GetMethod("TryCommitVerifiedDevelopmentAd", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(world, new object[] { id, proof });
         private static AdGameplayContext Ready(bool safe = true, bool online = true, bool ready = true, bool busy = false, bool progressed = true) =>
             new AdGameplayContext(safe, online, ready, busy, progressed);
-        [TestCase(true, false, true)] [TestCase(true, true, false)] [TestCase(false, false, false)] [TestCase(false, true, false)]
-        public void NetworkConfigurationAlwaysRejectsLiveOrNonTestRequests(bool testMode, bool live, bool expected)
+        [TestCase(true, true, false, true, true)] [TestCase(true, false, true, true, true)]
+        [TestCase(true, false, false, true, true)] [TestCase(true, true, true, true, true)]
+        [TestCase(false, true, false, true, true)] [TestCase(false, true, true, true, true)]
+        [TestCase(false, false, false, false, false)] [TestCase(false, false, true, false, true)]
+        public void BuildModeForcesDevelopmentTestsAndAllowsConfiguredReleaseAds(bool development, bool testMode, bool live, bool testAds, bool allowed)
         {
             _config.EnableNetworkTests = true; _config.AndroidGameId = "800460123";
             _config.RewardedAdUnit = "BP_Rewarded_Android"; _config.InterstitialAdUnit = "BP_Interstitial_Android"; _config.BannerAdUnit = "BP_Banner_Android";
             _config.TestMode = testMode; _config.LiveAdsEnabled = live;
-            Assert.That(AdsSafety.ValidateNetworkConfiguration(_config), Is.EqualTo(expected));
+            Assert.That(AdsSafety.UseTestAds(_config, development), Is.EqualTo(testAds));
+            Assert.That(AdsSafety.Enabled(_config, development), Is.EqualTo(allowed));
+            Assert.That(AdsSafety.ValidateNetworkConfiguration(_config, development), Is.EqualTo(allowed));
+        }
+
+        [Test]
+        public void DisabledTestDeliveryCannotFallBackToLiveAdsInDevelopment()
+        {
+            _config.TestMode = false; _config.LiveAdsEnabled = true; _config.EnableNetworkTests = false;
+            Assert.That(AdsSafety.UseTestAds(_config, true), Is.True);
+            Assert.That(AdsSafety.Enabled(_config, true), Is.False);
+            Assert.That(AdsSafety.ValidateNetworkConfiguration(_config, true), Is.False);
+            Assert.That(AdsSafety.Enabled(_config, false), Is.True);
+            var saved = Resources.Load<AdsConfiguration>(AdsConfiguration.ResourcePath);
+            bool testsEnabled = saved.EnableNetworkTests;
+            try
+            {
+                saved.EnableNetworkTests = false;
+                Assert.DoesNotThrow(() => AdsBuildSafety.Validate(true, false, "com.aevareth.production"));
+            }
+            finally { saved.EnableNetworkTests = testsEnabled; }
+        }
+
+        [Test]
+        public void SdkConsentIsUsedUntilAnExplicitPrivacyChoiceIsProvided()
+        {
+            _config.EnableNetworkTests = true; _config.LiveAdsEnabled = true; _config.TestMode = false;
+            _config.AndroidGameId = "production-game"; _config.RewardedAdUnit = "rewarded";
+            _config.InterstitialAdUnit = "interstitial"; _config.BannerAdUnit = "banner";
+            Assert.That(AdsSafety.NetworkAllowed(_config, default, true, false), Is.True);
+            Assert.That(AdsSafety.NetworkAllowed(_config, new AdsPrivacy(true, false, false, true, false), true, false), Is.False);
+            Assert.That(AdsSafety.NetworkAllowed(_config, new AdsPrivacy(true, true, false, true, true), true, false), Is.False);
+            Assert.That(AdsSafety.NetworkAllowed(_config, default, false, false), Is.False);
+            Assert.That(AdsSafety.NetworkAllowed(_config, default, true), Is.False, "Editor validation never initializes a real network SDK.");
+        }
+
+        [Test]
+        public void DifferentAdFormatsRequireDifferentConfiguredUnits()
+        {
+            _config.AndroidGameId = "configured-game"; _config.RewardedAdUnit = "rewarded";
+            _config.InterstitialAdUnit = "rewarded"; _config.BannerAdUnit = "banner";
+            Assert.That(_config.HasUnityCredentials, Is.False);
+            _config.InterstitialAdUnit = "interstitial";
+            Assert.That(_config.HasUnityCredentials, Is.True);
+        }
+
+        [Test]
+        public void InitializedSdkIdentityCannotAdoptMutatedCredentials()
+        {
+            _config.EnableNetworkTests = true; _config.AndroidGameId = "original-game";
+            _config.RewardedAdUnit = "rewarded"; _config.InterstitialAdUnit = "interstitial"; _config.BannerAdUnit = "banner";
+            var provider = new UnityAdsProvider(); var flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            typeof(UnityAdsProvider).GetField("_config", flags).SetValue(provider, _config);
+            typeof(UnityAdsProvider).GetField("_gameId", flags).SetValue(provider, _config.AndroidGameId);
+            typeof(UnityAdsProvider).GetField("_testMode", flags).SetValue(provider, true);
+            var units = (string[])typeof(UnityAdsProvider).GetField("_units", flags).GetValue(provider);
+            units[0] = _config.RewardedAdUnit; units[1] = _config.InterstitialAdUnit; units[2] = _config.BannerAdUnit;
+            var matches = typeof(UnityAdsProvider).GetProperty("ConfigurationUnchanged", flags);
+            Assert.That(matches.GetValue(provider), Is.True);
+            _config.AndroidGameId = "different-game";
+            Assert.That(matches.GetValue(provider), Is.False);
+            _config.AndroidGameId = "original-game"; _config.RewardedAdUnit = "different-unit";
+            Assert.That(matches.GetValue(provider), Is.False);
+            provider.Dispose();
         }
         private AdFrequencyController Mature()
         {
@@ -222,10 +288,12 @@ namespace Aevareth.Tests.EditMode
             _config.RewardedAdUnit = "rewarded-unit";
             var provider = new UnityAdsProvider(); var flags = BindingFlags.Instance | BindingFlags.NonPublic;
             typeof(UnityAdsProvider).GetField("_config", flags).SetValue(provider, _config);
+            ((string[])typeof(UnityAdsProvider).GetField("_units", flags).GetValue(provider))[0] = _config.RewardedAdUnit;
             var requests = (HashSet<string>)typeof(UnityAdsProvider).GetField("_requests", flags).GetValue(provider);
             requests.Add("first");
             Type listenerType = typeof(UnityAdsProvider).GetNestedType("ShowListener", BindingFlags.NonPublic);
             object listener = Activator.CreateInstance(listenerType, new object[] { provider, AdFormat.Rewarded, "first" });
+            _config.RewardedAdUnit = "changed-after-initialization";
             var complete = listenerType.GetMethod("OnUnityAdsShowComplete");
             object state = Enum.Parse(complete.GetParameters()[1].ParameterType, completion);
             int granted = 0, closed = 0;

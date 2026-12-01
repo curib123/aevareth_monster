@@ -9,17 +9,18 @@ namespace Aevareth.Core.Advertising
         ShopBonus, CaptureBonus, WorldCompletion, QuestCompletion, EndlessReward, OriginReward }
     public enum MockAdOutcome { Completed, Skipped, Failed, Unavailable }
 
-    [CreateAssetMenu(menuName = "Aevareth/Development Ads Configuration")]
+    [CreateAssetMenu(menuName = "Aevareth/Ads Configuration")]
     public sealed class AdsConfiguration : ScriptableObject
     {
         public const string ResourcePath = "Aevareth/DevelopmentAds";
-        [Tooltip("Never enables production ads. Device tests additionally require AEVARETH_ADS_NETWORK_TESTS and a Development Build.")]
+        [Tooltip("Enable ads in development/test mode. Editor previews use the mock provider; Android uses Unity test ads.")]
         public bool EnableNetworkTests;
         public string AndroidGameId = "";
         public string OrganizationCoreId = "";
         public string BannerAdUnit = "";
+        [Tooltip("Use test ads in release builds too. Editor, Development Builds and .adstest applications always force test ads.")]
         public bool TestMode = true;
-        [Tooltip("Live ads are unsupported and rejected by both runtime and build validation.")]
+        [Tooltip("Enable live ads in release builds when TestMode is off. Development builds still force test ads.")]
         public bool LiveAdsEnabled;
         [Header("Adaptive frequency (active gameplay, seconds)")]
         [Min(600)] public float NewPlayerGraceSeconds = 600;
@@ -53,15 +54,15 @@ namespace Aevareth.Core.Advertising
         [Range(0, 4)] public int MaximumRetries = 3;
         [Min(1)] public float RetryBaseSeconds = 2;
         [Min(5)] public float RequestTimeoutSeconds = 30;
-        // There is deliberately no live-ad or automatic-interstitial setting.
         public bool HasCredentials => !string.IsNullOrWhiteSpace(AndroidAppKey) &&
             !string.IsNullOrWhiteSpace(RewardedAdUnit) && !string.IsNullOrWhiteSpace(InterstitialAdUnit);
         public bool HasUnityCredentials => !string.IsNullOrWhiteSpace(AndroidGameId) &&
             !string.IsNullOrWhiteSpace(RewardedAdUnit) && !string.IsNullOrWhiteSpace(InterstitialAdUnit) &&
-            !string.IsNullOrWhiteSpace(BannerAdUnit);
+            !string.IsNullOrWhiteSpace(BannerAdUnit) && RewardedAdUnit != InterstitialAdUnit &&
+            RewardedAdUnit != BannerAdUnit && InterstitialAdUnit != BannerAdUnit;
     }
 
-    /// <summary>Explicit tester choices, kept in memory; character age is fictional and is never used as consent.</summary>
+    /// <summary>Explicit privacy choices when supplied. Unresolved choices use Unity's consent mechanism, never invented consent.</summary>
     public readonly struct AdsPrivacy
     {
         public readonly bool Resolved, DeviceAccessAllowed, Personalized, DoNotSell, ChildDirected;
@@ -72,29 +73,50 @@ namespace Aevareth.Core.Advertising
 
     public static class AdsSafety
     {
-        public static bool DevelopmentEnvironment
+        public static bool SupportedEnvironment
         {
             get
             {
 #if UNITY_EDITOR
-                return JourneySavePaths.IsTestSession;
-#elif UNITY_ANDROID && DEVELOPMENT_BUILD && AEVARETH_ADS_NETWORK_TESTS
-                return Application.identifier.EndsWith(".adstest", StringComparison.Ordinal);
+                return Application.isPlaying || JourneySavePaths.IsTestSession;
+#elif UNITY_ANDROID
+                return true;
 #else
                 return false;
 #endif
             }
         }
+        public static bool DevelopmentEnvironment
+        {
+            get
+            {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD || AEVARETH_ADS_NETWORK_TESTS
+                return true;
+#else
+                return Application.identifier.EndsWith(".adstest", StringComparison.Ordinal);
+#endif
+            }
+        }
         public static bool NetworkAllowed(AdsConfiguration config, AdsPrivacy privacy, bool online)
         {
-#if UNITY_ANDROID && DEVELOPMENT_BUILD && AEVARETH_ADS_NETWORK_TESTS && !UNITY_EDITOR
-            return DevelopmentEnvironment && ValidateNetworkConfiguration(config) && privacy.AllowsInitialization && online;
+#if UNITY_ANDROID && !UNITY_EDITOR
+            return NetworkAllowed(config, privacy, online, DevelopmentEnvironment);
 #else
             return false;
 #endif
         }
-        public static bool ValidateNetworkConfiguration(AdsConfiguration config) => config != null &&
-            config.EnableNetworkTests && config.TestMode && !config.LiveAdsEnabled &&
-            (config.HasUnityCredentials || config.HasCredentials && config.DashboardForcesUnityTestAds);
+        public static bool UseTestAds(AdsConfiguration config) => UseTestAds(config, DevelopmentEnvironment);
+        public static bool UseTestAds(AdsConfiguration config, bool development) => development || config == null || config.TestMode;
+        public static bool Enabled(AdsConfiguration config) => SupportedEnvironment && Enabled(config, DevelopmentEnvironment);
+        public static bool Enabled(AdsConfiguration config, bool development) => config != null &&
+            (UseTestAds(config, development) ? config.EnableNetworkTests : config.LiveAdsEnabled);
+        public static bool NetworkAllowed(AdsConfiguration config, AdsPrivacy privacy, bool online, bool development) =>
+            online && ValidateNetworkConfiguration(config, development) && !privacy.ChildDirected &&
+            (!privacy.Resolved || privacy.AllowsInitialization);
+        public static bool ValidateNetworkConfiguration(AdsConfiguration config) => ValidateNetworkConfiguration(config, DevelopmentEnvironment);
+        public static bool ValidateNetworkConfiguration(AdsConfiguration config, bool development) => config != null &&
+            (UseTestAds(config, development)
+                ? config.EnableNetworkTests && (config.HasUnityCredentials || config.HasCredentials && config.DashboardForcesUnityTestAds)
+                : config.LiveAdsEnabled && config.HasUnityCredentials);
     }
 }

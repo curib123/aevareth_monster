@@ -33,7 +33,7 @@ namespace Aevareth.Editor
                     extraScriptingDefines = new[] { "AEVARETH_ADS_NETWORK_TESTS" }
                 });
                 if (report.summary.result != BuildResult.Succeeded) throw new BuildFailedException("Ads development APK failed: " + report.summary.result);
-                Debug.Log("ADS_DEVELOPMENT_APK " + output + " (network requests remain disabled without configuration and tester choices)");
+                Debug.Log("ADS_DEVELOPMENT_APK " + output + " (automatic Unity test ads; live requests are blocked in development)");
             }
             finally
             {

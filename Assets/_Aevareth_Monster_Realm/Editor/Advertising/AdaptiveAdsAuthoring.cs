@@ -41,7 +41,6 @@ namespace Aevareth.Editor
                         var gift = Add(claim.transform.parent, "Periodic Optional Ad Reward", AdRewardSurface.Periodic, .59f, .30f, .94f, .374f);
                         Ref(gift, "_periodic", periodic); Ref(gift, "_home", home);
                         NormalLayout(gift, (RectTransform)claim.transform, new Vector4(.26f, .30f, .74f, .374f));
-                        UpdateDebug(home.GetComponentInChildren<AdsTestPanel>(true));
                     }
                     if (commerce != null) AuthorCommerce(commerce, home);
                     var battle = roots.SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).FirstOrDefault();
@@ -116,15 +115,6 @@ namespace Aevareth.Editor
             var data = new SerializedObject(view); data.FindProperty("_surface").enumValueIndex = (int)surface; data.ApplyModifiedPropertiesWithoutUndo();
             button.gameObject.SetActive(false);
             return view;
-        }
-        private static void UpdateDebug(AdsTestPanel panel)
-        {
-            if (panel == null) return;
-            Read<Button>(panel, "_initializeSuite").GetComponentInChildren<Text>(true).text = "Banner in Shop";
-            Read<Button>(panel, "_suite").GetComponentInChildren<Text>(true).text = "Inspect / hide banner";
-            var status = Read<Text>(panel, "_status");
-            status.fontSize = 22; status.resizeTextMinSize = 18; status.resizeTextMaxSize = 22;
-            CommerceUi.Region(status.rectTransform, .06f, .72f, .94f, .92f);
         }
         private static void NormalLayout(AdRewardButton owner, RectTransform normal, Vector4 alone)
         {

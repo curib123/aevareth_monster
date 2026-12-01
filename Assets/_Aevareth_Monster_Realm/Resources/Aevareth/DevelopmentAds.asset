@@ -16,8 +16,8 @@ MonoBehaviour:
   AndroidGameId: 800460123
   OrganizationCoreId: 18968478028879
   BannerAdUnit: BP_Banner_Android
-  TestMode: 1
-  LiveAdsEnabled: 0
+  TestMode: 0
+  LiveAdsEnabled: 1
   NewPlayerGraceSeconds: 600
   MinimumSessionSeconds: 180
   MinimumInterstitialSeconds: 240

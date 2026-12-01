@@ -16,7 +16,7 @@ namespace Aevareth.Adventure
         }
         public string DevelopmentAdOffer(AdOpportunity kind)
         {
-            if (!AdsSafety.DevelopmentEnvironment) return null;
+            if (!AdsSafety.SupportedEnvironment) return null;
             string current = AdRewardOfferId(kind, Resources.Load<AdsConfiguration>(AdsConfiguration.ResourcePath));
             if (current != null) return current;
             string recoveryToday = RecoveryOfferPrefix + new DateTime(RecoveryNow, DateTimeKind.Utc).ToString("yyyyMMdd") + ":";
@@ -29,7 +29,7 @@ namespace Aevareth.Adventure
         public bool TryPrepareDevelopmentRecovery(MonsterDefinition monster, AdsConfiguration config, out string offerId)
         {
             offerId = null;
-            if (!AdsSafety.DevelopmentEnvironment || config == null || monster == null || !CanManageCommerce() ||
+            if (!AdsSafety.SupportedEnvironment || config == null || monster == null || !CanManageCommerce() ||
                 !IsMonsterSleeping(monster) || !TryUpdateRecovery() || Progress.GetMonsterHp(monster) >= Progress.GetMonsterStats(monster).MaxHp) return false;
             var owned = OwnedCommerceMonster(monster.Id, _recoveryStarter, _recoveryCatalog);
             if (owned == null) return false;
@@ -55,7 +55,7 @@ namespace Aevareth.Adventure
         }
         internal bool TryCommitVerifiedDevelopmentAd(string offerId, string impressionId)
         {
-            if (!AdsSafety.DevelopmentEnvironment || !ValidCommerceToken(impressionId) || !ValidCommerceToken(offerId) ||
+            if (!AdsSafety.SupportedEnvironment || !ValidCommerceToken(impressionId) || !ValidCommerceToken(offerId) ||
                 !offerId.StartsWith(AdOfferPrefix, StringComparison.Ordinal) || !Progress.FindCommerceReceipt(offerId, out string definition)) return false;
             if (Progress.HasCommerceClaim(offerId)) return true;
             string proofId = "ads-proof:" + impressionId;

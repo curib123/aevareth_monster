@@ -29,7 +29,7 @@ namespace Aevareth.Core.Advertising
         private int _interstitialCount;
         public bool Initialized { get; private set; }
         public bool Busy { get; private set; }
-        public string Status { get; private set; } = "Disabled or waiting for tester initialization";
+        public string Status { get; private set; } = "Disabled or waiting for initialization";
         public event Action Changed;
         public event Action<AdEvent> AcceptedEvent;
         public bool IsMock => _provider.IsMock;
@@ -59,10 +59,10 @@ namespace Aevareth.Core.Advertising
             if (!_enabled || _disposed || _config == null || Initialized || _initializing) return;
             _privacy = privacy; _suiteOnly = suiteOnly; _initRequested = true;
             if (!IsMock && (!AdsSafety.NetworkAllowed(_config, privacy, _online) || _paused))
-            { Status = "Network blocked: credentials, forced test ads, privacy, connectivity or build policy"; Notify(); return; }
+            { Status = "Waiting for valid configuration, privacy, connectivity or an active application"; Notify(); return; }
             if (_paused) return;
             _initializing = true; _initDeadline = _clock() + Timeout;
-            Status = "Initializing test provider"; Notify();
+            Status = IsMock || AdsSafety.UseTestAds(_config) ? "Initializing test ads" : "Initializing ads"; Notify();
             try { _provider.Initialize(_config, privacy, suiteOnly); }
             catch (Exception) { OnEvent(new AdEvent(AdSignal.InitFailed, detail: "Provider initialization exception")); }
         }
@@ -102,7 +102,7 @@ namespace Aevareth.Core.Advertising
             Busy = true; _ready[(int)format] = false; _requestId = Guid.NewGuid().ToString("N");
             _showFormat = format; _displayed = false; _showDeadline = _clock() + 300;
             if (completion != null) _completions.Add(_requestId, new PendingReward(completion, double.PositiveInfinity));
-            Status = "Showing test " + format; Notify();
+            Status = "Showing " + format; Notify();
             try { _provider.Show(format, _requestId); }
             catch (Exception) { OnEvent(new AdEvent(AdSignal.DisplayFailed, format, _requestId, "Provider show exception")); }
             return true;

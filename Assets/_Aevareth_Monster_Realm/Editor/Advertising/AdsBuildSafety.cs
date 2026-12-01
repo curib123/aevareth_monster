@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Linq;
 using Aevareth.Core.Advertising;
 using Aevareth.UI;
@@ -18,10 +19,9 @@ namespace Aevareth.Editor
             if (networkSymbol && (!development || !applicationId.EndsWith(".adstest", StringComparison.Ordinal)))
                 throw new BuildFailedException("AEVARETH_ADS_NETWORK_TESTS requires a Development Build with a separate .adstest application ID.");
             var config = Resources.Load<AdsConfiguration>(AdsConfiguration.ResourcePath);
-            if (config != null && (!config.TestMode || config.LiveAdsEnabled))
-                throw new BuildFailedException("Production monetization is not authorized. Unity Ads must remain test-only.");
-            if (networkSymbol && config != null && config.EnableNetworkTests && !AdsSafety.ValidateNetworkConfiguration(config))
-                throw new BuildFailedException("Device ad tests require real development IDs and dashboard Force test mode ON for all devices. Leave network tests disabled until configured.");
+            bool testEnvironment = development || applicationId.EndsWith(".adstest", StringComparison.Ordinal);
+            if (AdsSafety.Enabled(config, testEnvironment) && !AdsSafety.ValidateNetworkConfiguration(config, testEnvironment))
+                throw new BuildFailedException("Enabled ads need valid platform IDs. Release live ads require LiveAdsEnabled with TestMode off; development always forces test ads.");
         }
         public void OnPreprocessBuild(BuildReport report)
         {
@@ -32,13 +32,35 @@ namespace Aevareth.Editor
         }
         public void OnProcessScene(Scene scene, BuildReport report)
         {
-            if (report == null || ((report.summary.options & BuildOptions.Development) != 0 && PlayerSettings.applicationIdentifier.EndsWith(".adstest", StringComparison.Ordinal))) return;
+            if (report == null) return;
             StripDevelopmentUi(scene);
         }
         public static void StripDevelopmentUi(Scene scene)
         {
             foreach (var marker in scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<DevelopmentAdsOnly>(true)).ToArray())
                 if (marker != null) UnityEngine.Object.DestroyImmediate(marker.gameObject);
+        }
+
+        public static void CompileAndroidAdPlayers()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !Aevareth.Core.JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Compile in a closed batch Editor with AEVARETH_TEST_SESSION.");
+            foreach (bool development in new[] { false, true })
+            {
+                var settings = new UnityEditor.Build.Player.ScriptCompilationSettings
+                {
+                    group = BuildTargetGroup.Android, target = BuildTarget.Android,
+                    options = development ? UnityEditor.Build.Player.ScriptCompilationOptions.DevelopmentBuild :
+                        (UnityEditor.Build.Player.ScriptCompilationOptions)0
+                };
+                string output = Path.GetFullPath("Logs/AdsValidation/PlayerAssemblies/" + (development ? "Development" : "Release"));
+                Directory.CreateDirectory(output);
+                var result = UnityEditor.Build.Player.PlayerBuildInterface.CompilePlayerScripts(settings, output);
+                if (result.assemblies == null || result.assemblies.Count == 0)
+                    throw new InvalidOperationException("Android player compilation produced no assemblies.");
+                Debug.Log("ANDROID_ADS_PLAYER_COMPILED: " + (development ? "Development" : "Release") + "; " + result.assemblies.Count);
+            }
         }
     }
 }

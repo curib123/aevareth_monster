@@ -18,7 +18,7 @@ namespace Aevareth.Editor
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession) throw new InvalidOperationException("Use a scoped closed batch Editor.");
-            string output = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Logs/AdsAdaptive-20261130/camera"));
+            string output = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Logs/AdsValidation/camera"));
             Directory.CreateDirectory(output);
             var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "/Data/Adventure/Monsters/leafkit.asset");
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "/Data/Adventure/Maps/verdant-reach.asset");

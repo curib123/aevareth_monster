@@ -28,7 +28,7 @@ namespace Aevareth.Core.Advertising
         private IAdProvider _provider;
         private WorldSession _world;
         private float _nextConnectivity, _nextRecovery, _nextSave;
-        private bool _paused, _online, _frequencyReadHealthy = true, _sessionEnded, _homeTransition, _preload;
+        private bool _paused, _online, _frequencyReadHealthy = true, _sessionEnded, _homeTransition, _preload, _initializationRequested;
         private string _placement = "diagnostic", _frequencyPath, _analyticsPath;
         private Action _afterAd;
         private bool _rewardShowing, _rewardCompleted;
@@ -71,12 +71,12 @@ namespace Aevareth.Core.Advertising
             if (_configuration == null) _configuration = Resources.Load<AdsConfiguration>(AdsConfiguration.ResourcePath);
             _provider = new DisabledAdProvider();
 #if UNITY_EDITOR
-            if (AdsSafety.DevelopmentEnvironment) _provider = new EditorMockAdProvider();
-#elif UNITY_ANDROID && DEVELOPMENT_BUILD && AEVARETH_ADS_NETWORK_TESTS
-            if (AdsSafety.DevelopmentEnvironment) _provider = new UnityAdsProvider();
+            if (AdsSafety.Enabled(_configuration)) _provider = new EditorMockAdProvider();
+#elif UNITY_ANDROID
+            if (AdsSafety.Enabled(_configuration)) _provider = new UnityAdsProvider();
 #endif
-            Controller = new AdController(_provider, _configuration, () => Time.realtimeSinceStartupAsDouble, AdsSafety.DevelopmentEnvironment);
-            if (AdsSafety.DevelopmentEnvironment && _configuration != null)
+            Controller = new AdController(_provider, _configuration, () => Time.realtimeSinceStartupAsDouble, AdsSafety.Enabled(_configuration));
+            if (AdsSafety.Enabled(_configuration))
             {
                 _rewards = new AdRewardService(JourneySavePaths.DirectoryPath);
                 _frequencyPath = Path.Combine(JourneySavePaths.DirectoryPath, "ads-frequency.json");
@@ -129,9 +129,14 @@ namespace Aevareth.Core.Advertising
         }
         private void Update()
         {
-            if (!AdsSafety.DevelopmentEnvironment) return;
+            if (Frequency == null) return;
             BindWorld();
             if (Time.unscaledTime >= _nextConnectivity) { _nextConnectivity = Time.unscaledTime + 2; UpdateEnvironment(); }
+            if (!_initializationRequested && GameplayReady)
+            {
+                _initializationRequested = true;
+                Controller.Initialize(default);
+            }
             Controller?.Tick();
             if (_preload && Controller.Initialized && !Controller.Busy && !_paused && (_online || Controller.IsMock) && Now >= Frequency.State.RetryAfter)
             { _preload = false; Controller.Load(AdFormat.Rewarded); Controller.Load(AdFormat.Interstitial); }
@@ -151,7 +156,7 @@ namespace Aevareth.Core.Advertising
             if (_provider is EditorMockAdProvider mock) { Banner?.Hide(); mock.Outcome = outcome; Controller.ResetMockAvailability(); }
 #endif
         }
-        public bool CanOfferReward => AdsSafety.DevelopmentEnvironment && GameplayReady && !PendingReward && Controller != null &&
+        public bool CanOfferReward => Frequency != null && GameplayReady && !PendingReward && Controller != null &&
             (_online || Controller.IsMock) && Controller.Available(AdFormat.Rewarded) && Frequency.PromptsAllowed(Now);
         public void OfferShown(string placement) => Analytics?.Record("offer", placement, Controller.IsMock);
         public void OfferDeclined(string placement)
@@ -159,19 +164,21 @@ namespace Aevareth.Core.Advertising
         public bool TryReward(AdOpportunity kind, string offerId, bool safeToPresent)
         {
             BindWorld();
-            if (!AdsSafety.DevelopmentEnvironment || _world == null || PendingReward || Controller == null || !safeToPresent ||
+            if (Frequency == null || _world == null || PendingReward || Controller == null || !safeToPresent ||
                 string.IsNullOrEmpty(offerId) || _world.DevelopmentAdOffer(kind) != offerId) return false;
             _placement = kind.ToString();
             _rewardShowing = true; _rewardCompleted = false;
             Analytics?.Record("opt_in", _placement, Controller.IsMock);
             Banner?.Hide();
-            return Controller.ShowRewarded(impression =>
+            bool shown = Controller.ShowRewarded(impression =>
             {
                 _rewardCompleted = true;
                 Frequency?.CompletedReward(Now);
                 Analytics?.Record("completed", kind.ToString(), Controller.IsMock);
                 _rewards.Record(offerId, impression); RetryReward(); SaveLocal();
             }, safeToPresent);
+            if (!shown) { _rewardShowing = false; _placement = "diagnostic"; }
+            return shown;
         }
         public void RetryReward()
         { BindWorld(); if (_rewards != null && PendingReward && _world != null && _world.CanReadPersistedProgress) _rewards.Recover(_world); }
@@ -192,7 +199,7 @@ namespace Aevareth.Core.Advertising
             return shown;
         }
         public void QueueHomeTransition(AdTransition opportunity = AdTransition.ReturningHome)
-        { _homeTransition = AdsSafety.DevelopmentEnvironment; _homeOpportunity = opportunity; Banner?.Hide(); }
+        { _homeTransition = Frequency != null; _homeOpportunity = opportunity; Banner?.Hide(); }
         public void HomeReady(HomeScreen home)
         {
             if (!_homeTransition || home == null || GildedLoadingScreen.IsVisible) return;

@@ -45,7 +45,6 @@ namespace Aevareth.UI
         [SerializeField] private CommerceHost _commerceHost;
         [SerializeField] private PeriodicRewardsView _rewards;
         internal bool IsRewardsOpen => _rewards != null && _rewards.IsOpen;
-        [SerializeField] private AdsTestPanel _adsTestPanel;
         [SerializeField] private ProgressionSequenceController _progression;
         private GameObject _progressionFocus;
         public bool CanOpenCommerce => !_isLoading && ((_commerceHost != null && _commerceHost.IsOpen) || !IsCollectionOpen || (_codexView != null && _codexView.IsOpen));
@@ -77,7 +76,7 @@ namespace Aevareth.UI
         }
         public Button CollectionLowerButton => _exploreButton;
         public void ReportRecoveryError(string message) => ShowError(message);
-        public bool IsCollectionOpen => (_progression != null && _progression.IsPlaying) || (_adsTestPanel != null && _adsTestPanel.IsOpen) || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput) || (_rewards != null && _rewards.IsOpen) || (_commerceHost != null && _commerceHost.IsOpen) || (_collectionView != null && _collectionView.IsOpen) || (_codexView != null && _codexView.IsOpen) ||
+        public bool IsCollectionOpen => (_progression != null && _progression.IsPlaying) || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput) || (_rewards != null && _rewards.IsOpen) || (_commerceHost != null && _commerceHost.IsOpen) || (_collectionView != null && _collectionView.IsOpen) || (_codexView != null && _codexView.IsOpen) ||
             (TryGetComponent<SanctuaryScreen>(out var farm) && farm.IsAssignmentOpen) ||
             (TryGetComponent<AevarethSettingsPanel>(out var settings) && settings.IsOpen);
         public bool CanOpenPresentationSettings => !_isLoading && !IsCollectionOpen;

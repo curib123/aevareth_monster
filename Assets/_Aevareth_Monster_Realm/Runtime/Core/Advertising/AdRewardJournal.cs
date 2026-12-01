@@ -17,7 +17,7 @@ namespace Aevareth.Core.Advertising
         public AdRewardJournal(string directory) { _path = Path.Combine(directory, "development-ad-reward.json"); }
         public bool Record(string offerId, string impressionId)
         {
-            if (!AdsSafety.DevelopmentEnvironment || string.IsNullOrEmpty(offerId) || string.IsNullOrEmpty(impressionId)) return false;
+            if (!AdsSafety.SupportedEnvironment || string.IsNullOrEmpty(offerId) || string.IsNullOrEmpty(impressionId)) return false;
             try
             {
                 ReadPending();
@@ -66,7 +66,7 @@ namespace Aevareth.Core.Advertising
         {
             // Missing offers are meaningful only after the current journey has loaded successfully.
             // Recovery-blocked and obsolete sessions expose no authority to discard verified receipts.
-            if (!AdsSafety.DevelopmentEnvironment || world == null || !world.CanReadPersistedProgress) return false;
+            if (!AdsSafety.SupportedEnvironment || world == null || !world.CanReadPersistedProgress) return false;
             try
             {
                 if (_pending != null && !WritePending()) return false;

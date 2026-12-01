@@ -1,17 +1,20 @@
-#if UNITY_EDITOR || (UNITY_ANDROID && DEVELOPMENT_BUILD && AEVARETH_ADS_NETWORK_TESTS)
+#if UNITY_EDITOR || UNITY_ANDROID
 using System;
 using System.Collections.Generic;
 using UnityEngine.Advertisements;
 
 namespace Aevareth.Core.Advertising
 {
-    /// <summary>Direct official SDK adapter. Every listener captures its original request; test mode is a literal.</summary>
+    /// <summary>Direct SDK adapter. Each listener and initialized identity stay bound to their original request/configuration.</summary>
     public sealed class UnityAdsProvider : IAdProvider, IBannerAdProvider, IUnityAdsInitializationListener
     {
         public event Action<AdEvent> Event;
         public bool IsMock => false;
         private static UnityAdsProvider _owner;
         private AdsConfiguration _config;
+        private string _gameId;
+        private readonly string[] _units = new string[3];
+        private bool _testMode;
         private bool _disposed, _initialized;
         private readonly bool[] _ready = new bool[3];
         private readonly int[] _loads = new int[3];
@@ -22,20 +25,27 @@ namespace Aevareth.Core.Advertising
             if (_disposed || !AdsSafety.NetworkAllowed(config, privacy, true) || !config.HasUnityCredentials || suiteOnly ||
                 _owner != null && _owner != this) return;
             _owner = this; _config = config;
+            _gameId = config.AndroidGameId; _testMode = AdsSafety.UseTestAds(config);
+            _units[0] = config.RewardedAdUnit; _units[1] = config.InterstitialAdUnit; _units[2] = config.BannerAdUnit;
             // An SDK initialized outside this owner has unknown test-mode settings: fail closed.
             if (Advertisement.isInitialized && !_initialized)
-            { Emit(AdSignal.InitFailed, detail: "SDK already initialized outside the test owner"); return; }
-            var gdpr = new MetaData("gdpr"); gdpr.Set("consent", privacy.Personalized); Advertisement.SetMetaData(gdpr);
-            var privacyData = new MetaData("privacy"); privacyData.Set("consent", !privacy.DoNotSell); Advertisement.SetMetaData(privacyData);
-            Advertisement.Initialize(config.AndroidGameId, true, this);
+            { Emit(AdSignal.InitFailed, detail: "SDK already initialized outside the advertising owner"); return; }
+            if (privacy.Resolved)
+            {
+                var gdpr = new MetaData("gdpr"); gdpr.Set("consent", privacy.Personalized); Advertisement.SetMetaData(gdpr);
+                var privacyData = new MetaData("privacy"); privacyData.Set("consent", !privacy.DoNotSell); Advertisement.SetMetaData(privacyData);
+            }
+            Advertisement.Initialize(_gameId, _testMode, this);
         }
         public void OnInitializationComplete() { _initialized = true; Emit(AdSignal.Initialized); }
         public void OnInitializationFailed(UnityAdsInitializationError error, string message) => Emit(AdSignal.InitFailed, detail: error.ToString());
-        private string Unit(AdFormat format) => format == AdFormat.Rewarded ? _config.RewardedAdUnit :
-            format == AdFormat.Interstitial ? _config.InterstitialAdUnit : _config.BannerAdUnit;
+        private string Unit(AdFormat format) => _units[(int)format];
+        private bool ConfigurationUnchanged => _config != null && AdsSafety.ValidateNetworkConfiguration(_config) &&
+            _testMode == AdsSafety.UseTestAds(_config) && _gameId == _config.AndroidGameId &&
+            _units[0] == _config.RewardedAdUnit && _units[1] == _config.InterstitialAdUnit && _units[2] == _config.BannerAdUnit;
         public void Load(AdFormat format)
         {
-            if (_disposed || !_initialized || !_config.TestMode || _config.LiveAdsEnabled) return;
+            if (_disposed || !_initialized || !ConfigurationUnchanged) return;
             int generation = ++_loads[(int)format];
             _ready[(int)format] = false;
             if (format == AdFormat.Banner)
@@ -55,7 +65,7 @@ namespace Aevareth.Core.Advertising
             _ready[(int)format] = success;
             Emit(success ? AdSignal.Loaded : AdSignal.LoadFailed, format, detail: detail);
         }
-        public bool IsReady(AdFormat format) => !_disposed && _initialized && _config.TestMode && !_config.LiveAdsEnabled &&
+        public bool IsReady(AdFormat format) => !_disposed && _initialized && ConfigurationUnchanged &&
             !Advertisement.isShowing && _ready[(int)format];
         public void Show(AdFormat format, string requestId)
         {
