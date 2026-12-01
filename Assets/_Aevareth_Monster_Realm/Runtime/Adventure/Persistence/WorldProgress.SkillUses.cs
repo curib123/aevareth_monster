@@ -25,6 +25,31 @@ namespace Aevareth.Adventure
             return _skillUses.TryGetValue(NodeKey(monsterId,skill.Id),out var record) ? Math.Max(0,skill.MaxUses-record.Spent) : skill.MaxUses;
         }
         internal IEnumerable<SkillUseRecord> SkillUses => _skillUses.Values;
+        public bool HasMissingSkillUses(MonsterDefinition monster) => SkillRecoveryCharges(monster) > 0;
+        internal int SkillRecoveryCharges(MonsterDefinition monster)
+        {
+            int missing = 0;
+            foreach (string id in GetKnownSkillIds(monster))
+            {
+                var skill = BattleSkills.Find(id);
+                if (skill != null) missing = Math.Max(missing, skill.MaxUses - GetSkillUses(monster.Id, skill));
+            }
+            return missing;
+        }
+        internal bool RecoverSkillCharges(MonsterDefinition monster, int charges)
+        {
+            bool changed = false;
+            foreach (string id in GetKnownSkillIds(monster))
+            {
+                var skill = BattleSkills.Find(id);
+                if (skill == null) continue;
+                int missing = skill.MaxUses - GetSkillUses(monster.Id, skill);
+                if (missing <= 0 || charges <= 0) continue;
+                SetSkillSpent(monster.Id, skill, Math.Max(0, missing - charges));
+                changed = true;
+            }
+            return changed;
+        }
         internal void SetSkillSpent(string monsterId,BattleSkill skill,int spent)
         { _skillUses[NodeKey(monsterId,skill.Id)]=new SkillUseRecord(monsterId,skill.Id,Math.Max(0,spent)); }
         internal void RestoreSkillUses(string monsterId)

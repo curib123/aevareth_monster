@@ -8,10 +8,11 @@ namespace Aevareth.Adventure
         public readonly string MonsterId;
         public readonly long UtcTicks;
         public readonly double Fraction;
+        public readonly double SkillFraction;
         public readonly bool InBattle;
         public readonly bool RequiresFullRecovery;
-        public MonsterRecoveryRecord(string id, long ticks, double fraction, bool inBattle, bool requiresFullRecovery = false)
-        { MonsterId = id; UtcTicks = ticks; Fraction = fraction; InBattle = inBattle; RequiresFullRecovery = requiresFullRecovery; }
+        public MonsterRecoveryRecord(string id, long ticks, double fraction, bool inBattle, bool requiresFullRecovery = false, double skillFraction = 0)
+        { MonsterId = id; UtcTicks = ticks; Fraction = fraction; InBattle = inBattle; RequiresFullRecovery = requiresFullRecovery; SkillFraction = skillFraction; }
     }
 
     public sealed partial class WorldProgress
@@ -21,6 +22,10 @@ namespace Aevareth.Adventure
             new Dictionary<string, MonsterRecoveryRecord>(StringComparer.Ordinal);
         internal IEnumerable<MonsterRecoveryRecord> MonsterRecovery => _monsterRecovery.Values;
         internal double RecoveryFraction(string id) => _monsterRecovery.TryGetValue(id, out var record) ? record.Fraction : 0;
+        internal double SkillRecoveryFraction(string id) => _monsterRecovery.TryGetValue(id, out var record) ? record.SkillFraction : 0;
+        public const double SkillRecoverySecondsPerCharge = 20;
+        public bool NeedsRecovery(MonsterDefinition monster) => monster != null &&
+            (GetMonsterHp(monster) < GetMonsterStats(monster).MaxHp || HasMissingSkillUses(monster));
         // The saved inBattle flag also means recovery is paused while awake. This retains the existing save shape.
         internal bool IsRecovering(string id) => _monsterRecovery.TryGetValue(id, out var record) && !record.InBattle;
 
@@ -30,16 +35,19 @@ namespace Aevareth.Adventure
         internal bool RequiresFullRecovery(string id) =>
             _monsterRecovery.TryGetValue(id, out var record) && record.RequiresFullRecovery;
 
-        internal void SetRecovery(string id, long ticks, double fraction, bool inBattle, bool requiresFullRecovery = false) =>
-            _monsterRecovery[id] = new MonsterRecoveryRecord(id, ticks, fraction, inBattle, requiresFullRecovery);
+        internal void SetRecovery(string id, long ticks, double fraction, bool inBattle, bool requiresFullRecovery = false, double? skillFraction = null) =>
+            _monsterRecovery[id] = new MonsterRecoveryRecord(id, ticks, fraction, inBattle, requiresFullRecovery, skillFraction ?? SkillRecoveryFraction(id));
 
         internal void ReconcileRecovery(MonsterDefinition monster, long now)
         {
             int hp = GetMonsterHp(monster);
             bool injured = hp < GetMonsterStats(monster).MaxHp;
-            bool requiresFullRecovery = injured && (hp == 0 || RequiresFullRecovery(monster.Id));
-            bool sleeping = injured && (requiresFullRecovery || IsRecovering(monster.Id));
-            SetRecovery(monster.Id, now, injured ? RecoveryFraction(monster.Id) : 0, !sleeping, requiresFullRecovery);
+            bool skillsMissing = HasMissingSkillUses(monster);
+            bool needsRecovery = injured || skillsMissing;
+            bool requiresFullRecovery = needsRecovery && (hp == 0 || RequiresFullRecovery(monster.Id));
+            bool sleeping = needsRecovery && (requiresFullRecovery || IsRecovering(monster.Id));
+            SetRecovery(monster.Id, now, injured ? RecoveryFraction(monster.Id) : 0, !sleeping, requiresFullRecovery,
+                skillsMissing ? SkillRecoveryFraction(monster.Id) : 0);
         }
 
         internal bool AdvanceRecovery(MonsterDefinition monster, long now, bool inBattle, int? battleHp)
@@ -50,6 +58,8 @@ namespace Aevareth.Adventure
             bool requiresFullRecovery = !inBattle && (hp == 0 || RequiresFullRecovery(monster.Id));
             bool exists = _monsterRecovery.TryGetValue(monster.Id, out var previous);
             double fraction = exists ? previous.Fraction : 0;
+            double skillFraction = exists ? previous.SkillFraction : 0;
+            bool skillsChanged = false;
             // A missing/invalid checkpoint or an interrupted battle starts a new recovery interval.
             bool validInterval = exists && previous.UtcTicks >= EarliestRecoveryUtcTicks && previous.UtcTicks <= now && !previous.InBattle && !inBattle;
             if (validInterval && hp < maximum)
@@ -61,17 +71,27 @@ namespace Aevareth.Adventure
                 hp = Math.Min(maximum, hp + whole);
                 fraction = Math.Max(0, bounded - whole);
             }
-            if (hp >= maximum)
+            if (validInterval && HasMissingSkillUses(monster))
             {
-                fraction = 0;
+                double restored = Math.Min(SkillRecoveryCharges(monster), skillFraction +
+                    (now - previous.UtcTicks) / (TimeSpan.TicksPerSecond * SkillRecoverySecondsPerCharge));
+                int whole = (int)Math.Floor(restored + 1e-9);
+                skillsChanged = RecoverSkillCharges(monster, whole);
+                skillFraction = Math.Max(0, restored - whole);
+            }
+            bool skillsMissing = HasMissingSkillUses(monster);
+            if (!skillsMissing) skillFraction = 0;
+            if (hp >= maximum) fraction = 0;
+            if (hp >= maximum && !skillsMissing)
+            {
                 requiresFullRecovery = false;
             }
-            bool paused = inBattle || hp >= maximum || (!requiresFullRecovery && (!exists || previous.InBattle));
+            bool paused = inBattle || hp >= maximum && !skillsMissing || (!requiresFullRecovery && (!exists || previous.InBattle));
             // Awake monsters need no recurring writes. Repeated timestamps never award HP twice.
-            if (exists && hp == savedHp && fraction == previous.Fraction && paused == previous.InBattle &&
+            if (exists && !skillsChanged && hp == savedHp && fraction == previous.Fraction && skillFraction == previous.SkillFraction && paused == previous.InBattle &&
                 requiresFullRecovery == previous.RequiresFullRecovery && (paused || previous.UtcTicks == now)) return false;
             if (hp != savedHp) SetMonsterHp(monster.Id, hp);
-            SetRecovery(monster.Id, now, fraction, paused, requiresFullRecovery);
+            SetRecovery(monster.Id, now, fraction, paused, requiresFullRecovery, skillFraction);
             return true;
         }
 

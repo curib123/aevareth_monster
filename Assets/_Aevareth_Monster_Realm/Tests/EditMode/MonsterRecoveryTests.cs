@@ -53,6 +53,83 @@ namespace Aevareth.Tests.EditMode
                 "\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" + (experienceOverride??MonsterGrowth.ExperienceForLevel(level)) + "}]}");
         }
         public static IEnumerable<int> Levels { get { for (int i = 1; i <= 100; i++) yield return i; } }
+        private void WithSkillCharges(int hp, int spent)
+        {
+            Legacy(hp);
+            string text = File.ReadAllText(_path);
+            File.WriteAllText(_path, text.Substring(0, text.Length - 1) + ",\"skillUses\":[{\"monsterId\":\"leafkit\",\"skillId\":\"grass-leaf-dart\",\"spent\":" + spent + "}]}");
+        }
+        [TestCase(1000, 25)] [TestCase(1000, 3)] [TestCase(400, 0)] [TestCase(0, 25)]
+        public void RecoveryRestoresHpAndSkillsTogetherAndCompletesOnlyWhenBothAreFull(int hp, int spent)
+        {
+            WithSkillCharges(hp, spent); var monster = Monster(); var session = Session(); Tick(session, monster);
+            var skill = BattleSkills.Find("grass-leaf-dart");
+            Assert.That(session.TrySetMonsterSleeping(monster, true), Is.True, session.LastError);
+            int before = session.Progress.GetSkillUses(monster.Id, skill);
+            _now = _now.AddSeconds(20); Tick(session, monster);
+            Assert.That(session.Progress.GetSkillUses(monster.Id, skill), Is.EqualTo(Math.Min(skill.MaxUses, before + 1)));
+            if (hp < 1000) Assert.That(session.Progress.GetMonsterHp(monster), Is.GreaterThan(hp));
+            Assert.That(session.IsMonsterSleeping(monster), Is.True);
+            Assert.That(session.RecoverySecondsRemaining(monster), Is.GreaterThan(0));
+            _now = _now.AddMinutes(20); session = Session(); Tick(session, monster);
+            Assert.That(session.Progress.GetMonsterHp(monster), Is.EqualTo(session.Progress.GetMonsterStats(monster).MaxHp));
+            Assert.That(session.Progress.HasMissingSkillUses(monster), Is.False);
+            Assert.That(session.IsMonsterSleeping(monster), Is.False);
+            Assert.That(session.CanBattleWith(monster.Id, monster.Id, new[] { monster }), Is.True, session.LastError);
+        }
+        [Test] public void SkillFractionSurvivesRestartAndRepeatedUpdatesWithoutFreeCharges()
+        {
+            WithSkillCharges(1000, 25); var monster = Monster(); var session = Session();
+            var skill = BattleSkills.Find("grass-leaf-dart");
+            Assert.That(session.TrySetMonsterSleeping(monster, true), Is.True);
+            for (int i = 0; i < 19; i++)
+            {
+                _now = _now.AddSeconds(1); Tick(session, monster); session = Session(); Tick(session, monster);
+                Assert.That(session.Progress.GetSkillUses(monster.Id, skill), Is.Zero);
+            }
+            _now = _now.AddSeconds(1); Tick(session, monster);
+            Assert.That(session.Progress.GetSkillUses(monster.Id, skill), Is.EqualTo(1));
+            string saved = File.ReadAllText(_path);
+            session = Session(); Tick(session, monster);
+            Assert.That(session.Progress.GetSkillUses(monster.Id, skill), Is.EqualTo(1));
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(saved));
+        }
+        [Test] public void AwakeFullHpCompanionsDoNotRegenerateSkillsUntilRecoveryIsRequested()
+        {
+            WithSkillCharges(1000, 25); var monster = Monster(); var session = Session(); Tick(session, monster);
+            _now = _now.AddHours(1); Tick(session, monster);
+            Assert.That(session.Progress.GetSkillUses(monster.Id, BattleSkills.Find("grass-leaf-dart")), Is.Zero);
+            Assert.That(session.GetBattleReadyMonster(monster.Id, new[] { monster }), Is.Null);
+            Assert.That(session.CanBattleWith(monster.Id, monster.Id, new[] { monster }), Is.False);
+            Assert.That(session.TrySetMonsterSleeping(monster, true), Is.True);
+            _now = _now.AddSeconds(20); Tick(session, monster);
+            Assert.That(session.TrySetMonsterSleeping(monster, false), Is.True);
+            Assert.That(session.CanBattleWith(monster.Id, monster.Id, new[] { monster }), Is.True);
+        }
+        [Test] public void FailedSkillRecoverySaveRetainsChargesAndElapsedTimeForRetry()
+        {
+            WithSkillCharges(1000, 3); var monster = Monster(); var session = Session();
+            var skill = BattleSkills.Find("grass-leaf-dart");
+            Assert.That(session.TrySetMonsterSleeping(monster, true), Is.True);
+            int before = session.Progress.GetSkillUses(monster.Id, skill); string saved = File.ReadAllText(_path);
+            File.Delete(_path); Directory.CreateDirectory(_path); _now = _now.AddSeconds(20);
+            Assert.That(Tick(session, monster), Is.False);
+            Assert.That(session.Progress.GetSkillUses(monster.Id, skill), Is.EqualTo(before));
+            Directory.Delete(_path); File.WriteAllText(_path, saved);
+            Assert.That(Tick(session, monster), Is.True);
+            Assert.That(session.Progress.GetSkillUses(monster.Id, skill), Is.EqualTo(before + 1));
+        }
+        [Test] public void BattleReadinessUsesAnEquippedHealthyReserveWithUsableSkills()
+        {
+            WithSkillCharges(1000, 25); var starter = Monster(); var reserve = Monster("aquafin"); var catalog = new[] { starter, reserve };
+            var session = Session(); Tick(session, catalog);
+            Assert.That(session.GetBattleReadyMonster(starter.Id, catalog), Is.Null);
+            Assert.That(session.CanBattleWith(reserve.Id, starter.Id, catalog), Is.False);
+            Assert.That(session.TryEquipMonster(reserve.Id, starter.Id, catalog), Is.True);
+            Assert.That(session.GetBattleReadyMonster(starter.Id, catalog), Is.SameAs(reserve));
+            Assert.That(session.CanBattleWith(starter.Id, starter.Id, catalog), Is.False);
+            Assert.That(session.CanBattleWith(reserve.Id, starter.Id, catalog), Is.True);
+        }
         [TestCaseSource(nameof(Levels))] public void EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(int level)
         {
             Legacy(0, level); var monster = Monster(); var session = Session();

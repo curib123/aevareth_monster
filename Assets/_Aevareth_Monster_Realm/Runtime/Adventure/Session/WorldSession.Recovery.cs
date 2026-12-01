@@ -6,7 +6,7 @@ namespace Aevareth.Adventure
     public sealed partial class WorldSession
     {
         [Serializable] private sealed class RecoveryData
-        { public string monsterId; public long utcTicks; public double fraction; public bool inBattle; public bool requiresFullRecovery; }
+        { public string monsterId; public long utcTicks; public double fraction; public bool inBattle; public bool requiresFullRecovery; public double skillFraction; }
         private readonly Func<DateTime> _utcNow = () => DateTime.UtcNow;
         private string _recoveryStarter;
         private MonsterDefinition[] _recoveryCatalog;
@@ -19,7 +19,7 @@ namespace Aevareth.Adventure
         public bool IsMonsterSleeping(MonsterDefinition monster)
         {
             return monster != null && !string.IsNullOrEmpty(monster.Id) &&
-                !IsMonsterInBattle(monster.Id) && Progress.GetMonsterHp(monster) < Progress.GetMonsterStats(monster).MaxHp &&
+                !IsMonsterInBattle(monster.Id) && Progress.NeedsRecovery(monster) &&
                 (Progress.IsRecovering(monster.Id) || RequiresFullRecovery(monster));
         }
 
@@ -43,9 +43,9 @@ namespace Aevareth.Adventure
             bool changed = updated.AdvanceRecovery(monster, now, false, null);
             string error = string.Empty;
             if (!sleeping && updated.RequiresFullRecovery(monster.Id))
-                error = "This companion must recover to full HP before waking.";
-            else if (sleeping && updated.GetMonsterHp(monster) >= updated.GetMonsterStats(monster).MaxHp)
-                error = "This companion already has full HP.";
+                error = "This companion must fully recover before waking.";
+            else if (sleeping && !updated.NeedsRecovery(monster))
+                error = "This companion already has full HP and skills.";
             else if (updated.IsRecovering(monster.Id) != sleeping)
             {
                 updated.SetRecovery(monster.Id, now, updated.RecoveryFraction(monster.Id), !sleeping);
@@ -150,9 +150,11 @@ namespace Aevareth.Adventure
             if (monster == null || !IsMonsterSleeping(monster)) return 0;
             int maximum = Progress.GetMonsterStats(monster).MaxHp;
             int missing = maximum - Progress.GetMonsterHp(monster);
-            if (missing <= 0) return 0;
-            double seconds = (missing - Progress.RecoveryFraction(monster.Id)) * 60 /
+            double hpSeconds = Math.Max(0, missing - Progress.RecoveryFraction(monster.Id)) * 60 /
                 WorldProgress.HpRegenPerMinute(maximum, Progress.GetMonsterLevel(monster.Id));
+            double skillSeconds = Math.Max(0, Progress.SkillRecoveryCharges(monster) - Progress.SkillRecoveryFraction(monster.Id)) *
+                WorldProgress.SkillRecoverySecondsPerCharge;
+            double seconds = Math.Max(hpSeconds, skillSeconds);
             if (IsMonsterInBattle(monster.Id)) return seconds;
             foreach (var record in Progress.MonsterRecovery)
                 if (record.MonsterId == monster.Id && !record.InBattle && record.UtcTicks >= WorldProgress.EarliestRecoveryUtcTicks && record.UtcTicks <= RecoveryNow)
@@ -166,19 +168,20 @@ namespace Aevareth.Adventure
             var ids = new HashSet<string>(StringComparer.Ordinal);
             foreach (var record in records)
                 if (record == null || !ValidMonsterId(record.monsterId) || !ids.Add(record.monsterId) ||
-                    double.IsNaN(record.fraction) || double.IsInfinity(record.fraction) || record.fraction < 0 || record.fraction >= 1) return false;
+                    double.IsNaN(record.fraction) || double.IsInfinity(record.fraction) || record.fraction < 0 || record.fraction >= 1 ||
+                    double.IsNaN(record.skillFraction) || double.IsInfinity(record.skillFraction) || record.skillFraction < 0 || record.skillFraction >= 1) return false;
             return true;
         }
         private static IEnumerable<MonsterRecoveryRecord> ReadRecovery(RecoveryData[] records)
         {
             if (records != null) foreach (var record in records)
-                yield return new MonsterRecoveryRecord(record.monsterId, record.utcTicks, record.fraction, record.inBattle, record.requiresFullRecovery);
+                yield return new MonsterRecoveryRecord(record.monsterId, record.utcTicks, record.fraction, record.inBattle, record.requiresFullRecovery, record.skillFraction);
         }
         private static RecoveryData[] ToRecovery(WorldProgress progress)
         {
             var records = new List<RecoveryData>();
             foreach (var record in progress.MonsterRecovery)
-                records.Add(new RecoveryData { monsterId = record.MonsterId, utcTicks = record.UtcTicks, fraction = record.Fraction, inBattle = record.InBattle, requiresFullRecovery = record.RequiresFullRecovery });
+                records.Add(new RecoveryData { monsterId = record.MonsterId, utcTicks = record.UtcTicks, fraction = record.Fraction, inBattle = record.InBattle, requiresFullRecovery = record.RequiresFullRecovery, skillFraction = record.SkillFraction });
             return records.ToArray();
         }
     }

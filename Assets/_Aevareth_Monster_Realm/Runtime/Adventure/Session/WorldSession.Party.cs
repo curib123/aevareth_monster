@@ -59,8 +59,14 @@ namespace Aevareth.Adventure
             return null;
         }
 
-        private bool IsReadyForBattle(MonsterDefinition monster) =>
-            !IsMonsterInBattle(monster.Id) && !IsMonsterSleeping(monster);
+        public bool IsReadyForBattle(MonsterDefinition monster)
+        {
+            if (monster == null || monster.IsRetired || Progress.GetMonsterHp(monster) <= 0 ||
+                IsMonsterInBattle(monster.Id) || IsMonsterSleeping(monster)) return false;
+            foreach (var skill in Progress.GetEquippedSkills(monster))
+                if (skill != null && Progress.GetSkillUses(monster.Id, skill) > 0) return true;
+            return false;
+        }
 
         private List<string> GetPartyIds(string starterId, MonsterDefinition[] catalog) =>
             GetEquippedMonsters(starterId, catalog).Select(monster => monster.Id).ToList();
