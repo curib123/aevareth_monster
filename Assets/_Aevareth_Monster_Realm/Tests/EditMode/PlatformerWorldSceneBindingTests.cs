@@ -137,7 +137,8 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(active.Where(node => node.Trigger == NodeTrigger.Wild).All(node => node.HasValidWildFormConfiguration), Is.True, path);
                     if (map.IsEndless)
                     {
-                        Assert.That(active.All(node => node.EndlessGameplay), Is.True, path);
+                        // Every slot is endless; the Convergence Guide is a tapped Guide, not a slot.
+                        Assert.That(active.Where(node => node.Trigger != NodeTrigger.Npc).All(node => node.EndlessGameplay), Is.True, path);
                         Assert.That(active.Count(node => node.Trigger == NodeTrigger.Boss && node.Id == map.GuardianChallengeNodeId), Is.EqualTo(1), path);
                         var divine = active.Where(node => node.RequiresCapture).SelectMany(node => node.WildPool).ToArray();
                         Assert.That(divine.Select(monster => monster.Id), Is.Unique, path);

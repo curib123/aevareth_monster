@@ -125,6 +125,11 @@ namespace Aevareth.Adventure
         [Min(1)] public int EndlessDepthsPerDifficultyTier = 3;
         [Range(0, MonsterGrowth.MaxLevel)] public int EndlessMaximumLevelBonus = 10;
         [Min(0)] public int EndlessMilestoneDepths = 5;
+        [Header("Endless objectives")]
+        [Min(2), Tooltip("Steps on the first convergence, counting the Champion. The route only guides: nothing gates the Champion on it.")]
+        public int EndlessStartObjectiveSteps = 3;
+        [Min(1), Tooltip("Convergences between each extra route step.")] public int EndlessDepthsPerObjectiveStep = 3;
+        [Min(2)] public int EndlessMaxObjectiveSteps = 10;
         [Tooltip("Enemy level ranges by challenge tier after activating the interconnected postgame.")]
         public PostgameLevelBand[] PostgameLevelBands =
         {
@@ -319,6 +324,10 @@ namespace Aevareth.Adventure
             }
             return targets[targets.Length - 1].Steps;
         }
+
+        /// <summary>Route steps of a convergence, counting its Champion; the count rises one step every few convergences.</summary>
+        public int EndlessObjectiveStepsFor(int depth) => Math.Min(Math.Max(2, EndlessMaxObjectiveSteps),
+            Math.Max(2, EndlessStartObjectiveSteps) + Math.Max(0, depth) / Math.Max(1, EndlessDepthsPerObjectiveStep));
 
         public int GuardianReadyLevel(int world) => Math.Max(1, CampaignMaximum(world) - (world == 0 ? 1 : GuardianReadyGap));
         /// <summary>The lead's level after the first Guardian win in <paramref name="world"/>, ready for the next world's chapter duel.</summary>
