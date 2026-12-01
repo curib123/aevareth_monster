@@ -16,6 +16,7 @@ namespace Aevareth.Adventure
         public bool HasGameplayCapture(string worldId, string monsterId) => HasGameplayProof("captured", worldId, monsterId);
         public bool HasGameplayEncounterVictory(string worldId, string nodeId) => HasGameplayProof("victory", worldId, nodeId);
         public bool HasGameplayDiscovery(string worldId, string nodeId) => HasGameplayProof("discovered", worldId, nodeId);
+        public bool HasResolvedGameplayWildEncounter(string worldId, string nodeId) => HasGameplayProof("wild-resolved", worldId, nodeId);
 
         public int DistinctGameplayWildEncounters(string worldId) => string.IsNullOrEmpty(worldId)
             ? 0 : GetScenarioCounter(GameplayProof("wild-count", worldId, "total"));

@@ -63,6 +63,7 @@ namespace Aevareth.Adventure
                 case ScenarioConditionKind.ResolvedMonster:
                     return progress.HasGameplayDefeat(worldId, condition.Key) || progress.HasGameplayCapture(worldId, condition.Key);
                 case ScenarioConditionKind.DefeatedEncounter: return progress.HasGameplayEncounterVictory(worldId, condition.Key);
+                case ScenarioConditionKind.ResolvedEncounter: return progress.HasResolvedGameplayWildEncounter(worldId, condition.Key);
                 case ScenarioConditionKind.DistinctWildEncountersAtLeast:
                     return progress.DistinctGameplayWildEncounters(worldId) >= condition.Amount;
                 case ScenarioConditionKind.OpenedTreasure: return progress.HasCompleted(worldId, condition.Key);

@@ -92,6 +92,8 @@ namespace Aevareth.Tests.PlayMode
             var world = AppRoot.Instance.World;
             Assert.That(map.Id, Is.EqualTo("verdant-reach"));
             var wilds = Enumerable.Range(1, 5).Select(i => PilotNode(map, $"gameplay-wild-{i:000}", NodeTrigger.Wild)).ToArray();
+            var guide = PilotNode(map, "gameplay-guide-001", NodeTrigger.Npc);
+            var westWild = PilotNode(map, "gameplay-wild-006", NodeTrigger.Wild); // the tutorial's battle, in the clearing behind arrival
             var trainer = PilotNode(map, "gameplay-trainer-001", NodeTrigger.Trainer);
             var chest = PilotNode(map, "gameplay-chest-001", NodeTrigger.Treasure);
             var secondChest = PilotNode(map, "gameplay-chest-002", NodeTrigger.Treasure);
@@ -103,7 +105,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(screen.IsPlatformerOpen, Is.True);
             Assert.That(course.CourseCamera.isActiveAndEnabled, Is.True);
             Assert.That(screen.GetComponent<Canvas>().worldCamera, Is.SameAs(course.CourseCamera));
-            foreach (var node in wilds.Append(trainer).Append(chest).Append(secondChest).Append(boss))
+            foreach (var node in wilds.Append(guide).Append(westWild).Append(trainer).Append(chest).Append(secondChest).Append(boss))
                 Assert.That(course.SupportsLocation(map.Id, node.Id), Is.True, node.Id);
             Assert.That(world.IsWorldUnlocked(next), Is.False);
 
@@ -143,7 +145,23 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(world.Progress.GetWildEncounterGeneration(map.Id, second.Id), Is.EqualTo(1));
             Assert.That(world.Progress.HasGameplayEncounterVictory(map.Id, second.Id), Is.True);
             Assert.That(world.Progress.DistinctGameplayWildEncounters(map.Id), Is.EqualTo(2));
+            Assert.That(world.Progress.HasGameplayObjective(map.Id, "verdant-hunt"), Is.False,
+                "Two nearby wins are not the tutorial's battle step.");
+
+            // The tutorial's three steps: the Guide, a wild battle in the west clearing, then the Guardian.
+            Assert.That(world.GetQuestObjective(), Is.EqualTo("Talk to the Trail Guide."));
+            yield return WalkToPilotActorAndTap(map, guide);
+            yield return WaitFor(() => SceneComponent<StoryDialogueView>().IsOpen, "The Trail Guide speaks.");
+            yield return FinishStorySection();
+            Assert.That(world.Progress.HasGameplayObjective(map.Id, "trail-guide"), Is.True);
+            Assert.That(world.GetQuestObjective(), Is.EqualTo("Win a wild battle."));
+            Assert.That(CampaignJournal.TryGetDestinationFor(world, out _, out string nextLocation), Is.True);
+            Assert.That(nextLocation, Is.EqualTo(westWild.Id), "The guide arrow follows the west clearing's wild.");
+
+            yield return OpenPilotWildBattle(map, westWild);
+            yield return WinAndReturnFromPilotBattle();
             Assert.That(world.Progress.HasGameplayObjective(map.Id, "verdant-hunt"), Is.True);
+            Assert.That(world.GetQuestObjective(), Is.EqualTo("Defeat the world boss."));
             Assert.That(world.IsWorldUnlocked(next), Is.False, "The completed hunt still requires the guardian.");
 
             int coins = world.Progress.Coins;

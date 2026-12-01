@@ -247,12 +247,14 @@ namespace Aevareth.Adventure
                         errors.Add(owner + " requires an unknown or retired monster " + condition.Key + ".");
                     break;
                 case ScenarioConditionKind.DefeatedEncounter:
+                case ScenarioConditionKind.ResolvedEncounter:
                 case ScenarioConditionKind.OpenedTreasure:
                 case ScenarioConditionKind.DiscoveredLocation:
                     var node = map == null ? null : Array.Find(map.Nodes ?? Array.Empty<MapNodeDefinition>(),
                         location => location != null && !location.IsRetired && location.Id == condition.Key);
                     if (node == null) errors.Add(owner + " requires an unknown or retired location " + condition.Key + ".");
-                    else if (condition.Kind == ScenarioConditionKind.OpenedTreasure && node.Trigger != NodeTrigger.Treasure ||
+                    else if (condition.Kind == ScenarioConditionKind.ResolvedEncounter && node.Trigger != NodeTrigger.Wild ||
+                        condition.Kind == ScenarioConditionKind.OpenedTreasure && node.Trigger != NodeTrigger.Treasure ||
                         condition.Kind == ScenarioConditionKind.DefeatedEncounter && node.Trigger != NodeTrigger.Wild &&
                         node.Trigger != NodeTrigger.Trainer && node.Trigger != NodeTrigger.Boss)
                         errors.Add(owner + " uses an incompatible location for " + condition.Kind + ": " + condition.Key + ".");

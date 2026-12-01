@@ -27,6 +27,17 @@ namespace Aevareth.Adventure
         { Chapter = chapter; Population = new GameplayPopulation(wilds, trainers, chests); }
     }
 
+    public enum ObjectiveStepKind { Npc, Wild, Trainer }
+
+    [Serializable]
+    public struct CampaignObjectiveTarget
+    {
+        [Min(1)] public int Chapter;
+        [Min(2), Tooltip("HUD steps in this chapter, counting the Guardian.")] public int Steps;
+
+        public CampaignObjectiveTarget(int chapter, int steps) { Chapter = chapter; Steps = steps; }
+    }
+
     [Serializable]
     public struct PostgameLevelBand
     {
@@ -95,6 +106,19 @@ namespace Aevareth.Adventure
             new CampaignPopulationTarget(20, 40, 12, 7),
             new CampaignPopulationTarget(24, 50, 15, 10)
         };
+        [Header("Campaign objectives")]
+        [Tooltip("HUD steps per world, counting the Guardian, by Atlas chapter. Intermediate chapters are interpolated.")]
+        public CampaignObjectiveTarget[] CampaignObjectiveTargets =
+        {
+            new CampaignObjectiveTarget(1, 3), new CampaignObjectiveTarget(5, 5), new CampaignObjectiveTarget(10, 7),
+            new CampaignObjectiveTarget(16, 8), new CampaignObjectiveTarget(24, 10)
+        };
+        [Tooltip("Kinds of the steps before the Guardian, in order, repeating. A world's first steps are the first entries.")]
+        public ObjectiveStepKind[] ObjectiveStepKinds = { ObjectiveStepKind.Npc, ObjectiveStepKind.Wild, ObjectiveStepKind.Trainer };
+        [Range(0, 100), Tooltip("Share of steps that send the player back toward the arrival side.")]
+        public int BackwardStepPercent = 35;
+        [Min(20), Tooltip("Longest planned walk between two steps, in units (walking speed is 3 units per second). Also how far behind arrival new sites go.")]
+        public float MaxStepLegUnits = 140f;
         [Tooltip("Physical slots available for deterministic Origin Realm encounters.")]
         public GameplayPopulation EndlessPopulation = new GameplayPopulation(24, 6, 4);
         [Min(1)] public int EndlessDepthsPerTeamMember = 2;
@@ -273,6 +297,27 @@ namespace Aevareth.Adventure
                     Mix(left.Population.TrainerCount, right.Population.TrainerCount), Mix(left.Population.ChestCount, right.Population.ChestCount));
             }
             return targets[targets.Length - 1].Population;
+        }
+
+        /// <summary>HUD steps of a campaign world, counting its Guardian.</summary>
+        public int ObjectiveStepsFor(int chapter, MapDefinition map)
+        {
+            if (map == null || chapter < 1) throw new ArgumentException("An objective budget needs its map and Atlas chapter.");
+            if (map.ObjectiveStepsOverride > 0) return Math.Max(2, map.ObjectiveStepsOverride);
+            var targets = CampaignObjectiveTargets;
+            if (targets == null || targets.Length == 0 || targets[0].Chapter != 1)
+                throw new InvalidOperationException("The campaign objective curve needs a Chapter 1 target.");
+            for (int i = 0; i < targets.Length; i++)
+                if (targets[i].Steps < 2 || i > 0 && targets[i].Chapter <= targets[i - 1].Chapter)
+                    throw new InvalidOperationException("Campaign objective targets need two or more steps and ascending chapters.");
+            for (int i = 1; i < targets.Length; i++)
+            {
+                if (chapter > targets[i].Chapter) continue;
+                var left = targets[i - 1];
+                double fraction = (double)(chapter - left.Chapter) / (targets[i].Chapter - left.Chapter);
+                return (int)Math.Round(left.Steps + (targets[i].Steps - (double)left.Steps) * fraction, MidpointRounding.AwayFromZero);
+            }
+            return targets[targets.Length - 1].Steps;
         }
 
         public int GuardianReadyLevel(int world) => Math.Max(1, CampaignMaximum(world) - (world == 0 ? 1 : GuardianReadyGap));

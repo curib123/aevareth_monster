@@ -132,8 +132,10 @@ namespace Aevareth.Tests.EditMode
                         foreach (var objective in objectives)
                         foreach (var requirement in objective.Requirements.All)
                         {
-                            if (requirement.Kind == ScenarioConditionKind.DefeatedEncounter)
+                            if (requirement.Kind == ScenarioConditionKind.DefeatedEncounter || requirement.Kind == ScenarioConditionKind.ResolvedEncounter)
                                 Win(current, current.Nodes.Single(node => node.Id == requirement.Key));
+                            else if (requirement.Kind == ScenarioConditionKind.DiscoveredLocation)
+                                Reach(session, current, current.Nodes.Single(node => node.Id == requirement.Key));
                             else if (requirement.Kind == ScenarioConditionKind.DistinctWildEncountersAtLeast)
                             {
                                 var wilds = current.Nodes.Where(node => node.Trigger == NodeTrigger.Wild && !node.RequiresCapture &&

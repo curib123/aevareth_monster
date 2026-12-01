@@ -807,10 +807,18 @@ namespace Aevareth.Tests.PlayMode
             {
                 foreach (var condition in objective.Requirements.All)
                 {
-                    if (condition.Kind == ScenarioConditionKind.DefeatedEncounter)
+                    if (condition.Kind == ScenarioConditionKind.DefeatedEncounter || condition.Kind == ScenarioConditionKind.ResolvedEncounter)
                     {
                         if (!world.Progress.HasGameplayEncounterVictory(map.Id, condition.Key))
                             WinCampaignEncounterFixture(map, map.Nodes.Single(node => node.Id == condition.Key));
+                    }
+                    else if (condition.Kind == ScenarioConditionKind.DiscoveredLocation)
+                    {
+                        if (!world.Progress.HasGameplayDiscovery(map.Id, condition.Key))
+                        {
+                            Assert.That(world.TryBeginPlatformerTravel(map, condition.Key), Is.True, world.LastError);
+                            Assert.That(world.ArriveAtNode(), Is.True, world.LastError);
+                        }
                     }
                     else if (condition.Kind == ScenarioConditionKind.DistinctWildEncountersAtLeast)
                     {

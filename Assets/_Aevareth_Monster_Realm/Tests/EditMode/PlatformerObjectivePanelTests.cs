@@ -18,6 +18,69 @@ namespace Aevareth.Tests.EditMode
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
 
         [Test]
+        public void EveryCompletedWorldContinuesToTheNextChapterAndKeepsCompletedHistory()
+        {
+            var worlds = RealmAdventureCatalog.Load().Worlds;
+            var session = new WorldSession { ExplorationContent = false };
+            for (int index = 0; index < worlds.Length - 1; index++)
+            {
+                var map = worlds[index];
+                ProgressCommand(session.Progress, "SetCurrentMap", map.Id);
+                Assert.That(session.GetQuestObjective(), Is.Not.Null.And.Not.Empty, map.Id);
+                foreach (var objective in RealmAdventureCatalog.Load().WorldStories.Single(story => story.WorldId == map.Id)
+                    .GameplayObjectives.Where(objective => objective.Kind == GameplayObjectiveKind.Main))
+                    ProgressCommand(session.Progress, "RecordGameplayObjective", map.Id, objective.Id);
+                ProgressCommand(session.Progress, "RecordGameplayEncounterVictory", map.Id, map.GuardianChallengeNodeId);
+
+                var progress = session.Progress;
+                Assert.That(session.GetQuestObjective(), Does.Contain(worlds[index + 1].DisplayName), map.Id);
+                Assert.That(CampaignJournal.TryGetDestinationFor(session, out string world, out string location), Is.True, map.Id);
+                Assert.That(world, Is.EqualTo(map.Id));
+                Assert.That(map.Nodes.Single(node => node.Id == location).Trigger, Is.EqualTo(NodeTrigger.Portal));
+                Assert.That(session.GetGameplayObjectives(map).Where(objective => !objective.Optional && !objective.Id.StartsWith("continue/"))
+                    .All(objective => objective.Completed), Is.True, map.Id);
+                Assert.That(session.Progress, Is.SameAs(progress), "Reading objectives must never publish progress.");
+            }
+            ProgressCommand(session.Progress, "SetCurrentMap", worlds[0].Id);
+            Assert.That(session.GetQuestObjective(), Does.Contain(worlds.Last().DisplayName));
+            Assert.That(session.GetGameplayObjectives(worlds[0]).Single(objective => objective.Id == "verdant-hunt").Completed, Is.True);
+        }
+
+        [Test]
+        public void AuthenticatedCompletedWorldsKeepTheirAccessAndHistoryAfterNewObjectivesAreAuthored()
+        {
+            var session = new WorldSession { ExplorationContent = false };
+            var map = RealmAdventureCatalog.Load().Worlds[0];
+            ProgressCommand(session.Progress, "SetCurrentMap", map.Id);
+            ProgressCommand(session.Progress, "GrantStoryFlag", "campaign-legacy-completion:" + map.Id);
+            Assert.That(session.GetQuestObjective(), Does.Contain(RealmAdventureCatalog.Load().Worlds[1].DisplayName));
+            Assert.That(session.GetGameplayObjectives(map).Single(objective => objective.Id == "verdant-hunt").Completed, Is.True);
+            Assert.That(session.Progress.HasGameplayObjective(map.Id, "verdant-hunt"), Is.False,
+                "Displaying grandfathered completion must not invent achievements or rewards.");
+        }
+
+        private static void ProgressCommand(WorldProgress progress, string method, params object[] args) =>
+            typeof(WorldProgress).GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic).Invoke(progress, args);
+
+        [Test]
+        public void LaterCampaignMapsIncreaseRequiredObjectivesWithoutMissingOrDuplicateDefinitions()
+        {
+            var catalog = RealmAdventureCatalog.Load();
+            int previous = 0, first = 0;
+            foreach (var map in catalog.Worlds.Where(map => !map.IsEndless))
+            {
+                var objectives = catalog.WorldStories.Single(story => story.WorldId == map.Id).GameplayObjectives;
+                Assert.That(objectives.Select(objective => objective.Id).Distinct().Count(), Is.EqualTo(objectives.Length), map.Id);
+                Assert.That(ScenarioValidation.ValidateGameplayObjectives(catalog, map.Id), Is.Empty, map.Id);
+                int required = objectives.Count(objective => objective.Kind == GameplayObjectiveKind.Main) + 1;
+                if (first == 0) first = required;
+                Assert.That(required, Is.GreaterThanOrEqualTo(previous), map.Id);
+                previous = required;
+            }
+            Assert.That(previous, Is.GreaterThan(first + 2));
+        }
+
+        [Test]
         public void EverySavedCourseBindsItsObjectiveText()
         {
             var courses = AssetDatabase.FindAssets("t:Prefab", new[] { Root + "Prefabs" })
@@ -73,6 +136,7 @@ namespace Aevareth.Tests.EditMode
                 var session = new WorldSession { ExplorationContent = false };
                 typeof(WorldProgress).GetMethod("SetCurrentMap", BindingFlags.Instance | BindingFlags.NonPublic)
                     .Invoke(session.Progress, new object[] { worldId });
+                ProgressCommand(session.Progress, "GrantStoryFlag", "campaign-legacy-access:" + worldId); // a fresh session locks every later world
                 var owner = ownerObject.AddComponent<WorldMapScreen>();
                 SetField(owner, "_session", session);
                 SetField(owner, "_currentMap", map);
@@ -106,10 +170,10 @@ namespace Aevareth.Tests.EditMode
                             Path.Combine(directory, worldId + "-objective-540x" + height + ".png"), layout });
                 }
 
-                var task = RealmAdventureCatalog.Load().WorldStories.Single(story => story.WorldId == worldId)
-                    .GameplayObjectives.Single(item => item.Kind == GameplayObjectiveKind.Main);
-                typeof(WorldProgress).GetMethod("RecordGameplayObjective", BindingFlags.Instance | BindingFlags.NonPublic)
-                    .Invoke(session.Progress, new object[] { worldId, task.Id });
+                foreach (var task in RealmAdventureCatalog.Load().WorldStories.Single(story => story.WorldId == worldId)
+                    .GameplayObjectives.Where(item => item.Kind == GameplayObjectiveKind.Main))
+                    typeof(WorldProgress).GetMethod("RecordGameplayObjective", BindingFlags.Instance | BindingFlags.NonPublic)
+                        .Invoke(session.Progress, new object[] { worldId, task.Id });
                 panel.Refresh();
                 Assert.That(objective.text, Is.EqualTo("Defeat the world boss."));
             }

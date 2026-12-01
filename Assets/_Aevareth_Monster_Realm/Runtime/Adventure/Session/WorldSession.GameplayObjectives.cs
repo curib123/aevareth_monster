@@ -45,16 +45,76 @@ namespace Aevareth.Adventure
 
         internal string GetGameplayObjective(MapDefinition map)
         {
-            if (map == null || map.IsEndless) return null;
+            var next = GetGameplayObjectives(map).FirstOrDefault(objective => !objective.Optional && !objective.Completed && objective.Available);
+            return next.Title;
+        }
+
+        public IReadOnlyList<GameplayObjectiveView> GetGameplayObjectives(MapDefinition map)
+        {
+            var entries = new List<GameplayObjectiveView>();
+            if (map == null || map.IsEndless) return entries;
             var story = GameplayStory(map.Id);
-            if (story?.GameplayObjectives?.Length > 0 && GameplayObjectivesValid(map))
+            bool authored = story?.GameplayObjectives?.Length > 0;
+            if (!authored && (ExplorationContent || ScenariosEnabled || CampaignWorldIndex(map) < 0) ||
+                authored && !GameplayObjectivesValid(map)) return entries;
+            bool worldCompleted = IsCampaignWorldCompleted(map, Progress);
+            foreach (var objective in story?.GameplayObjectives ?? Array.Empty<GameplayObjectiveDefinition>())
             {
-                var next = story.GameplayObjectives.FirstOrDefault(objective => objective.Kind == GameplayObjectiveKind.Main &&
-                    !Progress.HasGameplayObjective(map.Id, objective.Id) && ObjectivePrerequisitesMet(objective, map.Id, Progress));
-                if (next != null) return next.Title;
+                bool completed = Progress.HasGameplayObjective(map.Id, objective.Id) ||
+                    worldCompleted && objective.Kind == GameplayObjectiveKind.Main;
+                if (objective.Kind == GameplayObjectiveKind.Hidden && !completed) continue;
+                entries.Add(new GameplayObjectiveView(objective.Id, objective.Title, completed,
+                    IsWorldUnlocked(map) && ObjectivePrerequisitesMet(objective, map.Id, Progress),
+                    objective.Kind != GameplayObjectiveKind.Main, ObjectiveLocation(map, objective)));
             }
-            return !ExplorationContent && !ScenariosEnabled && !IsCampaignWorldCompleted(map, Progress) &&
-                FindNode(map, map.GuardianChallengeNodeId)?.Trigger == NodeTrigger.Boss ? "Defeat the world boss." : null;
+            var boss = CampaignBoss(map);
+            if (boss != null)
+                entries.Add(new GameplayObjectiveView("boss/" + boss.Id, "Defeat the world boss.",
+                    worldCompleted || Progress.HasGameplayEncounterVictory(map.Id, boss.Id), IsWorldUnlocked(map), false, boss.Id));
+            if (worldCompleted)
+            {
+                var destination = CampaignWorlds.FirstOrDefault(world => world != null &&
+                    (world.IsEndless || !IsCampaignWorldCompleted(world, Progress)) && IsWorldUnlocked(world));
+                string title = destination != null ? "Continue to " + destination.DisplayName + "." : "Explore " + map.DisplayName + ".";
+                var passage = ObjectivePassage(map, destination);
+                entries.Add(new GameplayObjectiveView("continue/" + (destination?.Id ?? map.Id), title, false, true, false, passage?.Id));
+            }
+            return entries;
+        }
+
+        private string ObjectiveLocation(MapDefinition map, GameplayObjectiveDefinition objective)
+        {
+            foreach (var condition in objective.Requirements?.All ?? Array.Empty<ScenarioCondition>())
+            {
+                if (condition.Kind == ScenarioConditionKind.DefeatedEncounter || condition.Kind == ScenarioConditionKind.ResolvedEncounter ||
+                    condition.Kind == ScenarioConditionKind.OpenedTreasure || condition.Kind == ScenarioConditionKind.DiscoveredLocation)
+                    return FindNode(map, condition.Key)?.Id;
+                if (condition.Kind == ScenarioConditionKind.DistinctWildEncountersAtLeast)
+                    return map.Nodes.FirstOrDefault(node => node != null && node.Trigger == NodeTrigger.Wild &&
+                        !node.RequiresCapture && (node.StandaloneGameplay || node.StandaloneWildEncounter) &&
+                        !Progress.HasResolvedGameplayWildEncounter(map.Id, node.Id) && HasNodeEvent(map, node) && IsUnlocked(map, node))?.Id;
+            }
+            return null;
+        }
+
+        private MapNodeDefinition ObjectivePassage(MapDefinition map, MapDefinition destination)
+        {
+            if (destination == null || destination == map) return null;
+            int from = CampaignWorldIndex(map), to = CampaignWorldIndex(destination);
+            return map.Nodes.FirstOrDefault(node => node != null && !node.IsRetired && node.Trigger == NodeTrigger.Portal &&
+                node.TargetWorldId == destination.Id) ?? map.Nodes.FirstOrDefault(node =>
+                {
+                    if (node == null || node.IsRetired || node.Trigger != NodeTrigger.Portal) return false;
+                    int index = Array.FindIndex(CampaignWorlds, world => world != null && world.Id == node.TargetWorldId);
+                    return to > from ? index > from && index <= to : index >= to && index < from;
+                });
+        }
+
+        internal bool TryGetGameplayObjectiveDestination(MapDefinition map, out string nodeId)
+        {
+            nodeId = GetGameplayObjectives(map).FirstOrDefault(objective => !objective.Optional &&
+                !objective.Completed && objective.Available).LocationId;
+            return !string.IsNullOrEmpty(nodeId);
         }
 
         private bool TryApplyGameplayObjectives(WorldProgress updated)
@@ -84,5 +144,13 @@ namespace Aevareth.Adventure
             if (any && !IsCampaignWorldCompleted(map, Progress)) ClaimWorldCompletion(updated, map);
             return true;
         }
+    }
+
+    public readonly struct GameplayObjectiveView
+    {
+        public readonly string Id, Title, LocationId;
+        public readonly bool Completed, Available, Optional;
+        public GameplayObjectiveView(string id, string title, bool completed, bool available, bool optional, string locationId)
+        { Id = id; Title = title; Completed = completed; Available = available; Optional = optional; LocationId = locationId; }
     }
 }

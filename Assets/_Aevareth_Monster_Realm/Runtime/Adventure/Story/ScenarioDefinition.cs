@@ -12,7 +12,9 @@ namespace Aevareth.Adventure
         Flag, QuestActive, QuestCompleted, ChoiceEquals, WorldUnlocked, OwnsMonster,
         ItemAtLeast, CounterAtLeast, Achievement, CaptureOpportunity, QuestFailed, PlayerExperienceAtLeast, MonsterPreviouslyAcquired,
         DefeatedMonster, CapturedMonster, ResolvedMonster, DefeatedEncounter, DistinctWildEncountersAtLeast,
-        OpenedTreasure, DiscoveredLocation, GameplayObjectiveCompleted
+        OpenedTreasure, DiscoveredLocation, GameplayObjectiveCompleted,
+        /// <summary>Defeat or capture at one wild location. Appended last: serialized values keep their meaning.</summary>
+        ResolvedEncounter
     }
 
     [Serializable]
