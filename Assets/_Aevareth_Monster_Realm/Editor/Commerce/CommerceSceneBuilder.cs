@@ -46,18 +46,7 @@ namespace Aevareth.Editor
         /// <summary>Capture the current authored commerce UI without modifying scenes or production saves.</summary>
         public static void CaptureCurrentCommerceScreens()
         {
-            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
-            string token=Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION");
-            string output=Environment.GetEnvironmentVariable("AEVARETH_PREVIEW_DIR");
-            if(string.IsNullOrWhiteSpace(token)||!token.All(c=>(c>='a'&&c<='z')||(c>='A'&&c<='Z')||(c>='0'&&c<='9')||c=='-'||c=='_')||string.IsNullOrWhiteSpace(output))
-                throw new InvalidOperationException("Set a safe AEVARETH_TEST_SESSION and a preview output directory.");
-            output=Path.GetFullPath(output);
-            string assets=Path.GetFullPath(Application.dataPath).TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar)+Path.DirectorySeparatorChar;
-            if((output.TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar)+Path.DirectorySeparatorChar).StartsWith(assets,StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("Preview output must be outside Assets.");
-            if(Directory.Exists(output)&&Directory.EnumerateFileSystemEntries(output).Any())
-                throw new InvalidOperationException("Use an empty preview output directory.");
-            Directory.CreateDirectory(output);
+            string output=PrepareCapture();
             string fixture=Path.Combine(output,"commerce-preview-world.json");
             File.WriteAllText(fixture,"{\"version\":15,\"coins\":100000,\"crystals\":100000,\"currentMapId\":\"verdant-reach\",\"activeMonsterId\":\"leafkit\",\"seenMonsterIds\":[\"aquafin\"],\"completedNodes\":[\"verdant-reach/guardian\"],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":10}]}");
             var previous=EditorSceneManager.GetSceneManagerSetup();
@@ -103,6 +92,57 @@ namespace Aevareth.Editor
                 help.onClick.Invoke();capture("settings-help");host.Close();
             }
             finally{RestoreScenes(previous);}
+        }
+        /// <summary>Captures the Inventory's companion list for growth food and the training seed. Companions at different stages show that each row follows its current form.</summary>
+        public static void CaptureCompanionItemTargets()
+        {
+            string output=PrepareCapture();
+            var previous=EditorSceneManager.GetSceneManagerSetup();
+            try
+            {
+                EditorSceneManager.OpenScene(Root+"/Scenes/Home/Home.unity");
+                var canvas=Canvas();var host=canvas.GetComponent<CommerceHost>();var catalog=CommerceCatalog.Load();
+                if(host==null||catalog==null||canvas.worldCamera==null)throw new InvalidOperationException("The authored commerce host, catalog, or camera is missing.");
+                int Experience(int level)=>MonsterGrowth.ExperienceForLevel(level);
+                string fixture=Path.Combine(output,"companion-items-world.json");
+                File.WriteAllText(fixture,"{\"version\":"+WorldSession.CurrentSaveVersion+",\"inventory\":[{\"itemId\":\""+ItemIds.GrowthBerry+"\",\"count\":3},{\"itemId\":\""+ItemIds.TrainingResetSeed+"\",\"count\":1}],"+
+                    "\"capturedMonsterIds\":[\"aquafin\",\"anviljack\",\"flampio\",\"barkhart\"],\"monsterExperience\":["+
+                    "{\"monsterId\":\"leafkit\",\"experience\":"+(Experience(GameBalance.Current.EvolutionTwo)-1)+"},{\"monsterId\":\"aquafin\",\"experience\":"+Experience(30)+"},"+
+                    "{\"monsterId\":\"anviljack\",\"experience\":"+Experience(55)+"},{\"monsterId\":\"flampio\",\"experience\":"+MonsterGrowth.MaxExperience+"},"+
+                    "{\"monsterId\":\"barkhart\",\"experience\":"+Experience(3)+"}],\"statAllocations\":[{\"monsterId\":\"aquafin\",\"offence\":4,\"hp\":2}]}");
+                var session=new WorldSession(fixture);
+                var profile=new JourneyProfile("wanderer","leafkit","Aelia",21,JourneyOnboardingStage.Complete);
+                Action<string> capture=name=>
+                {
+                    foreach(var size in new[]{(w:540,h:960),(w:540,h:1200),(w:660,h:880)})
+                        RenderPreview(canvas,canvas.worldCamera,size.w,size.h,Path.Combine(output,name+"-"+size.w+"x"+size.h+".png"),host.ApplyLayout);
+                };
+                host.Preview(session,profile,0);
+                var inventory=host.InventoryView;var open=Read<Button>(inventory,"_monsterItemOpen");
+                inventory.SelectItem(catalog.FindItem(ItemIds.GrowthBerry));open.onClick.Invoke();capture("companion-growth");
+                host.GetComponentsInChildren<Button>(true).First(button=>button.name=="Inventory Item Target leafkit").onClick.Invoke();capture("companion-growth-selected");
+                host.Close();
+                host.Preview(session,profile,0);
+                inventory.SelectItem(catalog.FindItem(ItemIds.TrainingResetSeed));open.onClick.Invoke();capture("companion-reset");
+                host.Close();
+            }
+            finally{RestoreScenes(previous);}
+        }
+        private static string PrepareCapture()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            string token=Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION");
+            string output=Environment.GetEnvironmentVariable("AEVARETH_PREVIEW_DIR");
+            if(string.IsNullOrWhiteSpace(token)||!token.All(c=>(c>='a'&&c<='z')||(c>='A'&&c<='Z')||(c>='0'&&c<='9')||c=='-'||c=='_')||string.IsNullOrWhiteSpace(output))
+                throw new InvalidOperationException("Set a safe AEVARETH_TEST_SESSION and a preview output directory.");
+            output=Path.GetFullPath(output);
+            string assets=Path.GetFullPath(Application.dataPath).TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar)+Path.DirectorySeparatorChar;
+            if((output.TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar)+Path.DirectorySeparatorChar).StartsWith(assets,StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Preview output must be outside Assets.");
+            if(Directory.Exists(output)&&Directory.EnumerateFileSystemEntries(output).Any())
+                throw new InvalidOperationException("Use an empty preview output directory.");
+            Directory.CreateDirectory(output);
+            return output;
         }
         private static void Guard()
         {

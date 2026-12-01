@@ -66,6 +66,25 @@ grid keeps its place, the tile lifts and the header wallet rolls to the new tota
 Equal quantities stay in alphabetical order. The selected order carries across category changes. The detail sheet
 shows the owned quantity and supports growth-item use.
 
+**Companion list.** Using a growth food or the Training Reset Seed lists every owned companion as a row
+(`MonsterItemTargetRow`): the artwork of its current form (`GetFrontForStage` of the saved stage, so a grown companion
+shows its later art), the element badge, the form name, level and stage. Food adds an EXP track: teal for the level
+progress, gold for the grant. An "Evolves" note follows the preview when the grant earns the next form. A companion the item
+cannot be used on is dimmed and says why; the chosen row gets a soft gold wash. Every companion fills its portrait socket
+(`maximumStage: 1`, as in the Codex loadout), so stage reads from the form and its caption, not from size.
+
+**Where items are used, and their artwork.** Recovery items (Heal, Revive, Skill Renewal) are battle-only and the Inventory
+sheet stays read-only for them. No item evolves a companion: evolution follows level, so food is the only way an item can
+earn a form.
+
+| Surface | Items | Artwork source |
+| --- | --- | --- |
+| Inventory companion list | Growth foods, Training Reset Seed | `MonsterItemTargetRow`: current-stage front, element badge, form name |
+| Battle party sheet (`BattlePartyView`) | Heal, Revive, Skill Renewal, Cleanse, Shield, Empower | party member's stage front, element glyph, HP track |
+| Battle item drawer (`BattleItemView`) | every battle item | `ItemDefinition.Icon`, prism glyph when a prism has no icon |
+| Codex Skills tab and training | Skill Memory Tome | the companion stays on screen; the learn confirmation is text only (`SkillLearningConfirmation`) |
+| Draw Hub | Draw Ticket | ticket icon; companion rewards use the stage front and element badge |
+
 **Rewards.** The Victory card with a 4x2 day grid (day 7 is the double-width featured gift), item art with a small coin and
 amount for bonus coins, a breathing gold ring on today's gift, collected marks, one ink Claim action that the countdown
 replaces once claimed, a one-line claim summary, and the weekly chest with its progress track, contents and Open action.
@@ -85,11 +104,16 @@ existing names and bindings, and refuses to rerun once applied so Inspector tuni
 | `PeriodicRewardsAuthoring.AuthorVictoryPresentation` | Rewards panel in the Home scene |
 | `CommerceShellBuilder.AuthorPremiumDrawPresentation` | Draw card in `CommerceShell.prefab` |
 | `CommerceShellBuilder.AuthorPremiumCatalogPresentation` | Shop and Inventory categories, Inventory sort control, purchase feedback and wallet spacing in `CommerceShell.prefab` |
+| `CommerceShellBuilder.AuthorCompanionItemTargetRows` | Artwork, identity and EXP-track sockets of the Inventory companion row, and its row height, in `CommerceShell.prefab` (after `AuthorMonsterItemInventory`) |
 
 ```powershell
 $env:AEVARETH_TEST_SESSION = 'premium-ui-' + [guid]::NewGuid().ToString('N')
 & 'C:\Program Files\Unity\Hub\Editor\6000.5.6f1-x86_64\Editor\Unity.exe' -batchmode -nographics -quit -projectPath (Get-Location).Path -executeMethod Aevareth.Editor.PeriodicRewardsAuthoring.AuthorVictoryPresentation -logFile Logs/PremiumCommerce/rewards-author.log
 ```
+
+Camera previews of the companion list (growth food, the selected row, the seed) come from
+`CommerceSceneBuilder.CaptureCompanionItemTargets`: run it in a batch Editor with graphics, a fresh `AEVARETH_TEST_SESSION` and an
+empty `AEVARETH_PREVIEW_DIR` outside `Assets`. It reads the saved Home scene and writes nothing to the project or a player save.
 
 Tune without code in the Inspector:
 
@@ -98,7 +122,8 @@ Tune without code in the Inspector:
 - `PeriodicRewardsView`: celebration seconds, burst element and size, today's ring pulse, claim cues, chest frames.
 - `WayfarerDrawView`: anticipation (`_revealSeconds`) and follow-through seconds, glow colors and element tint, Divine
   glow, item burst element, all reveal cues.
-- `InventoryShopView`: category transition seconds, purchase burst seconds and size, tile aspect and list bounds.
+- `InventoryShopView`: category transition seconds, purchase burst seconds and size, tile aspect and list bounds, companion row height and gap.
+- `MonsterItemTargetRow`: how far a companion the item cannot be used on is dimmed.
 
 Category membership is presentation only (`InventoryShopView.CategoryOf`): capture prisms, battle tonics and shields,
 growth foods with the tome, seed and ticket, and recovery for everything else. Adding an item needs no UI change.

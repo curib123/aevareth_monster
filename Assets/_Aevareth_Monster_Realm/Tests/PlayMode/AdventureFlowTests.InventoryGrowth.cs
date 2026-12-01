@@ -1,5 +1,6 @@
 using System.Collections;
 using System.IO;
+using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.Core;
 using Aevareth.UI;
@@ -53,7 +54,9 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(ActiveCommerceButton("Choose Item Target"));
             var capped = FindButton("Inventory Item Target aquafin", false);
             Assert.That(capped.interactable, Is.False);
-            Assert.That(capped.GetComponentInChildren<Text>().text, Does.Contain("level 100"));
+            Assert.That(capped.GetComponentsInChildren<Text>().Any(text => text.text.Contains("level 100")), Is.True);
+            var form = FindButton("Inventory Item Target " + recipient, false).transform.Find("Target Artwork").GetComponent<Image>();
+            Assert.That(form.sprite, Is.SameAs(monster.GetFrontForStage(session.Progress.GetMonsterStage(monster))), "The row shows the companion's current form.");
             int gain = session.GetMonsterItemExperience(CommerceCatalog.Load().FindItem(berry), monster);
             Assert.That(gain, Is.Positive);
             yield return Click(ActiveCommerceButton("Inventory Item Target " + recipient));

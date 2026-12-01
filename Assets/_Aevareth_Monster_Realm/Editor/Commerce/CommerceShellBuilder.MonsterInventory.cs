@@ -58,5 +58,33 @@ namespace Aevareth.Editor
             }
             finally { PrefabUtility.UnloadPrefabContents(root); }
         }
+
+        /// <summary>Gives the saved Inventory's companion row its artwork, identity and experience track. Additive and idempotent.</summary>
+        [MenuItem("Tools/Aevareth/Commerce/Author Companion Item Target Rows")]
+        public static void AuthorCompanionItemTargetRows()
+        {
+            Guard(allowScopedSession: true);
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            var theme = CommerceUiTheme.Load();
+            if (theme == null) throw new InvalidOperationException("The existing Commerce theme is required.");
+
+            var root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                var inventory = root.GetComponentsInChildren<InventoryShopView>(true).Single(view => view.UsesCleanInventory);
+                var fields = new SerializedObject(inventory);
+                var template = fields.FindProperty("_targetTemplate").objectReferenceValue as Button;
+                if (template == null || fields.FindProperty("_monsterItemPanel").objectReferenceValue == null)
+                    throw new InvalidOperationException("Run Author Companion Item Inventory first: the saved Inventory needs its companion item panel and row template.");
+                if (template.GetComponent<MonsterItemTargetRow>() != null) return;
+                MonsterItemTargetRow.Author(template, theme);
+                fields.FindProperty("_monsterItemRowHeight").floatValue = 150f;
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                if (PrefabUtility.SaveAsPrefabAsset(root, PrefabPath) == null)
+                    throw new InvalidOperationException("The companion item rows could not be saved.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+        }
     }
 }
