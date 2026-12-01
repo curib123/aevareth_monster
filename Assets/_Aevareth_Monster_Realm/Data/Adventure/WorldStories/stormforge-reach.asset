@@ -106,3 +106,17 @@ MonoBehaviour:
       Any: []
       None: []
     PrerequisiteIds: []
+  - Id: divine-discovery
+    Title: Capture Dimlet.
+    RewardId: 
+    Kind: 2
+    Requirements:
+      All:
+      - Kind: 14
+        Key: divine-duskpinion
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    PrerequisiteIds:
+    - trail-hunt-002

@@ -134,3 +134,17 @@ MonoBehaviour:
       Any: []
       None: []
     PrerequisiteIds: []
+  - Id: divine-discovery
+    Title: Capture Sero.
+    RewardId: 
+    Kind: 2
+    Requirements:
+      All:
+      - Kind: 14
+        Key: divine-orbitadder
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    PrerequisiteIds:
+    - trail-guide-003

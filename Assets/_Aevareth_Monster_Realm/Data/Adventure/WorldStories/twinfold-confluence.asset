@@ -162,3 +162,17 @@ MonoBehaviour:
       Any: []
       None: []
     PrerequisiteIds: []
+  - Id: divine-discovery
+    Title: Capture Puffel.
+    RewardId: 
+    Kind: 2
+    Requirements:
+      All:
+      - Kind: 14
+        Key: divine-cometantler
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    PrerequisiteIds:
+    - trail-trainer-003
