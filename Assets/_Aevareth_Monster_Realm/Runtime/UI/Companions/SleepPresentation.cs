@@ -51,7 +51,7 @@ namespace Aevareth.UI
         }
 
         /// <summary>Observe the owner's current state. Call whenever it is refreshed; it is cheap and idempotent.</summary>
-        public void Observe(string owner, bool sleeping, int hp, int maxHp, float now, bool reduced, bool announce)
+        public void Observe(string owner, bool sleeping, int hp, int maxHp, float now, bool reduced, bool announce, bool fullyRecovered = true)
         {
             _revealTarget = maxHp > 0 ? Mathf.Clamp01((float)hp / maxHp) : 0f;
             if (owner != _owner)
@@ -60,7 +60,7 @@ namespace Aevareth.UI
                 _reveal = _revealTarget; _eventBaseHp = hp; _hasEvent = false; _eventGain = 0; _eventRecovered = false;
                 return;
             }
-            bool recovered = _sleeping && maxHp > 0 && hp >= maxHp && _hp >= 0 && _hp < maxHp;
+            bool recovered = _sleeping && fullyRecovered && maxHp > 0 && hp >= maxHp && _hp >= 0 && (_hp < maxHp || !sleeping);
             if (recovered)
             {
                 if (announce) { AevarethUiRuntime.PlayCue(RecoveredCue); Raise(hp, true); }

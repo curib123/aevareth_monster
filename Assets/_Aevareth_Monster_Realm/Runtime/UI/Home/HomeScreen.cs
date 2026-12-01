@@ -51,6 +51,8 @@ namespace Aevareth.UI
 
         /// <summary>Raised once a scene transition has actually begun (not when a request was refused).</summary>
         public event Action<string> NavigationStarted;
+        private static bool _recoveryOnArrival;
+        internal static void RequestRecoveryOnArrival() => _recoveryOnArrival = true;
         public bool IsNavigating => _isLoading;
         /// <summary>Read-only view of the companion shown on Home, for presenters that explain it.</summary>
         public MonsterDefinition ActiveMonster
@@ -116,6 +118,12 @@ namespace Aevareth.UI
 
         private void LateUpdate()
         {
+            if (_recoveryOnArrival && !_isLoading && !IsCollectionOpen && !GildedLoadingScreen.IsVisible && !HomeTutorialController.IsRunning &&
+                !GetRoot().World.HasPendingProgression)
+            {
+                _recoveryOnArrival = false;
+                OpenActiveMonsterDetails();
+            }
             Aevareth.Core.Advertising.AdvertisingService.Instance?.HomeReady(this);
             if (_progression == null || _progression.IsPlaying) return;
             if (_progression.gameObject.activeSelf)

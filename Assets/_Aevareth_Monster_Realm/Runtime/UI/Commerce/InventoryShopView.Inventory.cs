@@ -39,10 +39,13 @@ namespace Aevareth.UI
         [SerializeField] private Button _monsterItemOpen, _monsterItemBack, _monsterItemConfirm, _inventoryItemClose;
         [SerializeField] private RectTransform _inventoryItemFullCloseBounds, _inventoryItemSplitCloseBounds;
         [SerializeField] private Text _monsterItemTitle, _monsterItemSummary;
-        [SerializeField, Min(1)] private float _monsterItemRowHeight = 113f;
+        [SerializeField, Min(1)] private float _monsterItemRowHeight = 180f;
         [SerializeField, Min(0)] private float _monsterItemRowGap = 10f;
         private readonly List<Button> _monsterItemRows = new List<Button>();
+        private readonly List<MonsterArtworkSlot> _monsterItemArtSlots = new List<MonsterArtworkSlot>();
         private MonsterDefinition _monsterItemTarget;
+        private bool HasCompanionItemTargets => _item != null && (WorldSession.IsMonsterItem(_item.Id) ||
+            _item.Effect == ItemEffect.Heal || _item.Effect == ItemEffect.Revive || _item.Effect == ItemEffect.RestoreSkills);
 
         private void LayoutInventoryProducts()
         {
@@ -57,7 +60,7 @@ namespace Aevareth.UI
             if (_monsterItemPanel == null) return;
             _monsterItemPanel.SetActive(false);
             _monsterItemTarget = null;
-            bool hasTargets = _item != null && WorldSession.IsMonsterItem(_item.Id);
+            bool hasTargets = HasCompanionItemTargets;
             _monsterItemOpen.gameObject.SetActive(hasTargets);
             _inventoryItemClose.gameObject.SetActive(true);
             var bounds = hasTargets ? _inventoryItemSplitCloseBounds : _inventoryItemFullCloseBounds;
@@ -72,7 +75,7 @@ namespace Aevareth.UI
 
         private void OpenMonsterItemTargets()
         {
-            if (_shop || _item == null || !WorldSession.IsMonsterItem(_item.Id)) return;
+            if (_shop || !HasCompanionItemTargets) return;
             _monsterItemOpen.gameObject.SetActive(false);
             _inventoryItemClose.gameObject.SetActive(false);
             _monsterItemPanel.SetActive(true);
@@ -85,29 +88,59 @@ namespace Aevareth.UI
             _monsterItemBack.onClick.RemoveListener(BackFromMonsterItemTargets);
             _monsterItemBack.onClick.AddListener(BackFromMonsterItemTargets);
 
+            RefreshMonsterItemRows();
+            _monsterItemTargets.StopMovement();
+            _monsterItemTargets.verticalNormalizedPosition = 1f;
+            CommerceUi.Navigate(_monsterItemPanel.transform);
+            CommerceUi.Focus(_monsterItemBack);
+        }
+
+        private int _monsterItemRecoveryRevision;
+        private void LateUpdate()
+        {
+            if (_session == null || _monsterItemPanel == null || !_monsterItemPanel.activeInHierarchy ||
+                _monsterItemRecoveryRevision == _session.RecoveryRevision) return;
+            RefreshMonsterItemRows();
+            if (_monsterItemTarget == null) return;
+            string error = _session.InventoryItemUseError(_item, _monsterItemTarget.Id, _starter, _monsters);
+            _monsterItemConfirm.interactable = error.Length == 0;
+            _monsterItemSummary.text = error.Length == 0 ? MonsterItemPreview(_monsterItemTarget) : error;
+        }
+        private void RefreshMonsterItemRows()
+        {
+            _monsterItemRecoveryRevision = _session.RecoveryRevision;
             var owned = _session.GetOwnedMonsters(_starter, _monsters);
             for (int index = 0; index < owned.Count; index++)
             {
-                if (index == _monsterItemRows.Count) _monsterItemRows.Add(Instantiate(_targetTemplate, _monsterItemTargets.content));
+                if (index == _monsterItemRows.Count)
+                {
+                    _monsterItemRows.Add(Instantiate(_targetTemplate, _monsterItemTargets.content));
+                    _monsterItemArtSlots.Add(default);
+                }
                 Button row = _monsterItemRows[index];
                 MonsterDefinition companion = owned[index];
-                string error = _session.MonsterItemUseError(_item, companion.Id, _starter, _monsters);
+                string error = _session.InventoryItemUseError(_item, companion.Id, _starter, _monsters);
                 row.name = "Inventory Item Target " + companion.Id;
-                row.GetComponentInChildren<Text>(true).text = companion.DisplayName + " · Lv. " +
-                    _session.Progress.GetMonsterLevel(companion.Id) + "\n" + (error.Length == 0 ? MonsterItemPreview(companion) : error);
+                int stage = _session.Progress.GetMonsterStage(companion);
+                row.GetComponentInChildren<Text>(true).text = companion.GetFormName(stage) + " · Lv. " +
+                    _session.Progress.GetMonsterLevel(companion.Id) + " · Stage " + stage + "\nHP " +
+                    _session.Progress.GetMonsterHp(companion) + "/" + _session.Progress.GetMonsterStats(companion).MaxHp +
+                    " · " + FarmRecoverySummary.UsesLabel(_session.Progress, companion) + "\n" + (error.Length == 0 ? MonsterItemPreview(companion) : error);
                 row.onClick.RemoveAllListeners();
                 row.onClick.AddListener(() => SelectMonsterItemTarget(companion));
                 row.gameObject.SetActive(true);
                 row.interactable = error.Length == 0;
                 CommerceUi.GridCell((RectTransform)row.transform, index, 1, 1f, _monsterItemRowHeight, _monsterItemRowGap);
+                var artwork = row.transform.Find("Target Artwork").GetComponent<Image>();
+                artwork.sprite = companion.GetFrontForStage(stage); artwork.enabled = artwork.sprite != null;
+                var slot = _monsterItemArtSlots[index];
+                MonsterSilhouetteLayout.FitInRect(artwork, artwork.sprite, _theme.VisibleBounds(artwork.sprite),
+                    slot.Resolve(artwork.rectTransform), MonsterSizeContext.Card, maximumStage: 1);
+                _monsterItemArtSlots[index] = slot;
             }
             for (int i = owned.Count; i < _monsterItemRows.Count; i++) _monsterItemRows[i].gameObject.SetActive(false);
             _monsterItemTargets.content.sizeDelta = new Vector2(0f, Mathf.Max(0f,
                 owned.Count * (_monsterItemRowHeight + _monsterItemRowGap) - _monsterItemRowGap));
-            _monsterItemTargets.StopMovement();
-            _monsterItemTargets.verticalNormalizedPosition = 1f;
-            CommerceUi.Navigate(_monsterItemPanel.transform);
-            CommerceUi.Focus(_monsterItemBack);
         }
 
         private void SelectMonsterItemTarget(MonsterDefinition companion)
@@ -115,7 +148,7 @@ namespace Aevareth.UI
             if (!_monsterItemPanel.activeInHierarchy || _item == null) return;
             _monsterItemTarget = companion;
             _transaction = Guid.NewGuid().ToString("N");
-            string error = _session.MonsterItemUseError(_item, companion.Id, _starter, _monsters);
+            string error = _session.InventoryItemUseError(_item, companion.Id, _starter, _monsters);
             _monsterItemConfirm.interactable = error.Length == 0;
             _monsterItemSummary.text = error.Length == 0 ? companion.DisplayName + " · " + MonsterItemPreview(companion) : error;
             CommerceUi.Navigate(_monsterItemPanel.transform);
@@ -124,6 +157,8 @@ namespace Aevareth.UI
 
         private string MonsterItemPreview(MonsterDefinition companion)
         {
+            if (_item.Effect == ItemEffect.Heal || _item.Effect == ItemEffect.Revive) return "+" + _item.Percent + "% HP";
+            if (_item.Effect == ItemEffect.RestoreSkills) return "Restore skill charges";
             int gain = _session.GetMonsterItemExperience(_item, companion);
             if (gain == 0) return _session.Progress.GetAllocation(companion.Id).Total + " stat points returned";
             int before = _session.Progress.GetMonsterExperience(companion.Id);
@@ -138,7 +173,7 @@ namespace Aevareth.UI
                 !_monsterItemConfirm.IsInteractable() || _lastActionFrame == Time.frameCount) return;
             _lastActionFrame = Time.frameCount;
             string outcome = _monsterItemTarget.DisplayName + " · " + MonsterItemPreview(_monsterItemTarget);
-            if (!_session.TryUseMonsterItem(_catalog, _item.Id, _monsterItemTarget.Id, _starter, _monsters, _transaction))
+            if (!_session.TryUseInventoryItem(_catalog, _item.Id, _monsterItemTarget.Id, _starter, _monsters, _transaction))
             {
                 _monsterItemSummary.text = _session.LastError;
                 AevarethUiRuntime.PlayCue("ui_error");

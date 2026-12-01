@@ -99,7 +99,7 @@ namespace Aevareth.Adventure
             int hp=progress.GetMonsterHp(target);
             if(item.Effect==ItemEffect.Revive) return hp>0?"This monster has not fainted.":string.Empty;
             if(item.Effect==ItemEffect.RestoreSkills)
-                return hp<=0?"Revive this monster before restoring its skills.":HasFullSkillUses(target)?"All of this monster's skills already have full uses.":string.Empty;
+                return hp<=0?"Revive this monster before restoring its skills.":HasFullSkillUses(target, progress)?"All of this monster's skills already have full uses.":string.Empty;
             return hp<=0?"This potion cannot revive a fainted monster.":hp>=progress.GetMonsterStats(target).MaxHp?"This monster already has full HP.":string.Empty;
         }
 
@@ -139,9 +139,9 @@ namespace Aevareth.Adventure
             return true;
         }
 
-        private bool HasFullSkillUses(MonsterDefinition monster)
+        private static bool HasFullSkillUses(MonsterDefinition monster, WorldProgress progress)
         {
-            foreach(var skill in Progress.GetEquippedSkills(monster)) if(skill!=null&&Progress.GetSkillUses(monster.Id,skill)<skill.MaxUses) return false;
+            foreach(var skill in progress.GetEquippedSkills(monster)) if(skill!=null&&progress.GetSkillUses(monster.Id,skill)<skill.MaxUses) return false;
             return true;
         }
         private MonsterDefinition OwnedCommerceMonster(string id,string starterId,MonsterDefinition[] monsters)

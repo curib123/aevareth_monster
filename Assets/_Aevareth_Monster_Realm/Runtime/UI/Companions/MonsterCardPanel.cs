@@ -38,6 +38,7 @@ namespace Aevareth.UI
             FitPortrait();
         }
         public Image Portrait => _portrait;
+        public void SetRecoveryCaption(string caption) { if (_condition != null) { _condition.text = caption; _condition.gameObject.SetActive(!string.IsNullOrEmpty(caption)); } }
         public Button Button => _button;
         public MapElement Element => _element;
 

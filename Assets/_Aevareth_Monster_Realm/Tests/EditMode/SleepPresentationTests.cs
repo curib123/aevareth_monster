@@ -8,6 +8,19 @@ namespace Aevareth.Tests.EditMode
     {
         private const float Dt = 1f / 60f;
 
+        [Test] public void FullHpDoesNotAnnounceFullRecoveryUntilSkillsAreRestored()
+        {
+            var sleep = new SleepPresentation();
+            sleep.Observe("a", true, 90, 100, 0f, false, false, false);
+            sleep.Observe("a", true, 100, 100, 1f, false, true, false);
+            Assert.That(sleep.TryTakeRecoveryEvent(out _, out _), Is.False);
+            sleep.Observe("a", false, 100, 100, 2f, false, true, true);
+            Assert.That(sleep.TryTakeRecoveryEvent(out int hp, out bool recovered), Is.True);
+            Assert.That(recovered, Is.True); Assert.That(hp, Is.EqualTo(10));
+            sleep.Observe("a", false, 100, 100, 3f, false, true, true);
+            Assert.That(sleep.TryTakeRecoveryEvent(out _, out _), Is.False);
+        }
+
         [Test] public void FirstSightOfAMonsterSnapsToItsStateWithoutATransition()
         {
             var sleep = new SleepPresentation();

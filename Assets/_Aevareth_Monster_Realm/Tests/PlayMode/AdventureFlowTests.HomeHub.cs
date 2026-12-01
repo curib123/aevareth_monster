@@ -107,7 +107,7 @@ namespace Aevareth.Tests.PlayMode
             yield return new WaitForSecondsRealtime(SleepPresentation.TransitionSeconds + .15f);
             Assert.That(portrait.sprite, Is.SameAs(monster.GetFrontForLevel(level)));
             Assert.That(effect.enabled, Is.False);
-            Assert.That(label.text, Is.EqualTo("Sleep"));
+            Assert.That(label.text, Is.EqualTo("Recover"));
         }
 
         [UnityTest]

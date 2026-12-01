@@ -5,6 +5,7 @@ namespace Aevareth.UI
 {
     public sealed partial class MonsterCardPanel
     {
+        [SerializeField] private bool _authoredRecoveryLayout;
         [SerializeField] private bool _gilded, _compactGilded;
         [SerializeField] private bool _authoredCompactIcons;
         [SerializeField, Range(0f, .9f)] private float _compactPortraitBottom = .35f;
@@ -81,13 +82,16 @@ namespace Aevareth.UI
                 if (!_authoredCompactIcons) Region(_elementGlyph.rectTransform,.61f,.68f,.71f,.94f);
                 Region(_name.rectTransform, .055f, .64f, .59f, .93f);
                 Region(_elementLabel.rectTransform, .21f, .46f, .58f, .62f);
-                Region(_condition.rectTransform, .055f, .40f, .59f, .63f);
+                if (!_authoredRecoveryLayout) Region(_condition.rectTransform, .055f, .40f, .59f, .63f);
                 _name.fontSize = _name.resizeTextMaxSize = 42;
                 _elementLabel.fontSize = _elementLabel.resizeTextMaxSize = 21;
-                _condition.fontSize = _condition.resizeTextMaxSize = 36;
-                Region((RectTransform)_healthRoot.transform, .045f, .10f, .955f, .32f);
-                _healthLabel.fontSize = _healthLabel.resizeTextMaxSize = 36;
-                _healthLabel.resizeTextMinSize = 34;
+                if (!_authoredRecoveryLayout)
+                {
+                    _condition.fontSize = _condition.resizeTextMaxSize = 36;
+                    Region((RectTransform)_healthRoot.transform, .045f, .10f, .955f, .32f);
+                    _healthLabel.fontSize = _healthLabel.resizeTextMaxSize = 36;
+                    _healthLabel.resizeTextMinSize = 34;
+                }
                 _condition.color = ink;
             }
             else
@@ -100,7 +104,7 @@ namespace Aevareth.UI
                 _elementLabel.fontSize = _elementLabel.resizeTextMaxSize = 25;
             }
             _name.resizeTextMinSize = _compactGilded ? 36 : 19; _elementLabel.resizeTextMinSize = 18;
-            if (_compactGilded) _condition.resizeTextMinSize = 34;
+            if (_compactGilded && !_authoredRecoveryLayout) _condition.resizeTextMinSize = 34;
             _name.alignment = _elementLabel.alignment = TextAnchor.MiddleLeft;
             if (_portrait == null || _portrait.sprite == null) return;
             Rect bounds = new Rect(0, 0, 1, 1);

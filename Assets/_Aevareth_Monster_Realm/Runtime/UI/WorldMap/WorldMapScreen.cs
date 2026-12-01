@@ -636,12 +636,9 @@ namespace Aevareth.UI
         public void BeginBattle()
         {
             if (_isLoading || IsTravelling || _session == null || _session.Encounter == null) return;
-            var root = AppRoot.Instance;
-            var active = root == null ? null : _session.GetBattleReadyMonster(root.Profile.StarterId, _monsterCatalog);
-            if (root == null || active == null || !_session.CanBattleWith(active.Id, root.Profile.StarterId, _monsterCatalog))
+            if (!HasBattleReadyParty)
             {
-                _battleRecoveryRequired=true;
-                ShowModalError("Choose an awake equipped companion or wait for recovery.");
+                ShowBattleRecovery(_session.Encounter);
                 return;
             }
             Navigate(_battleScenePath);
@@ -661,14 +658,15 @@ namespace Aevareth.UI
             if (IsPlatformerDiscoveryPlaying) return;
             if (_storyDialogue != null && _storyDialogue.CoversInput) return;
             if (_isLoading || IsTravelling || IsFirstJourneyBlocking&&!_battleRecoveryRequired || _encounterRoutine!=null || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput)) return;
+            bool recovery = _battleRecoveryRequired;
             MaybeLater();
             AdvertisingService.Instance?.QueueHomeTransition();
-            Navigate(_homeScenePath);
+            Navigate(_homeScenePath, recovery);
         }
 
-        private void Navigate(string path)
+        private void Navigate(string path, bool recovery = false)
         {
-            if (IsFirstJourneyBlocking || (_progression != null && _progression.IsPlaying)) return;
+            if (IsFirstJourneyBlocking && !recovery || (_progression != null && _progression.IsPlaying)) return;
             if (string.IsNullOrWhiteSpace(path) || !Application.CanStreamedLevelBeLoaded(path))
             {
                 ShowModalError("This screen is unavailable. Please try again.");
@@ -752,6 +750,7 @@ namespace Aevareth.UI
         {
             EncounterContext encounter = _session != null ? _session.Encounter : null;
             if (encounter == null) return;
+            if (!HasBattleReadyParty) { ShowBattleRecovery(encounter); return; }
             if (!string.IsNullOrEmpty(encounter.ScenarioOccurrenceId))
             {
                 ShowScenarioEncounter(encounter);
@@ -885,14 +884,9 @@ namespace Aevareth.UI
         private bool FinishEncounterDialogue(EncounterContext encounter)
         {
             if (!isActiveAndEnabled || _session?.Encounter != encounter) return true;
-            var root = AppRoot.Instance;
-            var active = root == null ? null : _session.GetBattleReadyMonster(root.Profile.StarterId, _monsterCatalog);
-            if (root == null || active == null || !_session.CanBattleWith(active.Id, root.Profile.StarterId, _monsterCatalog))
+            if (!HasBattleReadyParty)
             {
-                _battleRecoveryRequired = true;
-                _storyDialogue.Open(new[] { new DialogueLine { Speaker = "Journey paused",
-                    Text = "Your party needs an awake companion. You can wait for recovery or return Home to manage your party." } },
-                    () => FinishEncounterRecovery(encounter), cancelled: () => CancelEncounterDialogue(encounter));
+                ShowBattleRecovery(encounter);
                 return false;
             }
             if (string.IsNullOrWhiteSpace(_battleScenePath) || !Application.CanStreamedLevelBeLoaded(_battleScenePath))
@@ -909,6 +903,30 @@ namespace Aevareth.UI
             return _isLoading;
         }
 
+        private bool HasBattleReadyParty
+        {
+            get
+            {
+                var root = AppRoot.Instance;
+                var active = root == null ? null : _session?.GetBattleReadyMonster(root.Profile.StarterId, _monsterCatalog);
+                return active != null && _session.CanBattleWith(active.Id, root.Profile.StarterId, _monsterCatalog);
+            }
+        }
+        private void ShowBattleRecovery(EncounterContext encounter)
+        {
+            if (_battleRecoveryRequired && _storyDialogue != null && _storyDialogue.IsOpen) return;
+            _battleRecoveryRequired = true;
+            if (_storyDialogue == null) { ShowFeedback("Recover HP and skills at Home before battle."); return; }
+            _storyDialogue.Open(new[] { new DialogueLine { Speaker = "Recovery",
+                Text = "No battle-ready companions. Recovery is free." } },
+                () => FinishEncounterRecovery(encounter), cancelled: () => CancelEncounterDialogue(encounter));
+            _storyDialogue.ShowInvestigationActions("Recovery", "Stay", choice =>
+            {
+                if (choice == 0) { if (FinishEncounterRecovery(encounter)) _storyDialogue.Close(); }
+                else { _storyDialogue.Close(); CancelEncounterDialogue(encounter); }
+            });
+        }
+
         private bool FinishEncounterRecovery(EncounterContext encounter)
         {
             if (!isActiveAndEnabled || _session?.Encounter != encounter) return true;
@@ -917,6 +935,7 @@ namespace Aevareth.UI
                 _storyDialogue.ShowError("Home is unavailable. Tap to retry.");
                 return false;
             }
+            HomeScreen.RequestRecoveryOnArrival();
             if (_encounterRoutine == null) _encounterRoutine = StartCoroutine(ReturnHomeAfterEncounterDialogue(encounter));
             return true;
         }

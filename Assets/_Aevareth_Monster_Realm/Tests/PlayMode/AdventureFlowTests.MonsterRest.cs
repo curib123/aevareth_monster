@@ -47,7 +47,9 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(fainted.IsSleeping, Is.True);
             Assert.That(fainted.transform.Find("Rest Portrait").GetComponent<Image>().sprite,
                 Is.SameAs(fainted.Monster.GetBackForLevel(3)), "Sleeping cards use the authored back-facing form.");
-            Assert.That(fainted.transform.Find("Rest Status").GetComponent<Text>().text, Does.Contain("Sleeping").And.Contain("Lv. 3"));
+            Assert.That(fainted.transform.Find("Rest Status").GetComponent<Text>().text, Does.Match(@"Lv\. 3 .*\d+:\d{2}"));
+            var recoveryCaption = fainted.transform.Find("Rest Status").GetComponent<Text>();
+            Assert.That(recoveryCaption.preferredHeight, Is.LessThanOrEqualTo(recoveryCaption.rectTransform.rect.height + 1f), "Keep the recovery clock on the card.");
             Assert.That(fainted.GetComponentsInChildren<Text>(true).Single(t => t.name == "Rest ETA").text, Does.Contain("0 / " + MonsterStats.For(fainted.Monster, GameBalance.Current.StarterLevel).MaxHp + " HP"),
                 "The fainted first bond is raised to the starter level but keeps its zero HP.");
             yield return new WaitForSecondsRealtime(.1f);
@@ -69,14 +71,16 @@ namespace Aevareth.Tests.PlayMode
             int maximum = session.Progress.GetMonsterStats(fainted.Monster).MaxHp;
             Assert.That(codex.IsDetailOpen, Is.True);
             Assert.That(partyAction.interactable, Is.True, "Faint recovery does not prevent returning an equipped companion to reserves.");
-            Assert.That(wake.gameObject.activeInHierarchy, Is.False);
+            Assert.That(wake.gameObject.activeInHierarchy, Is.True);
+            Assert.That(wake.interactable, Is.False, "Faint recovery stays locked until HP and skills are restored.");
             Assert.That(stats.text, Does.Contain("Sleeping"));
-            Assert.That(hpValue.text, Is.EqualTo("Recovering · 0 / " + maximum));
+            Assert.That(hpValue.text, Is.EqualTo("0 / " + maximum));
 
             now = now.AddMinutes(1);
             yield return WaitFor(() => hpFill.anchorMax.x > 0f, "Open Codex details show partial recovery.", 5f);
-            Assert.That(hpValue.text, Is.EqualTo("Recovering · " + session.Progress.GetMonsterHp(fainted.Monster) + " / " + maximum));
-            Assert.That(wake.gameObject.activeInHierarchy, Is.False);
+            Assert.That(hpValue.text, Is.EqualTo(session.Progress.GetMonsterHp(fainted.Monster) + " / " + maximum));
+            Assert.That(wake.gameObject.activeInHierarchy, Is.True);
+            Assert.That(wake.interactable, Is.False);
 
             now = now.AddMinutes(20);
             yield return WaitFor(() => !session.IsMonsterSleeping(fainted.Monster) && !stats.text.Contains("Sleeping"),

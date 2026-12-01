@@ -25,6 +25,23 @@ namespace Aevareth.Tests.EditMode
             if (_previous.Any(scene => scene.isLoaded && scene.isActive && !string.IsNullOrEmpty(scene.path))) EditorSceneManager.RestoreSceneManagerSetup(_previous);
             else EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
         }
+        [Test] public void RecoverySkillReadoutsAndItemArtworkHaveSavedBindings()
+        {
+            var view = _canvas.GetComponentInChildren<MonsterCodexView>(true);
+            var details = new SerializedObject(view);
+            Assert.That(details.FindProperty("_recoverySkills").objectReferenceValue, Is.Not.Null);
+            Assert.That(details.FindProperty("_recoveryTime").objectReferenceValue, Is.Not.Null);
+            foreach (var inventory in _canvas.GetComponentsInChildren<InventoryShopView>(true))
+            {
+                var data = new SerializedObject(inventory);
+                var template = data.FindProperty("_targetTemplate").objectReferenceValue as Button;
+                Assert.That(template.transform.Find("Target Artwork")?.GetComponent<Image>(), Is.Not.Null);
+            }
+            var collection = _canvas.GetComponentInChildren<MonsterRestCollection>(true);
+            var card = new SerializedObject(collection).FindProperty("_template").objectReferenceValue as MonsterRestCard;
+            Assert.That(new SerializedObject(card).FindProperty("_skillCharges").objectReferenceValue, Is.Not.Null);
+        }
+
         [Test] public void HomeProvidesHorizontalMonsterCollectionWithoutFarmNavigation()
         {
             var collection = _canvas.GetComponentsInChildren<ScrollRect>(true).FirstOrDefault(item => item.name == "Monster Collection");

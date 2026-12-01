@@ -10,6 +10,7 @@ namespace Aevareth.UI
     {
         [SerializeField] private Image _portrait, _hpFill, _glow;
         [SerializeField] private Text _name, _hp, _condition, _eta, _zzz;
+        [SerializeField] private Text _skillCharges;
         [SerializeField] private MonsterCardPanel _panel;
         [SerializeField] private HomeScreen _home;
         [SerializeField] private Button _detailsButton;
@@ -66,16 +67,18 @@ namespace Aevareth.UI
             int hp = _session.Progress.GetMonsterHp(_monster), maximum = _session.Progress.GetMonsterStats(_monster).MaxHp;
             bool inBattle = _session.IsMonsterInBattle(_monster.Id);
             _sleeping = _session.IsMonsterSleeping(_monster);
-            _sleep.Observe(_monster.Id, _sleeping, hp, maximum, Time.unscaledTime, AevarethUiPreferences.ReducedMotion, isActiveAndEnabled);
+            _sleep.Observe(_monster.Id, _sleeping, hp, maximum, Time.unscaledTime, AevarethUiPreferences.ReducedMotion, isActiveAndEnabled,
+                !_session.Progress.NeedsRecovery(_monster));
             if (_name != null) _name.text = _monster.GetFormName(stage) + "  ·  Lv. " + level;
             if (_hp != null) _hp.text = "HP " + hp + " / " + maximum;
+            if (_skillCharges != null) _skillCharges.text = FarmRecoverySummary.UsesLabel(_session.Progress, _monster);
             string condition = inBattle ? "In battle" : _sleeping ? "Sleeping · Recovering" : hp <= 0 ? "Fainted" : "Ready";
             if (_panel == null) _condition.text = condition;
             if (_panel == null || !_panel.IsGilded)
                 _condition.color = _sleeping ? new Color(.72f, .83f, 1f) : new Color(.55f, .94f, .74f);
             double seconds = Math.Ceiling(_session.RecoverySecondsRemaining(_monster));
             string eta = inBattle ? "Recovery paused" : !_sleeping ?
-                (hp < maximum ? "Sleep to recover HP" : "Fully recovered") : hp < maximum ?
+                (_session.Progress.NeedsRecovery(_monster) ? "Recover HP and skills" : "Fully recovered") : _session.Progress.NeedsRecovery(_monster) ?
                 (seconds >= 1 ? TimeSpan.FromSeconds(seconds).ToString(@"m\:ss") + " until full" : "Recovering…") : "Resting";
             if (_eta != null && _panel == null) _eta.text = eta;
             if (_panel != null)
@@ -90,6 +93,8 @@ namespace Aevareth.UI
                 _portrait.enabled = _portrait.sprite != null;
                 // Health layout fits the actual front/back sprite, after the sleep-facing swap.
                 _panel.SetHealth(hp, maximum, eta);
+                _panel.SetRecoveryCaption("Lv. " + level + " · " + (_sleeping ? TimeSpan.FromSeconds(seconds).ToString(@"m\:ss") :
+                    inBattle ? "In battle" : _session.IsReadyForBattle(_monster) ? "Ready" : "Recover"));
             }
             else
             {

@@ -1074,13 +1074,13 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator EvolvedRestCardLabelsKeepLevelAndHpInsideTheirCard()
         {
-            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"capturedMonsterIds\":[\"bramblekin\"],\"farmSlots\":[\"bramblekin\",\"\",\"\"],\"monsterExperience\":[{\"monsterId\":\"bramblekin\",\"experience\":" + MonsterGrowth.ExperienceForLevel(40) + "}]}");
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"capturedMonsterIds\":[\"bramblekin\"],\"equippedMonsterIds\":[\"bramblekin\"],\"monsterExperience\":[{\"monsterId\":\"bramblekin\",\"experience\":" + MonsterGrowth.ExperienceForLevel(40) + "}]}");
             yield return LoadScene(HomePath);
             var card = Object.FindObjectsByType<MonsterRestCard>().Single(item => item.Monster.Id == "bramblekin");
             Text label = card.transform.Find("Monster Name").GetComponent<Text>();
             Text condition = card.transform.Find("Rest Status").GetComponent<Text>();
             Text health = card.GetComponentsInChildren<Text>(true).Single(text => text.name == "Rest ETA");
-            Assert.That(label.text, Is.EqualTo("Bramblekin"));
+            Assert.That(label.text, Is.EqualTo(card.Monster.GetFormName(AppRoot.Instance.World.Progress.GetMonsterStage(card.Monster))));
             Assert.That(condition.text, Does.Contain("Lv. 40").And.Contain("Ready"));
             int maximum = AppRoot.Instance.World.Progress.GetMonsterStats(card.Monster).MaxHp;
             Assert.That(health.text, Is.EqualTo(maximum + " / " + maximum + " HP"));

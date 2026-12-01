@@ -16,7 +16,10 @@ namespace Aevareth.UI
             PrismIconGraphic.Author(_productTemplate.transform,.20f,.43f,.80f,.95f).gameObject.SetActive(false);
             CommerceUi.Text("Product Name",_productTemplate.transform,"",theme,.055f,.23f,.945f,.43f,40,true);
             CommerceUi.Text("Product State",_productTemplate.transform,"",theme,.055f,.025f,.945f,.23f,34,true);
-            _targetTemplate=CommerceUi.Button("Target Template",templates,"",theme,0,0,1,1,null,true,36);
+            _targetTemplate=CommerceUi.Button("Target Template",templates,"",theme,0,0,1,1,null,true,30);
+            CommerceUi.Art("Target Artwork", _targetTemplate.transform, null, .025f, .06f, .26f, .94f);
+            CommerceUi.Region(_targetTemplate.GetComponentInChildren<Text>(true).rectTransform, .29f, .06f, .97f, .94f);
+            _targetTemplate.GetComponentInChildren<Text>(true).alignment = TextAnchor.MiddleLeft;
             _detailTemplate=(RectTransform)CommerceUi.Surface("Commerce Detail",_detail,theme).transform;
             var parent=_detailTemplate;
             CommerceUi.CloseButton("Close Selection",parent,theme,.83f,.74f,.98f,.98f,null);

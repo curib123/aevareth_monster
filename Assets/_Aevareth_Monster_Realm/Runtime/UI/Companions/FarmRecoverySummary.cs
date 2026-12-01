@@ -57,7 +57,7 @@ namespace Aevareth.UI
         public static string UsesLabel(WorldProgress progress, MonsterDefinition monster)
         {
             var summary = Capture(progress, new[] { monster });
-            return "Uses " + summary.RemainingUses + "/" + summary.MaximumUses;
+            return "Skills " + summary.RemainingUses + "/" + summary.MaximumUses;
         }
     }
 }

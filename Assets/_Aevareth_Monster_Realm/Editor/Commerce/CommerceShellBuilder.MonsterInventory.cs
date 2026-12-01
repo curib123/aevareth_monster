@@ -3,6 +3,7 @@ using System.Linq;
 using Aevareth.Core;
 using Aevareth.UI;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,6 +11,53 @@ namespace Aevareth.Editor
 {
     public static partial class CommerceShellBuilder
     {
+        [MenuItem("Tools/Aevareth/Commerce/Author Companion Item Artwork")]
+        public static void AuthorCompanionItemArtwork()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            Guard(allowScopedSession: true);
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            var root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                bool changed = false;
+                foreach (var view in root.GetComponentsInChildren<InventoryShopView>(true)) changed |= AuthorItemTargetRow(view);
+                if (changed && PrefabUtility.SaveAsPrefabAsset(root, PrefabPath) == null)
+                    throw new InvalidOperationException("Could not save companion item artwork.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            var setup = EditorSceneManager.GetSceneManagerSetup();
+            try
+            {
+                foreach (string path in new[] { Root + "/Scenes/Home/Home.unity", Root + "/Scenes/World Map/World Map.unity", Root + "/Scenes/Battle/Battle.unity" })
+                {
+                    var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
+                    bool changed = false;
+                    foreach (var view in scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<InventoryShopView>(true)))
+                        changed |= AuthorItemTargetRow(view);
+                    if (changed && !EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save " + path);
+                }
+            }
+            finally { StartupSceneBuilder.RestoreScenes(setup); }
+        }
+
+        private static bool AuthorItemTargetRow(InventoryShopView view)
+        {
+            var data = new SerializedObject(view);
+            var target = data.FindProperty("_targetTemplate").objectReferenceValue as Button;
+            if (target == null) throw new InvalidOperationException("Keep the authored companion target template.");
+            if (target.transform.Find("Target Artwork") != null) return false;
+            var label = target.GetComponentInChildren<Text>(true);
+            CommerceUi.Art("Target Artwork", target.transform, null, .025f, .06f, .26f, .94f);
+            CommerceUi.Region(label.rectTransform, .29f, .06f, .97f, .94f);
+            label.alignment = TextAnchor.MiddleLeft; label.horizontalOverflow = HorizontalWrapMode.Wrap;
+            label.fontSize = label.resizeTextMaxSize = 30; label.resizeTextMinSize = 24;
+            data.FindProperty("_monsterItemRowHeight").floatValue = 180f;
+            data.ApplyModifiedPropertiesWithoutUndo();
+            return true;
+        }
+
         [MenuItem("Tools/Aevareth/Commerce/Author Companion Item Inventory")]
         public static void AuthorMonsterItemInventory()
         {

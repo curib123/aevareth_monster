@@ -92,7 +92,11 @@ namespace Aevareth.UI
         {
             if (_gildedLayout == null || monster == null) return;
             int current = world.Progress.GetMonsterHp(monster), maximum = world.Progress.GetMonsterStats(monster).MaxHp;
-            if (_monsterHealthPanel != null) _monsterHealthPanel.Bind(monster, world.Progress.GetMonsterLevel(monster.Id), current, maximum);
+            if (_monsterHealthPanel != null)
+            {
+                _monsterHealthPanel.SetIdentity(monster, world.Progress.GetMonsterLevel(monster.Id), world.Progress.GetMonsterStage(monster));
+                _monsterHealthPanel.SetHealth(current, maximum);
+            }
             else
             {
                 if (_gildedLevel != null) _gildedLevel.text = "Lv. " + world.Progress.GetMonsterLevel(monster.Id);

@@ -11,6 +11,34 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
+        [UnityTest, NUnit.Framework.Timeout(300000)]
+        public IEnumerator InventoryRecoveryItemsShowMonsterArtworkAndUseTheExistingTransactions()
+        {
+            SeedHomeTutorial(HomeTutorialStatus.Completed);
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion +
+                ",\"inventory\":[{\"itemId\":\"vital-draught\",\"count\":1},{\"itemId\":\"revival-potion\",\"count\":1}]," +
+                "\"capturedMonsterIds\":[\"leafkit\",\"aquafin\"],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":0},{\"monsterId\":\"aquafin\",\"hp\":1}]}");
+            yield return LoadScene(HomePath);
+            var home = SceneComponent<HomeScreen>(); var host = SceneComponent<CommerceHost>(); var world = AppRoot.Instance.World;
+            host.OpenInventory(); yield return null;
+            foreach (var pair in new[] { (item: "vital-draught", id: "aquafin"), (item: "revival-potion", id: "leafkit") })
+            {
+                yield return Click(ActiveCommerceButton("CommerceItem_" + pair.item));
+                yield return Click(ActiveCommerceButton("Choose Item Target"));
+                var row = FindButton("Inventory Item Target " + pair.id, false);
+                var monster = System.Array.Find(home.MonsterCatalog, item => item.Id == pair.id);
+                var image = row.transform.Find("Target Artwork").GetComponent<Image>();
+                Assert.That(image.enabled, Is.True);
+                Assert.That(image.sprite, Is.SameAs(monster.GetFrontForStage(world.Progress.GetMonsterStage(monster))));
+                int hp = world.Progress.GetMonsterHp(monster);
+                yield return CaptureHome("Logs/RecoveryAssets-20261202/runtime", pair.item + "-targets");
+                yield return Click(row); yield return Click(ActiveCommerceButton("Confirm Companion Item Use"));
+                Assert.That(world.Progress.GetMonsterHp(monster), Is.GreaterThan(hp));
+                Assert.That(world.Progress.GetItemCount(pair.item), Is.Zero);
+                yield return WaitFor(() => host.InventoryView.ActiveModal == null, "The saved item use dismisses its sheet.");
+            }
+        }
+
         [UnityTest, NUnit.Framework.Timeout(600000)]
         public IEnumerator HomeInventoryConfirmsCompanionItemsAndPresentsSavedGrowth()
         {
@@ -54,6 +82,17 @@ namespace Aevareth.Tests.PlayMode
             var capped = FindButton("Inventory Item Target aquafin", false);
             Assert.That(capped.interactable, Is.False);
             Assert.That(capped.GetComponentInChildren<Text>().text, Does.Contain("level 100"));
+            foreach (string id in new[] { recipient, "aquafin" })
+            {
+                var target = FindButton("Inventory Item Target " + id, false);
+                var definition = System.Array.Find(SceneComponent<HomeScreen>().MonsterCatalog, item => item.Id == id);
+                int stage = session.Progress.GetMonsterStage(definition);
+                var artwork = target.transform.Find("Target Artwork").GetComponent<Image>();
+                Assert.That(artwork.enabled, Is.True);
+                Assert.That(artwork.sprite, Is.SameAs(definition.GetFrontForStage(stage)));
+                Assert.That(target.GetComponentInChildren<Text>().text, Does.Contain("Stage " + stage).And.Contain("HP ").And.Contain("Skills "));
+            }
+            yield return CaptureHome("Logs/RecoveryAssets-20261202/runtime", "growth-item-monster-artwork");
             int gain = session.GetMonsterItemExperience(CommerceCatalog.Load().FindItem(berry), monster);
             Assert.That(gain, Is.Positive);
             yield return Click(ActiveCommerceButton("Inventory Item Target " + recipient));

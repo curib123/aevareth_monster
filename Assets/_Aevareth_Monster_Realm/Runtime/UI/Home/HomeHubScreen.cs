@@ -1,5 +1,6 @@
 using System;
 using Aevareth.Adventure;
+using Aevareth.Core;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
@@ -193,7 +194,7 @@ namespace Aevareth.UI
             _heroSleeping = active != null && world.IsMonsterSleeping(active);
             if (active != null)
                 _heroSleep.Observe(active.Id, _heroSleeping, world.Progress.GetMonsterHp(active), world.Progress.GetMonsterStats(active).MaxHp,
-                    Time.unscaledTime, AevarethUiPreferences.ReducedMotion, isActiveAndEnabled && Application.isPlaying);
+                    Time.unscaledTime, AevarethUiPreferences.ReducedMotion, isActiveAndEnabled && Application.isPlaying, !world.Progress.NeedsRecovery(active));
             else _heroSleep.Forget();
             if (_heroSleepZzz != null) _heroSleepZzz.enabled = _heroSleeping || _heroSleep.Blend > .01f;
             if (_hero != null && active != null)
@@ -211,14 +212,8 @@ namespace Aevareth.UI
                 {
                     int level = world.Progress.GetMonsterLevel(active.Id);
                     int hp = world.Progress.GetMonsterHp(active), maximum = world.Progress.GetMonsterStats(active).MaxHp;
-                    bool hasMoves = false, hasUsableMove = false;
-                    foreach (BattleSkill move in world.Progress.GetEquippedSkills(active))
-                    {
-                        if (move == null) continue;
-                        hasMoves = true;
-                        if (world.Progress.GetSkillUses(active.Id, move) > 0) hasUsableMove = true;
-                    }
-                    _needsRecovery = hp <= 0 || (hasMoves && !hasUsableMove);
+                    _needsRecovery = AppRoot.Instance != null && _home != null &&
+                        world.GetBattleReadyMonster(AppRoot.Instance.Profile.StarterId, _home.MonsterCatalog) == null;
                     string element = Elements.DisplayName(active.Element);
                     _heroMeta.text = "Lv. " + level + "  ·  " + element + "  ·  HP " + hp + "/" + maximum + "  /  " + (_heroSleeping ? "Sleeping · Recovering" : world.IsMonsterInBattle(active.Id) ? "In battle" : hp <= 0 ? "Fainted" : "Ready");
                     if (_hpFill != null) _hpFill.fillAmount = maximum > 0 ? Mathf.Clamp01((float)hp / maximum) : 0f;

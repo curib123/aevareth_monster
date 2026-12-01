@@ -1,13 +1,12 @@
 using System;
 using System.Collections;
 using System.IO;
+using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.Core;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEngine;
-using UnityEngine.Rendering;
-using UnityEngine.Rendering.Universal;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
 
@@ -26,24 +25,21 @@ namespace Aevareth.Tests.PlayMode
             public void Pass(TimeSpan time) { Utc += time; Uptime += (long)time.TotalMilliseconds; }
         }
 
-        private static IEnumerator CaptureHome(string directory, string name)
+        private static IEnumerator CaptureHome(string directory, string name, int width = 1080, int height = 1920)
         {
-            if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) yield break;
-            // Let a card that just opened finish its short entrance before the evidence frame.
+            if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) yield break;
             yield return new WaitForSecondsRealtime(.3f);
             Directory.CreateDirectory(directory);
-            var camera = Camera.main; var size = new Vector2Int(1080, 1920);
-            var target = new RenderTexture(size.x, size.y, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
-            camera.targetTexture = target;
-            yield return null; yield return null; yield return null;
-            Canvas.ForceUpdateCanvases();
-            RenderPipeline.SubmitRenderRequest(camera, new UniversalRenderPipeline.SingleCameraRequest { destination = target });
-            var previous = RenderTexture.active; RenderTexture.active = target;
-            var image = new Texture2D(size.x, size.y, TextureFormat.RGBA32, false);
-            image.ReadPixels(new Rect(0, 0, size.x, size.y), 0, 0); image.Apply();
-            File.WriteAllBytes(Path.Combine(directory, name + ".png"), image.EncodeToPNG());
-            RenderTexture.active = previous; camera.targetTexture = null; target.Release();
-            UnityEngine.Object.Destroy(image);
+            var builder = AppDomain.CurrentDomain.GetAssemblies().Select(assembly => assembly.GetType("Aevareth.Editor.StartupSceneBuilder"))
+                .Single(type => type != null);
+            var canvas = SceneComponent<HomeScreen>().GetComponent<Canvas>();
+            builder.GetMethod("RenderPreview", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic).Invoke(null,
+                new object[] { canvas, canvas.worldCamera, width, height, Path.Combine(directory, name + ".png"), (Action)(() =>
+                {
+                    canvas.GetComponent<HomeHubScreen>()?.ApplyLayout();
+                    canvas.GetComponentInChildren<MonsterCodexView>(true)?.ApplyLayout();
+                    canvas.GetComponent<CommerceHost>()?.ApplyLayout();
+                }) });
             yield return null; yield return null; yield return null;
         }
 

@@ -15,6 +15,86 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
         [UnityTest, Timeout(300000)]
+        public IEnumerator ExhaustedPartyGetsARecoveryShortcutBeforeEnteringBattle()
+        {
+            SeedHomeTutorial(HomeTutorialStatus.Completed);
+            string spent = string.Join(",", BattleSkills.NativeLearnset(MapElement.Fire).Select(move =>
+                "{\"monsterId\":\"flampio\",\"skillId\":\"" + move.Id + "\",\"spent\":" + move.MaxUses + "}"));
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"skillUses\":[" + spent + "]}");
+            yield return OpenMap();
+            var screen = CurrentMapScreen(); var map = screen.CurrentMap;
+            var wild = map.Nodes.First(node => node.Trigger == NodeTrigger.Wild && !node.IsRetired && AppRoot.Instance.World.HasNodeEvent(map, node));
+            CompleteRequirements(map, wild, new System.Collections.Generic.HashSet<string>());
+            var world = AppRoot.Instance.World;
+            Assert.That(world.TryBeginPlatformerTravel(map, wild.Id), Is.True, world.LastError);
+            Assert.That(world.ArriveAtNode(), Is.True, world.LastError);
+            Assert.That(world.GetBattleReadyMonster("flampio", (MonsterDefinition[])typeof(WorldMapScreen).GetField("_monsterCatalog", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(screen)), Is.Null);
+            Assert.That(world.VisitNode(map, wild.Id, 17), Is.EqualTo(NodeVisitResult.Battle), world.LastError);
+            screen.BeginBattle(); yield return null;
+            Assert.That(UnityEngine.SceneManagement.SceneManager.GetActiveScene().path, Is.EqualTo(MapPath));
+            Assert.That(world.HasPendingBattle, Is.False);
+            var dialogue = SceneComponent<StoryDialogueView>();
+            Assert.That(dialogue.CurrentText, Does.Contain("No battle-ready companions"));
+            var shortcut = dialogue.GetComponentsInChildren<Button>().Single(button => button.GetComponentInChildren<Text>()?.text == "Recovery");
+            yield return Click(shortcut); yield return WaitForScene(HomePath);
+            yield return WaitFor(() => SceneComponent<MonsterCodexView>().IsDetailOpen, "Recovery opens the shared monster details directly.");
+            Assert.That(FindButton("Wake Companion").GetComponentInChildren<Text>().text, Is.EqualTo("Recover"));
+            Assert.That(AppRoot.Instance.World.HasPendingBattle, Is.False);
+        }
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator FullHpCompanionRecoversSkillsFromSharedDetailsWithoutSpendingItems()
+        {
+            SeedHomeTutorial(HomeTutorialStatus.Completed);
+            string starterExperience = ",\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + MonsterGrowth.ExperienceForLevel(GameBalance.Current.StarterLevel) + "}]";
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + starterExperience + "}");
+            var definition = UnityEditor.AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/flampio.asset");
+            var initial = new WorldSession(WorldPath);
+            var records = initial.Progress.GetEquippedSkills(definition).Where(move => move != null)
+                .Select(move => "{\"monsterId\":\"flampio\",\"skillId\":\"" + move.Id + "\",\"spent\":" + move.MaxUses + "}");
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + starterExperience + ",\"storyFlags\":[\"adventure-presentation/codex-wake-companion\"],\"coins\":25,\"skillUses\":[" + string.Join(",", records) + "]}");
+            yield return LoadScene(HomePath);
+            var home = SceneComponent<HomeScreen>(); var world = AppRoot.Instance.World;
+            var monster = home.MonsterCatalog.Single(item => item.Id == "flampio");
+            Assert.That(world.Progress.GetMonsterHp(monster), Is.EqualTo(world.Progress.GetMonsterStats(monster).MaxHp));
+            Assert.That(world.GetBattleReadyMonster(monster.Id, home.MonsterCatalog), Is.Null);
+            home.OpenActiveMonsterDetails(); yield return null;
+            var recovery = FindButton("Wake Companion");
+            Assert.That(recovery.GetComponentInChildren<Text>().text, Is.EqualTo("Recover"));
+            Assert.That((bool)typeof(MonsterCodexView).GetProperty("IsShowingWakeAction", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
+                .GetValue(SceneComponent<MonsterCodexView>()), Is.False, "The Recover action must not trigger a Wake tutorial.");
+            yield return CaptureHome("Logs/RecoveryAssets-20261202/runtime", "before-skill-recovery");
+            yield return Click(recovery);
+            Assert.That(world.IsMonsterSleeping(monster), Is.True, world.LastError);
+            Assert.That((bool)typeof(MonsterCodexView).GetProperty("IsShowingWakeAction", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
+                .GetValue(SceneComponent<MonsterCodexView>()), Is.False, "Do not teach Wake while all equipped skill charges are empty.");
+
+            Assert.That(FindText("Monster Skill Recovery").text, Does.Contain("Skills 0/"));
+            Assert.That(FindText("Monster Recovery Time").text, Does.Contain("Recovering"));
+            yield return CaptureHome("Logs/RecoveryAssets-20261202/runtime", "full-hp-skill-recovery");
+            yield return CaptureHome("Logs/RecoveryAssets-20261202/runtime", "skill-recovery-540x960", 540, 960);
+            yield return CaptureHome("Logs/RecoveryAssets-20261202/runtime", "skill-recovery-1080x2400", 1080, 2400);
+            Assert.That(AdvanceAutomaticRestBy(TimeSpan.FromSeconds(20)), Is.True);
+            yield return null; yield return null;
+            Assert.That(world.Progress.GetEquippedSkills(monster).Where(move => move != null).Any(move => world.Progress.GetSkillUses(monster.Id, move) > 0), Is.True);
+            Assert.That(world.IsMonsterSleeping(monster), Is.True);
+            Assert.That((bool)typeof(MonsterCodexView).GetProperty("IsShowingWakeAction", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
+                .GetValue(SceneComponent<MonsterCodexView>()), Is.True, "The Wake guide remains available once a skill is usable.");
+            Assert.That(AdvanceAutomaticRestBy(TimeSpan.FromMinutes(20)), Is.True);
+            yield return null; yield return null;
+            Assert.That(world.IsMonsterSleeping(monster), Is.False);
+            Assert.That(world.CanBattleWith(monster.Id, monster.Id, home.MonsterCatalog), Is.True);
+            Assert.That(world.Progress.Coins, Is.EqualTo(25));
+            var reopened = new WorldSession(WorldPath);
+            Assert.That(reopened.Progress.HasMissingSkillUses(monster), Is.False);
+            Assert.That(reopened.Progress.Coins, Is.EqualTo(25));
+            Assert.That(FindButton("Wake Companion", false).gameObject.activeInHierarchy, Is.False);
+            yield return CaptureHome("Logs/RecoveryAssets-20261202/runtime", "skill-recovery-completed");
+            SceneComponent<MonsterCodexView>().Close();
+            yield return CaptureHome("Logs/RecoveryAssets-20261202/runtime", "recovered-home-card");
+        }
+
+        [UnityTest, Timeout(300000)]
         public IEnumerator SleepingHeroAndCardRevealRealHpAndAnnounceEachGainOnce()
         {
             File.WriteAllText(WorldPath, "{\"version\":14,\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":4}]}");

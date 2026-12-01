@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Aevareth.Adventure;
 using UnityEngine;
 using UnityEngine.UI;
@@ -19,8 +20,11 @@ namespace Aevareth.UI
         [SerializeField] private Text _releaseName;
         [SerializeField] private RectTransform _detailActions;
         [SerializeField] private Button _wakeDetail, _leadDetail;
+        [SerializeField] private Text _recoverySkills, _recoveryTime;
         private MonsterArtworkSlot _releaseArtSlot;
         internal bool IsShowingWakeAction => IsDetailOpen && !PartyExchangeOpen && _wakeDetail != null && _wakeDetail.isActiveAndEnabled &&
+            _wakeDetail.interactable && _entry != null && _monsterSession != null && _monsterSession.IsMonsterSleeping(_entry.Monster) &&
+            _monsterSession.Progress.GetEquippedSkills(_entry.Monster).Any(skill => skill != null && _monsterSession.Progress.GetSkillUses(_entry.Id, skill) > 0) &&
             (_removeConfirmRoot == null || !_removeConfirmRoot.activeSelf);
         [SerializeField] private Text _libraryPartyNotice;
         [SerializeField, Min(0f)] private float _collectionActionsHeight=76f;
@@ -37,6 +41,7 @@ namespace Aevareth.UI
             {
                 RefreshPartyDetail();
                 RefreshDetailRecovery();
+                if (_monsterTab == 1) PopulateDetailSkills();
             }
             else if(_ownedLibrary)
             {
@@ -106,7 +111,13 @@ namespace Aevareth.UI
             _partyToggle.interactable = !equipped || party.Count > 1;
             if(_partyToggleLabel!=null)_partyToggleLabel.text=equipped?"Unequip":party.Count>=WorldSession.PartyCapacity?"Replace":"Equip";
             if(_partyToggleIcon!=null)_partyToggleIcon.sprite=equipped?_partyUnequipIcon:_partyEquipIcon;
-            if (_wakeDetail != null) _wakeDetail.gameObject.SetActive(sleeping && !_monsterSession.IsMonsterRecoveringFromFaint(_entry.Monster));
+            if (_wakeDetail != null)
+            {
+                _wakeDetail.gameObject.SetActive(_monsterSession.Progress.NeedsRecovery(_entry.Monster));
+                bool faintRecovery = _monsterSession.IsMonsterRecoveringFromFaint(_entry.Monster);
+                _wakeDetail.interactable = !faintRecovery;
+                _wakeDetail.GetComponentInChildren<Text>(true).text = faintRecovery ? "Recovering" : sleeping ? "Wake" : "Recover";
+            }
             if (_leadDetail != null) _leadDetail.gameObject.SetActive(equipped && !sleeping && _monsterSession.GetActiveMonster(_monsterStarter, _catalog)?.Id != _entry.Id);
             if (_collectionRemoveButton != null) _collectionRemoveButton.gameObject.SetActive(_entry.Id != _monsterStarter && _entry.Monster.Kind != MonsterKind.Divine &&
                 (!equipped || party.Count > 1) && !_monsterSession.HasPendingProgressionFor(_entry.Id));
@@ -182,8 +193,11 @@ namespace Aevareth.UI
 
         private void WakeDetailMonster()
         {
-            if (CanEditDetailParty && _wakeDetail.isActiveAndEnabled && _monsterSession.IsMonsterSleeping(_entry.Monster))
-                AfterDetailPartyAction(_monsterSession.TrySetMonsterSleeping(_entry.Monster, false), SleepPresentation.WakeCue);
+            if (CanEditDetailParty && _wakeDetail.isActiveAndEnabled && _wakeDetail.interactable)
+            {
+                bool sleeping = _monsterSession.IsMonsterSleeping(_entry.Monster);
+                AfterDetailPartyAction(_monsterSession.TrySetMonsterSleeping(_entry.Monster, !sleeping), sleeping ? SleepPresentation.WakeCue : SleepPresentation.StartCue);
+            }
         }
 
         private bool CanEditDetailParty => IsDetailOpen && _entry != null && _entry.Owned && _monsterSession != null &&

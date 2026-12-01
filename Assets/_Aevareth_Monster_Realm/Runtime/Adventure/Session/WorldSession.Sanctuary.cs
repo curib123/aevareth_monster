@@ -14,7 +14,7 @@ namespace Aevareth.Adventure
                     if (!IsMonsterEquipped(id, starterId, catalog)) { LastError = "Equip this companion before entering battle."; return false; }
                     if (!string.IsNullOrEmpty(_loadError)) return FarmError(_loadError);
                     if (IsMonsterInBattle(id)) return FarmError("This companion is already in battle.");
-                    if (IsMonsterRecoveringFromFaint(monster)) return FarmError("This companion must recover to full HP before battle.");
+                    if (IsMonsterRecoveringFromFaint(monster)) return FarmError("This companion must finish HP and skill recovery before battle.");
                     if (IsMonsterSleeping(monster)) return FarmError("This companion is sleeping and recovering. Wake it before battle.");
                     if (!IsReadyForBattle(monster)) return FarmError("Recover HP and skill charges before battle.");
                     LastError = string.Empty;

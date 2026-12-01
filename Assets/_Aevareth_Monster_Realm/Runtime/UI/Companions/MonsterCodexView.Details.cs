@@ -306,6 +306,14 @@ namespace Aevareth.UI
         private void RefreshDetailRecovery()
         {
             if (_entry == null) return;
+            if (_recoverySkills != null) _recoverySkills.text = _entry.Owned && _monsterSession != null
+                ? FarmRecoverySummary.UsesLabel(_monsterSession.Progress, _entry.Monster) : string.Empty;
+            if (_recoveryTime != null)
+            {
+                bool recovering = _entry.Owned && _monsterSession != null && _monsterSession.IsMonsterSleeping(_entry.Monster);
+                _recoveryTime.text = recovering ? "Recovering · " + System.TimeSpan.FromSeconds(System.Math.Ceiling(
+                    _monsterSession.RecoverySecondsRemaining(_entry.Monster))).ToString(@"m\:ss") : string.Empty;
+            }
             int hp = 0;
             int maximum = 1;
             if (_entry.Owned)
@@ -321,9 +329,7 @@ namespace Aevareth.UI
             }
             if (_monsterHpValue != null)
             {
-                string state = _monsterSession != null && _entry.Owned && _monsterSession.IsMonsterSleeping(_entry.Monster)
-                    ? (_monsterSession.IsMonsterRecoveringFromFaint(_entry.Monster) ? "Recovering · " : "Sleeping · ") : string.Empty;
-                _monsterHpValue.text = _entry.Owned ? state + hp + " / " + maximum : string.Empty;
+                _monsterHpValue.text = _entry.Owned ? hp + " / " + maximum : string.Empty;
             }
             if (_monsterHpFill != null) _monsterHpFill.anchorMax = new Vector2(Mathf.Clamp01((float)hp / maximum), 1f);
             if (_entry.Owned && _statValues.Length > 0 && _statValues[0] != null) _statValues[0].text = hp + " / " + maximum;
@@ -356,6 +362,9 @@ namespace Aevareth.UI
             if (_detailArtFade != null) _detailArtFade.alpha = 1f;
         }
 
+        private int DetailSkillUses(BattleSkill skill) => skill == null ? -1 :
+            _entry.Owned && _monsterSession != null ? _monsterSession.Progress.GetSkillUses(_entry.Id, skill) : _entry.GetSkillUses(skill);
+
         private void PopulateDetailSkills()
         {
             var known=new HashSet<string>();foreach(var skill in _entry.KnownSkills)known.Add(skill.Id);
@@ -367,7 +376,7 @@ namespace Aevareth.UI
                 BattleSkill skill=i<_entry.EquippedSkills.Count?_entry.EquippedSkills[i]:null;
                 _equippedPanels[i].SetCornerRoleVisible(true);
                 _equippedPanels[i].SetLibraryLockVisible(false);
-                _equippedPanels[i].Show(skill,Rune(skill),_entry.GetSkillUses(skill),string.Empty,false,true);
+                _equippedPanels[i].Show(skill,Rune(skill),DetailSkillUses(skill),string.Empty,false,true);
             }
             var progression=SkillLearning.Progression(_entry.Monster);
             for(int i=0;i<_skillPanels.Length;i++)
@@ -379,7 +388,7 @@ namespace Aevareth.UI
                     "Locked \u00b7 Level "+SkillLearning.UnlockLevel(_entry.Monster,skill);
                 _skillPanels[i].SetCornerRoleVisible(false);
                 _skillPanels[i].SetLibraryLockVisible(true);
-                _skillPanels[i].Show(skill,Rune(skill),unlocked?_entry.GetSkillUses(skill):-1,state,!unlocked,true,
+                _skillPanels[i].Show(skill,Rune(skill),unlocked?DetailSkillUses(skill):-1,state,!unlocked,true,
                     preserveStateWhenDepleted:true);
             }
             _populatedSkillsEntry=_entry;

@@ -119,6 +119,23 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Tick(session, monster), Is.True);
             Assert.That(session.Progress.GetSkillUses(monster.Id, skill), Is.EqualTo(before + 1));
         }
+        [Test] public void SkillRecoveryFinishingDuringItemUseDoesNotConsumeTheItem()
+        {
+            WithSkillCharges(1000, 1);
+            string saved = File.ReadAllText(_path);
+            File.WriteAllText(_path, saved.Substring(0, saved.Length - 1) +
+                ",\"inventory\":[{\"itemId\":\"" + ItemIds.SkillRenewalElixir + "\",\"count\":1}]}");
+            var monster = Monster(); var session = Session(); Tick(session, monster);
+            var catalog = CommerceCatalog.CreateDefaults(); _assets.Add(catalog);
+            Assert.That(session.TrySetMonsterSleeping(monster, true), Is.True);
+            _now = _now.AddSeconds(20);
+            Assert.That(session.TryUseInventoryItem(catalog, ItemIds.SkillRenewalElixir, monster.Id, monster.Id,
+                new[] { monster }, "recover-item-race"), Is.False);
+            Assert.That(session.Progress.GetItemCount(ItemIds.SkillRenewalElixir), Is.EqualTo(1));
+            Assert.That(Tick(session, monster), Is.True);
+            Assert.That(session.Progress.HasMissingSkillUses(monster), Is.False);
+            Assert.That(new WorldSession(_path).Progress.GetItemCount(ItemIds.SkillRenewalElixir), Is.EqualTo(1));
+        }
         [Test] public void BattleReadinessUsesAnEquippedHealthyReserveWithUsableSkills()
         {
             WithSkillCharges(1000, 25); var starter = Monster(); var reserve = Monster("aquafin"); var catalog = new[] { starter, reserve };

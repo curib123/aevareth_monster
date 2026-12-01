@@ -25,10 +25,10 @@ namespace Aevareth.UI
             if (_sleepButton == null) return;
             bool available = _world != null && _active != null && !_world.IsMonsterInBattle(_active.Id);
             bool recoveringFromFaint = available && _world.IsMonsterRecoveringFromFaint(_active);
-            bool injured = available && _world.Progress.GetMonsterHp(_active) < _world.Progress.GetMonsterStats(_active).MaxHp;
-            _sleepButton.interactable = _allowed && injured && !recoveringFromFaint;
+            bool needsRecovery = available && _world.Progress.NeedsRecovery(_active);
+            _sleepButton.interactable = _allowed && needsRecovery && !recoveringFromFaint;
             if (_sleepAction != null)
-                _sleepAction.text = recoveringFromFaint ? "Recovering" : available && _world.IsMonsterSleeping(_active) ? "Wake" : "Sleep";
+                _sleepAction.text = recoveringFromFaint ? "Recovering" : available && _world.IsMonsterSleeping(_active) ? "Wake" : "Recover";
         }
 
         private void ToggleSleep()
