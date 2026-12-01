@@ -23,11 +23,12 @@ MonoBehaviour:
   CampaignGuardianNodeId: guardian
   GuardianChallengeNodeId: guardian
   IsEndless: 0
-  OverrideGameplayPopulation: 0
+  OverrideGameplayPopulation: 1
   GameplayPopulationOverride:
-    WildCount: 0
-    TrainerCount: 0
-    ChestCount: 0
+    WildCount: 18
+    TrainerCount: 5
+    ChestCount: 4
+  ObjectiveStepsOverride: 0
   Element: 4
   ConvergingElements: 
   Accent: {r: 1, g: 0.86, b: 0.25, a: 1}
@@ -10010,6 +10011,233 @@ MonoBehaviour:
     GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
     Level: 36
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    PostgameRole: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-005
+    Title: Trail Trainer
+    Position: {x: -0.35, y: 0.5}
+    FieldPosition: {x: -0.35, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 50
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: stormforge-reach/gameplay-trainer-005
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+      Level: 35
+      Stage: 0
+    - Monster: {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
+      Level: 36
+      Stage: 0
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 35
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 3
+    PostgameRole: 0
+    DifficultyTier: 1
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-018
+    Title: Zapgoat
+    Position: {x: -0.35, y: 0.5}
+    FieldPosition: {x: -0.35, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 26
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: stormforge-reach/gameplay-wild-018
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
+    - {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
+    - {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
+    - {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
+    - {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 36
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    PostgameRole: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-guide-001
+    Title: Trail Guide
+    Position: {x: 0.08, y: 0.5}
+    FieldPosition: {x: 0.08, y: 0.5}
+    Trigger: 1
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: stormforge-reach/gameplay-guide-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Trail Guide
+    Portrait: {fileID: 0}
+    Dialogue: Walk into a wild monster to battle. Weaken it, then throw a Prism.
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    PostgameRole: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-guide-002
+    Title: Trail Guide
+    Position: {x: 0.3, y: 0.5}
+    FieldPosition: {x: 0.3, y: 0.5}
+    Trigger: 1
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: stormforge-reach/gameplay-guide-002
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Trail Guide
+    Portrait: {fileID: 0}
+    Dialogue: Trainers wait along this trail. Beat them to move on.
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0

@@ -118,6 +118,34 @@ interaction points. Mark new wilds, trainers, bosses and chests with
 also remain available. Story dialogue or a scenario encounter can use an
 explicit binding at a separate location.
 
+### Objective curve
+
+`GameBalance.CampaignObjectiveTargets` sets each world's HUD steps, counting its
+Guardian. Chapter 1 has three (the first-world tutorial); later chapters are
+interpolated between the anchors like the population table (default chapter 1 = 3,
+5 = 5, 10 = 7, 16 = 8, 24 = 10). `MapDefinition.ObjectiveStepsOverride` replaces the
+curve for one world. `ObjectiveStepKinds` lists the kinds of the steps before the
+Guardian, repeating (default Guide, Wild, Trainer). `BackwardStepPercent` is the
+share of steps that double back, so the guide arrow flips between right and left.
+`MaxStepLegUnits` is the longest planned walk between two steps (walking speed is 3
+units per second) and how far behind arrival new sites are placed.
+
+A step is one Main objective whose only prerequisite is the previous step: a Guide
+(`DiscoveredLocation`), a Wild site (`ResolvedEncounter`, defeat or capture at that one
+location) or a Trainer (`DefeatedEncounter`). The Guardian is always the last step. A
+course with room behind arrival (the ten oldest worlds, 249 to 625 units) sends
+doubling-back steps into that west wing; the other fourteen worlds are one strip and
+double back to a nearer site behind the player.
+
+`Tools/Aevareth/Platformer/Plan Objective Curve` logs each world's route (site,
+position, direction, leg length, `LONG` over the budget) without writing. `Author
+Objective Curve` writes it into the world stories in a closed batch Editor with
+`AEVARETH_TEST_SESSION`; `AEVARETH_AUTHOR_WORLD` limits the worlds. It keeps Optional
+and Hidden objectives and every existing objective ID, so saved receipts stay valid,
+and it opens a world's campaign Divine site only after its last step and its Guardian.
+Run `Author Campaign Gameplay Population` first: the route needs Guide sites and,
+where the course has a west wing, sites behind arrival.
+
 ## Course population and encounters
 
 `GameBalance` stores the population targets by Atlas chapter. The authoring tool
@@ -290,10 +318,10 @@ Use `Tools/Aevareth/Atlas/Apply Story Sequence` in a closed batch Editor with an
 `Tools/Aevareth/Platformer/Plan Verdant Gameplay Population` checks the effective
 Verdant scene and prints each new site's type and grounded position. Use
 `Tools/Aevareth/Platformer/Author Verdant Gameplay Pilot` to apply the population
-and automatic objectives through a closed batch Editor. The pilot requires two
-different wild locations to be resolved by defeat or capture and a victory over
-the world boss. The trainer, Trail Guide and both chests are optional. The same
-tool registers the saved scene checkpoints so a cold restart can resume there.
+and the Verdant objective curve through a closed batch Editor. The tutorial is
+three steps: talk to the Trail Guide, win a wild battle in the west clearing behind
+arrival, then defeat the world boss. The trainer and both chests are optional. The
+same tool registers the saved scene checkpoints so a cold restart can resume there.
 Check the saved bindings with `PlatformerTreasureTests` and
 `PlatformerWorldSceneBindingTests`.
 
@@ -306,8 +334,8 @@ template, preserves existing actors and registers the new return checkpoints in
 the Atlas. It stores a map population override when the initial target exceeds
 the measured corridor. Per-world targets reflect the space each course provides.
 
-Later trainers use larger teams and a mix of strategies. The Trail Captain
-contributes to chapter completion from chapter 5. Sparring Trainers can replay.
+Later trainers use larger teams and a mix of strategies. Trainer steps of the
+objective curve contribute to chapter completion. Sparring Trainers can replay.
 Some treasure opens after a trainer, boss, or hunt objective. An optional Divine
 site can appear after the trail chest and the first trainer, and acquisition
 requires a successful capture. Eclipse Eternum uses a mixed-element Vanguard

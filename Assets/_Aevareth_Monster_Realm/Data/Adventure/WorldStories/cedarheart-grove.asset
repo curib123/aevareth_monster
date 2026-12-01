@@ -24,19 +24,33 @@ MonoBehaviour:
   ScenarioEndings: []
   GameplayProgressionVersion: 1
   GameplayObjectives:
-  - Id: trail-hunt
-    Title: Resolve 2 different wild encounters.
+  - Id: trail-guide
+    Title: Talk to the Trail Guide.
     RewardId: 
     Kind: 0
     Requirements:
       All:
-      - Kind: 17
-        Key: 
+      - Kind: 19
+        Key: gameplay-guide-001
         Value: 
-        Amount: 2
+        Amount: 0
       Any: []
       None: []
     PrerequisiteIds: []
+  - Id: trail-hunt
+    Title: Win a wild battle.
+    RewardId: 
+    Kind: 0
+    Requirements:
+      All:
+      - Kind: 21
+        Key: habitat-boughowl
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    PrerequisiteIds:
+    - trail-guide
   - Id: trail-captain
     Title: Defeat the Trail Captain.
     RewardId: 
@@ -49,7 +63,22 @@ MonoBehaviour:
         Amount: 0
       Any: []
       None: []
-    PrerequisiteIds: []
+    PrerequisiteIds:
+    - trail-hunt
+  - Id: trail-guide-002
+    Title: Talk to the Trail Guide.
+    RewardId: 
+    Kind: 0
+    Requirements:
+      All:
+      - Kind: 19
+        Key: gameplay-guide-002
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    PrerequisiteIds:
+    - trail-captain
   - Id: trail-supplies
     Title: Open the trail chest.
     RewardId: 
@@ -75,4 +104,5 @@ MonoBehaviour:
         Amount: 0
       Any: []
       None: []
-    PrerequisiteIds: []
+    PrerequisiteIds:
+    - trail-guide-002

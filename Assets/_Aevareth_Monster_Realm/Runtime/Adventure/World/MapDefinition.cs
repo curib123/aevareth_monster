@@ -35,6 +35,8 @@ namespace Aevareth.Adventure
         public bool IsEndless;
         public bool OverrideGameplayPopulation;
         public GameplayPopulation GameplayPopulationOverride;
+        [Min(0), Tooltip("HUD steps for this world, counting the Guardian. Zero uses Game Balance's objective curve.")]
+        public int ObjectiveStepsOverride;
         public MapElement Element;
         public MapElement[] ConvergingElements = Array.Empty<MapElement>();
         public Color Accent = Color.cyan;

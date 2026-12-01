@@ -24,19 +24,33 @@ MonoBehaviour:
   ScenarioEndings: []
   GameplayProgressionVersion: 1
   GameplayObjectives:
-  - Id: verdant-hunt
-    Title: Defeat or capture two different wild encounters.
+  - Id: trail-guide
+    Title: Talk to the Trail Guide.
     RewardId: 
     Kind: 0
     Requirements:
       All:
-      - Kind: 17
-        Key: 
+      - Kind: 19
+        Key: gameplay-guide-001
         Value: 
-        Amount: 2
+        Amount: 0
       Any: []
       None: []
     PrerequisiteIds: []
+  - Id: verdant-hunt
+    Title: Win a wild battle.
+    RewardId: 
+    Kind: 0
+    Requirements:
+      All:
+      - Kind: 21
+        Key: gameplay-wild-006
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    PrerequisiteIds:
+    - trail-guide
   - Id: verdant-trail-supplies
     Title: Collect supplies from the trail chest.
     RewardId: 

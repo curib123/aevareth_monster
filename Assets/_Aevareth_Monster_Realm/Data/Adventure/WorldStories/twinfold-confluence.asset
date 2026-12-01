@@ -24,32 +24,131 @@ MonoBehaviour:
   ScenarioEndings: []
   GameplayProgressionVersion: 1
   GameplayObjectives:
-  - Id: trail-hunt
-    Title: Resolve 5 different wild encounters.
+  - Id: trail-guide
+    Title: Talk to the Trail Guide.
     RewardId: 
     Kind: 0
     Requirements:
       All:
-      - Kind: 17
-        Key: 
-        Value: 
-        Amount: 5
-      Any: []
-      None: []
-    PrerequisiteIds: []
-  - Id: trail-captain
-    Title: Defeat the Trail Captain.
-    RewardId: 
-    Kind: 0
-    Requirements:
-      All:
-      - Kind: 16
-        Key: gameplay-trainer-001
+      - Kind: 19
+        Key: gameplay-guide-001
         Value: 
         Amount: 0
       Any: []
       None: []
     PrerequisiteIds: []
+  - Id: trail-hunt
+    Title: Win a wild battle.
+    RewardId: 
+    Kind: 0
+    Requirements:
+      All:
+      - Kind: 21
+        Key: gameplay-wild-004
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    PrerequisiteIds:
+    - trail-guide
+  - Id: trail-captain
+    Title: Defeat the Sparring Trainer.
+    RewardId: 
+    Kind: 0
+    Requirements:
+      All:
+      - Kind: 16
+        Key: gameplay-trainer-003
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    PrerequisiteIds:
+    - trail-hunt
+  - Id: trail-guide-002
+    Title: Talk to the Trail Guide.
+    RewardId: 
+    Kind: 0
+    Requirements:
+      All:
+      - Kind: 19
+        Key: gameplay-guide-002
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    PrerequisiteIds:
+    - trail-captain
+  - Id: trail-hunt-002
+    Title: Win another wild battle.
+    RewardId: 
+    Kind: 0
+    Requirements:
+      All:
+      - Kind: 21
+        Key: habitat-dualtalon
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    PrerequisiteIds:
+    - trail-guide-002
+  - Id: trail-trainer-002
+    Title: Defeat the Trail Trainer.
+    RewardId: 
+    Kind: 0
+    Requirements:
+      All:
+      - Kind: 16
+        Key: gameplay-trainer-005
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    PrerequisiteIds:
+    - trail-hunt-002
+  - Id: trail-guide-003
+    Title: Talk to the Trail Guide.
+    RewardId: 
+    Kind: 0
+    Requirements:
+      All:
+      - Kind: 19
+        Key: gameplay-guide-003
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    PrerequisiteIds:
+    - trail-trainer-002
+  - Id: trail-hunt-003
+    Title: Win another wild battle.
+    RewardId: 
+    Kind: 0
+    Requirements:
+      All:
+      - Kind: 21
+        Key: gameplay-wild-011
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    PrerequisiteIds:
+    - trail-guide-003
+  - Id: trail-trainer-003
+    Title: Defeat the Sparring Trainer.
+    RewardId: 
+    Kind: 0
+    Requirements:
+      All:
+      - Kind: 16
+        Key: gameplay-trainer-006
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    PrerequisiteIds:
+    - trail-hunt-003
   - Id: trail-supplies
     Title: Open the trail chest.
     RewardId: 

@@ -39,6 +39,7 @@ namespace Aevareth.Editor
             var backups = new Dictionary<string, byte[]>(StringComparer.Ordinal);
             var newLoot = new List<string>();
             var initialSetup = EditorSceneManager.GetSceneManagerSetup();
+            bool dryRun = Environment.GetEnvironmentVariable("AEVARETH_POPULATION_DRY_RUN") == "1";
             try
             {
                 foreach (var course in courses)
@@ -55,8 +56,25 @@ namespace Aevareth.Editor
                             PlanGameplayPopulation(view, course.Map, course.Chapter);
                         Debug.Log($"GAMEPLAY_POPULATION_BATCH_PLAN chapter={course.Chapter} world={course.Map.Id} " +
                             $"new={course.Plan.Length} fit={course.PopulationFitChanged} scene={course.ScenePath}");
+                        if (dryRun && !course.Map.IsEndless)
+                            Debug.Log($"GAMEPLAY_POPULATION_BATCH_FREE world={course.Map.Id} free={PackPopulationSites(GroundedPopulationCandidates(view, course.Map, view.GetComponentsInChildren<PlatformerStoryPoint>(true), out _, out _)).Count}");
+                    }
+                    catch (InvalidOperationException error) when (dryRun)
+                    {
+                        // A dry run reports every world that cannot take its sites instead of stopping at the first.
+                        course.Plan = Array.Empty<(MapNodeDefinition, Vector2)>();
+                        Debug.LogWarning($"GAMEPLAY_POPULATION_BATCH_DRYRUN_FAILED world={course.Map.Id} error={error.Message}");
                     }
                     finally { EditorSceneManager.ClosePreviewScene(preview); }
+                }
+
+                if (dryRun)
+                {
+                    foreach (var course in courses)
+                        Debug.Log($"GAMEPLAY_POPULATION_BATCH_DRYRUN world={course.Map.Id} new={course.Plan.Length} " +
+                            $"bindings=[{string.Join(",", course.Plan.Select(item => item.Node.Id + "@" + item.Site.ToString("F1")))}]");
+                    foreach (var state in initialMaps) { state.Map.Nodes = state.Nodes; state.Map.OverrideGameplayPopulation = state.Override; state.Map.GameplayPopulationOverride = state.Population; }
+                    return;
                 }
 
                 foreach (var course in courses)
@@ -172,6 +190,7 @@ namespace Aevareth.Editor
                 {
                     var view = FindPopulationCourseView(scene, course);
                     AuthorGameplayPopulation(view, course.Map, course.Plan);
+                    course.PopulationFitChanged |= FitPopulationBudget(view, course.Map, course.Chapter);
                     PrefabUtility.RecordPrefabInstancePropertyModifications(view);
                     var presenter = view.GetComponent<PlatformerStoryPresentation>();
                     if (PrefabUtility.IsPartOfPrefabInstance(presenter))

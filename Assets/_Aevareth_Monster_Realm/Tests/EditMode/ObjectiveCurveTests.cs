@@ -1,0 +1,194 @@
+using System;
+using System.Linq;
+using Aevareth.Adventure;
+using Aevareth.Editor;
+using Aevareth.UI;
+using NUnit.Framework;
+using NUnit.Framework.Constraints;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+namespace Aevareth.Tests.EditMode
+{
+    /// <summary>The objective curve, the route planner, and the saved objectives and sites that follow them.</summary>
+    public sealed class ObjectiveCurveTests
+    {
+        private static readonly int[] DefaultSteps = { 3, 4, 4, 5, 5, 5, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10 };
+        private static readonly ObjectiveStepKind[] Pattern = { ObjectiveStepKind.Npc, ObjectiveStepKind.Wild, ObjectiveStepKind.Trainer };
+
+        private static StepSite Site(string id, ObjectiveStepKind kind, float x) => new StepSite(id, kind, x);
+
+        [Test]
+        public void TheDefaultCurveStartsAtThreeStepsAndNeverShrinks()
+        {
+            var balance = ScriptableObject.CreateInstance<GameBalance>();
+            var map = ScriptableObject.CreateInstance<MapDefinition>();
+            try
+            {
+                var steps = Enumerable.Range(1, GameBalance.CampaignChapterCount).Select(chapter => balance.ObjectiveStepsFor(chapter, map)).ToArray();
+                Assert.That(steps, Is.EqualTo(DefaultSteps));
+                Assert.That(steps, Is.Ordered);
+                map.ObjectiveStepsOverride = 6;
+                Assert.That(balance.ObjectiveStepsFor(1, map), Is.EqualTo(6), "A world override replaces the curve.");
+                balance.CampaignObjectiveTargets = new[] { new CampaignObjectiveTarget(2, 3) };
+                Assert.Throws<InvalidOperationException>(() => balance.ObjectiveStepsFor(1, ScriptableObject.CreateInstance<MapDefinition>()));
+            }
+            finally { UnityEngine.Object.DestroyImmediate(balance); UnityEngine.Object.DestroyImmediate(map); }
+        }
+
+        [Test]
+        public void KindsRepeatThePatternAndTheBackwardShareIsSpreadEvenly()
+        {
+            Assert.That(ObjectiveStepPlanner.Kinds(3, Pattern), Is.EqualTo(new[] { ObjectiveStepKind.Npc, ObjectiveStepKind.Wild }));
+            Assert.That(ObjectiveStepPlanner.Kinds(8, Pattern).Skip(3).Take(3), Is.EqualTo(Pattern));
+            Assert.That(ObjectiveStepPlanner.Backward(2, 35), Is.EqualTo(new[] { false, true }));
+            Assert.That(ObjectiveStepPlanner.Backward(5, 35), Is.EqualTo(new[] { false, true, false, true, false }));
+            Assert.That(ObjectiveStepPlanner.Backward(7, 35), Is.EqualTo(new[] { false, true, false, false, false, true, false }));
+            Assert.That(ObjectiveStepPlanner.Backward(7, 35, true), Is.EqualTo(new[] { false, false, true, false, true, false, false }),
+                "A course with a wing takes its trips early.");
+            Assert.That(ObjectiveStepPlanner.Backward(4, 0), Is.All.False);
+            Assert.That(ObjectiveStepPlanner.Backward(3, 100), Is.All.True);
+        }
+
+        [Test]
+        public void TheFirstWorldWalksToTheGuideThenBackIntoTheWestWing()
+        {
+            var sites = new[]
+            {
+                Site("guide", ObjectiveStepKind.Npc, 17.5f), Site("wild-east", ObjectiveStepKind.Wild, 5.5f),
+                Site("wild-west", ObjectiveStepKind.Wild, -40f)
+            };
+            var route = ObjectiveStepPlanner.Plan(ObjectiveStepPlanner.Kinds(3, Pattern), ObjectiveStepPlanner.Backward(2, 35, true),
+                sites, -2.5f, true, 140f, 92.9f);
+            Assert.That(route.Select(step => step.Site.Id), Is.EqualTo(new[] { "guide", "wild-west" }));
+            Assert.That(route.Select(step => step.Backward), Is.EqualTo(new[] { false, true }));
+        }
+
+        [Test]
+        public void AStripCourseDoublesBackToASiteBehindThePlayer()
+        {
+            var sites = new[]
+            {
+                Site("guide", ObjectiveStepKind.Npc, 30f), Site("wild-a", ObjectiveStepKind.Wild, 60f), Site("wild-b", ObjectiveStepKind.Wild, 92f),
+                Site("wild-c", ObjectiveStepKind.Wild, 136f), Site("trainer", ObjectiveStepKind.Trainer, 97.5f)
+            };
+            var route = ObjectiveStepPlanner.Plan(ObjectiveStepPlanner.Kinds(4, Pattern), new[] { false, false, true }, sites, 8f, false, 140f, 242f);
+            Assert.That(route.Select(step => step.Site.Id), Is.EqualTo(new[] { "guide", "wild-c", "trainer" }),
+                "Steps are due evenly along the road; doubling back takes a site behind the player.");
+            Assert.That(route[2].Backward, Is.True);
+            Assert.That(route.Select(step => step.Leg), Has.All.LessThanOrEqualTo(140f));
+        }
+
+        [Test]
+        public void ASiteJustBehindThePlayerIsNotATurnAndALongTripIsAvoided()
+        {
+            var kinds = new[] { ObjectiveStepKind.Npc, ObjectiveStepKind.Wild };
+            var strip = ObjectiveStepPlanner.Plan(kinds, new[] { false, true },
+                new[] { Site("guide", ObjectiveStepKind.Npc, 30f), Site("near", ObjectiveStepKind.Wild, 28f), Site("far", ObjectiveStepKind.Wild, 100f) },
+                8f, false, 140f, 242f);
+            Assert.That(strip[1].Site.Id, Is.EqualTo("far"), "Two units behind is not doubling back.");
+
+            var wing = ObjectiveStepPlanner.Plan(kinds, new[] { false, true },
+                new[] { Site("guide", ObjectiveStepKind.Npc, 130f), Site("east", ObjectiveStepKind.Wild, 90f), Site("west", ObjectiveStepKind.Wild, -60f) },
+                0f, true, 140f, 200f);
+            Assert.That(wing[1].Site.Id, Is.EqualTo("east"), "A trip over the whole road to the wing loses to a short step back.");
+        }
+
+        [Test]
+        public void AMissingSiteKindFailsInsteadOfPlanningAnImpossibleRoute()
+        {
+            Assert.Throws<InvalidOperationException>(() => ObjectiveStepPlanner.Plan(new[] { ObjectiveStepKind.Trainer }, new[] { false },
+                new[] { Site("wild", ObjectiveStepKind.Wild, 20f) }, 0f, false, 140f, 100f));
+        }
+
+        [Test]
+        public void SitesBehindArrivalAreOnlyNeededWhereTheCourseHasAWing()
+        {
+            var kinds = new[] { ObjectiveStepKind.Npc, ObjectiveStepKind.Wild };
+            Assert.That(ObjectiveStepPlanner.Needs(kinds, new[] { false, true }, true), Does.Contain((ObjectiveStepKind.Wild, true, 1)));
+            Assert.That(ObjectiveStepPlanner.Needs(kinds, new[] { false, true }, false), Does.Contain((ObjectiveStepKind.Wild, false, 1)));
+        }
+
+        [Test]
+        public void EverySavedWorldFollowsTheCurveAsOneOrderedChain()
+        {
+            var catalog = RealmAdventureCatalog.Load();
+            var balance = GameBalance.Current;
+            var worlds = catalog.Worlds.Where(map => !map.IsEndless).ToArray();
+            for (int index = 0; index < worlds.Length; index++)
+            {
+                var map = worlds[index];
+                var story = catalog.WorldStories.Single(item => item.WorldId == map.Id);
+                var main = story.GameplayObjectives.Where(objective => objective.Kind == GameplayObjectiveKind.Main).ToArray();
+                Assert.That(main.Length + 1, Is.EqualTo(balance.ObjectiveStepsFor(index + 1, map)), map.Id + ": steps include the Guardian.");
+                Assert.That(ScenarioValidation.ValidateGameplayObjectives(catalog, map.Id), Is.Empty, map.Id);
+                for (int step = 0; step < main.Length; step++)
+                {
+                    Assert.That(main[step].PrerequisiteIds, step == 0 ? (IResolveConstraint)Is.Empty : Is.EqualTo(new[] { main[step - 1].Id }),
+                        map.Id + "/" + main[step].Id);
+                    var condition = main[step].Requirements.All.Single();
+                    var node = map.Nodes.Single(item => item.Id == condition.Key);
+                    var expected = balance.ObjectiveStepKinds[step % balance.ObjectiveStepKinds.Length];
+                    Assert.That((condition.Kind, node.Trigger), Is.EqualTo(expected == ObjectiveStepKind.Npc
+                        ? (ScenarioConditionKind.DiscoveredLocation, NodeTrigger.Npc) : expected == ObjectiveStepKind.Wild
+                        ? (ScenarioConditionKind.ResolvedEncounter, NodeTrigger.Wild) : (ScenarioConditionKind.DefeatedEncounter, NodeTrigger.Trainer)),
+                        map.Id + "/" + main[step].Id);
+                }
+            }
+        }
+
+        [Test]
+        public void VerdantIsATutorialOfGuideBattleGuardianWithTheBattleBehindArrival()
+        {
+            var catalog = RealmAdventureCatalog.Load();
+            var map = catalog.Worlds[0];
+            Assert.That(map.Id, Is.EqualTo("verdant-reach"));
+            var main = catalog.WorldStories.Single(item => item.WorldId == map.Id).GameplayObjectives
+                .Where(objective => objective.Kind == GameplayObjectiveKind.Main).ToArray();
+            Assert.That(main.Select(objective => objective.Id), Is.EqualTo(new[] { "trail-guide", "verdant-hunt" }));
+            Assert.That(map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId).Trigger, Is.EqualTo(NodeTrigger.Boss));
+
+            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Verdant Reach.unity");
+            try
+            {
+                var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
+                float X(string id) => view.transform.InverseTransformPoint(points.Single(point => point.Matches(map.Id, id)).GuidePosition).x;
+                Assert.That(X(main[0].Requirements.All.Single().Key), Is.GreaterThan(X("arrival")), "The Guide stands ahead of arrival.");
+                Assert.That(X(main[1].Requirements.All.Single().Key), Is.LessThan(X("arrival")), "The first battle is in the west clearing.");
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [Test]
+        public void EveryObjectiveSiteIsASavedPointBeforeItsGuardianAndTheLegsStayWalkable()
+        {
+            var catalog = RealmAdventureCatalog.Load();
+            var maxLeg = GameBalance.Current.MaxStepLegUnits;
+            foreach (var map in catalog.Worlds.Where(item => !item.IsEndless))
+            {
+                string scenePath = "Assets/_Aevareth_Monster_Realm/Scenes/Platformer/" + map.DisplayName + ".unity";
+                Assert.That(UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEditor.SceneAsset>(scenePath), Is.Not.Null, scenePath);
+                var scene = EditorSceneManager.OpenPreviewScene(scenePath);
+                try
+                {
+                    var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                    var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
+                    float X(string id) => view.transform.InverseTransformPoint(points.Single(point => point.Matches(map.Id, id)).GuidePosition).x;
+                    float guardian = X(map.GuardianChallengeNodeId), position = X("arrival");
+                    var story = catalog.WorldStories.Single(item => item.WorldId == map.Id);
+                    int tooLong = 0;
+                    foreach (var objective in story.GameplayObjectives.Where(item => item.Kind == GameplayObjectiveKind.Main))
+                    {
+                        float x = X(objective.Requirements.All.Single().Key);
+                        Assert.That(x, Is.LessThanOrEqualTo(guardian), map.Id + "/" + objective.Id + " lies past the Guardian.");
+                        if (Math.Abs(x - position) > maxLeg) tooLong++;
+                        position = x;
+                    }
+                    Assert.That(tooLong, Is.LessThanOrEqualTo(1), map.Id + ": at most one leg may pass the budget.");
+                }
+                finally { EditorSceneManager.ClosePreviewScene(scene); }
+            }
+        }
+    }
+}

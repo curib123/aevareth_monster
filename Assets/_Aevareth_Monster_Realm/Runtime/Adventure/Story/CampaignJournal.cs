@@ -15,6 +15,10 @@ namespace Aevareth.Adventure
         {
             mapId = null; nodeId = null;
             if (session == null) return false;
+            var map = System.Array.Find(session.ScenarioCatalog?.Worlds ?? System.Array.Empty<MapDefinition>(),
+                world => world != null && world.Id == session.Progress.CurrentMapId);
+            if (session.TryGetGameplayObjectiveDestination(map, out nodeId))
+            { mapId = map.Id; return true; }
             if (!session.ScenariosEnabled) return TryGetDestination(session.Progress, out mapId, out nodeId);
             var quest = session.ScenarioCatalog.FindScenario(session.Progress.MainScenarioId);
             var node = quest != null ? session.GetActiveScenarioNode(quest.Id) : null;

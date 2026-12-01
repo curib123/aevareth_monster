@@ -26,7 +26,7 @@ namespace Aevareth.Editor
         {
             AuthorVerdantGameplayPopulation();
             RegisterVerdantGameplayCheckpoints();
-            AuthorVerdantGameplayObjectives();
+            VisitObjectiveCurve(true, new[] { "verdant-reach" });
         }
 
         [MenuItem("Tools/Aevareth/Platformer/Register Verdant Gameplay Checkpoints")]
@@ -92,139 +92,11 @@ namespace Aevareth.Editor
             finally { EditorSceneManager.CloseScene(atlas, true); }
         }
 
-        [MenuItem("Tools/Aevareth/Platformer/Author Verdant Gameplay Objectives")]
-        public static void AuthorVerdantGameplayObjectives()
-        {
-            var (catalog, map) = SavedVerdantPopulationMap();
-            var story = catalog.WorldStories.SingleOrDefault(item => item != null && item.WorldId == map.Id);
-            if (EditorUtility.IsDirty(catalog) || story != null &&
-                (EditorUtility.IsDirty(story) || story.GameplayProgressionVersion != 1))
-                throw new InvalidOperationException("Preserve the existing Verdant objective configuration.");
-            var managed = map.Nodes.Where(node => node != null && node.StandaloneGameplay && !node.IsRetired &&
-                node.Id != null && node.Id.StartsWith(PopulationNodePrefix, StringComparison.Ordinal)).ToArray();
-            var hunts = managed.Where(node => node.Trigger == NodeTrigger.Wild && !node.RequiresCapture).ToArray();
-            if (hunts.Length < 2)
-                throw new InvalidOperationException("Author at least two independent Verdant wild fights before the hunt objective.");
-            var chestNodes = managed.Where(node => node.Trigger == NodeTrigger.Treasure &&
-                (node.Id == "gameplay-chest-001" || node.Id == "gameplay-chest-002")).ToArray();
-            var scene = EditorSceneManager.OpenPreviewScene(VerdantScene);
-            try
-            {
-                var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
-                var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
-                var presenter = view.GetComponent<PlatformerStoryPresentation>();
-                var controls = (PlatformerTouchControls)new SerializedObject(view).FindProperty("_controls").objectReferenceValue;
-                if (presenter == null || controls == null)
-                    throw new InvalidOperationException("The saved Verdant objectives need a course presenter and controls.");
-                foreach (var node in hunts.Concat(chestNodes))
-                    VerifyPopulationActor(view, presenter, controls, map, node, points);
-            }
-            finally { EditorSceneManager.ClosePreviewScene(scene); }
-
-            var prior = story?.GameplayObjectives;
-            var objectives = (prior ?? Array.Empty<GameplayObjectiveDefinition>()).ToList();
-            Append("verdant-hunt", "Defeat or capture two different wild encounters.", GameplayObjectiveKind.Main,
-                new ScenarioCondition { Kind = ScenarioConditionKind.DistinctWildEncountersAtLeast, Amount = 2 });
-            foreach (var chest in chestNodes.OrderBy(node => node.Id, StringComparer.Ordinal))
-            {
-                bool first = chest.Id == "gameplay-chest-001";
-                Append(first ? "verdant-trail-supplies" : "verdant-second-cache",
-                    first ? "Collect supplies from the trail chest." : "Find the farther treasure chest.",
-                    first ? GameplayObjectiveKind.Optional : GameplayObjectiveKind.Hidden,
-                    new ScenarioCondition { Kind = ScenarioConditionKind.OpenedTreasure, Key = chest.Id });
-            }
-            int added = objectives.Count - (prior?.Length ?? 0);
-            if (added > 0)
-            {
-                SaveGameplayObjectives(catalog, map, story, objectives.ToArray());
-            }
-            else
-            {
-                var errors = ScenarioValidation.ValidateGameplayObjectives(catalog, map.Id);
-                if (errors.Count != 0) throw new InvalidOperationException(string.Join("\n", errors));
-            }
-            Debug.Log("GAMEPLAY_OBJECTIVES_AUTHORED " + map.Id + ": " + added + " new, " + objectives.Count + " total.");
-
-            void Append(string id, string title, GameplayObjectiveKind kind, ScenarioCondition requirement)
-            {
-                var desired = new GameplayObjectiveDefinition
-                {
-                    Id = id, Title = title, Kind = kind,
-                    Requirements = new ScenarioRequirements { All = new[] { requirement } }
-                };
-                var existing = objectives.SingleOrDefault(objective => objective != null && objective.Id == id);
-                if (existing == null) objectives.Add(desired);
-                else if (JsonUtility.ToJson(existing) != JsonUtility.ToJson(desired))
-                    throw new InvalidOperationException("Preserve the customized Verdant objective: " + id);
-            }
-        }
-
-        [MenuItem("Tools/Aevareth/Platformer/Author Campaign Gameplay Objectives")]
-        public static void AuthorCampaignGameplayObjectives()
-        {
-            RequireIdleCleanScenes();
-            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
-                throw new InvalidOperationException("Use a clean batch Editor with an explicit AEVARETH_TEST_SESSION.");
-            var catalog = RealmAdventureCatalog.Load();
-            if (catalog == null || EditorUtility.IsDirty(catalog))
-                throw new InvalidOperationException("The saved campaign catalog is required.");
-            var maps = catalog.Worlds;
-            var selected = (Environment.GetEnvironmentVariable("AEVARETH_AUTHOR_WORLD") ?? string.Empty)
-                .Split(new[] { ',', ';', ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
-            var chapters = Enumerable.Range(1, maps.Length - 1).Where(index => !maps[index].IsEndless &&
-                (selected.Length == 0 || selected.Contains(maps[index].Id, StringComparer.Ordinal))).ToArray();
-            if (chapters.Length == 0 || selected.Any(id => !chapters.Any(index => maps[index].Id == id)))
-                throw new InvalidOperationException("Select one or more registered campaign successors.");
-
-            foreach (int index in chapters) AuthorTrailGameplayObjectives(catalog, maps[index], index + 1);
-        }
-
         [MenuItem("Tools/Aevareth/Platformer/Author Selected Campaign Gameplay")]
         public static void AuthorSelectedCampaignGameplay()
         {
             AuthorCampaignGameplayPopulation();
-            AuthorCampaignGameplayObjectives();
-        }
-
-        private static void AuthorTrailGameplayObjectives(RealmAdventureCatalog catalog, MapDefinition map, int chapter)
-        {
-            var nodes = map.Nodes.Where(node => node != null && !node.IsRetired).ToArray();
-            var trainer = nodes.FirstOrDefault(node => node.Id == "gameplay-trainer-001" && node.Trigger == NodeTrigger.Trainer);
-            var chest = nodes.FirstOrDefault(node => node.Id == "gameplay-chest-001" && node.Trigger == NodeTrigger.Treasure);
-            int wildCount = nodes.Count(node => (node.StandaloneGameplay || node.StandaloneWildEncounter) && IsOrdinaryWildSite(node));
-            if (wildCount < 2 || trainer == null || chest == null)
-                throw new InvalidOperationException("Author the saved wild, trainer, and chest locations first: " + map.Id);
-            var story = catalog.WorldStories.SingleOrDefault(item => item != null && item.WorldId == map.Id);
-            if (story != null && (EditorUtility.IsDirty(story) || story.GameplayProgressionVersion != 1))
-                throw new InvalidOperationException("Preserve and review the current objectives: " + map.Id);
-            var objectives = (story?.GameplayObjectives ?? Array.Empty<GameplayObjectiveDefinition>()).ToList();
-            int before = objectives.Count;
-            int required = Math.Min(wildCount, 2 + chapter / 7);
-            Add("trail-hunt", "Resolve " + required + " different wild encounters.", GameplayObjectiveKind.Main,
-                ScenarioConditionKind.DistinctWildEncountersAtLeast, amount: required);
-            if (chapter >= 5)
-                Add("trail-captain", "Defeat the " + trainer.Title + ".", GameplayObjectiveKind.Main,
-                    ScenarioConditionKind.DefeatedEncounter, trainer.Id);
-            Add("trail-supplies", "Open the trail chest.", GameplayObjectiveKind.Optional, ScenarioConditionKind.OpenedTreasure, chest.Id);
-            var divine = nodes.FirstOrDefault(node => node.Id == "gameplay-divine-001")?.FixedMonster;
-            if (divine != null)
-                Add("divine-discovery", "Capture " + divine.DisplayName + ".", GameplayObjectiveKind.Hidden,
-                    ScenarioConditionKind.CapturedMonster, divine.Id);
-
-            if (objectives.Count > before) SaveGameplayObjectives(catalog, map, story, objectives.ToArray());
-            var errors = ScenarioValidation.ValidateGameplayObjectives(catalog, map.Id);
-            if (errors.Count > 0) throw new InvalidOperationException(string.Join("\n", errors));
-            Debug.Log("GAMEPLAY_OBJECTIVES_AUTHORED " + map.Id + ": " + (objectives.Count - before) + " new, " + objectives.Count + " total.");
-
-            void Add(string id, string title, GameplayObjectiveKind kind, ScenarioConditionKind condition, string key = null, int amount = 0)
-            {
-                if (objectives.Any(objective => objective != null && objective.Id == id)) return;
-                objectives.Add(new GameplayObjectiveDefinition
-                {
-                    Id = id, Title = title, Kind = kind,
-                    Requirements = new ScenarioRequirements { All = new[] { new ScenarioCondition { Kind = condition, Key = key, Amount = amount } } }
-                });
-            }
+            AuthorObjectiveCurve();
         }
 
         private static void SaveGameplayObjectives(RealmAdventureCatalog catalog, MapDefinition map, RealmWorldStory story,
@@ -325,6 +197,7 @@ namespace Aevareth.Editor
 
                 writing = true;
                 AuthorGameplayPopulation(view, map, plan);
+                FitPopulationBudget(view, map, 1);
                 EditorUtility.SetDirty(map);
                 AssetDatabase.SaveAssetIfDirty(map);
                 EditorSceneManager.MarkSceneDirty(scene);
@@ -361,7 +234,7 @@ namespace Aevareth.Editor
             var population = map.Nodes.Where(node => !node.IsRetired &&
                 (node.StandaloneGameplay || node.StandaloneWildEncounter) &&
                 (node.Trigger == NodeTrigger.Wild || node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Treasure ||
-                    node.Trigger == NodeTrigger.Npc && node.Id == "gameplay-guide-001")).ToArray();
+                    node.Trigger == NodeTrigger.Npc && node.Id.StartsWith("gameplay-guide-", StringComparison.Ordinal))).ToArray();
             foreach (var node in population.Where(node => node.StandaloneGameplay || points.Any(point => point.Matches(map.Id, node.Id))))
                 VerifyPopulationActor(view, presenter, controls, map, node, points);
             var saved = population.Where(node => points.Any(point => point.Matches(map.Id, node.Id))).ToArray();
@@ -373,13 +246,26 @@ namespace Aevareth.Editor
             Request(NodeTrigger.Wild, target.WildCount);
             Request(NodeTrigger.Trainer, target.TrainerCount);
             Request(NodeTrigger.Treasure, target.ChestCount);
-            if (map.Id == "verdant-reach" && !saved.Any(node => node.Id == "gameplay-guide-001"))
-                requested.Add((NodeTrigger.Npc, 1, .08f, false));
+            RequestObjectiveSites();
             var divine = NextDivineSite(map, chapter);
             if (divine != null) requested.Add((NodeTrigger.Wild, 1, .91f, true));
             if (requested.Count == 0) return Array.Empty<(MapNodeDefinition, Vector2)>();
             var slots = requested.OrderBy(entry => entry.Dist).ThenBy(entry => entry.Trigger).ToArray();
-            var sites = FindPopulationSites(view, map, points, slots.Select(slot => slot.Dist).ToArray());
+            var sites = new Vector2[slots.Length];
+            var general = Enumerable.Range(0, slots.Length).Where(i => slots[i].Trigger != NodeTrigger.Npc).ToArray();
+            var guides = Enumerable.Range(0, slots.Length).Where(i => slots[i].Trigger == NodeTrigger.Npc).ToArray();
+            if (general.Length > 0)
+            {
+                var placed = FindPopulationSites(view, map, points, general.Select(i => slots[i].Dist).ToArray());
+                for (int k = 0; k < general.Length; k++) sites[general[k]] = placed[k];
+            }
+            if (guides.Length > 0)
+            {
+                // A Guide is tapped, not touched, so it can stand closer to its neighbours than a fight can.
+                var placed = FindPopulationSites(view, map, points, guides.Select(i => slots[i].Dist).ToArray(), GuideClearance,
+                    general.Select(i => sites[i].x).ToArray());
+                for (int k = 0; k < guides.Length; k++) sites[guides[k]] = placed[k];
+            }
             var boss = map.Nodes.FirstOrDefault(node => node.Id == map.GuardianChallengeNodeId);
             int regionLevel = map.Nodes.FirstOrDefault(node => node.Id == "wild-meadow")?.Level ??
                 Math.Max(1, (boss?.Level ?? GameBalance.Current.CampaignMinimum(chapter - 1) + 8) - 8);
@@ -389,7 +275,8 @@ namespace Aevareth.Editor
             var levels = slots.Where(slot => slot.Trigger == NodeTrigger.Wild && !slot.Divine)
                 .Select(slot => map.IsEndless
                     ? Mathf.Clamp(baseline + Math.Min(slot.Number - 1, 8), 1, MonsterGrowth.MaxLevel)
-                    : chapter == 1 ? Math.Min(GameBalance.Current.CampaignBossLevel(chapter) - 3, baseline + Math.Min(slot.Number - 1, 2))
+                    : chapter == 1 ? Math.Min(GameBalance.Current.CampaignBossLevel(chapter) - 3,
+                        baseline + (slot.Dist < 0 ? 0 : Math.Min(slot.Number - 1, 2))) // the tutorial's west wild is the easiest
                     : GameBalance.Current.CampaignEncounterLevel(chapter, NodeTrigger.Wild, slot.Number - 1)).ToArray();
             var coverage = PlanWildCoverage(roster, levels, saved.Where(IsOrdinaryWildSite));
             var economy = slots.Any(slot => slot.Trigger == NodeTrigger.Treasure)
@@ -430,6 +317,15 @@ namespace Aevareth.Editor
                 else if (trigger == NodeTrigger.Wild)
                 {
                     var (family, stage) = coverage[wild];
+                    // Coverage leaves a site unfixed once every form is placed; an extra site still fixes its species (never a starter,
+                    // which a player already owns and cannot capture) and starts at the first form, so a tutorial battle never rolls.
+                    if (family == null && !map.IsEndless)
+                    {
+                        var choices = roster.Where(monster => !JourneyProfile.IsValidStarterId(monster.Id)).DefaultIfEmpty().ToArray();
+                        if (choices[0] == null) choices = roster;
+                        family = choices[(number - 1) % choices.Length];
+                        stage = 1;
+                    }
                     node.Title = family != null ? family.DisplayName : "Wild Habitat";
                     node.Level = levels[wild++];
                     node.WildPool = roster;
@@ -455,7 +351,8 @@ namespace Aevareth.Editor
                 else
                 {
                     node.Title = node.Speaker = "Trail Guide";
-                    node.Dialogue = "Tap a wild monster to battle. Weaken it before using a Prism.";
+                    node.Dialogue = number == 1 ? TutorialGuideText : number == 2 ? "Trainers wait along this trail. Beat them to move on."
+                        : "The Guardian is near. Heal up first.";
                     node.AllowReplay = true;
                 }
                 result[i] = (node, sites[i]);
@@ -470,7 +367,43 @@ namespace Aevareth.Editor
                 for (int index = loaded; index < desired; index++)
                     requested.Add((trigger, own + index - loaded + 1, (index + .5f) / desired, false));
             }
+
+            // The objective route needs Guides, and sites behind arrival where the course has room: negative Dist is behind arrival.
+            void RequestObjectiveSites()
+            {
+                var balance = GameBalance.Current;
+                float hub = CourseHubX(view, map, points);
+                bool wing = HasWing(view, hub);
+                var kinds = ObjectiveStepPlanner.Kinds(balance.ObjectiveStepsFor(chapter, map), balance.ObjectiveStepKinds);
+                var back = ObjectiveStepPlanner.Backward(kinds.Length, balance.BackwardStepPercent, wing);
+                foreach (var (kind, behind, count) in ObjectiveStepPlanner.Needs(kinds, back, wing))
+                {
+                    var trigger = kind == ObjectiveStepKind.Npc ? NodeTrigger.Npc : kind == ObjectiveStepKind.Wild ? NodeTrigger.Wild : NodeTrigger.Trainer;
+                    int have = saved.Count(node => node.Trigger == trigger && (trigger != NodeTrigger.Wild || IsOrdinaryWildSite(node)) &&
+                            (CourseSiteX(view, map, points, node.Id) < hub - ObjectiveStepPlanner.HubSlack) == behind) +
+                        requested.Count(item => item.Trigger == trigger && !item.Divine && (item.Dist < 0) == behind);
+                    for (int more = 0; have + more < count; more++)
+                        requested.Add((trigger, NextPopulationNumber(map, trigger, requested),
+                            behind ? -Mathf.Min(1f, .35f + .3f * more) : trigger == NodeTrigger.Npc ? .08f + .22f * more : .2f + .15f * more, false));
+                }
+            }
         }
+
+        private static int NextPopulationNumber(MapDefinition map, NodeTrigger trigger,
+            IEnumerable<(NodeTrigger Trigger, int Number, float Dist, bool Divine)> requested)
+        {
+            string prefix = PopulationNodePrefix + PopulationNodeKind(trigger) + "-";
+            int stored = map.Nodes.Where(node => node.Id.StartsWith(prefix, StringComparison.Ordinal))
+                .Select(node => int.TryParse(node.Id.Substring(prefix.Length), out int number) ? number : 0).DefaultIfEmpty(0).Max();
+            int pending = requested.Where(item => item.Trigger == trigger && !item.Divine).Select(item => item.Number).DefaultIfEmpty(0).Max();
+            return Math.Max(stored, pending) + 1;
+        }
+
+        private static float CourseSiteX(PlatformerAdventureView view, MapDefinition map, PlatformerStoryPoint[] points, string id) =>
+            view.transform.InverseTransformPoint(points.First(point => point.Matches(map.Id, id)).GuidePosition).x;
+
+        private static float CourseHubX(PlatformerAdventureView view, MapDefinition map, PlatformerStoryPoint[] points) =>
+            CourseSiteX(view, map, points, "arrival");
 
         private static MonsterDefinition[] _campaignAuthoringRoster;
 
@@ -516,6 +449,25 @@ namespace Aevareth.Editor
             map.OverrideGameplayPopulation = true;
             Debug.Log("GAMEPLAY_POPULATION_FIT " + map.Id + " target=" + FormatPopulation(target) +
                 " authored=" + FormatPopulation(map.GameplayPopulationOverride) + " groundedNewSlots=" + capacity);
+        }
+
+        /// <summary>
+        /// A course's physical wild, trainer and chest totals are its budget (a saved-scene test holds them equal). Sites added
+        /// behind arrival raise the world's own override; a world already on budget keeps the Game Balance curve.
+        /// </summary>
+        private static bool FitPopulationBudget(PlatformerAdventureView view, MapDefinition map, int chapter)
+        {
+            if (map.IsEndless) return false;
+            var active = map.Nodes.Where(node => !node.IsRetired && (node.StandaloneGameplay || node.StandaloneWildEncounter) &&
+                view.SupportsLocation(map.Id, node.Id)).ToArray();
+            var physical = new GameplayPopulation(active.Count(node => node.Trigger == NodeTrigger.Wild && !node.RequiresCapture),
+                active.Count(node => node.Trigger == NodeTrigger.Trainer), active.Count(node => node.Trigger == NodeTrigger.Treasure));
+            var budget = GameBalance.Current.CampaignPopulationFor(chapter, map);
+            if (physical.WildCount == budget.WildCount && physical.TrainerCount == budget.TrainerCount && physical.ChestCount == budget.ChestCount)
+                return false;
+            map.GameplayPopulationOverride = physical;
+            map.OverrideGameplayPopulation = true;
+            return true;
         }
 
         private static bool IsOrdinaryWildSite(MapNodeDefinition node) =>
@@ -570,16 +522,19 @@ namespace Aevareth.Editor
             return trigger.ToString().ToLowerInvariant();
         }
 
-        private const float PopulationSlotClearance = 5.5f;
+        private const float PopulationSlotClearance = 5.5f, GuideClearance = 3.2f;
 
         private static Vector2[] FindPopulationSites(PlatformerAdventureView view, MapDefinition map,
-            PlatformerStoryPoint[] points, float[] progress)
+            PlatformerStoryPoint[] points, float[] progress, float clearance = PopulationSlotClearance, float[] taken = null)
         {
-            var candidates = GroundedPopulationCandidates(view, map, points, out float entry, out float exit);
+            var candidates = GroundedPopulationCandidates(view, map, points, out float entry, out float exit, clearance, taken);
             var result = new Vector2[progress.Length];
+            // Progress 0 to 1 runs from arrival to the exit; below 0 runs back from arrival into the wing, within one leg of it.
+            float span = Mathf.Max(1f, Mathf.Min(entry - ((CourseWestX(view) ?? entry) + WestMargin), GameBalance.Current.MaxStepLegUnits * .8f));
+            float Preferred(float value) => value < 0f ? entry + value * span : Mathf.Lerp(entry, exit, value);
             if (map.Id != "verdant-reach")
             {
-                var sites = PackPopulationSites(candidates);
+                var sites = PackPopulationSites(candidates, clearance);
                 if (sites.Count < result.Length)
                     throw new InvalidOperationException("Not enough grounded, separated slots for " + map.Id +
                         ": capacity " + sites.Count + ", requested " + result.Length + ".");
@@ -587,7 +542,7 @@ namespace Aevareth.Editor
                 int next = 0;
                 for (int i = 0; i < progress.Length; i++)
                 {
-                    float preferred = Mathf.Lerp(entry, exit, progress[i]);
+                    float preferred = Preferred(progress[i]);
                     int last = sites.Count - (result.Length - i);
                     int closest = next;
                     while (closest < last && Mathf.Abs(sites[closest + 1].x - preferred) < Mathf.Abs(sites[closest].x - preferred)) closest++;
@@ -598,13 +553,13 @@ namespace Aevareth.Editor
             }
             for (int i = 0; i < progress.Length; i++)
             {
-                float preferred = Mathf.Lerp(entry, exit, progress[i]);
+                float preferred = Preferred(progress[i]);
                 int best = -1;
                 float distance = float.PositiveInfinity;
                 for (int j = 0; j < candidates.Count; j++)
                 {
                     float delta = Mathf.Abs(candidates[j].x - preferred);
-                    if (delta >= distance || result.Take(i).Any(site => Mathf.Abs(site.x - candidates[j].x) < PopulationSlotClearance)) continue;
+                    if (delta >= distance || result.Take(i).Any(site => Mathf.Abs(site.x - candidates[j].x) < clearance)) continue;
                     best = j;
                     distance = delta;
                 }
@@ -616,13 +571,13 @@ namespace Aevareth.Editor
             return result;
         }
 
-        private static List<Vector2> PackPopulationSites(List<Vector2> candidates)
+        private static List<Vector2> PackPopulationSites(List<Vector2> candidates, float clearance = PopulationSlotClearance)
         {
             var sites = new List<Vector2>();
             float last = float.NegativeInfinity;
             foreach (var candidate in candidates)
             {
-                if (candidate.x - last < PopulationSlotClearance) continue;
+                if (candidate.x - last < clearance) continue;
                 sites.Add(candidate);
                 last = candidate.x;
             }
@@ -630,7 +585,7 @@ namespace Aevareth.Editor
         }
 
         private static List<Vector2> GroundedPopulationCandidates(PlatformerAdventureView view, MapDefinition map,
-            PlatformerStoryPoint[] points, out float entryX, out float exitX)
+            PlatformerStoryPoint[] points, out float entryX, out float exitX, float clearance = PopulationSlotClearance, float[] taken = null)
         {
             const float arrivalClearance = 8f, standOffset = 1.4f;
             var course = view.transform;
@@ -643,7 +598,8 @@ namespace Aevareth.Editor
             var exit = course.InverseTransformPoint(exits[0].GuidePosition);
             entryX = entry.x;
             exitX = exit.x;
-            float first = Mathf.Min(entryX, exitX) + arrivalClearance;
+            // A course with room behind arrival also offers that wing, clear of the start wall and its artwork.
+            float first = HasWing(view, entryX) ? CourseWestX(view).Value + WestMargin : Mathf.Min(entryX, exitX) + arrivalClearance;
             float last = Mathf.Max(entryX, exitX) - arrivalClearance;
             var body = CampaignPlayerBody(view.gameObject);
             var capsule = body != null ? body.GetComponent<CapsuleCollider2D>() : null;
@@ -661,12 +617,12 @@ namespace Aevareth.Editor
                     var b = course.InverseTransformPoint(box.transform.TransformPoint(top + Vector2.right * box.size.x * .5f));
                     return (Left: Mathf.Min(a.x, b.x), Right: Mathf.Max(a.x, b.x), Top: a.y, Flat: Mathf.Abs(a.y - b.y) < .01f);
                 }).Where(floor => floor.Flat && Mathf.Abs(floor.Top - entry.y) < .35f).ToArray();
-            var occupied = points.Select(point => course.InverseTransformPoint(point.transform.position).x).ToArray();
+            var occupied = points.Select(point => course.InverseTransformPoint(point.transform.position).x).Concat(taken ?? Array.Empty<float>()).ToArray();
             var candidates = new List<Vector2>();
             for (float x = first; x <= last; x += .5f)
             {
                 float sample = x;
-                if (occupied.Any(site => Mathf.Abs(site - sample) < PopulationSlotClearance)) continue;
+                if (Mathf.Abs(x - entryX) < arrivalClearance || occupied.Any(site => Mathf.Abs(site - sample) < clearance)) continue;
                 foreach (var floor in floors)
                 {
                     // A new collider and its return capsule share a stable surface beside the interaction.

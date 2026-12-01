@@ -202,7 +202,7 @@ namespace Aevareth.Editor
             var map = Required<MapDefinition>("Data/Adventure/Maps/verdant-reach.asset");
             var guide = Array.Find(map.Nodes, node => node?.Id == "gameplay-guide-001");
             if (guide == null) throw new InvalidOperationException("Verdant Reach needs its existing Trail Guide.");
-            const string dialogue = "Welcome to Verdant Reach. Tap a nearby Wild monster to battle or a chest for supplies. " +
+            string dialogue = "Welcome to Verdant Reach. " + PlatformerWorldSceneAuthoring.ContactTapLine + " " +
                 "Defeat or capture Wild monsters to advance objectives. Open Pause for Home or the Adventure Atlas.";
             if (guide.Dialogue == dialogue) return;
             guide.Dialogue = dialogue;
