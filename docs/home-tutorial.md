@@ -45,6 +45,7 @@ All runtime code is in `Runtime/UI/Tutorial`, namespace `Aevareth.UI`.
 | `HomeTutorialSequence` (ScriptableObject, `Data/Tutorial/HomeTutorialSequence.asset`) | Authored `Say` dialogue and `Point` beats with target IDs, expected outcomes, optional flags and fallback lines. This asset also holds the speaker, portrait and skip copy. |
 | `TutorialTarget` and `TutorialTargetRegistry` | Authored buttons use stable IDs. The registry checks active state, interactability and scroll clipping. Pooled rows use dynamic resolvers. |
 | `TutorialArrowPresenter` (`Prefabs/Tutorial/TutorialWayfarerArrow.prefab`) | One reusable arrow. Follows the live `RectTransform` through any canvas mode/scaler/safe area, flips below targets near the top edge, never blocks raycasts. |
+| `TutorialSwipePresenter` (`Prefabs/Tutorial/TutorialSwipeGesture.prefab`) | The swipe demonstration for the Verdant slide lesson (see [beginner experience](godmon-beginner-experience.md)): a fingertip sweeps between two anchors with a comet trail and a direction arrow. Same artwork, sorting layer and input rules as the Wayfarer arrow. |
 | `TutorialDialogueAdapter` | Opens the existing `StoryDialogueView` (Lira, typewriter, tap to continue) and adds the Skip action. |
 | `HomeTutorialController` | Watches the player's real clicks and checks Codex, commerce, recovery or navigation state before advancing. |
 | `MonsterManagementTutorialController` | Uses the same dialogue, arrow and target registry. Reads the owned tab, equipped companions, lead and shared detail views. |

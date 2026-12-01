@@ -16,13 +16,15 @@ namespace Aevareth.UI
         {
             public PlatformerMotor.Movement Action;
             public string Id, Touch, Keyboard;
-            public RectTransform Highlight;
+            [Tooltip("Where the lesson points: the arrow's target, or where the swipe starts.")] public RectTransform Highlight;
+            [Tooltip("When set, the lesson demonstrates a swipe from Highlight to here instead of pointing an arrow.")] public RectTransform SwipeTo;
         }
 
         [SerializeField] private GameObject _movementPanel;
         [SerializeField] private Text _movementLabel;
         [SerializeField] private Button _skipMovement;
         [SerializeField] private TutorialArrowPresenter _movementArrow;
+        [SerializeField] private TutorialSwipePresenter _movementSwipe;
         [SerializeField] private MovementLesson[] _movementLessons = Array.Empty<MovementLesson>();
         private const string SkippedMovement = "verdant-movement-skipped";
         private WorldMapScreen _owner;
@@ -125,11 +127,20 @@ namespace Aevareth.UI
             if (index < 0)
             {
                 _movementArrow?.Hide();
+                _movementSwipe?.Hide();
                 return;
             }
             var lesson = _movementLessons[index];
             _movementLabel.text = Keyboard.current != null ? lesson.Keyboard : lesson.Touch;
             var target = lesson.Highlight != null && lesson.Highlight.gameObject.activeInHierarchy ? lesson.Highlight : null;
+            // A tap lesson points at where to tap; a swipe lesson shows the swipe itself, since an arrow cannot say which way to slide.
+            if (_movementSwipe != null && lesson.SwipeTo != null)
+            {
+                _movementArrow?.Hide();
+                _movementSwipe.Show(target, lesson.SwipeTo);
+                return;
+            }
+            _movementSwipe?.Hide();
             _movementArrow?.Show(target);
         }
     }

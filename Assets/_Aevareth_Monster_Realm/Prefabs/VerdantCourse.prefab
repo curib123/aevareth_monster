@@ -3309,7 +3309,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
   m_Color: {r: 0.99, g: 0.94, b: 0.84, a: 1}
@@ -3332,7 +3332,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text:
+  m_Text: 
 --- !u!1 &2804629788415473286
 GameObject:
   m_ObjectHideFlags: 0
@@ -3514,7 +3514,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.19, g: 0.235, b: 0.18, a: 1}
@@ -3544,7 +3544,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
   m_Navigation:
     m_Mode: 3
@@ -3796,6 +3796,41 @@ Transform:
   - {fileID: 5453931722843974951}
   m_Father: {fileID: 8052187674323552288}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3100867399770202488
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5493352405412369028}
+  m_Layer: 5
+  m_Name: Slide Start
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &5493352405412369028
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3100867399770202488}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4333504476123184116}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.26, y: 0.3}
+  m_AnchorMax: {x: 0.26, y: 0.3}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &3156758175136020344
 GameObject:
   m_ObjectHideFlags: 0
@@ -4728,6 +4763,41 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &3942651429489558681
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2957740716710712917}
+  m_Layer: 5
+  m_Name: Slide End
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2957740716710712917
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3942651429489558681}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4333504476123184116}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.64, y: 0.3}
+  m_AnchorMax: {x: 0.64, y: 0.3}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &4030656000828345277
 GameObject:
   m_ObjectHideFlags: 0
@@ -5302,6 +5372,7 @@ MonoBehaviour:
   - {fileID: 80257586410680160}
   _placeholderWorldId: 
   _placeholderEntryId: 
+  _arrivalAtCheckpoint: 0
   _homeButton: {fileID: 673014920897695975}
   _worldsButton: {fileID: 2918175855414156918}
   _journalButton: {fileID: 0}
@@ -6873,7 +6944,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
   m_Color: {r: 0.28, g: 0.16, b: 0.09, a: 1}
@@ -6896,7 +6967,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text:
+  m_Text: 
 --- !u!1 &5326065883878789983
 GameObject:
   m_ObjectHideFlags: 0
@@ -6930,6 +7001,9 @@ RectTransform:
   - {fileID: 247476312386119456}
   - {fileID: 4565273894980160647}
   - {fileID: 8432515200919710198}
+  - {fileID: 5493352405412369028}
+  - {fileID: 2957740716710712917}
+  - {fileID: 4030511873015523882}
   m_Father: {fileID: 6365120829628121610}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -6947,39 +7021,45 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 90264cbb1e51f41419f359778d8dae56, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.FirstWorldTutorialView
   _dialogue: {fileID: 0}
   _movementPanel: {fileID: 5839019300546695316}
   _movementLabel: {fileID: 9188080393913398892}
   _skipMovement: {fileID: 8570439551005644342}
   _movementArrow: {fileID: 5291915541817966391}
+  _movementSwipe: {fileID: 1789741867714904708}
   _movementLessons:
   - Action: 2
     Id: verdant-move-right
     Touch: Tap right to walk
     Keyboard: Press D or Right Arrow to walk
     Highlight: {fileID: 4565273894980160647}
+    SwipeTo: {fileID: 0}
   - Action: 1
     Id: verdant-move-left
     Touch: Tap left to walk
     Keyboard: Press A or Left Arrow to walk
     Highlight: {fileID: 247476312386119456}
+    SwipeTo: {fileID: 0}
   - Action: 4
     Id: verdant-run
     Touch: Hold either side to run
     Keyboard: Hold Shift while moving to run
     Highlight: {fileID: 4565273894980160647}
+    SwipeTo: {fileID: 0}
   - Action: 8
     Id: verdant-jump
     Touch: Tap above your head to jump
     Keyboard: Press Space to jump
     Highlight: {fileID: 8432515200919710198}
+    SwipeTo: {fileID: 0}
   - Action: 16
     Id: verdant-slide
-    Touch: Swipe across the ground to slide
+    Touch: Swipe to slide
     Keyboard: Press Ctrl while moving to slide
-    Highlight: {fileID: 4565273894980160647}
+    Highlight: {fileID: 5493352405412369028}
+    SwipeTo: {fileID: 2957740716710712917}
 --- !u!1 &5356544596575069589
 GameObject:
   m_ObjectHideFlags: 0
@@ -7771,7 +7851,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.075, g: 0.115, b: 0.105, a: 0.94}
@@ -8310,7 +8390,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
   m_Color: {r: 0.99, g: 0.94, b: 0.84, a: 1}
@@ -16918,6 +16998,123 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 612867841225349799, guid: 90b1febd9fd343a4dbf8572c77ad3eaf, type: 3}
   m_PrefabInstance: {fileID: 6473797076010149680}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6516741230805065640
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4333504476123184116}
+    m_Modifications:
+    - target: {fileID: 5756463790922819831, guid: 8c2c0e7120eb15b47936739ecc7647f7, type: 3}
+      propertyPath: m_Name
+      value: TutorialSwipeGesture
+      objectReference: {fileID: 0}
+    - target: {fileID: 5756463790922819831, guid: 8c2c0e7120eb15b47936739ecc7647f7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7899134177806824834, guid: 8c2c0e7120eb15b47936739ecc7647f7, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7899134177806824834, guid: 8c2c0e7120eb15b47936739ecc7647f7, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7899134177806824834, guid: 8c2c0e7120eb15b47936739ecc7647f7, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7899134177806824834, guid: 8c2c0e7120eb15b47936739ecc7647f7, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7899134177806824834, guid: 8c2c0e7120eb15b47936739ecc7647f7, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7899134177806824834, guid: 8c2c0e7120eb15b47936739ecc7647f7, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7899134177806824834, guid: 8c2c0e7120eb15b47936739ecc7647f7, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7899134177806824834, guid: 8c2c0e7120eb15b47936739ecc7647f7, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7899134177806824834, guid: 8c2c0e7120eb15b47936739ecc7647f7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7899134177806824834, guid: 8c2c0e7120eb15b47936739ecc7647f7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7899134177806824834, guid: 8c2c0e7120eb15b47936739ecc7647f7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7899134177806824834, guid: 8c2c0e7120eb15b47936739ecc7647f7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7899134177806824834, guid: 8c2c0e7120eb15b47936739ecc7647f7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7899134177806824834, guid: 8c2c0e7120eb15b47936739ecc7647f7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7899134177806824834, guid: 8c2c0e7120eb15b47936739ecc7647f7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7899134177806824834, guid: 8c2c0e7120eb15b47936739ecc7647f7, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7899134177806824834, guid: 8c2c0e7120eb15b47936739ecc7647f7, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7899134177806824834, guid: 8c2c0e7120eb15b47936739ecc7647f7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7899134177806824834, guid: 8c2c0e7120eb15b47936739ecc7647f7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7899134177806824834, guid: 8c2c0e7120eb15b47936739ecc7647f7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8c2c0e7120eb15b47936739ecc7647f7, type: 3}
+--- !u!114 &1789741867714904708 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4802646037976948012, guid: 8c2c0e7120eb15b47936739ecc7647f7, type: 3}
+  m_PrefabInstance: {fileID: 6516741230805065640}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74ddb51d7f88f1f4d9d9991bbe5e397d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.TutorialSwipePresenter
+--- !u!224 &4030511873015523882 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 7899134177806824834, guid: 8c2c0e7120eb15b47936739ecc7647f7, type: 3}
+  m_PrefabInstance: {fileID: 6516741230805065640}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6695885303946444236
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18183,7 +18380,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 454505dda8a165941af3184622234baa, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.TutorialArrowPresenter
 --- !u!224 &7365321410777224902 stripped
 RectTransform:

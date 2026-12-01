@@ -49,6 +49,8 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitFor(() => world.Progress.HasStoryFlag("adventure-presentation/verdant-jump"), "The manually launched jump should save.");
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState());
             yield return WaitFor(() => motor.Grounded, "Land before sliding.");
+            Assert.That(course.GetComponentInChildren<TutorialSwipePresenter>(true).IsShowing, Is.True, "The slide lesson demonstrates the swipe.");
+            Assert.That(course.GetComponentInChildren<TutorialArrowPresenter>(true).IsShowing, Is.False, "A tap arrow would point down at a swipe.");
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.D, Key.LeftCtrl));
             yield return WaitFor(() => world.Progress.HasStoryFlag("adventure-presentation/verdant-slide"), "Sliding along the ground should save.");
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState());

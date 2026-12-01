@@ -38,6 +38,64 @@ namespace Aevareth.Editor
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
+        /// <summary>
+        /// Camera previews of the Verdant slide lesson on the saved course HUD: the swipe guide at moments of its loop, or the old
+        /// tap arrow when the course has not been given the guide. Writes only to AEVARETH_PREVIEW_DIR.
+        /// </summary>
+        [MenuItem("Tools/Aevareth/Project/Capture Slide Gesture")]
+        public static void CaptureSlideGesture()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            string output = System.Environment.GetEnvironmentVariable("AEVARETH_PREVIEW_DIR");
+            if (string.IsNullOrWhiteSpace(System.Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION")) ||
+                string.IsNullOrWhiteSpace(output) || Path.GetFullPath(output).StartsWith(Path.GetFullPath(Application.dataPath), System.StringComparison.OrdinalIgnoreCase))
+                throw new System.InvalidOperationException("A scoped session and preview directory outside Assets are required.");
+            Directory.CreateDirectory(output);
+            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Verdant Reach.unity");
+            try
+            {
+                var course = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                course.gameObject.SetActive(true);
+                var canvas = course.GetComponentsInChildren<Canvas>(true).Single(item => item.name == "Platformer HUD");
+                var camera = course.CourseCamera; camera.scene = scene;
+                canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = camera; canvas.planeDistance = 1f;
+                camera.GetComponent<PlatformerCamera>().SnapToTarget();
+
+                var tutorial = course.GetComponentInChildren<FirstWorldTutorialView>(true);
+                var fields = new SerializedObject(tutorial);
+                var lessons = fields.FindProperty("_movementLessons");
+                var slide = Enumerable.Range(0, lessons.arraySize).Select(index => lessons.GetArrayElementAtIndex(index))
+                    .Single(lesson => lesson.FindPropertyRelative("Id").stringValue == "verdant-slide");
+                var start = (RectTransform)slide.FindPropertyRelative("Highlight").objectReferenceValue;
+                var end = slide.FindPropertyRelative("SwipeTo").objectReferenceValue as RectTransform;
+                var swipe = fields.FindProperty("_movementSwipe")?.objectReferenceValue as TutorialSwipePresenter;
+                var arrow = (TutorialArrowPresenter)fields.FindProperty("_movementArrow").objectReferenceValue;
+                ((GameObject)fields.FindProperty("_movementPanel").objectReferenceValue).SetActive(true);
+                ((UnityEngine.UI.Text)fields.FindProperty("_movementLabel").objectReferenceValue).text = slide.FindPropertyRelative("Touch").stringValue;
+
+                // Before the guide existed the lesson held the shared arrow at full strength; the edit-mode loop never fades it in.
+                void HoldArrow()
+                {
+                    arrow.Hide(); arrow.Show(start);
+                    typeof(TutorialArrowPresenter).GetField("_visibility", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(arrow, 1f);
+                    typeof(TutorialArrowPresenter).GetMethod("LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(arrow, null);
+                }
+                foreach (int height in new[] { 960, 1200 })
+                {
+                    if (swipe == null || end == null)
+                    {
+                        StartupSceneBuilder.RenderPreview(canvas, camera, 540, height, Path.Combine(output, "slide-arrow-540x" + height + ".png"), HoldArrow);
+                        continue;
+                    }
+                    foreach (float seconds in new[] { .15f, .4f, .62f, .85f, 1.1f, 1.45f })
+                        StartupSceneBuilder.RenderPreview(canvas, camera, 540, height,
+                            Path.Combine(output, "slide-swipe-" + Mathf.RoundToInt(seconds * 100f).ToString("000") + "-540x" + height + ".png"),
+                            () => swipe.Preview(start, end, seconds));
+                }
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
         [MenuItem("Tools/Aevareth/Project/Capture Platformer Overlay")]
         public static void Capture()
         {
