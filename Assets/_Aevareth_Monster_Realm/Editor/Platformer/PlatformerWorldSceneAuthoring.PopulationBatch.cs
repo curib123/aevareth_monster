@@ -32,6 +32,7 @@ namespace Aevareth.Editor
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || PrefabStageUtility.GetCurrentPrefabStage() != null)
                 throw new InvalidOperationException("Use a clean batch Editor with an explicit AEVARETH_TEST_SESSION.");
 
+            PlannedDivineIds.Clear();
             var courses = ReadPopulationCourses();
             var initialMaps = courses.Select(course => (Map: course.Map, Nodes: course.Map.Nodes,
                 Override: course.Map.OverrideGameplayPopulation, Population: course.Map.GameplayPopulationOverride,

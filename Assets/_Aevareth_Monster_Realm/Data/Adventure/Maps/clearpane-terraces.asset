@@ -28,6 +28,7 @@ MonoBehaviour:
     TrainerCount: 0
     ChestCount: 0
   ObjectiveStepsOverride: 0
+  EndlessRoute: []
   Element: 16
   ConvergingElements: 
   Accent: {r: 0.22, g: 0.76, b: 0.7, a: 1}
@@ -2305,6 +2306,76 @@ MonoBehaviour:
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
+  - Id: gameplay-divine-001
+    Title: Islet
+    Position: {x: 0.91, y: 0.5}
+    FieldPosition: {x: 0.91, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All:
+      - Kind: 18
+        Key: gameplay-chest-001
+        Value: 
+        Amount: 0
+      - Kind: 16
+        Key: gameplay-trainer-001
+        Value: 
+        Amount: 0
+      - Kind: 20
+        Key: trail-trainer-002
+        Value: 
+        Amount: 0
+      - Kind: 16
+        Key: guardian
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 3
+    RespawnCooldownSeconds: 120
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: clearpane-terraces/gameplay-divine-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 05037c05ba588d449b091e19a1550207, type: 2}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 50
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    PostgameRole: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 1
   Routes: []
   FieldRoutes: []
   AdventureChapter: 

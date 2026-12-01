@@ -95,6 +95,15 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void AStepCanBeReservedForChosenSites()
+        {
+            var sites = new[] { Site("near", ObjectiveStepKind.Wild, 20f), Site("far", ObjectiveStepKind.Wild, 60f) };
+            var route = ObjectiveStepPlanner.Plan(new[] { ObjectiveStepKind.Wild }, new[] { false }, sites, 0f, false, 140f, 100f,
+                (step, site) => site.Id == "far");
+            Assert.That(route[0].Site.Id, Is.EqualTo("far"), "Only an allowed site can take the step.");
+        }
+
+        [Test]
         public void AMissingSiteKindFailsInsteadOfPlanningAnImpossibleRoute()
         {
             Assert.Throws<InvalidOperationException>(() => ObjectiveStepPlanner.Plan(new[] { ObjectiveStepKind.Trainer }, new[] { false },

@@ -146,6 +146,39 @@ and it opens a world's campaign Divine site only after its last step and its Gua
 Run `Author Campaign Gameplay Population` first: the route needs Guide sites and,
 where the course has a west wing, sites behind arrival.
 
+### Divine groves
+
+Every campaign world holds exactly one Divine site. Chapters 1 to 5 keep the hidden postgame site (`postgame-divine-001`); from chapter 6
+the campaign site is a gated grove (`gameplay-divine-001`, `RequiresCapture`). It opens only after the world's last route step and its
+Guardian (plus the trail chest and first trainer, as before), and its Hidden objective `divine-discovery` ("Capture the Divine")
+follows the same step. A world with a west wing puts its grove far behind arrival (1.25 leg budgets, so the walk stays about a minute);
+a strip puts it in the lane after the Guardian. Nothing marks it: it is found by exploring, and it appears when the gate opens. A grove
+site takes the Guide's tighter clearance, since it only appears once its gate opens.
+
+No Divine family stands in two campaign worlds. Nine worlds have no Divine family of their own element (Electric, Poison, Metal, Glass,
+Tech, and the Hybrids Emberfrost, Prismtide, Stormroot, Twinfold), so each borrows a spare family from the nearest elements, by this
+explicit policy (`GuestDivineElements` in `PlatformerWorldSceneAuthoring.Population.cs`, first spare family by id):
+
+| World | Guest elements |
+| --- | --- |
+| Stormforge Reach (Electric) | Air |
+| Venomfen Marsh (Poison) | Dark |
+| Steelcrest Citadel (Metal) | Fire |
+| Clearpane Terraces (Glass) | Crystal |
+| Neonvault Sanctum (Tech) | Psychic |
+| Emberfrost Rift (Fire + Ice) | Fire, then Ice |
+| Prismtide Lagoon (Crystal + Water) | Water, then Crystal |
+| Stormroot Wilds (Electric + Wood) | Wood, then Electric |
+| Twinfold Confluence (pair undeclared) | Mythic |
+
+A guest keeps its id, name, art and collection identity. Twinfold's pair is still undeclared; Mythic is a placeholder policy, not a
+statement of its elements. Original families for these worlds would replace the guests: set the site's `FixedMonster` and rerun
+`Author Objective Curve`. The postgame coverage gaps in [postgame-divine-coverage.md](postgame-divine-coverage.md) are unchanged.
+
+`Tools/Aevareth/Platformer/Author Campaign Gameplay Population` places a missing site, `Author Divine Groves` moves an earlier east-lane
+site of a world with a wing into its grove (`Plan Divine Groves` only reports), and `Author Objective Curve` writes the gate and the Hidden
+objective. `ExplorationCompletenessTests` holds all of it.
+
 ## Course population and encounters
 
 `GameBalance` stores the population targets by Atlas chapter. The authoring tool
@@ -190,6 +223,14 @@ pools. Captured families retain their existing acquisition restrictions. Depth
 changes reset site availability, while the current depth's completed sites and
 checkpoint survive a reload. The suspended battle keeps its original encounter
 identity. Failed saves leave the run and its rewards intact.
+
+A Convergence Guide (`origin-guide-001`) stands near arrival: a tapped Guide like the campaign's, not an endless slot, so it never
+resolves. Each convergence also walks a route that guides the HUD text and the arrow: the Guide until the first visit (once, ever), then
+the first sites of `MapDefinition.EndlessRoute` that the depth offers, as many as `GameBalance.EndlessObjectiveStepsFor(depth)` allows,
+then the Champion and the gate. The count starts at `EndlessStartObjectiveSteps` (3, Champion included) and gains a step every
+`EndlessDepthsPerObjectiveStep` convergences up to `EndlessMaxObjectiveSteps`. The route only guides: nothing gates the Champion on it.
+`Author Endless Route` orders it with the campaign planner (the first sites are always offered, so the first convergence is never short);
+`Plan Endless Route` only logs it.
 
 `Author Origin Realm Gameplay` fills the registered scene with fixed interaction
 slots. Tune `EndlessMinimumDepth`, `EndlessSpawnChancePercent`, base level,

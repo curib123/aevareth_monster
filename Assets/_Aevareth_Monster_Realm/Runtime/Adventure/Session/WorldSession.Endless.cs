@@ -66,9 +66,40 @@ namespace Aevareth.Adventure
         internal MapNodeDefinition EndlessObjectiveDestination(MapDefinition map)
         {
             if (map?.IsEndless == true && HasPublishedEndlessSlots(map))
-                return FindNode(map, ConvergenceBossResolved(map) ? "convergence-gate" : map.GuardianChallengeNodeId);
+                return ConvergenceBossResolved(map) ? FindNode(map, "convergence-gate") :
+                    NextEndlessStep(map) ?? FindNode(map, map.GuardianChallengeNodeId);
             return UsesInterconnectedPostgame(map) ? FindRegionalPostgameObjective(map) : null;
         }
+
+        /// <summary>
+        /// The next unfinished step of this convergence's route: its Guide until met (once, ever), then its first offered sites,
+        /// as many as the depth asks for. The Champion and the gate follow. The route only guides; nothing gates the Champion on it.
+        /// </summary>
+        private MapNodeDefinition NextEndlessStep(MapDefinition map)
+        {
+            if (map.EndlessRoute == null || map.EndlessRoute.Length == 0) return null;
+            int window = GameBalance.Current.EndlessObjectiveStepsFor(EndlessDepth) - 1;
+            int counted = 0;
+            foreach (string id in map.EndlessRoute)
+            {
+                var node = FindNode(map, id);
+                if (node == null || node.IsRetired) continue;
+                if (node.Trigger == NodeTrigger.Npc)
+                {
+                    if (!Progress.HasGameplayDiscovery(map.Id, node.Id)) return node;
+                    continue;
+                }
+                if (!IsOriginEndlessSlot(map, node) || !EndlessSiteOffered(map, node)) continue;
+                if (counted++ >= window) break;
+                if (!IsGameplayLocationCompleted(Progress, map, node)) return node;
+            }
+            return null;
+        }
+
+        private static string EndlessStepTitle(MapNodeDefinition node) =>
+            node.Trigger == NodeTrigger.Npc ? "Talk to the " + (string.IsNullOrWhiteSpace(node.Title) ? "Guide" : node.Title) + "." :
+            node.Trigger == NodeTrigger.Trainer ? "Defeat the " + (string.IsNullOrWhiteSpace(node.Title) ? "trainer" : node.Title) + "." :
+            "Win a wild battle.";
 
         private string GetEndlessObjective()
         {
@@ -80,7 +111,11 @@ namespace Aevareth.Adventure
         internal string GetEndlessObjective(MapDefinition map)
         {
             if (map?.IsEndless == true && HasPublishedEndlessSlots(map))
-                return ConvergenceBossResolved(map) ? "Enter the convergence gate." : "Defeat the convergence boss.";
+            {
+                if (ConvergenceBossResolved(map)) return "Enter the convergence gate.";
+                var step = NextEndlessStep(map);
+                return step != null ? EndlessStepTitle(step) : "Defeat the convergence boss.";
+            }
             return UsesInterconnectedPostgame(map) ? GetRegionalPostgameObjective(map) : null;
         }
 

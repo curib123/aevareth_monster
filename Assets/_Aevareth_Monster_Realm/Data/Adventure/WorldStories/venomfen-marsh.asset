@@ -120,3 +120,17 @@ MonoBehaviour:
       Any: []
       None: []
     PrerequisiteIds: []
+  - Id: divine-discovery
+    Title: Capture Noxi.
+    RewardId: 
+    Kind: 2
+    Requirements:
+      All:
+      - Kind: 14
+        Key: divine-corona-dragon
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    PrerequisiteIds:
+    - trail-trainer-002

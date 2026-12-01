@@ -63,10 +63,10 @@ namespace Aevareth.Editor
         /// Picks one site per step. Step i is due that far along the road to the Guardian: going on takes the site nearest its
         /// due point; doubling back takes the nearest site in the wing behind arrival, or on a strip one about a third of a leg
         /// behind the player. A site inside the leg budget in the wanted direction wins, then one inside it the other way, then
-        /// the nearest over budget. Fails when a kind has no site left.
+        /// the nearest over budget. Fails when a kind has no site left. <paramref name="allowed"/> can reserve early steps for chosen sites.
         /// </summary>
         public static PlannedStep[] Plan(ObjectiveStepKind[] kinds, bool[] backward, IReadOnlyList<StepSite> sites,
-            float hubX, bool hasWing, float maxLeg, float guardianX)
+            float hubX, bool hasWing, float maxLeg, float guardianX, Func<int, StepSite, bool> allowed = null)
         {
             if (kinds == null || backward == null || kinds.Length != backward.Length) throw new ArgumentException("Each step needs a direction.");
             var unused = (sites ?? Array.Empty<StepSite>()).OrderBy(site => site.X).ThenBy(site => site.Id, StringComparer.Ordinal).ToList();
@@ -77,7 +77,8 @@ namespace Aevareth.Editor
                 float from = position;
                 float due = hubX + (guardianX - hubX) * (index + 1) / (kinds.Length + 1);
                 bool wantBack = backward[index];
-                var ofKind = unused.Where(site => site.Kind == kinds[index]).ToList();
+                int step = index;
+                var ofKind = unused.Where(site => site.Kind == kinds[step] && (allowed == null || allowed(step, site))).ToList();
                 if (ofKind.Count == 0) throw new InvalidOperationException("No " + kinds[index] + " site is left for step " + (index + 1) + ".");
 
                 // A turn back along a strip is only worth it for a short walk; a wing trip may use the whole leg budget.

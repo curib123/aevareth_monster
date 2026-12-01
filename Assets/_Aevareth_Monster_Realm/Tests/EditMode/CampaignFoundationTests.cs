@@ -628,6 +628,7 @@ namespace Aevareth.Tests.EditMode
             _worlds = (MapDefinition[])_fixtureCatalog.Worlds.Clone();
             _fixtureOrigin = Object.Instantiate(_worlds[24]);
             _fixtureOrigin.Nodes = _fixtureOrigin.Nodes.Where(node => !node.EndlessGameplay).ToArray();
+            _fixtureOrigin.EndlessRoute = System.Array.Empty<string>();
             _fixtureOrigin.GuardianChallengeNodeId = null;
             _worlds[24] = _fixtureOrigin;
             _fixtureCatalog.Worlds = _worlds;

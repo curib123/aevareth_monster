@@ -248,12 +248,13 @@ namespace Aevareth.Editor
             Request(NodeTrigger.Treasure, target.ChestCount);
             RequestObjectiveSites();
             var divine = NextDivineSite(map, chapter);
-            if (divine != null) requested.Add((NodeTrigger.Wild, 1, .91f, true));
+            if (divine != null) requested.Add((NodeTrigger.Wild, 1, GroveProgress(view, CourseHubX(view, map, points)), true));
             if (requested.Count == 0) return Array.Empty<(MapNodeDefinition, Vector2)>();
             var slots = requested.OrderBy(entry => entry.Dist).ThenBy(entry => entry.Trigger).ToArray();
             var sites = new Vector2[slots.Length];
-            var general = Enumerable.Range(0, slots.Length).Where(i => slots[i].Trigger != NodeTrigger.Npc).ToArray();
-            var guides = Enumerable.Range(0, slots.Length).Where(i => slots[i].Trigger == NodeTrigger.Npc).ToArray();
+            // A hidden grove site only appears once its gate opens, so it takes the Guide's tighter clearance in a crowded lane.
+            var general = Enumerable.Range(0, slots.Length).Where(i => slots[i].Trigger != NodeTrigger.Npc && !slots[i].Divine).ToArray();
+            var guides = Enumerable.Range(0, slots.Length).Where(i => slots[i].Trigger == NodeTrigger.Npc || slots[i].Divine).ToArray();
             if (general.Length > 0)
             {
                 var placed = FindPopulationSites(view, map, points, general.Select(i => slots[i].Dist).ToArray());
@@ -413,6 +414,27 @@ namespace Aevareth.Editor
                 .Where(monster => monster != null && !monster.IsRetired && monster.HasValidLevelPolicy && monster.Front != null)
                 .OrderBy(monster => monster.Id, StringComparer.Ordinal).ToArray();
 
+        // Worlds whose own element has no Divine family borrow one (docs/world-progression.md, "Divine groves"): the nearest
+        // elements, in order, that still have a spare family. A guest keeps its identity, and no family stands in two campaign worlds.
+        private static readonly Dictionary<string, MapElement[]> GuestDivineElements = new Dictionary<string, MapElement[]>(StringComparer.Ordinal)
+        {
+            { "stormforge-reach", new[] { MapElement.Air } },
+            { "venomfen-marsh", new[] { MapElement.Dark } },
+            { "steelcrest-citadel", new[] { MapElement.Fire } },
+            { "clearpane-terraces", new[] { MapElement.Crystal } },
+            { "neonvault-sanctum", new[] { MapElement.Psychic } },
+            { "emberfrost-rift", new[] { MapElement.Fire, MapElement.Ice } },
+            { "prismtide-lagoon", new[] { MapElement.Water, MapElement.Crystal } },
+            { "stormroot-wilds", new[] { MapElement.Wood, MapElement.Electric } },
+            { "twinfold-confluence", new[] { MapElement.Mythic } }
+        };
+
+        private static readonly HashSet<string> PlannedDivineIds = new HashSet<string>(StringComparer.Ordinal);
+
+        private static IEnumerable<string> CampaignDivineIds() => (RealmAdventureCatalog.Load()?.Worlds ?? Array.Empty<MapDefinition>())
+            .Where(map => map != null).SelectMany(map => map.Nodes ?? Array.Empty<MapNodeDefinition>())
+            .Where(node => node != null && node.Id == "gameplay-divine-001" && node.FixedMonster != null).Select(node => node.FixedMonster.Id);
+
         private static MonsterDefinition NextDivineSite(MapDefinition map, int chapter)
         {
             if (chapter < 6 || map.IsEndless || map.Nodes.Any(node => node?.Id == "gameplay-divine-001")) return null;
@@ -420,8 +442,33 @@ namespace Aevareth.Editor
             var choices = divine.Where(monster => monster.Element == map.Element).ToArray();
             if (choices.Length == 0)
                 choices = divine.Where(monster => (map.ConvergingElements ?? Array.Empty<MapElement>()).Contains(monster.Element)).ToArray();
-            return choices.Length == 0 ? null : choices[(chapter - 1) % choices.Length];
+            if (choices.Length > 0) return Remember(choices[(chapter - 1) % choices.Length]);
+            if (!GuestDivineElements.TryGetValue(map.Id, out var guestElements)) return null;
+            var taken = new HashSet<string>(CampaignDivineIds().Concat(PlannedDivineIds), StringComparer.Ordinal);
+            foreach (var element in guestElements)
+            {
+                var spare = divine.FirstOrDefault(monster => monster.Element == element && !taken.Contains(monster.Id));
+                if (spare != null) return Remember(spare);
+            }
+            return null;
+
+            MonsterDefinition Remember(MonsterDefinition monster) { PlannedDivineIds.Add(monster.Id); return monster; }
         }
+
+        /// <summary>
+        /// Where a world's Divine grove lies, as progress for <see cref="FindPopulationSites"/>: far behind arrival where the course has
+        /// a west wing, otherwise in the lane after the Guardian.
+        /// </summary>
+        private static float GroveProgress(PlatformerAdventureView view, float hub)
+        {
+            if (!HasWing(view, hub)) return .91f;
+            float wing = hub - CourseWestX(view).Value - WestMargin;
+            float span = Mathf.Max(1f, Mathf.Min(wing, GameBalance.Current.MaxStepLegUnits * .8f));
+            return -Mathf.Min(wing, GameBalance.Current.MaxStepLegUnits * GroveReachLegs) / span;
+        }
+
+        /// <summary>How far behind arrival a grove lies, in leg budgets: far enough to feel hidden, near enough to walk.</summary>
+        internal const float GroveReachLegs = 1.25f;
 
         private static void FitCampaignGameplayPopulation(PlatformerAdventureView view, MapDefinition map, int chapter)
         {

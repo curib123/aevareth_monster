@@ -166,6 +166,18 @@ namespace Aevareth.Editor
                 if (kept.Id == "divine-discovery") kept.PrerequisiteIds = new[] { previous };
                 result.Add(kept);
             }
+            // A world's Divine grove has its hidden capture objective, which opens after the route like the site does.
+            var divine = map.Nodes.FirstOrDefault(node => node != null && !node.IsRetired && node.Id == DivineSiteId)?.FixedMonster;
+            if (divine != null && !result.Any(objective => objective.Id == "divine-discovery"))
+                result.Add(new GameplayObjectiveDefinition
+                {
+                    Id = "divine-discovery", Title = "Capture " + divine.DisplayName + ".", Kind = GameplayObjectiveKind.Hidden,
+                    PrerequisiteIds = new[] { previous },
+                    Requirements = new ScenarioRequirements { All = new[]
+                    {
+                        new ScenarioCondition { Kind = ScenarioConditionKind.CapturedMonster, Key = divine.Id }
+                    }}
+                });
             return result.ToArray();
         }
 

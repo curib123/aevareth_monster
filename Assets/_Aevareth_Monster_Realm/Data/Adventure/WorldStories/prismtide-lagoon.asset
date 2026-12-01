@@ -148,3 +148,17 @@ MonoBehaviour:
       Any: []
       None: []
     PrerequisiteIds: []
+  - Id: divine-discovery
+    Title: Capture Shella.
+    RewardId: 
+    Kind: 2
+    Requirements:
+      All:
+      - Kind: 14
+        Key: divine-cascadome
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    PrerequisiteIds:
+    - trail-hunt-003

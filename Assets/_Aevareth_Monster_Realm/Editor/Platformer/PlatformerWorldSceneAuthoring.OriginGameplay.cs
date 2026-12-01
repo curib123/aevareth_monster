@@ -12,6 +12,26 @@ namespace Aevareth.Editor
     {
         private const string OriginWorldId = "aevareth-origin-realm";
         private const string OriginBossId = "origin-convergence-boss";
+        internal const string OriginGuideId = "origin-guide-001";
+
+        /// <summary>
+        /// The Convergence Guide briefs a new journey once. It is a tapped Guide like the campaign's, not an endless slot, so it
+        /// never resolves; the route sends the player to it until the first visit.
+        /// </summary>
+        private static (MapNodeDefinition Node, Vector2 Site)[] PlanOriginGuide(PlatformerAdventureView view, MapDefinition map,
+            PlatformerStoryPoint[] points)
+        {
+            if (map.Nodes.Any(node => node?.Id == OriginGuideId)) return Array.Empty<(MapNodeDefinition, Vector2)>();
+            var guide = new MapNodeDefinition
+            {
+                Id = OriginGuideId, Title = "Convergence Guide", Speaker = "Convergence Guide", Trigger = NodeTrigger.Npc,
+                Position = new Vector2(.08f, .5f), FieldPosition = new Vector2(.08f, .5f), StandaloneGameplay = true, AllowReplay = true,
+                EventId = map.Id + "/" + OriginGuideId,
+                Dialogue = "Every convergence hits harder. Clear what you can, beat the Champion, then take the gate."
+            };
+            var site = FindPopulationSites(view, map, points, new[] { .08f }, GuideClearance)[0];
+            return new[] { (guide, site) };
+        }
 
         [MenuItem("Tools/Aevareth/Platformer/Author Origin Realm Gameplay")]
         public static void AuthorOriginRealmGameplay()
@@ -38,7 +58,7 @@ namespace Aevareth.Editor
                 if (presenter == null || controls == null || !existing.Any(node => node.Id == map.GuardianChallengeNodeId && node.Trigger == NodeTrigger.Boss))
                     throw new InvalidOperationException("The saved Origin course needs its gameplay bindings and convergence boss.");
                 foreach (var node in existing) VerifyPopulationActor(view, presenter, controls, map, node, points);
-                return Array.Empty<(MapNodeDefinition, Vector2)>();
+                return PlanOriginGuide(view, map, points);
             }
 
             var budget = GameBalance.Current.CampaignPopulationFor(chapter, map);

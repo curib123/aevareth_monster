@@ -37,6 +37,8 @@ namespace Aevareth.Adventure
         public GameplayPopulation GameplayPopulationOverride;
         [Min(0), Tooltip("HUD steps for this world, counting the Guardian. Zero uses Game Balance's objective curve.")]
         public int ObjectiveStepsOverride;
+        [Tooltip("An endless world's route: location ids in the order a convergence walks them, starting with its Guide. Written by Author Endless Route.")]
+        public string[] EndlessRoute = Array.Empty<string>();
         public MapElement Element;
         public MapElement[] ConvergingElements = Array.Empty<MapElement>();
         public Color Accent = Color.cyan;

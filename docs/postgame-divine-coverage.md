@@ -29,6 +29,12 @@ contain no Hybrid Divine either. The five pure-element gaps therefore need new
 original families or an explicit guest-element design. Relabeling another family
 or reactivating retired Guardians is not a compatible substitute.
 
+Update 2026-12-01: the campaign grove of each of these nine worlds now uses an explicit guest-element
+policy (a spare family of a nearby element, never shared between campaign worlds; see
+[world-progression.md](world-progression.md), "Divine groves"). That covers the campaign only. The
+postgame rosters and hidden postgame sites tabulated here are unchanged, and the sharing checks below
+still apply before any postgame pool is shared.
+
 ## Existing-family candidates
 
 These are existing active Divine identities with retained three-stage artwork.
