@@ -29,6 +29,7 @@ MonoBehaviour:
     TrainerCount: 5
     ChestCount: 4
   ObjectiveStepsOverride: 0
+  EndlessRoute: []
   Element: 8
   ConvergingElements: 
   Accent: {r: 0.71, g: 0.86, b: 0.3, a: 1}
@@ -11589,6 +11590,76 @@ MonoBehaviour:
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
+  - Id: gameplay-divine-001
+    Title: Noxi
+    Position: {x: -1.5625, y: 0.5}
+    FieldPosition: {x: -1.5625, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All:
+      - Kind: 18
+        Key: gameplay-chest-001
+        Value: 
+        Amount: 0
+      - Kind: 16
+        Key: gameplay-trainer-001
+        Value: 
+        Amount: 0
+      - Kind: 20
+        Key: trail-trainer-002
+        Value: 
+        Amount: 0
+      - Kind: 16
+        Key: guardian
+        Value: 
+        Amount: 0
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 3
+    RespawnCooldownSeconds: 120
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: venomfen-marsh/gameplay-divine-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: bf61430a050a11c4b8112ade9311d55e, type: 2}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 43
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    PostgameRole: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 1
   Routes:
   - FromNodeId: arrival
     ToNodeId: keeper

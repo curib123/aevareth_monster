@@ -262884,6 +262884,7 @@ MonoBehaviour:
     - gameplay-wild-018
     - gameplay-guide-001
     - gameplay-guide-002
+    - gameplay-divine-001
     ArrivalSeconds: 3
     ArrivalCameraOffset: {x: 1.1, y: 0.45}
     ArrivalSound: 
@@ -262921,6 +262922,7 @@ MonoBehaviour:
     - gameplay-guide-002
     - gameplay-wild-019
     - gameplay-guide-001
+    - gameplay-divine-001
     ArrivalSeconds: 3
     ArrivalCameraOffset: {x: 1.1, y: 0.45}
     ArrivalSound: 
@@ -262954,6 +262956,7 @@ MonoBehaviour:
     - gameplay-wild-015
     - gameplay-guide-001
     - gameplay-guide-002
+    - gameplay-divine-001
     ArrivalSeconds: 3
     ArrivalCameraOffset: {x: 1.1, y: 0.45}
     ArrivalSound: 
@@ -262990,6 +262993,7 @@ MonoBehaviour:
     - gameplay-wild-017
     - gameplay-guide-001
     - gameplay-guide-002
+    - gameplay-divine-001
     ArrivalSeconds: 3
     ArrivalCameraOffset: {x: 1.1, y: 0.45}
     ArrivalSound: 
@@ -263072,6 +263076,7 @@ MonoBehaviour:
     - gameplay-guide-001
     - gameplay-guide-002
     - gameplay-guide-003
+    - gameplay-divine-001
     ArrivalSeconds: 3
     ArrivalCameraOffset: {x: 1.1, y: 0.45}
     ArrivalSound: 
@@ -263391,6 +263396,7 @@ MonoBehaviour:
     - gameplay-guide-001
     - gameplay-guide-002
     - gameplay-guide-003
+    - gameplay-divine-001
     ArrivalSeconds: 3
     ArrivalCameraOffset: {x: 1.1, y: 0.45}
     ArrivalSound: 
@@ -263446,6 +263452,7 @@ MonoBehaviour:
     - gameplay-guide-001
     - gameplay-guide-002
     - gameplay-guide-003
+    - gameplay-divine-001
     ArrivalSeconds: 3
     ArrivalCameraOffset: {x: 1.1, y: 0.45}
     ArrivalSound: 
@@ -263502,6 +263509,7 @@ MonoBehaviour:
     - gameplay-guide-001
     - gameplay-guide-002
     - gameplay-guide-003
+    - gameplay-divine-001
     ArrivalSeconds: 3
     ArrivalCameraOffset: {x: 1.1, y: 0.45}
     ArrivalSound: 
@@ -263558,6 +263566,7 @@ MonoBehaviour:
     - gameplay-guide-001
     - gameplay-guide-002
     - gameplay-guide-003
+    - gameplay-divine-001
     ArrivalSeconds: 3
     ArrivalCameraOffset: {x: 1.1, y: 0.45}
     ArrivalSound: 
@@ -263708,6 +263717,7 @@ MonoBehaviour:
     - origin-wild-023
     - origin-convergence-boss
     - origin-wild-024
+    - origin-guide-001
     ArrivalSeconds: 3
     ArrivalCameraOffset: {x: 1.1, y: 0.45}
     ArrivalSound: 
