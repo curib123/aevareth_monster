@@ -23,11 +23,12 @@ MonoBehaviour:
   CampaignGuardianNodeId: guardian
   GuardianChallengeNodeId: guardian
   IsEndless: 0
-  OverrideGameplayPopulation: 0
+  OverrideGameplayPopulation: 1
   GameplayPopulationOverride:
-    WildCount: 0
-    TrainerCount: 0
-    ChestCount: 0
+    WildCount: 16
+    TrainerCount: 5
+    ChestCount: 3
+  ObjectiveStepsOverride: 0
   Element: 5
   ConvergingElements: 
   Accent: {r: 0.61, g: 0.87, b: 1, a: 1}
@@ -10143,6 +10144,14 @@ MonoBehaviour:
         Key: gameplay-trainer-001
         Value: 
         Amount: 0
+      - Kind: 20
+        Key: trail-hunt-002
+        Value: 
+        Amount: 0
+      - Kind: 16
+        Key: guardian
+        Value: 
+        Amount: 0
       Any: []
       None: []
     IsStory: 0
@@ -10235,6 +10244,230 @@ MonoBehaviour:
     GuaranteedWildEvolutionStage: 1
     ScenarioEncounterId: 
     Level: 32
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    PostgameRole: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-005
+    Title: Trail Trainer
+    Position: {x: -0.35, y: 0.5}
+    FieldPosition: {x: -0.35, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 46
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: frostveil-expanse/gameplay-trainer-005
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+      Level: 31
+      Stage: 0
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 31
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 2
+    PostgameRole: 0
+    DifficultyTier: 1
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-016
+    Title: Snowfawn
+    Position: {x: -0.35, y: 0.5}
+    FieldPosition: {x: -0.35, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 24
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: frostveil-expanse/gameplay-wild-016
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+    - {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
+    - {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
+    - {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+    - {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 32
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    PostgameRole: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-guide-001
+    Title: Trail Guide
+    Position: {x: 0.08, y: 0.5}
+    FieldPosition: {x: 0.08, y: 0.5}
+    Trigger: 1
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: frostveil-expanse/gameplay-guide-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Trail Guide
+    Portrait: {fileID: 0}
+    Dialogue: Walk into a wild monster to battle. Weaken it, then throw a Prism.
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    PostgameRole: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-guide-002
+    Title: Trail Guide
+    Position: {x: 0.3, y: 0.5}
+    FieldPosition: {x: 0.3, y: 0.5}
+    Trigger: 1
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: frostveil-expanse/gameplay-guide-002
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Trail Guide
+    Portrait: {fileID: 0}
+    Dialogue: Trainers wait along this trail. Beat them to move on.
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
