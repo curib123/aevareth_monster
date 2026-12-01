@@ -1,8 +1,13 @@
+using System;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using Aevareth.Adventure;
+using Aevareth.Editor;
 using Aevareth.UI;
 using NUnit.Framework;
+using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,6 +15,110 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class PlatformerObjectivePanelTests
     {
+        private const string Root = "Assets/_Aevareth_Monster_Realm/";
+
+        [Test]
+        public void EverySavedCourseBindsItsObjectiveText()
+        {
+            var courses = AssetDatabase.FindAssets("t:Prefab", new[] { Root + "Prefabs" })
+                .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<GameObject>)
+                .Where(prefab => prefab.GetComponent<PlatformerAdventureView>() != null).ToArray();
+            Assert.That(courses.Length, Is.EqualTo(RealmAdventureCatalog.Load().Worlds.Length));
+            foreach (var course in courses) AssertObjectiveBinding(course.GetComponent<PlatformerAdventureView>());
+        }
+
+        [Test]
+        public void EverySavedCourseSceneKeepsItsObjectiveBinding()
+        {
+            foreach (string guid in AssetDatabase.FindAssets("t:Scene", new[] { Root + "Scenes/Platformer" }))
+            {
+                var scene = EditorSceneManager.OpenPreviewScene(AssetDatabase.GUIDToAssetPath(guid));
+                try
+                {
+                    var view = scene.GetRootGameObjects()
+                        .SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                    AssertObjectiveBinding(view);
+                }
+                finally { EditorSceneManager.ClosePreviewScene(scene); }
+            }
+        }
+
+        private static void AssertObjectiveBinding(PlatformerAdventureView view)
+        {
+            var panel = new SerializedObject(view).FindProperty("_objectivePanel").objectReferenceValue as PlatformerObjectivePanel;
+            Assert.That(panel, Is.Not.Null, view.name);
+            var fields = new SerializedObject(panel);
+            var objective = fields.FindProperty("_objective").objectReferenceValue as Text;
+            var title = fields.FindProperty("_worldName").objectReferenceValue as Text;
+            Assert.That(objective, Is.Not.Null, view.name + " needs an authored objective, not just the world name.");
+            Assert.That(objective.transform.parent, Is.SameAs(panel.transform));
+            Assert.That(objective.gameObject.activeSelf && objective.enabled, Is.True, view.name);
+            Assert.That(objective.raycastTarget, Is.False);
+            Assert.That(objective.font, Is.SameAs(title.font));
+            Assert.That(title.rectTransform.anchoredPosition.y - title.rectTransform.sizeDelta.y * .5f,
+                Is.GreaterThan(objective.rectTransform.anchoredPosition.y + objective.rectTransform.sizeDelta.y * .5f), view.name);
+        }
+
+        [TestCase("verdant-reach", 960)]
+        [TestCase("tideglass-coast", 960)]
+        [TestCase("tideglass-coast", 1200)]
+        public void SavedObjectiveShowsTheGameplayTaskAndRefreshesForTheBoss(string worldId, int height)
+        {
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + worldId + ".asset");
+            var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Platformer/" + map.DisplayName + ".unity");
+            var ownerObject = new GameObject("Objective test authority");
+            ownerObject.SetActive(false);
+            try
+            {
+                var session = new WorldSession { ExplorationContent = false };
+                typeof(WorldProgress).GetMethod("SetCurrentMap", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .Invoke(session.Progress, new object[] { worldId });
+                var owner = ownerObject.AddComponent<WorldMapScreen>();
+                SetField(owner, "_session", session);
+                SetField(owner, "_currentMap", map);
+                var course = scene.GetRootGameObjects()
+                    .SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                var panel = course.GetComponentInChildren<PlatformerObjectivePanel>(true);
+                var objective = new SerializedObject(panel).FindProperty("_objective").objectReferenceValue as Text;
+                Assert.That(objective, Is.Not.Null);
+                panel.Bind(owner);
+                Assert.That(objective.text, Is.EqualTo(session.GetQuestObjective()).And.Not.Empty);
+
+                string directory = Environment.GetEnvironmentVariable("AEVARETH_OBJECTIVE_PREVIEW_DIR");
+                if (!string.IsNullOrWhiteSpace(directory))
+                {
+                    Directory.CreateDirectory(directory);
+                    course.gameObject.SetActive(true);
+                    (new SerializedObject(course).FindProperty("_pauseRoot").objectReferenceValue as GameObject)?.SetActive(false);
+                    var camera = course.CourseCamera;
+                    camera.scene = scene;
+                    var canvas = course.GetComponentsInChildren<Canvas>(true).Single(item => item.name == "Platformer HUD");
+                    canvas.renderMode = RenderMode.ScreenSpaceCamera;
+                    canvas.worldCamera = camera;
+                    canvas.planeDistance = 1f;
+                    Action layout = () =>
+                    {
+                        foreach (var safe in canvas.GetComponentsInChildren<AevarethSafeArea>(true))
+                            typeof(AevarethSafeArea).GetMethod("Apply", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(safe, null);
+                    };
+                    typeof(StartupSceneBuilder).GetMethod("RenderPreview", BindingFlags.Static | BindingFlags.NonPublic)
+                        .Invoke(null, new object[] { canvas, camera, 540, height,
+                            Path.Combine(directory, worldId + "-objective-540x" + height + ".png"), layout });
+                }
+
+                var task = RealmAdventureCatalog.Load().WorldStories.Single(story => story.WorldId == worldId)
+                    .GameplayObjectives.Single(item => item.Kind == GameplayObjectiveKind.Main);
+                typeof(WorldProgress).GetMethod("RecordGameplayObjective", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .Invoke(session.Progress, new object[] { worldId, task.Id });
+                panel.Refresh();
+                Assert.That(objective.text, Is.EqualTo("Defeat the world boss."));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(ownerObject);
+                EditorSceneManager.ClosePreviewScene(scene);
+            }
+        }
 
         [Test]
         public void ObjectiveCompactsGenericJournalClueWithoutDroppingOtherDirections()

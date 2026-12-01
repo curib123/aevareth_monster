@@ -17,3 +17,7 @@ Edit `godmon/chapter/<world-id>` conversations in the existing `StoryDialogueCat
 The same catalog owns the short `godmon/guide/<lesson-id>` conversations. The first-boss lesson uses the current main objective check, and the Atlas lesson follows the saved first unlock reveal. Divine guidance appears when an actual Divine capture opportunity is offered. First entry into the interconnected adventure enables the Origin welcome and the specific Atlas, habitat, trainer, and Champion guides. Existing dialogue buttons acknowledge or skip those lessons without awarding items or opening progression gates.
 
 `RealmAdventureCatalog.Worlds` supplies chapter order. Saved map IDs and boss bindings link story beats to the [campaign progression and travel rules](world-progression.md). The earlier Concord and Falling Star activities remain archived for compatibility.
+
+Every saved course HUD binds its current objective beneath the world name, including the boss task after the required hunt.
+`Tools/Aevareth/Platformer/Restore Course Objectives` restores missing text bindings through a closed batch Editor with
+`AEVARETH_TEST_SESSION`, reusing Verdant's authored layout without changing gameplay or saves.

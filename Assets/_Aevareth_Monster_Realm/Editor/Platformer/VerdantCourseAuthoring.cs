@@ -17,6 +17,42 @@ namespace Aevareth.Editor
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         private const string Output = Root + "Prefabs/VerdantCourse.prefab";
 
+        [MenuItem("Tools/Aevareth/Platformer/Restore Course Objectives")]
+        public static void RestoreCourseObjectives()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed, clean batch Editor with AEVARETH_TEST_SESSION.");
+            var paths = AssetDatabase.FindAssets("t:Prefab", new[] { Root + "Prefabs" })
+                .Select(AssetDatabase.GUIDToAssetPath)
+                .Where(path => AssetDatabase.LoadAssetAtPath<GameObject>(path).GetComponent<PlatformerAdventureView>() != null).ToArray();
+            int restored = 0;
+            foreach (string path in paths)
+            {
+                var course = PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    var view = new SerializedObject(course.GetComponent<PlatformerAdventureView>());
+                    var panel = view.FindProperty("_objectivePanel").objectReferenceValue as PlatformerObjectivePanel;
+                    if (panel == null) throw new InvalidOperationException(path + " has no saved objective panel.");
+                    var fields = new SerializedObject(panel);
+                    var objective = fields.FindProperty("_objective");
+                    if (objective.objectReferenceValue != null) continue;
+                    var title = fields.FindProperty("_worldName").objectReferenceValue as Text;
+                    if (title == null || title.font == null)
+                        throw new InvalidOperationException(path + " has no authored world title or font.");
+                    objective.objectReferenceValue = panel.transform.Find("Quest Objective")?.GetComponent<Text>() ??
+                        BuildObjectiveText((RectTransform)panel.transform, title.font);
+                    fields.ApplyModifiedPropertiesWithoutUndo();
+                    if (PrefabUtility.SaveAsPrefabAsset(course, path) == null)
+                        throw new InvalidOperationException("Could not save the course objective: " + path);
+                    restored++;
+                }
+                finally { PrefabUtility.UnloadPrefabContents(course); }
+            }
+            Debug.Log("COURSE_OBJECTIVES_RESTORED: " + restored);
+        }
+
         [MenuItem("Tools/Aevareth/Platformer/Shorten Verdant Opening Walk")]
         public static void ShortenOpeningWalk()
         {
