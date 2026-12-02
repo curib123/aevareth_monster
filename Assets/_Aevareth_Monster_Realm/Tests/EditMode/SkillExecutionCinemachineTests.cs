@@ -6,6 +6,8 @@ using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Playables;
+using UnityEngine.UI;
 using Unity.Cinemachine;
 
 namespace Aevareth.Tests.EditMode
@@ -47,27 +49,87 @@ namespace Aevareth.Tests.EditMode
 
         [TestCaseSource(typeof(SkillExecutionCinemachineAuthoring),
             nameof(SkillExecutionCinemachineAuthoring.SkillIds))]
-        public void SavedCameraRigDoesNotTouchSpriteAnimationOrEnableRendering(string id)
+        public void PromotedScoresSampleCameraWithoutChangingSpritesOrRenderers(string id)
         {
-            var owner=AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(
-                Root+"Prefabs/Skills/"+id+".prefab");
-            Assert.That(owner,Is.Not.Null,id);
-            if(owner.AuthoredSequence==null || owner.AuthoredSequence.CameraRig==null)
-                Assert.Inconclusive("Run Tools/Aevareth/Skills/Polish 16 Skill Executions and Cinemachine first.");
-            var score=owner.AuthoredSequence;
-            Assert.That(score.CameraRig,Is.TypeOf<CinemachineCamera>());
-            Assert.That(score.CameraRig.enabled,Is.False,
-                "Manual virtual camera must not take over the Battle World camera or HUD.");
-            Assert.That(score.CameraReferenceSize,Is.EqualTo(960f));
-            Assert.That(score.Sprites.All(track=>track.Image!=null &&
-                track.Frames.Length>0 && track.Frames.All(sprite=>sprite!=null)),Is.True);
-            Assert.That(score.CameraZoom.Evaluate(owner.ContactTime),Is.InRange(1f,1.13f));
-            Assert.That(Mathf.Abs(score.CameraTilt.Evaluate(owner.ContactTime)),
-                Is.LessThanOrEqualTo(1.5f));
-            foreach(var track in score.ImpactParticles)
-                if(track.System!=null)
-                    Assert.That(track.Start,Is.GreaterThanOrEqualTo(owner.ContactTime),
-                        "Decorative impact VFX may not precede the combat damage marker.");
+            var catalog = AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(Root + "Data/Adventure/Skills/ElementalSkillPresentations.asset");
+            var prefab = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(Root + "Prefabs/Skills/" + id + ".prefab");
+            Assert.That(catalog, Is.Not.Null);
+            Assert.That(prefab, Is.Not.Null, id);
+            Assert.That(catalog.Find(id), Is.SameAs(prefab), id);
+
+            var arena = new GameObject("Skill camera sampling", typeof(RectTransform));
+            try
+            {
+                AddActor("Caster", "leafkit");
+                AddActor("Receiver", "flampio");
+                var owner = UnityEngine.Object.Instantiate(prefab, arena.transform, false);
+                var score = owner.AuthoredSequence;
+                Assert.That(score, Is.Not.Null, id);
+                Assert.That(score.Sprites, Is.Not.Empty, id);
+                foreach (var track in score.Sprites)
+                {
+                    Assert.That(track.Image != null && track.Image.transform.IsChildOf(owner.transform), Is.True, id);
+                    Assert.That(track.Frames.Length > 0 && track.Frames.All(frame => frame != null), Is.True, id);
+                }
+                foreach (var track in score.ImpactParticles.Where(track => track.System != null))
+                    Assert.That(track.Start, Is.GreaterThanOrEqualTo(owner.ContactTime), id + " contact particles follow the impact marker.");
+
+                var virtualCameras = owner.GetComponentsInChildren<CinemachineCamera>(true);
+                if (score.CameraRig == null)
+                    Assert.That(virtualCameras, Is.Empty, id);
+                else
+                {
+                    Assert.That(virtualCameras, Is.EqualTo(new[] { score.CameraRig }), id);
+                    Assert.That(score.CameraRig.enabled, Is.False, id);
+                    Assert.That(score.CameraReferenceSize, Is.EqualTo(960f), id);
+                }
+                if (score.Director != null)
+                {
+                    Assert.That(score.Director.playOnAwake, Is.False, id);
+                    Assert.That(score.Director.timeUpdateMode, Is.EqualTo(DirectorUpdateMode.Manual), id);
+                    var outputs = score.Director.playableAsset.outputs.ToArray();
+                    Assert.That(outputs, Is.Not.Empty, id);
+                    foreach (var output in outputs)
+                    {
+                        var animator = score.Director.GetGenericBinding(output.sourceObject) as Animator;
+                        Assert.That(animator != null && animator.transform.IsChildOf(owner.transform), Is.True, id);
+                        Assert.That(score.CameraRig != null && score.CameraRig.transform.IsChildOf(animator.transform), Is.True, id);
+                    }
+                }
+
+                var images = ImageState();
+                var renderers = RendererState();
+                foreach (bool mirrored in new[] { false, true })
+                foreach (float time in new[] { 0f, owner.ReleaseTime, owner.ContactTime, owner.RecoveryTime, 1f })
+                {
+                    var frame = score.EvaluateCamera(time, owner.Duration, mirrored);
+                    string context = id + " at " + time + (mirrored ? " mirrored" : string.Empty);
+                    Assert.That(frame.Zoom, Is.InRange(.94f, 1.13f), context);
+                    Assert.That(frame.Pan.magnitude, Is.LessThanOrEqualTo(64.001f), context);
+                    Assert.That(Mathf.Abs(frame.Tilt), Is.LessThanOrEqualTo(1.5f), context);
+                    Assert.That(ImageState(), Is.EqualTo(images), context + " preserves actor sprites and effect frames.");
+                    Assert.That(RendererState(), Is.EqualTo(renderers), context + " preserves renderer ownership and state.");
+                    Assert.That(arena.GetComponentsInChildren<Camera>(true), Is.Empty, context);
+                    Assert.That(arena.GetComponentsInChildren<CinemachineBrain>(true), Is.Empty, context);
+                    if (score.CameraRig != null) Assert.That(score.CameraRig.enabled, Is.False, context);
+                }
+
+                (Image Image, Sprite Sprite, Sprite Override, bool Enabled)[] ImageState() =>
+                    arena.GetComponentsInChildren<Image>(true).Select(image => (image, image.sprite, image.overrideSprite, image.enabled)).ToArray();
+
+                (Renderer Renderer, bool Enabled, bool ForceRenderingOff)[] RendererState() =>
+                    arena.GetComponentsInChildren<Renderer>(true).Select(renderer => (renderer, renderer.enabled, renderer.forceRenderingOff)).ToArray();
+            }
+            finally { UnityEngine.Object.DestroyImmediate(arena); }
+
+            void AddActor(string name, string monsterId)
+            {
+                var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/" + monsterId + ".asset");
+                var image = new GameObject(name, typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+                image.transform.SetParent(arena.transform, false);
+                image.sprite = monster.Front;
+                Assert.That(image.sprite, Is.Not.Null, monsterId);
+            }
         }
     }
 }
