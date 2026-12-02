@@ -85,8 +85,11 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest, Timeout(600000)]
         public IEnumerator UnlockedConvergenceCoursesEnterReenterAndContinueFromHome()
         {
-            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"completedNodes\":[" +
-                "\"twinfold-confluence/world-passage\",\"psionic-crystal-nexus/campaign-completion\",\"eclipse-eternum/campaign-completion\"]}");
+            // Version 22 stored chapter completion at the passage. Migration turns those
+            // real receipts into campaign progress before the test opens the Atlas.
+            string completions = string.Join(",", RealmAdventureCatalog.Load().Worlds.Where(map => !map.IsEndless)
+                .Select(map => "\"" + map.Id + "/" + map.CampaignCompletionNodeId + "\""));
+            File.WriteAllText(WorldPath, "{\"version\":22,\"completedNodes\":[" + completions + "]}");
             yield return LoadScene(MapPath);
             var loaded = new HashSet<PlatformerAdventureView>();
             foreach (string id in new[] { "psionic-crystal-nexus", "eclipse-eternum", "aevareth-origin-realm" })
@@ -95,18 +98,25 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(AppRoot.Instance.World.IsWorldUnlocked(map), Is.True);
                 Assert.That(CurrentMapScreen().CanEnterPlatformerWorld(map), Is.True);
                 yield return EnterWorld(id);
+                if (map.IsEndless)
+                {
+                    yield return SkipAdventureCinematic("first-visit-" + id);
+                    yield return AcknowledgeAdventureGuide("endless-welcome", "Origin reconnects");
+                }
                 var course = ActiveCampaignCourse();
                 Assert.That(loaded.Add(course), Is.True, "Each convergence world loads its own saved course.");
                 AssertCampaignCourseBindings(course, map);
                 var motor = course.GetComponentInChildren<PlatformerMotor>();
-                yield return WaitFor(() => motor.Grounded, id + " arrival must settle.");
-                Vector2 checkpoint = CampaignCheckpoint(course, id, "arrival");
-                Assert.That(Vector2.Distance(CampaignPlayerBody(motor).position, checkpoint), Is.LessThan(.2f));
+                yield return WaitFor(() => motor.Grounded && CurrentMapScreen().CanProcessPlatformerStory,
+                    id + " arrival must settle and release pause input.");
+                AssertPassageLanding(course, map, "arrival", firstEntry: true);
                 yield return ChooseCampaignDestination(course, "Adventure");
+                if (map.IsEndless) yield return AcknowledgeAdventureGuide("endless-atlas", "Adventure Atlas");
                 yield return EnterWorld(id);
                 Assert.That(ActiveCampaignCourse(), Is.SameAs(course), "Atlas re-entry keeps this world's cached course.");
-                yield return WaitFor(() => motor.Grounded, id + " re-entry must settle.");
-                Assert.That(Vector2.Distance(CampaignPlayerBody(motor).position, checkpoint), Is.LessThan(.2f));
+                yield return WaitFor(() => motor.Grounded && CurrentMapScreen().CanProcessPlatformerStory,
+                    id + " re-entry must settle and release pause input.");
+                AssertPassageLanding(course, map, "arrival", firstEntry: true);
                 yield return ChooseCampaignDestination(course, "Home");
                 yield return WaitForScene(HomePath);
                 Assert.That(new WorldSession(WorldPath).Progress.CurrentMapId, Is.EqualTo(id));
@@ -117,8 +127,9 @@ namespace Aevareth.Tests.PlayMode
                 var resumed = ActiveCampaignCourse();
                 AssertCampaignCourseBindings(resumed, CurrentMapScreen().CurrentMap);
                 var resumedMotor = resumed.GetComponentInChildren<PlatformerMotor>();
-                yield return WaitFor(() => resumedMotor.Grounded, id + " Home checkpoint must settle.");
-                Assert.That(Vector2.Distance(CampaignPlayerBody(resumedMotor).position, checkpoint), Is.LessThan(.2f));
+                yield return WaitFor(() => resumedMotor.Grounded && CurrentMapScreen().CanProcessPlatformerStory,
+                    id + " Home checkpoint must settle and release pause input.");
+                AssertPassageLanding(resumed, CurrentMapScreen().CurrentMap, "arrival", firstEntry: true);
                 Assert.That(new WorldSession(WorldPath).Progress.GetCurrentNodeId(id), Is.EqualTo("arrival"));
                 yield return ChooseCampaignDestination(resumed, "Adventure");
             }
