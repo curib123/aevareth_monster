@@ -155,10 +155,10 @@ internal static class Program
             f.LoadInterstitial("I"); f.Controller.ShowManualInterstitial(true); f.Now = 602; f.Controller.Tick();
             Check(!f.Controller.Busy, "Interstitial timeout did not release the controller.");
         });
-        Run("disabled, missing configuration, and unresolved privacy stay blocked", () =>
+        Run("disabled ads, disabled network tests, and explicit privacy denial stay blocked", () =>
         {
             using (var f = new Fixture(false, false)) { f.Controller.Initialize(Privacy); Check(LevelPlay.InitCalls == 0, "Disabled ads initialized SDK."); }
-            using (var f = new Fixture(false)) { f.Controller.Initialize(default); Check(LevelPlay.InitCalls == 0, "Unresolved privacy initialized SDK."); f.Config.EnableNetworkTests = false; f.Controller.Initialize(Privacy); Check(LevelPlay.InitCalls == 0, "Disabled network tests initialized SDK."); }
+            using (var f = new Fixture(false)) { f.Controller.Initialize(new AdsPrivacy(true, false, false, true, false)); Check(LevelPlay.InitCalls == 0, "Explicit privacy denial initialized SDK."); f.Config.EnableNetworkTests = false; f.Controller.Initialize(Privacy); Check(LevelPlay.InitCalls == 0, "Disabled network tests initialized SDK."); }
         });
         Console.WriteLine($"Advertising domain: {_assertions} assertions; {_failures} failed scenarios.");
         return _failures == 0 ? 0 : 1;
