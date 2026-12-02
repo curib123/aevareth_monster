@@ -151,7 +151,10 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void BasicAttacksAndRetaliationUseEachMonstersLevel()
         {
-            var battle = new BattleState(Monster(60, 12), Monster(80, 10), false, 0, 5, 10);
+            var player = Monster(60, 12);
+            var enemy = Monster(80, 20);
+            var retaliation = TeachOnly(enemy, "grass-leaf-dart");
+            var battle = new BattleState(player, enemy, false, 0, 5, 10, enemyEquipment: new[] { retaliation });
 
             battle.Attack(false);
 
@@ -160,23 +163,30 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.PlayerMaxHp, Is.EqualTo(70));
             Assert.That(battle.EnemyMaxHp, Is.EqualTo(109));
             Assert.That(battle.PlayerAttack, Is.EqualTo(13));
-            Assert.That(battle.EnemyAttack, Is.EqualTo(13));
+            Assert.That(battle.EnemyAttack, Is.EqualTo(25));
             Assert.That(battle.EnemyHp, Is.EqualTo(96));
-            Assert.That(battle.PlayerHp, Is.EqualTo(44));
+            Assert.That(battle.LastEnemySkill, Is.SameAs(retaliation));
+            Assert.That(battle.PlayerHp, Is.EqualTo(49), "The neutral 85% retaliation uses the opponent's 25 offence.");
             Assert.That(battle.PlayerEnergy, Is.EqualTo(60));
         }
 
         [Test]
         public void ElementalSkillsApplyEffectivenessToTheScaledAttack()
         {
-            var battle = new BattleState(Monster(60, 16), Monster(100, 10, MapElement.Water), false, 0, 5, 10);
+            var player = Monster(60, 16);
+            var enemy = Monster(100, 10, MapElement.Water);
+            var dart = TeachOnly(player, "grass-leaf-dart");
+            var needle = TeachOnly(enemy, "water-pressure-needle");
+            var battle = new BattleState(player, enemy, false, 0, 5, 10,
+                equippedSkills: new[] { dart }, enemyEquipment: new[] { needle });
             int uses = battle.GetSkillUses(0), energy = battle.PlayerEnergy;
 
-            Assert.That(battle.PreviewSkillDamage(0), Is.EqualTo(35));
+            Assert.That(battle.PlayerAttack, Is.EqualTo(18));
+            Assert.That(battle.PreviewSkillDamage(0), Is.EqualTo(23), "18 offence rounds to 15 at 85% and to 23 at Land advantage.");
             Assert.That(battle.TryUseSkill(0), Is.True);
-
-            Assert.That(battle.EnemyHp, Is.EqualTo(101));
-            Assert.That(battle.PlayerHp, Is.EqualTo(50));
+            Assert.That(battle.EnemyHp, Is.EqualTo(113));
+            Assert.That(battle.LastEnemySkill, Is.SameAs(needle));
+            Assert.That(battle.PlayerHp, Is.EqualTo(61), "13 offence rounds to 12 at 90% and to 9 after Water resistance.");
             Assert.That(battle.GetSkillUses(0), Is.EqualTo(uses - 1));
             Assert.That(battle.PlayerEnergy, Is.EqualTo(energy), "Skill casts consume uses without spending energy.");
         }
@@ -203,6 +213,7 @@ namespace Aevareth.Tests.EditMode
         {
             MonsterDefinition player = Monster(60, 12);
             MonsterDefinition enemy = Monster(80, 10);
+            var dart = TeachOnly(player, "grass-leaf-dart");
             var trained = new BattleState(player, enemy, false, 0, 20, 20);
             var untrained = new BattleState(player, enemy, false, 0);
 
@@ -214,21 +225,26 @@ namespace Aevareth.Tests.EditMode
             Assert.That(enemy.Attack, Is.EqualTo(10));
             Assert.That(untrained.PlayerHp, Is.EqualTo(60));
             Assert.That(untrained.EnemyHp, Is.EqualTo(80));
-            Assert.That(untrained.PreviewSkillDamage(0), Is.EqualTo(15));
+            Assert.That(untrained.Skills[0], Is.SameAs(dart));
+            Assert.That(untrained.PreviewSkillDamage(0), Is.EqualTo(10));
         }
 
         [Test]
         public void ExtremeBattleInputsClampLevelsAndSaturateStatsAndDamage()
         {
-            var battle = new BattleState(Monster(int.MaxValue, int.MaxValue), Monster(int.MaxValue, 1), false,
-                0, int.MaxValue, int.MinValue);
+            var player = Monster(int.MaxValue, int.MaxValue);
+            var enemy = Monster(int.MaxValue, 1, MapElement.Water);
+            var lance = TeachOnly(player, "grass-seed-lance");
+            var battle = new BattleState(player, enemy, false, 0, int.MaxValue, int.MinValue,
+                equippedSkills: new[] { lance });
 
             Assert.That(battle.PlayerLevel, Is.EqualTo(100));
             Assert.That(battle.EnemyLevel, Is.EqualTo(1));
             Assert.That(battle.PlayerMaxHp, Is.EqualTo(int.MaxValue));
             Assert.That(battle.PlayerAttack, Is.EqualTo(int.MaxValue));
-            Assert.That(battle.PreviewSkillDamage(1), Is.EqualTo(int.MaxValue));
-            Assert.That(battle.TryUseSkill(1), Is.True);
+            Assert.That(battle.PreviewSkillDamage(0), Is.EqualTo(int.MaxValue),
+                "A 100% strike with 150% elemental effectiveness must saturate before narrowing to an integer.");
+            Assert.That(battle.TryUseSkill(0), Is.True);
             Assert.That(battle.EnemyHp, Is.Zero);
             Assert.That(battle.PlayerHp, Is.EqualTo(int.MaxValue));
             Assert.That(battle.Victory, Is.True);
@@ -239,18 +255,32 @@ namespace Aevareth.Tests.EditMode
         {
             MonsterDefinition player = Monster(1000, 12);
             MonsterDefinition enemy = Monster(1000, 7);
-            enemy.SkillProgression = new[] { BattleSkills.ForElement(enemy.Element)[1].Id };
-            var battle = new BattleState(player, enemy, false, 0);
+            var dart = TeachOnly(player, "grass-leaf-dart");
+            TeachOnly(enemy, dart.Id);
+            var battle = new BattleState(player, enemy, false, 0, 1, 1,
+                equippedSkills: new[] { dart }, enemyEquipment: new[] { dart });
             player.MaxHp = enemy.MaxHp = 1;
             player.Attack = enemy.Attack = 100;
 
             battle.Attack(false);
 
             Assert.That(battle.EnemyHp, Is.EqualTo(988));
-            Assert.That(battle.PlayerHp, Is.EqualTo(986));
-            Assert.That(battle.PreviewSkillDamage(0), Is.EqualTo(15));
+            Assert.That(battle.LastEnemySkill, Is.SameAs(dart));
+            Assert.That(battle.PlayerHp, Is.EqualTo(994));
+            Assert.That(battle.PreviewSkillDamage(0), Is.EqualTo(10));
+            Assert.That(battle.PlayerAttack, Is.EqualTo(12));
+            Assert.That(battle.EnemyAttack, Is.EqualTo(7));
             Assert.That(battle.PlayerMaxHp, Is.EqualTo(1000));
             Assert.That(battle.EnemyMaxHp, Is.EqualTo(1000));
+        }
+
+        private static BattleSkill TeachOnly(MonsterDefinition monster, string id)
+        {
+            var move = BattleSkills.Find(id);
+            Assert.That(move, Is.Not.Null, id);
+            monster.SkillProgression = new[] { id };
+            monster.SkillUnlockLevels = new[] { move.UnlockLevel };
+            return move;
         }
 
         private MonsterDefinition Monster(int hp, int attack, MapElement element = MapElement.Grass)
