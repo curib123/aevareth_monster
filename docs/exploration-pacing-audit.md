@@ -109,8 +109,8 @@ Crown in 17 of 18 attempts and spent no coins in the shop.
 ## Remaining verification
 
 1. **Late course capacity.** The seven late strips need 99 additional sites in total to reach the default population curve.
-   Eclipse Eternum alone needs 29. Its west-side pilot failed the saved first-entry, boundary-framing and grove placement
-   checks. An optional east-side extension must preserve the existing main route and pass the same native checks.
+   Eclipse Eternum alone needs 29. Its east-side pilot passed the existing entry, camera and route checks. It still
+   needs a matched loading measurement and native walking and battle-return evidence.
 2. **Objective variety.** Add route types only after confirming their Guide and encounter sockets. Keep each saved objective ID
    and check both fresh and already-started journeys through the changed sequence.
 3. **Origin pacing.** Measure representative prepared parties beyond depth 21, where the existing scale plateaus. Use the
@@ -151,3 +151,16 @@ remains at 33/8/5.
 The preview records are in `Logs/BetaReadiness-20261202/eclipse-capacity-writer-reviewed-images/`. The native
 `eclipse-capacity-rollback-v2-edit.xml` and the checksum restoration receipt in `eclipse-capacity-rollback-v2-pilot/`
 record the admission result. Walking the extended ground still needs PlayMode evidence.
+
+## Eclipse east capacity pilot
+
+An optional lane after the retained Origin passage fit all 29 sites across 20 added treads. The four portrait renders
+show the retained entrance and passage, the old east join, and the new stop. The first Main leg remains 35.05 units.
+The writer reopened the candidate and passed the original 226 native EditMode cases, including the four west-side
+failures. Structural comparison of the native scene output retained all 962 original local object IDs.
+
+The first PlayMode run timed out in the loading overlay before movement. The Editor logged 32.97 s for the candidate
+Eclipse scene, compared with 0.14–0.62 s in earlier warm loads of the original. These different runs establish a
+load risk and need a matched comparison to measure the change. The pilot restored the saved 33/8/5 course.
+Evidence is in `Logs/BetaReadiness-20261202/eclipse-east-lane-preview-images/`, the
+`eclipse-east-lane-rollback-edit.xml` and `eclipse-east-lane-rollback-play.xml` receipts, and the rollback journal.
