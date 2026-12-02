@@ -15,13 +15,16 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void EveryAtlasWorldProvidesItsOwnArtworkToTheReveal()
         {
+            ValidationSession.RequireSafeStorage();
             var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity");
             try
             {
                 var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<WorldSelectionView>(true)).Single();
                 var continents = view.Scroll.content.GetComponentsInChildren<AtlasContinent>(true);
-                Assert.That(continents.Length, Is.EqualTo(10));
-                view.Open(null, new WorldSession(), continents[0].Map, continents[0].Map, null);
+                var worlds = RealmAdventureCatalog.Load().Worlds;
+                Assert.That(continents.Select(continent => continent.Map), Is.EquivalentTo(worlds));
+                Assert.That(continents.Select(continent => continent.Artwork), Is.Unique);
+                view.Open(null, new WorldSession(), worlds[0], worlds[0], null);
                 var lookup = typeof(WorldSelectionView).GetMethod("GetContinentArtwork", BindingFlags.Instance | BindingFlags.NonPublic);
                 Assert.That(lookup, Is.Not.Null);
                 foreach (var continent in continents)

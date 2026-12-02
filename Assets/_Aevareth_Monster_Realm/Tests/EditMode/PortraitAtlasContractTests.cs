@@ -30,9 +30,28 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void ModularAtlasPansInBothAxesInsideThePortraitFrame()
         {
-            Assert.That(_atlas.Scroll.horizontal && _atlas.Scroll.vertical, Is.True);
-            Assert.That(_atlas.Scroll.content.rect.width, Is.GreaterThanOrEqualTo(3600f));
-            Assert.That(_atlas.Scroll.content.rect.height, Is.GreaterThanOrEqualTo(2600f));
+            var current = RealmAdventureCatalog.Load().Worlds[0];
+            _screen.PreviewWorldSelection(current);
+            Canvas.ForceUpdateCanvases();
+            _atlas.ApplyLayout();
+            Canvas.ForceUpdateCanvases();
+
+            var scroll = _atlas.Scroll;
+            var viewport = scroll.viewport.rect.size;
+            Assert.That(viewport.x, Is.Positive);
+            Assert.That(viewport.y, Is.Positive);
+            _atlas.SetAtlasZoom(_atlas.AtlasMaximumZoom);
+            Assert.That(scroll.horizontal && scroll.vertical, Is.True);
+            Vector2 panLimit = viewport - scroll.content.rect.size * _atlas.AtlasZoom;
+            Assert.That(panLimit.x, Is.Negative, "At maximum zoom, the saved board extends past the viewport horizontally.");
+            Assert.That(panLimit.y, Is.Negative, "At maximum zoom, the saved board extends past the viewport vertically.");
+
+            _atlas.RestoreCamera(Vector2.one * 10_000f);
+            Assert.That(scroll.content.anchoredPosition, Is.EqualTo(Vector2.zero));
+            _atlas.RestoreCamera(panLimit * .5f);
+            Assert.That(scroll.content.anchoredPosition, Is.EqualTo(panLimit * .5f));
+            _atlas.RestoreCamera(panLimit - Vector2.one * 10_000f);
+            Assert.That(scroll.content.anchoredPosition, Is.EqualTo(panLimit));
             var continents=_atlas.Scroll.content.GetComponentsInChildren<AtlasContinent>(true);
             var nodes=_atlas.GetComponentsInChildren<WorldSelectionNodeView>(true);
             Assert.That(continents.Length,Is.EqualTo(nodes.Length));
