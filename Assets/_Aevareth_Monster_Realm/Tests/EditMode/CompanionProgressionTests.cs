@@ -569,9 +569,6 @@ namespace Aevareth.Tests.EditMode
         private static BattleState CreateWinningBattle(WorldSession session, MonsterDefinition starter)
         {
             starter.Attack = 10000;
-            // A played battle needs at least one known move; the fixture species otherwise has none.
-            if (starter.SkillProgression == null || starter.SkillProgression.Length == 0)
-                starter.SkillProgression = new[] { BattleSkills.ForElement(starter.Element)[0].Id };
             var catalog = new[] { starter };
             Assert.That(session.TryBindEncounterCompanion(starter.Id, starter.Id, catalog), Is.True, session.LastError);
             return session.CreateBattle(starter.Id, catalog, 42);
@@ -582,9 +579,6 @@ namespace Aevareth.Tests.EditMode
             var map = ScriptableObject.CreateInstance<MapDefinition>();
             _assets.Add(map);
             map.Id = "meadow";
-            // Played battles need an opponent with at least one equipped move.
-            if (enemy.SkillProgression == null || enemy.SkillProgression.Length == 0)
-                enemy.SkillProgression = new[] { BattleSkills.ForElement(enemy.Element)[0].Id };
             map.EncounterPool = new[] { enemy };
             map.Nodes = new[]
             {
@@ -605,6 +599,7 @@ namespace Aevareth.Tests.EditMode
             monster.Id = id;
             monster.DisplayName = id;
             monster.MaxHp = hp;
+            monster.SkillProgression = new[] { BattleSkills.ForElement(monster.Element)[0].Id };
             return monster;
         }
 
