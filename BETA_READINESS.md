@@ -93,7 +93,7 @@ frame rate and idle course samples, so these are host Editor measurements. Raw d
 | --- | --- | --- |
 | P0 | Device-independent regression | The last complete EditMode run reported 251 failures and five inconclusive cases. Later focused runs verified updated exploration, skill and camera contracts. Candidate-wide PlayMode, a fresh complete EditMode pass and the policy-blocked host checks still need evidence |
 | P1 | Continuous progression and manual pacing | Aquafin and Flampio cleared all 24 chapters and reopened their Origin arrival. Aquafin then defeated seven consecutive Origin Champions and reopened depth seven. The Leafkit simulation stopped at Venomfen trainer 002. Later consecutive Origin tiers and a human pacing pass remain open. [Chained campaign results](docs/gameplay-balance.md#chained-campaign-attempts) |
-| P1 | Late course capacity | Chapters 18 to 24 are 99 optional sites below target. The reusable Eclipse pilot passed 226 EditMode cases and two matched cold checkpoint pairs. A native traversal reached the new east wall and entered and retreated from a new Wild. The test timed out waiting for a grounded, interactive return. The original assets were restored. [Exploration pacing audit](docs/exploration-pacing-audit.md) |
+| P1 | Late course capacity | Eclipse meets its 50 / 15 / 10 population targets after 226 EditMode cases and the native walk, Wild retreat and Atlas reopen passed. Six courses still fall 70 optional sites below target. [Exploration pacing audit](docs/exploration-pacing-audit.md) |
 | P1 | Current Android package | Build and verify a package with the native-verified distant Wild retreat fix |
 
 ## Deferred physical Android validation

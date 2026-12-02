@@ -1,6 +1,6 @@
 # Exploration pacing audit
 
-Measured on 2026-12-02 from the saved course scenes in a closed batch Editor, then compared with the designed curves in
+Measured on December 2 and 3, 2026 from the saved course scenes in a closed batch Editor, then compared with the designed curves in
 `GameBalance`. Distances are course-local units; the player walks 3 units per second. A world's route is the sum of its legs:
 arrival, each Main objective site in order, then the Guardian. This records what is true today and what was changed. It does not
 choose the direction for the larger items.
@@ -12,6 +12,7 @@ choose the direction for the larger items.
 | Terra Crown's last walk to its Guardian passed the budget (144.5 against 140 units) and no test measured it | The planner ranks a last site that leaves more than the budget after every other. The saved-course test now checks the Guardian leg of all 24 worlds. `Author Guardian Legs` moved Terra Crown's trainer from 97.5 to 108.5 (133.5 units to the Guardian) |
 | Later Guardians paid fewer coins than earlier ones (Eclipse 224, Verdant 250, Terra Crown 48 between two that paid 250) | A Guardian's first clear is the boss rate plus 210 coins: 250 at chapter one, rising 8 per chapter to 434. See [economy balance](economy-balance.md) |
 | Visited courses stayed in memory for the whole session | The active course and the one just left stay loaded; every other course is destroyed and its assets released |
+| Eclipse Eternum was 29 optional sites below the chapter 24 curve | A saved east lane adds 17 Wild sites, seven trainers and five chests across 20 reusable treads. The entrance, Main route and Origin passage retain their saved positions |
 
 ## Course shape and route length
 
@@ -40,31 +41,27 @@ choose the direction for the larger items.
 | 21 | Stormroot Wilds | strip | 369 | 9 | 317 | 29 | 35 / 10 / 6 |
 | 22 | Twinfold Confluence | strip | 370 | 10 | 424 | 59 | 35 / 10 / 6 |
 | 23 | Psionic Crystal Nexus | strip | 369 | 10 | 385 | 52 | 33 / 8 / 5 |
-| 24 | Eclipse Eternum | strip | 370 | 10 | 378 | 52 | 33 / 8 / 5 |
+| 24 | Eclipse Eternum | strip | 570 | 10 | 378 | 52 | 50 / 15 / 10 |
 
 - **Two shapes.** Ten older courses are wings: the player arrives mid-course with 183 to 624 units behind arrival, and widths
-  run 331 to 916 and broadly grow with the chapter. Fourteen newer courses are strips: arrival at the west wall and a fixed width of
-  369 or 370, whatever the chapter.
+  run 331 to 916 and broadly grow with the chapter. Fourteen newer courses are strips. Their arrival sits at the west wall.
+  Thirteen measure 369 or 370 units, and Eclipse Eternum reaches 570 with its optional lane.
 - **Route length does not rise with the chapter.** Wings run 213 to 576 (Astral Reverie, chapter 16, is the longest at 576, 192
   seconds), strips 234 to 424. Dragonspire Aerie follows Astral Reverie at 234, 59% shorter. Inside the strips the step count
   rises from 4 to 10 while the route stays 234 to 424, because every site must fit between arrival and a Guardian at x=242
   (226 in the last two): the walk per step falls from about 78 units at chapter 2 to 30 to 40 at chapters 17 to 24.
-- **Populations rise, then fall.** They climb to 36 wild, 10 trainers and 6 chests around chapters 17 to 22, then drop to 33 / 8 / 5
-  in chapters 23 and 24. The designed curve (`CampaignPopulationTargets`) ends at 50 / 15 / 10 at chapter 24. Chapter 17 still
-  meets the curve; from chapter 18 on every course falls short, and `OverrideGameplayPopulation` records the physical totals
-  instead. By clearance arithmetic a strip packs about 60 sites (a corridor of about 335 units at 5.5 units each), and chapters 17
-  to 22 already hold 50 to 51 wild, trainer and chest sites plus their guides and a Divine site, so the end of the curve does
-  not fit.
-- **One cause.** Width, route length and population all follow the course shape. The later worlds are the shorter, fuller strips.
+- **Late population limits.** Chapters 18 to 23 use lower saved totals in `OverrideGameplayPopulation`. Their original strips
+  already hold about 50 Wild, trainer and treasure sites plus Guides and a Divine site. Eclipse reaches its designed
+  `CampaignPopulationTargets` at 50 / 15 / 10 through the optional east lane. Its required walking distance is unchanged.
 
 ![Saved width, content density, populations, route distances and guidance for all 24 chapters](figures/campaign-course-pacing.png)
 
-The 24 plotted rows came from the saved scenes in `edit-verdant-and-course-followup.xml`, Unity 6000.5.6f1, with
+The 24 plotted rows came from the saved scenes in `eclipse-east-reusable-retreat-verified-edit.xml`, Unity 6000.5.6f1, with
 the schema 27 `GameBalance` configuration. `ObjectiveCurveTests` measures the inner boundary span and the horizontal
 distances between saved arrival, Main objectives and Guardian. Site counts include bound, active ordinary Wild encounters,
 trainers and treasure. Dashed curves use the production evaluators before map population overrides. All 24 step counts
-match the objective curve, and every measured leg fits the 140-unit budget. Eclipse Eternum holds 33 Wild sites, eight
-trainers and five chests against the default targets of 50, 15 and 10.
+match the objective curve, and every measured leg fits the 140-unit budget. Eclipse Eternum meets the default targets of
+50 Wild sites, 15 trainers and 10 chests. Its ten-step Main route remains 377.7 units and starts with a 35.05-unit leg.
 
 Main-route walking estimates range from 71 to 192 seconds at the saved speed of 3 units per second. The estimate excludes
 battles, dialogue, jumps, pauses and optional play. The nearest optional stop before the Guardian is 2.7 to 18.4 seconds from arrival. The farthest is 25.8 to 76.0 seconds.
@@ -108,9 +105,8 @@ Crown in 17 of 18 attempts and spent no coins in the shop.
 
 ## Remaining verification
 
-1. **Late course capacity.** The seven late strips need 99 additional sites in total to reach the default population curve.
-   Eclipse Eternum alone needs 29. Its reusable east pilot passed the saved entry, camera, route and matched cold checks.
-   It walked the new treads in both directions and reached a real Wild battle. Its grounded retreat return remains open.
+1. **Late course capacity.** Six strips need 70 additional sites to reach the default population curve. Eclipse Eternum
+   met its target after the new lane passed traversal, real retreat and saved checkpoint verification.
 2. **Objective variety.** Add route types only after confirming their Guide and encounter sockets. Keep each saved objective ID
    and check both fresh and already-started journeys through the changed sequence.
 3. **Origin pacing.** Measure representative prepared parties beyond depth 21, where the existing scale plateaus. Use the
@@ -145,12 +141,11 @@ The moved stop frames the boundary when the preview places the player there. The
 separate check. In a rollback pilot, the explicit Editor writer reopened the staged course at 50/15/10. The four
 native suites passed 222 of 226 cases. The saved first entry sat about 210 units from the new west edge, beyond the
 three-unit limit. Its start camera failed framing, and the west wing left the retained Divine grove on the wrong side
-of arrival for the authored rule. The pilot restored the original scene, map and Atlas bytes. The saved Eclipse course
-remains at 33/8/5.
+of arrival for the authored rule. The west pilot restored the original 33/8/5 scene, map and Atlas bytes.
 
 The preview records are in `Logs/BetaReadiness-20261202/eclipse-capacity-writer-reviewed-images/`. The native
 `eclipse-capacity-rollback-v2-edit.xml` and the checksum restoration receipt in `eclipse-capacity-rollback-v2-pilot/`
-record the admission result. Walking the extended ground still needs PlayMode evidence.
+record the result for the rejected west extension.
 
 ## Eclipse east capacity pilot
 
@@ -173,17 +168,26 @@ Source comparison also found that the first east writer stored 20 identical trea
 prefab together used about 1.28 MB of YAML, down from 1.73 MB in the first east writer. The structural comparison kept
 all 962 old course object IDs and all 19,559 old Atlas object IDs.
 
-Two matched pairs used separate Editor processes and the same saved Eclipse passage checkpoint. The original and pilot
+Three matched pairs used separate Editor processes and the same saved Eclipse passage checkpoint. The original and candidate
 both normalized to `passage-next-landing` at x365. Seconds below are observed on this Editor host.
 
-| Phase | Pair 1 original | Pair 1 pilot | Pair 2 original | Pair 2 pilot |
-| --- | ---: | ---: | ---: | ---: |
-| Atlas activation to loading overlay release | 1.193 | 1.661 | 2.098 | 20.339 |
-| Eclipse engine scene load | 0.255 | 0.443 | 0.456 | 3.907 |
-| Ground contact to input ready | 0.093 | 0.090 | 0.104 | 0.141 |
+| Phase | Pair 1 original / candidate | Pair 2 original / candidate | Final pair original / candidate |
+| --- | ---: | ---: | ---: |
+| Atlas activation to loading overlay release | 1.193 / 1.661 | 2.098 / 20.339 | 84.104 / 5.190 |
+| Eclipse engine scene load | 0.255 / 0.443 | 0.456 / 3.907 | 5.047 / 0.338 |
+| Ground contact to input ready | 0.093 / 0.090 | 0.104 / 0.141 | 0.091 / 0.104 |
 
 The second traversal reached the east wall and returned to new habitat `gameplay-wild-029`, entered its battle and used
 the normal retreat control. Unity reopened the World Map and Eclipse scenes. The test timed out waiting for a grounded
-motor with the story input ready. The exact original assets were restored after both runs. The pilot remains unadmitted.
-The paired loading samples show variable additional host cost. Physical Android load time remains deferred.
-Native evidence is in `Logs/BetaReadiness-20261202/eclipse-east-reusable-paired-*` and `eclipse-east-reusable-walk-*`.
+motor with the story input ready. Both runs restored their starting assets. The original saved course then reproduced
+the same immediate Wild re-entry. Refreshing actor colliders at the restored live position fixed that behavior.
+
+A subsequent cold original took 65.985 seconds to activate the Atlas and exceeded the pilot's temporary 60-second
+scene limit. The final pair used the project's 180-second native scene-operation budget and retained the 12-second
+interaction limit. Host load times varied considerably across the three pairs. Physical Android load time remains deferred.
+
+The final native run passed all 226 EditMode cases and walked to the new wall and back. Retreat reopened Eclipse at
+the live encounter position x407.520, grounded with no reopened encounter. Leaving and reopening via the Atlas restored
+the durable Wild checkpoint at x405.100. The writer restored its original files, then the exact tested scene, map,
+Atlas registration and tread prefab were admitted from the archive.
+Native evidence is in `Logs/BetaReadiness-20261202/eclipse-east-reusable-retreat-verified-*`.
