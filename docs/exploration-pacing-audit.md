@@ -109,8 +109,8 @@ Crown in 17 of 18 attempts and spent no coins in the shop.
 ## Remaining verification
 
 1. **Late course capacity.** The seven late strips need 99 additional sites in total to reach the default population curve.
-   Eclipse Eternum alone needs 29. The native preview below established the west footprint and spacing. Running and
-   returning to an optional encounter must still prove grounded continuity, camera behavior and checkpoint compatibility.
+   Eclipse Eternum alone needs 29. Its west-side pilot failed the saved first-entry, boundary-framing and grove placement
+   checks. An optional east-side extension must preserve the existing main route and pass the same native checks.
 2. **Objective variety.** Add route types only after confirming their Guide and encounter sockets. Keep each saved objective ID
    and check both fresh and already-started journeys through the changed sequence.
 3. **Origin pacing.** Measure representative prepared parties beyond depth 21, where the existing scale plateaus. Use the
@@ -140,8 +140,14 @@ sites, seven trainers and five chests, reaching the default 50/15/10 totals. The
 sprite and material references matched the saved course. SHA-256 identified the same saved scene, prefab, map, Atlas
 and build settings before and after the preview.
 
-The three 540 x 960 renders show a level road lip at the old west edge, with a narrow decorative join
-visible in the rock below. The moved stop frames the same boundary art and existing parallax covers the view. The
-player was positioned for these renders. Walking the added ground and resuming an accepted encounter still need a
-runtime check. The saved Eclipse course remains at 33/8/5. Evidence is in
-`Logs/BetaReadiness-20261202/eclipse-capacity-portrait-images/` and the matching Editor and exit logs.
+The three 540 x 960 renders show a level road lip at the old west edge, with backing behind the decorative join.
+The moved stop frames the boundary when the preview places the player there. The saved first-entry view required a
+separate check. In a rollback pilot, the explicit Editor writer reopened the staged course at 50/15/10. The four
+native suites passed 222 of 226 cases. The saved first entry sat about 210 units from the new west edge, beyond the
+three-unit limit. Its start camera failed framing, and the west wing left the retained Divine grove on the wrong side
+of arrival for the authored rule. The pilot restored the original scene, map and Atlas bytes. The saved Eclipse course
+remains at 33/8/5.
+
+The preview records are in `Logs/BetaReadiness-20261202/eclipse-capacity-writer-reviewed-images/`. The native
+`eclipse-capacity-rollback-v2-edit.xml` and the checksum restoration receipt in `eclipse-capacity-rollback-v2-pilot/`
+record the admission result. Walking the extended ground still needs PlayMode evidence.

@@ -79,7 +79,7 @@ at those samples ranged from 1.69 to 1.86 GB. This measures an Editor journey wi
 | --- | --- | --- |
 | P0 | Device-independent regression | The last complete EditMode run reported 251 failures and five inconclusive cases. Later focused runs verified updated exploration, skill and camera contracts. Candidate-wide PlayMode, a fresh complete EditMode pass and the policy-blocked host checks still need evidence |
 | P1 | Continuous progression and manual pacing | Three matched chained runs used actual purchases and healing. Flampio advanced through Terra's Wild and trainer, then stopped at its Guardian along with Aquafin. Leafkit stopped at Cedarheart's required trainer. A continuous journey with earlier recruitment and reserve training, a complete solo opening pilot and human pacing still need evidence. [Chained campaign results](docs/gameplay-balance.md#chained-campaign-attempts) |
-| P1 | Late course capacity | Chapters 18 to 24 are collectively 99 optional sites below their default targets. Eclipse accounts for 29. Verify expanded terrain coverage and route/checkpoint compatibility before authoring new sites. [Exploration pacing audit](docs/exploration-pacing-audit.md) |
+| P1 | Late course capacity | Chapters 18 to 24 are 99 optional sites below target. The Eclipse west pilot staged its 29 sites but failed four active first-entry, camera and grove checks. The original assets were restored. An east extension needs authoring and native verification. [Exploration pacing audit](docs/exploration-pacing-audit.md) |
 | P1 | Current Android package | Build and verify the full candidate with the legacy Guide checkpoint fix once the course and balance checks are settled |
 
 ## Deferred physical Android validation
