@@ -18,7 +18,7 @@ choose the direction for the larger items.
 | Ch | World | Shape | Width | Steps | Route | Last walk | Wild / trainer / chest |
 | ---: | --- | --- | ---: | ---: | ---: | ---: | --- |
 | 1 | Verdant Reach | wing | 331 | 3 | 213 | 134 | 6 / 1 / 2 |
-| 2 | Terra Crown Badlands | strip | 369 | 4 | 311 | 145 (now 133) | 7 / 2 / 2 |
+| 2 | Terra Crown Badlands | strip | 369 | 4 | 289 | 134 | 7 / 2 / 2 |
 | 3 | Tideglass Coast | wing | 417 | 4 | 221 | 71 | 10 / 2 / 3 |
 | 4 | Emberfall Peaks | wing | 489 | 5 | 286 | 62 | 10 / 4 / 3 |
 | 5 | Zephyr Heights | wing | 562 | 5 | 305 | 63 | 12 / 4 / 3 |
@@ -56,6 +56,25 @@ choose the direction for the larger items.
   to 22 already hold 50 to 51 wild, trainer and chest sites plus their guides and a Divine site, so the end of the curve does
   not fit.
 - **One cause.** Width, route length and population all follow the course shape. The later worlds are the shorter, fuller strips.
+
+![Saved width, content density, populations, route distances and guidance for all 24 chapters](figures/campaign-course-pacing.png)
+
+The 24 plotted rows came from the saved scenes in `edit-candidate-focused.xml`, Unity 6000.5.6f1, with
+the schema 27 `GameBalance` configuration. `ObjectiveCurveTests` measures the inner boundary span and the horizontal
+distances between saved arrival, Main objectives and Guardian. Site counts include bound, active ordinary Wild encounters,
+trainers and treasure. Dashed curves use the production evaluators before map population overrides. All 24 step counts
+match the objective curve, and every measured leg fits the 140-unit budget. Eclipse Eternum holds 33 Wild sites, eight
+trainers and five chests against the default targets of 50, 15 and 10.
+
+Main-route walking estimates range from 71 to 192 seconds at the saved speed of 3 units per second. The estimate excludes
+battles, dialogue, jumps, pauses and optional play. Guide stops measure one aspect of authored guidance. Human completion
+time and tutorial effectiveness still need observed runs. The project defines no uniform width or total-time target.
+
+To reproduce the chart, run `ObjectiveCurveTests` in a closed, scoped batch Editor, then use Matplotlib on the same result:
+
+```sh
+python tools/unity/plot_course_pacing.py <editmode-results.xml> docs/figures/campaign-course-pacing.png
+```
 
 ## Objective pattern
 

@@ -191,9 +191,23 @@ namespace Aevareth.Tests.EditMode
         public void EveryObjectiveSiteIsASavedPointBeforeItsGuardianAndTheLegsStayWalkable()
         {
             var catalog = RealmAdventureCatalog.Load();
-            var maxLeg = GameBalance.Current.MaxStepLegUnits;
-            foreach (var map in catalog.Worlds.Where(item => !item.IsEndless))
+            var balance = GameBalance.Current;
+            var maxLeg = balance.MaxStepLegUnits;
+            var worlds = catalog.Worlds.Where(item => !item.IsEndless).ToArray();
+            var curveMap = ScriptableObject.CreateInstance<MapDefinition>();
+            (GameplayPopulation Population, int Steps)[] targets;
+            try
             {
+                targets = worlds.Select((_, index) => (balance.CampaignPopulationFor(index + 1, curveMap),
+                    balance.ObjectiveStepsFor(index + 1, curveMap))).ToArray();
+            }
+            finally { UnityEngine.Object.DestroyImmediate(curveMap); }
+
+            TestContext.WriteLine("COURSE_PACING chapter,world,width,walk_speed,route_units,last_leg_units,max_leg_units,leg_budget_units," +
+                "wild,trainer,treasure,wild_target,trainer_target,treasure_target,steps,steps_target,guide_steps");
+            for (int index = 0; index < worlds.Length; index++)
+            {
+                var map = worlds[index];
                 string scenePath = "Assets/_Aevareth_Monster_Realm/Scenes/Platformer/" + map.DisplayName + ".unity";
                 Assert.That(UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEditor.SceneAsset>(scenePath), Is.Not.Null, scenePath);
                 var scene = EditorSceneManager.OpenPreviewScene(scenePath);
@@ -205,15 +219,38 @@ namespace Aevareth.Tests.EditMode
                     float guardian = X(map.GuardianChallengeNodeId), position = X("arrival");
                     var story = catalog.WorldStories.Single(item => item.WorldId == map.Id);
                     int tooLong = 0;
-                    foreach (var objective in story.GameplayObjectives.Where(item => item.Kind == GameplayObjectiveKind.Main))
+                    float routeLength = 0f, longestLeg = 0f;
+                    var main = story.GameplayObjectives.Where(item => item.Kind == GameplayObjectiveKind.Main).ToArray();
+                    foreach (var objective in main)
                     {
                         float x = X(objective.Requirements.All.Single().Key);
                         Assert.That(x, Is.LessThanOrEqualTo(guardian), map.Id + "/" + objective.Id + " lies past the Guardian.");
-                        if (Math.Abs(x - position) > maxLeg) tooLong++;
+                        float distance = Math.Abs(x - position);
+                        if (distance > maxLeg) tooLong++;
+                        routeLength += distance;
+                        longestLeg = Math.Max(longestLeg, distance);
                         position = x;
                     }
                     Assert.That(tooLong, Is.LessThanOrEqualTo(1), map.Id + ": at most one leg may pass the budget.");
-                    Assert.That(Math.Abs(guardian - position), Is.LessThanOrEqualTo(maxLeg), map.Id + ": the last objective stays within the budget of its Guardian.");
+                    float finalLeg = Math.Abs(guardian - position);
+                    Assert.That(finalLeg, Is.LessThanOrEqualTo(maxLeg), map.Id + ": the last objective stays within the budget of its Guardian.");
+
+                    float InnerEdge(string name, float halfWidthSign)
+                    {
+                        var wall = view.transform.Find("Course Boundaries/" + name).GetComponent<BoxCollider2D>();
+                        var edge = wall.offset + Vector2.right * (halfWidthSign * wall.size.x * .5f);
+                        return view.transform.InverseTransformPoint(wall.transform.TransformPoint(edge)).x;
+                    }
+                    float width = InnerEdge("East Boundary", -1f) - InnerEdge("West Boundary", 1f);
+                    float speed = view.GetComponentInChildren<PlatformerMotor>(true).MoveSpeed;
+                    var occupied = map.Nodes.Where(node => !node.IsRetired && (node.StandaloneGameplay || node.StandaloneWildEncounter) &&
+                        view.SupportsLocation(map.Id, node.Id)).ToArray();
+                    int wild = occupied.Count(node => node.Trigger == NodeTrigger.Wild && !node.RequiresCapture);
+                    int trainer = occupied.Count(node => node.Trigger == NodeTrigger.Trainer);
+                    int treasure = occupied.Count(node => node.Trigger == NodeTrigger.Treasure);
+                    var goal = targets[index];
+                    int guides = main.Count(objective => objective.Requirements.All.Single().Kind == ScenarioConditionKind.DiscoveredLocation);
+                    TestContext.WriteLine(FormattableString.Invariant($"COURSE_PACING {index + 1},{map.Id},{width:F2},{speed:F2},{routeLength + finalLeg:F2},{finalLeg:F2},{Math.Max(longestLeg, finalLeg):F2},{maxLeg:F2},{wild},{trainer},{treasure},{goal.Population.WildCount},{goal.Population.TrainerCount},{goal.Population.ChestCount},{main.Length + 1},{goal.Steps},{guides}"));
                 }
                 finally { EditorSceneManager.ClosePreviewScene(scene); }
             }
