@@ -220,33 +220,94 @@ namespace Aevareth.Tests.EditMode
             var data=new SerializedObject(codex);var fill=(RectTransform)data.FindProperty("_monsterHpFill").objectReferenceValue;
             Assert.That(fill.anchorMax.x,Is.EqualTo(10f/72f).Within(.001f),"The HP bar must reflect the injured companion.");codex.Close();
         }
-        [TestCase("Home/Home")][TestCase("World Map/World Map")]
-        public void EachSceneHeaderHasOneRealWalletAndFunctionalBagAndIdentityBindings(string path)
+        [TestCase("Home/Home")]
+        [TestCase("World Map/World Map")]
+        public void EachSceneHeaderBindsBothWalletsAndTheAuthoredCommerceActions(string path)
         {
-            var scene=EditorSceneManager.OpenScene(Root+"/Scenes/"+path+".unity");var host=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<CommerceHost>(true)).Single();
-            foreach(var header in scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<CelestialHeader>(true)))
+            var scene = EditorSceneManager.OpenScene(Root + "/Scenes/" + path + ".unity");
+            var roots = scene.GetRootGameObjects();
+            var host = roots.SelectMany(root => root.GetComponentsInChildren<CommerceHost>(true)).Single();
+            var headers = roots.SelectMany(root => root.GetComponentsInChildren<CelestialHeader>(true)).ToArray();
+            Assert.That(headers, Has.Length.EqualTo(2), path + " has a main header and a Codex header.");
+
+            foreach (var header in headers)
             {
-                var fields=new SerializedObject(header);Assert.That(fields.FindProperty("_commerceHost").objectReferenceValue,Is.SameAs(host));Assert.That(fields.FindProperty("_bagButton").objectReferenceValue,Is.Not.Null);
-                Assert.That(fields.FindProperty("_settingsButton").objectReferenceValue,Is.Not.Null,header.name);
-                Assert.That(fields.FindProperty("_ownsSettingsAction").boolValue,Is.True,header.name+" must own its commerce settings action.");
-                var crystal=(Text)fields.FindProperty("_crystalBalance").objectReferenceValue;Assert.That(crystal==null||!crystal.transform.parent.gameObject.activeSelf,Is.True);
+                var fields = new SerializedObject(header);
+                Assert.That(fields.FindProperty("_commerceHost").objectReferenceValue, Is.SameAs(host), header.name);
+                Assert.That(fields.FindProperty("_ownsSettingsAction").boolValue, Is.True, header.name);
+                foreach (string action in new[] { "_shopButton", "_settingsButton", "_avatarButton" })
+                {
+                    var button = fields.FindProperty(action).objectReferenceValue as Button;
+                    Assert.That(button != null && button.gameObject.activeSelf && button.interactable, Is.True, header.name + "/" + action);
+                }
+                var bag = fields.FindProperty("_bagButton").objectReferenceValue as Button;
+                Assert.That(bag, Is.Not.Null, header.name);
+                Assert.That(bag.gameObject.activeSelf, Is.EqualTo(bag.transform.parent != header.transform), header.name);
+
+                var coin = fields.FindProperty("_coinBalance").objectReferenceValue as Text;
+                var crystal = fields.FindProperty("_crystalBalance").objectReferenceValue as Text;
+                Assert.That(coin, Is.Not.Null, header.name);
+                Assert.That(crystal, Is.Not.Null, header.name);
+                var coinWallet = (RectTransform)coin.transform.parent;
+                var crystalWallet = (RectTransform)crystal.transform.parent;
+                Assert.That(crystalWallet, Is.Not.SameAs(coinWallet), header.name);
+                foreach (var balance in new[] { coin, crystal })
+                {
+                    Assert.That(balance.enabled && balance.gameObject.activeSelf && balance.transform.parent.gameObject.activeSelf, Is.True, balance.name);
+                    var wallet = (RectTransform)balance.transform.parent;
+                    Assert.That(wallet.parent, Is.SameAs(header.transform), balance.name);
+                    Assert.That(wallet.anchorMin.y, Is.EqualTo(CelestialHeader.SharedWalletBand.x).Within(.001f), balance.name);
+                    Assert.That(wallet.anchorMax.y, Is.EqualTo(CelestialHeader.SharedWalletBand.y).Within(.001f), balance.name);
+                    Assert.That(wallet.anchorMax.x, Is.GreaterThan(wallet.anchorMin.x), balance.name);
+                }
+                Assert.That(coinWallet.anchorMax.x, Is.LessThan(crystalWallet.anchorMin.x), header.name);
             }
         }
         [Test] public void StarterHasNoVisibleBackControl()
         {
             var scene=EditorSceneManager.OpenScene(Root+"/Scenes/Starter Selection/Starter Selection.unity");var screen=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<ChoiceSelectionScreen>(true)).Single();var back=(Button)new SerializedObject(screen).FindProperty("_backButton").objectReferenceValue;Assert.That(back==null||!back.gameObject.activeSelf,Is.True);
         }
-        [Test] public void CodexKeepsPublicWildEntriesInTwoColumnsWithCompactSearchFilterAndBack()
+        [Test]
+        public void CodexKeepsTwoColumnsWithCompactFiltersAndVisibleDockNavigation()
         {
-            var scene=EditorSceneManager.OpenScene(Root+"/Scenes/Home/Home.unity");var codex=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();codex.Open(_session,"leafkit",null);codex.ApplyLayout();
-            int familyCount=Aevareth.Editor.ElementalWorldContent.ReadProductionMonsters().Count(family=>family.kind==MonsterKind.Wild&&!family.retired);Assert.That(codex.ResultCount,Is.EqualTo(familyCount));var cards=codex.GetComponentsInChildren<MonsterCodexCard>().ToArray();Assert.That(cards.Length,Is.EqualTo(familyCount));
-            var first=(RectTransform)cards[0].transform;var second=(RectTransform)cards[1].transform;var third=(RectTransform)cards[2].transform;
-            Assert.That(second.anchoredPosition.x,Is.GreaterThan(first.anchoredPosition.x));Assert.That(second.anchoredPosition.y,Is.EqualTo(first.anchoredPosition.y));Assert.That(third.anchoredPosition.y,Is.LessThan(first.anchoredPosition.y));
-            var fields=new SerializedObject(codex);
-            bool Visible(string field)=>((Component)fields.FindProperty(field).objectReferenceValue).gameObject.activeInHierarchy;
-            foreach(string field in new[]{"_close","_search","_filterToggle"})Assert.That(Visible(field),Is.True,field);
-            foreach(string field in new[]{"_clear","_element","_discovery"})Assert.That(Visible(field),Is.False,field+" appears only while filtering.");
-            codex.Close();
+            var scene = EditorSceneManager.OpenScene(Root + "/Scenes/Home/Home.unity");
+            var codex = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+            int dismissals = 0;
+            codex.Open(_session, "leafkit", () => dismissals++);
+            codex.ApplyLayout();
+
+            int familyCount = Aevareth.Editor.ElementalWorldContent.ReadProductionMonsters()
+                .Count(family => family.kind == MonsterKind.Wild && !family.retired);
+            Assert.That(codex.ResultCount, Is.EqualTo(familyCount));
+            var cards = codex.GetComponentsInChildren<MonsterCodexCard>();
+            Assert.That(cards, Has.Length.EqualTo(familyCount));
+            var first = (RectTransform)cards[0].transform;
+            var second = (RectTransform)cards[1].transform;
+            var third = (RectTransform)cards[2].transform;
+            Assert.That(second.anchoredPosition.x, Is.GreaterThan(first.anchoredPosition.x));
+            Assert.That(second.anchoredPosition.y, Is.EqualTo(first.anchoredPosition.y));
+            Assert.That(third.anchoredPosition.y, Is.LessThan(first.anchoredPosition.y));
+
+            var fields = new SerializedObject(codex);
+            bool Visible(string field) => ((Component)fields.FindProperty(field).objectReferenceValue).gameObject.activeInHierarchy;
+            foreach (string field in new[] { "_search", "_filterToggle" })
+                Assert.That(Visible(field), Is.True, field);
+            foreach (string field in new[] { "_clear", "_element", "_discovery" })
+                Assert.That(Visible(field), Is.False, field + " appears only while filtering.");
+            Assert.That(Visible("_close"), Is.False, "The library uses the dock for touch navigation.");
+            Assert.That(((Button)fields.FindProperty("_detailBack").objectReferenceValue).gameObject.activeSelf, Is.True,
+                "The shared detail page keeps its own Back button.");
+            var dock = codex.LibraryRoot.GetComponentsInChildren<CelestialNavigation>().Single();
+            var dockFields = new SerializedObject(dock);
+            Assert.That(dockFields.FindProperty("_ownsActions").boolValue, Is.True);
+            Assert.That(dockFields.FindProperty("_codex").objectReferenceValue, Is.SameAs(codex));
+            var homeButton = dockFields.FindProperty("_buttons").GetArrayElementAtIndex(0).objectReferenceValue as Button;
+            Assert.That(homeButton != null && homeButton.name == "Codex HomeButton" && homeButton.gameObject.activeInHierarchy &&
+                homeButton.IsInteractable(), Is.True, "The Home destination is available in the open library.");
+
+            codex.OnCancel(new BaseEventData(EventSystem.current));
+            Assert.That(codex.IsOpen, Is.False);
+            Assert.That(dismissals, Is.EqualTo(1), "Cancel invokes the owning screen's close callback once.");
         }
     }
 }
