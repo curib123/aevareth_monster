@@ -72,10 +72,28 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(rules.CampaignCoins(chapter, NodeTrigger.Boss), Is.EqualTo(40 + 8 * (chapter - 1)));
             }
             foreach (var map in RealmAdventureCatalog.Load().Worlds.Where(map => !map.IsEndless))
-                foreach (var node in map.Nodes.Where(node => CampaignLevels.IsCampaignBattle(node) &&
+                foreach (var node in map.Nodes.Where(node => CampaignLevels.IsCampaignBattle(node) && node.Id != map.GuardianChallengeNodeId &&
                     (node.Trigger == NodeTrigger.Wild && !(map.Id == "verdant-reach" && node.Id == "wild-meadow") ||
                      !node.IsStory && !node.Id.StartsWith("adv-", StringComparison.Ordinal))))
                     Assert.That(node.RewardCoins, Is.EqualTo(rules.CampaignCoins(CampaignLevels.Chapter(map), node.Trigger)), map.Id + "/" + node.Id);
+        }
+
+        [Test]
+        public void GuardianFirstClearCoinsRiseWithEveryChapter()
+        {
+            var rules = GameBalance.Current;
+            var catalog = RealmAdventureCatalog.Load();
+            Assert.That(rules.CampaignGuardianCoins(1), Is.EqualTo(250), "Chapter one keeps its retained payoff, the price of a companion.");
+            int previous = 0;
+            foreach (var map in catalog.Worlds.Where(world => !world.IsEndless))
+            {
+                int chapter = CampaignLevels.Chapter(map, catalog);
+                int coins = map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId).RewardCoins;
+                Assert.That(coins, Is.EqualTo(rules.CampaignGuardianCoins(chapter)), map.Id);
+                Assert.That(coins, Is.GreaterThan(previous), map.Id + " must pay more than the Guardian before it.");
+                Assert.That(coins, Is.GreaterThan(rules.CampaignCoins(chapter, NodeTrigger.Boss)), map.Id + ": a first clear pays more than a rematch.");
+                previous = coins;
+            }
         }
     }
 }

@@ -160,6 +160,8 @@ namespace Aevareth.Adventure
         public int MaxItemStack=99;
         [Header("One-time rewards")]
         public int GuardianPrismReward=1, LanternTonicReward=1, LanternVialReward=1;
+        [Tooltip("Coins added to the boss rate on a world Guardian's first clear: 250 at chapter one, the price of a companion.")]
+        [Min(0)] public int GuardianFirstClearBonusCoins=210;
         [Tooltip("Crystals granted once for the lanterns-beacon-restored story milestone.")]
         public int LanternCrystalReward=5;
         [Tooltip("Coin rewards for 10, 25, 50, 75, 100, 125, 150 companions and the complete active collection.")]
@@ -207,6 +209,7 @@ namespace Aevareth.Adventure
             CampaignWildCoinStep>=0&&CampaignWildCoinStep<=100&&CampaignTrainerCoinStep>=CampaignWildCoinStep&&CampaignTrainerCoinStep<=100&&CampaignBossCoinStep>=CampaignTrainerCoinStep&&CampaignBossCoinStep<=100&&
             AegisElixirPrice>0&&AegisElixirPrice<=1000&&
             GuardianPrismReward>=0&&GuardianPrismReward<=1000&&LanternTonicReward>=0&&LanternTonicReward<=1000&&LanternVialReward>=0&&LanternVialReward<=1000&&
+            GuardianFirstClearBonusCoins>=0&&GuardianFirstClearBonusCoins<=100000&&
             LanternCrystalReward>=0&&LanternCrystalReward<=1000&&
             ValidCodexRewards(CodexRewardCoins,int.MaxValue)&&ValidCodexRewards(CodexRewardPrisms,1000)&&ValidCodexRewards(CodexRewardCrystals,1000)&&
             ChampionChallengeCrystalReward>=0&&ChampionChallengeCrystalReward<=1000&&LegendaryChallengeCrystalReward>=ChampionChallengeCrystalReward&&LegendaryChallengeCrystalReward<=1000&&
@@ -276,6 +279,10 @@ namespace Aevareth.Adventure
             int step = trigger == NodeTrigger.Boss ? CampaignBossCoinStep : trigger == NodeTrigger.Trainer ? CampaignTrainerCoinStep : CampaignWildCoinStep;
             return (int)Math.Min(int.MaxValue, coins + (long)world * step);
         }
+
+        /// <summary>A chapter's Guardian first clear: the boss rate plus the one-time bonus, so a later Guardian never pays less than an earlier one.</summary>
+        public int CampaignGuardianCoins(int chapter) =>
+            (int)Math.Min(int.MaxValue, (long)CampaignCoins(chapter, NodeTrigger.Boss) + GuardianFirstClearBonusCoins);
         public GameplayPopulation CampaignPopulationFor(int chapter, MapDefinition map)
         {
             if (map == null || chapter < 1) throw new ArgumentException("A population budget needs its map and Atlas chapter.");

@@ -93,10 +93,12 @@ namespace Aevareth.Adventure
                 }
                 // Keep the tutorial's zero payout and authored story duels; ordinary wilds and standalone sites use the chapter rate.
                 bool tutorialWild = map.Id == "verdant-reach" && node.Id == "wild-meadow";
-                if (node.Trigger == NodeTrigger.Wild && !tutorialWild ||
+                // A world's Guardian first clear follows its own rising schedule, whether or not its story authored the payout.
+                bool guardian = node.Id == map.GuardianChallengeNodeId;
+                if (guardian || node.Trigger == NodeTrigger.Wild && !tutorialWild ||
                     !node.IsStory && !node.Id.StartsWith("adv-", StringComparison.Ordinal) || node.Trigger == NodeTrigger.Boss && node.RewardCoins == 0)
                 {
-                    int coins = GameBalance.Current.CampaignCoins(chapter, node.Trigger);
+                    int coins = guardian ? GameBalance.Current.CampaignGuardianCoins(chapter) : GameBalance.Current.CampaignCoins(chapter, node.Trigger);
                     if (node.RewardCoins != coins) { node.RewardCoins = coins; changed = true; }
                 }
             }

@@ -407,7 +407,7 @@ MonoBehaviour:
     PracticeReserve: 0
     RespawnPolicy: 0
     RespawnCooldownSeconds: 0
-    RewardCoins: 216
+    RewardCoins: 426
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}

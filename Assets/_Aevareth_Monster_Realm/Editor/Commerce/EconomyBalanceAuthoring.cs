@@ -29,6 +29,7 @@ namespace Aevareth.Editor
             fields.FindProperty("CampaignWildCoinStep").intValue = 2;
             fields.FindProperty("CampaignTrainerCoinStep").intValue = 4;
             fields.FindProperty("CampaignBossCoinStep").intValue = 8;
+            fields.FindProperty("GuardianFirstClearBonusCoins").intValue = 210;
             fields.FindProperty("MaxItemStack").intValue = MaxItemStack;
             fields.ApplyModifiedPropertiesWithoutUndo();
             if (!balance.IsValid) throw new InvalidOperationException("The rebalanced game balance is invalid.");

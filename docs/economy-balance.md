@@ -21,7 +21,8 @@ below (it never touches older item prices, icons, one-time rewards or saves).
 | Ordinary campaign wild battle | `12 + 2 × (chapter - 1)` | 12 at chapter one, 58 at chapter 24; first wins and repeats |
 | Ordinary campaign trainer battle | `22 + 4 × (chapter - 1)` | 22 at chapter one, 114 at chapter 24; first wins and repeats |
 | Campaign boss repeat | `40 + 8 × (chapter - 1)` | 40 at chapter one, 224 at chapter 24; new standalone bosses also use this first-clear rate |
-| Authored story trainer/boss first clears, tutorial, chests, quests | retained | Existing receipts prevent paying a one-time reward again |
+| World Guardian first clear | `250 + 8 × (chapter - 1)` | The boss rate plus `GuardianFirstClearBonusCoins` (210), paid once: 250 at chapter one (a companion's price), 434 at chapter 24. Every Guardian pays more than the one before it and more than its rematch |
+| Authored story trainer first clears, tutorial, chests, quests | retained | Existing receipts prevent paying a one-time reward again |
 | Codex milestones | 100 / 250 / 500 / 750 / 1,000 / 1,500 / 2,000 / 3,000 | 10 / 25 / 50 / 75 / 100 / 125 / 150 / complete active collection; original three claims retain their IDs |
 | Daily and weekly rewards | see `docs/daily-weekly-rewards.md` | about 330 coins of value in a perfect week |
 
