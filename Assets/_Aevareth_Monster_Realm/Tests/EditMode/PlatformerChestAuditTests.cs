@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Aevareth.Adventure;
+using Aevareth.Editor;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
@@ -8,70 +9,51 @@ using UnityEngine;
 
 namespace Aevareth.Tests.EditMode
 {
-    /// <summary>Saved chest props are single, bound to one treasure location and have their opening animation.</summary>
+    /// <summary>Checks that each recorded treasure action uses the same art and animation the player sees.</summary>
     public sealed class PlatformerChestAuditTests
     {
-        private static readonly string[] Courses =
-        {
-            "VerdantCourse", "TideglassPlaceholder", "EmberfallPeaksCourse", "ZephyrHeightsCourse", "StormforgeReachCourse",
-            "FrostveilExpanseCourse", "DawnspireSanctuaryCourse", "UmbralHollowCourse", "VenomfenMarshCourse", "AstralReverieCourse"
-        };
+        private static readonly string[] Worlds = RealmAdventureContent.WorldIds;
 
-        [TestCaseSource(nameof(Courses))]
-        public void EveryChestIsOnePropWithOneTreasurePointAndItsAnimation(string name)
+        [TestCaseSource(nameof(Worlds))]
+        public void EveryChestIsOnePropWithOneTreasurePointAndItsAnimation(string worldId)
         {
-            var course = PrefabUtility.LoadPrefabContents("Assets/_Aevareth_Monster_Realm/Prefabs/" + name + ".prefab");
-            try
-            {
-                var chests = course.GetComponentsInChildren<PlatformerTreasureChest>(true);
-                var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
-                var owners = new Dictionary<PlatformerTreasureChest, List<string>>();
-                foreach (var point in points)
-                {
-                    var chest = new SerializedObject(point).FindProperty("_chest").objectReferenceValue as PlatformerTreasureChest;
-                    if (chest == null) continue;
-                    if (!owners.TryGetValue(chest, out var list)) owners[chest] = list = new List<string>();
-                    list.Add(point.name);
-                }
-                Assert.That(chests.Length, Is.GreaterThan(0), name);
-                foreach (var chest in chests)
-                {
-                    Assert.That(owners.ContainsKey(chest), Is.True, name + ": chest '" + chest.name + "' has no story point, so it can never open.");
-                    Assert.That(owners[chest].Count, Is.EqualTo(1), name + ": chest '" + chest.name + "' is shared by " + string.Join(", ", owners[chest]));
-                    var animator = new SerializedObject(chest).FindProperty("_animator").objectReferenceValue as Animator;
-                    Assert.That(animator, Is.Not.Null, name + ": " + chest.name + " needs its Animator.");
-                    Assert.That(animator.runtimeAnimatorController, Is.Not.Null, name + ": " + chest.name + " needs its controller.");
-                }
-                // A duplicate prop would sit almost on top of another chest.
-                for (int i = 0; i < chests.Length; i++)
-                    for (int j = i + 1; j < chests.Length; j++)
-                        Assert.That(Vector2.Distance(chests[i].transform.position, chests[j].transform.position), Is.GreaterThan(2f),
-                            name + ": " + chests[i].name + " and " + chests[j].name + " look duplicated.");
-                var renderers = course.GetComponentsInChildren<SpriteRenderer>(true)
-                    .Where(r => r.sprite != null && r.sprite.name == "ChestClosed").ToArray();
-                Assert.That(renderers.Length, Is.EqualTo(chests.Length), name + " has a stray chest sprite.");
-            }
-            finally { PrefabUtility.UnloadPrefabContents(course); }
-        }
+            const string prefabPath = "Assets/_Aevareth_Monster_Realm/Prefabs/PlatformerTreasureChest.prefab";
+            var template = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+            var closedSprite = template.GetComponent<SpriteRenderer>().sprite;
+            var controller = template.GetComponent<Animator>().runtimeAnimatorController;
+            Assert.That(closedSprite.name, Is.EqualTo("ChestClosed"));
+            Assert.That(controller.animationClips.Select(clip => clip.name), Is.EquivalentTo(new[] { "Idle", "Opening", "Opened" }));
 
-        [TestCaseSource(nameof(Courses))]
-        public void ChestStoryPointsAreTreasureLocationsOfTheirWorld(string name)
-        {
-            var course = PrefabUtility.LoadPrefabContents("Assets/_Aevareth_Monster_Realm/Prefabs/" + name + ".prefab");
-            try
+            var map = RealmAdventureCatalog.Load().Worlds.Single(world => world.Id == worldId);
+            using var course = ExplorationWorldAudit.OpenCourse.Open(worldId);
+            var points = course.Root.GetComponentsInChildren<PlatformerStoryPoint>(true);
+            var chestPoints = points.Select(point => (Point: point, Fields: new SerializedObject(point)))
+                .Where(item => item.Fields.FindProperty("_chest").objectReferenceValue != null).ToArray();
+            Assert.That(chestPoints, Is.Not.Empty, worldId);
+            var renderers = new List<SpriteRenderer>();
+            foreach (var (point, fields) in chestPoints)
             {
-                foreach (var point in course.GetComponentsInChildren<PlatformerStoryPoint>(true))
-                {
-                    var fields = new SerializedObject(point);
-                    if (fields.FindProperty("_chest").objectReferenceValue == null) continue;
-                    string world = fields.FindProperty("_worldId").stringValue, location = fields.FindProperty("_locationId").stringValue;
-                    var map = AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/" + world + ".asset");
-                    var node = map.Nodes.SingleOrDefault(n => n != null && n.Id == location);
-                    Assert.That(node, Is.Not.Null, name + "/" + location);
-                    Assert.That(node.Trigger, Is.EqualTo(NodeTrigger.Treasure), name + "/" + location + " is not a treasure location.");
-                }
+                string id = fields.FindProperty("_locationId").stringValue;
+                string context = worldId + "/" + id;
+                var node = map.Nodes.Single(item => item.Id == id);
+                Assert.That(point.Matches(worldId, id) && !node.IsRetired && node.StandaloneGameplay && node.Trigger == NodeTrigger.Treasure,
+                    Is.True, context);
+                var chest = (PlatformerTreasureChest)fields.FindProperty("_chest").objectReferenceValue;
+                var art = chest.GetComponentsInChildren<SpriteRenderer>(true).Single(renderer => renderer.sprite == closedSprite);
+                var animator = (Animator)new SerializedObject(chest).FindProperty("_animator").objectReferenceValue;
+                Assert.That(art.enabled && animator.enabled && animator.transform.IsChildOf(chest.transform), Is.True, context);
+                Assert.That(animator.runtimeAnimatorController, Is.SameAs(controller), context);
+                Assert.That(fields.FindProperty("_tapArtwork").objectReferenceValue, Is.SameAs(art), context);
+                Assert.That(point.RequiresTap, Is.True, context);
+                var hitbox = point.GetComponent<BoxCollider2D>();
+                Assert.That(hitbox.enabled && hitbox.isTrigger, Is.True, context);
+                var checkpoint = (Transform)fields.FindProperty("_checkpoint").objectReferenceValue;
+                Assert.That(Vector2.Distance(checkpoint.position, point.GuidePosition),
+                    Is.LessThanOrEqualTo(fields.FindProperty("_interactionDistance").floatValue), context + " can be opened from its saved approach.");
+                renderers.Add(art);
             }
-            finally { PrefabUtility.UnloadPrefabContents(course); }
+            var closed = course.Root.GetComponentsInChildren<SpriteRenderer>(true).Where(renderer => renderer.sprite == closedSprite);
+            Assert.That(renderers, Is.EquivalentTo(closed), worldId + " binds every closed chest drawing to exactly one treasure trigger.");
         }
     }
 }

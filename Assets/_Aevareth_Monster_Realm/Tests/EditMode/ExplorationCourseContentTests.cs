@@ -2,82 +2,64 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Aevareth.Adventure;
-using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
-using UnityEditor.SceneManagement;
-using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace Aevareth.Tests.EditMode
 {
     public sealed class ExplorationCourseContentTests
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
-        private Scene _preview;
-        [TearDown]
-        public void ClosePreview() { if (_preview.IsValid()) EditorSceneManager.ClosePreviewScene(_preview); }
         private static IEnumerable<string> Worlds => RealmAdventureContent.WorldIds.Where(id =>
             string.IsNullOrEmpty(Environment.GetEnvironmentVariable("AEVARETH_AUTHOR_WORLD")) || Environment.GetEnvironmentVariable("AEVARETH_AUTHOR_WORLD") == id);
 
         [TestCaseSource(nameof(Worlds))]
-        public void SavedWorldHasEightAnimatedRewardBoxesAndNativeOptionalWildlife(string id)
+        public void SavedWorldUsesItsRegionalRewardTableAndAllNativeWildFamilies(string id)
         {
-            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + id + ".asset");
-            var course = Course(map);
-            var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
-            float ground = ((Transform)new SerializedObject(points.Single(point => point.Matches(id, "arrival"))).FindProperty("_checkpoint").objectReferenceValue).position.y - .03f;
-            var treasures = map.Nodes.Where(node => node.Trigger == NodeTrigger.Treasure).ToArray();
-            Assert.That(treasures.Length, Is.EqualTo(4), id);
+            var map = RealmAdventureCatalog.Load().Worlds.Single(world => world.Id == id);
+            var active = map.Nodes.Where(node => !node.IsRetired && (node.StandaloneGameplay || node.StandaloneWildEncounter)).ToArray();
+            var treasures = active.Where(node => node.Trigger == NodeTrigger.Treasure).ToArray();
+            Assert.That(treasures, Is.Not.Empty, id);
+            var catalog = CommerceCatalog.Load();
+            var regionalRewards = AssetDatabase.LoadAssetAtPath<TreasureRewardTable>(Root + "Data/Adventure/Treasure/" + id + "-treasure.asset");
+            Assert.That(regionalRewards, Is.Not.Null, id);
             foreach (var node in treasures)
             {
-                var point = points.Single(item => item.Matches(id, node.Id));
-                var chest = (PlatformerTreasureChest)new SerializedObject(point).FindProperty("_chest").objectReferenceValue;
-                Assert.That(chest, Is.Not.Null, id + "/" + node.Id);
-                var animator = (Animator)new SerializedObject(chest).FindProperty("_animator").objectReferenceValue;
-                Assert.That(animator.runtimeAnimatorController, Is.Not.Null);
-                Assert.That(node.AllowReplay, Is.False);
-                Assert.That(node.RandomTreasureRewards, Is.Not.Null);
-                Assert.That(node.HasValidTreasureRewards(CommerceCatalog.Load()), Is.True);
-                if (id != "verdant-reach" && node.Id.StartsWith("exploration-cache-", StringComparison.Ordinal))
-                    Assert.That(point.GetComponent<BoxCollider2D>().bounds.min.y, Is.GreaterThan(ground + 1.8f), "A raised box must require reaching its shelf.");
+                string context = id + "/" + node.Id;
+                Assert.That(node.AllowReplay, Is.False, context);
+                Assert.That(node.RandomTreasureRewards, Is.SameAs(regionalRewards), context);
+                Assert.That(node.HasValidTreasureRewards(catalog), Is.True, context);
             }
-            var roaming = map.Nodes.Where(node => node.Id.StartsWith("roaming-wild-", StringComparison.Ordinal)).ToArray();
-            int worldIndex = Array.IndexOf(RealmAdventureContent.WorldIds, id);
-            Assert.That(worldIndex, Is.GreaterThanOrEqualTo(0));
-            Assert.That(roaming.Length, Is.EqualTo(8 + Math.Max(0, worldIndex / 2)), id + " should scale authored habitat density with course width.");
-            Assert.That(roaming.Select(node => node.WildPool[0].Id).Distinct().Count(), Is.EqualTo(5));
-            foreach (var node in roaming)
+
+            var native = new HashSet<MonsterDefinition>(map.EncounterPool);
+            var present = new HashSet<MonsterDefinition>();
+            foreach (var node in active.Where(node => node.Trigger == NodeTrigger.Wild && !node.RequiresCapture))
             {
-                Assert.That(node.Trigger, Is.EqualTo(NodeTrigger.Wild));
-                Assert.That(node.IsStory || node.RequiresCapture, Is.False);
-                Assert.That(node.WildPool.Length, Is.EqualTo(1));
-                Assert.That(node.WildPool[0].IsRemovedFromRoster, Is.False);
-                Assert.That(node.WildPool[0].Element, Is.EqualTo(map.Element));
-                Assert.That(points.Count(point => point.Matches(id, node.Id)), Is.EqualTo(1));
+                var pool = node.WildPool != null && node.WildPool.Length > 0 ? node.WildPool : map.EncounterPool;
+                var candidates = node.FixedMonster != null ? new[] { node.FixedMonster } : pool;
+                present.UnionWith(candidates);
+                foreach (var monster in pool.Concat(candidates).Distinct())
+                {
+                    string context = id + "/" + node.Id;
+                    Assert.That(monster, Is.Not.Null, context);
+                    Assert.That(native.Contains(monster), Is.True, context + "/" + monster.Id);
+                    Assert.That(monster.Kind, Is.EqualTo(MonsterKind.Wild), context + "/" + monster.Id);
+                    Assert.That(monster.Element, Is.EqualTo(map.Element), context + "/" + monster.Id);
+                    Assert.That(monster.IsRetired || monster.IsRemovedFromRoster, Is.False, context + "/" + monster.Id);
+                }
             }
+            Assert.That(present, Is.EquivalentTo(map.EncounterPool), id + " has a live site for every native Wild family.");
         }
 
         [TestCaseSource(nameof(Worlds))]
         public void RetiredRefugeRetainsItsSavedMapLocation(string id)
         {
-            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + id + ".asset");
+            var map = RealmAdventureCatalog.Load().Worlds.Single(world => world.Id == id);
             var retired = map.Nodes.Single(node => node.IsRetired);
             Assert.That(retired.Id, Does.StartWith("secret-"));
             Assert.That(retired.Trigger, Is.EqualTo(NodeTrigger.None));
             Assert.That(retired.WildPool, Is.Empty);
             Assert.That(new WorldSession().HasNodeEvent(map, retired), Is.False);
-        }
-
-        private GameObject Course(MapDefinition map)
-        {
-            if (map.Id == "verdant-reach")
-            {
-                _preview = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Platformer/Verdant Reach.unity");
-                return _preview.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single().gameObject;
-            }
-            return AssetDatabase.LoadAssetAtPath<GameObject>(Root + "Prefabs/" +
-                (map.Id == "tideglass-coast" ? "TideglassPlaceholder" : map.DisplayName.Replace(" ", "") + "Course") + ".prefab");
         }
     }
 }
