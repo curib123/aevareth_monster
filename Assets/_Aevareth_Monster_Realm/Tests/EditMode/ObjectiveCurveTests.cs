@@ -80,6 +80,24 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void TheLastStepLeavesAWalkableLegToTheGuardian()
+        {
+            var sites = new[]
+            {
+                Site("guide", ObjectiveStepKind.Npc, 30f), Site("wild", ObjectiveStepKind.Wild, 136f),
+                Site("trainer-behind", ObjectiveStepKind.Trainer, 97.5f), Site("trainer-ahead", ObjectiveStepKind.Trainer, 200f)
+            };
+            var route = ObjectiveStepPlanner.Plan(ObjectiveStepPlanner.Kinds(4, Pattern), new[] { false, false, true }, sites, 8f, false, 140f, 242f);
+            Assert.That(route.Last().Site.Id, Is.EqualTo("trainer-ahead"),
+                "Doubling back to 97.5 would leave 144.5 units to the Guardian; the other trainer leaves 42.");
+            Assert.That(Math.Abs(242f - route.Last().Site.X), Is.LessThanOrEqualTo(140f));
+
+            var only = ObjectiveStepPlanner.Plan(new[] { ObjectiveStepKind.Trainer }, new[] { false },
+                new[] { Site("far", ObjectiveStepKind.Trainer, 90f) }, 8f, false, 140f, 242f);
+            Assert.That(only[0].Site.Id, Is.EqualTo("far"), "With no site inside the budget the step still takes the best one.");
+        }
+
+        [Test]
         public void ASiteJustBehindThePlayerIsNotATurnAndALongTripIsAvoided()
         {
             var kinds = new[] { ObjectiveStepKind.Npc, ObjectiveStepKind.Wild };
@@ -195,6 +213,7 @@ namespace Aevareth.Tests.EditMode
                         position = x;
                     }
                     Assert.That(tooLong, Is.LessThanOrEqualTo(1), map.Id + ": at most one leg may pass the budget.");
+                    Assert.That(Math.Abs(guardian - position), Is.LessThanOrEqualTo(maxLeg), map.Id + ": the last objective stays within the budget of its Guardian.");
                 }
                 finally { EditorSceneManager.ClosePreviewScene(scene); }
             }

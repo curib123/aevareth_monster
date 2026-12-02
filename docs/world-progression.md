@@ -153,6 +153,11 @@ Objective Curve` writes it into the world stories in a closed batch Editor with
 `AEVARETH_TEST_SESSION`; `AEVARETH_AUTHOR_WORLD` limits the worlds. It keeps Optional
 and Hidden objectives and every existing objective ID, so saved receipts stay valid,
 and it opens a world's campaign Divine site only after its last step and its Guardian.
+
+The walk from the last step to the Guardian stays within `MaxStepLegUnits` too: the planner ranks a last-step site that
+leaves more than the budget after every other. `Plan Guardian Legs` logs each world's last walk (`GUARDIAN_LEG`, `LONG` over
+the budget), and `Author Guardian Legs` moves a site that is over it to the nearest free grounded spot that keeps that walk and
+the walk to it within the budget. Run both like the objective curve, in a closed batch Editor with `AEVARETH_TEST_SESSION`.
 Run `Author Campaign Gameplay Population` first: the route needs Guide sites and,
 where the course has a west wing, sites behind arrival.
 

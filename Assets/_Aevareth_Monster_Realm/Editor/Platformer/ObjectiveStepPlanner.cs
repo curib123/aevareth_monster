@@ -63,7 +63,8 @@ namespace Aevareth.Editor
         /// Picks one site per step. Step i is due that far along the road to the Guardian: going on takes the site nearest its
         /// due point; doubling back takes the nearest site in the wing behind arrival, or on a strip one about a third of a leg
         /// behind the player. A site inside the leg budget in the wanted direction wins, then one inside it the other way, then
-        /// the nearest over budget. Fails when a kind has no site left. <paramref name="allowed"/> can reserve early steps for chosen sites.
+        /// the nearest over budget. The last step also needs a site within the leg budget of the Guardian whenever one exists.
+        /// Fails when a kind has no site left. <paramref name="allowed"/> can reserve early steps for chosen sites.
         /// </summary>
         public static PlannedStep[] Plan(ObjectiveStepKind[] kinds, bool[] backward, IReadOnlyList<StepSite> sites,
             float hubX, bool hasWing, float maxLeg, float guardianX, Func<int, StepSite, bool> allowed = null)
@@ -86,7 +87,7 @@ namespace Aevareth.Editor
 
                 // Lower is better: wanted direction inside the budget, the other way inside it, then a site that is neither
                 // ahead nor behind (inside the slack, or too close to count as a turn), then anything over the budget.
-                (int Tier, float Metric) Score(StepSite site)
+                (int Tier, float Metric) Rank(StepSite site)
                 {
                     float leg = Math.Abs(site.X - from);
                     bool back = hasWing ? site.X < hubX - HubSlack : site.X < from - Math.Max(TurnSlack, MinBackUnits);
@@ -95,6 +96,14 @@ namespace Aevareth.Editor
                     bool within = inside(leg, back);
                     if (!within) return (back == wantBack ? 3 : 4, leg);
                     return (back == wantBack ? 0 : 1, back ? (hasWing ? leg : Math.Abs(leg - BackShare * maxLeg)) : Math.Abs(site.X - due));
+                }
+
+                // The walk from the last step to the Guardian counts too: a site that leaves more than the budget ranks after every other.
+                bool last = index == kinds.Length - 1;
+                (int Tier, float Metric) Score(StepSite site)
+                {
+                    var (tier, metric) = Rank(site);
+                    return (last && Math.Abs(guardianX - site.X) > maxLeg ? tier + 10 : tier, metric);
                 }
                 var chosen = ofKind.OrderBy(site => Score(site).Tier).ThenBy(site => Score(site).Metric)
                     .ThenBy(site => site.Id, StringComparer.Ordinal).First();

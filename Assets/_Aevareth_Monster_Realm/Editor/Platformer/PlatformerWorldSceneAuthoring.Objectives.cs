@@ -85,6 +85,85 @@ namespace Aevareth.Editor
             }
         }
 
+        [MenuItem("Tools/Aevareth/Platformer/Plan Guardian Legs")]
+        public static void PlanGuardianLegs() => VisitGuardianLegs(false);
+
+        [MenuItem("Tools/Aevareth/Platformer/Author Guardian Legs")]
+        public static void AuthorGuardianLegs() => VisitGuardianLegs(true);
+
+        /// <summary>
+        /// Keeps the walk from each world's last Main objective to its Guardian within Game Balance's step budget. A site over it moves
+        /// to the nearest free grounded spot that leaves both that walk and the walk to it within the budget; ids, bindings and
+        /// objectives are kept. Without <paramref name="save"/> it only logs each walk. AEVARETH_AUTHOR_WORLD limits the worlds.
+        /// </summary>
+        private static void VisitGuardianLegs(bool save)
+        {
+            RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || PrefabStageUtility.GetCurrentPrefabStage() != null)
+                throw new InvalidOperationException("Use a clean batch Editor with an explicit AEVARETH_TEST_SESSION.");
+            var catalog = RealmAdventureCatalog.Load();
+            if (catalog == null || EditorUtility.IsDirty(catalog)) throw new InvalidOperationException("The saved campaign catalog is required.");
+            var selected = (Environment.GetEnvironmentVariable("AEVARETH_AUTHOR_WORLD") ?? string.Empty)
+                .Split(new[] { ',', ';', ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            var ids = catalog.Worlds.Where(map => map != null && !map.IsEndless && (selected.Length == 0 || selected.Contains(map.Id)))
+                .Select(map => map.Id).ToArray();
+            if (ids.Length == 0 || selected.Any(id => !ids.Contains(id))) throw new InvalidOperationException("Select registered campaign worlds.");
+
+            float budget = GameBalance.Current.MaxStepLegUnits;
+            var backups = new Dictionary<string, byte[]>(StringComparer.Ordinal);
+            try
+            {
+                foreach (var course in ReadPopulationCourses(ids))
+                {
+                    var map = course.Map;
+                    bool opened = false;
+                    var scene = save ? OpenPopulationScene(course.ScenePath, out opened) : EditorSceneManager.OpenPreviewScene(course.ScenePath);
+                    try
+                    {
+                        var view = FindPopulationCourseView(scene, course);
+                        var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
+                        var main = catalog.WorldStories.Single(item => item != null && item.WorldId == map.Id).GameplayObjectives
+                            .Where(objective => objective.Kind == GameplayObjectiveKind.Main).ToArray();
+                        string siteId = main.Last().Requirements.All.Single().Key;
+                        float guardian = CourseSiteX(view, map, points, map.GuardianChallengeNodeId), x = CourseSiteX(view, map, points, siteId);
+                        float before = main.Length > 1 ? CourseSiteX(view, map, points, main[main.Length - 2].Requirements.All.Single().Key)
+                            : CourseHubX(view, map, points);
+                        float leg = Math.Abs(guardian - x);
+                        Debug.Log("GUARDIAN_LEG world=" + map.Id + " site=" + siteId + " x=" + x.ToString("F1") + " guardian=" + guardian.ToString("F1") +
+                            " leg=" + leg.ToString("F1") + (leg > budget ? " LONG" : string.Empty));
+                        if (leg <= budget || !save) continue;
+
+                        var spots = GroundedPopulationCandidates(view, map, points, out _, out _)
+                            .Where(spot => spot.x <= guardian && guardian - spot.x <= budget && Math.Abs(spot.x - before) <= budget)
+                            .OrderBy(spot => Math.Abs(spot.x - x)).ToArray();
+                        if (spots.Length == 0)
+                            throw new InvalidOperationException("No free ground keeps " + siteId + " within the budget of the Guardian in " + map.Id + ".");
+                        backups[course.ScenePath] = System.IO.File.ReadAllBytes(course.ScenePath);
+                        MoveCourseLocation(view, map, points, siteId, spots[0]);
+                        EditorSceneManager.MarkSceneDirty(scene);
+                        if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save " + map.Id + ".");
+                        Debug.Log("GUARDIAN_LEG_MOVED world=" + map.Id + " site=" + siteId + " from=" + x.ToString("F1") + " to=" + spots[0].x.ToString("F1"));
+                    }
+                    finally
+                    {
+                        if (!save) EditorSceneManager.ClosePreviewScene(scene);
+                        else if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true);
+                    }
+                }
+            }
+            catch
+            {
+                foreach (var backup in backups)
+                {
+                    var loaded = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(backup.Key);
+                    if (loaded.IsValid() && loaded.isLoaded) EditorSceneManager.CloseScene(loaded, true);
+                    System.IO.File.WriteAllBytes(backup.Key, backup.Value);
+                    AssetDatabase.ImportAsset(backup.Key, PopulationReloadOptions);
+                }
+                throw;
+            }
+        }
+
         private static ObjectiveRoute PlanObjectiveRoute(PlatformerAdventureView view, MapDefinition map, int chapter)
         {
             var balance = GameBalance.Current;
