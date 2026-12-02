@@ -269,6 +269,8 @@ namespace Aevareth.UI
             Rect visible = new Rect(0, 0, 1, 1);
             for (int i = 0; i < Mathf.Min(_sprites.Length, _visibleRects.Length); i++)
                 if (_sprites[i] == sprite) { visible = _visibleRects[i]; break; }
+            if (sprite != null && MonsterStageSizing.Load() is MonsterStageSizing sizing)
+                visible = sizing.VisibleBounds(sprite, visible);
             if (_heroSleepZzz != null)
             {
                 Vector2 anchor = new Vector2(Mathf.Clamp01(visible.xMax), Mathf.Clamp01(visible.yMax));

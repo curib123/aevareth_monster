@@ -198,7 +198,7 @@ namespace Aevareth.Tests.EditMode
             if (!retain) directory = Path.Combine(Path.GetTempPath(), "aevareth-sleep-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(directory);
             var render = Type.GetType("Aevareth.Editor.StartupSceneBuilder, Aevareth.Editor").GetMethod("RenderPreview", BindingFlags.Static | BindingFlags.NonPublic);
-            var cases = new[] { ("leafkit", 1, true), ("flampio", 3, false), ("aquafin", 5, true), ("duskmink", 2, false), ("oakwarden", 1, true) };
+            var cases = new[] { ("leafkit", 1, true), ("flampio", 3, false), ("aquafin", 5, true), ("duskmink", 2, false), ("bloomhart", 1, true) };
             try
             {
                 foreach (var (id, stage, front) in cases)

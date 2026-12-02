@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Collections.Generic;
+using System.Reflection;
 using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
@@ -94,6 +95,10 @@ namespace Aevareth.Tests.EditMode
             var panel = (MonsterCardPanel)new SerializedObject(card).FindProperty("_panel").objectReferenceValue;
             var owners = new List<UnityEngine.Object> { hub, panel };
             owners.AddRange(_canvas.GetComponentsInChildren<SanctuaryScreen>(true));
+            var theme = CommerceUiTheme.Load();
+            var sizing = MonsterStageSizing.Load();
+            Assert.That(theme, Is.Not.Null);
+            Assert.That(sizing, Is.Not.Null);
             foreach (var owner in owners)
             {
                 var fields = new SerializedObject(owner);
@@ -108,11 +113,37 @@ namespace Aevareth.Tests.EditMode
                 }
                 foreach (var sprite in expected)
                 {
-                    Assert.That(authored.ContainsKey(sprite), Is.True, owner.name + ": " + sprite.name);
-                    Assert.That(authored[sprite].width, Is.GreaterThan(0));
-                    Assert.That(authored[sprite].height, Is.GreaterThan(0));
+                    string context = owner.name + ": " + AssetDatabase.GetAssetPath(sprite);
+                    if (!authored.TryGetValue(sprite, out Rect rect))
+                    {
+                        Assert.That(sizing.TryGetForm(sprite, out _), Is.True, context);
+                        Assert.That(theme.TryVisibleBounds(sprite, out rect), Is.True, context);
+                    }
+                    Assert.That(rect.width, Is.GreaterThan(0), context);
+                    Assert.That(rect.height, Is.GreaterThan(0), context);
                 }
             }
+        }
+
+        [Test] public void HomeSleepAnchorAndRevealUseTheSameFramingAsThePortrait()
+        {
+            var hub = _canvas.GetComponent<HomeHubScreen>();
+            var fields = new SerializedObject(hub);
+            var hero = (Image)fields.FindProperty("_hero").objectReferenceValue;
+            var text = (Text)fields.FindProperty("_heroSleepZzz").objectReferenceValue;
+            var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
+                "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/bloomhart.asset");
+            hero.sprite = monster.EvolutionBack.Last();
+            Assert.That(hero.sprite, Is.Not.Null);
+            var full = new Rect(0, 0, 1, 1);
+            Rect visible = MonsterStageSizing.Load().VisibleBounds(hero.sprite, full);
+            Assert.That(visible, Is.Not.EqualTo(full));
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            typeof(HomeHubScreen).GetMethod("ApplyHeroLayout", flags).Invoke(hub, null);
+            Vector2 head = new Vector2(Mathf.Clamp01(visible.xMax), Mathf.Clamp01(visible.yMax));
+            Assert.That(text.rectTransform.anchorMin, Is.EqualTo(head));
+            Assert.That(text.rectTransform.anchorMax, Is.EqualTo(head));
+            Assert.That(typeof(HomeHubScreen).GetField("_heroVisible", flags).GetValue(hub), Is.EqualTo(visible));
         }
     }
 }
