@@ -26,22 +26,51 @@ The evidence below records the revision and environment for each check.
 | --- | --- | --- |
 | Full EditMode baseline | Unity 6000.5.6f1 graphics batch at `d4b3b63c7`: 4,544 cases, 4,164 passed, 372 failed, 5 inconclusive, 3 skipped. The test phase took 2,041 s. 356 non-passes match the [November 30 list](docs/known-failing-editmode-20261130.txt) and 24 are absent from it | The receipt predates candidate fixes. Local evidence in `Logs/BetaReadiness-20261202/edit-baseline.xml` and `edit-baseline-summary.json` |
 | Source preflights | Four Python/JVM validation commands passed. Sprite audit unit tests passed 9/9. Android import checks passed for 300 atlas sprites and 319 UI sprites | Six other host commands require .NET 8 packs unavailable in the installed .NET 10 SDK. Windows Application Control also denied an attempted host fixture launch |
-| Focused EditMode and PlayMode runs | 2026-12-02, EditMode: saved-course art against battle form (24 worlds), Eclipse route balance, Guardian coin schedule, Guardian walking budget, course residency. PlayMode: the final-course flow and the portal swap pass | Targeted, not a suite. Five other multi-world PlayMode tests fail on checkpoint, camera and landing positions, with identical numbers when this session's changes are reverted |
-| Android build | Historical release-package `e4c017d60`: 804,871,757 bytes, 32 scenes, ARM64 IL2CPP, portrait, SDK 26–36, debug certificate. SDK inspection verified signature and 16 KiB ZIP alignment. Earlier isolated playtest packages measured 555 MB on 2026-11-11 and 768 MB on 2026-11-30. [Unity setup](docs/claude-unity-setup.md) | Historical content and distinct build settings. Candidate APK validation remains open |
-| Android size | ASTC 5×5 monster atlas pass, see [APK size](docs/android-apk-size.md) | Theoretical atlas saving, not a measured package size |
-| Balance | Seeded simulations: the Verdant opening ([starter balance](docs/starter-balance.md)) and the Eclipse Eternum route ([gameplay balance](docs/gameplay-balance.md)) | A bot with no items, not human play |
+| Focused EditMode | 311/312 in the first candidate batch. Asset references 2/2, all course bindings 132/132, save journal 21/21, companion progression 52/52. Guarded follow-ups passed the loading and trainer assertions (24/24), accepted old Guardian saves and calibration (9/9), and the authored Psionic map (37/37). Portal rendering produced 33 frames | Full candidate regression remains open |
+| Focused PlayMode | Guarded runs passed title Continue after a failed save, the 25-map Origin Atlas loop, camera checks, Convergence entry and Home continuation. The final-course passage and first Origin convergence passed before the Psionic retune | The current Verdant guided journey and post-retune final-course receipts remain open |
+| Android build | Candidate `3704f2b3d`: `build/Android/GodMon-beta-20261202.apk`, 32 scenes, ARM64 IL2CPP, portrait, SDK min 26 and target 36, debug certificate. Build phase took 773 s with zero errors and five warnings. Archive CRC, 16 KiB alignment, signature, manifest permissions, and DEX definitions for Unity Ads and the private save picker passed | Build-only APK. Physical startup, delivery, picker behavior and device performance remain deferred |
+| Android size | Candidate 805,206,643 bytes. Earlier release package `e4c017d60`: 804,871,757 bytes. The 334,886-byte difference compares different package identities and source revisions. [APK size](docs/android-apk-size.md) | The project has no current numeric package-size cap |
+| Balance | 2,232 seeded campaign battles with zero stalls and 36 Origin Champion trials. The Psionic retune gave the prepared level-95 native party 39/64 and 45/64 wins against the two required trainers and 35/64 against the Guardian. The mixed-element party won all 64 per fight. [Combat and Origin figures](docs/gameplay-balance.md) · [Saved course figure](docs/exploration-pacing-audit.md) | Other roster and preparation bands still show outliers. Continuous campaign play, human progression and measured spending remain open |
 | Advertising | The saved Android release config enables live ads with Unity Ads. Mock and SDK test setup are documented in [Unity Ads integration](docs/UNITY_ADS_SETUP.md) | Device delivery, dashboard behavior and ad fill are deferred |
 
 The baseline includes three opt-in portal capture skips. One skill dry-run setup observed malformed temporary helper metadata when
 candidate source edits landed near the end of the baseline. The helper metadata was corrected before the repair run. The baseline
-log records no assembly reload after the test phase began. The dry-run case needs a fresh receipt.
+log records no assembly reload after the test phase began. The dry-run case passed in the guarded follow-up.
+
+The initial Unity batches invoked the Android module's automatic ADB server stop at shutdown. The guarded batches disable
+both Android External Tools cleanup preferences before launch and restore their original values on exit. The guarded EditMode
+and PlayMode receipts and the current Android build record no device-tool log activity. No phone or emulator was connected,
+installed to, or launched.
+[Batch setup](docs/claude-unity-setup.md)
+
+Candidate APK SHA-256 is `10bd794f4517115ca4689f9117b7667e7e025d0b1d4434f4b219149605bbf373`.
+In `Logs/BetaReadiness-20261202/`, the `GodMon-beta-20261202` log, launch and exit records, JSON build receipt and
+`apk-current-verification/` record build provenance and offline checks. The isolated package is `com.aevareth.monster.adventure.test`.
+The build restored all tracked project and package settings and removed its generated test resources.
+
+The cleanup removed 621 dead prefab override rows from nine saved courses, reducing their serialized size by 116,512 bytes.
+Native bindings passed and a deletion-only comparison preserved every other row. The 74 cases that reuse the read-only Atlas
+paths took 67.08 s in the full baseline and 17.97 s in the focused run. Editor load differed between those runs.
+Four independent host checks measured 6.16 s serial versus 2.64 s with three workers, taking the median of three runs per mode.
+
+In the graphics-enabled Origin Atlas PlayMode route, 25 arrivals measured 2.72 s median and 3.38 s p95. Unity allocated memory
+at those samples ranged from 1.69 to 1.86 GB. This measures an Editor journey with preloaded campaign receipts on the host.
+
+## Implemented fixes
+
+| Severity | Change | Verified behavior |
+| --- | --- | --- |
+| Major | Commit journal recovery and title Continue | A recoverable storage failure preserves the previous save, ordinary action rejections leave Continue available, and a committed journal can be cleaned up without rolling back progress |
+| Major | Legacy evolution replay and accepted Guardian fights | A saved evolution reveal survives migration. An accepted solo Guardian battle retains its team and pays once after reopening. New battles use the authored team |
+| Major | Psionic Crystal Nexus difficulty | Lowered the two mandatory trainer stat budgets and strengthened the Guardian. Two prepared party profiles can win each required fight in seeded tests |
+| Major | Isolated Android ad mode | Adventure, full-cheat, skill-test and advertising-test package IDs use test delivery, respecting the applicable network-test setting |
+| Minor | Recovery framing and course fixtures | Home recovery uses the shared portrait bounds. Native tests cover both camera approaches, fullscreen loading, inventory inspection, and all authored courses |
 
 ## Release blockers
 
 | Priority | Blocker | Required evidence or action |
 | --- | --- | --- |
 | P0 | 380 EditMode baseline non-passes and known multi-world PlayMode failures | Resolve current behavior regressions and reconcile stale contracts from the exploration reset, skill curation and balance changes. Re-run full native regression on the candidate |
-| P0 | Current candidate APK | Build the isolated package and inspect the manifest, SDKs, permissions, architecture, CRC, signing and alignment with Android SDK build tools. Record bytes and compare like-for-like packages |
 | P1 | No human playthrough | Play the opening and one full world on a device. The opening's EXP depends on successful recruitment, party choice, stat allocation and recovery, see [starter balance](docs/starter-balance.md) |
 | P1 | Exploration pacing debt | Course widths, route lengths and populations do not rise evenly across the 24 chapters. Decide the direction in the [exploration pacing audit](docs/exploration-pacing-audit.md) |
 
