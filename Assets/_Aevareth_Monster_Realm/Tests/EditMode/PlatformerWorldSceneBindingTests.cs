@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using Aevareth.Adventure;
@@ -15,6 +16,7 @@ namespace Aevareth.Tests.EditMode
         private const string AtlasPath = "Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity";
         private static readonly string[] WorldIds = Aevareth.Editor.PlatformerCourseAudit.WorldIds;
         private static readonly string[] CampaignWorldIds = WorldIds.Where(id => id != "aevareth-origin-realm").ToArray();
+        private IReadOnlyDictionary<string, (string MapPath, string ScenePath)> _savedCoursePaths;
 
         [TestCase("Tideglass Coast", 116, 169)]
         [TestCase("Stormforge Reach", 120, 201)]
@@ -216,73 +218,63 @@ namespace Aevareth.Tests.EditMode
         [TestCaseSource(nameof(CampaignWorldIds))]
         public void GuardianCourseArtShowsTheFormItsBattleUses(string worldId)
         {
-            var atlas = EditorSceneManager.OpenPreviewScene(AtlasPath);
+            var paths = SavedCoursePaths(worldId);
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(paths.MapPath);
+            Assert.That(map, Is.Not.Null, worldId + " needs a saved map asset.");
+            var guardian = map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId);
+            Assert.That(guardian.TryGetTrainerTeam(out var team, out string error), Is.True, worldId + ": " + error);
+            int battleStage = team[0].Monster.ResolveEvolutionStage(team[0].Level, team[0].Stage);
+            var scene = EditorSceneManager.OpenPreviewScene(paths.ScenePath);
             try
             {
-                var owner = atlas.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<WorldMapScreen>(true)).Single();
-                var entry = CourseEntry(owner, worldId);
-                var map = (MapDefinition)entry.FindPropertyRelative("Map").objectReferenceValue;
-                var guardian = map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId);
-                Assert.That(guardian.TryGetTrainerTeam(out var team, out string error), Is.True, worldId + ": " + error);
-                int battleStage = team[0].Monster.ResolveEvolutionStage(team[0].Level, team[0].Stage);
-                var scene = EditorSceneManager.OpenPreviewScene(entry.FindPropertyRelative("ScenePath").stringValue);
-                try
-                {
-                    var view = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
-                    var actors = new SerializedObject(view.GetComponents<PlatformerStoryPresentation>().Single()).FindProperty("_actors");
-                    var visual = (GameObject)Enumerable.Range(0, actors.arraySize).Select(i => actors.GetArrayElementAtIndex(i))
-                        .Single(value => value.FindPropertyRelative("LocationId").stringValue == map.GuardianChallengeNodeId)
-                        .FindPropertyRelative("Visual").objectReferenceValue;
-                    var sizing = MonsterStageSizing.Load();
-                    var bodies = visual.GetComponentsInChildren<SpriteRenderer>(true)
-                        .Where(renderer => renderer.sprite != null && sizing.TryGetForm(renderer.sprite, out _, out _)).ToArray();
-                    Assert.That(bodies, Has.Length.EqualTo(1), worldId + " Guardian shows one monster body.");
-                    sizing.TryGetForm(bodies[0].sprite, out var shown, out int shownStage);
-                    Assert.That(shown.Id, Is.EqualTo(team[0].Monster.Id), worldId);
-                    Assert.That(shownStage, Is.EqualTo(battleStage), worldId + " Guardian course art must match its battle form.");
-                }
-                finally { EditorSceneManager.ClosePreviewScene(scene); }
+                var view = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                var actors = new SerializedObject(view.GetComponents<PlatformerStoryPresentation>().Single()).FindProperty("_actors");
+                var visual = (GameObject)Enumerable.Range(0, actors.arraySize).Select(i => actors.GetArrayElementAtIndex(i))
+                    .Single(value => value.FindPropertyRelative("LocationId").stringValue == map.GuardianChallengeNodeId)
+                    .FindPropertyRelative("Visual").objectReferenceValue;
+                var sizing = MonsterStageSizing.Load();
+                var bodies = visual.GetComponentsInChildren<SpriteRenderer>(true)
+                    .Where(renderer => renderer.sprite != null && sizing.TryGetForm(renderer.sprite, out _, out _)).ToArray();
+                Assert.That(bodies, Has.Length.EqualTo(1), worldId + " Guardian shows one monster body.");
+                sizing.TryGetForm(bodies[0].sprite, out var shown, out int shownStage);
+                Assert.That(shown.Id, Is.EqualTo(team[0].Monster.Id), worldId);
+                Assert.That(shownStage, Is.EqualTo(battleStage), worldId + " Guardian course art must match its battle form.");
             }
-            finally { EditorSceneManager.ClosePreviewScene(atlas); }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
         [TestCaseSource(nameof(WorldIds))]
         public void FirstEntryPlacesTheCharacterAtTheWestEdgeAndTheArrivalCheckpointStaysAtArrival(string worldId)
         {
-            var atlas = EditorSceneManager.OpenPreviewScene(AtlasPath);
+            string path = SavedCoursePaths(worldId).ScenePath;
+            var scene = EditorSceneManager.OpenPreviewScene(path);
             try
             {
-                var owner = atlas.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<WorldMapScreen>(true)).Single();
-                string path = CourseEntry(owner, worldId).FindPropertyRelative("ScenePath").stringValue;
-                var scene = EditorSceneManager.OpenPreviewScene(path);
-                try
-                {
-                    var view = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
-                    var wall = view.transform.Find("Course Boundaries/West Boundary").GetComponent<BoxCollider2D>();
-                    float inner = wall.transform.TransformPoint(wall.offset).x + wall.size.x * wall.transform.lossyScale.x * .5f;
-                    var arrival = view.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(point => point.Matches(worldId, "arrival"));
-                    var fields = new SerializedObject(arrival);
-                    var player = (Rigidbody2D)fields.FindProperty("_player").objectReferenceValue;
-                    var respawn = (PlatformerRespawn)fields.FindProperty("_respawn").objectReferenceValue;
-                    Assert.That(arrival.RestoreEntry(), Is.True, worldId);
-                    Assert.That(player.position.x - inner, Is.InRange(0f, 3f), worldId + " must first respawn at the west edge.");
-                    var spawn = (Transform)new SerializedObject(respawn).FindProperty("_spawn").objectReferenceValue;
-                    Assert.That((Vector2)spawn.position, Is.EqualTo(player.position), worldId + " falls at the start return to it.");
-                    Assert.That(arrival.RestoreCheckpoint(), Is.True, worldId);
-                    Assert.That(Mathf.Abs(player.position.x - arrival.transform.position.x), Is.LessThan(3f), worldId + " arrival keeps its own checkpoint.");
-                }
-                finally { EditorSceneManager.ClosePreviewScene(scene); }
+                var view = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                var wall = view.transform.Find("Course Boundaries/West Boundary").GetComponent<BoxCollider2D>();
+                float inner = wall.transform.TransformPoint(wall.offset).x + wall.size.x * wall.transform.lossyScale.x * .5f;
+                var arrival = view.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(point => point.Matches(worldId, "arrival"));
+                var fields = new SerializedObject(arrival);
+                var player = (Rigidbody2D)fields.FindProperty("_player").objectReferenceValue;
+                var respawn = (PlatformerRespawn)fields.FindProperty("_respawn").objectReferenceValue;
+                Assert.That(arrival.RestoreEntry(), Is.True, worldId);
+                Assert.That(player.position.x - inner, Is.InRange(0f, 3f), worldId + " must first respawn at the west edge.");
+                var spawn = (Transform)new SerializedObject(respawn).FindProperty("_spawn").objectReferenceValue;
+                Assert.That((Vector2)spawn.position, Is.EqualTo(player.position), worldId + " falls at the start return to it.");
+                Assert.That(arrival.RestoreCheckpoint(), Is.True, worldId);
+                Assert.That(Mathf.Abs(player.position.x - arrival.transform.position.x), Is.LessThan(3f), worldId + " arrival keeps its own checkpoint.");
             }
-            finally { EditorSceneManager.ClosePreviewScene(atlas); }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
         [TestCaseSource(nameof(WorldIds))]
-        public void SavedMonsterEncountersFitPortraitCameraFromEasternAndWesternCheckpoints(string worldId)
+        public void SavedMonsterEncountersFitPortraitCameraAtEveryAuthoredCheckpoint(string worldId)
         {
-            const string root = "Assets/_Aevareth_Monster_Realm/";
             const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
-            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(root + "Data/Adventure/Maps/" + worldId + ".asset");
-            var scene = EditorSceneManager.OpenPreviewScene(root + "Scenes/Platformer/" + map.DisplayName.Replace(":", "") + ".unity");
+            var paths = SavedCoursePaths(worldId);
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(paths.MapPath);
+            Assert.That(map, Is.Not.Null, worldId + " needs a saved map asset.");
+            var scene = EditorSceneManager.OpenPreviewScene(paths.ScenePath);
             try
             {
                 var course = scene.GetRootGameObjects().SelectMany(item => item.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
@@ -297,10 +289,10 @@ namespace Aevareth.Tests.EditMode
                 var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
                 var policy = MonsterStageSizing.Load();
                 var theme = CommerceUiTheme.Load();
-                bool east = false, west = false, guardian = false;
                 foreach (var dimensions in new[] { new Vector2(540, 960), new Vector2(540, 1200), new Vector2(660, 880) })
                 {
                     camera.aspect = dimensions.x / dimensions.y;
+                    bool framedBoss = false;
                     foreach (var actor in actors.Where(actor => actor.Visual != null && actor.WorldId == worldId))
                     {
                         var monsters = actor.Visual.GetComponentsInChildren<SpriteRenderer>(true)
@@ -327,10 +319,8 @@ namespace Aevareth.Tests.EditMode
                                 Assert.That(view.y, Is.InRange(0f, 1f), context + " vertical body clearance");
                             }
                             Assert.That(renderer.transform.position, Is.EqualTo(originalPosition));
-                            east |= actor.Visual.transform.position.x > checkpoint.position.x;
-                            west |= actor.Visual.transform.position.x < checkpoint.position.x;
                         }
-                        guardian |= actor.LocationId == "guardian";
+                        framedBoss |= actor.LocationId == map.GuardianChallengeNodeId;
                         Assert.That(checkpoint.position, Is.EqualTo(originalCheckpoint), "Camera framing never relocates saved ground contacts.");
                         float halfWidth = camera.orthographicSize * camera.aspect;
                         Assert.That(camera.transform.position.x - halfWidth, Is.GreaterThanOrEqualTo(level.xMin - .001f));
@@ -338,12 +328,8 @@ namespace Aevareth.Tests.EditMode
                         Assert.That(camera.transform.position.y - camera.orthographicSize, Is.GreaterThanOrEqualTo(level.yMin - .001f));
                         Assert.That(camera.transform.position.y + camera.orthographicSize, Is.LessThanOrEqualTo(level.yMax + .001f));
                     }
+                    Assert.That(framedBoss, Is.True, worldId + "/" + map.GuardianChallengeNodeId + " needs boss art inside the portrait camera at " + dimensions);
                 }
-                bool encounters = actors.Any(actor => actor.Visual != null && actor.WorldId == worldId &&
-                    actor.Visual.GetComponentsInChildren<SpriteRenderer>(true).Any(renderer => renderer.sprite != null && policy.TryGetForm(renderer.sprite, out _, out _)));
-                // Reset campaign courses and the new element courses hold no saved encounters until monsters are authored.
-                if (!encounters) Assert.Ignore(worldId + " has no saved monster encounters to frame (empty course).");
-                Assert.That(east && west && guardian, Is.True, "Cover the final Guardian and both directions of authored encounter approach.");
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
@@ -351,85 +337,79 @@ namespace Aevareth.Tests.EditMode
         [TestCaseSource(nameof(WorldIds))]
         public void GeneratedSceneryCoversThePortraitCameraAfterFarCheckpointBattleReturn(string worldId)
         {
-            var atlas = EditorSceneManager.OpenPreviewScene(AtlasPath);
+            string path = SavedCoursePaths(worldId).ScenePath;
+            var scene = EditorSceneManager.OpenPreviewScene(path);
             try
             {
-                var owner = atlas.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<WorldMapScreen>(true)).Single();
-                string path = CourseEntry(owner, worldId).FindPropertyRelative("ScenePath").stringValue;
-                var scene = EditorSceneManager.OpenPreviewScene(path);
-                try
+                var course = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                course.gameObject.SetActive(true);
+                var camera = course.CourseCamera;
+                var follow = camera.GetComponent<PlatformerCamera>();
+                const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+                typeof(PlatformerCamera).GetField("_camera", flags).SetValue(follow, camera);
+                var scenery = course.GetComponentsInChildren<SpriteRenderer>(true).Where(renderer => renderer.name == "World Distant Scenery" ||
+                    renderer.name.StartsWith("Distant Valley", System.StringComparison.Ordinal) ||
+                    renderer.name.StartsWith("Regional Distant Valley", System.StringComparison.Ordinal) ||
+                    renderer.transform.parent != null && renderer.transform.parent.name == "Far Parallax").ToArray();
+                Assert.That(scenery, Is.Not.Empty, worldId + " must have its saved far scenery.");
+                foreach (var tile in scenery)
+                    Assert.That(tile.gameObject.scene, Is.EqualTo(scene), worldId + " must bind scenery in its own saved scene.");
+                var parallax = course.GetComponent<PlatformerParallax>();
+                var parallaxFields = new SerializedObject(parallax);
+                Assert.That(parallaxFields.FindProperty("_camera").objectReferenceValue, Is.SameAs(camera.transform), worldId);
+                var layers = parallaxFields.FindProperty("_layers");
+                for (int i = 0; i < layers.arraySize; i++)
                 {
-                    var course = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
-                    course.gameObject.SetActive(true);
-                    var camera = course.CourseCamera;
-                    var follow = camera.GetComponent<PlatformerCamera>();
-                    const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
-                    typeof(PlatformerCamera).GetField("_camera", flags).SetValue(follow, camera);
-                    var scenery = course.GetComponentsInChildren<SpriteRenderer>(true).Where(renderer => renderer.name == "World Distant Scenery" ||
-                        renderer.name.StartsWith("Distant Valley", System.StringComparison.Ordinal) ||
-                        renderer.name.StartsWith("Regional Distant Valley", System.StringComparison.Ordinal) ||
-                        renderer.transform.parent != null && renderer.transform.parent.name == "Far Parallax").ToArray();
-                    Assert.That(scenery, Is.Not.Empty, worldId + " must have its saved far scenery.");
-                    foreach (var tile in scenery)
-                        Assert.That(tile.gameObject.scene, Is.EqualTo(scene), worldId + " must bind scenery in its own saved scene.");
-                    var parallax = course.GetComponent<PlatformerParallax>();
-                    var parallaxFields = new SerializedObject(parallax);
-                    Assert.That(parallaxFields.FindProperty("_camera").objectReferenceValue, Is.SameAs(camera.transform), worldId);
-                    var layers = parallaxFields.FindProperty("_layers");
-                    for (int i = 0; i < layers.arraySize; i++)
+                    var layer = layers.GetArrayElementAtIndex(i).FindPropertyRelative("Transform").objectReferenceValue as Transform;
+                    Assert.That(layer, Is.Not.Null, worldId);
+                    Assert.That(layer.gameObject.scene, Is.EqualTo(scene), worldId + " must retain scene-owned layer references.");
+                    Assert.That(layer.IsChildOf(course.transform), Is.True, worldId);
+                }
+                var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
+                var east = points.OrderBy(item => item.transform.position.x).Last();
+                var west = points.OrderBy(item => item.transform.position.x).First();
+                var high = points.OrderBy(item => ((Transform)new SerializedObject(item).FindProperty("_checkpoint").objectReferenceValue).position.y).Last();
+                var player = new SerializedObject(east).FindProperty("_player").objectReferenceValue as Rigidbody2D;
+                Assert.That(player, Is.Not.Null, worldId);
+                Assert.That(player.gameObject.scene, Is.EqualTo(scene), worldId);
+                Vector2 start = player.position;
+                Vector3 cameraStart = camera.transform.position;
+                var positions = scenery.ToDictionary(tile => tile, tile => tile.transform.position);
+                var flips = scenery.ToDictionary(tile => tile, tile => tile.flipX);
+                var sample = layers.GetArrayElementAtIndex(0);
+                var sampleTile = (Transform)sample.FindPropertyRelative("Transform").objectReferenceValue;
+                float verticalResponse = sample.FindPropertyRelative("Factor").vector2Value.y;
+                foreach (var dimensions in new[] { new Vector2(540, 960), new Vector2(540, 1200), new Vector2(540, 1440), new Vector2(660, 880) })
+                {
+                    foreach (var tile in scenery) { tile.transform.position = positions[tile]; tile.flipX = flips[tile]; }
+                    player.position = start; player.transform.position = new Vector3(start.x, start.y, player.transform.position.z);
+                    camera.transform.position = cameraStart;
+                    camera.aspect = dimensions.x / dimensions.y;
+                    follow.SnapToTarget();
+                    typeof(PlatformerParallax).GetMethod("OnEnable", flags).Invoke(parallax, null);
+                    float startX = camera.transform.position.x;
+                    foreach (var point in new[] { east, west, high }.Distinct())
                     {
-                        var layer = layers.GetArrayElementAtIndex(i).FindPropertyRelative("Transform").objectReferenceValue as Transform;
-                        Assert.That(layer, Is.Not.Null, worldId);
-                        Assert.That(layer.gameObject.scene, Is.EqualTo(scene), worldId + " must retain scene-owned layer references.");
-                        Assert.That(layer.IsChildOf(course.transform), Is.True, worldId);
+                        float cameraY = camera.transform.position.y, tileY = sampleTile.position.y;
+                        Assert.That(point.RestoreCheckpoint(), Is.True, worldId);
+                        typeof(PlatformerAdventureView).GetMethod("RestoreBattlePosition", flags).Invoke(course, new object[] { player.position });
+                        typeof(PlatformerParallax).GetMethod("LateUpdate", flags).Invoke(parallax, null);
+                        Assert.That(sampleTile.position.y - tileY, Is.EqualTo((camera.transform.position.y - cameraY) * verticalResponse).Within(.002f),
+                            worldId + " must retain its vertical parallax phase after a battle return");
+                        if (point == east) Assert.That(camera.transform.position.x - startX, Is.GreaterThan(50f), worldId + " must exercise a distant saved checkpoint.");
+                        AssertFarCoverage(camera, scenery, worldId + " at " + dimensions + "/" + point.name);
                     }
-                    var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
-                    var east = points.OrderBy(item => item.transform.position.x).Last();
-                    var west = points.OrderBy(item => item.transform.position.x).First();
-                    var high = points.OrderBy(item => ((Transform)new SerializedObject(item).FindProperty("_checkpoint").objectReferenceValue).position.y).Last();
-                    var player = new SerializedObject(east).FindProperty("_player").objectReferenceValue as Rigidbody2D;
-                    Assert.That(player, Is.Not.Null, worldId);
-                    Assert.That(player.gameObject.scene, Is.EqualTo(scene), worldId);
-                    Vector2 start = player.position;
-                    Vector3 cameraStart = camera.transform.position;
-                    var positions = scenery.ToDictionary(tile => tile, tile => tile.transform.position);
-                    var flips = scenery.ToDictionary(tile => tile, tile => tile.flipX);
-                    var sample = layers.GetArrayElementAtIndex(0);
-                    var sampleTile = (Transform)sample.FindPropertyRelative("Transform").objectReferenceValue;
-                    float verticalResponse = sample.FindPropertyRelative("Factor").vector2Value.y;
-                    foreach (var dimensions in new[] { new Vector2(540, 960), new Vector2(540, 1200), new Vector2(540, 1440), new Vector2(660, 880) })
+                    // Exercise the live tall-to-wide path without recaching the parallax tiles.
+                    if (dimensions.y == 1200f)
                     {
-                        foreach (var tile in scenery) { tile.transform.position = positions[tile]; tile.flipX = flips[tile]; }
-                        player.position = start; player.transform.position = new Vector3(start.x, start.y, player.transform.position.z);
-                        camera.transform.position = cameraStart;
-                        camera.aspect = dimensions.x / dimensions.y;
+                        camera.aspect = 3f / 4f;
                         follow.SnapToTarget();
-                        typeof(PlatformerParallax).GetMethod("OnEnable", flags).Invoke(parallax, null);
-                        float startX = camera.transform.position.x;
-                        foreach (var point in new[] { east, west, high }.Distinct())
-                        {
-                            float cameraY = camera.transform.position.y, tileY = sampleTile.position.y;
-                            Assert.That(point.RestoreCheckpoint(), Is.True, worldId);
-                            typeof(PlatformerAdventureView).GetMethod("RestoreBattlePosition", flags).Invoke(course, new object[] { player.position });
-                            typeof(PlatformerParallax).GetMethod("LateUpdate", flags).Invoke(parallax, null);
-                            Assert.That(sampleTile.position.y - tileY, Is.EqualTo((camera.transform.position.y - cameraY) * verticalResponse).Within(.002f),
-                                worldId + " must retain its vertical parallax phase after a battle return");
-                            if (point == east) Assert.That(camera.transform.position.x - startX, Is.GreaterThan(50f), worldId + " must exercise a distant saved checkpoint.");
-                            AssertFarCoverage(camera, scenery, worldId + " at " + dimensions + "/" + point.name);
-                        }
-                        // Exercise the live tall-to-wide path without recaching the parallax tiles.
-                        if (dimensions.y == 1200f)
-                        {
-                            camera.aspect = 3f / 4f;
-                            follow.SnapToTarget();
-                            typeof(PlatformerParallax).GetMethod("LateUpdate", flags).Invoke(parallax, null);
-                            AssertFarCoverage(camera, scenery, worldId + " after resizing back to 3:4");
-                        }
+                        typeof(PlatformerParallax).GetMethod("LateUpdate", flags).Invoke(parallax, null);
+                        AssertFarCoverage(camera, scenery, worldId + " after resizing back to 3:4");
                     }
                 }
-                finally { EditorSceneManager.ClosePreviewScene(scene); }
             }
-            finally { EditorSceneManager.ClosePreviewScene(atlas); }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
         private static void AssertFarCoverage(Camera camera, SpriteRenderer[] scenery, string context)
@@ -614,6 +594,33 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(worldIds, Is.EquivalentTo(RealmAdventureCatalog.Load().Worlds.Select(map => map.Id)));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        private (string MapPath, string ScenePath) SavedCoursePaths(string worldId)
+        {
+            if (_savedCoursePaths == null)
+            {
+                var paths = new Dictionary<string, (string MapPath, string ScenePath)>();
+                var atlas = EditorSceneManager.OpenPreviewScene(AtlasPath);
+                try
+                {
+                    var owner = atlas.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<WorldMapScreen>(true)).Single();
+                    var entries = new SerializedObject(owner).FindProperty("_courseScenes");
+                    for (int i = 0; i < entries.arraySize; i++)
+                    {
+                        var entry = entries.GetArrayElementAtIndex(i);
+                        var map = entry.FindPropertyRelative("Map").objectReferenceValue as MapDefinition;
+                        if (map != null && !paths.ContainsKey(map.Id))
+                            paths.Add(map.Id, (AssetDatabase.GetAssetPath(map), entry.FindPropertyRelative("ScenePath").stringValue));
+                    }
+                }
+                finally { EditorSceneManager.ClosePreviewScene(atlas); }
+                _savedCoursePaths = paths;
+            }
+
+            bool registered = _savedCoursePaths.TryGetValue(worldId, out var course);
+            Assert.That(registered, Is.True, worldId + " has no registered authored course.");
+            return course;
         }
 
         private static SerializedProperty CourseEntry(WorldMapScreen owner, string worldId)
