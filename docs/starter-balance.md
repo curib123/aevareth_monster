@@ -56,11 +56,24 @@ allocated (35% offence, 25% defence, 10% critical, the rest HP):
 | half | 1 | 0 |
 | all | 8 | 40 |
 
-Aquafin and Flampio lose all 64 at every allocation. This policy is not a valid measure of the Guardian for them (one usable
-move, resisted by Land), so those rows show only that a solo Aquafin or Flampio is unproven. The Guardian is tuned for a
-prepared journey: recruited companions, every earned point allocated, and HP and skill uses restored. A player who recruits no
-one and leaves points unspent will not beat it with Leafkit. That is the opening's documented dependency, not a change in
-this pass.
+Aquafin and Flampio lost all 64 in those no-item trials. The current Guardian is Grass, which resists both Water and Fire
+under this game's matchup table. The typical prepared journey recruits companions, allocates the earned training points,
+and restores HP and skill uses before the fight.
+
+A paired December 2 source run used the current map's resolved Guardian stats, the production combat evaluator and a
+trained level-11 solo starter. The first chest's guaranteed coin floor plus the first Wild payout covers one Greater Vital
+Draught. All 768 battles ended within the turn cap.
+
+| Starter | Saved budget, no heal | Saved budget, one heal | Proposed budget, no heal | Proposed budget, one heal |
+| --- | ---: | ---: | ---: | ---: |
+| Leafkit | 40/64 | 64/64 | 64/64 | 64/64 |
+| Aquafin | 0/64 | 1/64 | 33/64 | 60/64 |
+| Flampio | 0/64 | 0/64 | 20/64 | 63/64 |
+
+The proposed Guardian budget is 85% HP, 75% offence and 85% defence. Winning medians with one heal available were 9, 13
+and 10 turns respectively. The source run uses prepared battle members and reads the authored map and monster settings. It does
+not replay shop, recovery, or course actions. A guarded native test exercising the real first-clear, training, purchase and save
+path is pending. The saved budget remains 100/90/90. Source receipt: `Logs/BetaReadiness-20261202/verdant-solo-host.log`.
 
 See [level scaling and objective guidance](level-scaling-objective-guidance.md)
 for the repair's validation status and the explicit Unity authoring step.
