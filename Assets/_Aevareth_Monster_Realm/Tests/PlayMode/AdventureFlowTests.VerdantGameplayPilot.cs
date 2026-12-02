@@ -32,6 +32,12 @@ namespace Aevareth.Tests.PlayMode
             var body = CampaignPlayerBody(motor);
             bool wasEnabled = motor.enabled, wasSimulated = body.simulated;
             const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
+            // Actor ranges read the player's Transform, which a non-simulated body does not move, so move both.
+            void Stand(Vector2 position)
+            {
+                body.position = position;
+                body.transform.position = new Vector3(position.x, position.y, body.transform.position.z);
+            }
             var direction = (RectTransform)typeof(PlatformerQuestGuide).GetField("_direction", fields).GetValue(guide);
             var fade = (CanvasGroup)typeof(PlatformerQuestGuide).GetField("_fade", fields).GetValue(guide);
             try
@@ -39,7 +45,7 @@ namespace Aevareth.Tests.PlayMode
                 // Inspect both sides without triggering the actor or moving the quest cursor.
                 motor.enabled = false;
                 body.simulated = false;
-                body.position = point.GuidePosition + Vector2.left * 6f;
+                Stand(point.GuidePosition + Vector2.left * 6f);
                 yield return WaitFor(() => guide.CurrentAim == PlatformerQuestGuide.Aim.Right &&
                     Vector3.Dot(direction.localRotation * Vector3.down, Vector3.right) > .99f,
                     "The down-pointing source artwork must visibly face right toward the objective.");
@@ -48,7 +54,7 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(guide.MarkedLocationId, Is.EqualTo(location));
                 Assert.That(fade.alpha, Is.GreaterThanOrEqualTo(.65f));
 
-                body.position = point.GuidePosition + Vector2.right * 6f;
+                Stand(point.GuidePosition + Vector2.right * 6f);
                 yield return WaitFor(() => guide.CurrentAim == PlatformerQuestGuide.Aim.Left &&
                     Vector3.Dot(direction.localRotation * Vector3.down, Vector3.left) > .99f,
                     "Passing the target must turn the arrow left, regardless of avatar facing.");
