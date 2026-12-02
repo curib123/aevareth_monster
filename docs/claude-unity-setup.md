@@ -114,6 +114,13 @@ AEVARETH_TEST_SESSION=<token> AEVARETH_PLAYTEST_APK=<new .apk> AEVARETH_PLAYTEST
 
 Write results and logs outside the repo root. `main` carries a known baseline of failing tests; compare by test name, not by "all green".
 Pass `--baseline docs/known-failing-editmode-20261130.txt` to label new and known nonpasses while retaining a nonzero exit status.
+
+For a session that prohibits ADB, turn off **Kill ADB server on exit** and **Kill external ADB instances** in
+Unity Preferences → External Tools → Android before launching the batch Editor. Keep those settings off through shutdown
+and restore their previous values after the run. Unity 6000.5.6f1 skips the startup USB scan in batch mode, but the installed
+Android module registers a separate shutdown callback even during desktop tests. Use build-only options for APK packaging.
+The Android device selection step returns before any device access when both `AutoRunPlayer` and `PatchPackage` are off.
+[Unity Android External Tools reference](https://docs.unity.com/en-us/engine/6000.5/manual/platform-specific/android/getting-started/sdksetup/external-tools-reference)
 The EditMode baseline (2026-11-30: 4,234 tests, 407 failed, 8 inconclusive) is listed by name in
 [known-failing-editmode-20261130.txt](known-failing-editmode-20261130.txt). The failures are old tests pinned to superseded content:
 the exploration reset ([exploration-reset.md](exploration-reset.md)), the promoted-only skill catalog (`BattleSkills.All` is 107, the
