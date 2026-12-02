@@ -9,6 +9,9 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
+#if UNITY_EDITOR
+using Unity.Profiling;
+#endif
 
 namespace Aevareth.Tests.PlayMode
 {
@@ -32,6 +35,9 @@ namespace Aevareth.Tests.PlayMode
                 "\",\"nodeId\":\"" + campaignLanding + "\"},{\"mapId\":\"" + remoteWorld.Id +
                 "\",\"nodeId\":\"" + remoteCampaignLanding + "\"}]}");
 
+#if UNITY_EDITOR
+            using var hostProfile = AtlasWarmCourseProfile.Open();
+#endif
             yield return OpenMap();
             var screen = CurrentMapScreen();
             var session = AppRoot.Instance.World;
@@ -66,6 +72,7 @@ namespace Aevareth.Tests.PlayMode
                 "The Origin entry supports the player.");
 #if UNITY_EDITOR
             RecordEndlessAtlasArrival(origin.Id, originDeparture);
+            if (hostProfile != null) yield return hostProfile.SampleCourse(origin.Id);
 #endif
             int runSeed = session.Progress.Endless.RunSeed;
             int depth = session.Progress.Endless.Depth;
@@ -119,6 +126,7 @@ namespace Aevareth.Tests.PlayMode
                 yield return WaitFor(() => motor.Grounded, destination.Id + " supports the player at its arrival.");
 #if UNITY_EDITOR
                 RecordEndlessAtlasArrival(destination.Id, departure);
+                if (hostProfile != null) yield return hostProfile.SampleCourse(destination.Id);
 #endif
                 previous = course;
             }
@@ -157,6 +165,9 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(reopened.Progress.Endless.Depth, Is.EqualTo(depth));
             Assert.That(reopened.Progress.HasStoryFlag("adventure-presentation/endless-welcome"), Is.True);
             Assert.That(reopened.Progress.HasStoryFlag("adventure-presentation/endless-atlas"), Is.True);
+#if UNITY_EDITOR
+            hostProfile?.Write();
+#endif
         }
 
         private IEnumerator AcknowledgeAdventureGuide(string receipt, string text)
@@ -176,6 +187,102 @@ namespace Aevareth.Tests.PlayMode
             TestContext.WriteLine($"ENDLESS_ATLAS_ARRIVAL world={worldId} " +
                 $"editorSeconds={Time.realtimeSinceStartupAsDouble - departure:F3} " +
                 $"unityAllocatedBytes={UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()}");
+        }
+
+        private sealed class AtlasWarmCourseProfile : System.IDisposable
+        {
+            private const double SettleSeconds = .5;
+            private const double SampleSeconds = 1.0;
+
+            private struct Frame
+            {
+                public string World;
+                public float Milliseconds;
+                public long GcBytes, DrawCalls, UnityAllocatedBytes;
+            }
+
+            private readonly string _path;
+            private readonly Frame[] _frames = new Frame[65_536];
+            private ProfilerRecorder _gcBytes, _drawCalls;
+            private int _count, _dropped;
+
+            private AtlasWarmCourseProfile(string path)
+            {
+                _path = path;
+                _gcBytes = StartCounter(ProfilerCategory.Memory, "GC Allocated In Frame");
+                _drawCalls = StartCounter(ProfilerCategory.Render, "Draw Calls Count");
+            }
+
+            public static AtlasWarmCourseProfile Open()
+            {
+                string directory = System.Environment.GetEnvironmentVariable("AEVARETH_ATLAS_HOST_PROFILE_DIR");
+                if (string.IsNullOrWhiteSpace(directory)) return null;
+                ValidationSession.RequireSafeStorage();
+                Assert.That(JourneySavePaths.IsTestSession, Is.True);
+                Assert.That(SystemInfo.graphicsDeviceType, Is.Not.EqualTo(UnityEngine.Rendering.GraphicsDeviceType.Null));
+                directory = Path.GetFullPath(directory).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+                string assets = Path.GetFullPath(Application.dataPath) + Path.DirectorySeparatorChar;
+                Assert.That((directory + Path.DirectorySeparatorChar).StartsWith(assets, System.StringComparison.OrdinalIgnoreCase),
+                    Is.False, "Host profiling output must stay outside Assets.");
+                string session = System.Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION");
+                Directory.CreateDirectory(directory);
+                return new AtlasWarmCourseProfile(Path.Combine(directory, "atlas-warm-" + session + ".tsv"));
+            }
+
+            public IEnumerator SampleCourse(string worldId)
+            {
+                double settlingUntil = Time.realtimeSinceStartupAsDouble + SettleSeconds;
+                while (Time.realtimeSinceStartupAsDouble < settlingUntil) yield return null;
+
+                double stop = Time.realtimeSinceStartupAsDouble + SampleSeconds;
+                do
+                {
+                    yield return null;
+                    if (_count == _frames.Length)
+                    {
+                        _dropped++;
+                        continue;
+                    }
+                    _frames[_count++] = new Frame
+                    {
+                        World = worldId,
+                        Milliseconds = Time.unscaledDeltaTime * 1000f,
+                        GcBytes = _gcBytes.Valid && _gcBytes.Count > 0 ? _gcBytes.LastValue : -1,
+                        DrawCalls = _drawCalls.Valid && _drawCalls.Count > 0 ? _drawCalls.LastValue : -1,
+                        UnityAllocatedBytes = UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()
+                    };
+                }
+                while (Time.realtimeSinceStartupAsDouble < stop);
+            }
+
+            public void Write()
+            {
+                using var writer = new StreamWriter(new FileStream(_path, FileMode.CreateNew, FileAccess.Write));
+                writer.WriteLine(System.FormattableString.Invariant(
+                    $"meta\tUnity {Application.unityVersion}\t{SystemInfo.graphicsDeviceType}\t{Screen.width}\t{Screen.height}\tQuality={QualitySettings.GetQualityLevel()}\tVsync={QualitySettings.vSyncCount}\tTargetFps={Application.targetFrameRate}\tSettleSeconds={SettleSeconds:F1}\tSampleSeconds={SampleSeconds:F1}\tDropped={_dropped}"));
+                writer.WriteLine("world\tframeMs\tgcBytes\tdrawCalls\tunityAllocatedBytes");
+                for (int i = 0; i < _count; i++)
+                {
+                    var frame = _frames[i];
+                    writer.WriteLine(System.FormattableString.Invariant(
+                        $"{frame.World}\t{frame.Milliseconds:F3}\t{frame.GcBytes}\t{frame.DrawCalls}\t{frame.UnityAllocatedBytes}"));
+                }
+
+                TestContext.WriteLine($"ENDLESS_ATLAS_WARM_PROFILE frames={_count} dropped={_dropped} path={_path}");
+            }
+
+            public void Dispose()
+            {
+                if (_gcBytes.Valid) _gcBytes.Dispose();
+                if (_drawCalls.Valid) _drawCalls.Dispose();
+            }
+
+            private static ProfilerRecorder StartCounter(ProfilerCategory category, string name)
+            {
+                try { return ProfilerRecorder.StartNew(category, name); }
+                catch (System.ArgumentException) { return default; }
+                catch (System.InvalidOperationException) { return default; }
+            }
         }
 #endif
     }
