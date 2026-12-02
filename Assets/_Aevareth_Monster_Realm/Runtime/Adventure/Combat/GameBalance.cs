@@ -216,8 +216,48 @@ namespace Aevareth.Adventure
             SuperbossChallengeCrystalReward>=LegendaryChallengeCrystalReward&&SuperbossChallengeCrystalReward<=1000&&
             WorldCompletionCrystalReward>=0&&WorldCompletionCrystalReward<=1000&&
             EvolutionTwo>=2&&EvolutionThree>EvolutionTwo&&EvolutionThree<=MonsterGrowth.MaxLevel&&TrainingBonusLevelOne>20&&TrainingBonusLevelTwo>TrainingBonusLevelOne&&TrainingBonusLevelTwo<=100&&
-            ValidWildEvolutionWeights(WildEvolutionStageWeights)&&ValidPostgameLevelBands()&&PostgameInvasionCycles>=0&&
+            ValidWildEvolutionWeights(WildEvolutionStageWeights)&&ValidCourseRules()&&ValidPostgameLevelBands()&&PostgameInvasionCycles>=0&&
             PostgameCoinsPerDifficultyTier>=0&&PostgameCoinsPerDifficultyTier<=100;
+
+        private bool ValidCourseRules()
+        {
+            if (!ValidPopulationTargets() || !ValidObjectiveTargets() ||
+                ObjectiveStepKinds == null || ObjectiveStepKinds.Length == 0 ||
+                BackwardStepPercent < 0 || BackwardStepPercent > 100 || !Finite(MaxStepLegUnits) || MaxStepLegUnits < 20 ||
+                !EndlessPopulation.IsValid || EndlessDepthsPerTeamMember < 1 || EndlessDepthsPerDifficultyTier < 1 ||
+                EndlessMaximumLevelBonus < 0 || EndlessMaximumLevelBonus > MonsterGrowth.MaxLevel || EndlessMilestoneDepths < 0 ||
+                EndlessStartObjectiveSteps < 2 || EndlessDepthsPerObjectiveStep < 1 || EndlessMaxObjectiveSteps < EndlessStartObjectiveSteps)
+                return false;
+            foreach (var kind in ObjectiveStepKinds)
+                if (kind != ObjectiveStepKind.Npc && kind != ObjectiveStepKind.Wild && kind != ObjectiveStepKind.Trainer) return false;
+            return true;
+        }
+
+        private bool ValidPopulationTargets()
+        {
+            var targets = CampaignPopulationTargets;
+            if (targets == null || targets.Length == 0 || targets[0].Chapter != 1) return false;
+            int previousChapter = 0;
+            foreach (var target in targets)
+            {
+                if (!target.Population.IsValid || target.Chapter <= previousChapter || target.Chapter > CampaignChapterCount) return false;
+                previousChapter = target.Chapter;
+            }
+            return true;
+        }
+
+        private bool ValidObjectiveTargets()
+        {
+            var targets = CampaignObjectiveTargets;
+            if (targets == null || targets.Length == 0 || targets[0].Chapter != 1) return false;
+            int previousChapter = 0;
+            foreach (var target in targets)
+            {
+                if (target.Steps < 2 || target.Chapter <= previousChapter || target.Chapter > CampaignChapterCount) return false;
+                previousChapter = target.Chapter;
+            }
+            return true;
+        }
 
         public PostgameLevelBand PostgameLevelsForTier(int tier)
         {
@@ -292,15 +332,9 @@ namespace Aevareth.Adventure
                 if (!population.IsValid) throw new InvalidOperationException("Invalid population budget for " + map.Id + ".");
                 return population;
             }
+            if (!ValidPopulationTargets())
+                throw new InvalidOperationException("Campaign population targets must have valid counts and ascending Atlas chapters from Chapter 1.");
             var targets = CampaignPopulationTargets;
-            if (targets == null || targets.Length == 0 || targets[0].Chapter != 1)
-                throw new InvalidOperationException("The campaign population curve needs a Chapter 1 target.");
-            for (int i = 0; i < targets.Length; i++)
-            {
-                var current = targets[i];
-                if (!current.Population.IsValid || i > 0 && current.Chapter <= targets[i - 1].Chapter)
-                    throw new InvalidOperationException("Campaign population targets must have valid counts and ascending chapters.");
-            }
             for (int i = 1; i < targets.Length; i++)
             {
                 var right = targets[i];
@@ -319,12 +353,9 @@ namespace Aevareth.Adventure
         {
             if (map == null || chapter < 1) throw new ArgumentException("An objective budget needs its map and Atlas chapter.");
             if (map.ObjectiveStepsOverride > 0) return Math.Max(2, map.ObjectiveStepsOverride);
+            if (!ValidObjectiveTargets())
+                throw new InvalidOperationException("Campaign objective targets need two or more steps and ascending Atlas chapters from Chapter 1.");
             var targets = CampaignObjectiveTargets;
-            if (targets == null || targets.Length == 0 || targets[0].Chapter != 1)
-                throw new InvalidOperationException("The campaign objective curve needs a Chapter 1 target.");
-            for (int i = 0; i < targets.Length; i++)
-                if (targets[i].Steps < 2 || i > 0 && targets[i].Chapter <= targets[i - 1].Chapter)
-                    throw new InvalidOperationException("Campaign objective targets need two or more steps and ascending chapters.");
             for (int i = 1; i < targets.Length; i++)
             {
                 if (chapter > targets[i].Chapter) continue;
@@ -336,8 +367,8 @@ namespace Aevareth.Adventure
         }
 
         /// <summary>Route steps of a convergence, counting its Champion; the count rises one step every few convergences.</summary>
-        public int EndlessObjectiveStepsFor(int depth) => Math.Min(Math.Max(2, EndlessMaxObjectiveSteps),
-            Math.Max(2, EndlessStartObjectiveSteps) + Math.Max(0, depth) / Math.Max(1, EndlessDepthsPerObjectiveStep));
+        public int EndlessObjectiveStepsFor(int depth) => (int)Math.Min(Math.Max(2, EndlessMaxObjectiveSteps),
+            (long)Math.Max(2, EndlessStartObjectiveSteps) + Math.Max(0, depth) / Math.Max(1, EndlessDepthsPerObjectiveStep));
 
         public int GuardianReadyLevel(int world) => Math.Max(1, CampaignMaximum(world) - (world == 0 ? 1 : GuardianReadyGap));
         /// <summary>The lead's level after the first Guardian win in <paramref name="world"/>, ready for the next world's chapter duel.</summary>

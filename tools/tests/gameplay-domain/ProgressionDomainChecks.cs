@@ -11,6 +11,7 @@ internal static class ProgressionDomainChecks
     {
         var rules = GameBalance.Current;
         Require(rules.IsValid, "production defaults are valid");
+        CheckCourseRules();
         for (int chapter = 1; chapter <= 24; chapter++)
         {
             int boss = 12 + (int)Math.Round(88.0 * (chapter - 1) / 23, MidpointRounding.AwayFromZero);
@@ -65,6 +66,39 @@ internal static class ProgressionDomainChecks
         AuthoringRetuneIsIdempotent(monster);
         LegacyExperienceLoadsBeforeEvolutionMigration(monster);
         Console.WriteLine("Progression: 24 chapter curves, economy, 100 evolution levels, preserved training, legacy EXP/form migration and authoring idempotence passed.");
+    }
+
+    private static void CheckCourseRules()
+    {
+        var malformed = new (string Label, Action<GameBalance> Set)[]
+        {
+            ("missing chapter one population", rules => rules.CampaignPopulationTargets = new[] { new CampaignPopulationTarget(2, 5, 1, 2) }),
+            ("duplicate population anchor", rules => rules.CampaignPopulationTargets[1].Chapter = 1),
+            ("population beyond Atlas", rules => rules.CampaignPopulationTargets[5].Chapter = 25),
+            ("negative Origin population", rules => rules.EndlessPopulation.WildCount = -1),
+            ("objective below two steps", rules => rules.CampaignObjectiveTargets[0].Steps = 1),
+            ("missing objective pattern", rules => rules.ObjectiveStepKinds = Array.Empty<ObjectiveStepKind>()),
+            ("invalid objective kind", rules => rules.ObjectiveStepKinds[0] = (ObjectiveStepKind)99),
+            ("invalid backward share", rules => rules.BackwardStepPercent = 101),
+            ("non-finite objective leg", rules => rules.MaxStepLegUnits = float.NaN),
+            ("zero convergence team stride", rules => rules.EndlessDepthsPerTeamMember = 0),
+            ("zero convergence difficulty stride", rules => rules.EndlessDepthsPerDifficultyTier = 0),
+            ("excess convergence level bonus", rules => rules.EndlessMaximumLevelBonus = MonsterGrowth.MaxLevel + 1),
+            ("negative convergence reward interval", rules => rules.EndlessMilestoneDepths = -1),
+            ("zero convergence objective stride", rules => rules.EndlessDepthsPerObjectiveStep = 0),
+            ("inverted convergence objective range", rules => rules.EndlessMaxObjectiveSteps = 2),
+        };
+        foreach (var (label, set) in malformed)
+        {
+            var rules = ScriptableObject.CreateInstance<GameBalance>();
+            set(rules);
+            Require(!rules.IsValid, label + " fails configuration validation");
+        }
+        var valid = ScriptableObject.CreateInstance<GameBalance>();
+        valid.EndlessMilestoneDepths = 0;
+        valid.EndlessDepthsPerObjectiveStep = 1;
+        Require(valid.IsValid, "zero disables convergence milestones with an otherwise valid configuration");
+        Require(valid.EndlessObjectiveStepsFor(int.MaxValue) == valid.EndlessMaxObjectiveSteps, "convergence route saturates at extreme saved depth");
     }
 
     private static void AuthoringRetuneIsIdempotent(MonsterDefinition monster)

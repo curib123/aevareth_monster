@@ -78,6 +78,27 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_rules.IsValid, Is.False);
         }
 
+        [Test]
+        public void RejectsInvalidCourseCurvesThroughTheBalanceEntryPoint()
+        {
+            var targets = _rules.CampaignPopulationTargets;
+            _rules.CampaignPopulationTargets = new[] { new CampaignPopulationTarget(2, 5, 1, 2) };
+            Assert.Throws<InvalidOperationException>(() => _ = GameBalance.Current);
+            _rules.CampaignPopulationTargets = targets;
+            _rules.CampaignObjectiveTargets[0].Steps = 1;
+            Assert.Throws<InvalidOperationException>(() => _ = GameBalance.Current);
+            _rules.CampaignObjectiveTargets[0].Steps = 3;
+            _rules.ObjectiveStepKinds[0] = (ObjectiveStepKind)99;
+            Assert.Throws<InvalidOperationException>(() => _ = GameBalance.Current);
+        }
+
+        [Test]
+        public void EndlessRouteStillCapsAtTheLargestSavedDepth()
+        {
+            _rules.EndlessDepthsPerObjectiveStep = 1;
+            Assert.That(GameBalance.Current.EndlessObjectiveStepsFor(int.MaxValue), Is.EqualTo(_rules.EndlessMaxObjectiveSteps));
+        }
+
         [TestCase(1, 0)] [TestCase(2, 34)] [TestCase(3, 82)] [TestCase(10, 817)]
         [TestCase(20, 3115)] [TestCase(40, 12379)] [TestCase(80, 51578)] [TestCase(100, 82656)]
         public void DefaultCurveKeepsExistingEarnedLevels(int level, int threshold)
