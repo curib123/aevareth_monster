@@ -165,19 +165,29 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.Progress.GetMonsterExperience("leafkit"), Is.EqualTo(899));
             Assert.That(session.Progress.GetMonsterExperience("aquafin"), Is.EqualTo(MonsterGrowth.MaxExperience));
             Assert.That(session.Progress.GetAllocation("leafkit").Offence, Is.EqualTo(2));
-            var receipt = session.GetPendingProgression(new[] { monster })[0];
+            Assert.That(session.Progress.GetMonsterStage(monster), Is.EqualTo(2), "Migration retains the earned form.");
+            var receipts = session.GetPendingProgression(new[] { monster });
+            Assert.That(receipts, Has.Count.EqualTo(1), "Migration also retains the pending reveal.");
+            var receipt = receipts[0];
             Assert.That(receipt.BeforeLevel, Is.EqualTo(9));
             Assert.That(receipt.BeforeExperience, Is.EqualTo(780));
             Assert.That(receipt.AfterExperience, Is.EqualTo(899));
             Assert.That(receipt.GrowthPresented, Is.True);
+            Assert.That(receipt.InitialStage, Is.EqualTo(1));
+            Assert.That(receipt.FinalStage, Is.EqualTo(2));
+            Assert.That(receipt.Evolutions, Has.Count.EqualTo(1));
             Assert.That(receipt.Evolutions[0].Stage, Is.EqualTo(2));
+            Assert.That(receipt.Evolutions[0].Level, Is.EqualTo(10));
             Assert.That(File.ReadAllText(_savePath), Is.EqualTo(document));
 
             Assert.That(session.Save(), Is.True, session.LastError);
             var reopened = new WorldSession(_savePath);
             Assert.That(reopened.LoadedSaveVersion, Is.EqualTo(WorldSession.CurrentSaveVersion));
             Assert.That(reopened.Progress.GetMonsterExperience("leafkit"), Is.EqualTo(899));
-            Assert.That(reopened.GetPendingProgression(new[] { monster })[0].BeforeExperience, Is.EqualTo(780));
+            var reopenedReceipts = reopened.GetPendingProgression(new[] { monster });
+            Assert.That(reopenedReceipts, Has.Count.EqualTo(1));
+            Assert.That(reopenedReceipts[0].BeforeExperience, Is.EqualTo(780));
+            Assert.That(reopenedReceipts[0].Evolutions[0].Level, Is.EqualTo(10));
         }
 
         [TestCase("{ interrupted save")]

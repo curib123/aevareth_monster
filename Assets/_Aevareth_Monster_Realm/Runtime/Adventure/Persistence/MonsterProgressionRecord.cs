@@ -73,6 +73,7 @@ namespace Aevareth.Adventure
             }
             changed |= pending.evolutionStages.RemoveAll(stage =>
             {
+                if (NeedsLegacyEvolutionHistory(monster, progress, stage, beforeLevel, afterLevel)) return false;
                 for (int level = beforeLevel + 1; level <= afterLevel; level++)
                     if (StageForLevel(level) == stage && StageForLevel(level - 1) < stage) return false;
                 return true;
@@ -81,6 +82,15 @@ namespace Aevareth.Adventure
 
             int StageForLevel(int level) => progress?.GetMonsterStage(monster, level) ?? monster.GetEvolutionStage(level);
         }
+
+        // Migrated saves anchor the earned form at their current level. That anchor must not
+        // flatten the earlier transition in a receipt written under the legacy thresholds.
+        private static bool NeedsLegacyEvolutionHistory(MonsterDefinition monster, WorldProgress progress,
+            int stage, int beforeLevel, int afterLevel) =>
+            progress != null && monster.LockedEvolutionStage == 0 &&
+            progress.GetMonsterStage(monster, beforeLevel) >= stage &&
+            MonsterGrowth.LegacyEvolutionStageForLevel(beforeLevel) < stage &&
+            MonsterGrowth.LegacyEvolutionStageForLevel(afterLevel) >= stage;
 
         /// <summary>Read-only authoring sample using exactly the same thresholds and stats as saved receipts.</summary>
         public static MonsterProgressionRecord Preview(MonsterDefinition monster, int before, int after) =>
@@ -110,6 +120,8 @@ namespace Aevareth.Adventure
             BeforeExperience = Math.Max(0, Math.Min(MonsterGrowth.MaxExperience, before));
             AfterExperience = Math.Max(BeforeExperience, Math.Min(MonsterGrowth.MaxExperience, after));
             MonsterId = monster.Id; DisplayName = monster.DisplayName; Element = monster.Element;
+            bool needsLegacyHistory = pendingStages != null && pendingStages.Exists(stage =>
+                NeedsLegacyEvolutionHistory(monster, progress, stage, BeforeLevel, FinalLevel));
             InitialStage = StageForLevel(BeforeLevel); FinalStage = StageForLevel(FinalLevel);
             BeforePortrait = monster.GetFrontForStage(InitialStage); AfterPortrait = monster.GetFrontForStage(FinalStage);
             BeforeStats = MonsterStats.For(monster, BeforeLevel, allocation);
@@ -138,7 +150,11 @@ namespace Aevareth.Adventure
             }
             Levels = levels.AsReadOnly(); Evolutions = evolutions.AsReadOnly();
 
-            int StageForLevel(int level) => progress?.GetMonsterStage(monster, level) ?? monster.GetEvolutionStage(level);
+            int StageForLevel(int level)
+            {
+                int stage = progress?.GetMonsterStage(monster, level) ?? monster.GetEvolutionStage(level);
+                return needsLegacyHistory ? Math.Min(stage, MonsterGrowth.LegacyEvolutionStageForLevel(level)) : stage;
+            }
         }
     }
 
