@@ -255,6 +255,13 @@ in repeat battles or reached Origin. The outcomes measure what one reactive purc
 with earlier recruitment and reserve training remains to be verified. The receipt is
 `Logs/BetaReadiness-20261202/adaptive-campaign-visible-data/adaptive-campaign-strategies.json`.
 
+The next batch matched Aquafin and Flampio across seeds 7, 43 and 109. One policy made an earlier trip to the authored
+level-7 Leafkit in Verdant with up to two real Prism throws. Four of six trials captured Leafkit. Aquafin seed 7 went on
+to Tideglass, spending 90 shop coins and using two heals. The six matched controls made no capture detour and none
+reached Tideglass. This establishes a reachable route for one tested journey. The other three successful catches still
+stopped at the Terra Guardian. The receipt is
+`Logs/BetaReadiness-20261202/terra-early-capture-data/terra-capture-pilot.json`.
+
 ### Psionic Crystal Nexus
 
 The original Psionic Crystal Nexus diagnostic recorded 1,024 battles in `Logs/BetaReadiness-20261202/edit-candidate-route.xml`.
