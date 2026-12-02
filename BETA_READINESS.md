@@ -61,6 +61,12 @@ The earlier full baseline took 174.55 s for those cases. Host load and cache con
 In the graphics-enabled Origin Atlas PlayMode route, 25 arrivals measured 2.72 s median and 3.38 s p95. Unity allocated memory
 at those samples ranged from 1.69 to 1.86 GB. This measures an Editor journey with preloaded campaign receipts on the host.
 
+The later 25-course run passed with an opt-in warm Editor sampler. It recorded 47,808 update intervals at 640×480 in
+Direct3D12, with 0.477 ms median and 0.758 ms p95. The GC counter reported 7,102 bytes per sampled frame at median and p95.
+Unity allocation ranged from 1.71 to 1.89 GB. The draw-call counter was unavailable. The batch used an uncapped
+frame rate and idle course samples, so these are host Editor measurements. Raw data is in
+`Logs/BetaReadiness-20261202/origin-atlas-host-profile/atlas-warm-b2-233423465303.tsv`.
+
 ## Implemented fixes
 
 | Severity | Change | Verified behavior |

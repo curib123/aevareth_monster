@@ -164,3 +164,9 @@ Eclipse scene, compared with 0.14–0.62 s in earlier warm loads of the original
 load risk and need a matched comparison to measure the change. The pilot restored the saved 33/8/5 course.
 Evidence is in `Logs/BetaReadiness-20261202/eclipse-east-lane-preview-images/`, the
 `eclipse-east-lane-rollback-edit.xml` and `eclipse-east-lane-rollback-play.xml` receipts, and the rollback journal.
+
+A later fresh Editor loaded the original from the same old saved passage. Atlas activation took 20.13 s and the
+overlay released at 58.73 s. That original also exceeded the 12-second overlay wait used in the first east test.
+The load observation was recorded before an unrelated fixture assertion failed on the normal landing checkpoint.
+Source comparison also found that the first east writer stored 20 identical tread hierarchies separately, contributing
+538,049 bytes of scene YAML. The next pilot needs to measure the reusable authored tread and complete the walk and return.
