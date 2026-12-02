@@ -39,15 +39,53 @@ namespace Aevareth.Tests.EditMode
         {_world.SelectMap(_map);Assert.That(_world.VisitNode(_map,"start",1),Is.EqualTo(NodeVisitResult.Battle));return _world.CreateBattle("hero",Monsters,0);}
         private static object Invoke(object target,string name,params object[] args)
         {var method=target.GetType().GetMethod(name,BindingFlags.Public|BindingFlags.Instance);Assert.That(method,Is.Not.Null,"Missing required authority API "+name);return method.Invoke(target,args);}
-        [Test] public void CatalogOffersTenDistinctElementalPrismsAndSixPotions()
+        [Test] public void CatalogOffersEveryElementalPrismAndAllStapleConsumables()
         {
-            Assert.That(_catalog.Items.Count,Is.EqualTo(31));
-            foreach(MapElement element in Elements.All)
+            var staples = new (string Id, ItemEffect Effect)[]
             {
-                var method=typeof(CommerceCatalog).GetMethod("PrismFor");Assert.That(method,Is.Not.Null);
-                var prism=(ItemDefinition)method.Invoke(_catalog,new object[]{element});Assert.That(prism,Is.Not.Null);Assert.That(prism.Effect,Is.EqualTo(ItemEffect.Capture));
+                (ItemIds.VitalDraught, ItemEffect.Heal),
+                (ItemIds.GreaterVitalDraught, ItemEffect.Heal),
+                (ItemIds.SupremeVitalDraught, ItemEffect.Heal),
+                (ItemIds.EmpowerTonic, ItemEffect.Empower),
+                (ItemIds.EmpowerElixir, ItemEffect.Empower),
+                (ItemIds.WeakeningVial, ItemEffect.Weaken),
+                (ItemIds.WeakeningFlask, ItemEffect.Weaken),
+                (ItemIds.RevivalDraught, ItemEffect.Revive),
+                (ItemIds.RevivalPotion, ItemEffect.Revive),
+                (ItemIds.SkillRenewalTonic, ItemEffect.RestoreSkills),
+                (ItemIds.SkillRenewalElixir, ItemEffect.RestoreSkills),
+                (ItemIds.PurifyingDraught, ItemEffect.Cleanse),
+                (ItemIds.AegisTonic, ItemEffect.Shield),
+                (ItemIds.AegisElixir, ItemEffect.Shield),
+                (ItemIds.LearnSkillItem, ItemEffect.LearnSkill),
+                (ItemIds.GrowthBerry, ItemEffect.MonsterExperience),
+                (ItemIds.SpiritFruit, ItemEffect.MonsterExperience),
+                (ItemIds.ElderNectar, ItemEffect.MonsterExperience),
+                (ItemIds.AstralFeast, ItemEffect.MonsterExperience),
+                (ItemIds.TrainingResetSeed, ItemEffect.ResetTraining),
+                (WayfarerDrawCatalog.DrawTicketId, ItemEffect.DrawTicket)
+            };
+            var expected = Elements.All.Select(ItemIds.Prism).Concat(staples.Select(item => item.Id)).ToArray();
+            foreach (var (catalog, label) in new[] { (_catalog, "Defaults"), (CommerceCatalog.Load(), "Saved catalog") })
+            {
+                Assert.That(catalog, Is.Not.Null, label);
+                Assert.That(catalog.IsValid, Is.True, label);
+                Assert.That(catalog.Items.Count, Is.EqualTo(40), label);
+                Assert.That(catalog.Items.Select(item => item.Id), Is.EquivalentTo(expected), label);
+                foreach (var element in Elements.All)
+                {
+                    var prism = catalog.PrismFor(element);
+                    Assert.That(prism, Is.Not.Null, label + " " + element);
+                    Assert.That((prism.Id, prism.IsPrism, prism.PrismElement, prism.Effect),
+                        Is.EqualTo((ItemIds.Prism(element), true, element, ItemEffect.Capture)), label + " " + element);
+                }
+                foreach (var staple in staples)
+                {
+                    var item = catalog.FindItem(staple.Id);
+                    Assert.That(item, Is.Not.Null, label + " " + staple.Id);
+                    Assert.That((item.IsPrism, item.Effect), Is.EqualTo((false, staple.Effect)), label + " " + staple.Id);
+                }
             }
-            Assert.That(_catalog.Items.Select(i=>i.Id).Distinct().Count(),Is.EqualTo(31));
         }
         [Test] public void BattleBeginsWithDurableCheckpointBeforeAnyItem()
         {var battle=Battle();Assert.That(new WorldSession(_path).HasPendingItemBattle,Is.True);Assert.That(battle.TurnNumber,Is.Zero);}
@@ -106,14 +144,17 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void EveryPrismTargetsEveryWildElementAndWeakeningNeverHurtsChance()
         {
-            var rules=typeof(WorldSession).Assembly.GetType("Aevareth.Adventure.PrismRules");Assert.That(rules,Is.Not.Null);
-            var chance=rules.GetMethod("Chance");Assert.That(chance,Is.Not.Null);
-            foreach(var prism in Elements.All)foreach(var target in Elements.All)
+            foreach (var prism in Elements.All)
+            foreach (var target in Elements.All)
+            foreach (float resistance in new[] { 1f, 2f, 3f })
             {
-                double full=(double)chance.Invoke(null,new object[]{prism,target,100,100,2,3f,false});
-                double weak=(double)chance.Invoke(null,new object[]{prism,target,10,100,2,3f,false});
-                Assert.That(full,Is.InRange(.05,.95));Assert.That(weak,Is.GreaterThanOrEqualTo(full));
-                double matching=(double)chance.Invoke(null,new object[]{target,target,10,100,2,3f,false});Assert.That(matching,Is.GreaterThanOrEqualTo(weak));
+                string label = $"{prism} Prism against {target} at resistance {resistance}";
+                double full = PrismRules.Chance(prism, target, 100, 100, resistance);
+                double weak = PrismRules.Chance(prism, target, 10, 100, resistance);
+                double matching = PrismRules.Chance(target, target, 10, 100, resistance);
+                Assert.That(full, Is.InRange(.05, .95), label);
+                Assert.That(weak, Is.GreaterThanOrEqualTo(full).And.LessThanOrEqualTo(.95), label);
+                Assert.That(matching, Is.GreaterThanOrEqualTo(weak), label);
             }
         }
         [Test] public void ValidFailedPrismSpendsOneAndReplayCannotSpendAgain()
