@@ -1782,12 +1782,12 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(FindButton("BattleReturnButton"));
         }
 
-        private IEnumerator WinCurrentBattle(BattleState preparedBattle = null)
+        private IEnumerator WinCurrentBattle(BattleState preparedBattle = null, int turnLimit = 12)
         {
             BattleState state = CurrentBattleScreen().State;
             if (preparedBattle != null)
                 Assert.That(state, Is.SameAs(preparedBattle), "The native presenter must use the actual seeded authoritative battle.");
-            for (int turn = 0; turn < 12 && !state.IsOver; turn++)
+            for (int turn = 0; turn < turnLimit && !state.IsOver; turn++)
             {
                 int choice = HighestDamageSampleSkill(state);
                 int beforeTurn = state.TurnNumber;

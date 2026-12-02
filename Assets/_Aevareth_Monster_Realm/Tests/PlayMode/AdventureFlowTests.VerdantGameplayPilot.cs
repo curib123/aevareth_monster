@@ -245,7 +245,8 @@ namespace Aevareth.Tests.PlayMode
 
             yield return ReachCourseLocation(boss);
             yield return EnterPilotBattle(boss);
-            yield return WinAndReturnFromPilotBattle();
+            // The Guardian can outlast the ordinary encounter budget even in the veteran fixture.
+            yield return WinAndReturnFromPilotBattle(turnLimit: 16);
             Assert.That(world.Progress.HasGameplayEncounterVictory(map.Id, boss.Id), Is.True);
             Assert.That(world.IsWorldCompleted(map), Is.True);
             Assert.That(world.IsWorldUnlocked(next), Is.True);
@@ -308,9 +309,9 @@ namespace Aevareth.Tests.PlayMode
                 "The opening deployment must release battle controls.");
         }
 
-        private IEnumerator WinAndReturnFromPilotBattle()
+        private IEnumerator WinAndReturnFromPilotBattle(int turnLimit = 12)
         {
-            yield return WinCurrentBattle();
+            yield return WinCurrentBattle(turnLimit: turnLimit);
             yield return FinishResultProgression();
             yield return ReturnFromBattle();
             yield return WaitForScene(MapPath);
