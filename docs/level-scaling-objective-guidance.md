@@ -34,7 +34,7 @@ saved opponent stats, team and turn state.
 
 ## Guidance ownership and repair
 
-The course's saved `PlatformerQuestGuide` drives the overhead question mark.
+The course's saved `PlatformerQuestGuide` drives the overhead quest marker.
 The objective resolver chooses the active main target and the onward passage.
 
 The explicit editor command is:
@@ -48,10 +48,9 @@ all 25 prefab/scene pairs, then repairs their saved presentation references.
 It also repairs scene-specific null overrides that would otherwise hide the
 restored prefab components. It never runs during import, startup or Play Mode.
 
-The brown `?` uses the course font on the existing Wayfarer parchment
-medallion. It sits above the target's artwork and shakes briefly at regular
-intervals. Reduced Motion holds it still. Pause and disabling the guide clear
-the glyph and medallion together. The saved course assets hide world-space
+The golden exclamation sprite sits above the target's artwork and shakes
+briefly at regular intervals. Reduced Motion holds it still. Pause and
+disabling the guide clear the marker. The saved course assets hide world-space
 actor, passage and landmark titles and the HUD arrow.
 
 ## Validation status
@@ -168,14 +167,14 @@ Run the focused PlayMode checks with graphics available:
 AEVARETH_TEST_SESSION=objective-guidance-playmode \
 "$UNITY_EDITOR" -batchmode -projectPath "$PWD" \
   -runTests -testPlatform PlayMode \
-  -testFilter 'Aevareth.Tests.PlayMode.AdventureFlowTests.SavedVerdantShowsOnlyTheShakingQuestionMarkAndHidesWithPause;Aevareth.Tests.PlayMode.AdventureFlowTests.CaptureWayfarerCourseAndPauseAtPortraitSizes;Aevareth.Tests.PlayMode.AdventureFlowTests.VerdantGameplayPilotUsesAuthoredActorsAndUnlocksThePhysicalPassage' \
+  -testFilter 'Aevareth.Tests.PlayMode.AdventureFlowTests.SavedVerdantShowsOnlyTheShakingQuestSpriteAndHidesWithPause;Aevareth.Tests.PlayMode.AdventureFlowTests.CaptureWayfarerCourseAndPauseAtPortraitSizes;Aevareth.Tests.PlayMode.AdventureFlowTests.VerdantGameplayPilotUsesAuthoredActorsAndUnlocksThePhysicalPassage' \
   -testResults Logs/objective-guidance-playmode.xml \
   -logFile Logs/objective-guidance-playmode.log
 ```
 
 These cover saved bindings, hidden titles across all 25 courses, repeated
 authoring, the marker's shake, Reduced Motion, pause and the Verdant passage.
-Review Game View captures at 9:16, 9:20 and 9:24 for question-mark legibility and
+Review Game View captures at 9:16, 9:20 and 9:24 for marker legibility and
 safe-area behavior.
 Retain existing retreat and hidden-objective regressions. The known-failure
 baseline must only change after corresponding native pass evidence exists.

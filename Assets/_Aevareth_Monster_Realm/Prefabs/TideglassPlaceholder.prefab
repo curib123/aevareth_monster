@@ -2896,7 +2896,7 @@ GameObject:
   - component: {fileID: 3577458939307408837}
   - component: {fileID: 6801221997327210485}
   m_Layer: 0
-  m_Name: Wayfarer Parchment
+  m_Name: Quest Exclamation
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2912,7 +2912,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.073365234, y: 0.073365234, z: 0.073365234}
+  m_LocalScale: {x: 0.1308677, y: 0.1308677, z: 0.1308677}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 166256665805052473}
@@ -2964,9 +2964,9 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 11
+  m_SortingOrder: 13
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 0dfe422c79f34fa584dbbfdf4b197bb0, type: 3}
+  m_Sprite: {fileID: 1000000007, guid: 823824cef21845b3a0b008cafa5cea2a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -97979,7 +97979,7 @@ GameObject:
   - component: {fileID: 5184312958491540578}
   - component: {fileID: 729431686700577946}
   m_Layer: 0
-  m_Name: Quest Question Mark
+  m_Name: Quest Marker
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -98013,9 +98013,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c75ef35f6973f734789d75c00682c5dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PlatformerQuestMarker
-  _icon: {fileID: 0}
-  _label: {fileID: 4604901668551915644}
-  _backing: {fileID: 6801221997327210485}
+  _icon: {fileID: 6801221997327210485}
+  _label: {fileID: 0}
+  _backing: {fileID: 0}
   _gap: 0.14
   _bob: 0.07
   _bobSpeed: 2.2

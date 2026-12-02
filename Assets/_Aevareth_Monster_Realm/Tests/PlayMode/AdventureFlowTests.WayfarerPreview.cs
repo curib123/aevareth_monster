@@ -48,7 +48,7 @@ namespace Aevareth.Tests.PlayMode
             {
                 string directory = Path.Combine(Application.dataPath, "../Logs/WayfarerPreview");
                 Directory.CreateDirectory(directory);
-                // Stand just left of the objective so the camera frames the question mark. Actors read the Transform.
+                // Stand just left of the objective so the camera frames the quest marker. Actors read the Transform.
                 motor.enabled = false;
                 body.simulated = false;
                 Vector2 stand = point.GuidePosition + Vector2.left * 1.8f;
@@ -56,7 +56,7 @@ namespace Aevareth.Tests.PlayMode
                 body.transform.position = new Vector3(stand.x, stand.y, body.transform.position.z);
                 camera.GetComponent<PlatformerCamera>().SnapToTarget();
                 yield return WaitFor(() => guide.MarkedLocationId == location && guide.Marker.IsShowing,
-                    "The Wayfarer question mark should show above the objective.");
+                    "The golden quest marker should show above the objective.");
                 canvas.renderMode = RenderMode.ScreenSpaceCamera;
                 canvas.worldCamera = camera;
                 canvas.planeDistance = 1f;

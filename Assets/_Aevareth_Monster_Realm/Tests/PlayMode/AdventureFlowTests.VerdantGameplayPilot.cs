@@ -16,7 +16,7 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
         [UnityTest]
-        public IEnumerator SavedVerdantShowsOnlyTheShakingQuestionMarkAndHidesWithPause()
+        public IEnumerator SavedVerdantShowsOnlyTheShakingQuestSpriteAndHidesWithPause()
         {
             _keyboard = InputSystem.AddDevice<Keyboard>();
             yield return OpenMap();
@@ -28,7 +28,8 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(guide, Is.Not.Null, "The loaded course must own its saved guide.");
             var marker = guide.Marker;
             Assert.That(marker != null && marker.HasArtwork, Is.True);
-            var backing = marker.GetComponentInChildren<SpriteRenderer>(true);
+            var icon = marker.Icon;
+            Assert.That(icon != null && icon.sprite.name == "quest-exclamation", Is.True);
             var presentation = course.GetComponent<PlatformerStoryPresentation>();
             var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(world, location));
             var motor = course.GetComponentInChildren<PlatformerMotor>();
@@ -47,33 +48,32 @@ namespace Aevareth.Tests.PlayMode
                 Vector2 stand = point.GuidePosition + Vector2.left * 2f;
                 body.position = stand;
                 body.transform.position = new Vector3(stand.x, stand.y, body.transform.position.z);
-                yield return WaitFor(() => marker.IsShowing && backing.enabled, "The complete marker should appear over the objective actor.");
+                yield return WaitFor(() => marker.IsShowing && icon.enabled, "The sprite should appear over the objective actor.");
                 Assert.That(guide.MarkedLocationId, Is.EqualTo(location));
                 Assert.That(presentation.TryGetVisibleBounds(world, location, out Bounds actor), Is.True);
                 Assert.That(Vector2.Distance(marker.Anchor, new Vector2(actor.center.x, actor.max.y)), Is.LessThan(.05f));
                 Assert.That(arrow.isActiveAndEnabled, Is.False);
                 Assert.That(fade.alpha, Is.Zero);
                 Assert.That(course.GetComponentsInChildren<TextMesh>(true)
-                    .Any(text => text != marker.Label && text.GetComponent<MeshRenderer>().enabled), Is.False);
-                yield return WaitFor(() => Quaternion.Angle(marker.Label.transform.localRotation, Quaternion.identity) > 3f,
-                    "The parchment and question mark should shake together.");
+                    .Any(text => text.GetComponent<MeshRenderer>().enabled), Is.False);
+                yield return WaitFor(() => Quaternion.Angle(icon.transform.localRotation, Quaternion.identity) > 3f,
+                    "The quest sprite should shake.");
                 AevarethUiPreferences.ReducedMotion = true;
-                yield return WaitFor(() => Quaternion.Angle(marker.Label.transform.localRotation, Quaternion.identity) < .05f,
+                yield return WaitFor(() => Quaternion.Angle(icon.transform.localRotation, Quaternion.identity) < .05f,
                     "Reduced motion should hold the visible marker still.");
                 Assert.That(marker.IsShowing, Is.True);
                 var pause = (UnityEngine.UI.Button)typeof(PlatformerAdventureView).GetField("_pauseButton", fields).GetValue(course);
                 yield return Click(pause);
-                yield return WaitFor(() => course.IsPauseOpen && !marker.IsShowing && !backing.enabled,
+                yield return WaitFor(() => course.IsPauseOpen && !marker.IsShowing && !icon.enabled,
                     "Pause must hide the complete marker.");
                 yield return PressCollectionKey(Key.Escape);
-                yield return WaitFor(() => !course.IsPauseOpen && marker.IsShowing && backing.enabled,
+                yield return WaitFor(() => !course.IsPauseOpen && marker.IsShowing && icon.enabled,
                     "Returning to the course must restore the same objective guidance.");
                 guide.enabled = false;
-                Assert.That(marker.IsShowing || backing.enabled, Is.False, "A disabled guide must clear its marker in the same frame.");
+                Assert.That(marker.IsShowing || icon.enabled, Is.False, "A disabled guide must clear its marker in the same frame.");
                 marker.Present(true, actor);
-                Assert.That(backing.enabled, Is.True);
-                var glyph = marker.Label.GetComponent<MeshRenderer>();
-                yield return WaitFor(() => !backing.enabled && !glyph.enabled, "The complete marker must fade when presentation stops.");
+                Assert.That(icon.enabled, Is.True);
+                yield return WaitFor(() => !icon.enabled, "The sprite must fade when presentation stops.");
                 guide.enabled = true;
             }
             finally
