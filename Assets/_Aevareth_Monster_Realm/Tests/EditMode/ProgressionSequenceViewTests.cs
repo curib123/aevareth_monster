@@ -1,6 +1,4 @@
-using System;
 using System.Linq;
-using System.Reflection;
 using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
@@ -19,15 +17,13 @@ namespace Aevareth.Tests.EditMode
         private MonsterDefinition _monster, _other;
         private Texture2D _texture;
         private Sprite _first, _second;
-        private Component _controller;
+        private ProgressionSequenceController _controller;
         private Image _portrait, _afterPortrait, _flash;
         private bool _reducedMotion, _reducedFlash;
         [SetUp] public void SetUp()
         {
-            Type type = typeof(BattleScreen).Assembly.GetType("Aevareth.UI.ProgressionSequenceController");
-            Assert.That(type, Is.Not.Null, "Battle progression needs one reusable presentation controller.");
             _root = new GameObject("Progression view", typeof(RectTransform));
-            _controller = _root.AddComponent(type);
+            _controller = _root.AddComponent<ProgressionSequenceController>();
             _portrait = new GameObject("Portrait", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
             _portrait.transform.SetParent(_root.transform, false);
             _afterPortrait = new GameObject("After portrait", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
@@ -148,22 +144,22 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void BattleEvolutionIsInlineWhileSkillPhasesOpenTheUnlockModal()
         {
-            var receipt = MonsterProgressionRecord.Preview(_monster, MonsterGrowth.ExperienceForLevel(9), MonsterGrowth.ExperienceForLevel(10));
-            var view = (ProgressionSequenceController)_controller;
-            foreach (string phase in new[] { "Experience", "LevelUp", "Evolution", "EvolutionComplete" })
+            var receipt = EvolutionReceipt(_monster);
+            var view = _controller;
+            foreach (var phase in new[] { ProgressionPhase.Experience, ProgressionPhase.LevelUp, ProgressionPhase.Evolution, ProgressionPhase.EvolutionComplete })
             {
-                Preview(receipt, phase, .5f);
+                _controller.Preview(receipt, phase, .5f);
                 Assert.That(view.IsModalVisible, Is.False, phase + " plays inside the Victory card.");
             }
-            foreach (string phase in new[] { "SkillUnlocked", "SkillChoice", "SkillLearned" })
+            foreach (var phase in new[] { ProgressionPhase.SkillUnlocked, ProgressionPhase.SkillChoice, ProgressionPhase.SkillLearned })
             {
-                Preview(receipt, phase, .5f);
+                _controller.Preview(receipt, phase, .5f);
                 Assert.That(view.IsModalVisible, Is.True, phase + " opens the Skill Unlock modal.");
             }
             var serialized = new SerializedObject(_controller);
             serialized.FindProperty("_standalone").boolValue = true;
             serialized.ApplyModifiedPropertiesWithoutUndo();
-            Preview(receipt, "Evolution", .5f);
+            _controller.Preview(receipt, ProgressionPhase.Evolution,  .5f);
             Assert.That(view.IsModalVisible, Is.True, "Home and the World Map keep their own overlay for evolution.");
         }
 
@@ -174,62 +170,63 @@ namespace Aevareth.Tests.EditMode
             var serialized = new SerializedObject(_controller);
             serialized.FindProperty("_skillContinue").objectReferenceValue = proceed;
             serialized.ApplyModifiedPropertiesWithoutUndo();
-            var view = (ProgressionSequenceController)_controller;
+            var view = _controller;
             var receipt = MonsterProgressionRecord.Preview(_monster, MonsterGrowth.ExperienceForLevel(9), MonsterGrowth.ExperienceForLevel(10));
-            Preview(receipt, "SkillUnlocked", .4f);
+            _controller.Preview(receipt, ProgressionPhase.SkillUnlocked,  .4f);
             Assert.That(proceed.gameObject.activeSelf, Is.True, "Continue is visible while the card reveals.");
             Assert.That(proceed.interactable, Is.False, "A revealing card cannot be confirmed yet.");
-            Preview(receipt, "SkillChoice", 1f);
+            _controller.Preview(receipt, ProgressionPhase.SkillChoice,  1f);
             Assert.That(proceed.interactable, Is.False, "An open slot choice cannot be skipped by Continue.");
-            Preview(receipt, "SkillLearned", 1f);
+            _controller.Preview(receipt, ProgressionPhase.SkillLearned,  1f);
             Assert.That(proceed.interactable, Is.True);
             Assert.That(view.IsAwaitingSkillContinue, Is.True);
-            Call("SkipAnimation");
-            Assert.That(Value("Phase").ToString(), Is.EqualTo("SkillLearned"), "Skip never dismisses a settled unlock card.");
-            Preview(receipt, "LevelUp", .5f);
+            _controller.SkipAnimation();
+            Assert.That(_controller.Phase, Is.EqualTo(ProgressionPhase.SkillLearned), "Skip never dismisses a settled unlock card.");
+            _controller.Preview(receipt, ProgressionPhase.LevelUp,  .5f);
             Assert.That(proceed.gameObject.activeSelf, Is.False, "Continue belongs to the unlock card only.");
         }
 
         [Test] public void SkipShowsTheExactFinalExpLevelStageAndSprite()
         {
-            int finalExperience = MonsterGrowth.ExperienceForLevel(10) + 17;
-            var receipt=MonsterProgressionRecord.Preview(_monster,MonsterGrowth.ExperienceForLevel(9),finalExperience);
-            Preview(receipt,"Experience",0f);
-            Call("SkipAnimation");
-            Assert.That(Value("Phase").ToString(),Is.EqualTo("Summary"));
-            Assert.That(Value("DisplayedExperience"),Is.EqualTo(finalExperience));
-            Assert.That(Value("DisplayedLevel"),Is.EqualTo(10));
-            Assert.That(Value("DisplayedStage"),Is.EqualTo(2));
+            int evolutionLevel = GameBalance.Current.EvolutionTwo;
+            int finalExperience = MonsterGrowth.ExperienceForLevel(evolutionLevel) + 17;
+            var receipt = EvolutionReceipt(_monster, experiencePastMilestone: 17);
+            _controller.Preview(receipt, ProgressionPhase.Experience, 0f);
+            _controller.SkipAnimation();
+            Assert.That(_controller.Phase,Is.EqualTo(ProgressionPhase.Summary));
+            Assert.That(_controller.DisplayedExperience,Is.EqualTo(finalExperience));
+            Assert.That(_controller.DisplayedLevel, Is.EqualTo(evolutionLevel));
+            Assert.That(_controller.DisplayedStage,Is.EqualTo(2));
             Assert.That(_portrait.sprite,Is.SameAs(_second));
             Assert.That(receipt.AfterExperience,Is.EqualTo(finalExperience));
         }
         [Test] public void EvolutionPreviewKeepsTheProducedOldFormUntilItsTransformation()
         {
-            var receipt=MonsterProgressionRecord.Preview(_monster,MonsterGrowth.ExperienceForLevel(9),MonsterGrowth.ExperienceForLevel(10));
-            Preview(receipt,"Evolution",.1f);
+            var receipt=EvolutionReceipt(_monster);
+            _controller.Preview(receipt, ProgressionPhase.Evolution, .1f);
             Assert.That(_portrait.sprite,Is.SameAs(_first));
-            Assert.That(Value("Phase").ToString(),Is.EqualTo("Evolution"));
-            Preview(receipt,"EvolutionComplete",1f);
+            Assert.That(_controller.Phase,Is.EqualTo(ProgressionPhase.Evolution));
+            _controller.Preview(receipt, ProgressionPhase.EvolutionComplete, 1f);
             Assert.That(_portrait.sprite,Is.SameAs(_second));
         }
         [Test] public void LevelAndEvolutionMotionSettleAndSkipRestoresEveryTransient()
         {
-            var receipt=MonsterProgressionRecord.Preview(_monster,MonsterGrowth.ExperienceForLevel(9),MonsterGrowth.ExperienceForLevel(10));
-            Preview(receipt,"LevelUp",0f); Assert.That(_portrait.rectTransform.localScale.x,Is.EqualTo(1f).Within(.001f));
-            Preview(receipt,"LevelUp",.5f); Assert.That(_portrait.rectTransform.localScale.x,Is.GreaterThan(1f));
-            Preview(receipt,"LevelUp",1f); Assert.That(_portrait.rectTransform.localScale.x,Is.EqualTo(1f).Within(.001f));
-            Preview(receipt,"Evolution",.1f);
+            var receipt=EvolutionReceipt(_monster);
+            _controller.Preview(receipt, ProgressionPhase.LevelUp, 0f); Assert.That(_portrait.rectTransform.localScale.x,Is.EqualTo(1f).Within(.001f));
+            _controller.Preview(receipt, ProgressionPhase.LevelUp, .5f); Assert.That(_portrait.rectTransform.localScale.x,Is.GreaterThan(1f));
+            _controller.Preview(receipt, ProgressionPhase.LevelUp, 1f); Assert.That(_portrait.rectTransform.localScale.x,Is.EqualTo(1f).Within(.001f));
+            _controller.Preview(receipt, ProgressionPhase.Evolution, .1f);
             Assert.That(_portrait.color.a,Is.EqualTo(1f).Within(.001f));
             Assert.That(_afterPortrait.color.a,Is.EqualTo(0f).Within(.001f));
-            Preview(receipt,"Evolution",.55f);
+            _controller.Preview(receipt, ProgressionPhase.Evolution, .55f);
             Assert.That(_portrait.color.a,Is.InRange(.01f,.99f));
             Assert.That(_afterPortrait.color.a,Is.InRange(.01f,.99f));
             Assert.That(_afterPortrait.rectTransform.localScale.x,Is.InRange(.92f,1f));
-            Preview(receipt,"Evolution",1f);
+            _controller.Preview(receipt, ProgressionPhase.Evolution, 1f);
             Assert.That(_portrait.color.a,Is.EqualTo(0f).Within(.001f));
             Assert.That(_afterPortrait.color.a,Is.EqualTo(1f).Within(.001f));
             Assert.That(_afterPortrait.rectTransform.localScale.x,Is.EqualTo(1f).Within(.001f));
-            Call("SkipAnimation");
+            _controller.SkipAnimation();
             Assert.That(_portrait.sprite,Is.SameAs(_second));
             Assert.That(_portrait.color,Is.EqualTo(Color.white));
             Assert.That(_portrait.rectTransform.localScale,Is.EqualTo(Vector3.one));
@@ -239,21 +236,21 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void EvolutionRevealMomentCrossfadesTheTwoAuthoredFormsAndSettlesAtFullSize()
         {
-            var receipt = MonsterProgressionRecord.Preview(_monster, MonsterGrowth.ExperienceForLevel(9), MonsterGrowth.ExperienceForLevel(10));
+            var receipt = EvolutionReceipt(_monster);
             const float reveal = .55f;
             var serialized = new SerializedObject(_controller);
             serialized.FindProperty("_evolutionRevealMoment").floatValue = reveal;
             serialized.ApplyModifiedPropertiesWithoutUndo();
-            Preview(receipt, "Evolution", reveal);
+            _controller.Preview(receipt, ProgressionPhase.Evolution,  reveal);
             Assert.That(_portrait.sprite, Is.SameAs(_first));
             Assert.That(_afterPortrait.sprite, Is.SameAs(_second));
             Assert.That(_portrait.color.a, Is.EqualTo(.5f).Within(.001f));
             Assert.That(_afterPortrait.color.a, Is.EqualTo(.5f).Within(.001f));
             Assert.That(_flash.color.a, Is.GreaterThan(0f));
-            Preview(receipt, "Evolution", .83f);
+            _controller.Preview(receipt, ProgressionPhase.Evolution,  .83f);
             Assert.That(_afterPortrait.color.a, Is.EqualTo(1f));
             Assert.That(_afterPortrait.rectTransform.localScale.x, Is.GreaterThan(1f));
-            Preview(receipt, "Evolution", 1f);
+            _controller.Preview(receipt, ProgressionPhase.Evolution,  1f);
             Assert.That(_afterPortrait.color, Is.EqualTo(Color.white));
             Assert.That(_afterPortrait.rectTransform.localScale, Is.EqualTo(Vector3.one));
         }
@@ -266,14 +263,14 @@ namespace Aevareth.Tests.EditMode
             serialized.FindProperty("_skills").objectReferenceValue=skills;
             serialized.ApplyModifiedPropertiesWithoutUndo();
             var receipt=MonsterProgressionRecord.Preview(_monster,MonsterGrowth.ExperienceForLevel(9),MonsterGrowth.ExperienceForLevel(10));
-            Preview(receipt,"SkillUnlocked",0f);
+            _controller.Preview(receipt, ProgressionPhase.SkillUnlocked, 0f);
             Assert.That(skills.rectTransform.localScale.x,Is.LessThan(.95f),"The skill name starts small and pops in.");
-            Preview(receipt,"SkillUnlocked",.5f);
+            _controller.Preview(receipt, ProgressionPhase.SkillUnlocked, .5f);
             Assert.That(_portrait.rectTransform.localScale.x,Is.GreaterThan(1f));
-            Preview(receipt,"SkillUnlocked",1f);
+            _controller.Preview(receipt, ProgressionPhase.SkillUnlocked, 1f);
             Assert.That(skills.rectTransform.localScale.x,Is.EqualTo(1f).Within(.001f));
             Assert.That(_portrait.rectTransform.localScale.x,Is.EqualTo(1f).Within(.001f));
-            Call("SkipAnimation");
+            _controller.SkipAnimation();
             Assert.That(skills.rectTransform.localScale,Is.EqualTo(Vector3.one));
             Assert.That(_flash.color,Is.EqualTo(Color.clear));
         }
@@ -287,9 +284,9 @@ namespace Aevareth.Tests.EditMode
             serialized.FindProperty("_advance").objectReferenceValue = advance;
             serialized.ApplyModifiedPropertiesWithoutUndo();
             var receipt = MonsterProgressionRecord.Preview(_monster, MonsterGrowth.ExperienceForLevel(9), MonsterGrowth.ExperienceForLevel(10));
-            Preview(receipt, "SkillUnlocked", .5f);
+            _controller.Preview(receipt, ProgressionPhase.SkillUnlocked,  .5f);
             Assert.That(advance.gameObject.activeSelf, Is.False, "The skill reveal has no skip control at all.");
-            Preview(receipt, "LevelUp", .5f);
+            _controller.Preview(receipt, ProgressionPhase.LevelUp,  .5f);
             Assert.That(advance.gameObject.activeSelf, Is.True, "Other phases keep their existing skip control.");
         }
         [Test] public void SkillUnlockShowsTheRevealedSkillsIconElementAndType()
@@ -305,31 +302,32 @@ namespace Aevareth.Tests.EditMode
             var receipt = MonsterProgressionRecord.Preview(_monster, MonsterGrowth.ExperienceForLevel(9), MonsterGrowth.ExperienceForLevel(10));
             Assert.That(receipt.NewSkills.Count, Is.GreaterThan(0), "This XP range must cross a skill-learning milestone for the test to mean anything.");
             BattleSkill skill = receipt.NewSkills[0];
-            Preview(receipt, "SkillUnlocked", 0f);
+            _controller.Preview(receipt, ProgressionPhase.SkillUnlocked,  0f);
             Assert.That(elementType.text, Is.EqualTo(Elements.DisplayName(skill.Element) + " · " + skill.Type));
             Assert.That(skillArt.Icon.color, Is.EqualTo(Color.white), "Show(skill) was called with muted=false.");
         }
         [Test] public void ReducedMotionAndReducedFlashKeepTheEvolutionReadableAndStill()
         {
-            var receipt=MonsterProgressionRecord.Preview(_monster,MonsterGrowth.ExperienceForLevel(9),MonsterGrowth.ExperienceForLevel(10));
+            var receipt=EvolutionReceipt(_monster);
             AevarethUiPreferences.ReducedMotion=true;
-            Preview(receipt,"Evolution",.55f);
+            _controller.Preview(receipt, ProgressionPhase.Evolution, .55f);
             Assert.That(_portrait.rectTransform.localScale,Is.EqualTo(Vector3.one));
             Assert.That(_afterPortrait.rectTransform.localScale,Is.EqualTo(Vector3.one));
             Assert.That(_afterPortrait.color.a,Is.InRange(.01f,.99f));
             Assert.That(_flash.color.a,Is.Zero);
             AevarethUiPreferences.ReducedMotion=false; AevarethUiPreferences.ReducedFlash=true;
-            Preview(receipt,"LevelUp",.5f);
+            _controller.Preview(receipt, ProgressionPhase.LevelUp, .5f);
             Assert.That(_portrait.rectTransform.localScale.x,Is.GreaterThan(1f));
             Assert.That(_flash.color.a,Is.Zero);
         }
         [Test] public void BatchSummaryHandlesMultipleMonstersAndDeduplicatesRepeatedParticipants()
         {
             var first=MonsterProgressionRecord.Preview(_monster,0,100);
-            var second=MonsterProgressionRecord.Preview(_other,MonsterGrowth.ExperienceForLevel(9),MonsterGrowth.ExperienceForLevel(10));
-            ((ProgressionSequenceController)_controller).Present(new[] { first, second, first }, false);
-            Assert.That(Value("ParticipantCount"),Is.EqualTo(2));
-            Assert.That(Value("Phase").ToString(),Is.EqualTo("Summary"));
+            var second=EvolutionReceipt(_other);
+            (_controller).Present(new[] { first, second, first }, false);
+            Assert.That(_controller.ParticipantCount, Is.EqualTo(2));
+            Assert.That(_controller.DisplayedFormName, Is.EqualTo(_other.DisplayName));
+            Assert.That(_controller.Phase,Is.EqualTo(ProgressionPhase.Summary));
             Assert.That(_portrait.sprite,Is.SameAs(_second));
         }
         [Test] public void FloatingExpKeepsItsAuthoredOriginThroughBuilderHideFirstPresentAndReopen()
@@ -341,22 +339,23 @@ namespace Aevareth.Tests.EditMode
             var serialized = new SerializedObject(_controller);
             serialized.FindProperty("_floatingExp").objectReferenceValue = label;
             serialized.ApplyModifiedPropertiesWithoutUndo();
-            Call("Hide");
+            _controller.Hide();
             Assert.That(label.rectTransform.anchoredPosition, Is.EqualTo(origin), "Builder cleanup must preserve authored placement before first enable.");
             var receipt = MonsterProgressionRecord.Preview(_monster, 880, 1097);
-            ((ProgressionSequenceController)_controller).Present(new[] { receipt }, false);
+            (_controller).Present(new[] { receipt }, false);
             label.rectTransform.anchoredPosition += Vector2.up * 65;
             _root.SetActive(false);
             _root.SetActive(true);
-            Call("SkipAnimation");
+            _controller.SkipAnimation();
             Assert.That(label.rectTransform.anchoredPosition, Is.EqualTo(origin), "Reopening must restore the original placement rather than capture a transient animation offset.");
         }
-        private void Preview(MonsterProgressionRecord record,string phase,float age)
+        private static MonsterProgressionRecord EvolutionReceipt(MonsterDefinition monster, int experiencePastMilestone = 0)
         {
-            Type type=_controller.GetType().Assembly.GetType("Aevareth.UI.ProgressionPhase");
-            Call("Preview",record,Enum.Parse(type,phase),age,null);
+            int level = GameBalance.Current.EvolutionTwo;
+            var receipt = MonsterProgressionRecord.Preview(monster, MonsterGrowth.ExperienceForLevel(level - 1),
+                MonsterGrowth.ExperienceForLevel(level) + experiencePastMilestone);
+            Assert.That(receipt.Evolutions, Has.Count.EqualTo(1), "The test receipt must cross the current first evolution milestone.");
+            return receipt;
         }
-        private object Value(string name)=>_controller.GetType().GetProperty(name).GetValue(_controller);
-        private void Call(string name,params object[] args)=>_controller.GetType().GetMethod(name).Invoke(_controller,args);
     }
 }
