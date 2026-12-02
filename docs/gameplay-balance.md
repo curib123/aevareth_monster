@@ -238,9 +238,22 @@ The combat scorer could inspect enemy intent. The simulation did not measure pla
 | Flampio | Chapter 2, Terra Crown Badlands | `habitat-dunelarva` | 6 |
 
 Zero of the 18 attempts reached Origin. Every journey still had one party member at the stopping point and spent zero shop
-coins. These runs establish the limits of those two decision policies. End-to-end completion with recruitment and spending
-needs its own evidence. The complete receipt is
+coins. The complete receipt is
 `Logs/BetaReadiness-20261202/chained-campaign-visible-data/current-campaign-strategies.json`.
+
+A second batch matched seed 7 for all three starters. It allowed an affordable shop draught at bosses or after a loss,
+a shop recruit after a loss, and bounded local detours. All three bought an eligible level-1 recruit and used healing.
+
+| Starter | Shop coins spent | Battle healing uses | Party at stopping point | Stopping point |
+| --- | ---: | ---: | --- | --- |
+| Leafkit | 340 | 6 | Level 25 Leafkit and level 1 Flampio | Cedarheart Grove trainer |
+| Aquafin | 340 | 2 | Level 13 Aquafin and level 1 Bramblekin | Terra Crown Badlands Guardian |
+| Flampio | 430 | 4 | Level 13 Flampio and level 3 Bramblekin | Terra Crown Badlands Guardian |
+
+Flampio cleared Terra's required Wild and trainer in the adaptive run. None of the three threw a Prism, trained a reserve
+in repeat battles or reached Origin. The outcomes measure what one reactive purchase and heal policy achieved. A chain
+with earlier recruitment and reserve training remains to be verified. The receipt is
+`Logs/BetaReadiness-20261202/adaptive-campaign-visible-data/adaptive-campaign-strategies.json`.
 
 ### Psionic Crystal Nexus
 

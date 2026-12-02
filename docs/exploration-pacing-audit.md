@@ -100,10 +100,11 @@ species and challenge varies.
 
 ## Opening-world progression
 
-The first Guardian is tuned for a prepared journey. A solo Level 11 Leafkit with no recruits beats it 40 times in 64 only when
-all 15 earned points are allocated, and never at half the points; the policy cannot judge Aquafin or Flampio. See
-[starter balance](starter-balance.md). Recruitment is probabilistic (three Prisms at the start), so a first journey that recruits
-no one, leaves points unspent or skips recovery can stall at the first Guardian.
+The first Guardian's current skill-card trials used a level-11 solo starter, all 15 earned training points, recovery and a
+Greater Vital Draught purchased after the first chest. The balanced support policy won 64 of 64 with Leafkit, 39 of 64
+with Aquafin and 63 of 64 with Flampio. Recruitment remains probabilistic. The two initial chained policies reached Terra
+Crown in 17 of 18 attempts and spent no coins in the shop.
+[Starter balance](starter-balance.md) · [Chained campaign results](gameplay-balance.md#chained-campaign-attempts)
 
 ## Remaining verification
 
@@ -116,6 +117,20 @@ no one, leaves points unspent or skips recovery can stall at the first Guardian.
    production route and rewards to evaluate the difficulty plateau over several consecutive completions.
 4. **Opening recovery.** A no-recruit Verdant run needs a full journey test with recovery and training. Track the number of
    optional encounters and Prisms needed before a repeatable Guardian win.
+
+The other six strips account for the remaining 70 optional sites. The source audit matched every active saved actor to its
+map entry. Actor spacing alone leaves room for at most 15 additions across the six strips. The existing placement rule
+requires the interaction and standing capsule to share a solid tread. The remaining positions straddle tread joins, leaving
+zero additional legal sites under that rule.
+
+| Course | Sites missing | Upper bound from actor spacing |
+| --- | ---: | ---: |
+| Mythveil Gardens | 2 | 3 |
+| Emberfrost Rift | 5 | 3 |
+| Prismtide Lagoon | 8 | 2 |
+| Stormroot Wilds | 13 | 2 |
+| Twinfold Confluence | 17 | 3 |
+| Psionic Crystal Nexus | 25 | 2 |
 
 ## Eclipse west capacity preview
 
