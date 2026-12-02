@@ -14,6 +14,7 @@ namespace Aevareth.Tests.EditMode
     public sealed class VenomRuptureTests
     {
         private const string Id = "poison-venom-rupture";
+        private const string PoisonSetupId = "poison-venomglass-dart";
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
         private MonsterDefinition _player, _enemy;
@@ -32,7 +33,7 @@ namespace Aevareth.Tests.EditMode
             _enemy.Id = _enemy.DisplayName = "rupture-enemy";
             _player.Element = _enemy.Element = MapElement.Poison;
             _player.MaxHp = _enemy.MaxHp = 10000;
-            _player.SkillProgression = new[] { "poison-venomglass-dart", Id, "grass-leaf-dart", "grass-root-aegis" };
+            _player.SkillProgression = new[] { PoisonSetupId, Id, "grass-leaf-dart", "grass-root-aegis" };
             _enemy.SkillProgression = new[] { "grass-leaf-dart" };
             return new BattleState(_player, _enemy, false, 0, 100, 100, null,
                 new MonsterStats(10000, 100, 0, 0), _player.SkillProgression.Select(BattleSkills.Find).ToArray(),
@@ -62,7 +63,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(skill.Element, Is.EqualTo(MapElement.Poison));
             Assert.That(skill.Kind, Is.EqualTo(SkillKind.Direct));
             Assert.That(skill.PowerPercent, Is.EqualTo(130));
-            Assert.That(skill.MaxUses, Is.EqualTo(12));
+            Assert.That(skill.MaxUses, Is.EqualTo(8));
+            Assert.That(skill.UnlockLevel, Is.EqualTo(100));
             Assert.That(skill.EnergyCost, Is.Zero);
             Assert.That(skill.Effects, Is.Not.Null);
             Assert.That(skill.Effects.Hits, Is.EqualTo(1));
@@ -87,10 +89,13 @@ namespace Aevareth.Tests.EditMode
             snapshot.enemy.statusHits[(int)StatusKind.Poison] = charges;
             battle = Restore(snapshot);
             Assert.That(battle, Is.Not.Null);
+            int usesBefore = battle.GetSkillUses(1);
             for (int query = 0; query < 3; query++)
                 Assert.That(battle.PreviewSkillDamage(1), Is.EqualTo(expected), "The card must preview the same noncritical bonus that the resolver will apply.");
             Assert.That(battle.EnemyHp, Is.EqualTo(hp));
             Assert.That(battle.GetStatusHits(true, StatusKind.Poison), Is.EqualTo(charges), "Preview never consumes Poison.");
+            Assert.That(battle.GetSkillUses(1), Is.EqualTo(usesBefore));
+            Assert.That(battle.TurnNumber, Is.Zero);
             Assert.That(battle.TryUseSkill(1), Is.True);
             Assert.That(battle.LastPlayerDamage, Is.EqualTo(expected));
             Assert.That(battle.LastPlayerHits, Is.EqualTo(1));
@@ -98,13 +103,14 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.GetStatusHits(true, StatusKind.Poison), Is.Zero);
             Assert.That(battle.LastPlayerPoisonDamage, Is.Zero, "Consumed charges cannot produce an extra Poison tick.");
             Assert.That(battle.EnemyHp, Is.EqualTo(hp - expected));
-            Assert.That(battle.GetSkillUses(1), Is.EqualTo(11));
+            Assert.That(battle.GetSkillUses(1), Is.EqualTo(usesBefore - 1));
         }
 
         [Test]
         public void VenomglassDartSetsUpTheRealProductionComboAndItSurvivesSaving()
         {
             var battle = Battle();
+            int dartUses = battle.GetSkillUses(0), ruptureUses = battle.GetSkillUses(1);
             Assert.That(battle.TryUseSkill(0), Is.True);
             Assert.That(battle.GetStatusHits(true, StatusKind.Poison), Is.EqualTo(3));
             battle = Restore(Save(battle));
@@ -115,8 +121,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(hp - battle.EnemyHp, Is.EqualTo(176));
             Assert.That(battle.LastPlayerPoisonDamage, Is.Zero);
             Assert.That(battle.GetStatusHits(true, StatusKind.Poison), Is.Zero);
-            Assert.That(battle.GetSkillUses(0), Is.EqualTo(9));
-            Assert.That(battle.GetSkillUses(1), Is.EqualTo(11));
+            Assert.That(battle.GetSkillUses(0), Is.EqualTo(dartUses - 1));
+            Assert.That(battle.GetSkillUses(1), Is.EqualTo(ruptureUses - 1));
         }
 
         [Test]
@@ -151,7 +157,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.LastPlayerShieldAbsorbed, Is.EqualTo(130));
             Assert.That(battle.LastPlayerDamage, Is.Zero);
             Assert.That(battle.LastPlayerCombo, Is.False);
-            Assert.That(battle.EnemyShield, Is.EqualTo(2870));
+            Assert.That(battle.EnemyShield, Is.EqualTo(3870));
             Assert.That(battle.LastPlayerHits, Is.EqualTo(1));
         }
 
@@ -194,15 +200,27 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void EveryMonsterRegistersTheSkillAfterVenomglassDart()
+        public void AssignedMonsterFamiliesLearnVenomRuptureAtTheirFinalMilestone()
         {
-            foreach (string path in Directory.GetFiles(Root + "Data/Adventure/Monsters", "*.asset"))
+            var rupture = BattleSkills.Find(Id);
+            var dart = BattleSkills.Find(PoisonSetupId);
+            var learners = Directory.GetFiles(Root + "Data/Adventure/Monsters", "*.asset")
+                .Select(AssetDatabase.LoadAssetAtPath<MonsterDefinition>)
+                .Where(monster => monster != null && !monster.IsRetired && monster.SkillProgression.Contains(Id)).ToArray();
+            Assert.That(learners.Any(monster => monster.Element == MapElement.Poison), Is.True);
+            Assert.That(learners.Any(monster => monster.Id == "pyrekit" && monster.Element == MapElement.Fire), Is.True,
+                "Pyrekit's authored cross-element capstone remains learnable.");
+            foreach (var monster in learners)
             {
-                var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(path);
-                int index = System.Array.IndexOf(monster.SkillProgression, Id);
-                Assert.That(index, Is.GreaterThan(0), monster.Id + " must learn Venom Rupture after Venomglass Dart.");
-                Assert.That(monster.SkillProgression[index - 1], Is.EqualTo("poison-venomglass-dart"), monster.Id);
-                ElementalLearnsetTests.AssertFollowsRule(monster, BattleSkills.Find(Id));
+                ElementalLearnsetTests.AssertFollowsRule(monster, rupture);
+                int unlock = SkillLearning.UnlockLevel(monster, rupture);
+                Assert.That(unlock, Is.EqualTo(rupture.UnlockLevel), monster.Id);
+                Assert.That(monster.SkillProgression.Last(), Is.EqualTo(Id), monster.Id);
+                Assert.That(SkillLearning.Eligible(rupture, monster, unlock - 1, default), Is.False, monster.Id);
+                Assert.That(SkillLearning.Eligible(rupture, monster, unlock, default), Is.True, monster.Id);
+                int dartUnlock = SkillLearning.UnlockLevel(monster, dart);
+                if (monster.Element == MapElement.Poison)
+                    Assert.That(dartUnlock, Is.InRange(1, unlock - 1), monster.Id + " can prepare the original combo earlier.");
             }
         }
 
@@ -278,7 +296,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(prototype.Record.finisherThreshold, Is.EqualTo(skill.Effects.FinisherThresholdPercent));
             Assert.That(prototype.Record.finisherBonus, Is.EqualTo(skill.Effects.FinisherBonusPercent));
             Assert.That(prototype.Record.consumesPoison, Is.EqualTo(skill.Effects.ConsumesPoison));
-            Assert.That(prototype.Record.unlockLevel, Is.EqualTo(30), "The lab milestone is retained; only the production unlock is 65.");
+            Assert.That(prototype.Record.unlockLevel, Is.EqualTo(skill.UnlockLevel));
         }
     }
 }

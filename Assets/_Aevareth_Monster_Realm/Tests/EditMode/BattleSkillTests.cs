@@ -20,30 +20,29 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void EveryElementCanEquipFourTemporaryReadOnlyPrototypeMoves()
+        public void ElementDamageCatalogsAreReadOnlyAndContainAtMostFourNativeMoves()
         {
+            var move = BattleSkills.Find("grass-leaf-dart");
+            Assert.That(BattleSkills.ForElement(MapElement.Grass), Has.Count.EqualTo(4));
             foreach (MapElement element in Elements.All)
             {
                 IReadOnlyList<BattleSkill> skills = BattleSkills.ForElement(element);
-                Assert.That(skills, Has.Count.EqualTo(4));
                 Assert.That(BattleSkills.ForElement(element), Is.SameAs(skills));
-                Assert.That(skills.Select(skill => skill.Kind), Is.EqualTo(new[]
-                    { SkillKind.Ranged, SkillKind.Direct, SkillKind.Buff, SkillKind.Shield }));
-                Assert.That(skills.All(skill => BattleSkills.IsAvailable(skill.Id) && skill.UnlockLevel == 1), Is.True);
-                Assert.That(skills.Select(skill => skill.EnergyCost), Is.EqualTo(new[] { 0, 0, 0, 0 }));
+                Assert.That(skills.All(skill => skill.Element == element && skill.DealsDamage &&
+                    BattleSkills.Find(skill.Id) == skill), Is.True);
                 var list = (IList<BattleSkill>)skills;
                 Assert.That(list.IsReadOnly, Is.True);
-                Assert.Throws<NotSupportedException>(() => list.Add(skills[0]));
-                Assert.Throws<NotSupportedException>(() => list[0] = skills[1]);
+                Assert.Throws<NotSupportedException>(() => list.Add(move));
+                Assert.Throws<NotSupportedException>(() => list[0] = move);
                 IReadOnlyList<BattleSkill> native = BattleSkills.NativeLearnset(element);
-                Assert.That(native, Has.Count.EqualTo(15 + BattleSkillPipeline.Promoted.Count));
-                Assert.That(native[4].Kind, Is.EqualTo(SkillKind.Debuff));
-                Assert.That(native[4].UnlockLevel, Is.EqualTo(10));
+                Assert.That(native.All(skill => skill.Element == element), Is.True);
+                Assert.That(native.Select(skill => skill.UnlockLevel), Is.Ordered);
+                Assert.That(skills, Is.EqualTo(native.Where(skill => skill.DealsDamage).Take(4)));
             }
         }
 
         [Test]
-        public void CatalogContainsOnlyEightAuthoredSkillIdsAndRejectsUnknownElements()
+        public void ActiveCatalogHasUniqueIdsAndRejectsUnknownElements()
         {
             Assert.That(BattleSkills.All, Has.Count.EqualTo(14 + BattleSkillPipeline.Promoted.Count), "Hand-authored skills plus promoted pipeline skills.");
             Assert.That(BattleSkills.All.Select(skill => skill.Id).Distinct().Count(), Is.EqualTo(14 + BattleSkillPipeline.Promoted.Count));
@@ -55,10 +54,12 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void SurvivingOriginalMovesKeepTheirSaveIds()
         {
-            foreach (string id in new[] { "grass-leaf-dart", "electric-lightning-dash", "grass-grove-focus",
+            foreach (string id in new[] { "grass-leaf-dart", "electric-lightning-dash", "grass-grovebark-bulwark",
                 "grass-root-aegis", "grass-thornbind",
                 "grass-seed-lance", "water-pressure-needle" })
                 Assert.That(BattleSkills.Find(id), Is.Not.Null, id);
+            Assert.That(BattleSkills.Find("grass-grove-focus"), Is.Null);
+            Assert.That(BattleSkills.MigrateRetiredId("grass-grove-focus"), Is.EqualTo("grass-grovebark-bulwark"));
             var strike = BattleSkills.Find("electric-lightning-strike");
             Assert.That(strike.Element, Is.EqualTo(MapElement.Electric));
             Assert.That(strike.Kind, Is.EqualTo(SkillKind.Ranged));
@@ -66,37 +67,39 @@ namespace Aevareth.Tests.EditMode
             var blitz = BattleSkills.Find("air-skyfang-blitz");
             Assert.That(blitz.Element, Is.EqualTo(MapElement.Air));
             Assert.That(blitz.Kind, Is.EqualTo(SkillKind.Direct));
-            Assert.That(blitz.MaxUses, Is.EqualTo(15));
+            Assert.That(blitz.MaxUses, Is.EqualTo(6));
             var rend = BattleSkills.Find("dark-moonclaw-rend");
             Assert.That(rend.Element, Is.EqualTo(MapElement.Dark));
             Assert.That(rend.Kind, Is.EqualTo(SkillKind.Direct));
             Assert.That(rend.PowerPercent, Is.EqualTo(180), "Dark's lifesteal strike (2026-11-12): 180% with Drain.");
             Assert.That(rend.Behavior, Is.EqualTo(SkillBehavior.Drain));
-            Assert.That(rend.MaxUses, Is.EqualTo(15));
+            Assert.That(rend.MaxUses, Is.EqualTo(6));
             var orbit = BattleSkills.Find("psychic-orbitfall-breaker");
             Assert.That(orbit.Element, Is.EqualTo(MapElement.Psychic));
             Assert.That(orbit.Kind, Is.EqualTo(SkillKind.Direct));
             Assert.That(orbit.PowerPercent, Is.EqualTo(200));
-            Assert.That(orbit.MaxUses, Is.EqualTo(5), "A skill may set its own cap; the other direct strikes keep 15.");
+            Assert.That(orbit.MaxUses, Is.EqualTo(5));
             Assert.That(orbit.Behavior, Is.EqualTo(SkillBehavior.Shatter), "Its five uses buy a distinct role: breaking shields.");
             var ravens = BattleSkills.Find("dark-nightraven-volley");
             Assert.That(ravens.Element, Is.EqualTo(MapElement.Dark));
             Assert.That(ravens.Kind, Is.EqualTo(SkillKind.Ranged));
-            Assert.That(ravens.PowerPercent, Is.EqualTo(160));
-            Assert.That(ravens.MaxUses, Is.EqualTo(25));
+            Assert.That(ravens.PowerPercent, Is.EqualTo(140));
+            Assert.That(ravens.MaxUses, Is.EqualTo(15));
         }
 
         [Test]
-        public void LevelFifteenBattleStartsWithFourUnlockedMovesAndFullEnergyForBothCombatants()
+        public void LevelFifteenBattleStartsWithFourAuthoredMovesAndFullUses()
         {
-            foreach (MapElement element in Elements.All)
+            foreach (MapElement element in Elements.All.Where(element => BattleSkills.NativeLearnset(element).Count >= 4))
             {
                 BattleState battle = Battle(element, MapElement.Water);
-                Assert.That(battle.Skills.Select(skill => skill.Id), Is.EqualTo(BattleSkills.ForElement(element).Select(skill => skill.Id)));
-                Assert.That(battle.PlayerEnergy, Is.EqualTo(60));
-                Assert.That(battle.EnemyEnergy, Is.EqualTo(60));
-                Assert.That(battle.PlayerMaxEnergy, Is.EqualTo(60));
-                for (int i = 0; i < battle.Skills.Count; i++) Assert.That(battle.CanUseSkill(i), Is.True);
+                Assert.That(battle.Skills.Select(skill => skill.Id), Is.EqualTo(battle.PlayerMonster.SkillProgression.Take(4)));
+                Assert.That(battle.Skills, Has.Count.EqualTo(4));
+                for (int i = 0; i < battle.Skills.Count; i++)
+                {
+                    Assert.That(battle.CanUseSkill(i), Is.True);
+                    Assert.That(battle.GetSkillUses(i), Is.EqualTo(battle.Skills[i].MaxUses));
+                }
                 Assert.That(battle.EnemyIntent, Is.Not.Empty);
             }
         }
@@ -114,13 +117,15 @@ namespace Aevareth.Tests.EditMode
 
         [TestCase(0)]
         [TestCase(1)]
-        public void DamagingSkillSpendsItsOwnCostAndResolvesOneEnemyAction(int index)
+        public void DamagingSkillSpendsOneUseAndResolvesOneEnemyAction(int index)
         {
             BattleState battle = Battle(MapElement.Grass, MapElement.Grass);
             int expected = battle.PreviewSkillDamage(index);
-            int cost = battle.Skills[index].EnergyCost;
+            int uses = battle.GetSkillUses(index);
+            int energy = battle.PlayerEnergy;
             Assert.That(battle.TryUseSkill(index), Is.True);
-            Assert.That(battle.PlayerEnergy, Is.EqualTo(60 - cost));
+            Assert.That(battle.GetSkillUses(index), Is.EqualTo(uses - 1));
+            Assert.That(battle.PlayerEnergy, Is.EqualTo(energy));
             Assert.That(battle.LastPlayerDamage, Is.EqualTo(expected));
             Assert.That(battle.EnemyHp, Is.EqualTo(1000 - expected));
             Assert.That(battle.PlayerHp, Is.EqualTo(1000 - battle.LastEnemyDamage));
@@ -129,37 +134,52 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.LastMessage, Does.Contain(battle.Skills[index].DisplayName));
         }
 
-        [TestCase(MapElement.Grass, MapElement.Water, 1.5f)]
-        [TestCase(MapElement.Water, MapElement.Fire, 0.75f)]
-        [TestCase(MapElement.Water, MapElement.Grass, 0.75f)]
-        [TestCase(MapElement.Grass, MapElement.Fire, 1.5f)]
-        [TestCase(MapElement.Grass, MapElement.Psychic, 0.75f)]
-        [TestCase(MapElement.Water, MapElement.Water, 1f)]
-        public void SkillsUseTheTenElementEffectivenessTable(MapElement player, MapElement enemy, float multiplier)
+        [TestCase(MapElement.Grass, MapElement.Water, 1.5f, 21)]
+        [TestCase(MapElement.Water, MapElement.Fire, 0.75f, 11)]
+        [TestCase(MapElement.Water, MapElement.Grass, 0.75f, 11)]
+        [TestCase(MapElement.Grass, MapElement.Fire, 1.5f, 21)]
+        [TestCase(MapElement.Grass, MapElement.Psychic, 0.75f, 11)]
+        [TestCase(MapElement.Water, MapElement.Water, 1f, 14)]
+        public void SkillsUseTheTenElementEffectivenessTable(MapElement player, MapElement enemy, float multiplier, int damage)
         {
             BattleState battle = Battle(player, enemy, attack: 16);
             Assert.That(battle.SkillEffectiveness, Is.EqualTo(multiplier));
-            Assert.That(battle.PreviewSkillDamage(0), Is.EqualTo((int)(20 * multiplier)));
+            // At 16 offence, Leaf Dart (85%) and Pressure Needle (90%) both round to 14 before effectiveness.
+            Assert.That(battle.Skills[0].Id, Is.EqualTo(player == MapElement.Grass ? "grass-leaf-dart" : "water-pressure-needle"));
+            Assert.That(battle.PreviewSkillDamage(0), Is.EqualTo(damage));
             Assert.That(battle.TryUseSkill(0), Is.True);
-            Assert.That(battle.EnemyHp, Is.EqualTo(1000 - (int)(20 * multiplier)));
+            Assert.That(battle.EnemyHp, Is.EqualTo(1000 - damage));
         }
 
         [Test]
         public void NonDamagingMovesHaveZeroDamagePreviewAndNeverFakeAHit()
         {
-            BattleState battle = Battle(MapElement.Grass, MapElement.Grass);
-            Assert.That(battle.PreviewSkillDamage(2), Is.Zero);
-            Assert.That(battle.PreviewSkillDamage(3), Is.Zero);
-            Assert.That(battle.TryUseSkill(2), Is.True);
-            Assert.That(battle.EnemyHp, Is.EqualTo(1000));
-            Assert.That(battle.LastPlayerDamage, Is.Zero);
-            Assert.That(battle.LastPlayerCritical, Is.False);
+            var skills = new[] { BattleSkills.Find("grass-grovebark-bulwark"), BattleSkills.Find("grass-root-aegis") };
+            var player = Monster(MapElement.Grass, 1000, 8);
+            player.SkillProgression = skills.Select(skill => skill.Id).ToArray();
+            var battle = new BattleState(player, Monster(MapElement.Grass, 1000, 1), false, 0, 20, 1,
+                equippedSkills: skills);
+            for (int index = 0; index < skills.Length; index++)
+            {
+                Assert.That(battle.PreviewSkillDamage(index), Is.Zero);
+                Assert.That(battle.TryUseSkill(index), Is.True);
+                Assert.That(battle.EnemyHp, Is.EqualTo(1000));
+                Assert.That(battle.LastPlayerDamage, Is.Zero);
+                Assert.That(battle.LastPlayerCritical, Is.False);
+            }
+            Assert.That(battle.PlayerShield, Is.Positive);
         }
 
         [Test]
         public void ExhaustedDirectMoveDoesNotConsumeATurnAndBasicStrikesCannotRefillIt()
         {
-            BattleState battle=Battle(MapElement.Grass,MapElement.Water);
+            var moves = new[] { BattleSkills.Find("grass-leaf-dart"), BattleSkills.Find("grass-bramblequake-stomp") };
+            var player = Monster(MapElement.Grass, 10000, 8);
+            player.SkillProgression = moves.Select(move => move.Id).ToArray();
+            var enemy = Monster(MapElement.Water, 10000, 1);
+            var battle = new BattleState(player, enemy, false, 0, moves[1].UnlockLevel, 1,
+                playerStats: new MonsterStats(10000, 8, 0, 0), equippedSkills: moves);
+            Assert.That(battle.Skills[1].Kind, Is.EqualTo(SkillKind.Direct));
             for(int i=0;i<battle.Skills[1].MaxUses;i++) Assert.That(battle.TryUseSkill(1),Is.True);
             int hp=battle.PlayerHp, enemyHp=battle.EnemyHp, turn=battle.TurnNumber;
             Assert.That(battle.GetSkillUses(1),Is.Zero); Assert.That(battle.TryUseSkill(1),Is.False);
@@ -190,13 +210,15 @@ namespace Aevareth.Tests.EditMode
         {
             BattleState battle = Battle(MapElement.Water, MapElement.Fire);
             string intent = battle.EnemyIntent;
+            int uses = battle.GetSkillUses(0);
             for (int i = 0; i < 10; i++)
             {
                 Assert.That(battle.CanUseSkill(0), Is.True);
-                Assert.That(battle.PreviewSkillDamage(0), Is.EqualTo(8));
+                Assert.That(battle.PreviewSkillDamage(0), Is.EqualTo(5));
                 Assert.That(battle.EnemyIntent, Is.EqualTo(intent));
             }
-            Assert.That(battle.PlayerEnergy, Is.EqualTo(60));
+            Assert.That(battle.GetSkillUses(0), Is.EqualTo(uses));
+            Assert.That(battle.TurnNumber, Is.Zero);
             Assert.That(battle.PlayerHp, Is.EqualTo(1000));
             Assert.That(battle.EnemyHp, Is.EqualTo(1000));
         }
