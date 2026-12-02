@@ -190,7 +190,7 @@ python tools/tests/plot_campaign_balance.py <editmode-results.xml> --output Logs
 | Measurement | Scenario and comparison |
 | --- | --- |
 | Guardian readiness and EXP | Every required scripted battle is forced to win with one companion so the production reward calculation can finish. Compare the solo level and cumulative EXP before each Guardian with the Guardian's level and threshold. The solo projection excludes captures, optional fights, recovery costs, losses and party sharing. |
-| Encounter scale, win rates, strategy and duration | Three deterministic seeds per scenario. All campaign trainers, each Guardian and one required Wild per world use production `BattleState`. Native solo and full parties use balanced allocation. On required fights an offence-heavy prior-world party and a depleted native party add two comparisons. The attack choices use the same visible-intent policy. Roster acquisition and level preparation are assumed. Duration is turns, and the diagnostic records stalls separately. |
+| Encounter scale, win rates, strategy and duration | Three deterministic seeds per scenario. All campaign trainers, each Guardian and one required Wild per world use production `BattleState`. Native solo and full parties use balanced allocation. On required fights an offence-heavy prior-world party and a depleted native party add two comparisons. The move-scoring policy selects from equipped skill cards and can switch companions with uses remaining. Roster acquisition and level preparation are assumed. Duration is turns, and the diagnostic records stalls separately. |
 | Forms | One native Wild family per world at the configured third-form level, with unchanged training allocation across its three forms. Compare HP, offence and defence at the same level. |
 | Capture | One required Wild per world at full HP with a mismatched Prism, then at about half and one-tenth HP with a matching Prism. Divine points show a fixed HP ratio with and without accepted failure protection. The values are production probability quotes. |
 | Economy | Sum authored gross coins for the required first wins. Compare those receipts with the configured ordinary rates and example shop prices for a matching Prism, healing and a new companion. Actual spending requires a journey with purchases and item use. |
@@ -204,13 +204,13 @@ playthrough evidence.
 
 ### December 2, 2026 native measurements
 
-Unity 6000.5.6f1 generated the figures from `Logs/BetaReadiness-20261202/edit-authored-psionic.xml`, with 37 focused cases passing.
-The launched source and working files are recorded in `edit-authored-psionic-launch.json` in the same directory.
+Unity 6000.5.6f1 generated the figures from `Logs/BetaReadiness-20261202/edit-packaged-campaign-cards.xml`, with 77 focused cases passing.
+The launched source and working files are recorded in `edit-packaged-campaign-cards-launch.json` in the same directory.
 `GameBalance.asset` SHA-256 was `22867e6b7ef9b919cc872cde0a74a3be9708c892baeefdcbe26703194a040afb`.
 The EXP curve uses version 1. [Campaign balance figure](figures/campaign-balance.png) ·
 [Origin Realm figure](figures/origin-balance.png) · [Course pacing figure](figures/campaign-course-pacing.png)
 
-- The campaign sample ran 2,232 battles with zero diagnostic stalls. Among the 90 sampled required encounters, 79 had at least one
+- The campaign sample ran 2,232 battles using equipped cards and switches. It recorded 1,239 wins and zero turn-cap stalls. Among the 90 sampled required encounters, 78 had at least one
   win with both standard prepared party profiles. Both lost their three samples at Psionic Crystal Nexus trainer `004` with
   node-level leads and reserves two levels lower. The more prepared profiles below won that fight in the larger sweep.
 - The solo projection covered 115 required fights. Its Guardian level gap ranged from five levels behind in chapters 6–8 to ten

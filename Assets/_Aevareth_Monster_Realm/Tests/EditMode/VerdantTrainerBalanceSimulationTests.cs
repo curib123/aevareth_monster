@@ -128,14 +128,14 @@ namespace Aevareth.Tests.EditMode
         public void AllWorldTrainerTeamsResolveWithSeededSoloAndFourCompanionStrategies()
         {
             var audit = typeof(CommerceValidationBuild).Assembly.GetType("Aevareth.Editor.RealmBalanceAudit");
-            var choose = audit?.GetMethod("ChooseMove", BindingFlags.Static | BindingFlags.NonPublic);
+            var choose = audit?.GetMethod("ChooseVisibleMove", BindingFlags.Static | BindingFlags.NonPublic);
             Assert.That(choose, Is.Not.Null);
             const int seeds = 3;
             var catalog = RealmAdventureCatalog.Load();
             var maps = catalog.Worlds.Where(map => !map.IsEndless).ToArray();
             Assert.That(maps, Has.Length.EqualTo(GameBalance.CampaignChapterCount));
             TestContext.WriteLine("Campaign trainers, Guardians and one required Wild per world: 3 deterministic seeds per policy. " +
-                "Full HP/uses, encounter-level lead and reserves two levels lower, existing tactical policy, no items. " +
+                "Full HP/uses, encounter-level lead and reserves two levels lower, equipped skills and available party switches, no items. " +
                 "The offense-heavy party uses the previous region's Wild roster, or rotates the native roster in Verdant. " +
                 "The worn party starts three levels below the node, with two-thirds HP and two remaining uses of its first skill. " +
                 "Parties are assumed available at the specified levels. These are independent battles.");
@@ -184,7 +184,7 @@ namespace Aevareth.Tests.EditMode
                         var outcomes = new Outcome[seeds];
                         for (int seed = 1; seed <= seeds; seed++)
                             outcomes[seed - 1] = Simulate(map, node, opponents, profile.Offence ? alternatives : players,
-                                profile.Count, seed, true, choose, worn: profile.Worn, offenceHeavy: profile.Offence);
+                                profile.Count, seed, true, choose, worn: profile.Worn, offenceHeavy: profile.Offence, visibleOnly: true);
                         int wins = outcomes.Count(outcome => outcome.Victory);
                         int stalls = outcomes.Count(outcome => outcome.Stalled);
                         if (profile.Name == "native-party" && node.Trigger == NodeTrigger.Trainer) preparedTrainerWins += wins;

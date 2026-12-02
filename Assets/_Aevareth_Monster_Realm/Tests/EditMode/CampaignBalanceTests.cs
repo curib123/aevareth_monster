@@ -156,13 +156,13 @@ namespace Aevareth.Tests.EditMode
             Assert.That(party, Has.Length.EqualTo(4));
             var roster = origin.EncounterPool.Concat(origin.PostgameRoster).Concat(party).Distinct().ToArray();
             var choose = typeof(CommerceValidationBuild).Assembly.GetType("Aevareth.Editor.RealmBalanceAudit")
-                ?.GetMethod("ChooseMove", BindingFlags.Static | BindingFlags.NonPublic);
+                ?.GetMethod("ChooseVisibleMove", BindingFlags.Static | BindingFlags.NonPublic);
             Assert.That(choose, Is.Not.Null);
             var pick = (Func<BattleState, PassiveKind, PassiveKind, int>)choose.CreateDelegate(typeof(Func<BattleState, PassiveKind, PassiveKind, int>));
             var rules = GameBalance.Current;
             string directory = Path.Combine(JourneySavePaths.DirectoryPath, "origin-audit-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(directory);
-            TestContext.WriteLine("Origin Champion: independent prepared saves with four levelled Eclipse natives, allocated stats, full HP/uses, no items. " +
+            TestContext.WriteLine("Origin Champion: independent prepared saves with four levelled Eclipse natives, allocated stats, full HP/uses, no items, skill-card and party actions only. " +
                 "The first generated offer, encounter and outcome are read from production WorldSession. This does not replay the earlier convergences.");
             TestContext.WriteLine("depth,seed,party_level,enemy_count,enemy_min_level,enemy_max_level,band_min,band_max,difficulty,hp,route_budget,turns,won,coins,crystals");
             try
@@ -187,6 +187,7 @@ namespace Aevareth.Tests.EditMode
                     var band = rules.PostgameLevelsForTier(depth + 1);
                     Assert.That(enemies.Select(enemy => enemy.Level), Is.All.InRange(band.MinimumLevel, band.MaximumLevel));
                     int oldCoins = session.Progress.Coins, oldCrystals = session.Progress.Crystals;
+                    bool retreated = false;
                     for (int commands = 0; commands < 180 && !battle.IsOver; commands++)
                     {
                         bool success;
@@ -198,11 +199,24 @@ namespace Aevareth.Tests.EditMode
                         else
                         {
                             int move = pick(battle, battle.PlayerMonster.Passive, battle.EnemyMonster.Passive);
-                            success = move < 0 ? session.TryBattleAttack(battle) : session.TryUseBattleSkill(battle, move);
+                            if (move >= 0) success = session.TryUseBattleSkill(battle, move);
+                            else
+                            {
+                                int reserve = Enumerable.Range(0, battle.PlayerPartyCount).Where(battle.CanSwitchPlayer)
+                                    .Where(index => Enumerable.Range(0, battle.GetPartySkills(index).Count)
+                                        .Any(slot => battle.GetPartySkillUses(index, slot) > 0)).DefaultIfEmpty(-1).First();
+                                if (reserve < 0)
+                                {
+                                    Assert.That(session.TryBattleRetreat(battle), Is.True, session.LastError);
+                                    retreated = true;
+                                    break;
+                                }
+                                success = session.TrySwitchBattleMonster(battle, reserve, Guid.NewGuid().ToString("N"), battle.TurnNumber);
+                            }
                         }
                         Assert.That(success, Is.True, session.LastError);
                     }
-                    Assert.That(battle.IsOver, Is.True, $"Origin depth {depth}, seed {seed}, party level {level}.");
+                    Assert.That(battle.IsOver || retreated, Is.True, $"Origin depth {depth}, seed {seed}, party level {level}.");
                     TestContext.WriteLine(string.Format(CultureInfo.InvariantCulture, "{0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13},{14}",
                         depth, seed, level, enemies.Length, enemies.Min(enemy => enemy.Level), enemies.Max(enemy => enemy.Level),
                         band.MinimumLevel, band.MaximumLevel, battle.DifficultyTier, enemies.Sum(enemy => enemy.MaxHp), rules.EndlessObjectiveStepsFor(depth),
