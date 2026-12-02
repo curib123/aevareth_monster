@@ -595,6 +595,69 @@ namespace Aevareth.Tests.EditMode
                 "Only the next encounter receives the newly authored reserves.");
         }
 
+        [TestCase(0)] [TestCase(2)]
+        public void CampaignGuardianWithNewReservesRestoresAndRewardsItsAcceptedSoloBattle(int newTier)
+        {
+            var campaign = ScriptableObject.CreateInstance<RealmAdventureCatalog>();
+            campaign.Worlds = new[] { _map };
+            try
+            {
+                var node = _map.Nodes[0];
+                _map.GuardianChallengeNodeId = node.Id;
+                node.Trigger = NodeTrigger.Boss;
+                node.TrainerMonster = _catalog[5];
+                node.Level = 1;
+                node.RewardCoins = 19;
+                _catalog[5].MaxHp = 60;
+                _catalog[5].Attack = 1;
+                var session = Configure(Load(Array.Empty<string>()));
+                session.SelectMap(_map);
+                string beforeEncounter = File.ReadAllText(_path);
+                Assert.That(session.VisitNode(_map, node.Id, 1), Is.EqualTo(NodeVisitResult.Battle), session.LastError);
+                var original = session.CreateBattle("m0", _catalog, 42);
+                Assert.That(session.TryBattleAttack(original), Is.True, session.LastError);
+                Assert.That(original.IsOver, Is.False);
+                string accepted = File.ReadAllText(_path);
+
+                node.TrainerTeam = Enumerable.Range(5, 4).Select(index =>
+                    new TrainerTeamMember { Monster = _catalog[index], Level = 1 }).ToArray();
+                node.DifficultyTier = newTier;
+                _map.ChallengeBudgets = new[] { new EncounterStatBudget { NodeId = node.Id, HpPercent = 93 } };
+
+                var reopened = Configure(new WorldSession(_path));
+                Assert.That(reopened.TryResumeItemBattle(campaign.Worlds, _catalog, "m0"), Is.True, reopened.LastError);
+                var resumed = reopened.CreateBattle("m0", _catalog, 999);
+                Assert.That(resumed.EnemyTeamCount, Is.EqualTo(1));
+                Assert.That(resumed.DifficultyTier, Is.EqualTo(original.DifficultyTier));
+                Assert.That((resumed.EnemyHp, resumed.EnemyMaxHp, resumed.PlayerHp, resumed.TurnNumber),
+                    Is.EqualTo((original.EnemyHp, original.EnemyMaxHp, original.PlayerHp, original.TurnNumber)));
+                Assert.That(File.ReadAllText(_path), Is.EqualTo(accepted));
+                int coins = reopened.Progress.Coins;
+                for (int turn = 0; turn < 40 && !resumed.IsOver; turn++)
+                    Assert.That(reopened.TryBattleAttack(resumed), Is.True, reopened.LastError);
+                Assert.That(resumed.IsOver && resumed.Victory, Is.True);
+                Assert.That(reopened.ResolveBattle(resumed), Is.True, reopened.LastError);
+                var finished = Configure(new WorldSession(_path));
+                Assert.That(finished.Progress.Coins, Is.EqualTo(coins + node.RewardCoins));
+                Assert.That(finished.IsWorldCompleted(_map), Is.True);
+
+                File.WriteAllText(_path, beforeEncounter);
+                var fresh = Configure(new WorldSession(_path));
+                Assert.That(fresh.VisitNode(_map, node.Id, 1), Is.EqualTo(NodeVisitResult.Battle), fresh.LastError);
+                var expanded = fresh.CreateBattle("m0", _catalog, 42);
+                Assert.That(expanded.EnemyTeamCount, Is.EqualTo(4));
+                Assert.That(expanded.DifficultyTier, Is.EqualTo(newTier));
+            }
+            finally { Object.DestroyImmediate(campaign); }
+
+            WorldSession Configure(WorldSession session)
+            {
+                session.ExplorationContent = false;
+                Assert.That(session.TryInitializeAdventure(campaign, _commerce, "m0", _catalog), Is.True, session.LastError);
+                return session;
+            }
+        }
+
         [TestCase("species")] [TestCase("level")] [TestCase("strategy")] [TestCase("difficulty")]
         public void ExpandedTrainerStillRejectsChangesToTheCheckpointedLead(string change)
         {

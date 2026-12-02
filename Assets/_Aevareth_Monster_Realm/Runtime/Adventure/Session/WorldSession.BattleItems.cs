@@ -234,10 +234,12 @@ namespace Aevareth.Adventure
                 if(checkpoint.legacyCampaignBalance)firstLevel=checkpoint.state.enemyLevel;
                 return team.Length==1&&checkpoint.state.enemyLevel==firstLevel;
             }
-            // A trainer that gained reserves keeps an already-started single-opponent battle intact.
+            // Adding reserves to a trainer or campaign Guardian keeps an already-started solo fight intact.
             // RestorePartySnapshot retains that accepted roster; later encounters use the authored team.
-            bool expandedSingle = node.Trigger == NodeTrigger.Trainer && saved.Length == 1 && team.Length > 1;
-            if(saved.Length!=team.Length&&!expandedSingle)return false;
+            bool gainedReserves = saved.Length == 1 && team.Length > 1;
+            bool expandedGuardian = gainedReserves && IsCampaignBossEncounter(map, node);
+            if (saved.Length != team.Length && !expandedGuardian && !(gainedReserves && node.Trigger == NodeTrigger.Trainer)) return false;
+            bool retainedSoloGuardianTier = expandedGuardian && saved[0]?.difficultyTier == 0;
             // Verdant's single Guardian used the Guardian strategy before its opening encounter was retuned.
             bool retainedVerdantStrategy = map.Id == "verdant-reach" && node.Id == "guardian" && node.Trigger == NodeTrigger.Boss &&
                 node.TrainerMonster?.Id == "tuskroot" && node.Strategy == EnemyStrategy.Adaptive && saved.Length == 1 && team.Length == 1 &&
@@ -251,7 +253,8 @@ namespace Aevareth.Adventure
                 if(member==null||member.monsterId!=team[i].Monster.Id||member.skillSeed!=seed||
                     checkpoint.state.formVersion==1&&!team[i].Monster.HasEvolutionStage(member.stage)||
                     !checkpoint.legacyCampaignBalance && (member.level!=team[i].Level||
-                    (member.strategy!=strategy&&!retainedVerdantStrategy)||member.difficultyTier!=difficulty))return false;
+                    (member.strategy!=strategy&&!retainedVerdantStrategy)||
+                    (member.difficultyTier!=difficulty&&!retainedSoloGuardianTier)))return false;
             }
             if(checkpoint.legacyCampaignBalance)firstLevel=saved[0].level;
             return true;
