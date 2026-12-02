@@ -104,13 +104,14 @@ all 15 earned points are allocated, and never at half the points; the policy can
 [starter balance](starter-balance.md). Recruitment is probabilistic (three Prisms at the start), so a first journey that recruits
 no one, leaves points unspent or skips recovery can stall at the first Guardian.
 
-## Open decisions
+## Remaining verification
 
-1. **Course shape.** Lengthen the strips progressively (the only way to raise route length and populations together), or re-plan
-   the wings to shorter routes so the curve rises evenly, or accept two shapes and document each world's budget.
-2. **Population curve.** Lower the end of `CampaignPopulationTargets` to what a strip holds and lift chapters 23 and 24 to the
-   chapter 22 totals, or widen the late courses first.
-3. **Objective pattern.** Vary the kinds by chapter band, which needs more Guide sites and a re-author.
-4. **Origin Realm.** Add scaling after the caps (for example stat percentages per milestone), which is a new rule rather than a retune.
-5. **Opening safety net.** Decide whether a solo, unrecruited player should be able to beat the first Guardian, for example with a
-   softer first-Guardian budget or a guaranteed training-point floor. Both change a tuned opening, so neither was done here.
+1. **Late course capacity.** The seven late strips need 99 additional sites in total to reach the default population curve.
+   Eclipse Eternum alone needs 29. A preview-only west extension is the first authoring gate. It must prove grounded spacing,
+   camera and scenery continuity, and the target occupancy while retaining the existing gameplay sockets and checkpoint IDs.
+2. **Objective variety.** Add route types only after confirming their Guide and encounter sockets. Keep each saved objective ID
+   and check both fresh and already-started journeys through the changed sequence.
+3. **Origin pacing.** Measure representative prepared parties beyond depth 21, where the existing scale plateaus. Use the
+   production route and rewards to evaluate the difficulty plateau over several consecutive completions.
+4. **Opening recovery.** A no-recruit Verdant run needs a full journey test with recovery and training. Track the number of
+   optional encounters and Prisms needed before a repeatable Guardian win.
