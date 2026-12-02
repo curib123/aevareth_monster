@@ -1,172 +1,304 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using Aevareth.Adventure;
 using Aevareth.Core;
 using Aevareth.UI;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Aevareth.Editor
 {
-    /// <summary>
-    /// Explicit Editor-only, inspector-authored reuse of the saved Verdant Wayfarer artwork.
-    /// Never runs on import, assembly reload, startup or Play Mode entry.
-    /// </summary>
+    /// <summary>Explicit, additive restoration of saved objective guidance. Never runs on import, startup or Play Mode entry.</summary>
     public static class PlatformerWayfarerGuideAuthoring
     {
-        private const string Root = "Assets/_Aevareth_Monster_Realm/Prefabs/";
-        private const string Source = Root + "VerdantCourse.prefab";
+        private const string WorldMapScene = "Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity";
+        private const string ArrowSpritePath = "Assets/_Aevareth_Monster_Realm/Art/Tutorial/tutorial-wayfarer-arrow.png";
+        private const string GuideName = "Wayfarer Quest Compass", DirectionName = "Quest Direction", MarkerName = "Quest Question Mark";
+        private const float ArrowSize = 130f, CompassSize = 190f, GapBelowPanel = 14f;
 
-        private static readonly string[] OtherCourses =
+        private readonly struct Course
         {
-            "TideglassPlaceholder.prefab",
-            "ZephyrHeightsCourse.prefab",
-            "StormforgeReachCourse.prefab",
-            "EmberfallPeaksCourse.prefab",
-            "FrostveilExpanseCourse.prefab",
-            "UmbralHollowCourse.prefab",
-            "DawnspireSanctuaryCourse.prefab",
-            "VenomfenMarshCourse.prefab",
-            "AstralReverieCourse.prefab"
-        };
-
-        [MenuItem("Tools/Aevareth/Platformer/Install Wayfarer HUD In Other Courses")]
-        public static void InstallSavedCourseHud()
-        {
-            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
-            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
-                throw new InvalidOperationException(
-                    "Run in a closed batch Unity Editor with an isolated AEVARETH_TEST_SESSION.");
-
-            var source = AssetDatabase.LoadAssetAtPath<GameObject>(Source);
-            var template = source != null ? source.GetComponentInChildren<PlatformerQuestGuide>(true) : null;
-            if (template == null || template.GetComponent<CanvasGroup>() == null)
-                throw new InvalidOperationException("The saved Verdant Wayfarer compass is incomplete.");
-
-            int added = 0, existing = 0, unsupported = 0;
-            foreach (string filename in OtherCourses)
-            {
-                string path = Root + filename;
-                if (AssetDatabase.LoadAssetAtPath<GameObject>(path) == null)
-                    throw new InvalidOperationException("Course prefab missing: " + path);
-                var course = PrefabUtility.LoadPrefabContents(path);
-                try
-                {
-                    var view = course.GetComponent<PlatformerAdventureView>();
-                    var controls = course.GetComponentInChildren<PlatformerTouchControls>(true);
-                    if (view == null)
-                        throw new InvalidOperationException("No course presenter in " + path);
-
-                    // Preserve existing customized guides. Never overwrite a course HUD.
-                    if (view.GetComponentInChildren<PlatformerQuestGuide>(true) != null)
-                    { existing++; continue; }
-
-                    // Placeholder scenes without a real avatar/controls are deliberately skipped.
-                    if (controls == null || controls.GetComponent<RectTransform>() == null)
-                    {
-                        unsupported++;
-                        Debug.LogWarning("WAYFARER_NOT_INSTALLED: " + path + " (no authored player controls)");
-                        continue;
-                    }
-
-                    var controlFields = new SerializedObject(controls);
-                    var motor = controlFields.FindProperty("_motor")?.objectReferenceValue as PlatformerMotor;
-                    var body = motor != null ? motor.GetComponent<Rigidbody2D>() : null;
-                    if (body == null)
-                        throw new InvalidOperationException("Authored player Rigidbody2D missing: " + path);
-
-                    var copy = UnityEngine.Object.Instantiate(template.gameObject, controls.transform, false);
-                    copy.name = "Wayfarer Quest Compass";
-                    var guide = copy.GetComponent<PlatformerQuestGuide>();
-                    if (guide == null) throw new InvalidOperationException("Cloned guide missing in " + path);
-                    var guideFields = new SerializedObject(guide);
-                    guideFields.FindProperty("_player").objectReferenceValue = body;
-                    // Other worlds cannot inherit Verdant's coordinates: routes must be authored
-                    // and verified against each physical course before they are enabled.
-                    guideFields.FindProperty("_routes").arraySize = 0;
-                    guideFields.ApplyModifiedPropertiesWithoutUndo();
-
-                    var viewFields = new SerializedObject(view);
-                    viewFields.FindProperty("_questGuide").objectReferenceValue = guide;
-                    viewFields.ApplyModifiedPropertiesWithoutUndo();
-                    if (PrefabUtility.SaveAsPrefabAsset(course, path) == null)
-                        throw new InvalidOperationException("Could not save Wayfarer HUD in " + path);
-                    added++;
-                    Debug.Log("WAYFARER_INSTALLED: " + path);
-                }
-                finally { PrefabUtility.UnloadPrefabContents(course); }
-            }
-            AssetDatabase.SaveAssets();
-            Debug.Log("WAYFARER_COURSES: added=" + added + "; existing=" + existing +
-                      "; unsupported=" + unsupported +
-                      ". Generic marker uses straight-line fallback until routes are authored.");
+            public readonly string World, Prefab, Scene;
+            public Course(string world, string prefab, string scene) { World = world; Prefab = prefab; Scene = scene; }
         }
 
-        private const string ArrowSpritePath = "Assets/_Aevareth_Monster_Realm/Art/Tutorial/tutorial-wayfarer-arrow.png";
-        private const float ArrowSize = 130f, CompassSize = 150f, GapBelowPanel = 14f;
+        // Keep existing menu/automation entry points pointed at the complete repair.
+        [MenuItem("Tools/Aevareth/Platformer/Install Wayfarer HUD In Other Courses")]
+        public static void InstallSavedCourseHud() => RestoreAllCourseGuidance();
 
-        /// <summary>
-        /// Arrow-only compass: hides the round medallion layer, swaps in the bold arrow art (which points
-        /// down, so the guide adds a -90 degree sprite offset), enlarges it and seats it centred under the
-        /// world-name panel. Property edits only; idempotent; never runs on import or startup.
-        /// </summary>
         [MenuItem("Tools/Aevareth/Platformer/Restyle Quest Arrow Under Top Panel")]
-        public static void RestyleQuestArrow()
+        public static void RestyleQuestArrow() => RestoreAllCourseGuidance();
+
+        [MenuItem("Tools/Aevareth/Platformer/Restore Objective Arrows And Markers")]
+        public static void RestoreAllCourseGuidance()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
-            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
-                throw new InvalidOperationException(
-                    "Run in a closed batch Unity Editor with an isolated AEVARETH_TEST_SESSION.");
-            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArrowSpritePath);
-            if (sprite == null) throw new InvalidOperationException("Missing arrow sprite " + ArrowSpritePath);
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || PrefabStageUtility.GetCurrentPrefabStage() != null)
+                throw new InvalidOperationException("Run in a closed batch Unity Editor with an isolated AEVARETH_TEST_SESSION.");
+            var arrow = AssetDatabase.LoadAssetAtPath<Sprite>(ArrowSpritePath);
+            if (arrow == null)
+                throw new InvalidOperationException("Import the existing Wayfarer arrow artwork before restoring guidance.");
+            var courses = ReadRegisteredCourses();
 
-            var all = new System.Collections.Generic.List<string> { "VerdantCourse.prefab" };
-            all.AddRange(OtherCourses);
-            foreach (string filename in all)
+            // Inspect every saved source before changing the first one. A scene-specific null override is repaired below.
+            foreach (var entry in courses)
             {
-                string path = Root + filename;
-                var course = PrefabUtility.LoadPrefabContents(path);
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(entry.Prefab);
+                InspectCourse(prefab.GetComponent<PlatformerAdventureView>());
+                var preview = EditorSceneManager.OpenPreviewScene(entry.Scene);
                 try
                 {
-                    var guide = course.GetComponentInChildren<PlatformerQuestGuide>(true);
-                    if (guide == null) throw new InvalidOperationException("No quest guide in " + path);
-                    Transform panel = null;
-                    foreach (var rect in course.GetComponentsInChildren<RectTransform>(true))
-                        if (rect.name == "World Name Panel") { panel = rect; break; }
-                    if (panel == null) throw new InvalidOperationException("No World Name Panel in " + path);
-                    var panelRect = (RectTransform)panel;
-
-                    var fields = new SerializedObject(guide);
-                    var arrow = fields.FindProperty("_arrow").objectReferenceValue as UnityEngine.UI.Image;
-                    var medallion = fields.FindProperty("_medallion").objectReferenceValue as UnityEngine.UI.Image;
-                    var direction = fields.FindProperty("_direction").objectReferenceValue as RectTransform;
-                    if (arrow == null || medallion == null || direction == null)
-                        throw new InvalidOperationException("Incomplete compass references in " + path);
-
-                    medallion.enabled = false; // the extra circle layer
-                    arrow.sprite = sprite;
-                    arrow.preserveAspect = true;
-                    arrow.raycastTarget = false;
-                    direction.sizeDelta = new Vector2(ArrowSize, ArrowSize);
-
-                    var compass = (RectTransform)guide.transform;
-                    compass.anchorMin = compass.anchorMax = new Vector2(.5f, 1f);
-                    compass.pivot = new Vector2(.5f, 1f);
-                    compass.sizeDelta = new Vector2(CompassSize, CompassSize);
-                    // Panel pivot is top-centre in every course, so its bottom edge is y - height.
-                    float panelBottom = panelRect.anchoredPosition.y - panelRect.sizeDelta.y;
-                    compass.anchoredPosition = new Vector2(0f, panelBottom - GapBelowPanel);
-
-                    fields.FindProperty("_spriteForwardDegrees").floatValue = -90f;
-                    fields.FindProperty("_opacity").floatValue = .95f;
-                    fields.FindProperty("_pulseAmount").floatValue = .65f;
-                    fields.FindProperty("_blinkSpeed").floatValue = 1.5f;
-                    fields.ApplyModifiedPropertiesWithoutUndo();
-                    if (PrefabUtility.SaveAsPrefabAsset(course, path) == null)
-                        throw new InvalidOperationException("Could not save " + path);
-                    Debug.Log("QUEST_ARROW_RESTYLED: " + path);
+                    var view = FindCourse(preview);
+                    InspectCourse(view);
+                    if (PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(view) != entry.Prefab)
+                        throw new InvalidOperationException("Preserve the registered course instance in " + entry.Scene);
                 }
-                finally { PrefabUtility.UnloadPrefabContents(course); }
+                finally { EditorSceneManager.ClosePreviewScene(preview); }
+            }
+
+            int prefabs = 0, scenes = 0;
+            foreach (var entry in courses)
+            {
+                var root = PrefabUtility.LoadPrefabContents(entry.Prefab);
+                try
+                {
+                    if (!ConfigureCourse(root.GetComponent<PlatformerAdventureView>(), arrow)) continue;
+                    if (PrefabUtility.SaveAsPrefabAsset(root, entry.Prefab) == null)
+                        throw new InvalidOperationException("Could not save objective guidance in " + entry.Prefab);
+                    prefabs++;
+                }
+                finally { PrefabUtility.UnloadPrefabContents(root); }
+            }
+            foreach (var entry in courses)
+            {
+                var scene = EditorSceneManager.OpenScene(entry.Scene, OpenSceneMode.Additive);
+                try
+                {
+                    // Rebind inherited references if a scene overrides them, and respect that scene's full objective-card size.
+                    if (!ConfigureCourse(FindCourse(scene), arrow)) continue;
+                    EditorSceneManager.MarkSceneDirty(scene);
+                    if (!EditorSceneManager.SaveScene(scene))
+                        throw new InvalidOperationException("Could not save objective guidance in " + entry.Scene);
+                    scenes++;
+                }
+                finally { EditorSceneManager.CloseScene(scene, true); }
             }
             AssetDatabase.SaveAssets();
+            Debug.Log("OBJECTIVE_GUIDANCE_RESTORED worlds=" + courses.Length + " prefabs_changed=" + prefabs + " scenes_changed=" + scenes);
+        }
+
+        private static Course[] ReadRegisteredCourses()
+        {
+            var worlds = RealmAdventureCatalog.Load()?.Worlds;
+            if (worlds == null || worlds.Length == 0 || worlds.Any(world => world == null))
+                throw new InvalidOperationException("The saved world catalog is required.");
+            var scene = EditorSceneManager.OpenPreviewScene(WorldMapScene);
+            try
+            {
+                var owner = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<WorldMapScreen>(true)).Single();
+                var entries = new SerializedObject(owner).FindProperty("_courseScenes");
+                var result = new List<Course>();
+                foreach (var world in worlds)
+                {
+                    var entry = Enumerable.Range(0, entries.arraySize).Select(entries.GetArrayElementAtIndex).Single(item =>
+                        (item.FindPropertyRelative("Map").objectReferenceValue as MapDefinition)?.Id == world.Id);
+                    var template = entry.FindPropertyRelative("Template").objectReferenceValue as PlatformerAdventureView;
+                    string path = template != null ? AssetDatabase.GetAssetPath(template) : null;
+                    string courseScene = entry.FindPropertyRelative("ScenePath").stringValue;
+                    if (string.IsNullOrEmpty(path) || !EditorUtility.IsPersistent(template) || EditorUtility.IsDirty(template) ||
+                        AssetDatabase.LoadAssetAtPath<SceneAsset>(courseScene) == null ||
+                        !EditorBuildSettings.scenes.Any(item => item.enabled && item.path == courseScene))
+                        throw new InvalidOperationException("Preserve the registered saved course for " + world.Id);
+                    result.Add(new Course(world.Id, path, courseScene));
+                }
+                if (result.Select(course => course.Prefab).Distinct().Count() != result.Count ||
+                    result.Select(course => course.Scene).Distinct().Count() != result.Count)
+                    throw new InvalidOperationException("Each world must own an independent course prefab and scene.");
+                return result.ToArray();
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        private static PlatformerAdventureView FindCourse(UnityEngine.SceneManagement.Scene scene) =>
+            scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+
+        private static (RectTransform Panel, RectTransform Parent, Rigidbody2D Player, Font Font) InspectCourse(PlatformerAdventureView view)
+        {
+            if (view == null) throw new InvalidOperationException("A registered course has no presenter.");
+            var fields = new SerializedObject(view);
+            var panel = fields.FindProperty("_objectivePanel").objectReferenceValue as PlatformerObjectivePanel;
+            var controls = fields.FindProperty("_controls").objectReferenceValue as PlatformerTouchControls;
+            var panelRect = panel != null ? panel.transform as RectTransform : null;
+            var parent = panelRect != null ? panelRect.parent as RectTransform : null;
+            var title = panel != null ? new SerializedObject(panel).FindProperty("_worldName").objectReferenceValue as Text : null;
+            var motor = controls != null ? new SerializedObject(controls).FindProperty("_motor").objectReferenceValue as PlatformerMotor : null;
+            var player = motor != null ? motor.GetComponent<Rigidbody2D>() : null;
+            if (panelRect == null || parent == null || controls == null || parent != controls.transform || player == null || title?.font == null || title.font.material == null ||
+                new SerializedObject(panel).FindProperty("_objective").objectReferenceValue == null)
+                throw new InvalidOperationException("Preserve the objective card, safe controls and player in " + view.name);
+            if (view.GetComponentsInChildren<PlatformerQuestGuide>(true).Length > 1 ||
+                view.GetComponentsInChildren<PlatformerQuestMarker>(true).Length > 1)
+                throw new InvalidOperationException("Review duplicate objective guidance before restoring " + view.name);
+            return (panelRect, parent, player, title.font);
+        }
+
+        // Also exercised against a loaded prefab by the focused idempotence test; it never creates gameplay state or assets.
+        private static bool ConfigureCourse(PlatformerAdventureView view, Sprite arrowSprite)
+        {
+            var (panel, parent, player, font) = InspectCourse(view);
+            bool changed = false;
+            var guide = view.GetComponentInChildren<PlatformerQuestGuide>(true);
+            if (guide == null)
+            {
+                var go = new GameObject(GuideName, typeof(RectTransform), typeof(CanvasGroup), typeof(Image), typeof(PlatformerQuestGuide));
+                go.transform.SetParent(parent, false);
+                guide = go.GetComponent<PlatformerQuestGuide>();
+                changed = true;
+            }
+            if (guide.transform.parent != parent) { guide.transform.SetParent(parent, false); changed = true; }
+            var compass = guide.transform as RectTransform;
+            if (compass == null) throw new InvalidOperationException("The objective guide requires an authored UI RectTransform.");
+            var fade = guide.GetComponent<CanvasGroup>();
+            if (fade == null) { fade = guide.gameObject.AddComponent<CanvasGroup>(); changed = true; }
+            var medallion = guide.GetComponent<Image>();
+            if (medallion == null) { medallion = guide.gameObject.AddComponent<Image>(); changed = true; }
+            var guideFields = new SerializedObject(guide);
+            var arrow = guideFields.FindProperty("_arrow").objectReferenceValue as Image;
+            if (arrow == null)
+            {
+                var direction = guide.transform.Find(DirectionName);
+                if (direction == null)
+                {
+                    direction = new GameObject(DirectionName, typeof(RectTransform), typeof(Image)).transform;
+                    direction.SetParent(guide.transform, false);
+                    changed = true;
+                }
+                arrow = direction.GetComponent<Image>();
+                if (arrow == null) { arrow = direction.gameObject.AddComponent<Image>(); changed = true; }
+            }
+            if (!arrow.transform.IsChildOf(guide.transform))
+                throw new InvalidOperationException("Preserve the independently authored arrow in " + view.name);
+
+            changed |= Edit(guide.gameObject, () => { guide.gameObject.layer = parent.gameObject.layer; guide.gameObject.SetActive(true); });
+            changed |= Edit(compass, () =>
+            {
+                compass.localScale = Vector3.one;
+                compass.localRotation = Quaternion.identity;
+                compass.anchorMin = compass.anchorMax = new Vector2(.5f, 1f);
+                compass.pivot = new Vector2(.5f, 1f);
+                compass.sizeDelta = new Vector2(CompassSize, CompassSize);
+                var corners = new Vector3[4];
+                panel.GetWorldCorners(corners);
+                Vector2 bottom = parent.InverseTransformPoint((corners[0] + corners[3]) * .5f);
+                compass.anchoredPosition = bottom - new Vector2(parent.rect.center.x, parent.rect.yMax + GapBelowPanel);
+            });
+            changed |= Edit(fade, () => { fade.alpha = 0f; fade.interactable = false; fade.blocksRaycasts = false; });
+            changed |= Edit(medallion, () => { medallion.enabled = false; medallion.raycastTarget = false; });
+            changed |= Edit(arrow.gameObject, () => { arrow.gameObject.layer = parent.gameObject.layer; arrow.gameObject.SetActive(true); });
+            changed |= Edit(arrow, () =>
+            {
+                arrow.sprite = arrowSprite; arrow.preserveAspect = true; arrow.raycastTarget = false; arrow.enabled = true;
+                arrow.color = new Color(.96f, .90f, .74f, 1f);
+            });
+            changed |= Edit(arrow.rectTransform, () =>
+            {
+                var rect = arrow.rectTransform;
+                rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, .5f);
+                rect.anchoredPosition = Vector2.zero; rect.sizeDelta = new Vector2(ArrowSize, ArrowSize);
+                rect.localScale = Vector3.one; rect.localRotation = Quaternion.Euler(0f, 0f, 90f);
+            });
+
+            var marker = view.GetComponentInChildren<PlatformerQuestMarker>(true);
+            if (marker == null)
+            {
+                var go = new GameObject(MarkerName, typeof(PlatformerQuestMarker));
+                go.transform.SetParent(view.transform, false);
+                marker = go.GetComponent<PlatformerQuestMarker>();
+                changed = true;
+            }
+            var markerFields = new SerializedObject(marker);
+            var icon = markerFields.FindProperty("_icon").objectReferenceValue as SpriteRenderer;
+            var label = markerFields.FindProperty("_label").objectReferenceValue as TextMesh;
+            if ((icon == null || icon.sprite == null) && label == null)
+            {
+                var go = new GameObject("Question Mark", typeof(TextMesh));
+                go.transform.SetParent(marker.transform, false);
+                label = go.GetComponent<TextMesh>();
+                changed = true;
+            }
+            if (icon != null && !icon.transform.IsChildOf(view.transform) || label != null && !label.transform.IsChildOf(view.transform))
+                throw new InvalidOperationException("Preserve the independently authored question mark in " + view.name);
+            changed |= Edit(marker.gameObject, () => { marker.gameObject.layer = player.gameObject.layer; marker.gameObject.SetActive(true); });
+            var captionRenderer = view.GetComponentsInChildren<TextMesh>(true)
+                .Where(text => text.name.StartsWith("Location Label", StringComparison.Ordinal))
+                .Select(text => text.GetComponent<MeshRenderer>()).Where(item => item != null)
+                .OrderByDescending(item => SortingLayer.GetLayerValueFromID(item.sortingLayerID))
+                .ThenByDescending(item => item.sortingOrder).FirstOrDefault();
+            int markerLayer = captionRenderer != null ? captionRenderer.sortingLayerID : 0;
+            int markerOrder = Mathf.Clamp(captionRenderer != null ? captionRenderer.sortingOrder + 1 : 12, 12, short.MaxValue);
+            if (icon != null && icon.sprite != null)
+            {
+                changed |= Edit(icon.gameObject, () => { icon.gameObject.layer = player.gameObject.layer; icon.gameObject.SetActive(true); });
+                changed |= Edit(icon, () => { icon.sortingLayerID = markerLayer; icon.sortingOrder = markerOrder; icon.enabled = false; });
+            }
+            if (label != null)
+            {
+                changed |= Edit(label.gameObject, () => { label.gameObject.layer = player.gameObject.layer; label.gameObject.SetActive(true); });
+                changed |= Edit(label, () =>
+                {
+                    label.text = "?"; label.font = font; label.fontSize = 64; label.characterSize = .11f; label.fontStyle = FontStyle.Bold;
+                    label.anchor = TextAnchor.LowerCenter; label.alignment = TextAlignment.Center; label.color = new Color(.97f, .93f, .78f);
+                });
+                var renderer = label.GetComponent<MeshRenderer>();
+                changed |= Edit(renderer, () =>
+                {
+                    renderer.sharedMaterial = font.material;
+                    renderer.sortingLayerID = markerLayer;
+                    renderer.sortingOrder = markerOrder;
+                    renderer.enabled = false;
+                });
+            }
+            changed |= Edit(marker, () =>
+            {
+                marker.enabled = true;
+                markerFields.FindProperty("_label").objectReferenceValue = label;
+                markerFields.ApplyModifiedPropertiesWithoutUndo();
+            });
+            changed |= Edit(guide, () =>
+            {
+                guide.enabled = true;
+                guideFields.FindProperty("_direction").objectReferenceValue = arrow.rectTransform;
+                guideFields.FindProperty("_fade").objectReferenceValue = fade;
+                guideFields.FindProperty("_medallion").objectReferenceValue = medallion;
+                guideFields.FindProperty("_arrow").objectReferenceValue = arrow;
+                guideFields.FindProperty("_player").objectReferenceValue = player;
+                guideFields.FindProperty("_marker").objectReferenceValue = marker;
+                guideFields.FindProperty("_spriteForwardDegrees").floatValue = -90f;
+                guideFields.FindProperty("_opacity").floatValue = .95f;
+                guideFields.FindProperty("_pulseAmount").floatValue = .25f;
+                guideFields.FindProperty("_blinkSpeed").floatValue = 1.5f;
+                guideFields.ApplyModifiedPropertiesWithoutUndo();
+            });
+            changed |= Edit(view, () =>
+            {
+                var fields = new SerializedObject(view);
+                fields.FindProperty("_questGuide").objectReferenceValue = guide;
+                fields.ApplyModifiedPropertiesWithoutUndo();
+            });
+            return changed;
+        }
+
+        private static bool Edit(UnityEngine.Object target, Action apply)
+        {
+            string before = EditorJsonUtility.ToJson(target);
+            apply();
+            if (EditorJsonUtility.ToJson(target) == before) return false;
+            EditorUtility.SetDirty(target);
+            if (PrefabUtility.IsPartOfPrefabInstance(target)) PrefabUtility.RecordPrefabInstancePropertyModifications(target);
+            return true;
         }
     }
 }

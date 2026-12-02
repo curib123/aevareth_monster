@@ -315,6 +315,7 @@ namespace Aevareth.UI
 
         private void OnDisable()
         {
+            _marker?.ClearTarget();
             if (_fade != null) _fade.alpha = 0f;
             if (_medallion != null) _medallion.rectTransform.localScale = _medallionScale;
         }

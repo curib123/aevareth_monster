@@ -15,6 +15,57 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
+        [UnityTest]
+        public IEnumerator SavedVerdantGuidanceTurnsTowardTheObjectiveAndHidesWithPause()
+        {
+            _keyboard = InputSystem.AddDevice<Keyboard>();
+            yield return OpenMap();
+            var screen = CurrentMapScreen();
+            var course = ActiveCampaignCourse();
+            yield return WaitFor(() => screen.CanProcessPlatformerStory, "The course should be ready for guidance.");
+            Assert.That(screen.TryGetPlatformerGuideLocation(out string world, out string location), Is.True);
+            var guide = course.GetComponentInChildren<PlatformerQuestGuide>(true);
+            Assert.That(guide, Is.Not.Null, "The loaded course must own its saved guide.");
+            Assert.That(guide.Marker != null && guide.Marker.HasArtwork, Is.True);
+            var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(world, location));
+            var motor = course.GetComponentInChildren<PlatformerMotor>();
+            var body = CampaignPlayerBody(motor);
+            bool wasEnabled = motor.enabled, wasSimulated = body.simulated;
+            const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
+            var direction = (RectTransform)typeof(PlatformerQuestGuide).GetField("_direction", fields).GetValue(guide);
+            var fade = (CanvasGroup)typeof(PlatformerQuestGuide).GetField("_fade", fields).GetValue(guide);
+            try
+            {
+                // Inspect both sides without triggering the actor or moving the quest cursor.
+                motor.enabled = false;
+                body.simulated = false;
+                body.position = point.GuidePosition + Vector2.left * 6f;
+                yield return WaitFor(() => guide.CurrentAim == PlatformerQuestGuide.Aim.Right &&
+                    Vector3.Dot(direction.localRotation * Vector3.down, Vector3.right) > .99f,
+                    "The down-pointing source artwork must visibly face right toward the objective.");
+                Assert.That(guide.GuidedLocationId, Is.EqualTo(location));
+                yield return WaitFor(() => guide.Marker.IsShowing, "The question mark should appear over the nearby objective actor.");
+                Assert.That(guide.MarkedLocationId, Is.EqualTo(location));
+                Assert.That(fade.alpha, Is.GreaterThanOrEqualTo(.65f));
+
+                body.position = point.GuidePosition + Vector2.right * 6f;
+                yield return WaitFor(() => guide.CurrentAim == PlatformerQuestGuide.Aim.Left &&
+                    Vector3.Dot(direction.localRotation * Vector3.down, Vector3.left) > .99f,
+                    "Passing the target must turn the arrow left, regardless of avatar facing.");
+                var pause = (UnityEngine.UI.Button)typeof(PlatformerAdventureView).GetField("_pauseButton", fields).GetValue(course);
+                yield return Click(pause);
+                yield return WaitFor(() => course.IsPauseOpen && fade.alpha == 0f && !guide.Marker.IsShowing,
+                    "Pause must hide both presentations.");
+                yield return PressCollectionKey(Key.Escape);
+                yield return WaitFor(() => !course.IsPauseOpen && fade.alpha > 0f && guide.Marker.IsShowing,
+                    "Returning to the course must restore the same objective guidance.");
+                guide.enabled = false;
+                Assert.That(guide.Marker.IsShowing, Is.False, "A disabled guide must clear its marker in the same frame.");
+                guide.enabled = true;
+            }
+            finally { motor.enabled = wasEnabled; body.simulated = wasSimulated; }
+        }
+
         [UnityTest, Timeout(LessonTimeoutMilliseconds)]
         public IEnumerator VerdantMovementHintsSaveOnlyAfterPlayerMoves()
         {
@@ -110,6 +161,7 @@ namespace Aevareth.Tests.PlayMode
             foreach (var node in wilds.Append(guide).Append(westWild).Append(trainer).Append(chest).Append(secondChest).Append(boss))
                 Assert.That(course.SupportsLocation(map.Id, node.Id), Is.True, node.Id);
             Assert.That(world.IsWorldUnlocked(next), Is.False);
+            AssertPilotObjectiveTarget(course, guide.Id);
 
             var passage = CoursePassage(course, map, next);
             yield return PlacePlayerAtPassage(course, passage);
@@ -159,11 +211,13 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(world.GetQuestObjective(), Is.EqualTo("Win a wild battle."));
             Assert.That(CampaignJournal.TryGetDestinationFor(world, out _, out string nextLocation), Is.True);
             Assert.That(nextLocation, Is.EqualTo(westWild.Id), "The guide arrow follows the west clearing's wild.");
+            AssertPilotObjectiveTarget(ActiveCampaignCourse(), westWild.Id);
 
             yield return OpenPilotWildBattle(map, westWild);
             yield return WinAndReturnFromPilotBattle();
             Assert.That(world.Progress.HasGameplayObjective(map.Id, "verdant-hunt"), Is.True);
             Assert.That(world.GetQuestObjective(), Is.EqualTo("Defeat the world boss."));
+            AssertPilotObjectiveTarget(ActiveCampaignCourse(), boss.Id);
             Assert.That(world.IsWorldUnlocked(next), Is.False, "The completed hunt still requires the guardian.");
 
             int coins = world.Progress.Coins;
@@ -194,6 +248,7 @@ namespace Aevareth.Tests.PlayMode
             if (screen.IsWorldUnlockOpen) yield return Click(FindButton("WorldUnlockSkipButton"));
             yield return WaitFor(() => screen.CanProcessPlatformerStory, "The guardian victory returns control to the course.");
             course = ActiveCampaignCourse();
+            AssertPilotObjectiveTarget(course, portal.Id);
             passage = CoursePassage(course, map, next);
             yield return PlacePlayerAtPassage(course, passage);
             Assert.That(PassageLabel(passage), Does.Contain("Tap / click to travel"));
@@ -272,6 +327,16 @@ namespace Aevareth.Tests.PlayMode
             yield return UiAuditRecorder.Capture("verdant-pilot-" + node.Id);
             if (point.RequiresTap) yield return TapCoursePassage(course, point, touch: false);
             else yield return WalkCourseOntoTrigger(course, point); // Wild monsters, trainers and guardians trigger on contact.
+        }
+
+        private static void AssertPilotObjectiveTarget(PlatformerAdventureView course, string location)
+        {
+            var guide = course.GetComponentInChildren<PlatformerQuestGuide>(true);
+            Assert.That(guide, Is.Not.Null);
+            guide.RefreshTarget();
+            Assert.That(guide.HasTarget, Is.True);
+            Assert.That(guide.GuidedLocationId, Is.EqualTo(location));
+            Assert.That(guide.Marker != null && guide.Marker.HasArtwork, Is.True);
         }
 
         private static IEnumerator WalkCourseOntoTrigger(PlatformerAdventureView course, PlatformerStoryPoint point)

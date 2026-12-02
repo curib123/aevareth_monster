@@ -1,7 +1,13 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
+using Aevareth.Adventure;
+using Aevareth.Editor;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,7 +15,8 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class PlatformerQuestGuideAuthoringTests
     {
-        private const string CoursePath = "Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab";
+        private const string Root = "Assets/_Aevareth_Monster_Realm/";
+        private const string CoursePath = Root + "Prefabs/VerdantCourse.prefab";
         private GameObject course;
 
         [SetUp]
@@ -21,81 +28,188 @@ namespace Aevareth.Tests.EditMode
             if (course != null) PrefabUtility.UnloadPrefabContents(course);
         }
 
+        private static IEnumerable<string> AllCourses() => AssetDatabase.FindAssets("t:Prefab", new[] { Root + "Prefabs" })
+            .Select(AssetDatabase.GUIDToAssetPath)
+            .Where(path => AssetDatabase.LoadAssetAtPath<GameObject>(path).GetComponent<PlatformerAdventureView>() != null)
+            .OrderBy(path => path, StringComparer.Ordinal);
+
+        private static IEnumerable<string> AllScenes() => AssetDatabase.FindAssets("t:Scene", new[] { Root + "Scenes/Platformer" })
+            .Select(AssetDatabase.GUIDToAssetPath).OrderBy(path => path, StringComparer.Ordinal);
+
         [Test]
-        public void SavedCourseOwnsSmallNonBlockingTranslucentWayfarerCompass()
-        {
-            var hud = course.transform.Find("Platformer HUD/Safe Controls/Wayfarer Quest Compass");
-            Assert.That(hud, Is.Not.Null, "HUD artwork must live in the saved course, not be generated at runtime.");
-
-            var guide = hud.GetComponent<PlatformerQuestGuide>();
-            var fade = hud.GetComponent<CanvasGroup>();
-            var medallion = hud.GetComponent<Image>();
-            var direction = hud.Find("Quest Direction");
-            Assert.That(guide, Is.Not.Null);
-            Assert.That(fade, Is.Not.Null);
-            Assert.That(medallion != null && !medallion.enabled, Is.True, "Only the arrow is visible; the round layer is hidden.");
-            Assert.That(direction, Is.Not.Null);
-            Assert.That(direction.GetComponent<Image>().sprite, Is.Not.Null);
-
-            Assert.That(fade.blocksRaycasts, Is.False);
-            Assert.That(fade.interactable, Is.False);
-            Assert.That(medallion.raycastTarget, Is.False);
-            Assert.That(direction.GetComponent<Image>().raycastTarget, Is.False);
-            Assert.That((hud as RectTransform).rect.width, Is.LessThanOrEqualTo(160));
-            Assert.That((float)Field(guide, "_opacity"), Is.InRange(.8f, 1f));
-            Assert.That(Field(guide, "_player"), Is.Not.Null);
-            Assert.That(Field(guide, "_fade"), Is.SameAs(fade));
-            Assert.That(Field(guide, "_direction"), Is.SameAs(direction));
-        }
+        public void SavedCourseOwnsSmallNonBlockingTranslucentWayfarerCompass() => AssertGuidance(course.GetComponent<PlatformerAdventureView>());
 
         [Test]
         public void CoursePresenterBindsTheSavedCompassWithoutRebuildingUi()
         {
             var view = course.GetComponent<PlatformerAdventureView>();
-            Assert.That(view, Is.Not.Null);
             var guide = course.GetComponentInChildren<PlatformerQuestGuide>(true);
             Assert.That(guide, Is.Not.Null);
             Assert.That(Field(view, "_questGuide"), Is.SameAs(guide));
         }
 
-        private static readonly string[] AllCourses =
+        [Test]
+        public void GuidanceCoverageMatchesEveryRegisteredWorldIncludingOrigin()
         {
-            "VerdantCourse", "TideglassPlaceholder", "EmberfallPeaksCourse", "ZephyrHeightsCourse", "StormforgeReachCourse",
-            "FrostveilExpanseCourse", "DawnspireSanctuaryCourse", "UmbralHollowCourse", "VenomfenMarshCourse", "AstralReverieCourse"
-        };
-
-        [TestCaseSource(nameof(AllCourses))]
-        public void EveryWorldOwnsTheSameSmallBoundCompassInItsSavedCourse(string name)
-        {
-            var saved = PrefabUtility.LoadPrefabContents("Assets/_Aevareth_Monster_Realm/Prefabs/" + name + ".prefab");
+            var prefabs = AllCourses().ToArray();
+            Assert.That(prefabs.Length, Is.EqualTo(RealmAdventureCatalog.Load().Worlds.Length));
+            Assert.That(AllScenes().Count(), Is.EqualTo(prefabs.Length));
+            Assert.That(prefabs, Does.Contain(Root + "Prefabs/AevarethOriginRealmCourse.prefab"));
+            var atlas = EditorSceneManager.OpenPreviewScene(Root + "Scenes/World Map/World Map.unity");
             try
             {
-                var view = saved.GetComponent<PlatformerAdventureView>();
-                var guide = saved.GetComponentInChildren<PlatformerQuestGuide>(true);
-                Assert.That(guide, Is.Not.Null, name + " needs its direction arrow.");
-                Assert.That(Field(view, "_questGuide"), Is.SameAs(guide));
-                var motor = saved.GetComponentInChildren<PlatformerMotor>(true);
-                Assert.That(Field(guide, "_player"), Is.SameAs(motor.GetComponent<Rigidbody2D>()), "The arrow must follow this course's avatar.");
-                var fade = guide.GetComponent<CanvasGroup>();
-                Assert.That(Field(guide, "_fade"), Is.SameAs(fade));
-                Assert.That(fade.blocksRaycasts, Is.False);
-                Assert.That(fade.interactable, Is.False);
-                var arrow = Field(guide, "_arrow") as Image;
-                Assert.That(arrow, Is.Not.Null);
-                Assert.That(arrow.sprite, Is.Not.Null, "The arrow reuses an existing sprite.");
-                Assert.That(arrow.raycastTarget, Is.False);
-                Assert.That(((RectTransform)guide.transform).rect.width, Is.LessThanOrEqualTo(160f));
-                Assert.That(((Image)Field(guide, "_medallion")).enabled, Is.False, name + " must hide the round layer.");
-                Assert.That(arrow.rectTransform.rect.width, Is.GreaterThanOrEqualTo(100f), name + " arrow must be large enough to see.");
-                Assert.That((float)Field(guide, "_spriteForwardDegrees"), Is.EqualTo(-90f), "The bold arrow art points down.");
-                var panel = saved.GetComponentInChildren<PlatformerObjectivePanel>(true);
-                RectTransform world = null;
-                foreach (var r in saved.GetComponentsInChildren<RectTransform>(true)) if (r.name == "World Name Panel") world = r;
-                Assert.That(world, Is.Not.Null);
-                Assert.That(((RectTransform)guide.transform).anchoredPosition.y, Is.LessThanOrEqualTo(world.anchoredPosition.y - world.sizeDelta.y), "The arrow sits below the top panel.");
-                Assert.That(guide.transform.parent.name, Is.EqualTo("Safe Controls"), "Keep the arrow inside the safe-area HUD.");
+                var owner = atlas.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<WorldMapScreen>(true)).Single();
+                var registry = new SerializedObject(owner).FindProperty("_courseScenes");
+                var registered = Enumerable.Range(0, registry.arraySize)
+                    .Select(index => AssetDatabase.GetAssetPath(registry.GetArrayElementAtIndex(index).FindPropertyRelative("Template").objectReferenceValue));
+                Assert.That(registered, Is.EquivalentTo(prefabs));
             }
+            finally { EditorSceneManager.ClosePreviewScene(atlas); }
+        }
+
+        [TestCaseSource(nameof(AllCourses))]
+        public void EveryWorldOwnsTheSameSmallBoundCompassInItsSavedCourse(string path)
+        {
+            var saved = PrefabUtility.LoadPrefabContents(path);
+            try { AssertGuidance(saved.GetComponent<PlatformerAdventureView>()); }
             finally { PrefabUtility.UnloadPrefabContents(saved); }
+        }
+
+        [TestCaseSource(nameof(AllScenes))]
+        public void EverySavedCourseSceneKeepsItsGuideAndQuestionMarkBinding(string path)
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(path);
+            try
+            {
+                var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                AssertGuidance(view);
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [Test]
+        public void ExplicitRestoreCreatesMissingGuidanceOnceAndFollowsTheWholeObjectiveCard()
+        {
+            foreach (var existing in course.GetComponentsInChildren<PlatformerQuestGuide>(true))
+                UnityEngine.Object.DestroyImmediate(existing.gameObject);
+            foreach (var existing in course.GetComponentsInChildren<PlatformerQuestMarker>(true))
+                UnityEngine.Object.DestroyImmediate(existing.gameObject);
+            var view = course.GetComponent<PlatformerAdventureView>();
+            var panel = (PlatformerObjectivePanel)Field(view, "_objectivePanel");
+            string panelBefore = EditorJsonUtility.ToJson(panel);
+            var player = course.GetComponentInChildren<PlatformerMotor>(true);
+            string playerBefore = EditorJsonUtility.ToJson(player);
+            var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
+            Assert.That(Restore(view), Is.True);
+            var guide = course.GetComponentInChildren<PlatformerQuestGuide>(true);
+            var marker = course.GetComponentInChildren<PlatformerQuestMarker>(true);
+            AssertGuidance(view);
+            Assert.That(Restore(view), Is.False, "Repeated explicit authoring must not duplicate objects or rewrite the same properties.");
+            Assert.That(course.GetComponentInChildren<PlatformerQuestGuide>(true), Is.SameAs(guide));
+            Assert.That(course.GetComponentInChildren<PlatformerQuestMarker>(true), Is.SameAs(marker));
+            Assert.That(EditorJsonUtility.ToJson(panel), Is.EqualTo(panelBefore));
+            Assert.That(EditorJsonUtility.ToJson(player), Is.EqualTo(playerBefore));
+            Assert.That(course.GetComponentsInChildren<PlatformerStoryPoint>(true), Is.EqualTo(points));
+
+            var panelRect = (RectTransform)panel.transform;
+            float originalGuideY = ((RectTransform)guide.transform).anchoredPosition.y;
+            panelRect.sizeDelta += new Vector2(0f, 40f);
+            Assert.That(Restore(view), Is.True);
+            Assert.That(((RectTransform)guide.transform).anchoredPosition.y, Is.EqualTo(originalGuideY - 40f).Within(.01f));
+            AssertGuidance(view);
+            Assert.That(Restore(view), Is.False);
+        }
+
+        [Test]
+        public void RetiredStoryCleanupPreservesObjectiveTextArrowAndQuestionMark()
+        {
+            var view = course.GetComponent<PlatformerAdventureView>();
+            Restore(view);
+            var guide = course.GetComponentInChildren<PlatformerQuestGuide>(true);
+            var marker = course.GetComponentInChildren<PlatformerQuestMarker>(true);
+            var panel = (PlatformerObjectivePanel)Field(view, "_objectivePanel");
+            var objective = (Text)Field(panel, "_objective");
+            typeof(ExplorationContentReset).GetMethod("Clean", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null,
+                new object[] { view, ExplorationContentReset.PassageLocations(), ExplorationContentReset.KeptLocations(),
+                    "Loaded guidance fixture", false, null, null });
+            Assert.That(guide != null && marker != null && objective != null, Is.True);
+            Assert.That(Field(view, "_questGuide"), Is.SameAs(guide));
+            Assert.That(guide.Marker, Is.SameAs(marker));
+            Assert.That(Field(panel, "_objective"), Is.SameAs(objective));
+        }
+
+        [Test]
+        public void AuthoredQuestionMarkShowsAboveBoundsAndClearsWithoutRenderingAFrame()
+        {
+            var view = course.GetComponent<PlatformerAdventureView>();
+            Restore(view);
+            var marker = course.GetComponentInChildren<PlatformerQuestMarker>(true);
+            var bounds = new Bounds(new Vector3(9f, 3f, 0f), new Vector3(2f, 2f, 0f));
+            marker.PreviewAt(bounds);
+            Assert.That(marker.HasArtwork && marker.IsShowing, Is.True);
+            Assert.That(marker.Anchor, Is.EqualTo(new Vector2(9f, 4f)));
+            var artwork = marker.Icon != null && marker.Icon.sprite != null ? marker.Icon.transform : marker.Label.transform;
+            Assert.That(artwork.position.x, Is.EqualTo(9f).Within(.01f));
+            Assert.That(artwork.position.y, Is.GreaterThan(bounds.max.y));
+            marker.ClearTarget();
+            Assert.That(marker.IsShowing, Is.False);
+        }
+
+        private static bool Restore(PlatformerAdventureView view)
+        {
+            var arrow = AssetDatabase.LoadAssetAtPath<Sprite>(Root + "Art/Tutorial/tutorial-wayfarer-arrow.png");
+            Assert.That(arrow, Is.Not.Null);
+            return (bool)typeof(PlatformerWayfarerGuideAuthoring).GetMethod("ConfigureCourse", BindingFlags.NonPublic | BindingFlags.Static)
+                .Invoke(null, new object[] { view, arrow });
+        }
+
+        private static void AssertGuidance(PlatformerAdventureView view)
+        {
+            Assert.That(view, Is.Not.Null);
+            var guides = view.GetComponentsInChildren<PlatformerQuestGuide>(true);
+            var markers = view.GetComponentsInChildren<PlatformerQuestMarker>(true);
+            Assert.That(guides, Has.Length.EqualTo(1), view.name);
+            Assert.That(markers, Has.Length.EqualTo(1), view.name);
+            var guide = guides[0];
+            var marker = markers[0];
+            Assert.That(Field(view, "_questGuide"), Is.SameAs(guide));
+            Assert.That(guide.Marker, Is.SameAs(marker));
+            Assert.That(marker.HasArtwork, Is.True, "The saved question mark needs a sprite or an authored font glyph.");
+            if (marker.Label != null)
+            {
+                Assert.That(marker.Label.text, Is.EqualTo("?"));
+                Assert.That(marker.Label.anchor, Is.EqualTo(TextAnchor.LowerCenter));
+                Assert.That(marker.Label.GetComponent<MeshRenderer>().sharedMaterial, Is.SameAs(marker.Label.font.material));
+                Assert.That(marker.Label.GetComponent<MeshRenderer>().sortingOrder, Is.GreaterThanOrEqualTo(12));
+            }
+            Assert.That(Field(guide, "_player"), Is.SameAs(view.GetComponentInChildren<PlatformerMotor>(true).GetComponent<Rigidbody2D>()));
+            var fade = guide.GetComponent<CanvasGroup>();
+            Assert.That(Field(guide, "_fade"), Is.SameAs(fade));
+            Assert.That(fade.blocksRaycasts || fade.interactable, Is.False);
+            var medallion = (Image)Field(guide, "_medallion");
+            Assert.That(medallion.enabled || medallion.raycastTarget, Is.False);
+            var arrow = (Image)Field(guide, "_arrow");
+            Assert.That(arrow.sprite, Is.Not.Null);
+            Assert.That(arrow.raycastTarget, Is.False);
+            Assert.That(Field(guide, "_direction"), Is.SameAs(arrow.rectTransform));
+            Assert.That((float)Field(guide, "_spriteForwardDegrees"), Is.EqualTo(-90f));
+            Assert.That((float)Field(guide, "_opacity") - (float)Field(guide, "_pulseAmount"), Is.GreaterThanOrEqualTo(.65f));
+            var compass = (RectTransform)guide.transform;
+            Assert.That(compass.rect.width, Is.LessThanOrEqualTo(200f));
+            Assert.That(arrow.rectTransform.rect.width, Is.GreaterThanOrEqualTo(100f));
+            Assert.That(arrow.rectTransform.rect.width * Mathf.Sqrt(2f), Is.LessThanOrEqualTo(compass.rect.width),
+                "The arrow must fit its box throughout a turn.");
+            var panel = (PlatformerObjectivePanel)Field(view, "_objectivePanel");
+            Assert.That(guide.transform.parent, Is.SameAs(panel.transform.parent));
+            Assert.That(guide.transform.parent.GetComponent<PlatformerTouchControls>(), Is.Not.Null);
+            var card = (RectTransform)panel.transform;
+            var cardCorners = new Vector3[4]; var guideCorners = new Vector3[4];
+            card.GetWorldCorners(cardCorners); compass.GetWorldCorners(guideCorners);
+            var parent = guide.transform.parent;
+            Vector2 cardBottom = parent.InverseTransformPoint((cardCorners[0] + cardCorners[3]) * .5f);
+            Vector2 guideTop = parent.InverseTransformPoint((guideCorners[1] + guideCorners[2]) * .5f);
+            Assert.That(guideTop.x, Is.EqualTo(cardBottom.x).Within(.01f));
+            Assert.That(cardBottom.y - guideTop.y, Is.EqualTo(14f).Within(.01f), "Seat the arrow beneath the complete objective card.");
         }
 
         private static object Field(object instance, string name) =>

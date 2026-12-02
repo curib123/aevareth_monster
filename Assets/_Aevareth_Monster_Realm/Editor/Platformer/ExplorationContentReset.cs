@@ -7,15 +7,14 @@ using Aevareth.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
 namespace Aevareth.Editor
 {
     /// <summary>
     /// Explicit, idempotent exploration content reset. Deletes every NPC, creature, trainer, chest, camp, Legendary hide, story prop,
-    /// quest guide and story trigger from the ten saved courses (the nine course prefabs, the Verdant prefab and the Verdant scene).
-    /// Terrain, scenery, parallax, ambient flights, the HUD, the player and the few triggers the course still runs on stay: passages,
+    /// and story trigger from the saved courses. Objective guidance belongs to the persistent course HUD, not retired story content.
+    /// Terrain, scenery, parallax, ambient flights, the HUD and its guide/marker, the player and the few triggers the course still runs on stay: passages,
     /// passage landings and each world's entry. Art and data files are never touched.
     /// Set AEVARETH_RESET_DRY_RUN=1 to only log what would go. Run in a closed, clean batch Editor with an explicit AEVARETH_TEST_SESSION.
     /// </summary>
@@ -29,7 +28,7 @@ namespace Aevareth.Editor
         public static readonly Type[] ContentComponents =
         {
             typeof(PlatformerTreasureChest), typeof(PlatformerLegendaryReveal), typeof(PlatformerDiscoveryMotion),
-            typeof(PlatformerResidentPatrol), typeof(PlatformerQuestGuide), typeof(PlatformerQuestMarker),
+            typeof(PlatformerResidentPatrol),
             typeof(PlatformerStoryProp), typeof(PlatformerRestorationMotion)
         };
 
@@ -196,9 +195,6 @@ namespace Aevareth.Editor
             foreach (var transform in view.GetComponentsInChildren<Transform>(true))
                 if (transform.parent == view.transform && StoryGroups.Contains(transform.name) ||
                     transform.name.StartsWith(LegendaryCluePrefix, StringComparison.Ordinal)) doomed.Add(transform.gameObject);
-            foreach (var panel in view.GetComponentsInChildren<PlatformerObjectivePanel>(true))
-                if (new SerializedObject(panel).FindProperty("_objective").objectReferenceValue is Text objective &&
-                    objective.gameObject != panel.gameObject) doomed.Add(objective.gameObject);
             // Creatures drawn outside the actor list (the Verdant companions and guardian) go by their monster art.
             foreach (var renderer in view.GetComponentsInChildren<SpriteRenderer>(true))
                 if (renderer.sprite != null && renderer.GetComponentInParent<PlatformerAvatar>(true) == null &&
@@ -259,10 +255,13 @@ namespace Aevareth.Editor
             return roots.Count + edits;
         }
 
-        /// <summary>Objects the course still needs: the view, player, camera, and each kept trigger with its checkpoint and respawn.</summary>
+        /// <summary>Objects the course still needs: HUD guidance, player, camera, and each kept trigger with its checkpoint and respawn.</summary>
         private static HashSet<GameObject> Protected(PlatformerAdventureView view, PlatformerStoryPoint[] keptPoints)
         {
             var keep = new HashSet<GameObject> { view.gameObject };
+            foreach (var guide in view.GetComponentsInChildren<PlatformerQuestGuide>(true)) keep.Add(guide.gameObject);
+            foreach (var marker in view.GetComponentsInChildren<PlatformerQuestMarker>(true)) keep.Add(marker.gameObject);
+            foreach (var panel in view.GetComponentsInChildren<PlatformerObjectivePanel>(true)) keep.Add(panel.gameObject);
             foreach (var avatar in view.GetComponentsInChildren<PlatformerAvatar>(true)) keep.Add(avatar.gameObject);
             foreach (var camera in view.GetComponentsInChildren<PlatformerCamera>(true)) keep.Add(camera.gameObject);
             foreach (var point in keptPoints)
