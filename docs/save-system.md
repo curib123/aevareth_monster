@@ -104,7 +104,11 @@ An unresolved, invalid or unreadable journal keeps both profile and world data
 inactive and autosave paused until recovery can finish. Cached world sessions also
 check the recovery guard before writing; replacing the active journey invalidates
 previously cached sessions. A later reload or restart retries recovery. A valid
-committed journal awaiting cleanup permits normal loading and autosaving.
+committed journal awaiting cleanup permits normal loading and autosaving. The
+next portable save transaction retries that cleanup before backing up the latest
+documents. A legacy journal relies on the live documents matching its digest.
+If cleanup fails, writes stay paused so later changes cannot cause a rollback of
+already committed progress.
 
 Export checks the same recovery state before reading either document. An unresolved,
 invalid or unreadable journal cannot be packaged into a seemingly valid portable

@@ -210,7 +210,7 @@ namespace Aevareth.Core
             {
                 var journal = ReadJournal(where);
                 if (!ValidJournal(journal)) return false;
-                if (journal.format == 1 ? journal.committed : LiveDigest(where) == journal.expectedDigest)
+                if (JournalCommitted(where, journal))
                 {
                     where.BeforeFileOperation?.Invoke("recovery-journal-delete");
                     File.Delete(where.JournalPath);
@@ -236,7 +236,8 @@ namespace Aevareth.Core
             {
                 var journal = ReadJournal(where);
                 if (journal == null) return string.Empty;
-                if (ValidJournal(journal) && (journal.format == 1 ? journal.committed : LiveDigest(where) == journal.expectedDigest))
+                // A legacy digest only proves commitment while these exact documents remain in place.
+                if (ValidJournal(journal) && journal.committed)
                     return string.Empty;
             }
             catch (Exception exception) when (exception is IOException || exception is InvalidDataException || exception is UnauthorizedAccessException || exception is ArgumentException) { }
@@ -262,6 +263,9 @@ namespace Aevareth.Core
             return journal.emptyOriginal ? string.IsNullOrEmpty(journal.backup) : ValidBackupName(journal.backup);
         }
 
+        private static bool JournalCommitted(SaveLocation where, Journal journal) =>
+            journal.format == 1 ? journal.committed : LiveDigest(where) == journal.expectedDigest;
+
         private static bool ValidDigest(string value)
         {
             if (value == EmptyDigest) return true;
@@ -278,8 +282,14 @@ namespace Aevareth.Core
             bool journaled = false, mutationStarted = false, committed = false;
             try
             {
-                if (ReadJournal(where) != null)
-                    throw new IOException("An earlier save operation still needs recovery.");
+                var previousJournal = ReadJournal(where);
+                if (previousJournal != null)
+                {
+                    if (!ValidJournal(previousJournal) || !JournalCommitted(where, previousJournal))
+                        throw new SaveFileException(SaveProblem.StorageFailure, RecoveryPendingMessage);
+                    where.BeforeFileOperation?.Invoke("recovery-journal-delete");
+                    DeleteIfExists(where.JournalPath);
+                }
                 // Read both originals before preparing a backup. No preparation failure may alter live files.
                 byte[] originalProfile = ReadIfExists(where.ProfilePath), originalWorld = ReadIfExists(where.WorldPath);
                 bool hadSave = originalProfile != null || originalWorld != null;

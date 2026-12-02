@@ -300,6 +300,34 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
+        [Test] public void NewTransactionRetriesCommittedCleanupAndBacksUpTheLatestDocuments()
+        {
+            bool cleanupBlocked = true;
+            using (var fixture = new Fixture(fault: step =>
+            {
+                if (cleanupBlocked && (step == "commit-journal-delete" || step == "recovery-journal-delete"))
+                    throw new IOException("Injected cleanup failure");
+            }))
+            {
+                var where = fixture.Location;
+                Require(PortableJourneySaves.Import(where, fixture.PackagePath).Success && File.Exists(where.JournalPath),
+                    "The fixture needs a committed import awaiting cleanup.");
+                File.WriteAllText(where.WorldPath, "{\"version\":27,\"coins\":999}");
+                var latest = Snapshot(where);
+                var retained = BackupBytes(where);
+                Require(!PortableJourneySaves.StartNew(where).Success, "A blocked cleanup must reject the new transaction.");
+                Same(latest, where, "A blocked cleanup changed the latest progress.");
+                Require(retained.SequenceEqual(BackupBytes(where)), "A blocked cleanup changed the backup or commit marker.");
+
+                cleanupBlocked = false;
+                Require(PortableJourneySaves.StartNew(where).Success, "A new transaction should retry cleanup without a restart.");
+                Require(!File.Exists(where.JournalPath) && !PortableJourneySaves.HasSave(where), "New Game must complete normally after cleanup.");
+                string backup = PortableJourneySaves.ListBackups(where).Single(name => name.StartsWith("before-new-", StringComparison.Ordinal));
+                Require(PortableJourneySaves.RestoreBackup(where, backup).Success, "The new transaction must back up the latest journey.");
+                Same(latest, where, "The new transaction backed up older progress instead of the latest documents.");
+            }
+        }
+
         [Test] public void PreparedRecoveryBlocksCachedAndNewSessionsUntilTheWholePairIsRestored()
         {
             using (var fixture = new Fixture(reload: () => "reload failed", fault: step => FailAt(step, "rollback-profile")))
@@ -311,6 +339,7 @@ namespace Aevareth.Tests.EditMode
                 string error = RecoveryError(fixture.Location);
                 Require(error.Length > 0, "Matching imported bytes do not commit a new-format journal.");
                 string[] interrupted = Snapshot(fixture.Location);
+                Require(!PortableJourneySaves.StartNew(fixture.Location).Success, "A prepared transaction must block New Game.");
                 var blocked = GuardedWorld(fixture.Location, error);
                 Require(blocked.Progress.Coins == 0 && blocked.LastError == error, "A blocked startup must not load interrupted world data.");
                 Require(!cached.Save() && !blocked.Save(), "A pending recovery must pause both cached and newly opened session writes.");
@@ -322,6 +351,34 @@ namespace Aevareth.Tests.EditMode
                 Require(RecoveryError(fixture.Location).Length == 0, "Successful recovery must clear the startup guard.");
                 var reopened = GuardedWorld(fixture.Location);
                 Require(reopened.Progress.Coins == 73 && reopened.Save(), "A freshly reloaded session must resume normal autosaves.");
+            }
+        }
+
+        [Test] public void LegacyCommitAwaitingCleanupBlocksAutosavesUntilTheMarkerIsRemoved()
+        {
+            using (var fixture = new Fixture(fault: step => FailAt(step, "recovery-journal-delete")))
+            {
+                var where = fixture.Location;
+                var cached = GuardedWorld(where);
+                string[] before = Snapshot(where);
+                Directory.CreateDirectory(where.BackupRoot);
+                var journal = new LegacyJournal
+                {
+                    backup = "before-import-legacy",
+                    kind = "before-import",
+                    expectedDigest = PortableJourneySaves.Digest(File.ReadAllBytes(where.ProfilePath), File.ReadAllBytes(where.WorldPath))
+                };
+                File.WriteAllText(where.JournalPath, JsonUtility.ToJson(journal));
+                Require(!PortableJourneySaves.RecoverInterruptedTransaction(where) && File.Exists(where.JournalPath),
+                    "A failed deletion must leave the matching legacy marker.");
+                Require(!cached.CanReadPersistedProgress && !cached.Save(),
+                    "New writes would invalidate the legacy marker's only evidence that the operation committed.");
+                Same(before, where, "A failed cleanup or blocked autosave changed live documents.");
+
+                Require(!PortableJourneySaves.RecoverInterruptedTransaction(fixture.WithoutFaults()) && !File.Exists(where.JournalPath),
+                    "A matching legacy marker needs cleanup without rollback.");
+                Same(before, where, "Legacy cleanup rolled back committed progress.");
+                Require(cached.CanReadPersistedProgress && cached.Save(), "Autosaves must resume once the legacy marker is gone.");
             }
         }
 
@@ -343,6 +400,7 @@ namespace Aevareth.Tests.EditMode
                 File.WriteAllText(fixture.Location.JournalPath, json);
                 string[] before = Snapshot(fixture.Location);
                 Require(!PortableJourneySaves.RecoverInterruptedTransaction(fixture.Location), "An invalid journal must not authorize recovery.");
+                Require(!PortableJourneySaves.StartNew(fixture.Location).Success, "An invalid journal must block New Game.");
                 Require(RecoveryError(fixture.Location).Length > 0, "An invalid journal must not activate possibly mixed documents.");
                 Same(before, fixture.Location, "Invalid journal authority changed live documents.");
                 Require(File.ReadAllText(fixture.Location.JournalPath) == json, "Invalid journal evidence must remain intact.");
