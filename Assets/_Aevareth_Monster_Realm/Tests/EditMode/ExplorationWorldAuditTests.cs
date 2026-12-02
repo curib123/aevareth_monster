@@ -19,21 +19,25 @@ namespace Aevareth.Tests.EditMode
     {
         private static readonly string[] Worlds = RealmAdventureContent.WorldIds;
 
-        [TestCase("Verdant Reach", "adv-lost-cartographer-evidence", "NeighborWitness")]
-        [TestCase("Tideglass Coast", "adv-lens-keeper-resolution", "PracticalKeeper")]
-        public void ReplacedResidentArtworkMeetsItsSavedGroundAnchor(string world, string location, string spriteName)
+        [TestCase("verdant-reach", "adv-lost-cartographer-evidence")]
+        [TestCase("tideglass-coast", "adv-lens-keeper-resolution")]
+        public void ActiveGuideArtworkMeetsItsSavedGroundAnchor(string worldId, string archivedLocation)
         {
-            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/Platformer/" + world + ".unity");
-            try
-            {
-                var visual = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Transform>(true))
-                    .Single(item => item.name == "Course Visual - " + location);
-                var render = visual.Find("Artwork/Sprite").GetComponent<SpriteRenderer>();
-                Assert.That(render.sprite.name, Is.EqualTo(spriteName));
-                float feet = render.transform.TransformPoint(0f, render.sprite.bounds.min.y, 0f).y;
-                Assert.That(feet, Is.EqualTo(visual.position.y).Within(.001f));
-            }
-            finally { EditorSceneManager.ClosePreviewScene(scene); }
+            const string guideId = "gameplay-guide-001";
+            var map = RealmAdventureCatalog.Load().Worlds.Single(world => world.Id == worldId);
+            using var course = ExplorationWorldAudit.OpenCourse.Open(worldId);
+            var view = course.Root.GetComponent<PlatformerAdventureView>();
+            Assert.That(map.Nodes.Any(node => node.Id == archivedLocation), Is.True, "Older saved location IDs are retained.");
+            var node = map.Nodes.Single(item => item.Id == guideId);
+            Assert.That(node.Trigger, Is.EqualTo(NodeTrigger.Npc));
+            Assert.That(view.SupportsLocation(worldId, guideId), Is.True);
+            var point = view.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(worldId, guideId));
+            var visual = view.GetComponentsInChildren<Transform>(true).Single(item => item.name == "Course Visual - " + guideId);
+            var renderer = (SpriteRenderer)new SerializedObject(point).FindProperty("_tapArtwork").objectReferenceValue;
+            Assert.That(renderer.transform.IsChildOf(visual), Is.True);
+            Assert.That(renderer.sprite.name, Is.EqualTo("PracticalKeeper"));
+            float feet = renderer.transform.TransformPoint(0f, renderer.sprite.bounds.min.y, 0f).y;
+            Assert.That(feet, Is.EqualTo(visual.position.y).Within(.001f));
         }
 
         [Test]
@@ -118,42 +122,54 @@ namespace Aevareth.Tests.EditMode
                 var findings = ExplorationWorldAudit.Check(worldId, course.Root);
                 Assert.That(findings, Is.Empty, string.Join("\n", findings.Select(finding => finding.ToString())));
             }
-            Assert.That(ExplorationWorldAudit.ConversationsChecked, Is.GreaterThan(20), "The dialogue checks must really read this world's conversations.");
+            var map = RealmAdventureCatalog.Load().Worlds.Single(world => world.Id == worldId);
+            int guides = map.Nodes.Count(node => node.StandaloneGameplay && !node.IsRetired && node.Trigger == NodeTrigger.Npc);
+            Assert.That(guides, Is.Positive, worldId);
+            Assert.That(ExplorationWorldAudit.ConversationsChecked, Is.GreaterThanOrEqualTo(guides), "The audit must read every active Guide's conversation.");
         }
 
         [Test]
-        public void VerdantFoxfireCacheIsOneChestThatTheStoryPointOpens()
+        public void VerdantTreasureCacheIsOneChestThatTheStoryPointOpens()
         {
             using (var course = ExplorationWorldAudit.OpenCourse.Open("verdant-reach"))
             {
-                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset");
+                const string worldId = "verdant-reach";
+                var map = RealmAdventureCatalog.Load().Worlds.Single(world => world.Id == worldId);
                 var chests = course.Root.GetComponentsInChildren<PlatformerTreasureChest>(true);
-                Assert.That(chests.Length, Is.EqualTo(map.Nodes.Count(node => node.Trigger == NodeTrigger.Treasure)), "One chest per treasure location.");
-                var point = course.Root.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(p => p.Matches("verdant-reach", "treasure-hollow"));
+                Assert.That(chests.Length, Is.EqualTo(map.Nodes.Count(node => !node.IsRetired && node.StandaloneGameplay &&
+                    node.Trigger == NodeTrigger.Treasure)), "One chest per active treasure location.");
+                Assert.That(map.Nodes.Any(node => node.Id == "treasure-hollow"), Is.True, "Keep the older Foxfire checkpoint ID.");
+                var point = course.Root.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(p => p.Matches(worldId, "gameplay-chest-001"));
                 var opened = new SerializedObject(point).FindProperty("_chest").objectReferenceValue as PlatformerTreasureChest;
-                Assert.That(opened, Is.Not.Null, "The Foxfire story point opens a chest.");
+                Assert.That(opened, Is.Not.Null, "The active story point opens a chest.");
                 var drawn = course.Root.GetComponentsInChildren<SpriteRenderer>(true)
-                    .Where(r => r.sprite != null && r.sprite.name.StartsWith("Chest") && r.gameObject.activeSelf && r.transform.parent.gameObject.activeSelf &&
+                    .Where(r => r.enabled && r.sprite != null && r.sprite.name.StartsWith("Chest") && r.gameObject.activeSelf && r.transform.parent.gameObject.activeSelf &&
                         Vector2.Distance(r.transform.position, opened.transform.position) < 3f).ToArray();
-                Assert.That(drawn.Length, Is.EqualTo(1), "Only the chest the point opens is drawn at the Foxfire cache, not a second one beside it.");
+                Assert.That(drawn.Length, Is.EqualTo(1), "The cache draws one chest.");
+                Assert.That(drawn[0].transform.IsChildOf(opened.transform), Is.True, "The story point opens the same chest the player can see.");
             }
         }
 
         [Test]
-        public void VerdantCreatureAtEmeraldFallsDoesNotStayAfterItsStep()
+        public void VerdantHuntCreatureUsesItsAuthoredRevisitPolicyWithoutAResidentOverride()
         {
             using (var course = ExplorationWorldAudit.OpenCourse.Open("verdant-reach"))
             {
+                const string worldId = "verdant-reach";
+                var catalog = RealmAdventureCatalog.Load();
+                var map = catalog.Worlds.Single(world => world.Id == worldId);
+                var objective = catalog.WorldStories.Single(story => story.WorldId == worldId).GameplayObjectives.Single(item => item.Id == "verdant-hunt");
+                string location = objective.Requirements.All.Single(condition => condition.Kind == ScenarioConditionKind.ResolvedEncounter).Key;
+                Assert.That(location, Is.EqualTo("gameplay-wild-006"));
+                var node = map.Nodes.Single(item => item.Id == location);
+                Assert.That(node.Trigger, Is.EqualTo(NodeTrigger.Wild));
+                Assert.That(node.RespawnPolicy, Is.EqualTo(WildRespawnPolicy.Revisit));
+                var point = course.Root.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(worldId, location));
                 var actors = new SerializedObject(course.Root.GetComponent<PlatformerStoryPresentation>()).FindProperty("_actors");
-                bool found = false;
-                for (int i = 0; i < actors.arraySize; i++)
-                {
-                    var actor = actors.GetArrayElementAtIndex(i);
-                    if (actor.FindPropertyRelative("LocationId").stringValue != "wild-meadow") continue;
-                    found = true;
-                    Assert.That(actor.FindPropertyRelative("StaysAfterStepId").stringValue, Is.Empty, "A defeated creature is gone, it does not stay standing.");
-                }
-                Assert.That(found, Is.True);
+                var actor = Enumerable.Range(0, actors.arraySize).Select(actors.GetArrayElementAtIndex)
+                    .Single(value => value.FindPropertyRelative("LocationId").stringValue == location);
+                Assert.That(actor.FindPropertyRelative("Trigger").objectReferenceValue, Is.SameAs(point.GetComponent<BoxCollider2D>()));
+                Assert.That(actor.FindPropertyRelative("StaysAfterStepId").stringValue, Is.Empty, "The actor follows its encounter's depletion and revisit policy.");
             }
         }
 

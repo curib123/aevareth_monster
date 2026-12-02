@@ -1,66 +1,110 @@
 using System;
 using System.Linq;
+using System.Reflection;
 using Aevareth.Adventure;
 using Aevareth.Editor;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
-using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.UI;
+using Object = UnityEngine.Object;
 
 namespace Aevareth.Tests.EditMode
 {
     public sealed class ExplorationRoadTests
     {
-        private const string Root = "Assets/_Aevareth_Monster_Realm/";
+        private const float GroundTolerance = .11f;
+        private const float SeamTolerance = .01f;
 
         [TestCaseSource(nameof(Worlds))]
         public void ReauthoringDoesNotMoveSavedRoadLandings(string id)
         {
-            var original = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + id + ".asset");
-            var copy = UnityEngine.Object.Instantiate(original);
-            try
-            {
-                string before = JsonUtility.ToJson(copy);
-                ExplorationRoadBuilder.Ground(copy);
-                Assert.That(JsonUtility.ToJson(copy), Is.EqualTo(before), "Explicit rebuilds must preserve the reviewed layout.");
-            }
-            finally { UnityEngine.Object.DestroyImmediate(copy); }
+            using var saved = ExplorationWorldAudit.OpenCourse.Open(id);
+            var points = saved.Root.GetComponentsInChildren<PlatformerStoryPoint>(true);
+            Assert.That(points, Is.Not.Empty, id);
+            var retained = points.SelectMany(point => new Object[] { point, point.transform, point.GetComponent<BoxCollider2D>(),
+                Read<Transform>(point, "_checkpoint"), Read<Transform>(point, "_entry") })
+                .Where(item => item != null).Distinct().ToDictionary(item => item, item => EditorJsonUtility.ToJson(item));
+            var author = typeof(PlatformerWorldSceneAuthoring).GetMethod("AuthorCourseBoundaries", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.That(author, Is.Not.Null);
+            author.Invoke(null, new object[] { saved.Root, id });
+            Assert.That(author.Invoke(null, new object[] { saved.Root, id }), Is.EqualTo(false), "Boundary fitting is idempotent on the saved course.");
+            foreach (var entry in retained)
+                Assert.That(EditorJsonUtility.ToJson(entry.Key), Is.EqualTo(entry.Value), id + "/" + entry.Key.name);
         }
 
         [TestCaseSource(nameof(Worlds))]
         public void ActivitiesAndTravelStayOnTheAuthoredRoad(string id)
         {
-            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + id + ".asset");
-            var roads = map.FieldRoutes.Where(r => !Activity(r.FromNodeId) && !Activity(r.ToNodeId)).ToArray();
-            float Distance(Vector2 point) => roads.Min(r => Enumerable.Range(1, r.Waypoints.Length - 1)
-                .Min(i => DistanceToSegment(Vector2.Scale(point, map.FieldSize),
-                    Vector2.Scale(r.Waypoints[i - 1], map.FieldSize), Vector2.Scale(r.Waypoints[i], map.FieldSize))));
-            foreach (var node in map.Nodes)
-                Assert.That(Distance(node.FieldPosition), Is.LessThan(.5f), id + "/" + node.Id + " must stand on a road.");
-            foreach (var route in map.FieldRoutes)
+            var map = RealmAdventureCatalog.Load().Worlds.Single(world => world.Id == id);
+            using var saved = ExplorationWorldAudit.OpenCourse.Open(id);
+            var view = saved.Root.GetComponent<PlatformerAdventureView>();
+            var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
+            var arrival = points.Single(point => point.Matches(id, "arrival"));
+            var passage = points.Single(point => point.Matches(id, map.CampaignCompletionNodeId));
+            var player = Read<Rigidbody2D>(arrival, "_player");
+            var capsule = player.GetComponent<CapsuleCollider2D>();
+            var motor = player.GetComponent<PlatformerMotor>();
+            int groundLayers = new SerializedObject(motor).FindProperty("_groundLayers").intValue;
+            Vector2 offset = capsule.transform.TransformVector(capsule.offset);
+            float footOffset = offset.y - Mathf.Abs(capsule.size.y * capsule.transform.lossyScale.y) * .5f;
+            float halfWidth = Mathf.Abs(capsule.size.x * capsule.transform.lossyScale.x) * .5f;
+            var solids = view.GetComponentsInChildren<BoxCollider2D>(true).Where(box => box.enabled && !box.isTrigger &&
+                (groundLayers & (1 << box.gameObject.layer)) != 0 && ActiveBelow(box.transform, view.transform))
+                .Select(TopSpan).Where(span => span.Flat).OrderBy(span => span.Left).ToArray();
+
+            foreach (var point in points)
             {
-                var from = map.Nodes.Single(n => n.Id == route.FromNodeId);
-                var to = map.Nodes.Single(n => n.Id == route.ToNodeId);
-                Assert.That(Vector2.Distance(route.Waypoints.First(), from.FieldPosition), Is.LessThan(.00001f));
-                Assert.That(Vector2.Distance(route.Waypoints.Last(), to.FieldPosition), Is.LessThan(.00001f));
-                for (int i = 1; i < route.Waypoints.Length; i++)
-                    for (int sample = 0; sample <= 4; sample++)
-                        Assert.That(Distance(Vector2.Lerp(route.Waypoints[i - 1], route.Waypoints[i], sample / 4f)),
-                            Is.LessThan(.5f), id + "/" + from.Id + " -> " + to.Id + " crosses outside its road.");
-                Vector2[] reverse = MapRoutePath.BuildField(map, to, from, map.FieldSize);
-                Assert.That(Vector2.Distance(reverse.First(), Vector2.Scale(to.FieldPosition, map.FieldSize)), Is.LessThan(.1f));
+                var checkpoint = Read<Transform>(point, "_checkpoint");
+                Assert.That(checkpoint, Is.Not.Null, id + "/" + point.name);
+                Assert.That(Read<Rigidbody2D>(point, "_player"), Is.SameAs(player), id + "/" + point.name);
+                foreach (var anchor in new[] { checkpoint, Read<Transform>(point, "_entry") }.Where(anchor => anchor != null).Distinct())
+                {
+                    var position = anchor.position;
+                    Assert.That(HasSupport(position.x + offset.x - halfWidth, position.x + offset.x + halfWidth, position.y + footOffset),
+                        Is.True, id + "/" + point.name + "/" + anchor.name + " needs solid ground under its full capsule.");
+                }
+            }
+
+            var first = Read<Transform>(arrival, "_entry").position;
+            var last = Read<Transform>(passage, "_checkpoint").position;
+            Assert.That(last.x, Is.GreaterThan(first.x), id + " must lead east to its forward passage.");
+            Assert.That(HasSupport(first.x, last.x, first.y + footOffset, onlyRoad: true), Is.True,
+                id + " must have a continuous ground route from the entry through the forward landing.");
+
+            bool HasSupport(float from, float to, float height, bool onlyRoad = false)
+            {
+                float covered = from;
+                foreach (var span in solids)
+                {
+                    if (span.Right < covered || Mathf.Abs(span.Top - height) > GroundTolerance || (onlyRoad && span.OneWay)) continue;
+                    if (span.Left > covered + SeamTolerance) return false;
+                    covered = Mathf.Max(covered, span.Right);
+                    if (covered >= to - SeamTolerance) return true;
+                }
+                return false;
             }
         }
 
-        private static string[] Worlds() => PostgameRules.WorldIds;
-        private static bool Activity(string id) => id.StartsWith("adv-", StringComparison.Ordinal);
-        private static float DistanceToSegment(Vector2 p, Vector2 a, Vector2 b)
+        private static string[] Worlds() => RealmAdventureContent.WorldIds;
+
+        private static T Read<T>(PlatformerStoryPoint point, string field) where T : Object =>
+            (T)new SerializedObject(point).FindProperty(field).objectReferenceValue;
+
+        private static bool ActiveBelow(Transform item, Transform root)
         {
-            Vector2 direction = b - a;
-            float t = direction.sqrMagnitude > 0f ? Mathf.Clamp01(Vector2.Dot(p - a, direction) / direction.sqrMagnitude) : 0f;
-            return Vector2.Distance(p, a + direction * t);
+            for (var current = item; current != root; current = current.parent)
+                if (current == null || !current.gameObject.activeSelf) return false;
+            return true;
+        }
+
+        private static (float Left, float Right, float Top, bool Flat, bool OneWay) TopSpan(BoxCollider2D box)
+        {
+            Vector2 top = box.offset + Vector2.up * (box.size.y * .5f);
+            Vector3 left = box.transform.TransformPoint(top - Vector2.right * (box.size.x * .5f));
+            Vector3 right = box.transform.TransformPoint(top + Vector2.right * (box.size.x * .5f));
+            return (Mathf.Min(left.x, right.x), Mathf.Max(left.x, right.x), left.y,
+                Mathf.Abs(left.y - right.y) < SeamTolerance, box.usedByEffector);
         }
     }
 }
