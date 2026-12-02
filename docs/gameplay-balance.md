@@ -262,6 +262,25 @@ reached Tideglass. This establishes a reachable route for one tested journey. Th
 stopped at the Terra Guardian. The receipt is
 `Logs/BetaReadiness-20261202/terra-early-capture-data/terra-capture-pilot.json`.
 
+### Terra Crown Badlands Guardian trial
+
+Seven matched journeys reached the level-16 Guardian with the resources they had earned in Verdant and Terra.
+Four had captured Verdant's level-7 Leafkit. Three reached the Guardian without that capture. The comparison
+used transient map and catalog copies, then followed normal battle rewards and the saved passage to Tideglass.
+Each journey had up to three Guardian attempts.
+
+| HP / offence / defence | Tideglass arrivals after a capture | Tideglass arrivals without that capture | First-attempt wins |
+| --- | ---: | ---: | ---: |
+| 100 / 100 / 100 | 1/4 | 0/3 | 1/7 |
+| 95 / 95 / 100 | 2/4 | 1/3 | 3/7 |
+| 90 / 90 / 95 | 3/4 | 0/3 | 3/7 |
+| 85 / 85 / 90 | 4/4 | 3/3 | 6/7 |
+
+At 85/85/90, the winning attempts took 7–21 turns. The parties could prepare with an early capture or use
+equipment, earned coins and healing from the current route. The results are limited to seven seeded preparation
+histories and close at Tideglass. The receipt is
+`Logs/BetaReadiness-20261202/terra-guardian-catalog-data/terra-guardian-budget-pilot.json`.
+
 ### Psionic Crystal Nexus
 
 The original Psionic Crystal Nexus diagnostic recorded 1,024 battles in `Logs/BetaReadiness-20261202/edit-candidate-route.xml`.
