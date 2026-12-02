@@ -1982,15 +1982,19 @@ namespace Aevareth.Tests.PlayMode
             if (element != MapElement.Grass) SeedLegacyRouteWorld();
             yield return LoadScene(MapPath);
             var map = WorldMaps().Single(candidate => candidate.Element == element);
-            var wild = map.Nodes.First(node => node.Trigger == NodeTrigger.Wild);
-            yield return OpenFixtureBattle(map, wild);
-            var encounter = AppRoot.Instance.World.Encounter;
+            var session = AppRoot.Instance.World;
+            var wild = map.Nodes.FirstOrDefault(node => node != null && node.Trigger == NodeTrigger.Wild &&
+                (node.StandaloneGameplay || node.StandaloneWildEncounter) && !node.RequiresCapture &&
+                session.GetWildPreview(map, node, 17) != null);
+            Assert.That(wild, Is.Not.Null, map.Id + " must offer a current authored wild encounter.");
+            yield return OpenFixtureBattle(map, wild, requireRegisteredCourse: true);
+            var encounter = session.Encounter;
             Assert.That(encounter, Is.Not.Null);
             Assert.That(encounter.Node.Id, Is.EqualTo(wild.Id));
-            Assert.That(FindImage("Enemy Front Art").sprite, Is.SameAs(encounter.Enemy.GetFrontForLevel(encounter.Level)));
+            Assert.That(FindImage("Enemy Front Art").sprite, Is.SameAs(encounter.Enemy.GetCanonicalForStage(encounter.Stage)));
         }
 
-        private IEnumerator OpenFixtureBattle(MapDefinition map, MapNodeDefinition node)
+        private IEnumerator OpenFixtureBattle(MapDefinition map, MapNodeDefinition node, bool requireRegisteredCourse = false)
         {
             // These presentation checks start from a saved battle checkpoint. The live-course tests exercise walking and quest rewards.
             CurrentMapScreen().OpenWorldSelection();
@@ -2008,6 +2012,9 @@ namespace Aevareth.Tests.PlayMode
             if (session.Progress.IsWildDepleted(map.Id, node.Id))
                 ArriveAtBattleFixtureLocation(session, map, EntryNode(map));
             ArriveAtBattleFixtureLocation(session, map, node);
+            if (requireRegisteredCourse)
+                Assert.That(CurrentMapScreen().CanEnterPlatformerWorld(map), Is.True,
+                    map.Id + "/" + node.Id + " must be a restorable checkpoint in the registered course.");
             Assert.That(session.VisitNode(map, node.Id, 17), Is.EqualTo(NodeVisitResult.Battle), session.LastError);
             var encounter = session.Encounter;
             yield return LoadScene(BattlePath);
