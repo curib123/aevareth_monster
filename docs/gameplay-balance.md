@@ -303,6 +303,23 @@ the strongest opponent, respectively. This sample shows the limits of keeping ea
 Receipt `Logs/BetaReadiness-20261202/prepared-campaign-current-data/prepared-campaign-strategies.json` also records
 remaining coins, items, roster levels, seeded battles and receipts.
 
+### Continuous campaign completion with roster changes
+
+A second preparation policy used the same three seed-7 journeys. It allowed up to two local preparation battles after
+a required loss, limited Prism attempts, and replaced a weaker equipped reserve with an eligible new catch.
+Aquafin and Flampio cleared all 24 chapters, took the authored passage and reopened the saved Origin arrival.
+
+| Starter | Chapters entered | Captures | Reserve swaps | Training wins | Coins spent | Origin |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Leafkit | 9 | 3 | 0 | 1 | 420 | Stopped at Venomfen trainer 002 |
+| Aquafin | 24 | 6 | 3 | 5 | 2,100 | Arrival saved and reopened, four battle-ready companions |
+| Flampio | 24 | 6 | 3 | 3 | 1,920 | Arrival saved and reopened, two battle-ready companions |
+
+Aquafin arrived with 14,247 coins, and Flampio with 14,289. Both had 522 crystals. The simulation used the game’s
+current battle, purchase, recovery and portal logic. Its recovery commands represent prepared health and skill uses,
+with travel input and elapsed recovery time outside the scope. The complete receipt is
+`Logs/BetaReadiness-20261202/rotating-campaign-current-data/rotating-campaign-strategies.json`.
+
 ### Psionic Crystal Nexus
 
 The original Psionic Crystal Nexus diagnostic recorded 1,024 battles in `Logs/BetaReadiness-20261202/edit-candidate-route.xml`.

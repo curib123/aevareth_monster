@@ -85,7 +85,7 @@ frame rate and idle course samples, so these are host Editor measurements. Raw d
 | Priority | Blocker | Required evidence or action |
 | --- | --- | --- |
 | P0 | Device-independent regression | The last complete EditMode run reported 251 failures and five inconclusive cases. Later focused runs verified updated exploration, skill and camera contracts. Candidate-wide PlayMode, a fresh complete EditMode pass and the policy-blocked host checks still need evidence |
-| P1 | Continuous progression and manual pacing | A seeded solo PlayMode opening reached Terra. Three prepared simulations on the saved Terra budget cleared the first five Guardians and reached chapters 9, 6 and 11. Continuous Origin entry, later reserve training and human pacing still need evidence. [Chained campaign results](docs/gameplay-balance.md#chained-campaign-attempts) |
+| P1 | Continuous progression and manual pacing | Current seeded simulations for Aquafin and Flampio cleared all 24 chapters and reopened their Origin arrival. The Leafkit simulation stopped at Venomfen trainer 002. Postgame progression on those same saves and a human pacing pass remain open. [Chained campaign results](docs/gameplay-balance.md#chained-campaign-attempts) |
 | P1 | Late course capacity | Chapters 18 to 24 are 99 optional sites below target. Eclipse's east pilot passed all 226 EditMode cases. Its first PlayMode run timed out at the loading overlay before the walk, and the original assets were restored. A matched load and traversal check is still needed. [Exploration pacing audit](docs/exploration-pacing-audit.md) |
 | P1 | Current Android package | Build and verify the full candidate with the legacy Guide checkpoint fix, shared rules validation and Terra Guardian budget |
 
