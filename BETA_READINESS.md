@@ -48,6 +48,8 @@ Refreshed candidate APK SHA-256 is `5b9ba498889c133a2dabf7b87514835b771a1418f99e
 In `Logs/BetaReadiness-20261202/`, the `GodMon-beta-20261202-opening` build, launch and exit receipts and
 `apk-opening-verification/` record its provenance. The isolated package is `com.aevareth.monster.adventure.test`.
 The build restored all tracked project and package settings and removed its generated test resources.
+The same 100,792-byte Verdant payload differs at exactly three bytes across the two APKs, matching the approved Guardian
+budget change from 100/90/90 to 85/75/85. Exact offsets are in `apk-opening-verification/verdant-serialized-budget.json`.
 
 The cleanup removed 621 dead prefab override rows from nine saved courses, reducing their serialized size by 116,512 bytes.
 Native bindings passed and a deletion-only comparison preserved every other row. The 74 cases that reuse the read-only Atlas
