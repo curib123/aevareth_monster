@@ -1135,7 +1135,11 @@ namespace Aevareth.Adventure
                     bool repeat = !firstVictory || scenarioEncounter != null &&
                         scenarioEncounter.RespawnPolicy == ScenarioEncounterRespawnPolicy.RepeatableTraining && Progress.GetScenarioCounter("encounter-resolved:" + scenarioEncounter.Id) > 0;
                     int reward = BattleExperienceDistribution.EncounterReward(battle, Encounter.Node.Trigger, repeat);
-                    if (reward > 0 && firstVictory && !repeat && (completedBeat != null || scenarioEncounter != null))
+                    // Explicit first-win EXP budgets also belong to automatic gameplay objectives.
+                    // Unconfigured encounters retain their ordinary reward in ForFirstVictory.
+                    // A regenerated postgame slot cannot reclaim its lifetime campaign milestone.
+                    if (reward > 0 && firstVictory && !repeat &&
+                        (scenarioEncounter != null || !Progress.HasCompleted(Encounter.Map.Id, Encounter.Node.Id)))
                         reward = CampaignBattleExperience.ForFirstVictory(Encounter.Map, Encounter.Node,
                             Progress.GetMonsterExperience(battle.GetPartyMember(0).Id), reward, scenarioEncounter == null);
                     int[] shares = BattleExperienceDistribution.Calculate(reward, battle, Progress);

@@ -9,7 +9,7 @@ using UnityEngine;
 
 // Exercises the actual gameplay assembly with data-only Unity adapters. Native Editor tests remain necessary
 // for Unity serialization/import/rendering. The damage study intentionally uses a fixed, disclosed player policy.
-public static class BattleDomainChecks
+public static partial class BattleDomainChecks
 {
     private static int _checks;
     private static readonly MethodInfo Replan = typeof(BattleState).GetMethod("PlanEnemyIntent", BindingFlags.Instance | BindingFlags.NonPublic);
@@ -19,7 +19,9 @@ public static class BattleDomainChecks
         _checks = 0;
         ExperienceChecks();
         UtilityChecks();
-        Console.WriteLine("PASS battle domain: " + _checks + " EXP/utility assertions.");
+        ScalingAndOpeningRouteChecks();
+        VerdantGuardianReadinessChecks();
+        Console.WriteLine("PASS battle domain: " + _checks + " EXP/utility/scaling/route assertions.");
     }
 
     private static void Require(bool condition, string message)

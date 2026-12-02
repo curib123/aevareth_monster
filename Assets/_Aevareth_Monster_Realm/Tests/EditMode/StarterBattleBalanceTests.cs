@@ -130,46 +130,36 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.TryUseSkill(0), Is.True);
         }
 
-        [Test] public void SeededOpeningLoadoutsCanDefeatTheRetainedOpeningRenewalOpponent()
+        [Test]
+        public void OpeningAllowanceOnlyAppliesToItsExplicitTutorialEncounter()
         {
-            const string folder = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/";
-            var player = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(folder + "flampio.asset");
-            var enemy = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(folder + "leafkit.asset");
-            Assert.That(player, Is.Not.Null); Assert.That(enemy, Is.Not.Null);
-            for (int seed = 1; seed <= 32; seed++)
-            {
-                var skills = SkillLearning.Generate(player, 1, MonsterStats.For(player, 1), SkillLearning.Seed(seed, player.Id));
-                var battle = new BattleState(player, enemy, false, 3, 1, 2, null, null, skills,
-                    null, SkillLearning.Seed(seed, enemy.Id),enemyStats:GameBalance.Current.EnemyStats(enemy,2,EnemyStrategy.Balanced,0));
-                for (int turn = 0; turn < 15 && !battle.IsOver; turn++)
-                {
-                    int choice = Enumerable.Range(0, skills.Count).Where(battle.CanUseSkill)
-                        .OrderByDescending(battle.PreviewSkillDamage).First();
-                    battle.TryUseSkill(choice);
-                }
-                Assert.That(battle.Victory, Is.True, "Seed " + seed + ": " + string.Join(",", skills.Select(s => s.Id)) +
-                    "; player " + battle.PlayerHp + ", enemy " + battle.EnemyHp + ", turn " + battle.TurnNumber);
-            }
-        }
-
-        [Test] public void OpeningAllowanceTapersAndDoesNotWeakenEliteEncounters()
-        {
-            var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
-            var ordinary=UnityEngine.Object.Instantiate(GameBalance.Current);
+            var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/bramblekin.asset");
+            var map = UnityEngine.ScriptableObject.CreateInstance<MapDefinition>();
             try
             {
-                ordinary.OpeningEnemyGraceLevels=0;
-                var early=GameBalance.Current.EnemyStats(monster,2,EnemyStrategy.Balanced,0);
-                var full=ordinary.EnemyStats(monster,2,EnemyStrategy.Balanced,0);
-                Assert.That(early.MaxHp,Is.LessThan(full.MaxHp));Assert.That(early.Offence,Is.LessThan(full.Offence));
-                foreach(var setting in new[]{(6,EnemyStrategy.Balanced,0),(2,EnemyStrategy.Balanced,1),(2,EnemyStrategy.Aggressive,0)})
+                map.Id = GameBalance.Current.OpeningEnemyMapId;
+                var tutorial = new MapNodeDefinition { Id = GameBalance.Current.OpeningEnemyNodeId, Trigger = NodeTrigger.Wild };
+                var full = GameBalance.Current.EnemyStats(monster, 3, EnemyStrategy.Balanced, 0);
+                var opening = GameBalance.Current.EnemyStats(map, tutorial, monster, 3);
+                Assert.That(opening.MaxHp, Is.LessThan(full.MaxHp));
+                Assert.That(opening.Offence, Is.LessThan(full.Offence));
+                var ordinary = new MapNodeDefinition { Id = "another-wild", Trigger = NodeTrigger.Wild };
+                for (int level = 1; level <= 6; level++)
                 {
-                    var actual=GameBalance.Current.EnemyStats(monster,setting.Item1,setting.Item2,setting.Item3);
-                    var expected=ordinary.EnemyStats(monster,setting.Item1,setting.Item2,setting.Item3);
-                    Assert.That(actual.MaxHp,Is.EqualTo(expected.MaxHp));Assert.That(actual.Offence,Is.EqualTo(expected.Offence));
+                    var stats = GameBalance.Current.EnemyStats(monster, level, EnemyStrategy.Balanced, 0);
+                    Assert.That(GameBalance.Current.EnemyStats(map, ordinary, monster, level), Is.EqualTo(stats));
+                    Assert.That(stats.MaxHp, Is.GreaterThanOrEqualTo(MonsterStats.For(monster, level).MaxHp));
                 }
+                Assert.That(GameBalance.Current.EnemyStats(map, tutorial, monster, 6),
+                    Is.EqualTo(GameBalance.Current.EnemyStats(monster, 6, EnemyStrategy.Balanced, 0)));
+                tutorial.DifficultyTier = 1;
+                Assert.That(GameBalance.Current.EnemyStats(map, tutorial, monster, 3),
+                    Is.EqualTo(GameBalance.Current.EnemyStats(monster, 3, EnemyStrategy.Balanced, 1)));
+                tutorial.DifficultyTier = 0;
+                map.Id = "another-world";
+                Assert.That(GameBalance.Current.EnemyStats(map, tutorial, monster, 3), Is.EqualTo(full));
             }
-            finally{UnityEngine.Object.DestroyImmediate(ordinary);}
+            finally { UnityEngine.Object.DestroyImmediate(map); }
         }
     }
 }

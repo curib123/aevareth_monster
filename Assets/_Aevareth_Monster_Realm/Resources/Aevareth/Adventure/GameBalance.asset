@@ -28,6 +28,13 @@ MonoBehaviour:
   BossExperienceMultiplier: 2.5
   BattleExperienceScale: 0.5
   StarterLevel: 3
+  OpeningEnemyMapId: verdant-reach
+  OpeningEnemyNodeId: gameplay-wild-006
+  FirstClearExperienceMilestones:
+  - MapId: verdant-reach
+    NodeId: gameplay-wild-006
+    StartLevel: 3
+    TargetLevel: 11
   GuardianReadyGap: 0
   NextWorldArrivalOffset: 4
   CampaignMinimumLevels: 01000000080000000c0000000f00000013000000170000001b0000001f00000023000000260000002a0000002e00000032000000360000003a0000003d0000004100000045000000490000004d0000005100000054000000580000005c000000

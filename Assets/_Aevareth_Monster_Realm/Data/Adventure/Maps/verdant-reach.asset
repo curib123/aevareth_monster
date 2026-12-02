@@ -37,56 +37,56 @@ MonoBehaviour:
   BattleArt: {fileID: 21300000, guid: aa4007499c295dffa0bfdf4c8804a7c4, type: 3}
   MapSize: {x: 1080, y: 1918.9799}
   FieldSize: {x: 3200, y: 5685.866}
-  CommonWildBaseHpCap: 13
-  CommonWildOffencePercent: 55
+  CommonWildBaseHpCap: 0
+  CommonWildOffencePercent: 100
   ChallengeBudgets:
   - NodeId: sparring
-    HpPercent: 28
-    OffencePercent: 72
+    HpPercent: 100
+    OffencePercent: 100
     DefencePercent: 100
   - NodeId: root-warden
-    HpPercent: 75
-    OffencePercent: 82
+    HpPercent: 100
+    OffencePercent: 100
     DefencePercent: 100
   - NodeId: guardian
-    HpPercent: 59
-    OffencePercent: 40
-    DefencePercent: 60
+    HpPercent: 100
+    OffencePercent: 90
+    DefencePercent: 90
   - NodeId: sentinel
-    HpPercent: 48
-    OffencePercent: 78
+    HpPercent: 100
+    OffencePercent: 100
     DefencePercent: 100
   - NodeId: rival
-    HpPercent: 48
-    OffencePercent: 78
+    HpPercent: 100
+    OffencePercent: 100
     DefencePercent: 100
   - NodeId: adv-verdant-reach-act-ranger-network-trial-a
-    HpPercent: 40
-    OffencePercent: 72
+    HpPercent: 100
+    OffencePercent: 100
     DefencePercent: 100
   - NodeId: adv-verdant-reach-act-ranger-network-trial-b
-    HpPercent: 40
-    OffencePercent: 72
+    HpPercent: 100
+    OffencePercent: 100
     DefencePercent: 100
   - NodeId: adv-verdant-reach-act-willow-refuge-trial-a
-    HpPercent: 40
-    OffencePercent: 72
+    HpPercent: 100
+    OffencePercent: 100
     DefencePercent: 100
   - NodeId: adv-verdant-reach-act-willow-refuge-trial-b
-    HpPercent: 40
-    OffencePercent: 72
+    HpPercent: 100
+    OffencePercent: 100
     DefencePercent: 100
   - NodeId: adv-verdant-reach-act-hollow-witness-trial-a
-    HpPercent: 48
-    OffencePercent: 78
+    HpPercent: 100
+    OffencePercent: 100
     DefencePercent: 100
   - NodeId: adv-verdant-reach-act-hollow-witness-trial-b
-    HpPercent: 48
-    OffencePercent: 78
+    HpPercent: 100
+    OffencePercent: 100
     DefencePercent: 100
   - NodeId: gameplay-trainer-001
-    HpPercent: 40
-    OffencePercent: 72
+    HpPercent: 100
+    OffencePercent: 100
     DefencePercent: 100
   EncounterPool:
   - {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
@@ -7341,7 +7341,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
     GuaranteedWildEvolutionStage: 1
     ScenarioEncounterId: 
-    Level: 5
+    Level: 3
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0

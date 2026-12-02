@@ -90,7 +90,9 @@ namespace Aevareth.Adventure
         [Tooltip("Levels above the next world's minimum that a Guardian's first win raises the lead to. Four meets the next chapter duel at its authored level.")]
         [Range(0, 8)] public int NextWorldArrivalOffset=4;
         [Header("Opening opponents")]
-        [Tooltip("Balanced tier-zero opponents taper toward full stats over these first levels. Zero disables the allowance.")]
+        [Tooltip("Only this authored tutorial encounter receives the opening allowance. Other enemies keep their full level stats.")]
+        public string OpeningEnemyMapId = "verdant-reach", OpeningEnemyNodeId = "gameplay-wild-006";
+        [Tooltip("The configured tutorial opponent tapers toward full stats over these first levels. Zero disables the allowance.")]
         [Range(0, 10)] public int OpeningEnemyGraceLevels=5;
         [Range(0, 10)] public int OpeningEnemyHpPenaltyPerLevel=5, OpeningEnemyOffencePenaltyPerLevel=8, OpeningEnemyDefencePenaltyPerLevel=3;
         public int[] CampaignMinimumLevels = DefaultCampaignLevels(false);
@@ -192,6 +194,7 @@ namespace Aevareth.Adventure
             ValidExperienceMilestones()&&
             GuardianReadyGap>=0&&GuardianReadyGap<=5&&NextWorldArrivalOffset>=0&&NextWorldArrivalOffset<=8&&
             OpeningEnemyGraceLevels>=0&&OpeningEnemyGraceLevels<=10&&OpeningEnemyHpPenaltyPerLevel>=0&&OpeningEnemyHpPenaltyPerLevel<=10&&
+            (OpeningEnemyGraceLevels==0||!string.IsNullOrWhiteSpace(OpeningEnemyMapId)&&!string.IsNullOrWhiteSpace(OpeningEnemyNodeId))&&
             OpeningEnemyOffencePenaltyPerLevel>=0&&OpeningEnemyOffencePenaltyPerLevel<=10&&OpeningEnemyDefencePenaltyPerLevel>=0&&OpeningEnemyDefencePenaltyPerLevel<=10&&
             RenewalMaxHpPercent>=0&&RenewalMaxHpPercent<=100&&RenewalMaximumHeal>=0&&RenewalMaximumHeal<=1000&&RenewalDamagePercent>=0&&RenewalDamagePercent<=50&&
             Finite(WildExperienceMultiplier)&&WildExperienceMultiplier>0&&WildExperienceMultiplier<=5&&
@@ -374,6 +377,14 @@ namespace Aevareth.Adventure
             EnemyStrategy? strategy = null, int? difficulty = null)
         {
             var stats = EnemyStats(monster, level, strategy ?? node.Strategy, difficulty ?? node.DifficultyTier);
+            if (map.Id == OpeningEnemyMapId && node.Id == OpeningEnemyNodeId && node.Trigger == NodeTrigger.Wild &&
+                !node.RequiresCapture && (strategy ?? node.Strategy) == EnemyStrategy.Balanced && (difficulty ?? node.DifficultyTier) == 0)
+            {
+                int grace = Math.Max(0, OpeningEnemyGraceLevels + 1 - MonsterGrowth.ClampLevel(level));
+                stats = new MonsterStats(OpeningStat(stats.MaxHp, OpeningEnemyHpPenaltyPerLevel, grace),
+                    OpeningStat(stats.Offence, OpeningEnemyOffencePenaltyPerLevel, grace),
+                    OpeningStat(stats.Defence, OpeningEnemyDefencePenaltyPerLevel, grace), stats.CriticalChance);
+            }
             if (node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Boss)
             {
                 foreach (var budget in map.ChallengeBudgets ?? Array.Empty<EncounterStatBudget>())
@@ -395,16 +406,35 @@ namespace Aevareth.Adventure
         public MonsterStats EnemyStats(MonsterDefinition monster,int level,EnemyStrategy strategy,int tier)
         {
             int budget=(int)Math.Round(MonsterGrowth.PointBudget(level,Math.Max(1,monster.EvolutionFront?.Length??1))*Math.Min(1.25,EnemyTrainingFraction+Math.Max(0,Math.Min(5,tier))*.04));
-            float offence=strategy==EnemyStrategy.Aggressive?.55f:strategy==EnemyStrategy.Guardian?.20f:.35f;
-            float defence=strategy==EnemyStrategy.Guardian?.45f:.25f;
-            int attack=(int)(budget*offence),guard=(int)(budget*defence),critical=budget/10;
-            var stats=MonsterStats.For(monster,level,new StatAllocation{Offence=attack,Defence=guard,Critical=critical,Hp=Math.Max(0,budget-attack-guard-critical)});
-            int grace=tier==0&&strategy==EnemyStrategy.Balanced?
-                Math.Max(0,OpeningEnemyGraceLevels+1-MonsterGrowth.ClampLevel(level)):0;
-            if(grace==0)return stats;
-            return new MonsterStats(OpeningStat(stats.MaxHp,OpeningEnemyHpPenaltyPerLevel,grace),
-                OpeningStat(stats.Offence,OpeningEnemyOffencePenaltyPerLevel,grace),
-                OpeningStat(stats.Defence,OpeningEnemyDefencePenaltyPerLevel,grace),stats.CriticalChance);
+            return MonsterStats.For(monster,level,EnemyAllocation(budget,strategy));
+        }
+
+        internal static StatAllocation EnemyAllocation(int budget, EnemyStrategy strategy)
+        {
+            int offence = strategy == EnemyStrategy.Aggressive ? 55 : strategy == EnemyStrategy.Guardian ? 20 : 35;
+            int defence = strategy == EnemyStrategy.Guardian ? 45 : 25;
+            int hp = 90 - offence - defence;
+            var allocation = new StatAllocation();
+            // Assign each new point to the largest cumulative deficit. Recomputing from the same
+            // prefix never removes an earlier point when a level or difficulty budget grows.
+            for (int point = 1; point <= budget; point++)
+            {
+                int best = hp * point - allocation.Hp * 100;
+                MonsterStat selected = MonsterStat.Hp;
+                int score = offence * point - allocation.Offence * 100;
+                if (score > best) { best = score; selected = MonsterStat.Offence; }
+                score = defence * point - allocation.Defence * 100;
+                if (score > best) { best = score; selected = MonsterStat.Defence; }
+                if (10 * point - allocation.Critical * 100 > best) selected = MonsterStat.Critical;
+                switch (selected)
+                {
+                    case MonsterStat.Offence: allocation.Offence++; break;
+                    case MonsterStat.Defence: allocation.Defence++; break;
+                    case MonsterStat.Critical: allocation.Critical++; break;
+                    default: allocation.Hp++; break;
+                }
+            }
+            return allocation;
         }
         private static int OpeningStat(int value,int penalty,int grace)=>(int)Math.Max(value==0?0:1,(long)value*Math.Max(10,100-penalty*grace)/100);
     }
