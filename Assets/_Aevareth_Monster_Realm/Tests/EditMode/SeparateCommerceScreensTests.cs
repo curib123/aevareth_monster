@@ -43,12 +43,23 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(sheet.Find("Close Selection").gameObject.activeSelf,Is.False);
                 Assert.That(sheet.Find("Owned Count").GetComponent<Text>().text,Is.EqualTo("2"));
                 var close=sheet.Find("Close Inventory Item").GetComponent<Button>();
+                var targetPanel = (GameObject)fields.FindProperty("_monsterItemPanel").objectReferenceValue;
+                var targetBack = (Button)fields.FindProperty("_monsterItemBack").objectReferenceValue;
+                var targetConfirm = (Button)fields.FindProperty("_monsterItemConfirm").objectReferenceValue;
                 foreach(var item in catalog.Items)
                 {
                     inventory.SelectItem(item);
                     var use = sheet.Find("Choose Item Target").GetComponent<Button>();
-                    Assert.That(use.gameObject.activeSelf, Is.EqualTo(WorldSession.IsMonsterItem(item.Id)), item.Id);
-                    if (!use.gameObject.activeSelf) use.onClick.Invoke();
+                    bool canChooseTarget = WorldSession.IsMonsterItem(item.Id) || item.Effect is ItemEffect.Heal or ItemEffect.Revive or ItemEffect.RestoreSkills;
+                    Assert.That(use.gameObject.activeSelf, Is.EqualTo(canChooseTarget), item.Id);
+                    use.onClick.Invoke();
+                    Assert.That(targetPanel.activeSelf, Is.EqualTo(canChooseTarget), item.Id);
+                    if (canChooseTarget)
+                    {
+                        Assert.That(targetConfirm.interactable, Is.False, item.Id + " requires selecting a companion before confirmation.");
+                        targetBack.onClick.Invoke();
+                        Assert.That(targetPanel.activeSelf, Is.False, item.Id);
+                    }
                     inventory.ConfirmPurchase();
                     Assert.That(sheet.Find("Owned Item Targets").gameObject.activeSelf,Is.False);
                     Assert.That(sheet.Find("Battle Item Guidance").gameObject.activeSelf,Is.False);
