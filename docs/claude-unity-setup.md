@@ -117,8 +117,8 @@ Pass `--baseline docs/known-failing-editmode-20261130.txt` to label new and know
 
 For a session that prohibits ADB, turn off **Kill ADB server on exit** and **Kill external ADB instances** in
 Unity Preferences → External Tools → Android before launching the batch Editor. Keep those settings off through shutdown
-and restore their previous values after the run. Unity 6000.5.6f1 skips the startup USB scan in batch mode, but the installed
-Android module registers a separate shutdown callback even during desktop tests. Use build-only options for APK packaging.
+and restore their previous values after the run. The Unity 6000.5.6f1 Android module skips its ADB discovery path in batch mode. The Editor can still log its generic USB scan.
+The Android module registers a separate shutdown callback even during desktop tests. Use build-only options for APK packaging.
 The Android device selection step returns before any device access when both `AutoRunPlayer` and `PatchPackage` are off.
 [Unity Android External Tools reference](https://docs.unity.com/en-us/engine/6000.5/manual/platform-specific/android/getting-started/sdksetup/external-tools-reference)
 The EditMode baseline (2026-11-30: 4,234 tests, 407 failed, 8 inconclusive) is listed by name in
