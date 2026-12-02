@@ -204,7 +204,7 @@ namespace Aevareth.Tests.EditMode
             finally { UnityEngine.Object.DestroyImmediate(curveMap); }
 
             TestContext.WriteLine("COURSE_PACING chapter,world,width,walk_speed,route_units,last_leg_units,max_leg_units,leg_budget_units," +
-                "wild,trainer,treasure,wild_target,trainer_target,treasure_target,steps,steps_target,guide_steps");
+                "wild,trainer,treasure,wild_target,trainer_target,treasure_target,steps,steps_target,guide_steps,optional_near_units,optional_far_units");
             for (int index = 0; index < worlds.Length; index++)
             {
                 var map = worlds[index];
@@ -216,7 +216,7 @@ namespace Aevareth.Tests.EditMode
                     var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
                     var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
                     float X(string id) => view.transform.InverseTransformPoint(points.Single(point => point.Matches(map.Id, id)).GuidePosition).x;
-                    float guardian = X(map.GuardianChallengeNodeId), position = X("arrival");
+                    float guardian = X(map.GuardianChallengeNodeId), arrival = X("arrival"), position = arrival;
                     var story = catalog.WorldStories.Single(item => item.WorldId == map.Id);
                     int tooLong = 0;
                     float routeLength = 0f, longestLeg = 0f;
@@ -248,9 +248,15 @@ namespace Aevareth.Tests.EditMode
                     int wild = occupied.Count(node => node.Trigger == NodeTrigger.Wild && !node.RequiresCapture);
                     int trainer = occupied.Count(node => node.Trigger == NodeTrigger.Trainer);
                     int treasure = occupied.Count(node => node.Trigger == NodeTrigger.Treasure);
+                    var mainSites = main.Select(objective => objective.Requirements.All.Single().Key).ToHashSet();
+                    var optionalWalks = occupied.Where(node => !node.EndlessGameplay && !mainSites.Contains(node.Id) &&
+                            (node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Treasure ||
+                             node.Trigger == NodeTrigger.Wild && !node.RequiresCapture))
+                        .Select(node => X(node.Id)).Where(x => x < guardian).Select(x => Math.Abs(x - arrival)).ToArray();
+                    Assert.That(optionalWalks, Is.Not.Empty, map.Id + " has a pre-Guardian optional stop.");
                     var goal = targets[index];
                     int guides = main.Count(objective => objective.Requirements.All.Single().Kind == ScenarioConditionKind.DiscoveredLocation);
-                    TestContext.WriteLine(FormattableString.Invariant($"COURSE_PACING {index + 1},{map.Id},{width:F2},{speed:F2},{routeLength + finalLeg:F2},{finalLeg:F2},{Math.Max(longestLeg, finalLeg):F2},{maxLeg:F2},{wild},{trainer},{treasure},{goal.Population.WildCount},{goal.Population.TrainerCount},{goal.Population.ChestCount},{main.Length + 1},{goal.Steps},{guides}"));
+                    TestContext.WriteLine(FormattableString.Invariant($"COURSE_PACING {index + 1},{map.Id},{width:F2},{speed:F2},{routeLength + finalLeg:F2},{finalLeg:F2},{Math.Max(longestLeg, finalLeg):F2},{maxLeg:F2},{wild},{trainer},{treasure},{goal.Population.WildCount},{goal.Population.TrainerCount},{goal.Population.ChestCount},{main.Length + 1},{goal.Steps},{guides},{optionalWalks.Min():F2},{optionalWalks.Max():F2}"));
                 }
                 finally { EditorSceneManager.ClosePreviewScene(scene); }
             }

@@ -61,7 +61,11 @@ def plot(rows, output):
 
     speeds = data("walk_speed")
     line(walk, [distance / speed for distance, speed in zip(data("route_units"), speeds)], "Main route at walk speed")
-    panel(walk, "12 · Main-route walking time", "Seconds")
+    if "optional_near_units" in rows[0]:
+        for key, name, color in (("optional_near_units", "Nearest optional site from arrival", "#956214"),
+                                 ("optional_far_units", "Farthest pre-Guardian optional site", "#197c72")):
+            line(walk, [distance / speed for distance, speed in zip(data(key), speeds)], name, color=color)
+    panel(walk, "12 · Horizontal walking estimates", "Seconds")
     line(legs, data("max_leg_units"), "Longest leg")
     line(legs, data("last_leg_units"), "Last leg to Guardian", color="#9b5412")
     line(legs, data("leg_budget_units"), "Planned leg budget", target=True, color="#535763")

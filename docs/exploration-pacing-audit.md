@@ -59,7 +59,7 @@ choose the direction for the larger items.
 
 ![Saved width, content density, populations, route distances and guidance for all 24 chapters](figures/campaign-course-pacing.png)
 
-The 24 plotted rows came from the saved scenes in `edit-candidate-focused.xml`, Unity 6000.5.6f1, with
+The 24 plotted rows came from the saved scenes in `edit-verdant-and-course-followup.xml`, Unity 6000.5.6f1, with
 the schema 27 `GameBalance` configuration. `ObjectiveCurveTests` measures the inner boundary span and the horizontal
 distances between saved arrival, Main objectives and Guardian. Site counts include bound, active ordinary Wild encounters,
 trainers and treasure. Dashed curves use the production evaluators before map population overrides. All 24 step counts
@@ -67,7 +67,8 @@ match the objective curve, and every measured leg fits the 140-unit budget. Ecli
 trainers and five chests against the default targets of 50, 15 and 10.
 
 Main-route walking estimates range from 71 to 192 seconds at the saved speed of 3 units per second. The estimate excludes
-battles, dialogue, jumps, pauses and optional play. Guide stops measure one aspect of authored guidance. Human completion
+battles, dialogue, jumps, pauses and optional play. The nearest optional stop before the Guardian is 2.7 to 18.4 seconds from arrival. The farthest is 25.8 to 76.0 seconds.
+Both series divide horizontal distance by walk speed. Guide stops measure one aspect of authored guidance. Human completion
 time and tutorial effectiveness still need observed runs. The project defines no uniform width or total-time target.
 
 To reproduce the chart, run `ObjectiveCurveTests` in a closed, scoped batch Editor, then use Matplotlib on the same result:
