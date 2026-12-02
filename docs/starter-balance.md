@@ -15,7 +15,43 @@ only ever raises the starter's saved experience to that level's threshold:
 Existing journeys whose starter is below level 3 are raised the next time
 they reach Home or the Atlas.
 
-## Falling Star opening
+## Current gameplay opening
+
+The active Verdant route is Trail Guide, the west-clearing wild
+`gameplay-wild-006`, then the level-12 Guardian. The required wild is a level-3
+Bramblekin. Only this configured encounter receives the opening allowance from
+`GameBalance.OpeningEnemyMapId` and `OpeningEnemyNodeId`. Other ordinary wilds
+use their species, level, strategy and training budget without the former
+map-wide HP cap or offence reduction.
+
+The required wild's first victory has one explicit battle EXP budget from level
+3 toward level 11. A solo starter reaches level 11; a larger party shares the
+same fixed pool through the normal battle contribution rules. Exploration,
+retreats and repeated victories do not grant that budget. Unconfigured battles
+keep their ordinary EXP. Reloading a completed result does not repeat it, and a
+previously accepted battle keeps its saved opponent stats.
+
+Enemy training now assigns additional points cumulatively. Increasing the same
+enemy's level or training budget cannot remove HP, offence, defence or critical
+points. Species, strategy, element matchups and player training still matter.
+The previous requirement that a level-3 starter defeat every ordinary habitat
+in two hits has been replaced with level-growth and actual opening-route
+regressions.
+
+The current physical Verdant course has finite preparation: its six ordinary
+wild locations use `Revisit`, and the Trail Trainer is `Once`. Returning Home
+does not create a repeatable training loop. Preparation checks must use the
+companions and battles actually available before the Guardian, rather than the
+retired story's practice reserves.
+
+See [level scaling and objective guidance](level-scaling-objective-guidance.md)
+for the repair's validation status and the explicit Unity authoring step.
+
+## Historical Falling Star opening
+
+The following measurements describe the earlier route and stat reductions.
+They are retained as historical evidence, not acceptance criteria for the
+current gameplay opening.
 
 The three starters enter Verdant at level 3. A neutral Basic Strike gives each starter a way through Land encounters. Leafkit opens with Leaf Dart, Aquafin with Pressure Needle and Flampio with Cinder Brand. The latter two moves meet Land resistance. A weakened Common can be caught through the existing Prism lesson.
 
@@ -41,7 +77,10 @@ The first sparring trainer takes a median of three landed Basic Strikes or five 
 
 The earlier Falling Star calibration at revision `f4b12018` on 18 November 2026 produced trained Oakwarden medians of seven, nine and six turns. Untrained win counts were 32, 28 and 31 per 32 attempts for Leafkit, Aquafin and Flampio. The following historical sections record the retired route and its earlier move sets from 9 November 2026.
 
-## Campaign strategy evidence
+## Historical campaign strategy evidence
+
+This audit followed the earlier chapter activities and practice reserves. Its
+retry routes do not describe the current automatic gameplay objective chain.
 
 `RealmCampaignStrategyAudit` starts with an empty seeded journey and follows
 the saved chapter and prerequisite order through `WorldSession`. It uses the
@@ -173,6 +212,10 @@ audit, activation command, focused test gates and preview workflow. No game bala
 recommendation rules or save transactions change with this presentation work.
 
 ## Verdant trail trainer, 2026-11-30
+
+This is the historical calibration before removing the broad wild and trainer
+stat reductions. Its two-hit and level-3 trainer expectations are superseded by
+the current opening-route checks above.
 
 Wild monsters and trainers now start when touched, so the first Verdant fights cannot be skipped. Measured through the real session
 path (map budgets included) with each starter at level 3 knowing only its opening skill and a seeded bot (24 seeds): the five placed

@@ -46,9 +46,19 @@ Ordinary habitats start eight levels below the boss and stop at least three
 levels below it. Ordinary trainer teams stop one level below the boss; explicitly
 elite trainers can reach two levels above it, with an absolute cap of 100.
 Named story encounters occupy positions within the chapter range. Verdant's
-authored opening levels, weaker trainer reserves and later return duel remain
-intact. Optional legacy postgame challenges, fixed Divine policies and Origin
+required tutorial wild is explicitly level 3, matching the starter; its later
+ordinary wilds and trainer reserves retain their authored levels. Optional
+legacy postgame challenges, fixed Divine policies and Origin
 Realm retain their separate encounter rules.
+
+Ordinary wilds across the campaign use full level-scaled stats: the ten older
+maps no longer apply their legacy HP caps and offence reductions. Enemy
+training distributes each new point without removing earlier allocations, so
+HP cannot fall when the same opponent levels up. The opening allowance is
+limited to Verdant's required `gameplay-wild-006`. Its first victory grants one
+bounded EXP pool toward level 11, shared through the existing battle rules.
+See [starter balance](starter-balance.md) for the current route and the limits
+of first-world preparation.
 
 `GameBalance.CampaignBossLevel`, `CampaignEncounterLevel` and `CampaignCoins`
 take one-based chapters. The retained `CampaignMinimum` and `CampaignMaximum`
