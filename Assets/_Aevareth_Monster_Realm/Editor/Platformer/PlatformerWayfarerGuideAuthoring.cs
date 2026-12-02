@@ -257,7 +257,7 @@ namespace Aevareth.Editor
             });
             changed |= Edit(icon.transform, () =>
             {
-                icon.transform.localScale = Vector3.one * (.92f / questIcon.bounds.size.y);
+                icon.transform.localScale = Vector3.one * (.83f / questIcon.bounds.size.y);
             });
             changed |= Edit(icon, () =>
             {
