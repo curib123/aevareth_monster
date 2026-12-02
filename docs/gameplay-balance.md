@@ -212,7 +212,6 @@ The EXP curve uses version 1. [Campaign balance figure](figures/campaign-balance
 
 - The campaign sample ran 2,232 battles with zero diagnostic stalls. Among the 90 sampled required encounters, 80 had at least one
   win with both prepared party profiles. Neither profile won any of its three seeds at Psionic Crystal Nexus trainers `004` or `005`.
-  Those two fights need wider seed and loadout coverage before retuning.
 - The solo projection covered 115 required fights. Its Guardian level gap ranged from five levels behind in chapters 6–8 to ten
   levels ahead at chapter 21. The projected solo lead reached level 100 after the chapter 21 Guardian. Sharing EXP and acquiring a
   full trained party change these outcomes and need a chained route run.
@@ -222,3 +221,15 @@ The EXP curve uses version 1. [Campaign balance figure](figures/campaign-balance
 - The prepared level-100 team won 3 of 3 Origin Champion seeds at depths 1 and 4. It won 1, 2, 1 and 1 of 3 at depths 6, 12, 21
   and 52 respectively. Depth-4 winning receipts included the 20-Crystal convergence milestone. Late Champion variation remains
   bounded by the configured caps, and the sample is small.
+
+The follow-up Psionic Crystal Nexus diagnostic recorded 1,024 battles in `Logs/BetaReadiness-20261202/edit-candidate-route.xml`.
+Each row below measures 64 seeds at full HP and skill uses with no items.
+
+| Prepared party | Trainer 003 | Trainer 004 | Trainer 005 | Guardian |
+| --- | ---: | ---: | ---: | ---: |
+| Level 95 balanced native party | 54 | 1 | 5 | 64 |
+| Level 100 balanced native party | 51 | 12 | 10 | 64 |
+| Level 95 or 100 mixed-element offence party | 64 | 64 | 64 | 64 |
+
+The original trainers field four opponents each, and the solo Guardian took about 4.5 turns against the balanced native party.
+The comparison establishes a substantial difficulty spike for that roster and shows where mixed-element preparation helps.

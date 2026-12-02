@@ -201,6 +201,51 @@ namespace Aevareth.Tests.EditMode
             Assert.That(stalled, Is.Empty, "Capped trials: " + string.Join("; ", stalled));
         }
 
+        [Test]
+        public void PsionicRouteComparesPreparedNativeAndMixedElementParties()
+        {
+            const int seeds = 64;
+            var campaign = RealmAdventureCatalog.Load().Worlds;
+            var map = campaign.Single(world => world.Id == "psionic-crystal-nexus");
+            var native = map.EncounterPool.Where(monster => monster != null && monster.Kind == MonsterKind.Wild && !monster.IsRetired).Take(4).ToArray();
+            var previous = campaign.TakeWhile(world => world != map).SelectMany(world => world.EncounterPool)
+                .Where(monster => monster != null && monster.Kind == MonsterKind.Wild && !monster.IsRetired)
+                .GroupBy(monster => monster.Element).Select(group => group.OrderByDescending(monster => monster.Attack)
+                    .ThenBy(monster => monster.Id, StringComparer.Ordinal).First()).ToArray();
+            var choose = typeof(CommerceValidationBuild).Assembly.GetType("Aevareth.Editor.RealmBalanceAudit")
+                ?.GetMethod("ChooseMove", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.That(choose, Is.Not.Null);
+            Assert.That(native, Has.Length.EqualTo(4));
+            TestContext.WriteLine("Psionic Crystal Nexus: 64 seeds per row, four prepared level-95 or level-100 companions, " +
+                "full HP and uses, no items. Mixed offence prefers favorable element matchups across previous worlds. " +
+                "Both profiles use the existing tactical move policy and real trainer teams.");
+            TestContext.WriteLine("encounter,profile,party_level,enemy_levels,party,battles,wins,stalls,mean_turns");
+            foreach (string id in new[] { "gameplay-trainer-003", "gameplay-trainer-004", "gameplay-trainer-005", map.GuardianChallengeNodeId })
+            {
+                var node = map.Nodes.Single(candidate => candidate.Id == id);
+                Assert.That(node.TryGetTrainerTeam(out var opponents, out string error), Is.True, error);
+                var mixed = previous.OrderByDescending(monster => opponents.Sum(enemy =>
+                        Elements.EffectivenessPercent(monster.Element, enemy.Monster.Element) -
+                        Elements.EffectivenessPercent(enemy.Monster.Element, monster.Element)))
+                    .ThenByDescending(monster => monster.Attack).ThenBy(monster => monster.Id, StringComparer.Ordinal).Take(4).ToArray();
+                Assert.That(mixed, Has.Length.EqualTo(4));
+                Assert.That(mixed.Select(monster => monster.Element), Is.Unique);
+                foreach (int level in new[] { 95, 100 })
+                foreach (var profile in new[] { (Name: "native-balanced", Party: native, Offence: false),
+                    (Name: "mixed-offence", Party: mixed, Offence: true) })
+                {
+                    var outcomes = Enumerable.Range(1, seeds).Select(seed => Simulate(map, node, opponents, profile.Party,
+                        4, seed, true, choose, partyLevel: level, offenceHeavy: profile.Offence)).ToArray();
+                    int stalls = outcomes.Count(outcome => outcome.Stalled);
+                    TestContext.WriteLine(string.Format(CultureInfo.InvariantCulture, "{0},{1},{2},{3},{4},{5},{6},{7},{8:F1}",
+                        id, profile.Name, level, string.Join("/", opponents.Select(enemy => enemy.Level)),
+                        string.Join("/", profile.Party.Select(monster => monster.Id)), seeds, outcomes.Count(outcome => outcome.Victory),
+                        stalls, outcomes.Average(outcome => outcome.Turns)));
+                    Assert.That(stalls, Is.Zero, id + "/" + profile.Name + "/" + level);
+                }
+            }
+        }
+
 
         /// <summary>A zero <paramref name="partyLevel"/> keeps the lead at the node's level and reserves two levels lower.</summary>
         internal static Outcome Simulate(MapDefinition map, MapNodeDefinition node, TrainerTeamMember[] opponents, MonsterDefinition[] monsters,
