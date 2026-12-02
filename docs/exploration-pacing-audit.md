@@ -43,8 +43,8 @@ choose the direction for the larger items.
 | 24 | Eclipse Eternum | strip | 370 | 10 | 378 | 52 | 33 / 8 / 5 |
 
 - **Two shapes.** Ten older courses are wings: the player arrives mid-course with 183 to 624 units behind arrival, and widths
-  run 331 to 916. Fourteen newer courses are strips: arrival at the west wall and a fixed width of 369 or 370. The strip
-  reuses one terrain kit, so its length does not follow the chapter.
+  run 331 to 916 and broadly grow with the chapter. Fourteen newer courses are strips: arrival at the west wall and a fixed width of
+  369 or 370, whatever the chapter.
 - **Route length does not rise with the chapter.** Wings run 213 to 576 (Astral Reverie, chapter 16, is the longest at 576, 192
   seconds), strips 234 to 424. Dragonspire Aerie follows Astral Reverie at 234, 59% shorter. Inside the strips the step count
   rises from 4 to 10 while the route stays 234 to 424, because every site must fit between arrival and a Guardian at x=242
