@@ -127,6 +127,8 @@ def main():
         require(number(balance, field, 2) == expected, "Unexpected evolution/training setting: " + field)
     for field in ("CodexRewardCoins", "CodexRewardPrisms", "CodexRewardCrystals"):
         require(len(bytes.fromhex(scalar(balance, field, 2))) == 32, "Expected eight Codex rewards: " + field)
+    guardian_bonus = number(balance, "GuardianFirstClearBonusCoins", 2, default=-1)
+    require(guardian_bonus >= 0, "Missing or invalid Guardian first-clear bonus")
 
     catalog = (assets / "Resources/Aevareth/Adventure/RealmAdventureCatalog.asset").read_text()
     world_refs = re.search(r"^  Worlds:\n((?:  -[^\n]*\n)*)", catalog, re.M).group(1)
@@ -140,7 +142,11 @@ def main():
         boss = 12 + math.floor(88 * (chapter - 1) / 23 + .5)
         entries = nodes(text)
         guardian = scalar(text, "GuardianChallengeNodeId", 2)
-        require(number(next(node for node in entries if node_id(node) == guardian), "Level") == boss, "Incorrect chapter boss: " + path.stem)
+        guardian_node = next((node for node in entries if node_id(node) == guardian), None)
+        require(guardian_node is not None and number(guardian_node, "Trigger") == 4 and
+                number(guardian_node, "Level") == boss, "Incorrect chapter boss: " + path.stem)
+        require(number(guardian_node, "RewardCoins") == 40 + 8 * (chapter - 1) + guardian_bonus,
+                "Incorrect Guardian first-clear payout: " + path.stem)
         for node in entries:
             if not campaign_battle(node):
                 continue
@@ -148,7 +154,9 @@ def main():
             label = path.stem + "/" + node_id(node)
             trigger = number(node, "Trigger")
             tutorial_wild = path.stem == "verdant-reach" and node_id(node) == "wild-meadow"
-            if trigger == 3 and not tutorial_wild or not number(node, "IsStory") and not node_id(node).startswith("adv-"):
+            ordinary_reward = (trigger == 3 and not tutorial_wild or
+                               not number(node, "IsStory") and not node_id(node).startswith("adv-"))
+            if node_id(node) != guardian and ordinary_reward:
                 coins = (40 + 8 * (chapter - 1)) if trigger == 4 else (22 + 4 * (chapter - 1)) if trigger == 2 else (12 + 2 * (chapter - 1))
                 require(number(node, "RewardCoins") == coins, "Incorrect ordinary payout: " + label)
             if trigger == 3:
