@@ -10,7 +10,11 @@ namespace UnityEngine
         protected static void DontDestroyOnLoad(Object value) { }
     }
     public static class Time { public static float unscaledTime; }
-    public static class Application { public static string version => "save-domain-checks"; }
+    public static class Application
+    {
+        public static string version => "save-domain-checks";
+        public static string identifier => "com.aevareth.savechecks";
+    }
     public static class Debug
     {
         public static void LogWarning(object value, Object context = null) => Console.Error.WriteLine(value);

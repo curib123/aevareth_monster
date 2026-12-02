@@ -4,6 +4,7 @@ namespace UnityEngine
 {
     public static class Application
     {
+        public static bool isPlaying => false;
         public static string dataPath;
         public static string persistentDataPath = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "AevarethPrototypeDomain");
     }
