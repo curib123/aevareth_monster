@@ -13,6 +13,14 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class SkillStatusPresentationTests
     {
+        private static readonly BattleSkill[] FixtureMoves =
+        {
+            PromotedSkill("grass-leaf-dart"),
+            PromotedSkill("grass-seed-lance"),
+            PromotedSkill("electric-capacitor-hum"),
+            PromotedSkill("grass-root-aegis")
+        };
+
         private readonly List<Object> _owned = new List<Object>();
         private SkillStatusController _view;
         private Image _player, _enemy;
@@ -83,8 +91,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(shieldView.GetComponentInChildren<Text>(true).enabled,Is.False);
             Assert.That(_view.HudSummary(false),Does.Contain("HP"));
 
-            var corrosion=BattleSkills.Find("electric-ion-corrosion");
-            var debuff=Battle(playerSkill:corrosion);
+            var seal = PromotedSkill("ice-permafrost-seal");
+            var debuff = Battle(playerSkill: seal);
             Assert.That(debuff.TryUseSkill(0),Is.True);
             _view.Synchronize(debuff);
             var affected=_view.Find(true,StatusKind.Sunder);
@@ -105,7 +113,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_view.HudSummary(false, true), Is.EqualTo("YOU  <color=#A4EDA0>Attack Up · " + hits + " hits left</color>"),
                 "A helpful effect is green.");
 
-            var thornbind = BattleSkills.Find("grass-thornbind");
+            var thornbind = PromotedSkill("grass-thornbind");
             var debuff = Battle(playerSkill: thornbind);
             Assert.That(debuff.TryUseSkill(0), Is.True);
             _view.Synchronize(debuff);
@@ -144,8 +152,8 @@ namespace Aevareth.Tests.EditMode
             _view.Synchronize(shield);
             Check(_view.Find(false,StatusKind.None),_player);
 
-            var corrosion=BattleSkills.Find("electric-ion-corrosion");
-            var debuff=Battle(playerSkill:corrosion);
+            var seal = PromotedSkill("ice-permafrost-seal");
+            var debuff = Battle(playerSkill: seal);
             Assert.That(debuff.TryUseSkill(0),Is.True);
             _view.Synchronize(debuff);
             Check(_view.Find(true,StatusKind.Sunder),_enemy);
@@ -197,7 +205,7 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void OpposingCasterDebuffUsesReceiverSlotAndOriginalSkillIdentity()
         {
-            BattleSkill debuff = BattleSkills.NativeLearnset(MapElement.Poison)[4];
+            BattleSkill debuff = PromotedSkill("poison-venomglass-dart");
             BattleState battle = Battle(enemySkill: debuff);
             battle.Attack(false); battle.Attack(false); battle.Attack(false); _view.Synchronize(battle);
             Assert.That(battle.LastEnemySkill, Is.SameAs(debuff));
@@ -213,7 +221,7 @@ namespace Aevareth.Tests.EditMode
         {
             BattleState battle = Battle(); battle.TryUseSkill(2); _view.Synchronize(battle);
             Assert.That(_view.ActiveCount, Is.GreaterThan(0));
-            BattleSkill drain = BattleSkills.NativeLearnset(MapElement.Grass)[7];
+            BattleSkill drain = PromotedSkill("dark-moonclaw-rend");
             BattleState replacement = Battle(playerSkill: drain, currentHp: 500); replacement.TryUseSkill(0);
             _view.Synchronize(replacement);
             Assert.That(replacement.LastPlayerHealing, Is.GreaterThan(0));
@@ -224,12 +232,14 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void CleanseRemovesDebuffMarkerAndRetainsOnlyItsActualShield()
         {
-            BattleSkill cleanse = BattleSkills.NativeLearnset(MapElement.Grass)[9];
-            BattleSkill poison = BattleSkills.NativeLearnset(MapElement.Poison)[4];
+            BattleSkill cleanse = PromotedSkill("light-sanctum-aegis");
+            BattleSkill poison = PromotedSkill("poison-venomglass-dart");
             BattleState battle = Battle(playerSkill: cleanse, enemySkill: poison);
             battle.Attack(false); battle.Attack(false); battle.Attack(false); _view.Synchronize(battle);
             Assert.That(_view.Find(false, StatusKind.Poison), Is.Not.Null);
-            battle.TryUseSkill(0); _view.Synchronize(battle);
+            Assert.That(battle.TryUseSkill(0), Is.True);
+            Assert.That(battle.LastMessage, Does.Contain("was cleansed"));
+            _view.Synchronize(battle);
             Assert.That(battle.GetStatusHits(false, StatusKind.Poison), Is.Zero);
             Assert.That(_view.Find(false, StatusKind.Poison), Is.Null);
             Assert.That(_view.Find(false, StatusKind.None).ShieldHp, Is.EqualTo(battle.PlayerShield));
@@ -240,7 +250,10 @@ namespace Aevareth.Tests.EditMode
         public void ShieldConsumedWithinTheResolvedTurnCannotLeaveAFakeAura()
         {
             BattleState battle = Battle(enemyOffence: 1000);
-            battle.TryUseSkill(3); _view.Synchronize(battle);
+            Assert.That(battle.TryUseSkill(3), Is.True);
+            Assert.That(battle.StatusAfterPlayerAction(false).Shield, Is.GreaterThan(0));
+            Assert.That(battle.LastEnemyShieldAbsorbed, Is.GreaterThan(0));
+            _view.Synchronize(battle);
             Assert.That(battle.IsOver, Is.False);
             Assert.That(battle.PlayerShield, Is.Zero);
             Assert.That(_view.Find(false, StatusKind.None), Is.Null);
@@ -249,7 +262,7 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void SimultaneousPlayerAndEnemyBuffsKeepSeparateSourceAndHitValues()
         {
-            BattleSkill enemyBuff = BattleSkills.ForElement(MapElement.Water)[2];
+            BattleSkill enemyBuff = PromotedSkill("ice-crystal-poise");
             BattleState battle = Battle(enemySkill: enemyBuff);
             battle.Attack(false);
             battle.TryUseSkill(2); _view.Synchronize(battle);
@@ -271,7 +284,7 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void HitBasedBuffCountsAttacksAndShowsTheRemainingHits()
         {
-            var skill=BattleSkills.Find("grass-earthguard");
+            var skill = PromotedSkill("psychic-lucid-focus");
             Assert.That(skill.DurationHits,Is.EqualTo(2));Assert.That(skill.Description,Does.Contain("attacks"));
             BattleState battle=Battle(playerSkill:skill);Assert.That(battle.TryUseSkill(0),Is.True);_view.Synchronize(battle);
             var marker=_view.Find(false,skill.Status);
@@ -286,10 +299,12 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void HitMarkersRemainStillWithoutRevealingFutureCounters()
         {
-            var skill=BattleSkills.Find("grass-earthguard");var battle=Battle(playerSkill:skill);
+            var skill = PromotedSkill("psychic-lucid-focus"); var battle = Battle(playerSkill: skill);
             Assert.That(battle.TryUseSkill(0),Is.True);_view.Synchronize(battle);
             var marker=_view.Find(false,skill.Status);string before=marker.CounterText;
             marker.Sample(1f,false,false);var original=StatusVertices(marker);
+            Assert.That(original, Is.Empty, "The HUD owns the counter; the marker must not paint a duplicate badge.");
+            Vector2 anchor = marker.rectTransform.anchoredPosition;
             _view.ReactToHit(true,1,0);marker.Sample(1f,false,false);
             Assert.That(StatusVertices(marker),Is.EqualTo(original),"An enemy attack does not spend the player's offensive buff.");
             _view.ReactToHit(false,1,0);marker.Sample(1f,false,false);
@@ -298,48 +313,55 @@ namespace Aevareth.Tests.EditMode
             marker.Sample(1f,true,true);var quiet=StatusVertices(marker);
             _view.ReactToHit(false,1,0);marker.Sample(1f,true,true);
             Assert.That(StatusVertices(marker),Is.EqualTo(quiet),"Reduced motion and flash keep the marker still.");
+            Assert.That(marker.rectTransform.anchoredPosition, Is.EqualTo(anchor), "Contact feedback must not move the status anchor.");
         }
 
         [Test]
         public void ShieldMarkerRemainsStillAfterAnAbsorbedHit()
         {
-            var skill=BattleSkills.Find("fire-ash-renewal");var battle=Battle(playerSkill:skill);
+            var skill = FixtureMoves[3]; var battle = Battle(playerSkill: skill);
             Assert.That(battle.TryUseSkill(0),Is.True);_view.Synchronize(battle);
             var marker=_view.Find(false,StatusKind.None);string before=marker.CounterText;
             marker.Sample(1f,false,false);var original=StatusVertices(marker);
+            Vector2 anchor = marker.rectTransform.anchoredPosition;
             _view.ReactToHit(true,1,0);marker.Sample(1f,false,false);
             Assert.That(StatusVertices(marker),Is.EqualTo(original));
             _view.ReactToHit(true,0,1);marker.Sample(1f,false,false);
             Assert.That(StatusVertices(marker),Is.EqualTo(original));
+            Assert.That(marker.rectTransform.anchoredPosition, Is.EqualTo(anchor));
             Assert.That(marker.CounterText,Is.EqualTo(before));
         }
 
         [Test]
         public void HitBasedDebuffStartsAfterTheApplyingHitAndExpiresOnThreeFurtherHits()
         {
-            var skill=BattleSkills.Find("electric-ion-corrosion");
+            var skill = PromotedSkill("poison-venomglass-dart");
             Assert.That(skill.DurationHits,Is.EqualTo(3));Assert.That(skill.Description,Does.Contain("hits received"));
             BattleState battle=Battle(playerSkill:skill);Assert.That(battle.TryUseSkill(0),Is.True);_view.Synchronize(battle);
-            Assert.That(battle.GetStatusHits(true,StatusKind.Sunder),Is.EqualTo(3));
-            Assert.That(_view.Find(true,StatusKind.Sunder).CounterText,Does.Contain("3 hits left"));
+            Assert.That(battle.LastPlayerDamage, Is.GreaterThan(0));
+            Assert.That(battle.LastPlayerPoisonDamage, Is.Zero, "The applying hit cannot tick the new poison.");
+            Assert.That(battle.GetStatusHits(true,StatusKind.Poison),Is.EqualTo(3));
+            Assert.That(_view.Find(true,StatusKind.Poison).CounterText,Does.Contain("3 hits left"));
             for(int hits=2;hits>=0;hits--)
             {
                 battle.Attack(false);_view.Synchronize(battle);
-                Assert.That(battle.GetStatusHits(true,StatusKind.Sunder),Is.EqualTo(hits));
+                Assert.That(battle.LastPlayerPoisonDamage, Is.GreaterThan(0));
+                Assert.That(battle.GetStatusHits(true,StatusKind.Poison),Is.EqualTo(hits),
+                    "An attack plus its poison tick spends exactly one hit.");
             }
-            Assert.That(_view.Find(true,StatusKind.Sunder),Is.Null);
+            Assert.That(_view.Find(true,StatusKind.Poison),Is.Null);
         }
 
         [Test]
         public void HitBasedShieldCountsOnlyAbsorbedAttacksAndClearsItsMarker()
         {
-            var skill=BattleSkills.Find("fire-ash-renewal");
-            Assert.That(skill.DurationHits,Is.EqualTo(6));Assert.That(skill.Description,Does.Contain("absorbed hits"));
+            var skill = FixtureMoves[3];
+            Assert.That(skill.DurationHits,Is.EqualTo(4));Assert.That(skill.Description,Does.Contain("absorbed hits"));
             BattleState battle=Battle(playerSkill:skill);Assert.That(battle.TryUseSkill(0),Is.True);_view.Synchronize(battle);
             Assert.That(battle.LastEnemyShieldAbsorbed,Is.GreaterThan(0));
-            Assert.That(battle.PlayerShieldHits,Is.EqualTo(5),"The first enemy hit is already resolved in this turn.");
-            Assert.That(_view.Find(false,StatusKind.None).CounterText,Does.Contain("5 hits left"));
-            for(int hits=4;hits>=0;hits--)
+            Assert.That(battle.PlayerShieldHits,Is.EqualTo(3),"The first enemy hit is already resolved in this turn.");
+            Assert.That(_view.Find(false,StatusKind.None).CounterText,Does.Contain("3 hits left"));
+            for(int hits=2;hits>=0;hits--)
             {
                 battle.Attack(false);_view.Synchronize(battle);
                 Assert.That(battle.PlayerShieldHits,Is.EqualTo(hits));
@@ -350,7 +372,7 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void HitDurationsRoundTripAndLegacyTurnSnapshotsRemainValid()
         {
-            var skill=BattleSkills.Find("grass-earthguard");BattleState battle=Battle(playerSkill:skill);
+            var skill = PromotedSkill("psychic-lucid-focus"); BattleState battle = Battle(playerSkill: skill);
             Assert.That(battle.TryUseSkill(0),Is.True);battle.Attack(false);
             var capture=typeof(BattleState).GetMethod("CaptureSnapshot",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
             var snapshot=(BattleSnapshot)capture.Invoke(battle,null);
@@ -394,9 +416,9 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void PoisonTickCanDamageAHitBasedShieldWithoutSpendingAHit()
+        public void LegacyPoisonDoesNotOverlapTheRetainedShieldAndShatterClearsItsBudget()
         {
-            var skill=BattleSkills.Find("fire-ash-renewal");BattleState battle=Battle(playerSkill:skill);
+            var skill = FixtureMoves[3]; BattleState battle = Battle(playerSkill: skill);
             Assert.That(battle.TryUseSkill(0),Is.True);int before=battle.PlayerShieldHits;
             var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
             var capture=typeof(BattleState).GetMethod("CaptureSnapshot",flags);
@@ -404,27 +426,27 @@ namespace Aevareth.Tests.EditMode
             var definition=typeof(BattleState).GetField("_playerDefinition",flags).GetValue(battle);
             var opponent=typeof(BattleState).GetField("_enemyDefinition",flags).GetValue(battle);
             var restore=typeof(BattleState).GetMethod("RestoreSnapshot",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
-            var restored=(BattleState)restore.Invoke(null,new object[]{snapshot,definition,opponent,new MonsterStats(1000,10,10,0)});
-            int shield=restored.PlayerShield;
-            var fighter=typeof(BattleState).GetField("_player",flags).GetValue(restored);
-            typeof(BattleState).GetMethod("ApplyPoison",flags).Invoke(restored,new[]{fighter});
-            Assert.That(restored.PlayerShield,Is.LessThan(shield));
-            Assert.That(restored.PlayerShieldHits,Is.EqualTo(before),"Damage over time is not an attack hit.");
-            while(restored.PlayerShield>0)typeof(BattleState).GetMethod("ApplyPoison",flags).Invoke(restored,new[]{fighter});
-            Assert.That(restored.PlayerShieldHits,Is.Zero,"Damage-over-time shield break clears the counter.");
-
             var shattered=(BattleState)restore.Invoke(null,new object[]{snapshot,definition,opponent,new MonsterStats(1000,10,10,0)});
+            Assert.That(shattered.PlayerShield, Is.GreaterThan(0));
+            Assert.That(shattered.PlayerShieldHits, Is.EqualTo(before));
+            Assert.That(shattered.GetStatusTurns(false, StatusKind.Poison), Is.Zero,
+                "A legacy overlapping checkpoint keeps only the shield.");
+            _view.Synchronize(shattered);
+            Assert.That(_view.Find(false, StatusKind.Poison), Is.Null);
+            Assert.That(_view.Find(false, StatusKind.None).RemainingHits, Is.EqualTo(before));
             var attacker=typeof(BattleState).GetField("_enemy",flags).GetValue(shattered);
             var target=typeof(BattleState).GetField("_player",flags).GetValue(shattered);
-            typeof(BattleState).GetMethod("ResolveMove",flags).Invoke(shattered,new object[]{attacker,target,BattleSkills.Find("grass-worldroot-rupture"),false});
+            typeof(BattleState).GetMethod("ResolveMove",flags).Invoke(shattered,new object[]{attacker,target,PromotedSkill("psychic-orbitfall-breaker"),false});
             Assert.That(shattered.PlayerShield,Is.Zero);Assert.That(shattered.PlayerShieldHits,Is.Zero,"Shield shatter clears the hit counter.");
+            _view.Synchronize(shattered);
+            Assert.That(_view.Find(false, StatusKind.None), Is.Null);
         }
 
         [Test]
         public void ReapplyingHitShieldRefreshesItsBudget()
         {
-            var skill=BattleSkills.Find("fire-ash-renewal");BattleState battle=Battle(playerSkill:skill);
-            Assert.That(battle.TryUseSkill(0),Is.True);battle.Attack(false);Assert.That(battle.PlayerShieldHits,Is.EqualTo(4));
+            var skill = FixtureMoves[3]; BattleState battle = Battle(playerSkill: skill);
+            Assert.That(battle.TryUseSkill(0),Is.True);battle.Attack(false);Assert.That(battle.PlayerShieldHits,Is.EqualTo(2));
             var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
             var snapshot=(BattleSnapshot)typeof(BattleState).GetMethod("CaptureSnapshot",flags).Invoke(battle,null);
             var definition=typeof(BattleState).GetField("_playerDefinition",flags).GetValue(battle);
@@ -432,26 +454,28 @@ namespace Aevareth.Tests.EditMode
             var restore=typeof(BattleState).GetMethod("RestoreSnapshot",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
             var restored=(BattleState)restore.Invoke(null,new object[]{snapshot,definition,opponent,new MonsterStats(1000,10,10,0)});
             Assert.That(restored.TryUseSkill(0),Is.True);
-            Assert.That(restored.PlayerShieldHits,Is.EqualTo(5),"Six refreshed hits minus the enemy attack resolved in the same turn.");
+            Assert.That(restored.PlayerShieldHits,Is.EqualTo(3),"Four refreshed hits minus the enemy attack resolved in the same turn.");
         }
 
         [Test]
         public void SwitchingFightersPreservesTheirHitCountersAndTheirOriginalSkillSources()
         {
-            var hitSkill=BattleSkills.Find("grass-earthguard");var turnSkill=BattleSkills.Find("water-tide-focus");
-            var lead=Monster(MapElement.Grass,"lead");var reserve=Monster(MapElement.Water,"reserve");var enemy=Monster(MapElement.Water,"enemy");
-            lead.SkillProgression=new[]{hitSkill.Id};reserve.SkillProgression=new[]{turnSkill.Id};
-            var enemySkill=BattleSkills.Find("water-bubble-shot");enemy.SkillProgression=new[]{enemySkill.Id};
+            var hitSkill = PromotedSkill("psychic-lucid-focus"); var reserveSkill = PromotedSkill("air-eagle-eye");
+            var lead = Monster(hitSkill.Element, "lead"); var reserve = Monster(reserveSkill.Element, "reserve");
+            var enemySkill = PromotedSkill("water-pressure-needle"); var enemy = Monster(enemySkill.Element, "enemy");
+            lead.SkillProgression = new[] { hitSkill.Id }; reserve.SkillProgression = new[] { reserveSkill.Id };
+            enemy.SkillProgression = new[] { enemySkill.Id };
             var stats=new MonsterStats(1000,10,10,0);
             var battle=new BattleState(lead,enemy,false,0,100,100,null,stats,new[]{hitSkill},
                 enemyStats:new MonsterStats(10000,1,0,0),enemyEquipment:new[]{enemySkill});
             battle.ConfigurePlayerParty(new[]{new BattlePartyMember(lead,100,1000,stats,new[]{hitSkill}),
-                new BattlePartyMember(reserve,100,1000,stats,new[]{turnSkill})});
+                new BattlePartyMember(reserve,100,1000,stats,new[]{reserveSkill})});
             Assert.That(battle.TryUseSkill(0),Is.True);_view.Synchronize(battle);
             Assert.That(_view.Find(false,StatusKind.Focus).SourceSkillId,Is.EqualTo(hitSkill.Id));
             Assert.That(battle.TrySwitchPlayer(1),Is.True);_view.Synchronize(battle);
             Assert.That(battle.TryUseSkill(0),Is.True);_view.Synchronize(battle);
-            Assert.That(_view.Find(false,StatusKind.Focus).SourceSkillId,Is.EqualTo(turnSkill.Id));
+            Assert.That(_view.Find(false,StatusKind.Focus).SourceSkillId,Is.EqualTo(reserveSkill.Id));
+            Assert.That(_view.Find(false,StatusKind.Focus).RemainingHits,Is.EqualTo(3));
             Assert.That(battle.TrySwitchPlayer(0),Is.True);_view.Synchronize(battle);
             var marker=_view.Find(false,StatusKind.Focus);
             Assert.That(marker.RemainingHits,Is.EqualTo(2),"Benched hit durations are preserved.");
@@ -466,8 +490,9 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void DisabledSynchronizationAndRepeatedRefreshReuseTheBoundedPool()
         {
-            BattleState battle = Battle(); battle.TryUseSkill(2); _view.Synchronize(battle);
+            BattleState battle = Battle(); Assert.That(battle.TryUseSkill(2), Is.True); _view.Synchronize(battle);
             var first = _view.Find(false, StatusKind.Empower);
+            Assert.That(first, Is.Not.Null, "The active buff must allocate a marker before testing reuse.");
             for (int i = 0; i < 20; i++) _view.Synchronize(battle);
             Assert.That(_view.Find(false, StatusKind.Empower), Is.SameAs(first));
             Assert.That(_view.PooledCount, Is.LessThanOrEqualTo(14));
@@ -482,7 +507,7 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void ReauthoringPreservesArtistAccentCounterAndLayoutAndKeepsCastTemplateDormant()
         {
-            BattleSkill skill = BattleSkills.ForElement(MapElement.Grass)[2];
+            BattleSkill skill = FixtureMoves[2];
             var marker = SkillStatusAuthoring.ConfigurePrefab(_player.gameObject, skill);
             var counter = marker.GetComponentInChildren<Text>(true);
             marker.ConfigureDesign(skill, new Color(.33f, .22f, .77f), counter);
@@ -498,20 +523,26 @@ namespace Aevareth.Tests.EditMode
             Assert.That(marker.rectTransform.anchoredPosition, Is.EqualTo(new Vector2(17, 23)));
             Assert.That(marker.gameObject.activeSelf, Is.False);
             Assert.That(_player.GetComponentsInChildren<SkillStatusPresentation>(true).Length, Is.EqualTo(1));
-            Assert.That(SkillStatusAuthoring.ConfigurePrefab(_enemy.gameObject, BattleSkills.ForElement(MapElement.Grass)[0]), Is.Null);
+            Assert.That(SkillStatusAuthoring.ConfigurePrefab(_enemy.gameObject, FixtureMoves[0]), Is.Null);
         }
 
         private BattleState Battle(BattleSkill playerSkill = null, BattleSkill enemySkill = null, int? currentHp = null, int enemyOffence = 1)
         {
-            var player = Monster(MapElement.Grass, "player");
-            var enemy = Monster(enemySkill != null ? enemySkill.Element : MapElement.Water, "enemy");
-            player.SkillProgression = playerSkill == null ? BattleSkills.ForElement(MapElement.Grass).Select(skill => skill.Id).ToArray() : new[] { playerSkill.Id };
-            enemy.SkillProgression = new[] { (enemySkill ?? BattleSkills.ForElement(enemy.Element)[0]).Id };
-            return new BattleState(player, enemy, false, 0, 100, 100, currentHp,
-                new MonsterStats(1000, 10, 10, 0), playerSkill == null ? BattleSkills.ForElement(MapElement.Grass) : new[] { playerSkill },
+            var player = Monster(playerSkill?.Element ?? MapElement.Grass, "player");
+            enemySkill = enemySkill ?? PromotedSkill("water-pressure-needle");
+            var enemy = Monster(enemySkill.Element, "enemy");
+            BattleSkill[] moves = playerSkill == null ? FixtureMoves : new[] { playerSkill };
+            player.SkillProgression = moves.Select(skill => skill.Id).ToArray();
+            enemy.SkillProgression = new[] { enemySkill.Id };
+            // The seed exercises successful applications even when the target resists the element.
+            return new BattleState(player, enemy, false, 1, 100, 100, currentHp,
+                new MonsterStats(1000, 10, 10, 0), moves,
                 enemyStats: new MonsterStats(10000, enemyOffence, 0, 0),
-                enemyEquipment: new[] { enemySkill ?? BattleSkills.ForElement(enemy.Element)[0] });
+                enemyEquipment: new[] { enemySkill });
         }
+
+        private static BattleSkill PromotedSkill(string id) => BattleSkills.Find(id) ??
+            throw new System.InvalidOperationException("This status fixture needs the active skill " + id + ".");
 
         private MonsterDefinition Monster(MapElement element, string id)
         {
