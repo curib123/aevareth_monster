@@ -79,18 +79,22 @@ namespace Aevareth.Tests.EditMode
             string path = Path.Combine(Path.GetTempPath(), "home-sleep-" + System.Guid.NewGuid().ToString("N") + ".json");
             File.WriteAllText(path, "{\"version\":11,\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":20}]}");
             var session = new WorldSession(path);
+            Assert.That(session.TryUpdateRecovery(monster.Id, new[] { monster }), Is.True, session.LastError);
+            hub.ShowHome();
             hub.RefreshParty(session, monster);
+            Assert.That(control.IsInteractable(), Is.True);
+            Assert.That(control.GetComponentsInChildren<Text>().Any(label => label.text == "Recover"), Is.True);
             Assert.That(session.IsMonsterSleeping(monster), Is.False);
             Assert.That(control.transform.Find("Sleep Icon").GetComponent<Image>().sprite.name, Is.EqualTo("nav_art_sleep"));
             Assert.That(control.transform.Find("Sleep Glyph").GetComponent<Text>().enabled, Is.False);
             control.onClick.Invoke();
-            Assert.That(session.IsMonsterSleeping(monster), Is.True);
+            Assert.That(session.IsMonsterSleeping(monster), Is.True, session.LastError);
             Assert.That(session.CanBattleWith(monster.Id, monster.Id, new[] { monster }), Is.False);
             Assert.That(control.GetComponentsInChildren<Text>().Any(label => label.text == "Wake"), Is.True);
             control.onClick.Invoke();
             Assert.That(session.IsMonsterSleeping(monster), Is.False);
             Assert.That(session.CanBattleWith(monster.Id, monster.Id, new[] { monster }), Is.True);
-            Assert.That(control.GetComponentsInChildren<Text>().Any(label => label.text == "Sleep"), Is.True);
+            Assert.That(control.GetComponentsInChildren<Text>().Any(label => label.text == "Recover"), Is.True);
         }
 
         [TestCase(0)]
