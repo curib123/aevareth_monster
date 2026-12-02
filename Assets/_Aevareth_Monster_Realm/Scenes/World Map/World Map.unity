@@ -6828,6 +6828,8 @@ MonoBehaviour:
   _detailActions: {fileID: 262382558}
   _wakeDetail: {fileID: 2087898832}
   _leadDetail: {fileID: 181977647}
+  _recoverySkills: {fileID: 137199728}
+  _recoveryTime: {fileID: 572369913}
   _libraryPartyNotice: {fileID: 1993599023}
   _collectionActionsHeight: 76
   _skillFilterRoot: {fileID: 0}
@@ -11453,8 +11455,6 @@ MonoBehaviour:
   - {fileID: 2045072580}
   _monsterSkillNotice: {fileID: 412458203}
   _monsterElementMatchups: {fileID: 1292277953}
-  _recoverySkills: {fileID: 137199728}
-  _recoveryTime: {fileID: 572369913}
 --- !u!114 &36328601
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16198,6 +16198,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -27935,6 +27936,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -38173,6 +38175,85 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 135263231}
   m_CullTransparentMesh: 1
+--- !u!1 &137199725
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 137199726}
+  - component: {fileID: 137199727}
+  - component: {fileID: 137199728}
+  m_Layer: 5
+  m_Name: Monster Skill Recovery
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &137199726
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 137199725}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1522587149}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.02, y: 0}
+  m_AnchorMax: {x: 0.47, y: 0.48}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &137199727
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 137199725}
+  m_CullTransparentMesh: 1
+--- !u!114 &137199728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 137199725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.063, g: 0.173, b: 0.188, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 26
+    m_FontStyle: 0
+    m_BestFit: 1
+    m_MinSize: 22
+    m_MaxSize: 26
+    m_Alignment: 3
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: 
 --- !u!1 &137441141
 GameObject:
   m_ObjectHideFlags: 0
@@ -40659,6 +40740,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -59858,6 +59940,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -64275,6 +64358,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -82116,6 +82200,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -89272,6 +89357,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -95012,6 +95098,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -103207,6 +103294,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -108555,6 +108643,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -113950,6 +114039,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -131729,6 +131819,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -148316,6 +148407,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -156248,6 +156340,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -162407,6 +162500,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -170543,6 +170637,85 @@ MonoBehaviour:
   _cyclesPerSecond: 0.25
   _samplesPerSecond: 30
   _phase: 2.8797932
+--- !u!1 &572369910
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 572369911}
+  - component: {fileID: 572369912}
+  - component: {fileID: 572369913}
+  m_Layer: 5
+  m_Name: Monster Recovery Time
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &572369911
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572369910}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1522587149}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.48, y: 0}
+  m_AnchorMax: {x: 0.99, y: 0.48}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &572369912
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572369910}
+  m_CullTransparentMesh: 1
+--- !u!114 &572369913
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572369910}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.063, g: 0.173, b: 0.188, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 26
+    m_FontStyle: 0
+    m_BestFit: 1
+    m_MinSize: 22
+    m_MaxSize: 26
+    m_Alignment: 5
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: 
 --- !u!1 &573782682
 GameObject:
   m_ObjectHideFlags: 0
@@ -171658,6 +171831,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -198816,6 +198990,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -228195,6 +228370,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -241157,6 +241333,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -257553,6 +257730,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -263673,6 +263851,35 @@ MonoBehaviour:
     - gameplay-guide-001
     - gameplay-guide-002
     - gameplay-guide-003
+    - gameplay-chest-006
+    - gameplay-trainer-009
+    - gameplay-trainer-010
+    - gameplay-chest-007
+    - gameplay-wild-029
+    - gameplay-wild-030
+    - gameplay-trainer-011
+    - gameplay-wild-031
+    - gameplay-wild-032
+    - gameplay-wild-033
+    - gameplay-chest-008
+    - gameplay-trainer-012
+    - gameplay-wild-034
+    - gameplay-wild-035
+    - gameplay-wild-036
+    - gameplay-wild-037
+    - gameplay-trainer-013
+    - gameplay-wild-038
+    - gameplay-chest-009
+    - gameplay-wild-039
+    - gameplay-wild-040
+    - gameplay-trainer-014
+    - gameplay-wild-041
+    - gameplay-wild-042
+    - gameplay-wild-043
+    - gameplay-chest-010
+    - gameplay-trainer-015
+    - gameplay-wild-044
+    - gameplay-wild-045
     ArrivalSeconds: 3
     ArrivalCameraOffset: {x: 1.1, y: 0.45}
     ArrivalSound: 
@@ -267187,6 +267394,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -295994,6 +296202,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -305832,6 +306041,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -310735,6 +310945,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -323224,6 +323435,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -348728,6 +348940,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -361560,6 +361773,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -367918,6 +368132,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -373291,6 +373506,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -378606,6 +378822,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -389815,6 +390032,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -394408,6 +394626,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -408450,6 +408669,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -417412,6 +417632,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -424325,6 +424546,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -437975,6 +438197,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -444476,6 +444699,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -455340,6 +455564,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -462139,6 +462364,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -466372,6 +466598,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -475210,6 +475437,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -488849,6 +489077,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -494793,6 +495022,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -507923,6 +508153,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -514372,6 +514603,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -538942,6 +539174,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -546783,6 +547016,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -551591,6 +551825,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -573951,6 +574186,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -586151,6 +586387,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd1c5ef610457444b9f3ebbec62956e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
+  _authoredRecoveryLayout: 0
   _gilded: 1
   _compactGilded: 0
   _authoredCompactIcons: 0
@@ -595862,161 +596099,3 @@ SceneRoots:
   - {fileID: 1642339137}
   - {fileID: 971408228}
   - {fileID: 961535643}
---- !u!1 &572369910
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 572369911}
-  - component: {fileID: 572369912}
-  - component: {fileID: 572369913}
-  m_Layer: 5
-  m_Name: Monster Recovery Time
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!1 &137199725
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 137199726}
-  - component: {fileID: 137199727}
-  - component: {fileID: 137199728}
-  m_Layer: 5
-  m_Name: Monster Skill Recovery
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &572369913
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 572369910}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
-  m_Material: {fileID: 0}
-  m_Color: {r: 0.063, g: 0.173, b: 0.188, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 26
-    m_FontStyle: 0
-    m_BestFit: 1
-    m_MinSize: 22
-    m_MaxSize: 26
-    m_Alignment: 5
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
-    m_LineSpacing: 1
-  m_Text:
---- !u!224 &137199726
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 137199725}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1522587149}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.02, y: 0}
-  m_AnchorMax: {x: 0.47, y: 0.48}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &137199728
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 137199725}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
-  m_Material: {fileID: 0}
-  m_Color: {r: 0.063, g: 0.173, b: 0.188, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 26
-    m_FontStyle: 0
-    m_BestFit: 1
-    m_MinSize: 22
-    m_MaxSize: 26
-    m_Alignment: 3
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
-    m_LineSpacing: 1
-  m_Text:
---- !u!222 &572369912
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 572369910}
-  m_CullTransparentMesh: 1
---- !u!222 &137199727
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 137199725}
-  m_CullTransparentMesh: 1
---- !u!224 &572369911
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 572369910}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1522587149}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.48, y: 0}
-  m_AnchorMax: {x: 0.99, y: 0.48}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
