@@ -109,8 +109,8 @@ Crown in 17 of 18 attempts and spent no coins in the shop.
 ## Remaining verification
 
 1. **Late course capacity.** The seven late strips need 99 additional sites in total to reach the default population curve.
-   Eclipse Eternum alone needs 29. Its east-side pilot passed the existing entry, camera and route checks. It still
-   needs a matched loading measurement and native walking and battle-return evidence.
+   Eclipse Eternum alone needs 29. Its reusable east pilot passed the saved entry, camera, route and matched cold checks.
+   It walked the new treads in both directions and reached a real Wild battle. Its grounded retreat return remains open.
 2. **Objective variety.** Add route types only after confirming their Guide and encounter sockets. Keep each saved objective ID
    and check both fresh and already-started journeys through the changed sequence.
 3. **Origin pacing.** Measure representative prepared parties beyond depth 21, where the existing scale plateaus. Use the
@@ -169,4 +169,21 @@ A later fresh Editor loaded the original from the same old saved passage. Atlas 
 overlay released at 58.73 s. That original also exceeded the 12-second overlay wait used in the first east test.
 The load observation was recorded before an unrelated fixture assertion failed on the normal landing checkpoint.
 Source comparison also found that the first east writer stored 20 identical tread hierarchies separately, contributing
-538,049 bytes of scene YAML. The next pilot needs to measure the reusable authored tread and complete the walk and return.
+538,049 bytes of scene YAML. The reusable pilot authored one painted tread prefab with 20 instances. The staged scene and
+prefab together used about 1.28 MB of YAML, down from 1.73 MB in the first east writer. The structural comparison kept
+all 962 old course object IDs and all 19,559 old Atlas object IDs.
+
+Two matched pairs used separate Editor processes and the same saved Eclipse passage checkpoint. The original and pilot
+both normalized to `passage-next-landing` at x365. Seconds below are observed on this Editor host.
+
+| Phase | Pair 1 original | Pair 1 pilot | Pair 2 original | Pair 2 pilot |
+| --- | ---: | ---: | ---: | ---: |
+| Atlas activation to loading overlay release | 1.193 | 1.661 | 2.098 | 20.339 |
+| Eclipse engine scene load | 0.255 | 0.443 | 0.456 | 3.907 |
+| Ground contact to input ready | 0.093 | 0.090 | 0.104 | 0.141 |
+
+The second traversal reached the east wall and returned to new habitat `gameplay-wild-029`, entered its battle and used
+the normal retreat control. Unity reopened the World Map and Eclipse scenes. The test timed out waiting for a grounded
+motor with the story input ready. The exact original assets were restored after both runs. The pilot remains unadmitted.
+The paired loading samples show variable additional host cost. Physical Android load time remains deferred.
+Native evidence is in `Logs/BetaReadiness-20261202/eclipse-east-reusable-paired-*` and `eclipse-east-reusable-walk-*`.
