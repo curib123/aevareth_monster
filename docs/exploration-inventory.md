@@ -30,6 +30,6 @@ The saved-course audit checks physical availability separately.
 | Stormroot Wilds | 60 | 36 | 10 | 1 | 6 |
 | Twinfold Confluence | 60 | 36 | 10 | 1 | 6 |
 | Psionic Crystal Nexus | 56 | 34 | 8 | 1 | 5 |
-| Eclipse Eternum | 56 | 34 | 8 | 1 | 5 |
+| Eclipse Eternum | 85 | 51 | 15 | 1 | 10 |
 | Aevareth: Origin Realm | 44 | 28 | 6 | 1 | 4 |
-| **Total** | 2490 | 760 | 281 | 25 | 144 |
+| **Total** | 2519 | 777 | 288 | 25 | 149 |
