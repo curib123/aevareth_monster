@@ -39,7 +39,7 @@ below measures affordability against the opening 12-coin wild payout.
 | Purifying Draught | 25 | 2.1 | remove Poison, Weaken and Sunder |
 | Vital Draught | 20 | 1.7 | heal 25% |
 | Skill Renewal Tonic | 30 | 2.5 | restore half the uses of every skill |
-| Prisms (ten elements) | 30 | 2.5 | capture attempt |
+| Prisms (one per supported element) | 30 | 2.5 | capture attempt |
 | Empower Tonic / Weakening Vial | 30 | 2.5 | 3-turn offence buff / enemy debuff |
 | Aegis Tonic | 35 | 2.9 | shield 30% of max HP for 3 turns |
 | Greater Vital Draught | 45 | 3.8 | heal 50% |

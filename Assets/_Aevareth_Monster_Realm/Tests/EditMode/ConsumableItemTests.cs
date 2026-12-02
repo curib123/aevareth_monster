@@ -84,7 +84,10 @@ namespace Aevareth.Tests.EditMode
         [Test] public void DefaultsDefineTheSevenNewItemsAsValidDistinctProducts()
         {
             Assert.That(_catalog.IsValid, Is.True);
-            Assert.That(_catalog.Items.Count, Is.EqualTo(31), "Ten Prisms, fourteen battle consumables, and seven field items.");
+            Assert.That(_catalog.Items.Count(item => !item.IsPrism), Is.EqualTo(21),
+                "Fourteen battle consumables and seven field items ship in defaults.");
+            Assert.That(_catalog.Items.Where(item => item.IsPrism).Select(item => item.PrismElement),
+                Is.EquivalentTo(Elements.All), "Every supported element has exactly one default Prism.");
             foreach (string id in NewIds) Assert.That(Item(id)?.IsValid, Is.True, id);
             Assert.That(Item(ItemIds.RevivalPotion).Effect, Is.EqualTo(ItemEffect.Revive));
             Assert.That(Item(ItemIds.RevivalPotion).Percent, Is.EqualTo(100), "The Revival Potion returns a monster at 100% HP.");
