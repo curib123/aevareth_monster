@@ -4,11 +4,11 @@ Updated 2026-12-02 for the current 25-map build: 24 campaign chapters plus the e
 platformer course (25 prefab and scene pairs). `AUDIT.md`, `BALANCE.md` and `TEST_RESULTS.md` are dated records of the earlier
 ten-world audits (16 to 20 November) and no longer describe the build.
 
-## Verdict: NOT READY / UNVERIFIED
+## NOT READY FOR PHYSICAL ANDROID BETA TESTING
 
-The strict open-beta gate is not satisfied. The evidence on file comes from batch Editors, seeded simulations and camera
-captures. Device installs, performance profiling, a triaged full test suite and a human playthrough are still missing, and no
-passing subset or simulation can stand in for them.
+Physical device validation is deferred. The device-independent gate requires complete passing native regression, measured
+campaign and Origin progression, a manual gameplay pass where supported, and an offline-verified APK from the same candidate.
+The evidence below records the revision and environment for each check.
 
 ## What the build holds
 
@@ -24,30 +24,35 @@ passing subset or simulation can stand in for them.
 
 | Area | Evidence | Limit |
 | --- | --- | --- |
-| Full EditMode suite | 2026-11-30, main `872ecf030`: 4,234 tests, 3,819 passed, 407 failed, 8 inconclusive. The failing names are listed in [known-failing-editmode-20261130.txt](docs/known-failing-editmode-20261130.txt) | Not re-run in full since. Later focused runs compare failures by name against that list |
+| Full EditMode baseline | Unity 6000.5.6f1 graphics batch at `d4b3b63c7`: 4,544 cases, 4,164 passed, 372 failed, 5 inconclusive, 3 skipped. The test phase took 2,041 s. 356 non-passes match the [November 30 list](docs/known-failing-editmode-20261130.txt) and 24 are absent from it | The receipt predates candidate fixes. Local evidence in `Logs/BetaReadiness-20261202/edit-baseline.xml` and `edit-baseline-summary.json` |
+| Source preflights | Four Python/JVM validation commands passed. Sprite audit unit tests passed 9/9. Android import checks passed for 300 atlas sprites and 319 UI sprites | Six other host commands require .NET 8 packs unavailable in the installed .NET 10 SDK. Windows Application Control also denied an attempted host fixture launch |
 | Focused EditMode and PlayMode runs | 2026-12-02, EditMode: saved-course art against battle form (24 worlds), Eclipse route balance, Guardian coin schedule, Guardian walking budget, course residency. PlayMode: the final-course flow and the portal swap pass | Targeted, not a suite. Five other multi-world PlayMode tests fail on checkpoint, camera and landing positions, with identical numbers when this session's changes are reverted |
-| Android build | `AndroidPlaytestBuild.Build` succeeded: a 555 MB APK on 2026-11-11 and a 768 MB APK on 2026-11-30 (about 30 minutes), see [Unity setup](docs/claude-unity-setup.md) | A build is not an install. No device ran it |
+| Android build | Historical release-package `e4c017d60`: 804,871,757 bytes, 32 scenes, ARM64 IL2CPP, portrait, SDK 26–36, debug certificate. SDK inspection verified signature and 16 KiB ZIP alignment. Earlier isolated playtest packages measured 555 MB on 2026-11-11 and 768 MB on 2026-11-30. [Unity setup](docs/claude-unity-setup.md) | Historical content and distinct build settings. Candidate APK validation remains open |
 | Android size | ASTC 5×5 monster atlas pass, see [APK size](docs/android-apk-size.md) | Theoretical atlas saving, not a measured package size |
 | Balance | Seeded simulations: the Verdant opening ([starter balance](docs/starter-balance.md)) and the Eclipse Eternum route ([gameplay balance](docs/gameplay-balance.md)) | A bot with no items, not human play |
-| Advertising | Carried forward from the 2026-11-16 audit: optional, disabled outside explicit development test mode | Not re-checked in this update |
+| Advertising | The saved Android release config enables live ads with Unity Ads. Mock and SDK test setup are documented in [Unity Ads integration](docs/UNITY_ADS_SETUP.md) | Device delivery, dashboard behavior and ad fill are deferred |
+
+The baseline includes three opt-in portal capture skips. One skill dry-run setup observed malformed temporary helper metadata when
+candidate source edits landed near the end of the baseline. The helper metadata was corrected before the repair run. The baseline
+log records no assembly reload after the test phase began. The dry-run case needs a fresh receipt.
 
 ## Release blockers
 
 | Priority | Blocker | Required evidence or action |
 | --- | --- | --- |
-| P0 | 407 known failing EditMode tests (the 2026-11-20 exploration content reset, skill catalog curation, balance drift and five graphics-only cases) and five failing multi-world PlayMode tests | Run the full suite again in a graphics-enabled batch Editor, then fix each failure or retire its test with evidence. Never weaken a test to pass |
-| P0 | No Android device evidence | Install the isolated build on supported portrait phones and check clean install, upgrade, save migration, touch, safe area, offline play and restart recovery |
-| P0 | No Android performance evidence | Profile low, medium and high devices for CPU, GPU, memory, allocations, loading, audio, particles and scene transitions. Course memory is now capped at two resident courses, which no profile has measured |
+| P0 | 380 EditMode baseline non-passes and known multi-world PlayMode failures | Resolve current behavior regressions and reconcile stale contracts from the exploration reset, skill curation and balance changes. Re-run full native regression on the candidate |
+| P0 | Current candidate APK | Build the isolated package and inspect the manifest, SDKs, permissions, architecture, CRC, signing and alignment with Android SDK build tools. Record bytes and compare like-for-like packages |
 | P1 | No human playthrough | Play the opening and one full world on a device. The opening's EXP depends on successful recruitment, party choice, stat allocation and recovery, see [starter balance](docs/starter-balance.md) |
 | P1 | Exploration pacing debt | Course widths, route lengths and populations do not rise evenly across the 24 chapters. Decide the direction in the [exploration pacing audit](docs/exploration-pacing-audit.md) |
 
-## Conditions that remain true
+## Deferred physical Android validation
 
-- Identifiers, GUIDs, serialized references and save formats are preserved unless a change is explicitly requested.
-- Live advertisements stay off. The beta decision must keep requiring test mode until remote ad-dashboard and device evidence exists.
-- The deterministic simulations are not human progression evidence. A short human route on a device remains required.
+- Validate clean install, upgrade and migration, startup, touch and portrait safe areas, offline play, interruptions and resume,
+  backup export and import, and restart recovery with the isolated package.
+- Check native ads and save-picker behavior, actual frame and transition times, memory, thermal behavior, and long-session
+  stability. The existing profile targets are p95 ≤33.3 ms on the low-end 30 Hz scenario, ≤16.7 ms on the mid-range 60 Hz
+  scenario, and transition p95 within 10% of the matched baseline. [Android device profiles](docs/adventure-android-performance.md)
+- Collect human opening and full-world pacing evidence, including the first clear and recovery from defeat.
 
-## Recommendation
-
-Do not declare open beta. Resolve the P0 gates, decide the pacing direction, make the progression decision from a short human
-playthrough, and repeat the deterministic audits before preparing a release build.
+This session uses Unity Editor, production-formula simulations and Android packaging tools. Device installation, discovery,
+runtime validation and profiler captures are deferred. The two-course residency limit bounds loaded course instances.
