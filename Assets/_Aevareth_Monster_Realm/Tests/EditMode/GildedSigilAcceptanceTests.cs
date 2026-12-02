@@ -164,25 +164,51 @@ namespace Aevareth.Tests.EditMode
         [TestCase(1920,1080)]
         public void LoadingFirstRenderFillsThePortraitAtEveryHostSize(int width,int height)
         {
+            Assume.That(SystemInfo.graphicsDeviceType, Is.Not.EqualTo(UnityEngine.Rendering.GraphicsDeviceType.Null));
             var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(Root+"/Resources/Aevareth/UI/GildedLoading.prefab");
             var instance=(GameObject)PrefabUtility.InstantiatePrefab(prefab);
             var cameraRoot=new GameObject("Loading first-frame camera",typeof(Camera));
             string path=Path.Combine(Path.GetTempPath(),"gilded-loading-"+Guid.NewGuid().ToString("N")+".png");
             Texture2D readback=null;
+            var randomState = UnityEngine.Random.state;
             try
             {
                 var camera=cameraRoot.GetComponent<Camera>();camera.orthographic=true;camera.cullingMask=1<<5;camera.transform.position=new Vector3(0,0,-10);
                 var canvas=instance.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceCamera;canvas.worldCamera=camera;canvas.planeDistance=1;
+                var backdrop = instance.GetComponentInChildren<WorldSceneBackdrop>(true);
+                var cover = backdrop.Catalog.Entries.Single(entry => entry.WorldId == "aevareth");
+                const BindingFlags privateInstance = BindingFlags.Instance | BindingFlags.NonPublic;
+                typeof(WorldSceneBackdrop).GetField("_firstSceneId", privateInstance).SetValue(backdrop, cover.WorldId);
+                typeof(WorldSceneBackdrop).GetMethod("OnEnable", privateInstance).Invoke(backdrop, null);
+                Assert.That(backdrop.CurrentSceneId, Is.EqualTo(cover.WorldId));
+                var painting = backdrop.GetComponentsInChildren<Image>(true).Single(image => image.enabled &&
+                    image.sprite == cover.Background && image.GetComponentInParent<CanvasGroup>().alpha > 0f);
                 var builder=Type.GetType("Aevareth.Editor.StartupSceneBuilder, Aevareth.Editor");
                 var method=builder.GetMethod("RenderPreview",BindingFlags.Static|BindingFlags.NonPublic);
-                method.Invoke(null,new object[]{canvas,camera,width,height,path,new Action(instance.GetComponent<GildedLayout>().ApplyLayout)});
+                method.Invoke(null, new object[] { canvas, camera, width, height, path, new Action(() =>
+                {
+                    instance.GetComponent<GildedLayout>().ApplyLayout();
+                    Canvas.ForceUpdateCanvases();
+                    var corners = new Vector3[4];
+                    painting.rectTransform.GetWorldCorners(corners);
+                    Vector3 min = camera.WorldToScreenPoint(corners[0]);
+                    Vector3 max = camera.WorldToScreenPoint(corners[2]);
+                    Assert.That(min.x, Is.LessThanOrEqualTo(1f));
+                    Assert.That(min.y, Is.LessThanOrEqualTo(1f));
+                    Assert.That(max.x, Is.GreaterThanOrEqualTo(width - 1f));
+                    Assert.That(max.y, Is.GreaterThanOrEqualTo(height - 1f));
+                }) });
                 readback=new Texture2D(2,2);Assert.That(readback.LoadImage(File.ReadAllBytes(path)),Is.True);
+                var left = readback.GetPixelBilinear(.05f, .75f);
+                var right = readback.GetPixelBilinear(.95f, .75f);
+                Assert.That(Mathf.Abs(left.r - right.r) + Mathf.Abs(left.g - right.g) + Mathf.Abs(left.b - right.b), Is.GreaterThan(.18f),
+                    "The first loading frame shows world art at both sides of the screen.");
                 float portraitWidth=Mathf.Min(width,height*941f/1672f);
-                Color sample=readback.GetPixel(Mathf.RoundToInt(width*.5f+portraitWidth*.28f),Mathf.RoundToInt(height*.94f));
-                Assert.That(sample.r,Is.GreaterThan(.65f),"The first loading frame must show the parchment portrait instead of a tiny tile on teal.");
+                Color sample=readback.GetPixel(Mathf.RoundToInt(width*.5f+portraitWidth*.28f),Mathf.RoundToInt(height*.06f));
+                Assert.That(sample.r,Is.GreaterThan(.65f),"The authored parchment plate remains behind loading progress.");
                 Assert.That(sample.g,Is.GreaterThan(.55f));
             }
-            finally{if(readback!=null)UnityEngine.Object.DestroyImmediate(readback);UnityEngine.Object.DestroyImmediate(instance);UnityEngine.Object.DestroyImmediate(cameraRoot);if(File.Exists(path))File.Delete(path);}
+            finally{UnityEngine.Random.state=randomState;if(readback!=null)UnityEngine.Object.DestroyImmediate(readback);UnityEngine.Object.DestroyImmediate(instance);UnityEngine.Object.DestroyImmediate(cameraRoot);if(File.Exists(path))File.Delete(path);}
         }
 
         [Test]
