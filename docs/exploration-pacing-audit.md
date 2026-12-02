@@ -107,11 +107,25 @@ no one, leaves points unspent or skips recovery can stall at the first Guardian.
 ## Remaining verification
 
 1. **Late course capacity.** The seven late strips need 99 additional sites in total to reach the default population curve.
-   Eclipse Eternum alone needs 29. A preview-only west extension is the first authoring gate. It must prove grounded spacing,
-   camera and scenery continuity, and the target occupancy while retaining the existing gameplay sockets and checkpoint IDs.
+   Eclipse Eternum alone needs 29. The native preview below established the west footprint and spacing. Running and
+   returning to an optional encounter must still prove grounded continuity, camera behavior and checkpoint compatibility.
 2. **Objective variety.** Add route types only after confirming their Guide and encounter sockets. Keep each saved objective ID
    and check both fresh and already-started journeys through the changed sequence.
 3. **Origin pacing.** Measure representative prepared parties beyond depth 21, where the existing scale plateaus. Use the
    production route and rewards to evaluate the difficulty plateau over several consecutive completions.
 4. **Opening recovery.** A no-recruit Verdant run needs a full journey test with recovery and training. Track the number of
    optional encounters and Prisms needed before a repeatable Guardian win.
+
+## Eclipse west capacity preview
+
+A scoped Unity 6000.5.6f1 graphics batch tiled the existing west ground in a disposable preview of the saved course.
+It measured 30 legal sites across 22 new tiles ending at course x = -209. The optional population pass placed 17 Wild
+sites, seven trainers and five chests, reaching the default 50/15/10 totals. The existing east wall, socket transforms,
+sprite and material references matched the saved course. SHA-256 identified the same saved scene, prefab, map, Atlas
+and build settings before and after the preview.
+
+The three 540 x 960 renders show a level road lip at the old west edge, with a narrow decorative join
+visible in the rock below. The moved stop frames the same boundary art and existing parallax covers the view. The
+player was positioned for these renders. Walking the added ground and resuming an accepted encounter still need a
+runtime check. The saved Eclipse course remains at 33/8/5. Evidence is in
+`Logs/BetaReadiness-20261202/eclipse-capacity-portrait-images/` and the matching Editor and exit logs.
