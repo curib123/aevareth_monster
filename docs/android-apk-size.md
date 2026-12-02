@@ -59,3 +59,15 @@ that directly and do **not** infer how much was saved by monster atlases.
 
 The GitHub Actions source check confirms serialized atlas settings only.
 It does **not** compile Unity, pack the atlases, build an APK or measure FPS.
+
+## December 2 isolated builds
+
+The two ARM64 IL2CPP playtest packages from Unity 6000.5.6f1 occupied 805,206,643 and 805,206,639 bytes on disk.
+Their detailed receipts both report 505.31 MiB of generated monster atlas textures, 507.51 MiB of packed
+monster-related assets and 2.67 MiB of other generated textures. Textures account for 92.8% of uncompressed user
+assets in the refreshed build. The category totals come from Unity, while the APK size comes from the ZIP file.
+These builds share the current Android import settings and show the storage impact of the gameplay refresh.
+They provide no measured comparison with the prior ASTC 4×4 configuration.
+
+The receipts are `GodMon-beta-20261202-receipt.json` and `GodMon-beta-20261202-opening-receipt.json`
+in `Logs/BetaReadiness-20261202/`. The project has no current numeric APK size target.
