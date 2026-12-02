@@ -203,13 +203,14 @@ namespace Aevareth.Tests.EditMode
             Assert.That(guide.transform.parent, Is.SameAs(panel.transform.parent));
             Assert.That(guide.transform.parent.GetComponent<PlatformerTouchControls>(), Is.Not.Null);
             var card = (RectTransform)panel.transform;
-            var cardCorners = new Vector3[4]; var guideCorners = new Vector3[4];
-            card.GetWorldCorners(cardCorners); compass.GetWorldCorners(guideCorners);
-            var parent = guide.transform.parent;
-            Vector2 cardBottom = parent.InverseTransformPoint((cardCorners[0] + cardCorners[3]) * .5f);
-            Vector2 guideTop = parent.InverseTransformPoint((guideCorners[1] + guideCorners[2]) * .5f);
-            Assert.That(guideTop.x, Is.EqualTo(cardBottom.x).Within(.01f));
-            Assert.That(cardBottom.y - guideTop.y, Is.EqualTo(14f).Within(.01f), "Seat the arrow beneath the complete objective card.");
+            // A saved HUD canvas has zero scale and size until it renders, so compare offsets from the shared anchor, not world corners.
+            Assert.That(card.anchorMin, Is.EqualTo(new Vector2(.5f, 1f)));
+            Assert.That(card.anchorMax, Is.EqualTo(card.anchorMin));
+            Assert.That(compass.anchorMin, Is.EqualTo(card.anchorMin));
+            Assert.That(compass.anchorMax, Is.EqualTo(card.anchorMax));
+            Assert.That(compass.anchoredPosition.x + compass.rect.center.x, Is.EqualTo(card.anchoredPosition.x + card.rect.center.x).Within(.01f));
+            float cardBottom = card.anchoredPosition.y + card.rect.yMin, guideTop = compass.anchoredPosition.y + compass.rect.yMax;
+            Assert.That(cardBottom - guideTop, Is.EqualTo(14f).Within(.01f), "Seat the arrow beneath the complete objective card.");
         }
 
         private static object Field(object instance, string name) =>

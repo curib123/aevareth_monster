@@ -73,7 +73,13 @@ namespace Aevareth.Adventure
                 int currentIndex = scenarioCatalog?.CampaignChapterIndex(_map.Id) ?? -1;
                 if (currentIndex < 0) return null;
                 if (!CampaignJournal.TryGetDestinationFor(_session, out string world, out string nodeId) || world == "home") return null;
-                if (world == _map.Id) return ResolveNode(Find(nodeId));
+                if (world == _map.Id)
+                {
+                    // A gameplay objective owns its destination: a boss or passage node's retired chapter prerequisites must not redirect it.
+                    var target = Find(nodeId);
+                    bool gameplay = _session.TryGetGameplayObjectiveDestination(_map, out string gameplayNode) && gameplayNode == nodeId;
+                    return gameplay ? target : ResolveNode(target);
+                }
                 int targetIndex = scenarioCatalog.CampaignChapterIndex(world);
                 MapNodeDefinition passage = null;
                 foreach (var node in _map.Nodes)

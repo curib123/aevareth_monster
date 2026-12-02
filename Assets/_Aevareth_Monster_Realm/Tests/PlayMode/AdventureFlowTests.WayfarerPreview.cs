@@ -29,6 +29,14 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(objective, Is.Not.Null);
             Assert.That(objective.GetComponentsInChildren<Text>(true).Any(t => !string.IsNullOrWhiteSpace(t.text)), Is.True,
                 "The captured HUD must be bound to the active world.");
+            var screen = CurrentMapScreen();
+            yield return WaitFor(() => screen.CanProcessPlatformerStory, "The course should be ready for guidance.");
+            Assert.That(screen.TryGetPlatformerGuideLocation(out string world, out string location), Is.True);
+            var guide = course.GetComponentInChildren<PlatformerQuestGuide>(true);
+            var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(world, location));
+            var motor = course.GetComponentInChildren<PlatformerMotor>();
+            var body = CampaignPlayerBody(motor);
+            bool wasEnabled = motor.enabled, wasSimulated = body.simulated;
 
             RenderMode mode = canvas.renderMode;
             Camera worldCamera = canvas.worldCamera;
@@ -40,23 +48,34 @@ namespace Aevareth.Tests.PlayMode
             {
                 string directory = Path.Combine(Application.dataPath, "../Logs/WayfarerPreview");
                 Directory.CreateDirectory(directory);
+                // Stand just left of the objective so the capture shows the arrow and the question mark. Actors read the Transform.
+                motor.enabled = false;
+                body.simulated = false;
+                Vector2 stand = point.GuidePosition + Vector2.left * 1.8f;
+                body.position = stand;
+                body.transform.position = new Vector3(stand.x, stand.y, body.transform.position.z);
+                camera.GetComponent<PlatformerCamera>().SnapToTarget();
+                yield return WaitFor(() => guide.CurrentAim == PlatformerQuestGuide.Aim.Right && guide.Marker.IsShowing,
+                    "The arrow and the question mark should show beside the objective.");
                 canvas.renderMode = RenderMode.ScreenSpaceCamera;
                 canvas.worldCamera = camera;
                 canvas.planeDistance = 1f;
                 scaler.enabled = false;
                 canvas.scaleFactor = .5f;
-                foreach (int height in new[] { 960, 1200 })
+                foreach (int height in new[] { 960, 1200, 1296 }) // 9:16, 9:20, 9:24
                     RenderWayfarerPreview(course, canvas, camera, height, Path.Combine(directory, "course-540x" + height + ".png"));
 
                 pause.onClick.Invoke();
                 Assert.That(course.IsPauseOpen, Is.True);
                 yield return null;
-                foreach (int height in new[] { 960, 1200 })
+                foreach (int height in new[] { 960, 1200, 1296 })
                     RenderWayfarerPreview(course, canvas, camera, height, Path.Combine(directory, "pause-540x" + height + ".png"));
             }
             finally
             {
                 if (course != null && course.IsPauseOpen) backdrop.onClick.Invoke();
+                motor.enabled = wasEnabled;
+                body.simulated = wasSimulated;
                 Time.timeScale = timeScale;
                 camera.targetTexture = target;
                 camera.aspect = aspect;

@@ -137,8 +137,9 @@ namespace Aevareth.Editor
             var motor = controls != null ? new SerializedObject(controls).FindProperty("_motor").objectReferenceValue as PlatformerMotor : null;
             var player = motor != null ? motor.GetComponent<Rigidbody2D>() : null;
             if (panelRect == null || parent == null || controls == null || parent != controls.transform || player == null || title?.font == null || title.font.material == null ||
-                new SerializedObject(panel).FindProperty("_objective").objectReferenceValue == null)
-                throw new InvalidOperationException("Preserve the objective card, safe controls and player in " + view.name);
+                new SerializedObject(panel).FindProperty("_objective").objectReferenceValue == null ||
+                panelRect.anchorMin != new Vector2(.5f, 1f) || panelRect.anchorMax != panelRect.anchorMin)
+                throw new InvalidOperationException("Preserve the top-centre objective card, safe controls and player in " + view.name);
             if (view.GetComponentsInChildren<PlatformerQuestGuide>(true).Length > 1 ||
                 view.GetComponentsInChildren<PlatformerQuestMarker>(true).Length > 1)
                 throw new InvalidOperationException("Review duplicate objective guidance before restoring " + view.name);
@@ -190,10 +191,9 @@ namespace Aevareth.Editor
                 compass.anchorMin = compass.anchorMax = new Vector2(.5f, 1f);
                 compass.pivot = new Vector2(.5f, 1f);
                 compass.sizeDelta = new Vector2(CompassSize, CompassSize);
-                var corners = new Vector3[4];
-                panel.GetWorldCorners(corners);
-                Vector2 bottom = parent.InverseTransformPoint((corners[0] + corners[3]) * .5f);
-                compass.anchoredPosition = bottom - new Vector2(parent.rect.center.x, parent.rect.yMax + GapBelowPanel);
+                // The card shares this top-centre anchor, so their offsets compare directly. World corners are not used:
+                // a saved HUD canvas has zero scale and size until it renders, which collapsed the old measurement.
+                compass.anchoredPosition = new Vector2(panel.anchoredPosition.x + panel.rect.center.x, panel.anchoredPosition.y + panel.rect.yMin - GapBelowPanel);
             });
             changed |= Edit(fade, () => { fade.alpha = 0f; fade.interactable = false; fade.blocksRaycasts = false; });
             changed |= Edit(medallion, () => { medallion.enabled = false; medallion.raycastTarget = false; });

@@ -89,7 +89,7 @@ namespace Aevareth.Tests.EditMode
         public void LaterChapterWildsRetainTheirFullGrowthAfterTerraCrown()
         {
             var catalog = RealmAdventureCatalog.Load();
-            var terra = catalog.Worlds.Single(map => map.Id == "terra-crown");
+            var terra = catalog.Worlds.Single(map => map.Id == "terra-crown-badlands");
             var tideglass = catalog.Worlds.Single(map => map.Id == "tideglass-coast");
             var previous = terra.Nodes.Single(node => node.Id == "gameplay-wild-001");
             var next = tideglass.Nodes.Single(node => node.Id == "gameplay-wild-001");
