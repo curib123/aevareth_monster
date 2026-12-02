@@ -46,6 +46,12 @@ retired story's practice reserves.
 
 ### A solo starter with no recruits
 
+A seeded native PlayMode journey cleared Verdant with Flampio alone. It won the first Wild in nine turns through the
+equipped card, allocated the earned points, opened the chest, recovered at Home, bought and used one draught, and won
+the Guardian in twelve turns. The live unlock persisted and its passage opened Terra Crown. The test fixed both combat
+seeds to 1 after accepting the real battle invitations. The receipt is
+`Logs/BetaReadiness-20261202/play-seeded-solo-verdant.xml`. This is one prepared route.
+
 The level-12 Tuskroot Guardian has a named 85% HP, 75% offence and 85% defence budget. New fights resolve to
 105 HP, 15 offence and 10 defence. Level, tier, skill loadout, rewards and capture rules stay with the original encounter.
 An already accepted fight keeps its frozen stats and turn state.

@@ -9,7 +9,9 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using UnityEngine.UI;
 
 namespace Aevareth.Tests.PlayMode
 {
@@ -285,6 +287,238 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(saved.Progress.HasGameplayEncounterVictory(map.Id, boss.Id), Is.True);
         }
 
+        [UnityTest, Timeout(720000)]
+        public IEnumerator SoloFlampioClearsVerdantThroughItsVisibleSkillCardsAndEarnedPreparation()
+        {
+            const string starterId = "flampio";
+            const int calibratedSeed = 1;
+            new JourneyProfileStore(ProfilePath).Save(LessonProfile(starterId,
+                HomeTutorialStatus.Completed, HomeTutorialStatus.Completed, true));
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"skillSeed\":1," +
+                "\"activeMonsterId\":\"flampio\",\"capturedMonsterIds\":[\"flampio\"],\"equippedMonsterIds\":[\"flampio\"]}");
+            yield return OpenMap();
+            var world = AppRoot.Instance.World;
+            var map = CurrentMapScreen().CurrentMap;
+            var starter = ActiveDefinition();
+            Assert.That(map.Id, Is.EqualTo("verdant-reach"));
+            Assert.That(starter.Id, Is.EqualTo(starterId));
+            Assert.That(world.Progress.GetMonsterLevel(starterId), Is.EqualTo(3));
+            Assert.That(world.Progress.GetAllocation(starterId).Total, Is.Zero, "Flampio starts without preallocated training.");
+            int startingPoints = world.Progress.GetFreeStatPoints(starter);
+            Assert.That(startingPoints, Is.EqualTo(2), "The normal level-three start has two unspent training points.");
+            var guide = PilotNode(map, "gameplay-guide-001", NodeTrigger.Npc);
+            var openingNode = PilotNode(map, "gameplay-wild-006", NodeTrigger.Wild);
+            var chest = PilotNode(map, "gameplay-chest-001", NodeTrigger.Treasure);
+            var guardian = map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId);
+            var portal = map.Nodes.Single(node => node.Trigger == NodeTrigger.Portal && !string.IsNullOrEmpty(node.TargetWorldId));
+            var next = WorldMaps().Single(destination => destination.Id == portal.TargetWorldId);
+
+            AssertPilotObjectiveTarget(ActiveCampaignCourse(), guide.Id);
+            yield return WalkToPilotActorAndTap(map, guide);
+            yield return WaitFor(() => SceneComponent<StoryDialogueView>().IsOpen, "The Trail Guide explains the first battle.");
+            yield return FinishStorySection();
+            Assert.That(world.Progress.HasGameplayObjective(map.Id, "trail-guide"), Is.True);
+            AssertPilotObjectiveTarget(ActiveCampaignCourse(), openingNode.Id);
+            SetVerdantPilotEncounterSeed(map, openingNode, calibratedSeed);
+            yield return OpenPilotWildBattle(map, openingNode, calibratedSeed);
+            var opening = CurrentBattleScreen().State;
+            Assert.That(opening.Skills.Select(move => move.Id), Is.EqualTo(new[] { "fire-cinder-brand" }));
+            Assert.That(opening.PlayerPartyCount, Is.EqualTo(1));
+            yield return WinCurrentBattle(turnLimit: 20);
+            Assert.That(opening.TurnNumber, Is.GreaterThan(1));
+            yield return FinishResultProgression();
+            Assert.That(world.Progress.GetMonsterLevel(starterId), Is.EqualTo(11));
+            int available = world.Progress.GetFreeStatPoints(starter);
+            Assert.That(available, Is.EqualTo(15));
+            Assert.That(available - startingPoints, Is.EqualTo(13), "The actual first-clear EXP increases the available training budget.");
+            foreach (var training in new[] { (Button: "Result Add Offence", Points: 5), (Button: "Result Add Defence", Points: 3),
+                (Button: "Result Add Critical", Points: 1), (Button: "Result Add HP", Points: 6) })
+            for (int point = 0; point < training.Points; point++)
+            {
+                int remaining = world.Progress.GetFreeStatPoints(starter);
+                yield return Click(FindButton(training.Button));
+                yield return WaitFor(() => world.Progress.GetFreeStatPoints(starter) == remaining - 1,
+                    "An allocation control spends one available point.");
+            }
+            Assert.That(world.Progress.GetFreeStatPoints(starter), Is.Zero);
+            yield return ReturnFromBattle();
+            yield return WaitForScene(MapPath);
+            Assert.That(world.Progress.HasGameplayObjective(map.Id, "verdant-hunt"), Is.True);
+            Assert.That(world.IsWorldUnlocked(next), Is.False);
+            AssertPilotObjectiveTarget(ActiveCampaignCourse(), guardian.Id);
+
+            var draught = CommerceCatalog.Load().FindItem(ItemIds.GreaterVitalDraught);
+            int coins = world.Progress.Coins;
+            Assert.That(coins, Is.LessThan(draught.Price));
+            yield return WalkToPilotActorAndTap(map, chest);
+            yield return WaitFor(() => world.Progress.HasCompleted(map.Id, chest.Id), "The real chest awards its saved contents.");
+            Assert.That(world.Progress.Coins - coins, Is.InRange(chest.RandomTreasureRewards.MinimumCoins,
+                chest.RandomTreasureRewards.MaximumCoins));
+            Assert.That(world.Progress.Coins, Is.GreaterThanOrEqualTo(draught.Price));
+            yield return WaitFor(() => SceneComponent<StoryDialogueView>().IsOpen, "The chest shows its reward card.");
+            yield return FinishStorySection();
+
+            yield return ChooseCampaignDestination(ActiveCampaignCourse(), "Home");
+            yield return WaitForScene(HomePath);
+            var home = SceneComponent<HomeScreen>();
+            Assert.That(world.GetOwnedMonsters(starterId, home.MonsterCatalog).Select(monster => monster.Id),
+                Is.EqualTo(new[] { starterId }));
+            bool rested = world.Progress.NeedsRecovery(starter);
+            if (rested)
+            {
+                yield return Click(CurrentVisibleUi<Button>("Home Sleep Toggle"));
+                yield return WaitFor(() => world.IsMonsterSleeping(starter), "Flampio starts free recovery from Home.");
+                Assert.That(AdvanceAutomaticRestBy(System.TimeSpan.FromHours(1)), Is.True);
+                yield return WaitFor(() => !world.IsMonsterSleeping(starter) && !world.Progress.NeedsRecovery(starter),
+                    "Normal rest recovers HP and move uses.");
+            }
+            yield return Click(ActiveCommerceButton("Celestial Shop Button"));
+            var commerce = SceneComponent<CommerceHost>();
+            yield return WaitFor(() => commerce.IsOpen && commerce.InventoryView.IsShop, "Home opens the authored shop.");
+            var item = ActiveCommerceButton("CommerceItem_" + draught.Id);
+            CommerceUi.Focus(item);
+            CommerceUi.Reveal(commerce.InventoryView.ListScroll, item.gameObject);
+            yield return WaitForAtlasNodePointer(item);
+            yield return Click(item);
+            yield return WaitFor(() => commerce.InventoryView.ActiveShopModal != null, "Selecting the draught opens its purchase card.");
+            var confirm = ActiveCommerceButton("Confirm Purchase");
+            var entrance = confirm.GetComponentInParent<AevarethCardEntrance>();
+            yield return WaitFor(() => entrance == null || !entrance.IsPlaying, "The shop card is ready for confirmation.");
+            coins = world.Progress.Coins;
+            int stock = world.Progress.GetItemCount(draught.Id);
+            yield return Click(confirm);
+            if (world.Progress.GetItemCount(draught.Id) == stock)
+            {
+                yield return WaitFor(() => confirm.IsInteractable() && (entrance == null || !entrance.IsPlaying),
+                    "The final purchase confirmation is ready.");
+                yield return Click(confirm);
+            }
+            yield return WaitFor(() => commerce.InventoryView.ActiveModal == null, "The purchase closes after one item is paid for.");
+            Assert.That(world.Progress.Coins, Is.EqualTo(coins - draught.Price));
+            Assert.That(world.Progress.GetItemCount(draught.Id), Is.EqualTo(stock + 1));
+            yield return PressCollectionKey(Key.Escape);
+            yield return WaitFor(() => !commerce.IsOpen, "Closing the shop restores Home navigation.");
+            yield return Click(FindButton("ExploreButton"));
+            yield return WaitForScene(MapPath);
+            yield return WaitFor(() => CurrentMapScreen().IsPlatformerOpen && CurrentMapScreen().CurrentMap == map,
+                "Home continues in the saved Verdant course.", 90f);
+            Assert.That(world.GetCurrentNode(map).Id, Is.EqualTo(chest.Id));
+
+            SetVerdantPilotEncounterSeed(map, guardian, calibratedSeed);
+            yield return ReachCourseLocation(guardian);
+            yield return EnterPilotBattle(guardian, calibratedSeed);
+            var boss = CurrentBattleScreen().State;
+            Assert.That(boss.PlayerPartyCount, Is.EqualTo(1));
+            Assert.That(boss.PlayerLevel, Is.EqualTo(11));
+            Assert.That(boss.EnemyLevel, Is.EqualTo(12));
+            Assert.That(boss.EnemyMaxHp, Is.EqualTo(105));
+            Assert.That(boss.Skills.Select(move => move.Id), Is.EqualTo(new[] { "fire-cinder-brand", "fire-kiln-heart", "fire-flarecaster-salvo" }));
+            yield return WinSoloFlampioGuardianViaControls(boss, draught.Id, stock + 1);
+            Assert.That(rested || world.Progress.GetItemCount(draught.Id) == stock, Is.True,
+                "The route used either real Home recovery or the earned battle heal.");
+            Assert.That(world.Progress.GetItemCount(draught.Id), Is.InRange(stock, stock + 1));
+            TestContext.WriteLine($"SOLO_FLAMPIO_UI opening-turns={opening.TurnNumber}; guardian-turns={boss.TurnNumber}; " +
+                $"home-rest={rested}; draught-spent={world.Progress.GetItemCount(draught.Id) == stock}");
+            yield return FinishResultProgression();
+            yield return ReturnFromBattle();
+            yield return WaitForScene(MapPath);
+            var screen = CurrentMapScreen();
+            yield return WaitFor(() => screen.IsWorldUnlockOpen, "The Guardian victory presents the next chapter.");
+            yield return Click(FindButton("WorldUnlockSkipButton"));
+            yield return WaitFor(() => screen.CanProcessPlatformerStory, "The unlock returns control to the course.");
+            Assert.That(world.IsWorldUnlocked(next), Is.True);
+            var saved = new WorldSession(WorldPath);
+            Assert.That(saved.Progress.HasGameplayEncounterVictory(map.Id, guardian.Id), Is.True);
+            Assert.That(saved.PendingWorldUnlock(WorldMaps()), Is.Null);
+            var course = ActiveCampaignCourse();
+            AssertPilotObjectiveTarget(course, portal.Id);
+            var passage = CoursePassage(course, map, next);
+            yield return PlacePlayerAtPassage(course, passage);
+            yield return TapCoursePassage(course, passage, touch: true);
+            yield return WaitFor(() => screen.IsPlatformerOpen && screen.CurrentMap == next && !screen.IsSelectingWorld,
+                "The unlocked physical passage opens the next chapter.", 90f);
+            Assert.That(new WorldSession(WorldPath).Progress.CurrentMapId, Is.EqualTo(next.Id));
+        }
+
+        private static void SetVerdantPilotEncounterSeed(MapDefinition map, MapNodeDefinition node, int seed)
+        {
+            // This controls admission and encounter selection on the saved course.
+            var screen = CurrentMapScreen();
+            var field = typeof(WorldMapScreen).GetField("_encounterSeeds", BindingFlags.Instance | BindingFlags.NonPublic);
+            var seeds = (System.Collections.Generic.Dictionary<string, int>)field.GetValue(screen);
+            seeds[map.Id + "/" + node.Id] = seed;
+            Assert.That(screen.GetEncounterSeed(node.Id), Is.EqualTo(seed));
+        }
+
+        private IEnumerator WinSoloFlampioGuardianViaControls(BattleState battle, string draughtId, int initialDraughts)
+        {
+            var world = AppRoot.Instance.World;
+            int kilnHeart = battle.Skills.Select((move, index) => (move, index)).Single(pair => pair.move.Id == "fire-kiln-heart").index;
+            for (int turn = 0; turn < 20 && !battle.IsOver; turn++)
+            {
+                int before = battle.TurnNumber;
+                int choice = HighestDamageSampleSkill(battle);
+                int damage = battle.PreviewSkillDamage(choice);
+                Assert.That(damage, Is.Positive, "This path has an available visible attack card.");
+                int enemyHpAndShield = battle.EnemyHp + battle.EnemyShield;
+                if (2 * battle.PlayerHp <= battle.PlayerMaxHp && damage < enemyHpAndShield &&
+                    world.Progress.GetItemCount(draughtId) == initialDraughts)
+                {
+                    int hp = battle.PlayerHp;
+                    var screen = CurrentBattleScreen();
+                    var drawer = screen.ItemView;
+                    var lesson = SceneComponent<BattleTutorialController>();
+                    var dialogue = SceneComponent<StoryDialogueView>();
+                    yield return WaitFor(() => screen.CanOpenItems, "The preceding skill presentation releases the battle inventory control.");
+                    yield return null;
+                    bool healingLesson = lesson.CurrentLesson == BattleTutorialController.Lesson.Item;
+                    if (healingLesson && dialogue.IsOpen)
+                        yield return FinishStorySection();
+                    yield return WaitForAtlasNodePointer(screen.ItemLauncher);
+                    yield return Click(screen.ItemLauncher);
+                    yield return WaitFor(() => drawer.IsOpen, "The visible inventory control opens the battle drawer.");
+                    var item = drawer.RowFor(draughtId);
+                    Assert.That(item, Is.Not.Null, "The purchased draught appears in the active item drawer.");
+                    CommerceUi.Focus(item);
+                    drawer.Reveal(item);
+                    yield return WaitForAtlasNodePointer(item);
+                    yield return Click(item);
+                    yield return WaitFor(() => drawer.SelectedItem?.Id == draughtId && drawer.UseButton != null,
+                        "The selected draught shows its use control.");
+                    if (healingLesson && lesson.CurrentLesson == BattleTutorialController.Lesson.Item)
+                    {
+                        yield return WaitFor(() => dialogue.IsOpen, "The selected draught shows the item lesson's limits.");
+                        yield return FinishStorySection();
+                    }
+                    yield return WaitForAtlasNodePointer(drawer.UseButton);
+                    yield return UiAuditRecorder.Capture("verdant-solo-guardian-heal");
+                    yield return Click(drawer.UseButton);
+                    yield return WaitFor(() => battle.TurnNumber == before + 1, "An equipped heal spends one real battle turn.", 45f);
+                    Assert.That(SceneComponent<BattlePartyView>().IsOpen, Is.False,
+                        "The solo draught goes directly to the active companion.");
+                    Assert.That(battle.PlayerHpAfterPlayerAction, Is.GreaterThan(hp));
+                    Assert.That(world.Progress.GetItemCount(draughtId), Is.EqualTo(initialDraughts - 1));
+                }
+                else
+                {
+                    if (battle.CanUseSkill(kilnHeart) && enemyHpAndShield >= 4 * damage &&
+                        battle.GetStatusHits(false, StatusKind.Empower) == 0 && battle.GetStatusTurns(false, StatusKind.Empower) == 0)
+                        choice = kilnHeart;
+                    int uses = battle.GetSkillUses(choice);
+                    var card = SceneComponent<BattleSkillPanel>().MoveButton(choice);
+                    yield return Click(card);
+                    yield return WaitFor(() => battle.TurnNumber == before + 1, "A visible skill click commits one turn.", 45f);
+                    Assert.That(battle.GetSkillUses(choice), Is.EqualTo(uses - 1));
+                }
+                yield return WaitFor(() => battle.IsOver
+                        ? CurrentBattleScreen().ResultPanelVisible || CurrentBattleScreen().ProgressionPlaying
+                        : CurrentBattleScreen().AwaitingPlayerChoice,
+                    "The shown Guardian action finishes before the next input.", 45f);
+            }
+            Assert.That(battle.Victory && !battle.Captured && battle.EnemyHp == 0, Is.True,
+                $"Flampio must finish the calibrated solo sequence. Turn {battle.TurnNumber}, HP {battle.PlayerHp}/{battle.EnemyHp}.");
+        }
+
         private static MapNodeDefinition PilotNode(MapDefinition map, string id, NodeTrigger trigger)
         {
             var node = map.Nodes.SingleOrDefault(candidate => candidate.Id == id);
@@ -293,7 +527,7 @@ namespace Aevareth.Tests.PlayMode
             return node;
         }
 
-        private IEnumerator OpenPilotWildBattle(MapDefinition map, MapNodeDefinition node)
+        private IEnumerator OpenPilotWildBattle(MapDefinition map, MapNodeDefinition node, int? battleSeed = null)
         {
             var world = AppRoot.Instance.World;
             Assert.That(world.TryGetWildEncounterPreview(map, node, out var monster, out int level, out int stage), Is.True);
@@ -304,18 +538,48 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(world.Encounter.Enemy, Is.SameAs(monster));
             Assert.That(world.Encounter.Level, Is.EqualTo(level));
             Assert.That(world.Encounter.Stage, Is.EqualTo(stage));
-            yield return EnterPilotBattle(node);
+            yield return EnterPilotBattle(node, battleSeed);
         }
 
-        private IEnumerator EnterPilotBattle(MapNodeDefinition node)
+        private IEnumerator EnterPilotBattle(MapNodeDefinition node, int? battleSeed = null)
         {
             var world = AppRoot.Instance.World;
             var screen = CurrentMapScreen();
             yield return WaitFor(() => world.Encounter?.Node == node && !screen.IsPlatformerDiscoveryPlaying &&
                 SceneComponent<StoryDialogueView>().IsOpen, "The saved actor opens the battle invitation at " + node.Id);
             yield return FinishTrainerIntroductionIfPresent();
-            yield return FinishStorySection();
-            yield return WaitForScene(BattlePath);
+
+            BattleState prepared = null;
+            void SeedBattleOnSceneLoad(Scene scene, LoadSceneMode mode)
+            {
+                if (scene.path != BattlePath) return;
+                Assert.That(world.Encounter?.Node, Is.SameAs(node));
+                var battleScreen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                Assert.That(battleScreen.State, Is.Null, "Seed the accepted battle before the screen starts.");
+                var monsters = NativeField<MonsterDefinition[]>(battleScreen, "_monsters");
+                prepared = world.CreateBattle(AppRoot.Instance.Profile.StarterId, monsters, battleSeed.Value);
+            }
+
+            // Follow the real invitation and transition before creating the turn-zero checkpoint.
+            // BattleScreen.Start adopts the active WorldSession battle once the scene is loaded.
+            if (battleSeed.HasValue) SceneManager.sceneLoaded += SeedBattleOnSceneLoad;
+            try
+            {
+                yield return FinishStorySection();
+                yield return WaitForScene(BattlePath);
+            }
+            finally
+            {
+                if (battleSeed.HasValue) SceneManager.sceneLoaded -= SeedBattleOnSceneLoad;
+            }
+            if (battleSeed.HasValue)
+            {
+                Assert.That(prepared, Is.Not.Null, "The accepted battle was seeded during the real scene transition.");
+                Assert.That(CurrentBattleScreen().State, Is.SameAs(prepared));
+                Assert.That(prepared.TurnNumber, Is.Zero);
+                Assert.That(prepared.EnemySkillSeed, Is.EqualTo(SkillLearning.Seed(battleSeed.Value, prepared.EnemyMonster.Id)));
+                TestContext.WriteLine($"VERDANT_BATTLE_SEED node={node.Id} combat={battleSeed.Value} enemy={prepared.EnemySkillSeed}");
+            }
             yield return WaitFor(() => CurrentBattleScreen().AwaitingPlayerChoice &&
                 FindButton("BattleRetreatButton", false).IsInteractable(),
                 "The opening deployment must release battle controls.");
