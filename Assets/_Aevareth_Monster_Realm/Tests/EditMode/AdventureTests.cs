@@ -177,23 +177,32 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void WildEncounterSelectionUsesAllFiveConfiguredSpeciesAndIsRepeatable()
         {
-            MapDefinition map = Map("meadow", Node("wild", NodeTrigger.Wild));
+            MapDefinition map = Map("meadow", Node("wild-1", NodeTrigger.Wild), Node("wild-2", NodeTrigger.Wild),
+                Node("wild-3", NodeTrigger.Wild), Node("wild-4", NodeTrigger.Wild), Node("wild-5", NodeTrigger.Wild));
             map.EncounterPool = new[]
             {
                 Monster("a"), Monster("b"), Monster("c"), Monster("d"), Monster("e")
             };
-            var seen = new HashSet<string>();
+            var seen = new List<string>();
 
-            for (int seed = 0; seed < 100; seed++)
+            foreach (var node in map.Nodes)
             {
-                var first = new WorldSession();
-                var second = new WorldSession();
-                Assert.That(first.VisitNode(map, "wild", seed), Is.EqualTo(NodeVisitResult.Battle));
-                second.VisitNode(map, "wild", seed);
-                Assert.That(first.Encounter.Enemy, Is.SameAs(second.Encounter.Enemy));
+                string saved = "{\"version\":12,\"skillSeed\":41,\"currentMapId\":\"meadow\"," +
+                    "\"currentNodes\":[{\"mapId\":\"meadow\",\"nodeId\":\"" + node.Id + "\"}]}";
+                File.WriteAllText(_savePath, saved);
+                var first = new WorldSession(_savePath);
+                var reopened = new WorldSession(_savePath);
+
+                Assert.That(first.TryGetWildEncounterPreview(map, node, out var preview, out int level, out int stage), Is.True);
+                Assert.That(first.VisitNode(map, node.Id, 0), Is.EqualTo(NodeVisitResult.Battle), first.LastError);
+                Assert.That(reopened.VisitNode(map, node.Id, 99), Is.EqualTo(NodeVisitResult.Battle), reopened.LastError);
+                Assert.That(first.Encounter.Enemy, Is.SameAs(preview));
+                Assert.That(reopened.Encounter.Enemy, Is.SameAs(preview));
+                Assert.That(reopened.Encounter.Level, Is.EqualTo(level));
+                Assert.That(reopened.Encounter.Stage, Is.EqualTo(stage));
                 Assert.That(first.Encounter.IsTrainer, Is.False);
                 Assert.That(first.Encounter.Map, Is.SameAs(map));
-                Assert.That(first.Encounter.Node, Is.SameAs(map.Nodes[0]));
+                Assert.That(first.Encounter.Node, Is.SameAs(node));
                 seen.Add(first.Encounter.Enemy.Id);
             }
 

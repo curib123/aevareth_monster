@@ -31,8 +31,15 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void UnsetSessionPreservesThePlayersExistingSaveDirectory()
         {
-            Assert.That(ResolveDirectory(null), Is.EqualTo(Application.persistentDataPath));
-            Assert.That(ResolveDirectory(string.Empty), Is.EqualTo(Application.persistentDataPath));
+            string expected = Application.persistentDataPath;
+            if (Application.companyName == "DefaultCompany" &&
+                (Application.productName == "GodMon Monsters of the Gods" ||
+                Application.productName == "GodMon: Monsters of the Gods"))
+                expected = Path.Combine(Path.GetDirectoryName(expected), "aevareth_monster");
+            expected = Path.GetFullPath(expected);
+
+            Assert.That(Path.GetFullPath(ResolveDirectory(null)), Is.EqualTo(expected));
+            Assert.That(Path.GetFullPath(ResolveDirectory(string.Empty)), Is.EqualTo(expected));
         }
 
         [Test]
