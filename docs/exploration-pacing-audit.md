@@ -1,0 +1,97 @@
+# Exploration pacing audit
+
+Measured on 2026-12-02 from the saved course scenes in a closed batch Editor, then compared with the designed curves in
+`GameBalance`. Distances are course-local units; the player walks 3 units per second. A world's route is the sum of its legs:
+arrival, each Main objective site in order, then the Guardian. This records what is true today and what was changed. It does not
+choose the direction for the larger items.
+
+## Changed
+
+| Finding | Change |
+| --- | --- |
+| Terra Crown's last walk to its Guardian passed the budget (144.5 against 140 units) and no test measured it | The planner ranks a last site that leaves more than the budget after every other. The saved-course test now checks the Guardian leg of all 24 worlds. `Author Guardian Legs` moved Terra Crown's trainer from 97.5 to 108.5 (133.5 units to the Guardian) |
+| Later Guardians paid fewer coins than earlier ones (Eclipse 224, Verdant 250, Terra Crown 48 between two that paid 250) | A Guardian's first clear is the boss rate plus 210 coins: 250 at chapter one, rising 8 per chapter to 434. See [economy balance](economy-balance.md) |
+| Visited courses stayed in memory for the whole session | The active course and the one just left stay loaded; every other course is destroyed and its assets released |
+
+## Course shape and route length
+
+| Ch | World | Shape | Width | Steps | Route | Last walk | Wild / trainer / chest |
+| ---: | --- | --- | ---: | ---: | ---: | ---: | --- |
+| 1 | Verdant Reach | wing | 331 | 3 | 213 | 134 | 6 / 1 / 2 |
+| 2 | Terra Crown Badlands | strip | 369 | 4 | 311 | 145 (now 133) | 7 / 2 / 2 |
+| 3 | Tideglass Coast | wing | 417 | 4 | 221 | 71 | 10 / 2 / 3 |
+| 4 | Emberfall Peaks | wing | 489 | 5 | 286 | 62 | 10 / 4 / 3 |
+| 5 | Zephyr Heights | wing | 562 | 5 | 305 | 63 | 12 / 4 / 3 |
+| 6 | Cedarheart Grove | strip | 369 | 5 | 312 | 126 | 14 / 3 / 3 |
+| 7 | Frostveil Expanse | wing | 697 | 6 | 260 | 19 | 16 / 5 / 3 |
+| 8 | Stormforge Reach | wing | 632 | 6 | 238 | 20 | 18 / 5 / 4 |
+| 9 | Venomfen Marsh | wing | 868 | 7 | 529 | 41 | 19 / 5 / 4 |
+| 10 | Steelcrest Citadel | strip | 369 | 7 | 295 | 40 | 20 / 5 / 4 |
+| 11 | Clearpane Terraces | strip | 369 | 7 | 279 | 11 | 22 / 6 / 4 |
+| 12 | Sapphire Spires | strip | 369 | 7 | 288 | 86 | 24 / 6 / 4 |
+| 13 | Neonvault Sanctum | strip | 369 | 8 | 243 | 45 | 26 / 7 / 5 |
+| 14 | Dawnspire Sanctuary | wing | 758 | 8 | 506 | 33 | 26 / 6 / 4 |
+| 15 | Umbral Hollow | wing | 815 | 8 | 564 | 29 | 28 / 7 / 4 |
+| 16 | Astral Reverie | wing | 916 | 8 | 576 | 34 | 30 / 9 / 4 |
+| 17 | Dragonspire Aerie | strip | 369 | 8 | 234 | 45 | 34 / 10 / 6 |
+| 18 | Mythveil Gardens | strip | 369 | 9 | 319 | 17 | 36 / 9 / 5 |
+| 19 | Emberfrost Rift | strip | 369 | 9 | 308 | 29 | 36 / 9 / 6 |
+| 20 | Prismtide Lagoon | strip | 369 | 9 | 317 | 29 | 36 / 10 / 5 |
+| 21 | Stormroot Wilds | strip | 369 | 9 | 317 | 29 | 35 / 10 / 6 |
+| 22 | Twinfold Confluence | strip | 370 | 10 | 424 | 59 | 35 / 10 / 6 |
+| 23 | Psionic Crystal Nexus | strip | 369 | 10 | 385 | 52 | 33 / 8 / 5 |
+| 24 | Eclipse Eternum | strip | 370 | 10 | 378 | 52 | 33 / 8 / 5 |
+
+- **Two shapes.** Ten older courses are wings: the player arrives mid-course with 183 to 624 units behind arrival, and widths
+  run 331 to 916. Fourteen newer courses are strips: arrival at the west wall and a fixed width of 369 or 370. The strip
+  reuses one terrain kit, so its length does not follow the chapter.
+- **Route length does not rise with the chapter.** Wings run 213 to 576 (Astral Reverie, chapter 16, is the longest at 576, 192
+  seconds), strips 234 to 424. Dragonspire Aerie follows Astral Reverie at 234, 59% shorter. Inside the strips the step count
+  rises from 4 to 10 while the route stays 234 to 424, because every site must fit between arrival and a Guardian at x=242
+  (226 in the last two): the walk per step falls from about 78 units at chapter 2 to 30 to 40 at chapters 17 to 24.
+- **Populations rise, then fall.** They climb to 36 wild, 10 trainers and 6 chests around chapters 17 to 22, then drop to 33 / 8 / 5
+  in chapters 23 and 24. The designed curve (`CampaignPopulationTargets`) ends at 50 / 15 / 10 at chapter 24. Chapter 17 still
+  meets the curve; from chapter 18 on every course falls short, and `OverrideGameplayPopulation` records the physical totals
+  instead. By clearance arithmetic a strip packs about 60 sites (a corridor of about 335 units at 5.5 units each), and chapters 17
+  to 22 already hold 50 to 51 wild, trainer and chest sites plus their guides and a Divine site, so the end of the curve does
+  not fit.
+- **One cause.** Width, route length and population all follow the course shape. The later worlds are the shorter, fuller strips.
+
+## Objective pattern
+
+`ObjectiveStepKinds` is Guide, Wild, Trainer, repeating, so a ten-step world is three full cycles and then the Guardian. Verdant
+Reach is the two-step tutorial. The pattern is data (`GameBalance.ObjectiveStepKinds`) and the planner accepts any length, but a
+longer or varied pattern needs enough Guide sites (a course holds three) and a full re-author of every world's objectives.
+
+## Origin Realm caps
+
+Everything that grows with depth stops growing, and nothing grows after the last cap:
+
+| Growth | Rule | Cap reached |
+| --- | --- | --- |
+| Champion team size | 2 + depth / 2, at most 4 | depth 4 |
+| Trainer team size | 1 + depth / 2, at most 4 | depth 6 |
+| Level | authored level + depth, at most +10 and 100 | before depth 10 (nodes start at 92 to 100) |
+| Difficulty tier | node tier + depth / 3, at most 5 | depth 9 (Champion) to 12 (trainers) |
+| Route steps | 3 + depth / 3, at most 10 | depth 21 |
+
+The four rotating challenges are bounded and do not compound with depth. After about depth 21 only the seeded choice of sites,
+species and challenge varies.
+
+## Opening-world progression
+
+The first Guardian is tuned for a prepared journey. A solo Level 11 Leafkit with no recruits beats it 40 times in 64 only when
+all 15 earned points are allocated, and never at half the points; the policy cannot judge Aquafin or Flampio. See
+[starter balance](starter-balance.md). Recruitment is probabilistic (three Prisms at the start), so a first journey that recruits
+no one, leaves points unspent or skips recovery can stall at the first Guardian.
+
+## Open decisions
+
+1. **Course shape.** Lengthen the strips progressively (the only way to raise route length and populations together), or re-plan
+   the wings to shorter routes so the curve rises evenly, or accept two shapes and document each world's budget.
+2. **Population curve.** Lower the end of `CampaignPopulationTargets` to what a strip holds and lift chapters 23 and 24 to the
+   chapter 22 totals, or widen the late courses first.
+3. **Objective pattern.** Vary the kinds by chapter band, which needs more Guide sites and a re-author.
+4. **Origin Realm.** Add scaling after the caps (for example stat percentages per milestone), which is a new rule rather than a retune.
+5. **Opening safety net.** Decide whether a solo, unrecruited player should be able to beat the first Guardian, for example with a
+   softer first-Guardian budget or a guaranteed training-point floor. Both change a tuned opening, so neither was done here.

@@ -44,6 +44,24 @@ does not create a repeatable training loop. Preparation checks must use the
 companions and battles actually available before the Guardian, rather than the
 retired story's practice reserves.
 
+### A solo starter with no recruits
+
+Measured on 2026-12-02 with the project's tactical policy, no items, a level-11 starter (the first wild's EXP budget), the
+first four learned moves and 64 seeds against the level-12 Guardian. Wins for Leafkit, by share of its 15 earned points
+allocated (35% offence, 25% defence, 10% critical, the rest HP):
+
+| Points allocated | Level 10 | Level 11 |
+| --- | ---: | ---: |
+| none | 0 | 0 |
+| half | 1 | 0 |
+| all | 8 | 40 |
+
+Aquafin and Flampio lose all 64 at every allocation. This policy is not a valid measure of the Guardian for them (one usable
+move, resisted by Land), so those rows show only that a solo Aquafin or Flampio is unproven. The Guardian is tuned for a
+prepared journey: recruited companions, every earned point allocated, and HP and skill uses restored. A player who recruits no
+one and leaves points unspent will not beat it with Leafkit. That is the opening's documented dependency, not a change in
+this pass.
+
 See [level scaling and objective guidance](level-scaling-objective-guidance.md)
 for the repair's validation status and the explicit Unity authoring step.
 

@@ -109,20 +109,16 @@ both are beyond the automatic Guardian trigger. Map prerequisites alone are
 insufficient evidence of physical access. The readiness regression uses only
 the earlier locations, and the native scene check verifies their placement.
 
-**The saved guidance repair has not yet been executed in Unity.** This change
-does not contain generated scene/prefab hierarchy edits. The saved-source
-preflight found the required panel, Safe Controls parent and font in all 25
-courses, but their guide bindings remain pending until the command is run.
-Native compilation, EditMode/PlayMode tests and visual review are also pending.
-The implementation workspace had no Unity installation or connected Editor;
-the repository's available cloud build lacked Unity activation configuration.
+**The saved guidance repair has been executed in Unity.** The restore command ran as an explicit Editor tool (commit `e2ab956a`,
+"Restore saved objective guidance in all 25 platformer courses"). Later commits replaced the titles and arrow with the Wayfarer
+marker, set the supplied golden exclamation and reduced its scale by ten percent. Running the command again on 2026-12-02
+reported `WAYFARER_GUIDANCE_AUTHORED worlds=25 prefabs_changed=0 scenes_changed=0`, so all 25 saved courses match it. That update
+re-ran only the command: the focused EditMode and PlayMode checks and the Game View review below were not repeated.
 
-The repository's `AGENTS.md` requires structural scene/prefab changes through
-explicit Editor tools, so source parsing or hand-written YAML cannot substitute
-for this step. Do not merge this as a completed visual fix before applying and
-checking the saved assets.
+The repository's `AGENTS.md` requires structural scene/prefab changes through explicit Editor tools, so source parsing or
+hand-written YAML cannot substitute for this step.
 
-## Reproduce and finish
+## Reproduce
 
 Run the source checks from the repository root with .NET 8 and Python:
 
@@ -145,9 +141,9 @@ AEVARETH_TEST_SESSION=objective-guidance-authoring \
   -logFile Logs/objective-guidance-authoring.log
 ```
 
-The successful log must report `WAYFARER_GUIDANCE_AUTHORED worlds=25`. Run
-the same command again and require `prefabs_changed=0 scenes_changed=0`.
-Review and commit the resulting prefab/scene diffs with their existing GUIDs.
+While the saved courses are current the log reports
+`WAYFARER_GUIDANCE_AUTHORED worlds=25 prefabs_changed=0 scenes_changed=0`. Any other
+count means a saved course drifted: review and commit its prefab or scene diff with its existing GUIDs.
 
 Run the focused native EditMode checks without `-quit`, allowing the test
 runner to finish and write its XML:
