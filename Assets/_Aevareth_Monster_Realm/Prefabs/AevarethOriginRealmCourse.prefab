@@ -8980,8 +8980,8 @@ Transform:
   m_GameObject: {fileID: 1816321527979812299}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.5999756, y: -2.2791204, z: 0}
-  m_LocalScale: {x: 0.9890109, y: 0.9890109, z: 1}
+  m_LocalPosition: {x: 3.399994, y: -0.55824184, z: 0}
+  m_LocalScale: {x: 1.9780217, y: 1.9780217, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4594985117002570929}
@@ -10291,7 +10291,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -1.5999999, y: 1.3352022}
+  m_Offset: {x: -3.4, y: 1.3352022}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -10301,7 +10301,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.6, y: 21.670404}
+  m_Size: {x: 7.2, y: 21.670404}
   m_EdgeRadius: 0
 --- !u!1 &2130979256282563591
 GameObject:
@@ -20368,7 +20368,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 1.5999756, y: 1.3352022}
+  m_Offset: {x: 3.399994, y: 1.3352022}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -20378,7 +20378,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.5999756, y: 21.670404}
+  m_Size: {x: 7.200012, y: 21.670404}
   m_EdgeRadius: 0
 --- !u!1 &3156920181822042976
 GameObject:
@@ -24252,8 +24252,8 @@ Transform:
   m_GameObject: {fileID: 4084679186832691356}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.5999999, y: -2.279121, z: 0}
-  m_LocalScale: {x: 0.9890109, y: 0.9890109, z: 1}
+  m_LocalPosition: {x: -3.4, y: -0.5582423, z: 0}
+  m_LocalScale: {x: 1.9780217, y: 1.9780217, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4640985133550908055}
@@ -55461,9 +55461,9 @@ MonoBehaviour:
   _offset: {x: 0, y: 4}
   _bounds:
     serializedVersion: 2
-    x: -3.8296702
+    x: -3.6
     y: -5.5
-    width: 377.23462
+    width: 376.77527
     height: 18.5
   _smoothTime: 0.25
   _minimumHorizontalHalfSpan: 3.45

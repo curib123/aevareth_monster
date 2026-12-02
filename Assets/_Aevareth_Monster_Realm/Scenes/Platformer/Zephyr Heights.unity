@@ -2751,7 +2751,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8909911694306059698, guid: dfc285be8c973ea44b7ae08f92fad154, type: 3}
       propertyPath: _bounds.width
-      value: 569.91254
+      value: 569.378
       objectReference: {fileID: 0}
     - target: {fileID: 8957035673173398324, guid: dfc285be8c973ea44b7ae08f92fad154, type: 3}
       propertyPath: m_LocalPosition.x

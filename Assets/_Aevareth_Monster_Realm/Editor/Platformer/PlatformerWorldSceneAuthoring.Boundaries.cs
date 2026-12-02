@@ -15,7 +15,7 @@ namespace Aevareth.Editor
         internal const string StartBoundaryArtworkName = "Start Boundary Artwork";
         internal const string EndBoundaryArtworkName = "End Boundary Artwork";
         private const float BoundaryClearance = .2f;
-        private const float BoundaryArtworkWidth = 3.6f, BoundaryArtworkHeight = 4.2f;
+        private const float BoundaryArtworkWidth = 7.2f, BoundaryArtworkHeight = 8.4f;
 
         [MenuItem("Tools/Aevareth/Platformer/Author Campaign Boundaries")]
         public static void AuthorCampaignBoundaries()
@@ -171,9 +171,8 @@ namespace Aevareth.Editor
             changed |= FitBoundaryCollider(east, innerEast, BoundaryArtworkBounds(end, true).max.x, limits.yMin, wallTop);
 
             Bounds startFull = BoundaryArtworkBounds(start, false), endFull = BoundaryArtworkBounds(end, false);
-            float min = Mathf.Min(startFull.min.x, BoundaryBoxBounds(west).min.x) - padding;
-            float max = Mathf.Max(endFull.max.x, BoundaryBoxBounds(east).max.x) + padding;
-            var framed = new Rect(min, limits.yMin, max - min, limits.height);
+            // Clamp the frame at the sprite centers while the solid walls still cover the full artwork.
+            var framed = Rect.MinMaxRect(startFull.center.x, limits.yMin, endFull.center.x, limits.yMax);
             follow.FindProperty("_startBoundaryArtwork").objectReferenceValue = start;
             follow.FindProperty("_endBoundaryArtwork").objectReferenceValue = end;
             if (Mathf.Abs(framed.xMin - limits.xMin) > .0001f || Mathf.Abs(framed.xMax - limits.xMax) > .0001f)

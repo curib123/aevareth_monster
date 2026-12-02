@@ -214,7 +214,7 @@ namespace Aevareth.Editor
                     foreach (var layer in parallax) typeof(PlatformerParallax).GetMethod("LateUpdate", PrivateInstance).Invoke(layer, null);
                     foreach (var safeArea in canvas.GetComponentsInChildren<AevarethSafeArea>(true))
                         typeof(AevarethSafeArea).GetMethod("Apply", PrivateInstance).Invoke(safeArea, null);
-                    if (boundary != null) RequireBoundaryInFrame(camera, boundary, map.Id, label);
+                    if (boundary != null) RequireHalfFramedBoundary(camera, boundary, boundaryStart, map.Id, label);
                 });
                 var objective = course.GetComponentInChildren<PlatformerObjectivePanel>(true);
                 var objectiveFields = objective != null ? new SerializedObject(objective) : null;
@@ -231,13 +231,15 @@ namespace Aevareth.Editor
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
-        private static void RequireBoundaryInFrame(Camera camera, SpriteRenderer artwork, string worldId, string label)
+        private static void RequireHalfFramedBoundary(Camera camera, SpriteRenderer artwork, bool start, string worldId, string label)
         {
             Bounds bounds = artwork.bounds;
             Vector3 min = camera.WorldToViewportPoint(bounds.min), max = camera.WorldToViewportPoint(bounds.max);
+            float inner = start ? max.x : min.x;
             if (!artwork.gameObject.activeInHierarchy || min.z <= 0f || max.z <= 0f ||
-                min.x < -.001f || max.x > 1.001f || min.y < -.001f || max.y > 1.001f)
-                throw new InvalidOperationException("Boundary artwork is outside the captured camera: " + worldId + "/" + label);
+                Mathf.Abs((min.x + max.x) * .5f - (start ? 0f : 1f)) > .005f ||
+                inner <= 0f || inner >= 1f || max.y <= 0f || min.y >= 1f)
+                throw new InvalidOperationException("The camera should frame the playable half of the boundary: " + worldId + "/" + label);
         }
     }
 }

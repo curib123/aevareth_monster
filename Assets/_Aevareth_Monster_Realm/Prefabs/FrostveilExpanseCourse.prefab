@@ -44610,8 +44610,8 @@ Transform:
   m_GameObject: {fileID: 2669723325010494592}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.6096802, y: -2.0693545, z: 0}
-  m_LocalScale: {x: 0.96774197, y: 0.96774197, z: 1}
+  m_LocalPosition: {x: 3.4193573, y: -0.13870955, z: 0}
+  m_LocalScale: {x: 1.9354839, y: 1.9354839, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5353487731887235713}
@@ -47084,7 +47084,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -1.5999756, y: 1.5852022}
+  m_Offset: {x: -3.399994, y: 1.5852022}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -47094,7 +47094,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.5999756, y: 21.170404}
+  m_Size: {x: 7.200012, y: 21.170404}
   m_EdgeRadius: 0
 --- !u!1 &2826102785773222442
 GameObject:
@@ -103632,8 +103632,8 @@ Transform:
   m_GameObject: {fileID: 5990317516080259073}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.6096802, y: -2.0693545, z: 0}
-  m_LocalScale: {x: 0.96774197, y: 0.96774197, z: 1}
+  m_LocalPosition: {x: -3.419342, y: -0.13870955, z: 0}
+  m_LocalScale: {x: 1.9354839, y: 1.9354839, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7098324272973823012}
@@ -112716,7 +112716,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 1.6000061, y: 1.5852022}
+  m_Offset: {x: 3.4000015, y: 1.5852022}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -112726,7 +112726,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.600006, y: 21.170404}
+  m_Size: {x: 7.199997, y: 21.170404}
   m_EdgeRadius: 0
 --- !u!1 &6641845342802117720
 GameObject:
@@ -114838,9 +114838,9 @@ MonoBehaviour:
   _offset: {x: 0.5, y: 4}
   _bounds:
     serializedVersion: 2
-    x: -473.24838
+    x: -473.01932
     y: -5
-    width: 704.5547
+    width: 704.09656
     height: 18
   _smoothTime: 0.25
   _minimumHorizontalHalfSpan: 3.1

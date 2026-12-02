@@ -22681,7 +22681,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 1.6000061, y: 1.5852022}
+  m_Offset: {x: 3.4000092, y: 1.5852022}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -22691,7 +22691,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.600006, y: 21.170404}
+  m_Size: {x: 7.200012, y: 21.170404}
   m_EdgeRadius: 0
 --- !u!1 &1085607928511794588
 GameObject:
@@ -65381,8 +65381,8 @@ Transform:
   m_GameObject: {fileID: 3799152187433537566}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.6000061, y: -2.0252943, z: 0}
-  m_LocalScale: {x: 1.0588235, y: 1.0588235, z: 1}
+  m_LocalPosition: {x: 3.4000092, y: -0.050588608, z: 0}
+  m_LocalScale: {x: 2.117647, y: 2.117647, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6842635144761488647}
@@ -108348,8 +108348,8 @@ Transform:
   m_GameObject: {fileID: 6028342472154321719}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.5999756, y: -2.0252943, z: 0}
-  m_LocalScale: {x: 1.0588235, y: 1.0588235, z: 1}
+  m_LocalPosition: {x: -3.3999634, y: -0.050588608, z: 0}
+  m_LocalScale: {x: 2.117647, y: 2.117647, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4325383816370135939}
@@ -128412,9 +128412,9 @@ MonoBehaviour:
   _offset: {x: 0.5, y: 4}
   _bounds:
     serializedVersion: 2
-    x: -518.11176
+    x: -517.87994
     y: -5
-    width: 765.3904
+    width: 764.92676
     height: 18
   _smoothTime: 0.25
   _minimumHorizontalHalfSpan: 3.1
@@ -155230,7 +155230,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -1.5999756, y: 1.5852022}
+  m_Offset: {x: -3.3999634, y: 1.5852022}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -155240,7 +155240,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.5999756, y: 21.170404}
+  m_Size: {x: 7.199951, y: 21.170404}
   m_EdgeRadius: 0
 --- !u!1 &8620035320188782562
 GameObject:

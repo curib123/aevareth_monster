@@ -6,7 +6,7 @@ Verdant's thorn vines and the terrain inherited by the Convergence worlds.
 
 ## Layout and behavior
 
-- Fit the same sprite uniformly inside a 3.6-unit width and a 4.2-unit height.
+- Fit the same sprite uniformly inside a 7.2-unit width and an 8.4-unit height.
   The east copy mirrors the west. Each visible base sits at its local ground
   height, and each wall's horizontal span follows the visible artwork.
 - Keep the west wall's inner face at the existing entry. Seat the east
@@ -15,11 +15,9 @@ Verdant's thorn vines and the terrain inherited by the Convergence worlds.
 - The existing portal remains the travel interaction. The forward portal is
   `sigil-passage` in Tideglass, `convergence-gate` in Origin, and
   `world-passage` in the other worlds.
-- Bind the start and end artwork to `PlatformerCamera`. Near a boundary, the
-  camera shifts horizontally enough to include that artwork, then blends back
-  to normal following as the chibi leaves. The existing lens, vertical follow
-  and narrow-screen minimum horizontal span remain in charge. Cameras without
-  these optional references retain their previous behavior.
+- Bind both blockers to `PlatformerCamera`. The horizontal camera limits sit at
+  the sprite centers, showing the course-facing half at each stop. The camera
+  blends back to normal following along the course.
 - Keep player movement, jumping, portal targets, portal tapping, fall checkpoints,
   navigation and saved node IDs under their existing runtime owners. No story,
   encounter, reward or discovery components are attached to the new artwork.
@@ -58,8 +56,9 @@ GUIDs and portal references.
 The existing `PlatformerCampaignPreview.Capture` accepts two additional location
 labels. `boundary-start` uses the saved arrival entry (`First Respawn`).
 `boundary-end` starts from the forward passage checkpoint and frames the east
-stop from the walkable side. Both require saved artwork bindings. The receipt
-records player and camera positions and the sprite asset identity.
+stop from the walkable side. The capture checks that the viewport edge crosses
+the sprite's center. The receipt records player and camera positions and the
+sprite asset identity.
 
 ```bash
 AEVARETH_TEST_SESSION=boundaries-preview-20261121 \

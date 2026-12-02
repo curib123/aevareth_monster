@@ -10300,7 +10300,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3790587766774165202, guid: 3267dff69cdd7b644845f1fd6d3009c2, type: 3}
       propertyPath: _bounds.width
-      value: 704.6146
+      value: 704.15656
       objectReference: {fileID: 0}
     - target: {fileID: 3929727232943265689, guid: 3267dff69cdd7b644845f1fd6d3009c2, type: 3}
       propertyPath: _storyPoints.Array.size

@@ -74,7 +74,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [TestCaseSource(nameof(WorldIds))]
-        public void SavedStartAndEndArtworkFitEverySupportedPortraitViewport(string worldId)
+        public void SavedStartAndEndShowThePlayableHalfAtEverySupportedPortraitViewport(string worldId)
         {
             var scene = OpenWorld(worldId);
             try
@@ -105,7 +105,7 @@ namespace Aevareth.Tests.EditMode
                         camera.aspect = size.x / (float)size.y;
                         Assert.That(arrival.RestoreEntry(), Is.True);
                         Physics2D.SyncTransforms(); follow.SnapToTarget();
-                        AssertVisible(camera, start, worldId + "/start at " + size);
+                        AssertHalfFramed(camera, start, player, true, worldId + "/start at " + size);
                         AssertLensAndHeight(camera, player.position.y + offset.y, limits, authoredLens, minimumSpan);
                         Assert.That(forward.RestoreCheckpoint(), Is.True);
                         MovePlayer(player, PassageApproach(forward));
@@ -119,7 +119,7 @@ namespace Aevareth.Tests.EditMode
                         nearWall.x = ColliderBounds(Wall(course, "East Boundary")).min.x - 1f;
                         MovePlayer(player, nearWall);
                         follow.SnapToTarget();
-                        AssertVisible(camera, end, worldId + "/end at " + size);
+                        AssertHalfFramed(camera, end, player, false, worldId + "/end at " + size);
                         AssertLensAndHeight(camera, player.position.y + offset.y, limits, authoredLens, minimumSpan);
                     }
                     finally { camera.targetTexture = previousTarget; Object.DestroyImmediate(target); }
@@ -224,7 +224,9 @@ namespace Aevareth.Tests.EditMode
             {
                 Assert.That(art.transform.parent, Is.SameAs(wall.transform));
                 Assert.That(art.enabled && wall.enabled && !wall.isTrigger, Is.True);
-                Assert.That(visible.size.y, Is.GreaterThan(3f), art.name);
+                Assert.That(visible.size.y, Is.InRange(6f, 8.401f), art.name);
+                Assert.That(visible.size.x, Is.LessThanOrEqualTo(7.201f), art.name);
+                Assert.That(Mathf.Max(visible.size.x / 7.2f, visible.size.y / 8.4f), Is.EqualTo(1f).Within(.001f), art.name);
                 Bounds solid = ColliderBounds(wall);
                 Assert.That(solid.min.x, Is.EqualTo(visible.min.x).Within(.001f), art.name);
                 Assert.That(solid.max.x, Is.EqualTo(visible.max.x).Within(.001f), art.name);
@@ -265,17 +267,17 @@ namespace Aevareth.Tests.EditMode
             .GetMethod("BoundaryArtworkBounds", BindingFlags.Static | BindingFlags.NonPublic)
             .Invoke(null, new object[] { artwork, true });
 
-        private static void AssertVisible(Camera camera, SpriteRenderer artwork, string context)
+        private static void AssertHalfFramed(Camera camera, SpriteRenderer artwork, Rigidbody2D player, bool start, string context)
         {
             Assert.That(artwork.enabled && artwork.gameObject.activeInHierarchy, Is.True, context);
             Bounds bounds = artwork.bounds;
-            foreach (var point in new[] { bounds.min, bounds.max, new Vector3(bounds.min.x, bounds.max.y), new Vector3(bounds.max.x, bounds.min.y) })
-            {
-                Vector3 viewport = camera.WorldToViewportPoint(point);
-                Assert.That(viewport.z, Is.GreaterThan(0f), context);
-                Assert.That(viewport.x, Is.InRange(.005f, .995f), context + " full horizontal sprite bounds");
-                Assert.That(viewport.y, Is.InRange(0f, 1f), context + " full vertical sprite bounds");
-            }
+            Vector3 min = camera.WorldToViewportPoint(bounds.min), max = camera.WorldToViewportPoint(bounds.max);
+            Assert.That(min.z, Is.GreaterThan(0f), context);
+            Assert.That((min.x + max.x) * .5f, Is.EqualTo(start ? 0f : 1f).Within(.005f), context + " center at screen edge");
+            Assert.That(start ? max.x : min.x, Is.InRange(.005f, .995f), context + " inside edge");
+            Assert.That(min.y, Is.LessThan(1f), context);
+            Assert.That(max.y, Is.GreaterThan(0f), context);
+            Assert.That(camera.WorldToViewportPoint(player.transform.position).x, Is.InRange(.02f, .98f), context + " player stays in frame");
         }
 
         private static void AssertLensAndHeight(Camera camera, float targetY, Rect limits, float authoredLens, float minimumSpan)

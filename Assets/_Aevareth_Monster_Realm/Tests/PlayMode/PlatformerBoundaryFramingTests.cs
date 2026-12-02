@@ -65,19 +65,21 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator BothBoundariesFrameFullyAndReleaseWithoutChangingTheLensOrHeight()
+        public IEnumerator AuthoredCameraBoundsShowHalfOfEachBlockerAndReleaseToOrdinaryFollow()
         {
             Set("_startBoundaryArtwork", _start); Set("_endBoundaryArtwork", _end);
+            _start.transform.localScale = _end.transform.localScale = new Vector3(6f, 4f, 1f);
+            Set("_bounds", new Rect(_start.bounds.center.x, -12f, _end.bounds.center.x - _start.bounds.center.x, 24f));
             foreach (float aspect in new[] { 9f / 16f, 9f / 20f, 9f / 24f, 3f / 4f })
             {
                 _camera.aspect = aspect;
-                _player.position = new Vector3(-7.1f, 0f);
+                _player.position = new Vector3(-5.6f, 0f);
                 _follow.SnapToTarget();
-                AssertFramed(_start);
+                AssertHalfFramed(_start, true);
                 Assert.That(_camera.transform.position.x, Is.LessThan(_player.position.x + .5f));
-                _player.position = new Vector3(7.1f, 0f);
+                _player.position = new Vector3(5.6f, 0f);
                 _follow.SnapToTarget();
-                AssertFramed(_end);
+                AssertHalfFramed(_end, false);
                 _player.position = Vector3.zero;
                 _follow.SnapToTarget(); yield return null;
                 Assert.That(_camera.transform.position.x, Is.EqualTo(.5f).Within(.001f), "Following resumes away from either end.");
@@ -116,13 +118,13 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(field, Is.Not.Null, name); field.SetValue(_follow, value);
         }
 
-        private void AssertFramed(SpriteRenderer artwork)
+        private void AssertHalfFramed(SpriteRenderer artwork, bool start)
         {
             Bounds bounds = artwork.bounds;
             float min = _camera.WorldToViewportPoint(bounds.min).x;
             float max = _camera.WorldToViewportPoint(bounds.max).x;
-            Assert.That(min, Is.GreaterThanOrEqualTo(.02f));
-            Assert.That(max, Is.LessThanOrEqualTo(.98f));
+            Assert.That((min + max) * .5f, Is.EqualTo(start ? 0f : 1f).Within(.001f));
+            Assert.That(start ? max : min, Is.InRange(.02f, .98f));
             Vector3 player = _camera.WorldToViewportPoint(_player.position);
             Assert.That(player.x, Is.InRange(0f, 1f));
             AssertLensAndHeight();
