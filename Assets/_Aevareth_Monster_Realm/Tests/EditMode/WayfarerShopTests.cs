@@ -68,9 +68,9 @@ namespace Aevareth.Tests.EditMode
                 view.ConfirmPurchase();
                 Assert.That(File.ReadAllText(path), Is.EqualTo(saved));
                 Assert.That(view.CancelSelection(), Is.True);
-                Assert.That(modal.activeSelf, Is.True, "Cancel confirmation returns to the selection.");
-                Assert.That(view.CancelSelection(), Is.True);
-                Assert.That(modal.activeSelf, Is.False);
+                Assert.That(modal.activeSelf, Is.False, "The unified shop closes its single sheet.");
+                Assert.That(view.CancelSelection(), Is.False);
+                view.ConfirmPurchase();
                 Assert.That(File.ReadAllText(path), Is.EqualTo(saved));
             }
             finally { Object.DestroyImmediate(instance); Directory.Delete(folder, true); }
