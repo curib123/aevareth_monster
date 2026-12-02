@@ -199,6 +199,76 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
+        [Test]
+        public void AcceptedTerraGuardianKeepsItsOriginalStatsWhileFreshBattlesUseTheSavedBudget()
+        {
+            ValidationSession.RequireSafeStorage();
+            const string data = "Assets/_Aevareth_Monster_Realm/Data/Adventure/";
+            var authored = AssetDatabase.LoadAssetAtPath<MapDefinition>(data + "Maps/terra-crown-badlands.asset");
+            var guardian = authored.Nodes.Single(node => node.Id == authored.GuardianChallengeNodeId);
+            var budget = authored.ChallengeBudgets.Single(row => row.NodeId == guardian.Id);
+            Assert.That((budget.HpPercent, budget.OffencePercent, budget.DefencePercent), Is.EqualTo((85, 85, 90)));
+            Assert.That(guardian.TryGetTrainerTeam(out var team, out string error), Is.True, error);
+            Assert.That(team.Length, Is.EqualTo(1));
+            Assert.That((team[0].Monster.Id, team[0].Level), Is.EqualTo(("shalecrest", 16)));
+            var savedStats = GameBalance.Current.EnemyStats(authored, guardian, team[0].Monster, team[0].Level);
+            Assert.That((savedStats.MaxHp, savedStats.Offence, savedStats.Defence), Is.EqualTo((127, 21, 15)));
+
+            var starter = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(data + "Monsters/aquafin.asset");
+            var catalog = new[] { starter, team[0].Monster };
+            var map = UnityEngine.ScriptableObject.CreateInstance<MapDefinition>();
+            string directory = JourneySavePaths.IsTestSession ? JourneySavePaths.DirectoryPath : Path.GetTempPath();
+            Directory.CreateDirectory(directory);
+            string path = Path.Combine(directory, "aevareth-terra-budget-" + Guid.NewGuid().ToString("N") + ".json");
+            try
+            {
+                var node = new MapNodeDefinition { Id = guardian.Id, Trigger = guardian.Trigger, Level = guardian.Level,
+                    TrainerMonster = guardian.TrainerMonster, Strategy = guardian.Strategy, DifficultyTier = guardian.DifficultyTier };
+                map.Id = authored.Id;
+                map.GuardianChallengeNodeId = node.Id;
+                map.Nodes = new[] { node };
+                File.WriteAllText(path, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"skillSeed\":7," +
+                    "\"monsterExperience\":[{\"monsterId\":\"aquafin\",\"experience\":" + MonsterGrowth.ExperienceForLevel(13) + "}]}");
+                var previous = new WorldSession(path);
+                previous.SelectMap(map);
+                Assert.That(previous.VisitNode(map, node.Id, 7), Is.EqualTo(NodeVisitResult.Battle), previous.LastError);
+                var accepted = previous.CreateBattle(starter.Id, catalog, 7);
+                Assert.That(accepted.PlayerLevel, Is.EqualTo(13));
+                Assert.That((accepted.EnemyMaxHp, accepted.EnemyAttack, accepted.EnemyDefence), Is.EqualTo((150, 25, 17)));
+                Assert.That(previous.TryUseBattleSkill(accepted, 0), Is.True, previous.LastError);
+                Assert.That(accepted.IsOver, Is.False);
+                Assert.That(accepted.TurnNumber, Is.EqualTo(1));
+                Assert.That(accepted.EnemyHp, Is.LessThan(150));
+                byte[] checkpoint = File.ReadAllBytes(path);
+
+                map.ChallengeBudgets = new[] { budget };
+                var loaded = new WorldSession(path);
+                Assert.That(loaded.TryResumeItemBattle(new[] { map }, catalog, starter.Id), Is.True, loaded.LastError);
+                var resumed = loaded.CreateBattle(starter.Id, catalog, 99);
+                Assert.That(resumed.EnemyMaxHp, Is.EqualTo(150));
+                Assert.That(resumed.EnemyHp, Is.EqualTo(accepted.EnemyHp));
+                Assert.That(resumed.EnemyAttack, Is.EqualTo(accepted.EnemyAttack));
+                Assert.That(resumed.EnemyDefence, Is.EqualTo(accepted.EnemyDefence));
+                Assert.That(resumed.EnemySkillSeed, Is.EqualTo(accepted.EnemySkillSeed));
+                Assert.That(resumed.EnemyIntent, Is.EqualTo(accepted.EnemyIntent));
+                Assert.That(resumed.TurnNumber, Is.EqualTo(accepted.TurnNumber));
+                Assert.That(resumed.GetSkillUses(0), Is.EqualTo(accepted.GetSkillUses(0)));
+                Assert.That(File.ReadAllBytes(path), Is.EqualTo(checkpoint));
+
+                Assert.That(loaded.TryBattleRetreat(resumed), Is.True, loaded.LastError);
+                Assert.That(loaded.VisitNode(map, node.Id, 7), Is.EqualTo(NodeVisitResult.Battle), loaded.LastError);
+                var fresh = loaded.CreateBattle(starter.Id, catalog, 7);
+                Assert.That((fresh.EnemyMaxHp, fresh.EnemyAttack, fresh.EnemyDefence), Is.EqualTo((127, 21, 15)));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(map);
+                foreach (string suffix in new[] { string.Empty, ".battle-backup", ".recovery-backup",
+                    ".backup-autosave-1", ".backup-autosave-2", ".backup-autosave-3" })
+                    File.Delete(path + suffix);
+            }
+        }
+
         [TestCase("leafkit")] [TestCase("aquafin")] [TestCase("flampio")]
         public void EachStarterCanUseItsOnlyOpeningSkill(string id)
         {

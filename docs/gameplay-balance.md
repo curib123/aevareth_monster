@@ -281,6 +281,11 @@ equipment, earned coins and healing from the current route. The results are limi
 histories and close at Tideglass. The receipt is
 `Logs/BetaReadiness-20261202/terra-guardian-catalog-data/terra-guardian-budget-pilot.json`.
 
+The saved map now uses 85/85/90 for new Terra Guardian fights. An explicit Editor operation added one budget row.
+The map's other serialized data and its GUID matched the original. A native compatibility test played a turn,
+reopened an accepted Guardian fight at its original 150 HP, 25 offence and 17 defence, then started a fresh 127/21/15
+fight. The test also checked the original seed, turns, remaining card uses and accepted save bytes.
+
 ### Psionic Crystal Nexus
 
 The original Psionic Crystal Nexus diagnostic recorded 1,024 battles in `Logs/BetaReadiness-20261202/edit-candidate-route.xml`.
