@@ -2,11 +2,12 @@
 
 Both ends of each registered exploration course use a matched pair of
 blockers. The pair reuses the course's existing terrain artwork, including
-Verdant's thorn vines and the terrain inherited by the Convergence worlds.
+Verdant's dense green foliage and the terrain inherited by the Convergence worlds.
 
 ## Layout and behavior
 
 - Fit the same sprite uniformly inside a 7.2-unit width and an 8.4-unit height.
+  Verdant's broader foliage uses up to 8.2 units of width.
   The east copy mirrors the west. Each visible base sits at its local ground
   height, and each wall's horizontal span follows the visible artwork.
 - Keep the west wall's inner face at the existing entry. Seat the east
@@ -33,7 +34,8 @@ overrides, rather than copied from those audited coordinates.
 `PlatformerWorldSceneAuthoring.AuthorCampaignBoundaries` is an explicit, narrow
 operation. Run it in a closed, clean batch Editor with a fresh
 `AEVARETH_TEST_SESSION` token. It reads the registered course list from the
-Atlas and updates the saved prefabs and scene overrides.
+Atlas and updates the saved prefabs and scene overrides. Set
+`AEVARETH_AUTHOR_WORLD` to a single registered world ID for a scoped update.
 
 Use the installed Unity version and project path from
 [claude-unity-setup.md](claude-unity-setup.md):

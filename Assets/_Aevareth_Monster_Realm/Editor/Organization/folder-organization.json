@@ -1,6 +1,13 @@
 {
   "obsolete": [
     {
+      "asset": "Art/Worlds/Platformer/Star/star-blight-vines.png",
+      "guid": "a710e6b77cac179418d15f19d23185d2",
+      "replacement": "Art/Worlds/Platformer/Adventure/verdant-reach.png",
+      "reason": "Verdant Reach's foliage replaces the blight vines at both course boundaries.",
+      "retainedFor": "Keep the original sprite and GUID while archived Star and Verdant course versions can still be restored."
+    },
+    {
       "asset": "Runtime/UI/Advertising/AdsTestPanel.cs",
       "guid": "27b3c6c5353b94845917c150bbce2482",
       "replacement": "Runtime/Core/Advertising/AdvertisingService.cs",

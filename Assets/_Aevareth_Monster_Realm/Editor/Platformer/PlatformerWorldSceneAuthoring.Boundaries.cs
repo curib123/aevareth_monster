@@ -16,6 +16,7 @@ namespace Aevareth.Editor
         internal const string EndBoundaryArtworkName = "End Boundary Artwork";
         private const float BoundaryClearance = .2f;
         private const float BoundaryArtworkWidth = 7.2f, BoundaryArtworkHeight = 8.4f;
+        private const float VerdantBoundaryArtworkWidth = 8.2f;
 
         [MenuItem("Tools/Aevareth/Platformer/Author Campaign Boundaries")]
         public static void AuthorCampaignBoundaries()
@@ -24,6 +25,12 @@ namespace Aevareth.Editor
             RequireBoundary(Application.isBatchMode && JourneySavePaths.IsTestSession,
                 "Use a closed batch Editor with an isolated AEVARETH_TEST_SESSION.");
             var courses = PlatformerWayfarerGuideAuthoring.ReadRegisteredCourses();
+            string selectedWorld = Environment.GetEnvironmentVariable("AEVARETH_AUTHOR_WORLD");
+            if (!string.IsNullOrWhiteSpace(selectedWorld))
+            {
+                courses = courses.Where(course => course.World == selectedWorld.Trim()).ToArray();
+                RequireBoundary(courses.Length == 1, "AEVARETH_AUTHOR_WORLD must select one registered course.");
+            }
             int prefabsChanged = 0, scenesChanged = 0;
 
             // Validate the complete operation in disposable contents before saving any asset.
@@ -157,12 +164,16 @@ namespace Aevareth.Editor
 
             var start = FindBoundaryArtwork(west, StartBoundaryArtworkName);
             var end = FindBoundaryArtwork(east, EndBoundaryArtworkName);
-            Sprite sprite = start != null ? start.sprite : BoundaryStartSprite(id);
+            bool verdant = id == "verdant-reach";
+            Sprite sprite = start != null && !(verdant && start.sprite.name == "star-blight-vines")
+                ? start.sprite : BoundaryStartSprite(id);
             Bounds opaque = DiscoveryVisibleGeometry(sprite);
             RequireBoundary(opaque.size.x > 0f && opaque.size.y > 0f && FiniteBoundary(wallTop), "Finished visible boundary artwork is required for " + id);
 
             bool changed = false;
-            float scale = Mathf.Min(BoundaryArtworkHeight / opaque.size.y, BoundaryArtworkWidth / opaque.size.x);
+            // Verdant's wider foliage needs a little more room to match the other blockers' height.
+            float width = verdant ? VerdantBoundaryArtworkWidth : BoundaryArtworkWidth;
+            float scale = Mathf.Min(BoundaryArtworkHeight / opaque.size.y, width / opaque.size.x);
             start = FitBoundaryArtwork(start, west, StartBoundaryArtworkName, start != null ? start : passageArt, sprite,
                 start != null && start.flipX, scale, innerWest, startGround, true, ref changed);
             end = FitBoundaryArtwork(end, east, EndBoundaryArtworkName, start, sprite,
@@ -210,7 +221,8 @@ namespace Aevareth.Editor
         private static Sprite BoundaryStartSprite(string id)
         {
             string folder = CampaignRoot + "Art/Worlds/Platformer/";
-            var sprites = id == "verdant-reach" ? AssetDatabase.LoadAllAssetsAtPath(folder + "Star/star-blight-vines.png").OfType<Sprite>().ToArray() :
+            var sprites = id == "verdant-reach" ? AssetDatabase.LoadAllAssetsAtPath(folder + "Adventure/verdant-reach.png").OfType<Sprite>()
+                    .Where(sprite => sprite.name == "Discovery").ToArray() :
                 AssetDatabase.LoadAllAssetsAtPath(folder + BoundaryMap(id).DisplayName + "/" + id + "-kit.png").OfType<Sprite>()
                     .Where(sprite => sprite.name == "Terrain").ToArray();
             RequireBoundary(sprites.Length == 1, "Import the retained start boundary sprite for " + id);

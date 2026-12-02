@@ -26,7 +26,7 @@ namespace Aevareth.Tests.EditMode
             {
                 var course = Course(scene);
                 var forward = Forward(course, worldId);
-                RequireAuthored(course, forward);
+                RequireAuthored(course, forward, worldId);
                 course.gameObject.SetActive(true);
                 var west = Wall(course, "West Boundary");
                 var east = Wall(course, "East Boundary");
@@ -81,7 +81,7 @@ namespace Aevareth.Tests.EditMode
             {
                 var course = Course(scene);
                 var forward = Forward(course, worldId);
-                RequireAuthored(course, forward);
+                RequireAuthored(course, forward, worldId);
                 var camera = course.CourseCamera;
                 var follow = camera.GetComponent<PlatformerCamera>();
                 float authoredLens = camera.orthographicSize;
@@ -204,7 +204,7 @@ namespace Aevareth.Tests.EditMode
             player.transform.position = position;
         }
 
-        private static void RequireAuthored(PlatformerAdventureView course, PlatformerStoryPoint forward)
+        private static void RequireAuthored(PlatformerAdventureView course, PlatformerStoryPoint forward, string worldId)
         {
             var follow = course.CourseCamera.GetComponent<PlatformerCamera>();
             var start = Read<SpriteRenderer>(follow, "_startBoundaryArtwork");
@@ -214,6 +214,9 @@ namespace Aevareth.Tests.EditMode
             Assert.That(end, Is.Not.SameAs(Read<SpriteRenderer>(forward, "_tapArtwork")));
             Assert.That(start.sprite, Is.Not.Null);
             Assert.That(end.sprite, Is.SameAs(start.sprite));
+            bool verdant = worldId == "verdant-reach";
+            if (verdant)
+                Assert.That(AssetDatabase.GetAssetPath(start.sprite), Is.EqualTo(Root + "Art/Worlds/Platformer/Adventure/verdant-reach.png"));
             Assert.That(end.flipX, Is.EqualTo(!start.flipX));
             Assert.That(end.color, Is.EqualTo(start.color));
             var startVisible = ArtworkBounds(start);
@@ -225,8 +228,9 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(art.transform.parent, Is.SameAs(wall.transform));
                 Assert.That(art.enabled && wall.enabled && !wall.isTrigger, Is.True);
                 Assert.That(visible.size.y, Is.InRange(6f, 8.401f), art.name);
-                Assert.That(visible.size.x, Is.LessThanOrEqualTo(7.201f), art.name);
-                Assert.That(Mathf.Max(visible.size.x / 7.2f, visible.size.y / 8.4f), Is.EqualTo(1f).Within(.001f), art.name);
+                float width = verdant ? 8.2f : 7.2f;
+                Assert.That(visible.size.x, Is.LessThanOrEqualTo(width + .001f), art.name);
+                Assert.That(Mathf.Max(visible.size.x / width, visible.size.y / 8.4f), Is.EqualTo(1f).Within(.001f), art.name);
                 Bounds solid = ColliderBounds(wall);
                 Assert.That(solid.min.x, Is.EqualTo(visible.min.x).Within(.001f), art.name);
                 Assert.That(solid.max.x, Is.EqualTo(visible.max.x).Within(.001f), art.name);

@@ -17956,11 +17956,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7941502590282359364, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
       propertyPath: _bounds.x
-      value: -190.00397
+      value: -190.5
       objectReference: {fileID: 0}
     - target: {fileID: 7941502590282359364, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
       propertyPath: _bounds.width
-      value: 338.57654
+      value: 339.5686
       objectReference: {fileID: 0}
     - target: {fileID: 7941502590282359364, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
       propertyPath: _endBoundaryArtwork
