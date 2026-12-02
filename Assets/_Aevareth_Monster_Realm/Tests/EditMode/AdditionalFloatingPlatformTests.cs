@@ -27,8 +27,18 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(trails.childCount, Is.EqualTo(8));
                 Assert.That(trails.GetComponentsInChildren<BoxCollider2D>(true).Length, Is.EqualTo(46));
                 var measured = PlatformerWorldArtImport.ReadAdditionalLayout(worldId);
-                var anchors = view.GetComponentsInChildren<PlatformerStoryPoint>(true).Select(point =>
-                    (Transform)new SerializedObject(point).FindProperty("_checkpoint").objectReferenceValue).ToArray();
+                var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
+                var passageIds = map.Nodes.Where(node => !node.IsRetired && (node.Trigger == NodeTrigger.Portal ||
+                    node.Id == "arrival" || node.Id == "passage-next-landing" || node.Id == "passage-back-landing" ||
+                    node.Id == map.CampaignCompletionNodeId)).Select(node => node.Id).ToArray();
+                Assert.That(passageIds, Has.Length.GreaterThanOrEqualTo(4));
+                var anchors = passageIds.SelectMany(id =>
+                {
+                    var fields = new SerializedObject(points.Single(point => point.Matches(worldId, id)));
+                    var checkpoint = (Transform)fields.FindProperty("_checkpoint").objectReferenceValue;
+                    Assert.That(checkpoint, Is.Not.Null, worldId + "/" + id);
+                    return new[] { checkpoint, (Transform)fields.FindProperty("_entry").objectReferenceValue };
+                }).Where(anchor => anchor != null).Distinct().ToArray();
                 foreach (Transform trail in trails)
                 {
                     var steps = trail.GetComponentsInChildren<BoxCollider2D>(true).OrderBy(step => step.transform.position.x).ToArray();
