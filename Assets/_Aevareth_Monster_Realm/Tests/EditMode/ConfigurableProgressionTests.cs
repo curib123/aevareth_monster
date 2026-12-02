@@ -78,6 +78,31 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_rules.IsValid, Is.False);
         }
 
+        [TestCase(NodeTrigger.Npc, 1, 55, 0)]
+        [TestCase(NodeTrigger.Wild, 0, 55, 0)]
+        [TestCase(NodeTrigger.Trainer, 1, -1, 0)]
+        [TestCase(NodeTrigger.Boss, 1, 90, -1)]
+        public void RejectsInvalidPostgameObjectivesThroughTheBalanceEntryPoint(NodeTrigger trigger, int count, int coins, int crystals)
+        {
+            var valid = _rules.PostgameObjectiveRotation[0];
+            _rules.PostgameObjectiveRotation = new[] { valid, new PostgameObjective(trigger, count, coins, crystals) };
+            Assert.That(_rules.IsValid, Is.False);
+            Assert.Throws<InvalidOperationException>(() => _ = GameBalance.Current);
+        }
+
+        [Test]
+        public void CurrentPostgameRotationValidatesAndCanBeDisabledWithAnEmptyRotation()
+        {
+            var authored = Resources.Load<GameBalance>(GameBalance.ResourcePath);
+            Assert.That(authored, Is.Not.Null);
+            Assert.That(authored.IsValid, Is.True);
+            Assert.That(_rules.PostgameObjectiveRotation, Is.Not.Empty);
+            _rules.PostgameObjectiveRotation = Array.Empty<PostgameObjective>();
+            Assert.That(GameBalance.Current, Is.SameAs(_rules));
+            _rules.PostgameObjectiveRotation = null;
+            Assert.That(GameBalance.Current, Is.SameAs(_rules));
+        }
+
         [Test]
         public void RejectsInvalidCourseCurvesThroughTheBalanceEntryPoint()
         {

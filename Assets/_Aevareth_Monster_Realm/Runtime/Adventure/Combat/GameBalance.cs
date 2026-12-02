@@ -217,7 +217,8 @@ namespace Aevareth.Adventure
             WorldCompletionCrystalReward>=0&&WorldCompletionCrystalReward<=1000&&
             EvolutionTwo>=2&&EvolutionThree>EvolutionTwo&&EvolutionThree<=MonsterGrowth.MaxLevel&&TrainingBonusLevelOne>20&&TrainingBonusLevelTwo>TrainingBonusLevelOne&&TrainingBonusLevelTwo<=100&&
             ValidWildEvolutionWeights(WildEvolutionStageWeights)&&ValidCourseRules()&&ValidPostgameLevelBands()&&PostgameInvasionCycles>=0&&
-            PostgameCoinsPerDifficultyTier>=0&&PostgameCoinsPerDifficultyTier<=100;
+            PostgameCoinsPerDifficultyTier>=0&&PostgameCoinsPerDifficultyTier<=100&&
+            (PostgameObjectiveRotation==null||Array.TrueForAll(PostgameObjectiveRotation,objective=>objective.IsValid));
 
         private bool ValidCourseRules()
         {
