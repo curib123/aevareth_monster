@@ -27,6 +27,9 @@ namespace Aevareth.UI
         private PlatformerAdventureView _activeCourse;
         private readonly Dictionary<string, PlatformerAdventureView> _loadedCourses = new Dictionary<string, PlatformerAdventureView>(StringComparer.Ordinal);
         private readonly HashSet<string> _loadingCourses = new HashSet<string>(StringComparer.Ordinal);
+        /// <summary>The active course and the one just left stay loaded, so a step back through a passage is instant.</summary>
+        private const int ResidentCourseLimit = 2;
+        private readonly List<string> _recentCourses = new List<string>();
         private MapNodeDefinition _passageInTransit;
         private PortalTransitionPresenter _portal;
 
@@ -383,6 +386,32 @@ namespace Aevareth.UI
             canvas.sortingOrder = Mathf.Max(canvas.sortingOrder, _platformerCanvasSortingOrder);
             _activeCourse.Bind(this);
             _activeCourse.gameObject.SetActive(true);
+            TrimLoadedCourses();
+        }
+
+        /// <summary>
+        /// Every visited course stays in memory otherwise, so a long journey across many worlds would hold them all. Keeps the active
+        /// course, the one just left and the destination of a passage in progress; destroys the rest and releases their assets.
+        /// </summary>
+        private void TrimLoadedCourses()
+        {
+            if (_currentMap == null) return;
+            _recentCourses.Remove(_currentMap.Id);
+            _recentCourses.Insert(0, _currentMap.Id);
+            if (_recentCourses.Count > ResidentCourseLimit) _recentCourses.RemoveRange(ResidentCourseLimit, _recentCourses.Count - ResidentCourseLimit);
+            string arriving = _passageInTransit != null ? PassageDestination(_passageInTransit)?.Id : null;
+            bool released = false;
+            foreach (string id in new List<string>(_loadedCourses.Keys))
+            {
+                if (id == arriving || _recentCourses.Contains(id)) continue;
+                var course = _loadedCourses[id];
+                _loadedCourses.Remove(id);
+                if (course == null) continue;
+                if (course == _verdantCourse) _verdantCourse = null;
+                if (Application.isPlaying) Destroy(course.gameObject); else DestroyImmediate(course.gameObject);
+                released = true;
+            }
+            if (released && Application.isPlaying) Resources.UnloadUnusedAssets();
         }
 
         private void SuspendPlatformerCourse()
