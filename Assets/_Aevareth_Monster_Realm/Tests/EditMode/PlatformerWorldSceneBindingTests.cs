@@ -14,6 +14,7 @@ namespace Aevareth.Tests.EditMode
     {
         private const string AtlasPath = "Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity";
         private static readonly string[] WorldIds = Aevareth.Editor.PlatformerCourseAudit.WorldIds;
+        private static readonly string[] CampaignWorldIds = WorldIds.Where(id => id != "aevareth-origin-realm").ToArray();
 
         [TestCase("Tideglass Coast", 116, 169)]
         [TestCase("Stormforge Reach", 120, 201)]
@@ -206,6 +207,39 @@ namespace Aevareth.Tests.EditMode
                         Assert.That(player.position, Is.EqualTo((Vector2)checkpoint.position), context);
                     }
                     Assert.That(view.SupportsLocation(worldId, "future-unauthored-checkpoint"), Is.False, path);
+                }
+                finally { EditorSceneManager.ClosePreviewScene(scene); }
+            }
+            finally { EditorSceneManager.ClosePreviewScene(atlas); }
+        }
+
+        [TestCaseSource(nameof(CampaignWorldIds))]
+        public void GuardianCourseArtShowsTheFormItsBattleUses(string worldId)
+        {
+            var atlas = EditorSceneManager.OpenPreviewScene(AtlasPath);
+            try
+            {
+                var owner = atlas.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<WorldMapScreen>(true)).Single();
+                var entry = CourseEntry(owner, worldId);
+                var map = (MapDefinition)entry.FindPropertyRelative("Map").objectReferenceValue;
+                var guardian = map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId);
+                Assert.That(guardian.TryGetTrainerTeam(out var team, out string error), Is.True, worldId + ": " + error);
+                int battleStage = team[0].Monster.ResolveEvolutionStage(team[0].Level, team[0].Stage);
+                var scene = EditorSceneManager.OpenPreviewScene(entry.FindPropertyRelative("ScenePath").stringValue);
+                try
+                {
+                    var view = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                    var actors = new SerializedObject(view.GetComponents<PlatformerStoryPresentation>().Single()).FindProperty("_actors");
+                    var visual = (GameObject)Enumerable.Range(0, actors.arraySize).Select(i => actors.GetArrayElementAtIndex(i))
+                        .Single(value => value.FindPropertyRelative("LocationId").stringValue == map.GuardianChallengeNodeId)
+                        .FindPropertyRelative("Visual").objectReferenceValue;
+                    var sizing = MonsterStageSizing.Load();
+                    var bodies = visual.GetComponentsInChildren<SpriteRenderer>(true)
+                        .Where(renderer => renderer.sprite != null && sizing.TryGetForm(renderer.sprite, out _, out _)).ToArray();
+                    Assert.That(bodies, Has.Length.EqualTo(1), worldId + " Guardian shows one monster body.");
+                    sizing.TryGetForm(bodies[0].sprite, out var shown, out int shownStage);
+                    Assert.That(shown.Id, Is.EqualTo(team[0].Monster.Id), worldId);
+                    Assert.That(shownStage, Is.EqualTo(battleStage), worldId + " Guardian course art must match its battle form.");
                 }
                 finally { EditorSceneManager.ClosePreviewScene(scene); }
             }

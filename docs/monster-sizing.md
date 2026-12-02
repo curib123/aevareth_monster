@@ -76,6 +76,15 @@ checks. The author keeps existing terrain, colliders, triggers, checkpoints,
 sprites and IDs. It raises existing location captions when the larger monster
 would obscure them.
 
+A campaign Guardian's course art must show the form its battle resolves: the team
+lead at its level, which cannot exceed the level-derived stage. After changing a
+Guardian's level, lead or form, run **Tools / Aevareth / Monsters / Align Guardian
+Course Art** in a closed batch Editor with a fresh `AEVARETH_TEST_SESSION`. It
+swaps and re-fits only mismatched Guardian visuals in their course prefabs, so
+worlds that already match stay byte for byte unchanged, and scenes inherit the
+result. `PlatformerWorldSceneBindingTests.GuardianCourseArtShowsTheFormItsBattleUses`
+checks all 24 campaign worlds.
+
 ## Earlier validation and preview tools
 
 These receipts precede the 1.00?, 1.50? and 2.25? standard. The older runs

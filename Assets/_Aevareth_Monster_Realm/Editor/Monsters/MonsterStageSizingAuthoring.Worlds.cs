@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using Aevareth.Adventure;
+using Aevareth.Core;
 using Aevareth.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -22,11 +23,8 @@ namespace Aevareth.Editor
             var paths = RealmAdventureCatalog.Load().Worlds.Select(map =>
             {
                 if (map == null) throw new InvalidOperationException("Missing canonical course map.");
-                string id = map.Id;
-                bool original = RealmAdventureContent.WorldIds.Contains(id);
-                string name = id == "verdant-reach" ? "VerdantCourse" : id == "tideglass-coast" ?
-                    "TideglassPlaceholder" : map.DisplayName.Replace(" ", "") + "Course";
-                string path = original ? Root + "Prefabs/" + name + ".prefab" : PlatformerWorldSceneAuthoring.WildHabitatPrefabPath(id);
+                bool original = RealmAdventureContent.WorldIds.Contains(map.Id);
+                string path = CoursePrefabPath(map);
                 var asset = AssetDatabase.LoadAssetAtPath<GameObject>(path);
                 if (asset == null || asset.GetComponent<PlatformerAdventureView>() == null || EditorUtility.IsDirty(asset))
                     throw new InvalidOperationException("Preserve the missing, incomplete or dirty course: " + path);
@@ -47,20 +45,7 @@ namespace Aevareth.Editor
                     changed = FitWorldCourse(course, policy);
                     if (entry.Original) changed += AuthorWorldCamera(course, policy) + AuthorWorldFarCoverage(course);
                     if (changed == 0) continue;
-                    string original = File.ReadAllText(path);
-                    if (PrefabUtility.SaveAsPrefabAsset(course, path) == null)
-                        throw new InvalidOperationException("Could not save monster presentation in " + path);
-                    try
-                    {
-                        string merged = MonsterCanonicalSpriteAuthoring.MergeAuthoredFields(original, File.ReadAllText(path),
-                            "m_LocalScale", "m_LocalPosition", "_minimumHorizontalHalfSpan", "_offset");
-                        File.WriteAllText(path, merged);
-                    }
-                    catch
-                    {
-                        File.WriteAllText(path, original);
-                        throw;
-                    }
+                    SaveCoursePrefab(course, path, "m_LocalScale", "m_LocalPosition", "_minimumHorizontalHalfSpan", "_offset");
                 }
                 finally { PrefabUtility.UnloadPrefabContents(course); }
                 AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
@@ -81,6 +66,70 @@ namespace Aevareth.Editor
             }
             finally { EditorSceneManager.CloseScene(scene, true); }
             return changes;
+        }
+
+        private static string CoursePrefabPath(MapDefinition map)
+        {
+            string name = map.Id == "verdant-reach" ? "VerdantCourse" : map.Id == "tideglass-coast" ?
+                "TideglassPlaceholder" : map.DisplayName.Replace(" ", "") + "Course";
+            return RealmAdventureContent.WorldIds.Contains(map.Id) ? Root + "Prefabs/" + name + ".prefab" :
+                PlatformerWorldSceneAuthoring.WildHabitatPrefabPath(map.Id);
+        }
+
+        /// <summary>Saves an edited course template, keeping every authored field outside <paramref name="fields"/> byte for byte.</summary>
+        private static void SaveCoursePrefab(GameObject course, string path, params string[] fields)
+        {
+            string original = File.ReadAllText(path);
+            if (PrefabUtility.SaveAsPrefabAsset(course, path) == null)
+                throw new InvalidOperationException("Could not save monster presentation in " + path);
+            try { File.WriteAllText(path, MonsterCanonicalSpriteAuthoring.MergeAuthoredFields(original, File.ReadAllText(path), fields)); }
+            catch
+            {
+                File.WriteAllText(path, original);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Re-fits each campaign Guardian's course artwork to the form its battle resolves (the team lead at its level), so
+        /// exploration and battle show the same creature. Run it again after changing a Guardian's level, lead or form.
+        /// </summary>
+        [MenuItem("Tools/Aevareth/Monsters/Align Guardian Course Art")]
+        public static void AlignGuardianCourseArt()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            var policy = AssetDatabase.LoadAssetAtPath<MonsterStageSizing>(PolicyPath);
+            if (policy == null) throw new InvalidOperationException("Missing saved monster sizing policy.");
+            int aligned = 0;
+            foreach (var map in RealmAdventureCatalog.Load().Worlds.Where(world => world != null && !world.IsEndless))
+            {
+                var guardian = map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId);
+                if (!guardian.TryGetTrainerTeam(out var team, out string error))
+                    throw new InvalidOperationException(map.Id + ": " + error);
+                var lead = team[0];
+                int stage = lead.Monster.ResolveEvolutionStage(lead.Level, lead.Stage);
+                string path = CoursePrefabPath(map);
+                var course = PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    var visual = course.transform.Find("Course Visual - " + map.GuardianChallengeNodeId);
+                    if (visual == null) throw new InvalidOperationException("Preserve the missing Guardian course visual: " + path);
+                    var body = visual.GetComponentsInChildren<SpriteRenderer>(true)
+                        .Single(renderer => renderer.sprite != null && policy.TryGetForm(renderer.sprite, out _, out _));
+                    policy.TryGetForm(body.sprite, out var shown, out int shownStage);
+                    if (shown == lead.Monster && shownStage == stage) continue;
+                    UpdateWorldEncounterSprite(visual.gameObject, lead.Monster.GetFrontForStage(stage), policy);
+                    SaveCoursePrefab(course, path, "m_Sprite", "m_LocalScale", "m_LocalPosition");
+                }
+                finally { PrefabUtility.UnloadPrefabContents(course); }
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+                Debug.Log("GUARDIAN_COURSE_ART_ALIGNED " + map.Id + " stage " + stage);
+                aligned++;
+            }
+            AssetDatabase.SaveAssets();
+            Debug.Log("GUARDIAN_COURSE_ART_DONE aligned=" + aligned);
         }
 
         private static int AuthorWorldCamera(GameObject course, MonsterStageSizing policy)
