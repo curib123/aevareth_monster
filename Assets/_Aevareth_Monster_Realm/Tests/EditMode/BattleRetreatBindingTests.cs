@@ -24,16 +24,29 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(modal, Is.Not.Null);
                 Assert.That(modal.activeSelf, Is.False);
                 Assert.That(modal.transform.parent, Is.SameAs(screen.transform));
-                Assert.That(modal.transform.GetSiblingIndex(), Is.EqualTo(screen.transform.childCount - 1));
+                var coverage = (RectTransform)modal.transform;
+                Assert.That(coverage.anchorMin, Is.EqualTo(Vector2.zero));
+                Assert.That(coverage.anchorMax, Is.EqualTo(Vector2.one));
+                Assert.That(coverage.offsetMin, Is.EqualTo(Vector2.zero));
+                Assert.That(coverage.offsetMax, Is.EqualTo(Vector2.zero));
+                var rootCanvas = screen.GetComponent<Canvas>();
+                var modalCanvas = modal.GetComponent<Canvas>();
+                Assert.That(modalCanvas, Is.Not.Null);
+                Assert.That(modalCanvas.overrideSorting, Is.True);
+                Assert.That(modalCanvas.sortingOrder, Is.GreaterThan(rootCanvas.sortingOrder));
+                Assert.That(modal.GetComponent<GraphicRaycaster>(), Is.Not.Null);
                 Assert.That(modal.GetComponent<Image>().raycastTarget, Is.True);
                 Assert.That(modal.GetComponent<Image>().color.a, Is.GreaterThan(0f));
                 Assert.That(yes, Is.Not.Null);
                 Assert.That(no, Is.Not.Null);
                 Assert.That(yes.transform.IsChildOf(modal.transform) && no.transform.IsChildOf(modal.transform), Is.True);
                 Assert.That(modal.GetComponentsInChildren<Text>(true).Any(text => text.text == "Are you sure you want to retreat?"), Is.True);
-                var result = (GameObject)fields.FindProperty("_resultPanel").objectReferenceValue;
-                Assert.That(screen.GetComponentsInChildren<Canvas>(true).Where(canvas => canvas != screen.GetComponent<Canvas>() && canvas.overrideSorting),
-                    Is.EquivalentTo(new[] { result.GetComponent<Canvas>() }));
+                foreach (string name in new[] { "Battle Party Sheet", "Battle Items Drawer" })
+                {
+                    var lower = screen.GetComponentsInChildren<Canvas>(true).Single(canvas => canvas.name == name);
+                    Assert.That(modalCanvas.sortingLayerID, Is.EqualTo(lower.sortingLayerID), name);
+                    Assert.That(modalCanvas.sortingOrder, Is.GreaterThan(lower.sortingOrder), name);
+                }
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }

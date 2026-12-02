@@ -80,16 +80,16 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void UsedMoveStaysReadyWhileItHasUsesLeft()
         {
-            BattleSkill buff = BattleSkills.ForElement(MapElement.Grass)[2];
+            BattleSkill buff = BattleSkills.Find("grass-grovebark-bulwark");
             BattleSkill second = BattleSkills.Find("grass-seed-lance");
             BattleState battle = Battle(new[] { buff, second });
-            battle.TryUseSkill(0);
-            battle.TryUseSkill(1);
+            Assert.That(battle.TryUseSkill(0), Is.True);
+            Assert.That(battle.TryUseSkill(1), Is.True);
             string reason = BattleSkillCardView.AvailabilityHint(battle, 0);
             Assert.That(reason, Is.EqualTo("Ready"), "Moves have no cooldown; only remaining uses gate them.");
             Assert.That(reason, Does.Not.Contain("EP"));
             Assert.That(battle.CanUseSkill(0), Is.True);
-            Assert.That(battle.GetSkillUses(0),Is.EqualTo(buff.MaxUses-1));
+            Assert.That(battle.GetSkillUses(0), Is.EqualTo(buff.MaxUses - 1));
         }
 
         [Test]
@@ -123,9 +123,10 @@ namespace Aevareth.Tests.EditMode
                 BattleSkill buff = BattleSkills.ForElement(MapElement.Fire)[2];
                 BattleSkill second = BattleSkills.Find("grass-seed-lance");
                 BattleState battle = Battle(new[] { buff, second, BattleSkills.ForElement(MapElement.Water)[0], BattleSkills.ForElement(MapElement.Grass)[1] }, MapElement.Fire);
-                battle.TryUseSkill(0);
-                battle.TryUseSkill(1);
+                Assert.That(battle.TryUseSkill(0), Is.True);
+                Assert.That(battle.TryUseSkill(1), Is.True);
                 int hp = battle.PlayerHp, enemyHp = battle.EnemyHp, turn = battle.TurnNumber;
+                var uses = Enumerable.Range(0, battle.Skills.Count).Select(battle.GetSkillUses).ToArray();
                 panel.Configure(battle, null, null);
                 BattleSkillCardView[] cards = panel.GetComponentsInChildren<BattleSkillCardView>(true);
                 Assert.That(cards, Has.Length.EqualTo(4));
@@ -143,7 +144,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(rune.sprite, Is.Not.Null, "Every equipped move needs its existing catalog rune.");
                     string aggregate = string.Join(" ", card.GetComponentsInChildren<Text>(true).Select(text => text.text));
                     Assert.That(aggregate, Does.Contain(battle.Skills[i].DisplayName));
-                    Assert.That(aggregate, Does.Contain(battle.GetSkillUses(i) + "/" + battle.Skills[i].MaxUses));
+                    Assert.That(aggregate, Does.Contain(uses[i] + "/" + battle.Skills[i].MaxUses));
                     Text availability = card.GetComponentsInChildren<Text>(true).Single(text => text.name == "SkillAvailability");
                     Assert.That(availability.color.a, Is.GreaterThanOrEqualTo(0.95f));
                     Assert.That(card.GetComponent<Button>().interactable, Is.EqualTo(battle.CanUseSkill(i)));
@@ -151,7 +152,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(battle.PlayerHp, Is.EqualTo(hp));
                 Assert.That(battle.EnemyHp, Is.EqualTo(enemyHp));
                 Assert.That(battle.TurnNumber, Is.EqualTo(turn));
-                Assert.That(battle.PlayerEnergy, Is.Zero);
+                Assert.That(Enumerable.Range(0, battle.Skills.Count).Select(battle.GetSkillUses), Is.EqualTo(uses));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }

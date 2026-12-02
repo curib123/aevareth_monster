@@ -57,9 +57,10 @@ namespace Aevareth.Tests.EditMode
                 var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset");
                 var player = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/barkskip.asset");
                 var enemy = map.EncounterPool[0];
-                var skills = player.SkillProgression.Take(4).Select(BattleSkills.Find).ToArray();
+                var skills = new[] { BattleSkills.Find("grass-leaf-dart"), BattleSkills.Find("grass-root-aegis") };
                 var guard = BattleSkills.Find("grass-grovebark-bulwark");
-                screen.PreviewBattle(map, enemy, player, true, MonsterGrowth.ExperienceForLevel(15), previewSkills: skills);
+                int level = guard.UnlockLevel;
+                screen.PreviewBattle(map, enemy, player, true, MonsterGrowth.ExperienceForLevel(level), previewSkills: skills);
 
                 var fields = new SerializedObject(screen);
                 var playerLabel = (Text)fields.FindProperty("_playerStatus").objectReferenceValue;
@@ -67,11 +68,15 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(playerLabel.gameObject.activeSelf, Is.False);
                 Assert.That(enemyLabel.gameObject.activeSelf, Is.False);
 
-                var battle = BattleLab.Create(player, enemy, 0, 15, 15, skills, new[] { guard }, difficultyTier: 2);
+                var battle = BattleLab.Create(player, enemy, 0, level, level, skills, new[] { guard });
+                battle.Attack(false);
+                Assert.That(battle.EnemyIntentSkill, Is.SameAs(guard), "The first basic turn schedules the defender's buff.");
                 const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
                 typeof(BattleScreen).GetField("_battle", flags).SetValue(screen, battle);
                 var refresh = typeof(BattleScreen).GetMethod("Refresh", flags, null, new[] { typeof(bool), typeof(MapDefinition) }, null);
-                Assert.That(battle.TryUseSkill(Array.FindIndex(skills, skill => skill.Id == "grass-root-aegis")), Is.True);
+                Assert.That(battle.TryUseSkill(1), Is.True);
+                Assert.That(battle.PlayerShieldHits, Is.Positive);
+                Assert.That(battle.GetStatusHits(true, StatusKind.Guard), Is.Positive);
                 refresh.Invoke(screen, new object[] { true, map });
 
                 Assert.That(playerLabel.gameObject.activeSelf, Is.True);

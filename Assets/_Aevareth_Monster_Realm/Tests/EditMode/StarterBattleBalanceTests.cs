@@ -73,21 +73,26 @@ namespace Aevareth.Tests.EditMode
 
         [TestCase("oakwarden")]
         [TestCase("tuskroot")]
-        public void AcceptedVerdantGuardianKeepsItsOriginalOpponentAndStrategy(string acceptedSpecies)
+        public void VerdantGuardianAppliesCheckpointPolicyForAcceptedSpecies(string acceptedSpecies)
         {
             const string data = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/";
             MonsterDefinition Monster(string id) => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(data + id + ".asset");
             var starter = Monster("leafkit");
-            var oak = Monster("oakwarden");
-            var original = Monster(acceptedSpecies);
-            var catalog = new[] { starter, original, oak }.Distinct().ToArray();
+            var current = Monster("tuskroot");
+            bool retired = acceptedSpecies == "oakwarden";
+            var original = retired ? UnityEngine.Object.Instantiate(Monster(acceptedSpecies)) : current;
+            var catalog = new[] { starter, original, current }.Distinct().ToArray();
             var map = UnityEngine.ScriptableObject.CreateInstance<MapDefinition>();
             string path = Path.Combine(Path.GetTempPath(), "aevareth-oakwarden-" + Guid.NewGuid().ToString("N") + ".json");
             try
             {
+                Assert.That(original.IsRetired, Is.EqualTo(retired));
+                if (retired)
+                    original.IsRetired = false;
                 map.Id = "verdant-reach";
                 var node = new MapNodeDefinition { Id = "guardian", Level = 12, Trigger = NodeTrigger.Boss,
                     TrainerMonster = original, Strategy = EnemyStrategy.Guardian, DifficultyTier = 1 };
+                map.GuardianChallengeNodeId = node.Id;
                 map.Nodes = new[] { node };
                 map.ChallengeBudgets = new[] { new EncounterStatBudget { NodeId = node.Id, HpPercent = 59, OffencePercent = 40, DefencePercent = 10 } };
                 var first = new WorldSession(path);
@@ -96,10 +101,27 @@ namespace Aevareth.Tests.EditMode
                 var accepted = first.CreateBattle(starter.Id, catalog, 7);
                 string checkpoint = File.ReadAllText(path);
 
-                node.TrainerMonster = oak;
+                node.TrainerMonster = current;
                 node.Strategy = EnemyStrategy.Adaptive;
                 map.ChallengeBudgets[0].DefencePercent = 60;
                 var loaded = new WorldSession(path);
+                if (retired)
+                {
+                    original.IsRetired = true;
+                    Assert.That(loaded.TryResumeItemBattle(new[] { map }, catalog, starter.Id), Is.False);
+                    Assert.That(File.ReadAllText(path), Is.EqualTo(checkpoint));
+                    int coins = loaded.Progress.Coins;
+                    Assert.That(loaded.TryClearRemovedRosterBattle(starter.Id, catalog), Is.True, loaded.LastError);
+                    loaded = new WorldSession(path);
+                    Assert.That(loaded.HasPendingBattle, Is.False);
+                    Assert.That(loaded.Progress.GetCurrentNodeId(map.Id), Is.EqualTo(node.Id));
+                    Assert.That(loaded.Progress.HasCompleted(map.Id, node.Id), Is.False);
+                    Assert.That(loaded.Progress.Coins, Is.EqualTo(coins));
+                    Assert.That(loaded.VisitNode(map, node.Id, 7), Is.EqualTo(NodeVisitResult.Battle));
+                    Assert.That(loaded.Encounter.Enemy, Is.SameAs(current));
+                    Assert.That(loaded.CreateBattle(starter.Id, catalog, 7).Strategy, Is.EqualTo(EnemyStrategy.Adaptive));
+                    return;
+                }
                 Assert.That(loaded.TryResumeItemBattle(new[] { map }, catalog, starter.Id), Is.True, loaded.LastError);
                 var resumed = loaded.CreateBattle(starter.Id, catalog, 7);
                 Assert.That(resumed.Strategy, Is.EqualTo(EnemyStrategy.Guardian));
@@ -112,6 +134,7 @@ namespace Aevareth.Tests.EditMode
             finally
             {
                 UnityEngine.Object.DestroyImmediate(map);
+                if (retired) UnityEngine.Object.DestroyImmediate(original);
                 if (File.Exists(path)) File.Delete(path);
             }
         }
