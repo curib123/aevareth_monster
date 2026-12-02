@@ -112,7 +112,9 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(session.IsPostgameAdventureActive, Is.True, destination.Id);
                 Assert.That(session.Progress.Endless.RunSeed, Is.EqualTo(runSeed), destination.Id);
                 Assert.That(session.Progress.Endless.Depth, Is.EqualTo(depth), destination.Id);
-                AssertPassageLanding(course, destination, "arrival", firstEntry: true);
+                // Verdant's saved scene uses the nearby checkpoint for Atlas arrivals.
+                // Its boundary entry is reserved for travel through a passage.
+                AssertPassageLanding(course, destination, "arrival", firstEntry: destination != remoteWorld);
                 var motor = course.GetComponentInChildren<PlatformerMotor>();
                 yield return WaitFor(() => motor.Grounded, destination.Id + " supports the player at its arrival.");
 #if UNITY_EDITOR
@@ -130,8 +132,10 @@ namespace Aevareth.Tests.PlayMode
 
             screen.ShowWorldMap();
             yield return EnterWorld(origin.Id);
-            Assert.That(ActiveCampaignCourse(), Is.SameAs(originCourse));
-            AssertPassageLanding(originCourse, origin, "arrival", firstEntry: true);
+            var reopenedOrigin = ActiveCampaignCourse();
+            Assert.That(originCourse == null, Is.True, "The Origin course should have been released during the Atlas loop.");
+            AssertCampaignCourseBindings(reopenedOrigin, origin);
+            AssertPassageLanding(reopenedOrigin, origin, "arrival", firstEntry: true);
             Assert.That(session.Progress.Endless.RunSeed, Is.EqualTo(runSeed));
             Assert.That(session.Progress.Endless.Depth, Is.EqualTo(depth));
 
