@@ -7,6 +7,7 @@ using Aevareth.Editor;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -110,7 +111,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [TestCaseSource(nameof(SelectedWorlds))]
-        public void OptionalDiscoveriesIncreaseAndHiddenLegendaryHasAReachableSupportedAlcove(string id)
+        public void RetainedDiscoveryBranchesAndActiveDivineSiteHaveSupportedLandings(string id)
         {
             var map = Map(id);var course = Course(map);RequireUpgraded(course, id);
             int index = Array.IndexOf(RealmAdventureContent.WorldIds, id) - 1;
@@ -145,52 +146,93 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(visualTop - PlatformerWorldArtImport.PlatformSurfaceOffset(map) - Top(platform), Is.InRange(-.1f, .2f), platform.name + " visual surface must meet its physical landing.");
                 }
             }
-            var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
-            var solids = course.GetComponentsInChildren<BoxCollider2D>(true).Where(collider => collider.enabled && !collider.isTrigger).ToArray();
-            foreach (var node in map.Nodes)
+            var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Platformer/" + map.DisplayName + ".unity");
+            try
             {
-                var point = points.Single(item => item.Matches(map.Id, node.Id));
-                var fields = new SerializedObject(point);var checkpoint = fields.FindProperty("_checkpoint").objectReferenceValue as Transform;
-                Assert.That(checkpoint, Is.Not.Null, node.Id);
-                Assert.That(solids.Any(collider => Mathf.Abs(checkpoint.position.y - Top(collider)) < .1f &&
-                    checkpoint.position.x >= Left(collider) + .35f && checkpoint.position.x <= Right(collider) - .35f), Is.True, node.Id + " standable checkpoint");
+                var view = scene.GetRootGameObjects().SelectMany(item => item.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                var divine = map.Nodes.Single(node => !node.IsRetired &&
+                    (node.Id == "gameplay-divine-001" || node.Id == "postgame-divine-001"));
+                Assert.That(divine.Trigger, Is.EqualTo(NodeTrigger.Wild), id);
+                Assert.That(divine.RequiresCapture, Is.True, id);
+                var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
+                var matchingPoints = points.Where(point => point.Matches(id, divine.Id)).ToArray();
+                Assert.That(matchingPoints, Has.Length.EqualTo(1), id);
+                var site = matchingPoints[0];
+                Assert.That(view.SupportsLocation(id, divine.Id), Is.True, id);
+                Assert.That(site.RequiresTap, Is.False, id + " Divine discovery starts on contact.");
+                var trigger = site.GetComponent<BoxCollider2D>();
+                Assert.That(trigger.enabled && trigger.isTrigger, Is.True, id);
+                var fields = new SerializedObject(site);
+                Assert.That(fields.FindProperty("_onlyWhenAvailable").boolValue, Is.True, id + " respects its saved gate.");
+                var artwork = fields.FindProperty("_tapArtwork").objectReferenceValue as SpriteRenderer;
+                Assert.That(artwork != null && artwork.sprite != null && artwork.gameObject.scene == scene, Is.True, id);
+                var checkpoint = fields.FindProperty("_checkpoint").objectReferenceValue as Transform;
+                Assert.That(checkpoint, Is.Not.Null, id);
+                var ground = view.GetComponentsInChildren<BoxCollider2D>(true).Where(collider =>
+                    collider.enabled && !collider.isTrigger && collider.gameObject.activeSelf &&
+                    collider.GetComponentInParent<PlatformerMotor>() == null);
+                Assert.That(ground.Any(collider => Mathf.Abs(checkpoint.position.y - Top(collider)) < .1f &&
+                    checkpoint.position.x >= Left(collider) + .35f && checkpoint.position.x <= Right(collider) - .35f),
+                    Is.True, id + " Divine encounter has a standable checkpoint.");
+                Assert.That(points.Any(point => point.Matches(id, secret.Id)), Is.False,
+                    id + " retains the former refuge terrain without a second capture trigger.");
             }
-            var secretPoint = points.Single(point => point.Matches(id, secret.Id));
-            var secretCheckpoint = (Transform)new SerializedObject(secretPoint).FindProperty("_checkpoint").objectReferenceValue;
-            Assert.That(secretCheckpoint.localPosition.y, Is.EqualTo(2.63f + index * .16f).Within(.01f));
-            Assert.That(secretPoint.GetComponent<BoxCollider2D>().bounds.min.y, Is.GreaterThan(1.8f), "The secret cannot trigger from the ground walk.");
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
-
         [TestCaseSource(nameof(SelectedWorlds))]
-        public void SixLocalCharactersHaveMatchingDistinctChibiAndPortraitIdentities(string id)
+        public void SixLocalCastDesignsRemainAvailableAndTrailGuidesUseSharedArtwork(string id)
         {
-            var map = Map(id);var course = Course(map);RequireUpgraded(course, id);
+            var map = Map(id);
             string[] roles = { "guide", "trainer", "scholar", "witness", "sentinel", "secondary-trainer" };
             string[] chibi = { "NpcChibi", "TrainerChibi", "SupportChibi1", "SupportChibi2", "SupportChibi3", "SupportChibi4" };
             string[] portraits = { "NpcPortrait", "TrainerPortrait", "SupportPortrait1", "SupportPortrait2", "SupportPortrait3", "SupportPortrait4" };
-            var actors = new SerializedObject(course.GetComponent<PlatformerStoryPresentation>()).FindProperty("_actors");
-            var cast = Resources.Load<StoryDialogueCatalog>(StoryDialogueCatalog.ResourcePath);
-            var sprites = new HashSet<Sprite>();
+            string atlas = Root + "Art/Worlds/Platformer/" + map.DisplayName + "/" + id;
+            var kitSprites = AssetDatabase.LoadAllAssetsAtPath(atlas + "-kit.png").OfType<Sprite>().ToArray();
+            var castSprites = AssetDatabase.LoadAllAssetsAtPath(atlas + "-cast.png").OfType<Sprite>().ToArray();
+            var dialogue = Resources.Load<StoryDialogueCatalog>(StoryDialogueCatalog.ResourcePath);
+            var artwork = new HashSet<Sprite>();
             for (int i = 0; i < roles.Length; i++)
             {
                 string name = PlatformerWorldEncounterAuthoring.CharacterName(map, roles[i]);
-                var character = cast.Characters.Single(item => item.Name == name);
-                Assert.That(character.Portrait, Is.Not.Null, name);Assert.That(character.Portrait.name, Is.EqualTo(portraits[i]));
-                var matches = Enumerable.Range(0, actors.arraySize).Select(actors.GetArrayElementAtIndex)
-                    .Where(actor => actor.FindPropertyRelative("Identity").stringValue == name).ToArray();
-                Assert.That(matches, Is.Not.Empty, name);
-                foreach (var actor in matches)
+                var localSprites = i < 2 ? kitSprites : castSprites;
+                var savedChibi = localSprites.Single(sprite => sprite.name == chibi[i]);
+                var savedPortrait = localSprites.Single(sprite => sprite.name == portraits[i]);
+                Assert.That(artwork.Add(savedChibi) && artwork.Add(savedPortrait), Is.True, name);
+                var character = dialogue.Characters.Single(item => item.Name == name);
+                Assert.That(character.Portrait, Is.SameAs(savedPortrait), name);
+            }
+
+            var sharedGuide = AssetDatabase.LoadAllAssetsAtPath(Root + "Art/UI/Adventure/V2/verdant-platformer-npcs.png")
+                .OfType<Sprite>().Single(sprite => sprite.name == "PracticalKeeper");
+            var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Platformer/" + map.DisplayName + ".unity");
+            try
+            {
+                var view = scene.GetRootGameObjects().SelectMany(item => item.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
+                var actors = new SerializedObject(view.GetComponent<PlatformerStoryPresentation>()).FindProperty("_actors");
+                var locations = Enumerable.Range(0, actors.arraySize).Select(actors.GetArrayElementAtIndex).ToArray();
+                var guides = map.Nodes.Where(node => !node.IsRetired && node.StandaloneGameplay &&
+                    node.Trigger == NodeTrigger.Npc && node.Id.StartsWith("gameplay-guide-", StringComparison.Ordinal)).ToArray();
+                Assert.That(guides, Is.Not.Empty, id);
+                foreach (var guide in guides)
                 {
-                    var visual = (GameObject)actor.FindPropertyRelative("Visual").objectReferenceValue;
-                    var sprite = visual.GetComponentInChildren<SpriteRenderer>(true).sprite;
-                    Assert.That(sprite.name, Is.EqualTo(chibi[i]), name);
-                    sprites.Add(sprite);
-                    Assert.That(AssetDatabase.GetAssetPath(sprite), Does.Contain("/" + map.DisplayName + "/" + id + "-"));
+                    string context = id + "/" + guide.Id;
+                    Assert.That(guide.Dialogue, Is.Not.Empty, context);
+                    var point = points.Single(item => item.Matches(id, guide.Id));
+                    Assert.That(point.RequiresTap, Is.True, context);
+                    var actor = locations.Single(item => item.FindPropertyRelative("WorldId").stringValue == id &&
+                        item.FindPropertyRelative("LocationId").stringValue == guide.Id);
+                    var visual = actor.FindPropertyRelative("Visual").objectReferenceValue as GameObject;
+                    var sprite = new SerializedObject(point).FindProperty("_tapArtwork").objectReferenceValue as SpriteRenderer;
+                    Assert.That(visual, Is.Not.Null, context);
+                    Assert.That(sprite, Is.Not.Null, context);
+                    Assert.That(sprite.transform.IsChildOf(visual.transform), Is.True, context);
+                    Assert.That(sprite.sprite, Is.SameAs(sharedGuide), context);
+                    Assert.That(actor.FindPropertyRelative("Trigger").objectReferenceValue, Is.SameAs(point.GetComponent<BoxCollider2D>()), context);
                 }
             }
-            Assert.That(sprites.Count, Is.EqualTo(6));
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
-
         [TestCaseSource(nameof(SelectedWorlds))]
         public void WorldAtmosphereHasBoundedSavedParticleSystemsAndDedicatedTerrain(string id)
         {
