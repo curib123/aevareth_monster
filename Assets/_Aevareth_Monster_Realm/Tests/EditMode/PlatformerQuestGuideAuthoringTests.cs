@@ -37,10 +37,10 @@ namespace Aevareth.Tests.EditMode
             .Select(AssetDatabase.GUIDToAssetPath).OrderBy(path => path, StringComparer.Ordinal);
 
         [Test]
-        public void SavedCourseOwnsSmallNonBlockingTranslucentWayfarerCompass() => AssertGuidance(course.GetComponent<PlatformerAdventureView>());
+        public void SavedCourseOwnsTheWayfarerQuestionMark() => AssertGuidance(course.GetComponent<PlatformerAdventureView>());
 
         [Test]
-        public void CoursePresenterBindsTheSavedCompassWithoutRebuildingUi()
+        public void CoursePresenterBindsTheSavedGuideWithoutRebuildingUi()
         {
             var view = course.GetComponent<PlatformerAdventureView>();
             var guide = course.GetComponentInChildren<PlatformerQuestGuide>(true);
@@ -68,7 +68,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [TestCaseSource(nameof(AllCourses))]
-        public void EveryWorldOwnsTheSameSmallBoundCompassInItsSavedCourse(string path)
+        public void EveryWorldOwnsTheSameWayfarerMarkerInItsSavedCourse(string path)
         {
             var saved = PrefabUtility.LoadPrefabContents(path);
             try { AssertGuidance(saved.GetComponent<PlatformerAdventureView>()); }
@@ -83,12 +83,14 @@ namespace Aevareth.Tests.EditMode
             {
                 var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
                 AssertGuidance(view);
+                var label = view.GetComponentInChildren<PlatformerQuestMarker>(true).Label;
+                AssertNoOverheadTitles(scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<TextMesh>(true)), label);
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
         [Test]
-        public void ExplicitRestoreCreatesMissingGuidanceOnceAndFollowsTheWholeObjectiveCard()
+        public void ExplicitRestoreCreatesMissingGuidanceOnceAndPreservesCourseBindings()
         {
             foreach (var existing in course.GetComponentsInChildren<PlatformerQuestGuide>(true))
                 UnityEngine.Object.DestroyImmediate(existing.gameObject);
@@ -121,7 +123,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void RetiredStoryCleanupPreservesObjectiveTextArrowAndQuestionMark()
+        public void RetiredStoryCleanupPreservesObjectiveTextAndQuestionMark()
         {
             var view = course.GetComponent<PlatformerAdventureView>();
             Restore(view);
@@ -148,19 +150,23 @@ namespace Aevareth.Tests.EditMode
             marker.PreviewAt(bounds);
             Assert.That(marker.HasArtwork && marker.IsShowing, Is.True);
             Assert.That(marker.Anchor, Is.EqualTo(new Vector2(9f, 4f)));
-            var artwork = marker.Icon != null && marker.Icon.sprite != null ? marker.Icon.transform : marker.Label.transform;
+            var backing = (SpriteRenderer)Field(marker, "_backing");
+            Assert.That(backing.enabled, Is.True);
+            var artwork = marker.Label.transform;
             Assert.That(artwork.position.x, Is.EqualTo(9f).Within(.01f));
-            Assert.That(artwork.position.y, Is.GreaterThan(bounds.max.y));
+            Assert.That(backing.bounds.min.y, Is.GreaterThan(bounds.max.y));
             marker.ClearTarget();
             Assert.That(marker.IsShowing, Is.False);
+            Assert.That(backing.enabled, Is.False);
         }
 
         private static bool Restore(PlatformerAdventureView view)
         {
             var arrow = AssetDatabase.LoadAssetAtPath<Sprite>(Root + "Art/Tutorial/tutorial-wayfarer-arrow.png");
-            Assert.That(arrow, Is.Not.Null);
+            var parchment = AssetDatabase.LoadAssetAtPath<Sprite>(Root + "Art/UI/Generated/Buttons/wayfarer_medallion.png");
+            Assert.That(arrow != null && parchment != null, Is.True);
             return (bool)typeof(PlatformerWayfarerGuideAuthoring).GetMethod("ConfigureCourse", BindingFlags.NonPublic | BindingFlags.Static)
-                .Invoke(null, new object[] { view, arrow });
+                .Invoke(null, new object[] { view, arrow, parchment });
         }
 
         private static void AssertGuidance(PlatformerAdventureView view)
@@ -174,14 +180,22 @@ namespace Aevareth.Tests.EditMode
             var marker = markers[0];
             Assert.That(Field(view, "_questGuide"), Is.SameAs(guide));
             Assert.That(guide.Marker, Is.SameAs(marker));
-            Assert.That(marker.HasArtwork, Is.True, "The saved question mark needs a sprite or an authored font glyph.");
-            if (marker.Label != null)
-            {
-                Assert.That(marker.Label.text, Is.EqualTo("?"));
-                Assert.That(marker.Label.anchor, Is.EqualTo(TextAnchor.LowerCenter));
-                Assert.That(marker.Label.GetComponent<MeshRenderer>().sharedMaterial, Is.SameAs(marker.Label.font.material));
-                Assert.That(marker.Label.GetComponent<MeshRenderer>().sortingOrder, Is.GreaterThanOrEqualTo(12));
-            }
+            Assert.That(marker.HasArtwork && marker.Label != null, Is.True);
+            Assert.That(marker.Label.text, Is.EqualTo("?"));
+            Assert.That(marker.Label.anchor, Is.EqualTo(TextAnchor.MiddleCenter));
+            Assert.That((Color32)marker.Label.color, Is.EqualTo(new Color32(88, 49, 23, 255)));
+            var glyph = marker.Label.GetComponent<MeshRenderer>();
+            Assert.That(glyph.sharedMaterial, Is.SameAs(marker.Label.font.material));
+            Assert.That(glyph.sortingOrder, Is.GreaterThanOrEqualTo(12));
+            var backing = (SpriteRenderer)Field(marker, "_backing");
+            Assert.That(backing, Is.Not.Null);
+            Assert.That(backing.transform.parent, Is.SameAs(marker.Label.transform));
+            Assert.That(backing.sprite.name, Is.EqualTo("wayfarer_medallion"));
+            Assert.That(backing.sortingLayerID, Is.EqualTo(glyph.sortingLayerID));
+            Assert.That(backing.sortingOrder, Is.LessThan(glyph.sortingOrder));
+            Assert.That(glyph.enabled || backing.enabled, Is.False);
+            Assert.That((float)Field(marker, "_shakeDegrees"), Is.GreaterThan(0f));
+            AssertNoOverheadTitles(view.GetComponentsInChildren<TextMesh>(true), marker.Label);
             Assert.That(Field(guide, "_player"), Is.SameAs(view.GetComponentInChildren<PlatformerMotor>(true).GetComponent<Rigidbody2D>()));
             var fade = guide.GetComponent<CanvasGroup>();
             Assert.That(Field(guide, "_fade"), Is.SameAs(fade));
@@ -190,6 +204,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(medallion.enabled || medallion.raycastTarget, Is.False);
             var arrow = (Image)Field(guide, "_arrow");
             Assert.That(arrow.sprite, Is.Not.Null);
+            Assert.That(arrow.enabled || arrow.gameObject.activeSelf, Is.False, "Only the question mark guides exploration.");
             Assert.That(arrow.raycastTarget, Is.False);
             Assert.That(Field(guide, "_direction"), Is.SameAs(arrow.rectTransform));
             Assert.That((float)Field(guide, "_spriteForwardDegrees"), Is.EqualTo(-90f));
@@ -211,6 +226,13 @@ namespace Aevareth.Tests.EditMode
             Assert.That(compass.anchoredPosition.x + compass.rect.center.x, Is.EqualTo(card.anchoredPosition.x + card.rect.center.x).Within(.01f));
             float cardBottom = card.anchoredPosition.y + card.rect.yMin, guideTop = compass.anchoredPosition.y + compass.rect.yMax;
             Assert.That(cardBottom - guideTop, Is.EqualTo(14f).Within(.01f), "Seat the arrow beneath the complete objective card.");
+        }
+
+        private static void AssertNoOverheadTitles(IEnumerable<TextMesh> textMeshes, TextMesh marker)
+        {
+            var visibleTitles = textMeshes.Where(text => text != marker && text.GetComponent<MeshRenderer>().enabled)
+                .Select(text => text.name);
+            Assert.That(visibleTitles, Is.Empty, "Actor, passage and landmark titles must be hidden in the saved assets.");
         }
 
         private static object Field(object instance, string name) =>

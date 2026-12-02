@@ -11,11 +11,12 @@ using UnityEngine.UI;
 
 namespace Aevareth.Editor
 {
-    /// <summary>Explicit, additive restoration of saved objective guidance. Never runs on import, startup or Play Mode entry.</summary>
+    /// <summary>Explicit authoring of saved exploration guidance.</summary>
     public static class PlatformerWayfarerGuideAuthoring
     {
         private const string WorldMapScene = "Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity";
         private const string ArrowSpritePath = "Assets/_Aevareth_Monster_Realm/Art/Tutorial/tutorial-wayfarer-arrow.png";
+        private const string ParchmentSpritePath = "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Buttons/wayfarer_medallion.png";
         private const string GuideName = "Wayfarer Quest Compass", DirectionName = "Quest Direction", MarkerName = "Quest Question Mark";
         private const float ArrowSize = 130f, CompassSize = 190f, GapBelowPanel = 14f;
 
@@ -26,21 +27,20 @@ namespace Aevareth.Editor
         }
 
         // Keep existing menu/automation entry points pointed at the complete repair.
-        [MenuItem("Tools/Aevareth/Platformer/Install Wayfarer HUD In Other Courses")]
         public static void InstallSavedCourseHud() => RestoreAllCourseGuidance();
 
-        [MenuItem("Tools/Aevareth/Platformer/Restyle Quest Arrow Under Top Panel")]
         public static void RestyleQuestArrow() => RestoreAllCourseGuidance();
 
-        [MenuItem("Tools/Aevareth/Platformer/Restore Objective Arrows And Markers")]
+        [MenuItem("Tools/Aevareth/Platformer/Apply Wayfarer Question Mark Guidance")]
         public static void RestoreAllCourseGuidance()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || PrefabStageUtility.GetCurrentPrefabStage() != null)
                 throw new InvalidOperationException("Run in a closed batch Unity Editor with an isolated AEVARETH_TEST_SESSION.");
             var arrow = AssetDatabase.LoadAssetAtPath<Sprite>(ArrowSpritePath);
-            if (arrow == null)
-                throw new InvalidOperationException("Import the existing Wayfarer arrow artwork before restoring guidance.");
+            var parchment = AssetDatabase.LoadAssetAtPath<Sprite>(ParchmentSpritePath);
+            if (arrow == null || parchment == null)
+                throw new InvalidOperationException("Import the existing Wayfarer artwork before applying guidance.");
             var courses = ReadRegisteredCourses();
 
             // Inspect every saved source before changing the first one. A scene-specific null override is repaired below.
@@ -65,7 +65,7 @@ namespace Aevareth.Editor
                 var root = PrefabUtility.LoadPrefabContents(entry.Prefab);
                 try
                 {
-                    if (!ConfigureCourse(root.GetComponent<PlatformerAdventureView>(), arrow)) continue;
+                    if (!ConfigureCourse(root.GetComponent<PlatformerAdventureView>(), arrow, parchment)) continue;
                     if (PrefabUtility.SaveAsPrefabAsset(root, entry.Prefab) == null)
                         throw new InvalidOperationException("Could not save objective guidance in " + entry.Prefab);
                     prefabs++;
@@ -78,7 +78,7 @@ namespace Aevareth.Editor
                 try
                 {
                     // Rebind inherited references if a scene overrides them, and respect that scene's full objective-card size.
-                    if (!ConfigureCourse(FindCourse(scene), arrow)) continue;
+                    if (!ConfigureCourse(FindCourse(scene), arrow, parchment)) continue;
                     EditorSceneManager.MarkSceneDirty(scene);
                     if (!EditorSceneManager.SaveScene(scene))
                         throw new InvalidOperationException("Could not save objective guidance in " + entry.Scene);
@@ -87,7 +87,7 @@ namespace Aevareth.Editor
                 finally { EditorSceneManager.CloseScene(scene, true); }
             }
             AssetDatabase.SaveAssets();
-            Debug.Log("OBJECTIVE_GUIDANCE_RESTORED worlds=" + courses.Length + " prefabs_changed=" + prefabs + " scenes_changed=" + scenes);
+            Debug.Log("WAYFARER_GUIDANCE_AUTHORED worlds=" + courses.Length + " prefabs_changed=" + prefabs + " scenes_changed=" + scenes);
         }
 
         private static Course[] ReadRegisteredCourses()
@@ -147,7 +147,7 @@ namespace Aevareth.Editor
         }
 
         // Also exercised against a loaded prefab by the focused idempotence test; it never creates gameplay state or assets.
-        private static bool ConfigureCourse(PlatformerAdventureView view, Sprite arrowSprite)
+        private static bool ConfigureCourse(PlatformerAdventureView view, Sprite arrowSprite, Sprite parchmentSprite)
         {
             var (panel, parent, player, font) = InspectCourse(view);
             bool changed = false;
@@ -197,10 +197,10 @@ namespace Aevareth.Editor
             });
             changed |= Edit(fade, () => { fade.alpha = 0f; fade.interactable = false; fade.blocksRaycasts = false; });
             changed |= Edit(medallion, () => { medallion.enabled = false; medallion.raycastTarget = false; });
-            changed |= Edit(arrow.gameObject, () => { arrow.gameObject.layer = parent.gameObject.layer; arrow.gameObject.SetActive(true); });
+            changed |= Edit(arrow.gameObject, () => { arrow.gameObject.layer = parent.gameObject.layer; arrow.gameObject.SetActive(false); });
             changed |= Edit(arrow, () =>
             {
-                arrow.sprite = arrowSprite; arrow.preserveAspect = true; arrow.raycastTarget = false; arrow.enabled = true;
+                arrow.sprite = arrowSprite; arrow.preserveAspect = true; arrow.raycastTarget = false; arrow.enabled = false;
                 arrow.color = new Color(.96f, .90f, .74f, 1f);
             });
             changed |= Edit(arrow.rectTransform, () =>
@@ -222,7 +222,7 @@ namespace Aevareth.Editor
             var markerFields = new SerializedObject(marker);
             var icon = markerFields.FindProperty("_icon").objectReferenceValue as SpriteRenderer;
             var label = markerFields.FindProperty("_label").objectReferenceValue as TextMesh;
-            if ((icon == null || icon.sprite == null) && label == null)
+            if (label == null)
             {
                 var go = new GameObject("Question Mark", typeof(TextMesh));
                 go.transform.SetParent(marker.transform, false);
@@ -232,39 +232,63 @@ namespace Aevareth.Editor
             if (icon != null && !icon.transform.IsChildOf(view.transform) || label != null && !label.transform.IsChildOf(view.transform))
                 throw new InvalidOperationException("Preserve the independently authored question mark in " + view.name);
             changed |= Edit(marker.gameObject, () => { marker.gameObject.layer = player.gameObject.layer; marker.gameObject.SetActive(true); });
-            var captionRenderer = view.GetComponentsInChildren<TextMesh>(true)
-                .Where(text => text.name.StartsWith("Location Label", StringComparison.Ordinal))
-                .Select(text => text.GetComponent<MeshRenderer>()).Where(item => item != null)
+            // The course HUD and dialogue use canvases. These TextMeshes are world-space actor or landmark titles.
+            var captions = view.GetComponentsInChildren<TextMesh>(true)
+                .Where(text => text != label).Select(text => text.GetComponent<MeshRenderer>()).Where(item => item != null).ToArray();
+            var captionRenderer = captions
                 .OrderByDescending(item => SortingLayer.GetLayerValueFromID(item.sortingLayerID))
                 .ThenByDescending(item => item.sortingOrder).FirstOrDefault();
             int markerLayer = captionRenderer != null ? captionRenderer.sortingLayerID : 0;
             int markerOrder = Mathf.Clamp(captionRenderer != null ? captionRenderer.sortingOrder + 1 : 12, 12, short.MaxValue);
-            if (icon != null && icon.sprite != null)
+            foreach (var caption in captions)
+                if (caption.enabled) changed |= Edit(caption, () => caption.enabled = false);
+            if (icon != null && icon.enabled) changed |= Edit(icon, () => icon.enabled = false);
+
+            changed |= Edit(label.gameObject, () => { label.gameObject.layer = player.gameObject.layer; label.gameObject.SetActive(true); });
+            changed |= Edit(label, () =>
             {
-                changed |= Edit(icon.gameObject, () => { icon.gameObject.layer = player.gameObject.layer; icon.gameObject.SetActive(true); });
-                changed |= Edit(icon, () => { icon.sortingLayerID = markerLayer; icon.sortingOrder = markerOrder; icon.enabled = false; });
-            }
-            if (label != null)
+                label.text = "?"; label.font = font; label.fontSize = 64; label.characterSize = .11f; label.fontStyle = FontStyle.Bold;
+                label.anchor = TextAnchor.MiddleCenter; label.alignment = TextAlignment.Center;
+                label.color = new Color32(88, 49, 23, 255);
+            });
+            var renderer = label.GetComponent<MeshRenderer>();
+            changed |= Edit(renderer, () =>
             {
-                changed |= Edit(label.gameObject, () => { label.gameObject.layer = player.gameObject.layer; label.gameObject.SetActive(true); });
-                changed |= Edit(label, () =>
-                {
-                    label.text = "?"; label.font = font; label.fontSize = 64; label.characterSize = .11f; label.fontStyle = FontStyle.Bold;
-                    label.anchor = TextAnchor.LowerCenter; label.alignment = TextAlignment.Center; label.color = new Color(.97f, .93f, .78f);
-                });
-                var renderer = label.GetComponent<MeshRenderer>();
-                changed |= Edit(renderer, () =>
-                {
-                    renderer.sharedMaterial = font.material;
-                    renderer.sortingLayerID = markerLayer;
-                    renderer.sortingOrder = markerOrder;
-                    renderer.enabled = false;
-                });
+                renderer.sharedMaterial = font.material;
+                renderer.sortingLayerID = markerLayer;
+                renderer.sortingOrder = markerOrder;
+                renderer.enabled = false;
+            });
+
+            var backing = markerFields.FindProperty("_backing").objectReferenceValue as SpriteRenderer;
+            if (backing == null)
+            {
+                var badge = new GameObject("Wayfarer Parchment", typeof(SpriteRenderer));
+                badge.transform.SetParent(label.transform, false);
+                backing = badge.GetComponent<SpriteRenderer>();
+                changed = true;
             }
+            if (backing.transform.parent != label.transform)
+                throw new InvalidOperationException("The parchment must move with the question mark in " + view.name);
+            changed |= Edit(backing.gameObject, () => backing.gameObject.layer = label.gameObject.layer);
+            changed |= Edit(backing.transform, () =>
+            {
+                backing.transform.localPosition = Vector3.zero;
+                backing.transform.localScale = Vector3.one * (.92f / parchmentSprite.bounds.size.x);
+            });
+            changed |= Edit(backing, () =>
+            {
+                backing.sprite = parchmentSprite;
+                backing.sortingLayerID = markerLayer;
+                backing.sortingOrder = markerOrder - 1;
+                backing.enabled = false;
+            });
             changed |= Edit(marker, () =>
             {
                 marker.enabled = true;
+                markerFields.FindProperty("_icon").objectReferenceValue = null;
                 markerFields.FindProperty("_label").objectReferenceValue = label;
+                markerFields.FindProperty("_backing").objectReferenceValue = backing;
                 markerFields.ApplyModifiedPropertiesWithoutUndo();
             });
             changed |= Edit(guide, () =>

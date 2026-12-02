@@ -34,10 +34,8 @@ saved opponent stats, team and turn state.
 
 ## Guidance ownership and repair
 
-The course's saved `PlatformerQuestGuide` drives both the HUD arrow and
-`PlatformerQuestMarker`. The existing objective resolver remains responsible
-for choosing the active main target and the onward passage. Hidden objectives
-are not exposed by a new navigation system.
+The course's saved `PlatformerQuestGuide` drives the overhead question mark.
+The objective resolver chooses the active main target and the onward passage.
 
 The explicit editor command is:
 
@@ -50,16 +48,11 @@ all 25 prefab/scene pairs, then repairs their saved presentation references.
 It also repairs scene-specific null overrides that would otherwise hide the
 restored prefab components. It never runs during import, startup or Play Mode.
 
-The arrow shares the objective card's Safe Controls parent and sits 14 design
-units below the full card. Its 130-unit artwork fits a 190-unit turning area.
-The source artwork's downward orientation uses a -90-degree offset so left and
-right guidance match the target's direction. It does not intercept input.
-
-The world marker uses an authored `?` glyph with the existing course font and
-material, or preserves an existing valid sprite. It sits above the target's
-bounds and location label. Disabling the guide clears the marker immediately.
-The exploration cleanup tool now preserves the objective text, arrow and
-marker instead of treating them as retired story content.
+The brown `?` uses the course font on the existing Wayfarer parchment
+medallion. It sits above the target's artwork and shakes briefly at regular
+intervals. Reduced Motion holds it still. Pause and disabling the guide clear
+the glyph and medallion together. The saved course assets hide world-space
+actor, passage and landmark titles and the HUD arrow.
 
 ## Validation status
 
@@ -153,7 +146,7 @@ AEVARETH_TEST_SESSION=objective-guidance-authoring \
   -logFile Logs/objective-guidance-authoring.log
 ```
 
-The successful log must report `OBJECTIVE_GUIDANCE_RESTORED worlds=25`. Run
+The successful log must report `WAYFARER_GUIDANCE_AUTHORED worlds=25`. Run
 the same command again and require `prefabs_changed=0 scenes_changed=0`.
 Review and commit the resulting prefab/scene diffs with their existing GUIDs.
 
@@ -175,14 +168,14 @@ Run the focused PlayMode checks with graphics available:
 AEVARETH_TEST_SESSION=objective-guidance-playmode \
 "$UNITY_EDITOR" -batchmode -projectPath "$PWD" \
   -runTests -testPlatform PlayMode \
-  -testFilter 'Aevareth.Tests.PlayMode.AdventureFlowTests.SavedVerdantGuidanceTurnsTowardTheObjectiveAndHidesWithPause;Aevareth.Tests.PlayMode.AdventureFlowTests.VerdantGameplayPilotUsesAuthoredActorsAndUnlocksThePhysicalPassage' \
+  -testFilter 'Aevareth.Tests.PlayMode.AdventureFlowTests.SavedVerdantShowsOnlyTheShakingQuestionMarkAndHidesWithPause;Aevareth.Tests.PlayMode.AdventureFlowTests.CaptureWayfarerCourseAndPauseAtPortraitSizes;Aevareth.Tests.PlayMode.AdventureFlowTests.VerdantGameplayPilotUsesAuthoredActorsAndUnlocksThePhysicalPassage' \
   -testResults Logs/objective-guidance-playmode.xml \
   -logFile Logs/objective-guidance-playmode.log
 ```
 
-These cover saved bindings, all 25 courses, repeated authoring, cleanup
-protection, actual arrow orientation, pause/resume and transitions from guide
-to wild, boss and passage. Review Game View captures at 9:16, 9:20 and 9:24 for
-card spacing, arrow direction, question-mark legibility and safe-area behavior.
+These cover saved bindings, hidden titles across all 25 courses, repeated
+authoring, the marker's shake, Reduced Motion, pause and the Verdant passage.
+Review Game View captures at 9:16, 9:20 and 9:24 for question-mark legibility and
+safe-area behavior.
 Retain existing retreat and hidden-objective regressions. The known-failure
 baseline must only change after corresponding native pass evidence exists.

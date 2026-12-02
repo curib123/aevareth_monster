@@ -141,6 +141,7 @@ namespace Aevareth.Editor
             label.color = foreground != null ? new Color(.025f, .06f, .07f, .9f) : new Color(.97f, .93f, .78f);
             if (foreground != null) label.text = foreground.text;
             var renderer = label.GetComponent<MeshRenderer>();
+            renderer.enabled = false;
             renderer.sharedMaterial = label.font.material;
             renderer.sortingLayerID = artwork.sortingLayerID;
             renderer.sortingOrder = foreground != null ? foreground.GetComponent<MeshRenderer>().sortingOrder - 1 : artwork.sortingOrder + 2;

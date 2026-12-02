@@ -16,7 +16,7 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
         [UnityTest]
-        public IEnumerator SavedVerdantGuidanceTurnsTowardTheObjectiveAndHidesWithPause()
+        public IEnumerator SavedVerdantShowsOnlyTheShakingQuestionMarkAndHidesWithPause()
         {
             _keyboard = InputSystem.AddDevice<Keyboard>();
             yield return OpenMap();
@@ -26,50 +26,62 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(screen.TryGetPlatformerGuideLocation(out string world, out string location), Is.True);
             var guide = course.GetComponentInChildren<PlatformerQuestGuide>(true);
             Assert.That(guide, Is.Not.Null, "The loaded course must own its saved guide.");
-            Assert.That(guide.Marker != null && guide.Marker.HasArtwork, Is.True);
+            var marker = guide.Marker;
+            Assert.That(marker != null && marker.HasArtwork, Is.True);
+            var backing = marker.GetComponentInChildren<SpriteRenderer>(true);
+            var presentation = course.GetComponent<PlatformerStoryPresentation>();
             var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(world, location));
             var motor = course.GetComponentInChildren<PlatformerMotor>();
             var body = CampaignPlayerBody(motor);
             bool wasEnabled = motor.enabled, wasSimulated = body.simulated;
+            bool wasReduced = AevarethUiPreferences.ReducedMotion;
             const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
-            // Actor ranges read the player's Transform, which a non-simulated body does not move, so move both.
-            void Stand(Vector2 position)
-            {
-                body.position = position;
-                body.transform.position = new Vector3(position.x, position.y, body.transform.position.z);
-            }
-            var direction = (RectTransform)typeof(PlatformerQuestGuide).GetField("_direction", fields).GetValue(guide);
+            var arrow = (UnityEngine.UI.Image)typeof(PlatformerQuestGuide).GetField("_arrow", fields).GetValue(guide);
             var fade = (CanvasGroup)typeof(PlatformerQuestGuide).GetField("_fade", fields).GetValue(guide);
             try
             {
-                // Inspect both sides without triggering the actor or moving the quest cursor.
+                AevarethUiPreferences.ReducedMotion = false;
+                // Stand near the actor without firing its trigger. Actor ranges read the Transform.
                 motor.enabled = false;
                 body.simulated = false;
-                Stand(point.GuidePosition + Vector2.left * 6f);
-                yield return WaitFor(() => guide.CurrentAim == PlatformerQuestGuide.Aim.Right &&
-                    Vector3.Dot(direction.localRotation * Vector3.down, Vector3.right) > .99f,
-                    "The down-pointing source artwork must visibly face right toward the objective.");
-                Assert.That(guide.GuidedLocationId, Is.EqualTo(location));
-                yield return WaitFor(() => guide.Marker.IsShowing, "The question mark should appear over the nearby objective actor.");
+                Vector2 stand = point.GuidePosition + Vector2.left * 2f;
+                body.position = stand;
+                body.transform.position = new Vector3(stand.x, stand.y, body.transform.position.z);
+                yield return WaitFor(() => marker.IsShowing && backing.enabled, "The complete marker should appear over the objective actor.");
                 Assert.That(guide.MarkedLocationId, Is.EqualTo(location));
-                Assert.That(fade.alpha, Is.GreaterThanOrEqualTo(.65f));
-
-                Stand(point.GuidePosition + Vector2.right * 6f);
-                yield return WaitFor(() => guide.CurrentAim == PlatformerQuestGuide.Aim.Left &&
-                    Vector3.Dot(direction.localRotation * Vector3.down, Vector3.left) > .99f,
-                    "Passing the target must turn the arrow left, regardless of avatar facing.");
+                Assert.That(presentation.TryGetVisibleBounds(world, location, out Bounds actor), Is.True);
+                Assert.That(Vector2.Distance(marker.Anchor, new Vector2(actor.center.x, actor.max.y)), Is.LessThan(.05f));
+                Assert.That(arrow.isActiveAndEnabled, Is.False);
+                Assert.That(fade.alpha, Is.Zero);
+                Assert.That(course.GetComponentsInChildren<TextMesh>(true)
+                    .Any(text => text != marker.Label && text.GetComponent<MeshRenderer>().enabled), Is.False);
+                yield return WaitFor(() => Quaternion.Angle(marker.Label.transform.localRotation, Quaternion.identity) > 3f,
+                    "The parchment and question mark should shake together.");
+                AevarethUiPreferences.ReducedMotion = true;
+                yield return WaitFor(() => Quaternion.Angle(marker.Label.transform.localRotation, Quaternion.identity) < .05f,
+                    "Reduced motion should hold the visible marker still.");
+                Assert.That(marker.IsShowing, Is.True);
                 var pause = (UnityEngine.UI.Button)typeof(PlatformerAdventureView).GetField("_pauseButton", fields).GetValue(course);
                 yield return Click(pause);
-                yield return WaitFor(() => course.IsPauseOpen && fade.alpha == 0f && !guide.Marker.IsShowing,
-                    "Pause must hide both presentations.");
+                yield return WaitFor(() => course.IsPauseOpen && !marker.IsShowing && !backing.enabled,
+                    "Pause must hide the complete marker.");
                 yield return PressCollectionKey(Key.Escape);
-                yield return WaitFor(() => !course.IsPauseOpen && fade.alpha > 0f && guide.Marker.IsShowing,
+                yield return WaitFor(() => !course.IsPauseOpen && marker.IsShowing && backing.enabled,
                     "Returning to the course must restore the same objective guidance.");
                 guide.enabled = false;
-                Assert.That(guide.Marker.IsShowing, Is.False, "A disabled guide must clear its marker in the same frame.");
+                Assert.That(marker.IsShowing || backing.enabled, Is.False, "A disabled guide must clear its marker in the same frame.");
+                marker.Present(true, actor);
+                Assert.That(backing.enabled, Is.True);
+                var glyph = marker.Label.GetComponent<MeshRenderer>();
+                yield return WaitFor(() => !backing.enabled && !glyph.enabled, "The complete marker must fade when presentation stops.");
                 guide.enabled = true;
             }
-            finally { motor.enabled = wasEnabled; body.simulated = wasSimulated; }
+            finally
+            {
+                AevarethUiPreferences.ReducedMotion = wasReduced;
+                motor.enabled = wasEnabled;
+                body.simulated = wasSimulated;
+            }
         }
 
         [UnityTest, Timeout(LessonTimeoutMilliseconds)]
@@ -216,7 +228,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(world.Progress.HasGameplayObjective(map.Id, "trail-guide"), Is.True);
             Assert.That(world.GetQuestObjective(), Is.EqualTo("Win a wild battle."));
             Assert.That(CampaignJournal.TryGetDestinationFor(world, out _, out string nextLocation), Is.True);
-            Assert.That(nextLocation, Is.EqualTo(westWild.Id), "The guide arrow follows the west clearing's wild.");
+            Assert.That(nextLocation, Is.EqualTo(westWild.Id), "The quest marker targets the wild in the west clearing.");
             AssertPilotObjectiveTarget(ActiveCampaignCourse(), westWild.Id);
 
             yield return OpenPilotWildBattle(map, westWild);

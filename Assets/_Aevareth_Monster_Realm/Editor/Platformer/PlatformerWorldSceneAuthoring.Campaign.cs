@@ -668,6 +668,7 @@ namespace Aevareth.Editor
             var labelObject = new GameObject("Location Label", typeof(TextMesh));labelObject.transform.SetParent(visual.transform, false);
             labelObject.transform.localPosition = new Vector3(-.45f, height + .15f, 0);
             labelObject.GetComponent<TextMesh>().font = theme != null ? theme.Body : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            labelObject.GetComponent<MeshRenderer>().enabled = false;
             return visual;
         }
 
@@ -689,6 +690,7 @@ namespace Aevareth.Editor
                 label.anchor = TextAnchor.LowerCenter;label.alignment = TextAlignment.Center;label.color = new Color(.97f, .93f, .78f);
                 var position = label.transform.localPosition;position.x = -.45f;position.y = Mathf.Max(2.2f, position.y);label.transform.localPosition = position;
                 var renderer = label.GetComponent<MeshRenderer>();renderer.sharedMaterial = label.font.material;renderer.sortingOrder = 6;
+                renderer.enabled = false;
                 var shadow = visual.transform.Find("Location Label Shadow")?.GetComponent<TextMesh>();
                 if (shadow == null)
                 {
@@ -702,6 +704,7 @@ namespace Aevareth.Editor
                 shadow.color = new Color(.025f, .06f, .07f, .9f);
                 var shadowRenderer = shadow.GetComponent<MeshRenderer>();shadowRenderer.sharedMaterial = label.font.material;
                 shadowRenderer.sortingLayerID = renderer.sortingLayerID;shadowRenderer.sortingOrder = 5;
+                shadowRenderer.enabled = false;
             }
         }
 

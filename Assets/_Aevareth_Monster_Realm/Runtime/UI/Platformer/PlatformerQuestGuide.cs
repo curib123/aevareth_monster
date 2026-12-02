@@ -5,7 +5,7 @@ using UnityEngine.UI;
 namespace Aevareth.UI
 {
     /// <summary>
-    /// Non-interactive, editor-authored waypoint medallion. The active journey objective is always read
+    /// Non-interactive, editor-authored quest guidance. The active journey objective is always read
     /// from WorldMapScreen; this component never mutates progress, moves the player or saves.
     /// </summary>
     [DefaultExecutionOrder(100)]
@@ -97,8 +97,8 @@ namespace Aevareth.UI
                 Array.Empty<PlatformerStoryPoint>();
             _presentation = course != null ? course.GetComponent<PlatformerStoryPresentation>() : null;
             _props = course != null ? course.GetComponentsInChildren<PlatformerStoryProp>(true) : Array.Empty<PlatformerStoryProp>();
-            // The course's own platforms and ladders. Read once per binding; no objects are created.
-            _graph = course != null ? PlatformerRoutePlanner.FromCourse(course.transform) : null;
+            // Only courses with an active arrow need to analyze their platforms and ladders.
+            _graph = null;
             _locationId = null;
             _activeWaypoints = Array.Empty<Transform>();
             _lastReachedWaypoint = -1;
@@ -221,7 +221,7 @@ namespace Aevareth.UI
             // No authored route: follow the course's real platforms. Falling, respawning or a new
             // objective simply plans again from wherever the avatar now stands.
             Vector2 goal = _target.GuidePosition;
-            if (_graph == null) return goal;
+            _graph ??= PlatformerRoutePlanner.FromCourse(_course.transform);
             if (_nextPlanAt <= 0f || Time.unscaledTime >= _nextPlanAt &&
                 ((player - _plannedFrom).sqrMagnitude > .09f || (goal - _plannedGoal).sqrMagnitude > .04f))
             {
@@ -271,7 +271,7 @@ namespace Aevareth.UI
             if (_fade == null) return;
             _fade.interactable = false;
             _fade.blocksRaycasts = false;
-            if (!visible)
+            if (!visible || _arrow == null || !_arrow.gameObject.activeInHierarchy)
             {
                 _fade.alpha = 0f;
                 return;

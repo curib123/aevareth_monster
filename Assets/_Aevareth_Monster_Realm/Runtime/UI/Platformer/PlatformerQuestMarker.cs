@@ -4,22 +4,26 @@ namespace Aevareth.UI
 {
     /// <summary>
     /// The small floating question mark over the one character or story object that the current main-story objective needs.
-    /// Its sprite or font glyph is authored in the course prefab. <see cref="PlatformerQuestGuide"/> decides where it belongs, from the
-    /// same objective that aims the arrow, and calls <see cref="Present"/> every frame. This component only places, floats and fades it;
-    /// it holds no story state, never moves the player and never saves.
+    /// The course prefab owns the artwork. <see cref="PlatformerQuestGuide"/> chooses its target.
     /// </summary>
     [DefaultExecutionOrder(110)]
     public sealed class PlatformerQuestMarker : MonoBehaviour
     {
         [SerializeField] private SpriteRenderer _icon;
         [SerializeField] private TextMesh _label;
+        [SerializeField] private SpriteRenderer _backing;
         [SerializeField, Min(0f)] private float _gap = .14f;
         [SerializeField, Min(0f)] private float _bob = .07f;
         [SerializeField, Min(.1f)] private float _bobSpeed = 2.2f;
         [SerializeField, Range(0f, .3f)] private float _pulse = .05f;
         [SerializeField, Min(.05f)] private float _fadeSeconds = .2f;
+        [SerializeField, Range(0f, 20f)] private float _shakeDegrees = 12f;
+        [SerializeField, Min(.1f)] private float _shakeDuration = .55f;
+        [SerializeField, Min(.1f)] private float _shakePeriod = 2.3f;
 
         private Vector3 _baseScale = Vector3.one;
+        private Quaternion _baseRotation = Quaternion.identity;
+        private float _artworkHalfHeight, _shownAt;
         private Vector2 _anchor;
         private bool _hasAnchor;
         private float _alpha;
@@ -47,7 +51,7 @@ namespace Aevareth.UI
 
         private void Awake()
         {
-            if (Artwork != null) _baseScale = Artwork.localScale;
+            ReadArtworkPose();
             ApplyAlpha(0f);
         }
 
@@ -68,12 +72,13 @@ namespace Aevareth.UI
             _want = show && HasArtwork;
             if (!_want) { ClearTarget(); return; }
             Vector2 anchor = new Vector2(target.center.x, target.max.y);
+            if (!_hasAnchor) _shownAt = Time.unscaledTime;
             // Set the new location in the presenting frame, regardless of LateUpdate order.
             if (!_hasAnchor || (anchor - _anchor).sqrMagnitude > 1.5f * 1.5f)
             {
                 _anchor = anchor;
                 _alpha = 1f;
-                PlaceIcon();
+                PlaceIcon(AevarethUiPreferences.ReducedMotion);
                 ApplyAlpha(_alpha);
             }
             else _anchor = anchor;
@@ -84,12 +89,11 @@ namespace Aevareth.UI
         public void PreviewAt(Bounds target)
         {
             if (!HasArtwork) return;
-            _baseScale = Artwork.localScale;
+            ReadArtworkPose();
             _anchor = new Vector2(target.center.x, target.max.y);
             _hasAnchor = true; _want = true; _alpha = 1f;
             _lastPresentFrame = Time.frameCount;
-            float halfHeight = UsesSprite ? _icon.sprite.bounds.extents.y * _baseScale.y : 0f;
-            Artwork.position = new Vector3(_anchor.x, _anchor.y + _gap + halfHeight, Artwork.position.z);
+            PlaceIcon(true);
             ApplyAlpha(1f);
         }
 
@@ -101,19 +105,31 @@ namespace Aevareth.UI
             float step = Time.unscaledDeltaTime / _fadeSeconds;
             _alpha = Mathf.MoveTowards(_alpha, _want ? 1f : 0f, step);
             if (_alpha <= 0f && !_want) _hasAnchor = false;
-            if (ArtworkRenderer.enabled != (_alpha > 0f)) ArtworkRenderer.enabled = _alpha > 0f;
-            if (_alpha <= 0f) return;
-            PlaceIcon();
+            if (_alpha > 0f) PlaceIcon(AevarethUiPreferences.ReducedMotion);
+            else if (!ArtworkRenderer.enabled && (_backing == null || !_backing.enabled)) return;
             ApplyAlpha(_alpha);
         }
 
-        private void PlaceIcon()
+        private void ReadArtworkPose()
         {
-            float t = AevarethUiPreferences.ReducedMotion ? 0f : Time.unscaledTime;
-            // The font glyph is authored with a lower-centre anchor; a sprite has a centre pivot.
-            float halfHeight = UsesSprite ? _icon.sprite.bounds.extents.y * _baseScale.y : 0f;
-            Artwork.position = new Vector3(_anchor.x, _anchor.y + _gap + halfHeight + Mathf.Sin(t * _bobSpeed) * _bob, Artwork.position.z);
-            Artwork.localScale = _baseScale * (1f + Mathf.Sin(t * _bobSpeed * .5f) * _pulse);
+            if (Artwork == null) return;
+            _baseScale = Artwork.localScale;
+            _baseRotation = Artwork.localRotation;
+            var badge = UsesSprite ? _icon : _backing;
+            _artworkHalfHeight = badge != null && badge.sprite != null
+                ? badge.sprite.bounds.extents.y * Mathf.Abs(badge.transform.lossyScale.y)
+                : 0f;
+        }
+
+        private void PlaceIcon(bool still)
+        {
+            float time = still ? 0f : Time.unscaledTime;
+            float phase = still ? 0f : Mathf.Clamp01(Mathf.Repeat(time - _shownAt, _shakePeriod) / _shakeDuration);
+            float shake = Mathf.Sin(phase * 4f * Mathf.PI) * Mathf.Sin(phase * Mathf.PI) * _shakeDegrees;
+            var art = Artwork;
+            art.position = new Vector3(_anchor.x, _anchor.y + _gap + _artworkHalfHeight + Mathf.Sin(time * _bobSpeed) * _bob, art.position.z);
+            art.localRotation = _baseRotation * Quaternion.AngleAxis(shake, Vector3.forward);
+            art.localScale = _baseScale * (1f + Mathf.Sin(time * _bobSpeed * .5f) * _pulse);
         }
 
         private void ApplyAlpha(float alpha)
@@ -123,6 +139,11 @@ namespace Aevareth.UI
             c.a = alpha;
             if (UsesSprite) _icon.color = c; else _label.color = c;
             if (ArtworkRenderer != null) ArtworkRenderer.enabled = alpha > 0f;
+            if (_backing == null) return;
+            var parchment = _backing.color;
+            parchment.a = alpha;
+            _backing.color = parchment;
+            _backing.enabled = alpha > 0f;
         }
     }
 }
