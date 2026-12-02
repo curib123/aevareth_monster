@@ -49,7 +49,7 @@ def configure(axes, ticks, xlabel):
         ax.set_xlabel(xlabel)
         ax.grid(axis="y", alpha=.22)
         if ax.get_legend_handles_labels()[0]:
-            ax.legend(fontsize=8, frameon=False)
+            ax.legend(fontsize=8, facecolor="white", edgecolor="none", framealpha=.94)
 
 
 def campaign(receipts, output):

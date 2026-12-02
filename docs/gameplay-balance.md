@@ -204,14 +204,15 @@ playthrough evidence.
 
 ### December 2, 2026 native measurements
 
-Unity 6000.5.6f1 generated the source data in `Logs/BetaReadiness-20261202/edit-candidate-focused.xml`.
-The launched source and working files are recorded in `edit-candidate-focused-launch.json` in the same directory.
+Unity 6000.5.6f1 generated the figures from `Logs/BetaReadiness-20261202/edit-authored-psionic.xml`, with 37 focused cases passing.
+The launched source and working files are recorded in `edit-authored-psionic-launch.json` in the same directory.
 `GameBalance.asset` SHA-256 was `22867e6b7ef9b919cc872cde0a74a3be9708c892baeefdcbe26703194a040afb`.
 The EXP curve uses version 1. [Campaign balance figure](figures/campaign-balance.png) ·
 [Origin Realm figure](figures/origin-balance.png) · [Course pacing figure](figures/campaign-course-pacing.png)
 
-- The campaign sample ran 2,232 battles with zero diagnostic stalls. Among the 90 sampled required encounters, 80 had at least one
-  win with both prepared party profiles. Neither profile won any of its three seeds at Psionic Crystal Nexus trainers `004` or `005`.
+- The campaign sample ran 2,232 battles with zero diagnostic stalls. Among the 90 sampled required encounters, 79 had at least one
+  win with both standard prepared party profiles. Both lost their three samples at Psionic Crystal Nexus trainer `004` with
+  node-level leads and reserves two levels lower. The more prepared profiles below won that fight in the larger sweep.
 - The solo projection covered 115 required fights. Its Guardian level gap ranged from five levels behind in chapters 6–8 to ten
   levels ahead at chapter 21. The projected solo lead reached level 100 after the chapter 21 Guardian. Sharing EXP and acquiring a
   full trained party change these outcomes and need a chained route run.
@@ -222,14 +223,21 @@ The EXP curve uses version 1. [Campaign balance figure](figures/campaign-balance
   and 52 respectively. Depth-4 winning receipts included the 20-Crystal convergence milestone. Late Champion variation remains
   bounded by the configured caps, and the sample is small.
 
-The follow-up Psionic Crystal Nexus diagnostic recorded 1,024 battles in `Logs/BetaReadiness-20261202/edit-candidate-route.xml`.
-Each row below measures 64 seeds at full HP and skill uses with no items.
+### Psionic Crystal Nexus
+
+The original Psionic Crystal Nexus diagnostic recorded 1,024 battles in `Logs/BetaReadiness-20261202/edit-candidate-route.xml`.
+The solo Guardian took 4.5 turns against the balanced native party, while two trainers defeated that party in most seeds.
+The saved route now sets trainer `004` to 93% and `005` to 94% HP, offence and defence. The Guardian leads four level-96
+native companions at tier 1. The same-seed comparison below uses four equally levelled companions with full HP and skill uses,
+and no items. Each cell gives the before and after wins out of 64.
 
 | Prepared party | Trainer 003 | Trainer 004 | Trainer 005 | Guardian |
 | --- | ---: | ---: | ---: | ---: |
-| Level 95 balanced native party | 54 | 1 | 5 | 64 |
-| Level 100 balanced native party | 51 | 12 | 10 | 64 |
-| Level 95 or 100 mixed-element offence party | 64 | 64 | 64 | 64 |
+| Level 95 balanced native party | 54 → 54 | 1 → 39 | 5 → 45 | 64 → 35 |
+| Level 100 balanced native party | 51 → 51 | 12 → 53 | 10 → 52 | 64 → 54 |
+| Level 95 or 100 mixed-element offence party | 64 → 64 | 64 → 64 | 64 → 64 | 64 → 64 |
 
-The original trainers field four opponents each, and the solo Guardian took about 4.5 turns against the balanced native party.
-The comparison establishes a substantial difficulty spike for that roster and shows where mixed-element preparation helps.
+The level-95 balanced native party now spends about 17.5 turns in the Guardian fight. The first-clear coin payout is 426.
+The projected capped solo party's nominal Guardian EXP pool rose from 1,655 to 5,372, with the lead already at the experience cap.
+Previously accepted solo Guardian fights retain their roster, tier, health and turns through completion. The native compatibility
+tests verified one reward, an unchanged checkpoint on restoration, and the expanded roster on a fresh encounter.
