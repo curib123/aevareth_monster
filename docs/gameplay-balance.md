@@ -286,6 +286,23 @@ The map's other serialized data and its GUID matched the original. A native comp
 reopened an accepted Guardian fight at its original 150 HP, 25 offence and 17 defence, then started a fresh 127/21/15
 fight. The test also checked the original seed, turns, remaining card uses and accepted save bytes.
 
+### Prepared journeys on the saved Terra budget
+
+One seed-7 journey per starter used early capture, limited local preparations, earned shop purchases and equipped cards.
+All three cleared the first five Guardians. Across the three journeys, 78 battles ended in victory, seven in capture
+and ten in defeat. The simulations restored companions before encounters. Walking and recovery time were outside their scope.
+
+| Starter | Chapter reached | Recruits captured | Battle healing uses | Shop coins spent | Stop |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Leafkit | 9 | 2 | 9 | 315 | Venomfen Marsh trainer 002 |
+| Aquafin | 6 | 2 | 10 | 300 | Cedarheart Grove trainer 001 |
+| Flampio | 11 | 3 | 16 | 555 | Clearpane Terraces trainer 002 |
+
+All three stopped before Origin. The parties' highest levels at those fights were seven, eight and nine levels below
+the strongest opponent, respectively. This sample shows the limits of keeping early recruits with minimal later training.
+Receipt `Logs/BetaReadiness-20261202/prepared-campaign-current-data/prepared-campaign-strategies.json` also records
+remaining coins, items, roster levels, seeded battles and receipts.
+
 ### Psionic Crystal Nexus
 
 The original Psionic Crystal Nexus diagnostic recorded 1,024 battles in `Logs/BetaReadiness-20261202/edit-candidate-route.xml`.
