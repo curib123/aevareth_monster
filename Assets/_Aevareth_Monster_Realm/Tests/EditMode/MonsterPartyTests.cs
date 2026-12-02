@@ -670,8 +670,11 @@ namespace Aevareth.Tests.EditMode
             int meaningful=Math.Min(playerCount,enemyCount);
             for(int i=0;i<meaningful;i++)
                 Assert.That(session.Progress.GetMonsterExperience("m"+i),Is.GreaterThan(0),"Each fighter who defeated an opponent should earn a share.");
-            for(int i=meaningful;i<playerCount;i++)
-                Assert.That(session.Progress.GetMonsterExperience("m"+i),Is.Zero,"A reserve who never fought should not earn a share.");
+            int shared = expectedReward * BattleExperienceDistribution.SharedPartyPercent / 100;
+            for (int i = meaningful; i < playerCount; i++)
+                Assert.That(session.Progress.GetMonsterExperience("m" + i),
+                    Is.InRange(shared / playerCount, (shared + playerCount - 1) / playerCount),
+                    "An inactive reserve at the same level earns exactly its rounded party share.");
             Assert.That(session.ResolveBattle(battle),Is.True,session.LastError);
             Assert.That(session.Progress.Coins,Is.EqualTo(initialCoins+node.RewardCoins));
             Assert.That(Enumerable.Range(0,playerCount).Sum(i=>session.Progress.GetMonsterExperience("m"+i)),Is.EqualTo(expectedReward));
