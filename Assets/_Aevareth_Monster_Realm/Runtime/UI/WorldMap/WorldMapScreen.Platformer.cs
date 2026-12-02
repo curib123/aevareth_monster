@@ -711,14 +711,17 @@ namespace Aevareth.UI
                     return false;
                 }
                 bool arrived = previous != node;
-                if (arrived)
+                // A legacy checkpoint may point to a Guide without the discovery receipt that opens its objective.
+                bool needsNpcDiscovery = node.Trigger == NodeTrigger.Npc && node.StandaloneGameplay &&
+                    !_session.Progress.HasGameplayDiscovery(_currentMap.Id, node.Id);
+                if (arrived || needsNpcDiscovery)
                 {
                     if (!_session.TryBeginPlatformerTravel(_currentMap, node.Id) || !_session.ArriveAtNode())
                     {
                         ShowFeedback(_session.LastError);
                         return false;
                     }
-                    if (previous != null) _encounterSeeds.Remove(_currentMap.Id + "/" + previous.Id);
+                    if (arrived && previous != null) _encounterSeeds.Remove(_currentMap.Id + "/" + previous.Id);
                     RefreshPresentation();
                 }
                 if (Application.isPlaying) _lastNodeCommandFrame = Time.frameCount;
