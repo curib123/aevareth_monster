@@ -38,7 +38,15 @@ MonoBehaviour:
   FieldSize: {x: 0, y: 0}
   CommonWildBaseHpCap: 0
   CommonWildOffencePercent: 100
-  ChallengeBudgets: []
+  ChallengeBudgets:
+  - NodeId: gameplay-trainer-004
+    HpPercent: 93
+    OffencePercent: 93
+    DefencePercent: 93
+  - NodeId: gameplay-trainer-005
+    HpPercent: 94
+    OffencePercent: 94
+    DefencePercent: 94
   EncounterPool:
   - {fileID: 11400000, guid: 773f352a8b4e4d4493634fffd69cbf47, type: 2}
   - {fileID: 11400000, guid: 091ddb3a7b0ad394b83a517efb43568d, type: 2}
@@ -422,7 +430,19 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 11400000, guid: 091ddb3a7b0ad394b83a517efb43568d, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 091ddb3a7b0ad394b83a517efb43568d, type: 2}
+      Level: 96
+      Stage: 0
+    - Monster: {fileID: 11400000, guid: 773f352a8b4e4d4493634fffd69cbf47, type: 2}
+      Level: 96
+      Stage: 0
+    - Monster: {fileID: 11400000, guid: 533664a18db1478f8a41469802de79d8, type: 2}
+      Level: 96
+      Stage: 0
+    - Monster: {fileID: 11400000, guid: c2d1636eb4364c62b0425121319da91d, type: 2}
+      Level: 96
+      Stage: 0
     StandaloneWildEncounter: 0
     WildPool: []
     WildEvolutionStageWeights: 
@@ -434,7 +454,7 @@ MonoBehaviour:
     AdventureRequiredFlags: []
     Strategy: 0
     PostgameRole: 0
-    DifficultyTier: 0
+    DifficultyTier: 1
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-psionhart

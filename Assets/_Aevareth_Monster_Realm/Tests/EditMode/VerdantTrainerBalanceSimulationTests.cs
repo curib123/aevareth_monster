@@ -220,6 +220,7 @@ namespace Aevareth.Tests.EditMode
                 "full HP and uses, no items. Mixed offence prefers favorable element matchups across previous worlds. " +
                 "Both profiles use the existing tactical move policy and real trainer teams.");
             TestContext.WriteLine("encounter,profile,party_level,enemy_levels,party,battles,wins,stalls,mean_turns");
+            var nativeLevel95Wins = new List<int>();
             foreach (string id in new[] { "gameplay-trainer-003", "gameplay-trainer-004", "gameplay-trainer-005", map.GuardianChallengeNodeId })
             {
                 var node = map.Nodes.Single(candidate => candidate.Id == id);
@@ -236,14 +237,21 @@ namespace Aevareth.Tests.EditMode
                 {
                     var outcomes = Enumerable.Range(1, seeds).Select(seed => Simulate(map, node, opponents, profile.Party,
                         4, seed, true, choose, partyLevel: level, offenceHeavy: profile.Offence)).ToArray();
+                    int wins = outcomes.Count(outcome => outcome.Victory);
                     int stalls = outcomes.Count(outcome => outcome.Stalled);
                     TestContext.WriteLine(string.Format(CultureInfo.InvariantCulture, "{0},{1},{2},{3},{4},{5},{6},{7},{8:F1}",
                         id, profile.Name, level, string.Join("/", opponents.Select(enemy => enemy.Level)),
-                        string.Join("/", profile.Party.Select(monster => monster.Id)), seeds, outcomes.Count(outcome => outcome.Victory),
+                        string.Join("/", profile.Party.Select(monster => monster.Id)), seeds, wins,
                         stalls, outcomes.Average(outcome => outcome.Turns)));
-                    Assert.That(stalls, Is.Zero, id + "/" + profile.Name + "/" + level);
+                    string context = id + "/" + profile.Name + "/" + level;
+                    Assert.That(stalls, Is.Zero, context);
+                    Assert.That(wins, Is.GreaterThanOrEqualTo(seeds / 2), context + " remains achievable after preparation.");
+                    if (!profile.Offence && level == 95) nativeLevel95Wins.Add(wins);
                 }
             }
+            Assert.That(nativeLevel95Wins.Last(), Is.LessThanOrEqualTo(nativeLevel95Wins.Min()),
+                "At level 95 the Guardian must be at least as challenging as each required trainer.");
+            Assert.That(nativeLevel95Wins.Last(), Is.LessThan(seeds), "The Guardian must challenge the on-level native party.");
         }
 
 
