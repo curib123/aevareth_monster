@@ -204,8 +204,10 @@ playthrough evidence.
 
 ### December 2, 2026 native measurements
 
-Unity 6000.5.6f1 generated the figures from `Logs/BetaReadiness-20261202/edit-packaged-campaign-cards.xml`, with 77 focused cases passing.
-The launched source and working files are recorded in `edit-packaged-campaign-cards-launch.json` in the same directory.
+Unity 6000.5.6f1 generated the current battle and Origin figures from
+`Logs/BetaReadiness-20261202/edit-current-balance-figures.xml`. All nine selected cases passed after the Terra budget
+was saved. The campaign figure shows the new 127 HP Terra Guardian. The regenerated Origin figure matched the earlier
+file byte for byte. The launched source and working files are in `edit-current-balance-figures-launch.json`.
 `GameBalance.asset` SHA-256 was `22867e6b7ef9b919cc872cde0a74a3be9708c892baeefdcbe26703194a040afb`.
 The EXP curve uses version 1. [Campaign balance figure](figures/campaign-balance.png) ·
 [Origin Realm figure](figures/origin-balance.png) · [Course pacing figure](figures/campaign-course-pacing.png)
