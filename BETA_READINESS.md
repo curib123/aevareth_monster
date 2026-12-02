@@ -26,11 +26,11 @@ The evidence below records the revision and environment for each check.
 | --- | --- | --- |
 | Full EditMode baseline | Unity 6000.5.6f1 graphics batch at `d4b3b63c7`: 4,544 cases, 4,164 passed, 372 failed, 5 inconclusive, 3 skipped. The test phase took 2,041 s. 356 non-passes match the [November 30 list](docs/known-failing-editmode-20261130.txt) and 24 are absent from it | The receipt predates candidate fixes. Local evidence in `Logs/BetaReadiness-20261202/edit-baseline.xml` and `edit-baseline-summary.json` |
 | Full candidate EditMode | Unity 6000.5.6f1 graphics batch, 4,561 cases in 2,836 s. 4,305 passed, 251 failed, five inconclusive and zero skipped. All 256 non-passes were already listed in November. 103 exact baseline failures and three skipped portal cases now pass | The full candidate is still red. 32 old test names are absent and 49 are new or renamed. Native XML and case comparison are in `Logs/BetaReadiness-20261202/candidate-full-edit-A-F.xml` and `candidate-full-edit-comparison.json` |
-| Source preflights | Six of ten source validation commands passed using the .NET 8 SDK bundled with Unity. Gameplay passed the actual-source checks and skill prototypes passed 132 assertions. Seventeen SFX and four world-music checks passed. Sprite audit unit tests passed 9/9. Android import checks passed for 300 atlas sprites and 319 UI sprites | Windows Application Control denied the save, advertising, advertising-receipt and save-picker host executables at launch (4551) |
+| Source preflights | Six of ten commands passed with Unity's bundled .NET 8 SDK on the first candidate. The refreshed candidate passed all four Python/JVM commands. Seventeen SFX and four world-music checks passed. Sprite audit tests passed 9/9. Android import checks passed for 300 atlas sprites and 319 UI sprites | Windows Application Control denied four host executables originally. It also denied the new gameplay and skill-prototype apphosts at launch on the refreshed candidate (4551) |
 | Focused EditMode | 311/312 in the first candidate batch. Asset references 2/2, all course bindings 132/132, save journal 21/21, companion progression 52/52. Guarded follow-ups passed the loading and trainer assertions (24/24), accepted old Guardian saves and calibration (9/9), and the authored Psionic map (37/37). Portal rendering produced 33 frames. The latest outcomes across seven focused receipts are 496 passing distinct names. These include 96 baseline failures and three baseline skips now passing under their original names | Full candidate regression remains open |
 | Focused PlayMode | Guarded runs passed title Continue after a failed save, the 25-map Origin Atlas loop, camera checks, Convergence entry and Home continuation. Four packaged-source cases passed for onboarding, the authored Verdant pilot, unsupported checkpoint preservation, and final-course passage through the retuned Psionic Guardian into Origin. The corrected fifth case passed separately and verified the Terra Crown unlock, reload and guided arrival | Full current PlayMode and a continuous journey through all chapters remain open |
-| Android build | Candidate `3704f2b3d`: `build/Android/GodMon-beta-20261202.apk`, 32 scenes, ARM64 IL2CPP, portrait, SDK min 26 and target 36, debug certificate. Build phase took 773 s with zero errors and five warnings. Archive CRC, 16 KiB alignment, signature, manifest permissions, and DEX definitions for Unity Ads and the private save picker passed | Build-only APK. Physical startup, delivery, picker behavior and device performance remain deferred |
-| Android size | Candidate 805,206,643 bytes. Earlier release package `e4c017d60`: 804,871,757 bytes. The 334,886-byte difference compares different package identities and source revisions. [APK size](docs/android-apk-size.md) | Unity reported textures as 92.8% of uncompressed user assets, including 529,859,432 bytes in 50 generated monster textures. This is separate from the APK archive size. The project has no current numeric package-size cap |
+| Android build | Refreshed candidate `a477c14e9`: `build/Android/GodMon-beta-20261202-opening.apk`, 32 scenes, ARM64 IL2CPP, portrait, SDK min 26 and target 36, debug certificate. Build phase took 1,286 s with zero errors and zero warnings. Archive CRC, 16 KiB alignment, signature, manifest permissions, and DEX definitions for Unity Ads and the private save picker passed | Build-only APK. Physical startup, delivery, picker behavior and device performance remain deferred |
+| Android size | Refreshed candidate 805,206,639 bytes. The earlier isolated candidate was 805,206,643 bytes. The older release package `e4c017d60` was 804,871,757 bytes with a different identity and source revision. [APK size](docs/android-apk-size.md) | The project has no current numeric package-size cap. The earlier Unity report attributed 92.8% of uncompressed user assets to textures |
 | Balance | 2,232 seeded campaign battles with zero stalls and 36 Origin Champion trials. The Psionic retune gave the prepared level-95 native party 39/64 and 45/64 wins against the two required trainers and 35/64 against the Guardian. The mixed-element party won all 64 per fight. [Combat and Origin figures](docs/gameplay-balance.md) · [Saved course figure](docs/exploration-pacing-audit.md) | Other roster and preparation bands still show outliers. Continuous campaign play, human progression and measured spending remain open |
 | Advertising | The saved Android release config enables live ads with Unity Ads. Mock and SDK test setup are documented in [Unity Ads integration](docs/UNITY_ADS_SETUP.md) | Device delivery, dashboard behavior and ad fill are deferred |
 
@@ -44,15 +44,17 @@ and PlayMode receipts and the current Android build record no device-tool log ac
 installed to, or launched.
 [Batch setup](docs/claude-unity-setup.md)
 
-Candidate APK SHA-256 is `10bd794f4517115ca4689f9117b7667e7e025d0b1d4434f4b219149605bbf373`.
-In `Logs/BetaReadiness-20261202/`, the `GodMon-beta-20261202` log, launch and exit records, JSON build receipt and
-`apk-current-verification/` record build provenance and offline checks. The isolated package is `com.aevareth.monster.adventure.test`.
+Refreshed candidate APK SHA-256 is `5b9ba498889c133a2dabf7b87514835b771a1418f99e0942eef869f2a016825c`.
+In `Logs/BetaReadiness-20261202/`, the `GodMon-beta-20261202-opening` build, launch and exit receipts and
+`apk-opening-verification/` record its provenance. The isolated package is `com.aevareth.monster.adventure.test`.
 The build restored all tracked project and package settings and removed its generated test resources.
 
 The cleanup removed 621 dead prefab override rows from nine saved courses, reducing their serialized size by 116,512 bytes.
 Native bindings passed and a deletion-only comparison preserved every other row. The 74 cases that reuse the read-only Atlas
 paths took 67.08 s in the full baseline and 17.97 s in the focused run. Editor load differed between those runs.
 Four independent host checks measured 6.16 s serial versus 2.64 s with three workers, taking the median of three runs per mode.
+The 95 portrait-bounds checks took 324.70 s in the full candidate run and 119.63 s in a focused run that reused authored bindings.
+The earlier full baseline took 174.55 s for those cases. Host load and cache conditions differed.
 
 In the graphics-enabled Origin Atlas PlayMode route, 25 arrivals measured 2.72 s median and 3.38 s p95. Unity allocated memory
 at those samples ranged from 1.69 to 1.86 GB. This measures an Editor journey with preloaded campaign receipts on the host.
@@ -63,6 +65,7 @@ at those samples ranged from 1.69 to 1.86 GB. This measures an Editor journey wi
 | --- | --- | --- |
 | Major | Commit journal recovery and title Continue | A recoverable storage failure preserves the previous save, ordinary action rejections leave Continue available, and a committed journal can be cleaned up without rolling back progress |
 | Major | Legacy evolution replay and accepted Guardian fights | A saved evolution reveal survives migration. An accepted solo Guardian battle retains its team and pays once after reopening. New battles use the authored team |
+| Major | Verdant solo preparation | With the saved Guardian budget, actual skill-card simulations for a balanced party of one won 64/64 for Leafkit, 39/64 for Aquafin and 63/64 for Flampio. The starter can buy one draught before the fight. [Starter balance](docs/starter-balance.md) |
 | Major | Psionic Crystal Nexus difficulty | Lowered the two mandatory trainer stat budgets and strengthened the Guardian. Two prepared party profiles can win each required fight in seeded tests |
 | Major | Isolated Android ad mode | Adventure, full-cheat, skill-test and advertising-test package IDs use test delivery, respecting the applicable network-test setting |
 | Minor | Recovery framing and course fixtures | Home recovery uses the shared portrait bounds. Native tests cover both camera approaches, fullscreen loading, inventory inspection, and all authored courses |
@@ -71,7 +74,7 @@ at those samples ranged from 1.69 to 1.86 GB. This measures an Editor journey wi
 
 | Priority | Blocker | Required evidence or action |
 | --- | --- | --- |
-| P0 | Device-independent regression | Current full EditMode reports 251 failures and five inconclusive cases. Reconcile and rerun the remaining legacy contracts. Complete candidate-wide PlayMode and the four host checks blocked by Windows Application Control |
+| P0 | Device-independent regression | The last complete EditMode run reported 251 failures and five inconclusive cases. Later focused runs verified updated exploration, skill and camera contracts. Candidate-wide PlayMode, a fresh complete EditMode pass and the policy-blocked host checks still need evidence |
 | P1 | Continuous progression and manual pacing | Verify the opening without guaranteed recruitment, then measure a continuous journey with practical party and resource choices. The prepared Editor runs cover the opening and endgame with controlled saves. Human pacing and physical controls are deferred. [Starter balance](docs/starter-balance.md) |
 | P1 | Late course capacity | Chapters 18 to 24 are collectively 99 optional sites below their default targets. Eclipse accounts for 29. Verify expanded terrain coverage and route/checkpoint compatibility before authoring new sites. [Exploration pacing audit](docs/exploration-pacing-audit.md) |
 
