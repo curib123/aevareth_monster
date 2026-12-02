@@ -207,7 +207,8 @@ playthrough evidence.
 Unity 6000.5.6f1 generated the source data in `Logs/BetaReadiness-20261202/edit-candidate-focused.xml`.
 The launched source and working files are recorded in `edit-candidate-focused-launch.json` in the same directory.
 `GameBalance.asset` SHA-256 was `22867e6b7ef9b919cc872cde0a74a3be9708c892baeefdcbe26703194a040afb`.
-The EXP curve uses version 1. Figures are `balance/campaign-balance.png` and `balance/origin-balance.png` within the log directory.
+The EXP curve uses version 1. [Campaign balance figure](figures/campaign-balance.png) ·
+[Origin Realm figure](figures/origin-balance.png) · [Course pacing figure](figures/campaign-course-pacing.png)
 
 - The campaign sample ran 2,232 battles with zero diagnostic stalls. Among the 90 sampled required encounters, 80 had at least one
   win with both prepared party profiles. Neither profile won any of its three seeds at Psionic Crystal Nexus trainers `004` or `005`.
