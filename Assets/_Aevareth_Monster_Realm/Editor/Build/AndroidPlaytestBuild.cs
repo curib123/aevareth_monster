@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Aevareth.Core;
+using Aevareth.Core.Advertising;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
@@ -28,6 +29,8 @@ namespace Aevareth.Editor
             RequireBatchTestSession();
             if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
                 throw new InvalidOperationException("Start the batch Editor with -buildTarget Android.");
+            if (!AdsSafety.IsTestApplicationId(identifier))
+                throw new InvalidOperationException("An isolated APK requires a recognized test application ID.");
 
             string output = NewPath("AEVARETH_PLAYTEST_APK", ".apk");
             string receiptPath = NewPath("AEVARETH_PLAYTEST_RECEIPT", ".json");

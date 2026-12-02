@@ -90,6 +90,26 @@ namespace Aevareth.Tests.EditMode
             finally { saved.EnableNetworkTests = testsEnabled; }
         }
 
+        [TestCase("com.aevareth.monster.adventure.test", true)]
+        [TestCase("com.aevareth.monster.skilltest", true)]
+        [TestCase("com.aevareth.monster.fullcheat.test", true)]
+        [TestCase("com.DefaultCompany.aevareth_monster.adstest", true)]
+        [TestCase("com.DefaultCompany.aevareth_monster", false)]
+        public void IsolatedAndroidPackagesCannotFallBackToLiveAds(string applicationId, bool expectedTest)
+        {
+            _config.TestMode = false;
+            _config.LiveAdsEnabled = true;
+            _config.EnableNetworkTests = false;
+            _config.AndroidGameId = "fixture-game";
+            _config.RewardedAdUnit = "rewarded";
+            _config.InterstitialAdUnit = "interstitial";
+            _config.BannerAdUnit = "banner";
+
+            bool testPackage = AdsSafety.IsTestApplicationId(applicationId);
+            Assert.That(AdsSafety.UseTestAds(_config, testPackage), Is.EqualTo(expectedTest));
+            Assert.That(AdsSafety.ValidateNetworkConfiguration(_config, testPackage), Is.EqualTo(!expectedTest));
+        }
+
         [Test]
         public void SdkConsentIsUsedUntilAnExplicitPrivacyChoiceIsProvided()
         {

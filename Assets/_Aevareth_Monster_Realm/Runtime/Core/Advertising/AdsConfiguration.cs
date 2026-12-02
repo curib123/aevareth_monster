@@ -18,9 +18,9 @@ namespace Aevareth.Core.Advertising
         public string AndroidGameId = "";
         public string OrganizationCoreId = "";
         public string BannerAdUnit = "";
-        [Tooltip("Use test ads in release builds too. Editor, Development Builds and .adstest applications always force test ads.")]
+        [Tooltip("Use test ads in release builds too. Editor, Development Builds and isolated test applications always force test ads.")]
         public bool TestMode = true;
-        [Tooltip("Enable live ads in release builds when TestMode is off. Development builds still force test ads.")]
+        [Tooltip("Enable live ads in release builds when TestMode is off. Isolated test applications still force test ads.")]
         public bool LiveAdsEnabled;
         [Header("Adaptive frequency (active gameplay, seconds)")]
         [Min(600)] public float NewPlayerGraceSeconds = 600;
@@ -93,10 +93,15 @@ namespace Aevareth.Core.Advertising
 #if UNITY_EDITOR || DEVELOPMENT_BUILD || AEVARETH_ADS_NETWORK_TESTS
                 return true;
 #else
-                return Application.identifier.EndsWith(".adstest", StringComparison.Ordinal);
+                return IsTestApplicationId(Application.identifier);
 #endif
             }
         }
+        public static bool IsTestApplicationId(string applicationId) => applicationId != null &&
+            (applicationId.EndsWith(".adstest", StringComparison.Ordinal) ||
+             applicationId.EndsWith(".test", StringComparison.Ordinal) ||
+             applicationId.EndsWith(".skilltest", StringComparison.Ordinal));
+
         public static bool NetworkAllowed(AdsConfiguration config, AdsPrivacy privacy, bool online)
         {
 #if UNITY_ANDROID && !UNITY_EDITOR

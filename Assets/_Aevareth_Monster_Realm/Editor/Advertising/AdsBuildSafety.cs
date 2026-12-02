@@ -19,9 +19,9 @@ namespace Aevareth.Editor
             if (networkSymbol && (!development || !applicationId.EndsWith(".adstest", StringComparison.Ordinal)))
                 throw new BuildFailedException("AEVARETH_ADS_NETWORK_TESTS requires a Development Build with a separate .adstest application ID.");
             var config = Resources.Load<AdsConfiguration>(AdsConfiguration.ResourcePath);
-            bool testEnvironment = development || applicationId.EndsWith(".adstest", StringComparison.Ordinal);
+            bool testEnvironment = development || AdsSafety.IsTestApplicationId(applicationId);
             if (AdsSafety.Enabled(config, testEnvironment) && !AdsSafety.ValidateNetworkConfiguration(config, testEnvironment))
-                throw new BuildFailedException("Enabled ads need valid platform IDs. Release live ads require LiveAdsEnabled with TestMode off; development always forces test ads.");
+                throw new BuildFailedException("Enabled ads need valid platform IDs. Isolated test applications and development builds always force test ads.");
         }
         public void OnPreprocessBuild(BuildReport report)
         {

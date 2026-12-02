@@ -13,7 +13,7 @@ The user has selected these existing IDs for production too. Mode selection is c
 | Build / configuration | Delivery |
 | --- | --- |
 | Editor Play Mode | Automatic mock test ads; no SDK network requests |
-| Android Development Build, `.adstest` application or explicit test-build symbol | SDK test ads, even if live ads are enabled in the asset |
+| Android Development Build, an isolated `.test`, `.skilltest` or `.adstest` application, or the explicit test-build symbol | SDK test ads when `EnableNetworkTests` is on |
 | Android release, `TestMode` on | SDK test ads |
 | Android release, `TestMode` off and `LiveAdsEnabled` on | Live ads using the configured Game ID and three distinct units |
 | Unsupported platform or disabled applicable mode | No ads; normal gameplay continues |
