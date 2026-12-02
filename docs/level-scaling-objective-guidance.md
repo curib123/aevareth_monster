@@ -22,11 +22,10 @@ rules. Unconfigured encounters keep ordinary rewards. The existing completion
 receipt prevents the milestone from being paid again after a reload, repeat
 encounter or regional regeneration. No exploration or retreat EXP is added.
 
-Verdant's level-12 Guardian retains full HP and an introductory 90% offence /
-90% defence budget. Its new effective stats are 124 HP, 18 offence and 10
-defence, compared with the previous 79 / 8 / 6. The other named Verdant
-challenges use full stats. This requires preparation while keeping the first
-world feasible without an unavailable repeatable training loop.
+Verdant's level-12 Guardian uses 85% HP, 75% offence and 85% defence. Its effective stats are 105 HP,
+15 offence and 10 defence, compared with 124/18/10 before the player-facing calibration. The other named
+Verdant challenges use full stats. A solo starter can prepare through the first earned training points, authored
+chest, recovery and one purchased draught. [Starter trials](starter-balance.md)
 
 World, monster, node, objective and skill identifiers, evolution rules and save
 formats are unchanged. Battles accepted before retuning keep their original

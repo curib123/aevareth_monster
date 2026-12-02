@@ -46,34 +46,31 @@ retired story's practice reserves.
 
 ### A solo starter with no recruits
 
-Measured on 2026-12-02 with the project's tactical policy, no items, a level-11 starter (the first wild's EXP budget), the
-first four learned moves and 64 seeds against the level-12 Guardian. Wins for Leafkit, by share of its 15 earned points
-allocated (35% offence, 25% defence, 10% critical, the rest HP):
+The level-12 Tuskroot Guardian has a named 85% HP, 75% offence and 85% defence budget. New fights resolve to
+105 HP, 15 offence and 10 defence. Level, tier, skill loadout, rewards and capture rules stay with the original encounter.
+An already accepted fight keeps its frozen stats and turn state.
 
-| Points allocated | Level 10 | Level 11 |
-| --- | ---: | ---: |
-| none | 0 | 0 |
-| half | 1 | 0 |
-| all | 8 | 40 |
+The December 2 native audit used the actual level-3 first battle, earned level-11 training points, the first chest,
+normal recovery and one Greater Vital Draught bought from those proceeds. Visible cards alone won the opening Wild
+12/12 with Leafkit, 12/12 with Aquafin and 11/12 with Flampio. Their median winning turns were 8, 9 and 9.
 
-Aquafin and Flampio lost all 64 in those no-item trials. The current Guardian is Grass, which resists both Water and Fire
-under this game's matchup table. The typical prepared journey recruits companions, allocates the earned training points,
-and restores HP and skill uses before the fight.
+Each Guardian row used 64 paired seeds per configuration. Damage prioritizes the highest shown damage. Support can
+also use a legal recovery, Empower or Weaken card according to the visible fight state. One draught is available.
 
-A paired December 2 source run used the current map's resolved Guardian stats, the production combat evaluator and a
-trained level-11 solo starter. The first chest's guaranteed coin floor plus the first Wild payout covers one Greater Vital
-Draught. All 768 battles ended within the turn cap.
-
-| Starter | Saved budget, no heal | Saved budget, one heal | Proposed budget, no heal | Proposed budget, one heal |
+| Starter and allocation | Prior budget, support | Saved budget, damage | Saved budget, support | Saved support median turns |
 | --- | ---: | ---: | ---: | ---: |
-| Leafkit | 40/64 | 64/64 | 64/64 | 64/64 |
-| Aquafin | 0/64 | 1/64 | 33/64 | 60/64 |
-| Flampio | 0/64 | 0/64 | 20/64 | 63/64 |
+| Leafkit, balanced | 64/64 | 64/64 | 64/64 | 8 |
+| Aquafin, balanced | 0/64 | 14/64 | 39/64 | 19 |
+| Flampio, balanced | 1/64 | 47/64 | 63/64 | 11 |
+| Leafkit, offence | 64/64 | 64/64 | 64/64 | 7 |
+| Aquafin, offence | 0/64 | 26/64 | 53/64 | 16 |
+| Flampio, offence | 18/64 | 64/64 | 64/64 | 8 |
 
-The proposed Guardian budget is 85% HP, 75% offence and 85% defence. Winning medians with one heal available were 9, 13
-and 10 turns respectively. The source run uses prepared battle members and reads the authored map and monster settings. It does
-not replay shop, recovery, or course actions. A guarded native test exercising the real first-clear, training, purchase and save
-path is pending. The saved budget remains 100/90/90. Source receipt: `Logs/BetaReadiness-20261202/verdant-solo-host.log`.
+Aquafin benefits most from support and offence allocation. A second 80/70/85 trial lowered balanced Aquafin support
+wins to 32/64, so the saved balance keeps 85/75/85. None of the 2,304 trials exhausted damaging cards or reached the
+turn cap. The draft model also measured 768 fights with Basic Strike. The saved battle UI exposes skill cards, so the
+player-facing assessment uses the native card-only audit. These figures measure automated decisions and authored rewards.
+Native receipt: `Logs/BetaReadiness-20261202/edit-visible-balance-and-exploration.xml`.
 
 See [level scaling and objective guidance](level-scaling-objective-guidance.md)
 for the repair's validation status and the explicit Unity authoring step.

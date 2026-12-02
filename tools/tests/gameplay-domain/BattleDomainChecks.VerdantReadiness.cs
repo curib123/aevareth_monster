@@ -28,8 +28,8 @@ public static partial class BattleDomainChecks
         }
         var guardianBlock = Node("guardian");
         var budget = Regex.Match(text, @"(?ms)^  - NodeId: guardian\r?\n.*?(?=^  - NodeId:|^  [A-Z])").Value;
-        Require(Field(budget, "HpPercent") == 100 && Field(budget, "OffencePercent") == 90 && Field(budget, "DefencePercent") == 90,
-            "the introductory Guardian keeps full HP with one modest explicit attack/defence budget");
+        Require(Field(budget, "HpPercent") == 85 && Field(budget, "OffencePercent") == 75 && Field(budget, "DefencePercent") == 85,
+            "the introductory Guardian uses its calibrated named HP, offence and defence budget");
         var map = ScriptableObject.CreateInstance<MapDefinition>(); map.Id = "verdant-reach";
         map.ChallengeBudgets = new[] { new EncounterStatBudget { NodeId = "guardian", HpPercent = Field(budget, "HpPercent"),
             OffencePercent = Field(budget, "OffencePercent"), DefencePercent = Field(budget, "DefencePercent") } };
@@ -37,7 +37,7 @@ public static partial class BattleDomainChecks
         var guardian = new MapNodeDefinition { Id = "guardian", Trigger = NodeTrigger.Boss, TrainerMonster = enemy,
             Level = Field(guardianBlock, "Level"), Strategy = (EnemyStrategy)Field(guardianBlock, "Strategy"), DifficultyTier = Field(guardianBlock, "DifficultyTier") };
         var enemyStats = GameBalance.Current.EnemyStats(map, guardian, enemy, guardian.Level);
-        Require(enemyStats.MaxHp == 124 && enemyStats.Offence == 18 && enemyStats.Defence == 10, "authored Guardian strength regression");
+        Require(enemyStats.MaxHp == 105 && enemyStats.Offence == 15 && enemyStats.Defence == 10, "authored Guardian strength regression");
         var heal = CommerceCatalog.CreateDefaults().FindItem(ItemIds.GreaterVitalDraught);
         string treasure = File.ReadAllText(AdventureData + "Treasure/verdant-reach-treasure.asset");
         string treasureGuid = Regex.Match(File.ReadAllText(AdventureData + "Treasure/verdant-reach-treasure.asset.meta"), @"(?m)^guid: (\w+)").Groups[1].Value;

@@ -98,6 +98,199 @@ namespace Aevareth.Tests.EditMode
             finally { if (opened) EditorSceneManager.CloseScene(scene, true); }
         }
 
+        [TestCase("leafkit")] [TestCase("aquafin")] [TestCase("flampio")]
+        public void PreparedSoloStarterCanBeatTheSavedGuardianWithEquippedSkills(string starterId)
+        {
+            ValidationSession.RequireSafeStorage();
+            const string firstWildId = "gameplay-wild-006", chest = "gameplay-chest-001";
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Maps/verdant-reach.asset");
+            var firstWild = map.Nodes.Single(node => node.Id == firstWildId);
+            var guardian = map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId);
+            Assert.That(guardian.TryGetTrainerTeam(out var team, out string error), Is.True, error);
+            Assert.That(team.Length, Is.EqualTo(1));
+            var opponent = team[0];
+            var starter = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Monsters/" + starterId + ".asset");
+            var catalog = new[] { starter, opponent.Monster, firstWild.FixedMonster }.Distinct().ToArray();
+            var commerce = CommerceCatalog.Load();
+            var heal = commerce.FindItem(ItemIds.GreaterVitalDraught);
+            var useItem = (Func<BattleState, ItemDefinition, bool>)typeof(BattleState).GetMethod("TryUseItem",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance, null,
+                new[] { typeof(ItemDefinition) }, null).CreateDelegate(typeof(Func<BattleState, ItemDefinition, bool>));
+
+            string saveDirectory = Aevareth.Core.JourneySavePaths.IsTestSession
+                ? Aevareth.Core.JourneySavePaths.DirectoryPath : Path.GetTempPath();
+            string directory = Path.Combine(saveDirectory, "aevareth-visible-guardian-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(directory);
+            try
+            {
+                var start = new DateTime(2026, 12, 2, 0, 0, 0, DateTimeKind.Utc);
+                string earnedSave = null;
+                var openingWins = new System.Collections.Generic.List<int>();
+                int firstOpeningWin = 0;
+                string initial = "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"skillSeed\":1,\"activeMonsterId\":\"" +
+                    starterId + "\",\"capturedMonsterIds\":[\"" + starterId + "\"],\"equippedMonsterIds\":[\"" + starterId + "\"]}";
+                for (int seed = 1; seed <= Seeds; seed++)
+                {
+                    string path = Path.Combine(directory, "opening-" + seed + ".json");
+                    File.WriteAllText(path, initial);
+                    var session = new WorldSession(path, () => start) { ExplorationContent = false };
+                    session.SelectMap(map);
+                    Assert.That(session.EnsureStarterLevel(starterId, catalog), Is.True, session.LastError);
+                    Assert.That(NextObjective(session, map), Is.EqualTo("gameplay-guide-001"));
+                    Arrive(session, map, "gameplay-guide-001");
+                    Assert.That(NextObjective(session, map), Is.EqualTo(firstWildId));
+                    Arrive(session, map, firstWildId);
+                    Assert.That(session.VisitNode(map, firstWildId, seed), Is.EqualTo(NodeVisitResult.Battle), session.LastError);
+                    var battle = session.CreateBattle(starterId, catalog, seed);
+                    Assert.That(battle.PlayerLevel, Is.EqualTo(GameBalance.Current.StarterLevel));
+                    while (!battle.IsOver && battle.TurnNumber < 40)
+                    {
+                        int slot = VisibleDamageSlot(battle);
+                        if (slot < 0) break;
+                        Assert.That(session.TryUseBattleSkill(battle, slot), Is.True, session.LastError);
+                    }
+                    if (!battle.Victory) continue;
+                    Assert.That(battle.TurnNumber, Is.GreaterThan(1));
+                    Assert.That(session.Progress.GetMonsterLevel(starterId), Is.EqualTo(11));
+                    Assert.That(NextObjective(session, map), Is.EqualTo(guardian.Id));
+                    Assert.That(session.GetOwnedMonsters(starterId, catalog).Select(monster => monster.Id), Is.EqualTo(new[] { starterId }));
+                    openingWins.Add(battle.TurnNumber);
+                    if (earnedSave != null) continue;
+                    firstOpeningWin = seed;
+                    earnedSave = File.ReadAllText(path);
+                }
+                TestContext.WriteLine($"VISIBLE_OPENING,{starterId},{openingWins.Count}/{Seeds},first-win-seed={firstOpeningWin},median={MedianTurns(openingWins):F1}");
+                Assert.That(openingWins.Count, Is.AtLeast(10), "The opening Wild must be consistently reachable with the starter card.");
+
+                foreach (var build in new[] { (Name: "balanced", Offence: 35, Defence: 25, Critical: 10),
+                    (Name: "offence", Offence: 65, Defence: 15, Critical: 10) })
+                {
+                    var now = start;
+                    string path = Path.Combine(directory, build.Name + ".json");
+                    File.WriteAllText(path, earnedSave);
+                    var session = new WorldSession(path, () => now) { ExplorationContent = false };
+                    session.SelectMap(map);
+                    foreach (var move in session.Progress.GetEquippedSkills(starter).Where(move => move != null))
+                        Assert.That(session.TryRevealSkillUnlock(starterId, move.Id), Is.True, session.LastError);
+                    int points = session.Progress.GetFreeStatPoints(starter);
+                    Assert.That(points, Is.Positive);
+                    int offence = points * build.Offence / 100, defence = points * build.Defence / 100, critical = points * build.Critical / 100;
+                    var training = Enumerable.Repeat(MonsterStat.Offence, offence).Concat(Enumerable.Repeat(MonsterStat.Defence, defence))
+                        .Concat(Enumerable.Repeat(MonsterStat.Critical, critical)).Concat(Enumerable.Repeat(MonsterStat.Hp, points - offence - defence - critical));
+                    foreach (var stat in training)
+                        Assert.That(session.TryAllocateStat(starterId, stat, starterId, catalog), Is.True, session.LastError);
+                    Assert.That(session.Progress.GetFreeStatPoints(starter), Is.Zero);
+                    if (session.Progress.NeedsRecovery(starter))
+                    {
+                        Assert.That(session.TrySetMonsterSleeping(starter, true), Is.True, session.LastError);
+                        now = now.AddHours(1);
+                        Assert.That(session.TryUpdateRecovery(starterId, catalog), Is.True, session.LastError);
+                    }
+                    Assert.That(session.Progress.NeedsRecovery(starter), Is.False);
+                    Arrive(session, map, chest);
+                    Assert.That(session.VisitNode(map, chest, 1), Is.EqualTo(NodeVisitResult.Empty), session.LastError);
+                    int coins = session.Progress.Coins, items = session.Progress.GetItemCount(heal.Id);
+                    Assert.That(session.TryPurchaseItem(commerce, heal.Id, 1, "visible-guardian-heal"), Is.True, session.LastError);
+                    Assert.That(session.Progress.Coins, Is.EqualTo(coins - heal.Price));
+                    Assert.That(session.Progress.GetItemCount(heal.Id), Is.EqualTo(items + 1));
+                    var prepared = session.Progress;
+                    var equipped = prepared.GetEquippedSkills(starter);
+                    var uses = equipped.Where(move => move != null).ToDictionary(move => move.Id, move => prepared.GetSkillUses(starterId, move));
+                    var playerStats = prepared.GetMonsterStats(starter);
+                    TestContext.WriteLine($"VISIBLE_BUILD,{starterId},{build.Name},{playerStats.MaxHp}/{playerStats.Offence}/{playerStats.Defence}," +
+                        string.Join("/", equipped.Where(move => move != null).Select(move => move.Id)));
+
+                    var stats = GameBalance.Current.EnemyStats(map, guardian, opponent.Monster, opponent.Level);
+                    foreach (bool useSupport in new[] { false, true })
+                    {
+                        const int seedCount = 64, turnLimit = 80;
+                        var winTurns = new System.Collections.Generic.List<int>();
+                        int stalls = 0, cardExhaustion = 0, heals = 0, supportCasts = 0, firstWin = 0;
+                        for (int seed = 1; seed <= seedCount; seed++)
+                        {
+                            var battle = new BattleState(starter, opponent.Monster, true, seed, prepared.GetMonsterLevel(starterId),
+                                opponent.Level, prepared.GetMonsterHp(starter), playerStats, equipped, uses, enemyStats: stats,
+                                strategy: guardian.Strategy, difficultyTier: guardian.DifficultyTier, inventoryCaptureOnly: true,
+                                playerStage: prepared.GetMonsterStage(starter), enemyStage: opponent.Stage);
+                            bool hasHeal = true;
+                            while (!battle.IsOver && battle.TurnNumber < turnLimit)
+                            {
+                                int slot = VisibleDamageSlot(battle);
+                                int damage = slot < 0 ? 0 : battle.PreviewSkillDamage(slot);
+                                bool canFinish = damage >= battle.EnemyHp + battle.EnemyShield;
+                                if (hasHeal && !canFinish && 2 * battle.PlayerHp <= battle.PlayerMaxHp && useItem(battle, heal))
+                                {
+                                    hasHeal = false;
+                                    heals++;
+                                    continue;
+                                }
+                                int support = canFinish || !useSupport ? -1 : VisibleSupportSlot(battle, damage);
+                                if (support >= 0) { slot = support; supportCasts++; }
+                                if (slot < 0) { cardExhaustion++; break; }
+                                Assert.That(battle.TryUseSkill(slot), Is.True, battle.LastMessage);
+                            }
+                            if (!battle.IsOver && battle.TurnNumber >= turnLimit) stalls++;
+                            if (!battle.Victory) continue;
+                            winTurns.Add(battle.TurnNumber);
+                            if (firstWin == 0) firstWin = seed;
+                        }
+                        string median = MedianTurns(winTurns).ToString("F1", System.Globalization.CultureInfo.InvariantCulture);
+                        TestContext.WriteLine(
+                            $"VISIBLE_GUARDIAN,{starterId},saved,{stats.MaxHp}/{stats.Offence}/{stats.Defence}," +
+                            $"{build.Name},{(useSupport ? "support" : "damage")},{winTurns.Count}/{seedCount},median={median}," +
+                            $"draughts={heals},support-casts={supportCasts},no-damage-card={cardExhaustion},turn-caps={stalls},first-win-seed={firstWin}");
+                        Assert.That(stalls, Is.Zero, starterId + "/" + build.Name);
+                        if (useSupport)
+                            Assert.That(winTurns.Count, Is.GreaterThan(seedCount / 2),
+                                "Both trained allocations must work with available support and the earned draught.");
+                    }
+                }
+            }
+            finally
+            {
+                foreach (string file in Directory.GetFiles(directory)) File.Delete(file);
+                Directory.Delete(directory);
+            }
+        }
+
+        private static int VisibleDamageSlot(BattleState battle)
+        {
+            int slot = -1, damage = 0;
+            for (int index = 0; index < battle.Skills.Count; index++)
+            {
+                if (!battle.CanUseSkill(index)) continue;
+                int preview = battle.PreviewSkillDamage(index);
+                if (preview > damage) { slot = index; damage = preview; }
+            }
+            return slot;
+        }
+
+        private static int VisibleSupportSlot(BattleState battle, int damage)
+        {
+            for (int slot = 0; slot < battle.Skills.Count; slot++)
+            {
+                if (!battle.CanUseSkill(slot)) continue;
+                var move = battle.Skills[slot];
+                if (move.Kind == SkillKind.Buff && (move.Effects?.SelfHealPercent ?? 0) > 0 &&
+                    5 * battle.PlayerHp <= 3 * battle.PlayerMaxHp) return slot;
+                if (damage <= 0 || battle.EnemyHp + battle.EnemyShield < 4 * damage) continue;
+                if (move.Kind == SkillKind.Buff && move.Status == StatusKind.Empower &&
+                    battle.GetStatusHits(false, StatusKind.Empower) == 0 && battle.GetStatusTurns(false, StatusKind.Empower) == 0) return slot;
+                if (move.Kind == SkillKind.Debuff && move.Status == StatusKind.Weaken &&
+                    5 * battle.PreviewSkillDamage(slot) >= 4 * damage &&
+                    battle.GetStatusHits(true, StatusKind.Weaken) == 0 && battle.GetStatusTurns(true, StatusKind.Weaken) == 0) return slot;
+            }
+            return -1;
+        }
+
+        private static double MedianTurns(System.Collections.Generic.List<int> turns)
+        {
+            if (turns.Count == 0) return 0;
+            turns.Sort();
+            return (turns[(turns.Count - 1) / 2] + turns[turns.Count / 2]) / 2d;
+        }
+
+
         private static string NextObjective(WorldSession session, MapDefinition map) =>
             session.GetGameplayObjectives(map).First(objective => !objective.Optional && !objective.Completed && objective.Available).LocationId;
 

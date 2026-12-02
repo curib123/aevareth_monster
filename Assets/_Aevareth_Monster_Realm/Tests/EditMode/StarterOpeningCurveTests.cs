@@ -57,7 +57,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [TestCase("leafkit")] [TestCase("aquafin")] [TestCase("flampio")]
-        public void LevelTwelveGuardianSubstantiallyOutstatsAnUntrainedLevelSixStarter(string id)
+        public void LevelTwelveGuardianOutstatsAnUntrainedLevelSixStarter(string id)
         {
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Data + "Maps/verdant-reach.asset");
             var node = map.Nodes.Single(candidate => candidate.Id == map.GuardianChallengeNodeId);
@@ -66,9 +66,10 @@ namespace Aevareth.Tests.EditMode
             var guardian = GameBalance.Current.EnemyStats(map, node, node.TrainerMonster, node.Level);
             var ordinary = GameBalance.Current.EnemyStats(node.TrainerMonster, node.Level, node.Strategy, node.DifficultyTier);
             var player = MonsterStats.For(Monster(id), 6);
-            Assert.That(guardian.MaxHp, Is.EqualTo(ordinary.MaxHp), "The Guardian keeps its full level HP.");
-            Assert.That(guardian.MaxHp, Is.GreaterThan(player.MaxHp * 1.3));
-            Assert.That(guardian.Offence, Is.GreaterThan(player.Offence * 1.25));
+            Assert.That(guardian.MaxHp, Is.EqualTo(ordinary.MaxHp * 85 / 100));
+            Assert.That(guardian.MaxHp, Is.GreaterThan(player.MaxHp));
+            Assert.That(guardian.Offence, Is.EqualTo(ordinary.Offence * 75 / 100));
+            Assert.That(guardian.Offence, Is.GreaterThan(player.Offence));
             Assert.That(guardian.Defence, Is.GreaterThan(player.Defence));
         }
 
@@ -76,13 +77,10 @@ namespace Aevareth.Tests.EditMode
         public void VerdantHasOneExplicitIntroductoryGuardianBudget()
         {
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Data + "Maps/verdant-reach.asset");
-            foreach (var budget in map.ChallengeBudgets)
-            {
-                Assert.That(budget.HpPercent, Is.EqualTo(100), budget.NodeId);
-                int introductory = budget.NodeId == map.GuardianChallengeNodeId ? 90 : 100;
-                Assert.That(budget.OffencePercent, Is.EqualTo(introductory), budget.NodeId);
-                Assert.That(budget.DefencePercent, Is.EqualTo(introductory), budget.NodeId);
-            }
+            var guardian = map.ChallengeBudgets.Single(budget => budget.NodeId == map.GuardianChallengeNodeId);
+            Assert.That((guardian.HpPercent, guardian.OffencePercent, guardian.DefencePercent), Is.EqualTo((85, 75, 85)));
+            foreach (var budget in map.ChallengeBudgets.Where(budget => budget != guardian))
+                Assert.That((budget.HpPercent, budget.OffencePercent, budget.DefencePercent), Is.EqualTo((100, 100, 100)), budget.NodeId);
         }
 
         [Test]

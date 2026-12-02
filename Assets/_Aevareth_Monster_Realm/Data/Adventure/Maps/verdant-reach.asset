@@ -49,9 +49,9 @@ MonoBehaviour:
     OffencePercent: 100
     DefencePercent: 100
   - NodeId: guardian
-    HpPercent: 100
-    OffencePercent: 90
-    DefencePercent: 90
+    HpPercent: 85
+    OffencePercent: 75
+    DefencePercent: 85
   - NodeId: sentinel
     HpPercent: 100
     OffencePercent: 100

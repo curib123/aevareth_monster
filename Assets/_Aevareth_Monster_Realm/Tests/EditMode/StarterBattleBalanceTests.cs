@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using Aevareth.Adventure;
+using Aevareth.Core;
 using NUnit.Framework;
 using UnityEditor;
 
@@ -136,6 +137,65 @@ namespace Aevareth.Tests.EditMode
                 UnityEngine.Object.DestroyImmediate(map);
                 if (retired) UnityEngine.Object.DestroyImmediate(original);
                 if (File.Exists(path)) File.Delete(path);
+            }
+        }
+
+        [Test]
+        public void AcceptedVerdantGuardianKeepsItsPriorBudgetWhenFreshBattlesUseTheSavedBudget()
+        {
+            ValidationSession.RequireSafeStorage();
+            const string data = "Assets/_Aevareth_Monster_Realm/Data/Adventure/";
+            var authored = AssetDatabase.LoadAssetAtPath<MapDefinition>(data + "Maps/verdant-reach.asset");
+            var guardian = authored.Nodes.Single(node => node.Id == authored.GuardianChallengeNodeId);
+            var currentBudget = authored.ChallengeBudgets.Single(row => row.NodeId == guardian.Id);
+            var starter = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(data + "Monsters/leafkit.asset");
+            var catalog = new[] { starter, guardian.TrainerMonster };
+            var map = UnityEngine.ScriptableObject.CreateInstance<MapDefinition>();
+            string directory = JourneySavePaths.IsTestSession ? JourneySavePaths.DirectoryPath : Path.GetTempPath();
+            string path = Path.Combine(directory, "aevareth-verdant-budget-" + Guid.NewGuid().ToString("N") + ".json");
+            try
+            {
+                var node = new MapNodeDefinition { Id = guardian.Id, Trigger = guardian.Trigger, Level = guardian.Level,
+                    TrainerMonster = guardian.TrainerMonster, Strategy = guardian.Strategy, DifficultyTier = guardian.DifficultyTier };
+                map.Id = authored.Id;
+                map.GuardianChallengeNodeId = node.Id;
+                map.CampaignGuardianNodeId = node.Id;
+                map.Nodes = new[] { node };
+                map.ChallengeBudgets = new[] { new EncounterStatBudget { NodeId = node.Id,
+                    HpPercent = 100, OffencePercent = 90, DefencePercent = 90 } };
+                var previous = new WorldSession(path);
+                previous.SelectMap(map);
+                Assert.That(previous.VisitNode(map, node.Id, 7), Is.EqualTo(NodeVisitResult.Battle), previous.LastError);
+                var accepted = previous.CreateBattle(starter.Id, catalog, 7);
+                Assert.That(accepted.EnemyMaxHp, Is.EqualTo(124));
+                Assert.That(accepted.EnemyAttack, Is.EqualTo(18));
+                Assert.That(accepted.EnemyDefence, Is.EqualTo(10));
+                string checkpoint = File.ReadAllText(path);
+
+                map.ChallengeBudgets = new[] { currentBudget };
+                var loaded = new WorldSession(path);
+                Assert.That(loaded.TryResumeItemBattle(new[] { map }, catalog, starter.Id), Is.True, loaded.LastError);
+                var resumed = loaded.CreateBattle(starter.Id, catalog, 7);
+                Assert.That(resumed.EnemyHp, Is.EqualTo(accepted.EnemyHp));
+                Assert.That(resumed.EnemyMaxHp, Is.EqualTo(accepted.EnemyMaxHp));
+                Assert.That(resumed.EnemyAttack, Is.EqualTo(accepted.EnemyAttack));
+                Assert.That(resumed.EnemyDefence, Is.EqualTo(accepted.EnemyDefence));
+                Assert.That(resumed.EnemyIntent, Is.EqualTo(accepted.EnemyIntent));
+                Assert.That(File.ReadAllText(path), Is.EqualTo(checkpoint));
+
+                Assert.That(loaded.TryBattleRetreat(resumed), Is.True, loaded.LastError);
+                Assert.That(loaded.VisitNode(map, node.Id, 7), Is.EqualTo(NodeVisitResult.Battle), loaded.LastError);
+                var fresh = loaded.CreateBattle(starter.Id, catalog, 7);
+                Assert.That(fresh.EnemyMaxHp, Is.EqualTo(105));
+                Assert.That(fresh.EnemyAttack, Is.EqualTo(15));
+                Assert.That(fresh.EnemyDefence, Is.EqualTo(10));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(map);
+                foreach (string suffix in new[] { string.Empty, ".battle-backup", ".recovery-backup",
+                    ".backup-autosave-1", ".backup-autosave-2", ".backup-autosave-3" })
+                    File.Delete(path + suffix);
             }
         }
 
