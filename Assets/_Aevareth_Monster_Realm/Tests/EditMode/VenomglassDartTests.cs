@@ -14,6 +14,7 @@ namespace Aevareth.Tests.EditMode
     public sealed class VenomglassDartTests
     {
         private const string Id = "poison-venomglass-dart";
+        private const int MaxUses = 5;
         private MonsterDefinition _player, _enemy;
         private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
@@ -41,7 +42,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void IsAPoisonDebuffWithOneHitThreePoisonChargesAndTenUses()
+        public void IsAPoisonDebuffWithOneHitThreePoisonChargesAndFiveUses()
         {
             var skill = BattleSkills.Find(Id);
             Assert.That(skill, Is.Not.Null, "Venomglass Dart must be a playable production skill.");
@@ -51,7 +52,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(skill.PowerPercent, Is.EqualTo(75));
             Assert.That(skill.Status, Is.EqualTo(StatusKind.Poison));
             Assert.That(skill.DurationHits, Is.EqualTo(3));
-            Assert.That(skill.MaxUses, Is.EqualTo(10));
+            Assert.That(skill.MaxUses, Is.EqualTo(MaxUses));
+            Assert.That(skill.ApplicationChancePercent, Is.EqualTo(90));
             Assert.That(skill.EnergyCost, Is.Zero);
             Assert.That(skill.Effects, Is.Null, "The existing standard resolver owns the single hit and Poison.");
         }
@@ -65,7 +67,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.EnemyHp, Is.EqualTo(10000 - expected));
             Assert.That(battle.LastPlayerPoisonDamage, Is.Zero, "The installing hit cannot trigger its new Poison.");
             Assert.That(battle.GetStatusHits(true, StatusKind.Poison), Is.EqualTo(3));
-            Assert.That(battle.GetSkillUses(0), Is.EqualTo(9));
+            Assert.That(battle.GetSkillUses(0), Is.EqualTo(MaxUses - 1));
             for (int remaining = 2; remaining >= 0; remaining--)
             {
                 int hp = battle.EnemyHp;
@@ -83,13 +85,19 @@ namespace Aevareth.Tests.EditMode
         {
             var battle = Battle();
             OpponentUses(battle, "grass-root-aegis");
-            Assert.That(battle.EnemyShield, Is.EqualTo(3000));
+            int protection = battle.EnemyShield;
+            Assert.That(protection, Is.EqualTo(4000));
+            Assert.That(battle.EnemyShieldHits, Is.EqualTo(4));
+            int incomingDamage = battle.PreviewSkillDamage(0);
+            Assert.That(incomingDamage, Is.InRange(1, protection - 1));
             Assert.That(battle.TryUseSkill(0), Is.True);
+            Assert.That(battle.EnemyHp, Is.EqualTo(10000));
             Assert.That(battle.LastPlayerDamage, Is.Zero);
-            Assert.That(battle.LastPlayerShieldAbsorbed, Is.GreaterThan(0));
-            Assert.That(battle.EnemyShield, Is.GreaterThan(0));
+            Assert.That(battle.LastPlayerShieldAbsorbed, Is.EqualTo(incomingDamage));
+            Assert.That(battle.EnemyShield, Is.EqualTo(protection - incomingDamage));
+            Assert.That(battle.EnemyShieldHits, Is.EqualTo(3));
             Assert.That(battle.GetStatusHits(true, StatusKind.Poison), Is.Zero);
-            Assert.That(battle.GetSkillUses(0), Is.EqualTo(9));
+            Assert.That(battle.GetSkillUses(0), Is.EqualTo(MaxUses - 1));
         }
 
         [Test]
@@ -123,7 +131,7 @@ namespace Aevareth.Tests.EditMode
             var resumed = Resume(battle);
             Assert.That(resumed, Is.Not.Null);
             Assert.That(resumed.GetStatusHits(true, StatusKind.Poison), Is.EqualTo(3));
-            Assert.That(resumed.GetSkillUses(0), Is.EqualTo(9));
+            Assert.That(resumed.GetSkillUses(0), Is.EqualTo(MaxUses - 1));
             Assert.That(resumed.TryUseSkill(1), Is.True);
             Assert.That(battle.TryUseSkill(1), Is.True);
             Assert.That(resumed.EnemyHp, Is.EqualTo(battle.EnemyHp));
