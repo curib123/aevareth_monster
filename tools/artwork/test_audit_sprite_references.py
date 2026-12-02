@@ -62,6 +62,38 @@ class SpriteAuditTests(unittest.TestCase):
         self.assertEqual(rows[referenced]["category"], "serialized_but_not_scene_reachable")
         self.assertEqual(rows[referenced]["serialized_ref_count"], 1)
 
+    def test_project_settings_icons_are_build_dependencies(self):
+        path = "Assets/Game/Art/launcher.png"
+        self.sprite(path, "5" * 32)
+        settings = "ProjectSettings/ProjectSettings.asset"
+        self._write(settings, "  m_Icon: {fileID: 2800000, guid: " + "5" * 32 + ", type: 3}\n")
+        row = self.rows()[path]
+        self.assertEqual(row["category"], "scene_dependency")
+        self.assertEqual(row["serialized_ref_examples"], settings)
+
+    def test_disabled_build_scene_does_not_make_its_sprites_reachable(self):
+        disabled = "Assets/Game/Scenes/Disabled.unity"
+        path = "Assets/Game/Art/draft.png"
+        self.sprite(path, "5" * 32)
+        self._write(disabled, "  sprite: {guid: " + "5" * 32 + "}\n")
+        self._write(disabled + ".meta", "guid: " + "6" * 32 + "\n")
+        self._write("ProjectSettings/EditorBuildSettings.asset",
+                    f"m_Scenes:\n  - enabled: 1\n    path: {self.scene}\n"
+                    f"  - enabled: 0\n    path: {disabled}\n    guid: {'6' * 32}\n")
+        row = self.rows()[path]
+        self.assertEqual(row["category"], "serialized_but_not_scene_reachable")
+
+    def test_unresolved_guids_show_serialized_and_importer_consumers(self):
+        path = "Assets/Game/Art/launcher.png"
+        self.sprite(path, "5" * 32)
+        missing = "6" * 32
+        builtin = "0000000000000000f000000000000000"
+        self._write(path + ".meta", "guid: " + "5" * 32 + "\n  external: {guid: " + missing + "}\n")
+        self._write(self.scene, f"  material: {{guid: {missing}}}\n  builtin: {{guid: {builtin}}}\n")
+        report = audit(self.root)
+        self.assertEqual(report["summary"]["unresolved_guid_count"], 1)
+        self.assertEqual(report["unresolved_guids"], {missing: [path + ".meta", self.scene]})
+
     def test_code_path_references_protect_editor_source_sprite(self):
         path = "Assets/Game/Art/Special/spell-panel.png"
         self.sprite(path, "2" * 32)

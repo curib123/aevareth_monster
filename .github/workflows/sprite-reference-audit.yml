@@ -7,7 +7,7 @@ on:
       - 'tools/artwork/audit_sprite_references.py'
       - 'tools/artwork/test_audit_sprite_references.py'
       - 'Assets/**'
-      - 'ProjectSettings/EditorBuildSettings.asset'
+      - 'ProjectSettings/**'
   workflow_dispatch:
 
 permissions:

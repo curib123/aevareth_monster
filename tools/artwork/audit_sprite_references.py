@@ -25,6 +25,7 @@ SERIALIZED_EXT = {
 }
 GUID_RE = re.compile(r"\bguid:\s*([0-9a-fA-F]{32})\b")
 META_OWN_GUID_RE = re.compile(r"^guid:\s*([0-9a-fA-F]{32})\s*$", re.MULTILINE)
+BUILTIN_GUID_RE = re.compile(r"^0{16}[0def]0{15}$")
 SCENE_RE = re.compile(r"^\s*-\s+enabled:\s*1\s*\n\s*path:\s*(Assets/[^\r\n]+)", re.MULTILINE)
 
 
@@ -101,36 +102,40 @@ def audit(root: Path) -> dict:
     # Edges model serialized GUID dependency links, not a Unity-managed build.
     outgoing: dict[str, set[str]] = defaultdict(set)
     incoming: dict[str, set[str]] = defaultdict(set)
-    missing_target_guids: set[str] = set()
-    for rel in sorted(asset_paths):
-        file = root / rel
-        if file.suffix.lower() not in SERIALIZED_EXT:
-            continue
-        data = read_text(file)
+    unresolved_guids: dict[str, set[str]] = defaultdict(set)
+
+    def scan_references(owner: str, source: str, data: str) -> None:
         for guid in set(match.lower() for match in GUID_RE.findall(data)):
             dest = guid_to_path.get(guid)
-            if dest:
-                if dest != rel:
-                    outgoing[rel].add(dest)
-                    incoming[dest].add(rel)
-            else:
-                missing_target_guids.add(guid)
+            if dest and dest != owner:
+                outgoing[owner].add(dest)
+                incoming[dest].add(owner)
+            elif not dest and not BUILTIN_GUID_RE.fullmatch(guid):
+                unresolved_guids[guid].add(source)
+
+    for rel in sorted(asset_paths):
+        file = root / rel
+        if file.suffix.lower() in SERIALIZED_EXT:
+            scan_references(rel, rel, read_text(file))
+
+    settings_roots = set()
+    for file in sorted(project_settings.parent.glob("*.asset")):
+        if file == project_settings:
+            continue  # Its enabled scenes already form a separate set of build roots.
+        rel = file.relative_to(root).as_posix()
+        scan_references(rel, rel, read_text(file))
+        settings_roots.update(outgoing[rel])
 
     # Dependencies in importer metadata can matter too (e.g. importer packables).
     # Exclude its own declaration, so a GUID doesn't count as self-referenced.
     for rel, data in meta_text.items():
         if rel not in asset_paths:
             continue
-        stripped = META_OWN_GUID_RE.sub("", data, count=1)
-        for guid in set(match.lower() for match in GUID_RE.findall(stripped)):
-            dest = guid_to_path.get(guid)
-            if dest and dest != rel:
-                outgoing[rel].add(dest)
-                incoming[dest].add(rel)
+        scan_references(rel, rel + ".meta", META_OWN_GUID_RE.sub("", data, count=1))
 
     resource_roots = {p for p in asset_paths if is_resource(p) and not is_editor_source(p)}
     streaming_roots = {p for p in asset_paths if is_streaming(p)}
-    roots = scene_paths | resource_roots | streaming_roots
+    roots = scene_paths | resource_roots | streaming_roots | settings_roots
     reachable = set(roots)
     queue = deque(roots)
     while queue:
@@ -175,7 +180,7 @@ def audit(root: Path) -> dict:
             note = "StreamingAssets is packaged independently of scene references"
         elif rel in reachable:
             category = "scene_dependency"
-            note = "Reachable through enabled scene / built-in resource dependency"
+            note = "Reachable through enabled scenes, project settings or packaged resources"
         elif bundle or special:
             category = "addressable_or_bundle"
             note = "AssetBundle or possible addressable metadata; inspect separately"
@@ -213,8 +218,9 @@ def audit(root: Path) -> dict:
             "counts": dict(sorted(counts.items())),
             "missing_sprite_meta": sorted(set(image_paths) - set(image_meta)),
             "duplicate_guids": duplicate_guids,
-            "unresolved_guid_count": len(missing_target_guids),
+            "unresolved_guid_count": len(unresolved_guids),
         },
+        "unresolved_guids": {guid: sorted(paths) for guid, paths in sorted(unresolved_guids.items())},
         "rows": rows,
     }
 
@@ -247,8 +253,8 @@ def main() -> None:
     print("LFS pointer sizes are NOT APK or source-art sizes. No assets were deleted.")
     for key, n in summary["counts"].items():
         print(f"  {key:41} {n:4}")
-    print(f"Unresolved GUIDs across serialized files (many from packages): "
-          f"{summary['unresolved_guid_count']}")
+    print(f"Unresolved GUIDs in the source graph (including possible package references): "
+          f"{summary['unresolved_guid_count']}. See consumer paths in the JSON report.")
     review = [row for row in report["rows"]
               if row["category"] in {"review_no_static_reference", "serialized_but_not_scene_reachable"}]
     print(f"REVIEW LIST: {len(review)} candidate(s), never automatic deletion")
