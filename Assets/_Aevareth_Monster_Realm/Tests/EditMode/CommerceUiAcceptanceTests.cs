@@ -187,9 +187,26 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void EveryAuthoredItemCanBePurchasedWithItsConfiguredMetadataAndReloaded()
         {
-            File.WriteAllText(_path,"{\"version\":12,\"coins\":10000}");var session=new WorldSession(_path);var catalog=CommerceCatalog.Load();Assert.That(catalog.IsValid,Is.True);
-            foreach(var item in catalog.Items){Assert.That(session.TryPurchaseItem(catalog,item.Id,2,"authored-"+item.Id),Is.True,item.Id+": "+session.LastError);Assert.That(session.Progress.GetItemCount(item.Id),Is.EqualTo(2));}
-            session=new WorldSession(_path);foreach(var item in catalog.Items)Assert.That(session.Progress.GetItemCount(item.Id),Is.EqualTo(2));Assert.That(session.Progress.Coins,Is.EqualTo(10000-catalog.Items.Sum(item=>item.Price*2)));
+            File.WriteAllText(_path, "{\"version\":15,\"coins\":10000,\"crystals\":1000}");
+            var session = new WorldSession(_path);
+            var catalog = CommerceCatalog.Load();
+            Assert.That(catalog.IsValid, Is.True);
+            int coins = 10000, crystals = 1000;
+            foreach (var item in catalog.Items)
+            {
+                Assert.That(session.TryPurchaseItem(catalog, item.Id, 2, "authored-" + item.Id),
+                    Is.True, item.Id + ": " + session.LastError);
+                Assert.That(session.Progress.GetItemCount(item.Id), Is.EqualTo(2), item.Id);
+                if (item.PriceCurrency == Currency.Crystals) crystals -= item.Price * 2;
+                else coins -= item.Price * 2;
+                Assert.That(session.Progress.Coins, Is.EqualTo(coins), item.Id);
+                Assert.That(session.Progress.Crystals, Is.EqualTo(crystals), item.Id);
+            }
+            var reopened = new WorldSession(_path);
+            foreach (var item in catalog.Items)
+                Assert.That(reopened.Progress.GetItemCount(item.Id), Is.EqualTo(2), item.Id);
+            Assert.That(reopened.Progress.Coins, Is.EqualTo(coins));
+            Assert.That(reopened.Progress.Crystals, Is.EqualTo(crystals));
         }
         [Test] public void AllTenIndependentBackgroundsAreConfigured()
         {

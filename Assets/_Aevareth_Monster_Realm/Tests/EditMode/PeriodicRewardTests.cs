@@ -153,12 +153,19 @@ namespace Aevareth.Tests.EditMode
             var catalog = CommerceCatalog.Load();
             foreach (var reward in _table.Daily.Concat(new[] { _table.Weekly }).Where(reward => reward.HasItem))
                 Assert.That(catalog.FindItem(reward.ItemId), Is.Not.Null, reward.ItemId);
-            // A perfect week is worth a modest number of wild-battle wins, not a replacement for playing.
-            int value = 0;
-            foreach (var reward in _table.Daily.Concat(new[] { _table.Weekly }))
-                value += reward.Coins + (reward.HasItem ? catalog.FindItem(reward.ItemId).Price * reward.ItemCount : 0);
+            Assert.That(_table.Daily[0].ItemId, Is.EqualTo(ItemIds.GrowthBerry));
+            Assert.That(_table.Daily[3].ItemId, Is.EqualTo(WayfarerDrawCatalog.DrawTicketId));
+            var rewards = _table.Daily.Concat(new[] { _table.Weekly }).ToArray();
+            Assert.That(rewards.Where(reward => reward.ItemId == ItemIds.GrowthBerry).Sum(reward => reward.ItemCount), Is.EqualTo(1));
+            Assert.That(rewards.Where(reward => reward.ItemId == WayfarerDrawCatalog.DrawTicketId).Sum(reward => reward.ItemCount), Is.EqualTo(1));
+
+            // The regular gifts retain their original value range alongside the authored Berry and Draw Ticket.
+            int regularValue = rewards.Sum(reward => reward.Coins);
+            foreach (var reward in rewards.Where(reward => reward.HasItem &&
+                reward.ItemId != ItemIds.GrowthBerry && reward.ItemId != WayfarerDrawCatalog.DrawTicketId))
+                regularValue += catalog.FindItem(reward.ItemId).Price * reward.ItemCount;
             int wild = Resources.Load<GameBalance>(GameBalance.ResourcePath).RepeatWildCoins;
-            Assert.That(value, Is.InRange(wild * 15, wild * 35), "A perfect week is worth about 15 to 35 wild wins (" + value + " coins).");
+            Assert.That(regularValue, Is.InRange(wild * 15, wild * 35));
         }
 
         // ---------------------------------------------------------------- claims
