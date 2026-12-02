@@ -1,6 +1,11 @@
 using System;
+using System.Globalization;
+using System.IO;
 using System.Linq;
+using System.Reflection;
 using Aevareth.Adventure;
+using Aevareth.Core;
+using Aevareth.Editor;
 using NUnit.Framework;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -94,6 +99,217 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(coins, Is.GreaterThan(rules.CampaignCoins(chapter, NodeTrigger.Boss)), map.Id + ": a first clear pays more than a rematch.");
                 previous = coins;
             }
+        }
+
+        [Test]
+        public void ProjectExperienceForEveryRequiredWinOnTheSoloRoute()
+        {
+            var catalog = RealmAdventureCatalog.Load();
+            var maps = catalog.Worlds.Where(map => !map.IsEndless).ToArray();
+            Assert.That(maps, Has.Length.EqualTo(GameBalance.CampaignChapterCount));
+            var player = maps[0].EncounterPool.Single(monster => monster.Id == "leafkit");
+            var rewardMethod = typeof(BattleExperienceDistribution).GetMethod("EncounterReward", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.That(rewardMethod, Is.Not.Null);
+            var rewardFor = (Func<BattleState, NodeTrigger, bool, int>)rewardMethod.CreateDelegate(typeof(Func<BattleState, NodeTrigger, bool, int>));
+            int experience = MonsterGrowth.ExperienceForLevel(GameBalance.Current.StarterLevel);
+            var shop = CommerceCatalog.Load();
+            TestContext.WriteLine("All required fights assumed won with one companion. No optional encounters, losses, captures or growth items.");
+            TestContext.WriteLine("chapter,world,encounter,kind,enemy_max_level,level_before,xp_before,reward,xp_after,level_after,first_clear_coins,repeat_coins,prism_price,heal_price,companion_price,xp_target");
+
+            for (int index = 0; index < maps.Length; index++)
+            {
+                var map = maps[index];
+                var story = catalog.WorldStories.Single(entry => entry.WorldId == map.Id);
+                var battles = story.GameplayObjectives.Where(objective => objective.Kind == GameplayObjectiveKind.Main)
+                    .SelectMany(objective => objective.Requirements.All)
+                    .Where(condition => condition.Kind == ScenarioConditionKind.DefeatedEncounter ||
+                        condition.Kind == ScenarioConditionKind.ResolvedEncounter).Select(condition => condition.Key)
+                    .Append(map.GuardianChallengeNodeId).Distinct(StringComparer.Ordinal);
+                foreach (string id in battles)
+                {
+                    var node = map.Nodes.Single(candidate => candidate.Id == id);
+                    int level = MonsterGrowth.LevelFromExperience(experience);
+                    var battle = CreateProjectedWin(map, node, player, level);
+                    int ordinary = rewardFor(battle, node.Trigger, false);
+                    int reward = CampaignBattleExperience.ForFirstVictory(map, node, experience, ordinary);
+                    int after = Math.Min(MonsterGrowth.MaxExperience, experience + reward);
+                    int enemyMax = Enumerable.Range(0, battle.EnemyTeamCount).Max(slot => battle.GetEnemyTeamMember(slot).Level);
+                    TestContext.WriteLine(string.Format(CultureInfo.InvariantCulture, "{0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13},{14},{15}",
+                        index + 1, map.Id, id, node.Trigger, enemyMax, level, experience, reward, after, MonsterGrowth.LevelFromExperience(after),
+                        node.RewardCoins, GameBalance.Current.CampaignCoins(index + 1, node.Trigger),
+                        shop.FindItem(ItemIds.Prism(map.Element)).Price, shop.FindItem(ItemIds.VitalDraught).Price, shop.MonsterPrice,
+                        MonsterGrowth.ExperienceForLevel(enemyMax)));
+                    experience = after;
+                }
+            }
+        }
+
+        [Test]
+        public void SampleOriginChampionChallengeAtRepresentativeDepths()
+        {
+            Assert.That(JourneySavePaths.IsTestSession, Is.True, "Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            var catalog = RealmAdventureCatalog.Load();
+            var origin = catalog.Worlds.Single(map => map.IsEndless);
+            var boss = origin.Nodes.Single(node => node.Id == origin.GuardianChallengeNodeId);
+            var campaign = catalog.Worlds.Where(map => !map.IsEndless).ToArray();
+            var party = campaign.Last().EncounterPool.Where(monster => monster.Kind == MonsterKind.Wild && !monster.IsRetired).Take(4).ToArray();
+            Assert.That(party, Has.Length.EqualTo(4));
+            var roster = origin.EncounterPool.Concat(origin.PostgameRoster).Concat(party).Distinct().ToArray();
+            var choose = typeof(CommerceValidationBuild).Assembly.GetType("Aevareth.Editor.RealmBalanceAudit")
+                ?.GetMethod("ChooseMove", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.That(choose, Is.Not.Null);
+            var pick = (Func<BattleState, PassiveKind, PassiveKind, int>)choose.CreateDelegate(typeof(Func<BattleState, PassiveKind, PassiveKind, int>));
+            var rules = GameBalance.Current;
+            string directory = Path.Combine(JourneySavePaths.DirectoryPath, "origin-audit-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(directory);
+            TestContext.WriteLine("Origin Champion: independent prepared saves with four levelled Eclipse natives, allocated stats, full HP/uses, no items. " +
+                "The first generated offer, encounter and outcome are read from production WorldSession. This does not replay the earlier convergences.");
+            TestContext.WriteLine("depth,seed,party_level,enemy_count,enemy_min_level,enemy_max_level,band_min,band_max,difficulty,hp,route_budget,turns,won,coins,crystals");
+            try
+            {
+                foreach (int depth in new[] { 1, 4, 6, 12, 21, 52 })
+                foreach (int level in new[] { 95, 100 })
+                foreach (int seed in new[] { 7, 43, 109 })
+                {
+                    string path = Path.Combine(directory, $"{depth}-{level}-{seed}.json");
+                    WritePreparedOriginSave(path, campaign, party, depth, level, seed);
+                    var session = new WorldSession(path, () => new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc)) { ExplorationContent = false };
+                    Assert.That(session.TryInitializeAdventure(catalog, CommerceCatalog.Load(), party[0].Id, roster), Is.True, session.LastError);
+                    Assert.That(session.TryEnterWorld(origin), Is.True, session.LastError);
+                    Assert.That(session.Progress.Endless.Depth, Is.EqualTo(depth));
+                    Assert.That(session.TryBeginPlatformerTravel(origin, boss.Id), Is.True, session.LastError);
+                    Assert.That(session.ArriveAtNode(), Is.True, session.LastError);
+                    Assert.That(session.VisitNode(origin, boss.Id, seed), Is.EqualTo(NodeVisitResult.Battle), session.LastError);
+                    var battle = session.CreateBattle(party[0].Id, roster, seed);
+                    Assert.That(battle.PlayerPartyCount, Is.EqualTo(party.Length));
+                    Assert.That(battle.PlayerLevel, Is.EqualTo(level));
+                    var enemies = Enumerable.Range(0, battle.EnemyTeamCount).Select(battle.GetEnemyTeamMember).ToArray();
+                    var band = rules.PostgameLevelsForTier(depth + 1);
+                    Assert.That(enemies.Select(enemy => enemy.Level), Is.All.InRange(band.MinimumLevel, band.MaximumLevel));
+                    int oldCoins = session.Progress.Coins, oldCrystals = session.Progress.Crystals;
+                    for (int commands = 0; commands < 180 && !battle.IsOver; commands++)
+                    {
+                        bool success;
+                        if (battle.NeedsPlayerReplacement)
+                        {
+                            int slot = Enumerable.Range(0, battle.PlayerPartyCount).First(battle.CanSwitchPlayer);
+                            success = session.TrySwitchBattleMonster(battle, slot, Guid.NewGuid().ToString("N"), battle.TurnNumber);
+                        }
+                        else
+                        {
+                            int move = pick(battle, battle.PlayerMonster.Passive, battle.EnemyMonster.Passive);
+                            success = move < 0 ? session.TryBattleAttack(battle) : session.TryUseBattleSkill(battle, move);
+                        }
+                        Assert.That(success, Is.True, session.LastError);
+                    }
+                    Assert.That(battle.IsOver, Is.True, $"Origin depth {depth}, seed {seed}, party level {level}.");
+                    TestContext.WriteLine(string.Format(CultureInfo.InvariantCulture, "{0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13},{14}",
+                        depth, seed, level, enemies.Length, enemies.Min(enemy => enemy.Level), enemies.Max(enemy => enemy.Level),
+                        band.MinimumLevel, band.MaximumLevel, battle.DifficultyTier, enemies.Sum(enemy => enemy.MaxHp), rules.EndlessObjectiveStepsFor(depth),
+                        battle.TurnNumber, battle.Victory ? 1 : 0, session.Progress.Coins - oldCoins, session.Progress.Crystals - oldCrystals));
+                }
+            }
+            finally { Directory.Delete(directory, true); }
+        }
+
+        private static void WritePreparedOriginSave(string path, MapDefinition[] campaign, MonsterDefinition[] party, int depth, int level, int seed)
+        {
+            string receipts = string.Join(",", campaign.Select(map => $"\"{map.Id}/{map.CampaignCompletionNodeId}\""));
+            string ids = string.Join(",", party.Select(monster => $"\"{monster.Id}\""));
+            int experience = MonsterGrowth.ExperienceForLevel(level);
+            string levels = string.Join(",", party.Select(monster => $"{{\"monsterId\":\"{monster.Id}\",\"experience\":{experience}}}"));
+            string allocations = string.Join(",", party.Select(monster =>
+            {
+                int points = MonsterGrowth.PointBudget(level, monster.EvolutionFront.Length);
+                int offence = points * 35 / 100, defence = points * 25 / 100, critical = points / 10;
+                return $"{{\"monsterId\":\"{monster.Id}\",\"offence\":{offence},\"defence\":{defence},\"critical\":{critical},\"hp\":{points - offence - defence - critical}}}";
+            }));
+            File.WriteAllText(path, $"{{\"version\":22,\"skillSeed\":{seed},\"completedNodes\":[{receipts}],\"activeMonsterId\":\"{party[0].Id}\"," +
+                $"\"capturedMonsterIds\":[{ids}],\"equippedMonsterIds\":[{ids}],\"monsterExperience\":[{levels}],\"statAllocations\":[{allocations}]," +
+                $"\"endless\":{{\"runSeed\":{seed},\"depth\":{depth},\"bestDepth\":{depth},\"checkpointId\":\"arrival\"}}}}");
+        }
+
+        [Test]
+        public void MeasureCaptureOddsAcrossTheCampaign()
+        {
+            var catalog = RealmAdventureCatalog.Load();
+            var maps = catalog.Worlds.Where(map => !map.IsEndless).ToArray();
+            Assert.That(maps, Has.Length.EqualTo(GameBalance.CampaignChapterCount));
+            TestContext.WriteLine("chapter,world,encounter,wild_full_mismatched,wild_half_matched,wild_low_matched,divine_full_mismatched,divine_half_matched,divine_low_matched,divine_low_after_eight_failures");
+            for (int index = 0; index < maps.Length; index++)
+            {
+                var map = maps[index];
+                var story = catalog.WorldStories.Single(entry => entry.WorldId == map.Id);
+                var key = story.GameplayObjectives.Where(objective => objective.Kind == GameplayObjectiveKind.Main)
+                    .SelectMany(objective => objective.Requirements.All).First(condition => condition.Kind == ScenarioConditionKind.ResolvedEncounter).Key;
+                var node = map.Nodes.Single(entry => entry.Id == key);
+                var monster = node.FixedMonster ?? node.WildPool.FirstOrDefault() ?? map.EncounterPool.First();
+                var mismatched = Elements.All.First(element => element != monster.Element);
+                int hp = GameBalance.Current.EnemyStats(map, node, monster, monster.ResolveEncounterLevel(node.Level)).MaxHp;
+                double full = PrismRules.Chance(mismatched, monster.Element, hp, hp, node.CaptureResistance);
+                double half = PrismRules.Chance(monster.Element, monster.Element, Math.Max(1, hp / 2), hp, node.CaptureResistance);
+                double low = PrismRules.Chance(monster.Element, monster.Element, Math.Max(1, hp / 10), hp, node.CaptureResistance);
+                Assert.That(new[] { full, half, low }, Is.Ordered.And.All.InRange(0, 1), map.Id);
+                TestContext.WriteLine(string.Format(CultureInfo.InvariantCulture, "{0},{1},{2},{3:F4},{4:F4},{5:F4},{6:F4},{7:F4},{8:F4},{9:F4}",
+                    index + 1, map.Id, key, full, half, low, PrismRules.DivineChance(100, 100, false), PrismRules.DivineChance(50, 100, true),
+                    PrismRules.DivineChance(10, 100, true), PrismRules.ProtectedDivineChance(10, 100, true, 8)));
+            }
+        }
+
+        [Test]
+        public void MeasureFormStatsAtTheSameLevelAndTraining()
+        {
+            var catalog = RealmAdventureCatalog.Load();
+            var maps = catalog.Worlds.Where(map => !map.IsEndless).ToArray();
+            Assert.That(maps, Has.Length.EqualTo(GameBalance.CampaignChapterCount));
+            int level = GameBalance.Current.EvolutionThree;
+            TestContext.WriteLine("chapter,world,monster,level,form,hp,offence,defence");
+            for (int index = 0; index < maps.Length; index++)
+            {
+                var map = maps[index];
+                var monster = map.EncounterPool.First(family => family != null && !family.IsRetired &&
+                    family.Kind == MonsterKind.Wild && family.HasEvolutionStage(MonsterGrowth.MaxEvolutionStage));
+                var stats = MonsterStats.For(monster, level);
+                for (int stage = 1; stage <= MonsterGrowth.MaxEvolutionStage; stage++)
+                {
+                    var battle = new BattleState(monster, monster, false, 1, level, level, playerStats: stats, playerStage: stage);
+                    Assert.That(battle.PlayerStage, Is.EqualTo(stage), monster.Id);
+                    TestContext.WriteLine(string.Format(CultureInfo.InvariantCulture, "{0},{1},{2},{3},{4},{5},{6},{7}",
+                        index + 1, map.Id, monster.Id, level, stage, battle.PlayerMaxHp, battle.PlayerAttack, battle.PlayerDefence));
+                }
+            }
+        }
+
+        private static BattleState CreateProjectedWin(MapDefinition map, MapNodeDefinition node, MonsterDefinition player, int level)
+        {
+            const int seed = 1;
+            bool trainer = node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Boss;
+            TrainerTeamMember[] opponents;
+            if (trainer) Assert.That(node.TryGetTrainerTeam(out opponents, out string error), Is.True, error);
+            else
+            {
+                Assert.That(node.Trigger, Is.EqualTo(NodeTrigger.Wild), map.Id + "/" + node.Id);
+                var monster = node.FixedMonster ?? node.WildPool.FirstOrDefault() ?? map.EncounterPool.First();
+                opponents = new[] { new TrainerTeamMember { Monster = monster, Level = monster.ResolveEncounterLevel(node.Level),
+                    Stage = node.GuaranteedWildEvolutionStage } };
+            }
+            var first = opponents[0];
+            // Only the EXP budget is measured. Forced attack power removes wins and losses from the projection.
+            var stats = new MonsterStats(10000, 10000, 1000, 0);
+            var battle = new BattleState(player, first.Monster, trainer, seed, level, first.Level, playerStats: stats,
+                enemyStats: GameBalance.Current.EnemyStats(map, node, first.Monster, first.Level), strategy: node.Strategy,
+                difficultyTier: node.DifficultyTier, enemyStage: first.Stage);
+            if (trainer)
+            {
+                battle.ConfigurePlayerParty(new[] { new BattlePartyMember(player, level, stats.MaxHp, stats, battle.Skills) });
+                battle.ConfigureTrainerTeam(opponents.Select((member, slot) => new BattleEnemyMember(member.Monster, member.Level,
+                    GameBalance.Current.EnemyStats(map, node, member.Monster, member.Level),
+                    slot == 0 ? battle.EnemySkillSeed : SkillLearning.Seed(seed, member.Monster.Id + "/trainer/" + slot),
+                    node.Strategy, node.DifficultyTier, stage: member.Stage)).ToArray());
+            }
+            while (!battle.IsOver && battle.TurnNumber < 30) battle.Attack(false);
+            Assert.That(battle.Victory, Is.True, map.Id + "/" + node.Id + " projection must reach the victory calculation.");
+            return battle;
         }
     }
 }

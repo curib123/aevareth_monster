@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Plot production-domain balance measurements from the focused Unity EditMode XML."""
+
+import argparse
+from collections import defaultdict
+import csv
+from pathlib import Path
+from statistics import mean
+import xml.etree.ElementTree as ET
+
+import matplotlib
+
+matplotlib.use("Agg")
+from matplotlib import pyplot as plt
+
+
+def rows(receipts, method, header):
+    for receipt in receipts:
+        for case in receipt.iter("test-case"):
+            if not case.get("fullname", "").endswith("." + method):
+                continue
+            lines = [line.strip() for line in (case.findtext("output") or "").splitlines()]
+            for index, line in enumerate(lines):
+                if line.startswith(header):
+                    data = [row for row in lines[index + 1:] if row.split(",", 1)[0].isdigit()]
+                    if data:
+                        return list(csv.DictReader([line, *data]))
+    raise ValueError(f"No measured rows for {method}")
+
+
+def grouped(rows, key):
+    groups = defaultdict(list)
+    for row in rows:
+        groups[int(row[key])].append(row)
+    return sorted(groups.items())
+
+
+def series(ax, rows, group, field, label, aggregate=mean, scale=1, **style):
+    points = [(x, aggregate(float(row[field]) for row in items) * scale)
+              for x, items in grouped(rows, group)]
+    if points:
+        x, y = zip(*points)
+        ax.plot(x, y, label=label, **style)
+
+
+def configure(axes, ticks, xlabel):
+    for ax in axes:
+        ax.set_xticks(ticks)
+        ax.set_xlabel(xlabel)
+        ax.grid(axis="y", alpha=.22)
+        if ax.get_legend_handles_labels()[0]:
+            ax.legend(fontsize=8, frameon=False)
+
+
+def campaign(receipts, output):
+    combat = rows(receipts, "AllWorldTrainerTeamsResolveWithSeededSoloAndFourCompanionStrategies", "chapter,world,encounter,")
+    projection = rows(receipts, "ProjectExperienceForEveryRequiredWinOnTheSoloRoute", "chapter,world,encounter,")
+    capture = rows(receipts, "MeasureCaptureOddsAcrossTheCampaign", "chapter,world,encounter,")
+    forms = rows(receipts, "MeasureFormStatsAtTheSameLevelAndTraining", "chapter,world,monster,")
+    chapters = set(range(1, 25))
+    for data in (combat, projection, capture, forms):
+        if {int(row["chapter"]) for row in data} != chapters:
+            raise ValueError("Each campaign measurement must contain all 24 chapters")
+    for row in combat:
+        row["win_rate"] = int(row["wins"]) / int(row["battles"])
+    guardians = [row for row in projection if row["kind"] == "Boss"]
+    prepared = [row for row in combat if row["profile"] == "native-party"]
+    if len(guardians) != 24 or {int(row["chapter"]) for row in guardians} != chapters:
+        raise ValueError("The EXP projection must contain one Guardian per chapter")
+    fig, panels = plt.subplots(5, 2, figsize=(14, 19), layout="constrained")
+    fig.suptitle("Aevareth campaign balance · automated evidence", fontsize=20)
+    (levels, power, wins, strategies, stage, exp, prisms, budget, rewards, turns) = panels.flat
+
+    levels.set(title="1 · Guardian level and solo readiness", ylabel="Level")
+    series(levels, guardians, "chapter", "enemy_max_level", "Guardian benchmark", linestyle="--")
+    series(levels, guardians, "chapter", "level_before", "Solo level assuming every required win")
+    power.set(title="2 · Encounter levels and team health", ylabel="Mean highest enemy level (solid)")
+    hp_axis = power.twinx()
+    hp_axis.set_ylabel("Mean total enemy HP (dotted)")
+    colors = {"Wild": "#197c72", "Trainer": "#315f9f", "Boss": "#af472c"}
+    wins.set(title="5 · Win rate by preparation on sampled required fights", ylabel="Wins (%)", ylim=(0, 105))
+    turns.set(title="13 · Turn count with four trained native companions", ylabel="Mean turns")
+    for kind, color in colors.items():
+        encounters = [row for row in prepared if row["kind"] == kind]
+        series(power, encounters, "chapter", "enemy_level", kind, color=color)
+        series(hp_axis, encounters, "chapter", "enemy_hp", kind + " HP", color=color, linestyle=":", alpha=.5)
+        series(wins, [row for row in encounters if row["required"] == "1"], "chapter", "win_rate", kind + " prepared", scale=100, color=color)
+        worn = [row for row in combat if row["profile"] == "worn-party" and row["kind"] == kind]
+        series(wins, worn, "chapter", "win_rate", kind + " worn", scale=100, color=color, linestyle="--")
+        series(turns, encounters, "chapter", "mean_turns", kind, color=color)
+
+    strategies.set(title="6 · Strategy comparison on sampled required fights", ylabel="Wins (%)", ylim=(0, 105))
+    for profile, label in (("native-solo", "Native solo"), ("native-party", "Native party"),
+                           ("offence-party", "Offence-heavy prior roster")):
+        required = [row for row in combat if row["profile"] == profile and row["required"] == "1"]
+        series(strategies, required, "chapter", "win_rate", label, scale=100)
+
+    stage.set(title="7 · Form comparison at fixed level and training", ylabel="Mean stat", xlabel="Form")
+    for field, label in (("hp", "HP"), ("offence", "Offence"), ("defence", "Defence")):
+        series(stage, forms, "form", field, label, marker="o")
+
+    exp.set(title="8 · EXP available before the Guardian", ylabel="Cumulative EXP")
+    series(exp, guardians, "chapter", "xp_target", "EXP benchmark for Guardian level", linestyle="--")
+    series(exp, guardians, "chapter", "xp_before", "Solo EXP from required wins")
+
+    prisms.set(title="9 · One-Prism capture probability", ylabel="Chance (%)", ylim=(0, 105))
+    for field, name in (("wild_full_mismatched", "Wild: full / mismatch"), ("wild_half_matched", "Wild: half / match"),
+                        ("wild_low_matched", "Wild: low / match"), ("divine_low_matched", "Divine: low / match"),
+                        ("divine_low_after_eight_failures", "Divine: low / 8 failures")):
+        series(prisms, capture, "chapter", field, name, scale=100)
+
+    budget.set(title="10 · Required first-clear coins and example prices", ylabel="Coins")
+    series(budget, projection, "chapter", "first_clear_coins", "Gross required battle coins", aggregate=sum)
+    for field, name in (("prism_price", "One matching Prism"), ("heal_price", "One Vital Draught"),
+                        ("companion_price", "Default companion")):
+        series(budget, guardians, "chapter", field, name, linestyle="--")
+
+    rewards.set(title="11 · Mean required battle payouts", ylabel="Coins per fight")
+    for kind, color in colors.items():
+        encounters = [row for row in projection if row["kind"] == kind]
+        series(rewards, encounters, "chapter", "first_clear_coins", kind + " first clear", color=color)
+        series(rewards, encounters, "chapter", "repeat_coins", kind + " ordinary rate", linestyle="--", color=color)
+
+    configure((ax for ax in panels.flat if ax is not stage), [1, 4, 8, 12, 16, 20, 24], "Atlas chapter")
+    configure([stage], [1, 2, 3], "Form")
+    fig.savefig(output / "campaign-balance.png", dpi=130)
+    plt.close(fig)
+
+
+def origin(receipts, output):
+    data = rows(receipts, "SampleOriginChampionChallengeAtRepresentativeDepths", "depth,seed,party_level,")
+    depths = sorted({int(row["depth"]) for row in data})
+    if depths != [1, 4, 6, 12, 21, 52]:
+        raise ValueError("Origin measurement must contain all six sampled depths")
+    fig, panels = plt.subplots(2, 2, figsize=(13, 8), layout="constrained")
+    fig.suptitle("15 · Origin Champion difficulty and rewards", fontsize=18)
+    levels, growth, wins, rewards = panels.flat
+    levels.set(title="Generated enemy levels and configured band", ylabel="Level")
+    for field, label, style in (("band_min", "Configured minimum", "--"), ("band_max", "Configured maximum", "--"),
+                                ("enemy_min_level", "Generated minimum", "-"), ("enemy_max_level", "Generated maximum", "-")):
+        series(levels, data, "depth", field, label, linestyle=style, marker="o")
+    growth.set(title="Team size, difficulty and route budget", ylabel="Count or tier")
+    for field, label in (("enemy_count", "Enemy team size"), ("difficulty", "Enemy difficulty tier"), ("route_budget", "Objective step budget")):
+        series(growth, data, "depth", field, label, marker="o")
+    wins.set(title="Wins by level of four-member party", ylabel="Wins (%)", ylim=(0, 105))
+    rewards.set(title="Committed rewards on wins", ylabel="Coins or Crystals")
+    for level in ("95", "100"):
+        party = [row for row in data if row["party_level"] == level]
+        series(wins, party, "depth", "won", "Party level " + level, scale=100, marker="o")
+    won = [row for row in data if row["won"] == "1"]
+    series(rewards, won, "depth", "coins", "Coins", marker="o")
+    series(rewards, won, "depth", "crystals", "Crystals", marker="o")
+    configure(panels.flat, depths, "Convergence depth")
+    fig.savefig(output / "origin-balance.png", dpi=130)
+    plt.close(fig)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("editmode_xml", nargs="+", type=Path)
+    parser.add_argument("--output", required=True, type=Path)
+    args = parser.parse_args()
+    receipts = [ET.parse(path).getroot() for path in args.editmode_xml]
+    args.output.mkdir(parents=True, exist_ok=True)
+    errors = []
+    for plot in (campaign, origin):
+        try:
+            plot(receipts, args.output)
+        except ValueError as error:
+            errors.append(str(error))
+    if errors:
+        raise SystemExit("\n".join(errors))
+
+
+if __name__ == "__main__":
+    main()

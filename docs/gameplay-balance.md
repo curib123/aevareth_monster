@@ -4,6 +4,26 @@ The balance update uses save schema 27. It extends the existing campaign, combat
 collection and reward owners; all monster IDs, world IDs, saved course bindings,
 artwork references and old reward receipts remain in place.
 
+## Runtime rules and authored overrides
+
+`GameBalance.Current` loads the Inspector asset at `Resources/Aevareth/Adventure/GameBalance`.
+Campaign consumers use the Atlas order in `RealmAdventureCatalog`. Save documents carry progression
+and accepted encounter snapshots.
+
+| Rules | Runtime evaluator and authored inputs |
+| --- | --- |
+| World levels | `GameBalance` defines chapter envelopes. `CampaignLevels` applies them through explicit authoring. The native maps retain encounter IDs and tutorial exceptions. |
+| Combat | `MonsterStats`, `BattleState`, `EnemyLoadouts` and the element-effectiveness table apply stats, legal moves and matchups. Named map challenge budgets modify individual trainer and boss stats. |
+| Growth and capture | `MonsterGrowth` uses the versioned EXP curve. `BattleExperienceDistribution` uses one encounter pool. `PrismRules` takes encounter resistance and applies separate Divine rules. |
+| Economy | Campaign coins come from `GameBalance`. `CommerceCatalog` owns products and prices. Existing reward tables and transaction receipts govern item grants and one-time payouts. |
+| Encounters | Maps author habitats, trainer teams and fixed overrides. `WorldSession` resolves the saved generation, species, form and difficulty when accepting a battle. |
+| Objectives and exploration | `GameBalance` sets population and objective budgets. Maps can override them, world stories define required steps, and saved courses define available sites and travel distances. |
+| Evolution and skills | `MonsterGrowth` evaluates level thresholds and available points. Monster definitions, the skill catalog and `SkillLearning` supply authored forms, move eligibility and loadouts. |
+| Origin and regional postgame | `GameBalance` sets bands, depth strides and reward intervals. `WorldSession` builds offers from authored pools and `EndlessChallenge` applies the rotating rules. |
+
+Some domain constants and authored rule tables still live with those owners. The table describes the current
+architecture and where to make each change.
+
 ## Campaign, growth and rewards
 
 The campaign spans 24 chapters, with boss levels from 12 to 100. Ordinary Wild
@@ -144,15 +164,60 @@ Run the actual-source checks from the repository root:
 
 ```sh
 dotnet run --project tools/tests/gameplay-domain/GameplayDomain.csproj
-python tools/tests/validate_gameplay_assets.py --baseline 1d22d9c5e4b58d876f2a7036282814c175df70f4
+python tools/tests/validate_gameplay_assets.py
 git diff --check
 ```
 
 The .NET harness compiles production gameplay code with data-only Unity adapters;
 it is not a Unity test runner. It covers transactions, failed writes, reloads,
 old battles, progression, EXP, AI, collection, recovery, draws and generation.
-The serialized-source check protects all 2,409 map node IDs and 805 trainer-member
-identities across 25 maps while checking the new campaign bounds. Native EditMode
-regressions accompany the changes. Unity Editor import, native `JsonUtility`, UI
-rendering, PlayMode and Android validation must still run in a clean, closed batch
-Editor or on a device before shipping a build.
+The serialized-source check covers the current campaign level, form and coin bounds. Its optional
+`--baseline` mode compares identities and unchanged fields for a specific retune against a matching
+pre-retune commit. Later authored map changes have their own verification records.
+
+## Reproducing campaign and Origin measurements
+
+Run the focused Unity EditMode classes `CampaignBalanceTests`, `ConfigurableProgressionTests`,
+`TrainerTeamDefinitionTests`, `VerdantTrainerBalanceSimulationTests` and `EclipseRouteBalanceTests`
+through the [batch workflow](claude-unity-setup.md). Use a fresh `AEVARETH_TEST_SESSION` and retain
+the native XML. Record the source commit and SHA-256 of `GameBalance.asset` alongside that receipt.
+With matplotlib available, render the balance figures with:
+
+```sh
+python tools/tests/plot_campaign_balance.py <editmode-results.xml> --output Logs/RealmBalance
+```
+
+| Measurement | Scenario and comparison |
+| --- | --- |
+| Guardian readiness and EXP | Every required scripted battle is forced to win with one companion so the production reward calculation can finish. Compare the solo level and cumulative EXP before each Guardian with the Guardian's level and threshold. The solo projection excludes captures, optional fights, recovery costs, losses and party sharing. |
+| Encounter scale, win rates, strategy and duration | Three deterministic seeds per scenario. All campaign trainers, each Guardian and one required Wild per world use production `BattleState`. Native solo and full parties use balanced allocation. On required fights an offence-heavy prior-world party and a depleted native party add two comparisons. The attack choices use the same visible-intent policy. Roster acquisition and level preparation are assumed. Duration is turns, and the diagnostic records stalls separately. |
+| Forms | One native Wild family per world at the configured third-form level, with unchanged training allocation across its three forms. Compare HP, offence and defence at the same level. |
+| Capture | One required Wild per world at full HP with a mismatched Prism, then at about half and one-tenth HP with a matching Prism. Divine points show a fixed HP ratio with and without accepted failure protection. The values are production probability quotes. |
+| Economy | Sum authored gross coins for the required first wins. Compare those receipts with the configured ordinary rates and example shop prices for a matching Prism, healing and a new companion. Actual spending requires a journey with purchases and item use. |
+| Origin Champion | Four balanced and rested Eclipse natives at levels 95 or 100. Three seeds for each party level at depths 1, 4, 6, 12, 21 and 52. Prepared, isolated saves use the production offer, generation, combat and reward commands. Compare generated levels to the configured band, and record team size, difficulty, wins, turns and committed rewards. |
+
+See the [course pacing audit](exploration-pacing-audit.md) for measured widths, objective counts, density
+and walking bounds. The graphs use configured ranges where available, along with clearly labeled
+scenario comparisons. Whole-journey win-rate, playtime and spending targets still need playthrough
+baselines. Human route choices, attainable rosters and continuous Origin progression await
+playthrough evidence.
+
+### December 2, 2026 native measurements
+
+Unity 6000.5.6f1 generated the source data in `Logs/BetaReadiness-20261202/edit-candidate-focused.xml`.
+The launched source and working files are recorded in `edit-candidate-focused-launch.json` in the same directory.
+`GameBalance.asset` SHA-256 was `22867e6b7ef9b919cc872cde0a74a3be9708c892baeefdcbe26703194a040afb`.
+The EXP curve uses version 1. Figures are `balance/campaign-balance.png` and `balance/origin-balance.png` within the log directory.
+
+- The campaign sample ran 2,232 battles with zero diagnostic stalls. Among the 90 sampled required encounters, 80 had at least one
+  win with both prepared party profiles. Neither profile won any of its three seeds at Psionic Crystal Nexus trainers `004` or `005`.
+  Those two fights need wider seed and loadout coverage before retuning.
+- The solo projection covered 115 required fights. Its Guardian level gap ranged from five levels behind in chapters 6–8 to ten
+  levels ahead at chapter 21. The projected solo lead reached level 100 after the chapter 21 Guardian. Sharing EXP and acquiring a
+  full trained party change these outcomes and need a chained route run.
+- The representative Wild had a 28% capture quote at full HP with a mismatched Prism. A matching Prism quoted 64.66–64.87% near
+  half HP and 89.06–89.35% near one-tenth HP. At exactly 10% HP, the matched Divine quote rose from 18% to 25.2% after eight
+  accepted failures. The fixed-level form samples showed identical HP, offence and defence within each family.
+- The prepared level-100 team won 3 of 3 Origin Champion seeds at depths 1 and 4. It won 1, 2, 1 and 1 of 3 at depths 6, 12, 21
+  and 52 respectively. Depth-4 winning receipts included the 20-Crystal convergence milestone. Late Champion variation remains
+  bounded by the configured caps, and the sample is small.

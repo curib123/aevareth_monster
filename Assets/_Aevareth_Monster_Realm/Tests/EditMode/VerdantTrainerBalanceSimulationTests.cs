@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using Aevareth.Adventure;
@@ -130,49 +131,81 @@ namespace Aevareth.Tests.EditMode
             var choose = audit?.GetMethod("ChooseMove", BindingFlags.Static | BindingFlags.NonPublic);
             Assert.That(choose, Is.Not.Null);
             const int seeds = 3;
-            int encounters = 0;
-            TestContext.WriteLine("All 124 saved trainers: 3 deterministic seeds per roster, solo/four native Common companions, " +
-                "full HP/uses, balanced allocated stats, trainer-level lead and reserves two levels lower, existing tactical policy, no items. " +
-                "This is diagnostic comparison; native roster ownership and human balance are not certified.");
-            TestContext.WriteLine("world,party,battles,wins,losses,stalls,win_percent,mean_winning_turns,max_turns");
-            foreach (string worldId in RealmAdventureContent.WorldIds)
+            var catalog = RealmAdventureCatalog.Load();
+            var maps = catalog.Worlds.Where(map => !map.IsEndless).ToArray();
+            Assert.That(maps, Has.Length.EqualTo(GameBalance.CampaignChapterCount));
+            TestContext.WriteLine("Campaign trainers, Guardians and one required Wild per world: 3 deterministic seeds per policy. " +
+                "Full HP/uses, encounter-level lead and reserves two levels lower, existing tactical policy, no items. " +
+                "The offense-heavy party uses the previous region's Wild roster, or rotates the native roster in Verdant. " +
+                "The worn party starts three levels below the node, with two-thirds HP and two remaining uses of its first skill. " +
+                "Parties are assumed available at the specified levels. These are independent battles.");
+            TestContext.WriteLine("chapter,world,encounter,kind,enemies,enemy_level,party,battles,wins,losses,stalls,mean_turns,max_turns,required,profile,enemy_hp");
+            var stalled = new List<string>();
+            for (int chapter = 1; chapter <= maps.Length; chapter++)
             {
-                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/" + worldId + ".asset");
-                Assert.That(map, Is.Not.Null);
-                var trainers = map.Nodes.Where(node => node.Trigger == NodeTrigger.Trainer).ToArray();
-                encounters += trainers.Length;
-                var players = map.EncounterPool.Where(monster => monster != null && !monster.IsRetired).Take(4).ToArray();
-                Assert.That(players, Has.Length.EqualTo(4));
-                foreach (int count in new[] { 1, 4 })
+                var map = maps[chapter - 1];
+                var trainers = map.Nodes.Where(node => CampaignLevels.IsCampaignBattle(node) && node.Trigger == NodeTrigger.Trainer).ToArray();
+                var guardian = map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId);
+                var story = catalog.WorldStories.Single(entry => entry.WorldId == map.Id);
+                var requiredSites = story.GameplayObjectives.Where(objective => objective.Kind == GameplayObjectiveKind.Main)
+                    .SelectMany(objective => objective.Requirements.All).Select(condition => condition.Key)
+                    .Append(guardian.Id).ToHashSet(StringComparer.Ordinal);
+                var wild = map.Nodes.FirstOrDefault(node => requiredSites.Contains(node.Id) && node.Trigger == NodeTrigger.Wild);
+                Assert.That(wild, Is.Not.Null, map.Id + " has a required wild encounter to sample.");
+                var players = map.EncounterPool.Where(monster => monster != null && !monster.IsRetired && monster.Kind == MonsterKind.Wild)
+                    .GroupBy(monster => monster.Id, StringComparer.Ordinal).Select(group => group.First()).ToArray();
+                var alternatives = chapter == 1 ? players.Skip(1).Concat(players.Take(1)).ToArray() :
+                    maps[chapter - 2].EncounterPool.Where(monster => monster != null && !monster.IsRetired && monster.Kind == MonsterKind.Wild)
+                        .GroupBy(monster => monster.Id, StringComparer.Ordinal).Select(group => group.First()).ToArray();
+                Assert.That(trainers, Is.Not.Empty, map.Id);
+                Assert.That(players.Length, Is.GreaterThanOrEqualTo(4), map.Id);
+                Assert.That(alternatives.Length, Is.GreaterThanOrEqualTo(4), map.Id);
+                int preparedTrainerWins = 0;
+                foreach (var node in trainers.Append(guardian).Append(wild))
                 {
-                    var outcomes = new List<Outcome>();
-                    foreach (var node in trainers)
+                    TrainerTeamMember[] opponents;
+                    if (node.Trigger == NodeTrigger.Wild)
                     {
-                        Assert.That(node.TryGetTrainerTeam(out var opponents, out string error), Is.True, error);
-                        for (int seed = 1; seed <= seeds; seed++)
-                        {
-                            var outcome = Simulate(map, node, opponents, players, count, seed, true, choose);
-                            Assert.That(outcome.Stalled, Is.False, worldId + "/" + node.Id + ", party " + count + ", seed " + seed);
-                            outcomes.Add(outcome);
-                        }
+                        var monster = node.FixedMonster ?? node.WildPool.FirstOrDefault() ?? map.EncounterPool.First();
+                        int level = monster.ResolveEncounterLevel(node.Level);
+                        opponents = new[] { new TrainerTeamMember { Monster = monster, Level = level,
+                            Stage = node.GuaranteedWildEvolutionStage > 0 ? node.GuaranteedWildEvolutionStage :
+                                monster.RollWildEvolutionStage(level, 1, node.WildEvolutionStageWeights) } };
                     }
-                    var wins = outcomes.Where(outcome => outcome.Victory).ToArray();
-                    int stalls = outcomes.Count(outcome => outcome.Stalled);
-                    TestContext.WriteLine(string.Format(System.Globalization.CultureInfo.InvariantCulture,
-                        "{0},{1},{2},{3},{4},{5},{6:F1},{7:F1},{8}", worldId, count, outcomes.Count,
-                        wins.Length, outcomes.Count - wins.Length - stalls, stalls, 100d * wins.Length / outcomes.Count,
-                        wins.Length == 0 ? 0 : wins.Average(outcome => outcome.Turns), outcomes.Max(outcome => outcome.Turns)));
-                    if (count == 4) Assert.That(wins.Length, Is.GreaterThan(0), worldId + " needs achievable trained-party encounters.");
+                    else Assert.That(node.TryGetTrainerTeam(out opponents, out string error), Is.True, error);
+                    int enemyHp = opponents.Sum(member => GameBalance.Current.EnemyStats(map, node, member.Monster, member.Level).MaxHp);
+                    bool required = requiredSites.Contains(node.Id);
+                    foreach (var profile in new[] { (Name: "native-solo", Count: 1, Offence: false, Worn: false),
+                        (Name: "native-party", Count: 4, Offence: false, Worn: false),
+                        (Name: "offence-party", Count: 4, Offence: true, Worn: false),
+                        (Name: "worn-party", Count: 4, Offence: false, Worn: true) })
+                    {
+                        if ((profile.Offence || profile.Worn) && !required) continue;
+                        var outcomes = new Outcome[seeds];
+                        for (int seed = 1; seed <= seeds; seed++)
+                            outcomes[seed - 1] = Simulate(map, node, opponents, profile.Offence ? alternatives : players,
+                                profile.Count, seed, true, choose, worn: profile.Worn, offenceHeavy: profile.Offence);
+                        int wins = outcomes.Count(outcome => outcome.Victory);
+                        int stalls = outcomes.Count(outcome => outcome.Stalled);
+                        if (profile.Name == "native-party" && node.Trigger == NodeTrigger.Trainer) preparedTrainerWins += wins;
+                        if (stalls > 0) stalled.Add($"{map.Id}/{node.Id}, {profile.Name}: {stalls}");
+                        TestContext.WriteLine(string.Format(CultureInfo.InvariantCulture,
+                            "{0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11:F1},{12},{13},{14},{15}",
+                            chapter, map.Id, node.Id, node.Trigger, opponents.Length, opponents.Max(member => member.Level), profile.Count,
+                            seeds, wins, seeds - wins - stalls, stalls, outcomes.Average(outcome => outcome.Turns),
+                            outcomes.Max(outcome => outcome.Turns), required ? 1 : 0, profile.Name, enemyHp));
+                    }
                 }
+                Assert.That(preparedTrainerWins, Is.GreaterThan(0), map.Id + " needs achievable trained-party encounters.");
             }
-            Assert.That(encounters, Is.EqualTo(124));
+            Assert.That(stalled, Is.Empty, "Capped trials: " + string.Join("; ", stalled));
         }
 
 
         /// <summary>A zero <paramref name="partyLevel"/> keeps the lead at the node's level and reserves two levels lower.</summary>
         internal static Outcome Simulate(MapDefinition map, MapNodeDefinition node, TrainerTeamMember[] opponents, MonsterDefinition[] monsters,
             int count, int seed, bool tactical, MethodInfo choose, bool worn = false, ISet<string> moves = null, List<int> opponentHits = null,
-            int partyLevel = 0)
+            int partyLevel = 0, bool offenceHeavy = false)
         {
             var party = new List<BattlePartyMember>();
             for (int i = 0; i < count; i++)
@@ -180,7 +213,8 @@ namespace Aevareth.Tests.EditMode
                 var monster = monsters[i];
                 int level = partyLevel > 0 ? partyLevel : Math.Max(1, node.Level - (worn ? 3 : i == 0 ? 0 : 2));
                 int points = MonsterGrowth.PointBudget(level, Math.Max(1, monster.EvolutionFront?.Length ?? 1));
-                int offence = points * 35 / 100, defence = points * 25 / 100, critical = points / 10;
+                int offence = points * (offenceHeavy ? 65 : 35) / 100, defence = points * (offenceHeavy ? 10 : 25) / 100,
+                    critical = points / 10;
                 var stats = MonsterStats.For(monster, level, new StatAllocation { Offence = offence, Defence = defence,
                     Critical = critical, Hp = points - offence - defence - critical });
                 var skills = SkillLearning.Generate(monster, level, stats, SkillLearning.Seed(seed, monster.Id)).Take(4).ToArray();
@@ -191,20 +225,24 @@ namespace Aevareth.Tests.EditMode
             }
             var lead = party[0]; var first = opponents[0];
             var enemyStats = GameBalance.Current.EnemyStats(map, node, first.Monster, first.Level);
-            var battle = new BattleState(lead.Definition, first.Monster, true, seed, lead.Level, first.Level,
+            bool trainer = node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Boss;
+            var battle = new BattleState(lead.Definition, first.Monster, trainer, seed, lead.Level, first.Level,
                 lead.CurrentHp, lead.Stats, lead.Skills, lead.RemainingUses, SkillLearning.Seed(seed, first.Monster.Id), enemyStats,
-                node.Strategy, node.DifficultyTier, node.CaptureResistance);
+                node.Strategy, node.DifficultyTier, node.CaptureResistance, enemyStage: first.Stage);
             battle.ConfigurePlayerParty(party);
-            var enemies = new List<BattleEnemyMember>();
-            for (int i = 0; i < opponents.Length; i++)
+            if (trainer)
             {
-                var member = opponents[i];
-                int skillSeed = i == 0 ? battle.EnemySkillSeed : SkillLearning.Seed(seed, member.Monster.Id + "/trainer/" + i);
-                enemies.Add(new BattleEnemyMember(member.Monster, member.Level,
-                    GameBalance.Current.EnemyStats(map, node, member.Monster, member.Level),
-                    skillSeed, node.Strategy, battle.DifficultyTier));
+                var enemies = new List<BattleEnemyMember>();
+                for (int i = 0; i < opponents.Length; i++)
+                {
+                    var member = opponents[i];
+                    int skillSeed = i == 0 ? battle.EnemySkillSeed : SkillLearning.Seed(seed, member.Monster.Id + "/trainer/" + i);
+                    enemies.Add(new BattleEnemyMember(member.Monster, member.Level,
+                        GameBalance.Current.EnemyStats(map, node, member.Monster, member.Level),
+                        skillSeed, node.Strategy, battle.DifficultyTier, stage: member.Stage));
+                }
+                battle.ConfigureTrainerTeam(enemies);
             }
-            battle.ConfigureTrainerTeam(enemies);
             int landed = 0;
             while (!battle.IsOver && battle.TurnNumber < TurnLimit)
             {
