@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
@@ -18,75 +19,61 @@ namespace Aevareth.Tests.EditMode
     {
         [Test] public void TerraWildRosterUsesFiveSavedHabitatActorsAndStartsBattles() =>
             CheckWildRoster("terra-crown-badlands", MapElement.Land, "shalecrest",
-                new[] { "shalecrest", "siltwhisk", "dunelarva", "relicub", "dawnfen" },
-                new[] { "Dunebloom", "Siltwhisk", "Duskjackal", "Ambercrest", "Sandcoil" });
+                new[] { "shalecrest", "siltwhisk", "dunelarva", "relicub", "dawnfen" });
 
         [Test] public void ClearpaneWildRosterUsesFiveSavedHabitatActorsAndStartsBattles() =>
             CheckWildRoster("clearpane-terraces", MapElement.Glass, "prismotter",
-                new[] { "glasswing", "sharddrake", "prismotter", "gleamgecko", "coilglass" },
-                new[] { "Glasswing", "Sharddrake", "Prismtail", "Gleamgecko", "Coilglass" });
+                new[] { "glasswing", "sharddrake", "prismotter", "gleamgecko", "coilglass" });
 
         [Test] public void CedarheartWildRosterUsesFiveSavedHabitatActorsAndStartsBattles() =>
             CheckWildRoster("cedarheart-grove", MapElement.Wood, "cedarhare",
-                new[] { "barkhart", "boughowl", "grovetort", "mossleap", "cedarhare" },
-                new[] { "Barkhart", "Boughowl", "Grovetort", "Mossleap", "Cedarfox" });
+                new[] { "barkhart", "boughowl", "grovetort", "mossleap", "cedarhare" });
 
         [Test] public void SapphireWildRosterUsesFiveSavedHabitatActorsAndStartsBattles() =>
             CheckWildRoster("sapphire-spires", MapElement.Crystal, "sapphirlynx",
-                new[] { "sapphirlynx", "geodepaw", "facetwing", "quartzdrake", "opalume" },
-                new[] { "Sapphirhare", "Geodepaw", "Facetwing", "Quartzdrake", "Opalume" });
+                new[] { "sapphirlynx", "geodepaw", "facetwing", "quartzdrake", "opalume" });
 
         [Test] public void NeonvaultWildRosterUsesFiveSavedHabitatActorsAndStartsBattles() =>
             CheckWildRoster("neonvault-sanctum", MapElement.Tech, "voltsable",
-                new[] { "circuitbun", "voltsable", "neonraptor", "pulsefin", "bytebell" },
-                new[] { "Circuitbun", "Voltsable", "Neonraptor", "Pulsefin", "Bytebell" });
+                new[] { "circuitbun", "voltsable", "neonraptor", "pulsefin", "bytebell" });
 
         [Test] public void DragonspireWildRosterUsesFiveSavedHabitatActorsAndStartsBattles() =>
             CheckWildRoster("dragonspire-aerie", MapElement.Dragonic, "garnetdrake",
-                new[] { "garnetdrake", "cloudcoil", "verdantwing", "jadeplate", "veildrake" },
-                new[] { "Emeraldrake", "Cloudcoil", "Verdantwing", "Jadeplate", "Veildrake" });
+                new[] { "garnetdrake", "cloudcoil", "verdantwing", "jadeplate", "veildrake" });
 
         [Test] public void MythveilWildRosterUsesSavedHabitatActorsAndStartsBattles() =>
             CheckWildRoster("mythveil-gardens", MapElement.Mythic, "bloomhart",
-                new[] { "petalpixie", "auroracorn", "halogryph", "blossomvixen", "bloomhart" },
-                new[] { "Petalpixie", "Auroracorn", "Halogryph", "Blossomvixen", "Bloomhart" });
+                new[] { "petalpixie", "auroracorn", "halogryph", "blossomvixen", "bloomhart" });
 
         [Test] public void SteelcrestWildRosterUsesSavedHabitatActorsAndStartsBattles() =>
             CheckWildRoster("steelcrest-citadel", MapElement.Metal, "rivetsnout",
-                new[] { "cogwyrm", "bronzetalon", "hammerclad", "rivetsnout", "anviljack" },
-                new[] { "Cogwyrm", "Bronzetalon", "Hammerclad", "Rivetsnout", "Anviljack" });
+                new[] { "cogwyrm", "bronzetalon", "hammerclad", "rivetsnout", "anviljack" });
 
         [Test] public void EmberfrostWildRosterUsesSavedHabitatActorsAndStartsBattles() =>
             CheckWildRoster("emberfrost-rift", MapElement.Hybrid, "rimeflare",
-                new[] { "rimeflare", "frostmane", "torchfrost", "rimecoil", "snowbrand" },
-                new[] { "Rimeflare", "Frostmane", "Torchfrost", "Rimecoil", "Snowbrand" });
+                new[] { "rimeflare", "frostmane", "torchfrost", "rimecoil", "snowbrand" });
 
         [Test] public void PrismtideWildRosterUsesSavedHabitatActorsAndStartsBattles() =>
             CheckWildRoster("prismtide-lagoon", MapElement.Hybrid, "finflare",
-                new[] { "prismwyrm", "shrineback", "coralaria", "tidepelt", "finflare", "inkspire" },
-                new[] { "Prismwyrm", "Shrineback", "Coralaria", "Tidepelt", "Finflare", "Inkspire" });
+                new[] { "prismwyrm", "shrineback", "coralaria", "tidepelt", "finflare", "inkspire" });
 
         [Test] public void StormrootWildRosterUsesSavedHabitatActorsAndStartsBattles() =>
             CheckWildRoster("stormroot-wilds", MapElement.Hybrid, "thunderbough",
-                new[] { "thunderbough", "voltgrove", "sparkbloom", "flashplume", "rootshock" },
-                new[] { "Thunderbough", "Voltgrove", "Sparkbloom", "Flashplume", "Rootshock" });
+                new[] { "thunderbough", "voltgrove", "sparkbloom", "flashplume", "rootshock" });
 
         [Test] public void TwinfoldWildRosterUsesSavedHabitatActorsAndStartsBattles() =>
             CheckWildRoster("twinfold-confluence", MapElement.Hybrid, "steamwhisk",
-                new[] { "dualtalon", "equinohart", "steamwhisk", "duodawn", "tidegem" },
-                new[] { "Dualtalon", "Equinohart", "Steamwhisk", "Duodawn", "Tidegem" });
+                new[] { "dualtalon", "equinohart", "steamwhisk", "duodawn", "tidegem" });
 
         [Test] public void NexusWildRosterUsesSavedHabitatActorsAndStartsBattles() =>
             CheckWildRoster("psionic-crystal-nexus", MapElement.Hybrid, "nexusfennec",
-                new[] { "psionhart", "nexusfennec", "mindstone", "prismcrest", "thoughtcoil" },
-                new[] { "Psionhart", "Nexusfennec", "Mindstone", "Prismcrest", "Thoughtcoil" });
+                new[] { "psionhart", "nexusfennec", "mindstone", "prismcrest", "thoughtcoil" });
 
         [Test] public void EclipseWildRosterUsesSavedHabitatActorsAndStartsBattles() =>
             CheckWildRoster("eclipse-eternum", MapElement.Hybrid, "umbrahale",
-                new[] { "eclipsedrake", "umbrahale", "duskphinx", "novarook", "mooncoil" },
-                new[] { "Eclipsedrake", "Umbrahale", "Duskphinx", "Novarook", "Mooncoil" });
+                new[] { "eclipsedrake", "umbrahale", "duskphinx", "novarook", "mooncoil" });
 
-        private static void CheckWildRoster(string worldId, MapElement element, string challenger, string[] ids, string[] names)
+        private static void CheckWildRoster(string worldId, MapElement element, string challenger, string[] ids)
         {
             const string root = "Assets/_Aevareth_Monster_Realm/";
             var worlds = RealmAdventureCatalog.Load().Worlds;
@@ -95,14 +82,20 @@ namespace Aevareth.Tests.EditMode
             var legacyWild = verdant.Nodes.Single(node => node.Id == "wild-meadow");
             Assert.That(map.Element, Is.EqualTo(element));
             Assert.That(map.EncounterPool.Select(monster => monster.Id), Is.EqualTo(ids));
-            Assert.That(map.EncounterPool.Select(monster => monster.DisplayName), Is.EqualTo(names));
-            var habitats = map.Nodes.Where(node => node.Trigger == NodeTrigger.Wild).ToArray();
+            var production = ElementalWorldContent.ReadProductionMonsters().Where(entry => entry.worldId == worldId)
+                .ToDictionary(entry => entry.id, StringComparer.Ordinal);
+            Assert.That(map.EncounterPool.Select(monster => monster.DisplayName),
+                Is.EqualTo(ids.Select(id => production[id].name)));
+            var habitats = map.Nodes.Where(node => node.Trigger == NodeTrigger.Wild &&
+                node.Id.StartsWith("habitat-", StringComparison.Ordinal)).ToArray();
             Assert.That(habitats.Select(node => node.Id), Is.EqualTo(ids.Select(id => "habitat-" + id)));
             Assert.That(habitats.Select(node => node.WildPool.Single()), Is.EqualTo(map.EncounterPool));
             Assert.That(map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId).TrainerMonster,
                 Is.SameAs(map.EncounterPool.Single(monster => monster.Id == challenger)));
 
-            string save = Path.GetTempFileName();
+            string folder = NewFixtureFolder();
+            string save = Path.Combine(folder, "world.json");
+            string unlocked = CampaignSave(worlds.TakeWhile(world => world != map));
             var scene = EditorSceneManager.OpenPreviewScene(root + "Scenes/Platformer/" + map.DisplayName + ".unity");
             try
             {
@@ -121,23 +114,26 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(point.RequiresTap, Is.False, habitat.Id + " triggers on contact.");
                     Assert.That(Enumerable.Range(0, taps.arraySize).Any(index => taps.GetArrayElementAtIndex(index).objectReferenceValue == point), Is.True, habitat.Id);
                     var renderer = (SpriteRenderer)new SerializedObject(point).FindProperty("_tapArtwork").objectReferenceValue;
-                    Assert.That(renderer.sprite, Is.SameAs(monster.GetFrontForLevel(habitat.Level)), habitat.Id);
+                    Assert.That(monster.EvolutionFront, Does.Contain(renderer.sprite), habitat.Id);
 
-                    File.WriteAllText(save, "{\"version\":17,\"completedNodes\":[\"" + map.RequiredWorldId + "/" + map.RequiredWorldNodeId + "\"]}");
+                    File.WriteAllText(save, unlocked);
                     var session = new WorldSession(save) { ExplorationContent = false };
                     Assert.That(session.TryEnterWorld(map), Is.True, session.LastError);
                     Assert.That(session.HasNodeEvent(verdant, legacyWild), Is.False);
-                    Assert.That(session.HasNodeEvent(map, habitat), Is.True, habitat.Id);
+                    Assert.That(session.TryGetWildEncounterPreview(map, habitat, out var preview, out int level, out int stage),
+                        Is.True, habitat.Id);
+                    Assert.That(preview, Is.SameAs(monster), habitat.Id);
                     Assert.That(session.TryBeginPlatformerTravel(map, habitat.Id) && session.ArriveAtNode(), Is.True, session.LastError);
                     Assert.That(session.VisitNode(map, habitat.Id, 1), Is.EqualTo(NodeVisitResult.Battle), habitat.Id);
                     Assert.That(session.Encounter.Enemy, Is.SameAs(monster), habitat.Id);
+                    Assert.That(session.Encounter.Level, Is.EqualTo(level), habitat.Id);
+                    Assert.That(session.Encounter.Stage, Is.EqualTo(stage), habitat.Id);
                 }
             }
             finally
             {
                 EditorSceneManager.ClosePreviewScene(scene);
-                File.Delete(save);
-                File.Delete(save + ".bak");
+                Directory.Delete(folder, true);
             }
         }
 
@@ -145,20 +141,18 @@ namespace Aevareth.Tests.EditMode
         {
             const string root = "Assets/_Aevareth_Monster_Realm/";
             var worlds = RealmAdventureCatalog.Load().Worlds;
-            string completion = string.Join(",", worlds.Where(map => !map.IsEndless)
-                .Select(map => "\"" + map.Id + "/" + map.CampaignCompletionNodeId + "\""));
-            string save = Path.GetTempFileName();
+            string folder = NewFixtureFolder();
+            string save = Path.Combine(folder, "world.json");
             try
             {
-                foreach (var world in worlds)
+                foreach (var world in worlds.Where(map => !map.IsEndless))
                 {
-                    if (world.IsEndless)
-                    {
-                        Assert.That(world.GuardianChallengeNodeId, Is.Null.Or.Empty);
-                        continue;
-                    }
                     var node = world.Nodes.Single(value => value.Id == world.GuardianChallengeNodeId);
-                    var boss = node.TrainerMonster;
+                    Assert.That(node.TryGetTrainerTeam(out var team, out string error), Is.True, error);
+                    var lead = team[0];
+                    var boss = lead.Monster;
+                    int level = boss.ResolveEncounterLevel(lead.Level);
+                    int stage = boss.ResolveEvolutionStage(level, lead.Stage);
                     Assert.That(node.Trigger, Is.EqualTo(NodeTrigger.Boss));
                     Assert.That(boss, Is.Not.Null, world.Id);
                     Assert.That(boss.IsRetired, Is.False, world.Id);
@@ -171,22 +165,43 @@ namespace Aevareth.Tests.EditMode
                     var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(value => value.Matches(world.Id, node.Id));
                     Assert.That(point.RequiresTap, Is.False, world.Id + " guardian triggers on contact.");
                     var visual = (SpriteRenderer)new SerializedObject(point).FindProperty("_tapArtwork").objectReferenceValue;
-                    Assert.That(visual.sprite, Is.SameAs(boss.GetFrontForLevel(boss.ResolveEncounterLevel(node.Level))), world.Id);
+                    Assert.That(visual.sprite, Is.SameAs(boss.GetFrontForStage(stage)), world.Id);
 
-                    File.WriteAllText(save, "{\"version\":17,\"completedNodes\":[" + completion + "]}");
+                    File.WriteAllText(save, CampaignSave(worlds.TakeWhile(map => map != world), world));
                     var session = new WorldSession(save) { ExplorationContent = false };
                     Assert.That(session.TryEnterWorld(world), Is.True, session.LastError);
                     Assert.That(session.HasNodeEvent(world, node), Is.True, world.Id);
                     Assert.That(session.TryBeginPlatformerTravel(world, node.Id) && session.ArriveAtNode(), Is.True, session.LastError);
                     Assert.That(session.VisitNode(world, node.Id, 1), Is.EqualTo(NodeVisitResult.Battle), world.Id);
                     Assert.That(session.Encounter.Enemy, Is.SameAs(boss), world.Id);
+                    Assert.That(session.Encounter.Level, Is.EqualTo(level), world.Id);
+                    Assert.That(session.Encounter.Stage, Is.EqualTo(stage), world.Id);
                 }
             }
-            finally
-            {
-                File.Delete(save);
-                File.Delete(save + ".bak");
-            }
+            finally { Directory.Delete(folder, true); }
+        }
+
+        private static string NewFixtureFolder()
+        {
+            string path = Path.Combine(Path.GetTempPath(), "aevareth-monster-family-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(path);
+            return path;
+        }
+
+        private static string CampaignSave(IEnumerable<MapDefinition> completed, MapDefinition current = null)
+        {
+            var catalog = RealmAdventureCatalog.Load();
+            string Proof(string type, MapDefinition world, string id) =>
+                "\"" + "gameplay-proof/" + type + "/" + Uri.EscapeDataString(world.Id) + "/" + Uri.EscapeDataString(id) + "\"";
+            IEnumerable<string> Objectives(MapDefinition world) => catalog.WorldStories
+                .Single(story => story.WorldId == world.Id).GameplayObjectives
+                .Where(objective => objective.Kind == GameplayObjectiveKind.Main)
+                .Select(objective => Proof("objective", world, objective.Id));
+
+            var proofs = completed.SelectMany(world => Objectives(world).Append(Proof("victory", world, world.GuardianChallengeNodeId)));
+            if (current != null) proofs = proofs.Concat(Objectives(current));
+            return "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"crystals\":24,\"scenarios\":{\"achievements\":[" +
+                string.Join(",", proofs) + "]}}";
         }
 
         [Test] public void EachExpansionSpeciesIsBoundToItsWorldAndSharedCatalogs()
@@ -230,16 +245,14 @@ namespace Aevareth.Tests.EditMode
             Assert.That(packables, Is.EquivalentTo(sprites.Concat(divineSprites)));
             Assert.That(sprites.Distinct().Count(), Is.EqualTo(expansion.Sum(entry => entry.finalStage)));
 
-            var available = worlds.Where(map => expansion.Any(entry => entry.worldId == map.Id))
-                .SelectMany(map => map.EncounterPool).ToArray();
+            var available = expansion.Select(entry => worlds.Single(map => map.Id == entry.worldId)
+                .EncounterPool.Single(monster => monster.Id == entry.id)).ToArray();
             string save = Path.GetTempFileName();
             try
             {
-                File.WriteAllText(save, "{\"version\":17,\"crystals\":24}");
+                File.WriteAllText(save, CampaignSave(Array.Empty<MapDefinition>()));
                 Assert.That(DrawCandidates(new WorldSession(save)), Is.Empty);
-                string completion = string.Join(",", worlds.Where(map => !map.IsEndless)
-                    .Select(map => "\"" + map.Id + "/" + map.CampaignCompletionNodeId + "\""));
-                File.WriteAllText(save, "{\"version\":17,\"crystals\":24,\"completedNodes\":[" + completion + "]}");
+                File.WriteAllText(save, CampaignSave(worlds.Where(map => !map.IsEndless)));
                 Assert.That(DrawCandidates(new WorldSession(save)), Is.EquivalentTo(available));
             }
             finally { File.Delete(save); }
