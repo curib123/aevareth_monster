@@ -199,8 +199,8 @@ python tools/tests/plot_campaign_balance.py <editmode-results.xml> --output Logs
 See the [course pacing audit](exploration-pacing-audit.md) for measured widths, objective counts, density
 and walking bounds. The graphs use configured ranges where available, along with clearly labeled
 scenario comparisons. Whole-journey win-rate, playtime and spending targets still need playthrough
-baselines. Human route choices, attainable rosters and continuous Origin progression await
-playthrough evidence.
+baselines. The chained receipts below measure attainable rosters and continuous Origin progression
+in seeded simulations. Human route choice and pacing still need playthrough evidence.
 
 ### December 2, 2026 native measurements
 
@@ -321,6 +321,29 @@ Aquafin arrived with 14,247 coins, and Flampio with 14,289. Both had 522 crystal
 current battle, purchase, recovery and portal logic. Its recovery commands represent prepared health and skill uses,
 with travel input and elapsed recovery time outside the scope. The complete receipt is
 `Logs/BetaReadiness-20261202/rotating-campaign-current-data/rotating-campaign-strategies.json`.
+
+### Origin continuation from the campaign save
+
+The guarded Unity replay matched Aquafin's seed-7 campaign battle receipts across all 24 chapters. It reopened the
+same Origin arrival with four battle-ready companions, 14,247 coins and 522 crystals. It then used the authored Guide,
+the current generated objectives, combat, Champion and Convergence gate to complete seven consecutive depths.
+After every gate, a fresh session loaded the same run seed and the next depth's `arrival` with no pending battle.
+
+| Depth | Encounter level band | Route steps | Champion level | Champion turns | Champion reward | Reopened depth |
+| --- | --- | ---: | ---: | ---: | --- | ---: |
+| 0 | 75–90 | 5 | 88 | 8 | 85 coins | 1 |
+| 1 | 75–90 | 4 | 86 | 7 | 85 coins | 2 |
+| 2 | 75–90 | 4 | 84 | 7 | 85 coins | 3 |
+| 3 | 75–90 | 5 | 89 | 8 | 93 coins | 4 |
+| 4 | 75–90 | 5 | 90 | 15 | 93 coins and 20 crystals | 5 |
+| 5 | 85–100 | 5 | 96 | 15 | 93 coins | 6 |
+| 6 | 85–100 | 6 | 96 | 24 | 101 coins | 7 |
+
+Depth six applied Bulwark, which increases enemy defence by 20% and reduces offence by 10%. The audit stopped at its
+planned cap after opening depth seven. Later tiers were sampled separately with prepared parties. The chain uses real
+journey commands, including recovery, with elapsed travel and human decision time outside the measurement.
+Receipt `Logs/BetaReadiness-20261202/origin-chain-current-data/origin-continuation.json` has SHA-256
+`3350984e1ae050ab8dacb2731f0d2a09435e90fd620e3c28e5fc773ccaa805ad`.
 
 ### Psionic Crystal Nexus
 
