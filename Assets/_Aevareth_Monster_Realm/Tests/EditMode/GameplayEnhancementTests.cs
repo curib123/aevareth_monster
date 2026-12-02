@@ -30,9 +30,21 @@ namespace Aevareth.Tests.EditMode
             {
                 var screen=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<BattleScreen>(true)).Single();
                 var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root+"Data/Adventure/Monsters/flampio.asset");
-                screen.PreviewBattleGrowth(monster,MonsterGrowth.ExperienceForLevel(9),MonsterGrowth.ExperienceForLevel(10),200);
-                Assert.That(screen.GetComponentInChildren<ProgressionSequenceController>().Phase,Is.EqualTo(ProgressionPhase.EvolutionComplete));
-                var controller=screen.GetComponentInChildren<ProgressionSequenceController>();
+                int evolutionLevel = GameBalance.Current.EvolutionTwo;
+                int before = MonsterGrowth.ExperienceForLevel(evolutionLevel - 1);
+                int after = MonsterGrowth.ExperienceForLevel(evolutionLevel);
+                Assert.That(monster.GetEvolutionStage(evolutionLevel - 1), Is.EqualTo(1));
+                Assert.That(monster.GetEvolutionStage(evolutionLevel), Is.EqualTo(2));
+
+                screen.PreviewBattleGrowth(monster, before, after, after - before);
+
+                var controller = screen.GetComponentInChildren<ProgressionSequenceController>();
+                var result = screen.transform.Find("Portrait Content/Battle Result Content");
+                Assert.That(result.gameObject.activeSelf, Is.True);
+                Assert.That(controller.transform.IsChildOf(result), Is.True);
+                Assert.That(controller.PresentsInline, Is.True);
+                Assert.That(controller.Phase, Is.EqualTo(ProgressionPhase.EvolutionComplete));
+                Assert.That(controller.DisplayedStage, Is.EqualTo(2));
                 Assert.That(new SerializedObject(screen).FindProperty("_evolutionCelebration"),Is.Null,"The legacy battle evolution layer is retired.");
                 var overlay=(GameObject)new SerializedObject(controller).FindProperty("_modalRoot").objectReferenceValue;
                 Assert.That(overlay.activeSelf,Is.False,"Battle evolution never opens a separate modal.");
@@ -44,12 +56,23 @@ namespace Aevareth.Tests.EditMode
             var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
             try
             {
-                var screen=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<BattleScreen>(true)).Single();AevarethUiSkin.Apply(screen.transform,AssetDatabase.LoadAssetAtPath<AevarethUiTheme>(Root+"Resources/Aevareth/UI/AevarethUiTheme.asset"));
-                var items=screen.GetComponentsInChildren<Button>(true).Single(b=>b.name=="BattleItemsButton");
-                Assert.That(items.transform.Find("Action Artwork").GetComponent<Image>().sprite,Is.SameAs(AssetDatabase.LoadAssetAtPath<Sprite>(Root+"Art/UI/Generated/Icons/Navigation/nav_bag.png")),
-                    "The shared skin must preserve the header bag artwork.");
-                var back=screen.GetComponentsInChildren<Button>(true).Single(b=>b.name=="BattleReturnButton");Assert.That(back.image.sprite.name,Is.EqualTo("CleanButton"));
-                Assert.That(back.GetComponentInChildren<Text>(true).color.r,Is.GreaterThan(.7f),"A primary result action needs a light label over its dark teal face, including while its overlay is inactive.");
+                var screen = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var theme = AssetDatabase.LoadAssetAtPath<AevarethUiTheme>(Root + "Resources/Aevareth/UI/AevarethUiTheme.asset");
+                var items = screen.GetComponentsInChildren<Button>(true).Single(b => b.name == "BattleItemsButton");
+                var icon = items.transform.Find("Action Artwork").GetComponent<Image>();
+                var sharedBag = AssetDatabase.LoadAssetAtPath<Sprite>(Root + "Art/UI/Generated/Icons/Navigation/header_inventory.png");
+                Assert.That(icon.sprite, Is.SameAs(sharedBag), "The saved battle button uses the shared inventory artwork.");
+
+                var back = screen.GetComponentsInChildren<Button>(true).Single(b => b.name == "BattleReturnButton");
+                var label = back.transform.Find("Label").GetComponent<Text>();
+                Assert.That(back.image.sprite.name, Is.EqualTo("Paper"));
+                Assert.That(label.color.r, Is.LessThan(.2f), "The saved paper action has a dark label.");
+
+                AevarethUiSkin.Apply(screen.transform, theme);
+
+                Assert.That(icon.sprite, Is.SameAs(sharedBag), "Shared styling preserves authored action artwork.");
+                Assert.That(back.image.sprite, Is.SameAs(CommerceUiTheme.Load().Primary));
+                Assert.That(label.color, Is.EqualTo(new Color(.91f, .82f, .60f)), "The styled Victory action has gold text on its dark teal face.");
             }
             finally{EditorSceneManager.ClosePreviewScene(scene);}
         }
@@ -76,9 +99,17 @@ namespace Aevareth.Tests.EditMode
             {
                 var node=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<WorldSelectionNodeView>(true)).First(n=>n.Map.Id=="tideglass-coast");
                 var glyph=node.GetComponentsInChildren<Image>(true).Single(i=>i.name=="Gilded Realm Element");
-                node.Configure(null,node.Map,"LOCKED",true);Assert.That(glyph.color,Is.EqualTo(Color.black));
-                node.SetUnlockProgress(.5f);Assert.That(glyph.color,Is.Not.EqualTo(Color.black));node.RestoreAppearance();Assert.That(glyph.color,Is.EqualTo(Color.black));
-                node.Configure(null,node.Map,"AVAILABLE",false);node.RestoreAppearance();Assert.That(glyph.color,Is.EqualTo(MapElementGraphic.ElementColor(node.Map.Element)));
+                var locked = new Color(.61f, .68f, .74f);
+                var available = MapElementGraphic.ElementColor(node.Map.Element);
+                node.Configure(null, node.Map, "LOCKED", true);
+                Assert.That(glyph.color, Is.EqualTo(locked));
+                node.SetUnlockProgress(.5f);
+                Assert.That(glyph.color, Is.EqualTo(Color.Lerp(locked, available, .5f)));
+                node.RestoreAppearance();
+                Assert.That(glyph.color, Is.EqualTo(locked));
+                node.Configure(null, node.Map, "AVAILABLE", false);
+                node.RestoreAppearance();
+                Assert.That(glyph.color, Is.EqualTo(available));
             }
             finally{EditorSceneManager.ClosePreviewScene(scene);}
         }
