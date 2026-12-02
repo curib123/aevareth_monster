@@ -215,13 +215,32 @@ The EXP curve uses version 1. [Campaign balance figure](figures/campaign-balance
   node-level leads and reserves two levels lower. The more prepared profiles below won that fight in the larger sweep.
 - The solo projection covered 115 required fights. Its Guardian level gap ranged from five levels behind in chapters 6–8 to ten
   levels ahead at chapter 21. The projected solo lead reached level 100 after the chapter 21 Guardian. Sharing EXP and acquiring a
-  full trained party change these outcomes and need a chained route run.
+  full trained party change these outcomes.
 - The representative Wild had a 28% capture quote at full HP with a mismatched Prism. A matching Prism quoted 64.66–64.87% near
   half HP and 89.06–89.35% near one-tenth HP. At exactly 10% HP, the matched Divine quote rose from 18% to 25.2% after eight
   accepted failures. The fixed-level form samples showed identical HP, offence and defence within each family.
 - The prepared level-100 team won 3 of 3 Origin Champion seeds at depths 1 and 4. It won 1, 2, 1 and 1 of 3 at depths 6, 12, 21
   and 52 respectively. Depth-4 winning receipts included the 20-Crystal convergence milestone. Late Champion variation remains
   bounded by the configured caps, and the sample is small.
+
+### Chained campaign attempts
+
+The December 2 Unity batch used one continuous saved journey for each starter, policy and seed (7, 43 and 109).
+The main-route policy followed available required objectives. The second policy added a chest and up to two eligible
+optional Wild stops before Guardians. Both used real story, travel, training, skill, battle and reward transactions.
+They chose equipped skill cards and available switches, with full recovery allowed before every encounter.
+The combat scorer could inspect enemy intent. The simulation did not measure player travel, recovery time or human choices.
+
+| Starter | Furthest chapters reached across both policies | Encounter that stopped the journey | Attempts |
+| --- | --- | --- | ---: |
+| Leafkit | Chapter 6, Cedarheart Grove | Trainer `gameplay-trainer-001`, level 29 Barkhart against level 25 Leafkit | 6 |
+| Aquafin | Chapters 1 and 2 | Verdant Reach Guardian once, Terra Crown Badlands Guardian five times | 6 |
+| Flampio | Chapter 2, Terra Crown Badlands | `habitat-dunelarva` | 6 |
+
+Zero of the 18 attempts reached Origin. Every journey still had one party member at the stopping point and spent zero shop
+coins. These runs establish the limits of those two decision policies. End-to-end completion with recruitment and spending
+needs its own evidence. The complete receipt is
+`Logs/BetaReadiness-20261202/chained-campaign-visible-data/current-campaign-strategies.json`.
 
 ### Psionic Crystal Nexus
 
