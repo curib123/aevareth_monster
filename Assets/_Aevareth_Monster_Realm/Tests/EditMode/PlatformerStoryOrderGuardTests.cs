@@ -1,3 +1,7 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
 using Aevareth.Adventure;
 using NUnit.Framework;
 using UnityEditor;
@@ -27,6 +31,26 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.Progress.GetCurrentNodeId(map.Id), Is.EqualTo(currentBefore));
             Assert.That(session.Progress.HasCompleted(map.Id, "guardian"), Is.False);
             Assert.That(session.Progress.HasCompleted(map.Id, "sentinel"), Is.False);
+        }
+
+        [Test]
+        public void BossObjectiveGuidesToTheGuardianNotItsRetiredShrinePrerequisite()
+        {
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(
+                "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset");
+            string path = Path.Combine(Path.GetTempPath(), "aevareth-boss-guidance-" + Guid.NewGuid().ToString("N") + ".json");
+            try
+            {
+                var session = new WorldSession(path);
+                session.SelectMap(map);
+                var record = typeof(WorldProgress).GetMethod("RecordGameplayObjective", BindingFlags.Instance | BindingFlags.NonPublic);
+                foreach (string id in new[] { "trail-guide", "verdant-hunt" }) record.Invoke(session.Progress, new object[] { map.Id, id });
+                Assert.That(session.GetQuestObjective(), Is.EqualTo("Defeat the world boss."));
+                Assert.That(map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId).PrerequisiteNodeIds, Is.Not.Empty,
+                    "The guardian keeps its legacy prerequisite; guidance must not follow it.");
+                Assert.That(ExplorationGuidance.Destination(session, map)?.Id, Is.EqualTo(map.GuardianChallengeNodeId));
+            }
+            finally { if (File.Exists(path)) File.Delete(path); }
         }
     }
 }
