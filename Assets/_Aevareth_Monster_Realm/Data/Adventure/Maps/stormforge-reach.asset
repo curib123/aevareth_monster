@@ -38,8 +38,8 @@ MonoBehaviour:
   BattleArt: {fileID: 21300000, guid: d13c07509fd6dfb4ebdc98e03db77ab2, type: 3}
   MapSize: {x: 3200, y: 5685.866}
   FieldSize: {x: 3200, y: 5685.866}
-  CommonWildBaseHpCap: 37
-  CommonWildOffencePercent: 75
+  CommonWildBaseHpCap: 0
+  CommonWildOffencePercent: 100
   ChallengeBudgets: []
   EncounterPool:
   - {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}

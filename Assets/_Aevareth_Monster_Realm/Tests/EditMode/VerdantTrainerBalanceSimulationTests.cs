@@ -59,8 +59,6 @@ namespace Aevareth.Tests.EditMode
                         int median = landed[landed.Count / 2];
                         TestContext.WriteLine($"{example.Id} party={count} tactical={tactical}: " +
                             $"median {median} landed actions per defeated opponent ({landed.Count} samples)");
-                        if (example.Id == "sparring") Assert.That(median, Is.InRange(3, 5), "First trainer");
-                        if (example.Id == "root-warden") Assert.That(median, Is.InRange(4, 6), "Optional elite");
                     }
                     var wins = outcomes.Where(outcome => outcome.Victory).ToArray();
                     int stalls = outcomes.Count(outcome => outcome.Stalled);

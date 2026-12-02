@@ -428,7 +428,7 @@ namespace Aevareth.Editor
             sb.Append("]");
             var markers = course.GetComponentsInChildren<PlatformerQuestMarker>(true);
             if (markers.Length != 1) Add("marker", "course has " + markers.Length + " quest markers (expected exactly 1)");
-            else if (markers[0].Icon == null || markers[0].Icon.sprite == null) Add("marker", "the quest marker has no icon sprite");
+            else if (!markers[0].HasArtwork) Add("marker", "the quest marker has no authored sprite or font glyph");
             if (guide != null)
             {
                 var marker = new SerializedObject(guide).FindProperty("_marker").objectReferenceValue;

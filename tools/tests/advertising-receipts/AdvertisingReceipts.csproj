@@ -13,6 +13,8 @@
     <Compile Include="../../../Assets/_Aevareth_Monster_Realm/Runtime/Adventure/**/*.cs" />
     <Compile Include="../../../Assets/_Aevareth_Monster_Realm/Runtime/Core/JourneyFileReplacement.cs" />
     <Compile Include="../../../Assets/_Aevareth_Monster_Realm/Runtime/Core/Advertising/AdsConfiguration.cs" />
+    <Compile Include="../../../Assets/_Aevareth_Monster_Realm/Runtime/Core/Advertising/AdPlacementRegistry.cs" />
+    <Compile Include="../../../Assets/_Aevareth_Monster_Realm/Runtime/Core/Advertising/AdRewardService.cs" />
     <Compile Include="$(JournalSource)" />
     <Compile Include="../../../Assets/_Aevareth_Monster_Realm/Editor/Content/CampaignLevels.cs" />
   </ItemGroup>
