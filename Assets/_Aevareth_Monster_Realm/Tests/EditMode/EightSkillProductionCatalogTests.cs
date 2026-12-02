@@ -1,8 +1,7 @@
-using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Aevareth.Adventure;
-using Aevareth.Editor;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
@@ -12,102 +11,106 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class EightSkillProductionCatalogTests
     {
-        private const string Root="Assets/_Aevareth_Monster_Realm/";
-        private static readonly string[] OriginalEight =
+        private const string Root = "Assets/_Aevareth_Monster_Realm/";
+        private static readonly string[] HandAuthored =
         {
-            "grass-leaf-dart", "electric-lightning-dash", "grass-grove-focus",
-            "grass-root-aegis", "grass-thornbind",
+            "grass-leaf-dart", "electric-lightning-dash", "grass-root-aegis", "grass-thornbind",
             "grass-seed-lance", "water-pressure-needle", "electric-lightning-strike",
-            "air-skyfang-blitz", "dark-moonclaw-rend", "psychic-orbitfall-breaker", "dark-nightraven-volley", "poison-venomglass-dart", "poison-venom-rupture", "dark-abyssal-orb"
+            "air-skyfang-blitz", "dark-moonclaw-rend", "psychic-orbitfall-breaker", "dark-nightraven-volley",
+            "poison-venomglass-dart", "poison-venom-rupture", "dark-abyssal-orb"
         };
 
         [Test]
-        public void CombatCatalogContainsOnlyFullyAuthoredOriginalEight()
+        public void CombatCatalogContainsHandAuthoredAndPromotedSkillsInOrder()
         {
-            // The hand-authored catalog comes first; promoted pipeline skills follow in roster order.
-            Assert.That(BattleSkills.All.Select(skill=>skill.Id),
-                Is.EqualTo(OriginalEight.Concat(BattleSkillPipeline.Promoted)));
-            Assert.That(BattleSkills.All.Count,Is.EqualTo(OriginalEight.Length+BattleSkillPipeline.Promoted.Count));
-            Assert.That(BattleSkills.All.All(skill=>skill.EnergyCost==0 &&
-                skill.MaxUses>0),Is.True);
-            foreach(MapElement element in Elements.All)
+            Assert.That(BattleSkills.All.Select(skill => skill.Id),
+                Is.EqualTo(HandAuthored.Concat(BattleSkillPipeline.Promoted)));
+            Assert.That(BattleSkills.All.All(skill => skill.EnergyCost == 0 && skill.MaxUses > 0), Is.True);
+            foreach (MapElement element in Elements.All)
             {
-                Assert.That(BattleSkills.NativeLearnset(element).Count,Is.EqualTo(OriginalEight.Length+BattleSkillPipeline.Promoted.Count));
-                Assert.That(BattleSkills.ForElement(element).Count,Is.EqualTo(4));
+                var own = BattleSkills.All.Where(skill => skill.Element == element).OrderBy(skill => skill.UnlockLevel).ToArray();
+                Assert.That(BattleSkills.NativeLearnset(element), Is.EqualTo(own), element.ToString());
+                Assert.That(BattleSkills.ForElement(element), Is.EqualTo(own.Where(skill => skill.DealsDamage).Take(4)), element.ToString());
             }
-            Assert.That(BattleSkills.Find("unknown-move"),Is.Null);
+            Assert.That(BattleSkills.Find("unknown-move"), Is.Null);
         }
 
         [Test]
-        public void PrefabAndRuneAssetsContainExactlyEightCompletedSkills()
+        public void EveryActiveSkillHasASavedPrefabAndRegisteredRune()
         {
-            string prefabRoot=Root+"Prefabs/Skills";
-            var prefabs=Directory.GetFiles(prefabRoot,"*.prefab")
+            var prefabs = Directory.GetFiles(Root + "Prefabs/Skills", "*.prefab")
                 .Select(Path.GetFileNameWithoutExtension)
-                .Where(id=>id!="ElectricPassiveIndicator" && id!="MonsterEnergyVfx")
-                .ToArray();
-            Assert.That(prefabs,Is.EquivalentTo(OriginalEight.Concat(BattleSkillPipeline.Promoted)));
+                .Where(id => id != "ElectricPassiveIndicator" && id != "MonsterEnergyVfx");
+            Assert.That(prefabs, Is.EquivalentTo(HandAuthored.Concat(BattleSkillPipeline.Promoted)));
 
-            string iconRoot=Root+"Art/UI/Generated/Icons/Skills";
-            var icons=Directory.GetFiles(iconRoot,"*.png")
-                .Select(Path.GetFileNameWithoutExtension)
-                .ToArray();
-            // Additional unregistered skill artwork can be staged without changing the
-            // eight authored combat skills or their rune/presentation contracts.
-            Assert.That(icons,Is.SupersetOf(OriginalEight.Select(id=>"rune_"+id)));
-            var presentation=AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(
-                Root+"Data/Adventure/Skills/ElementalSkillPresentations.asset");
-            Assert.That(presentation,Is.Not.Null);
-            Assert.That(presentation.Count,Is.EqualTo(OriginalEight.Length+BattleSkillPipeline.Promoted.Count));
-            var runes=AssetDatabase.LoadAssetAtPath<SkillRuneLibrary>(
-                Root+"Resources/Aevareth/SkillRunes.asset");
-            Assert.That(runes,Is.Not.Null);
-            foreach(string id in OriginalEight)
+            var presentation = LoadPresentationCatalog();
+            Assert.That(presentation.Count, Is.EqualTo(BattleSkills.All.Count));
+            var runes = AssetDatabase.LoadAssetAtPath<SkillRuneLibrary>(Root + "Resources/Aevareth/SkillRunes.asset");
+            Assert.That(runes, Is.Not.Null);
+            foreach (var skill in BattleSkills.All)
             {
-                var prefab=presentation.Find(id);
-                Assert.That(prefab,Is.Not.Null,id);
-                Assert.That(prefab.AuthoredSequence,Is.Not.Null,
-                    "Keep existing 16-frame original art, animation and camera.");
-                Assert.That(runes.Find(id),Is.Not.Null,id);
+                var prefab = presentation.Find(skill.Id);
+                Assert.That(prefab, Is.Not.Null, skill.Id);
+                Assert.That(AssetDatabase.GetAssetPath(prefab), Is.EqualTo(Root + "Prefabs/Skills/" + skill.Id + ".prefab"));
+                Assert.That(prefab.AuthoredSequence, Is.Not.Null, skill.Id);
+                var rune = runes.Find(skill.Id);
+                Assert.That(rune, Is.Not.Null, skill.Id);
+                Assert.That(rune, Is.SameAs(prefab.Artwork), skill.Id);
+                // Leafsplit Volley intentionally uses Leaf Dart's rune in both registries.
+                string runeId = skill.Id == "grass-leafsplit-volley" ? "grass-leaf-dart" : skill.Id;
+                Assert.That(Path.GetFileName(AssetDatabase.GetAssetPath(rune)), Is.EqualTo("rune_" + runeId + ".png"), skill.Id);
             }
         }
 
         [Test]
         public void EachFinishedSkillKeepsItsOwnFiveCueAudioSet()
         {
-            const string directory=Root+"Audio/Skills/V2";
-            var soundFiles=Directory.GetFiles(directory,"*.wav")
-                .Select(Path.GetFileName).ToArray();
-            // Every production skill owns five unique cues, including Lightning Strike's block.
-            Assert.That(soundFiles.Length,Is.GreaterThanOrEqualTo(OriginalEight.Length*5));
-            foreach(string id in OriginalEight)
-                foreach(string phase in new[]{"charge","release","impact","block","recovery"})
-                    Assert.That(soundFiles,Does.Contain(id+"-"+phase+".wav"));
+            var presentation = LoadPresentationCatalog();
+            string[] phases = { "charge", "release", "impact", "block", "recovery" };
+            var used = new HashSet<AudioClip>();
+            foreach (var skill in BattleSkills.All)
+            {
+                var prefab = presentation.Find(skill.Id);
+                Assert.That(prefab, Is.Not.Null, skill.Id);
+                for (int phase = 0; phase < phases.Length; phase++)
+                {
+                    var cue = phase == 4 ? prefab.RecoveryCue : prefab.Cue(phase);
+                    string label = skill.Id + " " + phases[phase];
+                    Assert.That(cue, Is.Not.Null, label);
+                    string file = Path.GetFileName(AssetDatabase.GetAssetPath(cue));
+                    Assert.That(file, Is.EqualTo(skill.Id + "-" + phases[phase] + ".wav")
+                        .Or.EqualTo(phases[phase] + ".wav"), label);
+                    Assert.That(used.Add(cue), Is.True, label + " must have its own audio asset.");
+                }
+            }
         }
 
         [Test]
-        public void EveryMonsterUsesOnlyEightWorkingSkillsAndWaterHasAnOpeningMove()
+        public void CurrentMonsterProgressionsUseActiveSkillsAndWaterStartsWithPressureNeedle()
         {
-            var files=Directory.GetFiles(Root+"Data/Adventure/Monsters","*.asset");
-            Assert.That(files.Length,Is.EqualTo(80));
-            foreach(string path in files)
+            var files = Directory.GetFiles(Root + "Data/Adventure/Monsters", "*.asset");
+            var active = BattleSkills.All.Select(skill => skill.Id).ToArray();
+            foreach (string path in files)
             {
-                var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(path);
-                Assert.That(monster,Is.Not.Null,path);
-                // Elemental learnsets: only working skills, no duplicates, within the learnable slots; while every skill fits,
-                // each monster still learns all of them (see ElementalLearnsetTests for the order).
-                Assert.That(monster.SkillProgression,Is.SubsetOf(BattleSkills.All.Select(skill=>skill.Id)),
-                    monster.Id+" must not reference retired skills.");
-                Assert.That(monster.SkillProgression.Distinct().Count(),Is.EqualTo(monster.SkillProgression.Length));
-                Assert.That(monster.SkillProgression.Length,Is.EqualTo(System.Math.Min(BattleSkills.All.Count,SkillLearning.MaximumAutomaticSkills)));
-                // The Aquafin starter opens with neutral Lightning Strike against Verdant's Grass natives
-                // and learns Pressure Needle at level 5; every other Water monster opens with it.
-                if(monster.Element==MapElement.Water)
-                    Assert.That(monster.SkillProgression[monster.Id=="aquafin"?1:0],
-                        Is.EqualTo("water-pressure-needle"));
-                foreach(string id in monster.SkillProgression)
-                    Assert.That(BattleSkills.Find(id),Is.Not.Null,monster.Id);
+                var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(path);
+                Assert.That(monster, Is.Not.Null, path);
+                if (monster.IsRemovedFromRoster) continue;
+                Assert.That(monster.SkillProgression, Is.SubsetOf(active), monster.Id + " must not reference retired skills.");
+                Assert.That(monster.SkillProgression, Is.Unique, monster.Id);
+                Assert.That(monster.SkillProgression.Length, Is.InRange(4, SkillLearning.MaximumAutomaticSkills), monster.Id);
+                if (monster.Element == MapElement.Water)
+                    Assert.That(monster.SkillProgression[0], Is.EqualTo("water-pressure-needle"), monster.Id);
+                foreach (string id in monster.SkillProgression)
+                    Assert.That(SkillLearning.UnlockLevel(monster, BattleSkills.Find(id)), Is.InRange(1, MonsterGrowth.MaxLevel), monster.Id + " " + id);
             }
+        }
+
+        private static BattleSkillPresentationCatalog LoadPresentationCatalog()
+        {
+            var presentation = AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(
+                Root + "Data/Adventure/Skills/ElementalSkillPresentations.asset");
+            Assert.That(presentation, Is.Not.Null);
+            return presentation;
         }
     }
 }

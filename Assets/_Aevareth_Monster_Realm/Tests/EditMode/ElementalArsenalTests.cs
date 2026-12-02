@@ -13,13 +13,31 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class ElementalArsenalTests
     {
-        [Test] public void ExactlyOneSupportOfEachKindExistsForEveryElement()
+        private static readonly MapElement[] OriginalArsenals = { MapElement.Grass, MapElement.Water, MapElement.Fire,
+            MapElement.Air, MapElement.Electric, MapElement.Ice, MapElement.Light, MapElement.Dark, MapElement.Poison, MapElement.Psychic };
+        private static readonly MapElement[] ExpandedArsenals = { MapElement.Land, MapElement.Dragonic, MapElement.Mythic };
+
+        // These authored Hybrid progressions carry two different actions from the same secondary element.
+        private static readonly Dictionary<string, MapElement> AuthoredHybridPairs = new Dictionary<string, MapElement>
+        {
+            { "dualtalon", MapElement.Fire }, { "duodawn", MapElement.Fire }, { "equinohart", MapElement.Fire },
+            { "tidegem", MapElement.Fire }, { "eclipsedrake", MapElement.Light },
+            { "frostmane", MapElement.Ice }, { "snowbrand", MapElement.Ice }, { "torchfrost", MapElement.Ice },
+            { "rootshock", MapElement.Grass }, { "sparkbloom", MapElement.Grass }, { "voltgrove", MapElement.Grass }
+        };
+
+        [Test] public void ProductionArsenalsHaveTheirAuthoredSupportRoles()
         {
             var support = BattleSkills.All.Where(s => s.Type != SkillType.Attack).ToArray();
-            Assert.That(support, Has.Length.EqualTo(30));
+            Assert.That(support, Has.Length.EqualTo(36));
             foreach (var element in Elements.All)
-                foreach (var kind in new[] { SkillKind.Buff, SkillKind.Debuff, SkillKind.Shield })
-                    Assert.That(support.Count(s => s.Element == element && s.Kind == kind), Is.EqualTo(1), element + " " + kind);
+            {
+                bool original = OriginalArsenals.Contains(element);
+                bool published = original || ExpandedArsenals.Contains(element);
+                Assert.That(support.Count(s => s.Element == element && s.Kind == SkillKind.Buff), Is.EqualTo(original ? 1 : 0), element.ToString());
+                Assert.That(support.Count(s => s.Element == element && s.Kind == SkillKind.Debuff), Is.EqualTo(published ? 1 : 0), element.ToString());
+                Assert.That(support.Count(s => s.Element == element && s.Kind == SkillKind.Shield), Is.EqualTo(published ? 1 : 0), element.ToString());
+            }
         }
 
         private static string[] SupportIds() => BattleSkills.All.Where(s => s.Type != SkillType.Attack).Select(s => s.Id).ToArray();
@@ -83,16 +101,22 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
-        [Test] public void EachElementsSupportRulesHaveDistinctGameplayTradeoffs()
+        [Test] public void SupportsHaveDistinctGameplayTradeoffsExceptTheAuthoredCleanseShields()
         {
             foreach (var kind in new[] { SkillKind.Buff, SkillKind.Debuff, SkillKind.Shield })
             {
-                var signatures = BattleSkills.All.Where(s => s.Kind == kind).Select(s =>
+                var shared = BattleSkills.All.Where(s => s.Kind == kind).GroupBy(s =>
                     string.Join("/", s.Status, s.PowerPercent, s.SupportOffencePercent, s.SupportDefencePercent,
                         s.SupportCriticalPoints, s.DurationHits, s.ShieldHpPercent, s.Effects?.SelfHealPercent ?? 0,
-                        s.Effects?.CleanseSelf ?? false, s.Effects?.ReflectPercent ?? 0, s.Effects?.Applies ?? ElementalCondition.None)).ToArray();
-                Assert.That(signatures.Distinct().Count(), Is.EqualTo(10), kind.ToString());
+                        s.Effects?.CleanseSelf ?? false, s.Effects?.ReflectPercent ?? 0, s.Effects?.Applies ?? ElementalCondition.None))
+                    .Where(group => group.Count() > 1).SelectMany(group => group.Select(skill => skill.Id));
+                var expected = kind == SkillKind.Shield
+                    ? new[] { "light-sanctum-aegis", "mythic-selvedge-shelter" }
+                    : System.Array.Empty<string>();
+                Assert.That(shared, Is.EquivalentTo(expected), kind.ToString());
             }
+            Assert.That(BattleSkills.Find("light-sanctum-aegis").UnlockLevel, Is.EqualTo(50));
+            Assert.That(BattleSkills.Find("mythic-selvedge-shelter").UnlockLevel, Is.EqualTo(15));
         }
 
         private static BattleSnapshot Capture(BattleState battle) => (BattleSnapshot)typeof(BattleState)
@@ -102,7 +126,8 @@ namespace Aevareth.Tests.EditMode
         {
             var catalog=AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(
                 "Assets/_Aevareth_Monster_Realm/Data/Adventure/Skills/ElementalSkillPresentations.asset");
-            Assert.That(catalog.Count,Is.EqualTo(89));
+            Assert.That(catalog, Is.Not.Null);
+            Assert.That(catalog.Count, Is.EqualTo(BattleSkills.All.Count(skill => skill.Readiness != SkillReadiness.ReadyForVisualProduction)));
             foreach(var skill in BattleSkills.All)
             {
                 var prefab=catalog.Find(skill.Id);
@@ -124,8 +149,9 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void AllCatalogFamiliesHavePrimaryElementMixedMilestonesAndViableFourSkillLoadouts()
         {
-            var monsters = Monsters();
-            Assert.That(monsters, Has.Length.EqualTo(Aevareth.Editor.ElementalWorldContent.ReadProductionMonsters().Length));
+            var monsters = Monsters().Where(monster => !monster.IsRemovedFromRoster).ToArray();
+            var expectedIds = Aevareth.Editor.ElementalWorldContent.ReadProductionMonsters().Select(family => family.id);
+            Assert.That(monsters.Select(monster => monster.Id), Is.EquivalentTo(expectedIds));
             Assert.That(monsters.Select(m => string.Join(",", m.SkillProgression)).Distinct().Count(), Is.EqualTo(monsters.Length));
             var reached = new HashSet<string>();
             foreach (var monster in monsters)
@@ -143,7 +169,13 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(arsenal.Count(s => s.Element == primary), Is.GreaterThanOrEqualTo(arsenal.Count * .7f), monster.Id);
                 Assert.That(arsenal.Any(s => s.Element != primary), Is.True, monster.Id);
                 var foreign = arsenal.Where(s => s.Element != primary).ToArray();
-                Assert.That(foreign.Select(s => s.Element).Distinct().Count(), Is.EqualTo(foreign.Length));
+                var foreignElements = foreign.Select(skill => skill.Element).ToArray();
+                if (AuthoredHybridPairs.TryGetValue(monster.Id, out MapElement secondary))
+                {
+                    Assert.That(monster.Element, Is.EqualTo(MapElement.Hybrid), monster.Id);
+                    Assert.That(foreignElements, Is.EqualTo(new[] { secondary, secondary }), monster.Id);
+                }
+                else Assert.That(foreignElements, Is.Unique, monster.Id);
                 foreach (var skill in SkillLearning.Progression(monster))
                 {
                     int level = SkillLearning.UnlockLevel(monster, skill);
