@@ -119,6 +119,30 @@ the exploration reset ([exploration-reset.md](exploration-reset.md)), the promot
 Land, Dragonic and Mythic skills wait for art; `grass-grove-focus` is retired and maps to `grass-grovebark-bulwark`), and balance
 numbers. Five more only need a graphics device. Refresh the list after each cleanup, and never add a name to it silently.
 
+## Source-level validation
+
+Run the same source checks locally and in CI with Python 3.11+, the .NET 8 SDK and JDK 17+ on `PATH`.
+
+```sh
+python -I tools/tests/run_validation.py              # all ten CI checks
+python -I tools/tests/run_validation.py smoke        # production gameplay and campaign data
+python -I tools/tests/run_validation.py adventure    # gameplay, dependent saves/receipts, skills and campaign data
+python -I tools/tests/run_validation.py persistence  # saves, reward receipts and both picker harnesses
+python -I tools/tests/run_validation.py ads skill-catalog
+```
+
+`--help` lists the individual checks. Independent checks run in up to three workers and each prints its
+own result and elapsed time. `--jobs 1` runs the same checks serially for comparison. The .NET projects have
+separate build directories, temporary test documents are scoped by each harness, and the authored-data
+commands run in read-only mode. A failed check leaves the other checks running and gives the command a failing exit status.
+
+The four Python/JVM checks took a median 6.16 seconds serial and 2.64 seconds with three workers over
+three matched local runs on Windows (Python 3.12.6, JDK 17, warm project files, concurrent Editor activity).
+Those timings cover the Java picker, skill generation, campaign data and asset preflight fixtures. The
+full source suite, Unity EditMode, Unity PlayMode, player builds and Android device checks have separate evidence.
+Keep source timing output under ignored `Logs/` with the commit, tool versions, selected checks, worker
+count and cache state. Keep the native comparison's XML and Editor log together outside the checkout.
+
 ## Playwright notes
 
 - Use it for web-based tools and pages only; gameplay is verified with the Unity-native tests above.
