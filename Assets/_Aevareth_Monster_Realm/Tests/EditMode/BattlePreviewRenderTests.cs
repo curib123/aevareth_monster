@@ -77,20 +77,29 @@ namespace Aevareth.Tests.EditMode
                 float fit=data.FindProperty("_resultMonsterFit").floatValue;
                 foreach (bool victory in new[]{true,false})
                 {
-                    screen.PreviewResultModal(monster,1,victory);
-                    var sprite=art.sprite;
-                    Assert.That(sprite,Is.Not.Null);
-                    Assert.That(viewport.rect.width,Is.GreaterThan(0f));
-                    Assert.That(viewport.rect.height,Is.GreaterThan(0f));
-                    var theme=data.FindProperty("_resultArtTheme").objectReferenceValue as CommerceUiTheme;
-                    Rect visible=theme!=null?theme.VisibleBounds(sprite):new Rect(0,0,1,1);
-                    visible=sizing.VisibleBounds(sprite,visible);
-                    Vector2 limit=viewport.rect.size*fit;
-                    Vector2 expected=sizing.FitSpriteSize(sprite,visible,limit,MonsterSizeContext.Result);
-                    Vector2 earlier=sizing.FitSpriteSize(sprite,visible,limit,MonsterSizeContext.Result);
-                    Assert.That(Vector2.Distance(art.rectTransform.sizeDelta,expected),Is.LessThan(.1f));
-                    Assert.That(expected.magnitude,Is.GreaterThan(earlier.magnitude*1.25f),
-                        "Early-stage monsters should remain readable in both result outcomes.");
+                    float firstBody = FittedBodyAxis(1, victory);
+                    float secondBody = FittedBodyAxis(GameBalance.Current.EvolutionTwo, victory);
+                    Assert.That(secondBody / firstBody, Is.EqualTo(sizing.ForStage(2) / sizing.ForStage(1)).Within(.001f),
+                        "Both result outcomes preserve evolution sizing across the appropriate facing.");
+                }
+
+                float FittedBodyAxis(int level, bool victory)
+                {
+                    screen.PreviewResultModal(monster, level, victory);
+                    var sprite = art.sprite;
+                    Assert.That(sprite, Is.Not.Null);
+                    Assert.That(sprite, Is.SameAs(victory ? monster.GetFrontForLevel(level) : monster.GetBackForLevel(level)));
+                    Assert.That(viewport.rect.width, Is.GreaterThan(0f));
+                    Assert.That(viewport.rect.height, Is.GreaterThan(0f));
+                    var theme = data.FindProperty("_resultArtTheme").objectReferenceValue as CommerceUiTheme;
+                    Rect visible = sizing.VisibleBounds(sprite, theme != null ? theme.VisibleBounds(sprite) : new Rect(0, 0, 1, 1));
+                    Vector2 limit = viewport.rect.size * fit;
+                    Vector2 expected = sizing.FitSpriteSize(sprite, visible, limit, MonsterSizeContext.Result);
+                    Assert.That(Vector2.Distance(art.rectTransform.sizeDelta, expected), Is.LessThan(.1f));
+                    Vector2 body = Vector2.Scale(art.rectTransform.sizeDelta, visible.size);
+                    Assert.That(body.x, Is.InRange(1f, limit.x + .1f));
+                    Assert.That(body.y, Is.InRange(1f, limit.y + .1f));
+                    return Mathf.Max(body.x, body.y);
                 }
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }

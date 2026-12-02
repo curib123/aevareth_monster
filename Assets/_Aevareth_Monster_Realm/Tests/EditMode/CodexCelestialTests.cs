@@ -691,11 +691,14 @@ namespace Aevareth.Tests.EditMode
             var button=CommerceUi.Button("Archive Measurement Probe",_view.transform,"",CommerceUiTheme.Load(),0,0,1,1,null);
             try
             {
-                var panel=SkillCardPanel.Attach(button);var skill=BattleSkills.Find("grass-grove-focus");
+                var panel = SkillCardPanel.Attach(button);
+                var skill = BattleSkills.Find("grass-grovebark-bulwark");
+                Assert.That(skill, Is.Not.Null, "The archive fixture needs the active Grovebark Bulwark.");
                 panel.Show(skill,null,2,"Learned",false);
                 var effect=panel.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Effect");
                 effect.text=string.Join(" ",Enumerable.Repeat("A long field note keeps the complete effect description visible.",12));
                 float wide=panel.LayoutArchive(980);Assert.That(panel.LayoutArchive(980),Is.EqualTo(wide));
+                Assert.That(effect.gameObject.activeSelf, Is.True, "The effect description must contribute to archive layout.");
                 float narrow=panel.LayoutArchive(480);Assert.That(narrow,Is.GreaterThan(wide),"Narrower cards grow to retain the same complete description.");
                 effect.text+=" "+effect.text;
                 Assert.That(panel.LayoutArchive(480),Is.GreaterThan(narrow),"Changed text invalidates an otherwise identical archive layout.");

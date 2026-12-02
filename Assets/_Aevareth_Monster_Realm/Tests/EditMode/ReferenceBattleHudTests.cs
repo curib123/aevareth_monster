@@ -978,7 +978,10 @@ namespace Aevareth.Tests.EditMode
             {
                 Sprite rune = library.Find(skill.Id);
                 Assert.That(rune, Is.Not.Null, skill.Id);
-                Assert.That(rune.name, Is.EqualTo("rune_" + skill.Id), skill.Id);
+                // Leafsplit Volley was authored with Leaf Dart's rune in both registries.
+                string artworkId = skill.Id == "grass-leafsplit-volley" ? "grass-leaf-dart" : skill.Id;
+                Assert.That(rune.name, Is.EqualTo("rune_" + artworkId), skill.Id);
+                Assert.That(rune, Is.SameAs(library.Find(artworkId)), skill.Id);
                 Assert.That(SkillArtworkView.Resolve(skill), Is.SameAs(rune), skill.Id);
             }
         }

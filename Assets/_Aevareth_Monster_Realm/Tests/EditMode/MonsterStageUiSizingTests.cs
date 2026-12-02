@@ -317,10 +317,17 @@ namespace Aevareth.Tests.EditMode
                 fields.FindProperty("_portrait").objectReferenceValue = before;
                 fields.FindProperty("_afterPortrait").objectReferenceValue = after;
                 fields.ApplyModifiedPropertiesWithoutUndo();
-                var receipt = MonsterProgressionRecord.Preview(monster, MonsterGrowth.ExperienceForLevel(9), MonsterGrowth.ExperienceForLevel(10));
+                int evolutionLevel = GameBalance.Current.EvolutionTwo;
+                var receipt = MonsterProgressionRecord.Preview(monster, MonsterGrowth.ExperienceForLevel(evolutionLevel - 1),
+                    MonsterGrowth.ExperienceForLevel(evolutionLevel));
+                Assert.That(receipt.InitialStage, Is.EqualTo(1));
+                Assert.That(receipt.FinalStage, Is.EqualTo(2));
                 controller.Preview(receipt, ProgressionPhase.Evolution, .55f);
                 Vector2 oldSize = before.rectTransform.sizeDelta, newSize = after.rectTransform.sizeDelta;
-                Assert.That(VisibleHeight(after), Is.GreaterThan(VisibleHeight(before)), "The new form must remain visibly larger during its reveal.");
+                Assert.That(after.sprite, Is.SameAs(receipt.AfterPortrait));
+                Assert.That(before.sprite, Is.SameAs(receipt.BeforePortrait));
+                Assert.That(VisibleBodyAxis(after), Is.GreaterThan(VisibleBodyAxis(before)),
+                    "The new form must retain its larger visible body during the reveal.");
                 Vector3 oldMotion = before.rectTransform.localScale, newMotion = after.rectTransform.localScale;
                 Color oldTint = before.color, newTint = after.color;
 
@@ -343,7 +350,7 @@ namespace Aevareth.Tests.EditMode
                 controller.Preview(receipt, ProgressionPhase.Evolution, .55f);
                 Assert.That(Vector2.Distance(before.rectTransform.sizeDelta, oldSize * 2), Is.LessThan(.01f), "Reopening must not capture the previous fitted sprite as its socket.");
                 Assert.That(Vector2.Distance(after.rectTransform.sizeDelta, newSize * 2), Is.LessThan(.01f));
-                Assert.That(receipt.AfterExperience, Is.EqualTo(MonsterGrowth.ExperienceForLevel(10)));
+                Assert.That(receipt.AfterExperience, Is.EqualTo(MonsterGrowth.ExperienceForLevel(evolutionLevel)));
             }
             finally { Object.DestroyImmediate(root); }
         }
@@ -387,5 +394,12 @@ namespace Aevareth.Tests.EditMode
 
         private static float VisibleHeight(Image image) => image.rectTransform.rect.height *
             MonsterStageSizing.Load().VisibleBounds(image.sprite, new Rect(0, 0, 1, 1)).height;
+
+        private static float VisibleBodyAxis(Image image)
+        {
+            var bounds = MonsterStageSizing.Load().VisibleBounds(image.sprite, new Rect(0, 0, 1, 1));
+            var body = Vector2.Scale(image.rectTransform.rect.size, bounds.size);
+            return Mathf.Max(body.x, body.y);
+        }
     }
 }
