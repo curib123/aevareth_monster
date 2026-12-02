@@ -98,40 +98,36 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void AllWorldTrainerTeamsAdvanceFromSingleBeginnersToFourMemberVeterans()
         {
-            const string folder = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps";
-            var maps = AssetDatabase.FindAssets("t:MapDefinition", new[] { folder })
-                .Select(id => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(id))).ToArray();
-            Assert.That(maps, Has.Length.EqualTo(10));
-            var sizes = new HashSet<int>();
-            int trainers = 0;
-            foreach (var map in maps)
-            foreach (var node in map.Nodes.Where(node => node.Trigger == NodeTrigger.Trainer))
+            var maps = RealmAdventureCatalog.Load().Worlds.Where(map => !map.IsEndless).ToArray();
+            Assert.That(maps, Has.Length.EqualTo(GameBalance.CampaignChapterCount));
+            for (int index = 0; index < maps.Length; index++)
             {
-                Assert.That(node.TryGetTrainerTeam(out var team, out string error), Is.True, error);
-                string context = map.Id + "/" + node.Id;
-                int count = node.Level <= 5 ? 1 : node.Level <= 24 ? 2 : node.Level <= 59 ? 3 : 4;
-                // Retain the earlier individually balanced route teams.
-                bool original = map.Id == "verdant-reach" && new[] { "sentinel", "rival", "root-warden" }.Contains(node.Id);
-                if (!original) Assert.That(team, Has.Length.EqualTo(count), context);
-                Assert.That(team.Select(member => member.Monster.Id).Distinct().Count(), Is.EqualTo(team.Length), context);
-                Assert.That(team[0].Monster, Is.SameAs(node.TrainerMonster), context);
-                Assert.That(team[0].Level, Is.EqualTo(node.Level), context);
-                foreach (var reserve in team.Skip(1))
+                var map = maps[index];
+                var trainers = map.Nodes.Where(node => !node.IsRetired && node.Trigger == NodeTrigger.Trainer &&
+                    node.Id.StartsWith("gameplay-trainer-", System.StringComparison.Ordinal)).ToArray();
+                Assert.That(trainers, Is.Not.Empty, map.Id);
+                int count = 1 + index / 7;
+                int bossLevel = GameBalance.Current.CampaignBossLevel(index + 1);
+                foreach (var node in trainers)
                 {
-                    Assert.That(reserve.Monster.IsRetired, Is.False, context);
-                    Assert.That(map.EncounterPool, Does.Contain(reserve.Monster), context);
-                    Assert.That(reserve.Monster.Element, Is.EqualTo(map.Element), context);
-                    Assert.That(reserve.Level, Is.InRange(1, node.Level), context);
-                    if (!original)
+                    string context = map.Id + "/" + node.Id;
+                    Assert.That(node.TryGetTrainerTeam(out var team, out string error), Is.True, context + ": " + error);
+                    Assert.That(team, Has.Length.EqualTo(count), context);
+                    Assert.That(team.Select(member => member.Monster.Id), Is.Unique, context);
+                    Assert.That(team[0].Monster, Is.SameAs(node.TrainerMonster), context);
+                    Assert.That(team[0].Level, Is.EqualTo(node.Level), context);
+                    bool vanguard = map.Id == "eclipse-eternum" && node.Id == "gameplay-trainer-001";
+                    int levelCap = System.Math.Min(MonsterGrowth.MaxLevel,
+                        bossLevel + (node.PostgameRole == PostgameTrainerRole.Elite ? 2 : -1));
+                    foreach (var member in team)
                     {
-                        int percent = count == 2 ? 75 : count == 3 ? 65 : 60;
-                        Assert.That(reserve.Level, Is.EqualTo(System.Math.Max(1, node.Level * percent / 100)), context);
+                        Assert.That(member.Monster.Kind, Is.EqualTo(MonsterKind.Wild), context);
+                        Assert.That(member.Level, Is.InRange(1, levelCap), context);
+                        if (!vanguard) Assert.That(map.EncounterPool, Does.Contain(member.Monster), context);
                     }
+                    if (vanguard) Assert.That(team.Select(member => member.Monster.Element), Is.SupersetOf(new[] { MapElement.Light, MapElement.Dark }), context);
                 }
-                sizes.Add(team.Length); trainers++;
             }
-            Assert.That(trainers, Is.EqualTo(124));
-            Assert.That(sizes, Is.EquivalentTo(new[] { 1, 2, 3, 4 }));
         }
 
         [TestCase("verdant-reach")] [TestCase("tideglass-coast")] [TestCase("emberfall-peaks")]
