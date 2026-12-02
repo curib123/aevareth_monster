@@ -60,14 +60,16 @@ that directly and do **not** infer how much was saved by monster atlases.
 The GitHub Actions source check confirms serialized atlas settings only.
 It does **not** compile Unity, pack the atlases, build an APK or measure FPS.
 
-## December 2 isolated builds
+## December 2–3 isolated builds
 
-The three ARM64 IL2CPP playtest packages from Unity 6000.5.6f1 occupied 805,206,643, 805,206,639 and
-805,206,399 bytes on disk. All three detailed receipts report 505.31 MiB of generated monster atlas textures,
+The four ARM64 IL2CPP playtest packages from Unity 6000.5.6f1 occupied 805,206,643, 805,206,639, 805,206,399 and
+805,224,235 bytes on disk. All four detailed receipts report 505.31 MiB of generated monster atlas textures,
 507.51 MiB of packed monster-related assets and 2.67 MiB of other generated textures. Textures account for 92.8%
 of uncompressed user assets in the opening build. The category totals come from Unity, while the APK size comes from the ZIP file.
 These builds share the current Android import settings and show the storage impact of the gameplay refresh.
 They provide no measured comparison with the prior ASTC 4×4 configuration.
 
-The `GodMon-beta-20261202`, `GodMon-beta-20261202-opening`, and `GodMon-beta-20261202-candidate` build receipts
-are in `Logs/BetaReadiness-20261202/`. The project has no current numeric APK size target.
+The latest package adds the distant Wild retreat fix and 29 optional sites in Eclipse. Its archive is 17,836 bytes
+larger than the prior isolated package. The packaged Eclipse scene grew from 483,012 to 665,428 uncompressed bytes.
+The build and verification receipts for `GodMon-beta-20261203-retreat` are in `Logs/BetaReadiness-20261202/` alongside
+the three earlier receipts. The project has no current numeric APK size target.
