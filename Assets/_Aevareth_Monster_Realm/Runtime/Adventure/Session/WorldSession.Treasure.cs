@@ -15,7 +15,8 @@ namespace Aevareth.Adventure
                 CompleteEndlessSlot(updated, map, node);
                 return;
             }
-            if (node.Trigger != NodeTrigger.Treasure || table == null || updated.HasCompleted(map.Id, node.Id))
+            // A regenerated postgame slot is judged by its own slot, never by the campaign's lifetime completion.
+            if (node.Trigger != NodeTrigger.Treasure || table == null || !endless && updated.HasCompleted(map.Id, node.Id))
             {
                 updated.Complete(map, node);
                 return;

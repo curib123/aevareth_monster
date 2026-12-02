@@ -11,6 +11,78 @@ namespace Aevareth.Tests.EditMode
     public sealed class InterconnectedPersistenceTests
     {
         [Test]
+        public void CampaignCollectedChestWithRewardTablePaysAgainWhenRegeneratedInPostgame()
+        {
+            string folder = Path.Combine(Path.GetTempPath(), "aevareth-postgame-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(folder);
+            string path = Path.Combine(folder, "journey.json");
+            var catalog = ScriptableObject.CreateInstance<RealmAdventureCatalog>();
+            var first = ScriptableObject.CreateInstance<MapDefinition>();
+            var second = ScriptableObject.CreateInstance<MapDefinition>();
+            var origin = ScriptableObject.CreateInstance<MapDefinition>();
+            var table = ScriptableObject.CreateInstance<TreasureRewardTable>();
+            table.MinimumCoins = table.MaximumCoins = 37;
+            table.Entries = new[] { new TreasureRewardEntry { ItemId = ItemIds.VitalDraught } };
+            var chest = new MapNodeDefinition
+            {
+                Id = "table-cache", Trigger = NodeTrigger.Treasure, StandaloneGameplay = true, PostgameGameplay = true,
+                PostgameRegeneration = PostgameRegenerationPolicy.WorldRevisit, RandomTreasureRewards = table
+            };
+            first.Id = "fixture-first";
+            first.Nodes = new[] { new MapNodeDefinition { Id = "arrival" }, new MapNodeDefinition { Id = "campaign-stop" }, chest };
+            second.Id = "fixture-second";
+            second.Nodes = new[] { new MapNodeDefinition { Id = "arrival" } };
+            origin.Id = "fixture-origin";
+            origin.IsEndless = true;
+            origin.Nodes = new[] { new MapNodeDefinition { Id = "arrival" },
+                new MapNodeDefinition { Id = "origin-boss", Trigger = NodeTrigger.Boss, EndlessGameplay = true } };
+            origin.GuardianChallengeNodeId = "origin-boss";
+            catalog.Worlds = new[] { first, second, origin };
+            File.WriteAllText(path, "{\"version\":25,\"skillSeed\":41,\"currentMapId\":\"fixture-first\"," +
+                "\"currentNodes\":[{\"mapId\":\"fixture-first\",\"nodeId\":\"campaign-stop\"}]," +
+                "\"storyFlags\":[\"campaign-legacy-completion:fixture-first\",\"campaign-legacy-completion:fixture-second\"]}");
+            var session = new WorldSession(path) { ExplorationContent = false };
+            typeof(WorldSession).GetField("_adventureCatalog", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(session, catalog);
+            try
+            {
+                OpenChest();
+                Assert.That(session.Progress.HasCompleted(first.Id, chest.Id), Is.True);
+                Assert.That(session.Progress.Coins, Is.EqualTo(37));
+                Assert.That(session.Progress.GetItemCount(ItemIds.VitalDraught), Is.EqualTo(1));
+
+                Assert.That(session.TryEnterWorld(origin), Is.True, session.LastError);
+                Assert.That(session.TryEnterWorld(second), Is.True, session.LastError);
+                Assert.That(session.TryEnterWorld(first), Is.True, session.LastError);
+                Assert.That(session.HasNodeEvent(first, chest), Is.True, "The regenerated chest is offered again.");
+                OpenChest();
+                // The lone chest also completes the world's "open chests" objective, which adds its own coins.
+                Assert.That(session.Progress.Coins, Is.GreaterThanOrEqualTo(74), "The regenerated chest pays its table.");
+                Assert.That(session.Progress.GetItemCount(ItemIds.VitalDraught), Is.EqualTo(2));
+                Assert.That(session.HasNodeEvent(first, chest), Is.False, "Collecting resolves the regenerated slot.");
+                int coins = session.Progress.Coins;
+                Assert.That(session.CompleteNode(first, chest), Is.True, session.LastError);
+                Assert.That(session.Progress.Coins, Is.EqualTo(coins), "A resolved slot never pays twice.");
+                Assert.That(session.Progress.GetItemCount(ItemIds.VitalDraught), Is.EqualTo(2));
+            }
+            finally
+            {
+                Object.DestroyImmediate(table);
+                Object.DestroyImmediate(origin);
+                Object.DestroyImmediate(second);
+                Object.DestroyImmediate(first);
+                Object.DestroyImmediate(catalog);
+                Directory.Delete(folder, true);
+            }
+
+            void OpenChest()
+            {
+                Assert.That(session.TryBeginPlatformerTravel(first, chest.Id), Is.True, session.LastError);
+                Assert.That(session.ArriveAtNode(), Is.True, session.LastError);
+                Assert.That(session.CompleteNode(first, chest), Is.True, session.LastError);
+            }
+        }
+
+        [Test]
         public void RevisitAndCooldownPreserveIndependentReceiptsAndUnresolvedEncounters()
         {
             string folder = Path.Combine(Path.GetTempPath(), "aevareth-postgame-" + Guid.NewGuid().ToString("N"));
