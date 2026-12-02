@@ -16,7 +16,7 @@ namespace Aevareth.Tests.EditMode
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         private const BindingFlags PrivateInstance = BindingFlags.Instance | BindingFlags.NonPublic;
-        private static readonly string[] WorldIds = RealmAdventureContent.WorldIds;
+        private static IEnumerable<string> WorldIds() => RealmAdventureCatalog.Load().Worlds.Select(map => map.Id);
 
         [TestCaseSource(nameof(WorldIds))]
         public void SavedBoundariesKeepTheFirstEntryAndEveryPassageLandingInsideSolidLimits(string worldId)
@@ -52,8 +52,7 @@ namespace Aevareth.Tests.EditMode
                     Bounds body = CapsuleAt(capsule, anchor.position);
                     Assert.That(body.min.x, Is.GreaterThanOrEqualTo(left.max.x - .001f), anchor.name);
                     Assert.That(body.max.x, Is.LessThanOrEqualTo(right.min.x + .001f), anchor.name);
-                    Assert.That(ground.Any(surface => body.min.x >= surface.min.x - .01f && body.max.x <= surface.max.x + .01f &&
-                        Mathf.Abs(body.min.y - surface.max.y) < .11f), Is.True, anchor.name + " needs support under the whole capsule.");
+                    Assert.That(HasGroundSupport(ground, body), Is.True, anchor.name + " needs support under the whole capsule.");
                 }
                 Assert.That(first.position.x - left.max.x, Is.InRange(.35f, 3f));
                 Bounds firstBody = CapsuleAt(capsule, first.position);
@@ -66,10 +65,10 @@ namespace Aevareth.Tests.EditMode
                     "The end wall must not cut through the retained passage trigger.");
                 var end = Read<SpriteRenderer>(forward, "_tapArtwork");
                 Assert.That(ArtworkBounds(end).max.x, Is.LessThanOrEqualTo(right.min.x + .001f));
-                var checkpoint = Read<Transform>(forward, "_checkpoint");
-                Assert.That(Vector2.Distance(checkpoint.position, forward.GuidePosition),
-                    Is.LessThanOrEqualTo(new SerializedObject(forward).FindProperty("_interactionDistance").floatValue),
-                    "The saved forward landing remains close enough to tap its passage.");
+                Bounds approach = CapsuleAt(capsule, PassageApproach(forward));
+                Assert.That(approach.min.x, Is.GreaterThanOrEqualTo(left.max.x - .001f));
+                Assert.That(approach.max.x, Is.LessThanOrEqualTo(right.min.x + .001f));
+                Assert.That(HasGroundSupport(ground, approach), Is.True, "The passage needs a walkable point within tap range.");
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
@@ -109,13 +108,19 @@ namespace Aevareth.Tests.EditMode
                         AssertVisible(camera, start, worldId + "/start at " + size);
                         AssertLensAndHeight(camera, player.position.y + offset.y, limits, authoredLens, minimumSpan);
                         Assert.That(forward.RestoreCheckpoint(), Is.True);
+                        MovePlayer(player, PassageApproach(forward));
                         Physics2D.SyncTransforms(); follow.SnapToTarget();
-                        AssertVisible(camera, end, worldId + "/end at " + size);
-                        AssertLensAndHeight(camera, player.position.y + offset.y, limits, authoredLens, minimumSpan);
-                        var screenPoint = (Vector2)camera.WorldToScreenPoint(ArtworkBounds(end).center);
+                        var passage = Read<SpriteRenderer>(forward, "_tapArtwork");
+                        var screenPoint = (Vector2)camera.WorldToScreenPoint(ArtworkBounds(passage).center);
                         var containsTap = typeof(PlatformerStoryPoint).GetMethod("ContainsTap", PrivateInstance);
                         Assert.That(containsTap.Invoke(forward, new object[] { camera, screenPoint }), Is.EqualTo(true),
-                            "The fully framed end marker keeps its existing tap hitbox.");
+                            "The passage keeps its existing tap hitbox.");
+                        var nearWall = player.transform.position;
+                        nearWall.x = ColliderBounds(Wall(course, "East Boundary")).min.x - 1f;
+                        MovePlayer(player, nearWall);
+                        follow.SnapToTarget();
+                        AssertVisible(camera, end, worldId + "/end at " + size);
+                        AssertLensAndHeight(camera, player.position.y + offset.y, limits, authoredLens, minimumSpan);
                     }
                     finally { camera.targetTexture = previousTarget; Object.DestroyImmediate(target); }
                 }
@@ -126,8 +131,7 @@ namespace Aevareth.Tests.EditMode
         [TestCaseSource(nameof(WorldIds))]
         public void ExplicitBoundaryAuthoringPreservesPassagesAndIsIdempotentOnDisposableContents(string worldId)
         {
-            var map = Map(worldId);
-            string name = worldId == "verdant-reach" ? "VerdantCourse" : worldId == "tideglass-coast" ? "TideglassPlaceholder" : map.DisplayName.Replace(" ", "") + "Course";
+            string name = worldId == "verdant-reach" ? "VerdantCourse" : worldId == "tideglass-coast" ? "TideglassPlaceholder" : WorldAssetName(worldId).Replace(" ", "") + "Course";
             var root = PrefabUtility.LoadPrefabContents(Root + "Prefabs/" + name + ".prefab");
             try
             {
@@ -156,11 +160,14 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(newBounds.y, Is.EqualTo(oldBounds.y));
                 Assert.That(newBounds.height, Is.EqualTo(oldBounds.height));
                 var start = Read<SpriteRenderer>(follow, "_startBoundaryArtwork");
+                var end = Read<SpriteRenderer>(follow, "_endBoundaryArtwork");
                 Assert.That(start, Is.Not.Null);
                 start.color = new Color(.81f, .87f, .93f, 1f);
                 var sprite = start.sprite;
                 Vector3 scale = start.transform.localScale;
                 var hierarchy = root.GetComponentsInChildren<Transform>(true);
+                Assert.That(author.Invoke(null, new object[] { root, worldId }), Is.EqualTo(true));
+                Assert.That(end.color, Is.EqualTo(start.color));
                 Assert.That(author.Invoke(null, new object[] { root, worldId }), Is.EqualTo(false));
                 Assert.That(root.GetComponentsInChildren<Transform>(true), Is.EqualTo(hierarchy));
                 Assert.That(start.color, Is.EqualTo(new Color(.81f, .87f, .93f, 1f)));
@@ -172,15 +179,30 @@ namespace Aevareth.Tests.EditMode
         }
 
         private static MapDefinition Map(string id) => AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + id + ".asset");
-        private static Scene OpenWorld(string id) => EditorSceneManager.OpenPreviewScene(Root + "Scenes/Platformer/" + Map(id).DisplayName + ".unity");
+        private static string WorldAssetName(string id) => Map(id).DisplayName.Replace(":", "");
+        private static Scene OpenWorld(string id) => EditorSceneManager.OpenPreviewScene(Root + "Scenes/Platformer/" + WorldAssetName(id) + ".unity");
         private static PlatformerAdventureView Course(Scene scene) => scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
         private static PlatformerStoryPoint Point(PlatformerAdventureView course, string world, string location) =>
             course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(point => point.Matches(world, location));
-        private static PlatformerStoryPoint Forward(PlatformerAdventureView course, string world) => Point(course, world, world == "tideglass-coast" ? "sigil-passage" : "world-passage");
+        private static PlatformerStoryPoint Forward(PlatformerAdventureView course, string world) => Point(course, world,
+            Map(world).IsEndless ? "convergence-gate" : world == "tideglass-coast" ? "sigil-passage" : "world-passage");
         private static BoxCollider2D Wall(PlatformerAdventureView course, string name) => course.transform.Find("Course Boundaries/" + name).GetComponent<BoxCollider2D>();
         private static T Read<T>(Object owner, string name) where T : Object => new SerializedObject(owner).FindProperty(name).objectReferenceValue as T;
         private static bool ReadBool(Object owner, string name) => new SerializedObject(owner).FindProperty(name).boolValue;
         private static Transform[] Anchors(IEnumerable<PlatformerStoryPoint> points) => points.SelectMany(point => new[] { Read<Transform>(point, "_entry"), Read<Transform>(point, "_checkpoint") }).Where(anchor => anchor != null).Distinct().ToArray();
+
+        private static Vector3 PassageApproach(PlatformerStoryPoint point)
+        {
+            Vector3 checkpoint = Read<Transform>(point, "_checkpoint").position;
+            float range = new SerializedObject(point).FindProperty("_interactionDistance").floatValue;
+            return Vector3.MoveTowards(new Vector3(point.GuidePosition.x, checkpoint.y, checkpoint.z), checkpoint, range * .75f);
+        }
+
+        private static void MovePlayer(Rigidbody2D player, Vector3 position)
+        {
+            player.position = position;
+            player.transform.position = position;
+        }
 
         private static void RequireAuthored(PlatformerAdventureView course, PlatformerStoryPoint forward)
         {
@@ -189,11 +211,38 @@ namespace Aevareth.Tests.EditMode
             var end = Read<SpriteRenderer>(follow, "_endBoundaryArtwork");
             Assert.That(start != null && end != null, Is.True,
                 "Run PlatformerWorldSceneAuthoring.AuthorCampaignBoundaries in a closed test-session Editor; source changes do not migrate saved scenes.");
-            Assert.That(start.transform.parent, Is.SameAs(Wall(course, "West Boundary").transform));
+            Assert.That(end, Is.Not.SameAs(Read<SpriteRenderer>(forward, "_tapArtwork")));
             Assert.That(start.sprite, Is.Not.Null);
-            Assert.That(start.enabled, Is.True);
-            Assert.That(end, Is.SameAs(Read<SpriteRenderer>(forward, "_tapArtwork")), "Reuse the current passage artwork and tap authority.");
-            Assert.That(end.sprite, Is.Not.Null);
+            Assert.That(end.sprite, Is.SameAs(start.sprite));
+            Assert.That(end.flipX, Is.EqualTo(!start.flipX));
+            Assert.That(end.color, Is.EqualTo(start.color));
+            var startVisible = ArtworkBounds(start);
+            var endVisible = ArtworkBounds(end);
+            Assert.That(startVisible.size.x, Is.EqualTo(endVisible.size.x).Within(.001f));
+            Assert.That(startVisible.size.y, Is.EqualTo(endVisible.size.y).Within(.001f));
+            foreach (var (art, visible, wall) in new[] { (start, startVisible, Wall(course, "West Boundary")), (end, endVisible, Wall(course, "East Boundary")) })
+            {
+                Assert.That(art.transform.parent, Is.SameAs(wall.transform));
+                Assert.That(art.enabled && wall.enabled && !wall.isTrigger, Is.True);
+                Assert.That(visible.size.y, Is.GreaterThan(3f), art.name);
+                Bounds solid = ColliderBounds(wall);
+                Assert.That(solid.min.x, Is.EqualTo(visible.min.x).Within(.001f), art.name);
+                Assert.That(solid.max.x, Is.EqualTo(visible.max.x).Within(.001f), art.name);
+                Assert.That(solid.min.y, Is.LessThanOrEqualTo(visible.min.y));
+                Assert.That(solid.max.y, Is.GreaterThan(visible.max.y));
+            }
+        }
+
+        private static bool HasGroundSupport(Bounds[] ground, Bounds body)
+        {
+            float covered = body.min.x;
+            foreach (var surface in ground.Where(surface => Mathf.Abs(body.min.y - surface.max.y) < .11f).OrderBy(surface => surface.min.x))
+            {
+                if (surface.min.x > covered + .01f) break;
+                covered = Mathf.Max(covered, surface.max.x);
+                if (covered >= body.max.x - .01f) return true;
+            }
+            return false;
         }
 
         private static Bounds ColliderBounds(BoxCollider2D collider)

@@ -13,7 +13,9 @@ namespace Aevareth.Editor
     public static partial class PlatformerWorldSceneAuthoring
     {
         internal const string StartBoundaryArtworkName = "Start Boundary Artwork";
+        internal const string EndBoundaryArtworkName = "End Boundary Artwork";
         private const float BoundaryClearance = .2f;
+        private const float BoundaryArtworkWidth = 3.6f, BoundaryArtworkHeight = 4.2f;
 
         [MenuItem("Tools/Aevareth/Platformer/Author Campaign Boundaries")]
         public static void AuthorCampaignBoundaries()
@@ -21,16 +23,8 @@ namespace Aevareth.Editor
             RequireIdleCleanScenes();
             RequireBoundary(Application.isBatchMode && JourneySavePaths.IsTestSession,
                 "Use a closed batch Editor with an isolated AEVARETH_TEST_SESSION.");
-            var courses = CampaignWorlds.Prepend("verdant-reach").Select(id =>
-            {
-                var map = BoundaryMap(id);
-                string prefab = id == "verdant-reach" ? CoursePath : id == "tideglass-coast" ? PlaceholderPath :
-                    CampaignRoot + "Prefabs/" + map.DisplayName.Replace(" ", "") + "Course.prefab";
-                string scene = PlatformerScenes + "/" + map.DisplayName + ".unity";
-                RequireBoundary(AssetDatabase.LoadAssetAtPath<GameObject>(prefab) != null &&
-                    AssetDatabase.LoadAssetAtPath<SceneAsset>(scene) != null, "Missing saved course assets for " + id);
-                return (Id: id, Prefab: prefab, Scene: scene);
-            }).ToArray();
+            var courses = PlatformerWayfarerGuideAuthoring.ReadRegisteredCourses();
+            int prefabsChanged = 0, scenesChanged = 0;
 
             // Validate the complete operation in disposable contents before saving any asset.
             for (int pass = 0; pass < 2; pass++)
@@ -40,9 +34,10 @@ namespace Aevareth.Editor
                     var course = PrefabUtility.LoadPrefabContents(item.Prefab);
                     try
                     {
-                        bool changed = AuthorCourseBoundaries(course, item.Id);
-                        if (pass == 1 && changed && PrefabUtility.SaveAsPrefabAsset(course, item.Prefab) == null)
+                        if (!AuthorCourseBoundaries(course, item.World) || pass == 0) continue;
+                        if (PrefabUtility.SaveAsPrefabAsset(course, item.Prefab) == null)
                             throw new InvalidOperationException("Could not save boundaries in " + item.Prefab);
+                        prefabsChanged++;
                     }
                     finally { PrefabUtility.UnloadPrefabContents(course); }
                 }
@@ -55,16 +50,17 @@ namespace Aevareth.Editor
                     {
                         var views = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).ToArray();
                         RequireBoundary(views.Length == 1, "Expected one course in " + item.Scene);
-                        var forward = BoundaryForwardPassage(views[0].gameObject, item.Id);
+                        var forward = BoundaryForwardPassage(views[0].gameObject, BoundaryMap(item.World));
                         var passage = new SerializedObject(forward);
                         RequireBoundary(passage.FindProperty("_passage").boolValue &&
                             passage.FindProperty("_tapArtwork").objectReferenceValue is SpriteRenderer,
                             "Preserve the saved passage interaction and artwork in " + item.Scene);
-                        bool changed = AuthorCourseBoundaries(views[0].gameObject, item.Id);
+                        bool changed = AuthorCourseBoundaries(views[0].gameObject, item.World);
                         if (pass == 1 && changed)
                         {
                             EditorSceneManager.MarkSceneDirty(scene);
                             if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save boundaries in " + item.Scene);
+                            scenesChanged++;
                         }
                     }
                     finally
@@ -75,12 +71,13 @@ namespace Aevareth.Editor
                 }
             }
             AssetDatabase.SaveAssets();
-            Debug.Log("CAMPAIGN_BOUNDARIES verified ten prefabs and ten saved scenes; entries, passages and course pacing are preserved.");
+            Debug.Log($"CAMPAIGN_BOUNDARIES worlds={courses.Length} prefabs_changed={prefabsChanged} scenes_changed={scenesChanged}");
         }
 
         internal static bool AuthorCourseBoundaries(GameObject course, string id)
         {
-            RequireBoundary(course != null && (id == "verdant-reach" || CampaignWorlds.Contains(id) || PlatformerWorldArtImport.IsAdditionalWorld(id)), "Select a canonical course.");
+            RequireBoundary(course != null, "Select a canonical course.");
+            var map = BoundaryMap(id);
             var view = course.GetComponent<PlatformerAdventureView>();
             var camera = view != null && view.CourseCamera != null ? view.CourseCamera.GetComponent<PlatformerCamera>() : null;
             var west = course.transform.Find("Course Boundaries/West Boundary")?.GetComponent<BoxCollider2D>();
@@ -103,17 +100,17 @@ namespace Aevareth.Editor
             float padding = follow.FindProperty("_boundaryFramingPadding").floatValue;
             RequireBoundary(FiniteBoundary(padding) && padding >= 0f, "Boundary camera padding must be finite and nonnegative.");
 
-            var forward = BoundaryForwardPassage(course, id);
+            var forward = BoundaryForwardPassage(course, map);
             var forwardFields = new SerializedObject(forward);
-            var end = forwardFields.FindProperty("_tapArtwork").objectReferenceValue as SpriteRenderer;
+            var passageArt = forwardFields.FindProperty("_tapArtwork").objectReferenceValue as SpriteRenderer;
             // Verdant's legacy base prefab predates passage bindings; its saved scene supplies them.
-            if (end == null && id == "verdant-reach")
-                end = course.transform.Find("Verdant Passage Landmark")?.GetComponent<SpriteRenderer>();
+            if (passageArt == null && id == "verdant-reach")
+                passageArt = course.transform.Find("Verdant Passage Landmark")?.GetComponent<SpriteRenderer>();
             // The campaign prefabs bind passage artwork only in their saved scenes; use that same prefab renderer.
-            if (end == null && id != "verdant-reach")
-                end = course.transform.Find("Course Visual - " + (id == "tideglass-coast" ? "sigil-passage" : "world-passage") + "/Artwork/Sprite")?.GetComponent<SpriteRenderer>();
-            RequireBoundary(end != null && end.sprite != null && end.enabled && end.transform.IsChildOf(course.transform) &&
-                BoundaryPathActive(end.transform, course.transform), "Keep the existing forward passage artwork for " + id);
+            if (passageArt == null && id != "verdant-reach")
+                passageArt = course.transform.Find("Course Visual - " + BoundaryExitLocation(map) + "/Artwork/Sprite")?.GetComponent<SpriteRenderer>();
+            RequireBoundary(passageArt != null && passageArt.sprite != null && passageArt.enabled && passageArt.transform.IsChildOf(course.transform) &&
+                BoundaryPathActive(passageArt.transform, course.transform), "Keep the existing forward passage artwork for " + id);
             var trigger = forward.GetComponent<BoxCollider2D>();
             RequireBoundary(trigger != null && trigger.enabled && trigger.isTrigger, "Keep the forward passage trigger for " + id);
             var arrival = course.GetComponentsInChildren<PlatformerStoryPoint>(true).SingleOrDefault(point => point.Matches(id, "arrival"));
@@ -126,7 +123,7 @@ namespace Aevareth.Editor
             float leftFootprint = player.min.x - body.transform.position.x;
             float rightFootprint = player.max.x - body.transform.position.x;
             float innerWest = BoundaryBoxBounds(west).max.x;
-            float innerEast = Mathf.Max(BoundaryBoxBounds(trigger).max.x, BoundaryArtworkBounds(end, true).max.x);
+            float innerEast = Mathf.Max(BoundaryBoxBounds(trigger).max.x, BoundaryArtworkBounds(passageArt, true).max.x);
             var anchors = course.GetComponentsInChildren<PlatformerStoryPoint>(true).SelectMany(point =>
             {
                 var fields = new SerializedObject(point);
@@ -141,52 +138,37 @@ namespace Aevareth.Editor
                     "A retained entry/checkpoint would be outside the west wall: " + id + "/" + anchor.name);
                 innerEast = Mathf.Max(innerEast, anchor.position.x + rightFootprint);
             }
-            innerEast += BoundaryClearance;
+            innerEast = Mathf.Max(innerEast + BoundaryClearance, BoundaryBoxBounds(east).min.x);
             RequireBoundary(FiniteBoundary(innerEast) && innerEast > innerWest, "The retained course endpoints must form a positive span.");
 
             var supports = course.GetComponentsInChildren<BoxCollider2D>(true)
                 .Where(box => box != west && box != east && box.enabled && !box.isTrigger &&
                     Mathf.Abs(Mathf.DeltaAngle(box.transform.eulerAngles.z, 0f)) < .01f && BoundaryPathActive(box.transform, course.transform))
-                .Select(BoundaryBoxBounds).Where(bounds => first.position.x + leftFootprint >= bounds.min.x - .01f &&
-                    first.position.x + rightFootprint <= bounds.max.x + .01f && Mathf.Abs(bounds.max.y - first.position.y) < .75f)
-                .OrderBy(bounds => Mathf.Abs(bounds.max.y - first.position.y)).ToArray();
-            RequireBoundary(supports.Length > 0, "First Respawn needs its existing supported ground in " + id);
-            float ground = supports[0].max.y;
+                .Select(BoundaryBoxBounds).ToArray();
+            float startGround = BoundaryGround(supports, first.position.x, first.position.x, first.position.y, id + "/start");
+            var last = forwardFields.FindProperty("_checkpoint").objectReferenceValue as Transform;
+            RequireBoundary(last != null, "Keep the forward passage checkpoint for " + id);
+            // The lip of the last terrain piece can end just before the passage or wall face.
+            float endGround = BoundaryGround(supports, innerEast - 2f, innerEast, last.position.y, id + "/end");
             float gravity = -Physics2D.gravity.y * body.gravityScale;
             float jumpSpeed = new SerializedObject(motor).FindProperty("_jumpSpeed").floatValue;
             RequireBoundary(gravity > 0f && FiniteBoundary(gravity) && FiniteBoundary(jumpSpeed), "Keep valid authored player gravity and jump settings.");
             float wallTop = limits.yMax + jumpSpeed * jumpSpeed / (2f * gravity) + player.size.y + BoundaryClearance;
 
-            var matches = west.transform.Cast<Transform>().Where(child => child.name == StartBoundaryArtworkName).ToArray();
-            RequireBoundary(matches.Length <= 1, "Keep one start boundary artwork socket in " + id);
-            var start = matches.Length == 0 ? null : matches[0].GetComponent<SpriteRenderer>();
-            if (matches.Length > 0)
-                RequireBoundary(start != null && start.sprite != null && start.enabled && start.gameObject.activeSelf &&
-                    start.GetComponents<Component>().All(component => component is Transform || component is SpriteRenderer),
-                    "The existing start socket must remain plain, visible scenery in " + id);
+            var start = FindBoundaryArtwork(west, StartBoundaryArtworkName);
+            var end = FindBoundaryArtwork(east, EndBoundaryArtworkName);
             Sprite sprite = start != null ? start.sprite : BoundaryStartSprite(id);
             Bounds opaque = DiscoveryVisibleGeometry(sprite);
             RequireBoundary(opaque.size.x > 0f && opaque.size.y > 0f && FiniteBoundary(wallTop), "Finished visible boundary artwork is required for " + id);
 
             bool changed = false;
-            if (start == null)
-            {
-                var go = new GameObject(StartBoundaryArtworkName, typeof(SpriteRenderer));
-                go.transform.SetParent(west.transform, false);
-                start = go.GetComponent<SpriteRenderer>();
-                start.sprite = sprite; start.color = Color.white;
-                start.sharedMaterial = end.sharedMaterial;
-                start.sortingLayerID = end.sortingLayerID; start.sortingOrder = end.sortingOrder;
-                float scale = Mathf.Min(2.6f / opaque.size.y, 2.4f / opaque.size.x);
-                Vector3 parentScale = west.transform.lossyScale;
-                start.transform.localScale = new Vector3(scale / Mathf.Abs(parentScale.x), scale / Mathf.Abs(parentScale.y), 1f);
-                changed = true;
-            }
-            Bounds startOpaque = BoundaryArtworkBounds(start, true);
-            changed |= MoveBoundary(start.transform, start.transform.position + new Vector3(innerWest - startOpaque.max.x, ground - startOpaque.min.y, 0f));
-            changed |= MoveBoundary(east.transform, east.transform.position + Vector3.right * (innerEast - BoundaryBoxBounds(east).min.x));
-            changed |= ExtendBoundaryHeight(west, limits.yMin, wallTop);
-            changed |= ExtendBoundaryHeight(east, limits.yMin, wallTop);
+            float scale = Mathf.Min(BoundaryArtworkHeight / opaque.size.y, BoundaryArtworkWidth / opaque.size.x);
+            start = FitBoundaryArtwork(start, west, StartBoundaryArtworkName, start != null ? start : passageArt, sprite,
+                start != null && start.flipX, scale, innerWest, startGround, true, ref changed);
+            end = FitBoundaryArtwork(end, east, EndBoundaryArtworkName, start, sprite,
+                !start.flipX, scale, innerEast, endGround, false, ref changed);
+            changed |= FitBoundaryCollider(west, BoundaryArtworkBounds(start, true).min.x, innerWest, limits.yMin, wallTop);
+            changed |= FitBoundaryCollider(east, innerEast, BoundaryArtworkBounds(end, true).max.x, limits.yMin, wallTop);
 
             Bounds startFull = BoundaryArtworkBounds(start, false), endFull = BoundaryArtworkBounds(end, false);
             float min = Mathf.Min(startFull.min.x, BoundaryBoxBounds(west).min.x) - padding;
@@ -208,11 +190,14 @@ namespace Aevareth.Editor
                 artwork.flipX, artwork.flipY);
         }
 
-        private static PlatformerStoryPoint BoundaryForwardPassage(GameObject course, string id)
+        internal static string BoundaryExitLocation(MapDefinition map) =>
+            map.IsEndless ? "convergence-gate" : map.Id == "tideglass-coast" ? "sigil-passage" : "world-passage";
+
+        private static PlatformerStoryPoint BoundaryForwardPassage(GameObject course, MapDefinition map)
         {
-            string location = id == "tideglass-coast" ? "sigil-passage" : "world-passage";
-            var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Where(point => point.Matches(id, location)).ToArray();
-            RequireBoundary(points.Length == 1, "Keep one existing forward passage for " + id);
+            string location = BoundaryExitLocation(map);
+            var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Where(point => point.Matches(map.Id, location)).ToArray();
+            RequireBoundary(points.Length == 1, "Keep one existing forward passage for " + map.Id);
             return points[0];
         }
 
@@ -262,15 +247,74 @@ namespace Aevareth.Editor
             target.position = position; RecordDiscoveryOverride(target); return true;
         }
 
-        private static bool ExtendBoundaryHeight(BoxCollider2D wall, float min, float max)
+        private static float BoundaryGround(Bounds[] supports, float left, float right, float nearHeight, string context)
+        {
+            var matches = supports.Where(bounds => bounds.max.x >= left - .01f && bounds.min.x <= right + .01f &&
+                Mathf.Abs(bounds.max.y - nearHeight) < .75f)
+                .OrderBy(bounds => Mathf.Abs(bounds.max.y - nearHeight)).ThenByDescending(bounds => bounds.max.x).ToArray();
+            RequireBoundary(matches.Length > 0, "Keep supported ground at " + context);
+            return matches[0].max.y;
+        }
+
+        private static SpriteRenderer FindBoundaryArtwork(BoxCollider2D wall, string name)
+        {
+            var children = wall.transform.Cast<Transform>().Where(child => child.name == name).ToArray();
+            if (children.Length == 0) return null;
+            var artwork = children[0].GetComponent<SpriteRenderer>();
+            RequireBoundary(children.Length == 1 && artwork != null && artwork.sprite != null && artwork.enabled &&
+                artwork.gameObject.activeSelf && artwork.GetComponents<Component>().All(component => component is Transform || component is SpriteRenderer),
+                "Keep one plain, visible artwork socket at " + wall.name);
+            return artwork;
+        }
+
+        private static SpriteRenderer FitBoundaryArtwork(SpriteRenderer artwork, BoxCollider2D wall, string name,
+            SpriteRenderer style, Sprite sprite, bool flip, float scale, float face, float ground, bool start, ref bool changed)
+        {
+            if (artwork == null)
+            {
+                var go = new GameObject(name, typeof(SpriteRenderer));
+                go.transform.SetParent(wall.transform, false);
+                artwork = go.GetComponent<SpriteRenderer>();
+                changed = true;
+            }
+            if (artwork.sprite != sprite || artwork.flipX != flip || artwork.flipY != style.flipY || artwork.color != style.color ||
+                artwork.sharedMaterial != style.sharedMaterial || artwork.sortingLayerID != style.sortingLayerID || artwork.sortingOrder != style.sortingOrder)
+            {
+                artwork.sprite = sprite;
+                artwork.flipX = flip;
+                artwork.flipY = style.flipY;
+                artwork.color = style.color;
+                artwork.sharedMaterial = style.sharedMaterial;
+                artwork.sortingLayerID = style.sortingLayerID;
+                artwork.sortingOrder = style.sortingOrder;
+                RecordDiscoveryOverride(artwork);
+                changed = true;
+            }
+            var placement = artwork.transform;
+            Vector3 parentScale = wall.transform.lossyScale;
+            var fittedScale = new Vector3(scale / Mathf.Abs(parentScale.x), scale / Mathf.Abs(parentScale.y), 1f);
+            if (placement.localScale != fittedScale)
+            {
+                placement.localScale = fittedScale;
+                RecordDiscoveryOverride(placement);
+                changed = true;
+            }
+            Bounds visible = BoundaryArtworkBounds(artwork, true);
+            changed |= MoveBoundary(placement, placement.position + new Vector3(
+                face - (start ? visible.max.x : visible.min.x), ground - visible.min.y, 0f));
+            return artwork;
+        }
+
+        private static bool FitBoundaryCollider(BoxCollider2D wall, float left, float right, float min, float max)
         {
             Bounds current = BoundaryBoxBounds(wall);
             min = Mathf.Min(min, current.min.y); max = Mathf.Max(max, current.max.y);
-            if (Mathf.Abs(min - current.min.y) <= .0001f && Mathf.Abs(max - current.max.y) <= .0001f) return false;
-            float low = wall.transform.InverseTransformPoint(new Vector3(current.center.x, min, current.center.z)).y;
-            float high = wall.transform.InverseTransformPoint(new Vector3(current.center.x, max, current.center.z)).y;
-            wall.size = new Vector2(wall.size.x, Mathf.Abs(high - low));
-            wall.offset = new Vector2(wall.offset.x, (high + low) * .5f);
+            if (Mathf.Abs(left - current.min.x) <= .0001f && Mathf.Abs(right - current.max.x) <= .0001f &&
+                Mathf.Abs(min - current.min.y) <= .0001f && Mathf.Abs(max - current.max.y) <= .0001f) return false;
+            Vector2 low = wall.transform.InverseTransformPoint(new Vector3(left, min, current.center.z));
+            Vector2 high = wall.transform.InverseTransformPoint(new Vector3(right, max, current.center.z));
+            wall.size = new Vector2(Mathf.Abs(high.x - low.x), Mathf.Abs(high.y - low.y));
+            wall.offset = (high + low) * .5f;
             RecordDiscoveryOverride(wall); return true;
         }
 

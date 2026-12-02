@@ -12595,6 +12595,11 @@ MeshRenderer:
   m_SortingOrder: 6
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!212 &1403600417 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 8088804922878312562, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1404755732
 GameObject:
   m_ObjectHideFlags: 0
@@ -17951,16 +17956,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7941502590282359364, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
       propertyPath: _bounds.x
-      value: -189.02126
+      value: -190.23186
       objectReference: {fileID: 0}
     - target: {fileID: 7941502590282359364, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
       propertyPath: _bounds.width
-      value: 334.38983
+      value: 339.03235
       objectReference: {fileID: 0}
     - target: {fileID: 7941502590282359364, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
       propertyPath: _endBoundaryArtwork
       value: 
-      objectReference: {fileID: 1877577458}
+      objectReference: {fileID: 1403600417}
     - target: {fileID: 8013898295198537961, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 145.06859

@@ -131,7 +131,7 @@ namespace Aevareth.Editor
         {
             string id = label;
             if (label == "boundary-start") id = "arrival";
-            else if (label == "boundary-end") id = map.IsEndless ? "convergence-gate" : map.Id == "tideglass-coast" ? "sigil-passage" : "world-passage";
+            else if (label == "boundary-end") id = PlatformerWorldSceneAuthoring.BoundaryExitLocation(map);
             else if (label == "main")
             {
                 var chapter = catalog.Chapters.Single(item => item.MapId == map.Id);
@@ -187,6 +187,13 @@ namespace Aevareth.Editor
                 var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(map.Id, locationId));
                 bool restored = boundaryStart ? point.RestoreEntry() : point.RestoreCheckpoint();
                 if (!restored) throw new InvalidOperationException("The saved entry/checkpoint could not restore: " + map.Id + "/" + locationId);
+                if (boundaryEnd)
+                {
+                    // Frame the solid stop from the walkable side, beyond the passage's checkpoint.
+                    var at = player.position;
+                    at.x = PlatformerWorldSceneAuthoring.BoundaryArtworkBounds(boundary, true).min.x - 1f;
+                    player.position = at;
+                }
                 var presentation = course.GetComponent<PlatformerStoryPresentation>();
                 if (presentation != null)
                 {

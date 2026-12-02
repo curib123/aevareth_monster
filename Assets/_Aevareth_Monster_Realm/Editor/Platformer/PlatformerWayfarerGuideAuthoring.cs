@@ -20,7 +20,7 @@ namespace Aevareth.Editor
         private const string GuideName = "Wayfarer Quest Compass", DirectionName = "Quest Direction", MarkerName = "Quest Marker";
         private const float ArrowSize = 130f, CompassSize = 190f, GapBelowPanel = 14f;
 
-        private readonly struct Course
+        internal readonly struct Course
         {
             public readonly string World, Prefab, Scene;
             public Course(string world, string prefab, string scene) { World = world; Prefab = prefab; Scene = scene; }
@@ -90,7 +90,7 @@ namespace Aevareth.Editor
             Debug.Log("WAYFARER_GUIDANCE_AUTHORED worlds=" + courses.Length + " prefabs_changed=" + prefabs + " scenes_changed=" + scenes);
         }
 
-        private static Course[] ReadRegisteredCourses()
+        internal static Course[] ReadRegisteredCourses()
         {
             var worlds = RealmAdventureCatalog.Load()?.Worlds;
             if (worlds == null || worlds.Length == 0 || worlds.Any(world => world == null))
