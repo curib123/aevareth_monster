@@ -18,46 +18,52 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
         [UnityTest, Timeout(1200000)]
-        public IEnumerator VerdantStoryWithATrainedCompanionReachesItsGuardianAndUnlocksTideglass()
+        public IEnumerator VerdantStoryWithATrainedCompanionReachesItsGuardianAndUnlocksTheNextChapter()
         {
             System.IO.File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + MonsterGrowth.ExperienceForLevel(40) + "}]}");
             yield return OpenMap();
-            var catalog = RealmAdventureCatalog.Load();
-            var chapter = catalog.Chapters.Single(c => c.MapId == "verdant-reach");
+            var verdant = CurrentMapScreen().CurrentMap;
             var world = AppRoot.Instance.World;
-            var tideglass = WorldMaps().Single(m => m.Id == "tideglass-coast");
-            Assert.That(world.Progress.HasStoryFlag(AdventureFlags.Initialized), Is.True);
-            Assert.That(world.IsWorldUnlocked(tideglass), Is.False);
+            var campaign = RealmAdventureCatalog.Load().Worlds;
+            var next = campaign[1];
+            var following = campaign[2];
+            Assert.That(verdant.Id, Is.EqualTo("verdant-reach"));
+            Assert.That(verdant, Is.SameAs(campaign[0]));
+            Assert.That(world.Progress.CurrentMapId, Is.EqualTo(verdant.Id));
+            Assert.That(world.IsWorldUnlocked(next), Is.False);
 
-            foreach (string id in chapter.MainActivityIds)
+            var objectives = world.GetGameplayObjectives(verdant).Where(objective => !objective.Optional).ToArray();
+            string bossObjective = "boss/" + verdant.GuardianChallengeNodeId;
+            Assert.That(objectives.Length, Is.GreaterThan(1), "The opening must have required objectives before the Guardian.");
+            Assert.That(objectives.Last().Id, Is.EqualTo(bossObjective));
+            foreach (var objective in objectives)
             {
-                Assert.That(world.IsWorldUnlocked(tideglass), Is.False, id);
-                var activity = catalog.FindActivity(id);
-                var visited = new System.Collections.Generic.HashSet<string>();
-                MapNodeDefinition destination;
-                do
-                {
-                    destination = ExplorationGuidance.Destination(world, CurrentMapScreen().CurrentMap);
-                    Assert.That(destination, Is.Not.Null, "Missing course objective for " + id);
-                    Assert.That(visited.Add(destination.Id), Is.True, "The course guide repeated " + destination.Id + " before " + id);
-                    yield return VisitGuidedVerdantStop(destination);
-                } while (destination.Id != activity.NodeId);
-                Assert.That(world.IsAdventureComplete(id), Is.True, id);
+                Assert.That(world.IsWorldUnlocked(next), Is.False, objective.Id);
+                var screen = CurrentMapScreen();
+                yield return WaitFor(() => screen.CanProcessPlatformerStory, "The course should accept input for " + objective.Id);
+                var destination = ExplorationGuidance.Destination(world, verdant);
+                Assert.That(destination, Is.Not.Null, "Missing course objective for " + objective.Id);
+                Assert.That(destination.Id, Is.EqualTo(objective.LocationId), objective.Id);
+                AssertPilotObjectiveTarget(ActiveCampaignCourse(), destination.Id);
+                yield return VisitGuidedVerdantStop(destination);
+                Assert.That(world.GetGameplayObjectives(verdant).Single(current => current.Id == objective.Id).Completed,
+                    Is.True, objective.Id);
             }
-            Assert.That(world.Progress.HasCompleted(chapter.MapId, "guardian"), Is.True);
-            yield return WaitFor(() => CurrentMapScreen().IsWorldUnlockOpen, "The final handoff must reveal Tideglass.");
+            Assert.That(world.Progress.HasGameplayEncounterVictory(verdant.Id, verdant.GuardianChallengeNodeId), Is.True);
+            Assert.That(world.IsWorldCompleted(verdant), Is.True);
+            yield return WaitFor(() => CurrentMapScreen().IsWorldUnlockOpen, "The final handoff must reveal " + next.DisplayName + ".");
             yield return Click(FindButton("WorldUnlockSkipButton"));
             yield return WaitFor(() => !CurrentMapScreen().IsModalOpen, "The reveal must return to Verdant.");
-            Assert.That(world.IsWorldUnlocked(tideglass), Is.True);
-            Assert.That(new WorldSession(WorldPath).IsWorldUnlocked(tideglass), Is.True);
+            Assert.That(world.IsWorldUnlocked(next), Is.True);
+            Assert.That(new WorldSession(WorldPath).IsWorldUnlocked(next), Is.True);
             Assert.That(world.Progress.CurrentMapId, Is.EqualTo("verdant-reach"));
             Assert.That(new WorldSession(WorldPath).PendingWorldUnlock(WorldMaps()), Is.Null,
                 "The acknowledged reveal must not replay after reloading.");
-            yield return OpenJourneyWorldSelection();
-            yield return EnterWorld(tideglass.Id);
-            Assert.That(world.Progress.CurrentMapId, Is.EqualTo(tideglass.Id));
-            Assert.That(world.IsWorldCompleted(tideglass), Is.False);
-            Assert.That(world.IsWorldUnlocked(WorldMaps().Single(m => m.Id == "emberfall-peaks")), Is.False);
+            yield return ChooseCampaignDestination(ActiveCampaignCourse(), "Adventure");
+            yield return EnterWorld(next.Id);
+            Assert.That(world.Progress.CurrentMapId, Is.EqualTo(next.Id));
+            Assert.That(world.IsWorldCompleted(next), Is.False);
+            Assert.That(world.IsWorldUnlocked(following), Is.False);
         }
 
         private IEnumerator VisitGuidedVerdantStop(MapNodeDefinition node)
@@ -65,14 +71,8 @@ namespace Aevareth.Tests.PlayMode
             yield return ReachCourseLocation(node);
             if (AppRoot.Instance.World.Encounter != null)
             {
-                yield return FinishTrainerIntroductionIfPresent();
-                yield return FinishStorySection();
-                yield return WaitForScene(BattlePath);
-                yield return WaitForBattleAction();
-                yield return WinCurrentBattle();
-                yield return FinishResultProgression();
-                yield return ReturnFromBattle();
-                yield return WaitForScene(MapPath);
+                yield return EnterPilotBattle(node);
+                yield return WinAndReturnFromPilotBattle(turnLimit: 16);
                 yield return WaitFor(() => CurrentMapScreen().IsPlatformerOpen, "The course must reopen after " + node.Id);
             }
             else
