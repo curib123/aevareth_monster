@@ -176,6 +176,8 @@ namespace Aevareth.UI
             body.angularVelocity = 0f;
             body.transform.position = new Vector3(position.x, position.y, body.transform.position.z);
             body.position = position;
+            // The presenter gates actor colliders by distance. Refresh them before checking return overlaps.
+            GetComponent<PlatformerStoryPresentation>()?.Refresh();
             Physics2D.SyncTransforms();
             if (_owner != null && _storyPoints != null && _owner.TryGetPlatformerLocation(out string worldId, out string locationId))
                 foreach (var point in _storyPoints)

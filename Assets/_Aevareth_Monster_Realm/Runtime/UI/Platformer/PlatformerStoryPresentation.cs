@@ -213,7 +213,7 @@ namespace Aevareth.UI
                     if (part != null) part.forceRenderingOff = false;
         }
 
-        private void Refresh()
+        internal void Refresh()
         {
             WorldProgress progress = _owner != null ? _owner.PlatformerProgress : null;
             if (progress == null || _actors == null) return;
