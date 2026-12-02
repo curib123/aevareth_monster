@@ -13,8 +13,9 @@ in and a short gold burst plays, and the chest plays its opening frames. See [co
 * **Reset**: 00:00 UTC (`ResetHourUtc` in the table). The panel shows the time left as a countdown.
 * **Gifts** (`PeriodicRewards.asset`): coins, an item, or both, in one saved transaction through the existing commerce
   receipts, so a repeated tap or retry never pays twice. A gift that does not fit the 99-per-item bag becomes coins.
-* Defaults: day 1 20 coins, day 2 Vital Draught, day 3 Land Prism, day 4 30 coins, day 5 Skill Renewal Tonic, day 6 Greater
-  Vital Draught, day 7 Revival Draught + 20 coins; weekly chest 50 coins + Aegis Tonic.
+* Days 1–3 award 20 coins and a Growth Berry, a Vital Draught, then a Grass Prism.
+  Days 4–7 award 30 coins and a Draw Ticket, a Skill Renewal Tonic, a Greater Vital Draught,
+  then a Revival Draught and 20 coins. The weekly chest awards 50 coins and an Aegis Tonic.
 
 ## Protecting it from the phone's date and time
 
