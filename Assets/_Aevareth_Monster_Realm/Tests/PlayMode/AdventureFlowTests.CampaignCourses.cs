@@ -20,11 +20,11 @@ namespace Aevareth.Tests.PlayMode
     {
         [UnityTest, Timeout(300000)]
         public IEnumerator ColdVerdantAtlasRestoresSceneOnlyHabitat() =>
-            CheckColdVerdantCheckpoint("roaming-wild-8", false);
+            CheckColdVerdantCheckpoint("gameplay-wild-006", false);
 
         [UnityTest, Timeout(300000)]
         public IEnumerator ColdVerdantHomeRestoresSceneOnlyTreasure() =>
-            CheckColdVerdantCheckpoint("exploration-cache-3", true);
+            CheckColdVerdantCheckpoint("gameplay-chest-002", true);
 
         private IEnumerator CheckColdVerdantCheckpoint(string node, bool fromHome)
         {
