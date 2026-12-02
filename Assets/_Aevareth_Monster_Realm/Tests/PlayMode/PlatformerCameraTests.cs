@@ -87,6 +87,14 @@ namespace Aevareth.Tests.PlayMode
                 foreach (float aspect in new[] { 9f / 16f, 9f / 20f, 3f / 4f })
                 {
                     camera.aspect = aspect;
+                    foreach (float checkpointX in new[] { -1.4f, 1.4f })
+                    {
+                        target.transform.position = new Vector3(checkpointX, 0f, 0f);
+                        follow.SnapToTarget();
+                        Assert.That(camera.WorldToViewportPoint(new Vector3(-.75f, 1f, 0f)).x, Is.GreaterThanOrEqualTo(.02f));
+                        Assert.That(camera.WorldToViewportPoint(new Vector3(.75f, 1f, 0f)).x, Is.LessThanOrEqualTo(.98f));
+                    }
+                    target.transform.position = new Vector3(100f, 100f, 0f);
                     follow.SnapToTarget();
                     AssertEncounterViewport(camera);
                 }
