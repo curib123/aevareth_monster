@@ -12,8 +12,12 @@ namespace Aevareth.Editor
     public static class GrassSkillPlaytestData
     {
         public static readonly string[] Monsters = { "leafkit", "barkskip", "bramblekin" };
-        public static readonly string[] Skills = { "grass-leaf-dart", "electric-lightning-dash", "grass-seed-lance" };
-        public static readonly string[] SupportSkills = { "grass-grove-focus", "grass-root-aegis", "grass-thornbind" };
+        public static readonly string[][] EquippedLoadouts =
+        {
+            new[] { "grass-leaf-dart", "grass-seed-lance", "grass-thornbind", "grass-grovebark-bulwark" },
+            new[] { "grass-leaf-dart", "grass-seed-lance", "grass-bramblequake-stomp", "grass-root-aegis" },
+            new[] { "grass-leaf-dart", "grass-thornspire-barrage", "grass-rootfist-barrage", "grass-thornbind" }
+        };
 
         public static void Build()
         {
@@ -52,23 +56,34 @@ namespace Aevareth.Editor
                 .Select(guid => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
                 .OrderBy(map => map.Id).ToArray();
             if (maps.Length != PlatformerCourseAudit.WorldIds.Length) throw new InvalidOperationException("Expected every registered Atlas world.");
+            var monsters = Monsters.Select(id => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
+                "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/" + id + ".asset")).ToArray();
+            for (int index = 0; index < monsters.Length; index++)
+            {
+                var monster = monsters[index];
+                if (monster == null || monster.Id != Monsters[index] || monster.IsRetired ||
+                    EquippedLoadouts[index].Length != 4 ||
+                    EquippedLoadouts[index].Distinct(StringComparer.Ordinal).Count() != 4 ||
+                    EquippedLoadouts[index].Any(id => !SkillLearning.Eligible(BattleSkills.Find(id), monster,
+                        MonsterGrowth.MaxLevel, MonsterStats.For(monster, MonsterGrowth.MaxLevel))))
+                    throw new InvalidOperationException("The requested loadout is invalid for " + Monsters[index]);
+            }
             var data = new DeviceProgress
             {
+                storyFlags = MonsterSkillShowcaseCheatData.PreviewAccessFlags(maps),
                 currentNodes = maps.Select(map => new Position { mapId = map.Id, nodeId = map.Nodes[0].Id }).ToArray(),
                 monsterExperience = Monsters.Select(id => new Experience { monsterId = id, experience = MonsterGrowth.MaxExperience }).ToArray(),
-                equippedSkills = Monsters.Select((id, index) => new Equipment { monsterId = id, skillIds = Skills.Concat(new[] { SupportSkills[index] }).ToArray() }).ToArray()
+                equippedSkills = Monsters.Select((id, index) => new Equipment { monsterId = id, skillIds = EquippedLoadouts[index] }).ToArray()
             };
             Directory.CreateDirectory(path);
             string worldPath = Path.Combine(path, "world-progress.json");
             File.WriteAllText(worldPath, JsonUtility.ToJson(data, true));
             var session = new WorldSession(worldPath);
             if (session.LastError.Length > 0) throw new InvalidOperationException(session.LastError);
-            var catalog = Monsters.Select(id => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
-                "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/" + id + ".asset")).ToArray();
-            foreach (var monster in catalog)
-                for (int slot = 0; slot < Skills.Length; slot++)
-                    if (session.Progress.GetEquippedSkills(monster)[slot]?.Id != Skills[slot])
-                        throw new InvalidOperationException("The requested skill is not eligible for " + monster.Id);
+            for (int index = 0; index < monsters.Length; index++)
+                if (!session.Progress.GetEquippedSkills(monsters[index]).Select(skill => skill?.Id)
+                    .SequenceEqual(EquippedLoadouts[index]))
+                    throw new InvalidOperationException("Could not restore the loadout for " + monsters[index].Id);
             if (maps.Any(map => !session.IsWorldUnlocked(map)) || !session.Save())
                 throw new InvalidOperationException("Playtest world unlock/save validation failed.");
             new JourneyProfileStore(Path.Combine(path, "journey-profile.json")).Save(
@@ -81,6 +96,7 @@ namespace Aevareth.Editor
             public string currentMapId = "verdant-reach", activeMonsterId = "leafkit";
             public string[] capturedMonsterIds = Monsters, equippedMonsterIds = Monsters;
             public int coins = 1000000;
+            public string[] storyFlags;
             public Position[] currentNodes;
             public Experience[] monsterExperience;
             public Equipment[] equippedSkills;

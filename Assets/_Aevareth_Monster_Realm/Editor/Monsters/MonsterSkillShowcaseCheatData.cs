@@ -23,18 +23,17 @@ namespace Aevareth.Editor
 
         public static readonly string[] CompletedSkillIds =
         {
-            "grass-leaf-dart", "electric-lightning-dash", "grass-grove-focus", "grass-root-aegis",
+            "grass-leaf-dart", "electric-lightning-dash", "grass-grovebark-bulwark", "water-restoring-current",
             "grass-thornbind", "grass-seed-lance", "water-pressure-needle", "electric-lightning-strike"
         };
 
-        public static readonly string[] TestMonsterIds = { "leafkit", "barkskip", "aquafin" };
+        public static readonly string[] TestMonsterIds = { "leafkit", "voltalet", "aquafin" };
 
-        // Lightning Strike is a normal catalog skill; each companion equips it in one of four slots.
         public static readonly string[][] EquippedLoadouts =
         {
-            new[] { "electric-lightning-strike", "electric-lightning-dash", "grass-grove-focus", "grass-root-aegis" },
-            new[] { "grass-thornbind", "grass-root-aegis", "grass-seed-lance", "electric-lightning-strike" },
-            new[] { "water-pressure-needle", "grass-leaf-dart", "electric-lightning-dash", "electric-lightning-strike" }
+            new[] { "grass-leaf-dart", "grass-grovebark-bulwark", "grass-thornbind", "grass-seed-lance" },
+            new[] { "electric-lightning-strike", "electric-lightning-dash", "electric-static-interference", "electric-stormveil-surge" },
+            new[] { "water-pressure-needle", "water-restoring-current", "water-riptide-lance", "water-tidal-hammerfin" }
         };
 
         [Serializable] private sealed class ExperienceRecord { public string monsterId; public int experience; }
@@ -51,6 +50,7 @@ namespace Aevareth.Editor
             public string[] capturedMonsterIds;
             public string[] seenMonsterIds;
             public string[] equippedMonsterIds;
+            public string[] storyFlags;
             public WorldPosition[] currentNodes;
             public ExperienceRecord[] monsterExperience;
             public SkillRecord[] learnedSkills;
@@ -61,7 +61,7 @@ namespace Aevareth.Editor
         {
             if (slot < 0 || slot >= TestMonsterIds.Length) throw new ArgumentOutOfRangeException(nameof(slot));
             var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(MonsterFolder + TestMonsterIds[slot] + ".asset");
-            if (monster == null || monster.Id != TestMonsterIds[slot])
+            if (monster == null || monster.Id != TestMonsterIds[slot] || monster.IsRetired)
                 throw new InvalidOperationException("Missing skill showcase monster " + TestMonsterIds[slot]);
             return monster;
         }
@@ -82,7 +82,7 @@ namespace Aevareth.Editor
         {
             if (CompletedSkillIds.Distinct(StringComparer.Ordinal).Count() != 8 ||
                 CompletedSkillIds.Any(id => !EquippedLoadouts.SelectMany(x => x).Contains(id)))
-                throw new InvalidOperationException("The test party must cover all eight original skills even with Lightning Strike equipped.");
+                throw new InvalidOperationException("The test party must cover all eight showcase skills.");
             var monsters = Enumerable.Range(0, TestMonsterIds.Length).Select(LoadMonster).ToArray();
             foreach (int index in Enumerable.Range(0, monsters.Length)) Loadout(index);
             var maps = AssetDatabase.FindAssets("t:MapDefinition", new[]
@@ -93,12 +93,11 @@ namespace Aevareth.Editor
                 !map.Nodes.Any(node => node != null && !string.IsNullOrWhiteSpace(node.Id))) ||
                 maps.Select(map => map.Id).Distinct(StringComparer.Ordinal).Count() != PlatformerCourseAudit.WorldIds.Length ||
                 !maps.Any(map => map.Id == "verdant-reach"))
-                throw new InvalidOperationException("The skill test requires all ten canonical world entrances.");
+                throw new InvalidOperationException("The skill test requires every registered world entrance.");
 
             var data = new WorldFixture
             {
-                // A visited starting location unlocks the atlas without claiming guardians,
-                // completing quests, or changing production world progression.
+                storyFlags = PreviewAccessFlags(maps),
                 currentNodes = maps.Select(map => new WorldPosition
                 {
                     mapId = map.Id,
@@ -126,6 +125,10 @@ namespace Aevareth.Editor
             };
             return JsonUtility.ToJson(data, true);
         }
+
+        // Reuse the access carried by migrated journey saves without claiming chapter completions.
+        internal static string[] PreviewAccessFlags(IEnumerable<MapDefinition> maps) =>
+            maps.Select(map => "campaign-legacy-access:" + map.Id).ToArray();
 
         /// <summary>Authoring check: each named skill must have the intended saved sequence.</summary>
         public static string[] MissingAuthoredSequences()
@@ -180,15 +183,16 @@ namespace Aevareth.Editor
             new JourneyProfileStore(JourneySavePaths.ProfilePath).Save(
                 new JourneyProfile("wanderer", "leafkit", "Skill Tester", 20, JourneyOnboardingStage.Complete));
             var loaded = new WorldSession(JourneySavePaths.WorldPath);
-            if (loaded.LoadedSaveVersion != 14 || loaded.Progress.EquippedMonsterIds.Count != 3 ||
+            if (loaded.LoadedSaveVersion != WorldSession.CurrentSaveVersion ||
+                !loaded.Progress.EquippedMonsterIds.SequenceEqual(TestMonsterIds) ||
                 AssetDatabase.FindAssets("t:MapDefinition", new[]
                     { "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps" })
                     .Select(guid => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
                     .Any(map => !loaded.IsWorldUnlocked(map)))
                 throw new InvalidOperationException("The isolated skill/map cheat fixture could not be loaded.");
             EditorUtility.DisplayDialog("Skill Showcase Ready",
-                "Each test companion has Lightning Strike equipped. " +
-                "All ten unlocked world entrances were installed in the isolated test session. " +
+                "The three test companions have eight showcase skills, including Lightning Strike. " +
+                "The registered world entrances were installed in the isolated test session. " +
                 "Press Play from Home to inspect the Atlas and test the equipped moves.",
                 "OK");
         }

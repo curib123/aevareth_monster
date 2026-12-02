@@ -65,14 +65,17 @@ namespace Aevareth.Tests.EditMode
             var session = new WorldSession(Path.Combine(directory, "world-progress.json"));
             Assert.That(session.LastError, Is.Empty);
             Assert.That(session.Progress.Coins, Is.EqualTo(1000000));
+            Assert.That(session.Progress.CompletedNodes, Is.Empty);
+            Assert.That(session.CampaignCompleted, Is.False);
             Assert.That(session.Progress.EquippedMonsterIds, Is.EqualTo(GrassSkillPlaytestData.Monsters));
-            foreach (string id in GrassSkillPlaytestData.Monsters)
+            for (int index = 0; index < GrassSkillPlaytestData.Monsters.Length; index++)
             {
+                string id = GrassSkillPlaytestData.Monsters[index];
                 var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/" + id + ".asset");
                 Assert.That(session.Progress.GetMonsterLevel(id), Is.EqualTo(100));
-                Assert.That(session.Progress.GetEquippedSkills(monster).Take(3).Select(skill => skill.Id), Is.EqualTo(GrassSkillPlaytestData.Skills));
-                int index = Array.IndexOf(GrassSkillPlaytestData.Monsters, id);
-                Assert.That(session.Progress.GetEquippedSkills(monster)[3].Id, Is.EqualTo(GrassSkillPlaytestData.SupportSkills[index]));
+                var equipped = session.Progress.GetEquippedSkills(monster);
+                Assert.That(equipped.Select(skill => skill?.Id), Is.EqualTo(GrassSkillPlaytestData.EquippedLoadouts[index]));
+                Assert.That(equipped.All(skill => skill.Element == MapElement.Grass), Is.True, id);
             }
             foreach (string guid in AssetDatabase.FindAssets("t:MapDefinition", new[] { "Assets/_Aevareth_Monster_Realm/Data/Adventure" }))
                 Assert.That(session.IsWorldUnlocked(AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid))), Is.True);

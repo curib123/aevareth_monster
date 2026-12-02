@@ -13,7 +13,7 @@ namespace Aevareth.Tests.EditMode
     public sealed class MonsterSkillShowcaseCheatTests
     {
         [Test]
-        public void ThreeLegalFourSkillLoadoutsCoverOriginalEightSkills()
+        public void ThreeLegalFourSkillLoadoutsCoverEightShowcaseSkills()
         {
             var all = new HashSet<string>(StringComparer.Ordinal);
             for (int slot = 0; slot < MonsterSkillShowcaseCheatData.TestMonsterIds.Length; slot++)
@@ -76,7 +76,7 @@ namespace Aevareth.Tests.EditMode
             {
                 File.WriteAllText(file, MonsterSkillShowcaseCheatData.BuildFixtureJson());
                 var world = new WorldSession(file);
-                Assert.That(world.LoadedSaveVersion, Is.EqualTo(14), world.LastError);
+                Assert.That(world.LoadedSaveVersion, Is.EqualTo(WorldSession.CurrentSaveVersion), world.LastError);
                 Assert.That(world.Progress.ActiveMonsterId, Is.EqualTo("leafkit"));
                 Assert.That(world.Progress.Coins, Is.EqualTo(100000));
                 var maps = AssetDatabase.FindAssets("t:MapDefinition", new[]
@@ -90,8 +90,8 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(world.Progress.GetCurrentNodeId(map.Id), Is.Not.Empty,
                         map.Id + " needs an existing test-session starting location.");
                 }
-                Assert.That(world.Progress.CompletedNodes, Is.Empty,
-                    "The cheat must not automatically complete the main story.");
+                Assert.That(world.Progress.CompletedNodes, Is.Empty);
+                Assert.That(world.CampaignCompleted, Is.False);
                 Assert.That(world.Progress.EquippedMonsterIds,
                     Is.EquivalentTo(MonsterSkillShowcaseCheatData.TestMonsterIds));
                 for (int slot = 0; slot < MonsterSkillShowcaseCheatData.TestMonsterIds.Length; slot++)

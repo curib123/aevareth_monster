@@ -258,9 +258,9 @@ after building. This is an explicit developer operation, with no runtime grant
 or startup reset.
 
 The test profile contains 1,000,000 coins and level-100 Leafkit, Barkskip and
-Bramblekin. Each has Leaf Dart, Verdant Surge and Seed Lance in its first three
-slots, plus a support move. Arrival checkpoints unlock all ten worlds while
-retaining the authored-course availability checks and normal story progression.
+Bramblekin, each with four equipped Grass moves from its authored curriculum.
+The disposable save supplies Atlas access and arrival checkpoints for every
+registered course without granting a chapter completion.
 Back up any existing Skill Test save before copying the two exported JSON files
 into that app's Android `files` directory. Installing the APK alone does not
 replace an existing save.
