@@ -29,8 +29,8 @@ The evidence below records the revision and environment for each check.
 | Source preflights | Six of ten commands passed with Unity's bundled .NET 8 SDK on the first candidate. The refreshed candidate passed all four Python/JVM commands. Seventeen SFX and four world-music checks passed. Sprite audit tests passed 9/9. Android import checks passed for 300 atlas sprites and 319 UI sprites | Windows Application Control denied four host executables originally. It also denied the new gameplay and skill-prototype apphosts at launch on the refreshed candidate (4551) |
 | Focused EditMode | Asset references 2/2, course bindings 132/132, save journal 21/21, companion progression 52/52, and 33 rendered portal frames. After the complete candidate run, later focused receipts passed 566 of 571 distinct cases at their latest observation, including 91 earlier non-passes under the same names. Separate checks passed the 14 current Atlas and course-physics geometry cases, 35 shared balance configuration cases and 19 cases against the authored Terra budget | Full candidate regression remains open |
 | Focused PlayMode | Guarded runs passed title Continue after a failed save, the 25-map Origin Atlas loop, camera checks, Convergence entry and Home continuation. Current fixtures passed onboarding, five saved checkpoint and chest reward cases, three retreat callbacks, the final-course passage into Origin and a seeded solo Flampio opening through the authored Verdant Guardian and passage into Terra Crown | Full current PlayMode remains open |
-| Android build | Opening candidate `a477c14e9`: `build/Android/GodMon-beta-20261202-opening.apk`, 32 scenes, ARM64 IL2CPP, portrait, SDK min 26 and target 36, debug certificate. Build phase took 1,286 s with zero errors and zero warnings. Archive CRC, 16 KiB alignment, signature, manifest permissions, and DEX definitions for Unity Ads and the private save picker passed | This build predates the legacy Guide checkpoint fix. Physical startup, delivery, picker behavior and device performance remain deferred |
-| Android size | Refreshed candidate 805,206,639 bytes. The earlier isolated candidate was 805,206,643 bytes. The older release package `e4c017d60` was 804,871,757 bytes with a different identity and source revision. [APK size](docs/android-apk-size.md) | The project has no current numeric package-size cap. The earlier Unity report attributed 92.8% of uncompressed user assets to textures |
+| Android build | Candidate `b8f2df460`: `build/Android/GodMon-beta-20261202-candidate.apk`, 32 scenes, ARM64 IL2CPP, portrait, SDK min 26 and target 36, debug certificate. Build phase took 798 s with zero errors and five warnings. Archive CRC, 16 KiB alignment, signature, manifest permissions, and DEX definitions for Unity Ads and the private save picker passed | Physical startup, delivery, picker behavior and device performance remain deferred |
+| Android size | Candidate 805,206,399 bytes. The opening candidate was 805,206,639 bytes and the earlier isolated build was 805,206,643 bytes. The older release package `e4c017d60` was 804,871,757 bytes with a different identity and source revision. [APK size](docs/android-apk-size.md) | The project has no current numeric package-size cap. The earlier Unity report attributed 92.8% of uncompressed user assets to textures |
 | Balance | 2,232 independent seeded campaign battles with 1,239 wins and zero stalls, plus 36 separate Origin Champion trials. The Psionic retune gave the level-95 native party 39/64 and 45/64 wins against two required trainers and 35/64 against the Guardian. The mixed-element party won all 64 per fight. With recruitment and spending, Aquafin and Flampio cleared all 24 chapters. Aquafin replayed the same campaign and completed seven consecutive Origin depths, saving and reopening after each gate. [Combat, Origin and chained results](docs/gameplay-balance.md) · [Saved course figure](docs/exploration-pacing-audit.md) | Leafkit's measured route, later consecutive Origin tiers, and human pacing remain open |
 | Advertising | The saved Android release config enables live ads with Unity Ads. Mock and SDK test setup are documented in [Unity Ads integration](docs/UNITY_ADS_SETUP.md) | Device delivery, dashboard behavior and ad fill are deferred |
 
@@ -44,10 +44,16 @@ and PlayMode receipts and the current Android build record no device-tool log ac
 installed to, or launched.
 [Batch setup](docs/claude-unity-setup.md)
 
-Refreshed candidate APK SHA-256 is `5b9ba498889c133a2dabf7b87514835b771a1418f99e0942eef869f2a016825c`.
-In `Logs/BetaReadiness-20261202/`, the `GodMon-beta-20261202-opening` build, launch and exit receipts and
-`apk-opening-verification/` record its provenance. The isolated package is `com.aevareth.monster.adventure.test`.
-The build restored all tracked project and package settings and removed its generated test resources.
+Candidate APK SHA-256 is `3c7d0ca3b6fa4be8a41be7a65fe3bb586beeb6aaa22c895bfd7908a68e19a2e5`.
+In `Logs/BetaReadiness-20261202/`, the `GodMon-beta-20261202-candidate` build, launch and exit receipts and
+`apk-candidate-verification/` record its provenance. The isolated package is `com.aevareth.monster.adventure.test`.
+The build restored all tracked settings and removed its generated test resources. The five build warnings were two
+unused fields and three large TextMeshPro methods split into separate IL2CPP compilation units. Windows Application
+Control also blocked an Editor Burst JIT library during startup. The player's build receipt recorded zero errors.
+
+Offline inspection of the new Terra MapDefinition found exactly one `guardian` budget row at 85/85/90. Its array grew
+by 24 bytes, and the remaining serialized gameplay data matched the opening package. Eclipse's packaged map and scene
+also matched the opening package. The build includes the committed legacy Guide and shared postgame rules fixes.
 The same 100,792-byte Verdant payload differs at exactly three bytes across the two APKs, matching the approved Guardian
 budget change from 100/90/90 to 85/75/85. Exact offsets are in `apk-opening-verification/verdant-serialized-budget.json`.
 
@@ -87,7 +93,6 @@ frame rate and idle course samples, so these are host Editor measurements. Raw d
 | P0 | Device-independent regression | The last complete EditMode run reported 251 failures and five inconclusive cases. Later focused runs verified updated exploration, skill and camera contracts. Candidate-wide PlayMode, a fresh complete EditMode pass and the policy-blocked host checks still need evidence |
 | P1 | Continuous progression and manual pacing | Aquafin and Flampio cleared all 24 chapters and reopened their Origin arrival. Aquafin then defeated seven consecutive Origin Champions and reopened depth seven. The Leafkit simulation stopped at Venomfen trainer 002. Later consecutive Origin tiers and a human pacing pass remain open. [Chained campaign results](docs/gameplay-balance.md#chained-campaign-attempts) |
 | P1 | Late course capacity | Chapters 18 to 24 are 99 optional sites below target. The reusable Eclipse pilot passed 226 EditMode cases and two matched cold checkpoint pairs. A native traversal reached the new east wall and entered and retreated from a new Wild. The test timed out waiting for a grounded, interactive return. The original assets were restored. [Exploration pacing audit](docs/exploration-pacing-audit.md) |
-| P1 | Current Android package | Build and verify the full candidate with the legacy Guide checkpoint fix, shared rules validation and Terra Guardian budget |
 
 ## Deferred physical Android validation
 
