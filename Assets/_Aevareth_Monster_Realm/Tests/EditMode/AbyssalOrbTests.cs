@@ -1,9 +1,12 @@
+using System;
 using System.Linq;
+using System.Reflection;
 using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace Aevareth.Tests.EditMode
 {
@@ -19,13 +22,19 @@ namespace Aevareth.Tests.EditMode
             Assert.That(skill, Is.Not.Null);
             Assert.That(skill.Element, Is.EqualTo(MapElement.Dark));
             Assert.That(skill.Kind, Is.EqualTo(SkillKind.Ranged));
-            Assert.That(skill.PowerPercent, Is.EqualTo(BattleSkills.Find("dark-nightraven-volley").PowerPercent));
-            Assert.That(skill.MaxUses, Is.EqualTo(25));
+            Assert.That(skill.PowerPercent, Is.EqualTo(160));
+            Assert.That(skill.MaxUses, Is.EqualTo(12));
             Assert.That(skill.EnergyCost, Is.Zero);
             Assert.That(skill.Effects, Is.Null);
             Assert.That(skill.Behavior, Is.EqualTo(SkillBehavior.Standard));
-            foreach (var monster in ElementalLearnsetTests.LoadMonsters().Where(m => m.Element == MapElement.Dark))
+            foreach (string id in new[] { "noctyra", "vesperbat", "divine-emberquill" })
+            {
+                var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/" + id + ".asset");
+                Assert.That(monster, Is.Not.Null, id);
+                Assert.That(monster.IsRetired, Is.False, id);
+                Assert.That(monster.SkillProgression, Does.Contain(Id), id);
                 ElementalLearnsetTests.AssertFollowsRule(monster, skill);
+            }
         }
 
         [Test]
@@ -68,7 +77,7 @@ namespace Aevareth.Tests.EditMode
         [TestCase(100, false)]
         [TestCase(0, true)]
         [TestCase(100, true)]
-        public void DamageCriticalElementAndShieldMatchTheBalancedDarkRangedReference(int critical, bool shield)
+        public void DamageCriticalElementAndShieldFollowTheDarkRangedRules(int critical, bool shield)
         {
             var caster = ScriptableObject.CreateInstance<MonsterDefinition>();
             var target = ScriptableObject.CreateInstance<MonsterDefinition>();
@@ -76,30 +85,49 @@ namespace Aevareth.Tests.EditMode
             {
                 caster.Id = "orb-test-caster"; target.Id = "orb-test-target";
                 caster.Element = MapElement.Dark;
-                caster.SkillProgression = new[] { Id, "dark-nightraven-volley" };
-                target.SkillProgression = new[] { shield ? "grass-root-aegis" : "grass-leaf-dart" };
+                caster.SkillProgression = new[] { Id };
+                target.SkillProgression = new[] { "grass-leaf-dart" };
+                var skill = BattleSkills.Find(Id);
+                var balance = GameBalance.Current;
                 foreach (var element in Elements.All)
                 {
                     target.Element = element;
-                    BattleState Battle(string id) => new BattleState(caster, target, false, 123, 100, 100,
-                        playerStats: new MonsterStats(100000, 100, 20, critical), equippedSkills: new[] { BattleSkills.Find(id) },
-                        enemyStats: new MonsterStats(100000, 1, 20, 0), enemyEquipment: new[] { BattleSkills.Find(target.SkillProgression[0]) });
-                    var orb = Battle(Id); var reference = Battle("dark-nightraven-volley");
+                    // Seed one starts with two critical rolls below the supported 50% cap.
+                    var orb = new BattleState(caster, target, false, 1, 100, 100,
+                        playerStats: new MonsterStats(100000, 100, 20, critical == 0 ? 0f : .5f), equippedSkills: new[] { skill },
+                        enemyStats: new MonsterStats(100000, 1, 20, 0), enemyEquipment: new[] { BattleSkills.Find("grass-leaf-dart") });
+                    if (shield) ApplyRootAegisToOpponent(orb);
+                    int neutral = 160 - 20 * balance.DamageDefencePercent / 100;
+                    int normal = Math.Max(balance.MinimumDamage, (neutral * Elements.EffectivenessPercent(MapElement.Dark, element) + 50) / 100);
+                    int resolved = critical == 0 ? normal : (normal * balance.CriticalPercent + 50) / 100;
                     for (int cast = 0; cast < 2; cast++)
                     {
-                        if (shield && cast == 1) Assert.That(orb.EnemyShield, Is.GreaterThan(0));
+                        int hp = orb.EnemyHp;
+                        int remainingShield = orb.EnemyShield;
+                        Assert.That(orb.PreviewSkillDamage(0), Is.EqualTo(normal), element.ToString());
                         Assert.That(orb.TryUseSkill(0), Is.True);
-                        Assert.That(reference.TryUseSkill(0), Is.True);
-                        Assert.That(orb.LastPlayerDamage, Is.EqualTo(reference.LastPlayerDamage), element.ToString());
-                        Assert.That(orb.LastPlayerCritical, Is.EqualTo(reference.LastPlayerCritical));
-                        Assert.That(orb.LastPlayerShieldAbsorbed, Is.EqualTo(reference.LastPlayerShieldAbsorbed));
-                        Assert.That(orb.EnemyHp, Is.EqualTo(reference.EnemyHp));
-                        Assert.That(orb.GetSkillUses(0), Is.EqualTo(24 - cast));
+                        Assert.That(orb.LastPlayerCritical, Is.EqualTo(critical != 0), element.ToString());
+                        Assert.That(orb.LastPlayerDamage, Is.EqualTo(shield ? 0 : resolved), element.ToString());
+                        Assert.That(orb.LastPlayerShieldAbsorbed, Is.EqualTo(shield ? resolved : 0), element.ToString());
+                        Assert.That(orb.EnemyShield, Is.EqualTo(remainingShield - (shield ? resolved : 0)), element.ToString());
+                        Assert.That(orb.EnemyHp, Is.EqualTo(hp - (shield ? 0 : resolved)), element.ToString());
+                        Assert.That(orb.GetSkillUses(0), Is.EqualTo(11 - cast));
                         Assert.That(orb.TurnNumber, Is.EqualTo(cast + 1));
                     }
                 }
             }
             finally { Object.DestroyImmediate(caster); Object.DestroyImmediate(target); }
+        }
+
+        private static void ApplyRootAegisToOpponent(BattleState battle)
+        {
+            // Use the real shield resolver so the absorption test does not depend on enemy AI choosing a setup cast.
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            var type = typeof(BattleState);
+            type.GetMethod("ResolveMove", flags).Invoke(battle, new[] { type.GetField("_enemy", flags).GetValue(battle),
+                type.GetField("_player", flags).GetValue(battle), BattleSkills.Find("grass-root-aegis"), (object)false });
+            Assert.That(battle.EnemyShield, Is.EqualTo(40000));
+            Assert.That(battle.EnemyShieldHits, Is.EqualTo(4));
         }
     }
 }
