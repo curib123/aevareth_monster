@@ -21,7 +21,7 @@ namespace Aevareth.Tests.EditMode
         private static readonly (string Id, int TeamSize)[] Encounters = {
             ("sparring", 1), ("sentinel", 2), ("rival", 3), ("root-warden", 4) };
 
-        private readonly struct Outcome
+        internal readonly struct Outcome
         {
             public readonly bool Victory, Stalled;
             public readonly int Turns;
@@ -169,13 +169,16 @@ namespace Aevareth.Tests.EditMode
         }
 
 
-        private static Outcome Simulate(MapDefinition map, MapNodeDefinition node, TrainerTeamMember[] opponents, MonsterDefinition[] monsters,
-            int count, int seed, bool tactical, MethodInfo choose, bool worn = false, ISet<string> moves = null, List<int> opponentHits = null)
+        /// <summary>A zero <paramref name="partyLevel"/> keeps the lead at the node's level and reserves two levels lower.</summary>
+        internal static Outcome Simulate(MapDefinition map, MapNodeDefinition node, TrainerTeamMember[] opponents, MonsterDefinition[] monsters,
+            int count, int seed, bool tactical, MethodInfo choose, bool worn = false, ISet<string> moves = null, List<int> opponentHits = null,
+            int partyLevel = 0)
         {
             var party = new List<BattlePartyMember>();
             for (int i = 0; i < count; i++)
             {
-                var monster = monsters[i]; int level = Math.Max(1, node.Level - (worn ? 3 : i == 0 ? 0 : 2));
+                var monster = monsters[i];
+                int level = partyLevel > 0 ? partyLevel : Math.Max(1, node.Level - (worn ? 3 : i == 0 ? 0 : 2));
                 int points = MonsterGrowth.PointBudget(level, Math.Max(1, monster.EvolutionFront?.Length ?? 1));
                 int offence = points * 35 / 100, defence = points * 25 / 100, critical = points / 10;
                 var stats = MonsterStats.For(monster, level, new StatAllocation { Offence = offence, Defence = defence,

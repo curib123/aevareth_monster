@@ -109,6 +109,28 @@ The production defence formula remains unchanged. See the
 [controlled defence comparison](gameplay-defence-study.md) for the actual-source
 simulation, candidate formulas and limitations.
 
+## Final-world route
+
+Eclipse Eternum's Guardian is the hardest fight on its route. It leads a four-monster team of level-100 natives, and
+the three mandatory trainers (`gameplay-trainer-003`, `-004`, `-005`) are each easier than it. Named challenge budgets
+set the difference: trainer 004 fights at 88% of full HP, offence and defence, trainer 005 at 92% and the Guardian at 93%.
+Budgets are keyed by node, so the same nodes keep them in the interconnected postgame.
+
+`EclipseRouteBalanceTests` simulates the route with the first four native companions at full HP, balanced allocation,
+their first four learned moves, no items, the existing tactical policy and 64 seeds per row. It is a diagnostic, not a
+playtest. Party wins out of 64:
+
+| Fight | Level 95 party | Level 100 party |
+| --- | ---: | ---: |
+| Trainer 003 (unchanged) | 34 | 63 |
+| Trainer 004 | 20 | 51 |
+| Trainer 005 | 29 | 60 |
+| Guardian | 5 | 31 |
+
+Before this change trainer 004 beat both parties 64 times out of 64, trainer 005 lost to them in 63 and 59, and the solo
+tier-0 Guardian lost 64 of 64 to both in about seven turns. The optional trainers `001`, `002`, `006`, `007` and `008` are
+unchanged. The level-100 party still beats trainers `001`, `002`, `006` and `007` at most 12 times in 64.
+
 ## Save compatibility and validation
 
 An accepted pre-update battle retains its saved team, levels, forms, stats, skill
