@@ -237,6 +237,9 @@ and no items. Each cell gives the before and after wins out of 64.
 | Level 100 balanced native party | 51 → 51 | 12 → 53 | 10 → 52 | 64 → 54 |
 | Level 95 or 100 mixed-element offence party | 64 → 64 | 64 → 64 | 64 → 64 | 64 → 64 |
 
+The 1,024-fight repeat using only equipped skill cards and party switches produced the same win counts for the saved route.
+Its Unity receipt is `Logs/BetaReadiness-20261202/edit-visible-balance-and-exploration.xml`.
+
 The level-95 balanced native party now spends about 17.5 turns in the Guardian fight. The first-clear coin payout is 426.
 The projected capped solo party's nominal Guardian EXP pool rose from 1,655 to 5,372, with the lead already at the experience cap.
 Previously accepted solo Guardian fights retain their roster, tier, health and turns through completion. The native compatibility

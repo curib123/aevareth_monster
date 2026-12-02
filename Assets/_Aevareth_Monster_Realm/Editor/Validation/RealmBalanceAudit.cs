@@ -227,9 +227,19 @@ namespace Aevareth.Editor
             if(result.Count==0)throw new InvalidOperationException("Audit equipment must contain an unlocked move.");return result.AsReadOnly();
         }
         private static bool Damaging(BattleSkill skill)=>skill.Kind==SkillKind.Ranged||skill.Kind==SkillKind.Direct||skill.Kind==SkillKind.Debuff&&skill.PowerPercent>0;
-        internal static int ChooseMove(BattleState battle,PassiveKind playerPassive,PassiveKind enemyPassive)
+        internal static int ChooseMove(BattleState battle, PassiveKind playerPassive, PassiveKind enemyPassive) =>
+            ScoreMoves(battle, playerPassive, enemyPassive, includeBasicStrike: true);
+
+        internal static int ChooseVisibleMove(BattleState battle, PassiveKind playerPassive, PassiveKind enemyPassive) =>
+            ScoreMoves(battle, playerPassive, enemyPassive, includeBasicStrike: false);
+
+        private static int ScoreMoves(BattleState battle, PassiveKind playerPassive, PassiveKind enemyPassive, bool includeBasicStrike)
         {
-            int best=-1,bestDamage=1;int basic=Math.Max(1,battle.PlayerAttack-battle.EnemyDefence/2);double bestScore=Math.Max(0,basic-battle.EnemyShield)+Math.Min(basic,battle.EnemyShield)*.75;int incoming=PredictedIntentDamage(battle,playerPassive,enemyPassive);
+            int best = -1, bestDamage = 1;
+            int basic = Math.Max(1, battle.PlayerAttack - battle.EnemyDefence / 2);
+            double bestScore = includeBasicStrike ? Math.Max(0, basic - battle.EnemyShield) +
+                Math.Min(basic, battle.EnemyShield) * .75 : double.NegativeInfinity;
+            int incoming = PredictedIntentDamage(battle, playerPassive, enemyPassive);
             for(int i=0;i<battle.Skills.Count;i++)if(battle.CanUseSkill(i))bestDamage=Math.Max(bestDamage,Math.Max(0,battle.PreviewSkillDamage(i)-battle.EnemyShield));
             int estimatedRounds=Math.Min(5,Math.Max(1,(int)Math.Ceiling(battle.EnemyHp/(double)bestDamage)));
             for(int i=0;i<battle.Skills.Count;i++)

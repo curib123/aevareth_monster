@@ -213,12 +213,12 @@ namespace Aevareth.Tests.EditMode
                 .GroupBy(monster => monster.Element).Select(group => group.OrderByDescending(monster => monster.Attack)
                     .ThenBy(monster => monster.Id, StringComparer.Ordinal).First()).ToArray();
             var choose = typeof(CommerceValidationBuild).Assembly.GetType("Aevareth.Editor.RealmBalanceAudit")
-                ?.GetMethod("ChooseMove", BindingFlags.Static | BindingFlags.NonPublic);
+                ?.GetMethod("ChooseVisibleMove", BindingFlags.Static | BindingFlags.NonPublic);
             Assert.That(choose, Is.Not.Null);
             Assert.That(native, Has.Length.EqualTo(4));
             TestContext.WriteLine("Psionic Crystal Nexus: 64 seeds per row, four prepared level-95 or level-100 companions, " +
                 "full HP and uses, no items. Mixed offence prefers favorable element matchups across previous worlds. " +
-                "Both profiles use the existing tactical move policy and real trainer teams.");
+                "Only equipped skill cards and party switches are used.");
             TestContext.WriteLine("encounter,profile,party_level,enemy_levels,party,battles,wins,stalls,mean_turns");
             var nativeLevel95Wins = new List<int>();
             foreach (string id in new[] { "gameplay-trainer-003", "gameplay-trainer-004", "gameplay-trainer-005", map.GuardianChallengeNodeId })
@@ -236,7 +236,7 @@ namespace Aevareth.Tests.EditMode
                     (Name: "mixed-offence", Party: mixed, Offence: true) })
                 {
                     var outcomes = Enumerable.Range(1, seeds).Select(seed => Simulate(map, node, opponents, profile.Party,
-                        4, seed, true, choose, partyLevel: level, offenceHeavy: profile.Offence)).ToArray();
+                        4, seed, true, choose, partyLevel: level, offenceHeavy: profile.Offence, visibleOnly: true)).ToArray();
                     int wins = outcomes.Count(outcome => outcome.Victory);
                     int stalls = outcomes.Count(outcome => outcome.Stalled);
                     TestContext.WriteLine(string.Format(CultureInfo.InvariantCulture, "{0},{1},{2},{3},{4},{5},{6},{7},{8:F1}",
@@ -258,7 +258,7 @@ namespace Aevareth.Tests.EditMode
         /// <summary>A zero <paramref name="partyLevel"/> keeps the lead at the node's level and reserves two levels lower.</summary>
         internal static Outcome Simulate(MapDefinition map, MapNodeDefinition node, TrainerTeamMember[] opponents, MonsterDefinition[] monsters,
             int count, int seed, bool tactical, MethodInfo choose, bool worn = false, ISet<string> moves = null, List<int> opponentHits = null,
-            int partyLevel = 0, bool offenceHeavy = false)
+            int partyLevel = 0, bool offenceHeavy = false, bool visibleOnly = false)
         {
             var party = new List<BattlePartyMember>();
             for (int i = 0; i < count; i++)
@@ -311,8 +311,18 @@ namespace Aevareth.Tests.EditMode
                 }
                 int prior = battle.TurnNumber, target = battle.ActiveEnemyIndex;
                 int choice = tactical ? (int)choose.Invoke(null, new object[] { battle, battle.PlayerMonster.Passive, battle.EnemyMonster.Passive }) : -1;
+                if (choice < 0 && visibleOnly)
+                {
+                    int replacement = Enumerable.Range(0, battle.PlayerPartyCount).Where(battle.CanSwitchPlayer)
+                        .Where(index => Enumerable.Range(0, battle.GetPartySkills(index).Count)
+                            .Any(slot => battle.GetPartySkillUses(index, slot) > 0)).DefaultIfEmpty(-1).First();
+                    // The player can retreat when the remaining team has no usable attack.
+                    if (replacement < 0) return new Outcome(false, false, battle.TurnNumber);
+                    Assert.That(battle.TrySwitchPlayer(replacement), Is.True);
+                    continue;
+                }
                 if (choice < 0) battle.Attack(false);
-                else Assert.That(battle.TryUseSkill(choice), Is.True, "The existing tactical policy must choose a legal skill.");
+                else Assert.That(battle.TryUseSkill(choice), Is.True, "The tactical policy must choose a legal skill.");
                 if (opponentHits != null)
                 {
                     if (battle.LastPlayerDamage + battle.LastPlayerShieldAbsorbed > 0) landed++;
