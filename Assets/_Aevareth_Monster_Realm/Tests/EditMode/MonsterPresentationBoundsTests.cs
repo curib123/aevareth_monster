@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using Aevareth.Adventure;
@@ -14,6 +15,10 @@ namespace Aevareth.Tests.EditMode
     public sealed class MonsterPresentationBoundsTests
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
+        private List<ExpandedFormOwner> _expandedFormOwners;
+
+        [OneTimeTearDown]
+        public void ReleaseExpandedFormBindings() => _expandedFormOwners = null;
 
         [Test] public void AdditiveBoundsMergePreservesOtherFieldsAndRejectsChangedEntries()
         {
@@ -230,6 +235,20 @@ namespace Aevareth.Tests.EditMode
             Rect backRect = MonsterSourcePixels.VisibleRect(back);
             Equal(CommerceUiTheme.Load().VisibleBounds(front), frontRect, id + " commerce front");
             Equal(CommerceUiTheme.Load().VisibleBounds(back), backRect, id + " commerce back");
+
+            _expandedFormOwners ??= ReadExpandedFormOwners();
+            foreach (var owner in _expandedFormOwners)
+            {
+                owner.Check(front, frontRect);
+                if (owner.NeedsBack) owner.Check(back, backRect);
+            }
+        }
+
+        private static List<ExpandedFormOwner> ReadExpandedFormOwners()
+        {
+            // Keep only serialized values and persistent sprite references after each preview scene closes.
+            var result = new List<ExpandedFormOwner>();
+            Sprite reference = Reference();
             foreach (string path in new[] { "Home/Home", "World Map/World Map", "Battle/Battle" })
             {
                 var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/" + path + ".unity");
@@ -237,24 +256,59 @@ namespace Aevareth.Tests.EditMode
                 {
                     var owners = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<MonoBehaviour>(true)).ToArray();
                     foreach (var owner in owners.Where(o => o is MonsterCodexView || o is HomeHubScreen || o is BattleStageLayout))
-                    {
-                        Assert.That(Check(owner, front, frontRect, path), Is.EqualTo(1));
-                        Assert.That(Check(owner, back, backRect, path), Is.EqualTo(1));
-                    }
+                        result.Add(new ExpandedFormOwner(owner, path, reference, needsBack: true));
                     foreach (var owner in owners.OfType<MonsterCardPanel>())
-                    {
-                        Assert.That(Check(owner, front, frontRect, path), Is.EqualTo(1));
-                        if (owner.GetComponent<MonsterRestCard>() != null)
-                            Assert.That(Check(owner, back, backRect, path), Is.EqualTo(1));
-                    }
+                        result.Add(new ExpandedFormOwner(owner, path, reference, needsBack: owner.GetComponent<MonsterRestCard>() != null));
                 }
                 finally { EditorSceneManager.ClosePreviewScene(scene); }
             }
             foreach (string name in new[] { "AevarethCelestialMonsterCard", "AevarethGildedMonsterCard" })
             {
                 var panel = AssetDatabase.LoadAssetAtPath<GameObject>(Root + "Prefabs/UI/Components/" + name + ".prefab").GetComponent<MonsterCardPanel>();
-                Assert.That(Check(panel, front, frontRect, name), Is.EqualTo(1));
-                Assert.That(Check(panel, back, backRect, name), Is.EqualTo(1));
+                result.Add(new ExpandedFormOwner(panel, name, reference, needsBack: true));
+            }
+            return result;
+        }
+
+        private sealed class ExpandedFormOwner
+        {
+            private readonly string _context;
+            private readonly int _spriteCount;
+            private readonly int _rectCount;
+            private readonly bool _hasReference;
+            private readonly Dictionary<Sprite, Rect> _bounds;
+
+            public bool NeedsBack { get; }
+
+            public ExpandedFormOwner(MonoBehaviour owner, string context, Sprite reference, bool needsBack)
+            {
+                _context = owner == null ? context : context + "/" + owner.name;
+                NeedsBack = needsBack;
+                if (owner == null) return;
+                using var fields = new SerializedObject(owner);
+                var rects = fields.FindProperty("_visibleRects");
+                var sprites = fields.FindProperty("_sprites") ?? fields.FindProperty("_groundSprites");
+                if (rects == null || sprites == null) return;
+                _spriteCount = sprites.arraySize;
+                _rectCount = rects.arraySize;
+                _bounds = new Dictionary<Sprite, Rect>();
+                if (_spriteCount != _rectCount) return;
+                for (int i = 0; i < _spriteCount; i++)
+                {
+                    var sprite = sprites.GetArrayElementAtIndex(i).objectReferenceValue as Sprite;
+                    if (sprite == null || _bounds.ContainsKey(sprite)) continue;
+                    _bounds.Add(sprite, rects.GetArrayElementAtIndex(i).rectValue);
+                }
+                _hasReference = reference != null && _bounds.ContainsKey(reference);
+            }
+
+            public void Check(Sprite sprite, Rect expected)
+            {
+                Assert.That(_bounds, Is.Not.Null, _context + " has serialized sprite and bounds tables");
+                Assert.That(_rectCount, Is.EqualTo(_spriteCount), _context);
+                Assert.That(_hasReference, Is.True, _context + " contains the shared reference artwork");
+                Assert.That(_bounds.TryGetValue(sprite, out Rect actual), Is.True, _context + " is missing configured artwork " + sprite.name);
+                Equal(actual, expected, _context);
             }
         }
 
