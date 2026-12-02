@@ -117,6 +117,7 @@ namespace Aevareth.Adventure
         /// <summary>Whether this loaded, current journey can be trusted for persisted progress decisions.</summary>
         public bool CanReadPersistedProgress => string.IsNullOrEmpty(_loadError) &&
             string.IsNullOrEmpty(_saveRecoveryCheck?.Invoke());
+        internal bool LastSaveWriteFailed { get; private set; }
         public bool IsTravelling => _travelMap != null && TravelTarget != null;
         public MapNodeDefinition TravelTarget { get; private set; }
 
@@ -1396,12 +1397,14 @@ namespace Aevareth.Adventure
                     File.Move(temporaryPath, _savePath);
 
                 _needsMigrationBackup = false;
+                LastSaveWriteFailed = false;
                 LastError = string.Empty;
                 return true;
             }
             catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException ||
                                               exception is ArgumentException)
             {
+                LastSaveWriteFailed = true;
                 LastError = "World progress could not be saved: " + exception.Message;
                 return false;
             }

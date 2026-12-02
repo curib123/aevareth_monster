@@ -84,11 +84,16 @@ namespace Aevareth.Core
         // ---- Autosave status -----------------------------------------------------------------------
         public static AutosaveStatus GetAutosaveStatus(SaveLocation where)
         {
-            string error = RecoveryError(where);
+            bool blocked = !string.IsNullOrEmpty(RecoveryError(where));
             var root = AppRoot.Instance;
-            if (string.IsNullOrEmpty(error) && root != null && SamePath(where.ProfilePath, JourneySavePaths.ProfilePath))
-                error = !string.IsNullOrEmpty(root.ProfileLoadError) ? root.ProfileLoadError : root.World.LastError;
-            if (!string.IsNullOrEmpty(error))
+            if (!blocked && root != null && SamePath(where.ProfilePath, JourneySavePaths.ProfilePath))
+            {
+                var world = root.World;
+                blocked = !string.IsNullOrEmpty(root.ProfileLoadError) || !world.CanReadPersistedProgress;
+                if (!blocked && world.LastSaveWriteFailed)
+                    return new AutosaveStatus(HasSave(where), false, null, "The latest autosave failed. Previous progress was kept.");
+            }
+            if (blocked)
                 return new AutosaveStatus(HasSave(where), false, null, "Autosave paused: saved data needs attention");
             DateTime? last = null;
             foreach (string path in new[] { where.ProfilePath, where.WorldPath })

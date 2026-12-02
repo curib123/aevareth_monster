@@ -131,7 +131,7 @@ namespace Aevareth.UI
             var root = GetOrCreateAppRoot();
             if (!PortableJourneySaves.HasSave(Location))
             { ShowLoadChoices("There is no autosave to continue."); return; }
-            if (!string.IsNullOrEmpty(root.ProfileLoadError) || !string.IsNullOrEmpty(root.World.LastError))
+            if (!string.IsNullOrEmpty(root.ProfileLoadError) || !root.World.CanReadPersistedProgress)
             { ShowLoadChoices("Your autosave could not be read. Its files are preserved untouched."); return; }
             Navigate(JourneyStartup.SceneFor(root.SavedProfile));
         }

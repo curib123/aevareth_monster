@@ -33,7 +33,9 @@ after a successful state change, never per frame, so there is no extra
 background writer and no application-pause flush is required: nothing
 important is held only in memory. Settings shows an autosave indicator
 ("Autosave on - saved Nov 9, 14:03", or a warning if saved data needs
-attention). There is deliberately no manual Save button.
+attention). Rejected gameplay actions leave the indicator healthy. A failed
+world write keeps its warning until a successful save, and the title screen
+can still continue a readable journey. There is deliberately no manual Save button.
 
 Routine world and profile saves keep three previous committed documents in named
 `.backup-autosave-1`, `-2` and `-3` slots beside each live document. Slot 1 is the

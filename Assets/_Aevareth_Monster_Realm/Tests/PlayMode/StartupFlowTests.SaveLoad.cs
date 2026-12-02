@@ -120,6 +120,33 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(AppRoot.Instance.SavedProfile.CharacterName,Is.EqualTo("Mira"));Assert.That(AppRoot.Instance.World.Progress.Coins,Is.EqualTo(42));
         }
 
+        [UnityTest] public IEnumerator ContinueAutosaveKeepsReadableProgressAfterRejectedActionsAndFailedWrites()
+        {
+            SeedLiveSave();
+            yield return LaunchRaw();
+            var world = AppRoot.Instance.World;
+            var location = SaveLocation.Default;
+            Assert.That(world.ResolveEncounter(false, false), Is.False);
+            Assert.That(PortableJourneySaves.GetAutosaveStatus(location).Healthy, Is.True, world.LastError);
+
+            string[] before = LiveDocuments();
+            string obstruction = WorldPath + ".backup-autosave-1";
+            Directory.CreateDirectory(obstruction);
+            try { Assert.That(world.Save(), Is.False, "A directory at the backup path must reject the save."); }
+            finally { Directory.Delete(obstruction); }
+            Assert.That(LiveDocuments(), Is.EqualTo(before));
+            Assert.That(world.ResolveEncounter(false, false), Is.False);
+            Assert.That(PortableJourneySaves.GetAutosaveStatus(location).Healthy, Is.False, "A rejected action must not clear a real write failure.");
+
+            yield return Click(Title.LoadGameButton);
+            Assert.That(Title.Dialog.BodyText, Does.Contain("latest autosave failed"));
+            yield return Click(Title.Dialog.PrimaryButton);
+            yield return WaitScene(HomeScenePath);
+            Assert.That(AppRoot.Instance.World.Progress.Coins, Is.EqualTo(42));
+            Assert.That(AppRoot.Instance.World.Save(), Is.True, AppRoot.Instance.World.LastError);
+            Assert.That(PortableJourneySaves.GetAutosaveStatus(location).Healthy, Is.True);
+        }
+
         [UnityTest] public IEnumerator LoadSaveFileRestoresAnotherInstallationsProgressAfterConfirmation()
         {
             SeedLiveSave("Traveller","{\"version\":14,\"currentMapId\":\"verdant-reach\",\"coins\":777}");
