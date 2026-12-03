@@ -39,22 +39,19 @@ namespace Aevareth.Tests.PlayMode
 
         [UnityTest] public IEnumerator PendingNoticeWaitsUntilTrainerEncounterIsPresented()
         {
-            yield return OpenMap(legacyRoute: true);
+            yield return OpenMap();
             var screen = CurrentMapScreen();
             var map = screen.CurrentMap;
-            var trainer = map.Nodes.Single(n => n.Id == "sentinel");
-            CompleteRequirements(map, trainer, new System.Collections.Generic.HashSet<string>());
-            MoveFixtureToNode(map, trainer);
-            yield return ReloadExploration();
-            screen = CurrentMapScreen();
-            yield return ReachCourseLocation(trainer);
+            var trainer = PilotNode(map, "gameplay-trainer-001", NodeTrigger.Trainer);
+            yield return WalkToPilotActorAndTap(map, trainer);
             var dialogue = SceneComponent<StoryDialogueView>();
+            var encounter = AppRoot.Instance.World.Encounter;
+            Assert.That(encounter?.Node, Is.SameAs(trainer));
             var queue = typeof(WorldMapScreen).GetMethod("QueuePlatformerNotice", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
             queue.Invoke(screen, new object[] { "Journey", "A waiting notice." });
-            yield return FinishStorySection();
-            yield return WaitFor(() => dialogue.IsOpen && dialogue.CurrentText.Contains("LEVEL"),
-                "The trainer encounter must appear before any pending course notice.");
-            Assert.That(AppRoot.Instance.World.Encounter, Is.Not.Null);
+            yield return null;
+            Assert.That(dialogue.IsOpen && dialogue.CurrentText.Contains(encounter.Enemy.DisplayName), Is.True,
+                "A queued notice must leave the genuine trainer offer visible.");
             dialogue.OnCancel(new UnityEngine.EventSystems.BaseEventData(UnityEngine.EventSystems.EventSystem.current));
             yield return WaitFor(() => dialogue.IsOpen && dialogue.CurrentText == "A waiting notice.",
                 "Cancelling the encounter must show the pending course notice.");
@@ -62,29 +59,22 @@ namespace Aevareth.Tests.PlayMode
             yield return FinishStorySection();
         }
 
-        [UnityTest] public IEnumerator VerdantTrainerPresentsTheMatchingPortraitBeforeTheBattlePrompt()
+        [UnityTest] public IEnumerator VerdantTrainerPresentsItsAuthoredActorAndTheMatchingLeadInTheBattlePrompt()
         {
-            yield return OpenMap(legacyRoute: true);
+            yield return OpenMap();
             var map = CurrentMapScreen().CurrentMap;
-            var trainer = map.Nodes.Single(n => n.Id == "sentinel");
-            CompleteRequirements(map, trainer, new System.Collections.Generic.HashSet<string>());
-            MoveFixtureToNode(map, trainer);
-            yield return ReloadExploration();
-            yield return ReachCourseLocation(trainer);
+            var trainer = PilotNode(map, "gameplay-trainer-001", NodeTrigger.Trainer);
+            yield return WalkToPilotActorAndTap(map, trainer);
             var world = AppRoot.Instance.World;
             var dialogue = SceneComponent<StoryDialogueView>();
-            Assert.That(dialogue.IsOpen, Is.True, "The trainer's authored conversation must precede the encounter.");
+            var presentation = ActiveCampaignCourse().GetComponent<PlatformerStoryPresentation>();
+            Assert.That(presentation.TryGetVisibleBounds(map.Id, trainer.Id, out Bounds actor), Is.True);
+            Assert.That(actor.size.x, Is.GreaterThan(0f));
+            Assert.That(dialogue.IsOpen && dialogue.CurrentText.Contains(world.Encounter.Enemy.DisplayName), Is.True);
             var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
             var portrait = (UnityEngine.UI.Image)typeof(StoryDialogueView).GetField("_portrait", flags).GetValue(dialogue);
-            var speaker = (UnityEngine.UI.Text)typeof(StoryDialogueView).GetField("_speaker", flags).GetValue(dialogue);
-            Assert.That(speaker.text, Is.EqualTo("The Shrine Sentinel"));
-            Assert.That(portrait.sprite, Is.SameAs(trainer.Portrait));
             Assert.That(portrait.sprite, Is.Not.Null);
-            Assert.That(dialogue.CurrentText, Is.EqualTo(trainer.Dialogue));
-            yield return FinishStorySection();
-            yield return WaitFor(() => dialogue.IsOpen && dialogue.CurrentText.Contains(world.Encounter.Enemy.DisplayName),
-                "Acknowledging the trainer's dialogue must open the shared battle prompt.");
-            Assert.That(portrait.sprite, Is.SameAs(world.Encounter.Enemy.GetFrontForLevel(world.Encounter.Level)));
+            Assert.That(portrait.sprite, Is.SameAs(world.Encounter.Enemy.GetFrontForStage(world.Encounter.Stage)));
             Assert.That(world.Encounter.Node.Id, Is.EqualTo(trainer.Id));
             Assert.That(world.Progress.HasCompleted(map.Id, trainer.Id), Is.False);
         }
@@ -92,13 +82,12 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest] public IEnumerator TrainerIntroductionStillReturnsToExplorationWithoutCompletingTheEncounter()
         {
             yield return OpenMap(); var screen = CurrentMapScreen(); var map = screen.CurrentMap;
-            var trainer = map.Nodes.Single(n => n.Id == "sentinel");
+            var trainer = PilotNode(map, "gameplay-trainer-001", NodeTrigger.Trainer);
             string id = trainer.Id;
-            CompleteRequirements(map, trainer, new System.Collections.Generic.HashSet<string>());
-            MoveFixtureToNode(map, trainer); yield return ReloadExploration();
-            screen = CurrentMapScreen(); map = screen.CurrentMap; var world = AppRoot.Instance.World;
+            var world = AppRoot.Instance.World;
             int coins = world.Progress.Coins;
-            yield return ReachCourseLocation(trainer); Assert.That(world.Encounter, Is.Not.Null);
+            yield return WalkToPilotActorAndTap(map, trainer);
+            Assert.That(world.Encounter?.Node, Is.SameAs(trainer));
             _keyboard = InputSystem.AddDevice<Keyboard>();
             yield return PressCollectionKey(Key.Escape);
             Assert.That(world.Encounter, Is.Null); Assert.That(world.Progress.HasCompleted(map.Id, id), Is.False);
@@ -108,13 +97,10 @@ namespace Aevareth.Tests.PlayMode
 
         [UnityTest] public IEnumerator InterruptedTrainerIntroductionCanResume()
         {
-            yield return OpenMap(legacyRoute: true);
+            yield return OpenMap();
             var map = CurrentMapScreen().CurrentMap;
-            var trainer = map.Nodes.Single(n => n.Id == "sentinel");
-            CompleteRequirements(map, trainer, new System.Collections.Generic.HashSet<string>());
-            MoveFixtureToNode(map, trainer);
-            yield return ReloadExploration();
-            yield return ReachCourseLocation(trainer);
+            var trainer = PilotNode(map, "gameplay-trainer-001", NodeTrigger.Trainer);
+            yield return WalkToPilotActorAndTap(map, trainer);
             var screen = CurrentMapScreen();
             var encounter = AppRoot.Instance.World.Encounter;
             var dialogue = SceneComponent<StoryDialogueView>();
@@ -124,10 +110,11 @@ namespace Aevareth.Tests.PlayMode
             screen.enabled = true;
             yield return null;
             Assert.That(AppRoot.Instance.World.Encounter, Is.SameAs(encounter));
-            Assert.That(dialogue.IsOpen, Is.True, "An interrupted trainer conversation must be available again.");
-            yield return FinishStorySection();
             yield return WaitFor(() => dialogue.IsOpen && dialogue.CurrentText.Contains(encounter.Enemy.DisplayName),
-                "The resumed conversation must still lead to the battle prompt.");
+                "An interrupted trainer offer must still present the same opponent.");
+            yield return FinishStorySection();
+            yield return WaitForScene(BattlePath);
+            Assert.That(CurrentBattleScreen().State.EnemyMonster, Is.SameAs(encounter.Enemy));
         }
 
         private IEnumerator FinishStorySection()
