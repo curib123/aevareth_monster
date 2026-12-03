@@ -1040,15 +1040,24 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator HomeRestCardsPreserveInjuriesAndSelectionAcrossReload()
         {
-            File.WriteAllText(WorldPath, "{\"version\":7,\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":5}]}");
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":5}]," +
+                "\"capturedMonsterIds\":[\"aquafin\"],\"equippedMonsterIds\":[\"flampio\",\"aquafin\"]}");
             yield return LoadScene(HomePath);
-            var card = Object.FindObjectsByType<MonsterRestCard>().Single(item => item.Monster.Id == "flampio");
+            var card = CurrentHomeCard("flampio");
+            var session = AppRoot.Instance.World;
+            Assert.That(session.TrySetMonsterSleeping(card.Monster, true), Is.True, session.LastError);
+            yield return WaitFor(() => card.IsSleeping, "The injured companion's recovery card must update.");
+            yield return RevealCurrentHomeCard("aquafin");
+            yield return SelectCurrentHomeCardWithPointer("aquafin");
+            Assert.That(session.Progress.ActiveMonsterId, Is.EqualTo("aquafin"));
+            Assert.That(session.Progress.GetMonsterHp(card.Monster), Is.LessThan(session.Progress.GetMonsterStats(card.Monster).MaxHp));
+            yield return DestroyAppRoots();
+            yield return LoadScene(HomePath);
+            card = CurrentHomeCard("flampio");
+            session = AppRoot.Instance.World;
             Assert.That(card.IsSleeping, Is.True);
-            yield return Click(card.GetComponent<Button>());
-            Assert.That(AppRoot.Instance.World.Progress.GetMonsterHp(card.Monster), Is.LessThan(card.Monster.MaxHp));
-            yield return DestroyAppRoots(); yield return LoadScene(HomePath);
-            card = Object.FindAnyObjectByType<MonsterRestCard>();
-            Assert.That(card.IsSleeping, Is.True);
+            Assert.That(session.Progress.ActiveMonsterId, Is.EqualTo("aquafin"));
+            Assert.That(session.Progress.GetMonsterHp(card.Monster), Is.LessThan(session.Progress.GetMonsterStats(card.Monster).MaxHp));
             Assert.That(Object.FindAnyObjectByType<SanctuaryScreen>(), Is.Null);
         }
 
@@ -1109,8 +1118,11 @@ namespace Aevareth.Tests.PlayMode
         {
             string original = "{\"version\":9,\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":5}]}";
             File.WriteAllText(WorldPath, original); yield return LoadScene(HomePath);
-            var card = Object.FindAnyObjectByType<MonsterRestCard>();
-            _restoreBlockedWorldPath = () => { if (Directory.Exists(WorldPath)) Directory.Delete(WorldPath); File.WriteAllText(WorldPath, original); };
+            var card = CurrentHomeCard("flampio");
+            var session = AppRoot.Instance.World;
+            Assert.That(session.TrySetMonsterSleeping(card.Monster, true), Is.True, session.LastError);
+            string recoverySave = File.ReadAllText(WorldPath);
+            _restoreBlockedWorldPath = () => { if (Directory.Exists(WorldPath)) Directory.Delete(WorldPath); File.WriteAllText(WorldPath, recoverySave); };
             File.Delete(WorldPath); Directory.CreateDirectory(WorldPath);
             try
             {
@@ -1123,7 +1135,8 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(AppRoot.Instance.World.TryUpdateRecovery(), Is.True);
             yield return new WaitForSecondsRealtime(.35f);
             Assert.That(card.IsSleeping, Is.False);
-            Assert.That(new WorldSession(WorldPath).Progress.GetMonsterHp(card.Monster), Is.EqualTo(card.Monster.MaxHp));
+            var persisted = new WorldSession(WorldPath).Progress;
+            Assert.That(persisted.GetMonsterHp(card.Monster), Is.EqualTo(persisted.GetMonsterStats(card.Monster).MaxHp));
         }
 
         [UnityTest]
