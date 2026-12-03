@@ -86,7 +86,8 @@ namespace Aevareth.Adventure
         {
             var requirements = objective.Requirements;
             var alternatives = requirements?.Any ?? Array.Empty<ScenarioCondition>();
-            foreach (var condition in alternatives.Reverse().Concat(requirements?.All ?? Array.Empty<ScenarioCondition>()))
+            // The authored order guides players through the hunt. A reachable cache remains a fallback and a valid objective proof.
+            foreach (var condition in (requirements?.All ?? Array.Empty<ScenarioCondition>()).Concat(alternatives))
             {
                 if (condition.Kind == ScenarioConditionKind.DefeatedEncounter || condition.Kind == ScenarioConditionKind.ResolvedEncounter ||
                     condition.Kind == ScenarioConditionKind.OpenedTreasure || condition.Kind == ScenarioConditionKind.DiscoveredLocation)

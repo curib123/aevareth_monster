@@ -261,6 +261,9 @@ namespace Aevareth.Tests.EditMode
                         ? objective.Requirements.Any.Single(condition => condition.Kind == ScenarioConditionKind.OpenedTreasure)
                         : objective.PrimaryRequirement;
                     var step = map.Nodes.Single(node => node.Id == requirement.Key);
+                    if (objective.Requirements.Any.Length > 0)
+                        Assert.That(ExplorationGuidance.Destination(session, map)?.Id, Is.EqualTo(objective.PrimaryRequirement.Key),
+                            "The course guide points to the authored hunt before either choice has been completed.");
                     CompleteStep(step);
                     Assert.That(session.Progress.HasGameplayObjective(map.Id, objective.Id), Is.True, objective.Id);
                 }
