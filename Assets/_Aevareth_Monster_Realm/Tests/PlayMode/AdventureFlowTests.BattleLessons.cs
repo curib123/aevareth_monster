@@ -20,7 +20,7 @@ namespace Aevareth.Tests.PlayMode
     {
         // A cold batch Editor can spend about three minutes on its first World Map load.
         private const int LessonTimeoutMilliseconds = 480000;
-        private const string FirstLessonWild = "gameplay-wild-001";
+        private static string FirstLessonWild => GameBalance.Current.OpeningEnemyNodeId;
         private const string CaptureLessonWild = "gameplay-wild-002";
 
         private static JourneyProfile LessonProfile(string starter, HomeTutorialStatus battle, HomeTutorialStatus capture, bool items) =>
@@ -102,8 +102,18 @@ namespace Aevareth.Tests.PlayMode
             }
             Assert.That(state.IsOver, Is.True, "The guided battle finishes.");
             Assert.That(state.Victory && !state.Captured, Is.True, "Seed " + seed + " is a real first-battle victory under the normal rules.");
+            yield return WaitFor(() => screen.ResultPanelVisible && screen.ResultCommitted,
+                "The real victory must open its committed result and progression queue.", 60f);
             yield return FinishResultProgression();
-            yield return WaitFor(() => dialogue.IsOpen && screen.ResultPanelVisible, "The guide explains the saved rewards over the real result.", 60f);
+            float resultDeadline = Time.realtimeSinceStartup + 60f;
+            while (!(dialogue.IsOpen && screen.ResultPanelVisible) && Time.realtimeSinceStartup < resultDeadline)
+                yield return null;
+            Assert.That(dialogue.IsOpen && screen.ResultPanelVisible, Is.True,
+                $"The guide explains the saved rewards over the real result. Turns={state.TurnNumber} lesson={lesson.CurrentLesson} " +
+                $"running={lesson.IsRunning} holdsResult={lesson.HoldsResult} " +
+                $"saved={root.SavedProfile.BattleTutorial}/{root.SavedProfile.BattleTutorialStep} " +
+                $"dialogue={dialogue.IsOpen}/{dialogue.CoversInput} result={screen.ResultPanelVisible}/{screen.ResultCommitted} " +
+                $"progression={screen.ProgressionPlaying} animation={screen.IsPresentingAction}\n" + string.Join("\n", transcript));
             yield return ReadDialogue(dialogue, transcript);
 
             string all = string.Join("\n", transcript);
