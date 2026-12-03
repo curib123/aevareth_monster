@@ -484,14 +484,48 @@ namespace Aevareth.Tests.EditMode
                 {
                     var battle = new BattleState(monster, monster, false, 1, level, level, playerStage: stage, enemyStage: stage);
                     Assert.That(battle.PlayerStage, Is.EqualTo(stage), monster.Id);
-                    Assert.That(battle.PlayerMaxHp, Is.EqualTo(previous.MaxHp));
+                    var stats = MonsterStats.For(monster, level, stage: stage);
+                    Assert.That(battle.PlayerMaxHp, Is.EqualTo(stats.MaxHp));
+                    if (monster.EvolutionHpPercent == 0) Assert.That(stats.MaxHp, Is.EqualTo(previous.MaxHp));
+                    else if (stage > 1) Assert.That(stats.MaxHp, Is.GreaterThan(previous.MaxHp), monster.Id);
                     if (stage > 1) Assert.That(battle.PlayerDefence, Is.GreaterThan(previous.Defence), monster.Id);
                     if (stage == 3) Assert.That(battle.PlayerAttack, Is.GreaterThan(previous.Offence), monster.Id);
-                    previous = MonsterStats.For(monster, level, stage: stage);
+                    previous = stats;
                     TestContext.WriteLine(string.Format(CultureInfo.InvariantCulture, "{0},{1},{2},{3},{4},{5},{6},{7}",
                         index + 1, map.Id, monster.Id, level, stage, battle.PlayerMaxHp, battle.PlayerAttack, battle.PlayerDefence));
                 }
             }
+        }
+
+        [TestCase("leafkit", 4, 0, 0)]
+        [TestCase("cogwyrm", 0, 4, 0)]
+        [TestCase("glasswing", 0, 0, 4)]
+        public void AuthoredFamilyEvolutionBonusStacksWithSharedFormStats(string family, int hp, int defence, int critical)
+        {
+            var original = UnityEditor.AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
+                "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/" + family + ".asset");
+            Assert.That(original, Is.Not.Null);
+            var shared = UnityEngine.Object.Instantiate(original);
+            shared.EvolutionHpPercent = shared.EvolutionDefencePercent = shared.EvolutionCriticalPoints = 0;
+            int level = GameBalance.Current.EvolutionThree;
+            var points = new StatAllocation { Hp = 8, Offence = 5, Defence = 5, Critical = 5 };
+            try
+            {
+                for (int stage = 1; stage <= MonsterGrowth.MaxEvolutionStage && original.HasEvolutionStage(stage); stage++)
+                {
+                    var bonus = original.GetFamilyEvolutionBonus(stage);
+                    Assert.That(bonus, Is.EqualTo((hp * (stage - 1), defence * (stage - 1), critical * (stage - 1))));
+                    var standard = MonsterStats.For(shared, level, points, stage);
+                    var evolved = MonsterStats.For(original, level, points, stage);
+                    int hpBase = MonsterGrowth.ScaleMaxHp(original.MaxHp, level);
+                    int defenceBase = MonsterGrowth.ScaleAttack(original.Defence, level);
+                    Assert.That(evolved.MaxHp, Is.EqualTo(standard.MaxHp + (hpBase * bonus.HpPercent + 50) / 100));
+                    Assert.That(evolved.Defence, Is.EqualTo(standard.Defence + (defenceBase * bonus.DefencePercent + 50) / 100));
+                    Assert.That(evolved.Offence, Is.EqualTo(standard.Offence));
+                    Assert.That(evolved.CriticalChance, Is.EqualTo(standard.CriticalChance + bonus.CriticalPoints / 100f).Within(.0001f));
+                }
+            }
+            finally { UnityEngine.Object.DestroyImmediate(shared); }
         }
 
         private static BattleState CreateProjectedWin(MapDefinition map, MapNodeDefinition node, MonsterDefinition player, int level)

@@ -250,6 +250,9 @@ public static partial class BattleDomainChecks
         monster.MaxHp = Field("MaxHp", 60); monster.Attack = Field("Attack", 12); monster.Defence = Field("Defence", 6);
         monster.CritPercent = Field("CritPercent", 5); monster.Element = (MapElement)Field("Element"); monster.Kind = (MonsterKind)Field("Kind");
         monster.Passive = (PassiveKind)Field("Passive");
+        monster.EvolutionHpPercent = Field("EvolutionHpPercent");
+        monster.EvolutionDefencePercent = Field("EvolutionDefencePercent");
+        monster.EvolutionCriticalPoints = Field("EvolutionCriticalPoints");
         var levels = Regex.Match(text, "(?m)^  SkillUnlockLevels: ([0-9a-f]+)");
         monster.SkillUnlockLevels = levels.Success ? Enumerable.Range(0, levels.Groups[1].Value.Length / 8)
             .Select(i => BitConverter.ToInt32(Convert.FromHexString(levels.Groups[1].Value.Substring(i * 8, 8)), 0)).ToArray() : Array.Empty<int>();

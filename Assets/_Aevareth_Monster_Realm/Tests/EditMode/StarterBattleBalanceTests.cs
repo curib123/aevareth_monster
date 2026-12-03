@@ -199,6 +199,60 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
+        [Test]
+        public void AcceptedBattleKeepsOriginalStatsWhenItsFamilyGainsAnEvolutionBonus()
+        {
+            ValidationSession.RequireSafeStorage();
+            const string definitions = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/";
+            var released = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(definitions + "leafkit.asset");
+            var opponent = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(definitions + "bramblekin.asset");
+            Assert.That(released.EvolutionHpPercent, Is.GreaterThan(0));
+            var companion = UnityEngine.Object.Instantiate(released);
+            companion.EvolutionHpPercent = 0;
+            var map = UnityEngine.ScriptableObject.CreateInstance<MapDefinition>();
+            map.Id = "evolution-save-probe";
+            var challenge = new MapNodeDefinition { Id = "sparring", Trigger = NodeTrigger.Trainer,
+                TrainerMonster = opponent, StandaloneGameplay = true, Level = GameBalance.Current.EvolutionThree };
+            map.Nodes = new[] { challenge };
+            var monsters = new[] { companion, opponent };
+            string directory = Path.Combine(JourneySavePaths.DirectoryPath, "evolution-save-" + Path.GetRandomFileName());
+            Directory.CreateDirectory(directory);
+            string path = Path.Combine(directory, "world.json");
+            try
+            {
+                int experience = MonsterGrowth.ExperienceForLevel(GameBalance.Current.EvolutionThree);
+                File.WriteAllText(path, $"{{\"version\":{WorldSession.CurrentSaveVersion},\"monsterExperience\":[{{\"monsterId\":\"{companion.Id}\",\"experience\":{experience}}}]}}");
+                var session = new WorldSession(path);
+                Assert.That(session.TryEnterWorld(map), Is.True, session.LastError);
+                Assert.That(session.VisitNode(map, challenge.Id, 7), Is.EqualTo(NodeVisitResult.Battle), session.LastError);
+                var accepted = session.CreateBattle(companion.Id, monsters, 7);
+                Assert.That(accepted.PlayerStage, Is.GreaterThan(1));
+                string checkpoint = File.ReadAllText(path);
+
+                companion.EvolutionHpPercent = released.EvolutionHpPercent;
+                var loaded = new WorldSession(path);
+                Assert.That(loaded.Progress.GetMonsterStats(companion).MaxHp, Is.GreaterThan(accepted.PlayerMaxHp));
+                Assert.That(loaded.TryResumeItemBattle(new[] { map }, monsters, companion.Id), Is.True, loaded.LastError);
+                var resumed = loaded.CreateBattle(companion.Id, monsters, 7);
+                Assert.That(resumed.PlayerMaxHp, Is.EqualTo(accepted.PlayerMaxHp));
+                Assert.That(resumed.PlayerHp, Is.EqualTo(accepted.PlayerHp));
+                Assert.That(resumed.PlayerStage, Is.EqualTo(accepted.PlayerStage));
+                Assert.That(File.ReadAllText(path), Is.EqualTo(checkpoint));
+
+                Assert.That(loaded.TryBattleRetreat(resumed), Is.True, loaded.LastError);
+                Assert.That(loaded.VisitNode(map, challenge.Id, 7), Is.EqualTo(NodeVisitResult.Battle), loaded.LastError);
+                var fresh = loaded.CreateBattle(companion.Id, monsters, 7);
+                Assert.That(fresh.PlayerMaxHp, Is.EqualTo(loaded.Progress.GetMonsterStats(companion).MaxHp));
+                Assert.That(fresh.PlayerMaxHp, Is.GreaterThan(resumed.PlayerMaxHp));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(map);
+                UnityEngine.Object.DestroyImmediate(companion);
+                Directory.Delete(directory, true);
+            }
+        }
+
         [TestCase("gameplay-trainer-004", 85)]
         [TestCase("guardian", 90)]
         public void ClearpaneRequiredEncountersUseTheAuthoredOffenceAllowance(string nodeId, int offencePercent)

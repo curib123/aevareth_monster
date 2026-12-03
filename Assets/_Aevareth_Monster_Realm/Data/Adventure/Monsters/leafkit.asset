@@ -83,6 +83,9 @@ MonoBehaviour:
   Defence: 6
   CritPercent: 5
   Passive: 1
+  EvolutionHpPercent: 4
+  EvolutionDefencePercent: 0
+  EvolutionCriticalPoints: 0
   AcquisitionMethods: 0
   ShopPriceOverride: 0
   ShopPriceCurrency: 0

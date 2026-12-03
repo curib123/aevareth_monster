@@ -34,12 +34,15 @@ namespace Aevareth.Adventure
         {
             if (definition == null) throw new ArgumentNullException(nameof(definition));
             int form = definition.ResolveEvolutionStage(level, stage);
+            int hp = MonsterGrowth.ScaleMaxHp(definition.MaxHp, level);
             int offence = MonsterGrowth.ScaleAttack(definition.Attack, level);
             int defence = definition.Defence <= 0 ? 0 : MonsterGrowth.ScaleAttack(definition.Defence, level);
-            return new MonsterStats(AddPoints(MonsterGrowth.ScaleMaxHp(definition.MaxHp, level), allocation.Hp, 5),
+            var familyBonus = definition.GetFamilyEvolutionBonus(form);
+            int inheritedDefence = form >= 2 ? (form - 1) * FormBonus(defence, 6) : 0;
+            return new MonsterStats(AddPoints(hp, allocation.Hp, 5, PercentOf(hp, familyBonus.HpPercent)),
                 AddPoints(offence, allocation.Offence, 1, form >= 3 ? FormBonus(offence, 8) : 0),
-                AddPoints(defence, allocation.Defence, 1, form >= 2 ? (form - 1) * FormBonus(defence, 6) : 0),
-                definition.CritPercent * .01f + .005f * Math.Max(0, allocation.Critical));
+                AddPoints(defence, allocation.Defence, 1, inheritedDefence + PercentOf(defence, familyBonus.DefencePercent)),
+                definition.CritPercent * .01f + familyBonus.CriticalPoints * .01f + .005f * Math.Max(0, allocation.Critical));
         }
 
         internal static MonsterStats LegacyFor(MonsterDefinition definition,int level,StatAllocation allocation)
@@ -48,7 +51,8 @@ namespace Aevareth.Adventure
             return new MonsterStats(AddPoints(hp,allocation.Hp,5),AddPoints(attack,allocation.Offence,2),AddPoints(defence,allocation.Defence,2),definition.CritPercent*.01f+.005f*allocation.Critical);
         }
         private static int LegacyScale(int stat,int level,int percent)=>(int)Math.Min(int.MaxValue,(Math.Max(1L,stat)*(100+percent*(MonsterGrowth.ClampLevel(level)-1))+50)/100);
-        private static int FormBonus(int value, int percent) => Math.Max(1, (int)(((long)value * percent + 50) / 100));
+        private static int PercentOf(int value, int percent) => (int)(((long)value * percent + 50) / 100);
+        private static int FormBonus(int value, int percent) => Math.Max(1, PercentOf(value, percent));
         private static int AddPoints(int value,int points,int gain,int bonus=0)=>(int)Math.Min(int.MaxValue,Math.Max(0L,(long)value+(long)Math.Max(0,points)*gain+bonus));
     }
 

@@ -273,6 +273,13 @@ namespace Aevareth.UI
                 if (!form.Unlocked) _detailTitle.text = "Unknown form";
             }
             else _formLabel.text="Stage "+form.Stage+(divine?string.Empty:" · Unlocks at Lv. "+form.Level);
+            if (ShowsEvolution)
+            {
+                var familyBonus = _entry.Monster.GetFamilyEvolutionBonus(form.Stage);
+                if (familyBonus.HpPercent > 0) _formLabel.text += " ? +" + familyBonus.HpPercent + "% base max HP";
+                if (familyBonus.DefencePercent > 0) _formLabel.text += " ? +" + familyBonus.DefencePercent + "% base defence";
+                if (familyBonus.CriticalPoints > 0) _formLabel.text += " ? +" + familyBonus.CriticalPoints + " pts critical chance";
+            }
             bool showHabitat=overview&&form.Unlocked&&_monsterHabitatPanel!=null&&_monsterHabitat!=null&&!string.IsNullOrEmpty(_entry.HabitatSummary);
             if(_monsterHabitat!=null)_monsterHabitat.text=showHabitat?_entry.HabitatSummary:string.Empty;
             if(_monsterHabitatPanel!=null)_monsterHabitatPanel.gameObject.SetActive(showHabitat);

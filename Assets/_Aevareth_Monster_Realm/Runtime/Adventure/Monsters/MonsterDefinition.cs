@@ -76,6 +76,21 @@ namespace Aevareth.Adventure
         public int Defence = 6;
         public int CritPercent = 5;
         public PassiveKind Passive;
+        [Header("Evolution bonuses")]
+        [Tooltip("Percentage of level-scaled HP gained per additional form.")]
+        [Range(0, GameBalance.MaximumFamilyEvolutionBonusPerStage)] public int EvolutionHpPercent;
+        [Tooltip("Percentage of level-scaled defence gained per additional form.")]
+        [Range(0, GameBalance.MaximumFamilyEvolutionBonusPerStage)] public int EvolutionDefencePercent;
+        [Tooltip("Critical chance in percentage points gained per additional form.")]
+        [Range(0, GameBalance.MaximumFamilyEvolutionBonusPerStage)] public int EvolutionCriticalPoints;
+
+        public (int HpPercent, int DefencePercent, int CriticalPoints) GetFamilyEvolutionBonus(int stage)
+        {
+            int growth = Mathf.Clamp(stage, 1, MonsterGrowth.MaxEvolutionStage) - 1;
+            const int cap = GameBalance.MaximumFamilyEvolutionBonusPerStage;
+            return (growth * Mathf.Clamp(EvolutionHpPercent, 0, cap), growth * Mathf.Clamp(EvolutionDefencePercent, 0, cap),
+                growth * Mathf.Clamp(EvolutionCriticalPoints, 0, cap));
+        }
         [Header("Acquisition")]
         [Tooltip("Keeps the definition and saved identity for compatibility. Retired families are unavailable in active play.")]
         public bool IsRetired;

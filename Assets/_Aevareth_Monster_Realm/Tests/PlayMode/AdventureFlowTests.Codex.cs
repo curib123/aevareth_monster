@@ -18,6 +18,27 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
+
+        [UnityTest]
+        public IEnumerator SharedEvolutionViewExplainsLeafkitBonusBeforeTheFormUnlocks()
+        {
+            new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer", "leafkit", "Aelia", 21, JourneyOnboardingStage.Complete));
+            yield return LoadScene(HomePath);
+            var view = SceneComponent<MonsterCodexView>();
+            string savedWorld = File.ReadAllText(WorldPath), savedProfile = File.ReadAllText(ProfilePath);
+            yield return Click(FindButton("Companion Nameplate"));
+            Assert.That(view.IsDetailOpen, Is.True);
+            yield return Click(FindButton("Monster Evolution Tab"));
+            var label = FindText("CodexFormLabel");
+            Assert.That(label.text, Does.Contain("Stage 1").And.Not.Contain("base max HP"));
+            yield return Click(FindButton("CodexForm_2"));
+            Assert.That(label.text, Does.Contain("Stage 2").And.Contain("+4% base max HP"));
+            Assert.That(FindText("CodexDetailTitle").text, Is.EqualTo("Unknown form"));
+            Assert.That(FindImage("CodexMonsterArt").color, Is.EqualTo(Color.black));
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(savedWorld));
+            Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(savedProfile));
+        }
+
         private const int PublicCodexCount = 122;
         private Touchscreen _scrollTouch;
         private Component CodexView()=>SceneComponent<MonsterCodexView>();

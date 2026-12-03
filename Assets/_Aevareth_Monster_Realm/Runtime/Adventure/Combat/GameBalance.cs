@@ -65,6 +65,7 @@ namespace Aevareth.Adventure
                 return _current;
             }
         }
+        public const int MaximumFamilyEvolutionBonusPerStage = 5;
         public int HpGrowthPercent=4,AttackGrowthPercent=3;
         public float AllocationSoftCap=20,MaximumAllocationBonus=.65f,MaximumCriticalBonus=.20f;
         public float EnemyTrainingFraction=.85f;
