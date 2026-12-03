@@ -75,15 +75,17 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(owner.AuthoredSequence.EffectScale, Is.EqualTo(1f), skill.Id + " is unchanged");
             }
             Assert.That(SkillEffectScaleAuthoring.Scales.Values.Select(s => s.Cast).Distinct().Count(), Is.GreaterThan(2), "Casts use different sizes.");
-            Assert.That(SkillEffectScaleAuthoring.Scales.Values.Select(s => s.Persistent).Distinct().Count(), Is.GreaterThan(2), "Persistent effects use different sizes.");
+            var persistentScales = BattleSkills.All.SelectMany(skill => Prefab(skill.Id).GetComponentsInChildren<SkillPersistentArtwork>(true))
+                .Select(art => art.EffectScale).Distinct().ToArray();
+            Assert.That(persistentScales.Length, Is.GreaterThan(2), "Published persistent effects use different sizes.");
         }
 
-        [Test] public void GroveFocusIsSmallerThanTheOtherStatusEffects()
+        [Test] public void GrovebarkBulwarkUsesASmallerPersistentEffectThanTheShieldAndBind()
         {
-            var grove = SkillEffectScaleAuthoring.Scales["grass-grove-focus"];
-            Assert.That(grove.Persistent, Is.LessThan(1f));
-            Assert.That(grove.Persistent, Is.LessThan(SkillEffectScaleAuthoring.Scales["grass-root-aegis"].Persistent));
-            Assert.That(grove.Persistent, Is.LessThan(SkillEffectScaleAuthoring.Scales["grass-thornbind"].Persistent));
+            float grove = Prefab("grass-grovebark-bulwark").GetComponentInChildren<SkillPersistentArtwork>(true).EffectScale;
+            Assert.That(grove, Is.EqualTo(.65f).Within(.001f));
+            Assert.That(grove, Is.LessThan(Prefab("grass-root-aegis").GetComponentInChildren<SkillPersistentArtwork>(true).EffectScale));
+            Assert.That(grove, Is.LessThan(Prefab("grass-thornbind").GetComponentInChildren<SkillPersistentArtwork>(true).EffectScale));
         }
 
         [Test] public void EffectScaleResizesCastSpritesWithoutMovingThem()

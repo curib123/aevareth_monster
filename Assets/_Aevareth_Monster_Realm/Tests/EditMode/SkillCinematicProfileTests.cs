@@ -264,7 +264,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void EverySkillHasAnEditableDistinctProfileInsideStageBudgets()
         {
             var profiles = BattleSkills.All.Select(SkillCinematicProfiles.For).ToArray();
-            Assert.That(profiles.Select(p => p.DesignKey).Distinct().Count(), Is.EqualTo(8));
+            Assert.That(profiles.Select(p => p.DesignKey), Is.Unique);
             foreach (var profile in profiles)
                 for (int sample = 0; sample <= 100; sample++)
                 {

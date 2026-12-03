@@ -33,10 +33,11 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void AllStatusTemplatesAreFromTheEightCompletedSkills()
+        public void PublishedGrassBuffShieldAndDebuffHaveStatusTemplates()
         {
-            foreach(string id in new[]{"grass-grove-focus","grass-root-aegis","grass-thornbind"})
+            foreach(string id in new[]{"grass-grovebark-bulwark","grass-root-aegis","grass-thornbind"})
             {
+                Assert.That(BattleSkills.IsAvailable(id), Is.True, id);
                 var prefab=AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(
                     "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/"+id+".prefab");
                 Assert.That(prefab,Is.Not.Null,id);
@@ -46,7 +47,7 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
-        [TestCase("grass-vine-lash")]
+        [TestCase("electric-lightning-dash")]
         public void DemonstrationsReplaceOldDrawableOwnersAndHaveAuthoredDepthTracks(string id)
         {
             var owner = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(
