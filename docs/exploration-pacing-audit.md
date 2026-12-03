@@ -92,8 +92,8 @@ Everything that grows with depth stops growing, and nothing grows after the last
 | Difficulty tier | node tier + depth / 3, at most 5 | depth 9 (Champion) to 12 (trainers) |
 | Route steps | 3 + depth / 3, at most 10 | depth 21 |
 
-The four rotating challenges are bounded and do not compound with depth. After about depth 21 only the seeded choice of sites,
-species and challenge varies.
+Six rotating Champion conditions are bounded and do not compound with depth. The seeded choice of sites, species and conditions
+continues to vary after the authored growth caps. Reopened Champion challenges and mastery rewards have their own saved receipts.
 
 ## Opening-world progression
 
@@ -223,7 +223,7 @@ The map inventory includes locations beyond the playable main route.
 | 8 | Stormforge Reach | 5 | 5 | 1 / 1 |
 | 9 | Venomfen Marsh | 6 | 5 | 1 / 1 |
 | 10 | Steelcrest Citadel | 6 | 2 | 1 / 1 |
-| 11 | Clearpane Terraces | 6 | 2 | 1 / 1 |
+| 11 | Clearpane Terraces | 6 | 2 | 2 / 1 |
 | 12 | Sapphire Spires | 6 | 5 | 1 / 1 |
 | 13 | Neonvault Sanctum | 7 | 2 | 1 / 1 |
 | 14 | Dawnspire Sanctuary | 7 | 5 | 1 / 1 |
@@ -243,5 +243,7 @@ The 24 chapters contain 12 distinct sequences of requirement types. Each main ro
 a Guide. Every chapter has one named optional chest objective. Verdant has a hidden second chest, and
 chapters 6 through 24 have one hidden Divine capture objective each. The 19 alternate caches occupy the
 second or fifth main step. Several chapter pairs share every main requirement type in the same order.
+Clearpane also rewards a Glissel capture and victory in its optional sparring encounter. The proofs work in either order.
+Players still complete the Guardian to advance the chapter.
 Origin uses rotating objectives, six challenge rules and an independently saved convergence depth.
 The underlying source receipt is `Logs/BetaReadiness-20261202/improvement-world-objectives.csv`.

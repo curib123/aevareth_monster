@@ -694,3 +694,54 @@ Native testing advanced an offence-heavy party from 52 through 58, reopened at 5
 win paid no second mastery reward. Matched losing trials preserved their previous mastery counts. The Home Journal
 showed the recorded progress and kit reward without changing the save. Receipts are
 `improvement-origin-mastery-lifecycle.xml` and `improvement-origin-journal-and-accepted-shield.xml`.
+
+## Defence specialization across the campaign
+
+After 26 points invested in Defence, each of the next 20 points adds three defence. Further points add one. The bounded bonus
+adds up to 40 defence. The shared Growth card shows the next gain before spending. The authored `GameBalance` values apply to new
+player stats. The native checkpoint test reopened its earlier accepted battle with the exact original player and opponent stats.
+
+Unity replayed 1,056 battles through `BattleState` with authored teams from Verdant, Clearpane, Twinfold and Eclipse.
+The eight allocations used the same eligible skills for each of the 11 encounters, with two leads and seeds 7, 43 and 109.
+Parties started at full HP and charges or 75% of both, with fractional charges rounded down to at least one. They spent no
+items. The player policy chose from visible battle
+information, used legal moves and brought in a reserve when it needed a replacement or ran out of useful moves.
+
+| Allocation | Full wins | 75% wins | Median turns at 75% | Mean survivors at 75% |
+| --- | ---: | ---: | ---: | ---: |
+| Offence | 66 / 66 | 66 / 66 | 9 | 3.30 |
+| Defence | 61 / 66 | 56 / 66 | 17 | 2.62 |
+| Critical | 52 / 66 | 45 / 66 | 14 | 2.00 |
+| Balanced | 62 / 66 | 58 / 66 | 14 | 2.64 |
+| Support | 60 / 66 | 53 / 66 | 17 | 2.36 |
+| Status | 60 / 66 | 57 / 66 | 15 | 2.50 |
+| Control | 60 / 66 | 57 / 66 | 15.5 | 2.52 |
+| Hybrid | 65 / 66 | 62 / 66 | 12 | 2.85 |
+
+![Matched native training builds at two starting readiness levels](figures/campaign-build-readiness.png)
+
+In the matched before-and-after source runs, Defence rose from 47 to 56 wins at 75%, and from 60 to 61 at full readiness.
+At 75%, the nine extra wins came from Clearpane (two) and Eclipse (seven). Support gained one and Control gained two.
+Each build kept every earlier win at both readiness levels. A separate all-Defence allocation won 54 of 66 at full readiness
+and 47 of 66 at 75%. None of those 132 trials stalled.
+
+At 50% HP and charges, Offence won 65 of 66. Defence, Balanced and Hybrid each won the same Eclipse Guardian fight
+where Offence lost with Eclipsedrake leading at seed 7. At 35%, Offence won 60 of 66. Balanced won two Eclipse Guardian
+trials where Offence lost with Orblet leading, and Defence and Support won one Eclipse trainer trial where Offence lost.
+Offence still won more fights overall at both readiness levels. The lower readiness results use the production combat
+source and an asset reader in the offline .NET harness.
+
+Leafkit on seed 43 and Aquafin on seed 109 again completed all 24 chapters without a defeat. Their measured recovery totaled
+8,024 and 9,952 seconds, respectively. Three prepared Origin parties retained their five successive wins from depths 21
+or 52, and the mastery party reopened depth 59 after seven wins.
+
+Run the EditMode test `CampaignBalanceTests.MeasureMatchedCampaignTrainingBuilds` in an isolated native Editor to reproduce the figure:
+
+```sh
+python tools/tests/plot_campaign_build_readiness.py <editmode-results.xml> docs/figures/campaign-build-readiness.png
+```
+
+The native receipt is `Logs/BetaReadiness-20261202/improvement-defence-specialization-edit.xml`.
+The matched comparison and lower-readiness receipts are `improvement-controlled-role-source.csv`,
+`improvement-fixed-defence-thresholds.csv`, `improvement-final-defence-extremes.csv` and
+`improvement-barely-ready-role-source.csv` in the same directory.
