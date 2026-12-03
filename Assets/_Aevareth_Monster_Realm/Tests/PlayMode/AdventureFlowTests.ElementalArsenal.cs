@@ -13,7 +13,7 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
         [UnityTest]
-        public IEnumerator DeferredSupportCastsInTheSavedBattleAndPersistsWithTheAuthoredFallback()
+        public IEnumerator PublishedSupportCastsInTheSavedBattleAndPersistsItsAuthoredStatus()
         {
             const string id = "fire-kiln-heart";
             yield return OpenAuthoredSkillBattle("flampio", id, 100);
@@ -22,7 +22,9 @@ namespace Aevareth.Tests.PlayMode
             var skill = BattleSkills.Find(id);
             int slot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == id);
             var cinematic = SceneComponent<BattleCinematicPlayer>();
-            Assert.That(cinematic.Catalog.Find(id), Is.Null, "Visual production is explicitly deferred.");
+            var cast = cinematic.Catalog.Find(id);
+            Assert.That(cast, Is.Not.Null);
+            Assert.That(cast.AuthoredSequence, Is.Not.Null, "Kiln Heart uses its published presentation.");
             var caster = FindImage("Player Back Art");
             var target = FindImage("Enemy Front Art");
             Vector2 casterHome = caster.rectTransform.anchoredPosition, targetHome = target.rectTransform.anchoredPosition;
@@ -33,8 +35,9 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(battle.GetSkillUses(slot), Is.EqualTo(uses - 1));
             Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(skill.DurationHits));
             var status = screen.GetComponent<SkillStatusController>().Find(false, StatusKind.Empower);
-            Assert.That(status, Is.Not.Null, "The existing saved fallback presents the gameplay status.");
+            Assert.That(status, Is.Not.Null, "The confirmed ability presents its actual gameplay status.");
             Assert.That(status.SourceSkillId, Is.EqualTo(id));
+            Assert.That(status.Energy.StyleId, Is.EqualTo(id));
             Assert.That(Vector2.Distance(caster.rectTransform.anchoredPosition, casterHome), Is.LessThan(.1f));
             Assert.That(Vector2.Distance(target.rectTransform.anchoredPosition, targetHome), Is.LessThan(.1f));
 

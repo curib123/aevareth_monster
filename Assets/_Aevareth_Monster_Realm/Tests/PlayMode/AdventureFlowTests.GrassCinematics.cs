@@ -12,7 +12,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest] public IEnumerator LeafDartResolvesOnceThroughBattleControls()
             => VerifyGrassCinematic("leafkit", "grass-leaf-dart");
         [UnityTest] public IEnumerator SeedLanceResolvesOnceThroughBattleControls()
-            => VerifyGrassCinematic("bramblekin", "grass-seed-lance");
+            => VerifyGrassCinematic("leafkit", "grass-seed-lance");
 
         private IEnumerator VerifyGrassCinematic(string monsterId, string skillId)
         {

@@ -44,7 +44,8 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(FindButton("BattleRetreatButton", false).interactable, Is.False);
             }));
             var map = WorldMaps().Single(candidate => candidate.Element == MapElement.Grass);
-            yield return OpenFixtureBattle(map, map.Nodes.First(node => node.Trigger == NodeTrigger.Wild));
+            yield return OpenFixtureBattle(map, PilotNode(map, "gameplay-wild-001", NodeTrigger.Wild),
+                requireRegisteredCourse: true);
             Assert.That(playerDeployments, Is.EqualTo(1));
             Assert.That(enemyDeployments, Is.Zero, "Wild opponents do not arrive from a trainer prism.");
             var battle = CurrentBattleScreen().State;
