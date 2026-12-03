@@ -33,14 +33,27 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void EveryOtherSkillKeepsItsMonsterFullyVisible()
+        public void CasterVisibilityRecoversAfterAuthoredTransformationsAndCover()
         {
             var catalog = AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(ElementalSkillAssetBuilder.CatalogPath);
-            // Only the skills that turn the monster into, or behind, an effect may change its opacity.
-            foreach (var skill in BattleSkills.All.Where(s => s.Id != SkyfangBlitzAuthoring.Id && s.Id != MoonclawRendAuthoring.Id && s.Id != OrbitfallBreakerAuthoring.Id))
+            string[] transformations = { SkyfangBlitzAuthoring.Id, MoonclawRendAuthoring.Id, OrbitfallBreakerAuthoring.Id,
+                "light-radiant-lance-charge", "dark-wraithstep-slash", "dark-hexfang-bite", "dark-nightclaw-triple" };
+            foreach (var skill in BattleSkills.All)
             {
                 var score = catalog.Find(skill.Id)?.AuthoredSequence;
                 if (score == null) continue;
+                Assert.That(score.CasterOpacity.Evaluate(0), Is.EqualTo(1).Within(.001f), skill.Id);
+                Assert.That(score.CasterOpacity.Evaluate(1), Is.EqualTo(1).Within(.001f), skill.Id);
+                if (transformations.Contains(skill.Id))
+                {
+                    Assert.That(score.CasterOpacity.keys.Min(key => key.value), Is.LessThan(.4f), skill.Id);
+                    continue;
+                }
+                if (skill.Id == "grass-rootbind-crush")
+                {
+                    Assert.That(score.CasterOpacity.keys.Min(key => key.value), Is.EqualTo(.35f).Within(.001f), skill.Id);
+                    continue;
+                }
                 for (float t = 0; t <= 1.0001f; t += .05f)
                     Assert.That(score.CasterOpacity.Evaluate(t), Is.EqualTo(1).Within(.001f), skill.Id);
             }
