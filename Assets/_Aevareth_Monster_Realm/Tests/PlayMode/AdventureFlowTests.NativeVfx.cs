@@ -56,32 +56,51 @@ namespace Aevareth.Tests.PlayMode
             finally{(cast as System.IDisposable)?.Dispose();player.ResetPresentation();}
         }
 
-        [UnityTest] public IEnumerator NativeVfxReducedMotionFreezesTheAnimatedGlyphAndClearsEveryLayerOnTargetLoss()
+        [UnityTest]
+        public IEnumerator SavedCastReducedMotionSuppressesItsWakeAndClearsEveryLayerOnTargetLoss()
         {
             yield return OpenWildBattle(MapElement.Grass);
-            var player=SceneComponent<BattleCinematicPlayer>();player.Muted=true;player.ReducedMotion=true;
-            var caster=FindImage("Player Back Art");var target=FindImage("Enemy Front Art");
-            var cast=player.PlaySkill(BattleSkills.NativeLearnset(MapElement.Water)[0],caster,target,null,false,10,false);
-            SkillVfxLayer native=null;
+            var player = SceneComponent<BattleCinematicPlayer>();
+            player.Muted = true;
+            player.ReducedMotion = true;
+            var caster = FindImage("Player Back Art");
+            var target = FindImage("Enemy Front Art");
+            Vector2 original = caster.rectTransform.anchoredPosition;
+            var cast = player.PlaySkill(BattleSkills.Find("electric-lightning-dash"), caster, target, null, false, 10, false);
             try
             {
-                while(cast.MoveNext())
+                Assert.That(cast.MoveNext(), Is.True);
+                var active = NativeField<BattleSkillPresentation>(player, "_active");
+                var score = active.AuthoredSequence;
+                Assert.That(score.Trails, Is.Not.Empty);
+                var systems = score.Particles.Concat(score.ImpactParticles).Select(track => track.System)
+                    .Where(system => system != null).Distinct().ToArray();
+                bool sawWakeWindow = false;
+                do
                 {
-                    native=player.ActiveGraphic.GetComponentInParent<SkillVfxLayer>();Assert.That(native,Is.Not.Null);
-                    var glyph=native.transform.Find("Animated Cast Accent/Glyph");
-                    Assert.That(glyph.localScale,Is.EqualTo(Vector3.one));
-                    Assert.That(Quaternion.Angle(glyph.localRotation,Quaternion.identity),Is.LessThan(.01f));
-                    Assert.That(native.LiveParticles,Is.LessThanOrEqualTo(192));
-                    if(player.HasImpacted)break;
+                    sawWakeWindow |= score.Trails.Any(track => player.NormalizedTime >= track.Start && player.NormalizedTime < track.End);
+                    Assert.That(score.Trails.All(track => !track.Line.enabled && track.Line.positionCount == 0), Is.True);
+                    Assert.That(caster.rectTransform.anchoredPosition, Is.EqualTo(original));
+                    Assert.That(systems.Sum(system => system.particleCount), Is.LessThanOrEqualTo(192));
+                    if (player.HasImpacted) break;
                     yield return cast.Current;
-                }
-                target.gameObject.SetActive(false);Assert.That(cast.MoveNext(),Is.False);
-                Assert.That(native.LiveParticles,Is.Zero);
-                Assert.That(native.GetComponentsInChildren<TrailRenderer>(true).All(t=>t.positionCount==0),Is.True);
-                Assert.That(player.IsPlaying,Is.False);
+                } while (cast.MoveNext());
+                Assert.That(player.HasImpacted && sawWakeWindow, Is.True);
+                target.gameObject.SetActive(false);
+                Assert.That(cast.MoveNext(), Is.False);
+                Assert.That(systems.Sum(system => system.particleCount), Is.Zero);
+                Assert.That(score.Trails.All(track => !track.Line.enabled && track.Line.positionCount == 0), Is.True);
+                Assert.That(active.gameObject.activeSelf, Is.False);
+                Assert.That(player.IsPlaying, Is.False);
             }
-            finally{target.gameObject.SetActive(true);(cast as System.IDisposable)?.Dispose();player.ResetPresentation();}
+            finally
+            {
+                target.gameObject.SetActive(true);
+                (cast as System.IDisposable)?.Dispose();
+                player.ResetPresentation();
+            }
         }
+
         [UnityTest]
         public IEnumerator SavedSkillsReuseSamplingBuffersWithinTheParticleBudget()
         {
