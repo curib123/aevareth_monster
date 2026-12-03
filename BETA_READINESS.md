@@ -51,6 +51,12 @@ The evidence below records the revision and environment for each check.
   The saved course, boundary, objective and campaign checks passed 73/73, and 18 portrait camera captures show the arrival,
   retained passage and new east boundary in each course. All 355 prior map locations and 6,258 scene object IDs were retained.
   The source audit passed 1,037 authored battles. [Measured course pacing](docs/exploration-pacing-audit.md)
+- Unity audited all 25 Atlas-registered saved courses and recorded zero findings for serialized checkpoints, actors, objectives,
+  camera, controls and course bindings. It recorded 2,589 stable location IDs, including archived checkpoints. The per-world
+  receipts are in `Logs/BetaContinuation-20261203/world-audit/data/`. [Location inventory](docs/exploration-inventory.md)
+- A 44-case EditMode batch passed the current Atlas and climate coverage, unified Shop quantity controls at three portrait
+  sizes, the shared health panel, monster sizing saves and audio routing and import checks. See
+  `Logs/BetaContinuation-20261203/current-audio-and-ui/`.
 - All six trail courses passed native PlayMode walks from the old passage to a new chest using the platformer motor and the
   normal tap control. Each Atlas reopen restored the grounded chest checkpoint, and a repeat collection preserved the wallet.
   Five cases isolated the terrain walk from automatic encounters before restoring them for the tap. See

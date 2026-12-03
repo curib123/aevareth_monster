@@ -24,12 +24,12 @@ The saved-course audit checks physical availability separately.
 | Umbral Hollow | 206 | 44 | 19 | 1 | 8 |
 | Astral Reverie | 222 | 47 | 22 | 1 | 8 |
 | Dragonspire Aerie | 59 | 35 | 10 | 1 | 6 |
-| Mythveil Gardens | 59 | 37 | 9 | 1 | 5 |
-| Emberfrost Rift | 60 | 37 | 9 | 1 | 6 |
-| Prismtide Lagoon | 60 | 37 | 10 | 1 | 5 |
-| Stormroot Wilds | 60 | 36 | 10 | 1 | 6 |
-| Twinfold Confluence | 60 | 36 | 10 | 1 | 6 |
-| Psionic Crystal Nexus | 56 | 34 | 8 | 1 | 5 |
+| Mythveil Gardens | 61 | 37 | 10 | 1 | 6 |
+| Emberfrost Rift | 65 | 39 | 11 | 1 | 7 |
+| Prismtide Lagoon | 68 | 41 | 12 | 1 | 7 |
+| Stormroot Wilds | 73 | 44 | 13 | 1 | 8 |
+| Twinfold Confluence | 77 | 46 | 14 | 1 | 9 |
+| Psionic Crystal Nexus | 81 | 49 | 14 | 1 | 9 |
 | Eclipse Eternum | 85 | 51 | 15 | 1 | 10 |
 | Aevareth: Origin Realm | 44 | 28 | 6 | 1 | 4 |
-| **Total** | 2519 | 777 | 288 | 25 | 149 |
+| **Total** | 2589 | 816 | 306 | 25 | 162 |
