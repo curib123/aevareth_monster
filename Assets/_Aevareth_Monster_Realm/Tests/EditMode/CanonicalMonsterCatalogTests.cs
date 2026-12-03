@@ -62,7 +62,7 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
-        [Test] public void PublishedDivineFamiliesHaveThreeCanonicalFormsAndNoWildHabitats()
+        [Test] public void PublishedDivineFamiliesHaveThreeCanonicalFormsAndUseGatedHabitats()
         {
             var production = ElementalWorldContent.ReadProductionMonsters().ToDictionary(family => family.id);
             var divine = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "Data/Adventure/Monsters" })
@@ -110,8 +110,25 @@ namespace Aevareth.Tests.EditMode
             foreach (var map in maps)
             {
                 Assert.That(map.EncounterPool.All(monster => monster.Kind == MonsterKind.Wild), Is.True, map.Id);
-                Assert.That(map.Nodes.Where(node => node.Trigger == NodeTrigger.Wild).SelectMany(node => node.WildPool)
-                    .All(monster => monster.Kind == MonsterKind.Wild), Is.True, map.Id);
+                foreach (var node in map.Nodes.Where(node => node.Trigger == NodeTrigger.Wild))
+                {
+                    string location = map.Id + "/" + node.Id;
+                    bool divineHabitat = node.FixedMonster?.Kind == MonsterKind.Divine ||
+                        node.WildPool.Any(monster => monster.Kind == MonsterKind.Divine);
+                    if (divineHabitat)
+                    {
+                        Assert.That(node.RequiresCapture, Is.True, location);
+                        if (!node.PostgameGameplay && !node.EndlessGameplay)
+                            Assert.That(node.StandaloneGameplay && node.GameplayRequirements?.All.Any(requirement =>
+                                requirement.Kind == ScenarioConditionKind.DefeatedEncounter && requirement.Key == map.GuardianChallengeNodeId) == true,
+                                Is.True, location + " must require the local Guardian before appearing in the campaign.");
+                    }
+                    var expectedKind = divineHabitat ? MonsterKind.Divine : MonsterKind.Wild;
+                    Assert.That(node.WildPool.All(monster => monster.Kind == expectedKind && !monster.IsRetired), Is.True,
+                        location);
+                    if (node.FixedMonster != null)
+                        Assert.That(node.FixedMonster.Kind, Is.EqualTo(expectedKind), location);
+                }
             }
         }
 
