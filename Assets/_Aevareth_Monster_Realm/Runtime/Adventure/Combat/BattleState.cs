@@ -122,10 +122,10 @@ namespace Aevareth.Adventure
             EnemyStage = enemy.ResolveEvolutionStage(EnemyLevel, enemyStage);
             if (!isTrainer && !trustedCheckpoint && EnemyStage > enemy.GetEvolutionStage(EnemyLevel))
                 throw new ArgumentOutOfRangeException(nameof(enemyStage), "A wild form must be eligible at its encounter level.");
-            _player = new Fighter(player, playerStats ?? MonsterStats.For(player, PlayerLevel),_rules,PlayerStage);
+            _player = new Fighter(player, playerStats ?? MonsterStats.For(player, PlayerLevel, stage: PlayerStage),_rules,PlayerStage);
             Strategy=strategy;DifficultyTier=Math.Max(0,Math.Min(5,difficultyTier));
             CaptureResistance=float.IsNaN(captureResistance)||float.IsInfinity(captureResistance)?1:Math.Max(0,Math.Min(3,captureResistance));
-            _enemy = new Fighter(enemy, enemyStats??MonsterStats.For(enemy,EnemyLevel),_rules,EnemyStage);
+            _enemy = new Fighter(enemy, enemyStats??MonsterStats.For(enemy,EnemyLevel, stage: EnemyStage),_rules,EnemyStage);
             if (_player.Stats.MaxHp <= 0 || _player.Stats.Offence <= 0)
                 throw new ArgumentException("Battle stats need positive health and offence.", nameof(playerStats));
             if (currentHp.HasValue)

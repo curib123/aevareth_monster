@@ -128,8 +128,8 @@ namespace Aevareth.Adventure
             FinalStage = StageForLevel(FinalLevel);
             InitialStage = cappedEvolution ? pendingStages[0] - 1 : StageForLevel(BeforeLevel);
             BeforePortrait = monster.GetFrontForStage(InitialStage); AfterPortrait = monster.GetFrontForStage(FinalStage);
-            BeforeStats = MonsterStats.For(monster, BeforeLevel, allocation);
-            AfterStats = MonsterStats.For(monster, FinalLevel, allocation);
+            BeforeStats = MonsterStats.For(monster, BeforeLevel, allocation, InitialStage);
+            AfterStats = MonsterStats.For(monster, FinalLevel, allocation, FinalStage);
             int forms = Math.Max(1, monster.EvolutionFront?.Length ?? 1);
             PointsEarned = MonsterGrowth.PointBudget(FinalLevel, forms) - MonsterGrowth.PointBudget(BeforeLevel, forms);
             FreeStatPoints = Math.Max(0, MonsterGrowth.PointBudget(FinalLevel, forms) - allocation.Total);
@@ -143,17 +143,18 @@ namespace Aevareth.Adventure
             for (int level = BeforeLevel + 1; level <= FinalLevel; level++)
             {
                 var unlocked = new List<BattleSkill>();
-                MonsterStats stats = MonsterStats.For(monster, level, allocation);
+                int stage = StageForLevel(level), beforeStage = StageForLevel(level - 1);
+                MonsterStats stats = MonsterStats.For(monster, level, allocation, stage);
+                MonsterStats beforeStats = MonsterStats.For(monster, level - 1, allocation, beforeStage);
                 foreach (BattleSkill skill in skills)
                     if (!notified.Contains(skill.Id) && SkillLearning.Eligible(skill, monster, level, stats))
                     { unlocked.Add(skill); notified.Add(skill.Id); }
                 int points = MonsterGrowth.PointBudget(level, forms) - MonsterGrowth.PointBudget(level - 1, forms);
-                levels.Add(new ProgressionLevelStep(level - 1, level, MonsterStats.For(monster, level - 1, allocation),
+                levels.Add(new ProgressionLevelStep(level - 1, level, beforeStats,
                     stats, points, unlocked.AsReadOnly()));
-                int stage = StageForLevel(level), beforeStage = StageForLevel(level - 1);
                 if (stage > beforeStage && (pendingStages == null || pendingStages.Contains(stage)))
                     evolutions.Add(new ProgressionEvolutionStep(beforeStage, stage, level, monster.GetFrontForStage(beforeStage),
-                        monster.GetFrontForStage(stage), MonsterStats.For(monster, level - 1, allocation), stats));
+                        monster.GetFrontForStage(stage), beforeStats, stats));
             }
             Levels = levels.AsReadOnly(); Evolutions = evolutions.AsReadOnly();
 

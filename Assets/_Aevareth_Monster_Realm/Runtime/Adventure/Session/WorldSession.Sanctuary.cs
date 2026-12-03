@@ -48,7 +48,7 @@ namespace Aevareth.Adventure
             var pending=new BattleState(monster, Encounter.Enemy, Encounter.IsTrainer, seed,
                 assigned.GetMonsterLevel(monster.Id), Encounter.Level, assigned.GetMonsterHp(monster),
                 assigned.GetMonsterStats(monster), assigned.GetEquippedSkills(monster), assigned.GetBattleSkillUses(monster), SkillLearning.Seed(seed, Encounter.Enemy.Id),
-                EncounterEnemyStats(Encounter.Enemy,Encounter.Level,strategy,difficulty),
+                EncounterEnemyStats(Encounter.Enemy,Encounter.Level,strategy,difficulty,Encounter.Stage),
                 strategy,difficulty,Encounter.Node.CaptureResistance,inventoryCaptureOnly:true,
                 playerStage:assigned.GetMonsterStage(monster),enemyStage:Encounter.Stage);
             var party = new List<BattlePartyMember>();
@@ -65,11 +65,12 @@ namespace Aevareth.Adventure
                 for (int i = 0; i < trainerTeam.Length; i++)
                 {
                     var member = trainerTeam[i];
+                    int stage = member.Monster.ResolveEvolutionStage(member.Level, member.Stage);
                     int skillSeed = i == 0 ? pending.EnemySkillSeed : TrainerMemberSeed(seed, member.Monster.Id, i);
                     enemies.Add(new BattleEnemyMember(member.Monster, member.Level,
-                        EncounterEnemyStats(member.Monster, member.Level, strategy, difficulty, reserve: i > 0),
+                        EncounterEnemyStats(member.Monster, member.Level, strategy, difficulty, stage, reserve: i > 0),
                         skillSeed, strategy, pending.DifficultyTier,
-                        stage:member.Monster.ResolveEvolutionStage(member.Level, member.Stage)));
+                        stage:stage));
                 }
                 pending.ConfigureTrainerTeam(enemies);
             }

@@ -49,7 +49,7 @@ namespace Aevareth.Adventure
         public MonsterStats GetMonsterStats(MonsterDefinition monster)
         {
             if (monster == null) throw new ArgumentNullException(nameof(monster));
-            return MonsterStats.For(monster, GetMonsterLevel(monster.Id), GetAllocation(monster.Id));
+            return MonsterStats.For(monster, GetMonsterLevel(monster.Id), GetAllocation(monster.Id), GetMonsterStage(monster));
         }
 
         public int GetFreeStatPoints(MonsterDefinition monster) =>

@@ -1383,8 +1383,10 @@ namespace Aevareth.UI
             int previousLevel = MonsterGrowth.LevelFromExperience(previousExperience);
             int level = MonsterGrowth.LevelFromExperience(newExperience);
             StatAllocation allocation = _world != null ? _world.Progress.GetAllocation(player.Id) : default;
-            MonsterStats current = MonsterStats.For(player, level, allocation);
-            MonsterStats previous = MonsterStats.For(player, previousLevel, allocation);
+            MonsterStats current = StatsForLevel(level);
+            MonsterStats previous = StatsForLevel(previousLevel);
+            MonsterStats StatsForLevel(int atLevel) =>
+                MonsterStats.For(player, atLevel, allocation, _world?.Progress.GetMonsterStage(player, atLevel) ?? 0);
             int hp = current.MaxHp;
             int attack = current.Offence;
             string name = string.IsNullOrWhiteSpace(player.DisplayName) ? player.Id : player.DisplayName;

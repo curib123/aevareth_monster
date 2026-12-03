@@ -416,9 +416,9 @@ namespace Aevareth.Adventure
         }
         public int RepeatCoins(bool trainer,bool boss)=>boss?RepeatBossCoins:trainer?RepeatTrainerCoins:RepeatWildCoins;
         public MonsterStats EnemyStats(MapDefinition map, MapNodeDefinition node, MonsterDefinition monster, int level,
-            EnemyStrategy? strategy = null, int? difficulty = null)
+            EnemyStrategy? strategy = null, int? difficulty = null, int stage = 0)
         {
-            var stats = EnemyStats(monster, level, strategy ?? node.Strategy, difficulty ?? node.DifficultyTier);
+            var stats = EnemyStats(monster, level, strategy ?? node.Strategy, difficulty ?? node.DifficultyTier, stage);
             if (map.Id == OpeningEnemyMapId && node.Id == OpeningEnemyNodeId && node.Trigger == NodeTrigger.Wild &&
                 !node.RequiresCapture && (strategy ?? node.Strategy) == EnemyStrategy.Balanced && (difficulty ?? node.DifficultyTier) == 0)
             {
@@ -451,10 +451,10 @@ namespace Aevareth.Adventure
             Math.Max(1, ScalePercent(stats.Offence, EndlessChampionReserveStatPercent)),
             ScalePercent(stats.Defence, EndlessChampionReserveStatPercent), stats.CriticalChance);
 
-        public MonsterStats EnemyStats(MonsterDefinition monster,int level,EnemyStrategy strategy,int tier)
+        public MonsterStats EnemyStats(MonsterDefinition monster,int level,EnemyStrategy strategy,int tier,int stage=0)
         {
             int budget=(int)Math.Round(MonsterGrowth.PointBudget(level,Math.Max(1,monster.EvolutionFront?.Length??1))*Math.Min(1.25,EnemyTrainingFraction+Math.Max(0,Math.Min(5,tier))*.04));
-            return MonsterStats.For(monster,level,EnemyAllocation(budget,strategy));
+            return MonsterStats.For(monster,level,EnemyAllocation(budget,strategy),stage);
         }
 
         internal static StatAllocation EnemyAllocation(int budget, EnemyStrategy strategy)

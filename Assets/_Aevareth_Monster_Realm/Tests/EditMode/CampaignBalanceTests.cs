@@ -468,11 +468,15 @@ namespace Aevareth.Tests.EditMode
                 var map = maps[index];
                 var monster = map.EncounterPool.First(family => family != null && !family.IsRetired &&
                     family.Kind == MonsterKind.Wild && family.HasEvolutionStage(MonsterGrowth.MaxEvolutionStage));
-                var stats = MonsterStats.For(monster, level);
+                var previous = MonsterStats.For(monster, level, stage: 1);
                 for (int stage = 1; stage <= MonsterGrowth.MaxEvolutionStage; stage++)
                 {
-                    var battle = new BattleState(monster, monster, false, 1, level, level, playerStats: stats, playerStage: stage);
+                    var battle = new BattleState(monster, monster, false, 1, level, level, playerStage: stage, enemyStage: stage);
                     Assert.That(battle.PlayerStage, Is.EqualTo(stage), monster.Id);
+                    Assert.That(battle.PlayerMaxHp, Is.EqualTo(previous.MaxHp));
+                    if (stage > 1) Assert.That(battle.PlayerDefence, Is.GreaterThan(previous.Defence), monster.Id);
+                    if (stage == 3) Assert.That(battle.PlayerAttack, Is.GreaterThan(previous.Offence), monster.Id);
+                    previous = MonsterStats.For(monster, level, stage: stage);
                     TestContext.WriteLine(string.Format(CultureInfo.InvariantCulture, "{0},{1},{2},{3},{4},{5},{6},{7}",
                         index + 1, map.Id, monster.Id, level, stage, battle.PlayerMaxHp, battle.PlayerAttack, battle.PlayerDefence));
                 }

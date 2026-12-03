@@ -279,11 +279,13 @@ namespace Aevareth.UI
             _detailBody.text=!form.Unlocked?"Reach Lv. "+form.Level+" with this companion to reveal this evolution.":PassiveRules.Description(_entry.Monster.Passive)+
                 (showHabitat||string.IsNullOrEmpty(_entry.HabitatSummary)?string.Empty:"\nHabitat: "+_entry.HabitatSummary+".");
             _detailBody.text+="\n\n"+ElementMatchupText.ForElement(_entry.Monster.Element);
-            MonsterStats stats=_entry.Owned?_entry.CompanionStats:MonsterStats.For(_entry.Monster,form.Level);
+            bool currentForm = _entry.Owned && form.Stage == _entry.CompanionStage;
+            MonsterStats stats = currentForm ? _entry.CompanionStats : MonsterStats.For(_entry.Monster, form.Level, stage: form.Stage);
             if(_stats!=null&&!_entry.Owned)_stats.text="REFERENCE \u00b7 Lv. "+form.Level+" \u00b7 Untrained";
             ShowStatGrid(stats);
             if(_statsGrid!=null)_statsGrid.gameObject.SetActive(overview);
             if(_monsterGrowthPoints!=null)_monsterGrowthPoints.text=_entry.Owned&&_monsterSession!=null?_monsterSession.Progress.GetFreeStatPoints(_entry.Monster)+(_monsterCompactGrowthPoints?string.Empty:" points available"):"Bond to train";
+            if (_entry.Owned) stats = _entry.CompanionStats;
             string[] values={stats.Offence.ToString(),stats.Defence.ToString(),stats.MaxHp.ToString(),(stats.CriticalChance*100f).ToString("0.#")+"%"};
             int free=_entry.Owned&&_monsterSession!=null?_monsterSession.Progress.GetFreeStatPoints(_entry.Monster):0;
             for(int i=0;i<_monsterGrowthValues.Length&&i<values.Length;i++)if(_monsterGrowthValues[i]!=null)_monsterGrowthValues[i].text=values[i];

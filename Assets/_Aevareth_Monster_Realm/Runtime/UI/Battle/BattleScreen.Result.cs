@@ -210,7 +210,7 @@ namespace Aevareth.UI
             if (_world == null || monster == null) return;
             var progress = _world.Progress;
             int level = animatedLevel ?? progress.GetMonsterLevel(monster.Id);
-            MonsterStats stats = MonsterStats.For(monster, level, progress.GetAllocation(monster.Id));
+            MonsterStats stats = MonsterStats.For(monster, level, progress.GetAllocation(monster.Id), progress.GetMonsterStage(monster, level));
             int points = progress.GetFreeStatPoints(monster, level);
             string[] values = { stats.Offence.ToString(), stats.Defence.ToString(), stats.MaxHp.ToString(),
                 (stats.CriticalChance * 100f).ToString("0.#") + "%" };

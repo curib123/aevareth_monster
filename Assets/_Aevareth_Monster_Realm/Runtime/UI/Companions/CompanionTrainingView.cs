@@ -400,7 +400,7 @@ namespace Aevareth.UI
                 case MonsterStat.Hp:next.Hp=(int)Math.Min(int.MaxValue,(long)next.Hp+1);break;
                 case MonsterStat.Critical:next.Critical=(int)Math.Min(int.MaxValue,(long)next.Critical+1);break;
             }
-            var before=progress.GetMonsterStats(_monster);var after=MonsterStats.For(_monster,level,next);
+            var before=progress.GetMonsterStats(_monster);var after=MonsterStats.For(_monster,level,next,progress.GetMonsterStage(_monster));
             if(stat==MonsterStat.Critical)
             {
                 float points=(after.CriticalChance-before.CriticalChance)*100f;
