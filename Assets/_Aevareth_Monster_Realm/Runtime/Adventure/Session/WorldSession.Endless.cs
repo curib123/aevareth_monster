@@ -192,8 +192,14 @@ namespace Aevareth.Adventure
             EndlessChallengeKind.None : EndlessChallenge.For(EncounterDepth(map,node),
                 SkillLearning.Seed(EndlessRunSeed(map),map.Id+"/challenge"), teamFormations: node.Trigger == NodeTrigger.Boss);
 
-        public string GetEndlessChallengeDescription(MapDefinition map,MapNodeDefinition node) =>
-            map==null||node==null?string.Empty:EndlessChallenge.Description(EncounterChallenge(map,node));
+        public string GetEndlessChallengeDescription(MapDefinition map, MapNodeDefinition node)
+        {
+            if (map == null || node == null || !IsEndlessSlot(map, node)) return string.Empty;
+            var accepted = Progress.PendingItemBattle;
+            var challenge = accepted?.state != null && accepted.mapId == map.Id && accepted.nodeId == node.Id
+                ? (EndlessChallengeKind)accepted.state.endlessChallenge : EncounterChallenge(map, node);
+            return EndlessChallenge.Description(challenge);
+        }
 
         private MonsterStats EncounterEnemyStats(MonsterDefinition monster, int level, EnemyStrategy strategy, int difficulty, int stage, bool reserve = false)
         {

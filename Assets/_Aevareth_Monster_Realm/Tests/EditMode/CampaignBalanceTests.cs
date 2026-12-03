@@ -146,7 +146,15 @@ namespace Aevareth.Tests.EditMode
 
         [TestCase(false)]
         [TestCase(true)]
-        public void SampleOriginChampionChallengeAtRepresentativeDepths(bool mixed)
+        public void SampleOriginChampionChallengeAtRepresentativeDepths(bool mixed) =>
+            SampleOriginChampion(mixed, observedOnly: false);
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void SampleOriginChampionUsingObservedCombat(bool mixed) =>
+            SampleOriginChampion(mixed, observedOnly: true);
+
+        private static void SampleOriginChampion(bool mixed, bool observedOnly)
         {
             Assert.That(JourneySavePaths.IsTestSession, Is.True, "Use a closed batch Editor with AEVARETH_TEST_SESSION.");
             var catalog = RealmAdventureCatalog.Load();
@@ -164,11 +172,12 @@ namespace Aevareth.Tests.EditMode
             Assert.That(party, Has.Length.EqualTo(4));
             if (mixed) Assert.That(party.Select(monster => monster.Element), Is.Unique);
             var roster = origin.EncounterPool.Concat(origin.PostgameRoster).Concat(party).Distinct().ToArray();
-            var pick = OriginVisibleMove();
+            var pick = OriginVisibleMove(observedOnly);
             var rules = GameBalance.Current;
             string directory = Path.Combine(JourneySavePaths.DirectoryPath, "origin-audit-" + Path.GetRandomFileName());
             Directory.CreateDirectory(directory);
             string profile = mixed ? "mixed" : "eclipse";
+            if (observedOnly) profile += "-observed";
             TestContext.WriteLine($"Origin Champion: {profile} party ({string.Join(", ", party.Select(monster => monster.Id))}), allocated stats, full HP/uses, no items, skill-card and party actions only. " +
                 "The first generated offer, encounter and outcome are read from production WorldSession. This does not replay the earlier convergences.");
             TestContext.WriteLine("depth,seed,party_level,enemy_count,enemy_min_level,enemy_max_level,band_min,band_max,difficulty,hp,route_budget,turns,won,coins,crystals,profile");
@@ -187,7 +196,9 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(session.TryBeginPlatformerTravel(origin, boss.Id), Is.True, session.LastError);
                     Assert.That(session.ArriveAtNode(), Is.True, session.LastError);
                     Assert.That(session.VisitNode(origin, boss.Id, seed), Is.EqualTo(NodeVisitResult.Battle), session.LastError);
+                    string quotedChallenge = session.GetEndlessChallengeDescription(origin, boss);
                     var battle = session.CreateBattle(party[0].Id, roster, seed);
+                    Assert.That(quotedChallenge, Is.EqualTo(EndlessChallenge.Description(battle.Challenge)));
                     Assert.That(battle.PlayerPartyCount, Is.EqualTo(party.Length));
                     Assert.That(battle.PlayerLevel, Is.EqualTo(level));
                     var enemies = Enumerable.Range(0, battle.EnemyTeamCount).Select(battle.GetEnemyTeamMember).ToArray();
@@ -213,10 +224,10 @@ namespace Aevareth.Tests.EditMode
             finally { Directory.Delete(directory, true); }
         }
 
-        private static Func<BattleState, PassiveKind, PassiveKind, int> OriginVisibleMove()
+        private static Func<BattleState, PassiveKind, PassiveKind, int> OriginVisibleMove(bool observedOnly = false)
         {
             var choose = typeof(CommerceValidationBuild).Assembly.GetType("Aevareth.Editor.RealmBalanceAudit")
-                ?.GetMethod("ChooseVisibleMove", BindingFlags.Static | BindingFlags.NonPublic);
+                ?.GetMethod(observedOnly ? "ChoosePlayerObservableMove" : "ChooseVisibleMove", BindingFlags.Static | BindingFlags.NonPublic);
             Assert.That(choose, Is.Not.Null);
             return (Func<BattleState, PassiveKind, PassiveKind, int>)choose.CreateDelegate(typeof(Func<BattleState, PassiveKind, PassiveKind, int>));
         }

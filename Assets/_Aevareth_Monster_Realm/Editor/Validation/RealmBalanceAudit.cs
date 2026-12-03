@@ -233,13 +233,20 @@ namespace Aevareth.Editor
         internal static int ChooseVisibleMove(BattleState battle, PassiveKind playerPassive, PassiveKind enemyPassive) =>
             ScoreMoves(battle, playerPassive, enemyPassive, includeBasicStrike: false);
 
-        private static int ScoreMoves(BattleState battle, PassiveKind playerPassive, PassiveKind enemyPassive, bool includeBasicStrike)
+        internal static int ChoosePlayerObservableMove(BattleState battle, PassiveKind playerPassive, PassiveKind enemyPassive) =>
+            ScoreMoves(battle, playerPassive, enemyPassive, includeBasicStrike: false, useObservedDamage: true);
+
+        private static int ScoreMoves(BattleState battle, PassiveKind playerPassive, PassiveKind enemyPassive,
+            bool includeBasicStrike, bool useObservedDamage = false)
         {
             int best = -1, bestDamage = 1;
-            int basic = Math.Max(1, battle.PlayerAttack - battle.EnemyDefence / 2);
-            double bestScore = includeBasicStrike ? Math.Max(0, basic - battle.EnemyShield) +
-                Math.Min(basic, battle.EnemyShield) * .75 : double.NegativeInfinity;
-            int incoming = PredictedIntentDamage(battle, playerPassive, enemyPassive);
+            double bestScore = double.NegativeInfinity;
+            if (includeBasicStrike)
+            {
+                int basic = Math.Max(1, battle.PlayerAttack - battle.EnemyDefence / 2);
+                bestScore = Math.Max(0, basic - battle.EnemyShield) + Math.Min(basic, battle.EnemyShield) * .75;
+            }
+            int incoming = useObservedDamage ? ObservedThreat(battle) : PredictedIntentDamage(battle, playerPassive, enemyPassive);
             for(int i=0;i<battle.Skills.Count;i++)if(battle.CanUseSkill(i))bestDamage=Math.Max(bestDamage,Math.Max(0,battle.PreviewSkillDamage(i)-battle.EnemyShield));
             int estimatedRounds=Math.Min(5,Math.Max(1,(int)Math.Ceiling(battle.EnemyHp/(double)bestDamage)));
             for(int i=0;i<battle.Skills.Count;i++)
@@ -261,13 +268,23 @@ namespace Aevareth.Editor
                     else if(skill.Status==StatusKind.Weaken)score+=incoming*.25*Math.Min(2,estimatedRounds);
                     else if(skill.Status==StatusKind.Empower)score+=bestDamage*.30*Math.Max(0,Math.Min(2,estimatedRounds-1));
                     else if(skill.Status==StatusKind.Focus)score+=bestDamage*.075*Math.Max(0,Math.Min(2,estimatedRounds-1));
-                    else if(skill.Status==StatusKind.Sunder)score+=battle.EnemyDefence*.125*Math.Min(2,estimatedRounds);
+                    else if(skill.Status==StatusKind.Sunder)score+=(useObservedDamage ? bestDamage : battle.EnemyDefence)*.125*Math.Min(2,estimatedRounds);
                     else if(skill.Status==StatusKind.Guard&&battle.PlayerHp<incoming*3)score+=battle.PlayerDefence*.25*Math.Min(2,estimatedRounds);
                 }
                 if(score>bestScore){bestScore=score;best=i;}
             }
             // Neutral basic strikes preserve finite uses only when no legal move offers more useful effect.
             return best;
+        }
+
+        private static int ObservedThreat(BattleState battle)
+        {
+            // Start with an HP-relative estimate. Later turns can use the damage and absorption the battle just displayed.
+            int damage = Math.Max(1, battle.PlayerMaxHp / 5);
+            if (battle.LastEnemyActed && battle.LastEnemyDamage + battle.LastEnemyShieldAbsorbed > 0)
+                damage = battle.LastEnemyDamage + battle.LastEnemyShieldAbsorbed;
+            int poison = battle.GetStatusTurns(false, StatusKind.Poison) > 0 ? Math.Max(1, battle.PlayerMaxHp / 20) : 0;
+            return Math.Max(0, damage - battle.PlayerShield) + poison;
         }
 
         private static int PredictedIntentDamage(BattleState battle,PassiveKind playerPassive,PassiveKind enemyPassive)

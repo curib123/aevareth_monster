@@ -478,7 +478,12 @@ reopened at depth 22 after 75 seconds of simulated recovery. It fell to Assault 
 
 Regenerate the current campaign, Origin and starter figures from this receipt with
 `python tools/tests/plot_campaign_balance.py Logs/BetaReadiness-20261202/improvement-followup-edit.xml --starter-xml Logs/BetaReadiness-20261202/improvement-followup-edit.xml --output docs/figures`.
-The simulation chooses equipped cards but still reads concealed enemy intent when estimating incoming damage.
+The original simulation scores equipped cards using the concealed enemy intent. The matched 72-probe rerun in
+`Logs/BetaReadiness-20261202/improvement-origin-observable-edit.xml` instead estimates incoming damage from the displayed
+damage and shield absorption. Eclipse's counts matched at every depth. The mixed party won four of six fights at depth six
+(previously two) and four of six at depth 21 (previously three). Counts matched at other depths. The rerun also verifies
+that the pre-battle challenge shown in the encounter card matches the saved fight. The continuous gate replay still uses
+the original policy.
 
 ### Psionic Crystal Nexus
 
