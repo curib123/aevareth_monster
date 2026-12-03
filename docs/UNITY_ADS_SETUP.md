@@ -12,7 +12,7 @@ The user has selected these existing IDs for production too. Mode selection is c
 
 | Build / configuration | Delivery |
 | --- | --- |
-| Editor Play Mode | Automatic mock test ads; no SDK network requests |
+| Editor Play Mode | Mock provider simulates requests locally |
 | Android Development Build, an isolated `.test`, `.skilltest` or `.adstest` application, or the explicit test-build symbol | SDK test ads when `EnableNetworkTests` is on |
 | Android release, `TestMode` on | SDK test ads |
 | Android release, `TestMode` off and `LiveAdsEnabled` on | Live ads using the configured Game ID and three distinct units |
@@ -40,7 +40,11 @@ Run `Aevareth.Editor.AdaptiveAdsAuthoring.Author` explicitly in a closed clean b
 
 Runtime owners remain `AdvertisingService`, `AdController`, `UnityAdsProvider`, `AdaptiveAdScheduler`, `AdFrequencyController`, `AdPlacementRegistry`, `AdRewardService`, `AdRewardJournal`, `BannerController` and `AdBannerSlot`. WorldSession retains all economy and persistence authority.
 
-Rewarded actions are optional and appear only when ready on eligible Home, Victory, Shop, Inventory, Draw and periodic reward surfaces. Interstitials occur only at eligible natural transitions, never during movement or battle. Defaults retain ten minutes of new-player grace, three minutes of session warm-up, four minutes and five completed battles between interstitials, six per rolling hour, five minutes of suppression after rewarded completion, a post-close gap and bounded failure retries. Banners are limited to Shop/Inventory with reserved safe-area space and hide during details, critical presentations, fullscreen ads or loss of connectivity. No measured revenue optimum is claimed.
+Rewarded actions are optional and appear only when ready on eligible Home, Victory, Shop, Inventory, Draw and periodic reward
+surfaces. The saved AppRoot configuration disables automatic interstitials, so Home, menu and Victory transitions proceed
+without an ad. Test configurations can explicitly enable the scheduler to verify its grace period, cooldown and rolling caps.
+Banners use reserved safe-area space in Shop and Inventory and hide during details, critical presentations, fullscreen ads
+or loss of connectivity.
 
 ## Isolated Android build
 

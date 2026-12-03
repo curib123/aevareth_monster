@@ -29,7 +29,7 @@ MonoBehaviour:
   DeclinedOfferSuppressionSeconds: 600
   RewardOfferCooldownSeconds: 120
   RewardedDailyLimit: 8
-  AutomaticInterstitials: 1
+  AutomaticInterstitials: 0
   BannersEnabled: 1
   LocalAnalytics: 1
   ExperimentVariant: control

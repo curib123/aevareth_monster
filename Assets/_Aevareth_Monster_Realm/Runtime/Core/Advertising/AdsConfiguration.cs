@@ -34,7 +34,7 @@ namespace Aevareth.Core.Advertising
         [Min(300)] public float DeclinedOfferSuppressionSeconds = 600;
         [Min(60)] public float RewardOfferCooldownSeconds = 120;
         [Range(1, 12)] public int RewardedDailyLimit = 8;
-        public bool AutomaticInterstitials = true;
+        public bool AutomaticInterstitials;
         public bool BannersEnabled = true;
         public bool LocalAnalytics = true;
         public string ExperimentVariant = "control";

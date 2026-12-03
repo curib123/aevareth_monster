@@ -34,6 +34,7 @@ namespace Aevareth.Tests.EditMode
         {
             Assert.That(JourneySavePaths.IsTestSession, Is.True);
             _config = ScriptableObject.CreateInstance<AdsConfiguration>();
+            _config.AutomaticInterstitials = true;
             _monster = ScriptableObject.CreateInstance<MonsterDefinition>();
             _monster.Id = _monster.DisplayName = "leafkit"; _monster.MaxHp = 1000; _monster.Attack = 10;
             _directory = Path.Combine(JourneySavePaths.DirectoryPath, "adaptive-" + Guid.NewGuid().ToString("N"));
@@ -152,13 +153,28 @@ namespace Aevareth.Tests.EditMode
             Assert.That(matches.GetValue(provider), Is.False);
             provider.Dispose();
         }
-        private AdFrequencyController Mature()
+        private AdFrequencyController Mature(AdsConfiguration config = null)
         {
-            var frequency = new AdFrequencyController(_config);
+            var frequency = new AdFrequencyController(config ?? _config);
             for (int i = 0; i < 600; i++) frequency.Active(1);
             for (int i = 0; i < 5; i++) frequency.BattleCompleted();
             return frequency;
         }
+
+        [Test]
+        public void ShippedRootKeepsGameplayTransitionsFreeOfAutomaticInterstitials()
+        {
+            var config = Resources.Load<AdsConfiguration>(AdsConfiguration.ResourcePath);
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/_Aevareth_Monster_Realm/Prefabs/Core/AppRoot.prefab");
+            Assert.That(prefab.GetComponentInChildren<AdvertisingService>(true).Configuration, Is.SameAs(config));
+            Assert.That(config.AutomaticInterstitials, Is.False);
+            var scheduler = new AdaptiveAdScheduler(Mature(config));
+            Assert.That(scheduler.Inspect(Ready(), 1000), Is.EqualTo("Automatic ads off"));
+            Assert.That(new AdaptiveAdScheduler(Mature()).Eligible(Ready(), 1000), Is.True,
+                "The same elapsed gameplay and battle count are otherwise eligible.");
+        }
+
         [TestCase(300)] [TestCase(1800)] [TestCase(10800)]
         public void ShortMediumAndLongSessionsRespectEveryInterstitialGate(int seconds)
         {
