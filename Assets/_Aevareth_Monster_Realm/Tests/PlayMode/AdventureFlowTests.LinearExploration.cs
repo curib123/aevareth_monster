@@ -141,82 +141,70 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest, Timeout(240000)]
-        public IEnumerator HiddenKodoreiRequiresAMilestoneIsFoundOnTheRoadAndReturnsToTheCourse()
+        public IEnumerator CedarheartDivineRequiresTheEarnedMilestonesAndRestoresTheCourseAfterRetreat()
         {
-            yield return OpenMap(legacyRoute: true);
-            var screen = CurrentMapScreen();
-            var map = screen.CurrentMap;
-            var secret = map.Nodes.Single(node => node.Id == "secret-kodorei-canopy");
-            var world = AppRoot.Instance.World;
-            Assert.That(world.Progress.HasCompleted(map.Id, "wild-ruins"), Is.False);
-
-            var course = SceneComponent<PlatformerAdventureView>();
-            var point = course.GetComponentsInChildren<PlatformerStoryPoint>()
-                .Single(candidate => candidate.Matches(map.Id, secret.Id));
-            var checkpoint = (Transform)typeof(PlatformerStoryPoint)
-                .GetField("_checkpoint", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(point);
-            var motor = course.GetComponentInChildren<PlatformerMotor>();
-            var body = motor.GetComponent<Rigidbody2D>();
-            body.linearVelocity = Vector2.zero;
-            body.transform.position = new Vector3(point.transform.position.x, checkpoint.position.y + .05f, body.transform.position.z);
-            body.position = body.transform.position;
-            Physics2D.SyncTransforms();
-            yield return WaitFor(() => motor.Grounded, "The player must settle on the ground beneath the canopy.");
-            for (int i = 0; i < 5; i++) yield return new WaitForFixedUpdate();
-            Assert.That(motor.Grounded, Is.True, "The player must remain grounded before jumping.");
-            var inputEnabled = typeof(PlatformerMotor).GetField("_inputEnabled", BindingFlags.Instance | BindingFlags.NonPublic);
-            Assert.That(inputEnabled, Is.Not.Null);
-            var initialDialogue = SceneComponent<StoryDialogueView>();
-            float inputDeadline = Time.realtimeSinceStartup + TimeoutSeconds;
-            while ((!screen.CanProcessPlatformerStory || !(bool)inputEnabled.GetValue(motor)) &&
-                   Time.realtimeSinceStartup < inputDeadline)
+            const string worldId = "cedarheart-grove";
+            const string locationId = "gameplay-divine-001";
+            foreach (bool guardianWon in new[] { false, true })
             {
-                if (initialDialogue.IsOpen)
+                yield return DestroyAppRoots();
+                string guardian = guardianWon ? ",\"gameplay-proof/victory/cedarheart-grove/guardian\"" : "";
+                System.IO.File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion +
+                    ",\"currentMapId\":\"" + worldId + "\",\"storyFlags\":[\"campaign-legacy-access:cedarheart-grove\"]," +
+                    "\"completedNodes\":[\"cedarheart-grove/gameplay-chest-001\"],\"scenarios\":{\"achievements\":[" +
+                    "\"gameplay-proof/victory/cedarheart-grove/gameplay-trainer-001\"," +
+                    "\"gameplay-proof/objective/cedarheart-grove/trail-guide-002\"" + guardian + "]}}");
+                yield return LoadScene(MapPath);
+                if (CurrentMapScreen().IsWorldSelectionOpen) yield return EnterWorld(worldId);
+                var screen = CurrentMapScreen();
+                yield return WaitFor(() => screen.IsPlatformerOpen, "Open Cedarheart's actual saved course.");
+                var map = screen.CurrentMap;
+                Assert.That(map.Id, Is.EqualTo(worldId));
+                var world = AppRoot.Instance.World;
+                var secret = PilotNode(map, locationId, NodeTrigger.Wild);
+                Assert.That(secret.FixedMonster.Kind, Is.EqualTo(MonsterKind.Divine));
+                Assert.That(world.HasNodeEvent(map, secret), Is.EqualTo(guardianWon));
+                Assert.That(screen.TryGetPlatformerActorState(worldId, locationId, out bool visible, out bool needed), Is.True);
+                Assert.That(visible && needed, Is.EqualTo(guardianWon));
+                while (SceneComponent<StoryDialogueView>().IsOpen) yield return FinishStorySection();
+                yield return WaitFor(() => screen.CanProcessPlatformerStory, "The saved course must accept normal movement.");
+
+                var course = ActiveCampaignCourse();
+                var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true)
+                    .Single(candidate => candidate.Matches(worldId, locationId));
+                Assert.That(point.RequiresTap, Is.False, "The saved Divine discovery starts on contact after it is earned.");
+                Assert.That(point.RestoreCheckpoint(), Is.True, "The authored Divine site must have a landing checkpoint.");
+                if (!guardianWon)
                 {
-                    Assert.That(world.Encounter, Is.Null, "The locked canopy cannot start an encounter.");
-                    yield return FinishStorySection();
+                    var body = course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>();
+                    var trigger = point.GetComponent<BoxCollider2D>();
+                    Vector2 offset = (Vector2)body.GetComponent<Collider2D>().bounds.center - body.position;
+                    body.position = (Vector2)trigger.transform.TransformPoint(trigger.offset) - offset;
+                    body.transform.position = body.position;
+                    Physics2D.SyncTransforms();
+                    for (int frame = 0; frame < 8; frame++) yield return new WaitForFixedUpdate();
+                    Assert.That(world.Encounter, Is.Null, "The other three receipts cannot bypass the Guardian requirement.");
+                    continue;
                 }
-                else yield return null;
+                yield return ReachCourseLocation(secret);
+                yield return WaitFor(() => world.Encounter?.Node == secret, "Contact must begin the unlocked Divine encounter.");
+                Assert.That(world.Encounter.Enemy, Is.SameAs(secret.FixedMonster));
+                Assert.That(world.Encounter.Level, Is.EqualTo(secret.Level));
+                Assert.That(world.GetCurrentNode(map).Id, Is.EqualTo(locationId));
+                float entryX = course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>().position.x;
+
+                yield return EnterPilotBattle(secret);
+                yield return ConfirmBattleRetreat();
+                yield return WaitForBattleAction();
+                yield return ReturnFromBattle();
+                yield return WaitForScene(MapPath);
+                yield return WaitFor(() => CurrentMapScreen().IsPlatformerOpen, "The saved course must resume after retreat.");
+                yield return new WaitForSecondsRealtime(.8f);
+                Assert.That(world.Encounter, Is.Null, "Returning cannot immediately reopen the Divine encounter.");
+                Assert.That(world.GetCurrentNode(CurrentMapScreen().CurrentMap).Id, Is.EqualTo(locationId));
+                var returned = ActiveCampaignCourse().GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>();
+                Assert.That(returned.position.x, Is.EqualTo(entryX).Within(.1f));
             }
-            Assert.That(screen.CanProcessPlatformerStory && (bool)inputEnabled.GetValue(motor), Is.True,
-                $"The course must accept input: modal={screen.IsModalOpen}, dialogue={initialDialogue.IsOpen}, " +
-                $"loading={screen.IsLoading}, travelling={screen.IsTravelling}, motorEnabled={inputEnabled.GetValue(motor)}, " +
-                $"current={world.GetCurrentNode(map)?.Id}, encounter={world.Encounter?.Node?.Id}");
-
-            for (int i = 0; i < 30; i++)
-            {
-                yield return new WaitForFixedUpdate();
-                Assert.That(world.Encounter, Is.Null, "The hidden trigger must remain unavailable before its milestone.");
-            }
-
-            CompleteRequirements(map, secret, new System.Collections.Generic.HashSet<string>());
-            Assert.That(world.Progress.HasCompleted(map.Id, "wild-ruins"), Is.True);
-            for (int i = 0; i < 10; i++) yield return new WaitForFixedUpdate();
-            Assert.That(world.Encounter, Is.Null, "An unlocked hiding object still requires a deliberate tap.");
-            Assert.That(point.TryTap(), Is.True);
-            yield return WaitFor(() => !screen.IsPlatformerDiscoveryPlaying && initialDialogue.IsOpen,
-                "The hidden object's reveal must finish before the actual Legendary introduction opens.");
-            Assert.That(world.Encounter, Is.Not.Null, "The deliberate tap must commit the existing Legendary encounter.");
-            Assert.That(world.Encounter.Enemy.Id, Is.EqualTo("kodorei"));
-            Assert.That(world.Encounter.Level, Is.EqualTo(1));
-            Assert.That(world.GetCurrentNode(map).Id, Is.EqualTo(secret.Id));
-            float entryX = body.position.x;
-
-            yield return FinishStorySection();
-            yield return WaitForScene(BattlePath);
-            yield return WaitForBattleAction();
-            yield return ConfirmBattleRetreat();
-            yield return WaitForBattleAction();
-            yield return ReturnFromBattle();
-            yield return WaitForScene(MapPath);
-            yield return WaitFor(() => CurrentMapScreen().IsPlatformerOpen, "The course must resume after retreat.");
-            yield return new WaitForSecondsRealtime(.8f);
-            Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(MapPath));
-            Assert.That(world.Encounter, Is.Null, "Returning must not immediately reopen the hidden encounter.");
-            Assert.That(world.GetCurrentNode(CurrentMapScreen().CurrentMap).Id, Is.EqualTo(secret.Id));
-            var returned = SceneComponent<PlatformerAdventureView>();
-            var returnedBody = returned.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>();
-            Assert.That(returnedBody.position.x, Is.EqualTo(entryX).Within(.1f));
         }
 
         [UnityTest, Timeout(240000)]
