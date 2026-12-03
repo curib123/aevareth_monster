@@ -34,6 +34,7 @@ The starting source revision is `9b1d2093a`. Evidence below names older receipts
 | P0 | Close the complete current EditMode and PlayMode runs. Reproduce each failure and establish whether a current gameplay contract or its fixture needs repair. |
 | P0 | Produce an offline-verified Android APK from the final tested revision. Record exact bytes, source revision, archive integrity, signature and alignment. |
 | P1 | Compare cache-first and hunt-first progression with matching starter seeds and track losses, opposing teams, party level gaps, consumables, and recovery. |
+| P1 | Compare the combat bot with a policy that uses only player-observable inputs. `ChooseVisibleMove` restricts actions to equipped cards, but its survival estimate still reads the enemy's planned action, which the authored combat HUD conceals. Keep this limitation on earlier measurements. |
 | P1 | Verify consecutive Origin gates into middle and advanced depths with earned resources. Sample multiple viable parties and compare positive and negative coin flow. |
 | P1 | Inspect all authored courses and critical screen flows for objective readability, navigation, recovery and save continuity. Capture representative portrait views. |
 | P2 | Expand outcome-based collection, exploration, and combat mastery rewards through the existing progression and reward owners. |
@@ -43,6 +44,7 @@ The starting source revision is `9b1d2093a`. Evidence below names older receipts
 | Receipt | Revision | Result |
 | --- | --- | --- |
 | `Logs/BetaReadiness-20261202/improvement-baseline-source.log` | `9b1d2093a` | 4/10 source checks passed. The Java picker, skill catalog, campaign assets and asset preflights passed. Windows Application Control blocked execution of six .NET assemblies. The asset check covered 24 chapter curves, 1,037 battles, 754 ordinary Wilds and 754 trainer members. |
+| `Logs/BetaReadiness-20261202/improvement-trail-source.log` | `74778412e` | Both selected source checks passed, including 13 preflight regressions and an authored hunt-or-cache check across 19 worlds. |
 | `Logs/BetaReadiness-20261202/edit-retreat-full.xml` | `1bbcfa47b` | Historical full Direct3D 11 EditMode run. 4,483 passed and 78 failed. |
 | `Logs/BetaReadiness-20261202/apk-retreat-verification/verified-apk.json` | `d264847ae` | Historical isolated ARM64 APK, 805,224,235 bytes. Archive integrity, signing, and 16 KiB alignment passed. |
 
