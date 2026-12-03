@@ -1288,39 +1288,47 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator InlineCollectionScrollAndKeyboardSelectionRevealEveryOwnedCompanionAndGrowthRestoresFocus()
+        public IEnumerator InlinePartyKeyboardSelectionReachesEveryEquippedCompanionAndGrowthRestoresFocus()
         {
-            File.WriteAllText(WorldPath,"{\"version\":2,\"capturedMonsterIds\":[\"aquafin\",\"barkskip\",\"bramblekin\",\"broncalf\",\"emberlyn\",\"glovik\",\"leafkit\",\"mantarill\",\"mosshellet\",\"pyrekit\",\"rillkit\",\"ringcoil\",\"tideclaw\",\"tuskroot\"]}");
-            _keyboard=InputSystem.AddDevice<Keyboard>();yield return LoadScene(HomePath);AssertRetiredUiUnavailable("CompanionsButton");
-            var scroll=CurrentVisibleUi<ScrollRect>("Monster Collection");Assert.That(scroll.horizontal,Is.True);Assert.That(scroll.content.rect.width,Is.GreaterThan(scroll.viewport.rect.width));
-            // A middle UI offset leaves room in both wheel directions; no game/save state is changed.
-            scroll.StopMovement();scroll.horizontalNormalizedPosition=.5f;Canvas.ForceUpdateCanvases();yield return null;scroll.StopMovement();
-            var canvas=scroll.GetComponentInParent<Canvas>();Vector2 wheelPoint=Vector2.zero;bool hasWheelTarget=false;string hitName=string.Empty;
-            foreach(var fraction in new[]{new Vector2(.5f,.5f),new Vector2(.25f,.25f),new Vector2(.75f,.25f),new Vector2(.25f,.75f),new Vector2(.75f,.75f)})
+            var families = new[] { "aquafin", "barkskip", "bramblekin", "broncalf", "glovik", "leafkit", "mantarill",
+                "mosshellet", "rillkit", "tideclaw", "tuskroot", "shalecrest", "siltwhisk", "dunelarva" };
+            var equipped = new[] { "flampio", "aquafin", "leafkit", "mosshellet" };
+            static string Ids(string[] ids) => string.Join(",", ids.Select(id => "\"" + id + "\""));
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"capturedMonsterIds\":[" +
+                Ids(families) + "],\"equippedMonsterIds\":[" + Ids(equipped) + "]}");
+            _keyboard = InputSystem.AddDevice<Keyboard>();
+            yield return LoadScene(HomePath);
+            AssertRetiredUiUnavailable("CompanionsButton");
+            var home = SceneComponent<HomeScreen>();
+            var scroll = CurrentVisibleUi<ScrollRect>("Monster Collection");
+            Assert.That(scroll.horizontal, Is.True);
+            var cards = scroll.content.GetComponentsInChildren<MonsterRestCard>();
+            Assert.That(cards.Select(card => card.Monster.Id), Is.EquivalentTo(equipped));
+            var root = AppRoot.Instance;
+            Assert.That(root.World.GetOwnedMonsters(root.Profile.StarterId, home.MonsterCatalog).Count, Is.EqualTo(15));
+            string before = File.ReadAllText(WorldPath);
+
+            EventSystem.current.SetSelectedGameObject(cards[0].gameObject);
+            yield return null;
+            for (int i = 1; i < cards.Length; i++)
             {
-                var rect=scroll.viewport.rect;Vector2 candidate=RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,scroll.viewport.TransformPoint(new Vector3(rect.xMin+rect.width*fraction.x,rect.yMin+rect.height*fraction.y,0)));
-                var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current){position=candidate},hits);
-                if(hits.Count==0||ExecuteEvents.GetEventHandler<IScrollHandler>(hits[0].gameObject)!=scroll.gameObject)continue;
-                wheelPoint=candidate;hitName=hits[0].gameObject.name;hasWheelTarget=true;break;
+                yield return PressCollectionKey(Key.RightArrow);
+                Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(cards[i].gameObject));
+                var row = (RectTransform)cards[i].transform;
+                var centre = scroll.viewport.InverseTransformPoint(row.TransformPoint(row.rect.center));
+                Assert.That(scroll.viewport.rect.Contains(centre), Is.True);
             }
-            Assert.That(hasWheelTarget,Is.True,"The actual inline viewport must expose a native ScrollRect wheel handler.");
-            InputSystem.QueueStateEvent(_mouse,new MouseState{position=wheelPoint});yield return null;
-            Vector2 before=scroll.content.anchoredPosition;string wheelSave=File.ReadAllText(WorldPath);
-            InputSystem.QueueStateEvent(_mouse,new MouseState{position=wheelPoint,scroll=new Vector2(0,120f)});yield return null;
-            InputSystem.QueueStateEvent(_mouse,new MouseState{position=wheelPoint});yield return null;scroll.StopMovement();yield return null;
-            TestContext.WriteLine("INLINE_WHEEL hit="+hitName+" before="+before+" after="+scroll.content.anchoredPosition+" enabled="+scroll.enabled+" sensitivity="+scroll.scrollSensitivity);
-            Assert.That((scroll.content.anchoredPosition-before).sqrMagnitude,Is.GreaterThan(1),"Native wheel input browses the horizontal inline collection.");
-            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(wheelSave),"Native collection wheel browsing is read-only.");
-            var cards=scroll.content.GetComponentsInChildren<MonsterRestCard>();Assert.That(cards.Length,Is.EqualTo(15));
-            EventSystem.current.SetSelectedGameObject(cards[0].gameObject);yield return null;
-            for(int i=1;i<cards.Length;i++){yield return PressCollectionKey(Key.RightArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(cards[i].gameObject));}
-            var last=cards.Last();var row=(RectTransform)last.transform;Vector3 center=scroll.viewport.InverseTransformPoint(row.TransformPoint(row.rect.center));
-            Assert.That(scroll.viewport.rect.Contains(center),Is.True,"Directional focus reveals the last owned companion.");
-            yield return PressCollectionKey(Key.Enter);Assert.That(new WorldSession(WorldPath).Progress.ActiveMonsterId,Is.EqualTo(last.Monster.Id));
-            yield return Click(last.DetailsButton);yield return Click(FindButton("Monster Growth Tab"));Assert.That(SceneComponent<MonsterCodexView>().IsDetailOpen,Is.True);
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(before), "Directional browsing is read-only.");
+            var last = cards.Last();
+            yield return PressCollectionKey(Key.Enter);
+            Assert.That(new WorldSession(WorldPath).Progress.ActiveMonsterId, Is.EqualTo(last.Monster.Id));
+            yield return Click(last.DetailsButton);
+            yield return Click(FindButton("Monster Growth Tab"));
+            Assert.That(SceneComponent<MonsterCodexView>().IsDetailOpen, Is.True);
             yield return PressCollectionKey(Key.Escape);
-            yield return WaitFor(() => !SceneComponent<HomeScreen>().IsCollectionOpen, "Escape from shared growth must restore Home navigation.");
-            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(last.DetailsButton.gameObject));Assert.That(FindButton("ExploreButton").interactable,Is.True);
+            yield return WaitFor(() => !home.IsCollectionOpen, "Escape from shared growth must restore Home navigation.");
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(last.DetailsButton.gameObject));
+            Assert.That(FindButton("ExploreButton").interactable, Is.True);
         }
 
         [UnityTest]
