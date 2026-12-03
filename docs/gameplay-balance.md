@@ -24,6 +24,14 @@ and accepted encounter snapshots.
 Some domain constants and authored rule tables still live with those owners. The table describes the current
 architecture and where to make each change.
 
+The elemental matrix reads the same resource as `Elements.EffectivenessPercent`. It shows 361 ordered pairs, with
+71 advantages at 150%, 73 disadvantages at 75%, and 217 neutral pairs at 100%. Actual damage also accounts for the skill,
+stats, and battle state. `ElementEffectivenessTests` checks the production matrix in Unity.
+
+[Elemental damage matrix](figures/element-matchups.png)
+
+Regenerate it with `python tools/tests/plot_element_matchups.py Assets/_Aevareth_Monster_Realm/Resources/Aevareth/Adventure/ElementEffectiveness.json docs/figures/element-matchups.png`.
+
 ## Campaign, growth and rewards
 
 The campaign spans 24 chapters, with boss levels from 12 to 100. Ordinary Wild

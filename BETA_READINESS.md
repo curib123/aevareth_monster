@@ -11,6 +11,19 @@ campaign and Origin progression, a manual gameplay pass where supported, and an 
 The evidence below records the revision and environment for each check.
 The [gameplay quality scorecard](docs/gameplay-quality.md) tracks the 20 assessment areas and their remaining evidence gates.
 
+## December 3 gameplay improvement candidate
+
+Clean revision `f02c7f1e0cab4b3fba1d24365f2f499f728ae051` passed all 4,580 unfiltered EditMode tests with zero skips.
+Unfiltered PlayMode ran 1,262 cases with 705 passes, 194 failures and 363 camera or graphical-fixture skips. Character
+creation, Verdant progression, the final course transition to Origin, Home recovery, and the Field Recovery Kit all passed.
+The other PlayMode results keep the release gate open. The source suite passed five of ten checks, including all 22
+save-storage scenarios. Windows Application Control blocked the other five runners before execution.
+
+The provisional ARM64 APK from the same revision is `build/Android/GodMon-beta-20261203-quality.apk` at 763,317,211 bytes.
+It retained all 32 build scenes and passed offline archive integrity, signing, manifest, packaged campaign payload and
+16 KiB alignment checks. SHA-256 is `f02b53a9e84a0319274b8ce4a3990542eb7382ab8ed155d6b8923a21c6e1e2eb`.
+The full test and build receipts live in `Logs/BetaReadiness-20261202/`. [Case triage and verification](docs/gameplay-quality.md)
+
 ## What the build holds
 
 - 25 maps: chapters 1 to 24 (boss levels 12 to 100) and the endless Origin Realm. Platformer courses are the only adventure

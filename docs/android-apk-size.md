@@ -69,3 +69,19 @@ The latest package adds the distant Wild retreat fix and 29 optional sites in Ec
 larger than the prior isolated package. The packaged Eclipse scene grew from 483,012 to 665,428 uncompressed bytes.
 The build and verification receipts for `GodMon-beta-20261203-retreat` are in `Logs/BetaReadiness-20261202/` alongside
 the three earlier receipts. The project has no current numeric APK size target.
+
+## Provisional ASTC 6×6 package
+
+`GodMon-beta-20261203-quality.apk` was built from `f02c7f1e0` and verified offline. It is 763,317,211 bytes on disk,
+down 41,907,024 bytes (5.2%) from the earlier comparable ARM64 isolated package. The detailed Unity receipts show 50
+atlas pages in each build. They moved from ASTC 5×5 to ASTC 6×6 and from 505.31 to 350.57 MiB of generated atlas data.
+Other generated textures in those receipts stayed at 2.67 MiB. The older package used the same scene count and signing mode.
+
+The new archive passed CRC, signing, manifest, campaign payload and 16 KiB alignment checks. PlayMode failures on
+the corresponding revision keep this package provisional. `apk-improvement-verification/` under `Logs/BetaReadiness-20261202/`
+contains the provenance and verification output. Runtime load, memory and visual fidelity on Android still need device evidence.
+
+One matched `element-expansion-05` page was decoded directly from each APK. At 4,096 × 4,096 pixels, its encoded texture
+fell from 10,758,400 to 7,463,824 bytes. At an alpha cutoff of 128, the opaque-pixel overlap was 99.48%. The mean
+absolute channel difference was 6.63 out of 255 on white and 7.18 on black. This checks one packed page and leaves
+in-game readability, filtered edges and the other 49 pages open. [UnityPy texture extraction](https://github.com/K0lb3/UnityPy)

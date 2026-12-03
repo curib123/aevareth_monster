@@ -62,3 +62,33 @@ still usable; they just cannot grow.
 
 `EconomyBalanceTests` pins the payout order, the price ladder and the bag rules; `PeriodicRewardTests` checks the free rewards
 against the payout (a perfect week must be worth 15 to 35 wild wins).
+
+## Campaign resource use after the trainer adjustments
+
+These matched seed-7 journeys used real inventory, recovery and reward commands across all 24 chapters. Each run
+advances a simulated clock for full out-of-battle recovery. World travel, player decision time and idle time are outside
+the measurement. Shop purchases are allowed and the capture policy limits each recruitment fight to two attempts.
+
+| Starter | Recovery seconds before → adjusted | Prisms used | Healing items used | Shop coins spent | Coins at campaign completion |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Leafkit | 12,075 → 11,683 | 36 | 13 | 2,970 | 15,611 |
+| Aquafin | 10,262 → 10,116 | 37 | 13 | 2,880 | 15,679 |
+| Flampio | 10,777 → 9,131 | 33 | 13 | 2,970 | 15,019 |
+
+Across all three, simulated recovery fell by 2,184 seconds. The late-run coin balances make additional optional purchases
+affordable in these runs. The samples leave long-run demand and affordability at other seeds open. Raw receipts are
+`improvement-baseline-all-edit.xml`, `improvement-followup-edit.xml` and `improvement-followup-campaign.csv` in
+`Logs/BetaReadiness-20261202/`.
+
+## Field Recovery Kit
+
+The Field Recovery Kit costs 180 coins and fully restores one companion outside battle. That costs 15 opening Wild
+victories at the 12-coin rate, or a little over three at the chapter-24 rate of 58. The authored effect consumes one kit.
+
+## Prepared Divine capture cost
+
+With no prior failed throws, a matching Prism and a living Divine held at 25% HP, the version-4 chance curve predicts
+6.91 throws on average. At 10% and 1% HP it predicts 4.67 and 3.58. At 30 coins per purchased Prism, those averages
+are about 207, 140 and 107 coins. Up to 13 purchased Prisms cost 390 coins. The calculation uses the saved per-family
+protection on every accepted miss and assumes stable HP, a live battle, and enough stock. Enemy actions and lost encounters
+can interrupt the attempt. See [capture rules](battle-lessons.md#divine-capture-odds).

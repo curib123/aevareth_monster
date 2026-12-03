@@ -204,3 +204,44 @@ the live encounter position x407.520, grounded with no reopened encounter. Leavi
 the durable Wild checkpoint at x405.100. The writer restored its original files, then the exact tested scene, map,
 Atlas registration and tread prefab were admitted from the archive.
 Native evidence is in `Logs/BetaReadiness-20261202/eclipse-east-reusable-retreat-verified-*`.
+
+## Saved objective types by world
+
+This source audit reads the 25 registered Atlas entries and their saved world story assets. The
+main-step column stops before the Guardian. The Origin row uses its own runtime progression.
+The map inventory includes locations beyond the playable main route.
+
+| Ch | World | Main steps before Guardian | Hunt or cache | Optional / hidden objectives |
+| ---: | --- | ---: | --- | ---: |
+| 1 | Verdant Reach | 2 | ? | 1 / 1 |
+| 2 | Terra Crown Badlands | 3 | ? | 1 / 0 |
+| 3 | Tideglass Coast | 3 | ? | 1 / 0 |
+| 4 | Emberfall Peaks | 4 | ? | 1 / 0 |
+| 5 | Zephyr Heights | 4 | ? | 1 / 0 |
+| 6 | Cedarheart Grove | 4 | 2 | 1 / 1 |
+| 7 | Frostveil Expanse | 5 | 5 | 1 / 1 |
+| 8 | Stormforge Reach | 5 | 5 | 1 / 1 |
+| 9 | Venomfen Marsh | 6 | 5 | 1 / 1 |
+| 10 | Steelcrest Citadel | 6 | 2 | 1 / 1 |
+| 11 | Clearpane Terraces | 6 | 2 | 1 / 1 |
+| 12 | Sapphire Spires | 6 | 5 | 1 / 1 |
+| 13 | Neonvault Sanctum | 7 | 2 | 1 / 1 |
+| 14 | Dawnspire Sanctuary | 7 | 5 | 1 / 1 |
+| 15 | Umbral Hollow | 7 | 5 | 1 / 1 |
+| 16 | Astral Reverie | 7 | 5 | 1 / 1 |
+| 17 | Dragonspire Aerie | 7 | 2 | 1 / 1 |
+| 18 | Mythveil Gardens | 8 | 2 | 1 / 1 |
+| 19 | Emberfrost Rift | 8 | 2 | 1 / 1 |
+| 20 | Prismtide Lagoon | 8 | 5 | 1 / 1 |
+| 21 | Stormroot Wilds | 8 | 5 | 1 / 1 |
+| 22 | Twinfold Confluence | 9 | 5 | 1 / 1 |
+| 23 | Psionic Crystal Nexus | 9 | 5 | 1 / 1 |
+| 24 | Eclipse Eternum | 9 | 5 | 1 / 1 |
+| 25 | Aevareth: Origin Realm | 0 | ? | 0 / 0 |
+
+The 24 chapters contain 12 distinct sequences of requirement types. Each main route starts with
+a Guide. Every chapter has one named optional chest objective. Verdant has a hidden second chest, and
+chapters 6 through 24 have one hidden Divine capture objective each. The 19 alternate caches occupy the
+second or fifth main step. Several chapter pairs share every main requirement type in the same order.
+Origin uses rotating objectives, six challenge rules and an independently saved convergence depth.
+The underlying source receipt is `Logs/BetaReadiness-20261202/improvement-world-objectives.csv`.

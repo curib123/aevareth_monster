@@ -11,11 +11,11 @@ The starting source revision is `9b1d2093a`. Evidence below names older receipts
 | Monster Collection and Evolution | Partial. Native tests verify evolved capture stats, growth from saved forms and the Divine capture guarantee across save/reload. Family-specific growth benefits and capture costs across a full journey remain open. |
 | Combat and Skills | Partial. The earlier 107-skill audit covers saved references and phase audio. Compare distinct player builds with legal equipment against the current encounter rules. |
 | UI/UX | Partial. Saved course bindings and focused Home, Battle, and Shop flows have native receipts. A complete current accessibility and presentation pass is open. |
-| Save Integrity | Partial. Focused receipts cover recovery, checkpoint restoration and duplicate reward prevention. The current full native suite remains under verification. |
+| Save Integrity | Partial. The source suite passed all 22 save-storage cases. Native EditMode and focused PlayMode cover recovery, checkpoint restoration and duplicate reward prevention. The full PlayMode result includes outstanding course and UI cases. |
 | Economy and Rewards | Partial. Campaign and Origin receipts track actual coins, medicine, and recovery. Measure affordability and spending at additional seeds and deeper Origin tiers. |
 | Endless Progression | Partial. An earlier campaign save reached depth seven through seven consecutive gates. Current probes reached depth 52 in separate fights. The prepared depth-21 chain lost at depth 22 with and without medicine. |
-| Performance and Optimization | Partial. Prior Editor course-load and memory samples exist. The current ASTC 6×6 import configuration passed preflight. Same-revision package size, visual fidelity, and Android runtime performance remain open. |
-| Regression Testing | Partial. The starting full EditMode run passed 4,550 of 4,572 cases, with 19 failures and three opt-in skips. The 213-case follow-up covered all 19 failures and passed. Final unfiltered suites remain open. |
+| Performance and Optimization | Partial. The provisional APK is 763,317,211 bytes and includes 50 ASTC 6×6 monster atlas pages. In the five-case Editor timing sample, World Map and Battle had the longest median loads. Android runtime performance remains open. |
+| Regression Testing | Partial. The final unfiltered EditMode run passed all 4,580 cases. Unfiltered PlayMode had 705 passes, 194 failures and 363 documented skips. The source suite passed five of ten checks. Windows Application Control blocked the other five from running. |
 | Fun and Enjoyment | Unverified. Requires human playtesting. |
 | Player Engagement and Retention | Unverified. Requires observed player behavior over time. |
 | Compelling Gameplay Loops | Partial. Automated sessions exercise battles, capture, growth, recruitment, and progression transactions. Observe whether players understand the choices and willingly repeat the loop. |
@@ -31,8 +31,9 @@ The starting source revision is `9b1d2093a`. Evidence below names older receipts
 
 | Priority | Evidence needed |
 | --- | --- |
-| P0 | Close the complete current EditMode and PlayMode runs. Reproduce each failure and establish whether a current gameplay contract or its fixture needs repair. |
-| P0 | Produce an offline-verified Android APK from the final tested revision. Record exact bytes, source revision, archive integrity, signature and alignment. |
+| P0 | Reproduce and resolve the 194 unfiltered PlayMode failures. Verify current skills and active species in fixture setup first. Investigate live motion, support indicators, checkpoint restoration, and UI behavior with their production contracts intact. |
+| P0 | Produce the final APK after all mandatory native gates pass. The provisional package passed the offline checks at the revision whose full PlayMode suite reported failures. |
+| P0 | Run the five blocked managed source checks in an environment that permits those assemblies to load. |
 | P1 | Extend the matched cache-first and hunt-first measurement beyond seed 7. Inspect the remaining seven Leafkit and five Aquafin defeats before adjusting more budgets. |
 | P1 | Extend the player-observable Origin policy to complete campaign journeys and more role builds. The original bot used concealed intent in its defensive estimate. The matched 72-probe Origin repeat used displayed damage and shield absorption and preserved or improved wins at each sampled depth. |
 | P1 | Verify consecutive Origin gates into middle and advanced depths with earned resources. Sample multiple viable parties and compare positive and negative coin flow. |
@@ -50,7 +51,27 @@ The starting source revision is `9b1d2093a`. Evidence below names older receipts
 | `Logs/BetaReadiness-20261202/improvement-followup-edit.xml` | Revisions through `75f6153d7` with the Recovery Kit artwork staged | 213/213 passed, including coverage of the 19 baseline failures, 33 portal frames, the prepared Divine capture transaction, and all three seed-7 campaign clears. The four trainer adjustments brought the three journeys' defeat total to 12. |
 | `Logs/BetaReadiness-20261202/improvement-focused-play.xml` | Revisions through `75f6153d7` with the Recovery Kit artwork and final-course fixture staged | 5/5 passed. The native pointer created a character, Verdant opened the next chapter, the final courses opened and resumed Origin, HP recovery preserved finite skill uses, and the Field Recovery Kit targeted and restored the selected companion. The portrait kit capture is in `Logs/GodMonQuality/RecoveryKit/`. |
 | `Logs/BetaReadiness-20261202/improvement-origin-observable-edit.xml` | `04aeb9bdf` plus Origin preview and simulation changes | 14/14 passed. The new policy repeated 72 Origin battles without reading concealed intent. The tests also compared the challenge preview with the challenge the battle accepted. |
+| `Logs/BetaReadiness-20261202/improvement-final-source.log` | `f02c7f1e0` | 5/10 passed. This includes 22 save-storage scenarios and the four Python/JVM checks. Windows Application Control blocked five .NET test assemblies with `0x800711C7`. |
+| `Logs/BetaReadiness-20261202/improvement-final-all-edit.xml` | `f02c7f1e0` | 4,580/4,580 passed, including all three opt-in portal captures. All 19 failures from the starting baseline have passing checks. The old equal-form-stats case was replaced by a form-specific comparison with the same checkpoint, skill and deterministic replay checks. All three committed balance figures reproduced byte for byte. |
+| `Logs/BetaReadiness-20261202/improvement-final-all-play.xml` | `f02c7f1e0` | 705 passed, 194 failed, 363 camera or graphical-fixture skips. The guarded Editor closed with exit code 2 and no logged device-tool activity. |
+| `Logs/BetaReadiness-20261202/apk-improvement-verification/verified-apk.json` | `f02c7f1e0` | Provisional ARM64 APK with all 32 scenes. Offline archive, signing, manifest, authored campaign payload and alignment checks passed. 763,317,211 bytes. |
 | `Logs/BetaReadiness-20261202/edit-retreat-full.xml` | `1bbcfa47b` | Historical full Direct3D 11 EditMode run. 4,483 passed and 78 failed. |
 | `Logs/BetaReadiness-20261202/apk-retreat-verification/verified-apk.json` | `d264847ae` | Historical isolated ARM64 APK, 805,224,235 bytes. Archive integrity, signing, and 16 KiB alignment passed. |
 
 See [beta readiness](../BETA_READINESS.md), [gameplay measurements](gameplay-balance.md), [exploration pacing](exploration-pacing-audit.md), and [exploration inventory](exploration-inventory.md) for earlier methods and data. Human playtesting and physical-device testing are separate release gates.
+
+## Full PlayMode triage
+
+The failure message, source stack and current authoring data identify the following groups. Each case appears in only one row.
+
+| Cases | Evidence |
+| ---: | --- |
+| 40 | A cinematic fixture requested a retired monster as the player, and the session selected the active starter. |
+| 25 | Legacy prerequisite and checkpoint setup stopped before reaching the assertion the test was designed to exercise. |
+| 11 | Ten particle visibility batches expected 120 skills. The rune fixture expected 82. The current library contains 107 published skills. |
+| 13 | Direct-skill travel fell below the fixture's 150-unit threshold. Measure the authored contact point and scene scale before adjusting motion or acceptance criteria. |
+| 10 | A support indicator was missing after the turn. Check status application, expiration and the visible recipient separately. |
+| 95 | Other failures still need reproduction. They include saved course landings, companion detail and input, progression, and skill support and presentation. |
+
+The 363 skips comprise 239 optional world skill captures, 119 optional live cast captures, and five optional preview or graphical-player cases.
+The two unfiltered suites and the provisional package all used revision `f02c7f1e0` in isolated validation scopes.
