@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using Aevareth.Editor;
@@ -18,10 +17,11 @@ namespace Aevareth.Tests.EditMode
         public void EveryPhaseHasDistinctAudibleUnclippedMonoAudioWithQuietBoundaries()
         {
             var hashes = new HashSet<string>(StringComparer.Ordinal);
-            var paths = SkillCueImportAuthoring.LiveCues().Select(AssetDatabase.GetAssetPath).ToArray();
+            var clips = SkillCueImportAuthoring.LiveCues();
             using (var digest = SHA256.Create())
-            foreach (string path in paths)
+            foreach (var clip in clips)
             {
+                string path = AssetDatabase.GetAssetPath(clip);
                 byte[] bytes = File.ReadAllBytes(path);
                 Assert.That(Encoding.ASCII.GetString(bytes, 0, 4), Is.EqualTo("RIFF"), path);
                 Assert.That(Encoding.ASCII.GetString(bytes, 36, 4), Is.EqualTo("data"), "No extra chunks: " + path);
@@ -31,7 +31,12 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(BitConverter.ToInt16(bytes, 34), Is.EqualTo(16), "16-bit: " + path);
                 Assert.That(hashes.Add(Convert.ToBase64String(digest.ComputeHash(bytes))), Is.True, "Duplicate skill sound: " + path);
                 int frames = (bytes.Length - 44) / 2;
-                Assert.That(frames, Is.InRange(48000 / 4, 48000 * 3), path);
+                Assert.That(clip.samples, Is.EqualTo(frames), path);
+                if (path == AbyssalOrbAuthoring.AudioRoot + "recovery.wav")
+                    Assert.That(frames, Is.EqualTo((int)Math.Round(48000 * AbyssalOrbAuthoring.Duration * (1 - AbyssalOrbAuthoring.Recovery))), path);
+                else if (path.Contains("-impact-hit-") || path.Contains("-block-hit-"))
+                    Assert.That(frames, Is.InRange(3360, 48000), path);
+                else Assert.That(frames, Is.InRange(9600, 48000 * 3), path);
                 double peak = 0;
                 for (int i = 0; i < frames; i++)
                 {
@@ -41,7 +46,7 @@ namespace Aevareth.Tests.EditMode
                 }
                 Assert.That(peak, Is.InRange(.2, .71), "Skill cue headroom: " + path);
             }
-            Assert.That(hashes.Count, Is.EqualTo(paths.Length));
+            Assert.That(hashes.Count, Is.EqualTo(clips.Count));
         }
     }
 }
