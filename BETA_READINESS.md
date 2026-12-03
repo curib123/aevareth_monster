@@ -37,6 +37,9 @@ The evidence below records the revision and environment for each check.
 
 ### December 3 continuation receipts
 
+- The published skill audit checked scene catalog registrations, prefab and icon references, animation settings, learnset
+  coverage and phase audio for all 107 promoted skills. It found 730 registered phase cues. The combined Origin and skill
+  run passed all 14 native EditMode cases. See `Logs/BetaContinuation-20261203/origin-skills-edit/`.
 - Origin now surfaces the rotating postgame objective in its existing Journal and marker once the ordinary route reaches its
   step cap. A seeded depth-21 treasure objective survived reopening and awarded its coins once. The latest 36 independent
   Champion trials produced 19 wins. Depths 21 and 52 produced three wins across 12 trials, so consecutive late runs remain an

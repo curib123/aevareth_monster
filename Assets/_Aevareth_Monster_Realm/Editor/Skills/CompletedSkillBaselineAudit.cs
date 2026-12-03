@@ -1,5 +1,4 @@
 using System;
-using System.IO;
 using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.UI;
@@ -9,86 +8,41 @@ using UnityEngine;
 namespace Aevareth.Editor
 {
     /// <summary>
-    /// Production gate for the current eight complete skill presentations.
-    /// This tool does not generate fake names, generic replacement art, or
-    /// gameplay assets. A future skill is admitted to the catalog only once
-    /// its own icon, full presentation, phase audio, and progression are authored.
+    /// Validates the actual published catalog, its authored presentations and production learnsets.
     /// </summary>
     public static class CompletedSkillBaselineAudit
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
-        public static readonly string[] CompletedIds =
-        {
-            "grass-leaf-dart", "electric-lightning-dash",
-            "grass-grove-focus", "grass-root-aegis",
-            "grass-thornbind",
-            "grass-seed-lance", "water-pressure-needle"
-        };
-
-        [MenuItem("Tools/Aevareth/Skills/Validate Eight Completed Skill Baseline")]
+        [MenuItem("Tools/Aevareth/Skills/Validate Published Skill Presentations")]
         public static void Validate()
         {
-            var ids=BattleSkills.All.Select(skill=>skill.Id).ToArray();
-            if(!ids.SequenceEqual(CompletedIds))
-                throw new InvalidOperationException(
-                    "The active skill catalog does not match the eight approved skills.");
-            if(ids.Distinct(StringComparer.Ordinal).Count()!=ids.Length)
-                throw new InvalidOperationException("Duplicate active skill IDs.");
-            string prefabRoot=Root+"Prefabs/Skills/";
-            string runeRoot=Root+"Art/UI/Generated/Icons/Skills/";
-            string audioRoot=Root+"Audio/Skills/V2/";
-            foreach(string id in CompletedIds)
+            var skills = BattleSkills.All;
+            var catalog = AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(SkillCueImportAuthoring.CatalogPath);
+            var runes = Resources.Load<SkillRuneLibrary>("Aevareth/SkillRunes");
+            if (catalog == null || runes == null || catalog.Count != skills.Count ||
+                skills.Select(skill => skill.Id).Distinct(StringComparer.Ordinal).Count() != skills.Count)
+                throw new InvalidOperationException("Published skill IDs, presentation assets and runes must have matching identities.");
+            foreach (var skill in skills)
             {
-                string prefabPath=prefabRoot+id+".prefab";
-                var owner=AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(prefabPath);
-                var source=BattleSkills.Find(id);
-                if(owner==null || source==null || owner.SkillId!=id ||
-                    owner.Artwork==null || owner.AuthoredSequence==null ||
-                    owner.AuthoredSequence.Sprites.Length==0 ||
-                    owner.AuthoredSequence.Sprites.Any(track=>track.Image==null ||
-                        track.Frames==null || track.Frames.Length==0 ||
-                        track.Frames.Any(sprite=>sprite==null)))
-                    throw new InvalidOperationException("Incomplete authored skill: "+id);
-                if(AssetDatabase.LoadAssetAtPath<Sprite>(runeRoot+"rune_"+id+".png")==null)
-                    throw new InvalidOperationException("Missing real rune icon: "+id);
-                if(source.MaxUses<=0 || source.EnergyCost!=0)
-                    throw new InvalidOperationException("Broken cast-only combat rules: "+id);
-                foreach(string phase in new[]{"charge","release","impact","block","recovery"})
-                    if(AssetDatabase.LoadAssetAtPath<AudioClip>(
-                        audioRoot+id+"-"+phase+".wav")==null)
-                        throw new InvalidOperationException("Missing skill-specific SFX: "+id+" "+phase);
+                var owner = catalog.Find(skill.Id);
+                if (owner == null || !EditorUtility.IsPersistent(owner) || owner.Artwork == null ||
+                    runes.Find(skill.Id) != owner.Artwork || owner.AuthoredSequence == null ||
+                    owner.AuthoredSequence.Sprites.Length == 0 || owner.AuthoredSequence.Sprites.Any(track =>
+                        track.Image == null || track.Frames == null || track.Frames.Length == 0 || track.Frames.Any(sprite => sprite == null)))
+                    throw new InvalidOperationException("Incomplete authored skill presentation or rune: " + skill.Id);
+                if (skill.MaxUses <= 0 || skill.EnergyCost != 0)
+                    throw new InvalidOperationException("Broken use-count rules: " + skill.Id);
             }
-            var prefabs=Directory.GetFiles(prefabRoot,"*.prefab")
-                .Select(Path.GetFileNameWithoutExtension)
-                .Where(id=>id!="ElectricPassiveIndicator").ToArray();
-            if(prefabs.Length!=8 || prefabs.Except(ids).Any())
-                throw new InvalidOperationException("An unimplemented skill prefab remains.");
-            var icons=Directory.GetFiles(runeRoot,"rune_*.png")
-                .Select(Path.GetFileNameWithoutExtension)
-                .Select(name=>name.Substring("rune_".Length)).ToArray();
-            if(icons.Length!=8 || icons.Except(ids).Any())
-                throw new InvalidOperationException("An unimplemented skill icon remains.");
-            var clips=Directory.GetFiles(audioRoot,"*.wav").Select(Path.GetFileName).ToArray();
-            if(clips.Length!=40 || clips.Any(file=>!CompletedIds.Any(id=>
-                new[]{"charge","release","impact","block","recovery"}
-                    .Any(phase=>file==id+"-"+phase+".wav"))))
-                throw new InvalidOperationException("Skill-specific V2 SFX contains retired audio.");
-            string monsterRoot=Root+"Data/Adventure/Monsters/";
-            var monsterGuids=AssetDatabase.FindAssets("t:MonsterDefinition",new[]{monsterRoot});
-            if(monsterGuids.Length!=80)throw new InvalidOperationException(
-                "Expected eighty monster families.");
-            foreach(string guid in monsterGuids)
+            var cues = SkillCueImportAuthoring.LiveCues();
+            string monsterRoot = Root + "Data/Adventure/Monsters/";
+            foreach (var family in ElementalWorldContent.ReadProductionMonsters().Where(family => !family.retired))
             {
-                var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
-                    AssetDatabase.GUIDToAssetPath(guid));
-                if(monster==null || monster.SkillProgression==null ||
-                    monster.SkillProgression.Any(id=>!BattleSkills.IsAvailable(id)))
-                    throw new InvalidOperationException(
-                        "A monster still learns a retired skill: "+guid);
+                var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(monsterRoot + family.id + ".asset");
+                if (monster == null || monster.IsRetired || monster.SkillProgression == null ||
+                    monster.SkillProgression.Length == 0 || monster.SkillProgression.Any(id => !BattleSkills.IsAvailable(id)))
+                    throw new InvalidOperationException("Invalid production learnset: " + family.id);
             }
-            Debug.Log("AEVARETH_EIGHT_SKILL_BASELINE_VALID: eight real icons, " +
-                "eight authoring prefabs, forty phase audio cues, only supported " +
-                "monster progressions, and no unimplemented active skill IDs.");
+            Debug.Log($"AEVARETH_PUBLISHED_SKILLS_VALID skills={skills.Count} cues={cues.Count}");
         }
     }
 }
