@@ -688,7 +688,6 @@ namespace Aevareth.UI
                     ? GildedLoadingScreen.LoadBattleIrisAsync(path, _session.Encounter.Enemy.Element, LoadSceneMode.Single)
                     : GildedLoadingScreen.LoadSceneAsync(path, LoadSceneMode.Single);
                 if (operation == null) throw new InvalidOperationException("Unity did not start loading the scene.");
-                if (wildBattle) GildedLoadingScreen.SetBattleGuidance(FirstBattleGuidance().Trim());
                 if (returnToPlatformer) _session.RequestPlatformerReturn();
             }
             catch (Exception exception)
@@ -772,8 +771,7 @@ namespace Aevareth.UI
                     _session.Progress.HasAcquiredScenarioMonster(encounter.Enemy.Id, starter);
                 string introduction = encounter.Enemy.Kind == MonsterKind.Divine
                     ? "Level " + encounter.Level + (ownedDivine ? "\nA Divine rematch." : "\nA hidden Divine. Weaken it, then use a Prism.")
-                    : "A wild " + name + " appeared!  Level " + encounter.Level +
-                        ". Prepare for battle or try to capture this companion.";
+                    : "A wild " + name + " appeared! Level " + encounter.Level + "." + FirstBattleGuidance();
                 var wildConversation = new List<DialogueLine> { new DialogueLine { Speaker = name,
                     Portrait = encounter.Enemy.GetFrontForStage(encounter.Stage),
                     Text = introduction } };

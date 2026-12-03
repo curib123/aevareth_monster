@@ -27,7 +27,6 @@ namespace Aevareth.UI
         [SerializeField, Min(.05f)] private float _irisLoadingFadeSeconds = .15f, _irisReducedFadeSeconds = .15f;
         private static GildedLoadingScreen _instance;
         private static int _pendingSceneSetup;
-        private static string _pendingBattleGuidance;
         private AsyncOperation _operation;
         private float _displayedProgress, _finishTime;
         private bool _completed;
@@ -41,17 +40,10 @@ namespace Aevareth.UI
         public float DisplayedProgress => _displayedProgress;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics() { _instance = null; _pendingSceneSetup = 0; _pendingBattleGuidance = null; }
+        private static void ResetStatics() { _instance = null; _pendingSceneSetup = 0; }
 
         internal static void BeginSceneSetup() => _pendingSceneSetup++;
         internal static void EndSceneSetup() => _pendingSceneSetup = Mathf.Max(0, _pendingSceneSetup - 1);
-        internal static void SetBattleGuidance(string text) => _pendingBattleGuidance = text;
-        internal static string ConsumeBattleGuidance()
-        {
-            string text = _pendingBattleGuidance;
-            _pendingBattleGuidance = null;
-            return text ?? string.Empty;
-        }
 
         public static AsyncOperation LoadSceneAsync(string path, LoadSceneMode mode = LoadSceneMode.Single)
         {

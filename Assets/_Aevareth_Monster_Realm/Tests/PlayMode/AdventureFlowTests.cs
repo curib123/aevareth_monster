@@ -287,10 +287,7 @@ namespace Aevareth.Tests.PlayMode
             File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + initialExperience + "}]}");
             yield return OpenMap();
             MapDefinition map = CurrentMapScreen().CurrentMap;
-            MapNodeDefinition wild = map.Nodes.Single(node => node.Id == "wild-meadow");
-            CompleteRequirements(map, wild, new HashSet<string>());
-            MoveFixtureToNode(map, wild);
-            yield return ReloadExploration();
+            MapNodeDefinition wild = PilotNode(map, "gameplay-wild-002", NodeTrigger.Wild);
             yield return ReachCourseLocation(wild);
             var body = SceneComponent<PlatformerMotor>().GetComponent<Rigidbody2D>();
             body.position += new Vector2(.35f, 0f);
@@ -312,10 +309,7 @@ namespace Aevareth.Tests.PlayMode
         {
             yield return OpenMap();
             MapDefinition map = CurrentMapScreen().CurrentMap;
-            MapNodeDefinition wild = map.Nodes.Single(node => node.Id == "wild-meadow");
-            CompleteRequirements(map, wild, new HashSet<string>());
-            MoveFixtureToNode(map, wild);
-            yield return ReloadExploration();
+            MapNodeDefinition wild = PilotNode(map, "gameplay-wild-002", NodeTrigger.Wild);
             var seen = new HashSet<string>(AppRoot.Instance.World.Progress.SeenMonsterIds);
             yield return ReachCourseLocation(wild);
             seen.Add(AppRoot.Instance.World.Encounter.Enemy.Id);
@@ -335,6 +329,7 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitForScene(BattlePath);
             Assert.That(new WorldSession(WorldPath).Progress.HasSeenMonster(encountered), Is.True);
             Assert.That(AppRoot.Instance.World.Progress.CapturedMonsterIds, Is.Empty);
+            yield return WaitForBattleAction();
             yield return ConfirmBattleRetreat();
             yield return WaitForBattleAction();
             Assert.That(CurrentBattleScreen().State.IsOver, Is.True,
@@ -356,29 +351,31 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(AppRoot.Instance.World.Progress.SeenMonsterIds, Is.EquivalentTo(returnedSeen));
             TestContext.WriteLine("DISCOVERY_RETURN before=" + string.Join(",", seen) + " after=" + string.Join(",", returnedSeen));
             seen = returnedSeen;
-            for (int index = 0; index < map.EncounterPool.Length; index++)
-            {
-                MonsterDefinition monster = map.EncounterPool[index];
-                Assert.That(FindImage("WorldMonsterPortrait" + index).color,
-                    Is.EqualTo(seen.Contains(monster.Id) ? Color.white : Color.black));
-                Assert.That(FindText("WorldMonsterName" + index).text,
-                    Is.EqualTo(seen.Contains(monster.Id) ? monster.DisplayName : "???"));
-            }
-            Assert.That(FindText("World Discovery Count").text, Does.Contain(seen.Count + " OF 5"));
+            AssertAtlasDiscovery();
             Assert.That(AppRoot.Instance.World.Progress.HasCompleted(map.Id, wild.Id), Is.False);
             yield return DestroyAppRoots();
             yield return LoadScene(MapPath);
             Assert.That(CurrentMapScreen().IsWorldSelectionOpen, Is.True);
             Assert.That(AppRoot.Instance.World.Progress.SeenMonsterIds, Is.EquivalentTo(seen));
-            for (int index = 0; index < map.EncounterPool.Length; index++)
-            {
-                MonsterDefinition monster = map.EncounterPool[index];
-                Assert.That(FindImage("WorldMonsterPortrait" + index).color,
-                    Is.EqualTo(seen.Contains(monster.Id) ? Color.white : Color.black));
-                Assert.That(FindText("WorldMonsterName" + index).text,
-                    Is.EqualTo(seen.Contains(monster.Id) ? monster.DisplayName : "???"));
-            }
+            AssertAtlasDiscovery();
             Assert.That(AppRoot.Instance.World.Progress.CapturedMonsterIds, Is.Empty);
+
+            void AssertAtlasDiscovery()
+            {
+                var families = map.EncounterPool.Where(monster => !monster.IsRetired && monster.Kind == MonsterKind.Wild)
+                    .GroupBy(monster => monster.Id).Select(group => group.First()).ToArray();
+                for (int index = 0; index < families.Length; index++)
+                {
+                    MonsterDefinition monster = families[index];
+                    bool discovered = seen.Contains(monster.Id);
+                    Assert.That(FindImage("WorldMonsterPortrait" + index).color, Is.EqualTo(discovered ? Color.white : Color.black));
+                    var name = FindText("WorldMonsterName" + index);
+                    Assert.That(name.text, Is.EqualTo(discovered ? monster.DisplayName : string.Empty));
+                    Assert.That(name.gameObject.activeSelf, Is.EqualTo(discovered));
+                }
+                Assert.That(FindText("World Discovery Count").text,
+                    Does.Contain("Families " + families.Count(monster => seen.Contains(monster.Id)) + "/" + families.Length));
+            }
         }
 
         [UnityTest]

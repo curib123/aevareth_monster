@@ -227,7 +227,6 @@ namespace Aevareth.UI
         {
             if (_initialized) return;
             _initialized = true;
-            string battleGuidance = GildedLoadingScreen.ConsumeBattleGuidance();
             SetGrowthVisible(false);
             if (_enemyArt != null) _enemyOrigin = _enemyArt.rectTransform.anchoredPosition;
             if (_playerArt != null) _playerOrigin = _playerArt.rectTransform.anchoredPosition;
@@ -294,7 +293,7 @@ namespace Aevareth.UI
             bool isBoss = _encounter.Node.Trigger == NodeTrigger.Boss;
             SetText(_encounterType, isBoss ? "GUARDIAN CHALLENGE" : _encounter.IsTrainer ? "TRAINER CHALLENGE" : "WILD ENCOUNTER");
             SetText(_locationLabel, _encounter.Map != null ? _encounter.Map.DisplayName : "AEVARETH");
-            SetText(_message, battleGuidance);
+            SetText(_message, string.Empty);
             if (_resultPanel != null) _resultPanel.SetActive(false);
             if (_captureOrb != null) _captureOrb.gameObject.SetActive(false);
             if (_feedback != null) _feedback.gameObject.SetActive(false);

@@ -222,26 +222,13 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest, Timeout(240000)]
         public IEnumerator LeavingAWildBattleRestoresTheExactCoursePositionWithoutRetriggering()
         {
-            yield return OpenMap(legacyRoute: true);
+            yield return OpenMap();
             var map = CurrentMapScreen().CurrentMap;
-            var wild = map.Nodes.Single(node => node.Id == "wild-meadow");
-            CompleteRequirements(map, wild, new System.Collections.Generic.HashSet<string>());
-            MoveFixtureToNode(map, wild);
-            yield return ReloadExploration();
-            var course = SceneComponent<PlatformerAdventureView>();
-            var point = course.GetComponentsInChildren<PlatformerStoryPoint>().Single(p => p.Matches(map.Id, wild.Id));
-            var body = course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>();
-            var target = new Vector2(point.transform.position.x, body.position.y);
-            body.transform.position = new Vector3(target.x, target.y, body.transform.position.z);
-            body.position = target;
-            Physics2D.SyncTransforms();
-            yield return new WaitForFixedUpdate();
-            yield return new WaitForFixedUpdate();
-            var screen = CurrentMapScreen();
-            Assert.That(AppRoot.Instance.World.Encounter, Is.Not.Null,
-                "The physical wild encounter must open. Player=" + body.position + "; trigger=" + point.GetComponent<Collider2D>().bounds +
-                "; current=" + AppRoot.Instance.World.GetCurrentNode(screen.CurrentMap).Id + "; can process=" + screen.CanProcessPlatformerStory +
-                "; modal=" + screen.IsModalOpen + "; error=" + AppRoot.Instance.World.LastError);
+            var wild = PilotNode(map, "gameplay-wild-002", NodeTrigger.Wild);
+            yield return ReachCourseLocation(wild);
+            float entryX = SceneComponent<PlatformerMotor>().GetComponent<Rigidbody2D>().position.x;
+            Assert.That(AppRoot.Instance.World.Encounter?.Node, Is.SameAs(wild),
+                "The physical wild encounter must open. " + AppRoot.Instance.World.LastError);
             var enemyElement=AppRoot.Instance.World.Encounter.Enemy.Element;
             yield return FinishStorySection();
             yield return WaitForScene(BattlePath);
@@ -265,7 +252,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(returned.gameObject.activeInHierarchy, Is.True, "Battle return should resume the selected walking route.");
             Assert.That(AppRoot.Instance.World.GetCurrentNode(CurrentMapScreen().CurrentMap).Id, Is.EqualTo(wild.Id));
             Assert.That(returned.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>().position.x,
-                Is.EqualTo(target.x).Within(.1f), "The iris must reopen at the player's actual saved position.");
+                Is.EqualTo(entryX).Within(.1f), "The iris must reopen at the player's actual saved position.");
         }
 
         [UnityTest, Timeout(600000)]
@@ -1033,9 +1020,7 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator WildEncounterShowsItsFrontSpriteInDialogueBeforeBattle()
         {
             yield return OpenMap();var screen=CurrentMapScreen();var map=screen.CurrentMap;
-            var wild=map.Nodes.First(node=>node.Trigger==NodeTrigger.Wild);CompleteRequirements(map,wild,new System.Collections.Generic.HashSet<string>());
-            MoveFixtureToNode(map,wild);yield return ReloadExploration();screen=CurrentMapScreen();map=screen.CurrentMap;
-            wild=map.Nodes.First(node=>node.Trigger==NodeTrigger.Wild);
+            var wild=PilotNode(map,"gameplay-wild-002",NodeTrigger.Wild);
             string guidance=(string)typeof(WorldMapScreen).GetMethod("FirstBattleGuidance",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(screen,null);
             yield return ReachCourseLocation(wild);
             var dialogue=SceneComponent<StoryDialogueView>();
@@ -1044,6 +1029,8 @@ namespace Aevareth.Tests.PlayMode
             var portrait=(Image)typeof(StoryDialogueView).GetField("_portrait",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(dialogue);
             Assert.That(portrait.sprite,Is.SameAs(encounter.Enemy.GetFrontForLevel(encounter.Level)));
             Assert.That(dialogue.CurrentText,Does.Contain(encounter.Enemy.DisplayName));
+            Assert.That(guidance, Is.Not.Empty, "This profile uses first-battle guidance.");
+            Assert.That(dialogue.CurrentText, Does.Contain(guidance.Trim()), "Tell the player the capture cost before they enter battle.");
             Assert.That(screen.IsLoading,Is.False,"The player can read the encounter before battle begins.");
             yield return FinishStorySection();
             yield return WaitFor(()=>screen==null||screen.IsLoading,"Acknowledging the encounter starts battle.");
@@ -1055,20 +1042,14 @@ namespace Aevareth.Tests.PlayMode
                 Is.EqualTo(MapElementGraphic.ElementColor(AppRoot.Instance.World.Encounter.Enemy.Element)));
             Assert.That(screen.IsModalOpen,Is.False,"The iris closes over the course without the old encounter delay.");
             yield return WaitForScene(BattlePath);Assert.That(CurrentBattleScreen().State,Is.Not.Null);
-            if (!string.IsNullOrEmpty(guidance))
-            {
-                Assert.That(FindText("BattleMessage").text,Is.EqualTo(guidance.Trim()),"The first battle guidance must remain visible in battle.");
-                Assert.That(FindText("BattleMessage").isActiveAndEnabled,Is.True);
-            }
+            Assert.That(FindText("BattleMessage").isActiveAndEnabled, Is.False, "The encounter guidance uses the shared dialogue.");
         }
 
         [UnityTest]
         public IEnumerator WildEncounterWithAnUnavailableBattleSceneOffersRetry()
         {
             yield return OpenMap();var screen=CurrentMapScreen();var map=screen.CurrentMap;
-            var wild=map.Nodes.First(node=>node.Trigger==NodeTrigger.Wild);CompleteRequirements(map,wild,new System.Collections.Generic.HashSet<string>());
-            MoveFixtureToNode(map,wild);yield return ReloadExploration();screen=CurrentMapScreen();map=screen.CurrentMap;
-            wild=map.Nodes.First(node=>node.Trigger==NodeTrigger.Wild);
+            var wild=PilotNode(map,"gameplay-wild-002",NodeTrigger.Wild);
             var path=typeof(WorldMapScreen).GetField("_battleScenePath",BindingFlags.Instance|BindingFlags.NonPublic);
             string original=(string)path.GetValue(screen);
             path.SetValue(screen,"Assets/missing-wild-battle.unity");
@@ -1096,9 +1077,7 @@ namespace Aevareth.Tests.PlayMode
         {
             _keyboard=InputSystem.AddDevice<Keyboard>();
             yield return OpenMap();var screen=CurrentMapScreen();var map=screen.CurrentMap;
-            var wild=map.Nodes.First(node=>node.Trigger==NodeTrigger.Wild);CompleteRequirements(map,wild,new System.Collections.Generic.HashSet<string>());
-            MoveFixtureToNode(map,wild);yield return ReloadExploration();screen=CurrentMapScreen();map=screen.CurrentMap;
-            wild=map.Nodes.First(node=>node.Trigger==NodeTrigger.Wild);
+            var wild=PilotNode(map,"gameplay-wild-002",NodeTrigger.Wild);
             yield return ReachCourseLocation(wild);
             Assert.That(SceneComponent<StoryDialogueView>().IsOpen,Is.True);
             yield return PressCollectionKey(Key.Escape);
@@ -1110,16 +1089,18 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator FaintedWildEncounterFocusesRecoveryAndReturnsHomeWithTheKeyboard()
         {
-            _keyboard=InputSystem.AddDevice<Keyboard>();yield return OpenMap();var screen=CurrentMapScreen();var map=screen.CurrentMap;
-            var wild=map.Nodes.First(node=>node.Trigger==NodeTrigger.Wild);CompleteRequirements(map,wild,new System.Collections.Generic.HashSet<string>());
-            MoveFixtureToNode(map,wild);yield return ReloadExploration();screen=CurrentMapScreen();
+            _keyboard=InputSystem.AddDevice<Keyboard>();yield return OpenMap();var map=CurrentMapScreen().CurrentMap;
+            var wild=PilotNode(map,"gameplay-wild-002",NodeTrigger.Wild);
             var world=AppRoot.Instance.World;typeof(WorldProgress).GetMethod("SetMonsterHp",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(world.Progress,new object[]{AppRoot.Instance.Profile.StarterId,0});
-            yield return ReachCourseLocation(wild);yield return FinishStorySection();
+            yield return ReachCourseLocation(wild);
             var dialogue=SceneComponent<StoryDialogueView>();
             Assert.That(dialogue.IsOpen,Is.True);
-            Assert.That(dialogue.CurrentText,Does.Contain("return home"));
-            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(dialogue.gameObject));
-            yield return FinishStorySection();yield return WaitForScene(HomePath);Assert.That(world.Encounter,Is.Null);
+            Assert.That(dialogue.CurrentText,Does.Contain("No battle-ready companions"));
+            var recovery = dialogue.GetComponentsInChildren<Button>().Single(button => button.GetComponentInChildren<Text>()?.text == "Recovery");
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(recovery.gameObject));
+            yield return PressCollectionKey(Key.Enter);
+            yield return WaitForScene(HomePath);
+            Assert.That(world.Encounter,Is.Null);
         }
 
     }
