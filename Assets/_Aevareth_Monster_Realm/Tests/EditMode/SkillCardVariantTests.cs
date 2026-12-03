@@ -8,36 +8,37 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class SkillCardVariantTests
     {
-        [Test] public void CleansingShieldHintMatchesTheTwentyPercentCombatShield()
+        [Test] public void RootAegisHintMatchesTheFortyPercentCombatShield()
         {
             var player = ScriptableObject.CreateInstance<MonsterDefinition>();
             var enemy = ScriptableObject.CreateInstance<MonsterDefinition>();
             try
             {
                 player.Id = "player"; enemy.Id = "enemy"; enemy.MaxHp = 10000; enemy.Attack = 1;
-                var skill = BattleSkills.Find("grass-cleansing-grove");
+                var skill = BattleSkills.Find("grass-root-aegis");
                 player.SkillProgression = new[] { skill.Id };
                 enemy.SkillProgression = new[] { BattleSkills.ForElement(enemy.Element)[0].Id };
-                var battle = new BattleState(player, enemy, false, 1, 1, 1, null,
+                var battle = new BattleState(player, enemy, false, 1, 15, 1, null,
                     new MonsterStats(100, 12, 20, 0), new[] { skill });
-                battle.TryUseSkill(0);
-                Assert.That(battle.PlayerShield + battle.LastEnemyShieldAbsorbed, Is.EqualTo(20));
+                Assert.That(battle.TryUseSkill(0), Is.True);
+                Assert.That(battle.PlayerShield + battle.LastEnemyShieldAbsorbed, Is.EqualTo(40));
                 string hint = BattleSkillCardView.EffectHint(skill, 0, 100);
-                Assert.That(hint, Does.Contain("20 HP (20%)"));
-                Assert.That(hint, Does.Contain("Cleanse"));
+                Assert.That(hint, Does.Contain("40 HP (40%)"));
+                Assert.That(hint, Does.Contain("4 absorbed hits"));
             }
             finally { Object.DestroyImmediate(player); Object.DestroyImmediate(enemy); }
         }
         [Test] public void SunderHintIdentifiesDefenceInsteadOfOffence()
         {
-            string hint = BattleSkillCardView.EffectHint(BattleSkills.Find("grass-eroding-roots"), 12, 100);
-            Assert.That(hint, Does.Contain("Sunder"));
-            Assert.That(hint, Does.Contain("defence"));
-            Assert.That(hint, Does.Not.Contain("offence"));
+            var sunder = BattleSkills.Find("terra-silt-burden");
+            Assert.That(sunder.Status, Is.EqualTo(StatusKind.Sunder));
+            string hint = BattleSkillCardView.EffectHint(sunder, 0, 100);
+            Assert.That(hint, Does.Contain("-20% Defense").And.Contain("90% application chance"));
+            Assert.That(hint, Does.Not.Contain("Offense").And.Not.Contain("0 damage"));
         }
         [TestCase("grass-seed-lance", "Pierce")]
-        [TestCase("grass-bramble-feast", "Drain")]
-        [TestCase("grass-worldroot-rupture", "Shatter")]
+        [TestCase("dark-moonclaw-rend", "Drain")]
+        [TestCase("psychic-orbitfall-breaker", "Shatter")]
         public void DamagingTacticalVariantsExplainTheirDistinctCombatTrait(string id, string trait)
         {
             Assert.That(BattleSkillCardView.EffectHint(BattleSkills.Find(id), 40, 100), Does.Contain(trait));

@@ -55,31 +55,22 @@ namespace Aevareth.UI
                 skill.DurationTurns + (skill.DurationTurns == 1 ? " turn" : " turns");
             if (skill.Kind == SkillKind.Shield)
             {
-                bool cleansing = skill.Behavior == SkillBehavior.Cleanse;
-                int percent = cleansing ? 20 : 30;
+                int percent = skill.ShieldHpPercent;
                 int shield = (int)Math.Max(1L, (long)Math.Max(1, maximumHp) * percent / 100L);
-                return "Shield " + shield + " HP (" + percent + "%) · " + turns +
-                    (cleansing ? "\nCleanse negative effects" : string.Empty);
+                string hint = "Shield " + shield + " HP (" + percent + "%) · " + turns;
+                if (skill.Behavior == SkillBehavior.Cleanse) hint += "\nCleanse negative effects";
+                return AppendEffect(hint, skill.Effects?.Describe());
             }
-            if (skill.Kind == SkillKind.Buff)
-            {
-                string buff = skill.Status == StatusKind.Empower ? "+30% offence" :
-                    skill.Status == StatusKind.Guard ? "+50% defence" :
-                    skill.Status == StatusKind.Focus ? "+15 points critical chance" : skill.Status.ToString();
-                return (skill.Status != StatusKind.None ? skill.Status + ": " : string.Empty) + buff + " · " + turns;
-            }
+            if (!skill.DealsDamage) return skill.Description;
             string damage = Math.Max(0, normalHitDamage) + " damage · normal hit";
-            if (skill.Kind != SkillKind.Debuff)
-            {
-                string trait = skill.Behavior == SkillBehavior.Piercing ? "Pierce: half defence" :
-                    skill.Behavior == SkillBehavior.Drain ? "Drain: 20% damage as HP" :
-                    skill.Behavior == SkillBehavior.Shatter ? "Shatter: breaks shields" : string.Empty;
-                return trait.Length == 0 ? damage : damage + "\n" + trait;
-            }
-            string status = skill.Status == StatusKind.Poison ? "Poison: 5% HP/later incoming hit" :
-                skill.Status == StatusKind.Sunder ? "Sunder: −25% defence" : "Weaken: −25% offence";
-            return damage + "\n" + status + " · " + turns;
+            if (skill.Kind == SkillKind.Debuff) return damage + "\n" + skill.Description;
+            string trait = skill.Behavior == SkillBehavior.Piercing ? "Pierce: half defence" :
+                skill.Behavior == SkillBehavior.Drain ? "Drain: 20% damage as HP" :
+                skill.Behavior == SkillBehavior.Shatter ? "Shatter: breaks shields" : string.Empty;
+            return AppendEffect(AppendEffect(damage, trait), skill.Effects?.Describe());
         }
+
+        private static string AppendEffect(string hint, string effect) => string.IsNullOrEmpty(effect) ? hint : hint + "\n" + effect;
 
         public static string AvailabilityHint(BattleState battle, int slot, bool selecting = false)
         {

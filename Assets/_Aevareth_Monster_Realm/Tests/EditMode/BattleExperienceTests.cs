@@ -71,10 +71,9 @@ namespace Aevareth.Tests.EditMode
         {
             BattleSkill guard = BattleSkills.Find("grass-grovebark-bulwark");
             BattleSkill shield = BattleSkills.Find("grass-root-aegis");
-            Assert.That(BattleSkillCardView.EffectHint(guard, 0, 200), Does.Contain("+50% defence"));
-            Assert.That(BattleSkillCardView.EffectHint(guard, 0, 200), Does.Contain("3 qualifying hits"));
-            Assert.That(BattleSkillCardView.EffectHint(shield, 0, 200), Does.Contain("60 HP"));
-            Assert.That(BattleSkillCardView.EffectHint(shield, 0, 200), Does.Contain("30%"));
+            Assert.That(BattleSkillCardView.EffectHint(guard, 0, 200), Does.Contain("+40% Defense"));
+            Assert.That(BattleSkillCardView.EffectHint(guard, 0, 200), Does.Contain("3 hits received"));
+            Assert.That(BattleSkillCardView.EffectHint(shield, 0, 200), Does.Contain("80 HP (40%)"));
         }
 
         [Test]
