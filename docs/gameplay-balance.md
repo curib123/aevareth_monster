@@ -322,6 +322,22 @@ current battle, purchase, recovery and portal logic. Its recovery commands repre
 with travel input and elapsed recovery time outside the scope. The complete receipt is
 `Logs/BetaReadiness-20261202/rotating-campaign-current-data/rotating-campaign-strategies.json`.
 
+#### Leafkit at Venomfen trainer 002
+
+The December 3 retest used the saved level-38 and level-39 opponents. Leafkit led each four-companion party with full HP
+and skill uses. The Verdant roster used balanced training. The mixed roster favored offence and recruited species
+available in earlier worlds. Both used equipped cards and party switches. Each pair ran 64 seeds, with zero stalls and no items.
+
+| Party level | Verdant wins | Average turns | Mixed wins | Average turns |
+| ---: | ---: | ---: | ---: | ---: |
+| 32 | 64 / 64 | 22.5 | 64 / 64 | 8.9 |
+| 35 | 63 / 64 | 22.1 | 64 / 64 | 8.6 |
+| 38 | 64 / 64 | 20.9 | 64 / 64 | 9.0 |
+
+This establishes two viable approaches to the duel with a prepared party. Both place all four companions at the listed
+level. How consistently Leafkit can reach that preparation through the normal campaign, and finish the 24 chapters, remains open.
+Receipt `Logs/BetaContinuation-20261203/origin-reserves-leafkit/results.xml` includes the rosters and results.
+
 ### Origin continuation from the campaign save
 
 The guarded Unity replay matched Aquafin's seed-7 campaign battle receipts across all 24 chapters. It reopened the

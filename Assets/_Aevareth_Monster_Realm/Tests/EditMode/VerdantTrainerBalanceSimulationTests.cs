@@ -255,6 +255,45 @@ namespace Aevareth.Tests.EditMode
         }
 
 
+        [Test]
+        public void MeasureLeafkitAtTheVenomfenStoryDuel()
+        {
+            const int seeds = 64;
+            var maps = RealmAdventureCatalog.Load().Worlds;
+            var map = maps.Single(world => world.Id == "venomfen-marsh");
+            var node = map.Nodes.Single(location => location.Id == "gameplay-trainer-002");
+            Assert.That(node.TryGetTrainerTeam(out var opponents, out string error), Is.True, error);
+            var candidates = maps.TakeWhile(world => world != map).SelectMany(world => world.EncounterPool)
+                .Where(monster => monster.Kind == MonsterKind.Wild && !monster.IsRetired).Distinct().ToArray();
+            var lead = candidates.Single(monster => monster.Id == "leafkit");
+            var native = new[] { lead }.Concat(candidates.Where(monster => monster != lead && monster.Element == lead.Element)
+                .Take(3)).ToArray();
+            var mixed = new[] { lead }.Concat(candidates.Where(monster => monster.Element != lead.Element)
+                .OrderByDescending(monster => opponents.Sum(enemy => Elements.EffectivenessPercent(monster.Element, enemy.Monster.Element) -
+                    Elements.EffectivenessPercent(enemy.Monster.Element, monster.Element)))
+                .ThenByDescending(monster => monster.Attack).ThenBy(monster => monster.Id, StringComparer.Ordinal)
+                .GroupBy(monster => monster.Element).Select(group => group.First()).Take(3)).ToArray();
+            var choose = typeof(CommerceValidationBuild).Assembly.GetType("Aevareth.Editor.RealmBalanceAudit")
+                ?.GetMethod("ChooseVisibleMove", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.That(choose, Is.Not.Null);
+            TestContext.WriteLine("Leafkit leads four companions with full HP and uses, equipped skill cards, switches and no items.");
+            TestContext.WriteLine("enemy_levels,profile,party_level,party,battles,wins,stalls,mean_turns");
+            foreach (int level in new[] { 32, GameBalance.Current.CampaignMinimum(Array.IndexOf(maps, map)), node.Level })
+            foreach (var profile in new[] { (Name: "Verdant", Party: native, Offence: false),
+                (Name: "Mixed elements", Party: mixed, Offence: true) })
+            {
+                Assert.That(profile.Party, Has.Length.EqualTo(4));
+                var outcomes = Enumerable.Range(1, seeds).Select(seed => Simulate(map, node, opponents, profile.Party,
+                    4, seed, true, choose, partyLevel: level, offenceHeavy: profile.Offence, visibleOnly: true)).ToArray();
+                int stalls = outcomes.Count(outcome => outcome.Stalled);
+                Assert.That(stalls, Is.Zero, profile.Name + "/" + level);
+                TestContext.WriteLine(string.Format(CultureInfo.InvariantCulture, "{0},{1},{2},{3},{4},{5},{6},{7:F1}",
+                    string.Join("/", opponents.Select(monster => monster.Level)), profile.Name, level,
+                    string.Join("/", profile.Party.Select(monster => monster.Id)), seeds, outcomes.Count(outcome => outcome.Victory),
+                    stalls, outcomes.Average(outcome => outcome.Turns)));
+            }
+        }
+
         /// <summary>A zero <paramref name="partyLevel"/> keeps the lead at the node's level and reserves two levels lower.</summary>
         internal static Outcome Simulate(MapDefinition map, MapNodeDefinition node, TrainerTeamMember[] opponents, MonsterDefinition[] monsters,
             int count, int seed, bool tactical, MethodInfo choose, bool worn = false, ISet<string> moves = null, List<int> opponentHits = null,
