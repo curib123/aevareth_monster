@@ -388,6 +388,25 @@ Raw Unity 6000.5.6f1 Direct3D 11 receipts are `Logs/BetaReadiness-20261202/impro
 both receipts passed. Regenerate the comparison with `tools/tests/plot_campaign_balance.py --starter-baseline-xml`
 and `--starter-xml`, using those receipts in order. The test advances the clock for full recovery and excludes walking.
 
+#### Trainer adjustments on the hunt-first route
+
+An explicit Editor operation lowered selected battle stats for four trainers. These saved map budgets use the existing
+`GameBalance` evaluator. The authoring check verified the four budget edits. Pending combat snapshots continue to own
+the stats accepted at encounter entry.
+
+| World and trainer | HP / offence / defence | Matched observation |
+| --- | --- | --- |
+| Clearpane Terraces `002` | 95 / 93 / 100 | Six defeats across the three hunt-first journeys fell to one. |
+| Umbral Hollow `007` | 94 / 90 / 100 | Five hunt-first defeats at this trainer fell to zero. The journeys still recorded three defeats at other Umbral trainers. |
+| Twinfold Confluence `005` | 90 / 92 / 100 | A prepared native team went from 0/3 to 3/3 in independent probes. The prior-region offence team won 3/3 and averaged 17.3 turns. |
+| Psionic Crystal Nexus `004` | 93 / 90 / 93 | The prepared level-95 native team went from 33/64 to 34/64. The Guardian remained 34/64. The mixed offence team won 64/64. |
+
+The three seed-7 journeys still cleared all 24 chapters. Against the original cache-first baseline, defeats fell from
+20 to 12 overall, with Leafkit at seven, Aquafin at five, and Flampio at zero. The matched hunt-first comparison was
+eight, five and four. Battles moved some party and resource outcomes downstream. Fight locations, levels and results
+are recorded in `improvement-followup-edit.xml`. Simulated full recovery was 11,683 s for Leafkit, 10,116 s for Aquafin
+and 9,131 s for Flampio. The starters ended with 15,611, 15,679 and 15,019 coins.
+
 ### Origin continuation from the campaign save
 
 The guarded Unity replay matched Aquafin's seed-7 campaign battle receipts across all 24 chapters. It reopened the
@@ -450,6 +469,16 @@ with no pending battle. Consecutive post-cap clears remain open.
 Native receipts `Logs/BetaContinuation-20261203/origin-roster-comparison/results.xml` and
 `Logs/BetaContinuation-20261203/origin-reserves-leafkit/results.xml` include the exact levels, turns and rewards.
 `Logs/BetaContinuation-20261203/remaining-visual-and-combat/results.xml` records the paired gate, recovery and spending measurements.
+
+`Logs/BetaReadiness-20261202/improvement-followup-edit.xml` repeats the 72 probes on the trainer-adjusted candidate.
+Across both levels and all three seeds, Eclipse won 6, 6, 4, 5, 3 and 4 of six fights per depth. The mixed party won
+6, 6, 2, 3, 3 and 4 of six. The depth-21 chain cleared Precision in 19 turns, earned 215 coins and one crystal, and
+reopened at depth 22 after 75 seconds of simulated recovery. It fell to Assault in 17 turns without medicine and in
+21 turns after spending 90 earned coins on two Greater Vital Draughts. [Current Origin sample](figures/origin-balance.png)
+
+Regenerate the current campaign, Origin and starter figures from this receipt with
+`python tools/tests/plot_campaign_balance.py Logs/BetaReadiness-20261202/improvement-followup-edit.xml --starter-xml Logs/BetaReadiness-20261202/improvement-followup-edit.xml --output docs/figures`.
+The simulation chooses equipped cards but still reads concealed enemy intent when estimating incoming damage.
 
 ### Psionic Crystal Nexus
 

@@ -54,7 +54,7 @@ and the lesson continues. Any successful capture writes the claim in the same at
 
 ### Divine capture odds
 
-Every active Divine family uses the same health-based curve, including eligible hidden and Endless Adventure encounters. Matching elemental Prisms give the following per-throw probabilities; a nonmatching Prism gives 60% of those odds. Values between the listed HP points interpolate linearly, with a 25% maximum at 1% HP or less. A defeated opponent is not capturable.
+Every active Divine family uses the same health-based curve, including eligible hidden and Endless Adventure encounters. The table shows the base chance before any failed throws. A nonmatching Prism starts at 60% of the matching chance. Values between the listed HP points interpolate linearly. The target must still be alive.
 
 | Remaining HP | Matching | Nonmatching |
 | ---: | ---: | ---: |
@@ -65,7 +65,11 @@ Every active Divine family uses the same health-based curve, including eligible 
 | 10% | 18% | 10.8% |
 | 1% or less (alive) | 25% | 15% |
 
-This replaces the Wild resistance formula for Divine species only; ordinary Wild odds and tutorial behavior are unchanged. The bag displays the authoritative probability, rounded to at most one decimal for Divine opponents. The same odds drive the actual roll, including when a new Divine battle is resumed. Combat rule snapshots created before the update retain their accepted odds until that battle ends; subsequent encounters use the new curve. Failed throws consume one Prism and one turn; success is not guaranteed. Existing hidden requirements and authored revisit/cooldown policies are preserved (the campaign population author sets a 120-second cooldown for its Divine sites). No real-money purchase, new item, world save schema change, or guaranteed capture is introduced. The combat-rule snapshot advances to version 3, preserving versions 1 and 2. The non-inventory legacy capture path also uses the nonmatching Divine curve to prevent an easier bypass.
+The bag displays the current chance to one decimal place. A failed throw spends one Prism and one turn. Each accepted miss
+adds 5% of the base odds for that Divine family, up to a bonus of ten percentage points. After twelve accepted misses,
+a matching Prism has a 100% chance against that living Divine at 25% HP or below. The existing per-family counter survives
+reopening and resets when capture succeeds. The new protection applies to version-4 combat rules. Accepted battles with
+version 1, 2 or 3 rules keep their original odds. The legacy non-inventory path uses nonmatching odds.
 
 ### Owned monsters
 
