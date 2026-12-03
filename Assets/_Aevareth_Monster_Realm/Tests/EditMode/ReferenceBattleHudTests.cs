@@ -1166,7 +1166,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(full.yMax, Is.LessThan(upper), art.name);
         }
 
-        private static Rect VisibleBounds(BattleStageLayout stage, RectTransform content, Image art, bool centralMassOnly = false)
+        internal static Rect VisibleBounds(BattleStageLayout stage, RectTransform content, Image art, bool centralMassOnly = false)
         {
             var sizing = MonsterStageSizing.Load();
             Rect visible = sizing != null ? sizing.VisibleBounds(art.sprite, new Rect(0f, 0f, 1f, 1f)) : new Rect(0f, 0f, 1f, 1f);
@@ -1208,7 +1208,7 @@ namespace Aevareth.Tests.EditMode
             settings.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        private static void PreparePreviewCanvas(BattleStageLayout stage,float width,float height)
+        internal static void PreparePreviewCanvas(BattleStageLayout stage,float width,float height)
         {
             // Screen-space canvases serialize a driven zero-scale transform. A preview scene
             // never activates that driver; geometry assertions need a non-singular world canvas.

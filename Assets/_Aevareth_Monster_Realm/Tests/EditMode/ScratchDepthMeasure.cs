@@ -1,5 +1,4 @@
 using System.Linq;
-using System.Reflection;
 using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
@@ -10,7 +9,6 @@ using UnityEngine.UI;
 
 namespace Aevareth.Tests.EditMode
 {
-    // Temporary measurement; not committed.
     public sealed class ScratchDepthMeasure
     {
         const string Root = "Assets/_Aevareth_Monster_Realm/";
@@ -18,9 +16,6 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void Report()
         {
-            var flags = BindingFlags.NonPublic | BindingFlags.Static;
-            var visible = typeof(ReferenceBattleHudTests).GetMethod("VisibleBounds", flags);
-            var prepare = typeof(ReferenceBattleHudTests).GetMethod("PreparePreviewCanvas", flags);
             var candidates = new (string Label, Vector2 Player, Vector2 Enemy, float Near, float Far)[]
             {
                 ("old", new Vector2(.27f, .15f), new Vector2(.81f, .43f), 1f, 1f),
@@ -45,7 +40,7 @@ namespace Aevareth.Tests.EditMode
                     try
                     {
                         var stage = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BattleStageLayout>(true)).Single();
-                        prepare.Invoke(null, new object[] { stage, 1080f, height });
+                        ReferenceBattleHudTests.PreparePreviewCanvas(stage, 1080f, height);
                         var content = (RectTransform)stage.transform.Find("Portrait Content");
                         content.sizeDelta = new Vector2(1080f, height);
                         var data = new SerializedObject(stage);
@@ -63,11 +58,13 @@ namespace Aevareth.Tests.EditMode
                             int level = s == 0 ? 1 : 100;
                             stage.Configure(map, leafkit, leafkit, level, level);
                             Canvas.ForceUpdateCanvases();
-                            Rect n = (Rect)visible.Invoke(null, new object[] { stage, content, near });
-                            Rect f = (Rect)visible.Invoke(null, new object[] { stage, content, far });
+                            Rect n = ReferenceBattleHudTests.VisibleBounds(stage, content, near);
+                            Rect f = ReferenceBattleHudTests.VisibleBounds(stage, content, far);
                             float ne = Mathf.Max(n.width, n.height), fe = Mathf.Max(f.width, f.height);
+                            Assert.That(ne, Is.GreaterThan(0f), candidate.Label);
+                            Assert.That(fe, Is.GreaterThan(0f), candidate.Label);
                             if (candidate.Label == "old") oldNear[h, s] = ne;
-                            line += $" | h{height} s{(s == 0 ? 1 : 5)} ratio {ne / fe:F2} nearVsOld {ne / oldNear[h, s]:F2} farTop {f.yMax:F0} nearLeft {n.xMin:F0}";
+                            line += $" | h{height} s{leafkit.GetEvolutionStage(level)} ratio {ne / fe:F2} nearVsOld {ne / oldNear[h, s]:F2} farTop {f.yMax:F0} nearLeft {n.xMin:F0}";
                         }
                     }
                     finally { EditorSceneManager.ClosePreviewScene(scene); }
