@@ -30,15 +30,11 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void AllAuthoredMonstersLearnExactlyOneDistinctMoveAtEachMilestone()
         {
-            string folder = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters";
-            var guids = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { folder });
-            Assert.That(guids.Length, Is.EqualTo(Aevareth.Editor.ElementalWorldContent.ReadProductionMonsters().Length));
             var sequences = new HashSet<string>();
             var starters = new Dictionary<MapElement, HashSet<string>>();
             var openingPairs = new Dictionary<MapElement, HashSet<string>>();
-            foreach (string guid in guids)
+            foreach (var monster in ElementalLearnsetTests.LoadPublishedMonsters())
             {
-                var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid));
                 Assert.That(monster.SkillProgression, Has.Length.InRange(4,21), monster.Id);
                 Assert.That(monster.SkillProgression.All(id => BattleSkills.Find(id) != null), Is.True, monster.Id);
                 Assert.That(sequences.Add(string.Join(",", monster.SkillProgression)), Is.True, monster.Id);

@@ -61,9 +61,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(BattleSkills.All.Where(s => BattleSkillPipeline.IsPromoted(s.Id)).Select(s => s.Id), Is.EqualTo(BattleSkillPipeline.Promoted), "Promoted skills follow in roster order.");
             Assert.That(BattleSkillPipeline.All.Select(s => s.Id).Distinct().Count(), Is.EqualTo(BattleSkillPipeline.All.Count));
             Assert.That(BattleSkillPipeline.All.Select(s => s.Id).Intersect(handAuthored), Is.Empty, "Pipeline ids never collide with hand-authored skills.");
-            var progressions = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "Data/Adventure/Monsters" })
-                .Select(guid => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
-            Assert.That(progressions, Has.Length.EqualTo(Aevareth.Editor.ElementalWorldContent.ReadProductionMonsters().Length));
+            var progressions = ElementalLearnsetTests.LoadPublishedMonsters();
             foreach (var skill in BattleSkillPipeline.All)
             {
                 bool promoted = BattleSkillPipeline.IsPromoted(skill.Id);

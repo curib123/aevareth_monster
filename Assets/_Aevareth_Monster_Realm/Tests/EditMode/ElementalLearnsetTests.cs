@@ -9,10 +9,14 @@ namespace Aevareth.Tests.EditMode
     public sealed class ElementalLearnsetTests
     {
         private const string Monsters = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters";
-        internal static MonsterDefinition[] LoadMonsters()
+        internal static MonsterDefinition[] LoadPublishedMonsters()
         {
-            var monsters=Directory.GetFiles(Monsters,"*.asset").Select(AssetDatabase.LoadAssetAtPath<MonsterDefinition>).ToArray();
-            Assert.That(monsters,Has.Length.EqualTo(Aevareth.Editor.ElementalWorldContent.ReadProductionMonsters().Length));return monsters;
+            var monsters = Directory.GetFiles(Monsters, "*.asset")
+                .Select(AssetDatabase.LoadAssetAtPath<MonsterDefinition>).Where(monster => !monster.IsRetired).ToArray();
+            var publishedIds = Aevareth.Editor.ElementalWorldContent.ReadProductionMonsters()
+                .Where(family => !family.retired).Select(family => family.id);
+            Assert.That(monsters.Select(monster => monster.Id), Is.EquivalentTo(publishedIds));
+            return monsters;
         }
         internal static void AssertFollowsRule(MonsterDefinition monster,BattleSkill skill)
         {
@@ -23,7 +27,7 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void NativeStartersAndMajorityRemainWhileCrossElementSkillsAreCurated()
         {
-            foreach(var monster in LoadMonsters())
+            foreach(var monster in LoadPublishedMonsters())
             {
                 var skills=SkillLearning.Progression(monster);
                 var primary=ElementalLearnsets.PrimaryLearnsetElement(monster);
@@ -35,7 +39,7 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void SeededDraftIsIdempotentAndNeverAssignsTheWholeCatalog()
         {
-            foreach(var monster in LoadMonsters())
+            foreach(var monster in LoadPublishedMonsters())
             {
                 var draft = ElementalLearnsets.Randomize(monster,20261116);
                 Assert.That(draft.Length,Is.InRange(4,SkillLearning.MaximumAutomaticSkills));
