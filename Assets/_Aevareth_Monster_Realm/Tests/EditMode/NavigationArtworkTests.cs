@@ -64,10 +64,14 @@ namespace Aevareth.Tests.EditMode
             {
                 var button = (Button)view.FindProperty(fields[i]).objectReferenceValue;
                 Assert.That(button, Is.Not.Null);
-                Assert.That(button.GetComponent<Image>().sprite, Is.Null);
+                var hitTarget = button.GetComponent<Image>();
+                Assert.That(hitTarget.sprite, Is.Null);
+                Assert.That(hitTarget.color.a, Is.Zero);
+                Assert.That(hitTarget.raycastTarget, Is.True);
                 var icon = button.transform.Find("Icon").GetComponent<Image>();
                 Assert.That(icon.sprite.name, Is.EqualTo(expected[i]));
-                Assert.That(button.targetGraphic, Is.SameAs(icon));
+                Assert.That(icon.raycastTarget, Is.False);
+                Assert.That(button.targetGraphic, Is.SameAs(hitTarget));
             }
         }
 
