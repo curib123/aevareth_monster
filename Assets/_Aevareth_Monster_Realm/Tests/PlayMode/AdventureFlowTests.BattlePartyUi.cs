@@ -20,15 +20,15 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator ResultQueueDisplaysAndAllocatesToEachParticipatingMonster()
         {
-            File.WriteAllText(WorldPath,"{\"version\":" + WorldSession.CurrentSaveVersion + ",\"activeMonsterId\":\"flampio\","+
+            File.WriteAllText(WorldPath,"{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"campaign-legacy-access:clearpane-terraces\"],\"activeMonsterId\":\"flampio\","+
                 "\"capturedMonsterIds\":[\"leafkit\"],\"equippedMonsterIds\":[\"flampio\",\"leafkit\"],"+
                 "\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+MonsterGrowth.ExperienceForLevel(80)+"},"+
                 "{\"monsterId\":\"leafkit\",\"experience\":"+MonsterGrowth.ExperienceForLevel(40)+"}],"+
                 "\"statAllocations\":[{\"monsterId\":\"flampio\",\"offence\":40,\"defence\":15},"+
                 "{\"monsterId\":\"leafkit\",\"defence\":15,\"hp\":15}]}");
             yield return LoadScene(MapPath);
-            var map=WorldMaps().Single(candidate=>candidate.Id=="verdant-reach");
-            yield return OpenFixtureBattle(map,map.Nodes.Single(candidate=>candidate.Id=="sentinel"));
+            var map=WorldMaps().Single(candidate=>candidate.Id=="clearpane-terraces");
+            yield return OpenFixtureBattle(map, PilotNode(map, "gameplay-trainer-003", NodeTrigger.Trainer), requireRegisteredCourse: true);
             var screen=CurrentBattleScreen();var battle=screen.State;var session=AppRoot.Instance.World;
             for(int i=0;i<8&&battle.ActiveEnemyIndex==0&&!battle.IsOver;i++)
             {
@@ -62,7 +62,7 @@ namespace Aevareth.Tests.PlayMode
             int first=session.Progress.GetAllocation("flampio").Offence;
             int second=session.Progress.GetAllocation("leafkit").Offence;
             yield return WaitFor(()=>progression.IsPlaying&&progression.CurrentIndex==0&&
-                FindText("Result Monster Name").text==flampio.DisplayName,"The first record must show Flampio.");
+                FindText("Result Monster Name").text==flampio.GetFormName(session.Progress.GetMonsterStage(flampio)),"The first record must show Flampio.");
             var result = FindObject("Battle Result Content").transform;
             Assert.That(result.GetSiblingIndex(), Is.EqualTo(result.parent.childCount - 1),
                 "The battle result must appear above the other battle controls.");
@@ -71,7 +71,7 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(FindButton("Result Add Offence"));
             Assert.That(session.Progress.GetAllocation("flampio").Offence,Is.EqualTo(first+1));
             Assert.That(session.Progress.GetAllocation("leafkit").Offence,Is.EqualTo(second));
-            yield return WaitFor(()=>progression.CurrentIndex==1&&FindText("Result Monster Name").text==leafkit.DisplayName,
+            yield return WaitFor(()=>progression.CurrentIndex==1&&FindText("Result Monster Name").text==leafkit.GetFormName(session.Progress.GetMonsterStage(leafkit)),
                 "The second record must show Leafkit.");
             AssertMinimalResultOutcome("VICTORY");
             yield return Click(FindButton("Result Add Offence"));
@@ -79,7 +79,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(session.Progress.GetAllocation("leafkit").Offence,Is.EqualTo(second+1));
             yield return SettleProgression();
             Assert.That(FindButton("BattleReturnButton").interactable,Is.True,"Continue is offered after every fighter's events.");
-            Assert.That(FindText("Result Monster Name").text,Is.EqualTo(leafkit.DisplayName),
+            Assert.That(FindText("Result Monster Name").text,Is.EqualTo(leafkit.GetFormName(session.Progress.GetMonsterStage(leafkit))),
                 "The final card must keep the last presented record even when another monster finished the battle.");
             yield return Click(FindButton("Result Add Offence"));
             Assert.That(session.Progress.GetAllocation("flampio").Offence,Is.EqualTo(first+1));
@@ -90,20 +90,22 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator VerdantTrainerSendsNextCompanionBeforeCommittingVictory()
+        public IEnumerator ClearpaneTrainerSendsNextCompanionBeforeCommittingVictory()
         {
-            File.WriteAllText(WorldPath,"{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+
+            File.WriteAllText(WorldPath,"{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"campaign-legacy-access:clearpane-terraces\"],\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+
                 MonsterGrowth.ExperienceForLevel(80)+"}],\"statAllocations\":[{\"monsterId\":\"flampio\",\"offence\":40,\"defence\":15}]}");
             yield return LoadScene(MapPath);
             int trainerDeployments = 0;
             AppRoot.Instance.StartCoroutine(WatchDeployments(item => { if (item.name.StartsWith("Enemy")) trainerDeployments++; }));
-            var map=WorldMaps().Single(candidate=>candidate.Id=="verdant-reach");
-            var node=map.Nodes.Single(candidate=>candidate.Id=="sentinel");
-            yield return OpenFixtureBattle(map,node);
+            var map=WorldMaps().Single(candidate=>candidate.Id=="clearpane-terraces");
+            var node=PilotNode(map, "gameplay-trainer-003", NodeTrigger.Trainer);
+            Assert.That(node.TryGetTrainerTeam(out var team, out string error), Is.True, error);
+            Assert.That(team, Has.Length.EqualTo(2));
+            yield return OpenFixtureBattle(map, node, requireRegisteredCourse: true);
             var screen=CurrentBattleScreen();var battle=screen.State;var session=AppRoot.Instance.World;
             Assert.That(battle.EnemyTeamCount,Is.EqualTo(2));
-            Assert.That(battle.EnemyMonster.Id,Is.EqualTo("tuskroot"));
-            Assert.That(session.Progress.HasCompleted(map.Id,node.Id),Is.False);
+            Assert.That(battle.EnemyMonster, Is.SameAs(team[0].Monster));
+            Assert.That(session.Progress.HasGameplayEncounterVictory(map.Id,node.Id),Is.False);
             int coins=session.Progress.Coins;
             for(int turn=0;turn<8&&battle.ActiveEnemyIndex==0&&!battle.IsOver;turn++)
             {
@@ -114,30 +116,28 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(battle.ActiveEnemyIndex,Is.EqualTo(1),"Defeating the lead must send out the next authored companion.");
             Assert.That(trainerDeployments, Is.EqualTo(2), "The lead and its replacement must each arrive from an elemental prism.");
             Assert.That(battle.IsOver,Is.False);
-            Assert.That(session.Progress.HasCompleted(map.Id,node.Id),Is.False,"The trainer node cannot complete after only one opponent.");
+            Assert.That(session.Progress.HasGameplayEncounterVictory(map.Id,node.Id),Is.False,"The trainer node cannot complete after only one opponent.");
             Assert.That(session.Progress.Coins,Is.EqualTo(coins),"No trainer reward may be granted before the team is defeated.");
-            Assert.That(session.Progress.HasStoryFlag(node.GrantedStoryFlag),Is.False);
             var reserve=battle.GetEnemyTeamMember(1);
-            Assert.That(battle.EnemyMonster.Id,Is.EqualTo("barkskip"));
+            Assert.That(battle.EnemyMonster, Is.SameAs(team[1].Monster));
             Assert.That(battle.EnemyHp,Is.EqualTo(reserve.MaxHp));
-            Assert.That(FindImage("Enemy Front Art").sprite,Is.SameAs(reserve.Definition.GetFrontForLevel(reserve.Level)));
+            Assert.That(FindImage("Enemy Front Art").sprite,Is.SameAs(reserve.Definition.GetFrontForStage(reserve.Stage)));
             var enemyPanel=FindObject("Enemy Health Panel").GetComponent<MonsterHealthPanel>();
-            Assert.That(enemyPanel.NameLabel.text,Is.EqualTo(reserve.Definition.DisplayName));
+            Assert.That(enemyPanel.NameLabel.text,Is.EqualTo(reserve.Definition.GetFormName(reserve.Stage)));
             Assert.That(enemyPanel.LevelLabel.text,Does.Contain(reserve.Level.ToString()));
             Assert.That(enemyPanel.HealthLabel.text,Does.Contain(reserve.Hp.ToString()));
             Assert.That(enemyPanel.HealthFill.fillAmount,Is.EqualTo(reserve.Hp/(float)reserve.MaxHp).Within(.001f));
-            Assert.That(enemyPanel.ElementIcon.sprite.name,Is.EqualTo("element_"+Elements.DisplayName(reserve.Definition.Element).ToLowerInvariant()));
+            Assert.That(enemyPanel.ElementIcon.sprite.name,Is.EqualTo("element_"+Elements.AssetKey(reserve.Definition.Element)));
             Assert.That(FindObject("Battle Result Content").activeInHierarchy,Is.False);
             yield return CapturePartyUiPortrait(screen,"trainer-second-companion");
             yield return WinPartyUiTrainerBattle();
             Assert.That(battle.IsOver&&battle.Victory,Is.True);
-            Assert.That(session.Progress.HasCompleted(map.Id,node.Id),Is.True);
-            Assert.That(session.Progress.HasStoryFlag(node.GrantedStoryFlag),Is.True);
+            Assert.That(session.Progress.HasGameplayEncounterVictory(map.Id,node.Id),Is.True);
             Assert.That(session.Progress.Coins,Is.EqualTo(coins+node.RewardCoins));
             Assert.That(session.HasPendingBattle,Is.False);
             var reloaded=new WorldSession(WorldPath);
             Assert.That(reloaded.LastError,Is.Empty);
-            Assert.That(reloaded.Progress.HasCompleted(map.Id,node.Id),Is.True);
+            Assert.That(reloaded.Progress.HasGameplayEncounterVictory(map.Id,node.Id),Is.True);
             Assert.That(reloaded.Progress.Coins,Is.EqualTo(coins+node.RewardCoins));
         }
 
