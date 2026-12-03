@@ -745,3 +745,18 @@ The native receipt is `Logs/BetaReadiness-20261202/improvement-defence-specializ
 The matched comparison and lower-readiness receipts are `improvement-controlled-role-source.csv`,
 `improvement-fixed-defence-thresholds.csv`, `improvement-final-defence-extremes.csv` and
 `improvement-barely-ready-role-source.csv` in the same directory.
+
+## Buying a skill with earned Origin rewards
+
+Two runs used the same mixed party, differentiated training and loadout at depth 21, seed 43. Both won Precision in 17 turns
+and earned 215 coins. Before Assault at depth 22, one run spent 150 of those coins on a Skill Memory Tome and legally
+equipped Mindquake Dome in Orblet's second slot. The case reopened the save to verify the purchased skill and remaining coins.
+
+| Purchase before depth 22 | Depth-22 turns | Draughts used at depth 22 | Gross coins over five wins | Total spent | Reopened depth |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Medicine only | 13 | 2 | 715 | 360 | 26 |
+| Skill Memory Tome and medicine | 10 | 1 | 715 | 465 | 26 |
+
+Both parties recovered for 330 seconds over the same five gates. The Tome run spent another 105 coins overall and gained a
+permanent equipped skill. The shared starting roster, levels and initial moves came from the prepared test save.
+See `improvement-no-auto-ads-terraces-cache-edit.xml` for the two passing purchase cases.

@@ -247,3 +247,19 @@ Clearpane also rewards a Glissel capture and victory in its optional sparring en
 Players still complete the Guardian to advance the chapter.
 Origin uses rotating objectives, six challenge rules and an independently saved convergence depth.
 The underlying source receipt is `Logs/BetaReadiness-20261202/improvement-world-objectives.csv`.
+
+The native saved-scene audit measured both physical branches of each alternate Main step. Four caches shorten the approach
+and onward walk, four have the same walking estimate, and eleven add walking. The Umbral Hollow cache saves about 47 seconds.
+The Stormroot Wilds cache adds about 39 seconds. Each approach and onward leg fits the existing 140-unit budget.
+The estimates use the authored walking speed and exclude battles, jumps and dialogue.
+
+![Walking differences across all 19 alternate trail caches](figures/trail-cache-walking-times.png)
+
+To reproduce the figure, run `ObjectiveCurveTests.EveryObjectiveSiteIsASavedPointBeforeItsGuardianAndTheLegsStayWalkable`
+and use its native XML:
+
+```sh
+python tools/unity/plot_trail_choices.py <editmode-results.xml> docs/figures/trail-cache-walking-times.png
+```
+
+The measured report uses `Logs/BetaReadiness-20261202/improvement-mastery-all-edit.xml`.
