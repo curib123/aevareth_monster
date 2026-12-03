@@ -199,6 +199,33 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
+        [TestCase("gameplay-trainer-004", 85)]
+        [TestCase("guardian", 90)]
+        public void ClearpaneRequiredEncountersUseTheAuthoredOffenceAllowance(string nodeId, int offencePercent)
+        {
+            var map = RealmAdventureCatalog.Load().Worlds.Single(world => world.Id == "clearpane-terraces");
+            var node = map.Nodes.Single(location => location.Id == nodeId);
+            var budget = map.ChallengeBudgets.Single(row => row.NodeId == nodeId);
+            Assert.That((budget.HpPercent, budget.OffencePercent, budget.DefencePercent), Is.EqualTo((100, offencePercent, 100)));
+            Assert.That(node.TryGetTrainerTeam(out var team, out string error), Is.True, error);
+            var priorMap = UnityEngine.Object.Instantiate(map);
+            priorMap.ChallengeBudgets = map.ChallengeBudgets.Where(row => row.NodeId != nodeId).ToArray();
+            try
+            {
+                foreach (var member in team)
+                {
+                    var rules = GameBalance.Current;
+                    var prior = rules.EnemyStats(priorMap, node, member.Monster, member.Level, stage: member.Stage);
+                    var current = rules.EnemyStats(map, node, member.Monster, member.Level, stage: member.Stage);
+                    Assert.That(current.MaxHp, Is.EqualTo(prior.MaxHp));
+                    Assert.That(current.Defence, Is.EqualTo(prior.Defence));
+                    Assert.That(current.CriticalChance, Is.EqualTo(prior.CriticalChance));
+                    Assert.That(current.Offence, Is.EqualTo(prior.Offence * offencePercent / 100), member.Monster.Id);
+                }
+            }
+            finally { UnityEngine.Object.DestroyImmediate(priorMap); }
+        }
+
         [Test]
         public void AcceptedTerraGuardianKeepsItsOriginalStatsWhileFreshBattlesUseTheSavedBudget()
         {
