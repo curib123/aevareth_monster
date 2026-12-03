@@ -389,11 +389,17 @@ Duskphinx and Novarook. The mixed roster used Flashplume, Auroracorn, Cloudcoil 
 | 52 | 1 → 2 | 1 → 1 | 0 → 2 | 1 → 2 |
 
 Wins out of three in each cell. The matched sample improved from 37 to 51 wins across 72 battles, with depths 21 and 52
-improving from five to 12 wins across 24 battles. The sample remains small and consecutive post-cap clears, item use and
-recovery time remain open. [Measured Champion figure](figures/origin-balance.png)
+improving from five to 12 wins across 24 battles. [Measured Champion figure](figures/origin-balance.png)
+
+A separate seed-43 Eclipse party started at depth 21 and reopened each accepted battle before making a move. The party
+beat Precision in 18 turns, earned 215 coins and one crystal, then took 300 seconds of in-game rest for HP and skill
+charges before crossing the gate. The reopened depth-22 Assault fight ended in defeat in 18 turns. Reopening preserved
+depth 22 and the wallet, with no pending battle. The run used equipped skills and switches. It earned one clear from
+two attempts, so consecutive post-cap clears and item spending remain open.
 
 Native receipts `Logs/BetaContinuation-20261203/origin-roster-comparison/results.xml` and
 `Logs/BetaContinuation-20261203/origin-reserves-leafkit/results.xml` include the exact levels, turns and rewards.
+`Logs/BetaContinuation-20261203/late-origin-and-audit/results.xml` records the gate, recovery and reopen measurements.
 
 ### Psionic Crystal Nexus
 

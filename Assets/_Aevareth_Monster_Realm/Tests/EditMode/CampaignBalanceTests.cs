@@ -164,10 +164,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(party, Has.Length.EqualTo(4));
             if (mixed) Assert.That(party.Select(monster => monster.Element), Is.Unique);
             var roster = origin.EncounterPool.Concat(origin.PostgameRoster).Concat(party).Distinct().ToArray();
-            var choose = typeof(CommerceValidationBuild).Assembly.GetType("Aevareth.Editor.RealmBalanceAudit")
-                ?.GetMethod("ChooseVisibleMove", BindingFlags.Static | BindingFlags.NonPublic);
-            Assert.That(choose, Is.Not.Null);
-            var pick = (Func<BattleState, PassiveKind, PassiveKind, int>)choose.CreateDelegate(typeof(Func<BattleState, PassiveKind, PassiveKind, int>));
+            var pick = OriginVisibleMove();
             var rules = GameBalance.Current;
             string directory = Path.Combine(JourneySavePaths.DirectoryPath, "origin-audit-" + Path.GetRandomFileName());
             Directory.CreateDirectory(directory);
@@ -206,36 +203,7 @@ namespace Aevareth.Tests.EditMode
                         Assert.That(enemy.MaxHp, Is.EqualTo(expectedHp), $"Origin depth {depth}, enemy slot {slot}.");
                     }
                     int oldCoins = session.Progress.Coins, oldCrystals = session.Progress.Crystals;
-                    bool retreated = false;
-                    for (int commands = 0; commands < 180 && !battle.IsOver; commands++)
-                    {
-                        bool success;
-                        if (battle.NeedsPlayerReplacement)
-                        {
-                            int slot = Enumerable.Range(0, battle.PlayerPartyCount).First(battle.CanSwitchPlayer);
-                            success = session.TrySwitchBattleMonster(battle, slot, Guid.NewGuid().ToString("N"), battle.TurnNumber);
-                        }
-                        else
-                        {
-                            int move = pick(battle, battle.PlayerMonster.Passive, battle.EnemyMonster.Passive);
-                            if (move >= 0) success = session.TryUseBattleSkill(battle, move);
-                            else
-                            {
-                                int reserve = Enumerable.Range(0, battle.PlayerPartyCount).Where(battle.CanSwitchPlayer)
-                                    .Where(index => Enumerable.Range(0, battle.GetPartySkills(index).Count)
-                                        .Any(slot => battle.GetPartySkillUses(index, slot) > 0)).DefaultIfEmpty(-1).First();
-                                if (reserve < 0)
-                                {
-                                    Assert.That(session.TryBattleRetreat(battle), Is.True, session.LastError);
-                                    retreated = true;
-                                    break;
-                                }
-                                success = session.TrySwitchBattleMonster(battle, reserve, Guid.NewGuid().ToString("N"), battle.TurnNumber);
-                            }
-                        }
-                        Assert.That(success, Is.True, session.LastError);
-                    }
-                    Assert.That(battle.IsOver || retreated, Is.True, $"Origin depth {depth}, seed {seed}, party level {level}.");
+                    FinishOriginChampion(session, battle, pick);
                     TestContext.WriteLine(string.Format(CultureInfo.InvariantCulture, "{0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13},{14},{15}",
                         depth, seed, level, enemies.Length, enemies.Min(enemy => enemy.Level), enemies.Max(enemy => enemy.Level),
                         band.MinimumLevel, band.MaximumLevel, battle.DifficultyTier, enemies.Sum(enemy => enemy.MaxHp), rules.EndlessObjectiveStepsFor(depth),
@@ -243,6 +211,117 @@ namespace Aevareth.Tests.EditMode
                 }
             }
             finally { Directory.Delete(directory, true); }
+        }
+
+        private static Func<BattleState, PassiveKind, PassiveKind, int> OriginVisibleMove()
+        {
+            var choose = typeof(CommerceValidationBuild).Assembly.GetType("Aevareth.Editor.RealmBalanceAudit")
+                ?.GetMethod("ChooseVisibleMove", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.That(choose, Is.Not.Null);
+            return (Func<BattleState, PassiveKind, PassiveKind, int>)choose.CreateDelegate(typeof(Func<BattleState, PassiveKind, PassiveKind, int>));
+        }
+
+        private static void FinishOriginChampion(WorldSession session, BattleState battle, Func<BattleState, PassiveKind, PassiveKind, int> pick)
+        {
+            for (int commands = 0; commands < 180 && !battle.IsOver; commands++)
+            {
+                int move = battle.NeedsPlayerReplacement ? -1 : pick(battle, battle.PlayerMonster.Passive, battle.EnemyMonster.Passive);
+                if (move >= 0)
+                {
+                    Assert.That(session.TryUseBattleSkill(battle, move), Is.True, session.LastError);
+                    continue;
+                }
+                int reserve = Enumerable.Range(0, battle.PlayerPartyCount).Where(battle.CanSwitchPlayer)
+                    .Where(index => battle.NeedsPlayerReplacement || Enumerable.Range(0, battle.GetPartySkills(index).Count)
+                        .Any(slot => battle.GetPartySkillUses(index, slot) > 0)).DefaultIfEmpty(-1).First();
+                if (reserve >= 0)
+                    Assert.That(session.TrySwitchBattleMonster(battle, reserve, Guid.NewGuid().ToString("N"), battle.TurnNumber), Is.True, session.LastError);
+                else
+                {
+                    Assert.That(session.TryBattleRetreat(battle), Is.True, session.LastError);
+                    return;
+                }
+            }
+            Assert.That(battle.IsOver, Is.True, $"Origin depth {session.Progress.Endless.Depth} stalled.");
+        }
+
+        [Test]
+        public void MeasureConsecutiveOriginGatesFromARecoveredLevelCappedParty()
+        {
+            Assert.That(JourneySavePaths.IsTestSession, Is.True);
+            var catalog = RealmAdventureCatalog.Load();
+            var commerce = CommerceCatalog.Load();
+            var campaign = catalog.Worlds.Where(map => !map.IsEndless).ToArray();
+            var origin = catalog.Worlds.Single(map => map.IsEndless);
+            var boss = origin.Nodes.Single(node => node.Id == origin.GuardianChallengeNodeId);
+            var gate = origin.Nodes.Single(node => node.Trigger == NodeTrigger.Portal && node.TargetWorldId == origin.Id);
+            var party = campaign.Last().EncounterPool.Where(monster => monster.Kind == MonsterKind.Wild && !monster.IsRetired).Take(4).ToArray();
+            Assert.That(party, Has.Length.EqualTo(4));
+            var roster = origin.EncounterPool.Concat(origin.PostgameRoster).Concat(party).Distinct().ToArray();
+            var pick = OriginVisibleMove();
+            var enterGate = (Func<WorldSession, MapDefinition, MapNodeDefinition, MapDefinition, bool, bool>)typeof(WorldSession)
+                .GetMethod("TryUsePortal", BindingFlags.Instance | BindingFlags.NonPublic, null,
+                    new[] { typeof(MapDefinition), typeof(MapNodeDefinition), typeof(MapDefinition), typeof(bool) }, null)
+                .CreateDelegate(typeof(Func<WorldSession, MapDefinition, MapNodeDefinition, MapDefinition, bool, bool>));
+            string directory = Path.Combine(JourneySavePaths.DirectoryPath, "chain-" + Path.GetRandomFileName());
+            Directory.CreateDirectory(directory);
+            string path = Path.Combine(directory, "run.json");
+            const int seed = 43, firstDepth = 21, maxRuns = 5;
+            DateTime time = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+            try
+            {
+                WritePreparedOriginSave(path, campaign, party, firstDepth, MonsterGrowth.MaxLevel, seed);
+                var session = Open();
+                Assert.That(session.TryEnterWorld(origin), Is.True, session.LastError);
+                TestContext.WriteLine("depth,challenge,turns,won,coins,crystals,recovery_seconds,reopened_depth");
+                int clears = 0;
+                for (int depth = firstDepth; depth < firstDepth + maxRuns; depth++)
+                {
+                    Assert.That(session.TryBeginPlatformerTravel(origin, boss.Id), Is.True, session.LastError);
+                    Assert.That(session.ArriveAtNode(), Is.True, session.LastError);
+                    int coins = session.Progress.Coins, crystals = session.Progress.Crystals;
+                    Assert.That(session.VisitNode(origin, boss.Id, seed), Is.EqualTo(NodeVisitResult.Battle), session.LastError);
+                    var accepted = session.CreateBattle(party[0].Id, roster, seed);
+                    var acceptedHp = Enumerable.Range(0, accepted.EnemyTeamCount).Select(index => accepted.GetEnemyTeamMember(index).MaxHp).ToArray();
+                    session = Open();
+                    Assert.That(session.TryResumeItemBattle(new[] { origin }, roster, party[0].Id), Is.True, session.LastError);
+                    var battle = session.CreateBattle(party[0].Id, roster, seed);
+                    Assert.That(Enumerable.Range(0, battle.EnemyTeamCount).Select(index => battle.GetEnemyTeamMember(index).MaxHp), Is.EqualTo(acceptedHp));
+                    FinishOriginChampion(session, battle, pick);
+                    double recovery = 0;
+                    int wonCoins = session.Progress.Coins - coins, wonCrystals = session.Progress.Crystals - crystals;
+                    if (battle.Victory)
+                    {
+                        Assert.That(wonCoins, Is.GreaterThan(0));
+                        foreach (var companion in party.Where(companion => session.Progress.NeedsRecovery(companion) && !session.IsMonsterSleeping(companion)))
+                            Assert.That(session.TrySetMonsterSleeping(companion, true), Is.True, session.LastError);
+                        recovery = Math.Ceiling(party.Max(session.RecoverySecondsRemaining));
+                        time = time.AddSeconds(recovery);
+                        Assert.That(session.TryUpdateRecovery(), Is.True, session.LastError);
+                        Assert.That(party.Any(session.Progress.NeedsRecovery), Is.False);
+                        Assert.That(enterGate(session, origin, gate, origin, true), Is.True, session.LastError);
+                        clears++;
+                    }
+                    session = Open();
+                    Assert.That(session.Progress.Endless.Depth, Is.EqualTo(depth + (battle.Victory ? 1 : 0)));
+                    Assert.That(session.HasPendingBattle, Is.False);
+                    Assert.That(session.Progress.Coins, Is.EqualTo(coins + wonCoins));
+                    Assert.That(session.Progress.Crystals, Is.EqualTo(crystals + wonCrystals));
+                    TestContext.WriteLine(FormattableString.Invariant(
+                        $"{depth},{battle.Challenge},{battle.TurnNumber},{(battle.Victory ? 1 : 0)},{wonCoins},{wonCrystals},{recovery:F0},{session.Progress.Endless.Depth}"));
+                    if (!battle.Victory) break;
+                    Assert.That(session.Progress.Endless.CheckpointId, Is.EqualTo("arrival"));
+                }
+                Assert.That(clears, Is.GreaterThanOrEqualTo(1), "The measured depth-21 winner must exercise a full gate transition.");
+            }
+            finally { Directory.Delete(directory, true); }
+
+            WorldSession Open()
+            {
+                var session = new WorldSession(path, () => time) { ExplorationContent = false };
+                Assert.That(session.TryInitializeAdventure(catalog, commerce, party[0].Id, roster), Is.True, session.LastError);
+                return session;
+            }
         }
 
         [Test]

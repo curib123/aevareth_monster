@@ -43,7 +43,9 @@ The evidence below records the revision and environment for each check.
 - Origin now surfaces the rotating postgame objective in its existing Journal and marker once the ordinary route reaches its
   step cap. A seeded depth-21 treasure objective survived reopening and awarded its coins once. Reducing the Champion reserve
   stat budget after rotating challenges begin increased wins from 37 to 51 across 72 matched trials. Depths 21 and 52 improved
-  from five to 12 wins across 24 trials. Consecutive late runs remain open. [Measured Origin results](docs/gameplay-balance.md#level-capped-origin-objectives)
+  from five to 12 wins across 24 trials. A separate prepared run cleared depth 21, saved after five minutes of HP and skill
+  recovery, and lost at depth 22. The gate and both battle snapshots reopened with their accepted state.
+  [Measured Origin results](docs/gameplay-balance.md#level-capped-origin-objectives)
 - Leafkit led two prepared level-32 parties through 128 wins in 128 trials at the Venomfen trainer that blocked the earlier
   campaign run. The Verdant party averaged 22.5 turns and the mixed party 8.9. Earning that preparation during continuous
   progression still needs verification. [Measured Leafkit results](docs/gameplay-balance.md#leafkit-at-venomfen-trainer-002)
