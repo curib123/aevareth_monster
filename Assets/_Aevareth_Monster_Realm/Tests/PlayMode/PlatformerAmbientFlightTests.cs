@@ -42,7 +42,7 @@ namespace Aevareth.Tests.PlayMode
                 var courses = EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path).ToHashSet();
                 var maps = RealmAdventureCatalog.Load().Worlds
                     .Where(map => courses.Contains(Root + "Scenes/Platformer/" + map.DisplayName + ".unity")).ToArray();
-                Assert.That(maps.Length, Is.EqualTo(22));
+                Assert.That(maps.Length, Is.EqualTo(24), "The full authored campaign is included in this flight audit.");
                 foreach (var map in maps)
                 {
                     string path = Root + "Scenes/Platformer/" + map.DisplayName + ".unity";
