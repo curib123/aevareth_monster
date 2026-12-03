@@ -221,10 +221,17 @@ namespace Aevareth.Tests.EditMode
             return (Func<BattleState, PassiveKind, PassiveKind, int>)choose.CreateDelegate(typeof(Func<BattleState, PassiveKind, PassiveKind, int>));
         }
 
-        private static void FinishOriginChampion(WorldSession session, BattleState battle, Func<BattleState, PassiveKind, PassiveKind, int> pick)
+        private static void FinishOriginChampion(WorldSession session, BattleState battle, Func<BattleState, PassiveKind, PassiveKind, int> pick,
+            ItemDefinition medicine = null)
         {
             for (int commands = 0; commands < 180 && !battle.IsOver; commands++)
             {
+                if (medicine != null && !battle.NeedsPlayerReplacement && battle.PlayerHp * 2 < battle.PlayerMaxHp &&
+                    session.BattleItemUseError(battle, medicine, battle.ActivePlayerIndex).Length == 0)
+                {
+                    Assert.That(session.TryUseBattleItem(battle, medicine, Guid.NewGuid().ToString("N")), Is.True, session.LastError);
+                    continue;
+                }
                 int move = battle.NeedsPlayerReplacement ? -1 : pick(battle, battle.PlayerMonster.Passive, battle.EnemyMonster.Passive);
                 if (move >= 0)
                 {
@@ -245,12 +252,14 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.IsOver, Is.True, $"Origin depth {session.Progress.Endless.Depth} stalled.");
         }
 
-        [Test]
-        public void MeasureConsecutiveOriginGatesFromARecoveredLevelCappedParty()
+        [TestCase(false)]
+        [TestCase(true)]
+        public void MeasureConsecutiveOriginGatesFromARecoveredLevelCappedParty(bool buyMedicine)
         {
             Assert.That(JourneySavePaths.IsTestSession, Is.True);
             var catalog = RealmAdventureCatalog.Load();
             var commerce = CommerceCatalog.Load();
+            var medicine = buyMedicine ? commerce.FindItem(ItemIds.GreaterVitalDraught) : null;
             var campaign = catalog.Worlds.Where(map => !map.IsEndless).ToArray();
             var origin = catalog.Worlds.Single(map => map.IsEndless);
             var boss = origin.Nodes.Single(node => node.Id == origin.GuardianChallengeNodeId);
@@ -273,10 +282,24 @@ namespace Aevareth.Tests.EditMode
                 WritePreparedOriginSave(path, campaign, party, firstDepth, MonsterGrowth.MaxLevel, seed);
                 var session = Open();
                 Assert.That(session.TryEnterWorld(origin), Is.True, session.LastError);
-                TestContext.WriteLine("depth,challenge,turns,won,coins,crystals,recovery_seconds,reopened_depth");
+                TestContext.WriteLine("depth,challenge,turns,won,coins,crystals,recovery_seconds,reopened_depth,medicine_cost,medicine_used");
                 int clears = 0;
                 for (int depth = firstDepth; depth < firstDepth + maxRuns; depth++)
                 {
+                    int cost = 0;
+                    int stock = medicine != null ? session.Progress.GetItemCount(medicine.Id) : 0;
+                    if (medicine != null && depth > firstDepth)
+                    {
+                        int quantity = Math.Min(2 - stock, session.Progress.Coins / medicine.Price);
+                        if (quantity > 0)
+                        {
+                            int before = session.Progress.Coins;
+                            Assert.That(session.TryPurchaseItem(commerce, medicine.Id, quantity, Guid.NewGuid().ToString("N")), Is.True, session.LastError);
+                            cost = before - session.Progress.Coins;
+                            stock += quantity;
+                            Assert.That(cost, Is.EqualTo(quantity * medicine.Price));
+                        }
+                    }
                     Assert.That(session.TryBeginPlatformerTravel(origin, boss.Id), Is.True, session.LastError);
                     Assert.That(session.ArriveAtNode(), Is.True, session.LastError);
                     int coins = session.Progress.Coins, crystals = session.Progress.Crystals;
@@ -287,7 +310,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(session.TryResumeItemBattle(new[] { origin }, roster, party[0].Id), Is.True, session.LastError);
                     var battle = session.CreateBattle(party[0].Id, roster, seed);
                     Assert.That(Enumerable.Range(0, battle.EnemyTeamCount).Select(index => battle.GetEnemyTeamMember(index).MaxHp), Is.EqualTo(acceptedHp));
-                    FinishOriginChampion(session, battle, pick);
+                    FinishOriginChampion(session, battle, pick, medicine);
                     double recovery = 0;
                     int wonCoins = session.Progress.Coins - coins, wonCrystals = session.Progress.Crystals - crystals;
                     if (battle.Victory)
@@ -307,8 +330,9 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(session.HasPendingBattle, Is.False);
                     Assert.That(session.Progress.Coins, Is.EqualTo(coins + wonCoins));
                     Assert.That(session.Progress.Crystals, Is.EqualTo(crystals + wonCrystals));
+                    int used = medicine != null ? stock - session.Progress.GetItemCount(medicine.Id) : 0;
                     TestContext.WriteLine(FormattableString.Invariant(
-                        $"{depth},{battle.Challenge},{battle.TurnNumber},{(battle.Victory ? 1 : 0)},{wonCoins},{wonCrystals},{recovery:F0},{session.Progress.Endless.Depth}"));
+                        $"{depth},{battle.Challenge},{battle.TurnNumber},{(battle.Victory ? 1 : 0)},{wonCoins},{wonCrystals},{recovery:F0},{session.Progress.Endless.Depth},{cost},{used}"));
                     if (!battle.Victory) break;
                     Assert.That(session.Progress.Endless.CheckpointId, Is.EqualTo("arrival"));
                 }
