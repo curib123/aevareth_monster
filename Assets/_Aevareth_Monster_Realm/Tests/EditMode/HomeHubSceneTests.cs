@@ -216,7 +216,7 @@ namespace Aevareth.Tests.EditMode
             var instance = Object.Instantiate(prefab);
             try
             {
-                var panel = instance.GetComponent("MonsterHealthPanel");
+                var panel = instance.GetComponent<MonsterHealthPanel>();
                 Assert.That(panel, Is.Not.Null, "The authored prefab owns its presentation bindings.");
                 var data = new SerializedObject(panel);
                 var name = data.FindProperty("_name").objectReferenceValue as Text;
@@ -231,31 +231,28 @@ namespace Aevareth.Tests.EditMode
                 var leafkit = AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
                 var flampio = AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/flampio.asset");
                 Assert.That(leafkit, Is.Not.Null); Assert.That(flampio, Is.Not.Null);
-                var bind = panel.GetType().GetMethod("Bind", new[] { typeof(MonsterDefinition), typeof(int), typeof(int), typeof(int) });
-                var setIdentity = panel.GetType().GetMethod("SetIdentity", new[] { typeof(MonsterDefinition), typeof(int) });
-                var setHealth = panel.GetType().GetMethod("SetHealth", new[] { typeof(int), typeof(int) });
-                Assert.That(bind, Is.Not.Null); Assert.That(setIdentity, Is.Not.Null); Assert.That(setHealth, Is.Not.Null);
-                bind.Invoke(panel, new object[] { leafkit, 7, 18, 72 });
+                panel.Bind(leafkit, 7, 18, 72);
                 Assert.That(name.text, Does.Contain(leafkit.DisplayName).IgnoreCase);
                 Assert.That(level.text, Does.Contain("7"));
                 Assert.That(health.text, Does.Contain("18").And.Contain("72"));
                 Assert.That(fill.fillAmount, Is.EqualTo(.25f).Within(.001f));
                 Assert.That(element.sprite, Is.Not.Null, "The monster's elemental icon must be visible.");
                 Assert.That(element.sprite, Is.SameAs(elements.GetArrayElementAtIndex((int)leafkit.Element).objectReferenceValue));
-                setHealth.Invoke(panel, new object[] { 72, 72 });
+                panel.SetHealth(72, 72);
                 Assert.That(health.text, Does.Contain("72")); Assert.That(fill.fillAmount, Is.EqualTo(1f).Within(.001f));
-                setHealth.Invoke(panel, new object[] { 0, 72 });
+                panel.SetHealth(0, 72);
                 Assert.That(health.text, Does.Contain("0")); Assert.That(fill.fillAmount, Is.Zero.Within(.001f));
-                setIdentity.Invoke(panel, new object[] { flampio, 12 });
-                Assert.That(name.text, Does.Contain(flampio.DisplayName).IgnoreCase);
-                Assert.That(level.text, Does.Contain("12"));
+                panel.SetIdentity(flampio, 42, 2);
+                Assert.That(name.text, Is.EqualTo(flampio.GetFormName(2)));
+                Assert.That(level.text, Does.Contain("42"));
                 Assert.That(element.sprite, Is.Not.Null, "Changing monsters must update the elemental icon.");
                 Assert.That(element.sprite, Is.SameAs(elements.GetArrayElementAtIndex((int)flampio.Element).objectReferenceValue));
                 var unnamed = Object.Instantiate(leafkit);
                 try
                 {
                     unnamed.DisplayName = " ";
-                    setIdentity.Invoke(panel, new object[] { unnamed, 7 });
+                    unnamed.EvolutionNames = System.Array.Empty<string>();
+                    panel.SetIdentity(unnamed, 7);
                     Assert.That(name.text, Is.EqualTo(unnamed.Id), "Unnamed monsters retain their stable ID as their label.");
                 }
                 finally { Object.DestroyImmediate(unnamed); }

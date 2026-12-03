@@ -247,21 +247,28 @@ namespace Aevareth.Tests.EditMode
             }
         }
         [TestCase(360,640)][TestCase(720,1280)][TestCase(1080,2400)]
-        public void ShopCategoryAndQuantityControlsChangeStateWithoutPurchasing(int width,int height)
+        public void UnifiedShopQuantityControlsChangeStateWithoutPurchasing(int width,int height)
         {
             Home(width,height);var world=Session();int coins=world.Progress.Coins;
             var host=canvas.GetComponent<CommerceHost>();host.Preview(world,new JourneyProfile("wanderer","leafkit","Aelia",21,JourneyOnboardingStage.Complete),1);host.ApplyLayout();Canvas.ForceUpdateCanvases();
-            Named(host.InventoryView.transform,"Shop Monsters Tab").onClick.Invoke();
-            Assert.That(host.InventoryView.GetComponentsInChildren<Button>().Count(b=>b.name.StartsWith("ShopMonster_")),Is.GreaterThanOrEqualTo(50));
-            Named(host.InventoryView.transform,"Shop Items Tab").onClick.Invoke();
-            host.InventoryView.SelectItem(CommerceCatalog.Load().Items.First());Canvas.ForceUpdateCanvases();
-            var increase=Named(host.transform,"Increase Quantity");var decrease=Named(host.transform,"Decrease Quantity");
+            var shop = host.InventoryView;
+            var item = CommerceCatalog.Load().Items.First();
+            int crystals = world.Progress.Crystals, owned = world.Progress.GetItemCount(item.Id);
+            var products = shop.ListScroll.content.GetComponentsInChildren<Button>();
+            Assert.That(products.Any(button => button.name.StartsWith("ShopMonster_", StringComparison.Ordinal)), Is.True);
+            Assert.That(shop.GetComponentsInChildren<Button>().Any(button => button.name == "Shop Items Tab" || button.name == "Shop Monsters Tab"), Is.False);
+            Named(shop.ListScroll.content, "CommerceItem_" + item.Id).onClick.Invoke();
+            Canvas.ForceUpdateCanvases();
+            Assert.That(shop.ActiveShopModal, Is.Not.Null);
+            var increase=Named(shop.ActiveShopModal,"Increase Quantity");var decrease=Named(shop.ActiveShopModal,"Decrease Quantity");
             Assert.That(host.InventoryView.Quantity,Is.EqualTo(1));Assert.That(decrease.interactable,Is.False);
             increase.onClick.Invoke();Assert.That(host.InventoryView.Quantity,Is.EqualTo(2));
-            decrease=Named(host.transform,"Decrease Quantity");Assert.That(decrease.interactable,Is.True);
+            decrease=Named(shop.ActiveShopModal,"Decrease Quantity");Assert.That(decrease.interactable,Is.True);
             decrease.onClick.Invoke();Assert.That(host.InventoryView.Quantity,Is.EqualTo(1));
             Assert.That(world.Progress.Coins,Is.EqualTo(coins),"Browsing/quantity controls cannot spend coins.");
-            AssertPeersDoNotOverlap(host.InventoryView.transform);
+            Assert.That(world.Progress.Crystals, Is.EqualTo(crystals));
+            Assert.That(world.Progress.GetItemCount(item.Id), Is.EqualTo(owned));
+            AssertPeersDoNotOverlap(shop.transform);
             host.Close();
         }
         [TestCase(360,640)][TestCase(720,1280)][TestCase(1080,2400)]
