@@ -16,6 +16,16 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
+        private const string PrismFixtureHabitat = "gameplay-wild-003";
+
+        private void WritePrismFixture(MapElement prismElement)
+        {
+            ValidationSession.RequireSafeStorage();
+            File.WriteAllText(WorldPath, $"{{\"version\":{WorldSession.CurrentSaveVersion},\"currentMapId\":\"verdant-reach\"," +
+                $"\"currentNodes\":[{{\"mapId\":\"verdant-reach\",\"nodeId\":\"{PrismFixtureHabitat}\"}}]," +
+                $"\"inventory\":[{{\"itemId\":\"{ItemIds.Prism(prismElement)}\",\"count\":3}}]}}");
+        }
+
         private static void CapturePrismPreview(string name)
         {
 #if UNITY_EDITOR
@@ -79,10 +89,10 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator InterruptedCaptureRestoresTheAuthoredPresentationAndKeepsTheSavedResult()
         {
-            File.WriteAllText(WorldPath,"{\"version\":12,\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"wild-meadow\"}],\"completedNodes\":[\"verdant-reach/arrival\",\"verdant-reach/keeper\",\"verdant-reach/path-brook\"],\"storyFlags\":[\"verdant-reach-welcomed\",\"lanterns-heart-failing\"],\"inventory\":[{\"itemId\":\"prism-land\",\"count\":3}]}");
+            WritePrismFixture(MapElement.Grass);
             yield return LoadScene(MapPath);
             var root=AppRoot.Instance;var world=root.World;var map=CurrentMapScreen().CurrentMap;
-            var node=map.Nodes.Single(n=>n.Id=="wild-meadow");
+            var node=map.Nodes.Single(n => n.Id == PrismFixtureHabitat);
             Assert.That(world.VisitNode(map,node.Id,1),Is.EqualTo(NodeVisitResult.Battle),world.LastError);
             string enemyId=world.Encounter.Enemy.Id;
             var state=world.CreateBattle(root.Profile.StarterId,Resources.FindObjectsOfTypeAll<MonsterDefinition>(),1);
@@ -131,10 +141,10 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator FailedPrismAttemptReleasesTheMonsterAfterTheSuspense()
         {
-            File.WriteAllText(WorldPath,"{\"version\":12,\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"wild-meadow\"}],\"completedNodes\":[\"verdant-reach/arrival\",\"verdant-reach/keeper\",\"verdant-reach/path-brook\"],\"storyFlags\":[\"verdant-reach-welcomed\",\"lanterns-heart-failing\"],\"inventory\":[{\"itemId\":\"prism-water\",\"count\":3}]}");
+            WritePrismFixture(MapElement.Water);
             yield return LoadScene(MapPath);
             var root=AppRoot.Instance;var world=root.World;var map=CurrentMapScreen().CurrentMap;
-            var node=map.Nodes.Single(n=>n.Id=="wild-meadow");
+            var node=map.Nodes.Single(n => n.Id == PrismFixtureHabitat);
             const int seed=2;
             Assert.That(world.VisitNode(map,node.Id,seed),Is.EqualTo(NodeVisitResult.Battle),world.LastError);
             string enemyId=world.Encounter.Enemy.Id;
@@ -181,10 +191,10 @@ namespace Aevareth.Tests.PlayMode
             // Controlled legal battle fixture, not an exploration-pointer journey. The shared
             // setup supplies a legitimate completed profile; only authority APIs prepare the
             // encounter/checkpoint. The attempt itself uses actual native pointer controls.
-            File.WriteAllText(WorldPath,"{\"version\":12,\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"wild-meadow\"}],\"completedNodes\":[\"verdant-reach/arrival\",\"verdant-reach/keeper\",\"verdant-reach/path-brook\"],\"storyFlags\":[\"verdant-reach-welcomed\",\"lanterns-heart-failing\"],\"inventory\":[{\"itemId\":\"prism-water\",\"count\":3}]}");
+            WritePrismFixture(MapElement.Water);
             yield return LoadScene(MapPath);
             var root=AppRoot.Instance;var world=root.World;var map=CurrentMapScreen().CurrentMap;
-            var node=map.Nodes.Single(n=>n.Id=="wild-meadow");
+            var node=map.Nodes.Single(n => n.Id == PrismFixtureHabitat);
             Assert.That(map.Id,Is.EqualTo("verdant-reach"));Assert.That(node.Trigger,Is.EqualTo(NodeTrigger.Wild));
             Assert.That(world.GetCurrentNode(map),Is.SameAs(node));Assert.That(world.IsUnlocked(map,node),Is.True,world.GetLockedReason(map,node));
             Assert.That(world.Progress.HasCompleted(map.Id,node.Id),Is.False);
