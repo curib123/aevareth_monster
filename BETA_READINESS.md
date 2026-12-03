@@ -39,7 +39,9 @@ The evidence below records the revision and environment for each check.
 
 - The published skill audit checked scene catalog registrations, prefab and icon references, animation settings, learnset
   coverage and phase audio for all 107 promoted skills. It found 730 registered phase cues. The combined Origin and skill
-  run passed all 14 native EditMode cases. See `Logs/BetaContinuation-20261203/origin-skills-edit/`.
+  run passed all 14 native EditMode cases. The later waveform check passed for all 730 cues, including short individual strikes.
+  The battle skill detail now uses the authored shield and support values. See `Logs/BetaContinuation-20261203/origin-skills-edit/`,
+  `starter-recruitment-and-skill-audio/` and `campaign-and-dialogue/` under the same directory.
 - Origin now surfaces the rotating postgame objective in its existing Journal and marker once the ordinary route reaches its
   step cap. A seeded depth-21 treasure objective survived reopening and awarded its coins once. Reducing the Champion reserve
   stat budget after rotating challenges begin increased wins from 37 to 51 across 72 matched trials. Depths 21 and 52 improved
@@ -59,6 +61,13 @@ The evidence below records the revision and environment for each check.
 - A 44-case EditMode batch passed the current Atlas and climate coverage, unified Shop quantity controls at three portrait
   sizes, the shared health panel, monster sizing saves and audio routing and import checks. See
   `Logs/BetaContinuation-20261203/current-audio-and-ui/`.
+- The shared catalogue gained 68 conversations while preserving every line and reference in its existing 2,729 conversations.
+  The native dialogue cases passed, including catalog migration, reusable choice buttons and font atlas checks.
+  See `Logs/BetaContinuation-20261203/append-dialogue-catalog/` and `campaign-and-dialogue/`.
+- The two historical world-authoring commands verified the published scenes without rewriting them. All 14 focused cases
+  passed, including the preserved GUIDs of the first 22 maps, prefabs and scenes. The historical foundation reset separately
+  refused to change published gameplay. See `Logs/BetaContinuation-20261203/historical-course-entrypoints/` and
+  `published-reset-starter-fixture/`.
 - All six trail courses passed native PlayMode walks from the old passage to a new chest using the platformer motor and the
   normal tap control. Each Atlas reopen restored the grounded chest checkpoint, and a repeat collection preserved the wallet.
   Five cases isolated the terrain walk from automatic encounters before restoring them for the tap. See
@@ -81,6 +90,8 @@ The evidence below records the revision and environment for each check.
   ran the six managed checks, including gameplay, save storage, the startup recovery lifecycle, advertising, reward receipts,
   the managed save picker and skill prototypes. The four Python and Java checks passed in the same run. The system .NET 10
   installation lacked the .NET 8 reference packs. See `Logs/BetaContinuation-20261203/source-validation.log`.
+- All 10 source checks also passed in the continuation in 104.50 seconds after the trail and Origin runtime changes. See
+  `Logs/BetaContinuation-20261203/source-validation-continuation.log`.
 - The sprite audit passed 9 fixture tests and inventoried 1,589 images across 32 enabled build scenes. It identified 162
   assets for dependency review and 260 unresolved GUIDs in the static graph, which excludes imported package metadata.
   Neither figure establishes an unused asset or a broken imported binding. See `Logs/BetaContinuation-20261203/sprite-references/`.
