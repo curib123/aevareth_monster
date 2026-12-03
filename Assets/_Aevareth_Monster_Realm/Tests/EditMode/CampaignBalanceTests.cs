@@ -320,8 +320,18 @@ namespace Aevareth.Tests.EditMode
             MeasureConsecutiveOriginGates(buyMedicine: true, observed: true, considerVoluntarySwitching: false, firstDepth,
                 offenceHeavy ? OriginTraining.Offence : OriginTraining.Differentiated);
 
+        [TestCase(21, 43, false)]
+        [TestCase(21, 43, true)]
+        [TestCase(52, 43, false)]
+        [TestCase(52, 43, true)]
+        [TestCase(52, 109, false)]
+        [TestCase(52, 109, true)]
+        public void MeasureOriginGatesWithMixedElements(int firstDepth, int seed, bool offenceHeavy) =>
+            MeasureConsecutiveOriginGates(buyMedicine: true, observed: true, considerVoluntarySwitching: false, firstDepth,
+                offenceHeavy ? OriginTraining.Offence : OriginTraining.Differentiated, mixedRoster: true, seed: seed);
+
         private static void MeasureConsecutiveOriginGates(bool buyMedicine, bool observed, bool considerVoluntarySwitching,
-            int firstDepth = 21, OriginTraining training = OriginTraining.Balanced)
+            int firstDepth = 21, OriginTraining training = OriginTraining.Balanced, bool mixedRoster = false, int seed = 43)
         {
             Assert.That(JourneySavePaths.IsTestSession, Is.True);
             var catalog = RealmAdventureCatalog.Load();
@@ -333,6 +343,14 @@ namespace Aevareth.Tests.EditMode
             var gate = origin.Nodes.Single(node => node.Trigger == NodeTrigger.Portal && node.TargetWorldId == origin.Id);
             var party = campaign.Last().EncounterPool.Where(monster => monster.Kind == MonsterKind.Wild && !monster.IsRetired).Take(4).ToArray();
             Assert.That(party, Has.Length.EqualTo(4));
+            if (mixedRoster)
+            {
+                var available = campaign.SelectMany(map => map.EncounterPool.Concat(map.PostgameRoster))
+                    .Where(monster => monster != null && monster.Kind == MonsterKind.Wild && !monster.IsRetired)
+                    .Distinct().ToDictionary(monster => monster.Id);
+                party = new[] { "orblet", "auram", "cogwyrm", "leafkit" }.Select(id => available[id]).ToArray();
+                Assert.That(party.Select(monster => monster.Element).Distinct().Count(), Is.EqualTo(4));
+            }
             var roster = origin.EncounterPool.Concat(origin.PostgameRoster).Concat(party).Distinct().ToArray();
             var pick = OriginVisibleMove(observed);
             var enterGate = (Func<WorldSession, MapDefinition, MapNodeDefinition, MapDefinition, bool, bool>)typeof(WorldSession)
@@ -342,7 +360,7 @@ namespace Aevareth.Tests.EditMode
             string directory = Path.Combine(JourneySavePaths.DirectoryPath, "chain-" + Path.GetRandomFileName());
             Directory.CreateDirectory(directory);
             string path = Path.Combine(directory, "run.json");
-            const int seed = 43, maxRuns = 5;
+            const int maxRuns = 5;
             DateTime time = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
             try
             {
