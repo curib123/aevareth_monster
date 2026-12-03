@@ -1019,6 +1019,33 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator TrainerPromptShowsTheLeadElementAndActualTeamBeforeBattle()
+        {
+            _keyboard = InputSystem.AddDevice<Keyboard>();
+            const string mapId = "clearpane-terraces";
+            System.IO.File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion +
+                ",\"currentMapId\":\"clearpane-terraces\",\"completedNodes\":[\"clearpane-terraces/arrival\"]," +
+                "\"storyFlags\":[\"campaign-legacy-access:clearpane-terraces\"]}");
+            yield return OpenMap();
+            var screen = CurrentMapScreen();
+            Assert.That(screen.CurrentMap.Id, Is.EqualTo(mapId));
+            var trainer = PilotNode(screen.CurrentMap, "gameplay-trainer-003", NodeTrigger.Trainer);
+            Assert.That(trainer.TryGetTrainerTeam(out var team, out string error), Is.True, error);
+            Assert.That(team.Length, Is.GreaterThan(1));
+            yield return ReachCourseLocation(trainer);
+            var world = AppRoot.Instance.World;
+            var dialogue = SceneComponent<StoryDialogueView>();
+            Assert.That(dialogue.IsOpen, Is.True);
+            Assert.That(world.Encounter.Enemy, Is.SameAs(team[0].Monster));
+            Assert.That(dialogue.CurrentText, Does.Contain("Lead " + Elements.DisplayName(team[0].Monster.Element)));
+            Assert.That(dialogue.CurrentText, Does.Contain(team.Length + " opponents"));
+            Assert.That(world.HasPendingBattle, Is.False);
+            yield return PressCollectionKey(Key.Escape);
+            yield return WaitFor(() => world.Encounter == null && screen.IsPlatformerOpen, "Deferring the trainer returns to its course.");
+            Assert.That(world.Progress.HasGameplayEncounterVictory(mapId, trainer.Id), Is.False);
+        }
+
+        [UnityTest]
         public IEnumerator WildEncounterShowsItsFrontSpriteInDialogueBeforeBattle()
         {
             yield return OpenMap();var screen=CurrentMapScreen();var map=screen.CurrentMap;

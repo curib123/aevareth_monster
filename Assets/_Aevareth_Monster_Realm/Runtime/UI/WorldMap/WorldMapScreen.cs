@@ -803,14 +803,17 @@ namespace Aevareth.UI
             _battleRecoveryRequired = false;
             string preparation = campaignBoss ? "Defeat the world boss and finish your main objectives to unlock the next world." :
                 boss && postgame && encounter.Map.IsEndless ? "Defeat the Champion to open the convergence gate." :
-                boss ? "Prepare for a boss battle." : "Ready for a trainer battle?";
+                boss ? "Prepare for a boss battle." : string.Empty;
             string challenge = postgame ? _session.GetEndlessChallengeDescription(encounter.Map, encounter.Node) : string.Empty;
             if (!string.IsNullOrEmpty(challenge)) preparation = boss ? preparation + "\n" + challenge : challenge;
+            int teamSize = _session.EncounterTeamCount(encounter);
+            string element = Elements.DisplayName(encounter.Enemy.Element);
+            string teamLine = teamSize > 1 ? "Lead " + element + " · " + teamSize + " opponents" : element;
             var card = new DialogueLine {
                 Speaker = boss ? encounter.Node.Title : postgame ? PostgameTrainerTitle(encounter.Node.PostgameRole) : "A trainer awaits",
                 Portrait = encounter.Enemy.GetFrontForStage(encounter.Stage),
-                Text = encounter.Enemy.GetFormName(encounter.Stage) + "  /  LEVEL " + encounter.Level + "\n" +
-                    preparation + FirstBattleGuidance() };
+                Text = encounter.Enemy.GetFormName(encounter.Stage) + "  /  LEVEL " + encounter.Level + "\n" + teamLine +
+                    (string.IsNullOrEmpty(preparation) ? string.Empty : "\n" + preparation) + FirstBattleGuidance() };
             // A Guardian speaks first when its story step is the active one; its words and the battle prompt are one conversation.
             var conversation = new List<DialogueLine>();
             if (boss && _session.ExplorationContent && !encounter.Node.StandaloneGameplay) conversation.AddRange(GuardianWords(encounter));

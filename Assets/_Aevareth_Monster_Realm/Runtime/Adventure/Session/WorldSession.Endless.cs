@@ -268,6 +268,15 @@ namespace Aevareth.Adventure
             return true;
         }
 
+        internal int EncounterTeamCount(EncounterContext encounter)
+        {
+            if (encounter == null || !encounter.IsTrainer) return 0;
+            var accepted = Progress.PendingItemBattle;
+            if (accepted != null && accepted.encounterId == encounter.InstanceId && accepted.state?.enemyTeam?.Length > 0)
+                return accepted.state.enemyTeam.Length;
+            return TryGetEncounterTeam(encounter.Map, encounter.Node, out var team, out _) ? team.Length : 1;
+        }
+
         private bool ValidateEndlessEncounter(EncounterContext encounter)
         {
             var map = encounter.Map;
