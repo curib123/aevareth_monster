@@ -26,11 +26,16 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator ColdVerdantHomeRestoresSceneOnlyTreasure() =>
             CheckColdVerdantCheckpoint("gameplay-chest-002", true);
 
+        [UnityTest, Timeout(300000)]
+        public IEnumerator ColdVerdantAtlasRestoresSceneOnlyTrainer() =>
+            CheckColdVerdantCheckpoint("gameplay-trainer-001", false);
+
         private IEnumerator CheckColdVerdantCheckpoint(string node, bool fromHome)
         {
             Assert.That(JourneySavePaths.IsTestSession, Is.True);
             const string world = "verdant-reach";
             WriteVerdantCheckpoint(node);
+            int coins = new WorldSession(WorldPath).Progress.Coins;
             if (fromHome)
             {
                 yield return LoadScene(HomePath);
@@ -46,10 +51,20 @@ namespace Aevareth.Tests.PlayMode
             var course = ActiveCampaignCourse();
             var motor = course.GetComponentInChildren<PlatformerMotor>();
             yield return WaitFor(() => motor.Grounded, "The restored checkpoint must support the player.");
-            Assert.That(Vector2.Distance(CampaignPlayerBody(motor).position, CampaignCheckpoint(course, world, node)), Is.LessThan(.2f));
+            var body = CampaignPlayerBody(motor);
+            var checkpoint = CampaignCheckpoint(course, world, node);
+            Assert.That(Vector2.Distance(body.position, checkpoint), Is.LessThan(.2f));
             var persisted = new WorldSession(WorldPath).Progress;
             Assert.That(persisted.CurrentMapId, Is.EqualTo(world));
             Assert.That(persisted.GetCurrentNodeId(world), Is.EqualTo(node));
+            Assert.That(persisted.Coins, Is.EqualTo(coins));
+            Assert.That(persisted.HasGameplayObjective(world, "trail-guide"), Is.False);
+            string save = File.ReadAllText(WorldPath);
+            body.position = new Vector2(checkpoint.x + 3f, checkpoint.y - 25f);
+            body.linearVelocity = Vector2.down * 8f;
+            yield return WaitFor(() => motor.Grounded && Vector2.Distance(body.position, checkpoint) < .2f,
+                "The saved course must return the player to the same grounded checkpoint after a fall.");
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(save));
         }
 
         [UnityTest, Timeout(300000)]
