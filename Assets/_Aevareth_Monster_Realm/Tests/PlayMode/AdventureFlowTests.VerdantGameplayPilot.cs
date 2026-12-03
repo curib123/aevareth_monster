@@ -224,10 +224,22 @@ namespace Aevareth.Tests.PlayMode
 
             // The tutorial's three steps: the Guide, a wild battle in the west clearing, then the Guardian.
             Assert.That(world.GetQuestObjective(), Is.EqualTo("Talk to the Trail Guide."));
+            int coinsBeforeGuide = world.Progress.Coins;
             yield return WalkToPilotActorAndTap(map, guide);
             yield return WaitFor(() => SceneComponent<StoryDialogueView>().IsOpen, "The Trail Guide speaks.");
             yield return FinishStorySection();
             Assert.That(world.Progress.HasGameplayObjective(map.Id, "trail-guide"), Is.True);
+            var guideSave = new WorldSession(WorldPath).Progress;
+            Assert.That(guideSave.GetCurrentNodeId(map.Id), Is.EqualTo(guide.Id));
+            Assert.That(guideSave.HasGameplayDiscovery(map.Id, guide.Id), Is.True);
+            Assert.That(guideSave.Coins, Is.EqualTo(coinsBeforeGuide));
+            course = ActiveCampaignCourse();
+            var guideCheckpoint = CampaignCheckpoint(course, map.Id, guide.Id);
+            var guideBody = CampaignPlayerBody(course.GetComponentInChildren<PlatformerMotor>());
+            guideBody.position = new Vector2(guideCheckpoint.x + 3f, guideCheckpoint.y - 25f);
+            guideBody.linearVelocity = Vector2.down * 8f;
+            yield return WaitFor(() => Vector2.Distance(guideBody.position, guideCheckpoint) < .2f,
+                "The first Guide stop sets its authored fall checkpoint.");
             Assert.That(world.GetQuestObjective(), Is.EqualTo("Win a wild battle."));
             Assert.That(CampaignJournal.TryGetDestinationFor(world, out _, out string nextLocation), Is.True);
             Assert.That(nextLocation, Is.EqualTo(westWild.Id), "The quest marker targets the wild in the west clearing.");
