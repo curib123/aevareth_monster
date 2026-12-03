@@ -84,31 +84,46 @@ namespace Aevareth.Tests.EditMode
 
 
         [Test]
-        public void EveryWorldsMainStoryAndRequiredQuestLocationsUseItsOwnRegisteredCourse()
+        public void RequiredCampaignAndOriginLocationsUseTheirRegisteredCourses()
         {
-            const string root = "Assets/_Aevareth_Monster_Realm";
             var catalog = RealmAdventureCatalog.Load();
             var entries = new SerializedObject(_screen).FindProperty("_courseScenes");
-            foreach (string worldId in RealmAdventureContent.WorldIds)
+            var canRestore = typeof(PlatformerAdventureView).GetMethod("CanRestoreLocation", BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.That(canRestore, Is.Not.Null);
+            Assert.That(entries.arraySize, Is.EqualTo(catalog.Worlds.Length));
+            foreach (var map in catalog.Worlds)
             {
-                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(root + "/Data/Adventure/Maps/" + worldId + ".asset");
-                var matches = Enumerable.Range(0, entries.arraySize).Select(entries.GetArrayElementAtIndex)
-                    .Where(entry => entry.FindPropertyRelative("Map").objectReferenceValue == map).ToArray();
-                Assert.That(matches.Length, Is.EqualTo(1), worldId);
-                var course = matches.Single().FindPropertyRelative("Template").objectReferenceValue as PlatformerAdventureView;
-                Assert.That(course, Is.Not.Null, worldId);
-                var chapter = catalog.Chapters.Single(candidate => candidate.MapId == worldId);
-                var requiredIds = chapter.MainActivityIds.Concat(catalog.Quests
-                    .Where(quest => quest.MapId == worldId && !quest.Optional).SelectMany(quest => quest.ActivityIds)).Distinct();
-                foreach (string activityId in requiredIds)
+                var entry = Enumerable.Range(0, entries.arraySize).Select(entries.GetArrayElementAtIndex)
+                    .Single(item => item.FindPropertyRelative("Map").objectReferenceValue == map);
+                var course = entry.FindPropertyRelative("Template").objectReferenceValue as PlatformerAdventureView;
+                Assert.That(course, Is.Not.Null, map.Id);
+                var sceneLocations = entry.FindPropertyRelative("SceneOnlyLocations");
+                var registered = Enumerable.Range(0, sceneLocations.arraySize)
+                    .Select(index => sceneLocations.GetArrayElementAtIndex(index).stringValue).ToArray();
+                var required = map.Nodes.Where(node => node.Trigger == NodeTrigger.Portal || node.Id == "arrival" ||
+                    node.Id == map.GuardianChallengeNodeId || map.IsEndless && node.EndlessGameplay).Select(node => node.Id);
+                if (!map.IsEndless)
                 {
-                    var activity = catalog.FindActivity(activityId);
-                    Assert.That(activity, Is.Not.Null, activityId);
-                    Assert.That(activity.MapId, Is.EqualTo(worldId), activityId);
-                    var node = map.Nodes.Single(candidate => candidate.Id == activity.NodeId);
-                    Assert.That(node.AdventureId, Is.EqualTo(activityId), activityId);
-                    Assert.That(course.SupportsLocation(worldId, node.Id), Is.True, activityId + " needs an authored physical stop.");
+                    var story = catalog.WorldStories.Single(item => item.WorldId == map.Id);
+                    var main = story.GameplayObjectives.Where(item => item.Kind == GameplayObjectiveKind.Main).ToArray();
+                    Assert.That(main, Is.Not.Empty, map.Id);
+                    required = required.Concat(main.SelectMany(item => item.Requirements.All.Concat(item.Requirements.Any))
+                        .Where(condition => condition.Kind == ScenarioConditionKind.DefeatedEncounter ||
+                            condition.Kind == ScenarioConditionKind.ResolvedEncounter || condition.Kind == ScenarioConditionKind.OpenedTreasure ||
+                            condition.Kind == ScenarioConditionKind.DiscoveredLocation).Select(condition => condition.Key));
                 }
+                var saved = EditorSceneManager.OpenPreviewScene(entry.FindPropertyRelative("ScenePath").stringValue);
+                try
+                {
+                    var published = saved.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                    foreach (string location in required.Distinct())
+                    {
+                        var arguments = new object[] { map.Id, location };
+                        Assert.That((bool)canRestore.Invoke(course, arguments) || registered.Contains(location), Is.True, map.Id + "/" + location);
+                        Assert.That(canRestore.Invoke(published, arguments), Is.EqualTo(true), map.Id + "/" + location);
+                    }
+                }
+                finally { EditorSceneManager.ClosePreviewScene(saved); }
             }
         }
 

@@ -1,4 +1,5 @@
 using System.Linq;
+using Aevareth.Adventure;
 using Aevareth.Editor;
 using Aevareth.UI;
 using NUnit.Framework;
@@ -8,7 +9,7 @@ using UnityEngine;
 
 namespace Aevareth.Tests.EditMode
 {
-    /// <summary>The beginner story and its rewards stay on the road. Four optional wildlife overlooks have walkable approaches.</summary>
+    /// <summary>The current beginner route and its interactions use grounded checkpoints on the saved course.</summary>
     public sealed class VerdantLinearCourseTests
     {
         private const string World = "verdant-reach";
@@ -72,50 +73,24 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void EveryStoryCheckpointAndRewardIsOnTheRoadAndFourOptionalHabitatShelvesAreReachable()
+        public void EveryPublishedVerdantEncounterAndRewardHasAGroundedCheckpoint()
         {
             var scene = EditorSceneManager.OpenScene(VerdantLinearCourseAuthoring.ScenePath, OpenSceneMode.Additive);
             try
             {
                 var view = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
-                string[] habitats = { "roaming-wild-5", "roaming-wild-6", "roaming-wild-7", "roaming-wild-8" };
-                foreach (string name in VerdantLinearCourseAuthoring.SceneScenery)
-                    foreach (Transform branch in view.transform.Find(name))
-                        if (!habitats.Any(id => branch.name == "Discovery - " + id)) AssertInert(branch);
                 var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
-                Assert.That(points.Length, Is.GreaterThanOrEqualTo(62), "Story, capture and guardian bindings are preserved.");
-                foreach (var point in points)
+                var map = RealmAdventureCatalog.Load().Worlds.Single(item => item.Id == World);
+                var locations = map.Nodes.Where(node => !node.IsRetired && (node.StandaloneGameplay || node.StandaloneWildEncounter ||
+                    node.PostgameGameplay || node.Id == map.GuardianChallengeNodeId)).ToArray();
+                Assert.That(locations.Count(node => node.Trigger == NodeTrigger.Treasure), Is.GreaterThanOrEqualTo(2));
+                foreach (var node in locations)
                 {
-                    if (habitats.Any(id => point.Matches(World, id))) continue;
+                    var point = points.Single(item => item.Matches(World, node.Id));
                     Assert.That(point.transform.position.y, Is.LessThanOrEqualTo(VerdantLinearCourseAuthoring.GroundStoryY + .05f), point.name + " must not be raised.");
                     var checkpoint = (Transform)new SerializedObject(point).FindProperty("_checkpoint").objectReferenceValue;
-                    if (checkpoint != null)
-                        Assert.That(checkpoint.position.y, Is.LessThanOrEqualTo(VerdantLinearCourseAuthoring.GroundCheckpointY + .05f), point.name + " checkpoint must be on the road.");
-                }
-                foreach (string location in new[] { "exploration-cache-3", "exploration-cache-4", "roaming-wild-2", "roaming-wild-3", "roaming-wild-4", "secret-kodorei-canopy" })
-                    Assert.That(points.Count(p => p.Matches(World, location)), Is.EqualTo(1), location);
-                foreach (string id in habitats)
-                {
-                    var branch = view.transform.Find("Exploration Adventure/Discovery - " + id);
-                    var approaches = branch.GetComponentsInChildren<BoxCollider2D>(true)
-                        .Where(c => c.name.StartsWith("Ascent ")).OrderBy(c => c.transform.position.y).ToList();
-                    Assert.That(approaches, Is.Not.Empty, id);
-                    approaches.Add(branch.Find("Discovery Shelf").GetComponent<BoxCollider2D>());
-                    var point = points.Single(p => p.Matches(World, id));
-                    var checkpoint = (Transform)new SerializedObject(point).FindProperty("_checkpoint").objectReferenceValue;
-                    float previousTop = VerdantLinearCourseAuthoring.GroundCheckpointY - .03f;
-                    float left = float.NegativeInfinity, right = float.PositiveInfinity;
-                    foreach (var box in approaches)
-                    {
-                        Assert.That(box.enabled && !box.isTrigger && box.usedByEffector, Is.True, id + "/" + box.name);
-                        var lower = box.transform.TransformPoint(box.offset - box.size * .5f);
-                        var upper = box.transform.TransformPoint(box.offset + box.size * .5f);
-                        Assert.That(upper.y - previousTop, Is.InRange(-.01f, .61f), id + " ascent rise");
-                        Assert.That(Mathf.Max(lower.x - right, left - upper.x), Is.LessThanOrEqualTo(PlatformerRoutePlanner.Reach.Default.Gap), id + " jump gap");
-                        previousTop = upper.y; left = lower.x; right = upper.x;
-                    }
-                    Assert.That(checkpoint.position.x, Is.InRange(left, right), id);
-                    Assert.That(checkpoint.position.y, Is.EqualTo(previousTop + .03f).Within(.02f), id);
+                    Assert.That(checkpoint, Is.Not.Null, node.Id);
+                    Assert.That(checkpoint.position.y, Is.EqualTo(VerdantLinearCourseAuthoring.GroundCheckpointY).Within(.05f), node.Id);
                 }
             }
             finally { EditorSceneManager.CloseScene(scene, true); }
@@ -129,7 +104,10 @@ namespace Aevareth.Tests.EditMode
             {
                 var view = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
                 var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
-                var moved = VerdantLinearCourseAuthoring.SceneSlots.Select(s => s.Location).Concat(new[] { "secret-kodorei-canopy" });
+                var map = RealmAdventureCatalog.Load().Worlds.Single(item => item.Id == World);
+                var moved = map.Nodes.Where(node => !node.IsRetired && (node.StandaloneGameplay || node.PostgameGameplay) &&
+                    (node.Trigger == NodeTrigger.Treasure || node.RequiresCapture)).Select(node => node.Id).ToArray();
+                Assert.That(moved, Does.Contain("postgame-divine-001"));
                 foreach (string location in moved)
                 {
                     var point = points.Single(p => p.Matches(World, location));
@@ -141,7 +119,7 @@ namespace Aevareth.Tests.EditMode
                         Assert.That(gap, Is.GreaterThanOrEqualTo(-.001f), location + " overlaps " + other.name);
                     }
                 }
-                var hidden = points.Single(p => p.Matches(World, "secret-kodorei-canopy")).GetComponent<BoxCollider2D>();
+                var hidden = points.Single(p => p.Matches(World, "postgame-divine-001")).GetComponent<BoxCollider2D>();
                 Assert.That(hidden.isTrigger, Is.True);
                 float bottom = hidden.transform.position.y + hidden.offset.y - hidden.size.y * .5f;
                 Assert.That(bottom, Is.LessThan(VerdantLinearCourseAuthoring.GroundCheckpointY), "Walking the road reaches the hidden monster.");

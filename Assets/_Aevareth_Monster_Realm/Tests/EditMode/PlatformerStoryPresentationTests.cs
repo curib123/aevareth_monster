@@ -225,7 +225,12 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(fields.FindProperty("_player").objectReferenceValue,
                     Is.EqualTo(course.GetComponentInChildren<PlatformerMotor>(true).transform));
                 var actors = fields.FindProperty("_actors");
-                Assert.That(actors.arraySize, Is.GreaterThanOrEqualTo(20));
+                var map = RealmAdventureCatalog.Load().Worlds.Single(item => item.Id == "verdant-reach");
+                var locations = Enumerable.Range(0, actors.arraySize).Select(index => actors.GetArrayElementAtIndex(index)
+                    .FindPropertyRelative("LocationId").stringValue);
+                Assert.That(locations, Is.EquivalentTo(map.Nodes.Where(node => !node.IsRetired && (node.StandaloneGameplay ||
+                    node.StandaloneWildEncounter || node.PostgameGameplay || node.Id == map.GuardianChallengeNodeId ||
+                    node.Trigger == NodeTrigger.Portal)).Select(node => node.Id)));
                 for (int i = 0; i < actors.arraySize; i++)
                 {
                     var actor = actors.GetArrayElementAtIndex(i);

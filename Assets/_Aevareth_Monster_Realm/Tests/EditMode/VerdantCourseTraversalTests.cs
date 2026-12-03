@@ -1,4 +1,6 @@
 using System.Linq;
+using Aevareth.Adventure;
+using Aevareth.Editor;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
@@ -66,8 +68,13 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void ExistingStoryPointsRetainTheirLocationsAndCheckpoints()
         {
-            var points = _course.GetComponentsInChildren<PlatformerStoryPoint>(true);
-            Assert.That(points.Length, Is.GreaterThanOrEqualTo(62), "The existing main route is retained alongside the regional extension.");
+            using var scene = ExplorationWorldAudit.OpenCourse.Open("verdant-reach");
+            var points = scene.Root.GetComponentsInChildren<PlatformerStoryPoint>(true);
+            var map = RealmAdventureCatalog.Load().Worlds.Single(item => item.Id == "verdant-reach");
+            Assert.That(points.Select(point => new SerializedObject(point).FindProperty("_locationId").stringValue),
+                Is.EquivalentTo(map.Nodes.Where(node => !node.IsRetired && (node.StandaloneGameplay || node.StandaloneWildEncounter ||
+                    node.PostgameGameplay || node.Trigger == NodeTrigger.Portal || node.Id == "arrival" || node.Id == map.GuardianChallengeNodeId))
+                    .Select(node => node.Id)));
             foreach (var point in points)
             {
                 var fields = new SerializedObject(point);
@@ -77,9 +84,9 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(fields.FindProperty("_player").objectReferenceValue, Is.Not.Null, point.name);
             }
             AssertPoint(points, "arrival", -2.5f, -2.5f);
-            AssertPoint(points, "keeper", 8.1f, 10f);
-            AssertPoint(points, "guardian", 282.9f, 281.6f);
-            AssertPoint(points, "world-passage", 286.7f, 285.4f);
+            AssertPoint(points, "gameplay-guide-001", 17.5f, 16.1f);
+            AssertPoint(points, "guardian", 92.917f, 91.517f);
+            AssertPoint(points, "world-passage", 142.5f, 141.2f);
         }
 
         [Test]

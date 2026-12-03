@@ -79,8 +79,8 @@ namespace Aevareth.Tests.EditMode
                 var guide = course.GetComponentInChildren<PlatformerQuestGuide>(true);
                 Assert.That(guide, Is.Not.Null);
                 Assert.That(Field(course, "_questGuide"), Is.SameAs(guide));
-                foreach (string location in new[] { "wild-canopy", "lorekeeper", "wild-ruins",
-                    "secret-kodorei-canopy", "roaming-wild-2", "exploration-cache-4" })
+                foreach (string location in new[] { "gameplay-wild-006", "gameplay-guide-001", "gameplay-trainer-001",
+                    "postgame-divine-001", "gameplay-chest-001", "gameplay-chest-002" })
                 {
                     var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true)
                         .Single(p => p.Matches("verdant-reach", location));

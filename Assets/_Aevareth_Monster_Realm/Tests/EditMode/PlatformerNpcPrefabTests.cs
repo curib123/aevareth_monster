@@ -1,4 +1,6 @@
 using System.Linq;
+using Aevareth.Adventure;
+using Aevareth.Editor;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
@@ -9,30 +11,31 @@ namespace Aevareth.Tests.EditMode
     public sealed class PlatformerNpcPrefabTests
     {
         [Test]
-        public void NamedCourseCharactersUseAuthoredChibiSpritesAndLoopingIdle()
+        public void PublishedVerdantGuideUsesAuthoredChibiArtAndLoopingIdle()
         {
-            var course = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
-            var renderers = course.GetComponentsInChildren<SpriteRenderer>(true);
-            foreach (string name in new[] { "Lira", "Lorekeeper Lira", "Ranger Practical Keeper", "Ranger Neighbor Witness",
-                         "Willow Practical Keeper", "Willow Neighbor Witness", "Hollow Practical Keeper", "Hollow Neighbor Witness", "Shrine Sentinel" })
+            var map = RealmAdventureCatalog.Load().Worlds.Single(world => world.Id == "verdant-reach");
+            using var course = ExplorationWorldAudit.OpenCourse.Open(map.Id);
+            var presenter = new SerializedObject(course.Root.GetComponent<PlatformerStoryPresentation>());
+            var actors = presenter.FindProperty("_actors");
+            var guides = map.Nodes.Where(node => node.StandaloneGameplay && node.Trigger == NodeTrigger.Npc && !node.IsRetired).ToArray();
+            Assert.That(guides, Is.Not.Empty);
+            foreach (var guide in guides)
             {
-                var sprite = renderers.SingleOrDefault(r => r.name == name);
-                Assert.That(sprite, Is.Not.Null, name);
-                Assert.That(sprite.sprite, Is.Not.Null, name);
-                var animator = sprite.GetComponent<Animator>();
-                Assert.That(animator, Is.Not.Null, name);
-                Assert.That(animator.runtimeAnimatorController, Is.Not.Null, name);
+                var actor = Enumerable.Range(0, actors.arraySize).Select(actors.GetArrayElementAtIndex)
+                    .Single(item => item.FindPropertyRelative("LocationId").stringValue == guide.Id);
+                var visual = (GameObject)actor.FindPropertyRelative("Visual").objectReferenceValue;
+                var sprite = visual.GetComponentInChildren<SpriteRenderer>(true);
+                Assert.That(sprite, Is.Not.Null, guide.Id);
+                Assert.That(AssetDatabase.GetAssetPath(sprite.sprite), Does.EndWith("verdant-platformer-npcs.png"), guide.Id);
+                var animator = visual.GetComponentInChildren<Animator>(true);
+                Assert.That(animator, Is.Not.Null, guide.Id);
+                Assert.That(animator.runtimeAnimatorController, Is.Not.Null, guide.Id);
                 var idle = animator.runtimeAnimatorController.animationClips.Single(c => c.name.Contains("Idle"));
-                Assert.That(AnimationUtility.GetAnimationClipSettings(idle).loopTime, Is.True, name);
-                Assert.That(AnimationUtility.GetCurveBindings(idle).Any(b => b.propertyName == "m_LocalScale.y"), Is.True, name);
+                Assert.That(AnimationUtility.GetAnimationClipSettings(idle).loopTime, Is.True, guide.Id);
+                Assert.That(AnimationUtility.GetCurveBindings(idle).Any(binding => binding.propertyName == "m_LocalScale.y"), Is.True, guide.Id);
+                var trigger = (Collider2D)actor.FindPropertyRelative("Trigger").objectReferenceValue;
+                Assert.That(trigger.GetComponent<PlatformerStoryPoint>().Matches(map.Id, guide.Id), Is.True, guide.Id);
             }
-            Assert.That(AssetDatabase.GetAssetPath(renderers.Single(r => r.name == "Lira").sprite), Does.EndWith("lira-platformer.png"));
-            Assert.That(AssetDatabase.GetAssetPath(renderers.Single(r => r.name == "Lorekeeper Lira").sprite), Does.EndWith("lira-platformer.png"));
-            foreach (var tender in renderers.Where(r => r.name.Contains("Shelter Tender")))
-                Assert.That(AssetDatabase.GetAssetPath(tender.sprite), Does.EndWith("verdant-lantern-tender.png"));
-            Assert.That(renderers.Count(r => r.name.Contains("Shelter Tender")), Is.EqualTo(11));
-            var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
-            Assert.That(points.Length, Is.GreaterThanOrEqualTo(62), "NPC artwork must not replace story triggers.");
         }
     }
 }
