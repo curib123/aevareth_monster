@@ -4,6 +4,7 @@
 import argparse
 from collections import defaultdict
 import csv
+import json
 from pathlib import Path
 from statistics import mean
 import xml.etree.ElementTree as ET
@@ -161,13 +162,52 @@ def origin(receipts, output):
     plt.close(fig)
 
 
+def starter_journeys(receipt, output):
+    journeys = {}
+    for case in receipt.iter("test-case"):
+        if case.get("result") != "Passed" or not case.get("name", "").startswith("MeasureCurrentCampaignWithARecruitingParty("):
+            continue
+        journey = json.loads((case.findtext("output") or "").splitlines()[0])
+        if not journey["Completed"] or len(journey["Worlds"]) != 24:
+            raise ValueError(f"Incomplete campaign receipt for {journey['Starter']}")
+        journeys[journey["Starter"]] = journey["Worlds"]
+
+    if set(journeys) != {"leafkit", "aquafin", "flampio"}:
+        raise ValueError("Campaign receipts must include all three starters")
+    fig, panels = plt.subplots(2, 2, figsize=(12, 8), layout="constrained")
+    fig.suptitle("Seed 7 · Recruiting-party campaign routes", fontsize=18)
+    level, wallet, recovery, training = panels.flat
+    level.set(title="Highest party level", ylabel="Level")
+    wallet.set(title="Coins after each chapter", ylabel="Coins")
+    recovery.set(title="Full HP and skill recovery before encounters", ylabel="Simulated minutes")
+    training.set(title="Training bouts after a defeat", ylabel="Battles")
+    chapters = range(1, 25)
+    for starter, color in (("leafkit", "#197c72"), ("aquafin", "#315f9f"), ("flampio", "#af472c")):
+        worlds = journeys[starter]
+        style = {"label": starter.capitalize(), "color": color}
+        level.plot(chapters, [max(int(member.rsplit(":", 1)[1]) for member in world["Party"]) for world in worlds], **style)
+        wallet.plot(chapters, [world["CoinBalance"] for world in worlds], **style)
+        recovery.plot(chapters, [world["RecoverySeconds"] / 60 for world in worlds], **style)
+        training.plot(chapters, [world["TrainingBattles"] for world in worlds], **style)
+    configure(panels.flat, [1, 4, 8, 12, 16, 20, 24], "Atlas chapter")
+    fig.savefig(output / "starter-journeys.png", dpi=130)
+    plt.close(fig)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("editmode_xml", nargs="+", type=Path)
+    parser.add_argument("editmode_xml", nargs="*", type=Path)
+    parser.add_argument("--starter-xml", type=Path)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
-    receipts = [ET.parse(path).getroot() for path in args.editmode_xml]
+    if not args.editmode_xml and not args.starter_xml:
+        parser.error("provide at least one EditMode receipt")
     args.output.mkdir(parents=True, exist_ok=True)
+    if args.starter_xml:
+        starter_journeys(ET.parse(args.starter_xml).getroot(), args.output)
+    if not args.editmode_xml:
+        return
+    receipts = [ET.parse(path).getroot() for path in args.editmode_xml]
     errors = []
     for plot in (campaign, origin):
         try:

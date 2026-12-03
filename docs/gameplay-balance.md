@@ -335,8 +335,28 @@ available in earlier worlds. Both used equipped cards and party switches. Each p
 | 38 | 64 / 64 | 20.9 | 64 / 64 | 9.0 |
 
 This establishes two viable approaches to the duel with a prepared party. Both place all four companions at the listed
-level. How consistently Leafkit can reach that preparation through the normal campaign, and finish the 24 chapters, remains open.
+level. The continuous route below also completed the chapter with Leafkit.
 Receipt `Logs/BetaContinuation-20261203/origin-reserves-leafkit/results.xml` includes the rosters and results.
+
+#### All three starters through campaign completion
+
+The December 3 recruiting-party simulation began from a fresh journey with seed 7, the three starting Prisms, and zero
+coins and crystals. It used the published Atlas, standard platformer objective transactions, available battle cards,
+party switches, earned purchases and timed recovery. It retained the first-bond monster. Each route budgeted up to two
+recruitment detours per world and up to three earlier renewable fights after a required defeat.
+
+| Starter | Chapters cleared | Companions caught | Reserve swaps | Training battles | Defeats | Coins spent | Coins left | Crystals left | Simulated recovery |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Leafkit | 24 | 23 | 20 | 6 | 3 | 2,970 | 15,287 | 522 | 42,859 s |
+| Aquafin | 24 | 24 | 21 | 0 | 0 | 2,640 | 15,601 | 522 | 39,737 s |
+| Flampio | 24 | 24 | 21 | 3 | 1 | 2,820 | 15,421 | 522 | 33,634 s |
+
+Each route recorded the completed campaign save flag. The policy allowed all party HP and skill uses to recover before
+fights, so the simulated recovery totals describe that policy. The test measures production transactions without
+physical course input or camera movement and ends at campaign completion. Other seeds and shorter recovery schedules
+still need chained measurements. The separate prepared-party comparison above measures two ways through Venomfen.
+[Measured starter figure](figures/starter-journeys.png).
+The full journey rows are in `Logs/BetaContinuation-20261203/published-route-and-visual-audit/results.xml`.
 
 ### Origin continuation from the campaign save
 
@@ -391,15 +411,15 @@ Duskphinx and Novarook. The mixed roster used Flashplume, Auroracorn, Cloudcoil 
 Wins out of three in each cell. The matched sample improved from 37 to 51 wins across 72 battles, with depths 21 and 52
 improving from five to 12 wins across 24 battles. [Measured Champion figure](figures/origin-balance.png)
 
-A separate seed-43 Eclipse party started at depth 21 and reopened each accepted battle before making a move. The party
-beat Precision in 18 turns, earned 215 coins and one crystal, then took 300 seconds of in-game rest for HP and skill
-charges before crossing the gate. The reopened depth-22 Assault fight ended in defeat in 18 turns. Reopening preserved
-depth 22 and the wallet, with no pending battle. The run used equipped skills and switches. It earned one clear from
-two attempts, so consecutive post-cap clears and item spending remain open.
+A separate seed-43 Eclipse party started at depth 21 and reopened each accepted battle before making a move. In both
+trials it beat Precision in 18 turns, earned 215 coins and one crystal, then took 300 seconds of in-game rest for HP and skill
+charges before crossing the gate. The reopened depth-22 Assault fight ended in defeat in 18 turns without items and in
+21 turns after spending 90 earned coins and using two Greater Vital Draughts. Reopening preserved depth 22 and each wallet,
+with no pending battle. Consecutive post-cap clears remain open.
 
 Native receipts `Logs/BetaContinuation-20261203/origin-roster-comparison/results.xml` and
 `Logs/BetaContinuation-20261203/origin-reserves-leafkit/results.xml` include the exact levels, turns and rewards.
-`Logs/BetaContinuation-20261203/late-origin-and-audit/results.xml` records the gate, recovery and reopen measurements.
+`Logs/BetaContinuation-20261203/remaining-visual-and-combat/results.xml` records the paired gate, recovery and spending measurements.
 
 ### Psionic Crystal Nexus
 

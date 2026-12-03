@@ -76,6 +76,19 @@ namespace Aevareth.Tests.EditMode
             Assert.That(rejected.InnerException,Is.TypeOf<InvalidOperationException>());
         }
 
+        [TestCase("leafkit")]
+        [TestCase("aquafin")]
+        [TestCase("flampio")]
+        public void MeasureCurrentCampaignWithARecruitingParty(string starter)
+        {
+            var result = RealmCampaignStrategyAudit.Simulate(RealmCampaignStrategyAudit.Strategy.Balanced, starter, 7);
+            TestContext.WriteLine(JsonUtility.ToJson(result));
+            Assert.That(result.Worlds, Is.Not.Empty);
+            Assert.That(result.Worlds[0].World, Is.EqualTo(RealmAdventureCatalog.Load().Worlds[0].Id));
+            Assert.That(result.Worlds[0].Battles, Is.Not.Empty);
+            Assert.That(result.Completed, Is.True, result.Blocker);
+            Assert.That(result.Worlds, Has.Length.EqualTo(GameBalance.CampaignChapterCount));
+        }
 
     }
 }
