@@ -39,6 +39,9 @@ namespace Aevareth.Editor
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
                 throw new InvalidOperationException("Run in a closed batch Unity Editor with an isolated AEVARETH_TEST_SESSION.");
             bool dryRun = Environment.GetEnvironmentVariable("AEVARETH_RESET_DRY_RUN") == "1";
+            if (!dryRun && RealmAdventureCatalog.Load()?.Worlds.Any(map => map != null && map.Nodes.Any(node => node != null &&
+                !node.IsRetired && (node.StandaloneGameplay || node.StandaloneWildEncounter || node.EndlessGameplay || node.PostgameGameplay))) == true)
+                throw new InvalidOperationException("The exploration reset requires an unpublished foundation. Published course gameplay is preserved.");
             var passages = PassageLocations();
             var kept = KeptLocations();
             int total = 0;
@@ -79,7 +82,7 @@ namespace Aevareth.Editor
                 total += removed;
             }
             total += PruneSceneOnlyLocations(kept, dryRun);
-            AssetDatabase.SaveAssets();
+            if (!dryRun) AssetDatabase.SaveAssets();
             Debug.Log((dryRun ? "EXPLORATION_RESET_DRY_RUN " : "EXPLORATION_RESET_DONE ") + total);
         }
 
