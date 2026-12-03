@@ -299,22 +299,27 @@ namespace Aevareth.Editor
             }
         }
 
-        private static void VerifyConvergenceCourse(GameObject course, MapDefinition map)
+        private static void VerifyConvergenceCourse(GameObject course, MapDefinition map,
+            string[] sceneOwned = null, bool publishedScene = false)
         {
             var view = course.GetComponent<PlatformerAdventureView>();
             if (course.transform.Find(ConvergenceMarker) == null || view?.CourseCamera == null || CampaignPlayerBody(course) == null ||
                 course.GetComponent<PlatformerRespawn>() == null || course.transform.Find("Floating Platform Trails") == null)
                 throw new InvalidOperationException("Incomplete authored convergence course: " + map.Id);
             var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
-            if (points.Length != map.Nodes.Length || map.Nodes.Any(node => points.Count(point => point.Matches(map.Id, node.Id)) != 1 || !view.SupportsLocation(map.Id, node.Id)))
+            var expected = map.Nodes.Where(node => sceneOwned == null || !sceneOwned.Contains(node.Id)).ToArray();
+            if (points.Length != expected.Length || expected.Any(node => points.Count(point => point.Matches(map.Id, node.Id)) != 1 ||
+                !view.SupportsLocation(map.Id, node.Id)))
                 throw new InvalidOperationException("Missing or duplicate convergence checkpoint: " + map.Id);
-            foreach (var type in ExplorationContentReset.ContentComponents)
-                if (course.GetComponentsInChildren(type, true).Length != 0)
-                    throw new InvalidOperationException("Preserve the cleared exploration mode: " + type.Name);
+            if (!publishedScene)
+                foreach (var type in ExplorationContentReset.ContentComponents)
+                    if (course.GetComponentsInChildren(type, true).Length != 0)
+                        throw new InvalidOperationException("Preserve the cleared foundation prefab: " + type.Name);
         }
 
         public static void ValidateConvergenceWorlds()
         {
+            var registered = new string[ConvergenceWorldIds.Length][];
             var atlas = EditorSceneManager.OpenPreviewScene(ScenePath);
             try
             {
@@ -330,6 +335,7 @@ namespace Aevareth.Editor
                     if (entry.FindPropertyRelative("ScenePath").stringValue != ConvergenceScene(i) ||
                         AssetDatabase.GetAssetPath(entry.FindPropertyRelative("Template").objectReferenceValue) != ConvergencePrefab(i))
                         throw new InvalidOperationException("Incomplete convergence registry: " + ConvergenceWorldIds[i]);
+                    registered[i] = ReadPopulationRegistryLocations(entry.FindPropertyRelative("SceneOnlyLocations"));
                 }
             }
             finally { EditorSceneManager.ClosePreviewScene(atlas); }
@@ -339,11 +345,20 @@ namespace Aevareth.Editor
                 var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(AdditionalMapPath(ConvergenceWorldIds[i]));
                 if (backdrop.Entries.Count(entry => entry.WorldId == map.Id && entry.Background == map.ExplorationArt) != 1)
                     throw new InvalidOperationException("Missing convergence backdrop: " + map.Id);
-                VerifyConvergenceCourse(AssetDatabase.LoadAssetAtPath<GameObject>(ConvergencePrefab(i)), map);
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(ConvergencePrefab(i));
+                VerifyConvergenceCourse(prefab, map, registered[i]);
                 if (!EditorBuildSettings.scenes.Any(scene => scene.enabled && scene.path == ConvergenceScene(i)))
                     throw new InvalidOperationException("Missing enabled convergence scene: " + map.Id);
                 var preview = EditorSceneManager.OpenPreviewScene(ConvergenceScene(i));
-                try { VerifyConvergenceCourse(preview.GetRootGameObjects().Single(), map); }
+                try
+                {
+                    var saved = preview.GetRootGameObjects().Single();
+                    VerifyConvergenceCourse(saved, map, publishedScene: true);
+                    var course = new PopulationCourse { Map = map, ScenePath = preview.path,
+                        Template = prefab.GetComponent<PlatformerAdventureView>(), Plan = Array.Empty<(MapNodeDefinition, Vector2)>() };
+                    if (!SamePopulationLocations(registered[i], ReadPopulationLocations(preview, course)))
+                        throw new InvalidOperationException("The Atlas must register every scene-owned checkpoint: " + map.Id);
+                }
                 finally { EditorSceneManager.ClosePreviewScene(preview); }
             }
         }
