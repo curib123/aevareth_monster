@@ -32,25 +32,36 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }
 
-        [UnityTest] public IEnumerator RealmJournalEvidenceNativeCancelReturnsToTheSameQuestThenClosesOnce()
+        [UnityTest]
+        public IEnumerator JournalEscapeReturnsHomeAndReopensTheSameSideQuestWithoutChangingSaves()
         {
-            _keyboard=InputSystem.AddDevice<Keyboard>();var catalog=RealmAdventureCatalog.Load();
-            var quest=catalog.FindQuest("verdant-reach-local-boardwalk");
-            Assert.That(quest,Is.Not.Null);
-            Assert.That(quest.Retired,Is.False);
-            var activity=quest.ActivityIds.Select(catalog.FindActivity).First(a=>a!=null&&a.Choices.Any(c=>c.Correct&&!string.IsNullOrEmpty(c.Response)));var choice=activity.Choices.First(c=>c.Correct&&!string.IsNullOrEmpty(c.Response));
-            File.WriteAllText(WorldPath,"{\"version\":13,\"currentMapId\":\""+quest.MapId+"\",\"storyFlags\":[\""+AdventureFlags.Done(activity.Id)+"\",\""+AdventureFlags.Choice(activity.Id,choice.Id)+"\"]}");
-            yield return LoadScene(HomePath);yield return Click(ActiveCommerceButton("Realm Journal Button"));
-            var view=SceneComponent<AdventureJournalView>();string saved=File.ReadAllText(WorldPath);
-            if(quest.Optional)yield return Click(ActiveCommerceButton("Journal Side Quest Tab"));
-            yield return Click(ActiveCommerceButton("JournalEvidence_"+quest.Id));
-            Assert.That(view.GetComponentsInChildren<UnityEngine.UI.Text>().Any(t=>t.text==choice.Response),Is.True);
-            Assert.That(view.GetComponentsInChildren<RealmPanel>().Length,Is.EqualTo(1));
-            yield return UiAuditRecorder.Capture("realm-journal-saved-chosen-clue");
-            yield return PressCollectionKey(Key.Escape);Assert.That(view.IsOpen,Is.True);
-            Assert.That(EventSystem.current.currentSelectedGameObject.name,Is.EqualTo("JournalEvidence_"+quest.Id));
-            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
-            yield return PressCollectionKey(Key.Escape);Assert.That(view.IsOpen,Is.False);Assert.That(SceneComponent<RealmAdventureHost>().IsOpen,Is.False);Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
+            _keyboard = InputSystem.AddDevice<Keyboard>();
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion +
+                ",\"currentMapId\":\"clearpane-terraces\",\"storyFlags\":[\"campaign-legacy-access:clearpane-terraces\"]}");
+            yield return LoadScene(HomePath);
+            var opener = ActiveCommerceButton("Realm Journal Button");
+            string saved = File.ReadAllText(WorldPath);
+            string profile = File.ReadAllText(ProfilePath);
+            yield return Click(opener);
+            var journal = SceneComponent<AdventureJournalView>();
+            yield return Click(ActiveCommerceButton("Journal Side Quest Tab"));
+            Assert.That(FindObject("CampaignObjective_clearpane-sparring-bond").activeInHierarchy, Is.True);
+
+            yield return PressCollectionKey(Key.Escape);
+            Assert.That(journal.IsOpen, Is.False);
+            Assert.That(SceneComponent<RealmAdventureHost>().IsOpen, Is.False);
+            yield return WaitFor(() => opener.interactable, "The Journal returns control to Home.");
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(opener.gameObject));
+
+            yield return PressCollectionKey(Key.Escape);
+            Assert.That(journal.IsOpen, Is.False);
+            yield return Click(opener);
+            var row = FindObject("CampaignObjective_clearpane-sparring-bond");
+            Assert.That(row.activeInHierarchy, Is.True);
+            Assert.That(row.GetComponentsInChildren<UnityEngine.UI.Text>().Select(label => label.text),
+                Does.Contain("Bond a Glissel and win the sparring match."));
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(saved));
+            Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profile));
         }
     }
 }

@@ -14,50 +14,37 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
         [UnityTest]
-        public IEnumerator RealmHomeEpilogueChoiceUnlocksSavedPostgameAndLaunchesTowerThroughJournal()
+        public IEnumerator MigratedCampaignKeepsItsProgressAndShowsTheCurrentOriginGate()
         {
-            // A legitimate migrated completed campaign has all original milestones, but has not
-            // accepted a Concord epilogue. Browsing the Journal must never grant that acceptance.
-            string completed=string.Join(",",PostgameRules.WorldIds.Select(id=>"\""+id+"/guardian\""));
-            string flags=string.Join(",",PostgameRules.FinalStoryFlags.Select(flag=>"\""+flag+"\""));
-            File.WriteAllText(WorldPath,"{\"version\":12,\"currentMapId\":\"verdant-reach\",\"completedNodes\":["+completed+"],\"storyFlags\":["+flags+"]}");
+            string completed = string.Join(",", PostgameRules.WorldIds.Select(id => "\"" + id + "/guardian\""));
+            string flags = string.Join(",", PostgameRules.FinalStoryFlags.Select(flag => "\"" + flag + "\""));
+            File.WriteAllText(WorldPath, "{\"version\":12,\"currentMapId\":\"verdant-reach\",\"completedNodes\":[" +
+                completed + "],\"storyFlags\":[" + flags + "]}");
             yield return LoadScene(HomePath);
-            var world=AppRoot.Instance.World;var catalog=RealmAdventureCatalog.Load();
-            Assert.That(world.CanBeginEpilogue(catalog),Is.True);Assert.That(world.PostgameUnlocked,Is.False);
+            var world = AppRoot.Instance.World;
+            var catalog = RealmAdventureCatalog.Load();
+            string saved = File.ReadAllText(WorldPath);
+            Assert.That(world.CanBeginEpilogue(catalog), Is.True, "The migration retains the earned legacy milestones.");
+            Assert.That(world.IsPostgameAdventureAvailable, Is.False);
+            Assert.That(world.IsPostgameAdventureActive, Is.False);
+
             yield return Click(ActiveCommerceButton("Realm Journal Button"));
             yield return Click(ActiveCommerceButton("Journal Challenge Tab"));
-            Assert.That(world.PostgameUnlocked,Is.False);
-            Assert.That(SceneComponent<AdventureJournalView>().GetComponentsInChildren<Button>().Any(b=>b.name.StartsWith("BeginChallenge_")),Is.False,
-                "Legendary and Tower launch actions stay unavailable until the earned epilogue is accepted.");
-            var journal=SceneComponent<AdventureJournalView>();var entries=journal.GetComponentsInChildren<ScrollRect>().Single(s=>s.name=="Journal Entries");
-            var gather=ActiveCommerceButton("Complete Home Epilogue");CommerceUi.Reveal(entries,gather.gameObject);yield return null;
-            yield return Click(gather);
-            var activity=SceneComponent<AdventureActivityView>();var authored=catalog.Activities.Single(a=>a.Kind==AdventureKind.Epilogue);
-            Assert.That(activity.IsOpen,Is.True);Assert.That(activity.ActivityId,Is.EqualTo(authored.Id));
-            Assert.That(SceneComponent<AdventureJournalView>().IsOpen,Is.False);Assert.That(world.PostgameUnlocked,Is.False);
-            Assert.That(Object.FindAnyObjectByType<StoryDialogueView>().IsOpen,Is.True);
-            yield return UiAuditRecorder.Capture("realm-home-authored-epilogue-choice");
-            var choice=authored.Choices.First(c=>c.Correct);
-            yield return FinishStorySection();
-            Assert.That(world.PostgameUnlocked,Is.True);Assert.That(new WorldSession(WorldPath).PostgameUnlocked,Is.True);
-            Assert.That(world.Progress.HasStoryFlag(AdventureFlags.Choice(authored.Id,choice.Id)),Is.True);
-            Assert.That(Object.FindAnyObjectByType<StoryDialogueView>().CurrentText,Does.Contain(choice.Response));
-            yield return FinishStorySection();
-            Assert.That(activity.IsOpen,Is.False,"Continue closes the actual epilogue modal immediately.");
-            yield return WaitFor(()=>!SceneComponent<HomeScreen>().IsCollectionOpen&&FindButton("Realm Journal Button",false).interactable,"Epilogue close guard releases Home input and Journal after the closing frame.");
-            Assert.That(SceneComponent<HomeScreen>().IsCollectionOpen,Is.False);
-            yield return Click(ActiveCommerceButton("Realm Journal Button"));yield return Click(ActiveCommerceButton("Journal Challenge Tab"));
-            journal=SceneComponent<AdventureJournalView>();entries=journal.GetComponentsInChildren<ScrollRect>().Single(s=>s.name=="Journal Entries");
-            foreach(var legend in catalog.Challenges.Where(c=>c.RequiresCapture))
-                Assert.That(journal.GetComponentsInChildren<Button>().Single(b=>b.name=="BeginChallenge_"+legend.Id).interactable,Is.False,"A saved epilogue does not invent the legendary investigation evidence.");
-            var tower=catalog.Challenges.Single(c=>c.TowerFloor==1);var begin=ActiveCommerceButton("BeginChallenge_"+tower.Id);
-            CommerceUi.Reveal(entries,begin.gameObject);yield return null;
-            yield return UiAuditRecorder.Capture("realm-journal-earned-tower-first-floor");
-            yield return Click(begin);yield return WaitForScene(BattlePath);
-            Assert.That(AppRoot.Instance.World.Encounter.Node.Id,Is.EqualTo(tower.NodeId));
-            Assert.That(CurrentBattleScreen().State,Is.Not.Null);Assert.That(AppRoot.Instance.World.Encounter.Node.Trigger,Is.EqualTo(NodeTrigger.Trainer));
-            Assert.That(CurrentBattleScreen().State.ItemUseError(CommerceCatalog.Load().Items.First(item=>item.IsPrism)),Does.Contain("trainer"));
-            Assert.That(new WorldSession(WorldPath).PostgameUnlocked,Is.True);
+            var journal = SceneComponent<AdventureJournalView>();
+            Assert.That(journal.IsOpen, Is.True);
+            var labels = journal.GetComponentsInChildren<Text>();
+            Assert.That(labels.Single(label => label.name == "Postgame Requirement").text, Is.EqualTo("Endless Adventure"));
+            Assert.That(labels.Single(label => label.name == "Postgame Gate Detail").text,
+                Does.Contain("After Eclipse Eternum, the passage to Origin Realm opens."));
+            Assert.That(journal.GetComponentsInChildren<Button>()
+                .Any(button => button.name == "Complete Home Epilogue" || button.name.StartsWith("BeginChallenge_")), Is.False);
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(saved));
+            var restored = new WorldSession(WorldPath);
+            foreach (string flag in PostgameRules.FinalStoryFlags)
+                Assert.That(restored.Progress.HasStoryFlag(flag), Is.True, flag);
+            Assert.That(restored.CanBeginEpilogue(catalog), Is.True);
+            Assert.That(restored.IsPostgameAdventureAvailable, Is.False);
+            Assert.That(restored.IsPostgameAdventureActive, Is.False);
         }
     }
 }

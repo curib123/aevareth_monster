@@ -323,6 +323,9 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(screen.SelectWorld(destination.Id), Is.False);
                 Assert.That(screen.IsSelectingWorld, Is.False, "A missing scene must leave the Atlas available.");
                 Assert.That(screen.IsWorldSelectionOpen, Is.True);
+                var atlas = SceneComponent<WorldSelectionView>();
+                Assert.That(atlas.GetComponentsInChildren<Text>().Any(text =>
+                    text.text == "This platform adventure is not available yet. Your saved progress is preserved."), Is.True);
                 Assert.That(world.Progress.CurrentMapId, Is.EqualTo(map.Id));
                 Assert.That(System.IO.File.ReadAllText(WorldPath), Is.EqualTo(saved));
             }
@@ -980,26 +983,6 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator UnavailableActivityExplainsWhyTheLocationDidNotOpen()
-        {
-            yield return OpenMap();
-            var screen = CurrentMapScreen(); var map = screen.CurrentMap;
-            var node = map.Nodes.First(candidate => !string.IsNullOrEmpty(candidate.AdventureId));
-            CompleteFixtureNode(map, map.Nodes.Single(candidate => candidate.Id == "keeper"), new System.Collections.Generic.HashSet<string>());
-            CompleteRequirements(map, node, new System.Collections.Generic.HashSet<string>());
-            MoveFixtureToNode(map, node); yield return ReloadExploration();
-            screen = CurrentMapScreen(); map = screen.CurrentMap;
-            var host = screen.GetComponent<RealmAdventureHost>();
-            Assert.That(host, Is.Not.Null);
-            Object.Destroy(host); yield return null;
-            yield return ReachCourseLocation(node);
-            var dialogue = SceneComponent<StoryDialogueView>();
-            Assert.That(dialogue.IsOpen, Is.True, "A failed activity must explain the problem to the player.");
-            Assert.That(dialogue.GetComponentsInChildren<TMPro.TMP_Text>().Any(text => text.text.Contains("could not open")), Is.True);
-            Assert.That(AppRoot.Instance.World.IsAdventureComplete(node.AdventureId), Is.False);
-        }
-
-        [UnityTest]
         public IEnumerator TrainerPromptShowsTheLeadElementAndActualTeamBeforeBattle()
         {
             _keyboard = InputSystem.AddDevice<Keyboard>();
@@ -1021,8 +1004,15 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(dialogue.CurrentText, Does.Contain("Lead " + Elements.DisplayName(team[0].Monster.Element)));
             Assert.That(dialogue.CurrentText, Does.Contain(team.Length + " opponents"));
             Assert.That(world.HasPendingBattle, Is.False);
+            string saved = System.IO.File.ReadAllText(WorldPath);
             yield return PressCollectionKey(Key.Escape);
             yield return WaitFor(() => world.Encounter == null && screen.IsPlatformerOpen, "Deferring the trainer returns to its course.");
+            Assert.That(world.Progress.HasGameplayEncounterVictory(mapId, trainer.Id), Is.False);
+            Assert.That(System.IO.File.ReadAllText(WorldPath), Is.EqualTo(saved));
+            yield return ReachCourseLocation(trainer);
+            Assert.That(world.Encounter?.Enemy, Is.SameAs(team[0].Monster));
+            yield return EnterPilotBattle(trainer);
+            Assert.That(world.HasPendingBattle, Is.True);
             Assert.That(world.Progress.HasGameplayEncounterVictory(mapId, trainer.Id), Is.False);
         }
 

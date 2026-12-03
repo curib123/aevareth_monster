@@ -39,12 +39,15 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator VenomglassDartPoisonFollowsHitsSurvivesReopenAndClearsAtBattleEnd()
         {
-            yield return OpenAuthoredSkillBattle("bramblekin", "poison-venomglass-dart", 60,
-                additionalSkills: new[] { "grass-leaf-dart", "grass-grove-focus", "grass-thornbind" });
+            yield return OpenAuthoredSkillBattle("venslug", "poison-venomglass-dart", 100,
+                additionalSkills: new[] { "poison-miasma-bloom", "poison-toxin-gland-surge" },
+                encounterNodeId: "gameplay-wild-001", encounterWorldId: "eclipse-eternum", battleSeed: 7);
             var screen = CurrentBattleScreen();
             var battle = screen.State;
             var cinematic = SceneComponent<BattleCinematicPlayer>();
             var statuses = screen.GetComponent<SkillStatusController>();
+            Assert.That(battle.Skills[1].Id, Is.EqualTo("poison-miasma-bloom"));
+            Assert.That(battle.Skills[2].Id, Is.EqualTo("poison-toxin-gland-surge"));
             yield return Click(FindButton("BattleMoveButton0"));
             TestContext.WriteLine("VENOMGLASS_QA application: " + battle.PlayerHp + "/" + battle.EnemyHp);
             yield return WaitForBattleAction();
@@ -82,13 +85,12 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(battle.TurnNumber, Is.EqualTo(turn));
             Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(saved));
 
-            yield return Click(FindButton("BattleMoveButton3"));
-            TestContext.WriteLine("VENOMGLASS_QA replacement: " + battle.PlayerHp + "/" + battle.EnemyHp);
+            yield return ConfirmBattleRetreat();
             yield return WaitForBattleAction();
             Assert.That(battle.GetStatusHits(true, StatusKind.Poison), Is.Zero);
             Assert.That(statuses.Find(true, StatusKind.Poison), Is.Null);
-            Assert.That(battle.IsOver, Is.True, "The final follow-up defeats this encounter's weakened target.");
-            Assert.That(statuses.ActiveCount, Is.Zero, "Battle end clears both the old Poison and the final attack's status.");
+            Assert.That(battle.IsOver, Is.True);
+            Assert.That(statuses.ActiveCount, Is.Zero, "Retreat clears Poison and the caster's temporary buff.");
             yield return new WaitForSecondsRealtime(.7f);
             Assert.That(view.gameObject.activeSelf, Is.False);
             Assert.That(view.Artwork.Voice.isPlaying, Is.False);

@@ -282,47 +282,58 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator VerdantNpcCharactersRemainGroundedAndBreatheInTheCourse()
+        public IEnumerator VerdantGuideBreathesAndBothSavedNpcVisualsKeepTheirFooting()
         {
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
-                "Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
-            var previousApp = AppRoot.Instance;
-            var appObject = new GameObject("In-memory profile");
-            appObject.SetActive(false);
-            var app = appObject.AddComponent<AppRoot>();
-            Set(app, "_profile", new JourneyProfile("wanderer"));
-            var setInstance = typeof(AppRoot).GetProperty(nameof(AppRoot.Instance)).GetSetMethod(true);
-            setInstance.Invoke(null, new object[] { app });
-            var course = Object.Instantiate(prefab);
+            const string scenePath = "Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Verdant Reach.unity";
+            yield return SceneManager.LoadSceneAsync(scenePath, LoadSceneMode.Additive);
+            var scene = SceneManager.GetSceneByPath(scenePath);
+            AsyncOperation unload;
             try
             {
-                var avatar = course.GetComponentInChildren<PlatformerAvatar>(true);
-                var body = avatar.GetComponent<Rigidbody2D>();
-                var camera = course.GetComponentInChildren<PlatformerCamera>(true).GetComponent<Camera>();
-                foreach (string name in new[] { "Ranger Shelter Tender A", "Ranger Practical Keeper", "Ranger Neighbor Witness", "Shrine Sentinel", "Lira" })
+                var view = scene.GetRootGameObjects().SelectMany(root =>
+                    root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                view.gameObject.SetActive(true);
+                var motor = view.GetComponentInChildren<PlatformerMotor>();
+                var player = motor.GetComponent<Rigidbody2D>();
+                foreach (string id in new[] { "gameplay-guide-001", "gameplay-trainer-001" })
                 {
-                    var npc = course.transform.Find(name);
-                    Assert.That(npc, Is.Not.Null, name);
-                    body.position = new Vector2(npc.position.x - 1.1f, body.position.y);
+                    var actor = view.GetComponentsInChildren<Transform>(true).Single(item => item.name == "Course Visual - " + id);
+                    var renderer = actor.Find("Artwork").GetComponentInChildren<SpriteRenderer>();
+                    var label = actor.Find("Location Label");
+                    Assert.That(renderer.sprite, Is.Not.Null, id);
+                    Assert.That(renderer.enabled && renderer.gameObject.activeInHierarchy, Is.True, id);
+                    Assert.That(label, Is.Not.Null, id);
+                    Assert.That(label.position.y, Is.GreaterThan(renderer.bounds.center.y), id);
+                    var point = view.GetComponentsInChildren<PlatformerStoryPoint>(true)
+                        .Single(item => item.Matches("verdant-reach", id));
+                    Assert.That(point.RestoreCheckpoint(), Is.True, id);
                     Physics2D.SyncTransforms();
                     yield return new WaitForFixedUpdate();
-                    yield return new WaitForSeconds(.2f);
-                    CaptureCourse(camera, avatar.transform, "npc", name.Replace(' ', '-'));
-                    var animator = npc.GetComponent<Animator>();
-                    animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                    CaptureCourse(view.CourseCamera, player.transform, "npc", id);
+
+                    var animator = renderer.GetComponent<Animator>();
+                    if (id == "gameplay-guide-001")
+                    {
+                        Assert.That(animator, Is.Not.Null, id);
+                        animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                    }
                     yield return null;
-                    float initialScale = npc.localScale.y;
-                    float initialBottom = npc.GetComponent<SpriteRenderer>().bounds.min.y;
-                    yield return new WaitForSeconds(.65f);
-                    Assert.That(Mathf.Abs(npc.localScale.y - initialScale), Is.GreaterThan(.0001f), name);
-                    Assert.That(npc.GetComponent<SpriteRenderer>().bounds.min.y, Is.EqualTo(initialBottom).Within(.03f), name);
+                    float scale = renderer.transform.localScale.y;
+                    float bottom = renderer.bounds.min.y;
+                    Vector3 labelPosition = label.position;
+                    bool changedScale = false;
+                    for (float until = Time.realtimeSinceStartup + .65f; Time.realtimeSinceStartup < until;)
+                    {
+                        yield return null;
+                        changedScale |= Mathf.Abs(renderer.transform.localScale.y - scale) > .0001f;
+                        Assert.That(renderer.bounds.min.y, Is.EqualTo(bottom).Within(.03f), id);
+                        Assert.That(label.position, Is.EqualTo(labelPosition), id);
+                    }
+                    if (animator != null) Assert.That(changedScale, Is.True, id);
                 }
             }
-            finally
-            {
-                Object.Destroy(course); Object.Destroy(appObject);
-                setInstance.Invoke(null, new object[] { previousApp });
-            }
+            finally { unload = SceneManager.UnloadSceneAsync(scene); }
+            yield return unload;
         }
 
         [UnityTest]

@@ -44,7 +44,7 @@ namespace Aevareth.UI
             _lastAge = -1; _activated = false; Finished = false;
             if (Particles != null && _style != null)
             {
-                Particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                Particles.Simulate(0f, true, true, false);
                 var renderer = Particles.GetComponent<ParticleSystemRenderer>();
                 renderer.sharedMaterial = _style.ParticleMaterial;
                 var main = Particles.main; main.startColor = _style.Primary;
@@ -70,6 +70,12 @@ namespace Aevareth.UI
             if (_visual != null) _visual.Synchronize();
             var source = _visual != null ? _visual.Renderer : null;
             if (_style == null || source == null || source.sprite == null || _target == null) { Hide(); return; }
+            if (age < _lastAge)
+            {
+                Particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                _activated = false;
+                _lastAge = -1f;
+            }
             float buildup = Mathf.SmoothStep(0, 1, age / _style.Buildup);
             float tail = _persistent ? 1 : 1 - Mathf.SmoothStep(0, 1, (age - _style.Buildup - _style.Hold) / _style.Fade);
             if (_exitAt >= 0) tail *= 1 - Mathf.SmoothStep(0, 1, (Time.unscaledTime - _exitAt) / Mathf.Min(.3f, _style.Fade));

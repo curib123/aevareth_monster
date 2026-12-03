@@ -219,26 +219,52 @@ namespace Aevareth.Tests.PlayMode
             var host=new GameObject("Status budget contract",typeof(RectTransform),typeof(Canvas));
             try
             {
-                foreach(string id in new[]{"fire-kindle","poison-virulent-bloom","psychic-psycho-shield"})
+                var actor = new GameObject("Current Battle portrait", typeof(RectTransform), typeof(CanvasRenderer),
+                    typeof(Image), typeof(BattleMonsterVisual));
+                actor.transform.SetParent(host.transform, false);
+                var image = actor.GetComponent<Image>();
+                image.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(Root + "Art/VFX/Cinematic/Textures/Circle.png");
+                Assert.That(image.sprite, Is.Not.Null);
+                image.rectTransform.sizeDelta = new Vector2(200, 300);
+                var renderer = new GameObject("Current Battle artwork").AddComponent<SpriteRenderer>();
+                renderer.transform.SetParent(actor.transform, false);
+                actor.GetComponent<BattleMonsterVisual>().ConfigureRenderer(renderer);
+                foreach (string id in new[] { "fire-kiln-heart", "poison-venomglass-dart", "grass-root-aegis" })
                 {
-                    var source=AssetDatabase.LoadAssetAtPath<GameObject>(Root+"Prefabs/Skills/"+id+".prefab").GetComponentInChildren<SkillStatusPresentation>(true);
+                    var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(Root + "Prefabs/Skills/" + id + ".prefab");
+                    Assert.That(prefab, Is.Not.Null, id);
+                    var source = prefab.GetComponentInChildren<SkillStatusPresentation>(true);
+                    Assert.That(source, Is.Not.Null, id);
                     var status=Object.Instantiate(source,host.transform,false);
                     status.SetStatus(3,100,0,1,120,true);
-                    var ambient = status.Aura.Systems.First();
-                    status.Sample(1,false,false);
+                    status.BindEnergy(image, id);
+                    var energy = status.Energy;
+                    Assert.That(energy, Is.Not.Null, id);
+                    Assert.That(energy.StyleId, Is.EqualTo(id));
+                    var ambient = energy.Particles;
+                    float start = Time.unscaledTime;
+                    status.Sample(start + 1f, false, false);
+                    Assert.That(ambient.particleCount, Is.GreaterThan(0), id + " must emit the authored activation particles.");
                     float beforeSeek = ambient.time;
-                    status.Sample(500,false,false);
+                    status.Sample(start + 500f, false, false);
                     Assert.That(ambient.time - beforeSeek, Is.InRange(0f,.11f),
                         id + " must bound persistent particle simulation on a large forward seek.");
-                    status.Sample(.25f,false,false);
+                    status.Sample(start + energy.Buildup * .2f, false, false);
+                    Assert.That(ambient.particleCount, Is.Zero, id + " must clear particles from the later pose.");
                     Assert.That(ambient.time, Is.LessThan(.02f),
                         id + " must restart ambient particles on a backwards seek.");
-                    status.ReactToHit();status.Sample(1000,false,false);
-                    Assert.That(status.RemainingHits,Is.EqualTo(3));Assert.That(status.Aura.ObservedHits,Is.EqualTo(3));
-                    if(status.IsShield)Assert.That(status.Aura.Icons.Count(i=>i.enabled),Is.EqualTo(3));
-                    status.SetStatus(2,80,0,1,120,true);status.Sample(1001,false,true);
-                    Assert.That(status.RemainingHits,Is.EqualTo(2));Assert.That(status.Aura.ObservedHits,Is.EqualTo(2));
-                    status.ClearStatus();Assert.That(status.Aura.Systems.Sum(s=>s.particleCount),Is.Zero);
+                    status.ReactToHit();
+                    status.Sample(start + 1000f, false, false);
+                    Assert.That(ambient.particleCount, Is.GreaterThan(0), id + " must be able to play the activation again.");
+                    Assert.That(status.RemainingHits, Is.EqualTo(3));
+                    if (status.IsShield) Assert.That(status.ShieldHp, Is.EqualTo(100));
+                    status.SetStatus(2, 80, 0, 1, 120, true);
+                    status.Sample(start + 1001f, false, true);
+                    Assert.That(status.RemainingHits, Is.EqualTo(2));
+                    if (status.IsShield) Assert.That(status.ShieldHp, Is.EqualTo(80));
+                    status.ClearStatus();
+                    Assert.That(ambient.particleCount, Is.Zero);
+                    Assert.That(energy.Rim.enabled || energy.Aura.enabled, Is.False);
                     Object.DestroyImmediate(status.gameObject);yield return null;
                 }
             }

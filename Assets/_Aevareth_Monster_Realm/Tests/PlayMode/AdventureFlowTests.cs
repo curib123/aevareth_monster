@@ -379,74 +379,57 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator PointerVisitsRestDialogueAndWildEncounterThenReturnsToTheSameMap()
+        public IEnumerator TrailGuideAndWildEncounterReturnToTheSameSavedCourse()
         {
-            yield return OpenMap(legacyRoute: true);
-            AppRoot root = AppRoot.Instance;
-            MapDefinition map = CurrentMapScreen().CurrentMap;
-            MapNodeDefinition entry = EntryNode(map);
-            MapNodeDefinition guide = map.Nodes.First(node => node.Trigger == NodeTrigger.Npc && node.IsStory &&
-                RequiresNode(node, entry.Id));
-            MapNodeDefinition brook = map.Nodes.Single(node => node.Id == "path-brook");
-            MapNodeDefinition wild = map.Nodes.Single(node => node.Id == "wild-meadow");
+            yield return OpenMap();
+            var root = AppRoot.Instance;
+            var map = CurrentMapScreen().CurrentMap;
+            var guide = PilotNode(map, "gameplay-guide-001", NodeTrigger.Npc);
+            var wild = PilotNode(map, "gameplay-wild-002", NodeTrigger.Wild);
+            var world = root.World;
+            Assert.That(world.Progress.HasGameplayObjective(map.Id, "trail-guide"), Is.False);
+            int coins = world.Progress.Coins;
 
-            Assert.That(root.World.GetCurrentNode(map), Is.SameAs(entry));
-            bool entryAlreadyReached = root.World.Progress.HasCompleted(map.Id, entry.Id);
-            Assert.That(root.World.IsUnlocked(map, guide), Is.EqualTo(entryAlreadyReached),
-                "The entry trigger can complete while the course finishes opening.");
-            Assert.That(root.World.IsUnlocked(map, wild), Is.False);
-            if (!entryAlreadyReached) yield return ReachCourseLocation(entry);
-            yield return WaitFor(() => root.World.Progress.HasCompleted(map.Id, entry.Id),
-                "Visiting the initial rest node should immediately save its completion.");
-            Assert.That(new WorldSession(WorldPath).Progress.HasCompleted(map.Id, entry.Id), Is.True);
-            Assert.That(root.World.IsUnlocked(map, guide), Is.True);
-            Assert.That(root.World.IsUnlocked(map, wild), Is.False);
-
-            yield return ReachCourseLocation(guide);
-            Assert.That(CurrentMapScreen().IsModalOpen, Is.True);
+            yield return WalkToPilotActorAndTap(map, guide);
+            yield return WaitFor(() => SceneComponent<StoryDialogueView>().IsOpen, "The Trail Guide speaks.");
             Assert.That(CurrentMapScreen().PendingNode, Is.SameAs(guide));
-            Assert.That(root.World.Progress.HasCompleted(map.Id, guide.Id), Is.False);
             yield return FinishStorySection();
-            yield return WaitFor(() => !CurrentMapScreen().IsModalOpen,
-                "Confirming the dialogue should close it after saving the story node.");
-            Assert.That(root.World.Progress.HasCompleted(map.Id, guide.Id), Is.True);
-            if (!string.IsNullOrEmpty(guide.GrantedStoryFlag))
-                Assert.That(new WorldSession(WorldPath).Progress.HasStoryFlag(guide.GrantedStoryFlag), Is.True);
+            yield return WaitFor(() => !CurrentMapScreen().IsModalOpen, "The course resumes after the Guide stops speaking.");
+            var guideSave = new WorldSession(WorldPath).Progress;
+            Assert.That(guideSave.GetCurrentNodeId(map.Id), Is.EqualTo(guide.Id));
+            Assert.That(guideSave.HasGameplayDiscovery(map.Id, guide.Id), Is.True);
+            Assert.That(guideSave.HasGameplayObjective(map.Id, "trail-guide"), Is.True);
+            Assert.That(guideSave.Coins, Is.EqualTo(coins));
+            Assert.That(world.GetQuestObjective(), Is.EqualTo("Win a wild battle."));
 
-            yield return ReachCourseLocation(brook);
-            Assert.That(root.World.Progress.HasCompleted(map.Id, brook.Id), Is.True);
             yield return ReachCourseLocation(wild);
-            Assert.That(CurrentMapScreen().IsModalOpen, Is.True, "The wild encounter uses the shared dialogue before battle.");
-            Assert.That(root.World.Encounter.Map, Is.SameAs(map));
-            Assert.That(map.EncounterPool, Does.Contain(root.World.Encounter.Enemy));
-            Assert.That(root.World.Progress.HasCompleted(map.Id, wild.Id), Is.False);
-            EncounterContext encounter = root.World.Encounter;
-            yield return FinishStorySection();
-            yield return WaitForScene(BattlePath);
+            var encounter = world.Encounter;
+            Assert.That(encounter.Node, Is.SameAs(wild));
+            Assert.That(encounter.Map, Is.SameAs(map));
+            Assert.That(encounter.Enemy, Is.SameAs(wild.FixedMonster));
+            yield return EnterPilotBattle(wild);
             Assert.That(CurrentBattleScreen().State, Is.Not.Null);
-            Assert.That(root.World.Encounter, Is.SameAs(encounter),
-                "The battle scene must consume the map's pending encounter.");
-            Assert.That(FindImage("Enemy Front Art").sprite, Is.SameAs(encounter.Enemy.GetFrontForLevel(encounter.Level)));
+            Assert.That(world.Encounter, Is.SameAs(encounter));
+            Assert.That(FindImage("Enemy Front Art").sprite, Is.SameAs(encounter.Enemy.GetFrontForStage(encounter.Stage)));
             Assert.That(FindImage("Player Back Art").sprite, Is.Not.Null);
             Assert.That(FindImage("Battle Environment").sprite, Is.SameAs(map.BattleArt));
 
+            yield return WaitForBattleAction();
             yield return ConfirmBattleRetreat();
             yield return WaitForBattleAction();
             Assert.That(CurrentBattleScreen().State.IsOver, Is.True);
             Assert.That(CurrentBattleScreen().State.Victory, Is.False);
-            Assert.That(root.World.Encounter, Is.Null);
             yield return ReturnFromBattle();
-            yield return WaitForScene(MapPath);
-            if (CurrentMapScreen().IsWorldUnlockOpen)
-            {
-                yield return Click(FindButton("WorldUnlockSkipButton"));
-                yield return null;
-            }
-            Assert.That(CurrentMapScreen().CurrentMap.Id, Is.EqualTo(map.Id));
+            yield return WaitForScene(MapPath, loadingOverlayTimeout: 60f);
             Assert.That(AppRoot.Instance, Is.SameAs(root));
-            Assert.That(root.World.Progress.HasCompleted(map.Id, wild.Id), Is.False);
+            Assert.That(CurrentMapScreen().CurrentMap.Id, Is.EqualTo(map.Id));
+            Assert.That(CurrentMapScreen().IsPlatformerOpen, Is.True);
             Assert.That(CurrentMapScreen().IsModalOpen, Is.False);
-            Assert.That(root.World.GetCurrentNode(CurrentMapScreen().CurrentMap).Id, Is.EqualTo(wild.Id));
+            Assert.That(world.Encounter, Is.Null);
+            var returned = new WorldSession(WorldPath).Progress;
+            Assert.That(returned.GetCurrentNodeId(map.Id), Is.EqualTo(wild.Id));
+            Assert.That(returned.HasGameplayEncounterVictory(map.Id, wild.Id), Is.False);
+            Assert.That(returned.Coins, Is.EqualTo(coins));
         }
 
         [UnityTest]
@@ -699,7 +682,9 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator BattleStrikesMoveContactShadowsAndDisablingRestoresTheGroundedPose()
         {
-            yield return OpenWildBattle(MapElement.Grass);
+            yield return OpenAuthoredSkillBattle("duskmink", "dark-moonclaw-rend", 100,
+                encounterNodeId: "gameplay-wild-002", encounterWorldId: "eclipse-eternum", battleSeed: 7);
+            yield return WaitForBattleAction();
             BattleScreen screen = CurrentBattleScreen();
             BattleState state = screen.State;
             Image enemy = FindImage("Enemy Front Art");
@@ -712,12 +697,12 @@ namespace Aevareth.Tests.PlayMode
             bool sawPlayerStrike = false;
             bool sawEnemyStrike = false;
 
-            yield return Click(FindButton("BattleMoveButton1"));
+            yield return Click(FindButton("BattleMoveButton0"));
             float deadline = Time.realtimeSinceStartup + TimeoutSeconds;
-            while (!FindButton("BattleMoveButton1", false).interactable &&
+            while (!FindButton("BattleMoveButton0", false).interactable &&
                    Time.realtimeSinceStartup < deadline)
             {
-                AssertBattleContacts(enemy, player, enemyShadow, playerShadow);
+                AssertBattleContacts(enemy, player, enemyShadow, playerShadow, airborne: true);
                 sawPlayerStrike |= Vector2.Distance(player.rectTransform.anchoredPosition, playerOrigin) > 1f;
                 sawEnemyStrike |= Vector2.Distance(enemy.rectTransform.anchoredPosition, enemyOrigin) > 1f;
                 yield return null;
@@ -730,10 +715,10 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(sawEnemyStrike, Is.True, "The opponent's contact point must move during retaliation.");
             AssertBattleOrigins(enemy, player, enemyShadow, playerShadow, enemyOrigin, playerOrigin);
 
-            yield return Click(FindButton("BattleMoveButton1"));
+            yield return Click(FindButton("BattleMoveButton0"));
             yield return WaitFor(() => Vector2.Distance(player.rectTransform.anchoredPosition, playerOrigin) > 1f,
                 "The second strike must be in motion before the battle view is disabled.");
-            AssertBattleContacts(enemy, player, enemyShadow, playerShadow);
+            AssertBattleContacts(enemy, player, enemyShadow, playerShadow, airborne: true);
             screen.enabled = false;
             yield return null;
             AssertBattleOrigins(enemy, player, enemyShadow, playerShadow, enemyOrigin, playerOrigin, true);
@@ -741,7 +726,7 @@ namespace Aevareth.Tests.PlayMode
             AssertBattleOrigins(enemy, player, enemyShadow, playerShadow, enemyOrigin, playerOrigin, true);
             screen.enabled = true;
             yield return null;
-            Assert.That(FindButton("BattleMoveButton1", false).interactable, Is.True,
+            Assert.That(FindButton("BattleMoveButton0", false).interactable, Is.True,
                 "Reenabling the battle must release the cancelled animation and restore the action controls.");
             AssertBattleOrigins(enemy, player, enemyShadow, playerShadow, enemyOrigin, playerOrigin);
         }
@@ -990,10 +975,8 @@ namespace Aevareth.Tests.PlayMode
         {
             yield return OpenMap(legacyRoute: true);
             MapDefinition map = CurrentMapScreen().CurrentMap;
-            MapNodeDefinition boss = map.Nodes.First(node => node.Trigger == NodeTrigger.Boss);
-            CompleteRequirements(map, boss, new HashSet<string>());
-            MoveFixtureToNode(map, boss);
-            yield return ReloadExploration();
+            var boss = map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId && node.Trigger == NodeTrigger.Boss);
+            yield return CompleteVerdantHuntFixture(map);
             yield return ReachCourseLocation(boss);
             Assert.That(AppRoot.Instance.World.Encounter.IsTrainer, Is.True);
             yield return FinishTrainerIntroductionIfPresent();
@@ -1008,6 +991,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(state.PlayerHp, Is.EqualTo(playerHp));
             Assert.That(state.EnemyHp, Is.EqualTo(enemyHp));
             Assert.That(state.Captured, Is.False);
+            yield return WaitForBattleAction();
             yield return ConfirmBattleRetreat();
             yield return WaitForBattleAction();
             yield return ReturnFromBattle();
@@ -2107,7 +2091,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         private static void AssertBattleContacts(Image enemy, Image player,
-            RectTransform enemyShadow, RectTransform playerShadow, bool atRest = false)
+            RectTransform enemyShadow, RectTransform playerShadow, bool atRest = false, bool airborne = false)
         {
             var stage = SceneComponent<BattleStageLayout>();
             const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
@@ -2126,6 +2110,12 @@ namespace Aevareth.Tests.PlayMode
                 }
                 Vector2 offset = (Vector2)shadowOffset.Invoke(stage, arguments);
                 Vector2 expected = ground + offset;
+                if (airborne)
+                {
+                    Assert.That(pair.shadow.anchoredPosition.y, Is.LessThanOrEqualTo(expected.y + .05f),
+                        "The contact shadow stays below a lifted companion.");
+                    expected.y = pair.shadow.anchoredPosition.y;
+                }
                 var art = pair.art.rectTransform;
                 Vector3 expectedWorld = art.position + art.parent.TransformVector(expected - art.anchoredPosition);
                 Assert.That(Vector2.Distance(expected, pair.shadow.anchoredPosition), Is.LessThan(.05f),
