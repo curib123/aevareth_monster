@@ -358,6 +358,36 @@ still need chained measurements. The separate prepared-party comparison above me
 [Measured starter figure](figures/starter-journeys.png).
 The full journey rows are in `Logs/BetaContinuation-20261203/published-route-and-visual-audit/results.xml`.
 
+#### Matched trail guidance comparison
+
+The current seed-7 recruiting-party audit reproduced the reported 4–10 defeats with cache-first guidance. The same three
+starter journeys cleared all 24 chapters with hunt-first guidance. Both runs used the saved world data, existing enemy
+formations, timed recovery, and the same combat and recruitment policy. The audit uses equipped cards but its defensive
+scoring has access to concealed enemy intent. These are comparable bot results. Human pacing and difficulty remain open.
+
+| Starter | Defeats | Victories | Captures | Battle EXP | Simulated recovery | Coins spent |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Leafkit | 10 → 8 | 121 → 136 | 22 → 22 | 181,510 → 186,506 | 12,075 → 11,331 s | 2,940 → 2,490 |
+| Aquafin | 4 → 5 | 121 → 135 | 24 → 24 | 178,956 → 191,924 | 10,262 → 11,885 s | 2,880 → 3,030 |
+| Flampio | 6 → 4 | 119 → 132 | 24 → 23 | 181,791 → 187,071 | 10,777 → 10,828 s | 2,670 → 2,820 |
+
+Clearpane trainer `002` caused six defeats under each policy. It fielded a level-45 and a level-46 opponent. The losing
+parties' highest levels ranged from 42 to 45, with reserves as low as level 33. Umbral Hollow trainers caused six defeats
+under each policy, across different encounters. On the hunt-first route, trainer `007` accounted for five of those losses.
+It brought three opponents at levels 63–65 against parties whose highest level was 58. Leafkit's two losses to the
+level-96 Psionic Guardian disappeared on the hunt-first route. These results vary by starter even when overall losses fall.
+
+Hunt-first guidance leaves all 19 authored caches available as alternate proofs. Native checks measured both adjacent
+walking legs for every cache, confirmed that each lies before its Guardian, and completed a saved Stormforge chapter via
+its cache and Guardian. Several caches reduce the walk. Others require a longer walk to skip a battle.
+
+![Matched seed-7 campaign defeats and battle EXP under cache-first and hunt-first guidance](figures/campaign-trail-guidance.png)
+
+Raw Unity 6000.5.6f1 Direct3D 11 receipts are `Logs/BetaReadiness-20261202/improvement-baseline-all-edit.xml` and
+`Logs/BetaReadiness-20261202/improvement-focused-edit.xml`. The `MeasureCurrentCampaignWithARecruitingParty` cases in
+both receipts passed. Regenerate the comparison with `tools/tests/plot_campaign_balance.py --starter-baseline-xml`
+and `--starter-xml`, using those receipts in order. The test advances the clock for full recovery and excludes walking.
+
 ### Origin continuation from the campaign save
 
 The guarded Unity replay matched Aquafin's seed-7 campaign battle receipts across all 24 chapters. It reopened the

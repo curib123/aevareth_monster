@@ -162,7 +162,7 @@ def origin(receipts, output):
     plt.close(fig)
 
 
-def starter_journeys(receipt, output):
+def starter_worlds(receipt):
     journeys = {}
     for case in receipt.iter("test-case"):
         if case.get("result") != "Passed" or not case.get("name", "").startswith("MeasureCurrentCampaignWithARecruitingParty("):
@@ -174,6 +174,11 @@ def starter_journeys(receipt, output):
 
     if set(journeys) != {"leafkit", "aquafin", "flampio"}:
         raise ValueError("Campaign receipts must include all three starters")
+    return journeys
+
+
+def starter_journeys(receipt, output):
+    journeys = starter_worlds(receipt)
     fig, panels = plt.subplots(2, 2, figsize=(12, 8), layout="constrained")
     fig.suptitle("Seed 7 · Recruiting-party campaign routes", fontsize=18)
     level, wallet, recovery, training = panels.flat
@@ -194,17 +199,53 @@ def starter_journeys(receipt, output):
     plt.close(fig)
 
 
+def compare_trail_guidance(baseline, candidate, output):
+    routes = (("Cache-first", starter_worlds(baseline), "#9b4328"),
+              ("Hunt-first", starter_worlds(candidate), "#197c72"))
+    fig, panels = plt.subplots(3, 2, figsize=(12, 8.5), sharex=True, layout="constrained")
+    fig.suptitle("Campaign trail guidance · recruiting-party journeys at seed 7", fontsize=17)
+    chapters = range(1, 25)
+    for (losses, experience), starter in zip(panels, ("leafkit", "aquafin", "flampio")):
+        losses.set_ylabel(starter.capitalize())
+        for label, runs, color in routes:
+            defeats, xp = [], []
+            for world in runs[starter]:
+                defeats.append((defeats[-1] if defeats else 0) +
+                               sum(battle["Outcome"] == "defeat" for battle in world["Battles"]))
+                xp.append((xp[-1] if xp else 0) + world["BattleXp"])
+            losses.step(chapters, defeats, where="mid", color=color, label=label)
+            experience.plot(chapters, xp, color=color)
+        for panel in (losses, experience):
+            panel.grid(axis="y", alpha=.22)
+            panel.set_xlim(1, 24)
+            panel.set_xticks([1, 4, 8, 12, 16, 20, 24])
+    panels[0, 0].set_title("Cumulative defeats")
+    panels[0, 1].set_title("Cumulative EXP credited to the pre-battle party")
+    panels[0, 0].legend(loc="upper left")
+    for panel in panels[-1]:
+        panel.set_xlabel("Atlas chapter")
+    fig.savefig(output / "campaign-trail-guidance.png", dpi=130)
+    plt.close(fig)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("editmode_xml", nargs="*", type=Path)
     parser.add_argument("--starter-xml", type=Path)
+    parser.add_argument("--starter-baseline-xml", type=Path)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     if not args.editmode_xml and not args.starter_xml:
         parser.error("provide at least one EditMode receipt")
+    if args.starter_baseline_xml and not args.starter_xml:
+        parser.error("--starter-baseline-xml requires --starter-xml")
     args.output.mkdir(parents=True, exist_ok=True)
     if args.starter_xml:
-        starter_journeys(ET.parse(args.starter_xml).getroot(), args.output)
+        starter_receipt = ET.parse(args.starter_xml).getroot()
+        if args.starter_baseline_xml:
+            compare_trail_guidance(ET.parse(args.starter_baseline_xml).getroot(), starter_receipt, args.output)
+        else:
+            starter_journeys(starter_receipt, args.output)
     if not args.editmode_xml:
         return
     receipts = [ET.parse(path).getroot() for path in args.editmode_xml]

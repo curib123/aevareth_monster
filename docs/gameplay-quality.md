@@ -45,6 +45,8 @@ The starting source revision is `9b1d2093a`. Evidence below names older receipts
 | --- | --- | --- |
 | `Logs/BetaReadiness-20261202/improvement-baseline-source.log` | `9b1d2093a` | 4/10 source checks passed. The Java picker, skill catalog, campaign assets and asset preflights passed. Windows Application Control blocked execution of six .NET assemblies. The asset check covered 24 chapter curves, 1,037 battles, 754 ordinary Wilds and 754 trainer members. |
 | `Logs/BetaReadiness-20261202/improvement-trail-source.log` | `74778412e` | Both selected source checks passed, including 13 preflight regressions and an authored hunt-or-cache check across 19 worlds. |
+| `Logs/BetaReadiness-20261202/improvement-baseline-all-edit.xml` | `9b1d2093a` | Full Direct3D 11 EditMode. 4,550 passed, 19 failed, three optional portal captures skipped. All three seed-7 campaigns cleared. |
+| `Logs/BetaReadiness-20261202/improvement-focused-edit.xml` | Hunt-first candidate | 97/99 passed. All three campaign reruns cleared, recording 17 defeats against the baseline's 20. The remaining focused failures exposed a synthetic Divine fixture and weak native-party trainer results at Twinfold. |
 | `Logs/BetaReadiness-20261202/edit-retreat-full.xml` | `1bbcfa47b` | Historical full Direct3D 11 EditMode run. 4,483 passed and 78 failed. |
 | `Logs/BetaReadiness-20261202/apk-retreat-verification/verified-apk.json` | `d264847ae` | Historical isolated ARM64 APK, 805,224,235 bytes. Archive integrity, signing, and 16 KiB alignment passed. |
 

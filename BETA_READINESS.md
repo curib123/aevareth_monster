@@ -158,7 +158,7 @@ frame rate and idle course samples, so these are host Editor measurements. Raw d
 
 | Priority | Blocker | Required evidence or action |
 | --- | --- | --- |
-| P0 | Device-independent regression | The last complete unfiltered EditMode baseline reported 78 failures. An exact-name triage run reproduced 76 before the continuation fixes. Candidate-wide EditMode and PlayMode still need current receipts |
+| P0 | Device-independent regression | The December 3 starting revision's unfiltered EditMode run passed 4,550 of 4,572 cases, with 19 failures and three optional portal captures skipped. Current candidate-wide EditMode and PlayMode still need closed receipts. [Verification log](docs/gameplay-quality.md#verification-log) |
 | P1 | Continuous progression and manual pacing | The current seed-7 recruiting-party simulations cleared all 24 chapters with each starter. An earlier Aquafin replay defeated seven consecutive Origin Champions and reopened depth seven. More campaign seeds, shorter recovery schedules, later consecutive Origin tiers and a human pacing pass remain open. [Chained campaign results](docs/gameplay-balance.md#all-three-starters-through-campaign-completion) |
 | P1 | Late course gameplay | The six expansions passed saved binding, boundary, camera, physical chest, checkpoint and reward replay checks. The new trainer actions and wild encounters still need direct course interaction receipts. [Exploration pacing audit](docs/exploration-pacing-audit.md) |
 
