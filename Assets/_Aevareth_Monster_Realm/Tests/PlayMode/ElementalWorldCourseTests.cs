@@ -153,7 +153,7 @@ namespace Aevareth.Tests.PlayMode
             var secret = branches.SingleOrDefault(branch => branch.name.StartsWith("Hidden Refuge - ", StringComparison.Ordinal));
             var optional = branches.Where(branch => branch.name.StartsWith("Discovery - ", StringComparison.Ordinal))
                 .OrderByDescending(branch => Top(branch.Find("Discovery Shelf").GetComponent<BoxCollider2D>())).FirstOrDefault();
-            Assert.That(secret, Is.Not.Null, "The Legendary needs a physical hidden refuge.");
+            Assert.That(secret, Is.Not.Null, "The course retains its physical hidden refuge.");
             Assert.That(optional, Is.Not.Null, "The world needs a physical optional discovery.");
             foreach (var branch in new[] { optional, secret })
             {
@@ -177,8 +177,10 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(_body.position.x, Is.InRange(shelf.bounds.min.x, shelf.bounds.max.x), branch.name);
             }
             string secretId = secret.name.Substring("Hidden Refuge - ".Length);
-            var point = _course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(_map.Id, secretId));
-            yield return AssertStableCheckpoint(point);
+            Assert.That(_map.Nodes.Single(node => node.Id == secretId).IsRetired, Is.True);
+            var points = _course.GetComponentsInChildren<PlatformerStoryPoint>(true);
+            Assert.That(points.Any(item => item.Matches(_map.Id, secretId)), Is.False);
+            yield return AssertStableCheckpoint(points.Single(item => item.Matches(_map.Id, "arrival")));
         }
 
         [UnityTest, Timeout(60000)]
