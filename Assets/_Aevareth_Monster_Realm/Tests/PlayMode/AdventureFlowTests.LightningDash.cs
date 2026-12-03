@@ -13,7 +13,8 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator LightningDashCancelsThenCommitsAtContactAndRestoresProductionBattle()
         {
-            yield return OpenAuthoredSkillBattle("bramblekin", "electric-lightning-dash", 25);
+            yield return OpenAuthoredSkillBattle("sparkit", "electric-lightning-dash", 85,
+                encounterNodeId: "gameplay-wild-001", encounterWorldId: "dawnspire-sanctuary");
             var screen = CurrentBattleScreen(); var battle = screen.State;
             int slot = Enumerable.Range(0,battle.Skills.Count).Single(i=>battle.Skills[i].Id=="electric-lightning-dash");
             var player = SceneComponent<BattleCinematicPlayer>();
@@ -68,7 +69,13 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitForBattleAction();
             Assert.That(battle.GetSkillUses(slot),Is.EqualTo(uses-2));
             Assert.That(battle.TurnNumber,Is.EqualTo(turn+2));
-            Assert.That(battle.IsOver,Is.True,"The second authored dash completes this encounter.");
+            for (int hit = 2; hit < uses && !battle.IsOver; hit++)
+            {
+                yield return Click(FindButton("BattleMoveButton"+slot));
+                yield return WaitForBattleAction();
+                Assert.That(battle.GetSkillUses(slot), Is.EqualTo(uses - hit - 1));
+            }
+            Assert.That(battle.Victory, Is.True, "Only the legally equipped dash may complete this encounter.");
             Assert.That(player.IsPlaying,Is.False);
             Assert.That(caster.anchoredPosition,Is.EqualTo(origin));
             Assert.That(arena.anchoredPosition,Is.EqualTo(cameraOrigin));

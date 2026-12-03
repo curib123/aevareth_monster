@@ -41,7 +41,8 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator VenomRuptureWithoutPoisonPlaysTheNormalImpactCueAtContact()
         {
-            yield return OpenAuthoredSkillBattle("bramblekin", VenomRuptureId, 70);
+            yield return OpenAuthoredSkillBattle("venslug", VenomRuptureId, 100,
+                encounterNodeId: "gameplay-wild-001", encounterWorldId: "eclipse-eternum");
             var screen = CurrentBattleScreen();
             var player = SceneComponent<BattleCinematicPlayer>();
             var presentation = player.Catalog.Find(VenomRuptureId);
@@ -63,8 +64,9 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator VenomRuptureConsumesPoisonAtContactAndPlaysTheComboCueOnTheSameVoice()
         {
-            yield return OpenAuthoredSkillBattle("bramblekin", "poison-venomglass-dart", 70,
-                additionalSkills: new[] { VenomRuptureId, "grass-leaf-dart", "grass-grove-focus" });
+            yield return OpenAuthoredSkillBattle("venslug", "poison-venomglass-dart", 100,
+                additionalSkills: new[] { VenomRuptureId, "electric-chainspark-lash", "poison-toxin-gland-surge" },
+                encounterNodeId: "gameplay-wild-001", encounterWorldId: "eclipse-eternum");
             var screen = CurrentBattleScreen();
             var battle = screen.State;
             var player = SceneComponent<BattleCinematicPlayer>();
@@ -125,7 +127,8 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(impacted, Is.True);
             Assert.That(heard, Is.SameAs(expectCombo ? presentation.ComboImpactCue : presentation.Cue(2)),
                 expectCombo ? "A confirmed Poison consumption plays the combo cue." : "A plain hit keeps the normal impact cue.");
-            Assert.That(battle.GetSkillUses(slot), Is.EqualTo(uses - 1));
+            Assert.That(battle.GetSkillUses(slot), Is.EqualTo(uses - 1 - battle.LastEnemyDisrupted),
+                "The player spends one charge. An enemy effect may disrupt the last move used.");
             Assert.That(battle.LastPlayerDamage, Is.GreaterThan(0));
             Assert.That(player.IsPlaying, Is.False);
             foreach (var voice in voices) Assert.That(voice.isPlaying, Is.False, "Every cue voice is silenced when the cast ends.");
