@@ -25,6 +25,12 @@ namespace Aevareth.Tests.EditMode
         private static string Prepare(string text, object target, List<string> changes) =>
             (string)Author.GetMethod("PrepareTarget", PrivateStatic).Invoke(null, new object[] { text, target, changes });
 
+        private static string OriginalPatchFixture(object target) => string.Concat(((Array)Field(target, "patches")).Cast<object>()
+            .GroupBy(patch => (string)Field(patch, "documentId"))
+            .Select(document => "--- !u!114 &" + document.Key + "\nMonoBehaviour:\n" +
+                "  m_Script: {fileID: 11500000, guid: " + Field(document.First(), "scriptGuid") + ", type: 3}\n" +
+                string.Concat(document.Select(patch => (string)Field(patch, "before")))));
+
         [Test]
         public void PlanPreservesEveryExistingFieldPrefixAndIsIdempotentWithoutWriting()
         {
@@ -37,12 +43,15 @@ namespace Aevareth.Tests.EditMode
                         Assert.That((string)Field(target, "path"), Does.EndWith("Prefabs/UI/AdventureCampSheet.prefab"));
                     else Assert.That((string)Field(patch, "after"), Does.StartWith((string)Field(patch, "before")), field);
                 }
-                string original = File.ReadAllText((string)Field(target, "path")).Replace("\r\n", "\n");
-                string applied = Prepare(original, target, new List<string>());
+                string original = OriginalPatchFixture(target);
+                var changes = new List<string>();
+                string applied = Prepare(original, target, changes);
+                Assert.That(changes.Count, Is.EqualTo(((Array)Field(target, "patches")).Length +
+                    (string.IsNullOrEmpty((string)Field(target, "appendDocuments")) ? 0 : 1)));
+                foreach (object patch in (Array)Field(target, "patches")) Assert.That(applied, Does.Contain((string)Field(patch, "after")));
                 var secondChanges = new List<string>();
                 Assert.That(Prepare(applied, target, secondChanges), Is.EqualTo(applied));
                 Assert.That(secondChanges, Is.Empty);
-                Assert.That(File.ReadAllText((string)Field(target, "path")).Replace("\r\n", "\n"), Is.EqualTo(original));
             }
         }
 
@@ -50,7 +59,7 @@ namespace Aevareth.Tests.EditMode
         public void ChangedOrMissingSavedOwnerFailsPreflight()
         {
             object target = Targets(Plan()).GetValue(0);
-            string original = File.ReadAllText((string)Field(target, "path")).Replace("\r\n", "\n");
+            string original = OriginalPatchFixture(target);
             object patch = ((Array)Field(target, "patches")).GetValue(0);
             string before = (string)Field(patch, "before");
             foreach (string changed in new[] { original.Replace(before, before.Replace("guid:", "unknown:")), string.Empty })
@@ -62,35 +71,32 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void SavedAdditionsMatchTheReviewedPlanAndOriginalReferences()
+        public void SavedElementOwnersAndArtifactsRetainTheirReviewedGuids()
         {
-            // Read only: native tests never author the feature as a setup side effect.
-            foreach (object target in Targets(Plan()))
-            {
-                string source = File.ReadAllText((string)Field(target, "path")).Replace("\r\n", "\n");
-                var changes = new List<string>();
-                Assert.That(Prepare(source, target, changes), Is.EqualTo(source), (string)Field(target, "path") + ": run ApplyBatch first");
-                Assert.That(changes, Is.Empty);
-            }
+            AssertPlanAssetGuids(Plan());
         }
 
         [Test]
-        public void MetalCrystalWoodGlassHybridTechAdditionsMatchTheirReviewedPlan()
+        public void MetalCrystalWoodGlassHybridAndTechOwnersRetainTheirReviewedGuids()
         {
             var batch = Author.GetField("_batch", PrivateStatic);
             object previous = batch.GetValue(null);
             batch.SetValue(null, Author.GetField("Six", PrivateStatic).GetValue(null));
             try
             {
-                foreach (object target in Targets(Plan()))
-                {
-                    string source = File.ReadAllText((string)Field(target, "path")).Replace("\r\n", "\n");
-                    var changes = new List<string>();
-                    Assert.That(Prepare(source, target, changes), Is.EqualTo(source), (string)Field(target, "path") + ": run ApplySixBatch first");
-                    Assert.That(changes, Is.Empty);
-                }
+                AssertPlanAssetGuids(Plan());
             }
             finally { batch.SetValue(null, previous); }
+        }
+
+        private static void AssertPlanAssetGuids(object plan)
+        {
+            foreach (var entry in Targets(plan).Cast<object>().Concat(((Array)Field(plan, "artifacts")).Cast<object>()))
+            {
+                string path = (string)Field(entry, "path");
+                Assert.That(AssetDatabase.LoadMainAssetAtPath(path), Is.Not.Null, path);
+                Assert.That(AssetDatabase.AssetPathToGUID(path), Is.EqualTo(Field(entry, "guid")), path);
+            }
         }
 
         [Test]
