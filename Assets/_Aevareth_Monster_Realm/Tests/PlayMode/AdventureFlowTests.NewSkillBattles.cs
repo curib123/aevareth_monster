@@ -113,9 +113,18 @@ namespace Aevareth.Tests.PlayMode
                 bool enemy = skill.Kind == SkillKind.Debuff;
                 var kind = skill.Kind == SkillKind.Shield ? StatusKind.None : skill.Status;
                 var indicator = screen.GetComponent<SkillStatusController>().Find(enemy, kind);
-                Assert.That(indicator, Is.Not.Null, "The authored persistent indicator follows the actual recipient.");
-                Assert.That(indicator.SourceSkillId, Is.EqualTo(id));
-                Assert.That(indicator.RemainingHits, Is.EqualTo(kind == StatusKind.None ? battle.PlayerShieldHits : battle.GetStatusHits(enemy, kind)));
+                int hits = kind == StatusKind.None ? battle.PlayerShieldHits : battle.GetStatusHits(enemy, kind);
+                int turns = kind == StatusKind.None ? battle.PlayerShieldTurns : battle.GetStatusTurns(enemy, kind);
+                bool recipientAlive = (enemy ? battle.EnemyHp : battle.PlayerHp) > 0;
+                bool persists = !battle.IsOver && recipientAlive && (hits > 0 || turns > 0) &&
+                    (kind != StatusKind.None || battle.PlayerShield > 0);
+                if (persists)
+                {
+                    Assert.That(indicator, Is.Not.Null, "A surviving effect remains visible on its actual recipient.");
+                    Assert.That(indicator.SourceSkillId, Is.EqualTo(id));
+                    Assert.That(indicator.RemainingHits, Is.EqualTo(hits));
+                }
+                else Assert.That(indicator, Is.Null, "A resisted, spent, expired or completed effect leaves no persistent indicator.");
             }
             Assert.That(firstChange, Is.GreaterThanOrEqualTo(contact - .02f), "The hit commits at the contact marker.");
             Assert.That(caster.anchoredPosition, Is.EqualTo(origin)); AssertIdlePose(caster, casterScale, casterRotation);
