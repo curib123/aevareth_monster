@@ -127,7 +127,7 @@ namespace Aevareth.Adventure
         public int activeEnemyIndex;
         public bool IsValid => (version==1||version==2||version==3)&&ValidStage(playerStage)&&ValidStage(enemyStage)&&
             divineCaptureFailures>=0&&divineCaptureFailures<=WorldProgress.MaximumDivineCaptureFailures&&
-            endlessChallenge>=0&&endlessChallenge<=(int)EndlessChallengeKind.Precision&&
+            endlessChallenge>=0&&endlessChallenge<=(int)EndlessChallengeKind.Rearguard&&
             (version==1||(strategy>=0&&strategy<=4&&difficultyTier>=0&&difficultyTier<=5&&!float.IsNaN(captureResistance)&&!float.IsInfinity(captureResistance)&&captureResistance>=0&&captureResistance<=3&&playerStats!=null&&playerStats.IsValid&&enemyStats!=null&&enemyStats.IsValid&&rules!=null&&rules.IsValid))&&randomPosition>=0&&randomPosition<=1000000&&turn>=0&&playerLevel>=1&&playerLevel<=100&&enemyLevel>=1&&enemyLevel<=100&&enemySkillSeed>=0&&
             player!=null&&player.Valid(version==3&&needsPlayerReplacement)&&enemy!=null&&enemy.IsValid&&
             ValidMoves(playerMoves,0)&&playerMoves.Length>0&&ValidMoves(enemyMoves,0)&&

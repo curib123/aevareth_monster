@@ -197,7 +197,7 @@ namespace Aevareth.Tests.EditMode
                     {
                         var enemy = enemies[slot];
                         var stats = EndlessChallenge.Apply(rules.EnemyStats(origin, boss, enemy.Definition, enemy.Level,
-                            battle.Strategy, battle.DifficultyTier), battle.Challenge);
+                            battle.Strategy, battle.DifficultyTier, enemy.Stage), battle.Challenge, reserve: slot > 0);
                         int expectedHp = slot == 0 || battle.Challenge == EndlessChallengeKind.None ? stats.MaxHp :
                             Math.Max(1, stats.MaxHp * rules.EndlessChampionReserveStatPercent / 100);
                         Assert.That(enemy.MaxHp, Is.EqualTo(expectedHp), $"Origin depth {depth}, enemy slot {slot}.");

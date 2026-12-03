@@ -65,6 +65,19 @@ internal static class CaptureEncounterDomainChecks
             if(depth>=6&&depth<10)seen.Add(kind);
         }
         Check(seen.Count==4,"all four high-tier challenges rotate");
+        seen.Clear();
+        for (int depth = EndlessChallenge.FirstFormationDepth; depth < EndlessChallenge.FirstFormationDepth + 6; depth++)
+            seen.Add(EndlessChallenge.For(depth, 17));
+        Check(seen.Count == 6, "deep Origin rotates all six challenges");
+        Check(Enumerable.Range(EndlessChallenge.FirstFormationDepth, 6).All(depth =>
+            (int)EndlessChallenge.For(depth, 17, teamFormations: false) <= (int)EndlessChallengeKind.Precision),
+            "encounters outside boss teams keep the four individual challenges");
+        Check(EndlessChallenge.Apply(stats, EndlessChallengeKind.Vanguard).Offence == 230 &&
+              EndlessChallenge.Apply(stats, EndlessChallengeKind.Vanguard, reserve: true).MaxHp == 900,
+            "Vanguard trades reserve endurance for lead offence");
+        Check(EndlessChallenge.Apply(stats, EndlessChallengeKind.Rearguard).MaxHp == 900 &&
+              EndlessChallenge.Apply(stats, EndlessChallengeKind.Rearguard, reserve: true).Defence == 120,
+            "Rearguard trades lead endurance for reserve defence");
         Check((int)EndlessChallenge.For(int.MaxValue,int.MaxValue)>=1,"maximum depth is overflow safe");
     }
 
