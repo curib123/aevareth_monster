@@ -85,3 +85,19 @@ One matched `element-expansion-05` page was decoded directly from each APK. At 4
 fell from 10,758,400 to 7,463,824 bytes. At an alpha cutoff of 128, the opaque-pixel overlap was 99.48%. The mean
 absolute channel difference was 6.63 out of 255 on white and 7.18 on black. This checks one packed page and leaves
 in-game readability, filtered edges and the other 49 pages open. [UnityPy texture extraction](https://github.com/K0lb3/UnityPy)
+
+## Editor scene loads on the packaged revision
+
+The unfiltered Direct3D 11 PlayMode log recorded 1,202 completed scene loads across 32 scenes on the same source revision
+as the provisional package. Times are logged scene load operations in the Windows Editor. The runs include repeated fixture
+loads and different gameplay paths. These figures do not measure the time from a player's tap or Android storage performance.
+
+| Scene | Loads | Median | 95th percentile | Slowest |
+| --- | ---: | ---: | ---: | ---: |
+| World Map | 248 | 2.22 s | 6.36 s | 12.06 s |
+| Battle | 305 | 0.87 s | 4.36 s | 12.11 s |
+| Home | 118 | 1.85 s | 2.43 s | 2.89 s |
+
+The largest memory figure adjacent to a Unity unload was 2.24 GB across 909 samples. The log does not provide a process-wide
+peak or a breakdown of simultaneous texture, allocation and GPU memory. The source timing table is
+`Logs/BetaReadiness-20261202/improvement-final-all-play-scene-loads.csv`.

@@ -8,13 +8,13 @@ The starting source revision is `9b1d2093a`. Evidence below names older receipts
 | --- | --- |
 | World Exploration | Partial. All 25 authored courses have a published inventory. Native tests check the approach and continuation for all 19 alternate caches and complete the Stormforge cache branch. Distinct new objectives across every world remain open. |
 | Campaign Progression | Partial. Each starter cleared all 24 chapters on both seed-7 routes. The hunt guidance and four trainer adjustments reduced defeats from 20 to 12. Representative seeds for each alternative path remain open. |
-| Monster Collection and Evolution | Partial. Native tests verify evolved capture stats, growth from saved forms and the Divine capture guarantee across save/reload. Family-specific growth benefits and capture costs across a full journey remain open. |
+| Monster Collection and Evolution | Partial. Native tests verify evolved capture stats, growth from saved forms and the Divine capture guarantee across save/reload. The Prism drawer now shows the live preparation needed for that guarantee. Family-specific growth benefits and capture costs across a full journey remain open. |
 | Combat and Skills | Partial. The earlier 107-skill audit covers saved references and phase audio. Compare distinct player builds with legal equipment against the current encounter rules. |
-| UI/UX | Partial. Saved course bindings and focused Home, Battle, and Shop flows have native receipts. A complete current accessibility and presentation pass is open. |
+| UI/UX | Partial. Saved course bindings and focused Home, Battle, and Shop flows have native receipts. Objective labels in all 25 courses are larger, bolder and darker. A live Victory test verifies that stats follow the form displayed during evolution. A complete current accessibility and presentation pass is open. |
 | Save Integrity | Partial. The source suite passed all 22 save-storage cases. Native EditMode and focused PlayMode cover recovery, checkpoint restoration and duplicate reward prevention. The full PlayMode result includes outstanding course and UI cases. |
 | Economy and Rewards | Partial. Campaign and Origin receipts track actual coins, medicine, and recovery. Measure affordability and spending at additional seeds and deeper Origin tiers. |
 | Endless Progression | Partial. An earlier campaign save reached depth seven through seven consecutive gates. Current probes reached depth 52 in separate fights. The prepared depth-21 chain lost at depth 22 with and without medicine. |
-| Performance and Optimization | Partial. The provisional APK is 763,317,211 bytes and includes 50 ASTC 6×6 monster atlas pages. In the five-case Editor timing sample, World Map and Battle had the longest median loads. Android runtime performance remains open. |
+| Performance and Optimization | Partial. The provisional APK is 763,317,211 bytes and includes 50 ASTC 6×6 monster atlas pages. Across 1,202 host Editor scene loads, World Map had the highest median at 2.22 seconds and Battle peaked at 12.11 seconds. Android runtime performance remains open. |
 | Regression Testing | Partial. The final unfiltered EditMode run passed all 4,580 cases. Unfiltered PlayMode had 705 passes, 194 failures and 363 documented skips. The source suite passed five of ten checks. Windows Application Control blocked the other five from running. |
 | Fun and Enjoyment | Unverified. Requires human playtesting. |
 | Player Engagement and Retention | Unverified. Requires observed player behavior over time. |
@@ -31,7 +31,7 @@ The starting source revision is `9b1d2093a`. Evidence below names older receipts
 
 | Priority | Evidence needed |
 | --- | --- |
-| P0 | Reproduce and resolve the 194 unfiltered PlayMode failures. Verify current skills and active species in fixture setup first. Investigate live motion, support indicators, checkpoint restoration, and UI behavior with their production contracts intact. |
+| P0 | Resolve the outstanding PlayMode failures and run the full suite again. The 194 failures are the last unfiltered baseline. Subsequent targeted results are recorded below. |
 | P0 | Produce the final APK after all mandatory native gates pass. The provisional package passed the offline checks at the revision whose full PlayMode suite reported failures. |
 | P0 | Run the five blocked managed source checks in an environment that permits those assemblies to load. |
 | P1 | Extend the matched cache-first and hunt-first measurement beyond seed 7. Inspect the remaining seven Leafkit and five Aquafin defeats before adjusting more budgets. |
@@ -55,6 +55,14 @@ The starting source revision is `9b1d2093a`. Evidence below names older receipts
 | `Logs/BetaReadiness-20261202/improvement-final-all-edit.xml` | `f02c7f1e0` | 4,580/4,580 passed, including all three opt-in portal captures. All 19 failures from the starting baseline have passing checks. The old equal-form-stats case was replaced by a form-specific comparison with the same checkpoint, skill and deterministic replay checks. All three committed balance figures reproduced byte for byte. |
 | `Logs/BetaReadiness-20261202/improvement-final-all-play.xml` | `f02c7f1e0` | 705 passed, 194 failed, 363 camera or graphical-fixture skips. The guarded Editor closed with exit code 2 and no logged device-tool activity. |
 | `Logs/BetaReadiness-20261202/apk-improvement-verification/verified-apk.json` | `f02c7f1e0` | Provisional ARM64 APK with all 32 scenes. Offline archive, signing, manifest, authored campaign payload and alignment checks passed. 763,317,211 bytes. |
+| `Logs/BetaReadiness-20261202/improvement-play-fixture-repair-retry.xml` | Includes the changes in `d834cafe5` and `7e4bcfdcd` | The live Victory evolution and current 107-rune tests passed. Eleven other selected fixture cases failed in this run and were investigated separately. |
+| `Logs/BetaReadiness-20261202/improvement-live-abyssal-orb.xml` | Equivalent change committed in `68bf62842` | Both live Abyssal Orb checks passed with an active caster and the published 12-use limit. |
+| `Logs/BetaReadiness-20261202/improvement-current-battle-camera.xml` | Equivalent changes committed in `7ad1dd932` and `8b21de7f9` | 12/12 passed. Ten exercise saved arena grounding. Two exercise visible contact particles for all 107 skills, from both battle sides. |
+| `Logs/BetaReadiness-20261202/improvement-current-support-indicators.xml` | Equivalent change committed in `8312fe05d` | 16/16 passed. Tests check the resolved battle for live effects and require expired, resisted or spent effects to clear their indicators. |
+| `Logs/BetaReadiness-20261202/improvement-authored-direct-contact.xml` | Equivalent change committed in `e26b14598` | All 13 cases from the baseline travel group passed when measured at impact against the saved curve and body clearance. Four separately named cases stopped before casting because their fixture could no longer equip the skill. |
+| `Logs/BetaReadiness-20261202/improvement-named-skill-contact.xml` | Equivalent change committed in `1ef65dd8f` | 9/9 passed with active casters, legal unlock levels, and exact published skill uses, including the four cases previously blocked at equipment setup. |
+| `Logs/BetaReadiness-20261202/improvement-divine-prism-preview.xml` | Equivalent change committed in `6f8d3ce30` | 37/37 passed. The saved Battle item drawer displays exact odds, matching element, remaining misses or the HP threshold as applicable. Tests check text fit, existing odds, legacy saves and single-Prism transactions. |
+| `Logs/BetaReadiness-20261202/improvement-course-objective-edit.xml` and `improvement-course-objective-play.xml` | Equivalent change committed in `5aae19f3d` | 10/10 EditMode and 1/1 PlayMode passed. Verified the bindings in saved course prefabs and scenes and measured every required objective title at the new minimum font size. Captured the live Verdant HUD and Pause at three portrait sizes in `Logs/WayfarerPreview/`. |
 | `Logs/BetaReadiness-20261202/edit-retreat-full.xml` | `1bbcfa47b` | Historical full Direct3D 11 EditMode run. 4,483 passed and 78 failed. |
 | `Logs/BetaReadiness-20261202/apk-retreat-verification/verified-apk.json` | `d264847ae` | Historical isolated ARM64 APK, 805,224,235 bytes. Archive integrity, signing, and 16 KiB alignment passed. |
 
@@ -74,4 +82,4 @@ The failure message, source stack and current authoring data identify the follow
 | 95 | Other failures still need reproduction. They include saved course landings, companion detail and input, progression, and skill support and presentation. |
 
 The 363 skips comprise 239 optional world skill captures, 119 optional live cast captures, and five optional preview or graphical-player cases.
-The two unfiltered suites and the provisional package all used revision `f02c7f1e0` in isolated validation scopes.
+The two unfiltered suites and the provisional package all used revision `f02c7f1e0` in isolated validation scopes. The targeted follow-up commits postdate that package. The failure counts above remain the baseline until a fresh unfiltered run measures the current revision.
