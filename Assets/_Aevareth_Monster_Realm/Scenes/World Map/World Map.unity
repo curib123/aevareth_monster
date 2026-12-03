@@ -263520,6 +263520,8 @@ MonoBehaviour:
     - gameplay-guide-001
     - gameplay-guide-002
     - gameplay-guide-003
+    - gameplay-chest-006
+    - gameplay-trainer-010
     ArrivalSeconds: 3
     ArrivalCameraOffset: {x: 1.1, y: 0.45}
     ArrivalSound: 
@@ -263577,6 +263579,11 @@ MonoBehaviour:
     - gameplay-guide-002
     - gameplay-guide-003
     - gameplay-divine-001
+    - gameplay-trainer-010
+    - gameplay-chest-007
+    - gameplay-trainer-011
+    - gameplay-wild-032
+    - gameplay-wild-033
     ArrivalSeconds: 3
     ArrivalCameraOffset: {x: 1.1, y: 0.45}
     ArrivalSound: 
@@ -263633,6 +263640,14 @@ MonoBehaviour:
     - gameplay-guide-002
     - gameplay-guide-003
     - gameplay-divine-001
+    - gameplay-chest-006
+    - gameplay-trainer-011
+    - gameplay-wild-031
+    - gameplay-chest-007
+    - gameplay-wild-032
+    - gameplay-trainer-012
+    - gameplay-wild-033
+    - gameplay-wild-034
     ArrivalSeconds: 3
     ArrivalCameraOffset: {x: 1.1, y: 0.45}
     ArrivalSound: 
@@ -263690,6 +263705,19 @@ MonoBehaviour:
     - gameplay-guide-002
     - gameplay-guide-003
     - gameplay-divine-001
+    - gameplay-trainer-011
+    - gameplay-chest-007
+    - gameplay-wild-031
+    - gameplay-wild-032
+    - gameplay-wild-033
+    - gameplay-trainer-012
+    - gameplay-wild-034
+    - gameplay-wild-035
+    - gameplay-chest-008
+    - gameplay-wild-036
+    - gameplay-trainer-013
+    - gameplay-wild-037
+    - gameplay-wild-038
     ArrivalSeconds: 3
     ArrivalCameraOffset: {x: 1.1, y: 0.45}
     ArrivalSound: 
@@ -263747,6 +263775,23 @@ MonoBehaviour:
     - gameplay-guide-002
     - gameplay-guide-003
     - gameplay-divine-001
+    - gameplay-chest-007
+    - gameplay-trainer-011
+    - gameplay-wild-031
+    - gameplay-wild-032
+    - gameplay-trainer-012
+    - gameplay-wild-033
+    - gameplay-chest-008
+    - gameplay-wild-034
+    - gameplay-wild-035
+    - gameplay-trainer-013
+    - gameplay-wild-036
+    - gameplay-wild-037
+    - gameplay-wild-038
+    - gameplay-chest-009
+    - gameplay-trainer-014
+    - gameplay-wild-039
+    - gameplay-wild-040
     ArrivalSeconds: 3
     ArrivalCameraOffset: {x: 1.1, y: 0.45}
     ArrivalSound: 
@@ -263799,6 +263844,31 @@ MonoBehaviour:
     - gameplay-guide-001
     - gameplay-guide-002
     - gameplay-guide-003
+    - gameplay-trainer-009
+    - gameplay-chest-006
+    - gameplay-trainer-010
+    - gameplay-wild-029
+    - gameplay-wild-030
+    - gameplay-chest-007
+    - gameplay-wild-031
+    - gameplay-trainer-011
+    - gameplay-wild-032
+    - gameplay-wild-033
+    - gameplay-wild-034
+    - gameplay-trainer-012
+    - gameplay-wild-035
+    - gameplay-chest-008
+    - gameplay-wild-036
+    - gameplay-wild-037
+    - gameplay-wild-038
+    - gameplay-trainer-013
+    - gameplay-wild-039
+    - gameplay-wild-040
+    - gameplay-chest-009
+    - gameplay-wild-041
+    - gameplay-trainer-014
+    - gameplay-wild-042
+    - gameplay-wild-043
     ArrivalSeconds: 3
     ArrivalCameraOffset: {x: 1.1, y: 0.45}
     ArrivalSound: 

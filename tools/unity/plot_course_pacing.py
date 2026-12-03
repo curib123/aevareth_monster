@@ -46,18 +46,18 @@ def plot(rows, output):
 
     width, density, wild, trainers, treasure, walk, legs, steps = panels.flat
     line(width, data("width"), "Saved playable width")
-    panel(width, "3 · Playable width", "Course units")
+    panel(width, "Playable width", "Course units")
     for suffix, name in [("", "Saved density"), ("_target", "Curve at saved width")]:
         values = [100 * sum(float(row[kind + suffix]) for kind in ("wild", "trainer", "treasure")) /
                   float(row["width"]) for row in rows]
         line(density, values, name, target=bool(suffix))
-    panel(density, "3 · Course content density", "Sites per 100 units")
+    panel(density, "Course content density", "Sites per 100 units")
 
     for axis, key, title in [(wild, "wild", "Wild encounters"), (trainers, "trainer", "Trainers"),
                              (treasure, "treasure", "Treasure")]:
         line(axis, data(key), "Saved sites")
         line(axis, data(key + "_target"), "Population curve", target=True)
-        panel(axis, "4 · " + title, "Sites")
+        panel(axis, title, "Sites")
 
     speeds = data("walk_speed")
     line(walk, [distance / speed for distance, speed in zip(data("route_units"), speeds)], "Main route at walk speed")
@@ -65,16 +65,16 @@ def plot(rows, output):
         for key, name, color in (("optional_near_units", "Nearest optional site from arrival", "#956214"),
                                  ("optional_far_units", "Farthest pre-Guardian optional site", "#197c72")):
             line(walk, [distance / speed for distance, speed in zip(data(key), speeds)], name, color=color)
-    panel(walk, "12 · Horizontal walking estimates", "Seconds")
+    panel(walk, "Horizontal walking estimates", "Seconds")
     line(legs, data("max_leg_units"), "Longest leg")
     line(legs, data("last_leg_units"), "Last leg to Guardian", color="#9b5412")
     line(legs, data("leg_budget_units"), "Planned leg budget", target=True, color="#535763")
-    panel(legs, "12 · Walks between required sites", "Course units")
+    panel(legs, "Walks between required sites", "Course units")
 
     line(steps, data("steps"), "Saved objective steps")
     line(steps, data("steps_target"), "Objective curve", target=True, color="#535763")
     line(steps, data("guide_steps"), "Guide steps", color="#9b5412")
-    panel(steps, "14 · Objective load and guidance", "Steps")
+    panel(steps, "Objective load and guidance", "Steps")
     for axis in panels[-1]:
         axis.set_xlabel("Atlas campaign chapter")
     fig.suptitle("Aevareth campaign course pacing", fontsize=16, fontweight="bold")

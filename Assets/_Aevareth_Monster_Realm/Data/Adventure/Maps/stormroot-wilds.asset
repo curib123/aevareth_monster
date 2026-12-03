@@ -22,7 +22,7 @@ MonoBehaviour:
   CampaignGuardianNodeId: 
   GuardianChallengeNodeId: guardian
   IsEndless: 0
-  OverrideGameplayPopulation: 1
+  OverrideGameplayPopulation: 0
   GameplayPopulationOverride:
     WildCount: 35
     TrainerCount: 10
@@ -3579,6 +3579,775 @@ MonoBehaviour:
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 1
+  - Id: gameplay-trainer-011
+    Title: Trail Trainer
+    Position: {x: 0.8076923, y: 0.5}
+    FieldPosition: {x: 0.8076923, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 102
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: stormroot-wilds/gameplay-trainer-011
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: df4a79fc5e9a3b741a3fa61d2c299de8, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: df4a79fc5e9a3b741a3fa61d2c299de8, type: 2}
+      Level: 87
+      Stage: 0
+    - Monster: {fileID: 11400000, guid: 12840ad3a9d34a4dbd535b9f0396a42f, type: 2}
+      Level: 88
+      Stage: 0
+    - Monster: {fileID: 11400000, guid: 0f0b4c319acf48c2b2313ce3f96b7643, type: 2}
+      Level: 88
+      Stage: 0
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 2
+    PostgameRole: 0
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-007
+    Title: Treasure Chest
+    Position: {x: 0.8125, y: 0.5}
+    FieldPosition: {x: 0.8125, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 89009e3440ee5164d9f4ad70bf49c0b1, type: 2}
+    EventId: stormroot-wilds/gameplay-chest-007
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    PostgameRole: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-031
+    Title: Zaptwig
+    Position: {x: 0.8255814, y: 0.5}
+    FieldPosition: {x: 0.8255814, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 52
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: stormroot-wilds/gameplay-wild-031
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: df4a79fc5e9a3b741a3fa61d2c299de8, type: 2}
+    - {fileID: 11400000, guid: 12840ad3a9d34a4dbd535b9f0396a42f, type: 2}
+    - {fileID: 11400000, guid: 0f0b4c319acf48c2b2313ce3f96b7643, type: 2}
+    - {fileID: 11400000, guid: 1c4e00850cb546d9a056cdd57eff56b2, type: 2}
+    - {fileID: 11400000, guid: 522d14509b1e47b7a76339c159551536, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: df4a79fc5e9a3b741a3fa61d2c299de8, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 86
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    PostgameRole: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-032
+    Title: Voltino
+    Position: {x: 0.8488372, y: 0.5}
+    FieldPosition: {x: 0.8488372, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 52
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: stormroot-wilds/gameplay-wild-032
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: df4a79fc5e9a3b741a3fa61d2c299de8, type: 2}
+    - {fileID: 11400000, guid: 12840ad3a9d34a4dbd535b9f0396a42f, type: 2}
+    - {fileID: 11400000, guid: 0f0b4c319acf48c2b2313ce3f96b7643, type: 2}
+    - {fileID: 11400000, guid: 1c4e00850cb546d9a056cdd57eff56b2, type: 2}
+    - {fileID: 11400000, guid: 522d14509b1e47b7a76339c159551536, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 12840ad3a9d34a4dbd535b9f0396a42f, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 86
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    PostgameRole: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-033
+    Title: Budbolt
+    Position: {x: 0.872093, y: 0.5}
+    FieldPosition: {x: 0.872093, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 52
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: stormroot-wilds/gameplay-wild-033
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: df4a79fc5e9a3b741a3fa61d2c299de8, type: 2}
+    - {fileID: 11400000, guid: 12840ad3a9d34a4dbd535b9f0396a42f, type: 2}
+    - {fileID: 11400000, guid: 0f0b4c319acf48c2b2313ce3f96b7643, type: 2}
+    - {fileID: 11400000, guid: 1c4e00850cb546d9a056cdd57eff56b2, type: 2}
+    - {fileID: 11400000, guid: 522d14509b1e47b7a76339c159551536, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 0f0b4c319acf48c2b2313ce3f96b7643, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 86
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    PostgameRole: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-012
+    Title: Sparring Trainer
+    Position: {x: 0.88461536, y: 0.5}
+    FieldPosition: {x: 0.88461536, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 4
+    RespawnCooldownSeconds: 0
+    RewardCoins: 102
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: stormroot-wilds/gameplay-trainer-012
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 12840ad3a9d34a4dbd535b9f0396a42f, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 12840ad3a9d34a4dbd535b9f0396a42f, type: 2}
+      Level: 88
+      Stage: 0
+    - Monster: {fileID: 11400000, guid: 0f0b4c319acf48c2b2313ce3f96b7643, type: 2}
+      Level: 88
+      Stage: 0
+    - Monster: {fileID: 11400000, guid: 1c4e00850cb546d9a056cdd57eff56b2, type: 2}
+      Level: 88
+      Stage: 0
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 88
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 3
+    PostgameRole: 0
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-034
+    Title: Zapquill
+    Position: {x: 0.89534885, y: 0.5}
+    FieldPosition: {x: 0.89534885, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 52
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: stormroot-wilds/gameplay-wild-034
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: df4a79fc5e9a3b741a3fa61d2c299de8, type: 2}
+    - {fileID: 11400000, guid: 12840ad3a9d34a4dbd535b9f0396a42f, type: 2}
+    - {fileID: 11400000, guid: 0f0b4c319acf48c2b2313ce3f96b7643, type: 2}
+    - {fileID: 11400000, guid: 1c4e00850cb546d9a056cdd57eff56b2, type: 2}
+    - {fileID: 11400000, guid: 522d14509b1e47b7a76339c159551536, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 1c4e00850cb546d9a056cdd57eff56b2, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 86
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    PostgameRole: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-035
+    Title: Vinevo
+    Position: {x: 0.9186047, y: 0.5}
+    FieldPosition: {x: 0.9186047, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 3
+    RespawnCooldownSeconds: 120
+    RewardCoins: 52
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: stormroot-wilds/gameplay-wild-035
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: df4a79fc5e9a3b741a3fa61d2c299de8, type: 2}
+    - {fileID: 11400000, guid: 12840ad3a9d34a4dbd535b9f0396a42f, type: 2}
+    - {fileID: 11400000, guid: 0f0b4c319acf48c2b2313ce3f96b7643, type: 2}
+    - {fileID: 11400000, guid: 1c4e00850cb546d9a056cdd57eff56b2, type: 2}
+    - {fileID: 11400000, guid: 522d14509b1e47b7a76339c159551536, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 522d14509b1e47b7a76339c159551536, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 86
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    PostgameRole: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-008
+    Title: Treasure Chest
+    Position: {x: 0.9375, y: 0.5}
+    FieldPosition: {x: 0.9375, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 89009e3440ee5164d9f4ad70bf49c0b1, type: 2}
+    EventId: stormroot-wilds/gameplay-chest-008
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    PostgameRole: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-036
+    Title: Zaptwig
+    Position: {x: 0.94186044, y: 0.5}
+    FieldPosition: {x: 0.94186044, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 52
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: stormroot-wilds/gameplay-wild-036
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: df4a79fc5e9a3b741a3fa61d2c299de8, type: 2}
+    - {fileID: 11400000, guid: 12840ad3a9d34a4dbd535b9f0396a42f, type: 2}
+    - {fileID: 11400000, guid: 0f0b4c319acf48c2b2313ce3f96b7643, type: 2}
+    - {fileID: 11400000, guid: 1c4e00850cb546d9a056cdd57eff56b2, type: 2}
+    - {fileID: 11400000, guid: 522d14509b1e47b7a76339c159551536, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: df4a79fc5e9a3b741a3fa61d2c299de8, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 86
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    PostgameRole: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-013
+    Title: Trail Trainer
+    Position: {x: 0.96153843, y: 0.5}
+    FieldPosition: {x: 0.96153843, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 102
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: stormroot-wilds/gameplay-trainer-013
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 0f0b4c319acf48c2b2313ce3f96b7643, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 0f0b4c319acf48c2b2313ce3f96b7643, type: 2}
+      Level: 88
+      Stage: 0
+    - Monster: {fileID: 11400000, guid: 1c4e00850cb546d9a056cdd57eff56b2, type: 2}
+      Level: 88
+      Stage: 0
+    - Monster: {fileID: 11400000, guid: 522d14509b1e47b7a76339c159551536, type: 2}
+      Level: 88
+      Stage: 0
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 88
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    PostgameRole: 0
+    DifficultyTier: 3
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-037
+    Title: Voltino
+    Position: {x: 0.96511626, y: 0.5}
+    FieldPosition: {x: 0.96511626, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 52
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: stormroot-wilds/gameplay-wild-037
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: df4a79fc5e9a3b741a3fa61d2c299de8, type: 2}
+    - {fileID: 11400000, guid: 12840ad3a9d34a4dbd535b9f0396a42f, type: 2}
+    - {fileID: 11400000, guid: 0f0b4c319acf48c2b2313ce3f96b7643, type: 2}
+    - {fileID: 11400000, guid: 1c4e00850cb546d9a056cdd57eff56b2, type: 2}
+    - {fileID: 11400000, guid: 522d14509b1e47b7a76339c159551536, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 12840ad3a9d34a4dbd535b9f0396a42f, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 86
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    PostgameRole: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-wild-038
+    Title: Budbolt
+    Position: {x: 0.9883721, y: 0.5}
+    FieldPosition: {x: 0.9883721, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 2
+    RespawnCooldownSeconds: 0
+    RewardCoins: 52
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: stormroot-wilds/gameplay-wild-038
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: df4a79fc5e9a3b741a3fa61d2c299de8, type: 2}
+    - {fileID: 11400000, guid: 12840ad3a9d34a4dbd535b9f0396a42f, type: 2}
+    - {fileID: 11400000, guid: 0f0b4c319acf48c2b2313ce3f96b7643, type: 2}
+    - {fileID: 11400000, guid: 1c4e00850cb546d9a056cdd57eff56b2, type: 2}
+    - {fileID: 11400000, guid: 522d14509b1e47b7a76339c159551536, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 11400000, guid: 0f0b4c319acf48c2b2313ce3f96b7643, type: 2}
+    GuaranteedWildEvolutionStage: 1
+    ScenarioEncounterId: 
+    Level: 86
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    PostgameRole: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
   Routes: []
   FieldRoutes: []
   AdventureChapter: 

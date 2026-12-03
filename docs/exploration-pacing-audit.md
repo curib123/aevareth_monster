@@ -13,6 +13,7 @@ choose the direction for the larger items.
 | Later Guardians paid fewer coins than earlier ones (Eclipse 224, Verdant 250, Terra Crown 48 between two that paid 250) | A Guardian's first clear is the boss rate plus 210 coins: 250 at chapter one, rising 8 per chapter to 434. See [economy balance](economy-balance.md) |
 | Visited courses stayed in memory for the whole session | The active course and the one just left stay loaded; every other course is destroyed and its assets released |
 | Eclipse Eternum was 29 optional sites below the chapter 24 curve | A saved east lane adds 17 Wild sites, seven trainers and five chests across 20 reusable treads. The entrance, Main route and Origin passage retain their saved positions |
+| Chapters 18–23 were 70 optional sites below the campaign curve | Six saved trails add 39 Wild sites, 18 trainers and 13 chests. Each course uses its own painted terrain in a reusable tread prefab |
 
 ## Course shape and route length
 
@@ -35,28 +36,27 @@ choose the direction for the larger items.
 | 15 | Umbral Hollow | wing | 815 | 8 | 564 | 29 | 28 / 7 / 4 |
 | 16 | Astral Reverie | wing | 916 | 8 | 576 | 34 | 30 / 9 / 4 |
 | 17 | Dragonspire Aerie | strip | 369 | 8 | 234 | 45 | 34 / 10 / 6 |
-| 18 | Mythveil Gardens | strip | 369 | 9 | 319 | 17 | 36 / 9 / 5 |
-| 19 | Emberfrost Rift | strip | 369 | 9 | 308 | 29 | 36 / 9 / 6 |
-| 20 | Prismtide Lagoon | strip | 369 | 9 | 317 | 29 | 36 / 10 / 5 |
-| 21 | Stormroot Wilds | strip | 369 | 9 | 317 | 29 | 35 / 10 / 6 |
-| 22 | Twinfold Confluence | strip | 370 | 10 | 424 | 59 | 35 / 10 / 6 |
-| 23 | Psionic Crystal Nexus | strip | 369 | 10 | 385 | 52 | 33 / 8 / 5 |
+| 18 | Mythveil Gardens | strip | 399 | 9 | 319 | 17 | 36 / 10 / 6 |
+| 19 | Emberfrost Rift | strip | 417 | 9 | 308 | 29 | 38 / 11 / 7 |
+| 20 | Prismtide Lagoon | strip | 436 | 9 | 317 | 29 | 40 / 12 / 7 |
+| 21 | Stormroot Wilds | strip | 465 | 9 | 317 | 29 | 43 / 13 / 8 |
+| 22 | Twinfold Confluence | strip | 493 | 10 | 424 | 59 | 45 / 14 / 9 |
+| 23 | Psionic Crystal Nexus | strip | 541 | 10 | 385 | 52 | 48 / 14 / 9 |
 | 24 | Eclipse Eternum | strip | 570 | 10 | 378 | 52 | 50 / 15 / 10 |
 
 - **Two shapes.** Ten older courses are wings: the player arrives mid-course with 183 to 624 units behind arrival, and widths
   run 331 to 916 and broadly grow with the chapter. Fourteen newer courses are strips. Their arrival sits at the west wall.
-  Thirteen measure 369 or 370 units, and Eclipse Eternum reaches 570 with its optional lane.
+  Seven measure 369 or 370 units. The seven expanded strips range from 398.5 to 570 with their optional trails.
 - **Route length does not rise with the chapter.** Wings run 213 to 576 (Astral Reverie, chapter 16, is the longest at 576, 192
   seconds), strips 234 to 424. Dragonspire Aerie follows Astral Reverie at 234, 59% shorter. Inside the strips the step count
   rises from 4 to 10 while the route stays 234 to 424, because every site must fit between arrival and a Guardian at x=242
   (226 in the last two): the walk per step falls from about 78 units at chapter 2 to 30 to 40 at chapters 17 to 24.
-- **Late population limits.** Chapters 18 to 23 use lower saved totals in `OverrideGameplayPopulation`. Their original strips
-  already hold about 50 Wild, trainer and treasure sites plus Guides and a Divine site. Eclipse reaches its designed
-  `CampaignPopulationTargets` at 50 / 15 / 10 through the optional east lane. Its required walking distance is unchanged.
+- **Late population.** Chapters 18 to 24 meet the default `CampaignPopulationTargets`. The added sites use ground east of the
+  passage, outside the Main objective chain. The six newly expanded courses retain their prior Main-route walking distances.
 
 ![Saved width, content density, populations, route distances and guidance for all 24 chapters](figures/campaign-course-pacing.png)
 
-The 24 plotted rows came from the saved scenes in `eclipse-east-reusable-retreat-verified-edit.xml`, Unity 6000.5.6f1, with
+The 24 plotted rows came from the saved scenes in `optional-trails-edit-final/results.xml`, Unity 6000.5.6f1, with
 the schema 27 `GameBalance` configuration. `ObjectiveCurveTests` measures the inner boundary span and the horizontal
 distances between saved arrival, Main objectives and Guardian. Site counts include bound, active ordinary Wild encounters,
 trainers and treasure. Dashed curves use the production evaluators before map population overrides. All 24 step counts
@@ -105,8 +105,9 @@ Crown in 17 of 18 attempts and spent no coins in the shop.
 
 ## Remaining verification
 
-1. **Late course capacity.** Six strips need 70 additional sites to reach the default population curve. Eclipse Eternum
-   met its target after the new lane passed traversal, real retreat and saved checkpoint verification.
+1. **Late course gameplay.** Six expansion trails meet the population curve, with saved ground and boundary verification.
+   Their new routes still need physical input and interaction receipts. Eclipse's earlier expansion already passed traversal,
+   retreat and saved checkpoint verification.
 2. **Objective variety.** Add route types only after confirming their Guide and encounter sockets. Keep each saved objective ID
    and check both fresh and already-started journeys through the changed sequence.
 3. **Origin pacing.** Measure representative prepared parties beyond depth 21, where the existing scale plateaus. Use the
@@ -114,7 +115,7 @@ Crown in 17 of 18 attempts and spent no coins in the shop.
 4. **Opening recovery.** A no-recruit Verdant run needs a full journey test with recovery and training. Track the number of
    optional encounters and Prisms needed before a repeatable Guardian win.
 
-The other six strips account for the remaining 70 optional sites. The source audit matched every active saved actor to its
+Before the expansion, the other six strips accounted for the 70 missing optional sites. The source audit matched every active saved actor to its
 map entry. Actor spacing alone leaves room for at most 15 additions across the six strips. The existing placement rule
 requires the interaction and standing capsule to share a solid tread. The remaining positions straddle tread joins, leaving
 zero additional legal sites under that rule.
@@ -127,6 +128,12 @@ zero additional legal sites under that rule.
 | Stormroot Wilds | 13 | 2 |
 | Twinfold Confluence | 17 | 3 |
 | Psionic Crystal Nexus | 25 | 2 |
+
+The six saved trails now contain 2, 5, 8, 13, 17 and 25 new sites, respectively. The 73 focused EditMode cases passed,
+including checkpoint ground support, passage tap range, four portrait aspect ratios, authored combat levels, and the unchanged
+Main objective chain. Direct3D 11 captured each arrival, passage and east stop at 540 × 960. The retained map nodes, scene
+object IDs, and map and scene metadata were compared against `c1710a0d`. The native receipts, camera images and comparison
+live in `Logs/BetaContinuation-20261203/optional-trails-*`.
 
 ## Eclipse west capacity preview
 

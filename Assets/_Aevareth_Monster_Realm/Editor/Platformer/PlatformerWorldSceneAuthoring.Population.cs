@@ -221,7 +221,8 @@ namespace Aevareth.Editor
             finally { if (scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
         }
 
-        private static (MapNodeDefinition Node, Vector2 Site)[] PlanGameplayPopulation(PlatformerAdventureView view, MapDefinition map, int chapter)
+        private static (MapNodeDefinition Node, Vector2 Site)[] PlanGameplayPopulation(PlatformerAdventureView view,
+            MapDefinition map, int chapter, Vector2? optionalTrail = null)
         {
             var target = GameBalance.Current.CampaignPopulationFor(chapter, map);
             var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
@@ -257,7 +258,8 @@ namespace Aevareth.Editor
             var guides = Enumerable.Range(0, slots.Length).Where(i => slots[i].Trigger == NodeTrigger.Npc || slots[i].Divine).ToArray();
             if (general.Length > 0)
             {
-                var placed = FindPopulationSites(view, map, points, general.Select(i => slots[i].Dist).ToArray());
+                var placed = FindPopulationSites(view, map, points, general.Select(i => slots[i].Dist).ToArray(),
+                    optionalTrail: optionalTrail);
                 for (int k = 0; k < general.Length; k++) sites[general[k]] = placed[k];
             }
             if (guides.Length > 0)
@@ -572,13 +574,16 @@ namespace Aevareth.Editor
         private const float PopulationSlotClearance = 5.5f, GuideClearance = 3.2f;
 
         private static Vector2[] FindPopulationSites(PlatformerAdventureView view, MapDefinition map,
-            PlatformerStoryPoint[] points, float[] progress, float clearance = PopulationSlotClearance, float[] taken = null)
+            PlatformerStoryPoint[] points, float[] progress, float clearance = PopulationSlotClearance,
+            float[] taken = null, Vector2? optionalTrail = null)
         {
-            var candidates = GroundedPopulationCandidates(view, map, points, out float entry, out float exit, clearance, taken);
+            var candidates = GroundedPopulationCandidates(view, map, points, out float entry, out float exit, clearance, taken,
+                optionalTrail);
             var result = new Vector2[progress.Length];
             // Progress 0 to 1 runs from arrival to the exit; below 0 runs back from arrival into the wing, within one leg of it.
             float span = Mathf.Max(1f, Mathf.Min(entry - ((CourseWestX(view) ?? entry) + WestMargin), GameBalance.Current.MaxStepLegUnits * .8f));
-            float Preferred(float value) => value < 0f ? entry + value * span : Mathf.Lerp(entry, exit, value);
+            float Preferred(float value) => optionalTrail.HasValue ? Mathf.Lerp(optionalTrail.Value.x, optionalTrail.Value.y, value) :
+                value < 0f ? entry + value * span : Mathf.Lerp(entry, exit, value);
             if (map.Id != "verdant-reach")
             {
                 var sites = PackPopulationSites(candidates, clearance);
@@ -632,7 +637,8 @@ namespace Aevareth.Editor
         }
 
         private static List<Vector2> GroundedPopulationCandidates(PlatformerAdventureView view, MapDefinition map,
-            PlatformerStoryPoint[] points, out float entryX, out float exitX, float clearance = PopulationSlotClearance, float[] taken = null)
+            PlatformerStoryPoint[] points, out float entryX, out float exitX, float clearance = PopulationSlotClearance,
+            float[] taken = null, Vector2? optionalTrail = null)
         {
             const float arrivalClearance = 8f, standOffset = 1.4f;
             var course = view.transform;
@@ -648,6 +654,11 @@ namespace Aevareth.Editor
             // A course with room behind arrival also offers that wing, clear of the start wall and its artwork.
             float first = HasWing(view, entryX) ? CourseWestX(view).Value + WestMargin : Mathf.Min(entryX, exitX) + arrivalClearance;
             float last = Mathf.Max(entryX, exitX) - arrivalClearance;
+            if (optionalTrail.HasValue)
+            {
+                first = optionalTrail.Value.x;
+                last = optionalTrail.Value.y;
+            }
             var body = CampaignPlayerBody(view.gameObject);
             var capsule = body != null ? body.GetComponent<CapsuleCollider2D>() : null;
             if (capsule == null || last <= first) throw new InvalidOperationException("No measurable travel corridor: " + map.Id);

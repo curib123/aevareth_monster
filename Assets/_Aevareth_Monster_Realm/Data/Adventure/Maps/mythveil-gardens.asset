@@ -22,12 +22,13 @@ MonoBehaviour:
   CampaignGuardianNodeId: 
   GuardianChallengeNodeId: guardian
   IsEndless: 0
-  OverrideGameplayPopulation: 1
+  OverrideGameplayPopulation: 0
   GameplayPopulationOverride:
     WildCount: 36
     TrainerCount: 9
     ChestCount: 5
   ObjectiveStepsOverride: 0
+  EndlessRoute: []
   Element: 12
   ConvergingElements: 
   Accent: {r: 0.92, g: 0.69, b: 0.78, a: 1}
@@ -3522,6 +3523,123 @@ MonoBehaviour:
     Strategy: 0
     PostgameRole: 0
     DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-chest-006
+    Title: Treasure Chest
+    Position: {x: 0.9166667, y: 0.5}
+    FieldPosition: {x: 0.9166667, y: 0.5}
+    Trigger: 5
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 055b3aab46b375542bd127c2a2aefe19, type: 2}
+    EventId: mythveil-gardens/gameplay-chest-006
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    PostgameRole: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 0
+  - Id: gameplay-trainer-010
+    Title: Trail Trainer
+    Position: {x: 0.95, y: 0.5}
+    FieldPosition: {x: 0.95, y: 0.5}
+    Trigger: 2
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 0
+    PostgameGameplay: 0
+    PostgameRegeneration: 8
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RespawnPolicy: 1
+    RespawnCooldownSeconds: 0
+    RewardCoins: 90
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: mythveil-gardens/gameplay-trainer-010
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: dad40347b781d6f44826613c83c14ff3, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: dad40347b781d6f44826613c83c14ff3, type: 2}
+      Level: 75
+      Stage: 0
+    - Monster: {fileID: 11400000, guid: 80f4615577014733b38d4417a50ce6da, type: 2}
+      Level: 76
+      Stage: 0
+    - Monster: {fileID: 11400000, guid: a6ff0fb022ff483e897abe20179892b7, type: 2}
+      Level: 76
+      Stage: 0
+    StandaloneWildEncounter: 0
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 75
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 3
+    PostgameRole: 0
+    DifficultyTier: 2
     CaptureResistance: 1
     RequiresCapture: 0
   Routes: []

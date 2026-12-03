@@ -23,10 +23,16 @@ namespace Aevareth.Editor
             public (MapNodeDefinition Node, Vector2 Site)[] Plan;
             public string[] SceneOnlyLocations;
             public bool PopulationFitChanged;
+            public int OptionalTrailTiles;
         }
 
         [MenuItem("Tools/Aevareth/Platformer/Author Campaign Gameplay Population")]
-        public static void AuthorCampaignGameplayPopulation()
+        public static void AuthorCampaignGameplayPopulation() => AuthorCampaignPopulation(false);
+
+        [MenuItem("Tools/Aevareth/Platformer/Restore Campaign Population Targets")]
+        public static void RestoreCampaignPopulationTargets() => AuthorCampaignPopulation(true);
+
+        private static void AuthorCampaignPopulation(bool expandTrail)
         {
             RequireIdleCleanScenes();
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || PrefabStageUtility.GetCurrentPrefabStage() != null)
@@ -34,11 +40,13 @@ namespace Aevareth.Editor
 
             PlannedDivineIds.Clear();
             var courses = ReadPopulationCourses();
+            if (expandTrail && (courses.Length == 0 || courses.Any(course => course.Chapter < 18 || course.Chapter > 23)))
+                throw new InvalidOperationException("Select the registered late campaign courses that need optional trail space.");
             var initialMaps = courses.Select(course => (Map: course.Map, Nodes: course.Map.Nodes,
                 Override: course.Map.OverrideGameplayPopulation, Population: course.Map.GameplayPopulationOverride,
                 EncounterPool: course.Map.EncounterPool, GuardianId: course.Map.GuardianChallengeNodeId)).ToArray();
             var backups = new Dictionary<string, byte[]>(StringComparer.Ordinal);
-            var newLoot = new List<string>();
+            var newAssets = new List<string>();
             var initialSetup = EditorSceneManager.GetSceneManagerSetup();
             bool dryRun = Environment.GetEnvironmentVariable("AEVARETH_POPULATION_DRY_RUN") == "1";
             try
@@ -50,11 +58,26 @@ namespace Aevareth.Editor
                     {
                         var view = FindPopulationCourseView(preview, course);
                         bool hadOverride = course.Map.OverrideGameplayPopulation;
-                        if (!course.Map.IsEndless) FitCampaignGameplayPopulation(view, course.Map, course.Chapter);
+                        Vector2? optionalTrail = null;
+                        if (expandTrail && hadOverride)
+                        {
+                            var previous = GameBalance.Current.CampaignPopulationFor(course.Chapter, course.Map);
+                            course.Map.OverrideGameplayPopulation = false;
+                            var target = GameBalance.Current.CampaignPopulationFor(course.Chapter, course.Map);
+                            int additions = target.WildCount - previous.WildCount + target.TrainerCount - previous.TrainerCount +
+                                target.ChestCount - previous.ChestCount;
+                            if (additions <= 0) throw new InvalidOperationException("This trail has no lower population target: " + course.Map.Id);
+                            optionalTrail = AddOptionalTrail(view, course, additions);
+                        }
+                        else if (!course.Map.IsEndless && !expandTrail) FitCampaignGameplayPopulation(view, course.Map, course.Chapter);
                         course.PopulationFitChanged = hadOverride != course.Map.OverrideGameplayPopulation;
-                        EnsurePopulationLoot(view, course, newLoot);
+                        EnsurePopulationLoot(view, course, newAssets);
                         course.Plan = course.Map.IsEndless ? PlanOriginGameplayPopulation(view, course.Map, course.Chapter) :
-                            PlanGameplayPopulation(view, course.Map, course.Chapter);
+                            PlanGameplayPopulation(view, course.Map, course.Chapter, optionalTrail);
+                        if (optionalTrail.HasValue && (course.Plan.Length == 0 || course.Plan.Any(entry =>
+                            entry.Node.Trigger == NodeTrigger.Npc || entry.Node.RequiresCapture || entry.Site.x < optionalTrail.Value.x ||
+                            entry.Site.x > optionalTrail.Value.y)))
+                            throw new InvalidOperationException("The optional trail must add ordinary encounters and treasure only: " + course.Map.Id);
                         Debug.Log($"GAMEPLAY_POPULATION_BATCH_PLAN chapter={course.Chapter} world={course.Map.Id} " +
                             $"new={course.Plan.Length} fit={course.PopulationFitChanged} scene={course.ScenePath}");
                         if (dryRun && !course.Map.IsEndless)
@@ -80,7 +103,7 @@ namespace Aevareth.Editor
 
                 foreach (var course in courses)
                 {
-                    if (course.Plan.Length > 0 || course.PopulationFitChanged) SavePopulationCourse(course, backups);
+                    if (course.Plan.Length > 0 || course.PopulationFitChanged) SavePopulationCourse(course, backups, newAssets);
 
                     var scene = EditorSceneManager.OpenPreviewScene(course.ScenePath);
                     try { course.SceneOnlyLocations = ReadPopulationLocations(scene, course); }
@@ -113,7 +136,7 @@ namespace Aevareth.Editor
                 }
                 foreach (var backup in backups) File.WriteAllBytes(backup.Key, backup.Value);
                 foreach (string path in backups.Keys) AssetDatabase.ImportAsset(path, PopulationReloadOptions);
-                foreach (string path in newLoot.Where(path => File.Exists(path) || File.Exists(path + ".meta")))
+                foreach (string path in newAssets.Where(path => File.Exists(path) || File.Exists(path + ".meta")))
                 {
                     if (AssetDatabase.DeleteAsset(path)) continue;
                     File.Delete(path);
@@ -180,7 +203,7 @@ namespace Aevareth.Editor
                 throw new InvalidOperationException("Could not save the world loot table: " + path);
         }
 
-        private static void SavePopulationCourse(PopulationCourse course, Dictionary<string, byte[]> backups)
+        private static void SavePopulationCourse(PopulationCourse course, Dictionary<string, byte[]> backups, List<string> newAssets = null)
         {
             backups.Add(course.MapPath, File.ReadAllBytes(course.MapPath));
             if (course.Plan.Length > 0)
@@ -190,6 +213,7 @@ namespace Aevareth.Editor
                 try
                 {
                     var view = FindPopulationCourseView(scene, course);
+                    if (course.OptionalTrailTiles > 0) AddOptionalTrail(view, course, 0, newAssets);
                     AuthorGameplayPopulation(view, course.Map, course.Plan);
                     course.PopulationFitChanged |= FitPopulationBudget(view, course.Map, course.Chapter);
                     PrefabUtility.RecordPrefabInstancePropertyModifications(view);
@@ -203,13 +227,83 @@ namespace Aevareth.Editor
                 finally { if (opened) EditorSceneManager.CloseScene(scene, true); }
             }
             var expectedPopulation = course.Map.GameplayPopulationOverride;
+            bool expectedOverride = course.Map.OverrideGameplayPopulation;
             EditorUtility.SetDirty(course.Map);
             AssetDatabase.SaveAssetIfDirty(course.Map);
             AssetDatabase.ImportAsset(course.MapPath, PopulationReloadOptions);
             course.Map = AssetDatabase.LoadAssetAtPath<MapDefinition>(course.MapPath);
-            if (course.PopulationFitChanged && (!course.Map.OverrideGameplayPopulation ||
+            if (course.PopulationFitChanged && (course.Map.OverrideGameplayPopulation != expectedOverride ||
                 !course.Map.GameplayPopulationOverride.Equals(expectedPopulation)))
                 throw new InvalidOperationException("Could not reopen the saved terrain population adjustment for " + course.Map.Id);
+        }
+
+        private static Vector2 AddOptionalTrail(PlatformerAdventureView view, PopulationCourse course, int requiredSites,
+            List<string> newAssets = null)
+        {
+            var root = view.transform;
+            var ground = root.Find("Campaign Ground");
+            var wall = root.Find("Course Boundaries/East Boundary")?.GetComponent<BoxCollider2D>();
+            var source = ground == null ? null : ground.GetComponentsInChildren<BoxCollider2D>(true)
+                .Where(box => box.enabled && !box.isTrigger && !box.usedByEffector && box.GetComponent<SpriteRenderer>() != null)
+                .OrderByDescending(box => BoundaryBoxBounds(box).max.x).FirstOrDefault();
+            if (source == null || wall == null || ground.Find("Optional Trail") != null)
+                throw new InvalidOperationException("The optional trail needs its original solid eastern ground and wall: " + course.Map.Id);
+
+            var tread = BoundaryBoxBounds(source);
+            float innerEdge = BoundaryBoxBounds(wall).min.x;
+            if (tread.size.x < PopulationSlotClearance || tread.max.x < innerEdge - .05f)
+                throw new InvalidOperationException("The familiar walking surface must meet the original wall: " + course.Map.Id);
+            var trail = new GameObject("Optional Trail").transform;
+            trail.SetParent(ground, false);
+            // Keep painted geometry in one native prefab per course, with shared source textures and materials.
+            var template = newAssets == null ? null : SaveOptionalTread(source, course, newAssets);
+            var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
+            var range = Vector2.zero;
+            int tiles = course.OptionalTrailTiles;
+            for (int index = 1; index <= (requiredSites > 0 ? requiredSites + 2 : tiles); index++)
+            {
+                var tile = template == null ? UnityEngine.Object.Instantiate(source.gameObject, trail) :
+                    (GameObject)PrefabUtility.InstantiatePrefab(template, trail);
+                tile.name = "Trail Tread " + index;
+                tile.transform.position = source.transform.position + Vector3.right * (index * (tread.size.x - .002f));
+                float edge = BoundaryBoxBounds(tile.GetComponent<BoxCollider2D>()).max.x;
+                range = new Vector2(root.InverseTransformPoint(new Vector3(tread.max.x + 1f, 0f)).x,
+                    root.InverseTransformPoint(new Vector3(edge - 2f, 0f)).x);
+                if (requiredSites == 0 || range.y <= range.x) continue;
+                var candidates = GroundedPopulationCandidates(view, course.Map, points, out _, out _, optionalTrail: range);
+                if (PackPopulationSites(candidates).Count < requiredSites) continue;
+                course.OptionalTrailTiles = index;
+                break;
+            }
+            if (course.OptionalTrailTiles == 0)
+                throw new InvalidOperationException("Could not fit the required sites on continuous solid ground: " + course.Map.Id);
+
+            float newInnerEdge = root.TransformPoint(new Vector3(range.y, 0f, 0f)).x + 1.5f;
+            wall.transform.position += Vector3.right * (newInnerEdge - innerEdge);
+            RecordDiscoveryOverride(wall.transform);
+            AuthorCourseBoundaries(view.gameObject, course.Map.Id);
+            Debug.Log($"OPTIONAL_TRAIL {course.Map.Id} treads={course.OptionalTrailTiles} range={range}");
+            return range;
+        }
+
+        private static GameObject SaveOptionalTread(BoxCollider2D source, PopulationCourse course, List<string> newAssets)
+        {
+            string name = Path.GetFileNameWithoutExtension(AssetDatabase.GetAssetPath(course.Template)) + "OptionalTrailTread";
+            string path = CampaignRoot + "Prefabs/" + name + ".prefab";
+            if (File.Exists(path) || File.Exists(path + ".meta") ||
+                !string.IsNullOrEmpty(AssetDatabase.AssetPathToGUID(path, AssetPathToGUIDOptions.OnlyExistingAssets)))
+                throw new InvalidOperationException("Preserve the existing optional tread asset: " + path);
+            var copy = UnityEngine.Object.Instantiate(source.gameObject);
+            try
+            {
+                copy.name = name;
+                copy.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+                copy.transform.localScale = source.transform.localScale;
+                newAssets.Add(path);
+                return PrefabUtility.SaveAsPrefabAsset(copy, path) ??
+                    throw new InvalidOperationException("Could not save reusable optional terrain: " + path);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(copy); }
         }
 
         private static string[] ReadPopulationLocations(Scene scene, PopulationCourse course)
