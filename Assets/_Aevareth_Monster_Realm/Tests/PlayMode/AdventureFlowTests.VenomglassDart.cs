@@ -23,7 +23,7 @@ namespace Aevareth.Tests.PlayMode
             {
                 PlayerPrefs.SetInt(key, 1);
                 AevarethUiPreferences.ReducedMotion = true;
-                yield return NewSkillCastsOnceAtContact("poison-venomglass-dart", 10, false, true);
+                yield return NewSkillCastsOnceAtContact("poison-venomglass-dart", 5, false, true);
             }
             finally
             {

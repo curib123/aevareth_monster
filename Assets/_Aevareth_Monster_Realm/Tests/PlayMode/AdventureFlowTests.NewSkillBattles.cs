@@ -10,11 +10,11 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
-        [UnityTest] public IEnumerator MoonclawRendInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("dark-moonclaw-rend", 15, true);
+        [UnityTest] public IEnumerator MoonclawRendInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("dark-moonclaw-rend", 6, true);
         [UnityTest] public IEnumerator OrbitfallBreakerInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("psychic-orbitfall-breaker", 5, true);
-        [UnityTest] public IEnumerator NightravenVolleyInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("dark-nightraven-volley", 25, false);
-        [UnityTest] public IEnumerator VenomglassDartInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("poison-venomglass-dart", 10, false);
-        [UnityTest] public IEnumerator VenomRuptureInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("poison-venom-rupture", 12, true, level: 70);
+        [UnityTest] public IEnumerator NightravenVolleyInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("dark-nightraven-volley", 15, false);
+        [UnityTest] public IEnumerator VenomglassDartInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("poison-venomglass-dart", 5, false);
+        [UnityTest] public IEnumerator VenomRuptureInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("poison-venom-rupture", 8, true);
         [UnityTest] public IEnumerator AbyssalOrbInterruptionThenOneHitAtContactRestoresTheBattle()
         {
             var fixture = Fixture(BattleSkills.Find("dark-abyssal-orb"));
@@ -42,9 +42,15 @@ namespace Aevareth.Tests.PlayMode
         /// hit (hp and uses change only from the contact marker on), the enemy does not move before it, and the caster's
         /// position, scale, rotation and opacity are exactly restored afterwards.
         /// </summary>
-        private IEnumerator NewSkillCastsOnceAtContact(string id, int maximumUses, bool travels, bool reducedMotion = false, int level = 60,
-            string monsterId = "bramblekin")
+        private IEnumerator NewSkillCastsOnceAtContact(string id, int maximumUses, bool travels, bool reducedMotion = false, int level = 0,
+            string monsterId = null)
         {
+            if (monsterId == null)
+            {
+                var fixture = Fixture(BattleSkills.Find(id));
+                monsterId = fixture.monster;
+                level = Mathf.Max(level, fixture.level);
+            }
             yield return OpenAuthoredSkillBattle(monsterId, id, level);
             var screen = CurrentBattleScreen(); var battle = screen.State;
             int slot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == id);

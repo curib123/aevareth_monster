@@ -22,7 +22,7 @@ namespace Aevareth.Tests.PlayMode
             {
                 PlayerPrefs.SetInt(key, 1);
                 AevarethUiPreferences.ReducedMotion = true;
-                yield return NewSkillCastsOnceAtContact(VenomRuptureId, 12, false, true, 70);
+                yield return NewSkillCastsOnceAtContact(VenomRuptureId, 8, false, true);
             }
             finally
             {
