@@ -39,7 +39,11 @@ MonoBehaviour:
   FieldSize: {x: 0, y: 0}
   CommonWildBaseHpCap: 0
   CommonWildOffencePercent: 100
-  ChallengeBudgets: []
+  ChallengeBudgets:
+  - NodeId: gameplay-trainer-005
+    HpPercent: 90
+    OffencePercent: 92
+    DefencePercent: 100
   EncounterPool:
   - {fileID: 11400000, guid: b844fa30b08f433ea62b1f9232edb2d8, type: 2}
   - {fileID: 11400000, guid: c8b37e139ddd48379f72225c493a055e, type: 2}

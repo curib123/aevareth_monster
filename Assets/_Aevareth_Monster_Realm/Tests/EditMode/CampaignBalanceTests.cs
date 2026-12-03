@@ -113,7 +113,7 @@ namespace Aevareth.Tests.EditMode
             var rewardFor = (Func<BattleState, NodeTrigger, bool, int>)rewardMethod.CreateDelegate(typeof(Func<BattleState, NodeTrigger, bool, int>));
             int experience = MonsterGrowth.ExperienceForLevel(GameBalance.Current.StarterLevel);
             var shop = CommerceCatalog.Load();
-            TestContext.WriteLine("All required fights assumed won with one companion. No optional encounters, losses, captures or growth items.");
+            TestContext.WriteLine("All fights on the authored hunt route are assumed won with one companion. No side encounters, losses, captures or growth items.");
             TestContext.WriteLine("chapter,world,encounter,kind,enemy_max_level,level_before,xp_before,reward,xp_after,level_after,first_clear_coins,repeat_coins,prism_price,heal_price,companion_price,xp_target");
 
             for (int index = 0; index < maps.Length; index++)
@@ -121,7 +121,7 @@ namespace Aevareth.Tests.EditMode
                 var map = maps[index];
                 var story = catalog.WorldStories.Single(entry => entry.WorldId == map.Id);
                 var battles = story.GameplayObjectives.Where(objective => objective.Kind == GameplayObjectiveKind.Main)
-                    .SelectMany(objective => objective.Requirements.All)
+                    .SelectMany(objective => objective.Requirements.All.Concat(objective.Requirements.Any.Take(1)))
                     .Where(condition => condition.Kind == ScenarioConditionKind.DefeatedEncounter ||
                         condition.Kind == ScenarioConditionKind.ResolvedEncounter).Select(condition => condition.Key)
                     .Append(map.GuardianChallengeNodeId).Distinct(StringComparer.Ordinal);
@@ -440,7 +440,7 @@ namespace Aevareth.Tests.EditMode
                 var map = maps[index];
                 var story = catalog.WorldStories.Single(entry => entry.WorldId == map.Id);
                 var key = story.GameplayObjectives.Where(objective => objective.Kind == GameplayObjectiveKind.Main)
-                    .SelectMany(objective => objective.Requirements.All).First(condition => condition.Kind == ScenarioConditionKind.ResolvedEncounter).Key;
+                    .Select(objective => objective.PrimaryRequirement).First(condition => condition?.Kind == ScenarioConditionKind.ResolvedEncounter).Key;
                 var node = map.Nodes.Single(entry => entry.Id == key);
                 var monster = node.FixedMonster ?? node.WildPool.FirstOrDefault() ?? map.EncounterPool.First();
                 var mismatched = Elements.All.First(element => element != monster.Element);

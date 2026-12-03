@@ -130,7 +130,7 @@ namespace Aevareth.Tests.EditMode
                         Assert.That(session.IsWorldCompleted(current), Is.False, current.Id + " also requires its gameplay objectives.");
                         Assert.That(Invoke(session, "TryUsePortal", current, passage, next, true), Is.False);
                         foreach (var objective in objectives)
-                        foreach (var requirement in objective.Requirements.All)
+                        foreach (var requirement in objective.Requirements.All.Concat(objective.Requirements.Any.Take(1)))
                         {
                             if (requirement.Kind == ScenarioConditionKind.DefeatedEncounter || requirement.Kind == ScenarioConditionKind.ResolvedEncounter)
                                 Win(current, current.Nodes.Single(node => node.Id == requirement.Key));

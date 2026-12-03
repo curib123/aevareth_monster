@@ -221,9 +221,25 @@ namespace Aevareth.Tests.EditMode
                     int tooLong = 0;
                     float routeLength = 0f, longestLeg = 0f;
                     var main = story.GameplayObjectives.Where(item => item.Kind == GameplayObjectiveKind.Main).ToArray();
-                    foreach (var objective in main)
+                    for (int step = 0; step < main.Length; step++)
                     {
+                        var objective = main[step];
                         float x = X(objective.PrimaryRequirement.Key);
+                        var cacheProof = objective.Requirements.Any.FirstOrDefault(condition =>
+                            condition.Kind == ScenarioConditionKind.OpenedTreasure);
+                        if (cacheProof != null)
+                        {
+                            float cache = X(cacheProof.Key);
+                            float next = step + 1 < main.Length ? X(main[step + 1].PrimaryRequirement.Key) : guardian;
+                            float approach = Math.Abs(cache - position), onward = Math.Abs(next - cache);
+                            string choice = map.Id + "/" + objective.Id;
+                            Assert.That(view.SupportsLocation(map.Id, cacheProof.Key), Is.True, choice);
+                            Assert.That(cache, Is.LessThanOrEqualTo(guardian), choice);
+                            Assert.That(new[] { approach, onward }, Is.All.LessThanOrEqualTo(maxLeg), choice);
+                            Assert.That(Math.Abs(cache - x), Is.GreaterThanOrEqualTo(12f), choice);
+                            float huntLegs = Math.Abs(x - position) + Math.Abs(next - x);
+                            TestContext.WriteLine(FormattableString.Invariant($"TRAIL_CHOICE {index + 1},{map.Id},{objective.Id},{huntLegs:F2},{approach + onward:F2}"));
+                        }
                         Assert.That(x, Is.LessThanOrEqualTo(guardian), map.Id + "/" + objective.Id + " lies past the Guardian.");
                         float distance = Math.Abs(x - position);
                         if (distance > maxLeg) tooLong++;

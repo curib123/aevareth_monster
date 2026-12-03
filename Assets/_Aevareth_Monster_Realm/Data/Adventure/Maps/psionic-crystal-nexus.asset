@@ -42,7 +42,7 @@ MonoBehaviour:
   ChallengeBudgets:
   - NodeId: gameplay-trainer-004
     HpPercent: 93
-    OffencePercent: 93
+    OffencePercent: 90
     DefencePercent: 93
   - NodeId: gameplay-trainer-005
     HpPercent: 94

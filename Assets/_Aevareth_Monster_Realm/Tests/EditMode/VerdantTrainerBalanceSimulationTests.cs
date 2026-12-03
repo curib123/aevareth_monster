@@ -148,10 +148,11 @@ namespace Aevareth.Tests.EditMode
                 var guardian = map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId);
                 var story = catalog.WorldStories.Single(entry => entry.WorldId == map.Id);
                 var requiredSites = story.GameplayObjectives.Where(objective => objective.Kind == GameplayObjectiveKind.Main)
-                    .SelectMany(objective => objective.Requirements.All).Select(condition => condition.Key)
+                    .SelectMany(objective => objective.Requirements.All.Concat(objective.Requirements.Any.Take(1)))
+                    .Select(condition => condition.Key)
                     .Append(guardian.Id).ToHashSet(StringComparer.Ordinal);
                 var wild = map.Nodes.FirstOrDefault(node => requiredSites.Contains(node.Id) && node.Trigger == NodeTrigger.Wild);
-                Assert.That(wild, Is.Not.Null, map.Id + " has a required wild encounter to sample.");
+                Assert.That(wild, Is.Not.Null, map.Id + " has an authored hunt encounter to sample.");
                 var players = map.EncounterPool.Where(monster => monster != null && !monster.IsRetired && monster.Kind == MonsterKind.Wild)
                     .GroupBy(monster => monster.Id, StringComparer.Ordinal).Select(group => group.First()).ToArray();
                 var alternatives = chapter == 1 ? players.Skip(1).Concat(players.Take(1)).ToArray() :
@@ -173,7 +174,8 @@ namespace Aevareth.Tests.EditMode
                                 monster.RollWildEvolutionStage(level, 1, node.WildEvolutionStageWeights) } };
                     }
                     else Assert.That(node.TryGetTrainerTeam(out opponents, out string error), Is.True, error);
-                    int enemyHp = opponents.Sum(member => GameBalance.Current.EnemyStats(map, node, member.Monster, member.Level).MaxHp);
+                    int enemyHp = opponents.Sum(member => GameBalance.Current.EnemyStats(map, node, member.Monster, member.Level,
+                        stage: member.Stage).MaxHp);
                     bool required = requiredSites.Contains(node.Id);
                     foreach (var profile in new[] { (Name: "native-solo", Count: 1, Offence: false, Worn: false),
                         (Name: "native-party", Count: 4, Offence: false, Worn: false),
