@@ -38,6 +38,12 @@ The [gameplay quality scorecard](docs/gameplay-quality.md) tracks the 20 assessm
 
 ### December 3 continuation receipts
 
+- At the start of the gameplay improvement cycle, the unfiltered Unity EditMode run passed 4,550 of 4,572 cases, with 19
+  failures and three optional capture skips. The repaired fixtures and gameplay changes passed 213 focused EditMode cases that
+  covered all 19 baseline failures. Five focused PlayMode cases passed character creation, the Verdant Guardian, the final
+  campaign-to-Origin transition, Home recovery and Field Recovery Kit targeting. Full candidate suites and a matching Android
+  package remain open. See `improvement-baseline-all-edit.xml`, `improvement-followup-edit.xml` and `improvement-focused-play.xml`
+  in `Logs/BetaReadiness-20261202/`.
 - The published skill audit checked scene catalog registrations, prefab and icon references, animation settings, learnset
   coverage and phase audio for all 107 promoted skills. It found 730 registered phase cues. The combined Origin and skill
   run passed all 14 native EditMode cases. The later waveform check passed for all 730 cues, including short individual strikes.
