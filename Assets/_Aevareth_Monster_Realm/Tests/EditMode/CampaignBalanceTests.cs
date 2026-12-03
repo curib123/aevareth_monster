@@ -310,7 +310,18 @@ namespace Aevareth.Tests.EditMode
         public void MeasureObservedOriginGatesWithMatchedSwitchPolicies(int firstDepth, bool buyMedicine, bool considerVoluntarySwitching) =>
             MeasureConsecutiveOriginGates(buyMedicine, observed: true, considerVoluntarySwitching, firstDepth);
 
-        private static void MeasureConsecutiveOriginGates(bool buyMedicine, bool observed, bool considerVoluntarySwitching, int firstDepth = 21)
+        private enum OriginTraining { Balanced, Offence, Differentiated }
+
+        [TestCase(21, false)]
+        [TestCase(21, true)]
+        [TestCase(52, false)]
+        [TestCase(52, true)]
+        public void MeasureOriginGatesWithDistinctTrainingPlans(int firstDepth, bool offenceHeavy) =>
+            MeasureConsecutiveOriginGates(buyMedicine: true, observed: true, considerVoluntarySwitching: false, firstDepth,
+                offenceHeavy ? OriginTraining.Offence : OriginTraining.Differentiated);
+
+        private static void MeasureConsecutiveOriginGates(bool buyMedicine, bool observed, bool considerVoluntarySwitching,
+            int firstDepth = 21, OriginTraining training = OriginTraining.Balanced)
         {
             Assert.That(JourneySavePaths.IsTestSession, Is.True);
             var catalog = RealmAdventureCatalog.Load();
@@ -335,7 +346,9 @@ namespace Aevareth.Tests.EditMode
             DateTime time = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
             try
             {
-                WritePreparedOriginSave(path, campaign, party, firstDepth, MonsterGrowth.MaxLevel, seed);
+                WritePreparedOriginSave(path, campaign, party, firstDepth, MonsterGrowth.MaxLevel, seed, training);
+                TestContext.WriteLine("ORIGIN_TRAINING plan=" + training + " roster=" +
+                    string.Join(",", party.Select(monster => monster.Id)));
                 var session = Open();
                 Assert.That(session.TryEnterWorld(origin), Is.True, session.LastError);
                 TestContext.WriteLine("depth,challenge,turns,won,coins,crystals,recovery_seconds,reopened_depth,medicine_cost,medicine_used,voluntary_switches");
@@ -468,16 +481,28 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
-        private static void WritePreparedOriginSave(string path, MapDefinition[] campaign, MonsterDefinition[] party, int depth, int level, int seed)
+        private static void WritePreparedOriginSave(string path, MapDefinition[] campaign, MonsterDefinition[] party,
+            int depth, int level, int seed, OriginTraining training = OriginTraining.Balanced)
         {
             string receipts = string.Join(",", campaign.Select(map => $"\"{map.Id}/{map.CampaignCompletionNodeId}\""));
             string ids = string.Join(",", party.Select(monster => $"\"{monster.Id}\""));
             int experience = MonsterGrowth.ExperienceForLevel(level);
             string levels = string.Join(",", party.Select(monster => $"{{\"monsterId\":\"{monster.Id}\",\"experience\":{experience}}}"));
-            string allocations = string.Join(",", party.Select(monster =>
+            string allocations = string.Join(",", party.Select((monster, index) =>
             {
                 int points = MonsterGrowth.PointBudget(level, monster.EvolutionFront.Length);
-                int offence = points * 35 / 100, defence = points * 25 / 100, critical = points / 10;
+                (int offencePercent, int defencePercent, int criticalPercent) = (training, index) switch
+                {
+                    (OriginTraining.Offence, _) => (70, 10, 5),
+                    (OriginTraining.Differentiated, 0) => (55, 15, 10),
+                    (OriginTraining.Differentiated, 1) => (35, 40, 0),
+                    (OriginTraining.Differentiated, 2) => (45, 10, 25),
+                    (OriginTraining.Differentiated, _) => (25, 50, 5),
+                    _ => (35, 25, 10)
+                };
+                int offence = points * offencePercent / 100;
+                int defence = points * defencePercent / 100;
+                int critical = points * criticalPercent / 100;
                 return $"{{\"monsterId\":\"{monster.Id}\",\"offence\":{offence},\"defence\":{defence},\"critical\":{critical},\"hp\":{points - offence - defence - critical}}}";
             }));
             File.WriteAllText(path, $"{{\"version\":22,\"skillSeed\":{seed},\"completedNodes\":[{receipts}],\"activeMonsterId\":\"{party[0].Id}\"," +
