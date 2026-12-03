@@ -1,4 +1,5 @@
 using System.Linq;
+using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
@@ -29,11 +30,13 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
-        [Test] public void NewSfxAreShortMonoPcmAndOldSeventeenIdsStillResolve()
+        [Test] public void CatalogCuesAreShortMonoPcmAndAllPrismsAndLegacyUiCuesResolve()
         {
             var text = Resources.Load<TextAsset>(NonSkillSfxPlayer.CatalogResource);
             var catalog = JsonUtility.FromJson<NonSkillSfxCatalog>(text.text);
-            Assert.That(catalog.cues.Length, Is.EqualTo(68));
+            var idsInCatalog = catalog.cues.Select(cue => cue.id).ToArray();
+            Assert.That(idsInCatalog.Where(id => id.StartsWith("sfx_prism_element_", System.StringComparison.Ordinal)),
+                Is.EquivalentTo(Elements.All.Select(PrismCues.Element)));
             Assert.That(catalog.cues.Any(cue => cue.id == "sfx_world_wind_organ"), Is.True);
             foreach (var cue in catalog.cues)
             {

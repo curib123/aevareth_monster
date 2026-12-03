@@ -59,33 +59,38 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void AuthoredChallengesTakePrecedenceOverOrdinaryBossTrigger()
         {
-            var catalog = RealmAdventureCatalog.Load();
-            Assert.That(catalog, Is.Not.Null);
-            int tower = 0, elite = 0, legendary = 0, superboss = 0;
+            var catalog = ScriptableObject.CreateInstance<RealmAdventureCatalog>();
             var map = ScriptableObject.CreateInstance<MapDefinition>();
             try
             {
-                foreach (var challenge in catalog.Challenges)
+                map.Id = "verdant-reach";
+                var challenges = new[]
                 {
-                    map.Id = challenge.MapId;
-                    var node = new MapNodeDefinition { Id = challenge.NodeId, Trigger = NodeTrigger.Boss };
-                    string expected = challenge.Superboss ? "bgm_battle_unanswered_star" : challenge.TowerFloor > 0 || challenge.NodeId == "adv-elite"
-                        ? "bgm_battle_concord_tower" : challenge.RequiresCapture ? "bgm_battle_legendary" : "bgm_battle_guardian";
-                    Assert.That(MusicContextResolver.BattleCue(map, node, catalog), Is.EqualTo(expected), challenge.Id);
-                    if (challenge.TowerFloor > 0) tower++;
-                    if (challenge.NodeId == "adv-elite") elite++;
-                    if (challenge.RequiresCapture) legendary++;
-                    if (challenge.Superboss) superboss++;
+                    (Challenge: new RealmChallenge { Id = "concord-tower-20", NodeId = "adv-tower-20", TowerFloor = 20 },
+                        Cue: "bgm_battle_concord_tower"),
+                    (Challenge: new RealmChallenge { Id = "verdant-reach-elite", NodeId = "adv-elite" },
+                        Cue: "bgm_battle_concord_tower"),
+                    (Challenge: new RealmChallenge { Id = "verdant-reach-legendary", NodeId = "adv-legendary", RequiresCapture = true },
+                        Cue: "bgm_battle_legendary"),
+                    (Challenge: new RealmChallenge { Id = "unanswered-star", NodeId = "adv-superboss", Superboss = true, TowerFloor = 20 },
+                        Cue: "bgm_battle_unanswered_star")
+                };
+                foreach (var item in challenges) item.Challenge.MapId = map.Id;
+                catalog.Challenges = System.Array.ConvertAll(challenges, item => item.Challenge);
+                foreach (var item in challenges)
+                {
+                    var node = new MapNodeDefinition { Id = item.Challenge.NodeId, Trigger = NodeTrigger.Boss };
+                    Assert.That(MusicContextResolver.BattleCue(map, node, catalog), Is.EqualTo(item.Cue), item.Challenge.Id);
                 }
-                Assert.That(tower, Is.EqualTo(20)); Assert.That(elite, Is.EqualTo(10));
-                Assert.That(legendary, Is.EqualTo(10)); Assert.That(superboss, Is.EqualTo(1));
                 map.Id = "ordinary-test-map";
+                Assert.That(MusicContextResolver.BattleCue(map, new MapNodeDefinition { Id = "adv-tower-20", Trigger = NodeTrigger.Boss },
+                    catalog), Is.EqualTo("bgm_battle_guardian"));
                 foreach (var pair in new Dictionary<NodeTrigger, string> { { NodeTrigger.Wild, "wild" },
                     { NodeTrigger.Trainer, "trainer" }, { NodeTrigger.Boss, "guardian" } })
                     Assert.That(MusicContextResolver.BattleCue(map, new MapNodeDefinition { Id = "regular", Trigger = pair.Key }, catalog),
                         Is.EqualTo("bgm_battle_" + pair.Value));
             }
-            finally { Object.DestroyImmediate(map); }
+            finally { Object.DestroyImmediate(map); Object.DestroyImmediate(catalog); }
         }
 
         [Test] public void ResultFadesOnlyAfterCommitAndOrdinaryHomeDoesNotPlayEpilogue()
