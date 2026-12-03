@@ -136,7 +136,7 @@ namespace Aevareth.Tests.EditMode
             byte[] previous = File.ReadAllBytes(_savePath);
 
             using (var reader = new FileStream(_savePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
-            using (var release = new Timer(_ => reader.Dispose(), null, 200, Timeout.Infinite))
+            using (var release = new Timer(_ => reader.Dispose(), null, 500, Timeout.Infinite))
                 Assert.That(session.CompleteNode(map, treasure), Is.True, session.LastError);
 
             Assert.That(session.Progress.HasCompleted(map.Id, treasure.Id), Is.True);

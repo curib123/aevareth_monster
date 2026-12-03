@@ -1,4 +1,5 @@
 using System;
+using System;
 using System.Globalization;
 using System.IO;
 using System.Threading;
@@ -65,10 +66,10 @@ namespace Aevareth.Core
                     File.Replace(temporaryPath, destinationPath, null);
                     return;
                 }
-                catch (IOException exception) when (attempt < 4 && IsTemporaryWindowsLock(exception))
+                catch (IOException exception) when (attempt < 8 && IsTemporaryWindowsLock(exception))
                 {
-                    // These failures retain both filenames. Bound the four waits to 300 ms total.
-                    Thread.Sleep(20 << attempt);
+                    // These failures retain both filenames. Cap individual waits and the 1.58 second retry window.
+                    Thread.Sleep(Math.Min(320, 20 << attempt));
                 }
             }
         }

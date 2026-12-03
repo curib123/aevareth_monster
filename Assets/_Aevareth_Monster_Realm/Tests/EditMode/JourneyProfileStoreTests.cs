@@ -213,7 +213,7 @@ namespace Aevareth.Tests.EditMode
             byte[] previous = File.ReadAllBytes(_filePath);
 
             using (var reader = new FileStream(_filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
-            using (var release = new Timer(_ => reader.Dispose(), null, 200, Timeout.Infinite))
+            using (var release = new Timer(_ => reader.Dispose(), null, 500, Timeout.Infinite))
                 Assert.DoesNotThrow(() => store.Save(updated),
                     "A brief reader that denies replacement must not lose an otherwise valid saved choice.");
 
