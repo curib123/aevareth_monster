@@ -80,9 +80,16 @@ namespace Aevareth.Tests.EditMode
         [TestCase("aquafin")]
         [TestCase("flampio")]
         [Timeout(600000)]
-        public void MeasureCurrentCampaignWithARecruitingParty(string starter)
+        public void MeasureCurrentCampaignWithARecruitingParty(string starter) => MeasureRecruitingJourney(starter, 7);
+
+        [TestCase("leafkit", 43)]
+        [TestCase("aquafin", 109)]
+        [Timeout(600000)]
+        public void MeasureAdditionalCampaignSeedsWithARecruitingParty(string starter, int seed) => MeasureRecruitingJourney(starter, seed);
+
+        private static void MeasureRecruitingJourney(string starter, int seed)
         {
-            var result = RealmCampaignStrategyAudit.Simulate(RealmCampaignStrategyAudit.Strategy.Balanced, starter, 7);
+            var result = RealmCampaignStrategyAudit.Simulate(RealmCampaignStrategyAudit.Strategy.Balanced, starter, seed);
             TestContext.WriteLine(JsonUtility.ToJson(result));
             Assert.That(result.Worlds, Is.Not.Empty);
             Assert.That(result.Worlds[0].World, Is.EqualTo(RealmAdventureCatalog.Load().Worlds[0].Id));
