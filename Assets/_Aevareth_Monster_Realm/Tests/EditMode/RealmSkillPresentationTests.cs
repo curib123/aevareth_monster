@@ -20,7 +20,11 @@ namespace Aevareth.Tests.EditMode
                 try
                 {
                     var cards=scene.GetRootGameObjects().SelectMany(item=>item.GetComponentsInChildren<SkillCardPanel>(true)).ToArray();
-                    if(path.Contains("Battle/"))Assert.That(cards.Length,Is.EqualTo(4),path);
+                    if(path.Contains("Battle/"))
+                    {
+                        Assert.That(cards.Count(card => card.GetComponentInParent<ProgressionSequenceController>(true) == null), Is.EqualTo(4), path);
+                        Assert.That(cards.Count(card => card.GetComponentInParent<ProgressionSequenceController>(true) != null), Is.EqualTo(5), path);
+                    }
                     else Assert.That(cards.Length,Is.GreaterThan(0),path);
                     foreach(var card in cards)AssertAuthoredRoleIcon(card,path);
                 }
@@ -61,7 +65,8 @@ namespace Aevareth.Tests.EditMode
                     panel.Show(skill,null,1,"Ready",false,true);
                     Assert.That(icon.gameObject.activeSelf,Is.True,role.ToString());
                     Assert.That(icon.Role,Is.EqualTo(role));
-                    Assert.That(go.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Role").text,Does.Not.Contain(role.ToString()));
+                    Assert.That(go.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Role").text,
+                        Is.EqualTo(Elements.DisplayName(skill.Element) + " · " + skill.Type));
                     panel.LayoutArchive(480,true,false);
                     Assert.That(icon.gameObject.activeSelf,Is.True,role.ToString());
                 }
@@ -157,7 +162,7 @@ namespace Aevareth.Tests.EditMode
                 var title=go.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Title");
                 var artwork=(RectTransform)go.GetComponentInChildren<SkillArtworkView>(true).transform;
                 Assert.That(role.gameObject.activeSelf,Is.True);
-                Assert.That(role.text,Is.EqualTo(Elements.DisplayName(skill.Element)));
+                Assert.That(role.text,Is.EqualTo(Elements.DisplayName(skill.Element) + " · " + skill.Type));
                 Assert.That(state.gameObject.activeSelf,Is.True);
                 Assert.That(state.text,Is.EqualTo("Slot 1"));
                 Assert.That(icon.gameObject.activeSelf,Is.True);

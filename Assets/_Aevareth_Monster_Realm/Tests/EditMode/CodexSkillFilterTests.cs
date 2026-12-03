@@ -26,7 +26,8 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(all.Any(item=>item.name==name),Is.False,path+" / "+name);
                 var session=new WorldSession(save);string before=File.ReadAllText(save);
                 var panels=view.GetComponentsInChildren<SkillCardPanel>(true).Where(panel=>panel.name.StartsWith("CodexSkill_",StringComparison.Ordinal)).ToArray();
-                Assert.That(panels.Length,Is.EqualTo(BattleSkills.All.Count));
+                Assert.That(panels.Length, Is.GreaterThanOrEqualTo(BattleSkills.All.Count));
+                Assert.That(panels, Is.Unique);
                 foreach(string id in new[]{"leafkit","aquafin"})
                 {
                     Assert.That(view.OpenDetail(session,"leafkit",id,null),Is.True);view.SetTab(true);
@@ -35,6 +36,7 @@ namespace Aevareth.Tests.EditMode
                     var visible=panels.Where(panel=>panel.gameObject.activeSelf).ToArray();
                     Assert.That(visible.Select(panel=>panel.Skill.Id),Is.EqualTo(expected.Select(skill=>skill.Id)),id);
                     Assert.That(visible.All(panel=>panel.GetComponent<UnityEngine.UI.Button>()!=null),Is.True,id);
+                    Assert.That(panels.Except(visible).All(panel => panel.Skill == null), Is.True, id);
                 }
                 Assert.That(File.ReadAllText(save),Is.EqualTo(before));view.Close();
             }

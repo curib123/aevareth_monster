@@ -267,7 +267,7 @@ namespace Aevareth.Tests.EditMode
                 var elementIcons=data.FindProperty("_monsterElementIcons");
                 for(int i=0;i<Elements.All.Count;i++)
                 {
-                    string name=Elements.DisplayName(Elements.All[i]).ToLowerInvariant();
+                    string name=Elements.AssetKey(Elements.All[i]);
                     var expected=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_"+name+".png");
                     Assert.That(expected,Is.Not.Null,name);
                     Assert.That(elementIcons.GetArrayElementAtIndex(i).objectReferenceValue,Is.SameAs(expected),name);

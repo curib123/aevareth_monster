@@ -183,10 +183,12 @@ namespace Aevareth.Editor
             var views = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<MonsterCodexView>(true)).ToArray();
             if (views.Length != 1) throw new InvalidOperationException("The shared monster details view is missing or ambiguous in " + scene.path);
             var slots = new SerializedObject(views[0]).FindProperty(field);
-            if (slots == null || slots.arraySize != count) throw new InvalidOperationException("The " + field + " skill cards are missing in " + scene.path);
+            if (slots == null || slots.arraySize < count || field == "_equippedPanels" && slots.arraySize != count)
+                throw new InvalidOperationException("The " + field + " skill cards are missing in " + scene.path);
             var cards = Enumerable.Range(0, slots.arraySize)
                 .Select(i => slots.GetArrayElementAtIndex(i).objectReferenceValue as SkillCardPanel).ToArray();
-            if (cards.Any(card => card == null)) throw new InvalidOperationException("An equipped skill card is unbound in " + scene.path);
+            if (cards.Any(card => card == null) || cards.Distinct().Count() != cards.Length)
+                throw new InvalidOperationException("The " + field + " skill card bindings are incomplete in " + scene.path);
             return cards;
         }
 
