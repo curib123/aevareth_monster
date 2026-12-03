@@ -232,9 +232,10 @@ namespace Aevareth.Tests.EditMode
             return (Func<BattleState, PassiveKind, PassiveKind, int>)choose.CreateDelegate(typeof(Func<BattleState, PassiveKind, PassiveKind, int>));
         }
 
-        private static void FinishOriginChampion(WorldSession session, BattleState battle, Func<BattleState, PassiveKind, PassiveKind, int> pick,
-            ItemDefinition medicine = null)
+        private static int FinishOriginChampion(WorldSession session, BattleState battle, Func<BattleState, PassiveKind, PassiveKind, int> pick,
+            ItemDefinition medicine = null, bool considerVoluntarySwitching = false)
         {
+            int voluntarySwitches = 0;
             for (int commands = 0; commands < 180 && !battle.IsOver; commands++)
             {
                 if (medicine != null && !battle.NeedsPlayerReplacement && battle.PlayerHp * 2 < battle.PlayerMaxHp &&
@@ -246,6 +247,14 @@ namespace Aevareth.Tests.EditMode
                 int move = battle.NeedsPlayerReplacement ? -1 : pick(battle, battle.PlayerMonster.Passive, battle.EnemyMonster.Passive);
                 if (move >= 0)
                 {
+                    int substitute = considerVoluntarySwitching ? BetterOriginMatchup(battle, move) : -1;
+                    if (substitute >= 0)
+                    {
+                        Assert.That(session.TrySwitchBattleMonster(battle, substitute, Guid.NewGuid().ToString("N"), battle.TurnNumber),
+                            Is.True, session.LastError);
+                        voluntarySwitches++;
+                        continue;
+                    }
                     Assert.That(session.TryUseBattleSkill(battle, move), Is.True, session.LastError);
                     continue;
                 }
@@ -257,15 +266,51 @@ namespace Aevareth.Tests.EditMode
                 else
                 {
                     Assert.That(session.TryBattleRetreat(battle), Is.True, session.LastError);
-                    return;
+                    return voluntarySwitches;
                 }
             }
             Assert.That(battle.IsOver, Is.True, $"Origin depth {session.Progress.Endless.Depth} stalled.");
+            return voluntarySwitches;
+        }
+
+        private static int BetterOriginMatchup(BattleState battle, int selectedMove)
+        {
+            if (battle.PreviewSkillDamage(selectedMove) >= (long)battle.EnemyHp + battle.EnemyShield) return -1;
+            int active = battle.ActivePlayerIndex;
+            int activeScore = Score(active);
+            return Enumerable.Range(0, battle.PlayerPartyCount).Where(battle.CanSwitchPlayer)
+                .Select(index => (Index: index, Score: Score(index)))
+                .Where(candidate => candidate.Score >= activeScore + 35)
+                .OrderByDescending(candidate => candidate.Score).Select(candidate => candidate.Index).DefaultIfEmpty(-1).First();
+
+            int Score(int index)
+            {
+                var companion = battle.GetPartyMember(index);
+                int attack = battle.GetPartySkills(index).Select((skill, slot) => (Skill: skill, Slot: slot))
+                    .Where(move => move.Skill.DealsDamage && battle.GetPartySkillUses(index, move.Slot) > 0)
+                    .Select(move => move.Skill.PowerPercent * Elements.EffectivenessPercent(move.Skill.Element, battle.EnemyElement) / 100)
+                    .DefaultIfEmpty(0).Max();
+                if (attack == 0) return int.MinValue / 2;
+                int incoming = Elements.EffectivenessPercent(battle.EnemyElement, companion.Definition.Element);
+                return attack - incoming + (int)((long)100 * companion.Hp / companion.MaxHp);
+            }
         }
 
         [TestCase(false)]
         [TestCase(true)]
-        public void MeasureConsecutiveOriginGatesFromARecoveredLevelCappedParty(bool buyMedicine)
+        public void MeasureConsecutiveOriginGatesFromARecoveredLevelCappedParty(bool buyMedicine) =>
+            MeasureConsecutiveOriginGates(buyMedicine, observed: false, considerVoluntarySwitching: false);
+
+        [TestCase(21, false, false)]
+        [TestCase(21, false, true)]
+        [TestCase(21, true, false)]
+        [TestCase(21, true, true)]
+        [TestCase(52, true, false)]
+        [TestCase(52, true, true)]
+        public void MeasureObservedOriginGatesWithMatchedSwitchPolicies(int firstDepth, bool buyMedicine, bool considerVoluntarySwitching) =>
+            MeasureConsecutiveOriginGates(buyMedicine, observed: true, considerVoluntarySwitching, firstDepth);
+
+        private static void MeasureConsecutiveOriginGates(bool buyMedicine, bool observed, bool considerVoluntarySwitching, int firstDepth = 21)
         {
             Assert.That(JourneySavePaths.IsTestSession, Is.True);
             var catalog = RealmAdventureCatalog.Load();
@@ -278,7 +323,7 @@ namespace Aevareth.Tests.EditMode
             var party = campaign.Last().EncounterPool.Where(monster => monster.Kind == MonsterKind.Wild && !monster.IsRetired).Take(4).ToArray();
             Assert.That(party, Has.Length.EqualTo(4));
             var roster = origin.EncounterPool.Concat(origin.PostgameRoster).Concat(party).Distinct().ToArray();
-            var pick = OriginVisibleMove();
+            var pick = OriginVisibleMove(observed);
             var enterGate = (Func<WorldSession, MapDefinition, MapNodeDefinition, MapDefinition, bool, bool>)typeof(WorldSession)
                 .GetMethod("TryUsePortal", BindingFlags.Instance | BindingFlags.NonPublic, null,
                     new[] { typeof(MapDefinition), typeof(MapNodeDefinition), typeof(MapDefinition), typeof(bool) }, null)
@@ -286,14 +331,14 @@ namespace Aevareth.Tests.EditMode
             string directory = Path.Combine(JourneySavePaths.DirectoryPath, "chain-" + Path.GetRandomFileName());
             Directory.CreateDirectory(directory);
             string path = Path.Combine(directory, "run.json");
-            const int seed = 43, firstDepth = 21, maxRuns = 5;
+            const int seed = 43, maxRuns = 5;
             DateTime time = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
             try
             {
                 WritePreparedOriginSave(path, campaign, party, firstDepth, MonsterGrowth.MaxLevel, seed);
                 var session = Open();
                 Assert.That(session.TryEnterWorld(origin), Is.True, session.LastError);
-                TestContext.WriteLine("depth,challenge,turns,won,coins,crystals,recovery_seconds,reopened_depth,medicine_cost,medicine_used");
+                TestContext.WriteLine("depth,challenge,turns,won,coins,crystals,recovery_seconds,reopened_depth,medicine_cost,medicine_used,voluntary_switches");
                 int clears = 0;
                 for (int depth = firstDepth; depth < firstDepth + maxRuns; depth++)
                 {
@@ -321,7 +366,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(session.TryResumeItemBattle(new[] { origin }, roster, party[0].Id), Is.True, session.LastError);
                     var battle = session.CreateBattle(party[0].Id, roster, seed);
                     Assert.That(Enumerable.Range(0, battle.EnemyTeamCount).Select(index => battle.GetEnemyTeamMember(index).MaxHp), Is.EqualTo(acceptedHp));
-                    FinishOriginChampion(session, battle, pick, medicine);
+                    int switches = FinishOriginChampion(session, battle, pick, medicine, considerVoluntarySwitching);
                     double recovery = 0;
                     int wonCoins = session.Progress.Coins - coins, wonCrystals = session.Progress.Crystals - crystals;
                     if (battle.Victory)
@@ -343,11 +388,12 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(session.Progress.Crystals, Is.EqualTo(crystals + wonCrystals));
                     int used = medicine != null ? stock - session.Progress.GetItemCount(medicine.Id) : 0;
                     TestContext.WriteLine(FormattableString.Invariant(
-                        $"{depth},{battle.Challenge},{battle.TurnNumber},{(battle.Victory ? 1 : 0)},{wonCoins},{wonCrystals},{recovery:F0},{session.Progress.Endless.Depth},{cost},{used}"));
+                        $"{depth},{battle.Challenge},{battle.TurnNumber},{(battle.Victory ? 1 : 0)},{wonCoins},{wonCrystals},{recovery:F0},{session.Progress.Endless.Depth},{cost},{used},{switches}"));
                     if (!battle.Victory) break;
                     Assert.That(session.Progress.Endless.CheckpointId, Is.EqualTo("arrival"));
                 }
-                Assert.That(clears, Is.GreaterThanOrEqualTo(1), "The measured depth-21 winner must exercise a full gate transition.");
+                if (!observed)
+                    Assert.That(clears, Is.GreaterThanOrEqualTo(1), "The measured depth-21 winner must exercise a full gate transition.");
             }
             finally { Directory.Delete(directory, true); }
 
