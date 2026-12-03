@@ -16,6 +16,25 @@ namespace Aevareth.Tests.PlayMode
     /// <summary>Opt-in camera previews of the Journal Story tab (set AEVARETH_JOURNAL_CAPTURE_DIR). Camera evidence, not device evidence.</summary>
     public sealed partial class AdventureFlowTests
     {
+        [UnityTest]
+        public IEnumerator HomeJournalShowsTheCurrentClearpaneMilestoneAndItsKitReward()
+        {
+            System.IO.File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion +
+                ",\"currentMapId\":\"clearpane-terraces\",\"storyFlags\":[\"campaign-legacy-access:clearpane-terraces\"]}");
+            yield return LoadScene(HomePath);
+            string saved = System.IO.File.ReadAllText(WorldPath);
+            yield return Click(FindButton("Realm Journal Button"));
+            var journal = SceneComponent<AdventureJournalView>();
+            Assert.That(journal.IsOpen, Is.True);
+            yield return Click(ActiveCommerceButton("Journal Side Quest Tab"));
+            var row = FindObject("CampaignObjective_clearpane-sparring-bond");
+            Assert.That(row.activeInHierarchy, Is.True);
+            var labels = row.GetComponentsInChildren<Text>().Select(label => label.text).ToArray();
+            Assert.That(labels, Does.Contain("Bond a Glissel and win the sparring match."));
+            Assert.That(labels, Does.Contain("Earn Field Recovery Kit"));
+            Assert.That(System.IO.File.ReadAllText(WorldPath), Is.EqualTo(saved));
+        }
+
         // Pointer input uses window coordinates, so the preview target is attached only while rendering.
         private static IEnumerator CaptureJournalCamera(Camera camera, Vector2Int size, string directory, string name)
         {

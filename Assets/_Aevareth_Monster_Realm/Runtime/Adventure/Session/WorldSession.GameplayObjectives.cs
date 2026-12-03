@@ -65,7 +65,7 @@ namespace Aevareth.Adventure
                 if (objective.Kind == GameplayObjectiveKind.Hidden && !completed) continue;
                 entries.Add(new GameplayObjectiveView(objective.Id, objective.Title, completed,
                     IsWorldUnlocked(map) && ObjectivePrerequisitesMet(objective, map.Id, Progress),
-                    objective.Kind != GameplayObjectiveKind.Main, ObjectiveLocation(map, objective)));
+                    objective.Kind != GameplayObjectiveKind.Main, ObjectiveLocation(map, objective), objective.RewardId));
             }
             var boss = CampaignBoss(map);
             if (boss != null)
@@ -154,9 +154,9 @@ namespace Aevareth.Adventure
 
     public readonly struct GameplayObjectiveView
     {
-        public readonly string Id, Title, LocationId;
+        public readonly string Id, Title, LocationId, RewardId;
         public readonly bool Completed, Available, Optional;
-        public GameplayObjectiveView(string id, string title, bool completed, bool available, bool optional, string locationId)
-        { Id = id; Title = title; Completed = completed; Available = available; Optional = optional; LocationId = locationId; }
+        public GameplayObjectiveView(string id, string title, bool completed, bool available, bool optional, string locationId, string rewardId = null)
+        { Id = id; Title = title; Completed = completed; Available = available; Optional = optional; LocationId = locationId; RewardId = rewardId; }
     }
 }

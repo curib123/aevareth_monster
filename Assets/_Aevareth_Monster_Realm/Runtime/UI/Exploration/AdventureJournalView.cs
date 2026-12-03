@@ -178,6 +178,7 @@ namespace Aevareth.UI
                         FinishRow(entry,entryTop+10);
                     }
                 }
+                if (_sideQuests) BuildCampaignMilestones(ref index);
                 bool tales=false;
                 foreach(var quest in _catalog.Quests)
                 {
@@ -228,6 +229,30 @@ namespace Aevareth.UI
             _list.sizeDelta=new Vector2(0,Mathf.Max(1,_rowTop));_panel.Ready();
             Canvas.ForceUpdateCanvases();_entries.StopMovement();_entries.verticalNormalizedPosition=_tabScroll[TabIndex];
             _building=false;_settlePasses=2;ReflowRows(true);
+        }
+
+        private void BuildCampaignMilestones(ref int index)
+        {
+            var map = _map ?? Array.Find(_catalog.Worlds, world => world != null && world.Id == _session.Progress.CurrentMapId);
+            foreach (var objective in _session.GetGameplayObjectives(map))
+            {
+                if (!objective.Optional || !objective.Available || string.IsNullOrEmpty(objective.RewardId)) continue;
+                var reward = _catalog.FindScenarioReward(objective.RewardId);
+                if (reward == null) continue;
+                var row = Row("CampaignObjective_" + objective.Id, index++, 1);
+                float top = 18;
+                RowText("Side Objective", row, objective.Title, ref top, 42, true);
+                foreach (var grant in reward.Items ?? Array.Empty<ItemGrant>())
+                {
+                    var item = _commerce?.FindItem(grant.ItemId);
+                    if (item != null)
+                    {
+                        string label = item.DisplayName + (grant.Count == 1 ? string.Empty : " ×" + grant.Count);
+                        RowText("Side Objective Reward", row, objective.Completed ? label + " earned" : "Earn " + label, ref top, 38);
+                    }
+                }
+                FinishRow(row, top + 18);
+            }
         }
 
         private void BuildScenarios(ref int index)

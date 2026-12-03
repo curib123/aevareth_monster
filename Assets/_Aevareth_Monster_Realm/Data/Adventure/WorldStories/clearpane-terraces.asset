@@ -20,7 +20,22 @@ MonoBehaviour:
   Scenarios: []
   ScenarioSpawns: []
   ScenarioEncounters: []
-  ScenarioRewards: []
+  ScenarioRewards:
+  - Id: clearpane-sparring-bond
+    PlayerExperience: 0
+    MonsterExperience: 0
+    Coins: 0
+    Crystals: 0
+    ExperienceMode: 1
+    Items:
+    - ItemId: field-recovery-kit
+      Count: 1
+    Flags: []
+    Achievements:
+    - clearpane-sparring-bond
+    WorldUnlocks: []
+    WorldCompletions: []
+    CaptureOpportunities: []
   ScenarioEndings: []
   GameplayProgressionVersion: 1
   GameplayObjectives:
@@ -138,3 +153,20 @@ MonoBehaviour:
       None: []
     PrerequisiteIds:
     - trail-trainer-002
+  - Id: clearpane-sparring-bond
+    Title: Bond a Glissel and win the sparring match.
+    RewardId: clearpane-sparring-bond
+    Kind: 1
+    Requirements:
+      All:
+      - Kind: 14
+        Key: glasswing
+        Value:
+        Amount: 0
+      - Kind: 16
+        Key: gameplay-trainer-003
+        Value:
+        Amount: 0
+      Any: []
+      None: []
+    PrerequisiteIds: []

@@ -59,6 +59,58 @@ namespace Aevareth.Tests.EditMode
                 "Displaying grandfathered completion must not invent achievements or rewards.");
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void ClearpaneSparringMilestoneNeedsBothProofsAndGrantsOneKit(bool battleFirst)
+        {
+            ValidationSession.RequireSafeStorage();
+            var scenario = RealmAdventureCatalog.Load();
+            var map = scenario.Worlds.Single(world => world.Id == "clearpane-terraces");
+            const string id = "clearpane-sparring-bond", claim = "scenario-reward:gameplay-objective/clearpane-terraces/" + id;
+            string directory = Path.Combine(Aevareth.Core.JourneySavePaths.DirectoryPath, "clearpane-" + Path.GetRandomFileName());
+            Directory.CreateDirectory(directory);
+            string path = Path.Combine(directory, "world.json");
+            try
+            {
+                File.WriteAllText(path, "{\"version\":" + WorldSession.CurrentSaveVersion +
+                    ",\"storyFlags\":[\"campaign-legacy-access:clearpane-terraces\"]}");
+                var starter = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/leafkit.asset");
+                var commerce = CommerceCatalog.Load();
+                WorldSession Open()
+                {
+                    var loaded = new WorldSession(path) { ExplorationContent = false };
+                    Assert.That(loaded.TryInitializeAdventure(scenario, commerce, starter.Id, new[] { starter }), Is.True, loaded.LastError);
+                    return loaded;
+                }
+
+                var session = Open();
+                Assert.That(session.TryEnterWorld(map), Is.True, session.LastError);
+                Assert.That(session.GetGameplayObjectives(map).Single(task => task.Id == id).Optional, Is.True);
+
+                void SetupProof(bool battle)
+                {
+                    if (battle) ProgressCommand(session.Progress, "RecordGameplayEncounterVictory", map.Id, "gameplay-trainer-003");
+                    else ProgressCommand(session.Progress, "RecordGameplayBattle", map.Id, "habitat-glasswing", "glasswing", true, true);
+                    Assert.That(session.TryEnterWorld(map), Is.True, session.LastError);
+                    session = Open();
+                }
+
+                SetupProof(battleFirst);
+                Assert.That(session.Progress.GetItemCount(ItemIds.FieldRecoveryKit), Is.Zero);
+                Assert.That(session.Progress.HasScenarioAchievement(id), Is.False);
+                SetupProof(!battleFirst);
+                Assert.That(session.Progress.HasScenarioAchievement(id), Is.True);
+                Assert.That(File.ReadAllText(path), Does.Contain("\"" + claim + "\""));
+                Assert.That(session.GetGameplayObjectives(map).Single(task => task.Id == id).Completed, Is.True);
+                Assert.That(session.Progress.GetItemCount(ItemIds.FieldRecoveryKit), Is.EqualTo(1));
+                Assert.That(session.IsWorldCompleted(map), Is.False);
+                SetupProof(true);
+                SetupProof(false);
+                Assert.That(session.Progress.GetItemCount(ItemIds.FieldRecoveryKit), Is.EqualTo(1));
+            }
+            finally { Directory.Delete(directory, true); }
+        }
+
         private static void ProgressCommand(WorldProgress progress, string method, params object[] args) =>
             typeof(WorldProgress).GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic).Invoke(progress, args);
 
