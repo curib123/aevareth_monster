@@ -18,6 +18,10 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator CatalogContactParticlesChangeTheProductionBattleCameraImage()
             => SampleCatalogContactCamera(null);
 
+        [UnityTest]
+        public IEnumerator FarSideCatalogContactParticlesChangeTheProductionBattleCameraImage()
+            => SampleCatalogContactCamera(null, enemyCaster: true);
+
 #if UNITY_EDITOR
         private static System.Collections.Generic.IEnumerable<string> AuditMapIds() =>
             Directory.GetFiles("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps", "*.asset")
@@ -31,7 +35,7 @@ namespace Aevareth.Tests.PlayMode
         }
 #endif
 
-        private IEnumerator SampleCatalogContactCamera(string mapId)
+        private IEnumerator SampleCatalogContactCamera(string mapId, bool enemyCaster = false)
         {
             if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
                 Assert.Ignore("Impact pixel visibility requires a graphics-enabled Unity test run.");
@@ -52,7 +56,7 @@ namespace Aevareth.Tests.PlayMode
 #endif
             if (!string.IsNullOrWhiteSpace(directory))
             {
-                directory = Path.GetFullPath(mapId == null ? Path.Combine(directory, "particle-visibility") : directory);
+                directory = Path.GetFullPath(mapId == null ? Path.Combine(directory, enemyCaster ? "far-particle-visibility" : "particle-visibility") : directory);
                 string assets = Path.GetFullPath(Application.dataPath).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
                 if ((directory.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar).StartsWith(assets, StringComparison.OrdinalIgnoreCase))
                     throw new InvalidOperationException("Particle visibility captures must remain outside Assets.");
@@ -114,7 +118,8 @@ namespace Aevareth.Tests.PlayMode
                 canvas.scaleFactor = Mathf.Sqrt(360f / scaler.referenceResolution.x * 640f / scaler.referenceResolution.y);
                 yield return null;
                 Canvas.ForceUpdateCanvases(); portrait?.ApplyLayout(); stage.ApplyResponsiveLayout(); Canvas.ForceUpdateCanvases();
-                var caster = FindImage("Player Back Art"); var receiver = FindImage("Enemy Front Art");
+                var caster = FindImage(enemyCaster ? "Enemy Front Art" : "Player Back Art");
+                var receiver = FindImage(enemyCaster ? "Player Back Art" : "Enemy Front Art");
                 if (mapId != null)
                 {
                     // Same-frame actor masks allow reviewers to measure how much visible fur, scales
@@ -149,7 +154,7 @@ namespace Aevareth.Tests.PlayMode
                         Vector2 to = self ? from : stage.HitPoint(receiver);
                         view.AuthoredSequence.ConfigureCasterMotion(skill.Kind == SkillKind.Direct ?
                             stage.DirectStrikeDisplacement(caster, receiver) : Vector2.zero,
-                            from - caster.rectTransform.anchoredPosition, false, stage.VisualTop(caster).y - from.y);
+                            from - caster.rectTransform.anchoredPosition, enemyCaster, stage.VisualTop(caster).y - from.y);
                         view.BeginCast(71, false);
                         view.Sample(from, to, view.ContactTime + .065f / view.Duration, false, false);
                         var score = view.AuthoredSequence;
