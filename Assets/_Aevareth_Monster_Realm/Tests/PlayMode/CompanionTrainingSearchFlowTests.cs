@@ -88,7 +88,7 @@ namespace Aevareth.Tests.PlayMode
             EventSystem.current.SetSelectedGameObject(finalSkill.gameObject);yield return null;yield return null;
             Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(finalSkill.gameObject));
             yield return PressEscape();
-            Assert.That(view.IsOpen,Is.False);
+            yield return WaitFor(() => !view.IsOpen);
             Assert.That(home.IsCollectionOpen,Is.False);
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(card.DetailsButton.gameObject));
             Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profile));

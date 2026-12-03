@@ -127,12 +127,13 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(CurrentVisibleUi<Text>("Gilded Hero Level").text,Is.EqualTo("Lv. 40"));
             Assert.That(CurrentVisibleUi<Text>("Gilded Hero Health").text,Does.StartWith("5/"));
             Assert.That(CurrentVisibleUi<Text>("Celestial Coin Balance").text,Is.EqualTo("137"),"The current visible wallet reflects the saved coins.");
-            Assert.That(Resources.FindObjectsOfTypeAll<Text>().Any(t=>t.gameObject.activeInHierarchy&&t.gameObject.scene==UnityEngine.SceneManagement.SceneManager.GetActiveScene()&&t.name=="Celestial Crystal Balance"),Is.False);
+            Assert.That(CurrentVisibleUi<Text>("Celestial Crystal Balance").text, Is.EqualTo(AppRoot.Instance.World.Progress.Crystals.ToString()));
             string worldBefore = File.ReadAllText(WorldPath), profileBefore = File.ReadAllText(ProfilePath);
             yield return Click(FindButton("Companion Nameplate"));yield return Click(FindButton("Monster Growth Tab"));
             Assert.That(Object.FindAnyObjectByType<MonsterCodexView>().IsDetailOpen, Is.True);
             yield return UiAuditRecorder.Capture("home-direct-training-open");
             yield return Click(FindButton("CodexDetailBack"));
+            yield return WaitFor(() => !SceneComponent<MonsterCodexView>().IsOpen, "Closing shared growth must finish its card transition.");
             Assert.That(hub.IsSanctuary, Is.False);
             Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(FindButton("Companion Nameplate").gameObject));
             yield return Click(FindButton("HomeButton"));
@@ -174,7 +175,7 @@ namespace Aevareth.Tests.PlayMode
                 component.GetType().FullName=="Aevareth.UI.CompanionTrainingView"),Is.False,
                 "The old training screen must not exist in Home.");
             yield return Click(FindButton("CodexDetailBack"));
-            Assert.That(codex.IsOpen,Is.False);
+            yield return WaitFor(() => !codex.IsOpen, "The shared detail must close after its card transition.");
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(button.gameObject));
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(world));
             Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
@@ -200,7 +201,7 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(FindButton("Monster Growth Tab"));
             Assert.That(view.IsDetailOpen,Is.True);
             yield return Click(FindButton("CodexDetailBack"));
-            Assert.That(view.IsOpen,Is.False);
+            yield return WaitFor(() => !view.IsOpen, "The shared detail must close after its card transition.");
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(focus.gameObject));
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(world));
             Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
@@ -226,7 +227,7 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(FindButton("Monster Growth Tab"));
             Assert.That(view.IsDetailOpen,Is.True);
             yield return Click(FindButton("CodexDetailBack"));
-            Assert.That(view.IsOpen,Is.False);Assert.That(collection.IsOpen,Is.True);
+            yield return WaitFor(() => !view.IsOpen, "The shared detail must close after its card transition.");Assert.That(collection.IsOpen,Is.True);
             Assert.That(train.interactable,Is.True);
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(train.gameObject));
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(world));

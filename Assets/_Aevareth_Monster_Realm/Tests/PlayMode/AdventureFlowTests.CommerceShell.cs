@@ -132,7 +132,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(backToggle.gameObject.activeInHierarchy,Is.False,"Shared canonical details hide the back-art toggle.");
             Assert.That(FindComponent<UnityEngine.UI.Image>("CodexMonsterArt").sprite,Is.SameAs(portrait));
             yield return Click(FindButton("CodexDetailBack"));
-            Assert.That(view.IsOpen,Is.False);
+            yield return WaitFor(() => !view.IsOpen, "The direct Home detail must close before opening the Codex.");
             Assert.That(UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject,Is.SameAs(homeTap.gameObject));
             yield return Click(FindButton("MonsterCodexButton"));
             yield return RevealCodexEntry("flampio");

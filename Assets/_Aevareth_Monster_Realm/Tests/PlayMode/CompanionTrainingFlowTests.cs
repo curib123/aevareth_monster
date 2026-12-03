@@ -107,7 +107,9 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(loaded.Progress.GetEquippedSkills(trainee)[2].Id,Is.EqualTo(skill.Id));Assert.That(loaded.Progress.GetEquippedSkills(trainee).Select(m=>m.Id).Distinct().Count(),Is.EqualTo(4));
             Assert.That(loaded.Progress.GetItemCount(ItemIds.LearnSkillItem), Is.Zero);
             Assert.That(loaded.Progress.ActiveMonsterId,Is.EqualTo(StarterId));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
-            yield return Press(Key.Escape);Assert.That(SceneComponent<MonsterCodexView>().IsOpen||home.IsCollectionOpen||collection.IsOpen,Is.False);
+            yield return Press(Key.Escape);
+            yield return WaitFor(() => !SceneComponent<MonsterCodexView>().IsOpen && !home.IsCollectionOpen && !collection.IsOpen,
+                "Closing shared growth must finish its card transition.");
             yield return WaitFor(()=>farm.enabled,"Closing direct Growth restores inline browsing.");Assert.That(Find<Button>("ExploreButton").interactable,Is.True);
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(TrainingButton(collection).gameObject));
             yield return OpenTrainingWithPointer(collection);yield return FocusAndClick(Find<Button>("Monster Allocate Offence"));loaded=new WorldSession(WorldPath);
