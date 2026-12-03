@@ -434,6 +434,13 @@ namespace Aevareth.Tests.EditMode
             MeasureConsecutiveOriginGates(buyMedicine: true, observed: true, considerVoluntarySwitching: false,
                 firstDepth, OriginTraining.Differentiated, mixedRoster: true, seed: seed, prepareSupport: true);
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void MeasureOriginPreparationWithAnEarnedSkillMemoryTome(bool buyTome) =>
+            MeasureConsecutiveOriginGates(buyMedicine: true, observed: true, considerVoluntarySwitching: false,
+                firstDepth: 21, training: OriginTraining.Differentiated, mixedRoster: true, prepareSupport: true,
+                skillMemoryTrial: buyTome);
+
         [Test]
         public void OriginChampionMasteryPersistsOneRewardAcrossDistinctWins() =>
             MeasureConsecutiveOriginGates(buyMedicine: true, observed: true, considerVoluntarySwitching: false,
@@ -441,7 +448,7 @@ namespace Aevareth.Tests.EditMode
 
         private static void MeasureConsecutiveOriginGates(bool buyMedicine, bool observed, bool considerVoluntarySwitching,
             int firstDepth = 21, OriginTraining training = OriginTraining.Balanced, bool mixedRoster = false, int seed = 43,
-            bool verifyMastery = false, bool prepareSupport = false)
+            bool verifyMastery = false, bool prepareSupport = false, bool? skillMemoryTrial = null)
         {
             Assert.That(JourneySavePaths.IsTestSession, Is.True);
             var catalog = RealmAdventureCatalog.Load();
@@ -481,6 +488,9 @@ namespace Aevareth.Tests.EditMode
                     new[] { "electric-lightning-strike", "electric-static-interference", "electric-faraday-lattice", "dragonic-scale-piston" },
                     new[] { "grass-rootbind-crush", "grass-thornbind", "grass-grovebark-bulwark", "fire-flarecaster-salvo" }
                 } : null;
+                const int trainingSlot = 1;
+                const string previousMove = "psychic-mindwave-ripple", preparedMove = "psychic-mindquake-dome";
+                if (skillMemoryTrial.HasValue) loadouts[0][trainingSlot] = previousMove;
                 WritePreparedOriginSave(path, campaign, party, firstDepth, MonsterGrowth.MaxLevel, seed, training, loadouts);
                 TestContext.WriteLine("ORIGIN_TRAINING plan=" + training + " roster=" +
                     string.Join(",", party.Select(monster => monster.Id)));
@@ -496,8 +506,26 @@ namespace Aevareth.Tests.EditMode
                 TestContext.WriteLine("depth,challenge,turns,won,coins,crystals,recovery_seconds,reopened_depth,medicine_cost,medicine_used,voluntary_switches");
                 int clears = 0;
                 var mastered = new HashSet<EndlessChallengeKind>();
+                bool boughtMemoryTome = false;
                 for (int depth = firstDepth; depth < firstDepth + maxRuns; depth++)
                 {
+                    if (skillMemoryTrial == true && depth == firstDepth + 1)
+                    {
+                        var item = commerce.FindItem(ItemIds.LearnSkillItem);
+                        Assert.That(item, Is.Not.Null);
+                        int earned = session.Progress.Coins;
+                        Assert.That(earned, Is.GreaterThanOrEqualTo(item.Price));
+                        Assert.That(session.Progress.GetItemCount(item.Id), Is.Zero);
+                        Assert.That(session.TryPurchaseItem(commerce, item.Id, 1, Guid.NewGuid().ToString("N")), Is.True, session.LastError);
+                        Assert.That(session.TryLearnSkill(party[0].Id, preparedMove, trainingSlot, previousMove,
+                            party[0].Id, roster, Guid.NewGuid().ToString("N")), Is.True, session.LastError);
+                        boughtMemoryTome = true;
+                        session = Open();
+                        Assert.That(session.Progress.Coins, Is.EqualTo(earned - item.Price));
+                        Assert.That(session.Progress.GetItemCount(item.Id), Is.Zero);
+                        Assert.That(session.Progress.GetEquippedSkills(party[0])[trainingSlot].Id, Is.EqualTo(preparedMove));
+                        TestContext.WriteLine($"ORIGIN_PREPARATION_SPEND depth={depth} coins_earned={earned} tome_cost={item.Price}");
+                    }
                     int cost = 0;
                     int stock = medicine != null ? session.Progress.GetItemCount(medicine.Id) : 0;
                     if (medicine != null && depth > firstDepth)
@@ -562,6 +590,8 @@ namespace Aevareth.Tests.EditMode
                 }
                 if (!observed)
                     Assert.That(clears, Is.GreaterThanOrEqualTo(1), "The measured depth-21 winner must exercise a full gate transition.");
+                if (skillMemoryTrial == true)
+                    Assert.That(boughtMemoryTome, Is.True, "The party must earn the training purchase from a real Champion victory.");
                 if (verifyMastery)
                     Assert.That(session.HasOriginChampionMastery, Is.True, "The chain must defeat all six distinct Origin Champion conditions.");
             }
