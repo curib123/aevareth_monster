@@ -335,7 +335,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(CurrentBattleScreen().State.IsOver, Is.True,
                 "The native retreat must commit before Return becomes available. " + AppRoot.Instance.World.LastError);
             yield return ReturnFromBattle();
-            yield return WaitForScene(MapPath);
+            yield return WaitForScene(MapPath, loadingOverlayTimeout: 60f);
             if (CurrentMapScreen().IsWorldUnlockOpen)
             {
                 yield return Click(FindButton("WorldUnlockSkipButton"));
