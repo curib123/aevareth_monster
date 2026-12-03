@@ -17,10 +17,17 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
         [UnityTest, Timeout(600000)]
-        public IEnumerator MythveilTrailChestIsReachableFromTheOldPassageAndRestoresFromTheAtlas()
+        public IEnumerator MythveilTrailChestIsReachableFromTheOldPassageAndRestoresFromTheAtlas() =>
+            CheckOptionalTrailChest("mythveil-gardens", false);
+
+        [UnityTest, Timeout(600000)]
+        public IEnumerator LateTrailChestIsReachableFromTheOldPassageAndRestoresFromTheAtlas(
+            [Values("emberfrost-rift", "prismtide-lagoon", "stormroot-wilds", "twinfold-confluence", "psionic-crystal-nexus")] string worldId) =>
+            CheckOptionalTrailChest(worldId, true);
+
+        private IEnumerator CheckOptionalTrailChest(string worldId, bool isolateTerrain)
         {
             ValidationSession.RequireSafeStorage();
-            const string worldId = "mythveil-gardens", chestId = "gameplay-chest-006";
             var earlier = RealmAdventureCatalog.Load().Worlds.TakeWhile(map => map.Id != worldId);
             string completions = string.Join(",", earlier.Select(map => "\"" + map.Id + "/" + map.CampaignCompletionNodeId + "\""));
             File.WriteAllText(WorldPath, "{\"version\":22,\"currentMapId\":\"" + worldId + "\",\"completedNodes\":[" + completions +
@@ -33,14 +40,41 @@ namespace Aevareth.Tests.PlayMode
             var world = AppRoot.Instance.World;
             var motor = course.GetComponentInChildren<PlatformerMotor>();
             var body = CampaignPlayerBody(motor);
-            var chest = screen.CurrentMap.Nodes.Single(node => node.Id == chestId);
-            var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(worldId, chestId));
-            yield return WaitFor(() => motor.Grounded && screen.CanProcessPlatformerStory, "The retained Mythveil passage must accept input.");
+            var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
+            var trail = course.transform.Find("Campaign Ground/Optional Trail");
+            Assert.That(trail, Is.Not.Null, worldId);
+            float trailStart = trail.GetComponentsInChildren<BoxCollider2D>().Min(floor => floor.bounds.min.x);
+            var target = screen.CurrentMap.Nodes.Where(node => node.Trigger == NodeTrigger.Treasure)
+                .Select(node => (Node: node, Point: points.FirstOrDefault(item => item.Matches(worldId, node.Id))))
+                .Where(site => site.Point != null && site.Point.GuidePosition.x >= trailStart)
+                .OrderBy(site => site.Point.GuidePosition.x).First();
+            var chest = target.Node;
+            var point = target.Point;
+            string chestId = chest.Id;
+            yield return WaitFor(() => motor.Grounded && screen.CanProcessPlatformerStory, "The retained passage must accept input.");
             float start = body.position.x;
             Assert.That(point.GuidePosition.x - start, Is.GreaterThan(15f));
             int before = world.Progress.Coins;
-            yield return WalkCourseIntoInteractionRange(course, point, 12f);
+            var presentation = course.GetComponent<PlatformerStoryPresentation>();
+            var automatic = points.Where(item => item.isActiveAndEnabled && !item.RequiresTap)
+                .Select(item => item.GetComponent<BoxCollider2D>()).Where(trigger => trigger != null && trigger.enabled).ToArray();
+            if (isolateTerrain)
+            {
+                // Measure the walk independently of fights in the approach. Restore every encounter before the real tap.
+                presentation.enabled = false;
+                foreach (var trigger in automatic) trigger.enabled = false;
+            }
+            try { yield return WalkCourseIntoInteractionRange(course, point, 12f); }
+            finally
+            {
+                if (isolateTerrain)
+                {
+                    foreach (var trigger in automatic) trigger.enabled = true;
+                    presentation.enabled = true;
+                }
+            }
             Assert.That(motor.Grounded, Is.True);
+            float tapX = body.position.x;
             Assert.That(world.Progress.CurrentMapId, Is.EqualTo(worldId));
             course.CourseCamera.GetComponent<PlatformerCamera>().SnapToTarget();
             yield return TapCoursePassage(course, point, touch: false);
@@ -61,6 +95,8 @@ namespace Aevareth.Tests.PlayMode
             var saved = new WorldSession(WorldPath).Progress;
             Assert.That(saved.GetCurrentNodeId(worldId), Is.EqualTo(chestId));
             Assert.That(saved.Coins, Is.EqualTo(awarded));
+            TestContext.WriteLine(System.FormattableString.Invariant(
+                $"OPTIONAL_TRAIL_WALK world={worldId} chest={chestId} start={start:F2} tap={tapX:F2} restored={CampaignPlayerBody(motor).position.x:F2} coins={awarded - before}"));
         }
 
         [UnityTest] public IEnumerator PhysicalChestArrivalAndRepeatedCollectionKeepTheOneTimeReward()

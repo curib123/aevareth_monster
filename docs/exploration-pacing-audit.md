@@ -106,8 +106,9 @@ Crown in 17 of 18 attempts and spent no coins in the shop.
 ## Remaining verification
 
 1. **Late course gameplay.** Six expansion trails meet the population curve, with saved ground and boundary verification.
-   Mythveil passed a physical walk, chest tap and Atlas checkpoint reopen. The other five expansion trails still need
-   physical interaction receipts. Eclipse's earlier expansion passed traversal, retreat and saved checkpoint verification.
+   All six passed native traversal, chest interaction and Atlas checkpoint reopen. The new Wild and Trainer sites still need
+   their own interaction and encounter restoration receipts. Eclipse's earlier expansion passed traversal, retreat and
+   saved checkpoint verification.
 2. **Objective variety.** Add route types only after confirming their Guide and encounter sockets. Keep each saved objective ID
    and check both fresh and already-started journeys through the changed sequence.
 3. **Origin pacing.** Measure representative prepared parties beyond depth 21, where the existing scale plateaus. Use the
@@ -135,9 +136,10 @@ Main objective chain. Direct3D 11 captured each arrival, passage and east stop a
 object IDs, and map and scene metadata were compared against `c1710a0d`. The native receipts, camera images and comparison
 live in `Logs/BetaContinuation-20261203/optional-trails-*`.
 
-The `mythveil-traversal` PlayMode batch used the existing passage checkpoint, walked more than 12 course units on the native
-motor to the new chest, and opened the normal reward card. The Atlas reopened the chest on the new ground and a second
-collection preserved the saved wallet. The case passed in 58.18 seconds, after Editor and test initialization.
+The `physical-optional-trails` PlayMode batch passed all six passage-to-chest walks. The motor traveled 20.74 course units in
+five courses and 26.21 in Emberfrost before the normal chest tap. The Atlas reopened each grounded chest checkpoint, and a
+second collection preserved each saved wallet. Mythveil used the live approach. The other five cases paused automatic
+encounters during the walk and restored them before the reward interaction.
 
 ## Eclipse west capacity preview
 

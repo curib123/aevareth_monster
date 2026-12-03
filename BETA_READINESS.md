@@ -48,9 +48,10 @@ The evidence below records the revision and environment for each check.
   The saved course, boundary, objective and campaign checks passed 73/73, and 18 portrait camera captures show the arrival,
   retained passage and new east boundary in each course. All 355 prior map locations and 6,258 scene object IDs were retained.
   The source audit passed 1,037 authored battles. [Measured course pacing](docs/exploration-pacing-audit.md)
-- Mythveil passed a native PlayMode journey from the old passage to the new chest using the platformer motor and the normal tap
-  control. The Atlas reopened the grounded chest checkpoint, and a repeat collection left the reward total intact. See
-  `Logs/BetaContinuation-20261203/mythveil-traversal/`.
+- All six trail courses passed native PlayMode walks from the old passage to a new chest using the platformer motor and the
+  normal tap control. Each Atlas reopen restored the grounded chest checkpoint, and a repeat collection preserved the wallet.
+  Five cases isolated the terrain walk from automatic encounters before restoring them for the tap. See
+  `Logs/BetaContinuation-20261203/physical-optional-trails/`.
 - Unity reran the November 30 failure list by exact name on `ba64b6b5`. Of the 302 names still present, 226 passed and 76
   failed, with zero skips or inconclusives. The other 113 names were absent from this selection. The
   [reproduced failure list](docs/reproduced-editmode-failures-20261203.txt) and the XML and failure messages in
