@@ -205,7 +205,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(playerPanel.LevelLabel.text,Does.Contain(battle.PlayerLevel.ToString()));
             Assert.That(playerPanel.HealthLabel.text,Does.Contain(battle.PlayerHp.ToString()));
             Assert.That(playerPanel.HealthFill.fillAmount,Is.EqualTo(battle.PlayerHp/(float)battle.PlayerMaxHp).Within(.001f));
-            Assert.That(playerPanel.ElementIcon.sprite.name,Is.EqualTo("element_"+Elements.DisplayName(battle.PlayerElement).ToLowerInvariant()));
+            Assert.That(playerPanel.ElementIcon.sprite.name,Is.EqualTo("element_"+Elements.AssetKey(battle.PlayerElement)));
             Assert.That(playerPanel.ElementIcon.sprite,Is.Not.SameAs(originalElement),"Switching from fire to grass must update the elemental icon.");
         }
 

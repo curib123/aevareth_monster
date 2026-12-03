@@ -54,7 +54,8 @@ namespace Aevareth.Tests.PlayMode
         {
             File.WriteAllText(WorldPath,"{\"version\":14,\"coins\":2000}");
             var catalog=CommerceCatalog.Load();var prisms=catalog.Items.Where(item=>item.IsPrism).ToArray();
-            Assert.That(prisms.Length,Is.EqualTo(10));var seed=new WorldSession(WorldPath);
+            Assert.That(prisms.Select(item => item.PrismElement), Is.EquivalentTo(Elements.All));
+            var seed=new WorldSession(WorldPath);
             foreach(var item in prisms)
             {
                 Assert.That(item.Icon,Is.Not.Null,item.Id);
@@ -87,7 +88,9 @@ namespace Aevareth.Tests.PlayMode
         {
             _keyboard=InputSystem.AddDevice<Keyboard>();yield return LoadScene(HomePath);var host=SceneComponent<CommerceHost>();string profile=File.ReadAllText(ProfilePath);
             var header=Object.FindObjectsByType<CelestialHeader>().Single();var avatar=header.GetComponentsInChildren<RawImage>().Single().GetComponentInParent<Button>();yield return Click(avatar);
-            Assert.That(host.IsOpen,Is.True);Assert.That(FindText("Saved Name").text,Is.EqualTo("Aelia"));Assert.That(FindText("First Bond Name").text.ToLowerInvariant(),Is.EqualTo("flampio"));
+            Assert.That(host.IsOpen,Is.True);Assert.That(FindText("Saved Name").text,Is.EqualTo("Aelia"));var firstBond = SceneComponent<HomeScreen>().MonsterCatalog.Single(monster => monster.Id == "flampio");
+            Assert.That(AppRoot.Instance.SavedProfile.StarterId, Is.EqualTo(firstBond.Id));
+            Assert.That(FindText("First Bond Name").text, Is.EqualTo(firstBond.DisplayName));
             yield return UiAuditRecorder.Capture("commerce-read-only-identity");yield return PressCollectionKey(Key.Escape);yield return null;Assert.That(host.IsOpen,Is.False);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(avatar.gameObject));
             host.OpenSettings();yield return null;Assert.That(host.IsOpen,Is.True);yield return Click(ActiveCommerceButton("How to Play"));Assert.That(Resources.FindObjectsOfTypeAll<Text>().Single(text=>text.gameObject.activeInHierarchy&&text.name=="Settings Title").text,Is.EqualTo("How to Play"));yield return PressCollectionKey(Key.Escape);yield return null;Assert.That(Resources.FindObjectsOfTypeAll<Text>().Single(text=>text.gameObject.activeInHierarchy&&text.name=="Settings Title").text,Is.EqualTo("Settings"));yield return PressCollectionKey(Key.Escape);yield return null;Assert.That(host.IsOpen,Is.False);Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }
@@ -188,7 +191,9 @@ namespace Aevareth.Tests.PlayMode
                 int count=item==heal?3:2;
                 Assert.That(modal.GetComponentsInChildren<Text>().Single(text=>text.name=="Owned Count").text,Is.EqualTo(count.ToString()));
                 var actions=modal.GetComponentsInChildren<Button>().Where(button=>button.IsInteractable()).ToArray();
-                Assert.That(actions.Select(button=>button.name),Is.EquivalentTo(new[]{"Close Inventory Item"}));
+                var expectedActions = item.IsPrism ? new[] { "Close Inventory Item" } :
+                    new[] { "Choose Item Target", "Close Inventory Item" };
+                Assert.That(actions.Select(button => button.name), Is.EquivalentTo(expectedActions));
                 Assert.That(modal.GetComponentsInChildren<Image>().Any(image=>image.name=="Detail Artwork"),Is.True);
                 yield return ClickToDismiss(ActiveCommerceButton("Close Inventory Item"));Assert.That(view.ActiveModal,Is.Null);
                 Assert.That(world.Progress.GetItemCount(item.Id),Is.EqualTo(count));

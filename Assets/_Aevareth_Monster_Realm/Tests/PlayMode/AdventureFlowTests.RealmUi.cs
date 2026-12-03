@@ -13,7 +13,7 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
-        [UnityTest] public IEnumerator RealmPrismMenuScrollsAllTenAndCancelLeavesBattleUnchanged()
+        [UnityTest] public IEnumerator RealmPrismMenuScrollsAllElementsAndCancelLeavesBattleUnchanged()
         {
             File.WriteAllText(WorldPath,"{\"version\":12,\"coins\":10000}");
             yield return OpenWildBattle(MapElement.Grass);var screen=CurrentBattleScreen();var world=AppRoot.Instance.World;
@@ -22,7 +22,7 @@ namespace Aevareth.Tests.PlayMode
             var view=SceneComponent<BattleItemView>();Assert.That(view.IsOpen,Is.True);
             var scroll=view.GetComponentsInChildren<ScrollRect>().Single(s=>s.name=="Battle Item Products");
             var products=scroll.content.GetComponentsInChildren<Button>();
-            Assert.That(products.Count(p=>p.name.StartsWith("BattleItem_prism-")),Is.EqualTo(10));
+            Assert.That(products.Count(p => p.name.StartsWith("BattleItem_prism-")), Is.EqualTo(Elements.All.Count));
             var catalog=CommerceCatalog.Load();
             foreach(var element in Elements.All)
             {
@@ -47,7 +47,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(selected.sprite,Is.SameAs(catalog.PrismFor(MapElement.Psychic).Icon));
             yield return UiAuditRecorder.Capture("realm-ten-prisms-psychic-selection");
             yield return Click(ActiveCommerceButton("Close Battle Items"));
-            Assert.That(view.IsOpen,Is.False);Assert.That(screen.State.TurnNumber,Is.EqualTo(turn));Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
+            yield return WaitFor(() => !view.IsOpen, "Closing items must return to the current battle.");Assert.That(screen.State.TurnNumber,Is.EqualTo(turn));Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
         }
         [UnityTest] public IEnumerator RealmPuzzleContinuesTheCanonChoiceAndCompletesOnce()
         {

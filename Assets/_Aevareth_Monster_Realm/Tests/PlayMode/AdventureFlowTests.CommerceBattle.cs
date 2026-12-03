@@ -23,14 +23,15 @@ namespace Aevareth.Tests.PlayMode
             var enemy=enemyPanel.ElementIcon;
             var player=playerPanel.ElementIcon;
             Assert.That(enemy.enabled&&player.enabled,Is.True);
-            Assert.That(enemy.sprite.name,Is.EqualTo("element_"+Elements.DisplayName(battle.State.EnemyElement).ToLowerInvariant()));
-            Assert.That(player.sprite.name,Is.EqualTo("element_"+Elements.DisplayName(battle.State.PlayerElement).ToLowerInvariant()));
+            Assert.That(enemy.sprite.name,Is.EqualTo("element_"+Elements.AssetKey(battle.State.EnemyElement)));
+            Assert.That(player.sprite.name,Is.EqualTo("element_"+Elements.AssetKey(battle.State.PlayerElement)));
             Assert.That(enemy.raycastTarget||player.raycastTarget,Is.False);
             Canvas.ForceUpdateCanvases();
             foreach(var pair in new[]{(prefix:"Enemy",panel:enemyPanel),(prefix:"Player",panel:playerPanel)})
             {
                 var plate=(RectTransform)pair.panel.transform;
-                Assert.That(pair.panel.ElementIcon.transform.IsChildOf(pair.panel.NameLabel.transform),Is.True,pair.prefix);
+                Assert.That(pair.panel.ElementIcon.transform.IsChildOf(pair.panel.transform), Is.True, pair.prefix);
+                Assert.That(pair.panel.ElementIcon.preserveAspect, Is.True, pair.prefix);
                 var corners=new Vector3[4];pair.panel.ElementIcon.rectTransform.GetWorldCorners(corners);
                 foreach(var corner in corners)
                 {
