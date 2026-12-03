@@ -805,7 +805,7 @@ namespace Aevareth.Tests.PlayMode
             foreach (var objective in story.GameplayObjectives.Where(item => item.Kind == GameplayObjectiveKind.Main &&
                 !world.Progress.HasGameplayObjective(map.Id, item.Id)))
             {
-                foreach (var condition in objective.Requirements.All)
+                foreach (var condition in objective.Requirements.All.Concat(objective.Requirements.Any.Take(1)))
                 {
                     if (condition.Kind == ScenarioConditionKind.DefeatedEncounter || condition.Kind == ScenarioConditionKind.ResolvedEncounter)
                     {
