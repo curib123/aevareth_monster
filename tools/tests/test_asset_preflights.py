@@ -126,7 +126,7 @@ class AssetPreflightTests(unittest.TestCase):
         directory = self.assets / "Art/Atlases/Monsters"
         path = directory / "batch-001.spriteatlas"
         source = "m_BuildTarget: Android\n"
-        for key, value in (("m_MaxTextureSize", 4096), ("m_TextureFormat", 49), ("m_TextureCompression", 1),
+        for key, value in (("m_MaxTextureSize", 4096), ("m_TextureFormat", 50), ("m_TextureCompression", 1),
                            ("m_CompressionQuality", 100), ("m_CrunchedCompression", 0), ("m_Overridden", 1)):
             source += f"      {key}: {value}\n"
         source += "    packingSettings:\n      generateMipMaps: 0\n  m_IsVariant: 0\n  m_MasterAtlas: {fileID: 0}\n    packables:\n"
