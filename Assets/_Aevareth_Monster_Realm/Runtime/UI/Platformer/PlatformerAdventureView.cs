@@ -198,7 +198,8 @@ namespace Aevareth.UI
             {
                 if (point == null || !point.Matches(worldId, locationId)) continue;
                 _controls?.CancelHeldInput();
-                bool checkpointArrival = _arrivalAtCheckpoint && !suppressArrivalInteraction && locationId == "arrival";
+                bool checkpointArrival = !suppressArrivalInteraction && locationId == "arrival" &&
+                    (_arrivalAtCheckpoint || _owner.PlatformerProgress?.HasCompleted(worldId, locationId) == true);
                 if (!(checkpointArrival ? point.RestoreCheckpoint() : point.RestoreEntry())) return false;
                 Physics2D.SyncTransforms();
                 if (suppressArrivalInteraction) point.SuppressReturnUntilExit(_controls != null ? _controls.PlayerBody : null);

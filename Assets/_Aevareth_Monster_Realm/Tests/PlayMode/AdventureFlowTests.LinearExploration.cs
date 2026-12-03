@@ -418,6 +418,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(world.Progress.GetCurrentNodeId(source.Id), Is.EqualTo("world-passage"));
             Assert.That(world.Progress.HasGameplayEncounterVictory(source.Id, "guardian"), Is.True);
             Assert.That(world.IsWorldCompleted(source), Is.True);
+            yield return SkipAdventureCinematic("first-visit-" + destination.Id);
             AssertPassageLanding(destinationCourse, destination, "arrival", firstEntry: true);
             Assert.That(new WorldSession(WorldPath).Progress.CurrentMapId, Is.EqualTo(destination.Id));
             Assert.That(world.IsWorldUnlocked(WorldMaps().Single(map => map.Id == "tideglass-coast")), Is.False);
@@ -599,6 +600,7 @@ namespace Aevareth.Tests.PlayMode
             yield return TapCoursePassage(course, point, touch: false);
             yield return WaitFor(() => screen.IsPlatformerOpen && screen.CurrentMap == destination &&
                 !screen.IsSelectingWorld, "Retry enters the destination after an interruption.", 90f);
+            yield return SkipAdventureCinematic("first-visit-" + destination.Id);
             AssertPassageLanding(ActiveCampaignCourse(), destination, "arrival", firstEntry: true);
         }
 
