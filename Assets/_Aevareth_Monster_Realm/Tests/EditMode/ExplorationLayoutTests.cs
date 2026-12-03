@@ -98,11 +98,15 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void AllTenElementalWorldsArePresentAndRetainTheOriginalFireCompanions()
+        public void PublishedAtlasCoversEveryElementAndRetainsTheOriginalFireCompanions()
         {
             MapDefinition[] worlds = AssetDatabase.FindAssets("t:MapDefinition", new[] { Maps.TrimEnd('/') })
                 .Select(guid => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
-            Assert.That(worlds.Select(world => world.Element), Is.EquivalentTo(Elements.All));
+            var atlas = RealmAdventureCatalog.Load().Worlds;
+            Assert.That(atlas, Is.EquivalentTo(worlds));
+            Assert.That(atlas.Count(world => !world.IsEndless), Is.EqualTo(GameBalance.CampaignChapterCount));
+            Assert.That(atlas.Count(world => world.IsEndless), Is.EqualTo(1));
+            Assert.That(atlas.Where(world => !world.IsEndless).Select(world => world.Element).Distinct(), Is.EquivalentTo(Elements.All));
             MapDefinition fire = AssetDatabase.LoadAssetAtPath<MapDefinition>(Maps + "emberfall-peaks.asset");
             Assert.That(fire, Is.Not.Null);
             Assert.That(fire.EncounterPool.Select(monster => monster.Id),

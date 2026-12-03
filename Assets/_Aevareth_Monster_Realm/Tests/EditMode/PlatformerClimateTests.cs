@@ -36,7 +36,8 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void EveryElementHasAGentleWeightedProfileWithinTheParticleBudget()
         {
-            Assert.That(PlatformerClimateAuthoring.Profiles.Keys, Is.EquivalentTo(PlatformerClimateAuthoring.Worlds.Select(w => w.Element)));
+            Assert.That(PlatformerClimateAuthoring.Profiles.Keys,
+                Is.EquivalentTo(PlatformerClimateAuthoring.Worlds.Select(world => world.Element).Distinct()));
             foreach (var profile in PlatformerClimateAuthoring.Profiles)
             {
                 Assert.That(profile.Value.Length, Is.InRange(2, 3), profile.Key);
