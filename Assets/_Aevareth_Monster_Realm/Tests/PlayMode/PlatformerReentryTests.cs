@@ -94,6 +94,7 @@ namespace Aevareth.Tests.PlayMode
         {
             var map = ScriptableObject.CreateInstance<MapDefinition>();
             var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
+            var starter = ScriptableObject.CreateInstance<MonsterDefinition>();
             var ownerObject = new GameObject("In-memory world", typeof(Canvas));
             ownerObject.SetActive(false);
             var course = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(
@@ -102,13 +103,24 @@ namespace Aevareth.Tests.PlayMode
             try
             {
                 monster.Id = "return-test-wild";
+                monster.MaxHp = 1;
+                monster.Element = MapElement.Grass;
+                monster.SkillProgression = new[] { "grass-leaf-dart" };
+                starter.Id = "return-test-starter";
+                starter.MaxHp = 100;
+                starter.Attack = 100;
+                starter.Element = MapElement.Grass;
+                starter.SkillProgression = new[] { "grass-leaf-dart" };
                 map.Id = "verdant-reach";
-                var wild = new MapNodeDefinition { Id = "wild-meadow", Trigger = NodeTrigger.Wild, WildPool = new[] { monster } };
+                var wild = new MapNodeDefinition { Id = "arrival", Trigger = NodeTrigger.Wild, WildPool = new[] { monster } };
                 map.Nodes = new[] { wild };
                 var session = new WorldSession();
                 session.SelectMap(map);
                 Assert.That(session.VisitNode(map, wild.Id, 1), Is.EqualTo(NodeVisitResult.Battle));
-                Assert.That(session.ResolveEncounter(true, false), Is.True);
+                var battle = session.CreateBattle(starter.Id, new[] { starter, monster }, 1);
+                Assert.That(session.TryBattleAttack(battle), Is.True, session.LastError);
+                Assert.That(battle.Victory, Is.True);
+                Assert.That(session.ResolveBattle(battle), Is.True, session.LastError);
                 var owner = ownerObject.AddComponent<WorldMapScreen>();
                 Set(owner, "_session", session); Set(owner, "_currentMap", map);
                 Set(owner, "_verdantCourse", course.GetComponent<PlatformerAdventureView>());
@@ -128,6 +140,7 @@ namespace Aevareth.Tests.PlayMode
             {
                 ownerObject.SetActive(false);
                 Object.Destroy(course); Object.Destroy(ownerObject); Object.Destroy(monster); Object.Destroy(map);
+                Object.Destroy(starter);
             }
             yield return null;
         }
