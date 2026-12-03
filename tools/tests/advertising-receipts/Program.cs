@@ -41,7 +41,7 @@ internal static class Program
     private static void Run(string name, Action action)
     {
         try { action(); Console.WriteLine("PASS " + name); }
-        catch (Exception exception) { _failed++; Console.Error.WriteLine("FAIL " + name + ": " + exception.Message); }
+        catch (Exception exception) { _failed++; Console.Error.WriteLine("FAIL " + name + ": " + exception); }
     }
     private static void Check(bool condition, string message)
     { _assertions++; if (!condition) throw new InvalidOperationException(message); }

@@ -144,6 +144,10 @@ own result and elapsed time. `--jobs 1` runs the same checks serially for compar
 separate build directories, temporary test documents are scoped by each harness, and the authored-data
 commands run in read-only mode. A failed check leaves the other checks running and gives the command a failing exit status.
 
+On Windows, when application control prevents execution of generated .NET launchers, use the installed .NET 8 host directly.
+The Unity Editor's `Editor/Data/DotNetSdk` directory can supply the SDK and `AndroidPlayer/OpenJDK/bin` can supply Java.
+Put those directories on the session's `PATH` and set `$env:UseAppHost = 'false'` before starting the Python runner.
+
 The four Python/JVM checks took a median 6.16 seconds serial and 2.64 seconds with three workers over
 three matched local runs on Windows (Python 3.12.6, JDK 17, warm project files, concurrent Editor activity).
 Those timings cover the Java picker, skill generation, campaign data and asset preflight fixtures. The
