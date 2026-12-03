@@ -37,6 +37,13 @@ The evidence below records the revision and environment for each check.
 
 ### December 3 continuation receipts
 
+- Unity reran the November 30 failure list by exact name on `ba64b6b5`. Of the 302 names still present, 226 passed and 76
+  failed, with zero skips or inconclusives. The other 113 names were absent from this selection. The
+  [reproduced failure list](docs/reproduced-editmode-failures-20261203.txt) and the XML and failure messages in
+  `Logs/BetaContinuation-20261203/known-edit-cases/` support triage. The last complete unfiltered receipt remains the one above.
+- The training panel now shows the levels that actually award training points. Evolution presentation uses the configured form
+  thresholds independently. The change passed all 45 focused EditMode cases for the Growth and Training panels and the production
+  progression rules. See `Logs/BetaContinuation-20261203/training-milestones/`.
 - The level-100 growth-food change passed 107/107 focused native EditMode cases for item consumption, form persistence and
   companion progression. The gameplay and save source checks also passed. The new test covers both remaining forms of a capped
   capture, failed write recovery, repeat submission and reopening the evolution reveal. See
