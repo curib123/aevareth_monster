@@ -84,8 +84,9 @@ namespace Aevareth.Tests.EditMode
         [Test] public void DefaultsDefineTheSevenNewItemsAsValidDistinctProducts()
         {
             Assert.That(_catalog.IsValid, Is.True);
-            Assert.That(_catalog.Items.Count(item => !item.IsPrism), Is.EqualTo(21),
-                "Fourteen battle consumables and seven field items ship in defaults.");
+            Assert.That(_catalog.Items.Count(item => !item.IsPrism), Is.EqualTo(22),
+                "Fourteen battle consumables and eight field items ship in defaults.");
+            Assert.That(Item(ItemIds.FieldRecoveryKit).Effect, Is.EqualTo(ItemEffect.FullRecovery));
             Assert.That(_catalog.Items.Where(item => item.IsPrism).Select(item => item.PrismElement),
                 Is.EquivalentTo(Elements.All), "Every supported element has exactly one default Prism.");
             foreach (string id in NewIds) Assert.That(Item(id)?.IsValid, Is.True, id);
@@ -129,7 +130,9 @@ namespace Aevareth.Tests.EditMode
             var icons = new System.Collections.Generic.HashSet<Sprite>();
             foreach (var item in saved.Items.Where(item => !item.IsPrism)) { Assert.That(item.Icon, Is.Not.Null, item.Id); icons.Add(item.Icon); }
             Assert.That(icons.Count, Is.EqualTo(saved.Items.Count(item => !item.IsPrism)), "Every shop item outside the Prisms has its own icon.");
-            Assert.That(icons.Count, Is.GreaterThanOrEqualTo(21), "The Wayfarer foods, Ticket, Tome and Seed keep their own icons.");
+            Assert.That(saved.FindItem(ItemIds.FieldRecoveryKit).Icon,
+                Is.SameAs(AssetDatabase.LoadAssetAtPath<Sprite>(ItemArt + ItemIds.FieldRecoveryKit + ".png")));
+            Assert.That(icons.Count, Is.GreaterThanOrEqualTo(22), "The Wayfarer foods, Ticket, Tome and Seed keep their own icons.");
             var training = saved.FindItem(ItemIds.LearnSkillItem);
             Assert.That(training.DisplayName, Is.EqualTo("Skill Memory Tome"));
             Assert.That(training.Price, Is.EqualTo(Item(ItemIds.LearnSkillItem).Price));

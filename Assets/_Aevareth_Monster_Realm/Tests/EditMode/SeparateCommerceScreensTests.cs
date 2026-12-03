@@ -50,7 +50,7 @@ namespace Aevareth.Tests.EditMode
                 {
                     inventory.SelectItem(item);
                     var use = sheet.Find("Choose Item Target").GetComponent<Button>();
-                    bool canChooseTarget = WorldSession.IsMonsterItem(item.Id) || item.Effect is ItemEffect.Heal or ItemEffect.Revive or ItemEffect.RestoreSkills;
+                    bool canChooseTarget = WorldSession.IsMonsterItem(item.Id) || item.Effect is ItemEffect.Heal or ItemEffect.Revive or ItemEffect.RestoreSkills or ItemEffect.FullRecovery;
                     Assert.That(use.gameObject.activeSelf, Is.EqualTo(canChooseTarget), item.Id);
                     use.onClick.Invoke();
                     Assert.That(targetPanel.activeSelf, Is.EqualTo(canChooseTarget), item.Id);

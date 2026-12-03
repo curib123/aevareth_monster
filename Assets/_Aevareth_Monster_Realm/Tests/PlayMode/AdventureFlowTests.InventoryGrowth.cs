@@ -16,14 +16,18 @@ namespace Aevareth.Tests.PlayMode
         {
             SeedHomeTutorial(HomeTutorialStatus.Completed);
             File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion +
-                ",\"inventory\":[{\"itemId\":\"vital-draught\",\"count\":1},{\"itemId\":\"revival-potion\",\"count\":1}]," +
+                ",\"inventory\":[{\"itemId\":\"vital-draught\",\"count\":1},{\"itemId\":\"revival-potion\",\"count\":1}," +
+                "{\"itemId\":\"field-recovery-kit\",\"count\":1}]," +
                 "\"capturedMonsterIds\":[\"leafkit\",\"aquafin\"],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":0},{\"monsterId\":\"aquafin\",\"hp\":1}]}");
             yield return LoadScene(HomePath);
             var home = SceneComponent<HomeScreen>(); var host = SceneComponent<CommerceHost>(); var world = AppRoot.Instance.World;
             host.OpenInventory(); yield return null;
-            foreach (var pair in new[] { (item: "vital-draught", id: "aquafin"), (item: "revival-potion", id: "leafkit") })
+            foreach (var pair in new[] { (item: "vital-draught", id: "aquafin"), (item: "revival-potion", id: "leafkit"),
+                (item: ItemIds.FieldRecoveryKit, id: "aquafin") })
             {
                 yield return Click(ActiveCommerceButton("CommerceItem_" + pair.item));
+                if (pair.item == ItemIds.FieldRecoveryKit)
+                    yield return CaptureHome("Logs/GodMonQuality/RecoveryKit", "field-recovery-kit-detail");
                 yield return Click(ActiveCommerceButton("Choose Item Target"));
                 var row = FindButton("Inventory Item Target " + pair.id, false);
                 var monster = System.Array.Find(home.MonsterCatalog, item => item.Id == pair.id);

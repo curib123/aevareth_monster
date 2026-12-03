@@ -53,6 +53,9 @@ namespace Aevareth.Tests.EditMode
                             Assert.That(item.Description,Does.Contain("uses of every skill"),item.Id);
                             Assert.That(item.Description,Does.Contain("living monster"),item.Id);
                             Assert.That(item.Description,Does.Contain(item.Percent>=100?"Fully restore":"Restore half"),item.Id);break;
+                        case ItemEffect.FullRecovery:
+                            Assert.That(item.Description, Does.Contain("Revive").And.Contain("fully restore").And.
+                                Contain("HP and skill uses").And.Contain("outside battle"), item.Id); break;
                         case ItemEffect.Cleanse:
                             Assert.That(item.Description,Does.Contain("Poison, Weaken and Sunder"),item.Id);
                             Assert.That(item.Description,Does.Contain("battle"),item.Id);break;

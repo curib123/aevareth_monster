@@ -54,6 +54,7 @@ namespace Aevareth.Tests.EditMode
                 (ItemIds.RevivalPotion, ItemEffect.Revive),
                 (ItemIds.SkillRenewalTonic, ItemEffect.RestoreSkills),
                 (ItemIds.SkillRenewalElixir, ItemEffect.RestoreSkills),
+                (ItemIds.FieldRecoveryKit, ItemEffect.FullRecovery),
                 (ItemIds.PurifyingDraught, ItemEffect.Cleanse),
                 (ItemIds.AegisTonic, ItemEffect.Shield),
                 (ItemIds.AegisElixir, ItemEffect.Shield),
@@ -70,7 +71,7 @@ namespace Aevareth.Tests.EditMode
             {
                 Assert.That(catalog, Is.Not.Null, label);
                 Assert.That(catalog.IsValid, Is.True, label);
-                Assert.That(catalog.Items.Count, Is.EqualTo(40), label);
+                Assert.That(catalog.Items.Count, Is.EqualTo(expected.Length), label);
                 Assert.That(catalog.Items.Select(item => item.Id), Is.EquivalentTo(expected), label);
                 foreach (var element in Elements.All)
                 {

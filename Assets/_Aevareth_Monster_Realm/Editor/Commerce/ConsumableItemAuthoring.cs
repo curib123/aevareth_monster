@@ -60,6 +60,28 @@ namespace Aevareth.Editor
             Debug.Log("Authored the new consumables and their icons in the commerce catalog.");
         }
 
+        [MenuItem("Tools/Aevareth/Commerce/Bind Field Recovery Kit Icon")]
+        public static void BindFieldRecoveryKitIcon()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            CommerceShellBuilder.Guard(allowScopedSession: true);
+            var catalog = AssetDatabase.LoadAssetAtPath<CommerceCatalog>(CatalogPath);
+            if (catalog == null || !catalog.IsValid)
+                throw new InvalidOperationException("The commerce catalog must be valid before binding the recovery kit.");
+            var kit = catalog.FindItem(ItemIds.FieldRecoveryKit);
+            var revival = catalog.FindItem(ItemIds.RevivalPotion);
+            if (kit == null || revival?.Icon == null)
+                throw new InvalidOperationException("The existing recovery kit and revival potion are required.");
+            string iconPath = ItemArtRoot + ItemIds.FieldRecoveryKit + ".png";
+            if (kit.Icon != null && kit.Icon != revival.Icon) return;
+            MatchExistingIconImport(iconPath, AssetDatabase.GetAssetPath(revival.Icon));
+            var icon = AssetDatabase.LoadAssetAtPath<Sprite>(iconPath);
+            if (icon == null) throw new InvalidOperationException("Could not import the recovery kit as a sprite.");
+            kit.Icon = icon;
+            EditorUtility.SetDirty(catalog);
+            AssetDatabase.SaveAssetIfDirty(catalog);
+        }
+
         /// <summary>Batch entry: -executeMethod Aevareth.Editor.ConsumableItemAuthoring.AuthorBatch</summary>
         public static void AuthorBatch() => Author();
 

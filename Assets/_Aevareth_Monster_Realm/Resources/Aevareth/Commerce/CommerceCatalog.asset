@@ -296,7 +296,7 @@ MonoBehaviour:
     Effect: 12
     Percent: 100
     DurationTurns: 0
-    Icon: {fileID: 21300000, guid: 85acc403ab10b0f4293f5836807e9150, type: 3}
+    Icon: {fileID: 21300000, guid: 23ff91f46ea836340808db8c81e4734e, type: 3}
     IsPrism: 0
     PrismElement: 0
   - Id: learn-skill-item
