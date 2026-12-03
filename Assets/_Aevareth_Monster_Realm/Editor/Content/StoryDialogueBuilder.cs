@@ -157,7 +157,22 @@ namespace Aevareth.Editor
                 if (EditorSceneManager.GetSceneAt(i).isDirty) throw new InvalidOperationException("Do not replace a modified loaded scene.");
         }
 
-        private static StoryDialogueCatalog AuthorCatalog()
+        [MenuItem("Tools/Aevareth/Story/Add Missing Catalog Conversations")]
+        public static void AuthorMissingConversations()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !Aevareth.Core.JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Add conversations in a closed batch Editor with an explicit AEVARETH_TEST_SESSION.");
+            var existing = AssetDatabase.LoadAssetAtPath<StoryDialogueCatalog>(Ui + "StoryDialogueCatalog.asset");
+            if (existing == null || EditorUtility.IsDirty(existing))
+                throw new InvalidOperationException("The saved dialogue catalog is required. Preserve unsaved dialogue edits.");
+            int before = existing.Conversations.Length;
+            var catalog = AuthorCatalog(authorTutorial: false);
+            AssetDatabase.SaveAssetIfDirty(catalog);
+            Debug.Log("DIALOGUE_CATALOG_ADDED conversations=" + (catalog.Conversations.Length - before));
+        }
+
+        private static StoryDialogueCatalog AuthorCatalog(bool authorTutorial = true)
         {
             string path = Ui + "StoryDialogueCatalog.asset";
             var catalog = AssetDatabase.LoadAssetAtPath<StoryDialogueCatalog>(path);
@@ -199,7 +214,7 @@ namespace Aevareth.Editor
             catalog.Conversations = conversations.OrderBy(c => c.Key, StringComparer.Ordinal).ToArray();
             catalog.Characters = characters.Values.OrderBy(c => c.Name, StringComparer.Ordinal).ToArray();
             EditorUtility.SetDirty(catalog);
-            AuthorPlatformerTutorialInstructions();
+            if (authorTutorial) AuthorPlatformerTutorialInstructions();
             return catalog;
         }
 

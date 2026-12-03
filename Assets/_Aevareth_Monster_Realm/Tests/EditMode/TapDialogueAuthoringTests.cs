@@ -19,11 +19,15 @@ namespace Aevareth.Tests.EditMode
             Assert.That(view, Is.Not.Null);
             Assert.That(prefab.GetComponent<Canvas>(), Is.Not.Null);
             Assert.That(prefab.transform.localScale, Is.EqualTo(Vector3.one), "The reusable overlay must remain visible when nested in an existing canvas.");
-            // The only button is the optional, hidden tutorial Skip action bound to StoryDialogueView.
-            var skip = (Button)new UnityEditor.SerializedObject(view).FindProperty("_skipButton").objectReferenceValue;
+            var fields = new SerializedObject(view);
+            var skip = (Button)fields.FindProperty("_skipButton").objectReferenceValue;
             Assert.That(skip, Is.Not.Null, "The tutorial skip action is authored and bound.");
             Assert.That(skip.gameObject.activeSelf, Is.False, "The skip action stays hidden unless a tutorial asks for it.");
-            Assert.That(prefab.GetComponentsInChildren<Button>(true), Is.EquivalentTo(new[] { skip }), "Dialogue has one whole-screen gesture target, without obsolete buttons.");
+            var actions = fields.FindProperty("_investigationActions");
+            Assert.That(actions.arraySize, Is.EqualTo(2));
+            var choices = Enumerable.Range(0, actions.arraySize).Select(i => (Button)actions.GetArrayElementAtIndex(i).objectReferenceValue).ToArray();
+            Assert.That(choices.All(button => button != null && !button.gameObject.activeSelf), Is.True);
+            Assert.That(prefab.GetComponentsInChildren<Button>(true), Is.EquivalentTo(choices.Append(skip)));
             var backdrop = prefab.transform.Find("Dialogue Backdrop Blur");
             Assert.That(backdrop, Is.Not.Null, "Dialogue needs an authored soft-focus backdrop behind its panel and portrait.");
             Assert.That(backdrop.GetSiblingIndex(), Is.Zero);
@@ -31,7 +35,6 @@ namespace Aevareth.Tests.EditMode
             var capture = backdrop.GetComponent<RawImage>();
             Assert.That(capture, Is.Not.Null); Assert.That(capture.raycastTarget, Is.False);
             Assert.That(backdrop.Find("Dialogue Backdrop Shade")?.GetComponent<Image>(), Is.Not.Null);
-            var fields = new SerializedObject(view);
             Assert.That(fields.FindProperty("_backdropFade").objectReferenceValue, Is.SameAs(backdrop.GetComponent<CanvasGroup>()));
             Assert.That(fields.FindProperty("_backdrop").objectReferenceValue, Is.SameAs(capture));
             var captureFade = prefab.GetComponent<CanvasGroup>();

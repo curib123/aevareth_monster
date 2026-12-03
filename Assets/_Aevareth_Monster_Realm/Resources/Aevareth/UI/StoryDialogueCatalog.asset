@@ -18143,216 +18143,261 @@ MonoBehaviour:
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Psychic monsters respond to stillness. Travelers say a Divine presence can be felt here before it can be seen.'
+      Expression: 
+      Text: Psychic monsters respond to stillness. Travelers say a Divine presence
+        can be felt here before it can be seen.
   - Key: godmon/chapter/cedarheart-grove
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Wood companions change as they grow. Watch for unfamiliar forms among the old trees.'
+      Expression: 
+      Text: Wood companions change as they grow. Watch for unfamiliar forms among
+        the old trees.
   - Key: godmon/chapter/clearpane-terraces
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Glass ledges reflect the passages above them. Some reflections show traces of the Divine that first shaped this place.'
+      Expression: 
+      Text: Glass ledges reflect the passages above them. Some reflections show traces
+        of the Divine that first shaped this place.
   - Key: godmon/chapter/dawnspire-sanctuary
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Light falls on shrines built for the Divine. Their guardians prize companions that stand together in battle.'
+      Expression: 
+      Text: Light falls on shrines built for the Divine. Their guardians prize companions
+        that stand together in battle.
   - Key: godmon/chapter/dragonspire-aerie
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'The cliffs hold old Dragonic roosts. Their carvings show the earliest passages joining the elemental realms.'
+      Expression: 
+      Text: The cliffs hold old Dragonic roosts. Their carvings show the earliest
+        passages joining the elemental realms.
   - Key: godmon/chapter/eclipse-eternum
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Light and Dark meet beneath the eclipse. Finish this last challenge and the passage to Origin Realm can open.'
+      Expression: 
+      Text: Light and Dark meet beneath the eclipse. Finish this last challenge and
+        the passage to Origin Realm can open.
   - Key: godmon/chapter/emberfall-peaks
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Fire monsters thrive along the hot ridges. Keep a companion ready to take over if the heat wears your lead down.'
+      Expression: 
+      Text: Fire monsters thrive along the hot ridges. Keep a companion ready to
+        take over if the heat wears your lead down.
   - Key: godmon/chapter/emberfrost-rift
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Fire and Ice meet along a single rift. The monsters here have made both forces part of their lives.'
+      Expression: 
+      Text: Fire and Ice meet along a single rift. The monsters here have made both
+        forces part of their lives.
   - Key: godmon/chapter/frostveil-expanse
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Ice keeps the prints of the monsters that roam here. Train your companions and prepare for long, cold fights.'
+      Expression: 
+      Text: Ice keeps the prints of the monsters that roam here. Train your companions
+        and prepare for long, cold fights.
   - Key: godmon/chapter/mythveil-gardens
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'The gardens hold memories of the gods. Ancient murals show elements gathering around the same portal.'
+      Expression: 
+      Text: The gardens hold memories of the gods. Ancient murals show elements gathering
+        around the same portal.
   - Key: godmon/chapter/neonvault-sanctum
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Tech monsters patrol the old conduits. Their builders studied Divine power to learn how the passages once worked.'
+      Expression: 
+      Text: Tech monsters patrol the old conduits. Their builders studied Divine
+        power to learn how the passages once worked.
   - Key: godmon/chapter/prismtide-lagoon
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Crystal catches the lagoon tide in bands of color. Look for companions shaped by both forces.'
+      Expression: 
+      Text: Crystal catches the lagoon tide in bands of color. Look for companions
+        shaped by both forces.
   - Key: godmon/chapter/psionic-crystal-nexus
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'The Nexus carries a pulse from every realm. Its crystal paths lead to the final convergence at Eclipse Eternum.'
+      Expression: 
+      Text: The Nexus carries a pulse from every realm. Its crystal paths lead to
+        the final convergence at Eclipse Eternum.
   - Key: godmon/chapter/sapphire-spires
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'The crystal spires hum when monsters gather. In the deepest notes, the people here hear echoes of the gods.'
+      Expression: 
+      Text: The crystal spires hum when monsters gather. In the deepest notes, the
+        people here hear echoes of the gods.
   - Key: godmon/chapter/steelcrest-citadel
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Metal monsters guard the foundries. A well-trained team with different skills can outlast even their toughest defenses.'
+      Expression: 
+      Text: Metal monsters guard the foundries. A well-trained team with different
+        skills can outlast even their toughest defenses.
   - Key: godmon/chapter/stormforge-reach
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Lightning travels between the towers. The monsters here have learned to turn those sudden surges into attacks.'
+      Expression: 
+      Text: Lightning travels between the towers. The monsters here have learned
+        to turn those sudden surges into attacks.
   - Key: godmon/chapter/stormroot-wilds
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Storms feed the trees here, and the roots carry the charge. Choose a team ready for more than one element.'
+      Expression: 
+      Text: Storms feed the trees here, and the roots carry the charge. Choose a
+        team ready for more than one element.
   - Key: godmon/chapter/terra-crown-badlands
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Wild companions roam the old stone terraces. Bring different elements to see which attacks work best against Land monsters.'
+      Expression: 
+      Text: Wild companions roam the old stone terraces. Bring different elements
+        to see which attacks work best against Land monsters.
   - Key: godmon/chapter/tideglass-coast
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'The tide leaves pools where Water companions gather. The sea once carried their calls across the open passage.'
+      Expression: 
+      Text: The tide leaves pools where Water companions gather. The sea once carried
+        their calls across the open passage.
   - Key: godmon/chapter/twinfold-confluence
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Two currents cross here and continue onward. The nearer you come to their source, the stronger the convergence grows.'
+      Expression: 
+      Text: Two currents cross here and continue onward. The nearer you come to their
+        source, the stronger the convergence grows.
   - Key: godmon/chapter/umbral-hollow
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Dark monsters move through the caverns after dusk. Listen closely and you may hear signs of something older.'
+      Expression: 
+      Text: Dark monsters move through the caverns after dusk. Listen closely and
+        you may hear signs of something older.
   - Key: godmon/chapter/venomfen-marsh
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Poison monsters favor the still pools. Fights here reward skills that let your companions keep going through a long battle.'
+      Expression: 
+      Text: Poison monsters favor the still pools. Fights here reward skills that
+        let your companions keep going through a long battle.
   - Key: godmon/chapter/verdant-reach
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'The first roots of Aevareth took hold here. Get to know its Wild companions before you follow the awakened passages.'
+      Expression: 
+      Text: The first roots of Aevareth took hold here. Get to know its Wild companions
+        before you follow the awakened passages.
   - Key: godmon/chapter/zephyr-heights
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Air monsters make their homes on the high ledges. Explore the heights, and choose skills that suit the opponents you meet.'
+      Expression: 
+      Text: Air monsters make their homes on the high ledges. Explore the heights,
+        and choose skills that suit the opponents you meet.
   - Key: godmon/guide/endless-atlas
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Use the Adventure Atlas to revisit any open realm. Select a world to see its local challenges and travel options.'
+      Expression: 
+      Text: Use the Adventure Atlas to revisit any open realm. Select a world to
+        see its local challenges and travel options.
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Select Origin Realm in the Atlas to return to Campaign. Your companions, items, and progress in both adventures stay with you.'
+      Expression: 
+      Text: Select Origin Realm in the Atlas to return to Campaign. Your companions,
+        items, and progress in both adventures stay with you.
   - Key: godmon/guide/endless-champion
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Defeat the Champion, then use the Convergence Gate to advance the depth. Deeper challenges raise the difficulty and bring new discoveries.'
+      Expression: 
+      Text: Defeat the Champion, then use the Convergence Gate to advance the depth.
+        Deeper challenges raise the difficulty and bring new discoveries.
   - Key: godmon/guide/endless-trail
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'The awakened passages run both ways. Revisit the realms to meet different Wild forms, repeat their challenges, and look for new Divine discoveries.'
+      Expression: 
+      Text: The awakened passages run both ways. Revisit the realms to meet different
+        Wild forms, repeat their challenges, and look for new Divine discoveries.
   - Key: godmon/guide/endless-trainer
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Trainers and bosses can be faced again as Endless challenges renew. Review the local tier, then choose companions and skills for the matchup.'
+      Expression: 
+      Text: Trainers and bosses can be faced again as Endless challenges renew. Review
+        the local tier, then choose companions and skills for the matchup.
   - Key: godmon/guide/endless-welcome
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Origin reconnects all twenty-five realms. Follow the passages in either direction or use the Atlas to travel directly.'
+      Expression: 
+      Text: Origin reconnects all twenty-five realms. Follow the passages in either
+        direction or use the Atlas to travel directly.
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Treasure and challenges renew as Endless Adventure advances. Your Campaign victories and companions carry forward.'
+      Expression: 
+      Text: Treasure and challenges renew as Endless Adventure advances. Your Campaign
+        victories and companions carry forward.
   - Key: godmon/guide/endless-wild
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Endless habitats can bring different Wild families and evolution stages as they renew. Return after the world''s next refresh to see what has changed.'
+      Expression: 
+      Text: Endless habitats can bring different Wild families and evolution stages
+        as they renew. Return after the world's next refresh to see what has changed.
   - Key: godmon/guide/first-atlas
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Your victory opened the next realm. Select a world to see whether it is Current, Completed, Available, or Locked.'
+      Expression: 
+      Text: Your victory opened the next realm. Select a world to see whether it
+        is Current, Completed, Available, or Locked.
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Drag the map and pinch or scroll to zoom. Enter an available world here, or walk through its passage. You can return to worlds already opened.'
+      Expression: 
+      Text: Drag the map and pinch or scroll to zoom. Enter an available world here,
+        or walk through its passage. You can return to worlds already opened.
   - Key: godmon/guide/first-divine
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'The gods gave each Divine family a part of their power. Wild companions roam openly. Divine discoveries wait for the right challenge or conditions.'
+      Expression: 
+      Text: The gods gave each Divine family a part of their power. Wild companions
+        roam openly. Divine discoveries wait for the right challenge or conditions.
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Keep it alive and check your Prism''s capture chance. If it escapes, return when the encounter becomes available. Find known families in the Divine Codex.'
+      Expression: 
+      Text: Keep it alive and check your Prism's capture chance. If it escapes, return
+        when the encounter becomes available. Find known families in the Divine Codex.
   - Key: godmon/guide/verdant-first-boss
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 0}
-      Expression:
-      Text: 'Your main objectives are ready. Check this guardian''s element and bring awake companions with skills suited to the matchup. A victory opens the next world.'
+      Expression: 
+      Text: Your main objectives are ready. Check this guardian's element and bring
+        awake companions with skills suited to the matchup. A victory opens the next
+        world.
+  - Key: node/aevareth-origin-realm/origin-guide-001/base
+    Lines:
+    - Speaker: Convergence Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Every convergence hits harder. Clear what you can, beat the Champion,
+        then take the gate.
   - Key: node/astral-reverie/adv-astral-reverie-act-assembly-neighbor-trial-a/base
     Lines:
     - Speaker: Lyren, Star Duelist
@@ -18443,6 +18488,24 @@ MonoBehaviour:
         It uses its canonical produced form and artwork. Capture is the goal; if
         this species is already owned, a successful capture still completes the investigation
         without replacing its training.
+  - Key: node/astral-reverie/gameplay-guide-001/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Walk into a wild monster to battle. Weaken it, then throw a Prism.
+  - Key: node/astral-reverie/gameplay-guide-002/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Trainers wait along this trail. Beat them to move on.
+  - Key: node/astral-reverie/gameplay-guide-003/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The Guardian is near. Heal up first.
   - Key: node/astral-reverie/guardian/base
     Lines:
     - Speaker: Reveriecrown Guardian
@@ -18467,6 +18530,12 @@ MonoBehaviour:
       Portrait: {fileID: 0}
       Expression: 
       Text: Return along the lantern road to the previous realm.
+  - Key: node/astral-reverie/secret-quetzelle-refuge/base
+    Lines:
+    - Speaker: 
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: A missing star completes the highest constellation.
   - Key: node/astral-reverie/sentinel/base
     Lines:
     - Speaker: Vega, Starward Sentinel
@@ -18496,6 +18565,30 @@ MonoBehaviour:
       Expression: 
       Text: Every realm answers the concord. Return to Verdant Reach, then bring
         your companions home to Lanternroot Farm.
+  - Key: node/cedarheart-grove/gameplay-guide-001/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Walk into a wild monster to battle. Weaken it, then throw a Prism.
+  - Key: node/cedarheart-grove/gameplay-guide-002/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Trainers wait along this trail. Beat them to move on.
+  - Key: node/clearpane-terraces/gameplay-guide-001/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Walk into a wild monster to battle. Weaken it, then throw a Prism.
+  - Key: node/clearpane-terraces/gameplay-guide-002/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Trainers wait along this trail. Beat them to move on.
   - Key: node/dawnspire-sanctuary/adv-champion/base
     Lines:
     - Speaker: Lux, Radiant Trainer
@@ -18576,6 +18669,24 @@ MonoBehaviour:
         It uses its canonical produced form and artwork. Capture is the goal; if
         this species is already owned, a successful capture still completes the investigation
         without replacing its training.
+  - Key: node/dawnspire-sanctuary/gameplay-guide-001/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Walk into a wild monster to battle. Weaken it, then throw a Prism.
+  - Key: node/dawnspire-sanctuary/gameplay-guide-002/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Trainers wait along this trail. Beat them to move on.
+  - Key: node/dawnspire-sanctuary/gameplay-guide-003/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The Guardian is near. Heal up first.
   - Key: node/dawnspire-sanctuary/guardian/base
     Lines:
     - Speaker: Dawnspire Guardian
@@ -18600,6 +18711,12 @@ MonoBehaviour:
       Portrait: {fileID: 0}
       Expression: 
       Text: Return along the lantern road to the previous realm.
+  - Key: node/dawnspire-sanctuary/secret-simuriel-refuge/base
+    Lines:
+    - Speaker: 
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Sunbeams cross on the forgotten sanctuary terrace.
   - Key: node/dawnspire-sanctuary/sentinel/base
     Lines:
     - Speaker: Sol, Ivorygate Sentinel
@@ -18628,6 +18745,42 @@ MonoBehaviour:
       Portrait: {fileID: 0}
       Expression: 
       Text: The sigil answers your bond. Follow its light toward the next realm.
+  - Key: node/dragonspire-aerie/gameplay-guide-001/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Walk into a wild monster to battle. Weaken it, then throw a Prism.
+  - Key: node/dragonspire-aerie/gameplay-guide-002/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Trainers wait along this trail. Beat them to move on.
+  - Key: node/dragonspire-aerie/gameplay-guide-003/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The Guardian is near. Heal up first.
+  - Key: node/eclipse-eternum/gameplay-guide-001/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Walk into a wild monster to battle. Weaken it, then throw a Prism.
+  - Key: node/eclipse-eternum/gameplay-guide-002/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Trainers wait along this trail. Beat them to move on.
+  - Key: node/eclipse-eternum/gameplay-guide-003/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The Guardian is near. Heal up first.
   - Key: node/emberfall-peaks/adv-champion/base
     Lines:
     - Speaker: Kova, Forge Trainer
@@ -18709,6 +18862,18 @@ MonoBehaviour:
         It uses its canonical produced form and artwork. Capture is the goal; if
         this species is already owned, a successful capture still completes the investigation
         without replacing its training.
+  - Key: node/emberfall-peaks/gameplay-guide-001/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Walk into a wild monster to battle. Weaken it, then throw a Prism.
+  - Key: node/emberfall-peaks/gameplay-guide-002/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Trainers wait along this trail. Beat them to move on.
   - Key: node/emberfall-peaks/guardian/base
     Lines:
     - Speaker: Caldera Crown Guardian
@@ -18754,6 +18919,12 @@ MonoBehaviour:
       Portrait: {fileID: 0}
       Expression: 
       Text: Return along the lantern road to the previous realm.
+  - Key: node/emberfall-peaks/secret-fengyra-refuge/base
+    Lines:
+    - Speaker: 
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Warm ash drifts upward through the broken chimney.
   - Key: node/emberfall-peaks/sentinel/base
     Lines:
     - Speaker: Ignis, Flameward Sentinel
@@ -18782,6 +18953,24 @@ MonoBehaviour:
       Portrait: {fileID: 0}
       Expression: 
       Text: The sigil answers your bond. Follow its light toward the next realm.
+  - Key: node/emberfrost-rift/gameplay-guide-001/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Walk into a wild monster to battle. Weaken it, then throw a Prism.
+  - Key: node/emberfrost-rift/gameplay-guide-002/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Trainers wait along this trail. Beat them to move on.
+  - Key: node/emberfrost-rift/gameplay-guide-003/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The Guardian is near. Heal up first.
   - Key: node/frostveil-expanse/adv-champion/base
     Lines:
     - Speaker: Runa, Glacier Trainer
@@ -18861,6 +19050,18 @@ MonoBehaviour:
         It uses its canonical produced form and artwork. Capture is the goal; if
         this species is already owned, a successful capture still completes the investigation
         without replacing its training.
+  - Key: node/frostveil-expanse/gameplay-guide-001/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Walk into a wild monster to battle. Weaken it, then throw a Prism.
+  - Key: node/frostveil-expanse/gameplay-guide-002/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Trainers wait along this trail. Beat them to move on.
   - Key: node/frostveil-expanse/guardian/base
     Lines:
     - Speaker: Glaciercrown Guardian
@@ -18885,6 +19086,12 @@ MonoBehaviour:
       Portrait: {fileID: 0}
       Expression: 
       Text: Return along the lantern road to the previous realm.
+  - Key: node/frostveil-expanse/secret-skadyr-refuge/base
+    Lines:
+    - Speaker: 
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Aurora light catches the antler-shaped ice shelves.
   - Key: node/frostveil-expanse/sentinel/base
     Lines:
     - Speaker: Kiri, Wintergate Sentinel
@@ -18914,6 +19121,102 @@ MonoBehaviour:
       Portrait: {fileID: 0}
       Expression: 
       Text: The sigil answers your bond. Follow its light toward the next realm.
+  - Key: node/mythveil-gardens/gameplay-guide-001/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Walk into a wild monster to battle. Weaken it, then throw a Prism.
+  - Key: node/mythveil-gardens/gameplay-guide-002/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Trainers wait along this trail. Beat them to move on.
+  - Key: node/mythveil-gardens/gameplay-guide-003/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The Guardian is near. Heal up first.
+  - Key: node/neonvault-sanctum/gameplay-guide-001/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Walk into a wild monster to battle. Weaken it, then throw a Prism.
+  - Key: node/neonvault-sanctum/gameplay-guide-002/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Trainers wait along this trail. Beat them to move on.
+  - Key: node/neonvault-sanctum/gameplay-guide-003/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The Guardian is near. Heal up first.
+  - Key: node/prismtide-lagoon/gameplay-guide-001/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Walk into a wild monster to battle. Weaken it, then throw a Prism.
+  - Key: node/prismtide-lagoon/gameplay-guide-002/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Trainers wait along this trail. Beat them to move on.
+  - Key: node/prismtide-lagoon/gameplay-guide-003/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The Guardian is near. Heal up first.
+  - Key: node/psionic-crystal-nexus/gameplay-guide-001/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Walk into a wild monster to battle. Weaken it, then throw a Prism.
+  - Key: node/psionic-crystal-nexus/gameplay-guide-002/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Trainers wait along this trail. Beat them to move on.
+  - Key: node/psionic-crystal-nexus/gameplay-guide-003/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The Guardian is near. Heal up first.
+  - Key: node/sapphire-spires/gameplay-guide-001/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Walk into a wild monster to battle. Weaken it, then throw a Prism.
+  - Key: node/sapphire-spires/gameplay-guide-002/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Trainers wait along this trail. Beat them to move on.
+  - Key: node/steelcrest-citadel/gameplay-guide-001/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Walk into a wild monster to battle. Weaken it, then throw a Prism.
+  - Key: node/steelcrest-citadel/gameplay-guide-002/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Trainers wait along this trail. Beat them to move on.
   - Key: node/stormforge-reach/adv-champion/base
     Lines:
     - Speaker: Jett, Circuit Trainer
@@ -18995,6 +19298,18 @@ MonoBehaviour:
       Portrait: {fileID: -1852813248, guid: 441d33df79823354e98019735a4d07e3, type: 3}
       Expression: 
       Text: You saved the tram. Now show me your moves!
+  - Key: node/stormforge-reach/gameplay-guide-001/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Walk into a wild monster to battle. Weaken it, then throw a Prism.
+  - Key: node/stormforge-reach/gameplay-guide-002/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Trainers wait along this trail. Beat them to move on.
   - Key: node/stormforge-reach/guardian/base
     Lines:
     - Speaker: Stormspire Guardian
@@ -19019,6 +19334,12 @@ MonoBehaviour:
       Portrait: {fileID: 0}
       Expression: 
       Text: Return along the lantern road to the previous realm.
+  - Key: node/stormforge-reach/secret-raijun-refuge/base
+    Lines:
+    - Speaker: 
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Silent coils spark in sequence toward the upper gantry.
   - Key: node/stormforge-reach/sentinel/base
     Lines:
     - Speaker: Rook, Stormgate Sentinel
@@ -19047,6 +19368,30 @@ MonoBehaviour:
       Portrait: {fileID: 0}
       Expression: 
       Text: The sigil answers your bond. Follow its light toward the next realm.
+  - Key: node/stormroot-wilds/gameplay-guide-001/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Walk into a wild monster to battle. Weaken it, then throw a Prism.
+  - Key: node/stormroot-wilds/gameplay-guide-002/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Trainers wait along this trail. Beat them to move on.
+  - Key: node/stormroot-wilds/gameplay-guide-003/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The Guardian is near. Heal up first.
+  - Key: node/terra-crown-badlands/gameplay-guide-001/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Walk into a wild monster to battle. Weaken it, then throw a Prism.
   - Key: node/tideglass-coast/adv-champion/base
     Lines:
     - Speaker: Finn, Surf Trainer
@@ -19143,6 +19488,12 @@ MonoBehaviour:
       Expression: 
       Text: The echo pearl carries a faint forest song. Return it to Lira at the
         forest lantern.
+  - Key: node/tideglass-coast/gameplay-guide-001/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Walk into a wild monster to battle. Weaken it, then throw a Prism.
   - Key: node/tideglass-coast/guardian/base
     Lines:
     - Speaker: The Crown Guardian
@@ -19187,6 +19538,12 @@ MonoBehaviour:
       Portrait: {fileID: 1987019125, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: Surf's up! Want to train together?
+  - Key: node/tideglass-coast/secret-selendra-refuge/base
+    Lines:
+    - Speaker: 
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Pearl lights climb the dry ledges above the tide.
   - Key: node/tideglass-coast/sentinel/base
     Lines:
     - Speaker: Selen, Reef Sentinel
@@ -19229,6 +19586,24 @@ MonoBehaviour:
       Portrait: {fileID: 0}
       Expression: 
       Text: Return along the lantern road to Verdant Reach.
+  - Key: node/twinfold-confluence/gameplay-guide-001/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Walk into a wild monster to battle. Weaken it, then throw a Prism.
+  - Key: node/twinfold-confluence/gameplay-guide-002/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Trainers wait along this trail. Beat them to move on.
+  - Key: node/twinfold-confluence/gameplay-guide-003/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The Guardian is near. Heal up first.
   - Key: node/umbral-hollow/adv-champion/base
     Lines:
     - Speaker: Sable, Dusk Trainer
@@ -19310,6 +19685,24 @@ MonoBehaviour:
       Portrait: {fileID: 319521659, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: One more battle, and the hollow is safe!
+  - Key: node/umbral-hollow/gameplay-guide-001/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Walk into a wild monster to battle. Weaken it, then throw a Prism.
+  - Key: node/umbral-hollow/gameplay-guide-002/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Trainers wait along this trail. Beat them to move on.
+  - Key: node/umbral-hollow/gameplay-guide-003/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The Guardian is near. Heal up first.
   - Key: node/umbral-hollow/guardian/base
     Lines:
     - Speaker: Hollowcrown Guardian
@@ -19334,6 +19727,12 @@ MonoBehaviour:
       Portrait: {fileID: 0}
       Expression: 
       Text: Return along the lantern road to the previous realm.
+  - Key: node/umbral-hollow/secret-sphyris-refuge/base
+    Lines:
+    - Speaker: 
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Moonlit roots mark a balcony beyond the hollow.
   - Key: node/umbral-hollow/sentinel/base
     Lines:
     - Speaker: Shade, Nightgate Sentinel
@@ -19443,6 +19842,18 @@ MonoBehaviour:
       Portrait: {fileID: 1044551173, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: One more battle, then the spring is yours!
+  - Key: node/venomfen-marsh/gameplay-guide-001/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Walk into a wild monster to battle. Weaken it, then throw a Prism.
+  - Key: node/venomfen-marsh/gameplay-guide-002/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Trainers wait along this trail. Beat them to move on.
   - Key: node/venomfen-marsh/guardian/base
     Lines:
     - Speaker: Sporecrown Guardian
@@ -19467,6 +19878,12 @@ MonoBehaviour:
       Portrait: {fileID: 0}
       Expression: 
       Text: Return along the lantern road to the previous realm.
+  - Key: node/venomfen-marsh/secret-naginara-refuge/base
+    Lines:
+    - Speaker: 
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Unbroken luminous mushrooms lead above the sleeping marsh.
   - Key: node/venomfen-marsh/sentinel/base
     Lines:
     - Speaker: Briar, Fenward Sentinel
@@ -19576,6 +19993,14 @@ MonoBehaviour:
       Portrait: {fileID: 21300000, guid: ed7192c63684d184680092ae8b144c62, type: 3}
       Expression: 
       Text: The pond is clean thanks to you. Now show me your skills!
+  - Key: node/verdant-reach/gameplay-guide-001/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Welcome to Verdant Reach. Walk into a nearby Wild monster to battle,
+        or tap a chest for supplies. Defeat or capture Wild monsters to advance objectives.
+        Open Pause for Home or the Adventure Atlas.
   - Key: node/verdant-reach/guardian/base
     Lines:
     - Speaker: The Crown Guardian
@@ -19659,6 +20084,12 @@ MonoBehaviour:
       Expression: 
       Text: The Heart's light is for the whole forest. Show me your bond is strong
         enough to carry it!
+  - Key: node/verdant-reach/secret-kodorei-canopy/base
+    Lines:
+    - Speaker: 
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Follow the rising seeds above the root arches.
   - Key: node/verdant-reach/sentinel/base
     Lines:
     - Speaker: The Shrine Sentinel
@@ -19776,6 +20207,18 @@ MonoBehaviour:
       Portrait: {fileID: -1223910932, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: You fixed the bells. Now show me your moves!
+  - Key: node/zephyr-heights/gameplay-guide-001/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Walk into a wild monster to battle. Weaken it, then throw a Prism.
+  - Key: node/zephyr-heights/gameplay-guide-002/base
+    Lines:
+    - Speaker: Trail Guide
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Trainers wait along this trail. Beat them to move on.
   - Key: node/zephyr-heights/guardian/base
     Lines:
     - Speaker: Cloudcrown Guardian
@@ -19800,6 +20243,12 @@ MonoBehaviour:
       Portrait: {fileID: 0}
       Expression: 
       Text: Return along the lantern road to the previous realm.
+  - Key: node/zephyr-heights/secret-garuvia-refuge/base
+    Lines:
+    - Speaker: 
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Feathers circle the highest sheltered cloudstones.
   - Key: node/zephyr-heights/sentinel/base
     Lines:
     - Speaker: Aren, Aerie Sentinel
@@ -19934,6 +20383,9 @@ MonoBehaviour:
     Portrait: {fileID: -585261105, guid: f11d141c7d183d145aae67898b789f96, type: 3}
     Expressions: []
   - Name: Cloudcrown Guardian
+    Portrait: {fileID: 0}
+    Expressions: []
+  - Name: Convergence Guide
     Portrait: {fileID: 0}
     Expressions: []
   - Name: Corvin, Night Duelist
@@ -20192,10 +20644,10 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Expressions: []
   - Name: The Neighbor's Witness
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: ed7192c63684d184680092ae8b144c62, type: 3}
     Expressions: []
   - Name: The Practical Keeper
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: 4b969aa784145c74aa4264ca9c5530da, type: 3}
     Expressions: []
   - Name: The Realm Champion
     Portrait: {fileID: 0}
@@ -20204,9 +20656,12 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Expressions: []
   - Name: The Shrine Sentinel
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: 92dbe5855c7d69a4b9c7e6ff2a53df75, type: 3}
     Expressions: []
   - Name: The Unanswered Star
+    Portrait: {fileID: 0}
+    Expressions: []
+  - Name: Trail Guide
     Portrait: {fileID: 0}
     Expressions: []
   - Name: Ulric, Ice Archivist
