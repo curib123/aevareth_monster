@@ -67,7 +67,7 @@ namespace Aevareth.Adventure
         {
             if (map?.IsEndless == true && HasPublishedEndlessSlots(map))
                 return ConvergenceBossResolved(map) ? FindNode(map, "convergence-gate") :
-                    NextEndlessStep(map) ?? FindNode(map, map.GuardianChallengeNodeId);
+                    NextOriginObjective(map, out _) ?? FindNode(map, map.GuardianChallengeNodeId);
             return UsesInterconnectedPostgame(map) ? FindRegionalPostgameObjective(map) : null;
         }
 
@@ -101,6 +101,20 @@ namespace Aevareth.Adventure
             node.Trigger == NodeTrigger.Trainer ? "Defeat the " + (string.IsNullOrWhiteSpace(node.Title) ? "trainer" : node.Title) + "." :
             "Win a wild battle.";
 
+        private MapNodeDefinition NextOriginObjective(MapDefinition map, out string title)
+        {
+            var step = NextEndlessStep(map);
+            var rules = GameBalance.Current;
+            if (step?.Trigger != NodeTrigger.Npc && rules.EndlessObjectiveStepsFor(EndlessDepth) == rules.EndlessMaxObjectiveSteps &&
+                UsesInterconnectedPostgame(map) && FindRegionalPostgameObjective(map) is MapNodeDefinition objective)
+            {
+                title = GetRegionalPostgameObjective(map);
+                return objective;
+            }
+            title = step != null ? EndlessStepTitle(step) : "Defeat the convergence boss.";
+            return step;
+        }
+
         private string GetEndlessObjective()
         {
             if (string.IsNullOrEmpty(Progress.CurrentMapId)) return null;
@@ -113,8 +127,8 @@ namespace Aevareth.Adventure
             if (map?.IsEndless == true && HasPublishedEndlessSlots(map))
             {
                 if (ConvergenceBossResolved(map)) return "Enter the convergence gate.";
-                var step = NextEndlessStep(map);
-                return step != null ? EndlessStepTitle(step) : "Defeat the convergence boss.";
+                NextOriginObjective(map, out string title);
+                return title;
             }
             return UsesInterconnectedPostgame(map) ? GetRegionalPostgameObjective(map) : null;
         }

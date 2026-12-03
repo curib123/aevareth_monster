@@ -345,6 +345,34 @@ journey commands, including recovery, with elapsed travel and human decision tim
 Receipt `Logs/BetaReadiness-20261202/origin-chain-current-data/origin-continuation.json` has SHA-256
 `3350984e1ae050ab8dacb2731f0d2a09435e90fd620e3c28e5fc773ccaa805ad`.
 
+### Level-capped Origin objectives
+
+When the ordinary Origin route reaches its step cap, the Journal and marker can recommend an available rotating postgame
+objective. The Guide still opens the first visit. The existing `GameBalance` rotation supplies Wild, trainer, treasure and
+Champion objectives and payouts. After the objective is claimed or when no eligible site is available, the ordinary route
+continues. The Champion still opens the convergence gate.
+
+The December 3 native batch verified a seeded depth-21 treasure objective with the real travel, loot and save commands.
+Reopening retained the target before collection and the awarded balance afterward. Visiting the chest again paid zero extra coins.
+
+The same batch reran 36 independent Champion trials with prepared parties of four Eclipse natives. It measured the following
+wins with full health and skill uses, equipped cards and party switches, and no items.
+
+| Depth | Level 95 wins / trials | Level 100 wins / trials |
+| ---: | ---: | ---: |
+| 1 | 3 / 3 | 3 / 3 |
+| 4 | 3 / 3 | 3 / 3 |
+| 6 | 0 / 3 | 1 / 3 |
+| 12 | 1 / 3 | 2 / 3 |
+| 21 | 0 / 3 | 1 / 3 |
+| 52 | 1 / 3 | 1 / 3 |
+
+The level-100 party won two of the six trials at depths 21 and 52. Builds with broader elemental coverage and consecutive
+post-cap checkpoints still need measurement. [Measured Champion figure](figures/origin-balance.png)
+
+Native receipt `Logs/BetaContinuation-20261203/origin-skills-edit/results.xml` includes the exact levels, turns and rewards
+from each trial.
+
 ### Psionic Crystal Nexus
 
 The original Psionic Crystal Nexus diagnostic recorded 1,024 battles in `Logs/BetaReadiness-20261202/edit-candidate-route.xml`.

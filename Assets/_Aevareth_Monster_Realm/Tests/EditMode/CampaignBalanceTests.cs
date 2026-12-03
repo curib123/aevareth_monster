@@ -160,7 +160,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(choose, Is.Not.Null);
             var pick = (Func<BattleState, PassiveKind, PassiveKind, int>)choose.CreateDelegate(typeof(Func<BattleState, PassiveKind, PassiveKind, int>));
             var rules = GameBalance.Current;
-            string directory = Path.Combine(JourneySavePaths.DirectoryPath, "origin-audit-" + Guid.NewGuid().ToString("N"));
+            string directory = Path.Combine(JourneySavePaths.DirectoryPath, "origin-audit-" + Path.GetRandomFileName());
             Directory.CreateDirectory(directory);
             TestContext.WriteLine("Origin Champion: independent prepared saves with four levelled Eclipse natives, allocated stats, full HP/uses, no items, skill-card and party actions only. " +
                 "The first generated offer, encounter and outcome are read from production WorldSession. This does not replay the earlier convergences.");
@@ -224,6 +224,69 @@ namespace Aevareth.Tests.EditMode
                 }
             }
             finally { Directory.Delete(directory, true); }
+        }
+
+        [Test]
+        public void LevelCappedOriginGuidesToItsRotatingTreasureObjectiveAndPaysItOnce()
+        {
+            Assert.That(JourneySavePaths.IsTestSession, Is.True);
+            var catalog = RealmAdventureCatalog.Load();
+            var origin = catalog.Worlds.Single(map => map.IsEndless);
+            var campaign = catalog.Worlds.Where(map => !map.IsEndless).ToArray();
+            var party = campaign.Last().EncounterPool.Where(monster => monster.Kind == MonsterKind.Wild && !monster.IsRetired).Take(4).ToArray();
+            var commerce = CommerceCatalog.Load();
+            var balance = GameBalance.Current;
+            int depth = (balance.EndlessMaxObjectiveSteps - balance.EndlessStartObjectiveSteps) * balance.EndlessDepthsPerObjectiveStep;
+            var rotation = balance.PostgameObjectiveRotation;
+            int treasureIndex = Array.FindIndex(rotation, objective => objective.Trigger == NodeTrigger.Treasure && objective.Count == 1);
+            Assert.That(treasureIndex, Is.GreaterThanOrEqualTo(0));
+            int seed = Enumerable.Range(1, 100).First(value => SkillLearning.Seed(value, origin.Id + "/objective") % rotation.Length == treasureIndex);
+            string directory = Path.Combine(JourneySavePaths.DirectoryPath, "objective-" + Path.GetRandomFileName());
+            Directory.CreateDirectory(directory);
+            string path = Path.Combine(directory, "world.json");
+            var target = (Func<WorldSession, MapDefinition, MapNodeDefinition>)typeof(WorldSession)
+                .GetMethod("EndlessObjectiveDestination", BindingFlags.Instance | BindingFlags.NonPublic)
+                .CreateDelegate(typeof(Func<WorldSession, MapDefinition, MapNodeDefinition>));
+            try
+            {
+                WritePreparedOriginSave(path, campaign, party, depth, MonsterGrowth.MaxLevel, seed);
+                var session = Open();
+                Assert.That(session.TryEnterWorld(origin), Is.True, session.LastError);
+                Assert.That(session.IsPostgameAdventureActive, Is.True);
+                Assert.That(session.Progress.Endless.Depth, Is.EqualTo(depth));
+                Assert.That(target(session, origin).Id, Is.EqualTo("origin-guide-001"));
+                Arrive(session, target(session, origin));
+                Assert.That(session.GetQuestObjective(), Is.EqualTo("Open chests (0/1)."));
+                var chest = target(session, origin);
+                Assert.That(chest.Trigger, Is.EqualTo(NodeTrigger.Treasure));
+                Assert.That(target(Open(), origin), Is.SameAs(chest));
+                Assert.That(session.HasNodeEvent(origin, chest), Is.True);
+                int before = session.Progress.Coins;
+                Arrive(session, chest);
+                session.VisitNode(origin, chest.Id, seed);
+                var reopened = Open();
+                Assert.That(reopened.HasNodeEvent(origin, chest), Is.False, session.LastError);
+                Assert.That(reopened.Progress.Coins - before, Is.GreaterThanOrEqualTo(rotation[treasureIndex].Coins));
+                Assert.That(reopened.GetQuestObjective(), Is.Not.EqualTo("Open chests (0/1)."));
+                Assert.That(target(reopened, origin), Is.Not.SameAs(chest));
+                int committed = reopened.Progress.Coins;
+                reopened.VisitNode(origin, chest.Id, seed);
+                Assert.That(Open().Progress.Coins, Is.EqualTo(committed));
+            }
+            finally { Directory.Delete(directory, true); }
+
+            WorldSession Open()
+            {
+                var session = new WorldSession(path) { ExplorationContent = false };
+                Assert.That(session.TryInitializeAdventure(catalog, commerce, party[0].Id, party), Is.True, session.LastError);
+                return session;
+            }
+
+            void Arrive(WorldSession session, MapNodeDefinition node)
+            {
+                Assert.That(session.TryBeginPlatformerTravel(origin, node.Id), Is.True, session.LastError);
+                Assert.That(session.ArriveAtNode(), Is.True, session.LastError);
+            }
         }
 
         private static void WritePreparedOriginSave(string path, MapDefinition[] campaign, MonsterDefinition[] party, int depth, int level, int seed)

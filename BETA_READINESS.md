@@ -37,6 +37,10 @@ The evidence below records the revision and environment for each check.
 
 ### December 3 continuation receipts
 
+- Origin now surfaces the rotating postgame objective in its existing Journal and marker once the ordinary route reaches its
+  step cap. A seeded depth-21 treasure objective survived reopening and awarded its coins once. The latest 36 independent
+  Champion trials produced 19 wins. Depths 21 and 52 produced three wins across 12 trials, so consecutive late runs remain an
+  open balance check. [Measured Origin results](docs/gameplay-balance.md#level-capped-origin-objectives)
 - All six late campaign courses now meet their authored population targets. They add 39 Wild sites, 18 trainers and 13 chests.
   The saved course, boundary, objective and campaign checks passed 73/73, and 18 portrait camera captures show the arrival,
   retained passage and new east boundary in each course. All 355 prior map locations and 6,258 scene object IDs were retained.
