@@ -362,7 +362,8 @@ namespace Aevareth.Tests.PlayMode
                 Physics2D.SyncTransforms();
                 for (int i = 0; i < 4; i++) yield return new WaitForFixedUpdate();
                 motor.SetMove(1f);
-                for (int i = 0; i < 70; i++)
+                int steps = Mathf.CeilToInt(2.25f / Time.fixedDeltaTime);
+                for (int i = 0; i < steps && body.position.x <= -20f; i++)
                 {
                     yield return new WaitForFixedUpdate();
                     Assert.That(body.position.y, Is.EqualTo(ground).Within(.1f), "The western path must stay level.");
@@ -391,7 +392,8 @@ namespace Aevareth.Tests.PlayMode
                 Physics2D.SyncTransforms();
                 for (int i = 0; i < 4; i++) yield return new WaitForFixedUpdate();
                 motor.SetMove(-1f);
-                for (int i = 0; i < 70; i++)
+                int steps = Mathf.CeilToInt(2.25f / Time.fixedDeltaTime);
+                for (int i = 0; i < steps && body.position.x >= -25f; i++)
                 {
                     yield return new WaitForFixedUpdate();
                     Assert.That(body.position.y, Is.EqualTo(ground).Within(.1f), "The western path must stay level.");

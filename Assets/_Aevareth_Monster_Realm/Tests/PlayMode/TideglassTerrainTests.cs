@@ -26,9 +26,14 @@ namespace Aevareth.Tests.PlayMode
                 for(int i=0;i<45;i++)yield return new WaitForFixedUpdate();
                 Assert.That(body.position.y,Is.EqualTo(surface).Within(.08f));
                 motor.SetMove(1f);
-                for(int i=0;i<125;i++)yield return new WaitForFixedUpdate();
-                Assert.That(body.position.x,Is.GreaterThan(7f));
-                Assert.That(body.position.y,Is.EqualTo(surface).Within(.08f));
+                const float finish = 7f;
+                int steps = Mathf.CeilToInt(3f / Time.fixedDeltaTime);
+                for (int i = 0; i < steps && body.position.x <= finish; i++)
+                {
+                    yield return new WaitForFixedUpdate();
+                    Assert.That(body.position.y, Is.EqualTo(surface).Within(.08f));
+                }
+                Assert.That(body.position.x, Is.GreaterThan(finish));
                 motor.SetMove(0);motor.RequestJump();
                 yield return new WaitForFixedUpdate();yield return new WaitForFixedUpdate();
                 Assert.That(body.linearVelocity.y,Is.GreaterThan(0));

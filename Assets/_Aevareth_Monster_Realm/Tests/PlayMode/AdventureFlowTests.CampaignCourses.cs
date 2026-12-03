@@ -84,6 +84,8 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator WarmedSavedCourseActorTrackingReusesBoundRendererArrays()
         {
             Assert.That(JourneySavePaths.IsTestSession, Is.True);
+            const string guide = "gameplay-guide-001";
+            WriteVerdantCheckpoint(guide);
             yield return OpenMap();
             var course = ActiveCampaignCourse();
             var presenter = course.GetComponent<PlatformerStoryPresentation>();
@@ -93,7 +95,7 @@ namespace Aevareth.Tests.PlayMode
             var start = player.position;
             var update = (System.Action)typeof(PlatformerStoryPresentation).GetMethod("Refresh", flags).CreateDelegate(typeof(System.Action), presenter);
             update();
-            var actor = actors.Single(a => a.LocationId == "keeper");
+            var actor = actors.Single(a => a.LocationId == guide);
             Assert.That(presenter.TryGetVisibleBounds(actor.WorldId, actor.LocationId, out _), Is.True);
             var cache = (Dictionary<GameObject, (SpriteRenderer[] Sprites, Renderer[] Labels)>)
                 typeof(PlatformerStoryPresentation).GetField("_renderers", flags).GetValue(presenter);
