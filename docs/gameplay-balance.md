@@ -415,6 +415,22 @@ eight, five and four. Battles moved some party and resource outcomes downstream.
 are recorded in `improvement-followup-edit.xml`. Simulated full recovery was 11,683 s for Leafkit, 10,116 s for Aquafin
 and 9,131 s for Flampio. The starters ended with 15,611, 15,679 and 15,019 coins.
 
+#### Additional hunt-first seeds
+
+The same balanced recruiting policy completed two further 24-chapter journeys through `WorldSession`. The model
+advances the recovery clock, excludes travel time and estimates incoming damage using the concealed enemy intent.
+These are additional observations on the adjusted route. The original cache-first route was measured only with seed 7.
+
+| Starter and seed | Defeats | Captures | Mean turns | Simulated recovery | Shop coins spent | End coins |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Leafkit, 43 | 5 | 24 | 10.1 | 10,136 s | 2,880 | 15,301 |
+| Aquafin, 109 | 0 | 22 | 10.2 | 10,000 s | 2,490 | 15,728 |
+
+Four of Leafkit's five losses were in Clearpane, at trainers `003` and `004` and twice at the Guardian. That roster's
+highest level was 45 against the level-50 Guardian and it used no healing in those four attempts. The fifth loss was
+at Dragonspire trainer `002`. The Clearpane result provides a specific party-preparation case for further testing.
+The full battle output is in `Logs/BetaReadiness-20261202/improvement-additional-campaign-seeds.xml`.
+
 ### Origin continuation from the campaign save
 
 The guarded Unity replay matched Aquafin's seed-7 campaign battle receipts across all 24 chapters. It reopened the

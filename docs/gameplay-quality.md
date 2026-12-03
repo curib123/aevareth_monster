@@ -7,7 +7,7 @@ The starting source revision is `9b1d2093a`. Evidence below names older receipts
 | Category | Evidence and outstanding coverage |
 | --- | --- |
 | World Exploration | Partial. All 25 authored courses have a published inventory. Native tests check the approach and continuation for all 19 alternate caches and complete the Stormforge cache branch. Distinct new objectives across every world remain open. |
-| Campaign Progression | Partial. Each starter cleared all 24 chapters on both seed-7 routes. The hunt guidance and four trainer adjustments reduced defeats from 20 to 12. Representative seeds for each alternative path remain open. |
+| Campaign Progression | Partial. Each starter cleared all 24 chapters on both seed-7 routes. The hunt guidance and four trainer adjustments reduced defeats from 20 to 12. Leafkit seed 43 and Aquafin seed 109 also cleared on the hunt-first route. More cache-first seeds remain open. |
 | Monster Collection and Evolution | Partial. Native tests verify evolved capture stats, growth from saved forms and the Divine capture guarantee across save/reload. The Prism drawer now shows the live preparation needed for that guarantee. Family-specific growth benefits and capture costs across a full journey remain open. |
 | Combat and Skills | Partial. The earlier 107-skill audit covers saved references and phase audio. Compare distinct player builds with legal equipment against the current encounter rules. |
 | UI/UX | Partial. Saved course bindings and focused Home, Battle, and Shop flows have native receipts. Objective labels in all 25 courses are larger, bolder and darker. A live Victory test verifies that stats follow the form displayed during evolution. A complete current accessibility and presentation pass is open. |
@@ -34,7 +34,7 @@ The starting source revision is `9b1d2093a`. Evidence below names older receipts
 | P0 | Resolve the outstanding PlayMode failures and run the full suite again. The 194 failures are the last unfiltered baseline. Subsequent targeted results are recorded below. |
 | P0 | Produce the final APK after all mandatory native gates pass. The provisional package passed the offline checks at the revision whose full PlayMode suite reported failures. |
 | P0 | Run the five blocked managed source checks in an environment that permits those assemblies to load. |
-| P1 | Extend the matched cache-first and hunt-first measurement beyond seed 7. Inspect the remaining seven Leafkit and five Aquafin defeats before adjusting more budgets. |
+| P1 | Extend the matched cache-first and hunt-first measurement beyond seed 7. Inspect party preparation in Clearpane, where four of Leafkit's five seed-43 defeats occurred. |
 | P1 | Extend the player-observable Origin policy to complete campaign journeys and more role builds. The original bot used concealed intent in its defensive estimate. The matched 72-probe Origin repeat used displayed damage and shield absorption and preserved or improved wins at each sampled depth. |
 | P1 | Verify consecutive Origin gates into middle and advanced depths with earned resources. Sample multiple viable parties and compare positive and negative coin flow. |
 | P1 | Inspect all authored courses and critical screen flows for objective readability, navigation, recovery and save continuity. Capture representative portrait views. |
@@ -63,6 +63,7 @@ The starting source revision is `9b1d2093a`. Evidence below names older receipts
 | `Logs/BetaReadiness-20261202/improvement-named-skill-contact.xml` | Equivalent change committed in `1ef65dd8f` | 9/9 passed with active casters, legal unlock levels, and exact published skill uses, including the four cases previously blocked at equipment setup. |
 | `Logs/BetaReadiness-20261202/improvement-divine-prism-preview.xml` | Equivalent change committed in `6f8d3ce30` | 37/37 passed. The saved Battle item drawer displays exact odds, matching element, remaining misses or the HP threshold as applicable. Tests check text fit, existing odds, legacy saves and single-Prism transactions. |
 | `Logs/BetaReadiness-20261202/improvement-course-objective-edit.xml` and `improvement-course-objective-play.xml` | Equivalent change committed in `5aae19f3d` | 10/10 EditMode and 1/1 PlayMode passed. Verified the bindings in saved course prefabs and scenes and measured every required objective title at the new minimum font size. Captured the live Verdant HUD and Pause at three portrait sizes in `Logs/WayfarerPreview/`. |
+| `Logs/BetaReadiness-20261202/improvement-additional-campaign-seeds.xml` | Test cases committed in `f2f08e5a2` | 2/2 passed. Leafkit seed 43 and Aquafin seed 109 both cleared all 24 chapters. They recorded five and zero defeats, respectively. |
 | `Logs/BetaReadiness-20261202/edit-retreat-full.xml` | `1bbcfa47b` | Historical full Direct3D 11 EditMode run. 4,483 passed and 78 failed. |
 | `Logs/BetaReadiness-20261202/apk-retreat-verification/verified-apk.json` | `d264847ae` | Historical isolated ARM64 APK, 805,224,235 bytes. Archive integrity, signing, and 16 KiB alignment passed. |
 
