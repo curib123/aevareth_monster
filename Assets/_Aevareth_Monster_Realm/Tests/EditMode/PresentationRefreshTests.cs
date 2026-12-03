@@ -68,7 +68,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void BattleMessageRefreshPreservesSavedTypographyAndSurfaces()
+        public void BattleRefreshPreservesSavedTypographyAndKeepsLegacyFeedbackHidden()
         {
             var root = new GameObject("Battle presentation refresh", typeof(RectTransform));
             try
@@ -112,9 +112,11 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(message.gameObject.activeSelf, Is.False);
                 Assert.That(feedback.gameObject.activeSelf, Is.False);
                 message.text = "The next accepted action";
+                message.gameObject.SetActive(true);
+                feedback.gameObject.SetActive(true);
                 view.Apply();
-                Assert.That(message.gameObject.activeSelf, Is.True);
-                Assert.That(feedback.gameObject.activeSelf, Is.True);
+                Assert.That(message.gameObject.activeSelf, Is.False);
+                Assert.That(feedback.gameObject.activeSelf, Is.False);
             }
             finally { Object.DestroyImmediate(root); }
         }

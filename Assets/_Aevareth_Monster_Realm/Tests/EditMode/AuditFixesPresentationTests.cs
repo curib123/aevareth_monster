@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using System.Reflection;
 using Aevareth.Adventure;
@@ -50,7 +51,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void LegacyBattlePreviewRestoresOneOpaqueFullscreenBackdropAndKeepsItBehindTheItemDrawer()
+        public void BattlePreviewKeepsOnePaintingPerDepthPlaneAndAnOpaqueBackdropBehindTheItemDrawer()
         {
             var scene = EditorSceneManager.OpenPreviewScene(Root + "/Scenes/Battle/Battle.unity");
             try
@@ -60,9 +61,14 @@ namespace Aevareth.Tests.EditMode
                 var player = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "/Data/Adventure/Monsters/flampio.asset");
                 var enemy = map.EncounterPool[0];
                 for (int repeat = 0; repeat < 3; repeat++) screen.PreviewBattle(map, enemy, player, true);
-                Assert.That(screen.GetComponentsInChildren<Image>().Count(image=>image.enabled&&image.sprite==map.BattleArt),Is.EqualTo(1),"Render the arena painting once.");
+                var paintings = screen.GetComponentsInChildren<Image>()
+                    .Where(image => image.enabled && image.sprite == map.BattleArt).ToArray();
+                Assert.That(paintings.All(image => image.GetComponent<BattleBackdropMesh>() != null && !image.raycastTarget), Is.True);
+                var planes = paintings.Select(image => image.GetComponent<BattleBackdropMesh>()).ToArray();
+                Assert.That(planes.Select(plane => plane.Depth), Is.EquivalentTo(Enum.GetValues(typeof(BattleBackdropMesh.Plane))));
+                Assert.That(planes.All(plane => plane.Painting == map.BattleArt), Is.True);
                 var images = screen.GetComponentsInChildren<Image>(true).Where(image => image.name == "Battle Environment").ToArray();
-                Assert.That(images, Has.Length.EqualTo(1), "A saved scene missing its outer painting must recover once at the presentation boundary.");
+                Assert.That(images, Has.Length.EqualTo(1), "Repeated previews must keep one fullscreen painting.");
                 var backdrop = images[0];
                 Assert.That(backdrop.sprite, Is.SameAs(map.BattleArt));
                 Assert.That(backdrop.enabled && backdrop.gameObject.activeInHierarchy, Is.True);
