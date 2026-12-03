@@ -14,7 +14,7 @@ namespace Aevareth.Adventure
                 bool matching = prism == target;
                 int failures = rules.divineCaptureProtection ? failedAttempts : 0;
                 if (rules.version >= 4 && matching && failures >= GameBalance.DivineCaptureGuaranteeFailures &&
-                    (long)hp * 100 <= (long)maximum * GameBalance.DivineCaptureGuaranteeHpPercent)
+                    MeetsDivineGuaranteeHealth(hp, maximum))
                     return 1;
                 return ProtectedDivineChance(hp, maximum, matching, failures);
             }
@@ -23,6 +23,9 @@ namespace Aevareth.Adventure
             if(prism==target)value*=rules.captureMatchMultiplier;
             return Math.Max(rules.captureMinimum,Math.Min(rules.captureMaximum,value));
         }
+
+        internal static bool MeetsDivineGuaranteeHealth(int hp, int maximum) => hp > 0 &&
+            (long)hp * 100 <= (long)maximum * GameBalance.DivineCaptureGuaranteeHpPercent;
 
         /// <summary>Divine odds are based on remaining HP and the Prism match, not the Wild resistance floor.</summary>
         public static double DivineChance(int hp,int maximum,bool matching)

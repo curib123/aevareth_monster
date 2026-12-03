@@ -32,6 +32,10 @@ namespace Aevareth.Adventure
         public int DifficultyTier { get; private set; }
         public float CaptureResistance { get; private set; }
         public int DivineCaptureFailures { get; private set; }
+        internal int? DivinePrismMissesUntilGuarantee => _rules.version >= 4 && _rules.divineCaptureProtection &&
+            _enemyDefinition.Kind == MonsterKind.Divine
+                ? Math.Max(0, GameBalance.DivineCaptureGuaranteeFailures - DivineCaptureFailures) : (int?)null;
+        internal bool MeetsDivinePrismGuaranteeHealth => PrismRules.MeetsDivineGuaranteeHealth(EnemyHp, EnemyMaxHp);
         public EndlessChallengeKind Challenge { get; private set; }
         internal void SetEndlessChallenge(EndlessChallengeKind challenge)
         {

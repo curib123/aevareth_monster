@@ -3,9 +3,12 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using Aevareth.Adventure;
+using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.UI;
 using Object=UnityEngine.Object;
 namespace Aevareth.Tests.EditMode
 {
@@ -169,12 +172,12 @@ namespace Aevareth.Tests.EditMode
                 _enemy.Element,_enemy.Element,legacy.EnemyHp,legacy.EnemyMaxHp,2f)));
         }
 
-        [TestCase(4, 12, 25, true, 1.0)]
-        [TestCase(4, 12, 26, true, .1568)]
-        [TestCase(4, 11, 25, true, .155)]
-        [TestCase(4, 12, 25, false, .096)]
-        [TestCase(3, 12, 25, true, .16)]
-        public void RestoredDivineBattleUsesItsAcceptedPrismRules(int version, int failures, int hp, bool matching, double expected)
+        [TestCase(4, 12, 25, true, 1.0, "100% capture chance\nGuaranteed")]
+        [TestCase(4, 12, 26, true, .1568, "15.7% capture chance\nGuaranteed at 25% HP or less")]
+        [TestCase(4, 11, 25, true, .155, "15.5% capture chance\nGuaranteed after 1 more miss")]
+        [TestCase(4, 12, 25, false, .096, "9.6% capture chance\nUse a Water Prism")]
+        [TestCase(3, 12, 25, true, .16, "16% capture chance")]
+        public void RestoredDivineBattleUsesItsAcceptedPrismRules(int version, int failures, int hp, bool matching, double expected, string preview)
         {
             _enemy.Kind = MonsterKind.Divine;
             _enemy.MaxHp = 100;
@@ -189,8 +192,25 @@ namespace Aevareth.Tests.EditMode
             Assert.That(snapshot.IsValid, Is.True);
             var resumed = (BattleState)restore.Invoke(null, new object[] { snapshot, _hero, _enemy, MonsterStats.For(_hero, 1) });
             Assert.That(resumed.EnemyMaxHp, Is.EqualTo(100));
-            Assert.That(resumed.PrismChance(matching ? MapElement.Water : MapElement.Fire), Is.EqualTo(expected).Within(1e-9));
+            MapElement element = matching ? MapElement.Water : MapElement.Fire;
+            Assert.That(resumed.PrismChance(element), Is.EqualTo(expected).Within(1e-9));
             Assert.That(resumed.CaptureChance, Is.EqualTo(PrismRules.ProtectedDivineChance(hp, 100, false, failures)).Within(1e-9));
+
+            File.WriteAllText(_path, "{\"version\":27,\"inventory\":[{\"itemId\":\"prism-water\",\"count\":1},{\"itemId\":\"prism-fire\",\"count\":1}]}");
+            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/Battle/Battle.unity");
+            try
+            {
+                var drawer = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleItemView>(true)).Single();
+                drawer.PreviewPrisms(new WorldSession(_path), resumed);
+                drawer.Select(CommerceCatalog.Load().PrismFor(element));
+                var effect = (Text)new SerializedObject(drawer).FindProperty("_selectedEffect").objectReferenceValue;
+                Assert.That(effect.gameObject.activeInHierarchy, Is.True);
+                Assert.That(effect.text, Is.EqualTo(preview));
+                Canvas.ForceUpdateCanvases();
+                Assert.That(effect.preferredHeight, Is.LessThanOrEqualTo(effect.rectTransform.rect.height + .5f),
+                    "Preparation guidance fits the saved item detail field.");
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
         [Test]

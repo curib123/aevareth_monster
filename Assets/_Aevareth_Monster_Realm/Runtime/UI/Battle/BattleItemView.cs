@@ -139,11 +139,22 @@ namespace Aevareth.UI
             if (item.IsPrism)
             {
                 float chance = _previewSession != null ? (float)_previewBattle.PrismChance(item.PrismElement) : _owner.PrismCaptureChance(item);
-                var opponent = (_previewSession != null ? _previewBattle : _owner.State)?.EnemyMonster;
-                string percent = opponent != null && opponent.Kind == MonsterKind.Divine
+                var battle = _previewSession != null ? _previewBattle : _owner.State;
+                string percent = battle?.EnemyMonster?.Kind == MonsterKind.Divine
                     ? (chance * 100f).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture)
                     : Mathf.RoundToInt(chance * 100f).ToString();
                 _selectedEffect.text = percent + "% capture chance";
+                if (chance > 0 && string.IsNullOrEmpty(error) && battle?.DivinePrismMissesUntilGuarantee is int misses)
+                {
+                    if (chance >= 1f) _selectedEffect.text += "\nGuaranteed";
+                    else if (item.PrismElement != battle.EnemyElement)
+                        _selectedEffect.text += "\nUse a " + Elements.DisplayName(battle.EnemyElement) + " Prism";
+                    else if (battle.MeetsDivinePrismGuaranteeHealth)
+                        _selectedEffect.text += "\nGuaranteed after " + misses + (misses == 1 ? " more miss" : " more misses");
+                    else if (misses == 0)
+                        _selectedEffect.text += "\nGuaranteed at " + GameBalance.DivineCaptureGuaranteeHpPercent + "% HP or less";
+                    else _selectedEffect.text += "\nLower HP for better odds";
+                }
             }
             bool chooseTarget = _previewSession == null && _owner.State != null && _owner.State.PlayerPartyCount > 1 &&
                 item.TargetsCompanion;
