@@ -295,6 +295,13 @@ namespace Aevareth.UI
             if (_entry.Owned) stats = _entry.CompanionStats;
             string[] values={stats.Offence.ToString(),stats.Defence.ToString(),stats.MaxHp.ToString(),(stats.CriticalChance*100f).ToString("0.#")+"%"};
             int free=_entry.Owned&&_monsterSession!=null?_monsterSession.Progress.GetFreeStatPoints(_entry.Monster):0;
+            if (growth && free > 0)
+            {
+                int spent = _monsterSession.Progress.GetAllocation(_entry.Monster.Id).Defence;
+                var balance = GameBalance.Current;
+                int extra = balance.SpecializationDefenceBonus(spent + 1) - balance.SpecializationDefenceBonus(spent);
+                if (extra > 0) values[(int)MonsterStat.Defence] += " · +" + (1 + extra);
+            }
             for(int i=0;i<_monsterGrowthValues.Length&&i<values.Length;i++)if(_monsterGrowthValues[i]!=null)_monsterGrowthValues[i].text=values[i];
             for(int i=0;i<_monsterGrowthButtons.Length;i++)if(_monsterGrowthButtons[i]!=null)_monsterGrowthButtons[i].interactable=_entry.Owned&&free>0&&(i!=(int)MonsterStat.Critical||stats.CriticalChance<.5f);
             int equippedCount=0;foreach(var skill in _entry.EquippedSkills)if(skill!=null)equippedCount++;

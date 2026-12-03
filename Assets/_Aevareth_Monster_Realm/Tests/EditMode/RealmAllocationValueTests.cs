@@ -27,6 +27,22 @@ namespace Aevareth.Tests.EditMode
             Assert.That(after.CriticalChance-before.CriticalChance,Is.EqualTo(points*.005f).Within(.00001f));
             Assert.That(allocation.Total,Is.EqualTo(points*4));
         }
+        [TestCase(25, 25)]
+        [TestCase(26, 26)]
+        [TestCase(27, 29)]
+        [TestCase(46, 86)]
+        [TestCase(47, 87)]
+        public void DefenceSpecializationAddsBoundedGainsWithoutChangingOtherStats(int spent, int gained)
+        {
+            var before = MonsterStats.For(_monster, 100);
+            var allocation = new StatAllocation { Defence = spent };
+            var after = MonsterStats.For(_monster, 100, allocation);
+            Assert.That(after.Defence - before.Defence, Is.EqualTo(gained));
+            Assert.That((after.MaxHp, after.Offence, after.CriticalChance),
+                Is.EqualTo((before.MaxHp, before.Offence, before.CriticalChance)));
+            Assert.That(allocation.Defence, Is.EqualTo(spent));
+        }
+
         [Test] public void AllocationGainsRespectExistingCriticalCapAndSaturateLargeValues()
         {
             _monster.Defence=0;

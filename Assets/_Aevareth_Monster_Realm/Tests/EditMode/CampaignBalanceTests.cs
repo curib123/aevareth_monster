@@ -8,6 +8,7 @@ using Aevareth.Adventure;
 using Aevareth.Core;
 using Aevareth.Editor;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -15,6 +16,101 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class CampaignBalanceTests
     {
+        [TestCase("verdant-reach", 11, "leafkit,bramblekin,barkskip,mosshellet", "gameplay-trainer-001,guardian")]
+        [TestCase("clearpane-terraces", 45, "leafkit,cogwyrm,glasswing,hoardlet", "gameplay-trainer-003,gameplay-trainer-004,guardian")]
+        [TestCase("twinfold-confluence", 92, "orblet,auram,cogwyrm,leafkit", "gameplay-trainer-002,gameplay-trainer-005,guardian")]
+        [TestCase("eclipse-eternum", 100, "eclipsedrake,orblet,cogwyrm,auram", "gameplay-trainer-002,gameplay-trainer-004,guardian")]
+        public void MeasureMatchedCampaignTrainingBuilds(string world, int level, string partyIds, string encounterIds)
+        {
+            const string monsters = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/";
+            var map = RealmAdventureCatalog.Load().Worlds.Single(candidate => candidate.Id == world);
+            var party = partyIds.Split(',').Select(id => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(monsters + id + ".asset")).ToArray();
+            Assert.That(party, Has.None.Null);
+            var pick = OriginVisibleMove(observedOnly: true);
+            (string Name, int Offence, int Defence, int Critical)[] builds = {
+                ("Offence", 65, 10, 10), ("Defence", 20, 55, 0), ("Critical", 30, 10, 50), ("Balanced", 35, 25, 10),
+                ("Support", 20, 30, 10), ("Status", 30, 15, 10), ("Control", 25, 35, 10), ("Hybrid", 45, 25, 15)
+            };
+            int[] seeds = { 7, 43, 109 };
+            foreach (string id in encounterIds.Split(','))
+            {
+                var node = map.Nodes.Single(candidate => candidate.Id == id);
+                Assert.That(node.TryGetTrainerTeam(out var opponents, out string error), Is.True, error);
+                var first = opponents[0];
+                BattleSkill[][] moves = party.Select(SharedMoves).ToArray();
+                foreach (int readiness in new[] { 100, 75 })
+                foreach (var build in builds)
+                foreach (int leadIndex in new[] { 0, 1 })
+                foreach (int seed in seeds)
+                {
+                    var members = party.Select((monster, index) =>
+                    {
+                        var stats = BuildStats(monster, build.Offence, build.Defence, build.Critical);
+                        var charges = moves[index].ToDictionary(skill => skill.Id, skill => Math.Max(1, skill.MaxUses * readiness / 100));
+                        return new BattlePartyMember(monster, level, Math.Max(1, stats.MaxHp * readiness / 100), stats, moves[index], charges);
+                    }).ToArray();
+                    if (leadIndex == 1) (members[0], members[1]) = (members[1], members[0]);
+                    var lead = members[0];
+                    int enemySeed = SkillLearning.Seed(seed, first.Monster.Id);
+                    MonsterStats EnemyStats(TrainerTeamMember member) =>
+                        GameBalance.Current.EnemyStats(map, node, member.Monster, member.Level, stage: member.Stage);
+                    var battle = new BattleState(lead.Definition, first.Monster, true, seed, lead.Level, first.Level,
+                        currentHp: lead.CurrentHp, playerStats: lead.Stats, equippedSkills: lead.Skills,
+                        enemySkillSeed: enemySeed, enemyStats: EnemyStats(first), strategy: node.Strategy,
+                        difficultyTier: node.DifficultyTier, enemyStage: first.Stage);
+                    battle.ConfigurePlayerParty(members);
+                    battle.ConfigureTrainerTeam(opponents.Select((member, index) => new BattleEnemyMember(member.Monster, member.Level,
+                        EnemyStats(member), index == 0 ? enemySeed : SkillLearning.Seed(seed, member.Monster.Id + "/trainer/" + index),
+                        node.Strategy, node.DifficultyTier, stage: member.Stage)).ToArray());
+                    int skillUses = 0, command;
+                    for (command = 0; command < 180 && !battle.IsOver; command++)
+                    {
+                        int move = battle.NeedsPlayerReplacement ? -1 : pick(battle, battle.PlayerMonster.Passive, battle.EnemyMonster.Passive);
+                        if (move >= 0)
+                        {
+                            Assert.That(battle.TryUseSkill(move), Is.True);
+                            skillUses++;
+                            continue;
+                        }
+                        int reserve = Enumerable.Range(0, battle.PlayerPartyCount).Where(battle.CanSwitchPlayer)
+                            .Where(index => battle.NeedsPlayerReplacement || Enumerable.Range(0, battle.GetPartySkills(index).Count)
+                                .Any(slot => battle.GetPartySkillUses(index, slot) > 0)).DefaultIfEmpty(-1).First();
+                        if (reserve < 0) break;
+                        Assert.That(battle.TrySwitchPlayer(reserve), Is.True);
+                    }
+                    Assert.That(command, Is.LessThan(180), $"{world}/{id} stalled with the {build.Name} build.");
+                    var remaining = Enumerable.Range(0, battle.PlayerPartyCount).Select(battle.GetPartyMember).ToArray();
+                    int survivors = remaining.Count(member => !member.IsDefeated);
+                    double health = 100d * remaining.Sum(member => member.Hp) / remaining.Sum(member => member.MaxHp);
+                    int support = Enumerable.Range(0, battle.PlayerPartyCount).Sum(index => battle.GetPartyContribution(index).SupportActions);
+                    TestContext.WriteLine(FormattableString.Invariant(
+                        $"TRAINING_BUILD,{world},{level},{id},{build.Name},{lead.Definition.Id},{seed},{battle.Victory},{battle.TurnNumber},{skillUses},{survivors},{health:F1},{support},{readiness}"));
+                }
+
+                BattleSkill[] SharedMoves(MonsterDefinition monster)
+                {
+                    var eligible = SkillLearning.Progression(monster)
+                        .Where(skill => builds.All(build => SkillLearning.Eligible(skill, monster, level,
+                            BuildStats(monster, build.Offence, build.Defence, build.Critical))))
+                        .OrderByDescending(skill => skill.DealsDamage ? skill.PowerPercent *
+                            Elements.EffectivenessPercent(skill.Element, first.Monster.Element) / 100 : 0).ToArray();
+                    var primary = eligible.First(skill => skill.DealsDamage);
+                    return new[] { primary }.Concat(eligible.Where(skill => skill.Kind == SkillKind.Shield).Take(1))
+                        .Concat(eligible.Where(skill => skill.Status >= StatusKind.Weaken).Take(1))
+                        .Concat(eligible).Distinct().Take(4).ToArray();
+                }
+            }
+
+            MonsterStats BuildStats(MonsterDefinition monster, int offence, int defence, int critical)
+            {
+                int points = MonsterGrowth.PointBudget(level, monster.EvolutionFront.Length);
+                var allocation = new StatAllocation { Offence = points * offence / 100,
+                    Defence = points * defence / 100, Critical = points * critical / 100 };
+                allocation.Hp = points - allocation.Total;
+                return MonsterStats.For(monster, level, allocation);
+            }
+        }
+
         [Test]
         public void EveryCampaignChapterAdvancesTowardTheFinalLevelCap()
         {

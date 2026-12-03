@@ -73,6 +73,13 @@ namespace Aevareth.Adventure
         [HideInInspector] public int StrongPercent=125,WeakPercent=75,NeutralPercent=100;
         public int CriticalPercent=150;
         public int DamageDefencePercent=50,MinimumDamage=1;
+        [Header("Defence training")]
+        [Min(0), Tooltip("Spent Defence points before specialization starts adding extra defence.")]
+        public int DefenceSpecializationStart = 26;
+        [Range(0, 40), Tooltip("Maximum spent points eligible for the specialization bonus.")]
+        public int DefenceSpecializationPoints = 20;
+        [Range(0, 4), Tooltip("Additional defence per eligible point. Enemy training uses its own existing allocation.")]
+        public int DefenceSpecializationBonus = 2;
         [Header("Experience")]
         [Tooltip("Version 1 preserves existing EXP. Change the version before tuning coefficients; saves retain their source curve.")]
         public ExperienceCurveProfile ExperienceCurve=ExperienceCurveProfile.Default;
@@ -192,6 +199,8 @@ namespace Aevareth.Adventure
             Finite(AllocationSoftCap)&&AllocationSoftCap>0&&Finite(MaximumAllocationBonus)&&MaximumAllocationBonus>=0&&MaximumAllocationBonus<=1&&
             Finite(MaximumCriticalBonus)&&MaximumCriticalBonus>=0&&MaximumCriticalBonus<=.5f&&Finite(EnemyTrainingFraction)&&EnemyTrainingFraction>=0&&EnemyTrainingFraction<=1.5f&&
             StrongPercent>=100&&StrongPercent<=200&&WeakPercent>0&&WeakPercent<=100&&NeutralPercent==100&&CriticalPercent>=100&&CriticalPercent<=200&&DamageDefencePercent>=0&&DamageDefencePercent<=100&&MinimumDamage>=1&&MinimumDamage<=100&&
+            DefenceSpecializationStart>=0&&DefenceSpecializationPoints>=0&&DefenceSpecializationPoints<=40&&
+            DefenceSpecializationBonus>=0&&DefenceSpecializationBonus<=4&&
             ExperienceCurve!=null&&ExperienceCurve.IsValid&&
             Finite(BattleExperienceScale)&&BattleExperienceScale>0&&BattleExperienceScale<=2&&StarterLevel>=1&&StarterLevel<EvolutionTwo&&ValidCampaignRanges()&&
             Finite(BattleExperiencePaceBase)&&BattleExperiencePaceBase>0&&BattleExperiencePaceBase<=5&&
@@ -457,10 +466,14 @@ namespace Aevareth.Adventure
             Math.Max(1, ScalePercent(stats.Offence, EndlessChampionReserveStatPercent)),
             ScalePercent(stats.Defence, EndlessChampionReserveStatPercent), stats.CriticalChance);
 
+        internal int SpecializationDefenceBonus(int spentDefence) =>
+            Math.Min(DefenceSpecializationPoints, Math.Max(0, Math.Max(0, spentDefence) - DefenceSpecializationStart)) *
+            DefenceSpecializationBonus;
+
         public MonsterStats EnemyStats(MonsterDefinition monster,int level,EnemyStrategy strategy,int tier,int stage=0)
         {
             int budget=(int)Math.Round(MonsterGrowth.PointBudget(level,Math.Max(1,monster.EvolutionFront?.Length??1))*Math.Min(1.25,EnemyTrainingFraction+Math.Max(0,Math.Min(5,tier))*.04));
-            return MonsterStats.For(monster,level,EnemyAllocation(budget,strategy),stage);
+            return MonsterStats.For(monster, level, EnemyAllocation(budget, strategy), stage, applyDefenceSpecialization: false);
         }
 
         internal static StatAllocation EnemyAllocation(int budget, EnemyStrategy strategy)

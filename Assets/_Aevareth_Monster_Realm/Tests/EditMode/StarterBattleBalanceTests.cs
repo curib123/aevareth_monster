@@ -253,6 +253,63 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
+        [Test]
+        public void DefenceSpecializationAppliesToNewBattlesWithoutChangingAcceptedStatsOrEnemyTraining()
+        {
+            ValidationSession.RequireSafeStorage();
+            const string definitions = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/";
+            var companion = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(definitions + "leafkit.asset");
+            var opponent = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(definitions + "bramblekin.asset");
+            var map = UnityEngine.ScriptableObject.CreateInstance<MapDefinition>();
+            map.Id = "training-save-probe";
+            var challenge = new MapNodeDefinition { Id = "sparring", Trigger = NodeTrigger.Trainer,
+                TrainerMonster = opponent, StandaloneGameplay = true, Level = 60, Strategy = EnemyStrategy.Guardian };
+            map.Nodes = new[] { challenge };
+            var monsters = new[] { companion, opponent };
+            var rules = GameBalance.Current;
+            int bonus = rules.DefenceSpecializationBonus;
+            string directory = Path.Combine(JourneySavePaths.DirectoryPath, "training-save-" + Path.GetRandomFileName());
+            Directory.CreateDirectory(directory);
+            string path = Path.Combine(directory, "world.json");
+            try
+            {
+                Assert.That(bonus, Is.EqualTo(2), "Verify the authored defence specialization.");
+                const int spent = 36;
+                int experience = MonsterGrowth.ExperienceForLevel(60);
+                File.WriteAllText(path, $"{{\"version\":{WorldSession.CurrentSaveVersion}," +
+                    $"\"monsterExperience\":[{{\"monsterId\":\"{companion.Id}\",\"experience\":{experience}}}]," +
+                    $"\"statAllocations\":[{{\"monsterId\":\"{companion.Id}\",\"defence\":{spent}}}]}}");
+                rules.DefenceSpecializationBonus = 0;
+                var session = new WorldSession(path);
+                Assert.That(session.TryEnterWorld(map), Is.True, session.LastError);
+                Assert.That(session.VisitNode(map, challenge.Id, 7), Is.EqualTo(NodeVisitResult.Battle), session.LastError);
+                var accepted = session.CreateBattle(companion.Id, monsters, 7);
+                string checkpoint = File.ReadAllText(path);
+
+                rules.DefenceSpecializationBonus = bonus;
+                var loaded = new WorldSession(path);
+                Assert.That(loaded.Progress.GetAllocation(companion.Id).Defence, Is.EqualTo(spent));
+                Assert.That(loaded.Progress.GetMonsterStats(companion).Defence, Is.EqualTo(accepted.PlayerDefence + 20));
+                Assert.That(loaded.TryResumeItemBattle(new[] { map }, monsters, companion.Id), Is.True, loaded.LastError);
+                var resumed = loaded.CreateBattle(companion.Id, monsters, 7);
+                Assert.That(resumed.PlayerDefence, Is.EqualTo(accepted.PlayerDefence));
+                Assert.That(resumed.EnemyDefence, Is.EqualTo(accepted.EnemyDefence));
+                Assert.That(File.ReadAllText(path), Is.EqualTo(checkpoint));
+
+                Assert.That(loaded.TryBattleRetreat(resumed), Is.True, loaded.LastError);
+                Assert.That(loaded.VisitNode(map, challenge.Id, 7), Is.EqualTo(NodeVisitResult.Battle), loaded.LastError);
+                var fresh = loaded.CreateBattle(companion.Id, monsters, 7);
+                Assert.That(fresh.PlayerDefence, Is.EqualTo(accepted.PlayerDefence + 20));
+                Assert.That(fresh.EnemyDefence, Is.EqualTo(accepted.EnemyDefence));
+            }
+            finally
+            {
+                rules.DefenceSpecializationBonus = bonus;
+                UnityEngine.Object.DestroyImmediate(map);
+                Directory.Delete(directory, true);
+            }
+        }
+
         [TestCase("gameplay-trainer-004", 85)]
         [TestCase("guardian", 90)]
         public void ClearpaneRequiredEncountersUseTheAuthoredOffenceAllowance(string nodeId, int offencePercent)

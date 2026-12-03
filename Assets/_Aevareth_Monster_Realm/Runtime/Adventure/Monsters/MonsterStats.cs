@@ -30,7 +30,10 @@ namespace Aevareth.Adventure
             CriticalChance = Math.Max(0f, Math.Min(.5f, criticalChance));
         }
 
-        public static MonsterStats For(MonsterDefinition definition, int level, StatAllocation allocation = default, int stage = 0)
+        public static MonsterStats For(MonsterDefinition definition, int level, StatAllocation allocation = default, int stage = 0) =>
+            For(definition, level, allocation, stage, applyDefenceSpecialization: true);
+
+        internal static MonsterStats For(MonsterDefinition definition, int level, StatAllocation allocation, int stage, bool applyDefenceSpecialization)
         {
             if (definition == null) throw new ArgumentNullException(nameof(definition));
             int form = definition.ResolveEvolutionStage(level, stage);
@@ -39,9 +42,10 @@ namespace Aevareth.Adventure
             int defence = definition.Defence <= 0 ? 0 : MonsterGrowth.ScaleAttack(definition.Defence, level);
             var familyBonus = definition.GetFamilyEvolutionBonus(form);
             int inheritedDefence = form >= 2 ? (form - 1) * FormBonus(defence, 6) : 0;
+            int trainedDefence = applyDefenceSpecialization ? GameBalance.Current.SpecializationDefenceBonus(allocation.Defence) : 0;
             return new MonsterStats(AddPoints(hp, allocation.Hp, 5, PercentOf(hp, familyBonus.HpPercent)),
                 AddPoints(offence, allocation.Offence, 1, form >= 3 ? FormBonus(offence, 8) : 0),
-                AddPoints(defence, allocation.Defence, 1, inheritedDefence + PercentOf(defence, familyBonus.DefencePercent)),
+                AddPoints(defence, allocation.Defence, 1, inheritedDefence + PercentOf(defence, familyBonus.DefencePercent) + trainedDefence),
                 definition.CritPercent * .01f + familyBonus.CriticalPoints * .01f + .005f * Math.Max(0, allocation.Critical));
         }
 

@@ -148,6 +148,32 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(reopened.Progress.GetAllocation(TraineeId).Total,Is.EqualTo(4));
         }
         [UnityTest]
+        public IEnumerator GrowthPreviewsTheNextSpecializedDefenceGainBeforeItSaves()
+        {
+            int spent = GameBalance.Current.DefenceSpecializationStart;
+            string saved = File.ReadAllText(WorldPath).TrimEnd();
+            File.WriteAllText(WorldPath, saved.Substring(0, saved.Length - 1) +
+                ",\"statAllocations\":[{\"monsterId\":\"" + TraineeId + "\",\"defence\":" + spent + "}]}");
+            yield return LoadScene(HomePath);
+            var session = AppRoot.Instance.World;
+            var trainee = Definition(TraineeId);
+            int defence = session.Progress.GetMonsterStats(trainee).Defence;
+            int free = session.Progress.GetFreeStatPoints(trainee);
+            string before = File.ReadAllText(WorldPath);
+            yield return OpenTrainingWithPointer(SceneComponent<HomeScreen>().CollectionView);
+            var button = Find<Button>("Monster Allocate Defence");
+            var value = button.transform.parent.GetComponentsInChildren<Text>().Single(label => label.name == "Monster Stat Value");
+            Assert.That(value.text, Is.EqualTo(defence + " · +3"));
+            yield return UiAuditRecorder.Capture("defence-specialization-growth");
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(before));
+            yield return FocusAndClick(button);
+            var persisted = new WorldSession(WorldPath).Progress;
+            Assert.That(persisted.GetAllocation(TraineeId).Defence, Is.EqualTo(spent + 1));
+            Assert.That(persisted.GetMonsterStats(trainee).Defence, Is.EqualTo(defence + 3));
+            Assert.That(persisted.GetFreeStatPoints(trainee), Is.EqualTo(free - 1));
+        }
+
+        [UnityTest]
         public IEnumerator FieldReturnsHomeForSkillsAndTheLastLockedMoveRemainsReadOnlyWithSavedLocation()
         {
             yield return LoadScene(MapPath);
@@ -158,7 +184,18 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(Find<Button>("WorldNode_" + worldId));
             yield return Click(Find<Button>("WorldSelectionExploreButton"));
             yield return WaitFor(()=>screen.IsPlatformerOpen&&!screen.IsSelectingWorld,"The actual world entrance opens the field.");
-            var session=AppRoot.Instance.World;string nodeId=session.Progress.GetCurrentNodeId(worldId),profile=File.ReadAllText(ProfilePath);int coins=session.Progress.Coins;
+            var session = AppRoot.Instance.World;
+            string arrival = "adventure-presentation/first-visit-" + worldId;
+            if (!session.Progress.HasStoryFlag(arrival))
+            {
+                var intro = Object.FindAnyObjectByType<JourneyIntroductionView>();
+                yield return WaitFor(() => intro != null && intro.IsPlaying, "The actual course arrival must open.");
+                intro.SendMessage("OnApplicationFocus", true);
+                yield return WaitFor(() => intro.CanAdvancePresentation, "The course arrival must accept input.");
+                yield return Click(Find<Button>("IntroductionContinueButton"));
+                yield return WaitFor(() => session.Progress.HasStoryFlag(arrival), "The arrival must save its completed receipt.");
+            }
+            string nodeId=session.Progress.GetCurrentNodeId(worldId),profile=File.ReadAllText(ProfilePath);int coins=session.Progress.Coins;
             AssertRetiredTrainingRoutes();
             yield return WaitFor(()=>!screen.IsLoading&&!screen.IsTravelling&&!screen.IsModalOpen&&CourseButton("Pause Button").IsInteractable(),"Pause input is ready after entering the saved course.");
             yield return FocusAndClick(CourseButton("Pause Button"));
@@ -179,7 +216,9 @@ namespace Aevareth.Tests.PlayMode
             Bounds visible=RectTransformUtility.CalculateRelativeRectTransformBounds(library.viewport,(RectTransform)locked.transform);
             Assert.That(visible.min.y,Is.GreaterThanOrEqualTo(library.viewport.rect.yMin-1));Assert.That(visible.max.y,Is.LessThanOrEqualTo(library.viewport.rect.yMax+1));
             yield return Press(Key.Enter);Assert.That(Find<Text>("Monster Skill Notice").text,Does.Contain("Unlocks at level " + SkillLearning.UnlockLevel(trainee, last)));Assert.That(session.Progress.GetKnownSkillIds(trainee),Does.Not.Contain(last.Id));
-            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(afterTraining));yield return Press(Key.Escape);Assert.That(home.IsCollectionOpen,Is.False);Assert.That(collection.IsOpen,Is.False);
+            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(afterTraining));
+            yield return Press(Key.Escape);
+            yield return WaitFor(() => !home.IsCollectionOpen && !collection.IsOpen, "Escape must finish closing the skill details.");
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(TrainingButton(collection).gameObject));
             yield return Click(Find<Button>("ExploreButton"));yield return LoadSceneWait(MapPath);screen=SceneComponent<WorldMapScreen>();
             if (!screen.IsPlatformerOpen)
