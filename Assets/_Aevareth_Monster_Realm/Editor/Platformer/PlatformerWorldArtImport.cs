@@ -25,6 +25,37 @@ namespace Aevareth.Editor
         }
         [Serializable] private sealed class ArtLayouts { public WorldLayout[] worlds = Array.Empty<WorldLayout>(); }
 
+        [MenuItem("Tools/Aevareth/Platformer/Compress Selected Verdant Android Sprites")]
+        public static void CompressVerdantAndroidSprites()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed, clean batch Editor with AEVARETH_TEST_SESSION.");
+            const string art = "Assets/_Aevareth_Monster_Realm/Art/";
+            var paths = new[] { "ranger-evidence-slates", "fernbrook-waymarker", "ranger-signal-post", "hollow-witness",
+                "ranger-trial-marker", "willow-refuge", "ranger-camp", "verdant-passage" }
+                .Select(name => art + "Worlds/Platformer/Verdant Reach/" + name + ".png")
+                .Append(art + "UI/Adventure/V2/verdant-platformer-chest.png");
+            int changed = 0;
+            foreach (string path in paths)
+            {
+                if (!(AssetImporter.GetAtPath(path) is TextureImporter importer) || importer.textureType != TextureImporterType.Sprite)
+                    throw new InvalidOperationException("The measured Verdant sprite sheet is missing: " + path);
+                var defaults = importer.GetDefaultPlatformTextureSettings();
+                var android = importer.GetPlatformTextureSettings("Android");
+                if (android.overridden && android.format == TextureImporterFormat.ASTC_4x4 &&
+                    android.compressionQuality == 100 && android.maxTextureSize == defaults.maxTextureSize) continue;
+                android.overridden = true;
+                android.maxTextureSize = defaults.maxTextureSize;
+                android.format = TextureImporterFormat.ASTC_4x4;
+                android.compressionQuality = 100;
+                importer.SetPlatformTextureSettings(android);
+                importer.SaveAndReimport();
+                changed++;
+            }
+            Debug.Log($"VERDANT_ANDROID_SPRITES: Updated {changed} measured sprite sheets.");
+        }
+
         public static void ImportSelectedWorld()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
