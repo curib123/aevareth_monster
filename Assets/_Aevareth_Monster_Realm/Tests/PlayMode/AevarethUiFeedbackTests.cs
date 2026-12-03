@@ -77,8 +77,8 @@ namespace Aevareth.Tests.PlayMode
                 typeof(ProgressionSequenceController).GetField("_afterPortrait",flags).SetValue(view,evolved);
                 typeof(ProgressionSequenceController).GetField("_levelCelebrationSeconds",flags).SetValue(view,.2f);
                 typeof(ProgressionSequenceController).GetField("_evolutionTransitionSeconds",flags).SetValue(view,.6f);
-                // Cross the level-10 evolution on the current EXP curve.
-                var record=MonsterProgressionRecord.Preview(monster,MonsterGrowth.ExperienceForLevel(10)-60,MonsterGrowth.ExperienceForLevel(10)+40);
+                int evolutionExperience = MonsterGrowth.ExperienceForLevel(GameBalance.Current.EvolutionTwo);
+                var record = MonsterProgressionRecord.Preview(monster, evolutionExperience - 60, evolutionExperience + 40);
                 Time.timeScale=0;
                 view.Present(new[]{record},true);
                 bool sawLevel=false,sawEvolution=false,sawBlend=false;
