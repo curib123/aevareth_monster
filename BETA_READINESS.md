@@ -35,6 +35,16 @@ The evidence below records the revision and environment for each check.
 | Balance | 2,232 independent seeded campaign battles with 1,239 wins and zero stalls, plus 36 separate Origin Champion trials. The Psionic retune gave the level-95 native party 39/64 and 45/64 wins against two required trainers and 35/64 against the Guardian. The mixed-element party won all 64 per fight. With recruitment and spending, Aquafin and Flampio cleared all 24 chapters. Aquafin replayed the same campaign and completed seven consecutive Origin depths, saving and reopening after each gate. [Combat, Origin and chained results](docs/gameplay-balance.md) · [Saved course figure](docs/exploration-pacing-audit.md) | Leafkit's measured route, later consecutive Origin tiers, and human pacing remain open |
 | Advertising | The saved Android release config enables live ads with Unity Ads. Mock and SDK test setup are documented in [Unity Ads integration](docs/UNITY_ADS_SETUP.md) | Device delivery, dashboard behavior and ad fill are deferred |
 
+### December 3 continuation receipts
+
+- All 10 source checks passed at `22adfa94` in 171.54 seconds. Unity's bundled .NET 8 SDK and `UseAppHost=false`
+  ran the six managed checks, including gameplay, save storage, the startup recovery lifecycle, advertising, reward receipts,
+  the managed save picker and skill prototypes. The four Python and Java checks passed in the same run. The system .NET 10
+  installation lacked the .NET 8 reference packs. See `Logs/BetaContinuation-20261203/source-validation.log`.
+- The sprite audit passed 9 fixture tests and inventoried 1,589 images across 32 enabled build scenes. It identified 162
+  assets for dependency review and 260 unresolved GUIDs in the static graph, which excludes imported package metadata.
+  Neither figure establishes an unused asset or a broken imported binding. See `Logs/BetaContinuation-20261203/sprite-references/`.
+
 The baseline includes three opt-in portal capture skips. One skill dry-run setup observed malformed temporary helper metadata when
 candidate source edits landed near the end of the baseline. The helper metadata was corrected before the repair run. The baseline
 log records no assembly reload after the test phase began. The dry-run case passed in the guarded follow-up.
@@ -93,7 +103,7 @@ frame rate and idle course samples, so these are host Editor measurements. Raw d
 
 | Priority | Blocker | Required evidence or action |
 | --- | --- | --- |
-| P0 | Device-independent regression | The latest unfiltered EditMode suite still has 78 failures. Editor authoring and stale fixtures account for multiple groups and need separate verification. Candidate-wide PlayMode and the policy-blocked host checks also need evidence |
+| P0 | Device-independent regression | The latest complete unfiltered EditMode suite still has 78 failures. Editor authoring and stale fixtures account for multiple groups and need separate verification. Candidate-wide PlayMode also needs evidence |
 | P1 | Continuous progression and manual pacing | Aquafin and Flampio cleared all 24 chapters and reopened their Origin arrival. Aquafin then defeated seven consecutive Origin Champions and reopened depth seven. The Leafkit simulation stopped at Venomfen trainer 002. Later consecutive Origin tiers and a human pacing pass remain open. [Chained campaign results](docs/gameplay-balance.md#chained-campaign-attempts) |
 | P1 | Late course capacity | Eclipse meets its 50 / 15 / 10 population targets after 226 EditMode cases and the native walk, Wild retreat and Atlas reopen passed. Six courses still fall 70 optional sites below target. [Exploration pacing audit](docs/exploration-pacing-audit.md) |
 
