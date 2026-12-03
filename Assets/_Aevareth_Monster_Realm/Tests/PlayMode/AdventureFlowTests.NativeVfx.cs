@@ -82,40 +82,83 @@ namespace Aevareth.Tests.PlayMode
             }
             finally{target.gameObject.SetActive(true);(cast as System.IDisposable)?.Dispose();player.ResetPresentation();}
         }
-        [UnityTest] public IEnumerator NativeVfxAllSkillsReuseSamplingBuffersWithinTheParticleBudget()
+        [UnityTest]
+        public IEnumerator SavedSkillsReuseSamplingBuffersWithinTheParticleBudget()
         {
             yield return OpenWildBattle(MapElement.Grass);
-            var player=SceneComponent<BattleCinematicPlayer>();
-            var catalog=NativeField<BattleSkillPresentationCatalog>(player,"_catalog");
-            var effectRoot=NativeField<RectTransform>(player,"_effectRoot");
-            foreach(var skill in BattleSkills.All)
+            var player = SceneComponent<BattleCinematicPlayer>();
+            var effectRoot = NativeField<RectTransform>(player, "_effectRoot");
+            long calibration = System.GC.GetAllocatedBytesForCurrentThread();
+            System.GC.KeepAlive(new byte[1024]);
+            bool allocationCounterWorks = System.GC.GetAllocatedBytesForCurrentThread() > calibration;
+            int authored = 0, fallback = 0, peak = 0;
+            foreach (var skill in BattleSkills.All)
             {
-                var view=UnityEngine.Object.Instantiate(catalog.Find(skill.Id),effectRoot,false);
+                var source = player.Catalog.Find(skill.Id);
+                Assert.That(source, Is.Not.Null, skill.Id);
+                var view = Object.Instantiate(source, effectRoot, false);
                 try
                 {
-                    var rect=(RectTransform)view.transform;rect.anchorMin=Vector2.zero;rect.anchorMax=Vector2.one;
-                    rect.offsetMin=rect.offsetMax=Vector2.zero;
-                    Canvas.ForceUpdateCanvases();var native=view.NativeVfx;
-                    Assert.That(native,Is.Not.Null,skill.Id);view.BeginCast(71,false);
-                    Vector2 from=new Vector2(315,1040),to=native.Recipe.Self?from:new Vector2(805,1335);
-                    int peak=0;
-                    for(int frame=1;frame<100;frame++)
-                    {native.Sample(from,to,frame/100f,false,false);peak=Mathf.Max(peak,native.LiveParticles);}
-                    native.Sample(from,to,.59f,false,false);
-                    long before=System.GC.GetAllocatedBytesForCurrentThread();
-                    long started=System.Diagnostics.Stopwatch.GetTimestamp();
-                    for(int frame=0;frame<100;frame++)native.Sample(from,to,.54f+frame*.003f,false,false);
-                    long ticks=System.Diagnostics.Stopwatch.GetTimestamp()-started;
-                    long allocated=System.GC.GetAllocatedBytesForCurrentThread()-before;
-                    Assert.That(peak,Is.LessThanOrEqualTo(192),skill.Id);
-                    Assert.That(allocated,Is.Zero,"Warm sampling must reuse its managed buffers: "+skill.Id);
-                    TestContext.WriteLine("NATIVE_METRICS "+skill.Id+" peak="+peak+" bytes="+allocated+
-                        " us="+(ticks*1000000d/System.Diagnostics.Stopwatch.Frequency/100).ToString("F2",System.Globalization.CultureInfo.InvariantCulture));
-                    native.ResetEffect();Assert.That(native.LiveParticles,Is.Zero);
+                    var rect = (RectTransform)view.transform;
+                    rect.anchorMin = Vector2.zero;
+                    rect.anchorMax = Vector2.one;
+                    rect.offsetMin = rect.offsetMax = Vector2.zero;
+                    view.gameObject.SetActive(true);
+                    Canvas.ForceUpdateCanvases();
+                    var native = view.NativeVfx;
+                    var score = view.AuthoredSequence;
+                    Assert.That(native != null || score != null, Is.True, skill.Id);
+                    if (score != null) authored++;
+                    if (native != null) fallback++;
+                    var systems = score != null
+                        ? score.Particles.Concat(score.ImpactParticles).Select(track => track.System)
+                            .Where(system => system != null).Distinct().ToArray()
+                        : System.Array.Empty<ParticleSystem>();
+                    Vector2 from = new Vector2(315, 1040);
+                    Vector2 to = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield ? from : new Vector2(805, 1335);
+                    view.BeginCast(71, false);
+                    score?.ConfigureCasterMotion(Vector2.zero, Vector2.zero, false);
+                    int LiveParticles()
+                    {
+                        int count = native != null ? native.LiveParticles : 0;
+                        foreach (var system in systems) count += system.particleCount;
+                        return count;
+                    }
+                    int movePeak = 0;
+                    for (int frame = 0; frame < 100; frame++)
+                    {
+                        view.Sample(from, to, frame / 100f, false, false);
+                        movePeak = Mathf.Max(movePeak, LiveParticles());
+                    }
+                    view.Sample(from, to, .59f, false, false);
+                    var cachedLimits = score != null ? NativeField<int[]>(score, "_particleCaps") : null;
+                    var cachedRates = score != null ? NativeField<float[]>(score, "_emissionRates") : null;
+                    long before = System.GC.GetAllocatedBytesForCurrentThread();
+                    long started = System.Diagnostics.Stopwatch.GetTimestamp();
+                    for (int frame = 0; frame < 100; frame++) view.Sample(from, to, .54f + frame * .003f, false, false);
+                    long ticks = System.Diagnostics.Stopwatch.GetTimestamp() - started;
+                    long allocated = System.GC.GetAllocatedBytesForCurrentThread() - before;
+                    Assert.That(movePeak, Is.LessThanOrEqualTo(192), skill.Id);
+                    if (score != null && score.ElementPreset != null)
+                    {
+                        Assert.That(cachedLimits, Is.Not.Null, skill.Id);
+                        Assert.That(cachedRates, Is.Not.Null, skill.Id);
+                        Assert.That(NativeField<int[]>(score, "_particleCaps"), Is.SameAs(cachedLimits), skill.Id);
+                        Assert.That(NativeField<float[]>(score, "_emissionRates"), Is.SameAs(cachedRates), skill.Id);
+                    }
+                    if (allocationCounterWorks)
+                        Assert.That(allocated, Is.Zero, "Warm sampling must reuse its managed buffers: " + skill.Id);
+                    peak = Mathf.Max(peak, movePeak);
+                    TestContext.WriteLine("SKILL_SAMPLE " + skill.Id + " peak=" + movePeak +
+                        " us=" + (ticks * 1000000d / System.Diagnostics.Stopwatch.Frequency / 100)
+                            .ToString("F2", System.Globalization.CultureInfo.InvariantCulture) +
+                        " bytes=" + (allocationCounterWorks ? allocated.ToString() : "unavailable"));
+                    view.ResetEffect();
+                    Assert.That(LiveParticles(), Is.Zero, skill.Id);
                 }
-                finally{UnityEngine.Object.DestroyImmediate(view.gameObject);}
+                finally { Object.DestroyImmediate(view.gameObject); }
             }
-            yield return null;
+            TestContext.WriteLine($"SKILL_SAMPLE_TOTAL authored={authored} fallback={fallback} peak={peak}");
         }
 
         private static Color32[] CaptureBattleParticles(Camera camera, RenderTexture target, Texture2D image)

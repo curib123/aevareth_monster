@@ -22,9 +22,10 @@ namespace Aevareth.Tests.PlayMode
             ((RectTransform)host.transform).sizeDelta=new Vector2(1080,1920);
             try
             {
-                foreach(string id in new[]{"grass-vine-lash","water-bubble-shot","fire-kindle","poison-virulent-bloom","psychic-psycho-shield"})
+                foreach(string id in new[]{"electric-lightning-dash","water-pressure-needle","fire-kiln-heart","poison-venomglass-dart","psychic-prism-mind-ward"})
                 {
                     var source=AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(Root+"Prefabs/Skills/"+id+".prefab");
+                    Assert.That(source, Is.Not.Null, id);
                     var view=Object.Instantiate(source,host.transform,false);view.gameObject.SetActive(true);
                     var rect=(RectTransform)view.transform;rect.sizeDelta=new Vector2(1080,1920);
                     var score=view.AuthoredSequence;
@@ -178,7 +179,7 @@ namespace Aevareth.Tests.PlayMode
         public void AuthoredMeshOffsetsMirrorCorrectlyForBothCasterSides()
         {
             var source = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(
-                Root+"Prefabs/Skills/grass-vine-lash.prefab");
+                Root+"Prefabs/Skills/electric-lightning-dash.prefab");
             Assert.That(source, Is.Not.Null);
             var host = new GameObject("Mirrored mesh contract",typeof(RectTransform),typeof(Canvas));
             ((RectTransform)host.transform).sizeDelta = new Vector2(1080,1920);
@@ -196,7 +197,7 @@ namespace Aevareth.Tests.PlayMode
                     var from = mirrored ? new Vector2(780,960) : new Vector2(300,960);
                     var target = mirrored ? new Vector2(300,1260) : new Vector2(780,1260);
                     score.ConfigureCasterMotion(Vector2.zero,Vector2.zero,mirrored);
-                    view.Sample(from,target,.8f,false,false);
+                    view.Sample(from,target,(mesh.Start + mesh.End) / 2f,false,false);
                     Assert.That(mesh.Renderer.enabled,Is.True);
                     var rect = (RectTransform)view.transform;
                     var expected = rect.rect.min + Vector2.Scale(
