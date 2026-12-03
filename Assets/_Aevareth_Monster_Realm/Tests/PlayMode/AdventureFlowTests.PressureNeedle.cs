@@ -32,8 +32,13 @@ namespace Aevareth.Tests.PlayMode
             Vector2 casterHome = caster.rectTransform.anchoredPosition, targetHome = receiver.rectTransform.anchoredPosition;
             Vector2 arenaHome = arena.anchoredPosition; Vector3 arenaScale = arena.localScale;
             Vector3 receiverWorldHome = receiver.rectTransform.position;
-            var shadow = NativeField<RectTransform>(SceneComponent<BattleStageLayout>(), "_playerShadow");
-            Vector2 shadowHome = shadow.anchoredPosition; Vector3 shadowHomeScale = shadow.localScale;
+            var stage = SceneComponent<BattleStageLayout>();
+            var shadow = NativeField<RectTransform>(stage, "_playerShadow");
+            var offset = typeof(BattleStageLayout).GetMethod("ShadowOffset",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            float ShadowGroundY() => shadow.anchoredPosition.y - ((Vector2)offset.Invoke(stage, new object[] { caster })).y;
+            float shadowGroundY = ShadowGroundY();
+            Vector3 shadowHomeScale = shadow.localScale;
             int uses = battle.GetSkillUses(slot), turn = battle.TurnNumber, hp = battle.EnemyHp;
 
             yield return Click(FindButton("BattleMoveButton" + slot));
@@ -42,7 +47,8 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(caster.rectTransform.anchoredPosition.y, Is.GreaterThan(casterHome.y + 80));
             Assert.That(Vector3.Distance(receiver.rectTransform.position, receiverWorldHome), Is.LessThan(.001f),
                 "The enemy stays in place while the player jumps before contact.");
-            Assert.That(shadow.anchoredPosition.y, Is.EqualTo(shadowHome.y).Within(.01f), "Jump shadow retains its authored ground offset.");
+            Assert.That(ShadowGroundY(), Is.EqualTo(shadowGroundY).Within(.01f),
+                "The jump shadow stays on its ground plane as the current sprite's silhouette changes.");
             Assert.That(shadow.localScale.x, Is.LessThan(shadowHomeScale.x), "The airborne shadow shrinks while its ground contact stays fixed.");
             Assert.That(battle.EnemyHp, Is.EqualTo(hp)); Assert.That(battle.GetSkillUses(slot), Is.EqualTo(uses));
             screen.enabled = false; yield return null;
