@@ -297,10 +297,19 @@ namespace Aevareth.UI
             int free=_entry.Owned&&_monsterSession!=null?_monsterSession.Progress.GetFreeStatPoints(_entry.Monster):0;
             if (growth && free > 0)
             {
-                int spent = _monsterSession.Progress.GetAllocation(_entry.Monster.Id).Defence;
+                var allocation = _monsterSession.Progress.GetAllocation(_entry.Monster.Id);
                 var balance = GameBalance.Current;
-                int extra = balance.SpecializationDefenceBonus(spent + 1) - balance.SpecializationDefenceBonus(spent);
+                int extra = balance.SpecializationDefenceBonus(allocation.Defence + 1) - balance.SpecializationDefenceBonus(allocation.Defence);
                 if (extra > 0) values[(int)MonsterStat.Defence] += " · +" + (1 + extra);
+                float extraCritical = balance.SpecializationCriticalBonus(allocation.Critical + 1) -
+                    balance.SpecializationCriticalBonus(allocation.Critical);
+                if (extraCritical > 0 && stats.CriticalChance < .5f)
+                {
+                    allocation.Critical++;
+                    float gain = MonsterStats.For(_entry.Monster, _entry.CompanionLevel, allocation,
+                        _entry.CompanionStage).CriticalChance - stats.CriticalChance;
+                    values[(int)MonsterStat.Critical] += " · +" + (gain * 100f).ToString("0.##") + "%";
+                }
             }
             for(int i=0;i<_monsterGrowthValues.Length&&i<values.Length;i++)if(_monsterGrowthValues[i]!=null)_monsterGrowthValues[i].text=values[i];
             for(int i=0;i<_monsterGrowthButtons.Length;i++)if(_monsterGrowthButtons[i]!=null)_monsterGrowthButtons[i].interactable=_entry.Owned&&free>0&&(i!=(int)MonsterStat.Critical||stats.CriticalChance<.5f);

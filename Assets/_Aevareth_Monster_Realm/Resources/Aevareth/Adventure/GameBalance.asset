@@ -27,6 +27,9 @@ MonoBehaviour:
   DefenceSpecializationStart: 26
   DefenceSpecializationPoints: 20
   DefenceSpecializationBonus: 2
+  CriticalSpecializationStart: 18
+  CriticalSpecializationPoints: 30
+  CriticalSpecializationBonusBasisPoints: 50
   TrainerExperienceMultiplier: 1.5
   BossExperienceMultiplier: 2.5
   BattleExperienceScale: 0.5

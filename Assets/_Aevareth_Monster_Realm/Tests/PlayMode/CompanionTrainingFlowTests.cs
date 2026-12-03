@@ -175,6 +175,33 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator GrowthPreviewsTheNextSpecializedCriticalGainBeforeItSaves()
+        {
+            int spent = GameBalance.Current.CriticalSpecializationStart;
+            string saved = File.ReadAllText(WorldPath).TrimEnd();
+            File.WriteAllText(WorldPath, saved.Substring(0, saved.Length - 1) +
+                ",\"statAllocations\":[{\"monsterId\":\"" + TraineeId + "\",\"critical\":" + spent + "}]}");
+            yield return LoadScene(HomePath);
+            var session = AppRoot.Instance.World;
+            var trainee = Definition(TraineeId);
+            float chance = session.Progress.GetMonsterStats(trainee).CriticalChance;
+            int free = session.Progress.GetFreeStatPoints(trainee);
+            string before = File.ReadAllText(WorldPath);
+            yield return OpenTrainingWithPointer(SceneComponent<HomeScreen>().CollectionView);
+            var button = Find<Button>("Monster Allocate Critical");
+            var value = button.transform.parent.GetComponentsInChildren<Text>().Single(label => label.name == "Monster Stat Value");
+            Assert.That(value.text, Is.EqualTo((chance * 100f).ToString("0.#") + "% · +1%"));
+            if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("AEVARETH_UI_AUDIT_DIR")))
+                yield return AdventureFlowTests.CapturePartyUiPortrait(SceneComponent<MonsterCodexView>(), "critical-specialization-growth");
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(before));
+            yield return FocusAndClick(button);
+            var persisted = new WorldSession(WorldPath).Progress;
+            Assert.That(persisted.GetAllocation(TraineeId).Critical, Is.EqualTo(spent + 1));
+            Assert.That(persisted.GetMonsterStats(trainee).CriticalChance, Is.EqualTo(chance + .01f).Within(.00001f));
+            Assert.That(persisted.GetFreeStatPoints(trainee), Is.EqualTo(free - 1));
+        }
+
+        [UnityTest]
         public IEnumerator FieldReturnsHomeForSkillsAndTheLastLockedMoveRemainsReadOnlyWithSavedLocation()
         {
             yield return LoadScene(MapPath);

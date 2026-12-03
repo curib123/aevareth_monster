@@ -43,6 +43,19 @@ namespace Aevareth.Tests.EditMode
             Assert.That(allocation.Defence, Is.EqualTo(spent));
         }
 
+        [TestCase(18, .14f)]
+        [TestCase(19, .15f)]
+        [TestCase(48, .44f)]
+        [TestCase(49, .445f)]
+        public void CriticalSpecializationIncreasesOnlyTheBoundedTrainingWindow(int spent, float chance)
+        {
+            var before = MonsterStats.For(_monster, 100);
+            var after = MonsterStats.For(_monster, 100, new StatAllocation { Critical = spent });
+            Assert.That(after.CriticalChance, Is.EqualTo(chance).Within(.00001f));
+            Assert.That((after.MaxHp, after.Offence, after.Defence),
+                Is.EqualTo((before.MaxHp, before.Offence, before.Defence)));
+        }
+
         [Test] public void AllocationGainsRespectExistingCriticalCapAndSaturateLargeValues()
         {
             _monster.Defence=0;

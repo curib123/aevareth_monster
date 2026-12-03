@@ -31,9 +31,9 @@ namespace Aevareth.Adventure
         }
 
         public static MonsterStats For(MonsterDefinition definition, int level, StatAllocation allocation = default, int stage = 0) =>
-            For(definition, level, allocation, stage, applyDefenceSpecialization: true);
+            For(definition, level, allocation, stage, applyTrainingSpecialization: true);
 
-        internal static MonsterStats For(MonsterDefinition definition, int level, StatAllocation allocation, int stage, bool applyDefenceSpecialization)
+        internal static MonsterStats For(MonsterDefinition definition, int level, StatAllocation allocation, int stage, bool applyTrainingSpecialization)
         {
             if (definition == null) throw new ArgumentNullException(nameof(definition));
             int form = definition.ResolveEvolutionStage(level, stage);
@@ -42,11 +42,12 @@ namespace Aevareth.Adventure
             int defence = definition.Defence <= 0 ? 0 : MonsterGrowth.ScaleAttack(definition.Defence, level);
             var familyBonus = definition.GetFamilyEvolutionBonus(form);
             int inheritedDefence = form >= 2 ? (form - 1) * FormBonus(defence, 6) : 0;
-            int trainedDefence = applyDefenceSpecialization ? GameBalance.Current.SpecializationDefenceBonus(allocation.Defence) : 0;
+            int trainedDefence = applyTrainingSpecialization ? GameBalance.Current.SpecializationDefenceBonus(allocation.Defence) : 0;
+            float trainedCritical = applyTrainingSpecialization ? GameBalance.Current.SpecializationCriticalBonus(allocation.Critical) : 0f;
             return new MonsterStats(AddPoints(hp, allocation.Hp, 5, PercentOf(hp, familyBonus.HpPercent)),
                 AddPoints(offence, allocation.Offence, 1, form >= 3 ? FormBonus(offence, 8) : 0),
                 AddPoints(defence, allocation.Defence, 1, inheritedDefence + PercentOf(defence, familyBonus.DefencePercent) + trainedDefence),
-                definition.CritPercent * .01f + familyBonus.CriticalPoints * .01f + .005f * Math.Max(0, allocation.Critical));
+                definition.CritPercent * .01f + familyBonus.CriticalPoints * .01f + .005f * Math.Max(0, allocation.Critical) + trainedCritical);
         }
 
         internal static MonsterStats LegacyFor(MonsterDefinition definition,int level,StatAllocation allocation)

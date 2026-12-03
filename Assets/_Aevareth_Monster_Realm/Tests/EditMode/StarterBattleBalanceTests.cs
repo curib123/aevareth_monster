@@ -253,8 +253,10 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
-        [Test]
-        public void DefenceSpecializationAppliesToNewBattlesWithoutChangingAcceptedStatsOrEnemyTraining()
+        [TestCase("defence", 20f)]
+        [TestCase("critical", .09f)]
+        public void TrainingSpecializationAppliesToNewBattlesWithoutChangingAcceptedStatsOrEnemyTraining(
+            string stat, float increase)
         {
             ValidationSession.RequireSafeStorage();
             const string definitions = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/";
@@ -267,44 +269,57 @@ namespace Aevareth.Tests.EditMode
             map.Nodes = new[] { challenge };
             var monsters = new[] { companion, opponent };
             var rules = GameBalance.Current;
-            int bonus = rules.DefenceSpecializationBonus;
+            int defenceBonus = rules.DefenceSpecializationBonus;
+            int criticalBonus = rules.CriticalSpecializationBonusBasisPoints;
+            bool defence = stat == "defence";
+            float PlayerStat(BattleState battle) => defence ? battle.PlayerDefence : battle.PlayerCriticalChance;
+            float EnemyStat(BattleState battle) => defence ? battle.EnemyDefence : battle.EnemyCriticalChance;
+            void SetTrainingRules(bool enabled)
+            {
+                rules.DefenceSpecializationBonus = enabled || !defence ? defenceBonus : 0;
+                rules.CriticalSpecializationBonusBasisPoints = enabled || defence ? criticalBonus : 0;
+            }
             string directory = Path.Combine(JourneySavePaths.DirectoryPath, "training-save-" + Path.GetRandomFileName());
             Directory.CreateDirectory(directory);
             string path = Path.Combine(directory, "world.json");
             try
             {
-                Assert.That(bonus, Is.EqualTo(2), "Verify the authored defence specialization.");
+                Assert.That(defenceBonus, Is.EqualTo(2), "Verify the authored defence specialization.");
+                Assert.That(criticalBonus, Is.EqualTo(50), "Verify the authored critical specialization.");
                 const int spent = 36;
                 int experience = MonsterGrowth.ExperienceForLevel(60);
                 File.WriteAllText(path, $"{{\"version\":{WorldSession.CurrentSaveVersion}," +
                     $"\"monsterExperience\":[{{\"monsterId\":\"{companion.Id}\",\"experience\":{experience}}}]," +
-                    $"\"statAllocations\":[{{\"monsterId\":\"{companion.Id}\",\"defence\":{spent}}}]}}");
-                rules.DefenceSpecializationBonus = 0;
+                    $"\"statAllocations\":[{{\"monsterId\":\"{companion.Id}\",\"{stat}\":{spent}}}]}}");
+                SetTrainingRules(false);
                 var session = new WorldSession(path);
                 Assert.That(session.TryEnterWorld(map), Is.True, session.LastError);
                 Assert.That(session.VisitNode(map, challenge.Id, 7), Is.EqualTo(NodeVisitResult.Battle), session.LastError);
                 var accepted = session.CreateBattle(companion.Id, monsters, 7);
                 string checkpoint = File.ReadAllText(path);
 
-                rules.DefenceSpecializationBonus = bonus;
+                SetTrainingRules(true);
                 var loaded = new WorldSession(path);
-                Assert.That(loaded.Progress.GetAllocation(companion.Id).Defence, Is.EqualTo(spent));
-                Assert.That(loaded.Progress.GetMonsterStats(companion).Defence, Is.EqualTo(accepted.PlayerDefence + 20));
+                var allocation = loaded.Progress.GetAllocation(companion.Id);
+                var stats = loaded.Progress.GetMonsterStats(companion);
+                Assert.That(defence ? allocation.Defence : allocation.Critical, Is.EqualTo(spent));
+                Assert.That(defence ? stats.Defence : stats.CriticalChance,
+                    Is.EqualTo(PlayerStat(accepted) + increase).Within(.00001f));
                 Assert.That(loaded.TryResumeItemBattle(new[] { map }, monsters, companion.Id), Is.True, loaded.LastError);
                 var resumed = loaded.CreateBattle(companion.Id, monsters, 7);
-                Assert.That(resumed.PlayerDefence, Is.EqualTo(accepted.PlayerDefence));
-                Assert.That(resumed.EnemyDefence, Is.EqualTo(accepted.EnemyDefence));
+                Assert.That(PlayerStat(resumed), Is.EqualTo(PlayerStat(accepted)));
+                Assert.That(EnemyStat(resumed), Is.EqualTo(EnemyStat(accepted)));
                 Assert.That(File.ReadAllText(path), Is.EqualTo(checkpoint));
 
                 Assert.That(loaded.TryBattleRetreat(resumed), Is.True, loaded.LastError);
                 Assert.That(loaded.VisitNode(map, challenge.Id, 7), Is.EqualTo(NodeVisitResult.Battle), loaded.LastError);
                 var fresh = loaded.CreateBattle(companion.Id, monsters, 7);
-                Assert.That(fresh.PlayerDefence, Is.EqualTo(accepted.PlayerDefence + 20));
-                Assert.That(fresh.EnemyDefence, Is.EqualTo(accepted.EnemyDefence));
+                Assert.That(PlayerStat(fresh), Is.EqualTo(PlayerStat(accepted) + increase).Within(.00001f));
+                Assert.That(EnemyStat(fresh), Is.EqualTo(EnemyStat(accepted)));
             }
             finally
             {
-                rules.DefenceSpecializationBonus = bonus;
+                SetTrainingRules(true);
                 UnityEngine.Object.DestroyImmediate(map);
                 Directory.Delete(directory, true);
             }
