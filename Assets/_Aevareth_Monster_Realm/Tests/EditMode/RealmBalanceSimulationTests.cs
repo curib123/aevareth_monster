@@ -87,6 +87,19 @@ namespace Aevareth.Tests.EditMode
         [Timeout(600000)]
         public void MeasureAdditionalCampaignSeedsWithARecruitingParty(string starter, int seed) => MeasureRecruitingJourney(starter, seed);
 
+        [TestCase("leafkit")]
+        [TestCase("aquafin")]
+        [TestCase("flampio")]
+        [Timeout(600000)]
+        public void MeasureCampaignThroughAllMainCacheAlternatives(string starter)
+        {
+            var result = RealmCampaignStrategyAudit.SimulateCacheRoute(starter, 7);
+            TestContext.WriteLine(JsonUtility.ToJson(result));
+            Assert.That(result.Completed, Is.True, result.Blocker);
+            Assert.That(result.Worlds, Has.Length.EqualTo(GameBalance.CampaignChapterCount));
+            Assert.That(result.Worlds.Sum(world => world.MainCacheAlternatives), Is.EqualTo(19));
+        }
+
         private static void MeasureRecruitingJourney(string starter, int seed)
         {
             var result = RealmCampaignStrategyAudit.Simulate(RealmCampaignStrategyAudit.Strategy.Balanced, starter, seed);

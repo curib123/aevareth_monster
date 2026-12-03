@@ -35,6 +35,7 @@ namespace Aevareth.Editor
             public int CoinBalance, CrystalBalance, ShopCoinsSpent, RecoverySeconds, ReserveSwaps;
             // Wild battles fought in earlier worlds to level benched companions after a lost required fight.
             public int TrainingBattles, TrainingWins, TrainingXp;
+            public int MainCacheAlternatives;
             public string[] Party, RemainingItems;
             public BattleResult[] Battles;
         }
@@ -72,6 +73,9 @@ namespace Aevareth.Editor
 
         public static Report Simulate(Strategy policy, string starter, int seed, bool allowShopPurchases) =>
             WithJourney(policy, starter, seed, journey => journey.Play(), allowShopPurchases);
+
+        public static Report SimulateCacheRoute(string starter, int seed) =>
+            WithJourney(Strategy.Balanced, starter, seed, journey => journey.Play(preferMainCaches: true));
 
         private static T WithJourney<T>(Strategy policy, string starter, int seed, Func<Journey, T> play,
             bool allowShopPurchases = true)
@@ -131,7 +135,8 @@ namespace Aevareth.Editor
                 _session = new WorldSession(path, () => _now) { ExplorationContent = false };
             }
 
-            public Report Play(string refugeWorldId = null, Action<WorldSession, MapDefinition, MapNodeDefinition> approach = null)
+            public Report Play(string refugeWorldId = null, Action<WorldSession, MapDefinition, MapNodeDefinition> approach = null,
+                bool preferMainCaches = false)
             {
                 Require(_session.TryInitializeAdventure(_catalog, _commerce, _starter, _monsters));
                 Require(_session.EnsureStarterLevel(_starter, _monsters));
@@ -156,7 +161,9 @@ namespace Aevareth.Editor
                         break;
                     }
                     if (_approach != null && next.Trigger == NodeTrigger.Boss) return report;
-                    var stop = ChooseOptional(next) ?? next;
+                    var alternative = preferMainCaches ? MainCacheAlternative(next) : null;
+                    if (alternative != null) next = alternative;
+                    var stop = alternative ?? ChooseOptional(next, preferMainCaches) ?? next;
                     if (stop.Trigger == NodeTrigger.Portal)
                     {
                         Reach(stop);
@@ -176,6 +183,7 @@ namespace Aevareth.Editor
                         if (stop != next && _policy == Strategy.Balanced && stop.Trigger == NodeTrigger.Wild) StockPrisms(stop);
                     }
                     Reach(stop);
+                    int chestsBefore = _result.Chests;
                     if (!Visit(stop, activity, stop != next))
                     {
                         string outcome = _battles.Last().Outcome;
@@ -189,6 +197,7 @@ namespace Aevareth.Editor
                         report.Blocker = map.Id + "/" + stop.Id + ": " + outcome;
                         break;
                     }
+                    if (stop == alternative && _result.Chests > chestsBefore) _result.MainCacheAlternatives++;
                 }
                 FinishWorld();
                 report.Completed = _session.CampaignCompleted;
@@ -227,7 +236,7 @@ namespace Aevareth.Editor
                 _result.Battles = _battles.ToArray();
             }
 
-            private MapNodeDefinition ChooseOptional(MapNodeDefinition next)
+            private MapNodeDefinition ChooseOptional(MapNodeDefinition next, bool preferMainCaches)
             {
                 if (_policy == Strategy.OptionalQuests)
                 {
@@ -262,8 +271,13 @@ namespace Aevareth.Editor
                         (_map != _maps[0] || _battles.Any(battle => battle.Outcome == "victory")))
                     {
                         bool freeSlot = _session.GetEquippedMonsters(_starter, _monsters).Count < WorldSession.PartyCapacity;
+                        var cacheHunts = preferMainCaches ? MainCacheObjectives()
+                            .SelectMany(objective => objective.Requirements.Any)
+                            .Where(condition => condition.Kind == ScenarioConditionKind.ResolvedEncounter)
+                            .Select(condition => condition.Key).ToHashSet(StringComparer.Ordinal) : null;
                         var habitat = _map.Nodes.Where(node => node != next && node.Trigger == NodeTrigger.Wild &&
                             !node.RequiresCapture && (node.StandaloneGameplay || node.StandaloneWildEncounter) &&
+                            !(cacheHunts?.Contains(node.Id) ?? false) &&
                             !_session.Progress.HasCompleted(_map.Id, node.Id) && Attempts(node) == 0 &&
                             (freeSlot || ReplaceableReserve(node.Level) != null) &&
                             _session.HasNodeEvent(_map, node) && CanVisit(node)).OrderBy(node => node.Level).FirstOrDefault();
@@ -296,6 +310,23 @@ namespace Aevareth.Editor
 
             private bool CanVisit(MapNodeDefinition node) =>
                 _session.IsNodeVisible(_map, node) && _session.CanReachPlatformerLocation(_map, node, out _);
+
+            private MapNodeDefinition MainCacheAlternative(MapNodeDefinition next)
+            {
+                if (next.Trigger != NodeTrigger.Wild) return null;
+                var objective = MainCacheObjectives().FirstOrDefault(candidate =>
+                    candidate.Requirements.Any.Any(condition => condition.Kind == ScenarioConditionKind.ResolvedEncounter &&
+                        condition.Key == next.Id));
+                var cache = objective?.Requirements.Any.FirstOrDefault(condition => condition.Kind == ScenarioConditionKind.OpenedTreasure);
+                return cache == null ? null : _map.Nodes.FirstOrDefault(node =>
+                    node.Id == cache.Key && node.Trigger == NodeTrigger.Treasure && CanVisit(node));
+            }
+
+            private IEnumerable<GameplayObjectiveDefinition> MainCacheObjectives() =>
+                _catalog.WorldStories.Where(story => story.WorldId == _map.Id).SelectMany(story => story.GameplayObjectives)
+                    .Where(objective => objective.Kind == GameplayObjectiveKind.Main &&
+                        !_session.Progress.HasGameplayObjective(_map.Id, objective.Id) &&
+                        objective.Requirements.Any.Any(condition => condition.Kind == ScenarioConditionKind.OpenedTreasure));
 
             private void StockPrisms(MapNodeDefinition node)
             {
