@@ -78,7 +78,7 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void NewMapsHaveMatchingNativeFamiliesAndMeasuredGround()
         {
-            var session = new WorldSession { ExplorationContent = false };
+            var catalog = RealmAdventureCatalog.Load();
             for (int i = 0; i < NewIds.Length; i++)
             {
                 var map = Map(NewIds[i]);
@@ -93,17 +93,8 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Boss && node.Id == map.GuardianChallengeNodeId), Is.EqualTo(1));
                 Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Wild && node.StandaloneWildEncounter),
                     Is.EqualTo(expectedFamilies));
-                foreach (var node in map.Nodes)
-                {
-                    Assert.That(node.IsStory, Is.False); Assert.That(node.QuestId, Is.Null.Or.Empty);
-                    Assert.That(node.AdventureId, Is.Null.Or.Empty); Assert.That(node.ScenarioEncounterId, Is.Null.Or.Empty);
-                    Assert.That(node.StoryPhases, Is.Empty); Assert.That(node.PrerequisiteNodeIds, Is.Empty);
-                    Assert.That(node.RequiredStoryFlag, Is.Null.Or.Empty); Assert.That(node.GrantedStoryFlag, Is.Null.Or.Empty);
-                    Assert.That(node.AdventureRequiredFlags, Is.Empty);
-                    Assert.That(session.IsUnlocked(map, node), Is.True);
-                    Assert.That(session.GetQuestObjective(), Is.Empty);
-                }
-                foreach (var node in travelNodes) Assert.That(session.HasNodeEvent(map, node), Is.False);
+                Assert.That(ScenarioValidation.ValidateGameplayObjectives(catalog, map.Id), Is.Empty, map.Id);
+                Assert.That(map.Nodes.Select(node => node.Id), Is.Unique, map.Id);
                 string path = Root + "Scenes/Platformer/" + Names[i] + ".unity";
                 Assert.That(EditorBuildSettings.scenes.Count(scene => scene.enabled && scene.path == path), Is.EqualTo(1));
                 var scene = EditorSceneManager.OpenPreviewScene(path);
@@ -111,7 +102,6 @@ namespace Aevareth.Tests.EditMode
                 {
                     var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
                     Assert.That(PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(view.gameObject), Is.EqualTo(Prefab(i)));
-                    foreach (var type in ExplorationContentReset.ContentComponents) Assert.That(view.GetComponentsInChildren(type, true), Is.Empty, type.Name);
                     Assert.That(view.GetComponentsInChildren<PlatformerStoryPoint>(true).Length, Is.EqualTo(map.Nodes.Length));
                     foreach (var node in map.Nodes) Assert.That(view.SupportsLocation(map.Id, node.Id), Is.True);
                     Assert.That(view.SupportsLocation(map.Id, "future-unauthored-checkpoint"), Is.False);
@@ -238,21 +228,21 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void ExistingCourseScenesAndAssetGuidsArePreserved()
+        public void OriginalCourseScenePrefabAndMapGuidsArePreserved()
         {
             var existingWorldIds = PostgameRules.WorldIds.Concat(PlatformerWorldSceneAuthoring.AdditionalWorldIds).ToArray();
             var paths = existingWorldIds.Select(id => Root + "Scenes/Platformer/" + Map(id).DisplayName + ".unity")
-                .SelectMany(path => new[] { path, path + ".meta" })
-                .Concat(PlatformerCourseAudit.CoursePrefabs.Take(existingWorldIds.Length).Select(file => Root + "Prefabs/" + file + ".meta"))
-                .Concat(existingWorldIds.Select(id => Root + "Data/Adventure/Maps/" + id + ".asset.meta"))
+                .Concat(PlatformerCourseAudit.CoursePrefabs.Take(existingWorldIds.Length).Select(file => Root + "Prefabs/" + file))
+                .Concat(existingWorldIds.Select(id => Root + "Data/Adventure/Maps/" + id + ".asset"))
                 .OrderBy(path => path, StringComparer.Ordinal).ToArray();
             string Hash(byte[] bytes)
             {
                 using (var sha = SHA256.Create()) return BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant();
             }
-            string receipt = string.Join("\n", paths.Select(path => path + ":" + Hash(File.ReadAllBytes(path))));
-            Assert.That(Hash(Encoding.UTF8.GetBytes(receipt)), Is.EqualTo("b3a451973bd257f014e1bd377adcc4722572fd92b6c1a6314529cb333a1f7df9"),
-                "Sequence authoring preserves the existing course scenes and the metadata of scenes, prefabs and maps.");
+            Assert.That(paths, Has.Length.EqualTo(66));
+            string receipt = string.Join("\n", paths.Select(path => path + ".meta:" + AssetDatabase.AssetPathToGUID(path)));
+            Assert.That(Hash(Encoding.UTF8.GetBytes(receipt)), Is.EqualTo("7626e8cf21993bd2a0e1c559cd831e96a481c216d64a9952e49bd8e0a98c986f"),
+                "The first 22 courses retain the map, prefab and scene GUIDs from d9e26b0f.");
         }
 
         [Test]

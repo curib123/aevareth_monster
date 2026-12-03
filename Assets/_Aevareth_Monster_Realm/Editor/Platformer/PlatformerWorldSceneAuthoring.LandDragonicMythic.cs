@@ -247,7 +247,7 @@ namespace Aevareth.Editor
             if (complete)
             {
                 ValidateAdditionalWorlds(batch);
-                Debug.Log(batch.Log + "_UNCHANGED: registered empty courses verified; no writes.");
+                Debug.Log(batch.Log + "_UNCHANGED: registered courses verified; no writes.");
                 return;
             }
             var maps = batch.Ids.Select((id, index) =>
@@ -356,8 +356,9 @@ namespace Aevareth.Editor
                 template.GetComponent<PlatformerRespawn>() == null || CampaignPlayerBody(template) == null ||
                 template.GetComponentInChildren<PlatformerTouchControls>(true) == null || template.transform.Find("Platformer HUD") == null)
                 throw new InvalidOperationException("The reset Astral course must retain its authored player, camera, HUD, controls and respawn.");
-            foreach (var type in ExplorationContentReset.ContentComponents)
-                if (template.GetComponentsInChildren(type, true).Length > 0) throw new InvalidOperationException("The course template must be in its empty reset state: " + type.Name);
+            if (!complete)
+                foreach (var type in ExplorationContentReset.ContentComponents)
+                    if (template.GetComponentsInChildren(type, true).Length > 0) throw new InvalidOperationException("The course template must be in its empty reset state: " + type.Name);
             foreach (string path in new[] { "Prefabs/TideglassPlatform.prefab", "Art/VFX/verdant-atmosphere.mat", "Art/VFX/elemental-mist.mat", "Resources/Aevareth/UI/WorldSceneCatalog.asset" })
                 if (AssetDatabase.LoadMainAssetAtPath(CampaignRoot + path) == null) throw new InvalidOperationException("Missing required shared asset: " + path);
             foreach (var element in batch.Elements.Distinct())
@@ -661,15 +662,17 @@ namespace Aevareth.Editor
             finally { EditorSceneManager.CloseScene(scene, true); }
         }
 
-        private static void VerifyAdditionalCourse(GameObject course, MapDefinition map)
+        private static void VerifyAdditionalCourse(GameObject course, MapDefinition map, bool published = false)
         {
             var view = course.GetComponent<PlatformerAdventureView>();
             if (course.transform.Find(AdditionalMarker) == null || view == null || CampaignPlayerBody(course) == null || view.CourseCamera == null || course.GetComponent<PlatformerRespawn>() == null)
-                throw new InvalidOperationException("Missing authored empty-course movement/HUD/camera: " + map.Id);
-            foreach (var type in ExplorationContentReset.ContentComponents)
-                if (course.GetComponentsInChildren(type, true).Length != 0) throw new InvalidOperationException("Unexpected exploration content: " + map.Id + "/" + type.Name);
-            foreach (var node in map.Nodes)
-                if (!view.SupportsLocation(map.Id, node.Id) || course.GetComponentsInChildren<PlatformerStoryPoint>(true).Count(point => point.Matches(map.Id, node.Id)) != 1)
+                throw new InvalidOperationException("Missing authored course movement/HUD/camera: " + map.Id);
+            if (!published)
+                foreach (var type in ExplorationContentReset.ContentComponents)
+                    if (course.GetComponentsInChildren(type, true).Length != 0) throw new InvalidOperationException("Unexpected exploration content: " + map.Id + "/" + type.Name);
+            var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
+            foreach (var node in map.Nodes.Where(node => !published || !node.IsRetired))
+                if (!view.SupportsLocation(map.Id, node.Id) || points.Count(point => point.Matches(map.Id, node.Id)) != 1)
                     throw new InvalidOperationException("Missing or duplicate authored checkpoint: " + map.Id + "/" + node.Id);
             VerifyElementalPresentation(course, map);
             if (course.GetComponentsInChildren<PlatformerClimate>(true).Length != 1) throw new InvalidOperationException("Missing new climate: " + map.Id);
@@ -679,13 +682,35 @@ namespace Aevareth.Editor
 
         private static void ValidateAdditionalWorlds(WorldBatch batch)
         {
+            bool published = RealmAdventureCatalog.Load()?.Worlds?.Length > 0;
+            var courses = published ? PlatformerWayfarerGuideAuthoring.ReadRegisteredCourses().ToDictionary(course => course.World) : null;
             foreach (string id in batch.Ids)
             {
                 var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(AdditionalMapPath(id));
-                if (map == null || map.MapArt == null || map.ExplorationArt == null || map.BattleArt == null || map.EncounterPool.Length != 0 ||
-                    map.Nodes.Any(node => node.IsStory || node.Trigger != NodeTrigger.None && node.Trigger != NodeTrigger.Portal || !string.IsNullOrEmpty(node.QuestId) || !string.IsNullOrEmpty(node.AdventureId)))
-                    throw new InvalidOperationException("Incomplete or non-empty new map: " + id);
-                VerifyAdditionalCourse(AssetDatabase.LoadAssetAtPath<GameObject>(AdditionalPrefabPath(id)), map);
+                if (map == null || map.MapArt == null || map.ExplorationArt == null || map.BattleArt == null)
+                    throw new InvalidOperationException("Incomplete new map: " + id);
+                if (published)
+                {
+                    if (!courses.TryGetValue(id, out var entry) || entry.Scene != AdditionalScenePath(id) || entry.Prefab != AdditionalPrefabPath(id))
+                        throw new InvalidOperationException("The Atlas needs the saved course for " + id);
+                    var scene = EditorSceneManager.OpenPreviewScene(entry.Scene);
+                    try
+                    {
+                        var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                        if (PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(view.gameObject) != entry.Prefab)
+                            throw new InvalidOperationException("The saved course lost its prefab: " + id);
+                        VerifyAdditionalCourse(view.gameObject, map, published: true);
+                    }
+                    finally { EditorSceneManager.ClosePreviewScene(scene); }
+                }
+                else
+                {
+                    if (map.EncounterPool.Length != 0 || map.Nodes.Any(node => node.IsStory ||
+                        node.Trigger != NodeTrigger.None && node.Trigger != NodeTrigger.Portal ||
+                        !string.IsNullOrEmpty(node.QuestId) || !string.IsNullOrEmpty(node.AdventureId)))
+                        throw new InvalidOperationException("A new foundation map must start empty: " + id);
+                    VerifyAdditionalCourse(AssetDatabase.LoadAssetAtPath<GameObject>(AdditionalPrefabPath(id)), map);
+                }
                 if (!EditorBuildSettings.scenes.Any(scene => scene.enabled && scene.path == AdditionalScenePath(id))) throw new InvalidOperationException("Missing enabled build scene: " + id);
                 foreach (var node in map.Nodes.Where(node => node.Trigger == NodeTrigger.Portal))
                 {
