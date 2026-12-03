@@ -311,8 +311,31 @@ namespace Aevareth.Adventure
                 state.trainer && state.enemyTeam?.Length > 0 && state.enemyTeam[0].monsterId == checkpoint.enemyId;
         }
 
+        private static readonly EndlessChallengeKind[] OriginChampionConditions = {
+            EndlessChallengeKind.Assault, EndlessChallengeKind.Bulwark, EndlessChallengeKind.Vitality,
+            EndlessChallengeKind.Precision, EndlessChallengeKind.Vanguard, EndlessChallengeKind.Rearguard
+        };
+        private const string OriginChampionMasteryId = "origin-champion-mastery";
+        private static string OriginChampionProof(EndlessChallengeKind condition) => "origin-champion/" + condition;
+
+        public int OriginChampionConditionsMastered => Array.FindAll(OriginChampionConditions,
+            condition => Progress.HasScenarioAchievement(OriginChampionProof(condition))).Length;
+        public int OriginChampionConditionCount => OriginChampionConditions.Length;
+        public bool HasOriginChampionMastery => Progress.HasScenarioAchievement(OriginChampionMasteryId);
+
+        private static void RecordOriginChampionCondition(WorldProgress updated, EndlessChallengeKind condition)
+        {
+            if (Array.IndexOf(OriginChampionConditions, condition) < 0) return;
+            updated.GrantScenarioAchievement(OriginChampionProof(condition));
+            if (updated.HasScenarioAchievement(OriginChampionMasteryId) ||
+                !Array.TrueForAll(OriginChampionConditions, kind => updated.HasScenarioAchievement(OriginChampionProof(kind)))) return;
+            updated.GrantScenarioAchievement(OriginChampionMasteryId);
+            int kits = GameBalance.Current.OriginChampionMasteryKitReward;
+            if (kits > 0) updated.GrantRewardItem(ItemIds.FieldRecoveryKit, kits);
+        }
+
         private void CompleteEndlessSlot(WorldProgress updated, MapDefinition map, MapNodeDefinition node,
-            int? coins = null, ItemGrant[] treasure = null, int crystals = 0)
+            int? coins = null, ItemGrant[] treasure = null, int crystals = 0, EndlessChallengeKind challenge = EndlessChallengeKind.None)
         {
             if (IsRegionalPostgameSlot(updated, map, node))
             {
@@ -325,6 +348,7 @@ namespace Aevareth.Adventure
             GrantEndlessSlotRewards(updated, map, node, coins, treasure, crystals);
             if (node.Trigger == NodeTrigger.Boss)
             {
+                if (map.IsEndless) RecordOriginChampionCondition(updated, challenge);
                 int interval = GameBalance.Current.EndlessMilestoneDepths;
                 if (interval > 0 && ((long)current.Depth + 1) % interval == 0)
                     updated.AddCrystals(GameBalance.Current.WorldCompletionCrystalReward);

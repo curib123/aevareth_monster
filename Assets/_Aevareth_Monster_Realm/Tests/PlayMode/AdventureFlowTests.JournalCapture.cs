@@ -35,6 +35,32 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(System.IO.File.ReadAllText(WorldPath), Is.EqualTo(saved));
         }
 
+        [UnityTest]
+        public IEnumerator HomeJournalShowsOriginMasteryProgressAndRecoveryKits()
+        {
+            var worlds = RealmAdventureCatalog.Load().Worlds;
+            var origin = worlds.Single(world => world.IsEndless);
+            string completions = string.Join(",", worlds.Where(world => !world.IsEndless)
+                .Select(world => "\"" + world.Id + "/" + world.CampaignCompletionNodeId + "\""));
+            File.WriteAllText(WorldPath, "{\"version\":22,\"currentMapId\":\"eclipse-eternum\"," +
+                "\"scenarios\":{\"achievements\":[\"origin-champion/Assault\",\"origin-champion/Bulwark\"]}," +
+                "\"completedNodes\":[" + completions + "]}");
+            yield return LoadScene(HomePath);
+            var worldSession = Aevareth.Core.AppRoot.Instance.World;
+            Assert.That(worldSession.TryEnterWorld(origin), Is.True, worldSession.LastError);
+            Assert.That(worldSession.IsPostgameAdventureActive, Is.True);
+            Assert.That(worldSession.OriginChampionConditionsMastered, Is.EqualTo(2));
+            string saved = File.ReadAllText(WorldPath);
+            yield return Click(FindButton("Realm Journal Button"));
+            yield return Click(ActiveCommerceButton("Journal Challenge Tab"));
+            var row = FindObject("Origin Champion Mastery");
+            Assert.That(row.activeInHierarchy, Is.True);
+            var labels = row.GetComponentsInChildren<Text>().Select(label => label.text).ToArray();
+            Assert.That(labels, Does.Contain("Win under every Champion condition · 2/6"));
+            Assert.That(labels, Does.Contain("Earn Field Recovery Kit ×2"));
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(saved));
+        }
+
         // Pointer input uses window coordinates, so the preview target is attached only while rendering.
         private static IEnumerator CaptureJournalCamera(Camera camera, Vector2Int size, string directory, string name)
         {

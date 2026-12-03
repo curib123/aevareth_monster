@@ -64,6 +64,7 @@ MonoBehaviour:
   LanternVialReward: 1
   GuardianFirstClearBonusCoins: 210
   EndlessChampionReserveStatPercent: 90
+  OriginChampionMasteryKitReward: 2
   CodexRewardCoins: 64000000fa000000f4010000ee020000e8030000dc050000d0070000b80b0000
   CodexRewardPrisms: 050000000a00000014000000190000001e000000230000002800000032000000
   EvolutionTwo: 15

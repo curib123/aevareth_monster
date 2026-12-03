@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -330,8 +331,14 @@ namespace Aevareth.Tests.EditMode
             MeasureConsecutiveOriginGates(buyMedicine: true, observed: true, considerVoluntarySwitching: false, firstDepth,
                 offenceHeavy ? OriginTraining.Offence : OriginTraining.Differentiated, mixedRoster: true, seed: seed);
 
+        [Test]
+        public void OriginChampionMasteryPersistsOneRewardAcrossDistinctWins() =>
+            MeasureConsecutiveOriginGates(buyMedicine: true, observed: true, considerVoluntarySwitching: false,
+                firstDepth: 52, training: OriginTraining.Offence, verifyMastery: true);
+
         private static void MeasureConsecutiveOriginGates(bool buyMedicine, bool observed, bool considerVoluntarySwitching,
-            int firstDepth = 21, OriginTraining training = OriginTraining.Balanced, bool mixedRoster = false, int seed = 43)
+            int firstDepth = 21, OriginTraining training = OriginTraining.Balanced, bool mixedRoster = false, int seed = 43,
+            bool verifyMastery = false)
         {
             Assert.That(JourneySavePaths.IsTestSession, Is.True);
             var catalog = RealmAdventureCatalog.Load();
@@ -360,7 +367,7 @@ namespace Aevareth.Tests.EditMode
             string directory = Path.Combine(JourneySavePaths.DirectoryPath, "chain-" + Path.GetRandomFileName());
             Directory.CreateDirectory(directory);
             string path = Path.Combine(directory, "run.json");
-            const int maxRuns = 5;
+            int maxRuns = verifyMastery ? 7 : 5;
             DateTime time = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
             try
             {
@@ -369,8 +376,10 @@ namespace Aevareth.Tests.EditMode
                     string.Join(",", party.Select(monster => monster.Id)));
                 var session = Open();
                 Assert.That(session.TryEnterWorld(origin), Is.True, session.LastError);
+                Assert.That(session.OriginChampionConditionCount, Is.EqualTo(6));
                 TestContext.WriteLine("depth,challenge,turns,won,coins,crystals,recovery_seconds,reopened_depth,medicine_cost,medicine_used,voluntary_switches");
                 int clears = 0;
+                var mastered = new HashSet<EndlessChallengeKind>();
                 for (int depth = firstDepth; depth < firstDepth + maxRuns; depth++)
                 {
                     int cost = 0;
@@ -417,6 +426,12 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(session.HasPendingBattle, Is.False);
                     Assert.That(session.Progress.Coins, Is.EqualTo(coins + wonCoins));
                     Assert.That(session.Progress.Crystals, Is.EqualTo(crystals + wonCrystals));
+                    if (battle.Victory && battle.Challenge != EndlessChallengeKind.None) mastered.Add(battle.Challenge);
+                    Assert.That(session.OriginChampionConditionsMastered, Is.EqualTo(mastered.Count));
+                    bool complete = mastered.Count == session.OriginChampionConditionCount;
+                    Assert.That(session.HasOriginChampionMastery, Is.EqualTo(complete));
+                    Assert.That(session.Progress.GetItemCount(ItemIds.FieldRecoveryKit),
+                        Is.EqualTo(complete ? GameBalance.Current.OriginChampionMasteryKitReward : 0));
                     int used = medicine != null ? stock - session.Progress.GetItemCount(medicine.Id) : 0;
                     TestContext.WriteLine(FormattableString.Invariant(
                         $"{depth},{battle.Challenge},{battle.TurnNumber},{(battle.Victory ? 1 : 0)},{wonCoins},{wonCrystals},{recovery:F0},{session.Progress.Endless.Depth},{cost},{used},{switches}"));
@@ -425,6 +440,8 @@ namespace Aevareth.Tests.EditMode
                 }
                 if (!observed)
                     Assert.That(clears, Is.GreaterThanOrEqualTo(1), "The measured depth-21 winner must exercise a full gate transition.");
+                if (verifyMastery)
+                    Assert.That(session.HasOriginChampionMastery, Is.True, "The chain must defeat all six distinct Origin Champion conditions.");
             }
             finally { Directory.Delete(directory, true); }
 

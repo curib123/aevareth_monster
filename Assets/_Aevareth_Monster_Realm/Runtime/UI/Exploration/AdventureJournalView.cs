@@ -461,6 +461,23 @@ namespace Aevareth.UI
                         : "Finish each world's main objectives and defeat its boss. After Eclipse Eternum, the passage to Origin Realm opens.";
                 RowText("Postgame Gate Detail", face, detail, ref top, 38);
                 FinishRow(face, top + 18);
+                if (_session.IsPostgameAdventureActive)
+                {
+                    var mastery = Row("Origin Champion Mastery", index++, 1);
+                    float masteryTop = 18;
+                    RowText("Origin Mastery Title", mastery, "Origin Champion Mastery", ref masteryTop, 42, true);
+                    string progress = _session.OriginChampionConditionsMastered + "/" + _session.OriginChampionConditionCount;
+                    RowText("Origin Mastery Progress", mastery, "Win under every Champion condition · " + progress, ref masteryTop, 38);
+                    int kits = GameBalance.Current.OriginChampionMasteryKitReward;
+                    var kit = _commerce?.FindItem(ItemIds.FieldRecoveryKit);
+                    if (kits > 0 && kit != null)
+                    {
+                        string item = kit.DisplayName + " ×" + kits;
+                        RowText("Origin Mastery Reward", mastery, _session.HasOriginChampionMastery ? item + " earned" : "Earn " + item,
+                            ref masteryTop, 38);
+                    }
+                    FinishRow(mastery, masteryTop + 18);
+                }
             }
             else if(!_session.PostgameUnlocked)
             {

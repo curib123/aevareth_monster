@@ -1120,7 +1120,7 @@ namespace Aevareth.Adventure
                 if (!endless && scenarioEncounter == null && rewardAllowed && !firstVictory && !terminalEncounter)
                     updated.AddCoins(RepeatEncounterCoins());
                 NodeStoryPhase phase = GetActiveStoryPhase(Encounter.Map, Encounter.Node);
-                if (endless) CompleteEndlessSlot(updated, Encounter.Map, Encounter.Node);
+                if (endless) CompleteEndlessSlot(updated, Encounter.Map, Encounter.Node, challenge: battle.Challenge);
                 else if (scenarioEncounter != null) updated.CompleteScenarioLocation(Encounter.Map.Id, Encounter.Node.Id);
                 else updated.Complete(Encounter.Map, Encounter.Node, rewardCoins: !rewardAllowed ? 0 : (int?)null);
                 // A battle step of the main story finishes with this same save, before the world is judged complete.

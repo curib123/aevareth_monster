@@ -132,6 +132,8 @@ namespace Aevareth.Adventure
         public int EndlessChampionReserveStatPercent = 90;
         [Range(0, MonsterGrowth.MaxLevel)] public int EndlessMaximumLevelBonus = 10;
         [Min(0)] public int EndlessMilestoneDepths = 5;
+        [Range(0, 10), Tooltip("Field Recovery Kits awarded once after defeating the Origin Champion under all six conditions.")]
+        public int OriginChampionMasteryKitReward = 2;
         [Header("Endless objectives")]
         [Min(2), Tooltip("Steps on the first convergence, counting the Champion. The route only guides: nothing gates the Champion on it.")]
         public int EndlessStartObjectiveSteps = 3;
@@ -233,6 +235,7 @@ namespace Aevareth.Adventure
                 !EndlessPopulation.IsValid || EndlessDepthsPerTeamMember < 1 || EndlessDepthsPerDifficultyTier < 1 ||
                 EndlessChampionReserveStatPercent < 1 || EndlessChampionReserveStatPercent > 100 ||
                 EndlessMaximumLevelBonus < 0 || EndlessMaximumLevelBonus > MonsterGrowth.MaxLevel || EndlessMilestoneDepths < 0 ||
+                OriginChampionMasteryKitReward < 0 || OriginChampionMasteryKitReward > 10 ||
                 EndlessStartObjectiveSteps < 2 || EndlessDepthsPerObjectiveStep < 1 || EndlessMaxObjectiveSteps < EndlessStartObjectiveSteps)
                 return false;
             foreach (var kind in ObjectiveStepKinds)
