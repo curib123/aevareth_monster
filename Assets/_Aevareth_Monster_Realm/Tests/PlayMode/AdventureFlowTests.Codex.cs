@@ -147,6 +147,7 @@ namespace Aevareth.Tests.PlayMode
         }
         [UnityTest] public IEnumerator CodexFullCatalogAndProducedFormPreviewsLeaveEverySaveUnchanged()
         {
+            new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer", "leafkit", "Aelia", 21, JourneyOnboardingStage.Complete));
             File.WriteAllText(WorldPath,"{\"version\":10,\"seenMonsterIds\":[\"aquafin\",\"flampio\"],\"capturedMonsterIds\":[\"leafkit\"]}");yield return LoadScene(HomePath);
             string world=File.ReadAllText(WorldPath),profile=File.ReadAllText(ProfilePath);yield return CaptureSanctuaryCodex("sanctuary-home-native.png");
             yield return Click(FindButton("MonsterCodexButton"));Assert.That(CodexValue("IsOpen"),Is.True);Assert.That(CodexValue("ResultCount"),Is.EqualTo(PublicCodexCount));
@@ -155,7 +156,7 @@ namespace Aevareth.Tests.PlayMode
             yield return CaptureSanctuaryCodex("codex-grid-native.png");yield return RevealCodexEntry("flampio");yield return Click(FindButton("CodexEntry_flampio"));
             Assert.That(CodexValue("IsDetailOpen"),Is.True);yield return ClickCodexForm(2);
             var definition=Resources.FindObjectsOfTypeAll<MonsterDefinition>().First(m=>m.Id=="flampio");
-            Assert.That(FindComponent<Image>("CodexMonsterArt").sprite,Is.SameAs(definition.GetFrontForLevel(10)));
+            Assert.That(FindComponent<Image>("CodexMonsterArt").sprite,Is.SameAs(definition.GetFrontForStage(2)));
             Assert.That(FindComponent<Image>("CodexMonsterArt").color,Is.EqualTo(Color.black));
             Assert.That(CodexView().GetComponentsInChildren<Button>().Any(button=>button.name=="CodexBackArtButton"),Is.False);
             yield return CaptureSanctuaryCodex("codex-form-native.png");

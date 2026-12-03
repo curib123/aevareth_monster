@@ -20,7 +20,7 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator GildedHomeArtworkTrainsNonActiveMonsterAndReopeningDoesNotDuplicateSpending()
         {
             _keyboard=InputSystem.AddDevice<Keyboard>();
-            File.WriteAllText(WorldPath,"{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"activeMonsterId\":\"flampio\",\"capturedMonsterIds\":[\"aquafin\"],\"monsterExperience\":[{\"monsterId\":\"aquafin\",\"experience\":"+MonsterGrowth.ExperienceForLevel(10)+"}],\"monsterHealth\":[{\"monsterId\":\"aquafin\",\"hp\":7}]}");
+            File.WriteAllText(WorldPath,"{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"activeMonsterId\":\"flampio\",\"capturedMonsterIds\":[\"aquafin\"],\"equippedMonsterIds\":[\"flampio\",\"aquafin\"],\"monsterExperience\":[{\"monsterId\":\"aquafin\",\"experience\":"+MonsterGrowth.ExperienceForLevel(10)+"}],\"monsterHealth\":[{\"monsterId\":\"aquafin\",\"hp\":7}]}");
             yield return LoadScene(HomePath);
             var home=SceneComponent<HomeScreen>();var session=AppRoot.Instance.World;
             var card=Object.FindObjectsByType<MonsterRestCard>().Single(c=>c.Monster!=null&&c.Monster.Id=="aquafin");
@@ -37,8 +37,8 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(session.Progress.GetAllocation("aquafin").Hp,Is.EqualTo(1));
             Assert.That(session.Progress.GetFreeStatPoints(trainee),Is.EqualTo(points-1));
             yield return UiAuditRecorder.Capture("gilded-home-direct-training");
-            yield return PressCollectionKey(Key.Escape);yield return null;
-            Assert.That(home.IsCollectionOpen,Is.False);
+            yield return PressCollectionKey(Key.Escape);
+            yield return WaitFor(() => !home.IsCollectionOpen, "The shared details must finish closing.");
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(card.DetailsButton.gameObject));
             yield return Click(card.DetailsButton);yield return Click(FindButton("Monster Growth Tab"));
             yield return Click(FindButton("Monster Allocate Offence"));
@@ -54,14 +54,16 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator GildedHomeCardBodySelectsSavedEvolutionWithoutOpeningTraining()
         {
-            File.WriteAllText(WorldPath,"{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"activeMonsterId\":\"flampio\",\"capturedMonsterIds\":[\"aquafin\"],\"monsterExperience\":[{\"monsterId\":\"aquafin\",\"experience\":"+MonsterGrowth.ExperienceForLevel(10)+"}]}");
+            File.WriteAllText(WorldPath,"{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"activeMonsterId\":\"flampio\",\"capturedMonsterIds\":[\"aquafin\"],\"equippedMonsterIds\":[\"flampio\",\"aquafin\"],\"monsterExperience\":[{\"monsterId\":\"aquafin\",\"experience\":"+MonsterGrowth.ExperienceForLevel(15)+"}]}");
             yield return LoadScene(HomePath);
             var home=SceneComponent<HomeScreen>();var card=Object.FindObjectsByType<MonsterRestCard>().Single(c=>c.Monster!=null&&c.Monster.Id=="aquafin");
-            yield return ClickGildedAt((RectTransform)card.transform,new Vector2(.24f,.48f));
+            yield return RevealCurrentHomeCard("aquafin");
+            yield return SelectCurrentHomeCardWithPointer("aquafin");
             Assert.That(AppRoot.Instance.World.Progress.ActiveMonsterId,Is.EqualTo("aquafin"));
             Assert.That(home.IsCollectionOpen,Is.False);
-            Assert.That(FindImage("Starter Portrait").sprite,Is.SameAs(card.Monster.GetFrontForLevel(10)));
-            Assert.That(FindText("Gilded Hero Level").text,Is.EqualTo("Lv. 10"));
+            Assert.That(AppRoot.Instance.World.Progress.GetMonsterStage(card.Monster), Is.EqualTo(2));
+            Assert.That(FindImage("Starter Portrait").sprite,Is.SameAs(card.Monster.GetFrontForStage(2)));
+            Assert.That(FindText("Gilded Hero Level").text,Is.EqualTo("Lv. 15"));
             var dock=Object.FindObjectsByType<CelestialNavigation>().First(n=>n.transform.parent.name=="Hub Safe Area");
             Assert.That(dock.GetComponentsInChildren<Button>().Length,Is.EqualTo(3));
             Assert.That(dock.GetComponentsInChildren<Text>().Select(t=>t.text),Does.Not.Contain("Companions"));
