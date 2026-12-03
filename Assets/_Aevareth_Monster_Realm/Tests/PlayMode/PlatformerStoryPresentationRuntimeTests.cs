@@ -76,7 +76,7 @@ namespace Aevareth.Tests.PlayMode
 
                 var view = course.AddComponent<PlatformerAdventureView>();
                 Set(view, "_owner", owner);
-                course.AddComponent<PlatformerStoryPresentation>();
+                var presentation = course.AddComponent<PlatformerStoryPresentation>();
                 var follow = new GameObject("Course camera").AddComponent<PlatformerCamera>();
                 follow.transform.SetParent(course.transform);
                 follow.transform.position = Vector3.back * 10f;
@@ -86,6 +86,7 @@ namespace Aevareth.Tests.PlayMode
                 camera.orthographicSize = 5f;
                 camera.aspect = 1f;
                 Set(view, "_camera", follow);
+                presentation.BindOwner(owner);
 
                 var site = new GameObject("Shelter flue");
                 site.transform.SetParent(course.transform);
@@ -115,6 +116,7 @@ namespace Aevareth.Tests.PlayMode
                 Set(motion, "_course", view);
                 Set(motion, "_tracks", new[]
                 {
+                    new PlatformerRestorationMotion.Track { Part = working.transform, Artwork = working, Resident = resident },
                     new PlatformerRestorationMotion.Track { Part = restored.transform, Artwork = restored, Resident = resident }
                 });
 
