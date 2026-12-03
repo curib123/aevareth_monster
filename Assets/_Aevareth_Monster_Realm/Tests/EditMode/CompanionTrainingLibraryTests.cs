@@ -168,9 +168,12 @@ namespace Aevareth.Tests.EditMode
             Assert.That(card.GetComponent<SkillCardPanel>().Icon.sprite, Is.SameAs(catalog.Find(BattleSkills.All[0].Id).Artwork));
             var artwork=card.GetComponent<SkillCardPanel>().Icon;Assert.That(artwork.isActiveAndEnabled&&artwork.preserveAspect,Is.True);
             foreach(var label in card.GetComponentsInChildren<Text>())if(!string.IsNullOrEmpty(label.text))Assert.That(label.resizeTextMinSize,Is.GreaterThanOrEqualTo(22),label.name);
-            BattleSkill buff = SkillLearning.Progression(_monster).First(skill => skill.Kind == SkillKind.Buff);
+            BattleSkill buff = SkillLearning.Progression(_monster).First(skill => skill.Kind == SkillKind.Buff && skill.Status == StatusKind.Guard);
             Assert.That(Button("TrainSkill_" + buff.Id).GetComponentsInChildren<Text>().Single(t=>t.name=="Skill Effect").text,
-                Does.Contain(buff.DurationHits + " attacks made by the affected monster"));
+                Does.Contain(buff.DurationHits + " hits received by the affected monster"));
+            BattleSkill aegis = SkillLearning.Progression(_monster).Single(skill => skill.Id == "grass-root-aegis");
+            Assert.That(Button("TrainSkill_" + aegis.Id).GetComponentsInChildren<Text>().Single(t => t.name == "Skill Effect").text,
+                Does.Contain(aegis.DurationHits + " absorbed hits"));
             ((RectTransform)_canvas.transform).sizeDelta = new Vector2(1920, 1080);
             Canvas.ForceUpdateCanvases(); _view.ApplyLayout(); Canvas.ForceUpdateCanvases();
             Assert.That(scroll.viewport.rect.height, Is.GreaterThan(height), "Wide aspect ratios retain a usable scrolling library.");
