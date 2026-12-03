@@ -11,7 +11,7 @@ namespace Aevareth.Adventure
         public int renewalMaxHpPercent=15,renewalMaximumHeal=30,renewalDamagePercent=30;
         // Missing fields deserialize to false, preserving encounters accepted before these rules were introduced.
         public bool useUtilityTactics, divineCaptureProtection;
-        public bool IsValid=>(version==1||version==2||version==3)&&
+        public bool IsValid=>(version>=1&&version<=4)&&
             (version==1||(renewalMaxHpPercent>=0&&renewalMaxHpPercent<=100&&renewalMaximumHeal>=0&&renewalMaximumHeal<=1000&&renewalDamagePercent>=0&&renewalDamagePercent<=50))&&strongPercent>=100&&strongPercent<=200&&weakPercent>0&&weakPercent<=100&&criticalPercent>=100&&criticalPercent<=200&&defencePercent>=0&&defencePercent<=100&&minimumDamage>=1&&minimumDamage<=100&&
             Finite(captureBase)&&captureBase>=0&&captureBase<=1&&Finite(captureHpBonus)&&captureHpBonus>=0&&captureHpBonus<=1&&
             Finite(captureMatchMultiplier)&&captureMatchMultiplier>=1&&captureMatchMultiplier<=3&&
@@ -19,7 +19,7 @@ namespace Aevareth.Adventure
         private static bool Finite(double value)=>!double.IsNaN(value)&&!double.IsInfinity(value);
         internal CombatRuleSnapshot Copy()=>(CombatRuleSnapshot)MemberwiseClone();
         internal int Effectiveness(MapElement attacker,MapElement defender)=>Elements.EffectivenessPercent(attacker,defender);
-        internal static CombatRuleSnapshot From(GameBalance rules)=>new CombatRuleSnapshot{version=3,useUtilityTactics=true,divineCaptureProtection=true,strongPercent=rules.StrongPercent,weakPercent=rules.WeakPercent,criticalPercent=rules.CriticalPercent,defencePercent=rules.DamageDefencePercent,minimumDamage=rules.MinimumDamage,renewalMaxHpPercent=rules.RenewalMaxHpPercent,renewalMaximumHeal=rules.RenewalMaximumHeal,renewalDamagePercent=rules.RenewalDamagePercent,
+        internal static CombatRuleSnapshot From(GameBalance rules)=>new CombatRuleSnapshot{version=4,useUtilityTactics=true,divineCaptureProtection=true,strongPercent=rules.StrongPercent,weakPercent=rules.WeakPercent,criticalPercent=rules.CriticalPercent,defencePercent=rules.DamageDefencePercent,minimumDamage=rules.MinimumDamage,renewalMaxHpPercent=rules.RenewalMaxHpPercent,renewalMaximumHeal=rules.RenewalMaximumHeal,renewalDamagePercent=rules.RenewalDamagePercent,
             captureBase=rules.CaptureBase,captureHpBonus=rules.CaptureHpBonus,captureMatchMultiplier=rules.CaptureMatchMultiplier,captureResistancePenalty=rules.CaptureResistancePenalty,captureMinimum=rules.CaptureMinimum,captureMaximum=rules.CaptureMaximum};
     }
 }

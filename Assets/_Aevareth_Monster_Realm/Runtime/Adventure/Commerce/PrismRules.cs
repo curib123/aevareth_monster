@@ -9,8 +9,15 @@ namespace Aevareth.Adventure
         internal static double Evaluate(MapElement prism,MapElement target,int hp,int maximum,float resistance,CombatRuleSnapshot rules,bool divine=false,int failedAttempts=0)
         {
             if(!Elements.IsValid(prism)||!Elements.IsValid(target)||hp<=0||maximum<=0||hp>maximum||float.IsNaN(resistance)||float.IsInfinity(resistance))return 0;
-            if(divine&&rules.version>=3)return ProtectedDivineChance(hp,maximum,prism==target,
-                rules.divineCaptureProtection ? failedAttempts : 0);
+            if (divine && rules.version >= 3)
+            {
+                bool matching = prism == target;
+                int failures = rules.divineCaptureProtection ? failedAttempts : 0;
+                if (rules.version >= 4 && matching && failures >= GameBalance.DivineCaptureGuaranteeFailures &&
+                    (long)hp * 100 <= (long)maximum * GameBalance.DivineCaptureGuaranteeHpPercent)
+                    return 1;
+                return ProtectedDivineChance(hp, maximum, matching, failures);
+            }
             double value=rules.captureBase+rules.captureHpBonus*(1.0-(double)hp/maximum)-
                 rules.captureResistancePenalty*Math.Max(0,Math.Min(3,resistance)-1);
             if(prism==target)value*=rules.captureMatchMultiplier;

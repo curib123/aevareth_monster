@@ -53,6 +53,8 @@ namespace Aevareth.Adventure
     {
         public const string ResourcePath="Aevareth/Adventure/GameBalance";
         public const int CampaignChapterCount = 24;
+        public const int DivineCaptureGuaranteeFailures = 12;
+        public const int DivineCaptureGuaranteeHpPercent = 25;
         private static GameBalance _current;
         public static GameBalance Current
         {

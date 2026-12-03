@@ -160,13 +160,74 @@ namespace Aevareth.Tests.EditMode
             var capture=typeof(BattleState).GetMethod("CaptureSnapshot",BindingFlags.NonPublic|BindingFlags.Instance);
             var restore=typeof(BattleState).GetMethod("RestoreSnapshot",BindingFlags.NonPublic|BindingFlags.Static);
             var snapshot=(BattleSnapshot)capture.Invoke(battle,null);
-            Assert.That(snapshot.rules.version,Is.EqualTo(3));
+            Assert.That(snapshot.rules.version, Is.EqualTo(4));
             var resumed=(BattleState)restore.Invoke(null,new object[]{snapshot,_hero,_enemy,MonsterStats.For(_hero,1)});
             Assert.That(resumed.PrismChance(_enemy.Element),Is.EqualTo(battle.PrismChance(_enemy.Element)));
             snapshot.rules.version=2;
             var legacy=(BattleState)restore.Invoke(null,new object[]{snapshot,_hero,_enemy,MonsterStats.For(_hero,1)});
             Assert.That(legacy.PrismChance(_enemy.Element),Is.EqualTo(PrismRules.Chance(
                 _enemy.Element,_enemy.Element,legacy.EnemyHp,legacy.EnemyMaxHp,2f)));
+        }
+
+        [TestCase(4, 12, 25, true, 1.0)]
+        [TestCase(4, 12, 26, true, .1568)]
+        [TestCase(4, 11, 25, true, .155)]
+        [TestCase(4, 12, 25, false, .096)]
+        [TestCase(3, 12, 25, true, .16)]
+        public void RestoredDivineBattleUsesItsAcceptedPrismRules(int version, int failures, int hp, bool matching, double expected)
+        {
+            _enemy.Kind = MonsterKind.Divine;
+            _enemy.MaxHp = 100;
+            _enemy.Element = MapElement.Water;
+            var battle = new BattleState(_hero, _enemy, false, 1, 1, 1);
+            var capture = typeof(BattleState).GetMethod("CaptureSnapshot", BindingFlags.NonPublic | BindingFlags.Instance);
+            var restore = typeof(BattleState).GetMethod("RestoreSnapshot", BindingFlags.NonPublic | BindingFlags.Static);
+            var snapshot = (BattleSnapshot)capture.Invoke(battle, null);
+            snapshot.rules.version = version;
+            snapshot.divineCaptureFailures = failures;
+            snapshot.enemy.hp = hp;
+            Assert.That(snapshot.IsValid, Is.True);
+            var resumed = (BattleState)restore.Invoke(null, new object[] { snapshot, _hero, _enemy, MonsterStats.For(_hero, 1) });
+            Assert.That(resumed.EnemyMaxHp, Is.EqualTo(100));
+            Assert.That(resumed.PrismChance(matching ? MapElement.Water : MapElement.Fire), Is.EqualTo(expected).Within(1e-9));
+            Assert.That(resumed.CaptureChance, Is.EqualTo(PrismRules.ProtectedDivineChance(hp, 100, false, failures)).Within(1e-9));
+        }
+
+        [Test]
+        public void PreparedDivineCaptureUsesOnePrismAndClearsProtectionAfterReopening()
+        {
+            _hero.Attack = 80;
+            _hero.Passive = PassiveKind.None;
+            _enemy.Kind = MonsterKind.Divine;
+            _enemy.MaxHp = 100;
+            _enemy.Defence = 0;
+            _enemy.Passive = PassiveKind.None;
+            _enemy.Element = MapElement.Fire;
+            _map.Nodes[0].RequiresCapture = true;
+            _map.Nodes[0].StandaloneGameplay = true;
+            _map.Nodes[0].FixedMonster = _enemy;
+            File.WriteAllText(_path, "{\"version\":27,\"activeMonsterId\":\"hero\",\"skillSeed\":7," +
+                "\"inventory\":[{\"itemId\":\"prism-fire\",\"count\":2}]," +
+                "\"divineCaptureFailures\":[{\"monsterId\":\"enemy\",\"failures\":12}]}");
+            var session = new WorldSession(_path);
+            var battle = Battle(session, 7);
+            var prism = CommerceCatalog.Load().PrismFor(MapElement.Fire);
+            Assert.That(session.PrismCaptureChance(battle, prism), Is.LessThan(1));
+            Assert.That(session.TryBattleAttack(battle), Is.True, session.LastError);
+            Assert.That(battle.EnemyHp, Is.InRange(1, 25));
+
+            var reopened = new WorldSession(_path);
+            Assert.That(reopened.TryResumeItemBattle(new[] { _map }, Monsters, _hero.Id), Is.True, reopened.LastError);
+            var restored = reopened.CreateBattle(_hero.Id, Monsters, 31);
+            Assert.That(reopened.PrismCaptureChance(restored, prism), Is.EqualTo(1));
+            int turn = restored.TurnNumber;
+            Assert.That(reopened.TryCapturePrism(restored, prism.Id, "protected-capture", turn), Is.True, reopened.LastError);
+            Assert.That(restored.Captured, Is.True);
+            Assert.That(reopened.TryCapturePrism(restored, prism.Id, "protected-capture", turn), Is.True, reopened.LastError);
+            var committed = new WorldSession(_path).Progress;
+            Assert.That(committed.GetItemCount(prism.Id), Is.EqualTo(1));
+            Assert.That(committed.GetDivineCaptureFailures(_enemy.Id), Is.Zero);
+            Assert.That(committed.CapturedMonsterIds, Does.Contain(_enemy.Id));
         }
 
         [Test]
