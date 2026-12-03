@@ -75,31 +75,30 @@ namespace Aevareth.Tests.EditMode
 
         private static void CheckWildRoster(string worldId, MapElement element, string challenger, string[] ids)
         {
-            const string root = "Assets/_Aevareth_Monster_Realm/";
-            var worlds = RealmAdventureCatalog.Load().Worlds;
-            var map = worlds.Single(world => world.Id == worldId);
-            var verdant = worlds.Single(world => world.Id == "verdant-reach");
-            var legacyWild = verdant.Nodes.Single(node => node.Id == "wild-meadow");
-            Assert.That(map.Element, Is.EqualTo(element));
-            Assert.That(map.EncounterPool.Select(monster => monster.Id), Is.EqualTo(ids));
-            var production = ElementalWorldContent.ReadProductionMonsters().Where(entry => entry.worldId == worldId)
-                .ToDictionary(entry => entry.id, StringComparer.Ordinal);
-            Assert.That(map.EncounterPool.Select(monster => monster.DisplayName),
-                Is.EqualTo(ids.Select(id => production[id].name)));
-            var habitats = map.Nodes.Where(node => node.Trigger == NodeTrigger.Wild &&
-                node.Id.StartsWith("habitat-", StringComparison.Ordinal)).ToArray();
-            Assert.That(habitats.Select(node => node.Id), Is.EqualTo(ids.Select(id => "habitat-" + id)));
-            Assert.That(habitats.Select(node => node.WildPool.Single()), Is.EqualTo(map.EncounterPool));
-            Assert.That(map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId).TrainerMonster,
-                Is.SameAs(map.EncounterPool.Single(monster => monster.Id == challenger)));
-
             string folder = NewFixtureFolder();
             string save = Path.Combine(folder, "world.json");
-            string unlocked = CampaignSave(worlds.TakeWhile(world => world != map));
-            var scene = EditorSceneManager.OpenPreviewScene(root + "Scenes/Platformer/" + map.DisplayName + ".unity");
             try
             {
-                var view = scene.GetRootGameObjects().SelectMany(gameObject => gameObject.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                // Opening the course can unload assets that were only referenced by fixture locals.
+                using var course = ExplorationWorldAudit.OpenCourse.Open(worldId);
+                var view = course.Root.GetComponent<PlatformerAdventureView>();
+                var worlds = RealmAdventureCatalog.Load().Worlds;
+                var map = worlds.Single(world => world.Id == worldId);
+                var verdant = worlds.Single(world => world.Id == "verdant-reach");
+                var legacyWild = verdant.Nodes.Single(node => node.Id == "wild-meadow");
+                Assert.That(map.Element, Is.EqualTo(element));
+                Assert.That(map.EncounterPool.Select(monster => monster.Id), Is.EqualTo(ids));
+                var production = ElementalWorldContent.ReadProductionMonsters().Where(entry => entry.worldId == worldId)
+                    .ToDictionary(entry => entry.id, StringComparer.Ordinal);
+                Assert.That(map.EncounterPool.Select(monster => monster.DisplayName),
+                    Is.EqualTo(ids.Select(id => production[id].name)));
+                var habitats = map.Nodes.Where(node => node.Trigger == NodeTrigger.Wild &&
+                    node.Id.StartsWith("habitat-", StringComparison.Ordinal)).ToArray();
+                Assert.That(habitats.Select(node => node.Id), Is.EqualTo(ids.Select(id => "habitat-" + id)));
+                Assert.That(habitats.Select(node => node.WildPool.Single()), Is.EqualTo(map.EncounterPool));
+                Assert.That(map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId).TrainerMonster,
+                    Is.SameAs(map.EncounterPool.Single(monster => monster.Id == challenger)));
+                string unlocked = CampaignSave(worlds.TakeWhile(world => world != map));
                 var controls = (PlatformerTouchControls)new SerializedObject(view).FindProperty("_controls").objectReferenceValue;
                 var taps = new SerializedObject(controls).FindProperty("_tapTargets");
                 var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
@@ -130,11 +129,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(session.Encounter.Stage, Is.EqualTo(stage), habitat.Id);
                 }
             }
-            finally
-            {
-                EditorSceneManager.ClosePreviewScene(scene);
-                Directory.Delete(folder, true);
-            }
+            finally { Directory.Delete(folder, true); }
         }
 
         [Test] public void CampaignBossBattlesUseActiveSpeciesAndMatchSavedPlatformerArtwork()
