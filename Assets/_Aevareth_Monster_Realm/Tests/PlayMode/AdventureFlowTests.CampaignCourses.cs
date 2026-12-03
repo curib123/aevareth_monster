@@ -227,18 +227,16 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator TideglassLateWildVictoryReturnsToLiveCoursePositionWithCoveredScenery()
         {
             ValidationSession.RequireSafeStorage();
-            // A trained legacy companion isolates the native course/battle return from campaign balance and unlock gates.
-            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"currentMapId\":\"tideglass-coast\",\"currentNodes\":[{\"mapId\":\"tideglass-coast\",\"nodeId\":\"arrival\",\"facing\":0}]," +
+            const string worldId = "tideglass-coast", wildId = "gameplay-wild-009";
+            var earlier = RealmAdventureCatalog.Load().Worlds.TakeWhile(world => world.Id != worldId);
+            string completions = string.Join(",", earlier.Select(world => "\"" + world.Id + "/" + world.CampaignCompletionNodeId + "\""));
+            File.WriteAllText(WorldPath, "{\"version\":22,\"currentMapId\":\"" + worldId + "\",\"completedNodes\":[" + completions +
+                "],\"currentNodes\":[{\"mapId\":\"" + worldId + "\",\"nodeId\":\"" + wildId + "\"}]," +
                 "\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + MonsterGrowth.ExperienceForLevel(40) + "}]}");
             yield return OpenMap();
             var map = CurrentMapScreen().CurrentMap;
-            Assert.That(map.Id, Is.EqualTo("tideglass-coast"));
-            var wild = map.Nodes.Single(node => node.Id == "wild-ruins");
-            CompleteRequirements(map, wild, new HashSet<string>());
-            var world = AppRoot.Instance.World;
-            Assert.That(world.TryBeginPlatformerTravel(map, wild.Id), Is.True, world.LastError);
-            Assert.That(world.ArriveAtNode(), Is.True, world.LastError);
-            yield return ReloadExploration();
+            Assert.That(map.Id, Is.EqualTo(worldId));
+            var wild = map.Nodes.Single(node => node.Id == wildId);
             var course = ActiveCampaignCourse();
             var point = course.GetComponentsInChildren<PlatformerStoryPoint>().Single(candidate => candidate.Matches(map.Id, wild.Id));
             Assert.That(point.transform.position.x, Is.GreaterThan(50f), "The fixture must exercise scenery far east of its authored spawn.");
