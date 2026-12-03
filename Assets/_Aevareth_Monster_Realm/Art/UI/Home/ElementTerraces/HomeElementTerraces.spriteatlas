@@ -1,0 +1,135 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: HomeElementTerraces
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: Android
+      m_MaxTextureSize: 4096
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 48
+      m_TextureCompression: 1
+      m_CompressionQuality: 100
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 8
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 21300000, guid: c701acad1b6844ebb60f1b854c4eda4b, type: 3}
+    - {fileID: 21300000, guid: a8c60501b41247ab9e488b0a1a30be51, type: 3}
+    - {fileID: 21300000, guid: ea945553d92c4d1eb047ee53896c93dc, type: 3}
+    - {fileID: 21300000, guid: 0e54acf52e5b48358545e5f10b19ee90, type: 3}
+    - {fileID: 21300000, guid: e8052727265d41a095d9934e84a38d75, type: 3}
+    - {fileID: 21300000, guid: 60a1e394e1984069bb0ced82124d32cc, type: 3}
+    - {fileID: 21300000, guid: 953ad608ccb4485bbd30700f172ab7b3, type: 3}
+    - {fileID: 21300000, guid: 2359bcd42bbf4787835edd7dd77d7297, type: 3}
+    - {fileID: 21300000, guid: 21df7e0b73cb4ac0bcc37cb02547819a, type: 3}
+    - {fileID: 21300000, guid: 6595ac5230754dd499e1fcb240f84bb4, type: 3}
+    - {fileID: 21300000, guid: 5c664d01f9744e758f4db53dc236ca9f, type: 3}
+    - {fileID: 21300000, guid: b5cd164fce634c1d9b9c32bea2ca1afa, type: 3}
+    - {fileID: 21300000, guid: 5c71143f3b4441b98bc1846d38c59bae, type: 3}
+    - {fileID: 21300000, guid: a3a982fe3bff4976ab1def908b17171e, type: 3}
+    - {fileID: 21300000, guid: 46d271713b9b4be38288a1485020bc02, type: 3}
+    - {fileID: 21300000, guid: fe62a47e93ea4eefa871c9f5e52cf5c0, type: 3}
+    - {fileID: 21300000, guid: 0b79a293604c425093d9c376c74f153a, type: 3}
+    - {fileID: 21300000, guid: c9dc632f6c454c2aa3bb9aa7006b8ec1, type: 3}
+    - {fileID: 21300000, guid: 1d993e8571014cc4947f73152dc4ec14, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - a8c60501b41247ab9e488b0a1a30be51: 21300000
+    - 5c664d01f9744e758f4db53dc236ca9f: 21300000
+    - 46d271713b9b4be38288a1485020bc02: 21300000
+    - 6595ac5230754dd499e1fcb240f84bb4: 21300000
+    - ea945553d92c4d1eb047ee53896c93dc: 21300000
+    - 0b79a293604c425093d9c376c74f153a: 21300000
+    - 60a1e394e1984069bb0ced82124d32cc: 21300000
+    - 2359bcd42bbf4787835edd7dd77d7297: 21300000
+    - 1d993e8571014cc4947f73152dc4ec14: 21300000
+    - 0e54acf52e5b48358545e5f10b19ee90: 21300000
+    - e8052727265d41a095d9934e84a38d75: 21300000
+    - 953ad608ccb4485bbd30700f172ab7b3: 21300000
+    - 21df7e0b73cb4ac0bcc37cb02547819a: 21300000
+    - c701acad1b6844ebb60f1b854c4eda4b: 21300000
+    - fe62a47e93ea4eefa871c9f5e52cf5c0: 21300000
+    - a3a982fe3bff4976ab1def908b17171e: 21300000
+    - c9dc632f6c454c2aa3bb9aa7006b8ec1: 21300000
+    - 5c71143f3b4441b98bc1846d38c59bae: 21300000
+    - b5cd164fce634c1d9b9c32bea2ca1afa: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: a8c60501b41247ab9e488b0a1a30be51, type: 3}
+  - {fileID: 21300000, guid: 5c664d01f9744e758f4db53dc236ca9f, type: 3}
+  - {fileID: 21300000, guid: 46d271713b9b4be38288a1485020bc02, type: 3}
+  - {fileID: 21300000, guid: 6595ac5230754dd499e1fcb240f84bb4, type: 3}
+  - {fileID: 21300000, guid: ea945553d92c4d1eb047ee53896c93dc, type: 3}
+  - {fileID: 21300000, guid: 0b79a293604c425093d9c376c74f153a, type: 3}
+  - {fileID: 21300000, guid: 60a1e394e1984069bb0ced82124d32cc, type: 3}
+  - {fileID: 21300000, guid: 2359bcd42bbf4787835edd7dd77d7297, type: 3}
+  - {fileID: 21300000, guid: 1d993e8571014cc4947f73152dc4ec14, type: 3}
+  - {fileID: 21300000, guid: 0e54acf52e5b48358545e5f10b19ee90, type: 3}
+  - {fileID: 21300000, guid: e8052727265d41a095d9934e84a38d75, type: 3}
+  - {fileID: 21300000, guid: 953ad608ccb4485bbd30700f172ab7b3, type: 3}
+  - {fileID: 21300000, guid: 21df7e0b73cb4ac0bcc37cb02547819a, type: 3}
+  - {fileID: 21300000, guid: c701acad1b6844ebb60f1b854c4eda4b, type: 3}
+  - {fileID: 21300000, guid: fe62a47e93ea4eefa871c9f5e52cf5c0, type: 3}
+  - {fileID: 21300000, guid: a3a982fe3bff4976ab1def908b17171e, type: 3}
+  - {fileID: 21300000, guid: c9dc632f6c454c2aa3bb9aa7006b8ec1, type: 3}
+  - {fileID: 21300000, guid: 5c71143f3b4441b98bc1846d38c59bae, type: 3}
+  - {fileID: 21300000, guid: b5cd164fce634c1d9b9c32bea2ca1afa, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - terrace-water
+  - terrace-terra
+  - terrace-crystal
+  - terrace-psychic
+  - terrace-fire
+  - terrace-glass
+  - terrace-ice
+  - terrace-dark
+  - terrace-tech
+  - terrace-air
+  - terrace-electric
+  - terrace-light
+  - terrace-poison
+  - terrace-land
+  - terrace-wood
+  - terrace-metal
+  - terrace-hybrid
+  - terrace-mythic
+  - terrace-dragonic
+  m_RenderDataMap: {}
+  m_Tag: HomeElementTerraces
+  m_IsVariant: 0
+  m_Guid: 7ec1d6d7c95a1684e9631528501e8774

@@ -1,11 +1,15 @@
 using System;
+using System.IO;
 using System.Linq;
 using Aevareth.Adventure;
+using Aevareth.Core;
 using Aevareth.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
+using UnityEditor.U2D;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.U2D;
 
 namespace Aevareth.Editor
 {
@@ -16,6 +20,53 @@ namespace Aevareth.Editor
         private const string Folder = "Assets/_Aevareth_Monster_Realm/Art/UI/Home/ElementTerraces/";
         /// <summary>MapElement order, so the runtime indexes the array by (int)monster.Element.</summary>
         internal static readonly string[] Elements = { "land", "water", "fire", "air", "electric", "ice", "light", "dark", "poison", "psychic", "terra", "dragonic", "mythic" };
+
+        [MenuItem("Tools/Aevareth/Project/Pack Home Element Terraces")]
+        public static void AuthorAtlas()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed, clean batch Editor with AEVARETH_TEST_SESSION.");
+            const string path = Folder + "HomeElementTerraces.spriteatlas";
+            var sources = Aevareth.Adventure.Elements.All
+                .Select(element => AssetDatabase.LoadAssetAtPath<Sprite>(Folder + "terrace-" + Aevareth.Adventure.Elements.AssetKey(element) + ".png"))
+                .Cast<UnityEngine.Object>().ToArray();
+            if (sources.Any(source => source == null))
+                throw new InvalidOperationException("An existing Home terrace sprite is missing.");
+            var atlas = AssetDatabase.LoadAssetAtPath<SpriteAtlas>(path);
+            if (atlas == null)
+            {
+                if (File.Exists(path)) throw new InvalidOperationException("Preserve the existing asset at " + path);
+                atlas = new SpriteAtlas();
+                atlas.Add(sources);
+                AssetDatabase.CreateAsset(atlas, path);
+            }
+            else if (!atlas.GetPackables().SequenceEqual(sources))
+                throw new InvalidOperationException("Preserve existing packables in " + path);
+
+            var packing = atlas.GetPackingSettings();
+            packing.padding = 8;
+            packing.enableRotation = false;
+            packing.enableTightPacking = false;
+            atlas.SetPackingSettings(packing);
+            var texture = atlas.GetTextureSettings();
+            texture.readable = false;
+            texture.generateMipMaps = false;
+            texture.filterMode = FilterMode.Bilinear;
+            atlas.SetTextureSettings(texture);
+            var android = atlas.GetPlatformSettings("Android");
+            android.name = "Android";
+            android.overridden = true;
+            android.maxTextureSize = 4096;
+            android.format = TextureImporterFormat.ASTC_4x4;
+            android.compressionQuality = 100;
+            atlas.SetPlatformSettings(android);
+            atlas.SetIncludeInBuild(true);
+            EditorUtility.SetDirty(atlas);
+            AssetDatabase.SaveAssetIfDirty(atlas);
+            SpriteAtlasUtility.PackAtlases(new[] { atlas }, EditorUserBuildSettings.activeBuildTarget);
+            Debug.Log($"HOME_TERRACE_ATLAS: Bound {sources.Length} original Home backgrounds.");
+        }
 
         [MenuItem("Tools/Aevareth/Project/Wire Home Element Terraces")]
         public static void Apply()

@@ -6,7 +6,9 @@ using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.SceneManagement;
+using UnityEditor.U2D;
 using UnityEngine;
+using UnityEngine.U2D;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
@@ -36,11 +38,20 @@ namespace Aevareth.Tests.EditMode
             var terraces = fields.FindProperty("_elementTerraces");
             var background = (RectTransform)fields.FindProperty("_background").objectReferenceValue;
             var baseSprite = background.GetComponent<Image>().sprite;
+            var atlas = AssetDatabase.LoadAssetAtPath<SpriteAtlas>(
+                "Assets/_Aevareth_Monster_Realm/Art/UI/Home/ElementTerraces/HomeElementTerraces.spriteatlas");
+            Assert.That(atlas, Is.Not.Null);
+            var sources = atlas.GetPackables();
+            Assert.That(sources, Has.Length.EqualTo(Elements.All.Count));
+            var android = atlas.GetPlatformSettings("Android");
+            Assert.That(android.overridden, Is.True);
+            Assert.That(android.format, Is.EqualTo(TextureImporterFormat.ASTC_4x4));
             Assert.That(terraces.arraySize, Is.EqualTo(Enum.GetValues(typeof(MapElement)).Length));
             for (int i = 0; i < terraces.arraySize; i++)
             {
                 var sprite = terraces.GetArrayElementAtIndex(i).objectReferenceValue as Sprite;
                 Assert.That(sprite, Is.Not.Null, "No terrace for " + (MapElement)i);
+                Assert.That(sources, Does.Contain(sprite));
                 Assert.That(sprite.rect.size, Is.EqualTo(baseSprite.rect.size), "Variants keep the base terrace's size so the saved layout and glyph circle do not move.");
             }
             Assert.That(Enumerable.Range(0, terraces.arraySize).Select(i => terraces.GetArrayElementAtIndex(i).objectReferenceValue).Distinct().Count(),
