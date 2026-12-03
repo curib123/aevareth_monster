@@ -12,6 +12,9 @@ namespace Aevareth.Adventure
         public GameplayObjectiveKind Kind;
         public ScenarioRequirements Requirements = new ScenarioRequirements();
         public string[] PrerequisiteIds = Array.Empty<string>();
+
+        public ScenarioCondition PrimaryRequirement => Requirements?.All?.Length > 0 ? Requirements.All[0] :
+            Requirements?.Any?.Length > 0 ? Requirements.Any[0] : null;
     }
 
     /// <summary>Authored story content owned by one world; progress remains in WorldProgress.</summary>

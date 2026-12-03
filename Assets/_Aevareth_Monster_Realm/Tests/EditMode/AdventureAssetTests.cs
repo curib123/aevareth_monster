@@ -218,17 +218,18 @@ namespace Aevareth.Tests.EditMode
             Assert.That(pools.SelectMany(pool => pool).Intersect(retired), Is.Empty);
         }
 
-        [TestCase("verdant-reach")]
-        [TestCase("tideglass-coast")]
-        [TestCase("emberfall-peaks")]
-        [TestCase("zephyr-heights")]
-        [TestCase("stormforge-reach")]
-        [TestCase("frostveil-expanse")]
-        [TestCase("dawnspire-sanctuary")]
-        [TestCase("umbral-hollow")]
-        [TestCase("venomfen-marsh")]
-        [TestCase("astral-reverie")]
-        public void LegacyStoryRouteReachesTheGuardianWithoutRetrospectiveAdventureRequirements(string id)
+        [TestCase("verdant-reach", false)]
+        [TestCase("tideglass-coast", false)]
+        [TestCase("emberfall-peaks", false)]
+        [TestCase("zephyr-heights", false)]
+        [TestCase("stormforge-reach", false)]
+        [TestCase("frostveil-expanse", false)]
+        [TestCase("dawnspire-sanctuary", false)]
+        [TestCase("umbral-hollow", false)]
+        [TestCase("venomfen-marsh", false)]
+        [TestCase("astral-reverie", false)]
+        [TestCase("stormforge-reach", true)]
+        public void LegacyStoryRouteReachesTheGuardianWithoutRetrospectiveAdventureRequirements(string id, bool takeCache)
         {
             var catalog = RealmAdventureCatalog.Load();
             var worlds = catalog.Worlds;
@@ -240,6 +241,7 @@ namespace Aevareth.Tests.EditMode
             var main = catalog.WorldStories.Single(story => story.WorldId == id).GameplayObjectives
                 .Where(objective => objective.Kind == GameplayObjectiveKind.Main).ToArray();
             Assert.That(main, Is.Not.Empty);
+            if (takeCache) Assert.That(main.Count(objective => objective.Requirements.Any.Length == 2), Is.EqualTo(1));
             var guardian = map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId);
             var visited = new HashSet<string>(StringComparer.Ordinal);
             int coins = session.Progress.Coins;
@@ -255,7 +257,10 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(session.EnsureStarterLevel(starter.Id, party), Is.True, session.LastError);
                 foreach (var objective in main)
                 {
-                    var step = map.Nodes.Single(node => node.Id == objective.Requirements.All.Single().Key);
+                    var requirement = takeCache && objective.Requirements.Any.Length > 0
+                        ? objective.Requirements.Any.Single(condition => condition.Kind == ScenarioConditionKind.OpenedTreasure)
+                        : objective.PrimaryRequirement;
+                    var step = map.Nodes.Single(node => node.Id == requirement.Key);
                     CompleteStep(step);
                     Assert.That(session.Progress.HasGameplayObjective(map.Id, objective.Id), Is.True, objective.Id);
                 }
@@ -264,7 +269,8 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(session.Progress.HasGameplayEncounterVictory(map.Id, guardian.Id), Is.True);
                 Assert.That(session.IsWorldCompleted(map), Is.True);
                 Assert.That(session.IsWorldUnlocked(worlds[Array.IndexOf(worlds, map) + 1]), Is.True);
-                Assert.That(session.Progress.Coins - coins, Is.EqualTo(map.Nodes.Where(node => visited.Contains(node.Id)).Sum(node => node.RewardCoins)));
+                if (!takeCache)
+                    Assert.That(session.Progress.Coins - coins, Is.EqualTo(map.Nodes.Where(node => visited.Contains(node.Id)).Sum(node => node.RewardCoins)));
                 foreach (var node in map.Nodes.Where(node => !visited.Contains(node.Id) && !node.IsRetired))
                     Assert.That(session.Progress.HasCompleted(map.Id, node.Id), Is.False, node.Id);
 
@@ -277,6 +283,8 @@ namespace Aevareth.Tests.EditMode
                         Assert.That(result, Is.EqualTo(NodeVisitResult.Dialogue), node.Id);
                         Assert.That(session.CompleteNode(map, node), Is.True, session.LastError);
                     }
+                    else if (node.Trigger == NodeTrigger.Treasure)
+                        Assert.That(result, Is.EqualTo(NodeVisitResult.Empty), session.LastError);
                     else
                     {
                         Assert.That(result, Is.EqualTo(NodeVisitResult.Battle), node.Id);

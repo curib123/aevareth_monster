@@ -80,16 +80,20 @@ MonoBehaviour:
     PrerequisiteIds:
     - trail-captain
   - Id: trail-hunt-002
-    Title: Win another wild battle.
+    Title: Win the wild battle or open the trail cache.
     RewardId: 
     Kind: 0
     Requirements:
-      All:
+      All: []
+      Any:
       - Kind: 21
         Key: habitat-dualtalon
         Value: 
         Amount: 0
-      Any: []
+      - Kind: 18
+        Key: gameplay-chest-001
+        Value:
+        Amount: 0
       None: []
     PrerequisiteIds:
     - trail-guide-002

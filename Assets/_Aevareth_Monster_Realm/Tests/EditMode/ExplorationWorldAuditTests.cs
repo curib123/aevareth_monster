@@ -159,7 +159,7 @@ namespace Aevareth.Tests.EditMode
                 var catalog = RealmAdventureCatalog.Load();
                 var map = catalog.Worlds.Single(world => world.Id == worldId);
                 var objective = catalog.WorldStories.Single(story => story.WorldId == worldId).GameplayObjectives.Single(item => item.Id == "verdant-hunt");
-                string location = objective.Requirements.All.Single(condition => condition.Kind == ScenarioConditionKind.ResolvedEncounter).Key;
+                string location = objective.PrimaryRequirement.Key;
                 Assert.That(location, Is.EqualTo("gameplay-wild-006"));
                 var node = map.Nodes.Single(item => item.Id == location);
                 Assert.That(node.Trigger, Is.EqualTo(NodeTrigger.Wild));

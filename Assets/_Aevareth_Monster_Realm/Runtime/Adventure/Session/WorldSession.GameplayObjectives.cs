@@ -84,11 +84,16 @@ namespace Aevareth.Adventure
 
         private string ObjectiveLocation(MapDefinition map, GameplayObjectiveDefinition objective)
         {
-            foreach (var condition in objective.Requirements?.All ?? Array.Empty<ScenarioCondition>())
+            var requirements = objective.Requirements;
+            var alternatives = requirements?.Any ?? Array.Empty<ScenarioCondition>();
+            foreach (var condition in alternatives.Reverse().Concat(requirements?.All ?? Array.Empty<ScenarioCondition>()))
             {
                 if (condition.Kind == ScenarioConditionKind.DefeatedEncounter || condition.Kind == ScenarioConditionKind.ResolvedEncounter ||
                     condition.Kind == ScenarioConditionKind.OpenedTreasure || condition.Kind == ScenarioConditionKind.DiscoveredLocation)
-                    return FindNode(map, condition.Key)?.Id;
+                {
+                    var node = FindNode(map, condition.Key);
+                    if (alternatives.Length == 0 || node != null && IsUnlocked(map, node)) return node?.Id;
+                }
                 if (condition.Kind == ScenarioConditionKind.DistinctWildEncountersAtLeast)
                     return map.Nodes.FirstOrDefault(node => node != null && node.Trigger == NodeTrigger.Wild &&
                         !node.RequiresCapture && (node.StandaloneGameplay || node.StandaloneWildEncounter) &&

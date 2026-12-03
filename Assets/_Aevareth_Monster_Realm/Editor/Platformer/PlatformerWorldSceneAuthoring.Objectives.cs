@@ -25,6 +25,9 @@ namespace Aevareth.Editor
         [MenuItem("Tools/Aevareth/Platformer/Author Objective Curve")]
         public static void AuthorObjectiveCurve() => VisitObjectiveCurve(true);
 
+        [MenuItem("Tools/Aevareth/Platformer/Author Campaign Route Choices")]
+        public static void AuthorCampaignRouteChoices() => VisitObjectiveCurve(true, choicesOnly: true);
+
         private sealed class ObjectiveRoute
         {
             public int Steps;
@@ -38,7 +41,7 @@ namespace Aevareth.Editor
         /// Hidden objectives and every existing objective id are kept. Without <paramref name="save"/> it only logs the route.
         /// Set AEVARETH_AUTHOR_WORLD to a comma-separated list of world ids to limit the run.
         /// </summary>
-        private static void VisitObjectiveCurve(bool save, string[] only = null)
+        private static void VisitObjectiveCurve(bool save, string[] only = null, bool choicesOnly = false)
         {
             RequireIdleCleanScenes();
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || PrefabStageUtility.GetCurrentPrefabStage() != null)
@@ -55,10 +58,29 @@ namespace Aevareth.Editor
             {
                 var preview = EditorSceneManager.OpenPreviewScene(course.ScenePath);
                 ObjectiveRoute route;
-                try { route = PlanObjectiveRoute(FindPopulationCourseView(preview, course), course.Map, course.Chapter); }
+                var map = course.Map;
+                var story = catalog.WorldStories.SingleOrDefault(item => item != null && item.WorldId == map.Id);
+                GameplayObjectiveDefinition[] objectives = null;
+                try
+                {
+                    var view = FindPopulationCourseView(preview, course);
+                    if (story != null && (EditorUtility.IsDirty(story) || story.GameplayProgressionVersion != 1))
+                        throw new InvalidOperationException("Preserve and review the current objectives: " + map.Id);
+                    if (choicesOnly)
+                    {
+                        if (course.Chapter > 3 && story != null && AddRouteChoice(view, map, story.GameplayObjectives))
+                            SaveGameplayObjectives(catalog, map, story, story.GameplayObjectives);
+                        continue;
+                    }
+                    route = PlanObjectiveRoute(view, map, course.Chapter);
+                    if (save)
+                    {
+                        objectives = BuildObjectives(map, route, story?.GameplayObjectives ?? Array.Empty<GameplayObjectiveDefinition>());
+                        if (course.Chapter > 3) AddRouteChoice(view, map, objectives);
+                    }
+                }
                 finally { EditorSceneManager.ClosePreviewScene(preview); }
 
-                var map = course.Map;
                 float maxLeg = GameBalance.Current.MaxStepLegUnits;
                 Debug.Log("OBJECTIVE_CURVE_WORLD chapter=" + course.Chapter + " world=" + map.Id + " steps=" + route.Steps +
                     " hub=" + route.Hub.ToString("F1") + " wing=" + route.Wing + " guardian=" + route.Guardian.ToString("F1"));
@@ -71,10 +93,6 @@ namespace Aevareth.Editor
                 }
                 if (!save) continue;
 
-                var story = catalog.WorldStories.SingleOrDefault(item => item != null && item.WorldId == map.Id);
-                if (story != null && (EditorUtility.IsDirty(story) || story.GameplayProgressionVersion != 1))
-                    throw new InvalidOperationException("Preserve and review the current objectives: " + map.Id);
-                var objectives = BuildObjectives(map, route, story?.GameplayObjectives ?? Array.Empty<GameplayObjectiveDefinition>());
                 SaveGameplayObjectives(catalog, map, story, objectives);
                 if (RefreshObjectiveNodes(map, objectives.Last(objective => objective.Kind == GameplayObjectiveKind.Main).Id))
                 {
@@ -124,9 +142,9 @@ namespace Aevareth.Editor
                         var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
                         var main = catalog.WorldStories.Single(item => item != null && item.WorldId == map.Id).GameplayObjectives
                             .Where(objective => objective.Kind == GameplayObjectiveKind.Main).ToArray();
-                        string siteId = main.Last().Requirements.All.Single().Key;
+                        string siteId = main.Last().PrimaryRequirement.Key;
                         float guardian = CourseSiteX(view, map, points, map.GuardianChallengeNodeId), x = CourseSiteX(view, map, points, siteId);
-                        float before = main.Length > 1 ? CourseSiteX(view, map, points, main[main.Length - 2].Requirements.All.Single().Key)
+                        float before = main.Length > 1 ? CourseSiteX(view, map, points, main[main.Length - 2].PrimaryRequirement.Key)
                             : CourseHubX(view, map, points);
                         float leg = Math.Abs(guardian - x);
                         Debug.Log("GUARDIAN_LEG world=" + map.Id + " site=" + siteId + " x=" + x.ToString("F1") + " guardian=" + guardian.ToString("F1") +
@@ -205,6 +223,48 @@ namespace Aevareth.Editor
             if (node.Trigger == NodeTrigger.Npc && node.StandaloneGameplay && node.Id.StartsWith("gameplay-guide-", StringComparison.Ordinal))
                 return ObjectiveStepKind.Npc;
             return null;
+        }
+
+        private static bool AddRouteChoice(PlatformerAdventureView view, MapDefinition map, GameplayObjectiveDefinition[] objectives)
+        {
+            var main = objectives.Where(objective => objective.Kind == GameplayObjectiveKind.Main).ToArray();
+            var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
+            float X(string id) => CourseSiteX(view, map, points, id);
+            float guardian = X(map.GuardianChallengeNodeId);
+            float budget = GameBalance.Current.MaxStepLegUnits;
+            var caches = map.Nodes.Where(node => !node.IsRetired && node.Trigger == NodeTrigger.Treasure && node.StandaloneGameplay &&
+                string.IsNullOrEmpty(node.RequiredStoryFlag) && (node.PrerequisiteNodeIds?.Length ?? 0) == 0 &&
+                (node.GameplayRequirements?.All?.Length ?? 0) == 0 && (node.GameplayRequirements?.Any?.Length ?? 0) == 0 &&
+                (node.GameplayRequirements?.None?.Length ?? 0) == 0 &&
+                points.Any(point => point.Matches(map.Id, node.Id))).Select(node => (Node: node, Position: X(node.Id))).ToArray();
+            var oldChoice = main.FirstOrDefault(objective => objective.Title == "Win the wild battle or open the trail cache." &&
+                objective.Requirements.Any?.Length == 2 && objective.PrimaryRequirement?.Kind == ScenarioConditionKind.ResolvedEncounter);
+            if (oldChoice != null && caches.Any(site => site.Node.Id == oldChoice.Requirements.Any[1].Key)) return false;
+            if (oldChoice != null)
+            {
+                var previousHunt = oldChoice.PrimaryRequirement;
+                oldChoice.Requirements = new ScenarioRequirements { All = new[] { previousHunt } };
+                oldChoice.Title = StepObjectiveTitle(ObjectiveStepKind.Wild, map.Nodes.Single(node => node.Id == previousHunt.Key),
+                    oldChoice.Id == "trail-hunt" ? 1 : 2);
+            }
+            for (int index = main.Length - 1; index > 0; index--)
+            {
+                var objective = main[index];
+                var hunt = objective.PrimaryRequirement;
+                if (hunt?.Kind != ScenarioConditionKind.ResolvedEncounter || objective.Requirements.All.Length != 1) continue;
+                float from = X(main[index - 1].PrimaryRequirement.Key);
+                float to = index + 1 < main.Length ? X(main[index + 1].PrimaryRequirement.Key) : guardian;
+                float huntPosition = X(hunt.Key);
+                var cache = caches.Where(site => site.Position <= guardian && Math.Abs(site.Position - huntPosition) >= 12f &&
+                        Math.Abs(site.Position - from) <= budget && Math.Abs(site.Position - to) <= budget)
+                    .OrderBy(site => Math.Abs(site.Position - from) + Math.Abs(site.Position - to)).FirstOrDefault();
+                if (cache.Node == null) continue;
+                objective.Requirements = new ScenarioRequirements { Any = new[] { hunt,
+                    new ScenarioCondition { Kind = ScenarioConditionKind.OpenedTreasure, Key = cache.Node.Id } } };
+                objective.Title = "Win the wild battle or open the trail cache.";
+                return true;
+            }
+            return oldChoice != null;
         }
 
         /// <summary>Course-local x of the start wall, or null when the course has none.</summary>

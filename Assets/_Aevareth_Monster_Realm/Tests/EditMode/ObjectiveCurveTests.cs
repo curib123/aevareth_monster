@@ -153,7 +153,7 @@ namespace Aevareth.Tests.EditMode
                 {
                     Assert.That(main[step].PrerequisiteIds, step == 0 ? (IResolveConstraint)Is.Empty : Is.EqualTo(new[] { main[step - 1].Id }),
                         map.Id + "/" + main[step].Id);
-                    var condition = main[step].Requirements.All.Single();
+                    var condition = main[step].PrimaryRequirement;
                     var node = map.Nodes.Single(item => item.Id == condition.Key);
                     var expected = balance.ObjectiveStepKinds[step % balance.ObjectiveStepKinds.Length];
                     Assert.That((condition.Kind, node.Trigger), Is.EqualTo(expected == ObjectiveStepKind.Npc
@@ -181,8 +181,8 @@ namespace Aevareth.Tests.EditMode
                 var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
                 var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
                 float X(string id) => view.transform.InverseTransformPoint(points.Single(point => point.Matches(map.Id, id)).GuidePosition).x;
-                Assert.That(X(main[0].Requirements.All.Single().Key), Is.GreaterThan(X("arrival")), "The Guide stands ahead of arrival.");
-                Assert.That(X(main[1].Requirements.All.Single().Key), Is.LessThan(X("arrival")), "The first battle is in the west clearing.");
+                Assert.That(X(main[0].PrimaryRequirement.Key), Is.GreaterThan(X("arrival")), "The Guide stands ahead of arrival.");
+                Assert.That(X(main[1].PrimaryRequirement.Key), Is.LessThan(X("arrival")), "The first battle is in the west clearing.");
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
@@ -223,7 +223,7 @@ namespace Aevareth.Tests.EditMode
                     var main = story.GameplayObjectives.Where(item => item.Kind == GameplayObjectiveKind.Main).ToArray();
                     foreach (var objective in main)
                     {
-                        float x = X(objective.Requirements.All.Single().Key);
+                        float x = X(objective.PrimaryRequirement.Key);
                         Assert.That(x, Is.LessThanOrEqualTo(guardian), map.Id + "/" + objective.Id + " lies past the Guardian.");
                         float distance = Math.Abs(x - position);
                         if (distance > maxLeg) tooLong++;
@@ -248,14 +248,14 @@ namespace Aevareth.Tests.EditMode
                     int wild = occupied.Count(node => node.Trigger == NodeTrigger.Wild && !node.RequiresCapture);
                     int trainer = occupied.Count(node => node.Trigger == NodeTrigger.Trainer);
                     int treasure = occupied.Count(node => node.Trigger == NodeTrigger.Treasure);
-                    var mainSites = main.Select(objective => objective.Requirements.All.Single().Key).ToHashSet();
+                    var mainSites = main.Select(objective => objective.PrimaryRequirement.Key).ToHashSet();
                     var optionalWalks = occupied.Where(node => !node.EndlessGameplay && !mainSites.Contains(node.Id) &&
                             (node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Treasure ||
                              node.Trigger == NodeTrigger.Wild && !node.RequiresCapture))
                         .Select(node => X(node.Id)).Where(x => x < guardian).Select(x => Math.Abs(x - arrival)).ToArray();
                     Assert.That(optionalWalks, Is.Not.Empty, map.Id + " has a pre-Guardian optional stop.");
                     var goal = targets[index];
-                    int guides = main.Count(objective => objective.Requirements.All.Single().Kind == ScenarioConditionKind.DiscoveredLocation);
+                    int guides = main.Count(objective => objective.PrimaryRequirement.Kind == ScenarioConditionKind.DiscoveredLocation);
                     TestContext.WriteLine(FormattableString.Invariant($"COURSE_PACING {index + 1},{map.Id},{width:F2},{speed:F2},{routeLength + finalLeg:F2},{finalLeg:F2},{Math.Max(longestLeg, finalLeg):F2},{maxLeg:F2},{wild},{trainer},{treasure},{goal.Population.WildCount},{goal.Population.TrainerCount},{goal.Population.ChestCount},{main.Length + 1},{goal.Steps},{guides},{optionalWalks.Min():F2},{optionalWalks.Max():F2}"));
                 }
                 finally { EditorSceneManager.ClosePreviewScene(scene); }

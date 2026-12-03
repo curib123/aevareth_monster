@@ -38,16 +38,20 @@ MonoBehaviour:
       None: []
     PrerequisiteIds: []
   - Id: trail-hunt
-    Title: Win a wild battle.
+    Title: Win the wild battle or open the trail cache.
     RewardId: 
     Kind: 0
     Requirements:
-      All:
+      All: []
+      Any:
       - Kind: 21
         Key: gameplay-wild-004
         Value: 
         Amount: 0
-      Any: []
+      - Kind: 18
+        Key: gameplay-chest-001
+        Value:
+        Amount: 0
       None: []
     PrerequisiteIds:
     - trail-guide
