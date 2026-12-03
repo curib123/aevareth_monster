@@ -331,6 +331,13 @@ namespace Aevareth.Tests.EditMode
             MeasureConsecutiveOriginGates(buyMedicine: true, observed: true, considerVoluntarySwitching: false, firstDepth,
                 offenceHeavy ? OriginTraining.Offence : OriginTraining.Differentiated, mixedRoster: true, seed: seed);
 
+        [TestCase(21, 43)]
+        [TestCase(52, 43)]
+        [TestCase(52, 109)]
+        public void MeasureOriginGatesWithPreparedSupportLoadouts(int firstDepth, int seed) =>
+            MeasureConsecutiveOriginGates(buyMedicine: true, observed: true, considerVoluntarySwitching: false,
+                firstDepth, OriginTraining.Differentiated, mixedRoster: true, seed: seed, prepareSupport: true);
+
         [Test]
         public void OriginChampionMasteryPersistsOneRewardAcrossDistinctWins() =>
             MeasureConsecutiveOriginGates(buyMedicine: true, observed: true, considerVoluntarySwitching: false,
@@ -338,7 +345,7 @@ namespace Aevareth.Tests.EditMode
 
         private static void MeasureConsecutiveOriginGates(bool buyMedicine, bool observed, bool considerVoluntarySwitching,
             int firstDepth = 21, OriginTraining training = OriginTraining.Balanced, bool mixedRoster = false, int seed = 43,
-            bool verifyMastery = false)
+            bool verifyMastery = false, bool prepareSupport = false)
         {
             Assert.That(JourneySavePaths.IsTestSession, Is.True);
             var catalog = RealmAdventureCatalog.Load();
@@ -371,12 +378,25 @@ namespace Aevareth.Tests.EditMode
             DateTime time = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
             try
             {
-                WritePreparedOriginSave(path, campaign, party, firstDepth, MonsterGrowth.MaxLevel, seed, training);
+                string[][] loadouts = prepareSupport ? new[]
+                {
+                    new[] { "psychic-echo-palm-series", "psychic-mindquake-dome", "psychic-prism-mind-ward", "light-prism-lance-salvo" },
+                    new[] { "light-radiant-lance-charge", "light-prism-lance-salvo", "light-dawnward-purge", "water-torrent-combo" },
+                    new[] { "electric-lightning-strike", "electric-static-interference", "electric-faraday-lattice", "dragonic-scale-piston" },
+                    new[] { "grass-rootbind-crush", "grass-thornbind", "grass-grovebark-bulwark", "fire-flarecaster-salvo" }
+                } : null;
+                WritePreparedOriginSave(path, campaign, party, firstDepth, MonsterGrowth.MaxLevel, seed, training, loadouts);
                 TestContext.WriteLine("ORIGIN_TRAINING plan=" + training + " roster=" +
                     string.Join(",", party.Select(monster => monster.Id)));
                 var session = Open();
                 Assert.That(session.TryEnterWorld(origin), Is.True, session.LastError);
                 Assert.That(session.OriginChampionConditionCount, Is.EqualTo(6));
+                if (prepareSupport)
+                {
+                    for (int i = 0; i < party.Length; i++)
+                        Assert.That(session.Progress.GetEquippedSkills(party[i]).Select(skill => skill?.Id),
+                            Is.EqualTo(loadouts[i]), party[i].Id);
+                }
                 TestContext.WriteLine("depth,challenge,turns,won,coins,crystals,recovery_seconds,reopened_depth,medicine_cost,medicine_used,voluntary_switches");
                 int clears = 0;
                 var mastered = new HashSet<EndlessChallengeKind>();
@@ -407,6 +427,12 @@ namespace Aevareth.Tests.EditMode
                     var battle = session.CreateBattle(party[0].Id, roster, seed);
                     Assert.That(Enumerable.Range(0, battle.EnemyTeamCount).Select(index => battle.GetEnemyTeamMember(index).MaxHp), Is.EqualTo(acceptedHp));
                     int switches = FinishOriginChampion(session, battle, pick, medicine, considerVoluntarySwitching);
+                    if (prepareSupport)
+                    {
+                        var contribution = Enumerable.Range(0, battle.PlayerPartyCount).Select(battle.GetPartyContribution).ToArray();
+                        TestContext.WriteLine($"ORIGIN_SUPPORT depth={depth} actions={contribution.Sum(result => result.SupportActions)} " +
+                            $"shield_absorbed={contribution.Sum(result => result.ShieldAbsorbed)} healing={contribution.Sum(result => result.HealingPerformed)}");
+                    }
                     double recovery = 0;
                     int wonCoins = session.Progress.Coins - coins, wonCrystals = session.Progress.Crystals - crystals;
                     if (battle.Victory)
@@ -517,7 +543,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         private static void WritePreparedOriginSave(string path, MapDefinition[] campaign, MonsterDefinition[] party,
-            int depth, int level, int seed, OriginTraining training = OriginTraining.Balanced)
+            int depth, int level, int seed, OriginTraining training = OriginTraining.Balanced, string[][] loadouts = null)
         {
             string receipts = string.Join(",", campaign.Select(map => $"\"{map.Id}/{map.CampaignCompletionNodeId}\""));
             string ids = string.Join(",", party.Select(monster => $"\"{monster.Id}\""));
@@ -540,8 +566,11 @@ namespace Aevareth.Tests.EditMode
                 int critical = points * criticalPercent / 100;
                 return $"{{\"monsterId\":\"{monster.Id}\",\"offence\":{offence},\"defence\":{defence},\"critical\":{critical},\"hp\":{points - offence - defence - critical}}}";
             }));
+            string equipped = loadouts == null ? string.Empty :
+                ",\"equippedSkills\":[" + string.Join(",", party.Select((monster, index) =>
+                    $"{{\"monsterId\":\"{monster.Id}\",\"skillIds\":[{string.Join(",", loadouts[index].Select(id => "\"" + id + "\""))}]}}")) + "]";
             File.WriteAllText(path, $"{{\"version\":22,\"skillSeed\":{seed},\"completedNodes\":[{receipts}],\"activeMonsterId\":\"{party[0].Id}\"," +
-                $"\"capturedMonsterIds\":[{ids}],\"equippedMonsterIds\":[{ids}],\"monsterExperience\":[{levels}],\"statAllocations\":[{allocations}]," +
+                $"\"capturedMonsterIds\":[{ids}],\"equippedMonsterIds\":[{ids}],\"monsterExperience\":[{levels}],\"statAllocations\":[{allocations}]{equipped}," +
                 $"\"endless\":{{\"runSeed\":{seed},\"depth\":{depth},\"bestDepth\":{depth},\"checkpointId\":\"arrival\"}}}}");
         }
 
