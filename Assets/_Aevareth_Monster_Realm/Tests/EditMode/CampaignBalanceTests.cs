@@ -144,16 +144,25 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
-        [Test]
-        public void SampleOriginChampionChallengeAtRepresentativeDepths()
+        [TestCase(false)]
+        [TestCase(true)]
+        public void SampleOriginChampionChallengeAtRepresentativeDepths(bool mixed)
         {
             Assert.That(JourneySavePaths.IsTestSession, Is.True, "Use a closed batch Editor with AEVARETH_TEST_SESSION.");
             var catalog = RealmAdventureCatalog.Load();
             var origin = catalog.Worlds.Single(map => map.IsEndless);
             var boss = origin.Nodes.Single(node => node.Id == origin.GuardianChallengeNodeId);
             var campaign = catalog.Worlds.Where(map => !map.IsEndless).ToArray();
-            var party = campaign.Last().EncounterPool.Where(monster => monster.Kind == MonsterKind.Wild && !monster.IsRetired).Take(4).ToArray();
+            var party = mixed
+                ? campaign.Reverse().Skip(1).SelectMany(map => map.EncounterPool)
+                    .Where(monster => monster.Kind == MonsterKind.Wild && !monster.IsRetired)
+                    .GroupBy(monster => monster.Element).Take(4)
+                    .Select(group => group.OrderByDescending(monster => monster.Attack)
+                        .ThenBy(monster => monster.Id, StringComparer.Ordinal).First()).ToArray()
+                : campaign.Last().EncounterPool.Where(monster => monster.Kind == MonsterKind.Wild && !monster.IsRetired)
+                    .Take(4).ToArray();
             Assert.That(party, Has.Length.EqualTo(4));
+            if (mixed) Assert.That(party.Select(monster => monster.Element), Is.Unique);
             var roster = origin.EncounterPool.Concat(origin.PostgameRoster).Concat(party).Distinct().ToArray();
             var choose = typeof(CommerceValidationBuild).Assembly.GetType("Aevareth.Editor.RealmBalanceAudit")
                 ?.GetMethod("ChooseVisibleMove", BindingFlags.Static | BindingFlags.NonPublic);
@@ -162,9 +171,10 @@ namespace Aevareth.Tests.EditMode
             var rules = GameBalance.Current;
             string directory = Path.Combine(JourneySavePaths.DirectoryPath, "origin-audit-" + Path.GetRandomFileName());
             Directory.CreateDirectory(directory);
-            TestContext.WriteLine("Origin Champion: independent prepared saves with four levelled Eclipse natives, allocated stats, full HP/uses, no items, skill-card and party actions only. " +
+            string profile = mixed ? "mixed" : "eclipse";
+            TestContext.WriteLine($"Origin Champion: {profile} party ({string.Join(", ", party.Select(monster => monster.Id))}), allocated stats, full HP/uses, no items, skill-card and party actions only. " +
                 "The first generated offer, encounter and outcome are read from production WorldSession. This does not replay the earlier convergences.");
-            TestContext.WriteLine("depth,seed,party_level,enemy_count,enemy_min_level,enemy_max_level,band_min,band_max,difficulty,hp,route_budget,turns,won,coins,crystals");
+            TestContext.WriteLine("depth,seed,party_level,enemy_count,enemy_min_level,enemy_max_level,band_min,band_max,difficulty,hp,route_budget,turns,won,coins,crystals,profile");
             try
             {
                 foreach (int depth in new[] { 1, 4, 6, 12, 21, 52 })
@@ -186,6 +196,15 @@ namespace Aevareth.Tests.EditMode
                     var enemies = Enumerable.Range(0, battle.EnemyTeamCount).Select(battle.GetEnemyTeamMember).ToArray();
                     var band = rules.PostgameLevelsForTier(depth + 1);
                     Assert.That(enemies.Select(enemy => enemy.Level), Is.All.InRange(band.MinimumLevel, band.MaximumLevel));
+                    for (int slot = 0; slot < enemies.Length; slot++)
+                    {
+                        var enemy = enemies[slot];
+                        var stats = EndlessChallenge.Apply(rules.EnemyStats(origin, boss, enemy.Definition, enemy.Level,
+                            battle.Strategy, battle.DifficultyTier), battle.Challenge);
+                        int expectedHp = slot == 0 || battle.Challenge == EndlessChallengeKind.None ? stats.MaxHp :
+                            Math.Max(1, stats.MaxHp * rules.EndlessChampionReserveStatPercent / 100);
+                        Assert.That(enemy.MaxHp, Is.EqualTo(expectedHp), $"Origin depth {depth}, enemy slot {slot}.");
+                    }
                     int oldCoins = session.Progress.Coins, oldCrystals = session.Progress.Crystals;
                     bool retreated = false;
                     for (int commands = 0; commands < 180 && !battle.IsOver; commands++)
@@ -217,10 +236,10 @@ namespace Aevareth.Tests.EditMode
                         Assert.That(success, Is.True, session.LastError);
                     }
                     Assert.That(battle.IsOver || retreated, Is.True, $"Origin depth {depth}, seed {seed}, party level {level}.");
-                    TestContext.WriteLine(string.Format(CultureInfo.InvariantCulture, "{0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13},{14}",
+                    TestContext.WriteLine(string.Format(CultureInfo.InvariantCulture, "{0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13},{14},{15}",
                         depth, seed, level, enemies.Length, enemies.Min(enemy => enemy.Level), enemies.Max(enemy => enemy.Level),
                         band.MinimumLevel, band.MaximumLevel, battle.DifficultyTier, enemies.Sum(enemy => enemy.MaxHp), rules.EndlessObjectiveStepsFor(depth),
-                        battle.TurnNumber, battle.Victory ? 1 : 0, session.Progress.Coins - oldCoins, session.Progress.Crystals - oldCrystals));
+                        battle.TurnNumber, battle.Victory ? 1 : 0, session.Progress.Coins - oldCoins, session.Progress.Crystals - oldCrystals, profile));
                 }
             }
             finally { Directory.Delete(directory, true); }

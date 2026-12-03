@@ -195,9 +195,16 @@ namespace Aevareth.Adventure
         public string GetEndlessChallengeDescription(MapDefinition map,MapNodeDefinition node) =>
             map==null||node==null?string.Empty:EndlessChallenge.Description(EncounterChallenge(map,node));
 
-        private MonsterStats EncounterEnemyStats(MonsterDefinition monster,int level,EnemyStrategy strategy,int difficulty) =>
-            EndlessChallenge.Apply(GameBalance.Current.EnemyStats(Encounter.Map,Encounter.Node,monster,level,strategy,difficulty),
-                EncounterChallenge(Encounter.Map,Encounter.Node));
+        private MonsterStats EncounterEnemyStats(MonsterDefinition monster, int level, EnemyStrategy strategy, int difficulty, bool reserve = false)
+        {
+            var rules = GameBalance.Current;
+            var map = Encounter.Map;
+            var node = Encounter.Node;
+            var challenge = EncounterChallenge(map, node);
+            var stats = EndlessChallenge.Apply(rules.EnemyStats(map, node, monster, level, strategy, difficulty), challenge);
+            return reserve && map.IsEndless && node.Trigger == NodeTrigger.Boss && challenge != EndlessChallengeKind.None
+                ? rules.ScaleOriginChampionReserve(stats) : stats;
+        }
 
         private int EncounterDifficulty(MapDefinition map, MapNodeDefinition node) =>
             IsEndlessSlot(map, node) ? Math.Min(5, Math.Max(0, Math.Min(5, node.DifficultyTier)) +

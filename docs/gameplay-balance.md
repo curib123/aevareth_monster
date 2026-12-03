@@ -355,23 +355,29 @@ continues. The Champion still opens the convergence gate.
 The December 3 native batch verified a seeded depth-21 treasure objective with the real travel, loot and save commands.
 Reopening retained the target before collection and the awarded balance afterward. Visiting the chest again paid zero extra coins.
 
-The same batch reran 36 independent Champion trials with prepared parties of four Eclipse natives. It measured the following
-wins with full health and skill uses, equipped cards and party switches, and no items.
+Starting with the rotating challenge at depth six, Origin Champion reserves now use 90% of their modified HP, offence and
+defence. The champion's lead still uses its full challenge stats. The level bands, roster sizes and four rotating modifiers
+are the same. Regional encounters use their existing budgets. Accepted battles restore the stats in their saved snapshot.
 
-| Depth | Level 95 wins / trials | Level 100 wins / trials |
-| ---: | ---: | ---: |
-| 1 | 3 / 3 | 3 / 3 |
-| 4 | 3 / 3 | 3 / 3 |
-| 6 | 0 / 3 | 1 / 3 |
-| 12 | 1 / 3 | 2 / 3 |
-| 21 | 0 / 3 | 1 / 3 |
-| 52 | 1 / 3 | 1 / 3 |
+The matched test used seeds 7, 43 and 109 at each depth and level with two fixed rosters of four. Both had the same balanced
+stat allocation, full health and skill uses, and used equipped cards and party switches. Eclipse used Eclipsedrake, Umbrahale,
+Duskphinx and Novarook. The mixed roster used Flashplume, Auroracorn, Cloudcoil and Lunabun. None used items.
 
-The level-100 party won two of the six trials at depths 21 and 52. Builds with broader elemental coverage and consecutive
-post-cap checkpoints still need measurement. [Measured Champion figure](figures/origin-balance.png)
+| Depth | Eclipse Lv. 95 | Eclipse Lv. 100 | Mixed Lv. 95 | Mixed Lv. 100 |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 3 → 3 | 3 → 3 | 3 → 3 | 3 → 3 |
+| 4 | 3 → 3 | 3 → 3 | 3 → 3 | 3 → 3 |
+| 6 | 0 → 2 | 1 → 2 | 0 → 1 | 1 → 1 |
+| 12 | 1 → 2 | 2 → 3 | 1 → 1 | 2 → 3 |
+| 21 | 0 → 2 | 1 → 1 | 0 → 1 | 1 → 1 |
+| 52 | 1 → 2 | 1 → 1 | 0 → 2 | 1 → 2 |
 
-Native receipt `Logs/BetaContinuation-20261203/origin-skills-edit/results.xml` includes the exact levels, turns and rewards
-from each trial.
+Wins out of three in each cell. The matched sample improved from 37 to 51 wins across 72 battles, with depths 21 and 52
+improving from five to 12 wins across 24 battles. The sample remains small and consecutive post-cap clears, item use and
+recovery time remain open. [Measured Champion figure](figures/origin-balance.png)
+
+Native receipts `Logs/BetaContinuation-20261203/origin-roster-comparison/results.xml` and
+`Logs/BetaContinuation-20261203/origin-reserves-leafkit/results.xml` include the exact levels, turns and rewards.
 
 ### Psionic Crystal Nexus
 

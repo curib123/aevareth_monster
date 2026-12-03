@@ -67,7 +67,7 @@ namespace Aevareth.Adventure
                     var member = trainerTeam[i];
                     int skillSeed = i == 0 ? pending.EnemySkillSeed : TrainerMemberSeed(seed, member.Monster.Id, i);
                     enemies.Add(new BattleEnemyMember(member.Monster, member.Level,
-                        EncounterEnemyStats(member.Monster,member.Level,strategy,difficulty),
+                        EncounterEnemyStats(member.Monster, member.Level, strategy, difficulty, reserve: i > 0),
                         skillSeed, strategy, pending.DifficultyTier,
                         stage:member.Monster.ResolveEvolutionStage(member.Level, member.Stage)));
                 }

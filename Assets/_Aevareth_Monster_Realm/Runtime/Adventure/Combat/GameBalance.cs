@@ -125,6 +125,8 @@ namespace Aevareth.Adventure
         public GameplayPopulation EndlessPopulation = new GameplayPopulation(24, 6, 4);
         [Min(1)] public int EndlessDepthsPerTeamMember = 2;
         [Min(1)] public int EndlessDepthsPerDifficultyTier = 3;
+        [Range(1, 100), Tooltip("HP, offence and defence for Origin Champion reserves once rotating challenges begin.")]
+        public int EndlessChampionReserveStatPercent = 90;
         [Range(0, MonsterGrowth.MaxLevel)] public int EndlessMaximumLevelBonus = 10;
         [Min(0)] public int EndlessMilestoneDepths = 5;
         [Header("Endless objectives")]
@@ -226,6 +228,7 @@ namespace Aevareth.Adventure
                 ObjectiveStepKinds == null || ObjectiveStepKinds.Length == 0 ||
                 BackwardStepPercent < 0 || BackwardStepPercent > 100 || !Finite(MaxStepLegUnits) || MaxStepLegUnits < 20 ||
                 !EndlessPopulation.IsValid || EndlessDepthsPerTeamMember < 1 || EndlessDepthsPerDifficultyTier < 1 ||
+                EndlessChampionReserveStatPercent < 1 || EndlessChampionReserveStatPercent > 100 ||
                 EndlessMaximumLevelBonus < 0 || EndlessMaximumLevelBonus > MonsterGrowth.MaxLevel || EndlessMilestoneDepths < 0 ||
                 EndlessStartObjectiveSteps < 2 || EndlessDepthsPerObjectiveStep < 1 || EndlessMaxObjectiveSteps < EndlessStartObjectiveSteps)
                 return false;
@@ -442,6 +445,12 @@ namespace Aevareth.Adventure
             return new MonsterStats(hp, offence, stats.Defence, stats.CriticalChance);
         }
         private static int ScalePercent(int value, int percent) => (int)((long)value * Math.Max(1, Math.Min(100, percent)) / 100);
+
+        internal MonsterStats ScaleOriginChampionReserve(MonsterStats stats) => new MonsterStats(
+            Math.Max(1, ScalePercent(stats.MaxHp, EndlessChampionReserveStatPercent)),
+            Math.Max(1, ScalePercent(stats.Offence, EndlessChampionReserveStatPercent)),
+            ScalePercent(stats.Defence, EndlessChampionReserveStatPercent), stats.CriticalChance);
+
         public MonsterStats EnemyStats(MonsterDefinition monster,int level,EnemyStrategy strategy,int tier)
         {
             int budget=(int)Math.Round(MonsterGrowth.PointBudget(level,Math.Max(1,monster.EvolutionFront?.Length??1))*Math.Min(1.25,EnemyTrainingFraction+Math.Max(0,Math.Min(5,tier))*.04));

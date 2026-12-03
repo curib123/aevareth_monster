@@ -16,15 +16,20 @@ from matplotlib import pyplot as plt
 
 def rows(receipts, method, header):
     for receipt in receipts:
+        measured = []
         for case in receipt.iter("test-case"):
-            if not case.get("fullname", "").endswith("." + method):
+            name = case.get("fullname", "").split("(", 1)[0]
+            if case.get("result") != "Passed" or not name.endswith("." + method):
                 continue
             lines = [line.strip() for line in (case.findtext("output") or "").splitlines()]
             for index, line in enumerate(lines):
                 if line.startswith(header):
                     data = [row for row in lines[index + 1:] if row.split(",", 1)[0].isdigit()]
                     if data:
-                        return list(csv.DictReader([line, *data]))
+                        measured.extend(csv.DictReader([line, *data]))
+                    break
+        if measured:
+            return measured
     raise ValueError(f"No measured rows for {method}")
 
 
@@ -142,11 +147,12 @@ def origin(receipts, output):
     growth.set(title="Team size, difficulty and route budget", ylabel="Count or tier")
     for field, label in (("enemy_count", "Enemy team size"), ("difficulty", "Enemy difficulty tier"), ("route_budget", "Objective step budget")):
         series(growth, data, "depth", field, label, marker="o")
-    wins.set(title="Wins by level of four-member party", ylabel="Wins (%)", ylim=(0, 105))
+    wins.set(title="Wins by four-member party", ylabel="Wins (%)", ylim=(0, 105))
     rewards.set(title="Committed rewards on wins", ylabel="Coins or Crystals")
-    for level in ("95", "100"):
-        party = [row for row in data if row["party_level"] == level]
-        series(wins, party, "depth", "won", "Party level " + level, scale=100, marker="o")
+    for profile, label, style in (("eclipse", "Eclipse", "-"), ("mixed", "Mixed elements", "--")):
+        for level in ("95", "100"):
+            party = [row for row in data if row.get("profile", "eclipse") == profile and row["party_level"] == level]
+            series(wins, party, "depth", "won", f"{label}, level {level}", scale=100, marker="o", linestyle=style)
     won = [row for row in data if row["won"] == "1"]
     series(rewards, won, "depth", "coins", "Coins", marker="o")
     series(rewards, won, "depth", "crystals", "Crystals", marker="o")

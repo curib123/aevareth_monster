@@ -41,9 +41,9 @@ The evidence below records the revision and environment for each check.
   coverage and phase audio for all 107 promoted skills. It found 730 registered phase cues. The combined Origin and skill
   run passed all 14 native EditMode cases. See `Logs/BetaContinuation-20261203/origin-skills-edit/`.
 - Origin now surfaces the rotating postgame objective in its existing Journal and marker once the ordinary route reaches its
-  step cap. A seeded depth-21 treasure objective survived reopening and awarded its coins once. The latest 36 independent
-  Champion trials produced 19 wins. Depths 21 and 52 produced three wins across 12 trials, so consecutive late runs remain an
-  open balance check. [Measured Origin results](docs/gameplay-balance.md#level-capped-origin-objectives)
+  step cap. A seeded depth-21 treasure objective survived reopening and awarded its coins once. Reducing the Champion reserve
+  stat budget after rotating challenges begin increased wins from 37 to 51 across 72 matched trials. Depths 21 and 52 improved
+  from five to 12 wins across 24 trials. Consecutive late runs remain open. [Measured Origin results](docs/gameplay-balance.md#level-capped-origin-objectives)
 - All six late campaign courses now meet their authored population targets. They add 39 Wild sites, 18 trainers and 13 chests.
   The saved course, boundary, objective and campaign checks passed 73/73, and 18 portrait camera captures show the arrival,
   retained passage and new east boundary in each course. All 355 prior map locations and 6,258 scene object IDs were retained.
