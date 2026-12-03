@@ -64,7 +64,7 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(launcher);
             Assert.That(view.IsOpen, Is.True, "The Rewards tile opens the screen.");
             Assert.That(home.IsCollectionOpen, Is.True, "Home treats it like every other modal.");
-            Assert.That(FindText("Run Label").text, Does.StartWith("Day 1 of 7"));
+            Assert.That(FindText("Run Label").text, Is.EqualTo("Gift 1 of 7"));
             Assert.That(FindButton("Claim Daily Reward").interactable, Is.True);
             Assert.That(FindButton("Claim Weekly Reward", false).interactable, Is.False, "The chest needs five days.");
             if (!string.IsNullOrEmpty(pictures)) yield return CaptureHome(pictures, "rewards-open");
@@ -95,11 +95,10 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(view.IsOpen, Is.False);
             Assert.That(badge.activeInHierarchy, Is.False, "Nothing left to claim: the badge is gone.");
 
-            // A real day later the gift returns with Day 2.
-            clock.Pass(TimeSpan.FromHours(24));
-            yield return WaitFor(() => badge.activeInHierarchy, "The next day the badge returns.");
+            clock.Pass(TimeSpan.FromDays(3));
+            yield return WaitFor(() => badge.activeInHierarchy, "The badge returns after missed days.");
             yield return Click(launcher);
-            Assert.That(FindText("Run Label").text, Does.StartWith("Day 2 of 7"));
+            Assert.That(FindText("Run Label").text, Is.EqualTo("Gift 2 of 7"));
             yield return Click(FindButton("Claim Daily Reward"));
             Assert.That(world.Progress.GetItemCount(ItemIds.VitalDraught), Is.EqualTo(1), "Day 2 is a Vital Draught.");
             Assert.That(new WorldSession(JourneySavePaths.WorldPath).Progress.GetItemCount(ItemIds.VitalDraught), Is.EqualTo(1), "It is saved.");
