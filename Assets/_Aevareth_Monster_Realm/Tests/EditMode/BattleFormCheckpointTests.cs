@@ -79,23 +79,29 @@ namespace Aevareth.Tests.EditMode
             return (BattleState)typeof(BattleState).GetMethod(method, BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, args);
         }
 
-        [Test] public void EarlierFormsKeepTheSameStatsSkillsAndCombatRandomSequence()
+        [Test] public void EarlierFormsUseTheirOwnStatsAndKeepTheirSkillsAndRandomSequenceAfterRestore()
         {
             var earlier = new BattleState(_lead, _enemy, false, 72, 90, 90, playerStage: 1, enemyStage: 2);
             var evolved = new BattleState(_lead, _enemy, false, 72, 90, 90, playerStage: 3, enemyStage: 3);
             Assert.That(earlier.PlayerMaxHp, Is.EqualTo(evolved.PlayerMaxHp));
-            Assert.That(earlier.PlayerAttack, Is.EqualTo(evolved.PlayerAttack));
-            Assert.That(earlier.PlayerDefence, Is.EqualTo(evolved.PlayerDefence));
+            Assert.That(earlier.PlayerAttack, Is.LessThan(evolved.PlayerAttack));
+            Assert.That(earlier.PlayerDefence, Is.LessThan(evolved.PlayerDefence));
             Assert.That(earlier.PlayerCriticalChance, Is.EqualTo(evolved.PlayerCriticalChance));
             Assert.That(earlier.EnemyMaxHp, Is.EqualTo(evolved.EnemyMaxHp));
-            Assert.That(earlier.EnemyAttack, Is.EqualTo(evolved.EnemyAttack));
-            Assert.That(earlier.Skills.Select(skill => skill.Id), Is.EqualTo(evolved.Skills.Select(skill => skill.Id)));
+            Assert.That(earlier.EnemyAttack, Is.LessThan(evolved.EnemyAttack));
+            Assert.That(earlier.EnemyDefence, Is.LessThan(evolved.EnemyDefence));
+            earlier.Attack(false);
+            var restored = Restore(JsonUtility.FromJson<BattleSnapshot>(JsonUtility.ToJson(Snapshot(earlier))));
+            Assert.That((restored.PlayerStage, restored.EnemyStage), Is.EqualTo((1, 2)));
+            Assert.That((restored.PlayerAttack, restored.PlayerDefence, restored.EnemyAttack, restored.EnemyDefence),
+                Is.EqualTo((earlier.PlayerAttack, earlier.PlayerDefence, earlier.EnemyAttack, earlier.EnemyDefence)));
+            Assert.That(restored.Skills.Select(skill => skill.Id), Is.EqualTo(earlier.Skills.Select(skill => skill.Id)));
             for (int turn = 0; turn < 3; turn++)
             {
-                earlier.Attack(false); evolved.Attack(false);
-                Assert.That(earlier.PlayerHp, Is.EqualTo(evolved.PlayerHp));
-                Assert.That(earlier.EnemyHp, Is.EqualTo(evolved.EnemyHp));
-                Assert.That(Snapshot(earlier).randomPosition, Is.EqualTo(Snapshot(evolved).randomPosition));
+                earlier.Attack(false); restored.Attack(false);
+                Assert.That(restored.PlayerHp, Is.EqualTo(earlier.PlayerHp));
+                Assert.That(restored.EnemyHp, Is.EqualTo(earlier.EnemyHp));
+                Assert.That(Snapshot(restored).randomPosition, Is.EqualTo(Snapshot(earlier).randomPosition));
             }
         }
 

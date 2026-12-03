@@ -122,7 +122,12 @@ namespace Aevareth.Tests.EditMode
             var final = new WorldSession(_path);
             Assert.That(final.GetPendingProgression(Monsters).Single().Evolutions.Single().Stage, Is.EqualTo(3));
             Assert.That(final.Progress.GetMonsterStage(_hero), Is.EqualTo(3));
-            Assert.That(final.Progress.GetMonsterStats(_hero), Is.EqualTo(stats));
+            var evolvedStats = final.Progress.GetMonsterStats(_hero);
+            Assert.That(evolvedStats, Is.EqualTo(MonsterStats.For(_hero, MonsterGrowth.MaxLevel, stage: 3)));
+            Assert.That(evolvedStats.MaxHp, Is.EqualTo(stats.MaxHp));
+            Assert.That(evolvedStats.CriticalChance, Is.EqualTo(stats.CriticalChance));
+            Assert.That(evolvedStats.Offence, Is.GreaterThan(stats.Offence));
+            Assert.That(evolvedStats.Defence, Is.GreaterThan(stats.Defence));
             Assert.That(final.Progress.GetItemCount(Berry), Is.Zero);
         }
 

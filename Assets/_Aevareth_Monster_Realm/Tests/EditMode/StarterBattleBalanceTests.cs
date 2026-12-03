@@ -212,7 +212,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(team.Length, Is.EqualTo(1));
             Assert.That((team[0].Monster.Id, team[0].Level), Is.EqualTo(("shalecrest", 16)));
             var savedStats = GameBalance.Current.EnemyStats(authored, guardian, team[0].Monster, team[0].Level);
-            Assert.That((savedStats.MaxHp, savedStats.Offence, savedStats.Defence), Is.EqualTo((127, 21, 15)));
+            Assert.That((savedStats.MaxHp, savedStats.Offence, savedStats.Defence), Is.EqualTo((127, 21, 16)));
 
             var starter = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(data + "Monsters/aquafin.asset");
             var catalog = new[] { starter, team[0].Monster };
@@ -234,7 +234,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(previous.VisitNode(map, node.Id, 7), Is.EqualTo(NodeVisitResult.Battle), previous.LastError);
                 var accepted = previous.CreateBattle(starter.Id, catalog, 7);
                 Assert.That(accepted.PlayerLevel, Is.EqualTo(13));
-                Assert.That((accepted.EnemyMaxHp, accepted.EnemyAttack, accepted.EnemyDefence), Is.EqualTo((150, 25, 17)));
+                Assert.That((accepted.EnemyMaxHp, accepted.EnemyAttack, accepted.EnemyDefence), Is.EqualTo((150, 25, 18)));
                 Assert.That(previous.TryUseBattleSkill(accepted, 0), Is.True, previous.LastError);
                 Assert.That(accepted.IsOver, Is.False);
                 Assert.That(accepted.TurnNumber, Is.EqualTo(1));
@@ -258,7 +258,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(loaded.TryBattleRetreat(resumed), Is.True, loaded.LastError);
                 Assert.That(loaded.VisitNode(map, node.Id, 7), Is.EqualTo(NodeVisitResult.Battle), loaded.LastError);
                 var fresh = loaded.CreateBattle(starter.Id, catalog, 7);
-                Assert.That((fresh.EnemyMaxHp, fresh.EnemyAttack, fresh.EnemyDefence), Is.EqualTo((127, 21, 15)));
+                Assert.That((fresh.EnemyMaxHp, fresh.EnemyAttack, fresh.EnemyDefence), Is.EqualTo((127, 21, 16)));
             }
             finally
             {

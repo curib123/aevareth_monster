@@ -68,7 +68,7 @@ namespace Aevareth.Tests.EditMode
             var session = Write(Fixture(level, 1, 90));
             string saved = File.ReadAllText(_path);
             Assert.That(session.Progress.GetMonsterStage(_monster), Is.EqualTo(expected));
-            Assert.That(session.Progress.GetMonsterStats(_monster), Is.EqualTo(MonsterStats.For(_monster, level)));
+            Assert.That(session.Progress.GetMonsterStats(_monster), Is.EqualTo(MonsterStats.For(_monster, level, stage: expected)));
             Assert.That(File.ReadAllText(_path), Is.EqualTo(saved));
         }
 
