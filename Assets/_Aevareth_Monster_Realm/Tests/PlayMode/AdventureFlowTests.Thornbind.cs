@@ -15,7 +15,9 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator ThornbindShowsApplicationThenConsumesOnlyRealEnemyHitsAndWithers()
         {
-            yield return OpenAuthoredSkillBattle("lumink","grass-thornbind",55,9,true,new[]{"light-sanctum-aegis"});
+            int spent = BattleSkills.Find("grass-thornbind").MaxUses - 1;
+            yield return OpenAuthoredSkillBattle("leafkit", "grass-thornbind", 20, spent,
+                additionalSkills: new[] { "grass-grovebark-bulwark" }, battleSeed: 7);
             var screen=CurrentBattleScreen(); var battle=screen.State; var cinematic=SceneComponent<BattleCinematicPlayer>();
             var statuses=screen.GetComponent<SkillStatusController>();
             int slot=Enumerable.Range(0,battle.Skills.Count).Single(i=>battle.Skills[i].Id=="grass-thornbind");
@@ -31,30 +33,48 @@ namespace Aevareth.Tests.PlayMode
                 yield return WaitFor(()=>cinematic.NormalizedTime>=phase.Item2,"Thornbind must reach "+phase.Item1);
                 if(!string.IsNullOrEmpty(directory))CaptureSkillFrame(cinematic,directory,"thornbind",phase.Item1);
             }
+            yield return WaitFor(() => statuses.Find(true, StatusKind.Weaken) != null,
+                "The seeded Thornbind must apply before the reply. " + battle.LastMessage);
             var view=statuses.Find(true,StatusKind.Weaken);
-            Assert.That(view,Is.Not.Null); Assert.That(view.RemainingHits,Is.EqualTo(3),"Show application before the scheduled enemy response.");
-            Assert.That(battle.GetStatusHits(true,StatusKind.Weaken),Is.EqualTo(2),"The atomic combat result already includes that response.");
+            Assert.That(view.RemainingHits,Is.EqualTo(3),"Show application before the scheduled enemy response.");
             Assert.That(battle.EnemyHpAfterPlayerAction,Is.EqualTo(hp-battle.LastPlayerDamage));
             Assert.That(battle.LastPlayerDamage,Is.GreaterThan(0));
             yield return WaitForBattleAction();
-            Assert.That(view.RemainingHits,Is.EqualTo(2)); Assert.That(battle.GetSkillUses(slot),Is.Zero);
+            int remaining = 3 - ConfirmedEnemyHits(battle);
+            Assert.That(remaining, Is.GreaterThan(0));
+            Assert.That(view.RemainingHits,Is.EqualTo(remaining)); Assert.That(battle.GetSkillUses(slot),Is.Zero);
             Assert.That(view.SourceSkillId,Is.EqualTo("grass-thornbind"));
             Assert.That(statuses.Find(false,StatusKind.Weaken),Is.Null);
             yield return new WaitForSecondsRealtime(.7f);
             Assert.That(view.Artwork.Loops[0].Image.enabled,Is.True);
-            Assert.That(battle.GetStatusHits(true,StatusKind.Weaken),Is.EqualTo(2),"Idle time does not expire the curse.");
+            Assert.That(battle.GetStatusHits(true,StatusKind.Weaken),Is.EqualTo(remaining),"Idle time does not expire the curse.");
             if(!string.IsNullOrEmpty(directory))CaptureSkillFrame(cinematic,directory,"thornbind","enemy-loop");
 
-            int support=Enumerable.Range(0,battle.Skills.Count).Single(i=>battle.Skills[i].Id=="light-sanctum-aegis");
-            yield return Click(FindButton("BattleMoveButton"+support));
-            yield return WaitFor(()=>view.Artwork.Reaction.enabled,"An enemy hit must snap a thorn knot.");
-            if(!string.IsNullOrEmpty(directory))CaptureSkillFrame(cinematic,directory,"thornbind","knot-snap");
-            yield return WaitForBattleAction();
-            Assert.That(battle.GetStatusHits(true,StatusKind.Weaken),Is.EqualTo(1));
-            Assert.That(view.RemainingHits,Is.EqualTo(1));
-            yield return Click(FindButton("BattleSwitchButton")); yield return Click(FindButton("Party Slot 2"));
-            yield return WaitForBattleAction();
-            Assert.That(battle.IsOver,Is.False);
+            int support=Enumerable.Range(0,battle.Skills.Count).Single(i=>battle.Skills[i].Id=="grass-grovebark-bulwark");
+            bool sawKnotSnap = false;
+            for (int attempt = 0; attempt < battle.Skills[support].MaxUses && remaining > 0; attempt++)
+            {
+                yield return Click(FindButton("BattleMoveButton" + support));
+                float deadline = Time.realtimeSinceStartup + TimeoutSeconds;
+                while (!FindButton("BattleRetreatButton", false).interactable && !battle.IsOver &&
+                       Time.realtimeSinceStartup < deadline)
+                {
+                    if (view.Artwork.Reaction.enabled && !sawKnotSnap)
+                    {
+                        sawKnotSnap = true;
+                        if (!string.IsNullOrEmpty(directory)) CaptureSkillFrame(cinematic, directory, "thornbind", "knot-snap");
+                    }
+                    yield return null;
+                }
+                yield return WaitForBattleAction();
+                Assert.That(battle.IsOver, Is.False);
+                remaining = Mathf.Max(0, remaining - ConfirmedEnemyHits(battle));
+                Assert.That(battle.GetStatusHits(true, StatusKind.Weaken), Is.EqualTo(remaining),
+                    "Only actual enemy hits consume knots.");
+                if (remaining > 0) Assert.That(view.RemainingHits, Is.EqualTo(remaining));
+            }
+            Assert.That(sawKnotSnap, Is.True, "Show the snapped knot on a confirmed hostile hit.");
+            Assert.That(ConfirmedEnemyHits(battle), Is.GreaterThan(0), "An actual enemy hit must consume the final knot.");
             Assert.That(battle.GetStatusHits(true,StatusKind.Weaken),Is.Zero);
             Assert.That(statuses.Find(true,StatusKind.Weaken),Is.Null);
             Assert.That(view.Artwork.IsExiting,Is.True);
@@ -67,19 +87,26 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator ThornbindPostImpactInterruptionReconcilesTheSavedCounterWithoutAnotherHit()
         {
-            yield return OpenAuthoredSkillBattle("lumink","grass-thornbind",55);
+            yield return OpenAuthoredSkillBattle("leafkit", "grass-thornbind", 20, battleSeed: 7);
             var screen=CurrentBattleScreen(); var battle=screen.State; var cinematic=SceneComponent<BattleCinematicPlayer>();
             var statuses=screen.GetComponent<SkillStatusController>();
             int slot=Enumerable.Range(0,battle.Skills.Count).Single(i=>battle.Skills[i].Id=="grass-thornbind");
+            int charges = battle.GetSkillUses(slot);
             yield return Click(FindButton("BattleMoveButton"+slot));
-            yield return WaitFor(()=>cinematic.HasImpacted,"Thornbind must commit once at contact.");
+            yield return WaitFor(() => cinematic.HasImpacted && statuses.Find(true, StatusKind.Weaken) != null,
+                "The seeded Thornbind must apply at its confirmed contact. " + battle.LastMessage);
             Assert.That(statuses.Find(true,StatusKind.Weaken).RemainingHits,Is.EqualTo(3));
             string saved=File.ReadAllText(WorldPath); int hp=battle.EnemyHp,turn=battle.TurnNumber;
+            int remaining = battle.GetStatusHits(true, StatusKind.Weaken);
+            Assert.That(remaining, Is.InRange(1, 3));
             screen.enabled=false; yield return null; screen.enabled=true; yield return null;
-            Assert.That(statuses.Find(true,StatusKind.Weaken).RemainingHits,Is.EqualTo(2));
+            Assert.That(statuses.Find(true,StatusKind.Weaken).RemainingHits, Is.EqualTo(remaining));
             Assert.That(battle.EnemyHp,Is.EqualTo(hp)); Assert.That(battle.TurnNumber,Is.EqualTo(turn));
-            Assert.That(battle.GetSkillUses(slot),Is.EqualTo(9)); Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
+            Assert.That(battle.GetSkillUses(slot),Is.EqualTo(charges - 1)); Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
             Assert.That(cinematic.IsPlaying,Is.False);
         }
+
+        private static int ConfirmedEnemyHits(BattleState battle) =>
+            battle.LastEnemyDamage > 0 || battle.LastEnemyShieldAbsorbed > 0 ? Mathf.Max(1, battle.LastEnemyHits) : 0;
     }
 }

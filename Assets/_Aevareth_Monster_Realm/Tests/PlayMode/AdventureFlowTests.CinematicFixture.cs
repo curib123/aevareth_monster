@@ -17,7 +17,7 @@ namespace Aevareth.Tests.PlayMode
     {
         private IEnumerator OpenAuthoredSkillBattle(string monsterId, string skillId, int level, int spent = 0, bool withCompanion = false,
             string[] additionalSkills = null, string encounterNodeId = null, MapDefinition auditArena = null, MonsterDefinition auditOpponent = null,
-            int auditOpponentLevel = 0, string encounterWorldId = "terra-crown-badlands")
+            int auditOpponentLevel = 0, string encounterWorldId = "terra-crown-badlands", int? battleSeed = null)
         {
 #if UNITY_EDITOR
             // Start at a playable, repeatable platformer habitat. The former Verdant story meadow is plain road.
@@ -54,6 +54,15 @@ namespace Aevareth.Tests.PlayMode
                     System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic, null,
                     new object[] { map, wild, auditOpponent, auditOpponentLevel > 0 ? auditOpponentLevel : Mathf.Max(level, 65), null, 0, false }, null);
                 typeof(WorldSession).GetProperty(nameof(WorldSession.Encounter)).SetValue(session, context);
+            }
+            if (battleSeed.HasValue)
+            {
+                const string monsterFolder = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/";
+                var monsters = new[] { monsterId, app.Profile.StarterId, session.Encounter.Enemy.Id }
+                    .Distinct().Select(id => UnityEditor.AssetDatabase.LoadAssetAtPath<MonsterDefinition>(monsterFolder + id + ".asset")).ToArray();
+                var accepted = session.CreateBattle(app.Profile.StarterId, monsters, battleSeed.Value);
+                Assert.That(accepted.PlayerMonster.Id, Is.EqualTo(monsterId));
+                Assert.That(session.HasPendingBattle, Is.True, "The actual controller should reopen the fixed initial battle.");
             }
             Debug.Log("CINEMATIC_QA: opening the production Battle scene");
             yield return LoadScene(BattlePath);
