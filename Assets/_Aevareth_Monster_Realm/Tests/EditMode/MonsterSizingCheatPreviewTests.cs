@@ -28,7 +28,7 @@ namespace Aevareth.Tests.EditMode
                 string fixture = MonsterSizingCheatPreview.BuildFixtureJson(monster, level);
                 File.WriteAllText(path, fixture);
                 var session = new WorldSession(path);
-                Assert.That(session.LoadedSaveVersion, Is.EqualTo(14), session.LastError);
+                Assert.That(session.LoadedSaveVersion, Is.EqualTo(WorldSession.CurrentSaveVersion), session.LastError);
                 Assert.That(session.Progress.ActiveMonsterId, Is.EqualTo(monster.Id));
                 Assert.That(session.Progress.GetMonsterLevel(monster.Id), Is.EqualTo(level));
                 Assert.That(session.Progress.CapturedMonsterIds.Contains(monster.Id), Is.True);
