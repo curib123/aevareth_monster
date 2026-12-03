@@ -87,7 +87,7 @@ namespace Aevareth.Tests.EditMode
                 };
                 var error = Assert.Throws<TargetInvocationException>(() => scope.Invoke(null,
                     new object[] { "com.aevareth.monster.adventure.test", "Rollback probe", false, true, fail }));
-                Assert.That(error.InnerException, Is.TypeOf<BuildFailedException>());
+                Assert.That(error.InnerException, Is.TypeOf<BuildFailedException>(), error.InnerException?.ToString());
                 Assert.That(activeTimings && activeLabel, Is.True, "The build activated both its profile and identity.");
                 Assert.That(temporaryIdentityOnDisk, Is.True, "The test must persist the temporary product before failing the build.");
                 Assert.That(File.ReadAllBytes(projectSettings), Is.EqualTo(originalSettings));
