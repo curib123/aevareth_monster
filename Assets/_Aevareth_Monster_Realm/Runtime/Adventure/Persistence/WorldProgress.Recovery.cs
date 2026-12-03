@@ -23,14 +23,14 @@ namespace Aevareth.Adventure
         internal IEnumerable<MonsterRecoveryRecord> MonsterRecovery => _monsterRecovery.Values;
         internal double RecoveryFraction(string id) => _monsterRecovery.TryGetValue(id, out var record) ? record.Fraction : 0;
         internal double SkillRecoveryFraction(string id) => _monsterRecovery.TryGetValue(id, out var record) ? record.SkillFraction : 0;
-        public const double SkillRecoverySecondsPerCharge = 20;
+        public const double SkillRecoverySecondsPerCharge = 5;
         public bool NeedsRecovery(MonsterDefinition monster) => monster != null &&
             (GetMonsterHp(monster) < GetMonsterStats(monster).MaxHp || HasMissingSkillUses(monster));
         // The saved inBattle flag also means recovery is paused while awake. This retains the existing save shape.
         internal bool IsRecovering(string id) => _monsterRecovery.TryGetValue(id, out var record) && !record.InBattle;
 
         public static double HpRegenPerMinute(int maximumHp, int level) =>
-            Math.Max(0, maximumHp) * (.10 + Math.Min(MonsterGrowth.ClampLevel(level) * .0015, .10));
+            Math.Max(0, maximumHp) * (.40 + Math.Min(MonsterGrowth.ClampLevel(level) * .006, .40));
 
         internal bool RequiresFullRecovery(string id) =>
             _monsterRecovery.TryGetValue(id, out var record) && record.RequiresFullRecovery;
