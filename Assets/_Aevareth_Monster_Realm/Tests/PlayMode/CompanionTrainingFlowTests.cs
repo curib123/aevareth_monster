@@ -164,7 +164,8 @@ namespace Aevareth.Tests.PlayMode
             var button = Find<Button>("Monster Allocate Defence");
             var value = button.transform.parent.GetComponentsInChildren<Text>().Single(label => label.name == "Monster Stat Value");
             Assert.That(value.text, Is.EqualTo(defence + " · +3"));
-            yield return UiAuditRecorder.Capture("defence-specialization-growth");
+            if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("AEVARETH_UI_AUDIT_DIR")))
+                yield return AdventureFlowTests.CapturePartyUiPortrait(SceneComponent<MonsterCodexView>(), "defence-specialization-growth");
             Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(before));
             yield return FocusAndClick(button);
             var persisted = new WorldSession(WorldPath).Progress;

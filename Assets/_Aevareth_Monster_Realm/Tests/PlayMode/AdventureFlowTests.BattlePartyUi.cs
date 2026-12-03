@@ -348,7 +348,7 @@ namespace Aevareth.Tests.PlayMode
                 "{\"monsterId\":\"barkskip\",\"utcTicks\":"+now+",\"fraction\":0,\"inBattle\":true}]}");
         }
 
-        private static IEnumerator CapturePartyUiPortrait(Component owner,string name)
+        internal static IEnumerator CapturePartyUiPortrait(Component owner,string name)
         {
             if(SystemInfo.graphicsDeviceType==GraphicsDeviceType.Null)yield break;
             var canvas=owner.GetComponentInParent<Canvas>()?.rootCanvas;
