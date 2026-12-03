@@ -28,7 +28,7 @@ namespace Aevareth.Tests.PlayMode
             const string folder = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters";
             var monsters = UnityEditor.AssetDatabase.FindAssets("t:MonsterDefinition", new[] { folder })
                 .Select(guid => UnityEditor.AssetDatabase.LoadAssetAtPath<MonsterDefinition>(UnityEditor.AssetDatabase.GUIDToAssetPath(guid)))
-                .Where(m => m != null).OrderBy(m => m.Id, StringComparer.Ordinal).ToArray();
+                .Where(m => m != null && !m.IsRetired).OrderBy(m => m.Id, StringComparer.Ordinal).ToArray();
             var monster = monsters.Where(m => SkillLearning.UnlockLevel(m, skill) > 0)
                 .OrderBy(m => SkillLearning.UnlockLevel(m, skill)).ThenBy(m => m.Id == "bramblekin" ? 0 : 1).First();
             return (monster.Id, SkillLearning.UnlockLevel(monster, skill));

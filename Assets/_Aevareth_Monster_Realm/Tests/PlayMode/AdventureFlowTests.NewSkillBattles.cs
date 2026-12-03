@@ -18,13 +18,13 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest] public IEnumerator AbyssalOrbInterruptionThenOneHitAtContactRestoresTheBattle()
         {
             var fixture = Fixture(BattleSkills.Find("dark-abyssal-orb"));
-            yield return NewSkillCastsOnceAtContact("dark-abyssal-orb", 25, false, level: fixture.level, monsterId: fixture.monster);
+            yield return NewSkillCastsOnceAtContact("dark-abyssal-orb", 12, false, level: fixture.level, monsterId: fixture.monster);
         }
 
         [UnityTest] public IEnumerator AbyssalOrbReducedMotionKeepsOneHitAndRestoresTheBattle()
         {
             var fixture = Fixture(BattleSkills.Find("dark-abyssal-orb"));
-            yield return NewSkillCastsOnceAtContact("dark-abyssal-orb", 25, false, true, fixture.level, fixture.monster);
+            yield return NewSkillCastsOnceAtContact("dark-abyssal-orb", 12, false, true, fixture.level, fixture.monster);
         }
 
         [UnityTest] public IEnumerator AbyssalOrbLiveCastsRenderFromBothSides()
