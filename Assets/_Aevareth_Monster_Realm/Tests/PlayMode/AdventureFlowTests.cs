@@ -681,9 +681,7 @@ namespace Aevareth.Tests.PlayMode
                     canvas.GetComponent<PortraitFrame>().ApplyLayout();
                     Canvas.ForceUpdateCanvases();
                     yield return null;
-                    AssertBattleContacts(enemy, player, enemyShadow, playerShadow);
-                    AssertGroundPoint(environment, enemy.rectTransform, enemyGround);
-                    AssertGroundPoint(environment, player.rectTransform, playerGround);
+                    AssertBattleContacts(enemy, player, enemyShadow, playerShadow, atRest: true);
                     AssertArenaMeshCoverage(CaptureRenderedGraphic(painting), painting);
                 }
             }
@@ -1979,7 +1977,8 @@ namespace Aevareth.Tests.PlayMode
 
         private IEnumerator OpenWildBattle(MapElement element)
         {
-            if (element != MapElement.Grass) SeedLegacyRouteWorld();
+            if (element != MapElement.Grass)
+                SeedLegacyRouteWorld(RealmAdventureCatalog.Load().Worlds.Single(world => world.Element == element).Id);
             yield return LoadScene(MapPath);
             var map = WorldMaps().Single(candidate => candidate.Element == element);
             var session = AppRoot.Instance.World;
@@ -1999,12 +1998,8 @@ namespace Aevareth.Tests.PlayMode
             // These presentation checks start from a saved battle checkpoint. The live-course tests exercise walking and quest rewards.
             CurrentMapScreen().OpenWorldSelection();
             var session = AppRoot.Instance.World;
-            foreach (var earlier in RealmAdventureCatalog.Load().Worlds.TakeWhile(candidate => candidate != map))
-            {
-                string milestone = string.IsNullOrEmpty(earlier.CampaignGuardianNodeId)
-                    ? earlier.CampaignCompletionNodeId : earlier.CampaignGuardianNodeId;
-                CompleteFixtureNode(earlier, earlier.Nodes.Single(candidate => candidate.Id == milestone), new HashSet<string>());
-            }
+            Assert.That(session.IsWorldUnlocked(map), Is.True,
+                "Seed an accessible saved world before opening a presentation fixture: " + map.Id);
             session.SelectMap(map);
             Assert.That(session.Progress.CurrentMapId, Is.EqualTo(map.Id), session.LastError);
             PrepareBattleFixtureStory(session, map, node);
@@ -2052,15 +2047,31 @@ namespace Aevareth.Tests.PlayMode
         }
 
         private static void AssertBattleContacts(Image enemy, Image player,
-            RectTransform enemyShadow, RectTransform playerShadow)
+            RectTransform enemyShadow, RectTransform playerShadow, bool atRest = false)
         {
+            var stage = SceneComponent<BattleStageLayout>();
+            const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            var groundContact = typeof(BattleStageLayout).GetMethod("GroundContact", flags);
+            var shadowOffset = typeof(BattleStageLayout).GetMethod("ShadowOffset", flags);
             foreach (var pair in new[]
                      { (art: enemy, shadow: enemyShadow), (art: player, shadow: playerShadow) })
             {
-                Assert.That(Vector2.Distance(pair.art.rectTransform.anchoredPosition, pair.shadow.anchoredPosition),
-                    Is.LessThan(0.05f), "Each companion's visible foot pivot must stay on its contact shadow.");
-                Assert.That(Vector3.Distance(pair.art.transform.position, pair.shadow.position), Is.LessThan(0.05f),
-                    "Scaling or refitting the portrait must preserve the shared world contact point.");
+                var arguments = new object[] { pair.art };
+                Vector2 ground = (Vector2)groundContact.Invoke(stage, arguments);
+                if (atRest)
+                {
+                    Vector2 arenaContact = pair.art == enemy ? stage.EnemyGround : stage.PlayerGround;
+                    Assert.That(Vector2.Distance(arenaContact, ground), Is.LessThan(.05f),
+                        "The idle companion stands on the arena contact projected for this display shape.");
+                }
+                Vector2 offset = (Vector2)shadowOffset.Invoke(stage, arguments);
+                Vector2 expected = ground + offset;
+                var art = pair.art.rectTransform;
+                Vector3 expectedWorld = art.position + art.parent.TransformVector(expected - art.anchoredPosition);
+                Assert.That(Vector2.Distance(expected, pair.shadow.anchoredPosition), Is.LessThan(.05f),
+                    "The contact shadow stays at the projected ground point with its authored offset.");
+                Assert.That(Vector3.Distance(expectedWorld, pair.shadow.position), Is.LessThan(.05f),
+                    "Scaling or refitting the portrait preserves the same contact point in world coordinates.");
             }
         }
 

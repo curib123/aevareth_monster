@@ -22,7 +22,7 @@ namespace Aevareth.Tests.PlayMode
             return usable.OrderByDescending(state.PreviewSkillDamage).First();
         }
 
-        private static void SeedLegacyRouteWorld()
+        private static void SeedLegacyRouteWorld(string battleWorldId = null)
         {
             ValidationSession.RequireSafeStorage();
             // Only the validation save scope is used. Never turn an existing fresh journey
@@ -35,7 +35,8 @@ namespace Aevareth.Tests.PlayMode
                     "Request the legacy presentation fixture before the first scene load; preserve existing fresh/save-fault fixtures.");
                 return;
             }
-            File.WriteAllText(WorldPath,"{\"version\":12,\"coins\":0,\"completedNodes\":[],\"storyFlags\":[],\"currentMapId\":\"\"}");
+            string access = battleWorldId == null ? string.Empty : "\"campaign-legacy-access:" + battleWorldId + "\"";
+            File.WriteAllText(WorldPath,"{\"version\":12,\"coins\":0,\"completedNodes\":[],\"storyFlags\":[" + access + "],\"currentMapId\":\"\"}");
             Assert.That(PostgameRules.IsLegacy(new WorldSession(WorldPath).Progress),Is.True);
         }
 
