@@ -457,8 +457,8 @@ namespace Aevareth.Tests.PlayMode
                 MonsterGrowth.ExperienceForLevel(15) + "}],\"statAllocations\":[{\"monsterId\":\"flampio\",\"defence\":14}]}");
             yield return OpenMap();
             MapDefinition map = CurrentMapScreen().CurrentMap;
-            MapNodeDefinition trainer = map.Nodes.First(node => node.Trigger == NodeTrigger.Trainer);
-            yield return OpenFixtureBattle(map, trainer);
+            MapNodeDefinition trainer = PilotNode(map, "gameplay-trainer-001", NodeTrigger.Trainer);
+            yield return OpenFixtureBattle(map, trainer, requireRegisteredCourse: true);
             BattleState state = CurrentBattleScreen().State;
             Assert.That(state, Is.Not.Null);
             Assert.That(state.Skills.Count, Is.GreaterThanOrEqualTo(2), "The fixture must unlock both moves it exercises.");
