@@ -52,10 +52,11 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(battle.GetSkillUses(slot), Is.EqualTo(maximumUses), "A fresh battle starts with every use.");
             var player = SceneComponent<BattleCinematicPlayer>();
             player.ReducedMotion = reducedMotion;
-            float contact = player.Catalog.Find(id).ContactTime;
+            var presentation = player.Catalog.Find(id);
+            float contact = presentation.ContactTime;
             var arena = NativeField<RectTransform>(player, "_arena");
             var casterImage = FindImage("Player Back Art"); var caster = casterImage.rectTransform;
-            var target = FindImage("Enemy Front Art").rectTransform;
+            var targetImage = FindImage("Enemy Front Art"); var target = targetImage.rectTransform;
             Vector2 origin = caster.anchoredPosition, targetOrigin = target.anchoredPosition, cameraOrigin = arena.anchoredPosition;
             Vector3 casterScale = caster.localScale, cameraScale = arena.localScale;
             Quaternion casterRotation = caster.localRotation; Color casterColor = casterImage.color;
@@ -74,9 +75,23 @@ namespace Aevareth.Tests.PlayMode
             foreach (var sequence in arena.GetComponentsInChildren<SkillAuthoredSequence>(true))
                 Assert.That(sequence.Sprites.All(track => track.Image == null || !track.Image.enabled), Is.True, "No effect sprite is left on screen.");
 
+            // The painted bodies set the safe horizontal run-up. The saved motion curve sets the contact pose.
+            float facing = Mathf.Sign(targetOrigin.x - origin.x);
+            float expectedContactAdvance = 0f;
+            if (travels)
+            {
+                var stage = casterImage.GetComponentInParent<BattleStageLayout>();
+                Assert.That(stage, Is.Not.Null);
+                Assert.That(presentation.AuthoredSequence, Is.Not.Null);
+                expectedContactAdvance = facing * stage.DirectStrikeDisplacement(casterImage, targetImage).x *
+                    presentation.AuthoredSequence.CasterAdvance.Evaluate(contact);
+                Assert.That(expectedContactAdvance, Is.GreaterThan(12f), "This live pairing has room for a visible approach.");
+            }
+
             // A full cast: exactly one committed hit, none before contact, enemy still until then, everything restored.
             yield return Click(FindButton("BattleMoveButton" + slot));
-            bool advanced = false; float maxToward = 0; int commits = 0, previous = turn; float firstChange = -1;
+            float? contactAdvance = null;
+            float maxToward = 0; int commits = 0, previous = turn; float firstChange = -1;
             double deadline = Time.realtimeSinceStartupAsDouble + 12;
             while (player.IsPlaying && Time.realtimeSinceStartupAsDouble < deadline)
             {
@@ -95,15 +110,21 @@ namespace Aevareth.Tests.PlayMode
                     Assert.That(target.anchoredPosition, Is.EqualTo(targetOrigin), "The waiting monster does not move before the hit, t=" + t);
                 }
                 if (battle.TurnNumber != previous) { commits++; previous = battle.TurnNumber; if (firstChange < 0) firstChange = t; }
-                advanced |= (caster.anchoredPosition - origin).sqrMagnitude > 40 * 40;
+                if (travels && !contactAdvance.HasValue && player.HasImpacted)
+                    contactAdvance = facing * (caster.anchoredPosition.x - origin.x);
                 // The opponent's reply (after the commit) also plays on this clock and may move this monster as its target.
                 if (battle.TurnNumber == turn) maxToward = Mathf.Max(maxToward, Vector2.Dot(caster.anchoredPosition - origin, (targetOrigin - origin).normalized));
                 yield return null;
             }
             yield return WaitForBattleAction();
             Assert.That(commits, Is.EqualTo(1), "Decorative strikes and particles never commit another hit.");
-            if (travels) { Assert.That(advanced, Is.True, "The monster travels to the enemy."); Assert.That(maxToward, Is.GreaterThan(150f)); }
-            else Assert.That(maxToward, Is.LessThan(60f), "A ranged caster never travels toward the enemy (only a small local hop or recoil; a travelling skill moves hundreds of units).");
+            if (travels)
+            {
+                Assert.That(contactAdvance, Is.Not.Null, "The player's contact pose was sampled.");
+                Assert.That(contactAdvance.Value, Is.EqualTo(expectedContactAdvance).Within(8f),
+                    "At contact the caster has reached its authored advance for these painted bodies.");
+            }
+            else Assert.That(maxToward, Is.LessThan(60f), "A stationary cast allows only a local hop or recoil.");
             Assert.That(battle.GetSkillUses(slot), Is.EqualTo(uses - 1), "Exactly one use is spent.");
             var skill = battle.Skills[slot];
             if (skill.DealsDamage) Assert.That(battle.LastPlayerDamage, Is.GreaterThan(0));
