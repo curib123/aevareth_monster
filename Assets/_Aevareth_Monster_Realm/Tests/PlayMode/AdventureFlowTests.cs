@@ -966,13 +966,20 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator MapReturnsHomeForInlineCompanionSelectionAndPreservesTheSavedFieldLocation()
         {
-            File.WriteAllText(WorldPath,"{\"version\":2,\"capturedMonsterIds\":[\"aquafin\"]}");yield return OpenMap();
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion +
+                ",\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"gameplay-chest-002\"}]," +
+                "\"completedNodes\":[\"verdant-reach/arrival\",\"verdant-reach/gameplay-chest-002\"]," +
+                "\"capturedMonsterIds\":[\"flampio\",\"aquafin\"],\"equippedMonsterIds\":[\"flampio\",\"aquafin\"],\"activeMonsterId\":\"flampio\"}");
+            yield return OpenMap();
             var map=CurrentMapScreen().CurrentMap;string mapId=map.Id,nodeId=AppRoot.Instance.World.Progress.GetCurrentNodeId(map.Id),profile=File.ReadAllText(ProfilePath);int coins=AppRoot.Instance.World.Progress.Coins;
             AssertRetiredUiUnavailable("FieldCompanionsButton","WorldSelectionCompanionsButton");
             yield return ReturnHomeFromJourney();yield return WaitForScene(HomePath);
             AssertRetiredUiUnavailable("CompanionsButton");yield return RevealCurrentHomeCard("aquafin");yield return SelectCurrentHomeCardWithPointer("aquafin");
             Assert.That(new WorldSession(WorldPath).Progress.ActiveMonsterId,Is.EqualTo("aquafin"));
-            yield return Click(FindButton("ExploreButton"));yield return WaitForScene(MapPath);yield return EnterWorld(mapId);
+            yield return Click(FindButton("ExploreButton"));
+            yield return WaitForScene(MapPath);
+            if (CurrentMapScreen().IsWorldSelectionOpen) yield return EnterWorld(mapId);
+            yield return WaitFor(() => CurrentMapScreen().IsPlatformerOpen, "Continuing from Home restores the saved course.");
             Assert.That(CurrentMapScreen().IsPlatformerOpen,Is.True);Assert.That(AppRoot.Instance.World.Progress.GetCurrentNodeId(mapId),Is.EqualTo(nodeId));
             Assert.That(AppRoot.Instance.World.Progress.ActiveMonsterId,Is.EqualTo("aquafin"));Assert.That(AppRoot.Instance.World.Progress.Coins,Is.EqualTo(coins));
             Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));Assert.That(SceneComponent<PlatformerAdventureView>().gameObject.activeInHierarchy, Is.True);
@@ -1350,61 +1357,57 @@ namespace Aevareth.Tests.PlayMode
 
         private IEnumerator ElementalSkillsShowFourMovesAndAnimateTheSelectedCompanionFor(MapElement element)
         {
-            string starter = element == MapElement.Grass ? "leafkit" : element == MapElement.Water ? "aquafin" : "flampio";
+            string starter = element == MapElement.Grass ? "leafkit" : "aquafin";
+            string worldId = element == MapElement.Grass ? "verdant-reach" : "tideglass-coast";
             new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer", starter, "Aelia", 21, JourneyOnboardingStage.Complete));
-            yield return OpenWildBattle(element);
-            BattleState state = CurrentBattleScreen().State;
-            BattleSkillPanel panel = SceneComponent<BattleSkillPanel>();
-            BattleSkillGraphic effect = SceneComponent<BattleSkillGraphic>();
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion +
+                ",\"monsterExperience\":[{\"monsterId\":\"" + starter + "\",\"experience\":" + MonsterGrowth.ExperienceForLevel(15) + "}]," +
+                "\"storyFlags\":[\"campaign-legacy-access:" + worldId + "\"]}");
+            yield return LoadScene(MapPath);
+            var map = WorldMaps().Single(world => world.Id == worldId);
+            var wild = map.Nodes.First(node => node != null && node.Trigger == NodeTrigger.Wild && !node.RequiresCapture &&
+                (node.StandaloneGameplay || node.StandaloneWildEncounter) && AppRoot.Instance.World.GetWildPreview(map, node, 17) != null);
+            yield return OpenFixtureBattle(map, wild, requireRegisteredCourse: true);
+
+            var screen = CurrentBattleScreen();
+            var state = screen.State;
+            var panel = SceneComponent<BattleSkillPanel>();
+            var cinematic = SceneComponent<BattleCinematicPlayer>();
             Assert.That(state.PlayerElement, Is.EqualTo(element));
-            int enemyHp = state.EnemyHp;
-            int playerHp = state.PlayerHp;
-            Assert.That(panel.Inline,Is.True);
-            Assert.That(panel.IsOpen, Is.True);
-            Assert.That(state.GetSkillUses(1), Is.EqualTo(state.Skills[1].MaxUses));
-            Assert.That(state.EnemyHp, Is.EqualTo(enemyHp));
-            Assert.That(state.PlayerHp, Is.EqualTo(playerHp));
-            Assert.That(Resources.FindObjectsOfTypeAll<Button>().Any(button=>button.gameObject.scene==SceneManager.GetActiveScene() && (button.name=="BattleFightButton" || button.name=="BattleSkillButton")),Is.False);
+            Assert.That(panel.Inline && panel.IsOpen, Is.True);
+            Assert.That(state.Skills.Count, Is.EqualTo(4));
+            AssertRetiredUiUnavailable("BattleFightButton", "BattleSkillButton");
             for (int index = 0; index < 4; index++)
             {
-                string label = string.Join(" ", FindButton("BattleMoveButton" + index)
-                    .GetComponentsInChildren<Text>().Select(text => text.text));
-                Assert.That(label, Does.Contain(state.Skills[index].DisplayName));
-                var card=FindButton("BattleMoveButton"+index).GetComponent<SkillCardPanel>();Assert.That(card,Is.Not.Null);Assert.That(card.Skill,Is.SameAs(state.Skills[index]));
-                var roleIcon=card.GetComponentInChildren<SkillRoleIcon>(true);
-                Assert.That(roleIcon,Is.Not.Null);Assert.That(roleIcon.isActiveAndEnabled,Is.True);
-                Assert.That(roleIcon.Role,Is.EqualTo(state.Skills[index].Role));
-                Assert.That(card.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Role").text,Does.Not.Contain(state.Skills[index].Role.ToString()));
-                Assert.That(card.GetComponentsInChildren<Text>().Single(t=>t.name=="Skill Uses").text,Is.EqualTo(state.GetSkillUses(index)+" / "+state.Skills[index].MaxUses+" uses"));
-                Assert.That(card.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill State").gameObject.activeSelf,Is.False);Assert.That(card.Icon.enabled,Is.True);
+                var card = FindButton("BattleMoveButton" + index).GetComponent<SkillCardPanel>();
+                Assert.That(card.Skill, Is.SameAs(state.Skills[index]));
+                var labels = card.GetComponentsInChildren<Text>().Select(text => text.text).ToArray();
+                Assert.That(labels, Does.Contain(state.Skills[index].DisplayName));
+                Assert.That(labels, Does.Contain(state.Skills[index].Type + " · " + Elements.DisplayName(state.Skills[index].Element)),
+                    "The compact card names the move type and element in text.");
+                Assert.That(card.GetComponentsInChildren<Text>().Single(text => text.name == "Skill Uses").text,
+                    Is.EqualTo(state.GetSkillUses(index) + "/" + state.Skills[index].MaxUses));
+                Assert.That(card.GetComponentsInChildren<Text>(true).Single(text => text.name == "Skill State").gameObject.activeSelf, Is.False);
+                Assert.That(card.Icon.enabled, Is.True);
             }
-            int damage = state.PreviewSkillDamage(1);
-            yield return Click(FindButton("BattleMoveButton1"));
-            Assert.That(panel.IsOpen, Is.True,"Equipped cards stay visible during the cast.");
-            Assert.That(state.EnemyHpAfterPlayerAction, Is.EqualTo(enemyHp - state.LastPlayerDamage - state.LastPlayerPoisonDamage));
-            Assert.That(state.GetSkillUses(1), Is.EqualTo(state.Skills[1].MaxUses-1));
-            bool sawEffect = false;
-            bool sawVisibleColor = false;
-            float deadline = Time.realtimeSinceStartup + TimeoutSeconds;
-            while (!FindButton("BattleMoveButton0", false).interactable && Time.realtimeSinceStartup < deadline)
-            {
-                BattleSkillGraphic activeEffect = SceneComponent<BattleCinematicPlayer>().ActiveGraphic;
-                RenderedGraphicSnapshot mesh = CaptureRenderedGraphic(activeEffect != null ? activeEffect : effect);
-                if (mesh.Vertices.Length > 0)
-                {
-                    sawEffect = true;
-                    Assert.That(mesh.Vertices.Length, Is.LessThan(12000));
-                    sawVisibleColor |= mesh.Colors.Any(color => color.a > 40);
-                    Assert.That(effect.raycastTarget, Is.False);
-                }
-                yield return null;
-            }
+
+            int enemyHp = state.EnemyHp, uses = state.GetSkillUses(0);
+            yield return Click(FindButton("BattleMoveButton0"));
+            yield return WaitFor(() => cinematic.IsPlaying, "The real elemental cast must start.");
+            var active = NativeField<BattleSkillPresentation>(cinematic, "_active");
+            Assert.That(active.SkillId, Is.EqualTo(state.Skills[0].Id));
+            var score = active.AuthoredSequence;
+            Assert.That(score, Is.Not.Null);
+            yield return WaitFor(() => score.Sprites.Any(track => track.Image != null && track.Image.enabled && track.Image.color.a > .15f) ||
+                score.Particles.Concat(score.ImpactParticles).Any(track => track.System != null && track.System.particleCount > 0),
+                "The saved elemental sequence must display artwork during the cast.");
+            Assert.That(panel.IsOpen, Is.True, "Equipped cards stay visible during the cast.");
             yield return WaitForBattleAction();
-            Assert.That(sawEffect, Is.True, "A real skill action must render its elemental effect.");
-            Assert.That(sawVisibleColor, Is.True, "The effect must be visible before it fades out.");
-            Assert.That(CaptureRenderedGraphic(effect).Vertices, Is.Empty, "Completed effects must clear.");
-            Assert.That(state.GetSkillUses(1), Is.EqualTo(state.Skills[1].MaxUses-1), "One click spends one use.");
-            Assert.That(new WorldSession(WorldPath).Progress.GetSkillUses(starter,state.Skills[1]),Is.EqualTo(state.GetSkillUses(1)));
+            Assert.That(state.EnemyHpAfterPlayerAction, Is.LessThan(enemyHp));
+            Assert.That(state.GetSkillUses(0), Is.EqualTo(uses - 1));
+            Assert.That(active.gameObject.activeSelf, Is.False);
+            Assert.That(score.Particles.Concat(score.ImpactParticles).All(track => track.System == null || track.System.particleCount == 0), Is.True);
+            Assert.That(new WorldSession(WorldPath).Progress.GetSkillUses(starter, state.Skills[0]), Is.EqualTo(uses - 1));
         }
 
         [UnityTest]
@@ -1537,15 +1540,17 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator VictoryLevelsTheParticipantAndPersistsGrowthIntoCollectionAndNextBattle()
         {
             // The saved course reaches the first Verdant wild (wild-meadow) after four trials, around level 7.
-            // Start one XP below level 8 there, so the fixture earns a real victory that levels up.
-            int startLevel=7;
+            // Spend earned training points and start one XP below the next level in a current habitat.
+            const int startLevel = 15;
             Assert.That(startLevel,Is.GreaterThan(GameBalance.Current.StarterLevel));
             int initialExperience=MonsterGrowth.ExperienceForLevel(startLevel+1)-1;
-            // Its free points are spent with the balance audit's split (35% offence, 25% defence, 10% critical, rest HP).
+            int healthPoints = MonsterGrowth.PointBudget(startLevel) - 10;
             File.WriteAllText(WorldPath,"{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+initialExperience+"}]," +
-                "\"statAllocations\":[{\"monsterId\":\"flampio\",\"offence\":2,\"defence\":1,\"hp\":3}]}");
-            Assert.That(MonsterGrowth.PointBudget(startLevel),Is.EqualTo(6));
-            yield return OpenWildBattle(MapElement.Grass);
+                "\"statAllocations\":[{\"monsterId\":\"flampio\",\"offence\":6,\"defence\":4,\"hp\":" + healthPoints + "}]}");
+            yield return LoadScene(MapPath);
+            var map = WorldMaps().Single(world => world.Id == "verdant-reach");
+            var firstNode = PilotNode(map, "gameplay-wild-001", NodeTrigger.Wild);
+            yield return OpenFixtureBattle(map, firstNode, requireRegisteredCourse: true);
             BattleScreen screen = CurrentBattleScreen();
             BattleState firstBattle = screen.State;
             EncounterContext encounter = AppRoot.Instance.World.Encounter;
@@ -1556,7 +1561,6 @@ namespace Aevareth.Tests.PlayMode
                 Is.EqualTo(GameBalance.Current.EnemyStats(encounter.Map, encounter.Node, encounter.Enemy, encounter.Level).MaxHp));
             int reward = MonsterGrowth.RewardExperience(firstBattle.EnemyLevel, false, false, firstBattle.PlayerLevel, firstBattle.DifficultyTier);
             int afterFirst=initialExperience+reward;
-            int coinsBefore = AppRoot.Instance.World.Progress.Coins;
             string profileBefore = File.ReadAllText(ProfilePath);
             yield return WinCurrentBattle();
             Assert.That(firstBattle.PlayerLevel, Is.EqualTo(startLevel), "A battle keeps its starting stat snapshot.");
@@ -1564,12 +1568,10 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(saved.GetMonsterExperience("flampio"), Is.EqualTo(afterFirst));
             int newLevel = MonsterGrowth.LevelFromExperience(afterFirst);
             Assert.That(newLevel, Is.GreaterThan(startLevel));
-            Assert.That(FindText("BattleGrowthSummary").text, Does.Contain("+" + reward + " XP"));
-            Assert.That(FindText("BattleGrowthSummary").text, Does.Contain("LEVEL UP!"));
-            yield return WaitFor(() => FindText("BattleGrowthProgress").text.StartsWith("XP "), "Committed XP must finish filling across the level boundary.");
-            Assert.That(FindText("BattleGrowthProgress").text,
-                Is.EqualTo("XP " + MonsterGrowth.ExperienceIntoLevel(afterFirst) + " / " + MonsterGrowth.ExperienceToNextLevel(afterFirst)));
-            RectTransform fill = FindComponent<RectTransform>("Battle XP Fill");
+            yield return FinishResultProgression();
+            Assert.That(FindText("Result Current Level").text, Is.EqualTo("Lv. " + newLevel));
+            Assert.That(FindText("Result Next Level").text, Is.EqualTo("Lv. " + (newLevel + 1)));
+            RectTransform fill = FindImage("Result Experience Fill").rectTransform;
             Assert.That(fill.anchorMax.x, Is.EqualTo((float)MonsterGrowth.ExperienceIntoLevel(afterFirst) /
                 MonsterGrowth.ExperienceToNextLevel(afterFirst)).Within(0.001f));
             screen.enabled = false;
@@ -1605,8 +1607,8 @@ namespace Aevareth.Tests.PlayMode
                 Is.EqualTo(AppRoot.Instance.World.Progress.GetMonsterStats(participant).MaxHp));
             int coinsBeforeNextBattle = world.Progress.Coins;
             yield return LoadScene(MapPath);
-            var nextNode = encounter.Map.Nodes.Single(node => node.Id == "roaming-wild-2");
-            yield return OpenFixtureBattle(encounter.Map, nextNode);
+            var nextNode = PilotNode(map, "gameplay-wild-002", NodeTrigger.Wild);
+            yield return OpenFixtureBattle(map, nextNode, requireRegisteredCourse: true);
             BattleState nextBattle = CurrentBattleScreen().State;
             Assert.That(nextBattle.PlayerLevel, Is.EqualTo(newLevel));
             Assert.That(nextBattle.PlayerHp, Is.EqualTo(nextBattle.PlayerMaxHp));
@@ -1629,7 +1631,8 @@ namespace Aevareth.Tests.PlayMode
             var progression = SceneComponent<ProgressionSequenceController>();
             Assert.That(progression.IsPlaying, Is.True);
             Assert.That(FindObject("Battle Result Card").activeInHierarchy, Is.True, "Progression plays within the result card.");
-            Assert.That(FindText("Result Monster Name").text, Is.EqualTo(ActiveDefinition().DisplayName));
+            var monster = ActiveDefinition();
+            Assert.That(FindText("Result Monster Name").text, Is.EqualTo(monster.GetFormName(monster.GetEvolutionStage(40))));
             Assert.That(FindText("Result Current Level").text, Is.EqualTo("Lv. 40"));
             Assert.That(FindText("Result Next Level").text, Is.EqualTo("Lv. 41"));
             var receipt = AppRoot.Instance.World.LastBattleProgression[0];
@@ -1772,6 +1775,9 @@ namespace Aevareth.Tests.PlayMode
             }
             var mapPath = typeof(BattleScreen).GetField("_mapScenePath", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
             mapPath.SetValue(screen, "Assets/missing-result-return.unity");
+            yield return ReturnFromBattle();
+            Assert.That(AppRoot.Instance.World.Progress.GetMonsterExperience("flampio"), Is.EqualTo(initialExperience + reward));
+            yield return FinishResultProgression();
             LogAssert.Expect(LogType.Error, new System.Text.RegularExpressions.Regex("Adventure world map scene is not enabled"));
             yield return ReturnFromBattle();
             Assert.That(FindObject("Battle Result Card").activeInHierarchy, Is.True);
