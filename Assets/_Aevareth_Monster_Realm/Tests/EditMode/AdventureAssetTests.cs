@@ -48,7 +48,7 @@ namespace Aevareth.Tests.EditMode
                     var android = atlas.GetPlatformSettings("Android");
                     Assert.That(android.overridden, Is.True, path);
                     Assert.That(android.maxTextureSize, Is.LessThanOrEqualTo(4096), path);
-                    Assert.That(android.format, Is.EqualTo(TextureImporterFormat.ASTC_5x5), path);
+                    Assert.That(android.format, Is.EqualTo(TextureImporterFormat.ASTC_6x6), path);
                     continue;
                 }
 

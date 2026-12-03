@@ -176,7 +176,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(packed.Distinct().Count(), Is.EqualTo(packed.Length));
             Assert.That(packed, Is.EquivalentTo(remaining));
             foreach (var atlas in atlases)
-                Assert.That(atlas.GetPlatformSettings("Android").format, Is.EqualTo(TextureImporterFormat.ASTC_5x5), atlas.name);
+                Assert.That(atlas.GetPlatformSettings("Android").format, Is.EqualTo(TextureImporterFormat.ASTC_6x6), atlas.name);
         }
 
         [Test] public void SavedBattleBindsSharedRenderersAndFacesEveryFamilyTowardItsOpponent()
