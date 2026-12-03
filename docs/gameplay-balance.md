@@ -760,3 +760,18 @@ equipped Mindquake Dome in Orblet's second slot. The case reopened the save to v
 Both parties recovered for 330 seconds over the same five gates. The Tome run spent another 105 coins overall and gained a
 permanent equipped skill. The shared starting roster, levels and initial moves came from the prepared test save.
 See `improvement-no-auto-ads-terraces-cache-edit.xml` for the two passing purchase cases.
+
+## Completing the campaign through all 19 trail caches
+
+The native recruiting-party simulator cleared all 24 campaign chapters from a fresh seed-7 save with each starter.
+In each of the 19 chapters with a Main trail cache, the simulator collected the cache before resolving its paired hunt.
+It could still recruit elsewhere and choose its party, shop purchases and combat actions through the usual gameplay rules.
+
+| Starter | Chapters | Alternate caches | Defeats | Recovery | Shop coins spent | Prisms used | Final coins |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Leafkit | 24 | 19 | 7 | 11,184 s | 2,880 | 38 | 15,165 |
+| Aquafin | 24 | 19 | 0 | 9,300 s | 2,580 | 37 | 15,045 |
+| Flampio | 24 | 19 | 4 | 9,446 s | 2,970 | 37 | 15,121 |
+
+Recovery refers to the simulator's advanced clock. The separate walking estimates compare both authored course branches.
+The native receipt is `Logs/BetaReadiness-20261202/improvement-all-three-cache-pending-hunts.xml`.

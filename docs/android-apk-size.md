@@ -140,8 +140,8 @@ at the start of this optimization pass. The isolated ARM64 archive passed CRC, m
 and 16 KiB alignment verification. SHA-256 is `d9a96f3504884e8d2e88692b952ab76803e4b9aec486c56c2ed6582e8e836b0c`.
 The prototype receipt records the source diff over `a14298bef` and both new atlas asset hashes. Release qualification is pending.
 
-All 19 Home backgrounds moved from standalone RGB24 textures to three ASTC 4Ã—4 pages whose encoded size totals
-41,943,040 bytes, down from 89,681,064. The decoded sprites retain their 941 Ã— 1672 dimensions, render data keys,
+All 19 Home backgrounds moved from standalone RGB24 textures to three ASTC 4×4 pages whose encoded size totals
+41,943,040 bytes, down from 89,681,064. The decoded sprites retain their 941 × 1672 dimensions, render data keys,
 pivots, pixels per unit and single mip level. The largest per-background mean absolute RGB difference is 1.05/255
 and the largest channel difference at the 99th percentile is 9/255. All 19 before-and-after pairs were visually reviewed.
 Fourteen native EditMode cases passed for the saved atlas bindings and Home background swaps.
