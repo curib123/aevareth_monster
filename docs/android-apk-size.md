@@ -131,3 +131,22 @@ World Map (235 loads) took 4.13 s median and 5.74 s p95. Battle (311) took 0.83 
 3.96 s p95. Home (119) took 1.61 s median and 2.38 s p95. Unity's largest logged adjacent-to-unload
 memory figure was 2.28 GB across 903 samples. The running suites follow different case paths. The host timing table
 `Logs/BetaReadiness-20261202/improvement-verdant-atlas-scene-loads.csv` supports comparisons of logged Editor operations.
+
+## Home terrace packing prototype
+
+`GodMon-beta-20261203-terrace-packing.apk` is 712,452,784 bytes. The comparable Verdant atlas package is
+25,707,190 bytes larger (3.5%). The new package is 50,864,427 bytes smaller (6.7%) than the 763,317,211-byte package
+at the start of this optimization pass. The isolated ARM64 archive passed CRC, manifest, signing, campaign payload,
+and 16 KiB alignment verification. SHA-256 is `d9a96f3504884e8d2e88692b952ab76803e4b9aec486c56c2ed6582e8e836b0c`.
+The prototype receipt records the source diff over `a14298bef` and both new atlas asset hashes. Release qualification is pending.
+
+All 19 Home backgrounds moved from standalone RGB24 textures to three ASTC 4Ã—4 pages whose encoded size totals
+41,943,040 bytes, down from 89,681,064. The decoded sprites retain their 941 Ã— 1672 dimensions, render data keys,
+pivots, pixels per unit and single mip level. The largest per-background mean absolute RGB difference is 1.05/255
+and the largest channel difference at the 99th percentile is 9/255. All 19 before-and-after pairs were visually reviewed.
+Fourteen native EditMode cases passed for the saved atlas bindings and Home background swaps.
+The pack places multiple backgrounds on each page, so the disk reduction alone cannot establish lower live memory usage.
+
+The native case receipt is `Logs/BetaReadiness-20261202/improvement-no-auto-ads-terraces-cache-edit.xml`.
+Package provenance and checks are under `Logs/BetaReadiness-20261202/apk-terrace-packing-verification/`.
+The decoded comparison and review sheets are under `Logs/GodMonQuality/TerracePackingComparison/`.
