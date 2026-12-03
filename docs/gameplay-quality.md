@@ -31,9 +31,8 @@ The starting source revision is `9b1d2093a`. Evidence below names older receipts
 
 | Priority | Evidence needed |
 | --- | --- |
-| P0 | Resolve the outstanding PlayMode failures and run the full suite again. The 194 failures are the last unfiltered baseline. Subsequent targeted results are recorded below. |
+| P0 | Resolve the 96 open PlayMode failures in the latest unfiltered run. The saved Tideglass arrival resumes 246.73 course units from its checkpoint. The remaining cases include course geometry, save and navigation flows, and fixtures targeting retired content. |
 | P0 | Produce the final APK after all mandatory native gates pass. The provisional package passed the offline checks at the revision whose full PlayMode suite reported failures. |
-| P0 | Run the five blocked managed source checks in an environment that permits those assemblies to load. |
 | P1 | Extend the matched cache-first and hunt-first measurement beyond seed 7. Inspect party preparation in Clearpane, where four of Leafkit's five seed-43 defeats occurred. |
 | P1 | Extend the player-observable Origin policy to complete campaign journeys and more role builds. The original bot used concealed intent in its defensive estimate. The matched 72-probe Origin repeat used displayed damage and shield absorption and preserved or improved wins at each sampled depth. |
 | P1 | Verify consecutive Origin gates into middle and advanced depths with earned resources. Sample multiple viable parties and compare positive and negative coin flow. |
@@ -69,7 +68,17 @@ The starting source revision is `9b1d2093a`. Evidence below names older receipts
 
 See [beta readiness](../BETA_READINESS.md), [gameplay measurements](gameplay-balance.md), [exploration pacing](exploration-pacing-audit.md), and [exploration inventory](exploration-inventory.md) for earlier methods and data. Human playtesting and physical-device testing are separate release gates.
 
-## Full PlayMode triage
+## Unfiltered Verdant atlas verification
+
+| Receipt in `Logs/BetaReadiness-20261202/` | Result on `d1e74676f` |
+| --- | --- |
+| `improvement-verdant-atlas-all-edit.xml` | Unfiltered Direct3D 11 EditMode. 4,583 passed, 1 failed, 0 skipped and 0 inconclusive. |
+| `improvement-verdant-atlas-all-play.xml` and `improvement-verdant-atlas-play-comparison.json` | 794 passed, 96 failed and 363 opt-in cases skipped. 88 named former failures recovered, one broader two-sided camera case replaced ten older particle batches, all 705 earlier passing cases passed again. |
+| `improvement-verdant-atlas-play-triage.tsv` | All 96 residual failures with their messages and first project frame. Confirmed saved Tideglass checkpoint defect, first-arrival camera reveal timing, shared Codex dismissal timing, and stale battle, exploration and UI fixtures are tracked separately. |
+| `improvement-verdant-atlas-source-unity-sdk.log` and `improvement-verdant-atlas-source-linux-rerun.log` | All ten source checks passed across the four Windows Python/JVM and six Ubuntu .NET 8 runners. The guarded Linux container compiled production sources from the same read-only checkout. All 22 save-storage checks passed. |
+| `apk-verdant-atlas-verification/` | Same-revision provisional APK, 738,159,974 bytes. Archive, signature, manifest, authored campaign payload and alignment checks passed. |
+
+## Earlier full PlayMode triage
 
 The failure message, source stack and current authoring data identify the following groups. Each case appears in only one row.
 
@@ -83,4 +92,4 @@ The failure message, source stack and current authoring data identify the follow
 | 95 | Other failures still need reproduction. They include saved course landings, companion detail and input, progression, and skill support and presentation. |
 
 The 363 skips comprise 239 optional world skill captures, 119 optional live cast captures, and five optional preview or graphical-player cases.
-The two unfiltered suites and the provisional package all used revision `f02c7f1e0` in isolated validation scopes. The targeted follow-up commits postdate that package. The failure counts above remain the baseline until a fresh unfiltered run measures the current revision.
+The two unfiltered suites and the provisional package all used revision `f02c7f1e0` in isolated validation scopes. The targeted follow-up commits postdate that package. The newer unfiltered rerun above measures the result at the Verdant atlas revision.

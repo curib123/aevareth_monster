@@ -86,7 +86,7 @@ fell from 10,758,400 to 7,463,824 bytes. At an alpha cutoff of 128, the opaque-p
 absolute channel difference was 6.63 out of 255 on white and 7.18 on black. This checks one packed page and leaves
 in-game readability, filtered edges and the other 49 pages open. [UnityPy texture extraction](https://github.com/K0lb3/UnityPy)
 
-## Editor scene loads on the packaged revision
+## Editor scene loads on the earlier packaged revision
 
 The unfiltered Direct3D 11 PlayMode log recorded 1,202 completed scene loads across 32 scenes on the same source revision
 as the provisional package. Times are logged scene load operations in the Windows Editor. The runs include repeated fixture
@@ -101,3 +101,33 @@ loads and different gameplay paths. These figures do not measure the time from a
 The largest memory figure adjacent to a Unity unload was 2.24 GB across 909 samples. The log does not provide a process-wide
 peak or a breakdown of simultaneous texture, allocation and GPU memory. The source timing table is
 `Logs/BetaReadiness-20261202/improvement-final-all-play-scene-loads.csv`.
+
+## December 3 Verdant sprite atlas build
+
+`GodMon-beta-20261203-verdant-atlas.apk` was built from `d1e74676f73c028ce93ac853fe4696befa98bb88`. It is
+738,159,974 bytes, down 25,157,237 bytes (3.3%) from the previous 763,317,211-byte package. The 805,224,235-byte
+comparison build was 67,064,261 bytes larger (8.3%). The new package retains all 32 scenes and passed the archive,
+signing, manifest, campaign payload and 16 KiB alignment checks. SHA-256 is `cfd83a25f818d7ba7ae09c57b821625ffd5674d02101be5b90aaabd0d240b051`.
+
+An initial per-texture override experiment packaged all nine selected sheets as RGBA32. The ZIP was only 1,440 bytes
+smaller, so the experiment was backed out. The replacement atlas binds the existing 11 frames from those nine sheets.
+The original texture files, sprite IDs and source settings are intact. In the actual new APK, two ASTC 4×4 pages
+with mipmaps occupy 33,554,496 texture bytes. The nine older RGBA32 sheets occupied 75,494,224 texture bytes.
+APK bytes include packed scene payloads and compression of archive entries, so the 41,939,728 texture-byte reduction
+differs from the archive reduction.
+
+Matching all 11 frames in the two APKs at their packed positions gave a minimum opaque-mask overlap of 99.88%
+at alpha 128. The largest per-frame mean RGB difference was 2.87/255 on black and 3.09/255 on white. The comparison
+inspects the decoded base image and presence of the mip chains. Device sampling, motion and thermal effects need physical evidence.
+The raw package and campaign proof is under `Logs/BetaReadiness-20261202/apk-verdant-atlas-verification/`.
+The decoded frame evidence is under `Logs/GodMonQuality/VerdantAtlasApkComparison/`.
+
+An independent scan for repeated whole ZIP entries with at least 4 KiB of unpacked content found 48,810 compressed
+bytes across repeated Unity chunks and protobuf schemas in the earlier package. The data supports prioritizing texture
+packing over removing those examples. Unity's build log attributes 92.0% of the earlier unpacked user assets to textures.
+
+The same-revision unfiltered Windows Editor PlayMode log recorded 1,183 loads across 32 scenes.
+World Map (235 loads) took 4.13 s median and 5.74 s p95. Battle (311) took 0.83 s median and
+3.96 s p95. Home (119) took 1.61 s median and 2.38 s p95. Unity's largest logged adjacent-to-unload
+memory figure was 2.28 GB across 903 samples. The running suites follow different case paths. The host timing table
+`Logs/BetaReadiness-20261202/improvement-verdant-atlas-scene-loads.csv` supports comparisons of logged Editor operations.

@@ -530,3 +530,75 @@ The level-95 balanced native party now spends about 17.5 turns in the Guardian f
 The projected capped solo party's nominal Guardian EXP pool rose from 1,655 to 5,372, with the lead already at the experience cap.
 Previously accepted solo Guardian fights retain their roster, tier, health and turns through completion. The native compatibility
 tests verified one reward, an unchanged checkpoint on restoration, and the expanded roster on a fresh encounter.
+
+## Clearpane party preparation
+
+A source-level probe used the production battle classes, authored Clearpane rosters and monster stats, and a move policy
+that estimates incoming damage from observed attacks. Each cell contains two lead orders, three seeds, and three encounters
+for a total of 18 trials. The roster is Leafkit, Cogwyrm, Glasswing and Hoardlet. The party starts at full HP with finite skill
+uses and no items. Level-45 companions and the recorded seed-43 levels of 45, 39, 43 and 37 were measured separately.
+
+| Loadout focus | Level-45 wins | Recorded-level wins |
+| --- | ---: | ---: |
+| Offence | 18 | 18 |
+| Defence | 14 | 0 |
+| Critical | 5 | 0 |
+| Balanced | 10 | 1 |
+| Support | 14 | 0 |
+| Status | 11 | 1 |
+| Control | 2 | 0 |
+| Hybrid | 18 | 6 |
+
+The level-45 support-labelled allocation produced no meaningful support actions under this policy. The party's learned
+utility skills and a shared heuristic constrain the interpretation of each role. These are controlled production-source
+combat probes, alongside the separate full Unity campaign journeys.
+
+The two mandatory Clearpane roadblocks are trainer `004` and the Guardian. At the recorded party levels, lowering
+trainer `004` offence to 85% increased Balanced wins from 0/6 to 6/6. Lowering the Guardian's offence to 90% increased
+Balanced wins from 1/6 to 4/6 and Defence wins from 0/6 to 2/6. Offence won all six trials in each comparison. The earlier
+optional trainer `003` remained more dependent on the party's prepared levels and loadout in this sample.
+
+An exhaustive comparison of the elemental multiplier table found no strict dominance between any two elements for damage
+dealt, damage taken, or both. All 13 Clearpane standalone trainer and Guardian slots are Glass, so Metal and Land each have
+a 150% outgoing and 75% incoming multiplier against those same-element attacks. The late authored trainer and Guardian slots
+from Emberfrost through Psionic are all Hybrid despite varied species and strategies. Eclipse adds one Light and one Dark
+slot. [Campaign elements figure](figures/campaign-element-pressure.png)
+
+Source observations are in `Logs/BetaReadiness-20261202/improvement-clearpane-role-*.csv`. The authored matchup inventory
+and per-element calculation are in `improvement-authored-trainer-matchups.csv` and `improvement-late-trainer-rosters.txt`.
+
+### Optional late-world trainer formations
+
+Five optional trainer formations were compared in 180 matched pairs. Each chapter used the two recorded chapter-entry parties,
+three legal loadout policies, six seeds, full health and skill charges, and no items. The experimental formation keeps the lead,
+strategy, levels, form rules, and authored stat budgets. Two reserves use existing species from the paired elements of the area.
+Production combat calculates the result. The campaign journey and resource constraints run separately.
+
+| Chapter | Published wins | Alternate wins | Published mean turns | Alternate mean turns |
+| --- | ---: | ---: | ---: | ---: |
+| Emberfrost Rift | 36/36 | 35/36 | 13.39 | 16.61 |
+| Prismtide Lagoon | 36/36 | 36/36 | 26.00 | 20.97 |
+| Stormroot Wilds | 36/36 | 19/36 | 15.58 | 15.92 |
+| Twinfold Confluence | 30/36 | 33/36 | 27.78 | 26.50 |
+| Psionic Crystal Nexus | 12/36 | 6/36 | 15.19 | 13.97 |
+
+The Prismtide and Twinfold alternatives show different effects. Prismtide spends about five fewer turns and ends with 57.3% mean
+party HP versus 73.4%. Twinfold recovers three Balanced losses and raises mean remaining party HP from 36.0% to 40.2%.
+The other three alternatives add difficulty. These variants are experiments. Accepted campaign battle snapshots currently
+validate each member against the authored roster, so releasing any replacement requires explicit old-roster compatibility evidence.
+Raw and grouped measurements are in `Logs/BetaReadiness-20261202/improvement-late-optional-formation*.csv`.
+
+### Family evolution trial
+
+At the recorded Clearpane party levels and the two candidate trainer budgets, three bonuses were tried on both teams.
+Each additional form grants Leafkit 4% of base maximum HP, Cogwyrm 4% of base defence, and Glasswing four critical chance points.
+The shared form bonuses, levels, allocations, and moves are held constant. Eleven of 144 matched fights moved from loss to win,
+and two moved from win to loss. Control at trainer 004 went from 0/6 to 3/6. Balanced at the Guardian went from 4/6 to 5/6,
+and Defence from 2/6 to 3/6. Offence retained all 18 wins across the three encounters. Optional trainer 003 still recorded only
+Offence wins. Broader campaign and same-save behavior remain open. See `improvement-clearpane-evolution-global-comparison.csv`.
+
+To reproduce the authored opponent matrix and render the campaign chart, use Matplotlib and run:
+
+```powershell
+python tools/tests/plot_campaign_trainer_matchups.py Assets/_Aevareth_Monster_Realm Logs/campaign-matchups.csv docs/figures/campaign-element-pressure.png
+```

@@ -11,18 +11,23 @@ campaign and Origin progression, a manual gameplay pass where supported, and an 
 The evidence below records the revision and environment for each check.
 The [gameplay quality scorecard](docs/gameplay-quality.md) tracks the 20 assessment areas and their remaining evidence gates.
 
-## December 3 gameplay improvement candidate
+## Latest offline candidate
 
-Clean revision `f02c7f1e0cab4b3fba1d24365f2f499f728ae051` passed all 4,580 unfiltered EditMode tests with zero skips.
-Unfiltered PlayMode ran 1,262 cases with 705 passes, 194 failures and 363 camera or graphical-fixture skips. Character
-creation, Verdant progression, the final course transition to Origin, Home recovery, and the Field Recovery Kit all passed.
-The other PlayMode results keep the release gate open. The source suite passed five of ten checks, including all 22
-save-storage scenarios. Windows Application Control blocked the other five runners before execution.
+Clean build revision `d1e74676f73c028ce93ac853fe4696befa98bb88` ran both unfiltered Direct3D 11 Unity suites with separate
+validation scopes. EditMode recorded 4,583 passed, 1 failed, 0 skipped and 0 inconclusive.
+PlayMode recorded **794 passed, 96 failed, and 363 optional capture or preview cases skipped** across 1,253 cases.
+All 705 previously passing cases and 363 opt-in skips kept their status. Of the earlier 194 failures, 88 now pass under the same
+names and 96 remain. One all-skills camera case now covers both sides and replaces ten older cases that assumed a retired catalog size.
 
-The provisional ARM64 APK from the same revision is `build/Android/GodMon-beta-20261203-quality.apk` at 763,317,211 bytes.
-It retained all 32 build scenes and passed offline archive integrity, signing, manifest, packaged campaign payload and
-16 KiB alignment checks. SHA-256 is `f02b53a9e84a0319274b8ce4a3990542eb7382ab8ed155d6b8923a21c6e1e2eb`.
-The full test and build receipts live in `Logs/BetaReadiness-20261202/`. [Case triage and verification](docs/gameplay-quality.md)
+All ten source checks passed at the same revision across Windows and Linux. Windows ran the four Python and JVM checks.
+Microsoft's Ubuntu .NET 8 SDK container compiled and ran the six managed checks, including the 22 save-storage scenarios.
+Windows Application Control blocked those local managed runners.
+
+The provisional ARM64 APK is `build/Android/GodMon-beta-20261203-verdant-atlas.apk` at 738,159,974 bytes.
+It retained 32 build scenes and passed the offline CRC, signature, manifest, campaign payload and 16 KiB alignment checks.
+SHA-256 is `cfd83a25f818d7ba7ae09c57b821625ffd5674d02101be5b90aaabd0d240b051`.
+The 96 PlayMode failures keep release qualification open. Full receipts are under `Logs/BetaReadiness-20261202/`.
+[Evidence and triage](docs/gameplay-quality.md) · [Package measurements](docs/android-apk-size.md)
 
 ## What the build holds
 
