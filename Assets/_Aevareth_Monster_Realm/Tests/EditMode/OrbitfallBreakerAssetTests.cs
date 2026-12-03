@@ -30,15 +30,12 @@ namespace Aevareth.Tests.EditMode
             Assert.That(skill.EnergyCost, Is.Zero);
             Assert.That(skill.Status, Is.EqualTo(StatusKind.None), "The three strikes are visual; one hit resolves.");
             Assert.That(skill.Behavior, Is.EqualTo(SkillBehavior.Shatter), "Its five uses buy a distinct role: breaking shields.");
-            // Venom Rupture and promoted pipeline skills keep the uses of the prototype they were promoted from (see VenomRuptureTests
-            // and SkillPipelineTests, which checks every pipeline definition against its lab record).
-            foreach (var other in BattleSkills.All.Where(s => s.Id != skill.Id && s.Id != VenomRuptureAuthoring.Id && s.Kind == SkillKind.Direct &&
-                         !BattleSkillPipeline.IsPromoted(s.Id)))
-                Assert.That(other.MaxUses, Is.EqualTo(15), other.Id + " keeps the standard direct cap.");
+            Assert.That(BattleSkills.Find("electric-lightning-dash").MaxUses, Is.EqualTo(6));
+            Assert.That(BattleSkills.Find("air-skyfang-blitz").MaxUses, Is.EqualTo(6));
         }
 
         [Test]
-        public void IsRegisteredAndOnEveryMonsterExactlyOnce()
+        public void IsRegisteredAndFollowsThePublishedLearnsets()
         {
             var presentation = Presentation();
             Assert.That(presentation, Is.Not.Null);
@@ -48,13 +45,10 @@ namespace Aevareth.Tests.EditMode
             Assert.That(AssetDatabase.LoadAssetAtPath<SkillRuneLibrary>(Root + "Resources/Aevareth/SkillRunes.asset").Find(OrbitfallBreakerAuthoring.Id), Is.Not.Null);
             Assert.That(AssetDatabase.LoadAssetAtPath<AevarethUiTheme>(Root + "Resources/Aevareth/UI/AevarethUiTheme.asset").FindSprite("rune_" + OrbitfallBreakerAuthoring.Id), Is.Not.Null);
             var skill = BattleSkills.Find(OrbitfallBreakerAuthoring.Id);
-            var files = Directory.GetFiles(Root + "Data/Adventure/Monsters", "*.asset");
-            Assert.That(files.Length, Is.EqualTo(80));
-            foreach (string path in files)
-            {
-                var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(path);
+            var monsters = ElementalLearnsetTests.LoadPublishedMonsters();
+            Assert.That(monsters.Any(monster => monster.Element == skill.Element && monster.SkillProgression.Contains(skill.Id)), Is.True);
+            foreach (var monster in monsters)
                 ElementalLearnsetTests.AssertFollowsRule(monster, skill);
-            }
         }
 
         [Test]

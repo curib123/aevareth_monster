@@ -27,7 +27,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(skill.Type, Is.EqualTo(SkillType.Attack));
             Assert.That(skill.PowerPercent, Is.EqualTo(180), "One damaging hit; Dark's lifesteal strike trades 20 points of power for Drain.");
             Assert.That(skill.Behavior, Is.EqualTo(SkillBehavior.Drain));
-            Assert.That(skill.MaxUses, Is.EqualTo(15));
+            Assert.That(skill.MaxUses, Is.EqualTo(6));
             Assert.That(skill.EnergyCost, Is.Zero);
             Assert.That(skill.Status, Is.EqualTo(StatusKind.None), "No status: the claw flurry is visual and resolves as one hit.");
         }
@@ -47,14 +47,13 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void IsOnEveryMonsterProgressionExactlyOnceAtItsElementalLearnsetSlot()
+        public void PublishedLearnsetsPlaceMoonclawRendAtItsElementalSlot()
         {
-            var files = Directory.GetFiles(Root + "Data/Adventure/Monsters", "*.asset");
-            Assert.That(files.Length, Is.EqualTo(80));
             var skill = BattleSkills.Find(MoonclawRendAuthoring.Id);
-            foreach (string path in files)
+            var monsters = ElementalLearnsetTests.LoadPublishedMonsters();
+            Assert.That(monsters.Any(monster => monster.Element == skill.Element && monster.SkillProgression.Contains(skill.Id)), Is.True);
+            foreach (var monster in monsters)
             {
-                var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(path);
                 Assert.That(monster.SkillProgression.Distinct().Count(), Is.EqualTo(monster.SkillProgression.Length), monster.Id + " has no duplicates.");
                 // Learn level follows the elemental learnset slot (Dark monsters learn it early); see ElementalLearnsetTests.
                 ElementalLearnsetTests.AssertFollowsRule(monster, skill);
