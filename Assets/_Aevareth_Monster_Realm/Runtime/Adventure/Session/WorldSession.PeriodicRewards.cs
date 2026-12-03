@@ -101,8 +101,7 @@ namespace Aevareth.Adventure
 
             if (kind == PeriodicRewardKind.Daily)
             {
-                bool continues = state.LastDailyDay == status.Today - 1;
-                state.DailyStreak = (continues ? state.DailyStreak : 0) + 1;
+                state.DailyStreak = state.DailyStreak == int.MaxValue ? status.DailyDay : state.DailyStreak + 1;
                 state.LastDailyDay = status.Today;
                 if (state.WeekIndex != status.Week) { state.WeekIndex = status.Week; state.WeekClaims = 0; }
                 state.WeekClaims = Math.Min(7, state.WeekClaims + 1);

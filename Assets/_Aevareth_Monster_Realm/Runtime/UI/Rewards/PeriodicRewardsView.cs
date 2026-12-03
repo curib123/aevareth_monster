@@ -212,8 +212,8 @@ namespace Aevareth.UI
             }
 
             if (_runLabel != null)
-                _runLabel.text = status.DailyClaimedToday ? "Day " + status.DailyDay + " collected" + Streak(status.DailyStreak)
-                                                          : "Day " + status.DailyDay + " of 7" + Streak(status.DailyStreak);
+                _runLabel.text = status.DailyClaimedToday ? "Gift " + status.DailyDay + " collected"
+                                                          : "Gift " + status.DailyDay + " of 7";
             if (_claimDaily != null)
             {
                 // The action appears only while a gift waits; the countdown takes its place afterwards.
@@ -391,7 +391,6 @@ namespace Aevareth.UI
             return coins.Length > 0 ? coins + "  ·  " + item : item;
         }
 
-        private static string Streak(int streak) => streak > 1 ? " · " + streak + " days in a row" : string.Empty;
 
         private static string Countdown(TimeSpan span)
         {

@@ -11,7 +11,7 @@ namespace Aevareth.Adventure
     {
         /// <summary>Reset-day number of the last daily claim, or -1 when nothing was ever claimed.</summary>
         public long LastDailyDay = -1;
-        /// <summary>Consecutive days claimed in the current run (a missed day starts the run over).</summary>
+        /// <summary>Total daily claims carried forward from the saved daily reward cycle.</summary>
         public int DailyStreak;
         /// <summary>The Monday-based week the claim count below belongs to, and the week the chest was last opened.</summary>
         public long WeekIndex = -1, LastWeeklyWeek = -1;
@@ -33,7 +33,7 @@ namespace Aevareth.Adventure
         public bool DailyAvailable { get; }
         /// <summary>1 to 7: the day of the cycle the next (or today's) claim belongs to.</summary>
         public int DailyDay { get; }
-        /// <summary>Days claimed in the current unbroken run, counting today when already claimed.</summary>
+        /// <summary>Daily claims, counting today when already claimed.</summary>
         public int DailyStreak { get; }
         public PeriodicReward DailyReward { get; }
         public TimeSpan UntilDailyReset { get; }
@@ -72,17 +72,15 @@ namespace Aevareth.Adventure
         {
             long today = DayNumber(trustedUtc, table.ResetHourUtc), week = WeekNumber(today);
             bool claimedToday = state.LastDailyDay == today;
-            bool continues = state.LastDailyDay == today - 1;
-            int streakBefore = claimedToday || continues ? state.DailyStreak : 0;
-            int dailyDay = claimedToday ? ((state.DailyStreak - 1) % PeriodicRewardTable.DailyCycleLength) + 1
-                                        : (streakBefore % PeriodicRewardTable.DailyCycleLength) + 1;
-            int streak = claimedToday ? state.DailyStreak : streakBefore;
+            int claims = state.DailyStreak;
+            int dailyDay = claimedToday ? (Math.Max(0, claims - 1) % PeriodicRewardTable.DailyCycleLength) + 1
+                                        : (claims % PeriodicRewardTable.DailyCycleLength) + 1;
             int weekClaims = state.WeekIndex == week ? state.WeekClaims : 0;
             bool weeklyClaimed = state.LastWeeklyWeek == week;
             bool weeklyAvailable = !weeklyClaimed && weekClaims >= table.WeeklyRequiredClaims;
             TimeSpan untilDay = DayStart(today + 1, table.ResetHourUtc) - trustedUtc;
             TimeSpan untilWeek = DayStart((week + 1) * 7 - 3, table.ResetHourUtc) - trustedUtc;
-            return new PeriodicRewardStatus(clockChanged, !claimedToday, dailyDay, streak, table.Daily[dailyDay - 1], untilDay, claimedToday,
+            return new PeriodicRewardStatus(clockChanged, !claimedToday, dailyDay, claims, table.Daily[dailyDay - 1], untilDay, claimedToday,
                 weeklyAvailable, weeklyClaimed, weekClaims, table.WeeklyRequiredClaims, table.Weekly, untilWeek, today, week);
         }
     }

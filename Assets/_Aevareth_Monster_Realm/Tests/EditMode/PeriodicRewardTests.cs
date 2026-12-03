@@ -188,7 +188,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(reloaded.GetPeriodicRewardStatus(_table).DailyAvailable, Is.False, "The claim survives a restart of the game.");
         }
 
-        [Test] public void ARunOfDaysClimbsThroughTheCycleAndAMissedDayStartsItOver()
+        [Test] public void MissedDaysPreserveTheNextGiftAcrossReload()
         {
             var session = Session();
             for (int day = 1; day <= 3; day++)
@@ -201,9 +201,13 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.Progress.GetItemCount(ItemIds.Prism(MapElement.Grass)), Is.EqualTo(1), "Day 3 was a Grass Prism.");
             Assert.That(Status(session).DailyDay, Is.EqualTo(4));
             Assert.That(Status(session).DailyStreak, Is.EqualTo(3));
-            _time.Pass(TimeSpan.FromHours(48));   // a whole day is missed
-            Assert.That(Status(session).DailyDay, Is.EqualTo(1), "The run starts over.");
-            Assert.That(Status(session).DailyStreak, Is.Zero);
+            _time.Pass(TimeSpan.FromDays(10));
+            session = new WorldSession(_path) { RewardTimeSource = _time };
+            Assert.That(Status(session).DailyDay, Is.EqualTo(4));
+            Assert.That(Status(session).DailyStreak, Is.EqualTo(3));
+            Assert.That(ClaimDaily(session, "return"), Is.True, session.LastError);
+            Assert.That(session.Progress.GetItemCount(WayfarerDrawCatalog.DrawTicketId), Is.EqualTo(1));
+            Assert.That(ClaimDaily(session, "extra"), Is.False);
         }
 
         [Test] public void TheSeventhDayPaysTheBigGiftAndTheCycleRepeats()
