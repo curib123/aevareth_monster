@@ -91,6 +91,23 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void AuthoredRequiredObjectivesFitAtTheSavedMinimumSize()
+        {
+            var course = AssetDatabase.LoadAssetAtPath<GameObject>(Root + "Prefabs/VerdantCourse.prefab");
+            var panel = course.GetComponentInChildren<PlatformerObjectivePanel>(true);
+            var objective = (Text)new SerializedObject(panel).FindProperty("_objective").objectReferenceValue;
+            Vector2 space = objective.rectTransform.rect.size;
+            var settings = objective.GetGenerationSettings(space);
+            settings.fontSize = objective.resizeTextMinSize;
+            settings.resizeTextForBestFit = false;
+            settings.verticalOverflow = VerticalWrapMode.Overflow;
+            var measured = new TextGenerator();
+            foreach (var task in RealmAdventureCatalog.Load().WorldStories.SelectMany(story => story.GameplayObjectives)
+                .Where(task => task.Kind == GameplayObjectiveKind.Main))
+                Assert.That(measured.GetPreferredHeight(task.Title, settings), Is.LessThanOrEqualTo(space.y * settings.scaleFactor + .5f), task.Title);
+        }
+
+        [Test]
         public void EverySavedCourseSceneKeepsItsObjectiveBinding()
         {
             foreach (string guid in AssetDatabase.FindAssets("t:Scene", new[] { Root + "Scenes/Platformer" }))
@@ -118,6 +135,11 @@ namespace Aevareth.Tests.EditMode
             Assert.That(objective.gameObject.activeSelf && objective.enabled, Is.True, view.name);
             Assert.That(objective.raycastTarget, Is.False);
             Assert.That(objective.font, Is.SameAs(title.font));
+            Assert.That(objective.fontStyle, Is.EqualTo(FontStyle.Bold), view.name);
+            Assert.That(objective.resizeTextForBestFit, Is.True, view.name);
+            Assert.That(objective.resizeTextMinSize, Is.GreaterThanOrEqualTo(28), view.name);
+            Assert.That(objective.resizeTextMaxSize, Is.InRange(34, title.fontSize), view.name);
+            Assert.That(objective.color, Is.EqualTo((Color)new Color32(49, 29, 17, 255)), view.name);
             Assert.That(title.rectTransform.anchoredPosition.y - title.rectTransform.sizeDelta.y * .5f,
                 Is.GreaterThan(objective.rectTransform.anchoredPosition.y + objective.rectTransform.sizeDelta.y * .5f), view.name);
         }

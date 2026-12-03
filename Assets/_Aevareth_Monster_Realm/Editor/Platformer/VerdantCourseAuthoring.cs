@@ -17,6 +17,34 @@ namespace Aevareth.Editor
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         private const string Output = Root + "Prefabs/VerdantCourse.prefab";
 
+        [MenuItem("Tools/Aevareth/Platformer/Improve Saved Course Objective Readability")]
+        public static void ImproveCourseObjectiveReadability()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed, clean batch Editor with AEVARETH_TEST_SESSION.");
+            int changed = 0;
+            foreach (string file in PlatformerCourseAudit.CoursePrefabs)
+            {
+                string path = Root + "Prefabs/" + file;
+                var course = PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    var panel = course.GetComponentInChildren<PlatformerObjectivePanel>(true);
+                    var objective = panel != null
+                        ? new SerializedObject(panel).FindProperty("_objective").objectReferenceValue as Text : null;
+                    if (objective == null || objective.transform.parent != panel.transform)
+                        throw new InvalidOperationException(path + " needs its saved course objective binding.");
+                    if (!StyleCourseObjective(objective)) continue;
+                    if (PrefabUtility.SaveAsPrefabAsset(course, path) == null)
+                        throw new InvalidOperationException("Could not save the course objective style at " + path);
+                    changed++;
+                }
+                finally { PrefabUtility.UnloadPrefabContents(course); }
+            }
+            Debug.Log($"COURSE_OBJECTIVE_STYLING: Updated {changed} saved course objectives.");
+        }
+
         [MenuItem("Tools/Aevareth/Platformer/Restore Course Objectives")]
         public static void RestoreCourseObjectives()
         {
@@ -1497,10 +1525,24 @@ namespace Aevareth.Editor
         private static Text BuildObjectiveText(RectTransform panel, Font font)
         {
             var objective = WayfarerText("Quest Objective", panel, font, 28, FontStyle.Normal, new Vector2(0f, -30f), new Vector2(610f, 80f));
-            objective.resizeTextForBestFit = true;
-            objective.resizeTextMinSize = 22;
-            objective.resizeTextMaxSize = 28;
+            StyleCourseObjective(objective);
             return objective;
+        }
+
+        private static bool StyleCourseObjective(Text objective)
+        {
+            const int minimumFontSize = 28, maximumFontSize = 34;
+            Color ink = new Color32(49, 29, 17, 255);
+            if (objective.fontSize == maximumFontSize && objective.fontStyle == FontStyle.Bold && objective.color == ink &&
+                objective.resizeTextForBestFit && objective.resizeTextMinSize == minimumFontSize && objective.resizeTextMaxSize == maximumFontSize)
+                return false;
+            objective.fontSize = maximumFontSize;
+            objective.fontStyle = FontStyle.Bold;
+            objective.color = ink;
+            objective.resizeTextForBestFit = true;
+            objective.resizeTextMinSize = minimumFontSize;
+            objective.resizeTextMaxSize = maximumFontSize;
+            return true;
         }
 
         private static RectTransform NewRect(string name, Transform parent)
