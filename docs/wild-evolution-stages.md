@@ -55,8 +55,10 @@ The saved form anchor contains `monsterId`, `stage` and the actual acquired `lev
 `WorldProgress.GetMonsterStage` retains that stage at the acquisition level. Each later earned
 level can advance one form, capped by normal level eligibility and the family's available
 forms. For example, a level-90 Stage 1 capture reaches Stage 2 at level 91 and Stage 3 at
-level 92. EXP only advances the form when it earns a level. A level-100 capture stays at its
-encountered form because there are no further levels.
+level 92. EXP only advances the form when it earns a level. At level 100, the player can use
+one growth food per remaining stage in Inventory. The target picker shows the next form and
+the existing evolution reveal can resume after a reload. Each use preserves level, EXP and
+stat points. Players can keep the caught form by leaving the food unused.
 
 A captured form above its acquired level's ordinary cap is preserved for existing acquisition
 reset exceptions. Further progression waits for the relevant normal eligibility. Fixed-form

@@ -73,6 +73,8 @@ namespace Aevareth.Adventure
             }
             changed |= pending.evolutionStages.RemoveAll(stage =>
             {
+                if (pending.IsCappedEvolution(MonsterGrowth.MaxExperience))
+                    return monster.LockedEvolutionStage > 0 || !monster.HasEvolutionStage(stage) || StageForLevel(afterLevel) != stage;
                 if (NeedsLegacyEvolutionHistory(monster, progress, stage, beforeLevel, afterLevel)) return false;
                 for (int level = beforeLevel + 1; level <= afterLevel; level++)
                     if (StageForLevel(level) == stage && StageForLevel(level - 1) < stage) return false;
@@ -122,7 +124,9 @@ namespace Aevareth.Adventure
             MonsterId = monster.Id; DisplayName = monster.DisplayName; Element = monster.Element;
             bool needsLegacyHistory = pendingStages != null && pendingStages.Exists(stage =>
                 NeedsLegacyEvolutionHistory(monster, progress, stage, BeforeLevel, FinalLevel));
-            InitialStage = StageForLevel(BeforeLevel); FinalStage = StageForLevel(FinalLevel);
+            bool cappedEvolution = BeforeExperience == MonsterGrowth.MaxExperience && pendingStages?.Count == 1;
+            FinalStage = StageForLevel(FinalLevel);
+            InitialStage = cappedEvolution ? pendingStages[0] - 1 : StageForLevel(BeforeLevel);
             BeforePortrait = monster.GetFrontForStage(InitialStage); AfterPortrait = monster.GetFrontForStage(FinalStage);
             BeforeStats = MonsterStats.For(monster, BeforeLevel, allocation);
             AfterStats = MonsterStats.For(monster, FinalLevel, allocation);
@@ -132,6 +136,9 @@ namespace Aevareth.Adventure
             NewSkills = skills.AsReadOnly();
             var levels = new List<ProgressionLevelStep>();
             var evolutions = new List<ProgressionEvolutionStep>();
+            if (cappedEvolution)
+                evolutions.Add(new ProgressionEvolutionStep(InitialStage, FinalStage, FinalLevel, BeforePortrait,
+                    AfterPortrait, BeforeStats, AfterStats));
             var notified = new HashSet<string>(StringComparer.Ordinal);
             for (int level = BeforeLevel + 1; level <= FinalLevel; level++)
             {
@@ -176,6 +183,9 @@ namespace Aevareth.Adventure
         /// <summary>Set once any part was acknowledged, so a resumed receipt skips the EXP and level fanfare.</summary>
         public bool growthPresented;
         public bool IsEmpty => evolutionStages.Count == 0 && skillUnlocks.Count == 0;
+
+        internal bool IsCappedEvolution(int maximumExperience) => beforeExperience == maximumExperience &&
+            afterExperience == maximumExperience && growthPresented && evolutionStages?.Count == 1 && skillUnlocks?.Count == 0;
 
         public PendingMonsterProgression Copy() => new PendingMonsterProgression
         {

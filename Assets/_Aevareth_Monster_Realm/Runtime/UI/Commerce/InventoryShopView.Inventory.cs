@@ -159,6 +159,8 @@ namespace Aevareth.UI
         {
             if (_item.Effect == ItemEffect.Heal || _item.Effect == ItemEffect.Revive) return "+" + _item.Percent + "% HP";
             if (_item.Effect == ItemEffect.RestoreSkills) return "Restore skill charges";
+            int stage = _session.GetMonsterItemEvolutionStage(_item, companion);
+            if (stage > 0) return "Evolve to " + companion.GetFormName(stage);
             int gain = _session.GetMonsterItemExperience(_item, companion);
             if (gain == 0) return _session.Progress.GetAllocation(companion.Id).Total + " stat points returned";
             int before = _session.Progress.GetMonsterExperience(companion.Id);

@@ -136,14 +136,15 @@ namespace Aevareth.Adventure
                 {
                     record.beforeExperience = MonsterGrowth.MigrateExperience(record.beforeExperience, sourceCurve, GameBalance.Current.ExperienceCurve);
                     record.afterExperience = MonsterGrowth.MigrateExperience(record.afterExperience, sourceCurve, GameBalance.Current.ExperienceCurve);
-                    if (record.beforeExperience == record.afterExperience) continue;
+                    if (record.beforeExperience == record.afterExperience && !record.IsCappedEvolution(MonsterGrowth.MaxExperience)) continue;
                 }
                 record.evolutionStages.RemoveAll(stage => stage > MonsterGrowth.MaxEvolutionStage);
                 if (!record.IsEmpty) yield return record;
             }
         }
 
-        private static bool ValidPendingProgression(PendingMonsterProgression[] records, ExperienceData[] experience, int maximumExperience)
+        private static bool ValidPendingProgression(PendingMonsterProgression[] records, ExperienceData[] experience,
+            MonsterFormAnchor[] forms, int maximumExperience)
         {
             if (records == null || records.Length == 0) return true;
             if (experience == null) return false;
@@ -151,10 +152,14 @@ namespace Aevareth.Adventure
             foreach (var record in records)
             {
                 if (record == null || !ValidMonsterId(record.monsterId) || !ids.Add(record.monsterId) ||
-                    record.beforeExperience < 0 || record.afterExperience <= record.beforeExperience ||
+                    record.beforeExperience < 0 || record.afterExperience < record.beforeExperience ||
                     record.afterExperience > maximumExperience ||
                     !Array.Exists(experience, saved => saved.monsterId == record.monsterId && saved.experience >= record.afterExperience) ||
                     record.evolutionStages == null || record.skillUnlocks == null || record.IsEmpty) return false;
+                if (record.beforeExperience == record.afterExperience &&
+                    (!record.IsCappedEvolution(maximumExperience) || forms == null ||
+                     !Array.Exists(forms, form => form != null && form.monsterId == record.monsterId &&
+                         form.level == MonsterGrowth.MaxLevel && form.stage == record.evolutionStages[0]))) return false;
                 var stages = new HashSet<int>();
                 foreach (int stage in record.evolutionStages)
                     if (stage < 2 || stage > 5 || !stages.Add(stage)) return false;

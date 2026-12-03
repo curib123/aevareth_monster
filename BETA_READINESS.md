@@ -37,6 +37,13 @@ The evidence below records the revision and environment for each check.
 
 ### December 3 continuation receipts
 
+- The level-100 growth-food change passed 107/107 focused native EditMode cases for item consumption, form persistence and
+  companion progression. The gameplay and save source checks also passed. The new test covers both remaining forms of a capped
+  capture, failed write recovery, repeat submission and reopening the evolution reveal. See
+  `Logs/BetaContinuation-20261203/level-cap-edit/` and `level-cap-source.log`.
+- The clean `8f083e5d` PlayMode baseline was interrupted after 852 seconds while progressing through scene-heavy cases so that
+  focused native checks and EditMode failure triage could proceed. The batch did not produce a result XML. See
+  `Logs/BetaContinuation-20261203/native-play-baseline/`.
 - All 10 source checks passed at `22adfa94` in 171.54 seconds. Unity's bundled .NET 8 SDK and `UseAppHost=false`
   ran the six managed checks, including gameplay, save storage, the startup recovery lifecycle, advertising, reward receipts,
   the managed save picker and skill prototypes. The four Python and Java checks passed in the same run. The system .NET 10

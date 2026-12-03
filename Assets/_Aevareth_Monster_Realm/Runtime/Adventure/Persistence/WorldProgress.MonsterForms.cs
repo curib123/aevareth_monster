@@ -56,6 +56,28 @@ namespace Aevareth.Adventure
                 { monsterId = monster.Id, stage = stage, level = actualAcquiredLevel });
         }
 
+        internal int CappedEvolutionTarget(MonsterDefinition monster)
+        {
+            if (monster == null || monster.LockedEvolutionStage > 0 || GetMonsterLevel(monster.Id) < MonsterGrowth.MaxLevel)
+                return 0;
+            int next = GetMonsterStage(monster) + 1;
+            return next <= monster.GetCompanionEvolutionStage(MonsterGrowth.MaxLevel) ? next : 0;
+        }
+
+        internal void AdvanceCappedEvolution(MonsterDefinition monster, int stage)
+        {
+            _monsterForms[monster.Id] = new MonsterFormAnchor
+                { monsterId = monster.Id, stage = stage, level = MonsterGrowth.MaxLevel };
+            PendingProgression[monster.Id] = new PendingMonsterProgression
+            {
+                monsterId = monster.Id,
+                beforeExperience = MonsterGrowth.MaxExperience,
+                afterExperience = MonsterGrowth.MaxExperience,
+                growthPresented = true,
+                evolutionStages = { stage }
+            };
+        }
+
         public int GetWildEncounterGeneration(string mapId, string nodeId) =>
             !string.IsNullOrEmpty(mapId) && !string.IsNullOrEmpty(nodeId) &&
             _wildEncounterGenerations.TryGetValue(NodeKey(mapId, nodeId), out var value) ? value.generation : 0;

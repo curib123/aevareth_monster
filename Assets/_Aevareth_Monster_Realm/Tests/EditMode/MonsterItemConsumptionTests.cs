@@ -89,6 +89,44 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void GrowthFoodAdvancesALevelCappedCapturedFormOncePerFeedingAndSurvivesReload()
+        {
+            const string form = ",\"monsterForms\":[{\"monsterId\":\"leafkit\",\"stage\":1,\"level\":100}]";
+            var session = Load(Berry, MonsterGrowth.MaxExperience, extra: form);
+            var item = _items.FindItem(Berry);
+            var stats = session.Progress.GetMonsterStats(_hero);
+            Assert.That(session.Progress.GetMonsterStage(_hero), Is.EqualTo(1));
+            Assert.That(session.GetMonsterItemEvolutionStage(item, _hero), Is.EqualTo(2));
+
+            File.Delete(_path);
+            Directory.CreateDirectory(_path);
+            Assert.That(Use(session, Berry, "first-form"), Is.False);
+            Assert.That(session.Progress.GetMonsterStage(_hero), Is.EqualTo(1));
+            Assert.That(session.Progress.GetItemCount(Berry), Is.EqualTo(2));
+            Directory.Delete(_path);
+
+            Assert.That(Use(session, Berry, "first-form"), Is.True, session.LastError);
+            var reopened = new WorldSession(_path);
+            Assert.That(reopened.LastError, Is.Empty);
+            Assert.That(Use(reopened, Berry, "first-form"), Is.True, reopened.LastError);
+            Assert.That(reopened.Progress.GetItemCount(Berry), Is.EqualTo(1));
+            var receipt = reopened.GetPendingProgression(Monsters).Single();
+            Assert.That(receipt.Evolutions.Single().BeforeStage, Is.EqualTo(1));
+            Assert.That(receipt.Evolutions.Single().Stage, Is.EqualTo(2));
+            Assert.That(receipt.EarnedExperience, Is.Zero);
+            Assert.That(receipt.PointsEarned, Is.Zero);
+            Assert.That(Use(reopened, Berry, "final-form"), Is.False);
+            Assert.That(reopened.TryCompleteEvolution(HeroId, 2), Is.True, reopened.LastError);
+            Assert.That(Use(reopened, Berry, "final-form"), Is.True, reopened.LastError);
+
+            var final = new WorldSession(_path);
+            Assert.That(final.GetPendingProgression(Monsters).Single().Evolutions.Single().Stage, Is.EqualTo(3));
+            Assert.That(final.Progress.GetMonsterStage(_hero), Is.EqualTo(3));
+            Assert.That(final.Progress.GetMonsterStats(_hero), Is.EqualTo(stats));
+            Assert.That(final.Progress.GetItemCount(Berry), Is.Zero);
+        }
+
+        [Test]
         public void FoodQueuesTheExistingEvolutionAndSkillPresentationAndAutoFillsAnEmptySlot()
         {
             int milestone = GameBalance.Current.EvolutionTwo;

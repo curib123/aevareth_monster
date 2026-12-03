@@ -194,7 +194,8 @@ namespace Aevareth.Adventure
                     (data.version >= 11 && !ValidRecovery(data.monsterRecovery)) ||
                     (data.version >= 12 && !ValidCommerce(data.inventory,data.commerceTransactions,data.commerceClaims,ReadPendingItemBattle(data))) ||
                     (data.version >= 14 && (!ValidEquippedParty(data.equippedMonsterIds) || !ValidPeriodic(data.periodicRewards))) ||
-                    (data.version >= 15 && (data.crystals < 0 || !ValidPendingProgression(data.pendingProgression, data.monsterExperience, maximumExperience))) ||
+                    (data.version >= 15 && (data.crystals < 0 ||
+                        !ValidPendingProgression(data.pendingProgression, data.monsterExperience, data.monsterForms, maximumExperience))) ||
                     (data.version >= 17 && !WorldProgress.ValidScenarioSave(data.scenarios)) ||
                     (data.version >= CampaignFoundationSaveVersion && !EndlessProgress.ValidSave(data.endless)) ||
                     (data.version >= MonsterFormSaveVersion &&
