@@ -595,10 +595,74 @@ Each additional form grants Leafkit 4% of base maximum HP, Cogwyrm 4% of base de
 The shared form bonuses, levels, allocations, and moves are held constant. Eleven of 144 matched fights moved from loss to win,
 and two moved from win to loss. Control at trainer 004 went from 0/6 to 3/6. Balanced at the Guardian went from 4/6 to 5/6,
 and Defence from 2/6 to 3/6. Offence retained all 18 wins across the three encounters. Optional trainer 003 still recorded only
-Offence wins. Broader campaign and same-save behavior remain open. See `improvement-clearpane-evolution-global-comparison.csv`.
+Offence wins. See `improvement-clearpane-evolution-global-comparison.csv`.
 
 To reproduce the authored opponent matrix and render the campaign chart, use Matplotlib and run:
 
 ```powershell
 python tools/tests/plot_campaign_trainer_matchups.py Assets/_Aevareth_Monster_Realm Logs/campaign-matchups.csv docs/figures/campaign-element-pressure.png
+```
+
+## Native Clearpane follow-up
+
+The two required Clearpane encounters use explicit offence allowances at their original levels. Trainer 004 uses 85%
+base offence and the Guardian uses 90%. Both keep 100% HP and defence. The optional sparring trainer retains its original budget.
+The asset audit confirms that the change adds exactly two budget records and preserves the map and team data.
+
+| Balanced journey | Defeats, before → after | Campaign recovery seconds, before → after | Coins remaining, before → after |
+| --- | ---: | ---: | ---: |
+| Leafkit, seed 43 | 5 → 0 | 10,136 → 8,300 | 15,301 → 15,245 |
+| Aquafin, seed 109 | 0 → 0 | 10,000 → 9,978 | 15,728 → 15,728 |
+
+Both native journeys cleared all 24 chapters. Leafkit used 1,541 skills, down from 1,611, and 37 Prisms, up from 32.
+Mean battle turns fell from 10.1 to 9.8. Shop spending stayed at 2,880 coins. The figures measure battle actions and a simulated
+recovery clock. The campaign policy still uses the earlier concealed-intent estimate. Raw receipts and matched outcomes are in
+`Logs/BetaReadiness-20261202/improvement-clearpane-native-journeys.xml` and `improvement-clearpane-native-journey-comparison.csv`.
+
+Native form tests verified all three bonuses, stacking with the shared evolution gains, and identical stats when resuming a
+previously accepted battle. With those bonuses, the two matched 24-chapter journeys again cleared without a defeat.
+Leafkit's simulated recovery fell from 8,300 to 8,033 seconds. Aquafin's changed from 9,978 to 9,983. Wallets and capture
+counts were identical to the Clearpane retune. The receipt is `improvement-family-evolution-native.xml`.
+
+## Consecutive Origin gates with observed moves
+
+The same prepared four-companion, level-100 party ran seed 43 from a saved depth 21 or 52. The test used visible battle
+information, real battle checkpoints, normal Shop prices, free recovery on an injected clock, and the saved convergence
+portal. Each attempt started with zero coins. Both equipped skills and item use continue through the production session.
+
+| Starting depth and policy | Consecutive wins | First loss | Earned coins | Spent coins | Crystals | Simulated recovery |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| 21, no voluntary switch or medicine | 1 | 22 Assault, 17 turns | 215 | 0 | 1 | 75 s |
+| 21, earned medicine when affordable | 1 | 22 Assault, 21 turns | 215 | 90 | 1 | 75 s |
+| 52, earned medicine when affordable | 2 | 54 Vanguard, 17 turns | 340 | 180 | 1 | 150 s |
+| 21, elemental switch threshold | 0 | 21 Precision, 22 turns | 0 | 0 | 0 | 0 s |
+| 52, elemental switch threshold | 0 | 52 Vitality, 22 turns | 0 | 0 | 0 | 0 s |
+
+Depth 52 Vitality and 53 Precision took 22 turns each. The two draughts used on depth 53 came from the depth-52 payout.
+The tested switch rule spent five turns switching at depth 21 and six at depth 52. Both starts were prepared saves.
+The earlier native depth 0–6 chain and these later starts establish separate parts of the progression. The first
+advanced receipt is `improvement-sparring-and-observed-origin.xml`.
+
+Matching the same four Eclipse companions and seed showed how much training changes that result. The differentiated
+allocation gave each party member a different offence, defence, critical chance, and HP budget. The offence-heavy
+allocation put 70% of each companion's available points into offence, with 10% defence, 5% critical chance, and the
+remainder in HP. The earlier balanced allocation was 35% offence, 25% defence, 10% critical chance, and remaining HP.
+
+| Prepared depth | Training | Wins | Last reopened depth | Turns across wins |
+| --- | --- | ---: | ---: | ---: |
+| 21 | Differentiated | 5 | 26 | 116 |
+| 21 | Offence-heavy | 5 | 26 | 77 |
+| 52 | Differentiated | 2 | 54 | 42 |
+| 52 | Offence-heavy | 5 | 57 | 79 |
+
+Each five-win chain earned 715 coins and 21 crystals, spent 360 coins on eight draughts, and required 375 seconds of
+simulated free recovery. The offence-heavy party cleared every gate won by another build and finished those fights
+sooner. The four companions all share Hybrid and Siphon, so the finding applies to this lineup and seed.
+
+![Origin training allocation comparison](figures/origin-training-chains.png)
+
+Regenerate the chart from the native receipt:
+
+```sh
+python tools/tests/plot_origin_training_chains.py Logs/BetaReadiness-20261202/improvement-origin-distinct-training.xml docs/figures/origin-training-chains.png
 ```

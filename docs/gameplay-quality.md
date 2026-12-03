@@ -6,34 +6,34 @@ The starting source revision is `9b1d2093a`. Evidence below names older receipts
 
 | Category | Evidence and outstanding coverage |
 | --- | --- |
-| World Exploration | Partial. All 25 authored courses have a published inventory. Native tests check the approach and continuation for all 19 alternate caches and complete the Stormforge cache branch. Distinct new objectives across every world remain open. |
-| Campaign Progression | Partial. Each starter cleared all 24 chapters on both seed-7 routes. The hunt guidance and four trainer adjustments reduced defeats from 20 to 12. Leafkit seed 43 and Aquafin seed 109 also cleared on the hunt-first route. More cache-first seeds remain open. |
-| Monster Collection and Evolution | Partial. Native tests verify evolved capture stats, growth from saved forms and the Divine capture guarantee across save/reload. The Prism drawer now shows the live preparation needed for that guarantee. Family-specific growth benefits and capture costs across a full journey remain open. |
-| Combat and Skills | Partial. The earlier 107-skill audit covers saved references and phase audio. Compare distinct player builds with legal equipment against the current encounter rules. |
-| UI/UX | Partial. Saved course bindings and focused Home, Battle, and Shop flows have native receipts. Objective labels in all 25 courses are larger, bolder and darker. A live Victory test verifies that stats follow the form displayed during evolution. A complete current accessibility and presentation pass is open. |
-| Save Integrity | Partial. The source suite passed all 22 save-storage cases. Native EditMode and focused PlayMode cover recovery, checkpoint restoration and duplicate reward prevention. The full PlayMode result includes outstanding course and UI cases. |
-| Economy and Rewards | Partial. Campaign and Origin receipts track actual coins, medicine, and recovery. Measure affordability and spending at additional seeds and deeper Origin tiers. |
-| Endless Progression | Partial. An earlier campaign save reached depth seven through seven consecutive gates. Current probes reached depth 52 in separate fights. The prepared depth-21 chain lost at depth 22 with and without medicine. |
-| Performance and Optimization | Partial. The provisional APK is 763,317,211 bytes and includes 50 ASTC 6×6 monster atlas pages. Across 1,202 host Editor scene loads, World Map had the highest median at 2.22 seconds and Battle peaked at 12.11 seconds. Android runtime performance remains open. |
-| Regression Testing | Partial. The final unfiltered EditMode run passed all 4,580 cases. Unfiltered PlayMode had 705 passes, 194 failures and 363 documented skips. The source suite passed five of ten checks. Windows Application Control blocked the other five from running. |
+| World Exploration | Partial. All 25 authored courses have a published inventory. Native tests verify the 19 alternate cache approaches and continuation, the complete Stormforge branch, and checkpoint restoration across ten independent courses. Distinct objectives across every world remain open. |
+| Campaign Progression | Partial. Each starter cleared all 24 chapters on both seed-7 routes. The hunt guidance and four trainer adjustments reduced defeats from 20 to 12. The later Clearpane changes brought Leafkit seed 43 from five defeats to zero. Aquafin seed 109 again cleared without a defeat. More cache-first seeds remain open. |
+| Monster Collection and Evolution | Partial. Save/reload tests cover evolved captures and the Divine guarantee. Three families gain distinct HP, defence, or critical chance bonuses per form, with old accepted battle stats preserved. The Prism drawer displays the preparation needed for its guarantee. Broader family and collection coverage remains open. |
+| Combat and Skills | Partial. The 107-skill audit covers saved bindings and phase audio. Matched Clearpane trials compare eight legal player builds and preserve the existing motion and status behavior in focused PlayMode. Offence led the Clearpane sample. Strategic breadth across more rosters and depths remains open. |
+| UI/UX | Partial. All 25 courses have stronger objective typography. Focused Home, Battle, Codex, and Shop checks cover save-safe navigation and canonical artwork. Victory stats track the displayed form. A complete accessibility and presentation pass remains open. |
+| Save Integrity | Partial. All 22 save-storage cases passed. Native tests verify restored arrivals, real passage entrances, duplicate reward protection, and accepted battles keeping their original stats when form bonuses change. The complete release smoke gate remains open. |
+| Economy and Rewards | Partial. Native proofs cover the Clearpane milestone paying one Field Recovery Kit in both completion orders, with a save-safe Journal preview. Advanced Origin parties earned 715 coins across five Champion wins and spent 360 on medicine. Long-run spending and income across different parties remain open. |
+| Endless Progression | Partial. Native parties reopened at depth 26 after five wins from a prepared 21 and at depth 57 after five wins from 52. Both runs used earned medicine and the normal recovery system. The two starts are separate. Offence was the stronger tested allocation at advanced depth. |
+| Performance and Optimization | Partial. The offline-verified provisional APK is 738,159,974 bytes. Two packed Verdant pages replace nine RGBA32 textures and preserve at least 99.88% opaque coverage on the eleven decoded frames. The exact revision logged 1,183 Windows Editor scene loads. Android startup, frame pacing, and memory remain open. |
+| Regression Testing | Partial. All ten source checks passed on the exact APK revision across Windows and Ubuntu. Unfiltered EditMode passed 4,583/4,584. PlayMode recorded 794 passes, 96 failures, and 363 opt-in skips. Later focused runs passed 34 of the same named failed cases, including the saved arrival and first-battle lesson. A full rerun remains open. |
 | Fun and Enjoyment | Unverified. Requires human playtesting. |
 | Player Engagement and Retention | Unverified. Requires observed player behavior over time. |
 | Compelling Gameplay Loops | Partial. Automated sessions exercise battles, capture, growth, recruitment, and progression transactions. Observe whether players understand the choices and willingly repeat the loop. |
-| Game Theory and Strategic Decision-Making | Partial. Earlier native and mixed parties both cleared the sampled Venomfen fight, with substantial differences in turn count. Dominant strategies and counterplay across the current campaign and Origin remain open. |
+| Game Theory and Strategic Decision-Making | Partial. Clearpane tested eight player builds under matched conditions. Offence won all sampled fights at the recorded party levels. Targeted allowances and form bonuses brought some wins to Balanced, Defence, Status, and Control. Advanced gates and other rosters still need comparable evidence. |
 | Risk and Reward | Partial. Published capture and medicine systems consume finite items and turns. Measure their actual costs and benefits alongside walking, switching, and resting. |
-| Difficulty and Gameplay Balance | Partial. Seed-7 defeat counts improved from 10, 4 and 6 to 7, 5 and 0 for Leafkit, Aquafin and Flampio. A native Twinfold party went from zero wins to three in three trials. More seeds and alternative parties remain open. |
-| Replayability and Content Variety | Partial. Campaign route alternatives, six Origin challenges, and regional objectives exist. Their effect on repeated play remains unverified. |
+| Difficulty and Gameplay Balance | Partial. Seed-7 defeats changed from 10, 4 and 6 to 7, 5 and 0 for Leafkit, Aquafin and Flampio. A native Twinfold party went from zero wins to three in three trials. The matched Clearpane retune produced zero defeats on both full additional journeys. |
+| Replayability and Content Variety | Partial. There are 19 alternate routes, six Origin challenges, and regional objectives. Five late-world optional formation trials quantified the effects of reserve elements without replacing current authored rosters. Repeated human play remains unverified. |
 | Player Motivation and Satisfaction | Unverified. Requires human playtesting. |
-| Progression and Achievement Systems | Partial. Authored objectives, Codex milestones, and Origin milestone payouts have existing coverage. Wider strategic and exploration mastery goals are open. |
+| Progression and Achievement Systems | Partial. The Clearpane Journal explains a new optional goal and its reward. Earning a Glissel capture and a sparring victory in either order persisted exactly one achievement and one Field Recovery Kit independently of the main chapter. |
 | Long-Term Gameplay Sustainability | Unverified. Consecutive advanced Origin progression, long-run economy, and sustained player interest require evidence. |
 
 ## Open issues and beta gates
 
 | Priority | Evidence needed |
 | --- | --- |
-| P0 | Resolve the 96 open PlayMode failures in the latest unfiltered run. The saved Tideglass arrival resumes 246.73 course units from its checkpoint. The remaining cases include course geometry, save and navigation flows, and fixtures targeting retired content. |
+| P0 | Resolve the 96 open PlayMode failures in the latest unfiltered run. The focused follow-up fixed the saved Tideglass arrival. The full suite still needs a rerun on the later source. Remaining cases include course geometry, save and navigation flows, and fixtures targeting retired content. |
 | P0 | Produce the final APK after all mandatory native gates pass. The provisional package passed the offline checks at the revision whose full PlayMode suite reported failures. |
-| P1 | Extend the matched cache-first and hunt-first measurement beyond seed 7. Inspect party preparation in Clearpane, where four of Leafkit's five seed-43 defeats occurred. |
+| P1 | Extend the matched cache-first and hunt-first measurement beyond seed 7. Compare more parties after the mandatory Clearpane retune. |
 | P1 | Extend the player-observable Origin policy to complete campaign journeys and more role builds. The original bot used concealed intent in its defensive estimate. The matched 72-probe Origin repeat used displayed damage and shield absorption and preserved or improved wins at each sampled depth. |
 | P1 | Verify consecutive Origin gates into middle and advanced depths with earned resources. Sample multiple viable parties and compare positive and negative coin flow. |
 | P1 | Inspect all authored courses and critical screen flows for objective readability, navigation, recovery and save continuity. Capture representative portrait views. |
@@ -93,3 +93,22 @@ The failure message, source stack and current authoring data identify the follow
 
 The 363 skips comprise 239 optional world skill captures, 119 optional live cast captures, and five optional preview or graphical-player cases.
 The two unfiltered suites and the provisional package all used revision `f02c7f1e0` in isolated validation scopes. The targeted follow-up commits postdate that package. The newer unfiltered rerun above measures the result at the Verdant atlas revision.
+
+## Follow-up on the exact package results
+
+- The authored arrival repair in `bd8143577` passed all six focused native PlayMode cases. Tideglass resumed at its saved
+  checkpoint. The earlier run landed 246.73 course units away. The same run covered ten independently loaded courses, real
+  mouse and touch passages, interruption, Home continuation, and unsupported checkpoints.
+- The unfiltered Android rollback assertion recorded one IOException. The full Android build-test class passed all 16
+  focused cases on `e63a07088` and repeated the pass in the 31-case Clearpane validation. The full run still has an open
+  intermittent result. The rollback assertion now includes the underlying exception and stack trace if it recurs.
+- The Clearpane change in `f120d13b8` passed all 31 focused native cases and the 1,037-battle asset preflight. Leafkit seed 43
+  went from five defeats to zero. Aquafin seed 109 stayed at zero. Both cleared all 24 campaign chapters. [Measured journeys](gameplay-balance.md#native-clearpane-follow-up)
+- The Clearpane Journal displays the optional Glissel-and-sparring goal and its Field Recovery Kit. Both completion
+  orders earned the kit and achievement once without completing the chapter. Live Journal navigation preserved both save files.
+- All 107 saved skill casts reused the sampled buffers and stayed within the 192 CPU-particle limit, reaching a maximum of
+  41 in the measured PlayMode samples. The host's managed allocation counter failed its positive control. The run
+  verifies buffer identity and particle cleanup. Trainer preview and all three combat tutorial checks also passed in
+  focused PlayMode.
+
+Targeted changes postdate the 738,159,974-byte provisional package. Its unfiltered results remain tied to `d1e74676f`.
