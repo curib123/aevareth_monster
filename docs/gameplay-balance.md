@@ -695,11 +695,15 @@ win paid no second mastery reward. Matched losing trials preserved their previou
 showed the recorded progress and kit reward without changing the save. Receipts are
 `improvement-origin-mastery-lifecycle.xml` and `improvement-origin-journal-and-accepted-shield.xml`.
 
-## Defence specialization across the campaign
+## Defence and Critical specialization across the campaign
 
 After 26 points invested in Defence, each of the next 20 points adds three defence. Further points add one. The bounded bonus
 adds up to 40 defence. The shared Growth card shows the next gain before spending. The authored `GameBalance` values apply to new
 player stats. The native checkpoint test reopened its earlier accepted battle with the exact original player and opponent stats.
+
+After 18 points invested in Critical, each of the next 30 points adds one percentage point of critical chance. Each
+other Critical point adds half a percentage point, and the existing 50% training cap still applies. The shared Growth
+card previews the eligible gain. Accepted battles preserve their original stats, and the enemy uses its own training.
 
 Unity replayed 1,056 battles through `BattleState` with authored teams from Verdant, Clearpane, Twinfold and Eclipse.
 The eight allocations used the same eligible skills for each of the 11 encounters, with two leads and seeds 7, 43 and 109.
@@ -711,7 +715,7 @@ information, used legal moves and brought in a reserve when it needed a replacem
 | --- | ---: | ---: | ---: | ---: |
 | Offence | 66 / 66 | 66 / 66 | 9 | 3.30 |
 | Defence | 61 / 66 | 56 / 66 | 17 | 2.62 |
-| Critical | 52 / 66 | 45 / 66 | 14 | 2.00 |
+| Critical | 57 / 66 | 54 / 66 | 13 | 2.80 |
 | Balanced | 62 / 66 | 58 / 66 | 14 | 2.64 |
 | Support | 60 / 66 | 53 / 66 | 17 | 2.36 |
 | Status | 60 / 66 | 57 / 66 | 15 | 2.50 |
@@ -724,6 +728,11 @@ In the matched before-and-after source runs, Defence rose from 47 to 56 wins at 
 At 75%, the nine extra wins came from Clearpane (two) and Eclipse (seven). Support gained one and Control gained two.
 Each build kept every earlier win at both readiness levels. A separate all-Defence allocation won 54 of 66 at full readiness
 and 47 of 66 at 75%. None of those 132 trials stalled.
+
+The later Critical curve gained five wins at full readiness and ten wins at 75%. One prior Critical win became a loss
+at 75%, against Eclipse trainer 004 with Eclipsedrake leading at seed 7. Every other allocation kept its exact win count.
+On five separate seeds, the same candidate moved Critical from 98 to 99 wins out of 110 at full readiness and from 77 to 84
+at 75%, retaining every prior win. The stronger tested bonus produced the same holdout win counts.
 
 At 50% HP and charges, Offence won 65 of 66. Defence, Balanced and Hybrid each won the same Eclipse Guardian fight
 where Offence lost with Eclipsedrake leading at seed 7. At 35%, Offence won 60 of 66. Balanced won two Eclipse Guardian
@@ -741,7 +750,9 @@ Run the EditMode test `CampaignBalanceTests.MeasureMatchedCampaignTrainingBuilds
 python tools/tests/plot_campaign_build_readiness.py <editmode-results.xml> docs/figures/campaign-build-readiness.png
 ```
 
-The native receipt is `Logs/BetaReadiness-20261202/improvement-defence-specialization-edit.xml`.
+The latest native receipt is `Logs/BetaReadiness-20261202/improvement-critical-specialization-native-edit.xml`.
+The previous native comparison is `improvement-defence-specialization-edit.xml` and the separate five-seed holdout is
+`improvement-critical-specialization-holdout.csv` in the same directory.
 The matched comparison and lower-readiness receipts are `improvement-controlled-role-source.csv`,
 `improvement-fixed-defence-thresholds.csv`, `improvement-final-defence-extremes.csv` and
 `improvement-barely-ready-role-source.csv` in the same directory.
