@@ -1,0 +1,49 @@
+# GodMon gameplay quality and verification
+
+## Evidence at the December 3 starting revision
+
+The starting source revision is `9b1d2093a`. Evidence below names older receipts where applicable. The available historical audits describe the measured methods and results. The original independent 20-category ratings and scoring rubric are unavailable in the checkout, so comparable numeric ratings are unverified. “Partial” means that a specific automated or authored-content result exists and that wider claims remain open.
+
+| Category | Evidence and outstanding coverage |
+| --- | --- |
+| World Exploration | Partial. All 25 authored courses have a published inventory. Nineteen campaign hunts also accept a trail cache. Measure the choices' navigation and rewards in the current build. |
+| Campaign Progression | Partial. Each starter cleared all 24 chapters in the earlier seed-7 recruiting-party audit. Current route and difficulty changes require a fresh comparison. |
+| Monster Collection and Evolution | Partial. The published roster, retained forms, and stage bonuses have source coverage. Family-specific growth benefits and capture effort across a full journey remain open. |
+| Combat and Skills | Partial. The earlier 107-skill audit covers saved references and phase audio. Compare distinct player builds with legal equipment against the current encounter rules. |
+| UI/UX | Partial. Saved course bindings and focused Home, Battle, and Shop flows have native receipts. A complete current accessibility and presentation pass is open. |
+| Save Integrity | Partial. Focused receipts cover recovery, checkpoint restoration and duplicate reward prevention. The current full native suite remains under verification. |
+| Economy and Rewards | Partial. Campaign and Origin receipts track actual coins, medicine, and recovery. Measure affordability and spending at additional seeds and deeper Origin tiers. |
+| Endless Progression | Partial. An earlier campaign save reached depth seven through seven consecutive gates and reopened the save after each gate. Current advanced formations need equivalent chained evidence. |
+| Performance and Optimization | Partial. Prior Editor course-load and memory samples exist. The current ASTC 6×6 import configuration passed preflight. Same-revision package size, visual fidelity, and Android runtime performance remain open. |
+| Regression Testing | Partial. The last complete older EditMode suite recorded 4,483 passes and 78 failures. Current native results and the disposition of each remaining failure are required. |
+| Fun and Enjoyment | Unverified. Requires human playtesting. |
+| Player Engagement and Retention | Unverified. Requires observed player behavior over time. |
+| Compelling Gameplay Loops | Partial. Automated sessions exercise battles, capture, growth, recruitment, and progression transactions. Observe whether players understand the choices and willingly repeat the loop. |
+| Game Theory and Strategic Decision-Making | Partial. Earlier native and mixed parties both cleared the sampled Venomfen fight, with substantial differences in turn count. Dominant strategies and counterplay across the current campaign and Origin remain open. |
+| Risk and Reward | Partial. Published capture and medicine systems consume finite items and turns. Measure their actual costs and benefits alongside walking, switching, and resting. |
+| Difficulty and Gameplay Balance | Partial. Earlier starter and encounter simulations identify preparation-dependent difficulty. Isolate the reported campaign defeat increase using matched seeds and current source. |
+| Replayability and Content Variety | Partial. Campaign route alternatives, six Origin challenges, and regional objectives exist. Their effect on repeated play remains unverified. |
+| Player Motivation and Satisfaction | Unverified. Requires human playtesting. |
+| Progression and Achievement Systems | Partial. Authored objectives, Codex milestones, and Origin milestone payouts have existing coverage. Wider strategic and exploration mastery goals are open. |
+| Long-Term Gameplay Sustainability | Unverified. Consecutive advanced Origin progression, long-run economy, and sustained player interest require evidence. |
+
+## Open issues and beta gates
+
+| Priority | Evidence needed |
+| --- | --- |
+| P0 | Close the complete current EditMode and PlayMode runs. Reproduce each failure and establish whether a current gameplay contract or its fixture needs repair. |
+| P0 | Produce an offline-verified Android APK from the final tested revision. Record exact bytes, source revision, archive integrity, signature and alignment. |
+| P1 | Compare cache-first and hunt-first progression with matching starter seeds and track losses, opposing teams, party level gaps, consumables, and recovery. |
+| P1 | Verify consecutive Origin gates into middle and advanced depths with earned resources. Sample multiple viable parties and compare positive and negative coin flow. |
+| P1 | Inspect all authored courses and critical screen flows for objective readability, navigation, recovery and save continuity. Capture representative portrait views. |
+| P2 | Expand outcome-based collection, exploration, and combat mastery rewards through the existing progression and reward owners. |
+
+## Verification log
+
+| Receipt | Revision | Result |
+| --- | --- | --- |
+| `Logs/BetaReadiness-20261202/improvement-baseline-source.log` | `9b1d2093a` | 4/10 source checks passed. The Java picker, skill catalog, campaign assets and asset preflights passed. Windows Application Control blocked execution of six .NET assemblies. The asset check covered 24 chapter curves, 1,037 battles, 754 ordinary Wilds and 754 trainer members. |
+| `Logs/BetaReadiness-20261202/edit-retreat-full.xml` | `1bbcfa47b` | Historical full Direct3D 11 EditMode run. 4,483 passed and 78 failed. |
+| `Logs/BetaReadiness-20261202/apk-retreat-verification/verified-apk.json` | `d264847ae` | Historical isolated ARM64 APK, 805,224,235 bytes. Archive integrity, signing, and 16 KiB alignment passed. |
+
+See [beta readiness](../BETA_READINESS.md), [gameplay measurements](gameplay-balance.md), [exploration pacing](exploration-pacing-audit.md), and [exploration inventory](exploration-inventory.md) for earlier methods and data. Human playtesting and physical-device testing are separate release gates.

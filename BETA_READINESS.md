@@ -9,6 +9,7 @@ ten-world audits (16 to 20 November) and no longer describe the build.
 Physical device validation is deferred. The device-independent gate requires complete passing native regression, measured
 campaign and Origin progression, a manual gameplay pass where supported, and an offline-verified APK from the same candidate.
 The evidence below records the revision and environment for each check.
+The [gameplay quality scorecard](docs/gameplay-quality.md) tracks the 20 assessment areas and their remaining evidence gates.
 
 ## What the build holds
 
