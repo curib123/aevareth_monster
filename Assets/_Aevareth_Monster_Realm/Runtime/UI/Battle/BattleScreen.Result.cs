@@ -33,7 +33,7 @@ namespace Aevareth.UI
         [Header("Victory progression")]
         [SerializeField, Range(.5f, 1f), Tooltip("Scale the switching fighter's artwork grows from.")] private float _resultSwitchScale = .9f;
         private MonsterDefinition _resultDisplayedMonster;
-        private int _resultAnimatedStatsLevel;
+        private int _resultAnimatedStatsLevel, _resultAnimatedStatsStage;
         private Color _resultNameColor = Color.white;
 
         private void ShowResultPanel()
@@ -204,13 +204,14 @@ namespace Aevareth.UI
             _resultDescription.gameObject.SetActive(!string.IsNullOrEmpty(message));
         }
 
-        private void RefreshResultStats(int? animatedLevel = null)
+        private void RefreshResultStats(int? animatedLevel = null, int? animatedStage = null)
         {
             var monster = _resultDisplayedMonster != null ? _resultDisplayedMonster : _playerMonster;
             if (_world == null || monster == null) return;
             var progress = _world.Progress;
             int level = animatedLevel ?? progress.GetMonsterLevel(monster.Id);
-            MonsterStats stats = MonsterStats.For(monster, level, progress.GetAllocation(monster.Id), progress.GetMonsterStage(monster, level));
+            int stage = animatedStage ?? progress.GetMonsterStage(monster, level);
+            MonsterStats stats = MonsterStats.For(monster, level, progress.GetAllocation(monster.Id), stage);
             int points = progress.GetFreeStatPoints(monster, level);
             string[] values = { stats.Offence.ToString(), stats.Defence.ToString(), stats.MaxHp.ToString(),
                 (stats.CriticalChance * 100f).ToString("0.#") + "%" };
@@ -237,7 +238,7 @@ namespace Aevareth.UI
 
         private void CaptureResultMotion()
         {
-            _resultAnimatedStatsLevel = 0;
+            _resultAnimatedStatsLevel = _resultAnimatedStatsStage = 0;
             if (_resultMonsterArt != null) { _resultPortraitColor = _resultMonsterArt.color; _resultPortraitScale = _resultMonsterArt.rectTransform.localScale; }
             if (_resultEvolutionArt != null) { _resultEvolutionColor = _resultEvolutionArt.color; _resultEvolutionScale = _resultEvolutionArt.rectTransform.localScale; }
             if (_resultCurrentLevel != null) _resultLevelScale = _resultCurrentLevel.rectTransform.localScale;
@@ -271,6 +272,7 @@ namespace Aevareth.UI
             }
             int index = _progressionController.CurrentIndex;
             int level = _progressionController.DisplayedLevel;
+            int stage = _progressionController.DisplayedStage;
             if (_world != null && index >= 0 && index < _world.LastBattleProgression.Count)
             {
                 string id = _world.LastBattleProgression[index].MonsterId;
@@ -283,10 +285,12 @@ namespace Aevareth.UI
                             changed = true;
                             break;
                         }
-                if (_resultDisplayedMonster != null && _resultDisplayedMonster.Id == id && (changed || _resultAnimatedStatsLevel != level))
+                if (_resultDisplayedMonster != null && _resultDisplayedMonster.Id == id &&
+                    (changed || _resultAnimatedStatsLevel != level || _resultAnimatedStatsStage != stage))
                 {
-                    RefreshResultStats(level);
+                    RefreshResultStats(level, stage);
                     _resultAnimatedStatsLevel = level;
+                    _resultAnimatedStatsStage = stage;
                 }
             }
             if (!string.IsNullOrEmpty(_progressionController.DisplayedFormName))
