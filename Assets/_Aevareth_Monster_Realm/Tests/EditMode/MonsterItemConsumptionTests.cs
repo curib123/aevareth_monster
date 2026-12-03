@@ -115,6 +115,10 @@ namespace Aevareth.Tests.EditMode
             Assert.That(receipt.Evolutions.Single().Stage, Is.EqualTo(2));
             Assert.That(receipt.EarnedExperience, Is.Zero);
             Assert.That(receipt.PointsEarned, Is.Zero);
+            Assert.That(_hero.GetFamilyEvolutionBonus(2).HpPercent, Is.EqualTo(4));
+            int secondFormHp = stats.MaxHp + (stats.MaxHp * 4 + 50) / 100;
+            Assert.That(reopened.Progress.GetMonsterStats(_hero).MaxHp, Is.EqualTo(secondFormHp));
+            Assert.That(receipt.AfterStats.MaxHp, Is.EqualTo(secondFormHp));
             Assert.That(Use(reopened, Berry, "final-form"), Is.False);
             Assert.That(reopened.TryCompleteEvolution(HeroId, 2), Is.True, reopened.LastError);
             Assert.That(Use(reopened, Berry, "final-form"), Is.True, reopened.LastError);
@@ -124,7 +128,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(final.Progress.GetMonsterStage(_hero), Is.EqualTo(3));
             var evolvedStats = final.Progress.GetMonsterStats(_hero);
             Assert.That(evolvedStats, Is.EqualTo(MonsterStats.For(_hero, MonsterGrowth.MaxLevel, stage: 3)));
-            Assert.That(evolvedStats.MaxHp, Is.EqualTo(stats.MaxHp));
+            Assert.That(_hero.GetFamilyEvolutionBonus(3).HpPercent, Is.EqualTo(8));
+            Assert.That(evolvedStats.MaxHp, Is.EqualTo(stats.MaxHp + (stats.MaxHp * 8 + 50) / 100));
             Assert.That(evolvedStats.CriticalChance, Is.EqualTo(stats.CriticalChance));
             Assert.That(evolvedStats.Offence, Is.GreaterThan(stats.Offence));
             Assert.That(evolvedStats.Defence, Is.GreaterThan(stats.Defence));
