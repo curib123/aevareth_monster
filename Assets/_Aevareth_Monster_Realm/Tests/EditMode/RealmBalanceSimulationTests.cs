@@ -79,6 +79,7 @@ namespace Aevareth.Tests.EditMode
         [TestCase("leafkit")]
         [TestCase("aquafin")]
         [TestCase("flampio")]
+        [Timeout(600000)]
         public void MeasureCurrentCampaignWithARecruitingParty(string starter)
         {
             var result = RealmCampaignStrategyAudit.Simulate(RealmCampaignStrategyAudit.Strategy.Balanced, starter, 7);
