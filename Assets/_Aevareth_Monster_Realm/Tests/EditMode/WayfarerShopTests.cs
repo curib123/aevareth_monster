@@ -13,6 +13,35 @@ namespace Aevareth.Tests.EditMode
     public sealed class WayfarerShopTests
     {
         [Test]
+        public void RecoveryKitPurchasesAndRestoresOneCompanionExactlyOnce()
+        {
+            string folder = Path.Combine(Path.GetTempPath(), "wayfarer-kit-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(folder);
+            string path = Path.Combine(folder, "world.json");
+            File.WriteAllText(path, "{\"version\":" + WorldSession.CurrentSaveVersion +
+                ",\"coins\":200,\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":0}]," +
+                "\"skillUses\":[{\"monsterId\":\"leafkit\",\"skillId\":\"grass-leaf-dart\",\"spent\":3}]}");
+            var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
+                "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
+            try
+            {
+                var world = new WorldSession(path);
+                var catalog = CommerceCatalog.Load();
+                var kit = catalog.FindItem(ItemIds.FieldRecoveryKit);
+                Assert.That(kit.IsFieldOnly, Is.True);
+                Assert.That(world.TryPurchaseItem(catalog, kit.Id, 1, "buy-kit"), Is.True, world.LastError);
+                Assert.That(world.TryPurchaseItem(catalog, kit.Id, 1, "buy-kit"), Is.True);
+                Assert.That(world.Progress.Coins, Is.EqualTo(20));
+                Assert.That(world.TryUseInventoryItem(catalog, kit.Id, monster.Id, monster.Id, new[] { monster }, "use-kit"), Is.True, world.LastError);
+                Assert.That(world.TryUseInventoryItem(catalog, kit.Id, monster.Id, monster.Id, new[] { monster }, "use-kit"), Is.True);
+                var reopened = new WorldSession(path);
+                Assert.That(reopened.Progress.NeedsRecovery(monster), Is.False);
+                Assert.That(reopened.Progress.GetItemCount(kit.Id), Is.Zero);
+            }
+            finally { Directory.Delete(folder, true); }
+        }
+
+        [Test]
         public void SavedShopUsesDedicatedModalAndKeepsInventorySheetSeparate()
         {
             var shell = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/UI/CommerceShell.prefab");

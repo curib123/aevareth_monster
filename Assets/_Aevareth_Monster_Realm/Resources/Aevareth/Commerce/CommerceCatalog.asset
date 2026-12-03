@@ -288,6 +288,17 @@ MonoBehaviour:
     Icon: {fileID: 21300000, guid: 0fd0ab3fb8eab5349b79d2f4455c5912, type: 3}
     IsPrism: 0
     PrismElement: 0
+  - Id: field-recovery-kit
+    DisplayName: Field Recovery Kit
+    Description: Revive one companion and fully restore its HP and skill uses outside battle.
+    Price: 180
+    PriceCurrency: 0
+    Effect: 12
+    Percent: 100
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 85acc403ab10b0f4293f5836807e9150, type: 3}
+    IsPrism: 0
+    PrismElement: 0
   - Id: learn-skill-item
     DisplayName: Skill Memory Tome
     Description: Learn or equip one unlocked skill from a companion's Skills tab.

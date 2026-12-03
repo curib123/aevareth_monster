@@ -86,7 +86,7 @@ namespace Aevareth.Adventure
             if(item?.Effect==ItemEffect.LearnSkill) return "Use this item from the companion's Skills tab.";
             if(item?.Effect==ItemEffect.DrawTicket) return "Redeem this ticket at the Wayfarer Draw Hub.";
             if(IsMonsterItem(item?.Id)) return MonsterItemUseError(item,monsterId,starterId,monsters);
-            if(item==null || !item.IsValid || item.Effect!=ItemEffect.Heal&&item.Effect!=ItemEffect.Revive&&item.Effect!=ItemEffect.RestoreSkills) return "Use this item during battle.";
+            if(item==null || !item.IsValid || item.Effect!=ItemEffect.Heal&&item.Effect!=ItemEffect.Revive&&item.Effect!=ItemEffect.RestoreSkills&&item.Effect!=ItemEffect.FullRecovery) return "Use this item during battle.";
             if(Progress.GetItemCount(item.Id)<=0) return "No items remaining.";
             if(IsTravelling || Encounter!=null || HasPendingItemBattle) return "Finish the current journey action first.";
             MonsterDefinition target=OwnedCommerceMonster(monsterId,starterId,monsters);
@@ -97,6 +97,8 @@ namespace Aevareth.Adventure
         private string InventoryHealthUseError(ItemDefinition item, MonsterDefinition target, WorldProgress progress)
         {
             int hp=progress.GetMonsterHp(target);
+            if (item.Effect == ItemEffect.FullRecovery)
+                return progress.NeedsRecovery(target) ? string.Empty : "This companion is already fully recovered.";
             if(item.Effect==ItemEffect.Revive) return hp>0?"This monster has not fainted.":string.Empty;
             if(item.Effect==ItemEffect.RestoreSkills)
                 return hp<=0?"Revive this monster before restoring its skills.":HasFullSkillUses(target, progress)?"All of this monster's skills already have full uses.":string.Empty;
@@ -119,7 +121,12 @@ namespace Aevareth.Adventure
             error = InventoryHealthUseError(item, monster, updated);
             if (error.Length > 0) return CommerceFail(error);
             int maximum=updated.GetMonsterStats(monster).MaxHp;
-            if(item.Effect==ItemEffect.RestoreSkills)
+            if (item.Effect == ItemEffect.FullRecovery)
+            {
+                updated.SetMonsterHp(monsterId, maximum);
+                updated.RestoreSkillUses(monsterId);
+            }
+            else if(item.Effect==ItemEffect.RestoreSkills)
             {
                 foreach(var skill in updated.GetEquippedSkills(monster)) if(skill!=null)
                     updated.SetSkillSpent(monsterId,skill,Math.Max(0,skill.MaxUses-updated.GetSkillUses(monsterId,skill)-item.SkillUsesRestored(skill)));

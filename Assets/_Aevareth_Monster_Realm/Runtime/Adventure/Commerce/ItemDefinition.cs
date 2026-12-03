@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Aevareth.Adventure
 {
-    public enum ItemEffect { Heal, Capture, Empower, Weaken, Revive, RestoreSkills, Cleanse, Shield, LearnSkill, MonsterExperience, ResetTraining, DrawTicket }
+    public enum ItemEffect { Heal, Capture, Empower, Weaken, Revive, RestoreSkills, Cleanse, Shield, LearnSkill, MonsterExperience, ResetTraining, DrawTicket, FullRecovery }
 
     public static class ItemIds
     {
@@ -35,6 +35,7 @@ namespace Aevareth.Adventure
         public const string SkillRenewalTonic = "skill-renewal-tonic";
         public const string SupremeVitalDraught = "supreme-vital-draught";
         public const string PurifyingDraught = "purifying-draught";
+        public const string FieldRecoveryKit = "field-recovery-kit";
         public const string AegisTonic = "aegis-tonic";
         public const string AegisElixir = "aegis-elixir";
         public const string LearnSkillItem = "learn-skill-item";
@@ -57,10 +58,11 @@ namespace Aevareth.Adventure
 
         /// <summary>Items that act on one equipped companion (as opposed to the enemy or a capture attempt).</summary>
         public bool TargetsCompanion => Effect == ItemEffect.Heal || Effect == ItemEffect.Empower ||
-            Effect == ItemEffect.Revive || Effect == ItemEffect.RestoreSkills || Effect == ItemEffect.Cleanse || Effect == ItemEffect.Shield;
+            Effect == ItemEffect.Revive || Effect == ItemEffect.RestoreSkills || Effect == ItemEffect.Cleanse || Effect == ItemEffect.Shield ||
+            Effect == ItemEffect.FullRecovery;
 
         public bool IsFieldOnly => Effect == ItemEffect.LearnSkill || Effect == ItemEffect.MonsterExperience ||
-            Effect == ItemEffect.ResetTraining || Effect == ItemEffect.DrawTicket;
+            Effect == ItemEffect.ResetTraining || Effect == ItemEffect.DrawTicket || Effect == ItemEffect.FullRecovery;
 
         public string UsageDescription => Effect == ItemEffect.MonsterExperience
             ? $"Grants {Percent}% of this companion's current level EXP span, up to level 100." : Description;
@@ -81,6 +83,8 @@ namespace Aevareth.Adventure
             (Effect != ItemEffect.LearnSkill || Percent == 1 && DurationTurns == 0) &&
             ((Id == ItemIds.TrainingResetSeed) == (Effect == ItemEffect.ResetTraining)) &&
             ((Id == WayfarerDrawCatalog.DrawTicketId) == (Effect == ItemEffect.DrawTicket)) &&
+            ((Id == ItemIds.FieldRecoveryKit) == (Effect == ItemEffect.FullRecovery)) &&
+            (Effect != ItemEffect.FullRecovery || Percent == 100) &&
             ((Id == ItemIds.GrowthBerry || Id == ItemIds.SpiritFruit || Id == ItemIds.ElderNectar || Id == ItemIds.AstralFeast) ==
                 (Effect == ItemEffect.MonsterExperience)) &&
             !ItemIds.IsRetiredEvolutionRelic(Id) &&

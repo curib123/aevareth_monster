@@ -45,7 +45,8 @@ namespace Aevareth.UI
         private readonly List<MonsterArtworkSlot> _monsterItemArtSlots = new List<MonsterArtworkSlot>();
         private MonsterDefinition _monsterItemTarget;
         private bool HasCompanionItemTargets => _item != null && (WorldSession.IsMonsterItem(_item.Id) ||
-            _item.Effect == ItemEffect.Heal || _item.Effect == ItemEffect.Revive || _item.Effect == ItemEffect.RestoreSkills);
+            _item.Effect == ItemEffect.Heal || _item.Effect == ItemEffect.Revive || _item.Effect == ItemEffect.RestoreSkills ||
+            _item.Effect == ItemEffect.FullRecovery);
 
         private void LayoutInventoryProducts()
         {
@@ -159,6 +160,7 @@ namespace Aevareth.UI
         {
             if (_item.Effect == ItemEffect.Heal || _item.Effect == ItemEffect.Revive) return "+" + _item.Percent + "% HP";
             if (_item.Effect == ItemEffect.RestoreSkills) return "Restore skill charges";
+            if (_item.Effect == ItemEffect.FullRecovery) return "Restore HP and skill charges";
             int stage = _session.GetMonsterItemEvolutionStage(_item, companion);
             if (stage > 0) return "Evolve to " + companion.GetFormName(stage);
             int gain = _session.GetMonsterItemExperience(_item, companion);
