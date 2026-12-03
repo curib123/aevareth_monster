@@ -25,7 +25,8 @@ def check() -> None:
         raise ValueError("Authored monster atlas batches differ from the batch manifest")
     all_guids: set[str] = set()
     atlas_guids: set[str] = set()
-    for path in files:
+    atlases = sorted(ATLAS_DIR.glob("*.spriteatlas"))
+    for path in atlases:
         source = path.read_text(encoding="utf-8")
         metadata = Path(str(path) + ".meta").read_text(encoding="utf-8")
         atlas_guid = re.findall(r"^guid: ([0-9a-f]{32})$", metadata, re.MULTILINE)
@@ -37,7 +38,7 @@ def check() -> None:
         android = source.split("m_BuildTarget: Android", 1)[1].split("    packingSettings:", 1)[0]
         expected = {
             "m_MaxTextureSize": "4096",
-            "m_TextureFormat": "49",  # Unity TextureImporterFormat.ASTC_5x5
+            "m_TextureFormat": "50",  # Unity TextureImporterFormat.ASTC_6x6
             "m_TextureCompression": "1",
             "m_CompressionQuality": "100",
             "m_CrunchedCompression": "0",
@@ -50,6 +51,8 @@ def check() -> None:
             raise ValueError(f"{path}: changed sprite packing contract")
         if "m_MasterAtlas: {fileID: 0}" not in source:
             raise ValueError(f"{path}: unexpected variant master")
+        if path.stem not in expected_batches:
+            continue
         parts = source.split("    packables:\n", 1)
         if len(parts) != 2:
             raise ValueError(f"{path}: no serialized packables")
@@ -89,7 +92,7 @@ def check() -> None:
         if all_guids.intersection(ids):
             raise ValueError(f"{path}: monster duplicated between atlas batches")
         all_guids.update(ids)
-    print(f"PASS: {len(files)} Android ASTC 5x5 monster atlases, {len(all_guids)} unique canonical sprites, valid atlas GUIDs.")
+    print(f"PASS: {len(atlases)} Android ASTC 6x6 monster atlases, {len(all_guids)} unique canonical sprites, valid atlas GUIDs.")
 
 
 if __name__ == "__main__":

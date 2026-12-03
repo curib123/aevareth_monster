@@ -223,7 +223,7 @@ namespace Aevareth.Editor
                 platform.textureCompression = TextureImporterCompression.CompressedHQ; platform.compressionQuality = 100;
                 atlas.SetPlatformSettings(platform); atlas.SetIncludeInBuild(true);
                 var android = atlas.GetPlatformSettings("Android"); android.name = "Android";
-                android.overridden = true; android.maxTextureSize = 4096; android.format = TextureImporterFormat.ASTC_4x4;
+                android.overridden = true; android.maxTextureSize = 4096; android.format = TextureImporterFormat.ASTC_6x6;
                 android.compressionQuality = 100; atlas.SetPlatformSettings(android);
                 AssetDatabase.CreateAsset(atlas, path); created.Add(path);
                 var importer = AssetImporter.GetAtPath(path); importer.userData = AtlasOwner;
