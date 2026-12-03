@@ -106,8 +106,8 @@ Crown in 17 of 18 attempts and spent no coins in the shop.
 ## Remaining verification
 
 1. **Late course gameplay.** Six expansion trails meet the population curve, with saved ground and boundary verification.
-   Their new routes still need physical input and interaction receipts. Eclipse's earlier expansion already passed traversal,
-   retreat and saved checkpoint verification.
+   Mythveil passed a physical walk, chest tap and Atlas checkpoint reopen. The other five expansion trails still need
+   physical interaction receipts. Eclipse's earlier expansion passed traversal, retreat and saved checkpoint verification.
 2. **Objective variety.** Add route types only after confirming their Guide and encounter sockets. Keep each saved objective ID
    and check both fresh and already-started journeys through the changed sequence.
 3. **Origin pacing.** Measure representative prepared parties beyond depth 21, where the existing scale plateaus. Use the
@@ -134,6 +134,10 @@ including checkpoint ground support, passage tap range, four portrait aspect rat
 Main objective chain. Direct3D 11 captured each arrival, passage and east stop at 540 × 960. The retained map nodes, scene
 object IDs, and map and scene metadata were compared against `c1710a0d`. The native receipts, camera images and comparison
 live in `Logs/BetaContinuation-20261203/optional-trails-*`.
+
+The `mythveil-traversal` PlayMode batch used the existing passage checkpoint, walked more than 12 course units on the native
+motor to the new chest, and opened the normal reward card. The Atlas reopened the chest on the new ground and a second
+collection preserved the saved wallet. The case passed in 58.18 seconds, after Editor and test initialization.
 
 ## Eclipse west capacity preview
 

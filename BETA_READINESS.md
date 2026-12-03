@@ -41,6 +41,9 @@ The evidence below records the revision and environment for each check.
   The saved course, boundary, objective and campaign checks passed 73/73, and 18 portrait camera captures show the arrival,
   retained passage and new east boundary in each course. All 355 prior map locations and 6,258 scene object IDs were retained.
   The source audit passed 1,037 authored battles. [Measured course pacing](docs/exploration-pacing-audit.md)
+- Mythveil passed a native PlayMode journey from the old passage to the new chest using the platformer motor and the normal tap
+  control. The Atlas reopened the grounded chest checkpoint, and a repeat collection left the reward total intact. See
+  `Logs/BetaContinuation-20261203/mythveil-traversal/`.
 - Unity reran the November 30 failure list by exact name on `ba64b6b5`. Of the 302 names still present, 226 passed and 76
   failed, with zero skips or inconclusives. The other 113 names were absent from this selection. The
   [reproduced failure list](docs/reproduced-editmode-failures-20261203.txt) and the XML and failure messages in
@@ -123,7 +126,7 @@ frame rate and idle course samples, so these are host Editor measurements. Raw d
 | --- | --- | --- |
 | P0 | Device-independent regression | The latest complete unfiltered EditMode suite still has 78 failures. Editor authoring and stale fixtures account for multiple groups and need separate verification. Candidate-wide PlayMode also needs evidence |
 | P1 | Continuous progression and manual pacing | Aquafin and Flampio cleared all 24 chapters and reopened their Origin arrival. Aquafin then defeated seven consecutive Origin Champions and reopened depth seven. The Leafkit simulation stopped at Venomfen trainer 002. Later consecutive Origin tiers and a human pacing pass remain open. [Chained campaign results](docs/gameplay-balance.md#chained-campaign-attempts) |
-| P1 | Late course gameplay | The six expansions meet the saved population curves and passed native binding, boundary and camera checks. Physical traversal and interactions in the new sections need PlayMode receipts. [Exploration pacing audit](docs/exploration-pacing-audit.md) |
+| P1 | Late course gameplay | The six expansions meet the saved population curves and passed native binding, boundary and camera checks. Mythveil passed the physical chest and Atlas checkpoint check. The other five new trails still need physical interaction receipts. [Exploration pacing audit](docs/exploration-pacing-audit.md) |
 
 ## Deferred physical Android validation
 
