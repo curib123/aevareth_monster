@@ -59,7 +59,11 @@ namespace Aevareth.UI
                 _opening = false;
                 _owner.EndPlatformerDiscovery(this);
             }
-            if (_animator != null) _animator.SetBool(Open, true);
+            if (_animator != null)
+            {
+                _animator.SetBool(Open, true);
+                if (AevarethUiPreferences.ReducedMotion) _animator.Play("Opened", 0, 0f);
+            }
             _motion?.SetSettled(true);
             AevarethUiRuntime.PlayCue("sfx_world_treasure_open");
             _owner.ShowPlatformerTreasureDialogue(title, rewards, icons, labels);

@@ -66,19 +66,22 @@ namespace Aevareth.Tests.PlayMode
                 _scene = SceneManager.GetSceneByPath(scenePath);
                 Assert.That(_scene.IsValid() && _scene.isLoaded, Is.True, scenePath);
                 OpenWorld(source);
+                SeedEarnedChestRequirements(source);
                 var points = _view.GetComponentsInChildren<PlatformerStoryPoint>(true);
                 var controls = _view.GetComponentInChildren<PlatformerTouchControls>(true);
                 Assert.That(controls, Is.Not.Null, worldId);
                 var camera = _view.CourseCamera;
                 bool capturedChest = false;
-                foreach (var node in _map.Nodes.Where(node => node.Trigger == NodeTrigger.Treasure))
+                var treasures = _map.Nodes.Where(node => node.Trigger == NodeTrigger.Treasure).ToArray();
+                Assert.That(treasures, Is.Not.Empty, worldId + " must have a current authored treasure.");
+                foreach (var node in treasures)
                 {
                     var point = points.Single(item => item.Matches(worldId, node.Id));
                     var chest = Read<PlatformerTreasureChest>(point, "_chest");
                     var motion = Read<PlatformerDiscoveryMotion>(chest, "_motion");
-                    var artwork = Read<SpriteRenderer>(point, "_tapArtwork");
+                    var artwork = Read<SpriteRenderer>(point, "_tapArtwork") ?? chest.GetComponentInChildren<SpriteRenderer>(true);
                     string context = worldId + "/" + node.Id;
-                    Activate(point, motion);
+                    Activate(point, chest);
                     _body.position = artwork.transform.position + Vector3.right * 10f;
                     Assert.That(point.TryTap(), Is.False, context + " rejects taps outside interaction range.");
                     Assert.That(point.RestoreCheckpoint(), Is.True, context);
@@ -119,13 +122,14 @@ namespace Aevareth.Tests.PlayMode
                     AssertTapReady(controls, point, camera, pointer, context, true);
                     controls.OnPointerUp(pointer);
                     Assert.That(_session.Progress.HasCompleted(worldId, node.Id), Is.True, context + " a deliberate in-range release commits the existing reward transaction.");
-                    Assert.That(point.TryTap(), Is.False, context + " repeated input cannot reopen an active reaction.");
+                    Assert.That(point.TryTap(), Is.False, context + " repeated input cannot reopen a collected chest.");
                     int coins = _session.Progress.Coins;
                     var inventory = _session.Progress.Inventory.ToDictionary(item => item.Key, item => item.Value);
                     var animator = Read<Animator>(chest, "_animator");
                     bool capturedOpening = false;
                     float openingDeadline = Time.realtimeSinceStartup + 4f;
-                    while (motion.IsPlaying && Time.realtimeSinceStartup < openingDeadline)
+                    while (Time.realtimeSinceStartup < openingDeadline &&
+                        (motion != null && motion.IsPlaying || !animator.GetCurrentAnimatorStateInfo(0).IsName("Opened")))
                     {
                         if (!capturedChest && !capturedOpening && animator.GetCurrentAnimatorStateInfo(0).IsName("Opening"))
                         {
@@ -133,7 +137,7 @@ namespace Aevareth.Tests.PlayMode
                         }
                         yield return null;
                     }
-                    Assert.That(motion.IsPlaying, Is.False, context + " opening reaction must complete.");
+                    Assert.That(motion == null || !motion.IsPlaying, Is.True, context + " opening reaction must complete.");
                     float openedDeadline = Time.realtimeSinceStartup + 2f;
                     while (!animator.GetCurrentAnimatorStateInfo(0).IsName("Opened") && Time.realtimeSinceStartup < openedDeadline) yield return null;
                     Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("Opened"), Is.True, context);
@@ -167,9 +171,42 @@ namespace Aevareth.Tests.PlayMode
             OpenWorld(source);
             var treasure = _map.Nodes.First(node => node.Trigger == NodeTrigger.Treasure);
             var point = _view.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(_map.Id, treasure.Id));
-            var motion = Read<PlatformerDiscoveryMotion>(Read<PlatformerTreasureChest>(point, "_chest"), "_motion");
-            Activate(point, motion);
-            motion.CancelReaction();
+            var chest = Read<PlatformerTreasureChest>(point, "_chest");
+            var animator = Read<Animator>(chest, "_animator");
+            Activate(point, chest);
+            AevarethUiPreferences.ReducedMotion = true;
+            AevarethUiPreferences.ReducedFlash = true;
+            Assert.That(point.RestoreCheckpoint(), Is.True);
+            Physics2D.SyncTransforms();
+            Assert.That(point.TryTap(), Is.True);
+            animator.Update(0f);
+            Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("Opened"), Is.True,
+                "The saved chest switches to its final artwork immediately with Reduced Motion.");
+            Assert.That(_session.Progress.HasCompleted(_map.Id, treasure.Id), Is.True);
+            int coins = _session.Progress.Coins;
+            ReloadOwner();
+            animator.Update(0f);
+            Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("Opened"), Is.True);
+            Assert.That(_session.Progress.Coins, Is.EqualTo(coins));
+
+            // The reusable elemental reaction has its own preference path when a prop binds it.
+            var reaction = new GameObject("Discovery reaction preference fixture");
+            reaction.SetActive(false);
+            reaction.transform.SetParent(point.transform, false);
+            var motion = reaction.AddComponent<PlatformerDiscoveryMotion>();
+            Set(motion, "_artwork", reaction.transform);
+            Set(motion, "_eyes", new[] { reaction.AddComponent<SpriteRenderer>() });
+            Set(motion, "_audio", reaction.AddComponent<AudioSource>());
+            var particleObject = new GameObject("Discovery test particles");
+            particleObject.transform.SetParent(reaction.transform, false);
+            var particles = particleObject.AddComponent<ParticleSystem>();
+            var particleSettings = particles.main;
+            particleSettings.playOnAwake = false;
+            Set(motion, "_revealParticles", particles);
+            var cue = Resources.Load<AudioClip>("Aevareth/Audio/Sfx/sfx_world_treasure_open");
+            Assert.That(cue, Is.Not.Null);
+            Set(motion, "_reactionSound", cue);
+            reaction.SetActive(true);
             var artwork = Read<Transform>(motion, "_artwork");
             Vector3 position = artwork.localPosition;
             Quaternion rotation = artwork.localRotation;
@@ -279,8 +316,8 @@ namespace Aevareth.Tests.PlayMode
             // The authored course and canonical reward/monster definitions are real. This fixture
             // isolates their discovery interactions from the separately tested campaign story gates.
             _map.Nodes = new[] { new MapNodeDefinition { Id = "arrival", Trigger = NodeTrigger.None } }
-                .Concat(_map.Nodes.Where(node => node.Trigger == NodeTrigger.Treasure ||
-                    includeReserve && node.PracticeReserve)).ToArray();
+                .Concat(_map.Nodes.Where(node => !node.IsRetired &&
+                    (node.Trigger == NodeTrigger.Treasure && node.StandaloneGameplay || includeReserve && node.PracticeReserve))).ToArray();
             foreach (var node in _map.Nodes)
             {
                 node.PrerequisiteNodeIds = Array.Empty<string>();
@@ -309,12 +346,52 @@ namespace Aevareth.Tests.PlayMode
             _view.Bind(_owner); _view.gameObject.SetActive(true);
         }
 
-        private void Activate(PlatformerStoryPoint point, PlatformerDiscoveryMotion motion)
+        private void Activate(PlatformerStoryPoint point, Component presentation)
         {
-            for (var item = motion.transform; item != _view.transform; item = item.parent) item.gameObject.SetActive(true);
+            for (var item = presentation.transform; item != _view.transform; item = item.parent) item.gameObject.SetActive(true);
             for (var item = point.transform; item != _view.transform; item = item.parent) item.gameObject.SetActive(true);
             point.enabled = true;
             point.BindOwner(_owner);
+        }
+
+        private void SeedEarnedChestRequirements(MapDefinition source)
+        {
+            var guarded = _map.Nodes.Where(node => node.Trigger == NodeTrigger.Treasure &&
+                node.GameplayRequirements.All.Length > 0).ToArray();
+            if (guarded.Length == 0) return;
+            foreach (var chest in guarded)
+                Assert.That(_session.CanReachPlatformerLocation(_map, chest, out _), Is.False, chest.Id);
+            var requirements = guarded.SelectMany(node => node.GameplayRequirements.All).ToArray();
+            var wildCount = requirements.Where(clause => clause.Kind == ScenarioConditionKind.DistinctWildEncountersAtLeast)
+                .Select(clause => clause.Amount).DefaultIfEmpty().Max();
+            var wilds = source.Nodes.Where(node => node.StandaloneGameplay && node.Trigger == NodeTrigger.Wild &&
+                !node.IsRetired && !node.RequiresCapture).Take(wildCount).ToArray();
+            Assert.That(wilds, Has.Length.EqualTo(wildCount));
+            var progress = _session.Progress;
+            var recordBattle = typeof(WorldProgress).GetMethod("RecordGameplayBattle", Private);
+            foreach (var wild in wilds)
+            {
+                var species = wild.FixedMonster ?? wild.WildPool.FirstOrDefault() ?? source.EncounterPool.First();
+                recordBattle.Invoke(progress, new object[] { source.Id, wild.Id, species.Id, true, false });
+            }
+            Assert.That(progress.DistinctGameplayWildEncounters(source.Id), Is.EqualTo(wildCount));
+            foreach (var requirement in requirements.Where(clause => clause.Kind == ScenarioConditionKind.DefeatedEncounter))
+            {
+                Assert.That(source.Nodes.Any(node => node.Id == requirement.Key &&
+                    (node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Boss)), Is.True, requirement.Key);
+                typeof(WorldProgress).GetMethod("RecordGameplayEncounterVictory", Private)
+                    .Invoke(progress, new object[] { source.Id, requirement.Key });
+            }
+            foreach (var requirement in requirements.Where(clause => clause.Kind == ScenarioConditionKind.GameplayObjectiveCompleted))
+            {
+                var story = RealmAdventureCatalog.Load().WorldStories.Single(item => item.WorldId == source.Id);
+                Assert.That(story.GameplayObjectives.Any(objective => objective.Id == requirement.Key), Is.True, requirement.Key);
+                typeof(WorldProgress).GetMethod("RecordGameplayObjective", Private)
+                    .Invoke(progress, new object[] { source.Id, requirement.Key });
+            }
+            Assert.That(_session.Save(), Is.True, _session.LastError);
+            foreach (var chest in guarded)
+                Assert.That(_session.CanReachPlatformerLocation(_map, chest, out string reason), Is.True, chest.Id + ": " + reason);
         }
 
         private void ReloadOwner()
