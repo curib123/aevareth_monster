@@ -12,6 +12,7 @@ using Aevareth.Core;
 using UnityEditor;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 #endif
@@ -325,12 +326,16 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator BothPlayersOpenTheFoxfireChestOnceAndRestoreItsSavedAppearance()
+        public IEnumerator BothPlayersOpenTheSavedVerdantChestOnceAndRestoreItsSavedAppearance()
         {
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
+            const string scenePath = "Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Verdant Reach.unity";
+            const string chestId = "gameplay-chest-001";
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset");
+            var node = map.Nodes.Single(candidate => candidate.Id == chestId);
+            Assert.That(node.RandomTreasureRewards, Is.Not.Null);
             var previousApp = AppRoot.Instance;
-            var appObject = new GameObject("In-memory profile"); appObject.SetActive(false);
+            var appObject = new GameObject("Scoped avatar profile");
+            appObject.SetActive(false);
             var app = appObject.AddComponent<AppRoot>();
             var setInstance = typeof(AppRoot).GetProperty(nameof(AppRoot.Instance)).GetSetMethod(true);
             setInstance.Invoke(null, new object[] { app });
@@ -341,58 +346,68 @@ namespace Aevareth.Tests.PlayMode
                 foreach (string character in new[] { "wanderer", "wayfarer" })
                 {
                     Set(app, "_profile", new JourneyProfile(character));
-                    var session = new WorldSession(); session.SelectMap(map);
+                    var session = new WorldSession();
+                    session.SelectMap(map);
                     Assert.That(session.VisitNode(map, "arrival", 0), Is.EqualTo(NodeVisitResult.Empty));
-                    var ownerObject = new GameObject("In-memory world screen"); ownerObject.SetActive(false);
+                    var ownerObject = new GameObject("Scoped course screen");
+                    ownerObject.SetActive(false);
                     var owner = ownerObject.AddComponent<WorldMapScreen>();
-                    Set(owner, "_session", session); Set(owner, "_currentMap", map);
-                    var course = Object.Instantiate(prefab);
+                    Set(owner, "_session", session);
+                    Set(owner, "_currentMap", map);
+                    yield return SceneManager.LoadSceneAsync(scenePath, LoadSceneMode.Additive);
+                    var scene = SceneManager.GetSceneByPath(scenePath);
+                    AsyncOperation unload;
                     try
                     {
-                        var view = course.GetComponent<PlatformerAdventureView>(); view.Bind(owner);
-                        var avatar = course.GetComponentInChildren<PlatformerAvatar>(true);
-                        var body = avatar.GetComponent<Rigidbody2D>();
-                        var checkpoint = course.transform.Find("Foxfire Chest Checkpoint");
-                        body.position = checkpoint.position;
+                        var view = scene.GetRootGameObjects().SelectMany(root =>
+                            root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                        var point = view.GetComponentsInChildren<PlatformerStoryPoint>(true)
+                            .Single(candidate => candidate.Matches(map.Id, chestId));
+                        var chestField = typeof(PlatformerStoryPoint).GetField("_chest", BindingFlags.Instance | BindingFlags.NonPublic);
+                        var chest = (PlatformerTreasureChest)chestField.GetValue(point);
+                        Assert.That(chest, Is.Not.Null);
+                        var animator = chest.GetComponentInChildren<Animator>(true);
+                        Assert.That(animator, Is.Not.Null);
+                        view.Bind(owner);
+                        view.gameObject.SetActive(true);
+                        var avatar = view.GetComponentInChildren<PlatformerAvatar>(true);
+                        Assert.That(point.RestoreCheckpoint(), Is.True);
                         Physics2D.SyncTransforms();
-                        yield return new WaitForFixedUpdate(); yield return null;
-                        var chest = course.transform.Find("Foxfire Chest");
-                        var animator = chest.GetComponentInChildren<Animator>();
-                        var camera = course.GetComponentInChildren<PlatformerCamera>(true).GetComponent<Camera>();
-                        CaptureCourse(camera, avatar.transform, character, "chest-closed");
-                        var controls = course.GetComponentInChildren<PlatformerTouchControls>(true);
-                        var right = (PlatformerTouchButton)typeof(PlatformerTouchControls).GetField("_right", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(controls);
+                        yield return new WaitForFixedUpdate();
+                        yield return null;
+                        CaptureCourse(view.CourseCamera, avatar.transform, character, "chest-closed");
+                        var controls = view.GetComponentInChildren<PlatformerTouchControls>(true);
+                        var right = (PlatformerTouchButton)typeof(PlatformerTouchControls)
+                            .GetField("_right", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(controls);
                         var pointer = new PointerEventData(events) { pointerId = 41 };
                         right.OnPointerDown(pointer);
                         yield return new WaitForSeconds(.35f);
                         right.OnPointerUp(pointer);
-                        Assert.That(session.Progress.HasCompleted(map.Id, "treasure-hollow"), Is.False,
-                            character + " must be able to walk beside a chest without collecting it.");
-                        body.position = checkpoint.position;
+                        Assert.That(session.Progress.HasCompleted(map.Id, chestId), Is.False,
+                            character + " must be able to walk beside the chest before collecting it.");
+                        Assert.That(point.RestoreCheckpoint(), Is.True);
                         Physics2D.SyncTransforms();
-                        Assert.That(chest.GetComponent<PlatformerStoryPoint>().TryTap(), Is.True,
-                            character + " should open the nearby chest only after a deliberate tap.");
-                        float until = Time.realtimeSinceStartup + 4f;
-                        while (!session.Progress.HasCompleted(map.Id, "treasure-hollow") && Time.realtimeSinceStartup < until) yield return null;
-                        Assert.That(session.Progress.HasCompleted(map.Id, "treasure-hollow"), Is.True);
-                        var rewardTable = map.Nodes.Single(node => node.Id == "treasure-hollow").RandomTreasureRewards;
-                        Assert.That(rewardTable, Is.Not.Null);
-                        Assert.That(session.Progress.Coins, Is.InRange(rewardTable.MinimumCoins, rewardTable.MaximumCoins));
+                        Assert.That(point.TryTap(), Is.True, character);
+                        yield return WaitForState(animator, "Opened", 5f);
+                        Assert.That(session.Progress.HasCompleted(map.Id, chestId), Is.True);
+                        var reward = node.RandomTreasureRewards;
+                        Assert.That(session.Progress.Coins, Is.InRange(reward.MinimumCoins, reward.MaximumCoins));
                         int earnedCoins = session.Progress.Coins;
                         var earnedInventory = session.Progress.Inventory.ToDictionary(item => item.Key, item => item.Value);
-                        Assert.That(earnedInventory.Values.Sum(), Is.EqualTo(rewardTable.ItemRolls));
-                        yield return new WaitForSeconds(.8f);
-                        var chestState = animator.GetCurrentAnimatorStateInfo(0);
-                        Assert.That(chestState.IsName("Opened"), Is.True,
-                            "state=" + chestState.shortNameHash + " open=" + animator.GetBool("Open") + " visible=" + chest.GetComponentInChildren<SpriteRenderer>().isVisible);
-                        course.SetActive(false); course.SetActive(true);
+                        Assert.That(earnedInventory.Values.Sum(), Is.EqualTo(reward.ItemRolls));
+                        view.gameObject.SetActive(false);
+                        view.gameObject.SetActive(true);
                         yield return null;
                         Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("Opened"), Is.True);
                         Assert.That(session.Progress.Coins, Is.EqualTo(earnedCoins));
                         CollectionAssert.AreEquivalent(earnedInventory, session.Progress.Inventory);
                     }
-                    finally { Object.Destroy(course); Object.Destroy(ownerObject); }
-                    yield return null;
+                    finally
+                    {
+                        Object.Destroy(ownerObject);
+                        unload = SceneManager.UnloadSceneAsync(scene);
+                    }
+                    yield return unload;
                 }
             }
             finally { setInstance.Invoke(null, new object[] { previousApp }); Object.Destroy(appObject); Object.Destroy(eventObject); }
