@@ -415,9 +415,10 @@ namespace Aevareth.UI
         private static string GrowthMilestoneSummary(MonsterDefinition monster, int level)
         {
             var balance = GameBalance.Current;
-            int[] levels = { balance.EvolutionTwo, balance.EvolutionThree, balance.TrainingBonusLevelOne, balance.TrainingBonusLevelTwo };
+            int[] levels = { MonsterGrowth.LegacyEvolutionTwo, MonsterGrowth.LegacyEvolutionThree,
+                balance.TrainingBonusLevelOne, balance.TrainingBonusLevelTwo };
             int count = Mathf.Clamp((monster.EvolutionFront?.Length ?? 1) - 1, 0, levels.Length);
-            var text = new StringBuilder("GROWTH MILESTONES\n");
+            var text = new StringBuilder("TRAINING POINTS\n");
             for (int i = 0; i < count; i++)
             {
                 int milestone = levels[i];

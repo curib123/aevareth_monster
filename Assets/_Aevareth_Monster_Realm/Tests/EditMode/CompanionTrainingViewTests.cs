@@ -199,7 +199,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(File.ReadAllText(_path), Is.EqualTo(original));
             Button("TrainingElementFilter").onClick.Invoke();
             Assert.That(_view.GetComponentsInChildren<Button>().Count(button => button.name.StartsWith("TrainSkill_")), Is.EqualTo(progression.Count(skill => skill.Element == MapElement.Grass)));
-            Assert.That(Text("TrainingElementFilterLabel").text, Does.Contain("LAND"));
+            Assert.That(Text("TrainingElementFilterLabel").text, Does.Contain("ELEMENT: GRASS"));
             for (int i = 0; i < Elements.All.Count; i++) Button("TrainingElementFilter").onClick.Invoke();
             Assert.That(_view.GetComponentsInChildren<Button>().Count(button => button.name.StartsWith("TrainSkill_")), Is.EqualTo(progression.Count));
         }

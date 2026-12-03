@@ -56,13 +56,15 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void EvolutionPreviewSummaryIncludesLevelAndEvolutionPoints()
         {
-            int before = MonsterGrowth.ExperienceForLevel(9);
-            int after = MonsterGrowth.ExperienceForLevel(10);
+            int evolutionLevel = GameBalance.Current.EvolutionTwo;
+            int before = MonsterGrowth.ExperienceForLevel(evolutionLevel - 1);
+            int after = MonsterGrowth.ExperienceForLevel(evolutionLevel);
+            int points = MonsterGrowth.PointBudget(evolutionLevel, 2) - MonsterGrowth.PointBudget(evolutionLevel - 1, 2);
             _screen.PreviewBattleGrowth(_monster, before, after, after - before);
             Assert.That(new SerializedObject(_screen).FindProperty("_evolutionCelebration"), Is.Null,
                 "The retired battle evolution layer is replaced by the Victory card's own evolution.");
             Assert.That(_summary.text, Does.Contain("EVOLVED TO STAGE 2"));
-            Assert.That(_summary.text, Does.Contain("+6 stat points earned"));
+            Assert.That(_summary.text, Does.Contain($"+{points} stat point{(points == 1 ? "" : "s")} earned"));
         }
 
         [Test]

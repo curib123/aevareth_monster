@@ -7,6 +7,7 @@ namespace Aevareth.Adventure
     {
         public const int MaxLevel = 100;
         public const int MaxEvolutionStage = 3;
+        internal const int LegacyEvolutionTwo = 10, LegacyEvolutionThree = 20;
         public static int MaxExperience => ExperienceForLevel(MaxLevel);
 
         public static int ClampLevel(int level)
@@ -22,7 +23,8 @@ namespace Aevareth.Adventure
         }
 
         // Save migration and the established stat-point budget retain the earlier earned milestones.
-        internal static int LegacyEvolutionStageForLevel(int level) => level >= 20 ? 3 : level >= 10 ? 2 : 1;
+        internal static int LegacyEvolutionStageForLevel(int level) =>
+            level >= LegacyEvolutionThree ? 3 : level >= LegacyEvolutionTwo ? 2 : 1;
 
         public static int PointBudget(int level, int stageCount = 5)
         {
