@@ -50,6 +50,37 @@ def team(node):
         r"^    - Monster: \{fileID: 11400000, guid: (\w+), type: 2\}\n      Level: (\d+)\n      Stage: (\d+)", node, re.M)]
 
 
+def check_trail_choices(world, story, entries):
+    """Validate saved hunt-or-cache proofs and their distinct, active map sites."""
+    require(scalar(story, "WorldId", 2) == world, f"Wrong story world for {world}")
+    objectives = re.search(r"^  GameplayObjectives:\n(.*?)(?=^  [A-Za-z_]\w*:|\Z)", story, re.M | re.S)
+    require(objectives is not None, f"Missing gameplay objectives for {world}")
+    by_id = {node_id(node): node for node in entries}
+    caches = set()
+    for objective in re.findall(r"^  - Id: .*?(?=^  - Id: |\Z)", objectives.group(1), re.M | re.S):
+        if number(objective, "Kind") != 0:
+            continue
+        any_clauses = re.search(r"^      Any:\n(.*?)(?=^      None:)", objective, re.M | re.S)
+        if any_clauses is None:
+            continue
+        alternatives = re.findall(r"^      - Kind: (\d+)\n        Key: ([^\n]+)", any_clauses.group(1), re.M)
+        kinds = [int(kind) for kind, _ in alternatives]
+        if 21 not in kinds or 18 not in kinds:
+            continue
+        label = f"{world}/{node_id(objective)}"
+        require(kinds == [21, 18], f"Expected the Wild encounter before the cache in {label}")
+        require(scalar(objective, "All", 6) == "[]", f"The trail choice also contains a mandatory clause in {label}")
+        (_, wild), (_, cache) = alternatives
+        for site, trigger in ((wild, 3), (cache, 5)):
+            node = by_id.get(site)
+            require(node is not None and number(node, "Trigger") == trigger and not number(node, "IsRetired"),
+                    f"Invalid trail choice site {site} in {label}")
+        require(not number(by_id[wild], "RequiresCapture"), f"The hunt unexpectedly requires a capture in {label}")
+        require(cache not in caches, f"Trail cache {cache} is reused in {world}")
+        caches.add(cache)
+    return len(caches)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", help="Git commit before the balance change; enables exact preservation checks")
@@ -132,7 +163,7 @@ def main():
 
     catalog = (assets / "Resources/Aevareth/Adventure/RealmAdventureCatalog.asset").read_text()
     world_refs = re.search(r"^  Worlds:\n((?:  -[^\n]*\n)*)", catalog, re.M).group(1)
-    checked = wilds = members = campaigns = 0
+    checked = wilds = members = campaigns = choice_worlds = trail_choices = 0
     for chapter, world_guid in enumerate(re.findall(r"guid: (\w+)", world_refs), 1):
         path = by_guid[world_guid]
         text = path.read_text()
@@ -141,6 +172,10 @@ def main():
         campaigns += 1
         boss = 12 + math.floor(88 * (chapter - 1) / 23 + .5)
         entries = nodes(text)
+        story = assets / "Data/Adventure/WorldStories" / path.name
+        choices = check_trail_choices(path.stem, story.read_text(encoding="utf-8"), entries)
+        choice_worlds += choices > 0
+        trail_choices += choices
         guardian = scalar(text, "GuardianChallengeNodeId", 2)
         guardian_node = next((node for node in entries if node_id(node) == guardian), None)
         require(guardian_node is not None and number(guardian_node, "Trigger") == 4 and
@@ -174,10 +209,12 @@ def main():
                     require(1 <= level <= ceiling, "Trainer member exceeds chapter range: " + label)
                 require(stage == 0 or stage <= eligible_stage(monster_guid, level), "Ineligible trainer form: " + label)
     require(campaigns == 24, "Production catalog must have 24 campaign worlds")
+    require(choice_worlds >= 19, f"Expected trail choices across at least 19 worlds; found {choice_worlds}")
     if args.baseline:
         print(f"PASS: {changed_maps} maps retuned against {args.baseline}; all {node_count} node IDs, {member_count} trainer member identities, GUIDs, routes and unrelated fields preserved.")
         print("PASS: Verdant levels and reserves, excluded challenges and the entire Origin map are preserved.")
     print(f"PASS: 24 campaign curves, {checked} battles, {wilds} ordinary wilds, {members} trainer members, reserved forms, payouts, evolution and Codex balance data.")
+    print(f"PASS: {trail_choices} hunt-or-cache choices across {choice_worlds} worlds.")
 
 
 if __name__ == "__main__":

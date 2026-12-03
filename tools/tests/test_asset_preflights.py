@@ -22,6 +22,7 @@ def load(name, relative):
 icons = load("icon_preflight", "tools/artwork/check_android_ui_icons.py")
 cinematic = load("cinematic_preflight", "tools/vfx/check_cinematic_assets.py")
 atlases = load("atlas_preflight", "tools/artwork/check_android_atlas_compression.py")
+campaign = load("campaign_preflight", "tools/tests/validate_gameplay_assets.py")
 
 
 class AssetPreflightTests(unittest.TestCase):
@@ -41,6 +42,22 @@ class AssetPreflightTests(unittest.TestCase):
     @staticmethod
     def guid(number):
         return f"{number:032x}"
+
+    def test_campaign_trail_choice_requires_a_live_wild_and_treasure(self):
+        header = ("  WorldId: sample\n  GameplayObjectives:\n  - Id: trail-hunt\n    Kind: 0\n"
+                  "    Requirements:\n      All: []\n      Any:\n")
+        wild_proof = "      - Kind: 21\n        Key: habitat\n"
+        cache_proof = "      - Kind: 18\n        Key: cache\n"
+        footer = "      None: []\n"
+        story = header + wild_proof + cache_proof + footer
+        wild = "  - Id: habitat\n    Trigger: 3\n"
+        cache = "  - Id: cache\n    Trigger: 5\n"
+        self.assertEqual(campaign.check_trail_choices("sample", story, [wild, cache]), 1)
+        with self.assertRaisesRegex(AssertionError, "Invalid trail choice site cache"):
+            campaign.check_trail_choices("sample", story, [wild, cache + "    IsRetired: 1\n"])
+        with self.assertRaisesRegex(AssertionError, "before the cache"):
+            reversed_proofs = header + cache_proof + wild_proof + footer
+            campaign.check_trail_choices("sample", reversed_proofs, [wild, cache])
 
     def icon_fixture(self):
         keys = ("land", "electric", "metal")
