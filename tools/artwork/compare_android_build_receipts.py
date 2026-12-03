@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 METRICS = (
@@ -17,6 +19,14 @@ METRICS = (
 
 def mib(n: int) -> str:
     return f"{n / 1048576:,.2f} MiB"
+
+
+def atlas_formats(receipt: dict) -> str:
+    counts = Counter()
+    for asset in receipt.get("generatedMonsterTextureAssets", []):
+        match = re.search(r"ASTC \d+x\d+", asset.get("sourceAssetPath", ""))
+        counts[match.group() if match else "unknown format"] += 1
+    return ", ".join(f"{label}: {count}" for label, count in sorted(counts.items())) or "no atlas page details"
 
 
 def main(before_path: str, after_path: str) -> None:
@@ -34,7 +44,8 @@ def main(before_path: str, after_path: str) -> None:
         saved = first - last
         fraction = 100 * saved / first if first else 0
         print(f"{label:36} {mib(first):>15} {mib(last):>15} {mib(saved):>11} ({fraction:+.1f}%)")
-    print("Numbers are actual build reports, not a guarantee of visual quality or device FPS.")
+    print(f"Before atlas pages ({atlas_formats(before)})")
+    print(f"After atlas pages ({atlas_formats(after)})")
 
 
 if __name__ == "__main__":
