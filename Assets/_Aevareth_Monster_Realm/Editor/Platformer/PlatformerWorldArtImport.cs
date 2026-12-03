@@ -4,8 +4,10 @@ using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.Core;
 using UnityEditor;
+using UnityEditor.U2D;
 using UnityEditor.U2D.Sprites;
 using UnityEngine;
+using UnityEngine.U2D;
 
 namespace Aevareth.Editor
 {
@@ -25,35 +27,59 @@ namespace Aevareth.Editor
         }
         [Serializable] private sealed class ArtLayouts { public WorldLayout[] worlds = Array.Empty<WorldLayout>(); }
 
-        [MenuItem("Tools/Aevareth/Platformer/Compress Selected Verdant Android Sprites")]
-        public static void CompressVerdantAndroidSprites()
+        [MenuItem("Tools/Aevareth/Platformer/Author Verdant Encounter Sprite Atlas")]
+        public static void AuthorVerdantEncounterAtlas()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
                 throw new InvalidOperationException("Use a closed, clean batch Editor with AEVARETH_TEST_SESSION.");
             const string art = "Assets/_Aevareth_Monster_Realm/Art/";
+            const string verdant = art + "Worlds/Platformer/Verdant Reach/";
+            const string path = verdant + "VerdantEncounterSprites.spriteatlas";
             var paths = new[] { "ranger-evidence-slates", "fernbrook-waymarker", "ranger-signal-post", "hollow-witness",
                 "ranger-trial-marker", "willow-refuge", "ranger-camp", "verdant-passage" }
-                .Select(name => art + "Worlds/Platformer/Verdant Reach/" + name + ".png")
-                .Append(art + "UI/Adventure/V2/verdant-platformer-chest.png");
-            int changed = 0;
-            foreach (string path in paths)
+                .Select(name => verdant + name + ".png").Append(art + "UI/Adventure/V2/verdant-platformer-chest.png");
+            var sprites = paths.SelectMany(source =>
             {
-                if (!(AssetImporter.GetAtPath(path) is TextureImporter importer) || importer.textureType != TextureImporterType.Sprite)
-                    throw new InvalidOperationException("The measured Verdant sprite sheet is missing: " + path);
-                var defaults = importer.GetDefaultPlatformTextureSettings();
-                var android = importer.GetPlatformTextureSettings("Android");
-                if (android.overridden && android.format == TextureImporterFormat.ASTC_4x4 &&
-                    android.compressionQuality == 100 && android.maxTextureSize == defaults.maxTextureSize) continue;
-                android.overridden = true;
-                android.maxTextureSize = defaults.maxTextureSize;
-                android.format = TextureImporterFormat.ASTC_4x4;
-                android.compressionQuality = 100;
-                importer.SetPlatformTextureSettings(android);
-                importer.SaveAndReimport();
-                changed++;
+                var frames = AssetDatabase.LoadAllAssetsAtPath(source).OfType<Sprite>().ToArray();
+                if (frames.Length == 0) throw new InvalidOperationException("Missing authored sprites in " + source);
+                return frames;
+            }).Cast<UnityEngine.Object>().ToArray();
+            var atlas = AssetDatabase.LoadAssetAtPath<SpriteAtlas>(path);
+            if (atlas != null)
+            {
+                if (!atlas.GetPackables().SequenceEqual(sprites))
+                    throw new InvalidOperationException("Preserve existing packables in " + path);
             }
-            Debug.Log($"VERDANT_ANDROID_SPRITES: Updated {changed} measured sprite sheets.");
+            else
+            {
+                if (File.Exists(path)) throw new InvalidOperationException("Preserve the existing asset at " + path);
+                atlas = new SpriteAtlas();
+                atlas.Add(sprites);
+                AssetDatabase.CreateAsset(atlas, path);
+            }
+            var packing = atlas.GetPackingSettings();
+            packing.padding = 8;
+            packing.enableRotation = false;
+            packing.enableTightPacking = false;
+            atlas.SetPackingSettings(packing);
+            var texture = atlas.GetTextureSettings();
+            texture.generateMipMaps = true;
+            texture.readable = false;
+            texture.filterMode = FilterMode.Bilinear;
+            atlas.SetTextureSettings(texture);
+            atlas.SetIncludeInBuild(true);
+            var android = atlas.GetPlatformSettings("Android");
+            android.name = "Android";
+            android.overridden = true;
+            android.maxTextureSize = 4096;
+            android.format = TextureImporterFormat.ASTC_4x4;
+            android.compressionQuality = 100;
+            atlas.SetPlatformSettings(android);
+            EditorUtility.SetDirty(atlas);
+            AssetDatabase.SaveAssetIfDirty(atlas);
+            SpriteAtlasUtility.PackAtlases(new[] { atlas }, EditorUserBuildSettings.activeBuildTarget);
+            Debug.Log($"VERDANT_ENCOUNTER_ATLAS: Bound {sprites.Length} existing sprites.");
         }
 
         public static void ImportSelectedWorld()

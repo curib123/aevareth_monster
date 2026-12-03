@@ -24,23 +24,22 @@ namespace Aevareth.Tests.EditMode
             "stormforge-reach", "frostveil-expanse", "dawnspire-sanctuary", "umbral-hollow", "venomfen-marsh", "astral-reverie" };
 
         [Test]
-        public void MeasuredVerdantSpritesKeepTheirDimensionsAndUseAndroidAstc()
+        public void VerdantEncounterAtlasBindsTheSavedSpriteFrames()
         {
+            const string art = Root + "/Art/";
+            const string verdant = art + "Worlds/Platformer/Verdant Reach/";
             var paths = new[] { "ranger-evidence-slates", "fernbrook-waymarker", "ranger-signal-post", "hollow-witness",
                 "ranger-trial-marker", "willow-refuge", "ranger-camp", "verdant-passage" }
-                .Select(name => Root + "/Art/Worlds/Platformer/Verdant Reach/" + name + ".png")
-                .Append(Root + "/Art/UI/Adventure/V2/verdant-platformer-chest.png");
-            var course = AssetDatabase.GetDependencies(Root + "/Scenes/Platformer/Verdant Reach.unity", true);
-            foreach (string path in paths)
-            {
-                Assert.That(course, Does.Contain(path), path);
-                var importer = AssetImporter.GetAtPath(path) as TextureImporter;
-                Assert.That(importer, Is.Not.Null, path);
-                var android = importer.GetPlatformTextureSettings("Android");
-                Assert.That(android.overridden && android.format == TextureImporterFormat.ASTC_4x4, Is.True, path);
-                Assert.That(android.maxTextureSize, Is.EqualTo(importer.GetDefaultPlatformTextureSettings().maxTextureSize), path);
-                Assert.That(AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>(), Is.Not.Empty, path);
-            }
+                .Select(name => verdant + name + ".png").Append(art + "UI/Adventure/V2/verdant-platformer-chest.png");
+            var sprites = paths.SelectMany(path => AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>()).ToArray();
+            var atlas = AssetDatabase.LoadAssetAtPath<SpriteAtlas>(verdant + "VerdantEncounterSprites.spriteatlas");
+            Assert.That(atlas, Is.Not.Null);
+            Assert.That(atlas.GetPackables(), Is.EquivalentTo(sprites));
+            Assert.That(sprites.All(atlas.CanBindTo), Is.True, "The packer must retain every frame's saved source reference.");
+            Assert.That(atlas.GetTextureSettings().generateMipMaps, Is.True);
+            Assert.That(atlas.GetPlatformSettings("Android").format, Is.EqualTo(TextureImporterFormat.ASTC_4x4));
+            var packing = atlas.GetPackingSettings();
+            Assert.That(packing.enableRotation || packing.enableTightPacking, Is.False);
         }
 
         [Test]
