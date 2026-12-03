@@ -666,3 +666,31 @@ Regenerate the chart from the native receipt:
 ```sh
 python tools/tests/plot_origin_training_chains.py Logs/BetaReadiness-20261202/improvement-origin-distinct-training.xml docs/figures/origin-training-chains.png
 ```
+
+### Equipment and Champion mastery
+
+The four-element Orblet, Auram, Cogwyrm and Leafkit party lost at depth 21 on seed 43 with the default equipment.
+It also lost at depth 52 on seed 109 under both training plans. With offence-heavy training it cleared depths 52
+and 53 on seed 43. The differentiated allocation without prepared equipment lost its first fight at that start.
+
+Equipping unlocked damage, ward, and disruption skills changed the result while keeping the same four families,
+levels, differentiated point allocations, enemy seeds, medicine rule, and simulated free recovery.
+
+| Prepared start and seed | Wins | Reopened depth | Battle turns | Earned coins | Spent coins | Recovery |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Depth 21, seed 43 | 5 | 26 | 75 | 715 | 360 | 330 s |
+| Depth 52, seed 43 | 5 | 57 | 76 | 715 | 360 | 375 s |
+| Depth 52, seed 109 | 5 | 57 | 69 | 625 | 360 | 325 s |
+
+The selected skills include Prism Mind Ward on Orblet, Faraday Lattice on Cogwyrm, and Thornbind and Grovebark
+Bulwark on Leafkit. Native combat recorded four meaningful support actions and 962 absorbed shield HP during the
+seed-43 chain starting at 52. These results establish an additional tested path through advanced Origin and show how
+prepared moves affect the same party. The samples stop after five wins. Receipts are `improvement-origin-mixed-elements.xml`
+and `improvement-origin-prepared-loadouts.xml`.
+
+The Origin Champion Mastery reward remembers one victory for each of the six conditions. It adds two Field Recovery
+Kits to the same save transaction as the sixth distinct win and uses the existing achievement receipt storage.
+Native testing advanced an offence-heavy party from 52 through 58, reopened at 59, and confirmed that the seventh
+win paid no second mastery reward. Matched losing trials preserved their previous mastery counts. The Home Journal
+showed the recorded progress and kit reward without changing the save. Receipts are
+`improvement-origin-mastery-lifecycle.xml` and `improvement-origin-journal-and-accepted-shield.xml`.

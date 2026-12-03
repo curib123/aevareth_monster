@@ -1,6 +1,6 @@
 # GodMon gameplay quality and verification
 
-## December 3 evidence and outstanding coverage
+## Evidence and outstanding coverage
 
 The starting source revision is `9b1d2093a`. Evidence below names older receipts where applicable. The available historical audits describe the measured methods and results. The original independent 20-category ratings and scoring rubric are unavailable in the checkout, so comparable numeric ratings are unverified. “Partial” means that a specific automated or authored-content result exists and that wider claims remain open.
 
@@ -12,30 +12,30 @@ The starting source revision is `9b1d2093a`. Evidence below names older receipts
 | Combat and Skills | Partial. The 107-skill audit covers saved bindings and phase audio. Matched Clearpane trials compare eight legal player builds and preserve the existing motion and status behavior in focused PlayMode. Offence led the Clearpane sample. Strategic breadth across more rosters and depths remains open. |
 | UI/UX | Partial. All 25 courses have stronger objective typography. Focused Home, Battle, Codex, and Shop checks cover save-safe navigation and canonical artwork. Victory stats track the displayed form. A complete accessibility and presentation pass remains open. |
 | Save Integrity | Partial. All 22 save-storage cases passed. Native tests verify restored arrivals, real passage entrances, duplicate reward protection, and accepted battles keeping their original stats when form bonuses change. The complete release smoke gate remains open. |
-| Economy and Rewards | Partial. Native proofs cover the Clearpane milestone paying one Field Recovery Kit in both completion orders, with a save-safe Journal preview. Advanced Origin parties earned 715 coins across five Champion wins and spent 360 on medicine. Long-run spending and income across different parties remain open. |
-| Endless Progression | Partial. Native parties reopened at depth 26 after five wins from a prepared 21 and at depth 57 after five wins from 52. Both runs used earned medicine and the normal recovery system. The two starts are separate. Offence was the stronger tested allocation at advanced depth. |
+| Economy and Rewards | Partial. Native proofs cover the Clearpane milestone paying one Field Recovery Kit in both completion orders. Origin Champion Mastery pays two kits once. Five-win advanced chains with the prepared party earned 625–715 coins and spent 360 on medicine. Long-run spending and income remain open. |
+| Endless Progression | Partial. Two parties cleared five consecutive advanced gates from prepared depth 52 using earned medicine and normal recovery. One cleared seven and reopened at depth 59. The early, middle and advanced chains start from separate saves. |
 | Performance and Optimization | Partial. The offline-verified provisional APK is 738,159,974 bytes. Two packed Verdant pages replace nine RGBA32 textures and preserve at least 99.88% opaque coverage on the eleven decoded frames. The exact revision logged 1,183 Windows Editor scene loads. Android startup, frame pacing, and memory remain open. |
-| Regression Testing | Partial. All ten source checks passed on the exact APK revision across Windows and Ubuntu. Unfiltered EditMode passed 4,583/4,584. PlayMode recorded 794 passes, 96 failures, and 363 opt-in skips. Later focused runs passed 34 of the same named failed cases, including the saved arrival and first-battle lesson. A full rerun remains open. |
+| Regression Testing | Partial. All ten source checks passed on the exact APK revision and on the later Origin mastery revision. The APK revision's unfiltered EditMode passed 4,583/4,584. PlayMode recorded 794 passes, 96 failures, and 363 opt-in skips. Later focused runs passed 43 of the same named failed cases. A full rerun remains open. |
 | Fun and Enjoyment | Unverified. Requires human playtesting. |
 | Player Engagement and Retention | Unverified. Requires observed player behavior over time. |
 | Compelling Gameplay Loops | Partial. Automated sessions exercise battles, capture, growth, recruitment, and progression transactions. Observe whether players understand the choices and willingly repeat the loop. |
-| Game Theory and Strategic Decision-Making | Partial. Clearpane tested eight player builds under matched conditions. Offence won all sampled fights at the recorded party levels. Targeted allowances and form bonuses brought some wins to Balanced, Defence, Status, and Control. Advanced gates and other rosters still need comparable evidence. |
-| Risk and Reward | Partial. Published capture and medicine systems consume finite items and turns. Measure their actual costs and benefits alongside walking, switching, and resting. |
+| Game Theory and Strategic Decision-Making | Partial. Offence led the eight-build Clearpane sample and the native same-roster Origin allocation comparison. Prepared skills gave a four-element party with differentiated training five consecutive wins in each of three Origin starts where its default equipment lost immediately. |
+| Risk and Reward | Partial. The tested Origin switch policy lost earlier after spending turns on switches. Prepared loadouts advanced with the same item purchase rule and spent 360 earned coins per five wins. Capture protection carries accepted failed Prism attempts until success. |
 | Difficulty and Gameplay Balance | Partial. Seed-7 defeats changed from 10, 4 and 6 to 7, 5 and 0 for Leafkit, Aquafin and Flampio. A native Twinfold party went from zero wins to three in three trials. The matched Clearpane retune produced zero defeats on both full additional journeys. |
 | Replayability and Content Variety | Partial. There are 19 alternate routes, six Origin challenges, and regional objectives. Five late-world optional formation trials quantified the effects of reserve elements without replacing current authored rosters. Repeated human play remains unverified. |
 | Player Motivation and Satisfaction | Unverified. Requires human playtesting. |
-| Progression and Achievement Systems | Partial. The Clearpane Journal explains a new optional goal and its reward. Earning a Glissel capture and a sparring victory in either order persisted exactly one achievement and one Field Recovery Kit independently of the main chapter. |
-| Long-Term Gameplay Sustainability | Unverified. Consecutive advanced Origin progression, long-run economy, and sustained player interest require evidence. |
+| Progression and Achievement Systems | Partial. Clearpane rewards a Glissel capture and sparring win in either order. Origin Champion Mastery records wins under all six conditions and pays two kits on the sixth distinct win. Both rewards have native persistence and Journal checks. |
+| Long-Term Gameplay Sustainability | Partial. Multiple prepared Origin parties funded their medicine through consecutive Champion payouts. Longer chains, the long-run economy, and sustained player interest require evidence. |
 
 ## Open issues and beta gates
 
 | Priority | Evidence needed |
 | --- | --- |
-| P0 | Resolve the 96 open PlayMode failures in the latest unfiltered run. The focused follow-up fixed the saved Tideglass arrival. The full suite still needs a rerun on the later source. Remaining cases include course geometry, save and navigation flows, and fixtures targeting retired content. |
+| P0 | Rerun the full native suites on the later source. The last full PlayMode run had 96 failures. Later focused runs passed 43 of those same cases by name. Remaining cases include course interactions, progression, and fixtures targeting retired content. |
 | P0 | Produce the final APK after all mandatory native gates pass. The provisional package passed the offline checks at the revision whose full PlayMode suite reported failures. |
 | P1 | Extend the matched cache-first and hunt-first measurement beyond seed 7. Compare more parties after the mandatory Clearpane retune. |
 | P1 | Extend the player-observable Origin policy to complete campaign journeys and more role builds. The original bot used concealed intent in its defensive estimate. The matched 72-probe Origin repeat used displayed damage and shield absorption and preserved or improved wins at each sampled depth. |
-| P1 | Verify consecutive Origin gates into middle and advanced depths with earned resources. Sample multiple viable parties and compare positive and negative coin flow. |
+| P1 | Continue matching Origin parties across more seeds and depth bands, including hazard, capture, and regional activities between Champion fights. |
 | P1 | Inspect all authored courses and critical screen flows for objective readability, navigation, recovery and save continuity. Capture representative portrait views. |
 | P2 | Expand outcome-based collection, exploration, and combat mastery rewards through the existing progression and reward owners. |
 
@@ -110,5 +110,9 @@ The two unfiltered suites and the provisional package all used revision `f02c7f1
   41 in the measured PlayMode samples. The host's managed allocation counter failed its positive control. The run
   verifies buffer identity and particle cleanup. Trainer preview and all three combat tutorial checks also passed in
   focused PlayMode.
+- At revision `891cc8f3f`, all ten source checks passed across Windows and Ubuntu. The focused Origin mastery test and
+  its ten matched party trials passed. The saved Journal and accepted shield checks passed in PlayMode.
+- The current Home fixture verifies that a blocked recovery save leaves the injury visible and can be retried successfully.
+  The same group restores selection and the sleeping companion's injury on reload. All six focused PlayMode tests passed.
 
 Targeted changes postdate the 738,159,974-byte provisional package. Its unfiltered results remain tied to `d1e74676f`.
