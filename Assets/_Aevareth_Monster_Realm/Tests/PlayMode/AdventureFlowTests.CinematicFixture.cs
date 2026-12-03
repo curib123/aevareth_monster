@@ -17,11 +17,11 @@ namespace Aevareth.Tests.PlayMode
     {
         private IEnumerator OpenAuthoredSkillBattle(string monsterId, string skillId, int level, int spent = 0, bool withCompanion = false,
             string[] additionalSkills = null, string encounterNodeId = null, MapDefinition auditArena = null, MonsterDefinition auditOpponent = null,
-            int auditOpponentLevel = 0)
+            int auditOpponentLevel = 0, string encounterWorldId = "terra-crown-badlands")
         {
 #if UNITY_EDITOR
             // Start at a playable, repeatable platformer habitat. The former Verdant story meadow is plain road.
-            string mapId = auditArena != null ? auditArena.Id : "terra-crown-badlands";
+            string mapId = auditArena != null ? auditArena.Id : encounterWorldId;
             string nodeId = auditArena != null ? auditArena.Nodes.First(n => n.Trigger == NodeTrigger.Wild &&
                 string.IsNullOrEmpty(n.ScenarioEncounterId)).Id : encounterNodeId ?? "habitat-shalecrest";
             string companion = withCompanion ? ",\"flampio\"" : string.Empty;
@@ -43,7 +43,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(session.GetCurrentNode(map), Is.SameAs(wild));
             if (auditArena == null)
             {
-                Assert.That(wild.StandaloneWildEncounter, Is.True);
+                Assert.That(wild.StandaloneGameplay || wild.StandaloneWildEncounter, Is.True, map.Id + "/" + wild.Id);
                 Assert.That(session.VisitNode(map, wild.Id, 17), Is.EqualTo(NodeVisitResult.Battle), session.LastError);
             }
             else
