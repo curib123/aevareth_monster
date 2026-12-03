@@ -110,13 +110,32 @@ namespace Aevareth.Tests.PlayMode
             int coins=world.Progress.Coins;string active=world.Progress.ActiveMonsterId;yield return Click(ActiveCommerceButton("Confirm Purchase"));yield return Click(ActiveCommerceButton("Confirm Purchase"));
             Assert.That(world.Progress.Coins,Is.EqualTo(coins-250));Assert.That(world.Progress.GetMonsterLevel("leafkit"),Is.EqualTo(1));Assert.That(world.Progress.ActiveMonsterId,Is.EqualTo(active));Assert.That(world.GetOwnedMonsters("flampio",Resources.FindObjectsOfTypeAll<MonsterDefinition>()).Any(m=>m.Id=="leafkit"),Is.True);Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }
-        [UnityTest] public IEnumerator CommerceAtlasAndCodexBagRestoreAtlasCameraAndReadOnlyCollection()
+        [UnityTest] public IEnumerator AtlasCodexAndShopRestoreTheSameCameraAndKeepBothSavesUnchanged()
         {
-            _keyboard=InputSystem.AddDevice<Keyboard>();yield return LoadScene(MapPath);var screen=CurrentMapScreen();var atlas=SceneComponent<WorldSelectionView>();var host=SceneComponent<CommerceHost>();Vector2 camera=atlas.Scroll.content.anchoredPosition;
-            screen.OpenCodex();yield return null;var codex=SceneComponent<MonsterCodexView>();Assert.That(codex.ResultCount,Is.EqualTo(PublicCodexCount));string world=File.ReadAllText(WorldPath),profile=File.ReadAllText(ProfilePath);
-            var bag=codex.GetComponentsInChildren<Button>().Single(button=>button.name.EndsWith("Celestial Inventory Bag"));yield return Click(bag);Assert.That(host.IsOpen,Is.True);Assert.That(screen.IsModalOpen,Is.True);Assert.That(codex.IsOpen,Is.True);
-            yield return UiAuditRecorder.Capture("commerce-codex-bag");host.Close();yield return null;Assert.That(codex.IsOpen,Is.True);codex.Close();yield return null;
-            Assert.That(Vector2.Distance(camera,atlas.Scroll.content.anchoredPosition),Is.LessThan(.1f));Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(world));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
+            _keyboard = InputSystem.AddDevice<Keyboard>();
+            yield return LoadScene(MapPath);
+            var screen = CurrentMapScreen();
+            var atlas = SceneComponent<WorldSelectionView>();
+            var host = SceneComponent<CommerceHost>();
+            Vector2 camera = atlas.Scroll.content.anchoredPosition;
+            string world = File.ReadAllText(WorldPath), profile = File.ReadAllText(ProfilePath);
+            yield return Click(FindButton("MonsterCodexButton"));
+            var codex = SceneComponent<MonsterCodexView>();
+            Assert.That(codex.IsOpen && screen.IsModalOpen, Is.True);
+            Assert.That(codex.ResultCount, Is.EqualTo(PublicCodexCount));
+            Assert.That(codex.GetComponentsInChildren<Button>().Any(button => button.name.EndsWith("Celestial Inventory Bag")), Is.False);
+            yield return PressCollectionKey(Key.Escape);
+            yield return WaitFor(() => !codex.IsOpen && !screen.IsModalOpen, "Close Codex before shopping from the Atlas.");
+            Assert.That(Vector2.Distance(camera, atlas.Scroll.content.anchoredPosition), Is.LessThan(.1f));
+            yield return Click(ActiveCommerceButton("Celestial Shop Button"));
+            Assert.That(host.IsOpen && host.InventoryView.IsShop && !codex.IsOpen, Is.True);
+            yield return UiAuditRecorder.Capture("commerce-atlas-shop");
+            yield return PressCollectionKey(Key.Escape);
+            yield return WaitFor(() => !host.IsOpen && !screen.IsModalOpen, "Close the Shop and restore the Atlas.");
+            Assert.That(atlas.IsOpen, Is.True);
+            Assert.That(Vector2.Distance(camera, atlas.Scroll.content.anchoredPosition), Is.LessThan(.1f));
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(world));
+            Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profile));
         }
         [UnityTest] public IEnumerator UnifiedShopModalBlocksHeaderAndCancelRestoresTheCatalog()
         {
