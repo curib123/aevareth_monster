@@ -68,6 +68,10 @@ namespace Aevareth.Tests.EditMode
             SkillEffectComponents.Healing | SkillEffectComponents.DefenceModifier | SkillEffectComponents.StatusApplication)]
         [TestCase("dark-moonclaw-rend", SkillCategory.Hybrid, SkillDeliveryMethod.DirectStrike, SkillTier.Expert,
             SkillEffectComponents.Damage | SkillEffectComponents.LifeSteal)]
+        [TestCase("tech-offset-scan", SkillCategory.Hybrid, SkillDeliveryMethod.EnemyActivation, SkillTier.Advanced,
+            SkillEffectComponents.Damage | SkillEffectComponents.CriticalModifier | SkillEffectComponents.StatusApplication)]
+        [TestCase("electric-static-interference", SkillCategory.Disruption, SkillDeliveryMethod.EnemyActivation, SkillTier.Advanced,
+            SkillEffectComponents.CriticalModifier | SkillEffectComponents.StatusApplication)]
         public void ClassificationDescribesTheActualCombinedEffects(string id, SkillCategory category,
             SkillDeliveryMethod delivery, SkillTier tier, SkillEffectComponents components)
         {
@@ -76,6 +80,22 @@ namespace Aevareth.Tests.EditMode
             Assert.That(skill.DeliveryMethod, Is.EqualTo(delivery));
             Assert.That(skill.Tier, Is.EqualTo(tier));
             Assert.That(skill.EffectComponents, Is.EqualTo(components));
+        }
+
+        [TestCase("grass-thornbind", SkillDeliveryMethod.GroundEruption, 1)]
+        [TestCase("dark-nightraven-volley", SkillDeliveryMethod.SummonedAttack, 1)]
+        [TestCase("electric-chainspark-lash", SkillDeliveryMethod.PulsingBeam, 3)]
+        [TestCase("light-sunpierce-ray", SkillDeliveryMethod.ContinuousBeam, 1)]
+        [TestCase("poison-toxic-spore-rain", SkillDeliveryMethod.FallingStrike, 3)]
+        [TestCase("water-waterlogged-drag", SkillDeliveryMethod.FallingStrike, 1)]
+        [TestCase("dark-hollow-curse", SkillDeliveryMethod.Projectile, 0)]
+        public void ReviewedDeliveryDescribesTheCutWithoutChangingTargetOrHitCount(string id,
+            SkillDeliveryMethod delivery, int hits)
+        {
+            var skill = BattleSkills.Find(id);
+            Assert.That(skill.DeliveryMethod, Is.EqualTo(delivery));
+            Assert.That(skill.HitCount, Is.EqualTo(hits));
+            Assert.That(skill.Target, Is.EqualTo(SkillTarget.Opponent));
         }
 
         [Test]

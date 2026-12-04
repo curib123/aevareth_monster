@@ -4,7 +4,13 @@ namespace Aevareth.Adventure
 {
     public enum SkillCategory { Offensive, Defensive, Recovery, Support, Disruption, Hybrid }
     public enum SkillTarget { Opponent, Self }
-    public enum SkillTier { Basic, Common, Advanced, Expert, Signature, Guardian, Legendary, Divine, HighestEvolution }
+    public enum SkillTier
+    {
+        Basic = 0, Common = 1, Advanced = 2, Expert = 3, Signature = 4,
+        [Obsolete("Reserved legacy tier. Use the authored family progression for eligibility.")] Guardian = 5,
+        [Obsolete("Reserved legacy tier. Use the authored family progression for eligibility.")] Legendary = 6,
+        Divine = 7, HighestEvolution = 8
+    }
 
     // Delivery describes how the cast reaches the recipient. Hit count and timing are independent of the motion.
     public enum SkillDeliveryMethod
@@ -76,6 +82,7 @@ namespace Aevareth.Adventure
             var effects = Effects;
             bool self = Target == SkillTarget.Self;
             bool appliesStatus = Status != StatusKind.None && (Kind == SkillKind.Buff || Kind == SkillKind.Debuff);
+            bool usesLegacyStatusModifiers = appliesStatus && !HasSupportModifiers;
             if (HitCount > 1) components |= SkillEffectComponents.MultiHit;
             if (self && effects?.SelfHealPercent > 0) components |= SkillEffectComponents.Healing;
             if (DealsDamage && (Behavior == SkillBehavior.Drain || effects?.LifestealPercent > 0)) components |= SkillEffectComponents.LifeSteal;
@@ -84,11 +91,11 @@ namespace Aevareth.Adventure
             if (effects?.ShieldPiercePercent > 0) components |= SkillEffectComponents.ShieldPiercing;
             if (Behavior == SkillBehavior.Shatter || effects?.BreakShield == true) components |= SkillEffectComponents.ShieldBreak;
             if (Behavior == SkillBehavior.Piercing || effects?.PiercePercent > 0) components |= SkillEffectComponents.DefencePiercing;
-            if (SupportOffencePercent != 0 || appliesStatus && (Status == StatusKind.Empower || Status == StatusKind.Weaken))
+            if (SupportOffencePercent != 0 || usesLegacyStatusModifiers && (Status == StatusKind.Empower || Status == StatusKind.Weaken))
                 components |= SkillEffectComponents.OffenceModifier;
-            if (SupportDefencePercent != 0 || appliesStatus && (Status == StatusKind.Guard || Status == StatusKind.Sunder))
+            if (SupportDefencePercent != 0 || usesLegacyStatusModifiers && (Status == StatusKind.Guard || Status == StatusKind.Sunder))
                 components |= SkillEffectComponents.DefenceModifier;
-            if (SupportCriticalPoints != 0 || appliesStatus && Status == StatusKind.Focus || effects?.CriticalBonusPoints > 0)
+            if (SupportCriticalPoints != 0 || usesLegacyStatusModifiers && Status == StatusKind.Focus || effects?.CriticalBonusPoints > 0)
                 components |= SkillEffectComponents.CriticalModifier;
             if (appliesStatus || effects != null && effects.Applies != ElementalCondition.None)
                 components |= SkillEffectComponents.StatusApplication;

@@ -82,7 +82,7 @@ namespace Aevareth.Adventure
             ApplicationChancePercent = applicationChancePercent;
             Readiness = readiness;
             VisualProductionSpecification = visualProductionSpecification;
-            effects?.Validate(kind, powerPercent);
+            effects?.Validate(kind, powerPercent, behavior);
             if (effects != null && effects.Applies != ElementalCondition.None && kind == SkillKind.Debuff && status != StatusKind.None)
                 throw new ArgumentException("A condition and a debuff status would compete for the single Debuff slot.");
             Effects = effects;
@@ -172,7 +172,8 @@ namespace Aevareth.Adventure
                 new BattleSkill("grass-root-aegis","Root Aegis",MapElement.Grass,0,0,
                     SkillKind.Shield,StatusKind.None,4,15,maxUses:4,shieldHpPercent:40),
                 new BattleSkill("grass-thornbind","Thornbind",MapElement.Grass,0,75,
-                    SkillKind.Debuff,StatusKind.Weaken,3,10,maxUses:5,supportOffencePercent:-25,applicationChancePercent:90),
+                    SkillKind.Debuff,StatusKind.Weaken,3,10,maxUses:5,supportOffencePercent:-25,applicationChancePercent:90,
+                    deliveryMethod:SkillDeliveryMethod.GroundEruption),
                 new BattleSkill("grass-seed-lance","Seed Lance",MapElement.Grass,0,100,
                     SkillKind.Ranged,StatusKind.None,0,15,SkillBehavior.Piercing,maxUses:20),
                 new BattleSkill("water-pressure-needle","Pressure Needle",MapElement.Water,0,90,
@@ -184,7 +185,8 @@ namespace Aevareth.Adventure
                 // the shield breaker (Shatter); both keep one gameplay hit, their uses and their presentation.
                 new BattleSkill("dark-moonclaw-rend","Moonclaw Rend",MapElement.Dark,0,180,SkillKind.Direct,unlockLevel:100,behavior:SkillBehavior.Drain,maxUses:6),
                 new BattleSkill("psychic-orbitfall-breaker","Orbitfall Breaker",MapElement.Psychic,0,200,SkillKind.Direct,unlockLevel:100,behavior:SkillBehavior.Shatter,maxUses:5),
-                new BattleSkill("dark-nightraven-volley","Nightraven Volley",MapElement.Dark,0,140,unlockLevel:30,maxUses:15),
+                new BattleSkill("dark-nightraven-volley","Nightraven Volley",MapElement.Dark,0,140,unlockLevel:30,maxUses:15,
+                    deliveryMethod:SkillDeliveryMethod.SummonedAttack),
                 new BattleSkill("poison-venomglass-dart","Venomglass Dart",MapElement.Poison,0,75,
                     SkillKind.Debuff,StatusKind.Poison,3,20,maxUses:5,applicationChancePercent:90,
                     deliveryMethod:SkillDeliveryMethod.Projectile),

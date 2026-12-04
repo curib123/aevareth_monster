@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using Aevareth.Adventure;
@@ -314,6 +315,25 @@ namespace Aevareth.Tests.EditMode
             Assert.Throws<ArgumentException>(() => new SkillEffects(finisherThresholdPercent: 30));
             Assert.Throws<ArgumentException>(() => new SkillEffects(consumesCondition: true));
             Assert.That(SkillEffects.MaxBonusPercent, Is.EqualTo(60), "Every combined power bonus is capped.");
+        }
+
+        [Test] public void LegacyDrainAndModularLifestealShareTheSameLimit()
+        {
+            string record = Fixture("proto-fixture-siphon", "Siphon", "Dark", "Ranged", 90, 10, 1, "None", 0,
+                "\"applies\":\"None\",\"lifesteal\":30").Replace("\"behavior\":\"Standard\"", "\"behavior\":\"Drain\"");
+            const string start = "{\"system\":\"AevarethSkillPrototypes\",\"version\":1,\"skills\":[";
+            Assert.That(SkillPrototypeCatalog.Parse(start + record + "]}").Single().Skill.Category, Is.EqualTo(SkillCategory.Hybrid));
+            Assert.Throws<InvalidDataException>(() => SkillPrototypeCatalog.Parse(start + record.Replace("\"lifesteal\":30", "\"lifesteal\":31") + "]}"));
+        }
+
+        [TestCase("\"selfHeal\":10")]
+        [TestCase("\"cleanseSelf\":true")]
+        public void OpponentTargetedCastsRejectUnresolvedSelfSupport(string effect)
+        {
+            string record = Fixture("proto-fixture-disruption", "Disruption", "Dark", "Debuff", 0, 10, 1, "Weaken", 2,
+                "\"applies\":\"None\"," + effect);
+            Assert.Throws<InvalidDataException>(() => SkillPrototypeCatalog.Parse(
+                "{\"system\":\"AevarethSkillPrototypes\",\"version\":1,\"skills\":[" + record + "]}"));
         }
 
         [Test] public void OlderBattleCheckpointsWithoutConditionFieldsStayValid()

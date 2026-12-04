@@ -4,8 +4,8 @@ using System.Collections.Generic;
 namespace Aevareth.Adventure
 {
     /// <summary>
-    /// One elemental affliction per monster. It shares the single Debuff slot: installing a condition clears Weaken, Poison
-    /// and Sunder, and installing one of those clears the condition. Durations count down at the end of each round.
+    /// One elemental affliction per monster. It replaces the shield, buff or debuff in the single effect slot.
+    /// A later installed effect replaces the condition. Durations may count incoming attacks or completed rounds.
     /// </summary>
     public enum ElementalCondition
     {
@@ -27,8 +27,8 @@ namespace Aevareth.Adventure
     }
 
     /// <summary>
-    /// How a damaging skill reaches its target. It is a presentation and authoring contract layered on the existing Ranged
-    /// and Direct kinds, so classifications, saves and the battle resolver stay as they were. Gameplay stays single-target:
+    /// Contact contract layered on the existing Ranged and Direct kinds. SkillDeliveryMethod describes the primary visual
+    /// motion. Gameplay stays single-target:
     /// an Area skill never damages anything but the one opposing monster, and every Multi-Hit strike is a real resolved hit.
     /// </summary>
     public enum SkillDelivery
@@ -42,12 +42,13 @@ namespace Aevareth.Adventure
 
     /// <summary>
     /// Immutable, bounded modular effects layered on one skill. The battle resolver stays the single authority: these values
-    /// only change how that resolver calculates the one confirmed turn. Production skills carry none until their presentation,
-    /// HUD feedback and tests exist; developer prototypes use them in Editor lab battles.
+    /// only change how that resolver calculates the one confirmed turn. Published skills can use them alongside the standard
+    /// cast path. Unpublished prototypes exercise them in Editor lab battles.
     /// </summary>
     public sealed class SkillEffects
     {
         public const int MaxHits = 4, MaxBonusPercent = 60, MaxConditionTurns = 4, PoisonChargeBonusPercent = 12, MaxPoisonCharges = 3;
+        private const int MaxLifestealPercent = 50;
 
         /// <summary>True gameplay hits (1-4). Power is split evenly; one critical roll covers the cast; the cast counts as one qualifying hit.</summary>
         public int Hits { get; }
@@ -100,7 +101,7 @@ namespace Aevareth.Adventure
             PiercePercent = Range(piercePercent, 0, 100, nameof(piercePercent));
             BreakShield = breakShield;
             ShieldPiercePercent = Range(shieldPiercePercent, 0, 50, nameof(shieldPiercePercent));
-            LifestealPercent = Range(lifestealPercent, 0, 50, nameof(lifestealPercent));
+            LifestealPercent = Range(lifestealPercent, 0, MaxLifestealPercent, nameof(lifestealPercent));
             CriticalBonusPoints = Range(criticalBonusPoints, 0, 30, nameof(criticalBonusPoints));
             FinisherThresholdPercent = Range(finisherThresholdPercent, 0, 60, nameof(finisherThresholdPercent));
             FinisherBonusPercent = Range(finisherBonusPercent, 0, MaxBonusPercent, nameof(finisherBonusPercent));
@@ -130,7 +131,7 @@ namespace Aevareth.Adventure
         }
 
         /// <summary>Damage-only effects are meaningless on support skills, and support-only effects on attacks.</summary>
-        internal void Validate(SkillKind kind, int power)
+        internal void Validate(SkillKind kind, int power, SkillBehavior behavior)
         {
             bool damaging = BattleSkill.HasDamage(kind, power);
             if (!damaging && (Hits > 1 || PiercePercent > 0 || BreakShield || ShieldPiercePercent > 0 || LifestealPercent > 0 ||
@@ -145,7 +146,10 @@ namespace Aevareth.Adventure
                 throw new ArgumentException("An Area skill is one resolved hit from a caster that stays at its anchor.");
             if (Delivery == SkillDelivery.MultiHit && Hits < 2)
                 throw new ArgumentException("A Multi-Hit skill resolves at least two hits.");
-            if (SelfHealPercent > 0 && damaging) throw new ArgumentException("Controlled recovery belongs to support casts; attacks use lifesteal.");
+            if ((SelfHealPercent > 0 || CleanseSelf) && kind != SkillKind.Buff && kind != SkillKind.Shield)
+                throw new ArgumentException("Controlled recovery and self-cleansing require a self-targeted cast.");
+            if (behavior == SkillBehavior.Drain && LifestealPercent + 20 > MaxLifestealPercent)
+                throw new ArgumentException("Legacy Drain and modular lifesteal together may restore at most 50% of damage.");
         }
 
         /// <summary>Short, player-facing wording appended to the skill's description.</summary>

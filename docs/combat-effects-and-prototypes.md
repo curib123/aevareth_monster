@@ -4,15 +4,16 @@
 defeat. The additions below only change how that resolver calculates one confirmed turn. Animations represent confirmed
 results; particles never deal damage.
 
-## Production safety
+## Published rules
 
-* Every production skill except Venom Rupture (the first promoted prototype, 2026-11-14) has `Effects == null` and
-  resolves through the unchanged standard path. Venom Rupture's effects are the single hit, the +30% finisher below 35% HP
-  and Poison consumption; it installs no condition and no reflecting shield.
-* Elemental conditions and reflecting shields exist only when a skill with effects installs them, so every condition,
-  reflection and Burn hook is inert in production battles. Production battles are therefore resolved exactly as before.
-* Prototype skills are never registered in `BattleSkills`, never appear in a learnset, never reach a save, and can only be
-  fought through the Editor-only `BattleLab` (not compiled into player builds).
+`BattleSkills.All` is the playable catalog. Some definitions use the standard cast path and others install conditions,
+resolve several contacts, reflect shield damage, recover HP or disrupt skill uses through `SkillEffects`. Venom Rupture was
+the first published skill with modular effects. Its single contact still gains its finisher at or below 35% target HP and
+can consume Poison.
+
+A `proto-` record belongs to the Editor-only `BattleLab`. The generated `BattleSkillPipeline.All` table holds code-ready
+production definitions. The explicit authoring workflow publishes them into `BattleSkills.All` under separate stable IDs
+after their saved presentation passes the production checks. [Skill production pipeline](skill-production-pipeline.md)
 
 ## Modular effects (`SkillEffects`)
 
@@ -24,10 +25,10 @@ Immutable, validated values attached to a `BattleSkill` and resolved inside the 
 | Pierce | 0-100% | Extra share of defence ignored (on top of Piercing) |
 | Break shield | on/off | Removes the target's shield before damage |
 | Shield pierce | 0-50% | Share of each hit that passes straight through a shield |
-| Lifesteal | 0-50% | Of damage dealt; a Curse halves it; never above missing HP |
+| Lifesteal | 0–50% | Of HP damage dealt, including the 20% contributed by legacy Drain when combined. Curse halves the result and healing is limited by missing HP. |
 | Critical bonus | 0-30 points | The overall 75% ceiling still applies |
 | Finisher | threshold 0-60%, bonus 0-60% | Bonus power when the target is at or below the threshold |
-| Applies | condition, 1-4 rounds | Installed after a landed hit, or by a non-damaging Debuff |
+| Applies | condition, 1–4 rounds or incoming attacks | Installed after a landed hit on a living target, or by a non-damaging Debuff when its application succeeds. |
 | Exploits | condition, bonus 0-60% | Combo bonus when the target carries it; may consume it |
 | Consumes Poison | on/off | +12% per remaining Poison charge (at most three), then the Poison ends |
 | Self-heal | 0-30% max HP | Controlled recovery on a Buff or Shield cast; a Curse halves it |
@@ -35,75 +36,76 @@ Immutable, validated values attached to a `BattleSkill` and resolved inside the 
 | Reflect | 0-40% | Shields only: absorbed damage is reflected **once**, directly to HP; reflection never chains or triggers effects |
 | Disrupt | 0-1 | Removes one use from the opponent's planned (or just-used) skill, never its last use |
 
-All power bonuses of one cast combine and are capped at **+60%**. Durations refresh, never stack. Damage-only effects are
-rejected on support skills, reflection on non-shields, and a condition plus a Debuff status on the same skill.
+All power bonuses of one cast combine and are capped at **+60%**. Reapplication refreshes the effect in its shared slot.
+Validation requires a damaging cast for damage-only effects, a Buff or Shield for modular self-healing and cleansing, and
+a Shield for reflection. A Debuff may install a status or a condition.
 
 ## Elemental conditions
 
-A condition is a debuff under the one-effect rule (`docs/battle-skills.md`): installing it ends the monster's current
-buff, debuff or shield, and any later buff, debuff or shield ends the condition. A condition carried by a hit that the
-shield absorbs completely, or by a cast without a hit against an intact shield, is blocked.
+A monster has one persistent effect slot shared by buffs, shields, debuff statuses and elemental conditions. Each
+successful installation replaces the current effect. A heal with no installed status uses no slot. A shield blocks a
+non-damaging hostile effect and blocks an attached condition or debuff if it absorbs the entire cast. Partial absorption
+can allow an effect through. Damaging Ranged or Direct casts apply their authored condition when those rules permit it.
+Debuff casts also check their configured chance, reduced to 75% of that chance and rounded down against resistant elements.
 
 | Condition | Element | Effect |
 | --- | --- | --- |
 | Burn | Fire | Loses 5% max HP at the end of each round (before durations decay; knockouts use the normal rules) |
 | Soaked | Water | Takes +30% from Electric skills and -20% from Fire skills |
 | Shock | Electric | Its critical chance drops by 15 points |
-| Frostbite | Ice | Piercing skills ignore all of its defence instead of half |
-| Rooted | Land | Direct skills treat its defence as 30% lower |
+| Frostbite | Ice | The Piercing behavior ignores all of its defence instead of half. Modular defence piercing still applies its own configured percentage. |
+| Rooted | Grass and Wood | Direct skills treat its defence as 30% lower |
 | Curse | Dark | Healing it receives from skills and passives is halved |
-| Mark | Psychic | The next landed hit against it gains 25 critical points, then the mark fades |
+| Mark | Psychic | The next confirmed damaging cast against it gains 25 critical points, subject to the 75% cap. A hit processed through shields or HP spends it. |
+
+Empower, Focus and Weaken count attacks made by the affected monster. Guard, Sunder and Poison count attacks received.
+Poison deals 5% maximum HP on a later qualifying hit, once per cast. Shield protection spends one qualifying charge
+when it absorbs damage and can also end when its capacity runs out. Round-based effects decay after the end-of-round Burn
+tick. Waterlogged Drag and Hollow Curse use hit-based condition duration, so an otherwise idle round spends neither.
+On older checkpoints with several effect categories present, the loader keeps the shield first, then a buff, then harmful state.
 
 Cleansing items and skills remove conditions. Each condition has a clear setup (the skill that applies it), trigger
 (the skill or rule that pays it off), limit (duration and single slot) and counterplay (cleanse, shields, timing).
 
 | Combo | Setup | Pay-off |
 | --- | --- | --- |
-| Water -> Electric | Brine Veil (Soaked) | Electric +30%; Tidecall Arc +35% and consumes Soaked |
-| Fire -> Air | Cinder Brand (Burn, lab only) | Emberwake Gale +40% and consumes Burn; Pyreclaw Swipe +30% |
-| Land -> Direct | Bramblequake Stomp (Rooted) | Direct defence -30%; Rootbind Crush +30% and consumes Rooted |
-| Ice -> Piercing | Rimeshard Volley / Frostbite Fang (Frostbite) | Piercing ignores all defence; Glacier Needle +40% and consumes it |
-| Poison -> Finisher | Venomglass Dart; Blightdart (test fixture) (Poison charges) | Venom Rupture +12% per charge (max 3) and ends the Poison |
-| Dark -> Light | Hexfang Bite; Withering Curse (test fixture) (Curse) | Dawnward Purge cleanses it |
-| Psychic marks | Psyshard Sigil (Mark) | +25 critical points on the next hit |
+| Water and Electric | Waterlogged Drag uses an 85% application chance and sets Soaked for three incoming attacks. | Electric damage rises by 30%. Tidecall Arc adds 35% power and consumes Soaked. |
+| Fire and Air | Flarecaster Salvo applies Burn for three rounds. | Emberwake Gale adds 40% power and consumes Burn. Pyreclaw Swipe adds 30% power and preserves the existing duration. |
+| Electric | Chainspark Lash applies Shock for three rounds. | Voltstride Knee adds 30% power and consumes Shock. |
+| Grass | Bramblequake Stomp applies Rooted for two rounds. | Rootbind Crush adds 30% power and consumes Rooted. |
+| Wood | Acorn Knock applies Rooted for three rounds. | Bough Lever adds 20% power and consumes Rooted. |
+| Ice | Rimeshard Volley and Frostbite Fang apply Frostbite for two rounds. | Glacier Needle gains Piercing's Frostbite interaction, adds 40% power and consumes it. |
+| Poison | Venomglass Dart has a 90% application chance and three incoming-hit charges. | Venom Rupture and Miasma Bloom gain 12% power per remaining charge, up to three, and consume Poison. |
+| Dark | Hexfang Bite applies Curse for two rounds. Hollow Curse has a 95% chance and lasts three incoming attacks. | Curse halves healing. Dawnward Purge and other published cleansing effects clear it. |
+| Psychic | Psyshard Sigil applies Mark for two rounds. | The next confirmed damaging cast gains 25 critical points. |
 
 Since the 2026-11-14 trim, Quarry Dust, Shadowsip, Withering Curse and Blightdart are no longer catalog records; their
 original rules live as fixtures in `ModularCombatEffectTests` so the replacement, curse and poison mechanics stay covered.
 
 ## Opponent tactics
 
-`PlanEnemyIntent` keeps its strategies (Balanced, Aggressive, Guardian, Controller, Adaptive), its knockout priority and
-its deterministic, seed-free choices. `BattleState.Tactics.cs` adds:
-
-* **Tier 0-1 (opening worlds and wild battles):** unchanged, simple rhythm.
-* **Tier 2+ (middle worlds):** buffs only when none is active and HP is at least half; debuffs only when the player's Debuff
-  slot is empty; every strategy breaks shields with Shatter, cleanses when harmed and drains when low.
-* **Tier 3+ (late worlds and challenges):** counters an Empowered player with Weaken and avoids feeding large shields with
-  ordinary hits.
-* **Skills with effects (lab prototypes):** pay off the player's current condition, avoid refreshing an existing one, finish
-  low targets, consume Poison, heal when low and cleanse when harmed.
+`PlanEnemyIntent` uses the opponent's equipped skills and remaining charges. Version-1 checkpoints retain their original
+chooser. Current Tier 0–1 battles use the simpler deterministic ranking. Tier 2 and above use the utility chooser when
+enabled in the battle's rules. It weighs expected HP damage, shield absorption and reflection, condition setup and payoff,
+recovery, resource disruption and the encounter's Balanced, Aggressive, Guardian, Controller or Adaptive strategy. The
+strategy named Guardian is encounter AI metadata. `EnemyLoadouts` pairs eligible setup and payoff skills for appropriate
+opponents. Both execution and previews use the same condition and damage calculations.
 
 ## Prototype skill catalog
 
-`Data/Adventure/Skills/Prototypes/skill-prototypes.json` (outside Resources) holds **50** original definitions: Ranged 15,
-Direct 13, Buff 6, Debuff 6, Shield 10, five per element, all labelled wave one (trimmed from 100 on 2026-11-14; the former wave-two skills were relabelled wave one at the owner's request). Each has a stable `proto-` id, element, category, power, uses,
+`Data/Adventure/Skills/Prototypes/skill-prototypes.json` (outside Resources) holds the lab definitions. Each has a stable
+`proto-` id, element, kind, power, uses,
 unlock level, status and effect rules, combo and counterplay notes, an animation sequence, a camera specification, a
 five-phase SFX timing specification and a developer placeholder. `SkillPrototypeCatalog` (Editor-only) validates and loads it.
 
-| Readiness | Meaning | Count |
-| --- | --- | ---: |
-| `LogicOnly` | Rules defined and validated generically | 0 |
-| `ReadyForVisualProduction` | Mechanics validated by the lab tests (the original ten wave-one plans have dedicated tests; every record has the generic bounded-turn test); specs ready for art, animation and audio. Forty records carry an authored sequence that starts with `Sequence (~` and names a Signature and a Finish | 48 |
-| `Tested` | Promoted to a production skill; the record keeps its `proto-` id and lab milestone and names the production id | 2 (Venom Rupture; Cinder Brand through the pipeline) |
-| `VisualsIntegrated`, `ProductionReady` | Not yet reached by any prototype | 0 |
-
-Original wave-one plans (one per element, with dedicated lab tests): Bramblequake Stomp, Emberwake Gale, Tidecall Arc, Cinder Brand, Rimeshard Volley, Brine Veil,
-Hexfang Bite, Dawnward Purge, Venom Rupture and Psyshard Sigil.
+Readiness on a lab record describes its lab milestone. Both promoted and unpublished records may be code-ready. Use the
+production registry to check playability and the saved presentation catalog to check asset bindings. Keep the prototype's
+`proto-` ID when a separate production definition is published.
 
 ### Promoting a prototype
 
-Every `ReadyForVisualProduction` record is now code-ready: its production rules, prefab template, audio score, art
-prompts and tests are generated, so promoting it needs only its art. Follow `docs/skill-production-pipeline.md`.
+Code-ready records have generated production rules and authoring specifications. Follow
+the [production pipeline](skill-production-pipeline.md) from original art through saved presentation and combat validation.
 The manual steps below are what that pipeline automates, and they still apply to hand-authored skills:
 
 1. Supply the original 16-frame transparent atlas, rune icon and five SFX phases (see `docs/strict.md`).
@@ -116,7 +118,6 @@ The manual steps below are what that pipeline automates, and they still apply to
 
 ## Verification
 
-`ModularCombatEffectTests` (every combo, multi-hit counting, the shared Debuff slot, reflection, determinism, bounds, older
-checkpoints) and `SkillPrototypeCatalogTests` (shape, isolation, and a bounded, valid lab turn for all 50 definitions).
-These are EditMode rule tests: apart from the promoted Venom Rupture, no prototype has art, animation, audio, HUD feedback
-or a device test yet.
+`ModularCombatEffectTests` covers combo resolution, multi-hit counting, the shared effect slot, reflection, determinism,
+bounds and older checkpoints. `SkillPrototypeCatalogTests` covers isolation and a bounded cast for each loaded lab record.
+Use the [skill audit](skill-system-audit.md) for the published catalog and verification receipts.

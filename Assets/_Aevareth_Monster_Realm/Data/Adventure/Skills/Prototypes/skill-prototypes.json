@@ -388,6 +388,7 @@
   },
   {
    "id": "proto-electric-chainspark-lash",
+   "deliveryMethod": "PulsingBeam",
    "name": "Chainspark Lash",
    "element": "Electric",
    "category": "Ranged",
@@ -1003,6 +1004,7 @@
   },
   {
    "id": "proto-water-waterlogged-drag",
+   "deliveryMethod": "FallingStrike",
    "name": "Waterlogged Drag",
    "element": "Water",
    "category": "Debuff",
@@ -1314,6 +1316,7 @@
   },
   {
    "id": "proto-light-sunpierce-ray",
+   "deliveryMethod": "ContinuousBeam",
    "name": "Sunpierce Ray",
    "element": "Light",
    "category": "Ranged",
@@ -1507,6 +1510,7 @@
   },
   {
    "id": "proto-poison-toxic-spore-rain",
+   "deliveryMethod": "FallingStrike",
    "name": "Toxic Spore Rain",
    "element": "Poison",
    "category": "Ranged",
@@ -2871,6 +2875,7 @@
   },
   {
    "id": "proto-dark-hollow-curse",
+   "deliveryMethod": "Projectile",
    "name": "Hollow Curse",
    "element": "Dark",
    "category": "Debuff",
