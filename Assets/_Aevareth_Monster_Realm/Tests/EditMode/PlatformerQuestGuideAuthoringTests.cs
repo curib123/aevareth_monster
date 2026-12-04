@@ -207,6 +207,14 @@ namespace Aevareth.Tests.EditMode
             Assert.That(arrow.rectTransform.rect.width, Is.GreaterThanOrEqualTo(100f));
             Assert.That(arrow.rectTransform.rect.width * Mathf.Sqrt(2f), Is.LessThanOrEqualTo(compass.rect.width),
                 "The arrow must fit its box throughout a turn.");
+            var distance = (Text)Field(guide, "_distance");
+            Assert.That(distance, Is.Not.Null);
+            Assert.That(distance.transform.parent, Is.SameAs(compass), "Turning the arrow must leave the text upright.");
+            Assert.That(distance.enabled || distance.raycastTarget, Is.False);
+            Assert.That(distance.font, Is.Not.Null);
+            float labelBottom = compass.rect.yMax + distance.rectTransform.anchoredPosition.y + distance.rectTransform.rect.yMin;
+            float arrowTop = compass.rect.center.y + arrow.rectTransform.anchoredPosition.y + arrow.rectTransform.rect.width / Mathf.Sqrt(2f);
+            Assert.That(labelBottom, Is.GreaterThan(arrowTop), "The label must clear the arrow throughout a turn.");
             var panel = (PlatformerObjectivePanel)Field(view, "_objectivePanel");
             Assert.That(guide.transform.parent, Is.SameAs(panel.transform.parent));
             Assert.That(guide.transform.parent.GetComponent<PlatformerTouchControls>(), Is.Not.Null);

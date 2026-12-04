@@ -46,7 +46,8 @@ namespace Aevareth.Tests.PlayMode
             float timeScale = Time.timeScale;
             try
             {
-                string directory = Path.Combine(Application.dataPath, "../Logs/WayfarerPreview");
+                string directory = Environment.GetEnvironmentVariable("AEVARETH_WAYFARER_CAPTURE_DIR")
+                    ?? Path.Combine(Application.dataPath, "../Logs/WayfarerPreview");
                 Directory.CreateDirectory(directory);
                 // Stand just left of the objective so the camera frames the quest marker. Actors read the Transform.
                 motor.enabled = false;
@@ -57,6 +58,9 @@ namespace Aevareth.Tests.PlayMode
                 camera.GetComponent<PlatformerCamera>().SnapToTarget();
                 yield return WaitFor(() => guide.MarkedLocationId == location && guide.Marker.IsShowing,
                     "The golden quest marker should show above the objective.");
+                var distance = guide.GetComponentsInChildren<Text>(true).Single(text => text.name == "Objective Distance");
+                yield return WaitFor(() => distance.isActiveAndEnabled && distance.text == "2 m",
+                    "The portrait capture should show the objective distance.");
                 canvas.renderMode = RenderMode.ScreenSpaceCamera;
                 canvas.worldCamera = camera;
                 canvas.planeDistance = 1f;
@@ -68,6 +72,7 @@ namespace Aevareth.Tests.PlayMode
                 pause.onClick.Invoke();
                 Assert.That(course.IsPauseOpen, Is.True);
                 yield return null;
+                Assert.That(distance.enabled, Is.False, "Pause should hide the distance readout.");
                 foreach (int height in new[] { 960, 1200, 1296 })
                     RenderWayfarerPreview(course, canvas, camera, height, Path.Combine(directory, "pause-540x" + height + ".png"));
             }

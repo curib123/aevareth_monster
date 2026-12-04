@@ -33,6 +33,7 @@ namespace Aevareth.UI
         [SerializeField] private CanvasGroup _fade;
         [SerializeField] private Image _medallion;
         [SerializeField] private Image _arrow;
+        [SerializeField] private Text _distance;
         [SerializeField] private Rigidbody2D _player;
         [Tooltip("Brightest opacity of the slow blink.")]
         [SerializeField, Range(0.1f, 1f)] private float _opacity = 0.95f;
@@ -75,6 +76,7 @@ namespace Aevareth.UI
         private int _lastReachedWaypoint = -1;
         private float _angle;
         private bool _lastLeft;
+        private int _shownDistance = -1;
         private Vector3 _medallionScale = Vector3.one;
         public int NextWaypointIndex => Mathf.Min(_lastReachedWaypoint + 1, _activeWaypoints.Length);
 
@@ -274,6 +276,7 @@ namespace Aevareth.UI
             if (!visible || _arrow == null || !_arrow.gameObject.activeInHierarchy)
             {
                 _fade.alpha = 0f;
+                if (_distance != null) _distance.enabled = false;
                 return;
             }
 
@@ -281,8 +284,8 @@ namespace Aevareth.UI
             CurrentGuidePoint = guide;
             Vector2 delta = guide - _player.position;
             // Arrival is judged against the objective itself, not a take-off spot along the way.
-            Vector2 toObjective = _target.GuidePosition - _player.position;
-            Aim aim = toObjective.magnitude <= _nearDistance ? Aim.Arrived
+            float distance = Vector2.Distance(_target.GuidePosition, _player.position);
+            Aim aim = distance <= _nearDistance ? Aim.Arrived
                 : Classify(delta, 0f, _verticalHint, _lastLeft);
             if (aim == Aim.Left) _lastLeft = true; else if (aim == Aim.Right) _lastLeft = false;
             CurrentAim = aim;
@@ -303,11 +306,18 @@ namespace Aevareth.UI
                     Mathf.MoveTowardsAngle(_angle, target - _spriteForwardDegrees, _turnDegreesPerSecond * Time.unscaledDeltaTime);
                 if (_direction != null) _direction.localRotation = Quaternion.Euler(0f, 0f, _angle);
             }
-            if (_arrow != null)
+            _arrow.enabled = aim != Aim.Arrived;
+            // Bronze while the objective lies behind the player, cream when it is ahead or above.
+            _arrow.color = aim == Aim.Left ? _behind : _ahead;
+            if (_distance != null)
             {
-                _arrow.enabled = aim != Aim.Arrived;
-                // Bronze while the objective lies behind the player, cream when it is ahead or above.
-                _arrow.color = aim == Aim.Left ? _behind : _ahead;
+                _distance.enabled = _arrow.enabled;
+                int meters = Mathf.RoundToInt(distance);
+                if (_distance.enabled && meters != _shownDistance)
+                {
+                    _shownDistance = meters;
+                    _distance.text = $"{meters} m";
+                }
             }
             if (_medallion != null) _medallion.rectTransform.localScale = _medallionScale * scale;
             _fade.alpha = Mathf.Clamp01(_opacity - (1f - wave) * _pulseAmount);
@@ -317,6 +327,7 @@ namespace Aevareth.UI
         {
             _marker?.ClearTarget();
             if (_fade != null) _fade.alpha = 0f;
+            if (_distance != null) _distance.enabled = false;
             if (_medallion != null) _medallion.rectTransform.localScale = _medallionScale;
         }
     }

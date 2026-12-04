@@ -40,6 +40,8 @@ namespace Aevareth.Tests.PlayMode
             bool wasReduced = AevarethUiPreferences.ReducedMotion;
             const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
             var arrow = (UnityEngine.UI.Image)typeof(PlatformerQuestGuide).GetField("_arrow", fields).GetValue(guide);
+            var distance = (Text)typeof(PlatformerQuestGuide).GetField("_distance", fields).GetValue(guide);
+            Assert.That(distance, Is.Not.Null);
             var fade = (CanvasGroup)typeof(PlatformerQuestGuide).GetField("_fade", fields).GetValue(guide);
             try
             {
@@ -54,14 +56,20 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(guide.MarkedLocationId, Is.EqualTo(location));
                 Assert.That(presentation.TryGetVisibleBounds(world, location, out Bounds actor), Is.True);
                 Assert.That(Vector2.Distance(marker.Anchor, new Vector2(actor.center.x, actor.max.y)), Is.LessThan(.05f));
-                yield return WaitFor(() => arrow.isActiveAndEnabled && fade.alpha > 0f,
-                    "The saved arrow should appear below the objective card while travelling.");
+                yield return WaitFor(() => arrow.isActiveAndEnabled && fade.alpha > 0f && distance.isActiveAndEnabled && distance.text == "4 m",
+                    "The saved arrow and its distance should appear below the objective card while travelling.");
                 Assert.That(guide.CurrentAim, Is.EqualTo(PlatformerQuestGuide.Aim.Right));
-                stand = point.GuidePosition + Vector2.right * 4f;
+                stand = point.GuidePosition;
                 body.position = stand;
                 body.transform.position = new Vector3(stand.x, stand.y, body.transform.position.z);
-                yield return WaitFor(() => guide.CurrentAim == PlatformerQuestGuide.Aim.Left,
-                    "Passing the objective should reverse the arrow.");
+                yield return WaitFor(() => guide.CurrentAim == PlatformerQuestGuide.Aim.Arrived && !arrow.enabled && !distance.enabled,
+                    "Reaching the objective should hide the arrow and distance.");
+                stand = point.GuidePosition + Vector2.right * 6f;
+                body.position = stand;
+                body.transform.position = new Vector3(stand.x, stand.y, body.transform.position.z);
+                yield return WaitFor(() => guide.CurrentAim == PlatformerQuestGuide.Aim.Left && distance.isActiveAndEnabled && distance.text == "6 m",
+                    "Passing the objective should reverse the arrow and update the distance.");
+                Assert.That(distance.rectTransform.localRotation, Is.EqualTo(Quaternion.identity));
                 Assert.That(course.GetComponentsInChildren<TextMesh>(true)
                     .Any(text => text.GetComponent<MeshRenderer>().enabled), Is.False);
                 yield return WaitFor(() => Quaternion.Angle(icon.transform.localRotation, Quaternion.identity) > 3f,
@@ -72,14 +80,15 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(marker.IsShowing, Is.True);
                 var pause = (UnityEngine.UI.Button)typeof(PlatformerAdventureView).GetField("_pauseButton", fields).GetValue(course);
                 yield return Click(pause);
-                yield return WaitFor(() => course.IsPauseOpen && !marker.IsShowing && !icon.enabled,
-                    "Pause must hide the complete marker.");
+                yield return WaitFor(() => course.IsPauseOpen && !marker.IsShowing && !icon.enabled && !distance.enabled,
+                    "Pause must hide the complete guide.");
                 Assert.That(fade.alpha, Is.Zero);
                 yield return PressCollectionKey(Key.Escape);
-                yield return WaitFor(() => !course.IsPauseOpen && marker.IsShowing && icon.enabled,
+                yield return WaitFor(() => !course.IsPauseOpen && marker.IsShowing && icon.enabled && distance.enabled && distance.text == "6 m",
                     "Returning to the course must restore the same objective guidance.");
                 Assert.That(fade.alpha, Is.Positive);
                 guide.enabled = false;
+                Assert.That(distance.enabled, Is.False);
                 Assert.That(marker.IsShowing || icon.enabled, Is.False, "A disabled guide must clear its marker in the same frame.");
                 marker.Present(true, actor);
                 Assert.That(icon.enabled, Is.True);

@@ -18,7 +18,8 @@ namespace Aevareth.Editor
         private const string ArrowSpritePath = "Assets/_Aevareth_Monster_Realm/Art/Tutorial/tutorial-wayfarer-arrow.png";
         private const string QuestIconPath = "Assets/_Aevareth_Monster_Realm/Art/UI/Adventure/quest-exclamation.png";
         private const string GuideName = "Wayfarer Quest Compass", DirectionName = "Quest Direction", MarkerName = "Quest Marker";
-        private const float ArrowSize = 130f, CompassSize = 190f, GapBelowPanel = 14f;
+        private const string DistanceName = "Objective Distance";
+        private const float ArrowSize = 130f, CompassWidth = 190f, CompassHeight = 248f, GapBelowPanel = 14f;
 
         internal readonly struct Course
         {
@@ -125,7 +126,7 @@ namespace Aevareth.Editor
         private static PlatformerAdventureView FindCourse(UnityEngine.SceneManagement.Scene scene) =>
             scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
 
-        private static (RectTransform Panel, RectTransform Parent, Rigidbody2D Player) InspectCourse(PlatformerAdventureView view)
+        private static (RectTransform Panel, RectTransform Parent, Rigidbody2D Player, Text Title) InspectCourse(PlatformerAdventureView view)
         {
             if (view == null) throw new InvalidOperationException("A registered course has no presenter.");
             var fields = new SerializedObject(view);
@@ -143,13 +144,13 @@ namespace Aevareth.Editor
             if (view.GetComponentsInChildren<PlatformerQuestGuide>(true).Length > 1 ||
                 view.GetComponentsInChildren<PlatformerQuestMarker>(true).Length > 1)
                 throw new InvalidOperationException("Review duplicate objective guidance before restoring " + view.name);
-            return (panelRect, parent, player);
+            return (panelRect, parent, player, title);
         }
 
         // Also exercised against a loaded prefab by the focused idempotence test; it never creates gameplay state or assets.
         private static bool ConfigureCourse(PlatformerAdventureView view, Sprite arrowSprite, Sprite questIcon)
         {
-            var (panel, parent, player) = InspectCourse(view);
+            var (panel, parent, player, title) = InspectCourse(view);
             bool changed = false;
             var guide = view.GetComponentInChildren<PlatformerQuestGuide>(true);
             if (guide == null)
@@ -183,6 +184,18 @@ namespace Aevareth.Editor
             if (!arrow.transform.IsChildOf(guide.transform))
                 throw new InvalidOperationException("Preserve the independently authored arrow in " + view.name);
 
+            var distance = guide.transform.Find(DistanceName)?.GetComponent<Text>();
+            if (distance == null)
+            {
+                var go = new GameObject(DistanceName, typeof(RectTransform), typeof(Text), typeof(Outline));
+                go.transform.SetParent(guide.transform, false);
+                distance = go.GetComponent<Text>();
+                var outline = go.GetComponent<Outline>();
+                outline.effectColor = new Color(.18f, .11f, .06f, 1f);
+                outline.effectDistance = new Vector2(2f, -2f);
+                changed = true;
+            }
+
             changed |= Edit(guide.gameObject, () => { guide.gameObject.layer = parent.gameObject.layer; guide.gameObject.SetActive(true); });
             changed |= Edit(compass, () =>
             {
@@ -190,7 +203,7 @@ namespace Aevareth.Editor
                 compass.localRotation = Quaternion.identity;
                 compass.anchorMin = compass.anchorMax = new Vector2(.5f, 1f);
                 compass.pivot = new Vector2(.5f, 1f);
-                compass.sizeDelta = new Vector2(CompassSize, CompassSize);
+                compass.sizeDelta = new Vector2(CompassWidth, CompassHeight);
                 // The card shares this top-centre anchor, so their offsets compare directly. World corners are not used:
                 // a saved HUD canvas has zero scale and size until it renders, which collapsed the old measurement.
                 compass.anchoredPosition = new Vector2(panel.anchoredPosition.x + panel.rect.center.x, panel.anchoredPosition.y + panel.rect.yMin - GapBelowPanel);
@@ -207,8 +220,27 @@ namespace Aevareth.Editor
             {
                 var rect = arrow.rectTransform;
                 rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, .5f);
-                rect.anchoredPosition = Vector2.zero; rect.sizeDelta = new Vector2(ArrowSize, ArrowSize);
+                rect.anchoredPosition = new Vector2(0f, -12f); rect.sizeDelta = new Vector2(ArrowSize, ArrowSize);
                 rect.localScale = Vector3.one; rect.localRotation = Quaternion.Euler(0f, 0f, 90f);
+            });
+            changed |= Edit(distance.gameObject, () => distance.gameObject.layer = parent.gameObject.layer);
+            changed |= Edit(distance.rectTransform, () =>
+            {
+                var rect = distance.rectTransform;
+                rect.anchorMin = rect.anchorMax = new Vector2(.5f, 1f);
+                rect.pivot = new Vector2(.5f, .5f);
+                rect.anchoredPosition = new Vector2(0f, -20f);
+                rect.sizeDelta = new Vector2(CompassWidth, 40f);
+            });
+            changed |= Edit(distance, () =>
+            {
+                distance.font = title.font;
+                distance.fontSize = 36;
+                distance.alignment = TextAnchor.MiddleCenter;
+                distance.verticalOverflow = VerticalWrapMode.Overflow;
+                distance.color = new Color(.98f, .94f, .84f, 1f);
+                distance.raycastTarget = false;
+                distance.enabled = false;
             });
 
             var marker = view.GetComponentInChildren<PlatformerQuestMarker>(true);
@@ -282,6 +314,7 @@ namespace Aevareth.Editor
                 guideFields.FindProperty("_fade").objectReferenceValue = fade;
                 guideFields.FindProperty("_medallion").objectReferenceValue = medallion;
                 guideFields.FindProperty("_arrow").objectReferenceValue = arrow;
+                guideFields.FindProperty("_distance").objectReferenceValue = distance;
                 guideFields.FindProperty("_player").objectReferenceValue = player;
                 guideFields.FindProperty("_marker").objectReferenceValue = marker;
                 guideFields.FindProperty("_spriteForwardDegrees").floatValue = -90f;
