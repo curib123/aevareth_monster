@@ -25,3 +25,27 @@ The pre-change repository revision is `9c9a531895d7670f17825e1b87f8fae60d3c0528`
 The source baseline capture is under `Logs/SkillSystem20261204/source-inventory-baseline/`. Its playable CSV SHA-256 is `9991f792a8ab321470e3cac689a0380fe33bb9911208c3d348c4ddb5a9bdd350`. At capture the family assets, saved presentation catalog, skill prefabs, rune library and card theme matched the reference revision byte for byte. The current comparison found every original ID and its authored gameplay arguments preserved. It excluded delivery metadata from that comparison. [Combat, save and balance receipts](skill-system-audit.md)
 
 The final native export resolves 139 published skills and 934 distinct audio clips. All 138 original entries retained their combat values, prefab GUIDs, audio paths, cast durations, phase timing, strike markers and existing family levels. Ferric Salvo is the only additional published ID. The unpublished CSV has no data rows because every current code-ready definition was promoted. The batch receipt is in `Logs/SkillSystem20261204/register.log`. The row comparison is in `Logs/SkillSystem20261204/release-inventory-comparison.log`. [Ferric Salvo evidence](metal-skill-expansion.md)
+
+## December 4 release distribution
+
+| Element | Skills | Element | Skills |
+| --- | ---: | --- | ---: |
+| Grass | 12 | Psychic | 9 |
+| Water | 8 | Land | 7 |
+| Fire | 8 | Dragonic | 7 |
+| Air | 9 | Mythic | 7 |
+| Electric | 10 | Metal | 6 |
+| Ice | 8 | Crystal | 5 |
+| Light | 7 | Wood | 7 |
+| Dark | 11 | Glass | 5 |
+| Poison | 8 | Tech | 5 |
+
+Functional categories are 68 Offensive, 29 Hybrid, 18 Defensive, 12 Disruption, 11 Support and 1 Recovery.
+
+| Delivery method | Skills | Delivery method | Skills |
+| --- | ---: | --- | ---: |
+| Self activation | 38 | Falling strike | 4 |
+| Direct strike | 34 | Ground eruption | 1 |
+| Projectile | 32 | Summoned attack | 1 |
+| Enemy activation | 14 | Pulsing beam | 1 |
+| Area formation | 13 | Continuous beam | 1 |
