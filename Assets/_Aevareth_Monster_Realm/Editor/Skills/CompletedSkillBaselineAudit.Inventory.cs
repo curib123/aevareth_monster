@@ -185,6 +185,8 @@ namespace Aevareth.Editor
                 "docs/target-centered-skill-expansion.md#grid-shear-undertow-collapse-and-thornbind";
             evidence["Wyrmcoil Judgment"] = evidence["Alloy Reforge"] =
                 "docs/target-centered-skill-expansion.md#larger-formations-and-support";
+            evidence["Heartwood Cadence"] = evidence["Clearvault Ward"] =
+                "docs/target-centered-skill-expansion.md#heartwood-cadence-and-clearvault-ward";
             return evidence;
         }
 

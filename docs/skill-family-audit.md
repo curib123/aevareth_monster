@@ -34,7 +34,7 @@ Curse limits the target's healing while it lasts. Mark increases the next damagi
 
 ## Published family changes
 
-The release audit records 1,617 authored grants across the same 174 families and 145 published skills. Every grant from the reference retains its original level. All 44 retired definitions stay outside the active assignments.
+The release audit records 1,627 authored grants across the same 174 families and 147 published skills. Every grant from the reference retains its original level. All 44 retired definitions stay outside the active assignments.
 
 ### Rillip's Soaked pairing
 
@@ -59,6 +59,10 @@ Bytelo, Bunbit, Neono, Pulso and Neopurr's families learn Grid Shear at level 50
 ### Wyrmcoil Judgment and Alloy Reforge
 
 Skyfoal, Jadilo and Silkin's families learn Wyrmcoil Judgment at level 50. Anvilio, Bronziko, Coggo, Rivilo and Rivetty's families learn Alloy Reforge at level 55. All eight additions use available milestones in the existing authored arrays. [Target-centered skill expansion](target-centered-skill-expansion.md#larger-formations-and-support)
+
+### Heartwood Cadence and Clearvault Ward
+
+Sapado, Twigo, Cedarpaw, Mossalo and Hoppilo learn Heartwood Cadence at level 65. Vitrilo, Shimil and Glintik learn Clearvault Ward at level 50. Glissel and Glasskit learn it at level 55, after Shatter Bloom. All ten grants use the first free milestone at or above the skill's reviewed level. [Target-centered skill expansion](target-centered-skill-expansion.md#heartwood-cadence-and-clearvault-ward)
 
 ## Reading the CSV
 

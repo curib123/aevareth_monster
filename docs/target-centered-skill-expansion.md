@@ -111,3 +111,24 @@ Grid Shear's vertical grid increased from 374 to 424 reference units. Undertow C
 | Audio | Ten focused Python checks passed. The ten new WAVs match their saved-prefab renders, with 12 onsets within 2 ms and peaks at or below −3.2 dBFS. |
 
 The XML and camera evidence are in `Logs/SkillSystem20261204/target-formations-wave-3-{edit,play,recovery}.xml`, `target-formations-wave-3-live/`, and `target-formations-wave-3-recovery-live/`. The timing receipts are in `Logs/SkillSystem20261204/target-formation-audio-wave-3/`. Physical Android playback and manual listening remain unverified.
+
+## Heartwood Cadence and Clearvault Ward
+
+The 145-skill reference at `5b0d08391` has no Wood multi-hit attack. Timberfall provides a single finishing blow and Bough Lever exploits Rooted through a close-range strike. Glass already has Mirror Petals, a shallow shield that returns some absorbed damage. Clearvault Ward gives it a larger absorb budget with no damage returned.
+
+| Skill | Gameplay | Authored unlock |
+| --- | --- | --- |
+| Heartwood Cadence | Wood Ranged Ground Eruption, three separate hits sharing 120% offence and ignoring 18% of defence. Each strike resolves independently against the active opponent. Eight uses. | Level 65 for Sapado, Twigo, Cedarpaw, Mossalo and Hoppilo. |
+| Clearvault Ward | Glass Shield, absorbs up to 28% of the caster's maximum HP. Its existing shield protection ends after two absorbed attacks or when its HP is spent. Three uses. | Level 50 for Vitrilo, Shimil and Glintik, level 55 for Glissel and Glasskit. |
+
+Heartwood raises two split trunks around the opponent's ground socket while the caster stays put. The formation is 564 reference units wide, with an open center and separate native bark bursts on the three contacts at 1.00, 1.29 and 1.59 seconds. The last break gives way to a short ground retraction. Clearvault's 508-unit glass ribs unfold around the protected caster. The keystone closes at 0.97 seconds, and a compact persistent glint follows the caster while the shield is active. Glass sparks mark activation, and dedicated hit and exit cues follow the shield's existing lifecycle. [Heartwood art and prompts](../tools/artwork/sources/heartwood-cadence/imagegen-prompts.txt) [Clearvault art and prompts](../tools/artwork/sources/clearvault-ward/imagegen-prompts.txt)
+
+| Skill | Gameplay | Presentation |
+| --- | --- | --- |
+| Heartwood Cadence | Confirm defence piercing, three separate shield and HP updates, one charge spent, and interruption before and after the first strike. | Check all three contacts and synchronized audio in live combat, the formation in both directions, and interruption and replay with reduced motion and flash. |
+| Clearvault Ward | Confirm self targeting, one charge, no reflect damage, expiry on the second absorption, and the existing block against a pure Sunder attempt. | Check both cast directions, the persistent glint's owner and cleanup, and interruption and replay with reduced motion and flash. |
+
+- The native inventory contains 147 published skills and 31 projectile deliveries. All 145 preceding combat records, prefab GUIDs and 174 active family milestones match the baseline. Ten grants were added. The exact comparison is `Logs/SkillSystem20261204/target-formations-wave-4-delta.log`.
+- All 247 Unity EditMode checks passed. They covered the production spec and prefab, skill assignment and save checkpoints, defence piercing, the blocked Sunder and clear shield outcomes, and Android GLES and Vulkan shader compilation. Three additional checks passed on saved cast tracks and legacy atlas imports. The receipts are `Logs/SkillSystem20261204/target-formations-wave-4-edit.xml` and `target-formations-wave-4-saved-tracks.xml`.
+- All 14 Unity PlayMode checks passed. They covered both directions in Cedarheart Grove and Clearpane Terraces, three separately resolved and voiced contacts, shield break and expiry, and restoration after interruption with reduced motion and flash enabled. The receipt and live camera and mixer captures are under `Logs/SkillSystem20261204/target-formations-wave-4-play.xml` and `target-formations-wave-4-live/`. An additional 32 saved-prefab frames show both skills from both sides.
+- All 18 new WAVs matched their saved-prefab renders. All 18 measured onsets landed within the measurement resolution, and peaks stayed at or below −3.2 dBFS. The full audio suite passed 17 of 18 checks. Its one failure, Shatter Bloom's charge-tone prominence, reproduces against the unchanged baseline. The timing, synthesis and baseline receipts are under `Logs/SkillSystem20261204/target-formation-audio-wave-4/`. Manual listening and physical Android playback remain unverified.
