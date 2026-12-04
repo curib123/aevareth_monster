@@ -14,6 +14,7 @@ namespace Aevareth.Editor
     {
         private const string Id = "water-restoring-current";
         private const string ArtworkPath = "Assets/_Aevareth_Monster_Realm/Art/VFX/RestoringCurrent/cyan-water-buff-whirlwind.png";
+        private const string RibbonPath = "Assets/_Aevareth_Monster_Realm/Art/VFX/RestoringCurrent/restoring-current-ribbon.png";
 
         [MenuItem("Tools/Aevareth/Skills/Author Restoring Current")]
         public static void Author()
@@ -21,7 +22,8 @@ namespace Aevareth.Editor
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
                 throw new InvalidOperationException("Author Restoring Current in a closed batch Editor with scoped test storage.");
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
-            var artwork = ImportArtwork();
+            var artwork = ImportArtwork(ArtworkPath, TextureImporterAlphaSource.FromInput, TextureWrapMode.Clamp, 1024);
+            var ribbon = ImportArtwork(RibbonPath, TextureImporterAlphaSource.None, TextureWrapMode.Mirror, 512);
             string path = SkillPresentationPolishAuthoring.PrefabPath(Id);
             var root = PrefabUtility.LoadPrefabContents(path);
             try
@@ -37,6 +39,7 @@ namespace Aevareth.Editor
                     .GetComponent<SkillAuraPresentation>();
                 aura.RearWaterBuff = AuthorLayer(aura.transform, aura.RearWaterBuff, true, 9);
                 aura.FrontWaterBuff = AuthorLayer(aura.transform, aura.FrontWaterBuff, false, 12);
+                aura.FrontWaterBuff.RibbonArtwork = aura.RearWaterBuff.RibbonArtwork = ribbon;
                 var activation = aura.RearWaterBuff.ActivationArtwork ??
                     Child(aura.RearWaterBuff.transform, "Rising Water Artwork", typeof(RawImage)).GetComponent<RawImage>();
                 activation.rectTransform.sizeDelta = new Vector2(240f, 320f);
@@ -110,23 +113,24 @@ namespace Aevareth.Editor
             return child;
         }
 
-        private static Texture2D ImportArtwork()
+        private static Texture2D ImportArtwork(string path, TextureImporterAlphaSource alpha, TextureWrapMode wrapU, int maximumSize)
         {
-            var importer = AssetImporter.GetAtPath(ArtworkPath) as TextureImporter;
-            if (importer == null) throw new InvalidOperationException("The supplied Water Buff artwork is required.");
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null) throw new InvalidOperationException("The Restoring Current artwork is required at " + path);
             importer.textureType = TextureImporterType.Default;
             importer.spriteImportMode = SpriteImportMode.None;
-            importer.alphaSource = TextureImporterAlphaSource.FromInput;
-            importer.alphaIsTransparency = true;
+            importer.alphaSource = alpha;
+            importer.alphaIsTransparency = alpha == TextureImporterAlphaSource.FromInput;
             importer.mipmapEnabled = true;
             importer.npotScale = TextureImporterNPOTScale.ToNearest;
             importer.wrapMode = TextureWrapMode.Clamp;
+            importer.wrapModeU = wrapU;
             importer.filterMode = FilterMode.Trilinear;
-            importer.maxTextureSize = 1024;
+            importer.maxTextureSize = maximumSize;
             importer.SetPlatformTextureSettings(new TextureImporterPlatformSettings { name = "Android", overridden = true,
                 maxTextureSize = 512, format = TextureImporterFormat.ASTC_6x6, compressionQuality = 70 });
-            if (AssetDatabase.WriteImportSettingsIfDirty(ArtworkPath)) AssetDatabase.ImportAsset(ArtworkPath);
-            return AssetDatabase.LoadAssetAtPath<Texture2D>(ArtworkPath) ?? throw new InvalidOperationException("Could not import the Water Buff artwork.");
+            if (AssetDatabase.WriteImportSettingsIfDirty(path)) AssetDatabase.ImportAsset(path);
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(path) ?? throw new InvalidOperationException("Could not import artwork at " + path);
         }
     }
 }

@@ -168,6 +168,13 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(rear, Is.Not.Null);
             Assert.That(front.Rear, Is.False);
             Assert.That(rear.Rear, Is.True);
+            Assert.That(front.RibbonArtwork, Is.Not.Null);
+            Assert.That(front.RibbonArtwork.name, Is.EqualTo("restoring-current-ribbon"));
+            Assert.That(front.RibbonArtwork.wrapModeU, Is.EqualTo(TextureWrapMode.Mirror));
+            Assert.That(front.RibbonArtwork.wrapModeV, Is.EqualTo(TextureWrapMode.Clamp));
+            Assert.That(rear.RibbonArtwork, Is.SameAs(front.RibbonArtwork));
+            Assert.That(front.mainTexture, Is.SameAs(front.RibbonArtwork));
+            Assert.That(rear.mainTexture, Is.SameAs(front.RibbonArtwork));
             var activation = rear.ActivationArtwork != null ? rear.ActivationArtwork : front.ActivationArtwork;
             Assert.That(activation, Is.Not.Null, "The supplied full whirlwind art should be authored on the activation.");
             Assert.That(activation.texture, Is.Not.Null);

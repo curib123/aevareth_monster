@@ -25208,6 +25208,7 @@ MonoBehaviour:
       m_Calls: []
   Rear: 1
   ActivationArtwork: {fileID: 7144150944990238196}
+  RibbonArtwork: {fileID: 2800000, guid: 1d27e251efc7cb046bfe801984086608, type: 3}
   _deep: {r: 0.025, g: 0.32, b: 0.68, a: 1}
   _current: {r: 0.07, g: 0.81, b: 0.96, a: 1}
   _glint: {r: 0.73, g: 0.98, b: 1, a: 1}
@@ -25430,6 +25431,7 @@ MonoBehaviour:
       m_Calls: []
   Rear: 0
   ActivationArtwork: {fileID: 0}
+  RibbonArtwork: {fileID: 2800000, guid: 1d27e251efc7cb046bfe801984086608, type: 3}
   _deep: {r: 0.025, g: 0.32, b: 0.68, a: 1}
   _current: {r: 0.07, g: 0.81, b: 0.96, a: 1}
   _glint: {r: 0.73, g: 0.98, b: 1, a: 1}

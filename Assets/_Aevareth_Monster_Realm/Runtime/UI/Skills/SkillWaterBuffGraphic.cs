@@ -11,12 +11,16 @@ namespace Aevareth.UI
         private const float Turn = 2f * Mathf.PI;
         private const float RibbonTurn = Turn * 1.13f;
         private const int Segments = 34, DropCount = 11, BubbleSides = 8;
+        private static readonly Vector2 PearlUv = new Vector2(.51f, .90f);
 
         public bool Rear;
         public RawImage ActivationArtwork;
+        public Texture2D RibbonArtwork;
         [SerializeField] private Color _deep = new Color(.025f, .32f, .68f);
         [SerializeField] private Color _current = new Color(.07f, .81f, .96f);
         [SerializeField] private Color _glint = new Color(.73f, .98f, 1f);
+
+        public override Texture mainTexture => RibbonArtwork != null ? RibbonArtwork : base.mainTexture;
 
         private Rect _bounds;
         private Vector2 _limits;
@@ -57,14 +61,14 @@ namespace Aevareth.UI
         private void UpdateArtwork()
         {
             if (ActivationArtwork == null || ActivationArtwork.texture == null) return;
-            float rise = Ease(_age, .10f, .68f);
-            float alpha = Ease(_age, 0f, .14f) * (1f - Ease(_age, .53f, 1.06f)) * _fade * (1f - _exit);
-            alpha *= _reducedFlash ? .25f : .60f;
+            float rise = Ease(_age, .08f, .65f);
+            float alpha = Ease(_age, 0f, .16f) * (1f - Ease(_age, .59f, 1.06f)) * _fade * (1f - _exit);
+            alpha *= _reducedFlash ? .25f : .71f;
             ActivationArtwork.enabled = alpha > .002f;
             if (!ActivationArtwork.enabled) return;
 
             var texture = ActivationArtwork.texture;
-            float width = Mathf.Min(2f * AvailableRadius, _bounds.width * 1.13f);
+            float width = Mathf.Min(2f * AvailableRadius, _bounds.width * 1.20f);
             width *= _reducedMotion ? .91f : Mathf.Lerp(.57f, 1f, rise);
             float height = width * texture.height / Mathf.Max(1f, texture.width);
             height *= _reducedMotion ? .83f : Mathf.Lerp(.22f, .93f, rise);
@@ -80,38 +84,40 @@ namespace Aevareth.UI
 
             _height = _bounds.height;
             float gather = Ease(_age, 0f, .20f);
-            float rise = _reducedMotion ? 1f : Ease(_age, .12f, .82f);
+            float rise = _reducedMotion ? 1f : Ease(_age, .09f, .70f);
             _settle = Ease(_age, .72f, 1.1f);
             _radius = Mathf.Min(AvailableRadius, _bounds.width * .55f + 10f) * (_reducedMotion ? 1f : Mathf.Lerp(.55f, 1f, gather));
             _baseY = _bounds.yMin + _height * (.08f + .17f * ExitMotion);
-            _span = _height * (_reducedMotion ? .60f : Mathf.Lerp(.81f, .60f, _settle) * Mathf.Lerp(.10f, 1f, rise));
-            _cycle = _reducedMotion ? .18f : Mathf.Repeat(_age / LoopSeconds, 1f);
-            _opacity = gather * _fade * (1f - _exit) * Mathf.Lerp(1f, .66f, _settle) * (_reducedFlash ? .58f : 1f);
+            _span = _height * (_reducedMotion ? .64f : Mathf.Lerp(.93f, .64f, _settle) * Mathf.Lerp(.10f, 1f, rise));
+            _cycle = _reducedMotion ? .18f : Mathf.Repeat(_age / LoopSeconds + .17f * rise, 1f);
+            _opacity = gather * _fade * (1f - _exit) * Mathf.Lerp(1f, .78f, _settle) * (_reducedFlash ? .58f : 1f);
 
             AddGroundGather(mesh);
             AddRibbon(mesh, 0f, 1f);
-            AddRibbon(mesh, .46f, .59f);
+            AddRibbon(mesh, .46f, .49f);
             if (rise > .10f) AddBubbles(mesh, rise);
         }
 
         private void AddGroundGather(VertexHelper mesh)
         {
-            float alpha = _opacity * (1f - Ease(_age, .30f, .87f));
+            float alpha = _opacity * (1f - Ease(_age, .25f, .82f));
             if (alpha <= .002f) return;
 
             float startAngle = Rear ? Mathf.PI : 0f;
-            float width = Mathf.Clamp(_height * .022f, 3f, 12f);
-            float radius = _radius * .94f;
-            float y = _bounds.yMin + _height * .03f;
+            float drawIn = _reducedMotion ? 0f : Ease(_age, .22f, .78f);
+            float width = Mathf.Clamp(_height * .056f, 7f, 26f) * (1f - .34f * drawIn);
+            float radius = _radius * Mathf.Lerp(.98f, .72f, drawIn);
+            float y = _bounds.yMin + _height * (.035f + .08f * drawIn);
             for (int i = 0; i <= 22; i++)
             {
                 float angle = startAngle + i * Mathf.PI / 22f;
                 float x = Mathf.Cos(angle), z = -Mathf.Sin(angle) * .24f;
                 float shine = .5f + .5f * Mathf.Cos(angle * 2f - _cycle * Turn);
+                float u = angle / Mathf.PI - _cycle * 2f;
                 int start = mesh.currentVertCount;
-                Vertex(mesh, _bounds.center.x + x * (radius - width), y + z * (radius - width), _deep, 0f);
-                Vertex(mesh, _bounds.center.x + x * radius, y + z * radius, Color.Lerp(_current, _glint, shine), alpha);
-                Vertex(mesh, _bounds.center.x + x * (radius + width), y + z * (radius + width), _current, 0f);
+                Vertex(mesh, new Vector2(_bounds.center.x + x * (radius - width), y + z * (radius - width)), Color.white, 0f, new Vector2(u, .28f));
+                Vertex(mesh, new Vector2(_bounds.center.x + x * radius, y + z * radius), Color.white, alpha * (.55f + .45f * shine), new Vector2(u, .81f));
+                Vertex(mesh, new Vector2(_bounds.center.x + x * (radius + width), y + z * (radius + width)), Color.white, 0f, new Vector2(u, .98f));
                 if (i == 0) continue;
                 mesh.AddTriangle(start - 3, start, start + 1);
                 mesh.AddTriangle(start - 3, start + 1, start - 2);
@@ -154,24 +160,27 @@ namespace Aevareth.UI
         {
             float angle = Angle(t, phase), depth = Mathf.Sin(angle), side = Mathf.Cos(angle);
             float baseRadius = _radius * (1f + .10f * _recoil);
-            float radius = baseRadius * (1f - .43f * t);
+            float radius = baseRadius * (1f - .39f * t);
             float crest = .5f + .5f * Mathf.Cos(Turn * (t - _cycle) + strength * 2f);
             crest *= crest;
-            float ends = Ease(t, 0f, .14f) * (1f - Ease(t, .63f, 1f));
-            float alpha = _opacity * strength * ends * (.79f + .18f * depth) * (.75f + .25f * crest);
-            float width = Mathf.Clamp(_height * Mathf.Lerp(.046f, .031f, _settle), 5f, 24f) * (.67f + .46f * crest) * (1f - .56f * ExitMotion);
+            float ends = Ease(t, 0f, .14f) * (1f - Ease(t, .59f, 1f));
+            float faceClearance = Rear ? 1f : 1f - .63f * Ease(t, .54f, .96f) * (1f - Ease(Mathf.Abs(side), .18f, .74f));
+            float alpha = _opacity * strength * ends * faceClearance * (.83f + .16f * depth) * (.76f + .24f * crest);
+            float width = Mathf.Clamp(_height * Mathf.Lerp(.071f, .049f, _settle), 6f, 32f);
+            width *= (.51f + .62f * crest) * Mathf.Lerp(.66f, 1f, strength) * (1f - .56f * ExitMotion);
             float depthHeight = _height * .075f;
             float projectedHeight = 1f - .42f * t;
             var point = new Vector2(_bounds.center.x + side * radius, _baseY + t * _span - depth * depthHeight * projectedHeight);
             // Keep the water’s cross-section perpendicular through the steep part of each curl.
-            float dx = -depth * RibbonTurn * radius - side * baseRadius * .43f;
+            float dx = -depth * RibbonTurn * radius - side * baseRadius * .39f;
             float dy = _span - depthHeight * (side * RibbonTurn * projectedHeight - depth * .42f);
             var edge = new Vector2(-dy, dx).normalized * width;
-            Vertex(mesh, point - edge, _deep, 0f);
-            Vertex(mesh, point - edge * .70f, _deep, alpha);
-            Vertex(mesh, point - edge * .10f, _current, alpha);
-            Vertex(mesh, point + edge * .42f, _glint, alpha * (.47f + .48f * crest));
-            Vertex(mesh, point + edge, _current, 0f);
+            float u = 2f * (t - _cycle) + .37f * strength;
+            Vertex(mesh, point - edge, Color.white, 0f, new Vector2(u, .08f));
+            Vertex(mesh, point - edge * .73f, Color.white, alpha, new Vector2(u, .24f));
+            Vertex(mesh, point - edge * .10f, Color.white, alpha, new Vector2(u, .58f));
+            Vertex(mesh, point + edge * .52f, Color.white, alpha * (.81f + .19f * crest), new Vector2(u, .86f));
+            Vertex(mesh, point + edge, Color.white, 0f, new Vector2(u, .98f));
         }
 
         private void AddBubbles(VertexHelper mesh, float rise)
@@ -187,7 +196,7 @@ namespace Aevareth.UI
                 float radius = _radius * (1f - .52f * travel) * (droplet ? .94f : 1.02f);
                 float x = _bounds.center.x + Mathf.Cos(angle) * radius;
                 float y = _baseY + travel * _span * 1.14f - depth * _height * .085f;
-                float size = Mathf.Clamp(_height * (droplet ? .012f : .020f), 2f, 9f) * (.90f + .18f * depth);
+                float size = Mathf.Clamp(_height * (droplet ? .014f : .022f), 2f, 10f) * (.90f + .18f * depth);
                 float alpha = _opacity * rise * Ease(travel, .02f, .19f) * (1f - Ease(travel, .68f, 1f));
                 AddBubble(mesh, x, y, size, droplet ? 1.63f : 1.04f, alpha);
             }
@@ -214,12 +223,12 @@ namespace Aevareth.UI
         }
 
         private static void Vertex(VertexHelper mesh, float x, float y, Color tint, float alpha)
-            => Vertex(mesh, new Vector2(x, y), tint, alpha);
+            => Vertex(mesh, new Vector2(x, y), tint, alpha, PearlUv);
 
-        private static void Vertex(VertexHelper mesh, Vector2 point, Color tint, float alpha)
+        private static void Vertex(VertexHelper mesh, Vector2 point, Color tint, float alpha, Vector2 uv)
         {
             tint.a *= alpha;
-            mesh.AddVert(point, tint, Vector2.zero);
+            mesh.AddVert(point, tint, uv);
         }
 
         private static float Ease(float value, float from, float to) => Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(from, to, value));
