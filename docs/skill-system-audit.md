@@ -25,7 +25,7 @@ The catalog at the start of this audit contained 107 regular skills across 13 of
 | Dragonic | 2 | 2 | 0 | 1 | 1 | 6 |
 | Mythic | 2 | 2 | 0 | 1 | 1 | 6 |
 
-The [Divine inventory](divine-skill-inventory.csv) lists all 52 active families with their elements, passives, Stage 3 names and latest authored learnset entries. All 52 have three forms and a selectable Stage 3. Their authored progressions currently use regular skills. Regenerate the inventory with `python -I tools/tests/validate_gameplay_assets.py --divine-inventory docs/divine-skill-inventory.csv`.
+The [Divine inventory](divine-skill-inventory.csv) lists all 52 active families with their elements, passives, Stage 3 names and latest authored regular moves. All 52 have three forms and a selectable Stage 3. Regenerate the inventory with `python -I tools/tests/validate_gameplay_assets.py --divine-inventory docs/divine-skill-inventory.csv`.
 
 The [original visual audit](skill-animation-visual-audit.md) has per-skill camera and mixer observations for the 107-skill catalog. The [native skill preparation](native-skill-preparation.md) lists the initial prototypes and their release gates.
 
@@ -51,6 +51,14 @@ In the level-50 Grass fixture, Flarecaster dealt 57 HP damage and 17 Burn damage
 
 Razor Refract has its original 16-frame source atlas, rune, a five-phase Glass sound score, an imported prefab and a code-ready rules entry. It is a ranged opening move with 85% offence, 25 uses and 15% shield bypass. It retains an anchored caster and uses a bent projectile followed by native shards on contact. Unity validated the saved prefab and related contracts in `razor-edit.xml` (38/38). `razor-and-conditions-play.xml` includes a passing candidate playback test with cancellation and one contact callback from each direction. The source and data suites are recorded in `source-all.log` (10/10). The candidate remains outside the playable roster while visual, progression and balance review are open.
 
+## Divine signatures
+
+Crownwake Roar, exclusive to the Starroar family, is the first playable signature. At level 100 and actual Stage 3, Roarion can equip it in an existing skill slot. It strikes once at 160% offence, sends 25% of the hit through a shield and heals for 25% of the HP damage dealt. It has two uses per full recovery. Eligible enemy Roarion can equip it through its ordinary loadout. Existing eligible companions can find it in training and keep their saved loadout. Newly eligible companions receive the standard free slot choice.
+
+The receipts under `Logs/DivineSignatures/` cover 226 EditMode cases in `production-edit.xml`, seven PlayMode cases in `production-play-final.xml`, four accessibility and cancellation cases in `accessibility-play.xml` and contact rendering against all 25 world backgrounds in `world-matrix.xml`. The battle-camera evidence includes both real casting directions, the player-side stereo mix, and the saved phase frames. The first enemy-side run timed out during the capture. The passing rerun excluded the synchronous camera readbacks and file writes from the playback timeout while retaining the phase, damage and pose checks. `source-final.log` records all ten passing source groups. Android playback and full-encounter balance remain open.
+
+The remaining 51 families have individual designs that still need gameplay implementation, original assets, and native validation. [Divine signature designs](divine-signature-designs.md)
+
 ## Combat and progression regressions
 
 The final-hit feedback reports Burn and Shock when the resolved third strike applies them, alongside distinct shield block and critical feedback. Advanced Controller and Adaptive enemies can now equip an eligible setup and payoff together. A training regression confirms an Electric Controller applies Shock, uses Voltstride Knee and consumes the condition. A source checkpoint test repeats that sequence across a reload and verifies the remaining charge count. The unused offence, defence and form thresholds were removed from regular skill definitions. Family-authored unlocks remain the eligibility source for published regular skills.
@@ -68,9 +76,9 @@ The complete host source suite passed all ten check groups in `source-latest.log
 | Area | Open work |
 | --- | --- |
 | Regular catalogs and elemental identity | Five uncovered elements now have four-move lab starter sets. Original presentation, progression assignment and production validation remain open, as do the larger role and progression gaps. |
-| Divine signatures | Bind each unique skill to its exact Divine family, then verify level, actual battle form, enemy use, saves and migration. Author and verify each signature's distinct presentation before release. |
+| Divine signatures | Implement and verify the remaining 51 family designs. Measure the published signature's charge budget and counterplay over full encounters. |
 | Condition interactions | Measure setup, payoff, counters and turn/damage costs against ordinary attacks across full battles. Compare one effect slot with a bounded alternative in controlled scenarios. |
-| Training and loadouts | Measure Tome costs and loadout experimentation against campaign income. Add Divine-family eligibility once signatures enter production review. |
+| Training and loadouts | Measure Tome costs and loadout experimentation against campaign income. |
 | Enemy tactics | Assess complementary loadouts and actual choices across trainer tiers, Guardian encounters and Origin, with stable seeds and player-observable inputs. |
 | Visual and audio quality | Verify new and changed skills from both sides and across form sizes, backgrounds, accessibility, cancellations and repeat casts. Retain prior native evidence for unchanged assets. |
 | Recovery and validation | Exercise exhaustion and resource use through complete journeys. Run wider native regressions and offline package verification after production milestones. Human audiovisual review and physical device verification require separate evidence. |

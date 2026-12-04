@@ -27,8 +27,9 @@ internal static class Program
             BattleSkills.All.Count(s => !s.IsDivineSignature && BattleSkillPipeline.IsPromoted(s.Id)) == 93,
             "the regular catalog and production boundary remain intact");
         var crownwake = catalog.Single(p => p.Skill.IsDivineSignature).Skill;
-        Check(crownwake.DivineFamilyId == "divine-starroar" && crownwake.MaxUses == 2 && crownwake.Effects.ShieldPiercePercent == 25,
-            "Crownwake Roar has exact family ownership, two uses and the authored shield bypass");
+        Check(crownwake.DivineFamilyId == "divine-starroar" && crownwake.MaxUses == 2 &&
+            crownwake.Effects.ShieldPiercePercent == 25 && crownwake.Effects.LifestealPercent == 25,
+            "Crownwake Roar has exact family ownership, two uses, shield bypass and damage-based healing");
         Check(catalog.Select(p => p.Record.animation).Distinct().Count() == catalog.Count, "all original animation designs stay distinct");
 
         foreach (var prototype in prepared)

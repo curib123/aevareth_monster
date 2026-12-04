@@ -135,7 +135,7 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
-        [Test] public void CrownwakeRoarRequiresItsOwnDivineFormAndPiercesPartOfAnActiveShield()
+        [Test] public void CrownwakeRoarHealsFromDamageThroughAShieldInItsDivineForm()
         {
             var signature = BattleSkillPipeline.Find("light-crownwake-roar");
             Assert.That(signature, Is.Not.Null);
@@ -149,6 +149,9 @@ namespace Aevareth.Tests.EditMode
             var reply = new[] { BattleSkills.Find("grass-leaf-dart") };
             Assert.Throws<ArgumentException>(() => BattleLab.Create(caster, target, 7, 100, 100, attack, reply, playerStage: 2));
             var battle = BattleLab.Create(caster, target, 7, 100, 100, attack, reply, playerStage: 3);
+            battle.Attack(false);
+            int missingHp = battle.PlayerMaxHp - battle.PlayerHp;
+            Assert.That(missingHp, Is.Positive);
             RaiseEnemyShield(battle, 500);
             Assert.That(battle.TryUseSkill(0), Is.True);
             Assert.That(battle.LastPlayerHits, Is.EqualTo(1));
@@ -156,6 +159,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.LastPlayerShieldAbsorbed, Is.GreaterThan(0));
             Assert.That(battle.LastPlayerDamage, Is.GreaterThan(0));
             Assert.That(battle.EnemyShield, Is.GreaterThan(0));
+            Assert.That(battle.LastPlayerHealing, Is.Positive);
+            Assert.That(battle.LastPlayerHealing, Is.EqualTo(Math.Min(missingHp, battle.LastPlayerDamage / 4)));
         }
 
         private static void RaiseEnemyShield(BattleState battle, int shield)

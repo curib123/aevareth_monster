@@ -4398,7 +4398,7 @@
   "name": "Crownwake Roar",
   "element": "Light",
   "category": "Ranged",
-  "readiness": "ReadyForVisualProduction",
+  "readiness": "Tested",
   "divineFamilyId": "divine-starroar",
   "wave": 6,
   "power": 160,
@@ -4411,7 +4411,7 @@
   "pierce": 0,
   "breakShield": false,
   "shieldPierce": 25,
-  "lifesteal": 0,
+  "lifesteal": 25,
   "critBonus": 0,
   "finisherThreshold": 0,
   "finisherBonus": 0,
@@ -4426,12 +4426,12 @@
   "reflect": 0,
   "disrupt": 0,
   "delivery": "Area",
-  "combos": "Roarion keeps its anchor and deals one Light hit to the opposing fighter. Twenty-five percent of damage bypasses the shield, so an HP hit still contributes to the family Renewal passive.",
-  "counterplay": "A shield can absorb the remaining 75%. Light resistance and defence still apply. Use the two charges to pressure a protected target when a full shield break is too expensive.",
+  "combos": "Roarion deals one Light hit. Twenty-five percent of damage bypasses shields, and 25% of the HP damage comes back as healing alongside Renewal.",
+  "counterplay": "A shield absorbs up to 75% of each hit and limits the healing. Light resistance and high defence blunt both effects. Radiant Lance Charge still clears shields at full strength.",
   "animation": "Crownwake Roar has four distinct beats. The caster stays at its anchor. Golden mane prongs gather near the cast point. Signature: a horn-shaped violet and turquoise pressure shell reaches the receiver and opens outward in gold and teal. Finish: two quiet aurora threads settle at the caster.",
   "camera": "Keep the shared arena fixed and show the existing portrait cut-in before release. Contact animates only the receiver. Preserve reduced motion and reduced flash.",
   "sfx": "Five original phases: warm chest inhale, short resonant roar, dry mid-bass impact, damped resonant block, and two soft string tones during recovery.",
-  "placeholder": "Original Divine production candidate. The family assignment follows the authored owner ID once the validated prefab is promoted."
+  "placeholder": "Published Divine signature with a saved prefab, rune, five audio phases and the exact family assignment."
  }
  ]
 }

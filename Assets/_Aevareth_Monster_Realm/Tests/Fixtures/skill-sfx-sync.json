@@ -8407,6 +8407,71 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "light-crownwake-roar",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-crownwake-roar-charge.wav",
+     "beats": [
+      {
+       "name": "Mane crest gathers begins",
+       "normalized": 0.02,
+       "seconds": 0.041
+      },
+      {
+       "name": "Mane crest gathers peaks",
+       "normalized": 0.23,
+       "seconds": 0.4715
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-crownwake-roar-release.wav",
+     "beats": [
+      {
+       "name": "Aurora roar travels",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-crownwake-roar-impact.wav",
+     "beats": [
+      {
+       "name": "Crown breach opens",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-crownwake-roar-block.wav",
+     "beats": [
+      {
+       "name": "shield catches crownwake roar",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-crownwake-roar-recovery.wav",
+     "beats": [
+      {
+       "name": "Mane threads settle",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

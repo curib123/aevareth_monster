@@ -441,6 +441,8 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   - Id: skill_frame_tech
     Sprite: {fileID: 21300000, guid: 3846e2c14a634d66af96aa29589a3c32, type: 3}
+  - Id: rune_light-crownwake-roar
+    Sprite: {fileID: 21300000, guid: 1faf6585e01ad9648ba2304e80185d0e, type: 3}
   _cues:
   - Id: ui_cancel
     Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}
