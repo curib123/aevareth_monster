@@ -18,7 +18,7 @@ internal static class Program
         var prepared = catalog.Where(p => p.Record.wave == 4).ToArray();
         string[] expected = { "proto-metal-seam-wedge", "proto-crystal-facet-alignment", "proto-wood-sapwood-mend",
             "proto-glass-razor-refract", "proto-hybrid-graft-draw", "proto-tech-pulse-jammer" };
-        Check(catalog.Count == 126 && catalog.Count(p => p.Record.wave < 4) == 94 && catalog.Count(p => p.Record.wave == 5) == 15,
+        Check(catalog.Count == 127 && catalog.Count(p => p.Record.wave < 4) == 94 && catalog.Count(p => p.Record.wave == 5) == 15,
             "the original records plus the regular expansions");
         Check(catalog.Count(p => p.Record.wave == 1) == 75 && catalog.Count(p => p.Record.wave == 3) == 18, "existing wave sizes preserved");
         Check(prepared.Select(p => p.Skill.Id).SequenceEqual(expected), "exact six-element preparation scope");
@@ -27,8 +27,8 @@ internal static class Program
         var newPrototypes = catalog.Where(p => p.Record.wave == 7 || p.Record.wave is 4 or 5 && starterElements.Contains(p.Skill.Element)).ToArray();
         var newProductionIds = newPrototypes.Select(p => BattleSkillPipeline.All.Single(skill =>
             BattleSkillPipeline.PrototypeIdOf(skill.Id) == p.Record.id).Id).ToArray();
-        var expansionIds = new[] { "wood-timberfall", "wood-bark-palisade", "grass-dawnpetal-mend" };
-        Check(newProductionIds.Length == 28 && BattleSkillPipeline.All.Count == 124 &&
+        var expansionIds = new[] { "wood-timberfall", "wood-bark-palisade", "grass-dawnpetal-mend", "metal-ferric-salvo" };
+        Check(newProductionIds.Length == 28 && BattleSkillPipeline.All.Count == 125 &&
             BattleSkills.All.Count(s => !newProductionIds.Contains(s.Id) && !expansionIds.Contains(s.Id)) == 107,
             "the regular catalog and production boundary remain intact");
         foreach (string id in expansionIds)

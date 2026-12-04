@@ -6679,6 +6679,59 @@
    "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-dawnpetal-mend-",
    "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/grass-dawnpetal-mend.prefab",
    "artSource": "tools/artwork/sources/dawnpetal-mend"
+  },
+  {
+   "productionId": "metal-ferric-salvo",
+   "prototypeId": "proto-metal-ferric-salvo",
+   "name": "Ferric Salvo",
+   "element": "Metal",
+   "category": "Ranged",
+   "motion": "recoil",
+   "duration": 1.79,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 3,
+   "delivery": "MultiHit",
+   "tracks": [
+    "Bronze jaws rise",
+    "Slotted wedges converge",
+    "Steel chips ring",
+    "Brass dust settles"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.65,
+    0.73,
+    0.83
+   ],
+   "edge": [
+    0.13,
+    0.19,
+    0.23,
+    0.58
+   ],
+   "core": [
+    0.98,
+    0.83,
+    0.53,
+    0.66
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/FerricSalvo/ferric-salvo-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_metal-ferric-salvo.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_metal-ferric-salvo-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-ferric-salvo-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/metal-ferric-salvo.prefab",
+   "artSource": "tools/artwork/sources/ferric-salvo"
   }
  ]
 }

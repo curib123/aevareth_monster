@@ -4666,6 +4666,32 @@
    "camera": "Keep both fighters fixed. The healing effect stays near the caster without covering its silhouette. Reduced flashes retain the leaf outlines and soften the golden pollen.",
    "sfx": "Five original phases. Dry leaves gather around a seed click, a soft airflow follows the lift, a sap droplet marks the heal, a muted wood texture supplies blocked feedback, and the last light leaf settles at recovery.",
    "placeholder": "Original leaf, seed and flower atlas with a brass-edged rune and runtime pollen."
+  },
+  {
+   "id": "proto-metal-ferric-salvo",
+   "name": "Ferric Salvo",
+   "element": "Metal",
+   "category": "Ranged",
+   "deliveryMethod": "Projectile",
+   "delivery": "MultiHit",
+   "readiness": "ReadyForVisualProduction",
+   "wave": 8,
+   "power": 114,
+   "uses": 8,
+   "unlockLevel": 35,
+   "status": "None",
+   "statusTurns": 0,
+   "behavior": "Standard",
+   "applies": "None",
+   "exploits": "None",
+   "hits": 3,
+   "shieldPierce": 20,
+   "combos": "Three ranged contacts share 114% offence. Twenty percent of each hit's damage bypasses shields. Anneal Crack can set up the salvo through its ordinary Sunder effect.",
+   "counterplay": "A shield absorbs or reflects the shieldable portion. An opponent can switch to Metal resistance. Eight casts make this less sustainable than Rivet Cast, while Seam Wedge retains defence penetration.",
+   "animation": "The caster stays at its anchor. Three slotted steel wedges rise from open bronze jaws and launch in sequence down shallow offset lanes that converge at the opposing hit socket. Confirmed contact sprays native steel chips and short brass sparks. The jaws collapse into low dust.",
+   "camera": "Keep the arena and ranged caster anchored. Use one visible projectile arrival per confirmed strike. Reduced motion and flashes retain the three contact cues without large trajectory or intensity changes.",
+   "sfx": "Five original phases. A hollow steel rattle gathers at charge. Three release clicks and brass scrapes lead into struck-metal accents or damped block sounds. A low settling tick closes recovery.",
+   "placeholder": "Original four-row steel wedge atlas, aged brass rune and saved runtime impact particles."
   }
  ]
 }

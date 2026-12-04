@@ -72,6 +72,7 @@ SKILLS = {
     'proto-wood-bark-palisade': (1.24, 'anchored', ('Fern fibres prise up', 'Bark wings pivot', 'Amber seam confirms the guard', 'Staves shed their grain')),
     'proto-grass-dawnpetal-mend': (1.12, 'blossom', ('Leaves circle a seed', 'Sun filament lifts', 'Dawnpetal opens', 'Pollen drifts upward')),
     'proto-metal-rivet-cast': (1.67, 'brace', ('Head clamps square', 'Rivet skips toe-first', 'Steel head rings', 'Offset sparks cool')),
+    'proto-metal-ferric-salvo': (1.79, 'recoil', ('Bronze jaws rise', 'Slotted wedges converge', 'Steel chips ring', 'Brass dust settles')),
     'proto-metal-seam-wedge': (2.0, 'lunge', ('Steel wedge hooks', 'Wedge rides the shoulder', 'Off-centre seam splits', 'Plane retracts to the shoulder')),
     'proto-metal-anneal-crack': (1.91, 'lean', ('Copper edge blushes', 'Hot fracture walks', 'Fracture cools in layers', 'Flakes shed in one direction')),
     'proto-metal-plate-latch': (1.87, 'anchored', ('Iron tabs swing upright', 'Latch bars meet', 'Two leaves hold open', 'Bar retracts with chips')),
