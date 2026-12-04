@@ -134,6 +134,49 @@ namespace Aevareth.Tests.EditMode
             Assert.That(restored.GetEquippedSkills(_monster).Select(skill => skill.Id), Is.EqualTo(equipped));
             Assert.That(restored.GetKnownSkillIds(_monster), Does.Contain(opener.Id));
         }
+
+        [Test] public void RillipLearnsSoakedPayoffWithoutDisplacingSavedBonus()
+        {
+            const int level = 20;
+            const string bonus = "grass-leaf-dart";
+            var rillip = ElementalLearnsetTests.LoadPublishedMonsters().Single(monster => monster.Id == "rillkit");
+            var setup = BattleSkills.Find("water-waterlogged-drag");
+            var payoff = BattleSkills.Find("electric-tidecall-arc");
+            Assert.That(SkillLearning.UnlockLevel(rillip, setup), Is.EqualTo(15));
+            Assert.That(SkillLearning.UnlockLevel(rillip, payoff), Is.EqualTo(level));
+            Assert.That(SkillLearning.Eligible(payoff, rillip, level - 1, default), Is.False);
+            Assert.That(SkillLearning.Eligible(payoff, rillip, level, default, nativeOnly: true), Is.False);
+
+            File.WriteAllText(_path, FormattableString.Invariant($@"{{""version"":{WorldSession.CurrentSaveVersion},
+                ""monsterExperience"":[{{""monsterId"":""rillkit"",""experience"":{MonsterGrowth.ExperienceForLevel(level)}}}],
+                ""instanceSkillUnlocks"":[{{""monsterId"":""rillkit"",""unlocks"":[{{""skillId"":""{bonus}"",""level"":{level}}}]}}],
+                ""equippedSkills"":[{{""monsterId"":""rillkit"",""skillIds"":[""{bonus}"",""{setup.Id}"",""water-pressure-needle"",""water-riptide-lance""],""fixedSlots"":true}}]}}"));
+            var restored = new WorldSession(_path);
+            Assert.That(restored.LastError, Is.Empty);
+            Assert.That(restored.Progress.GetKnownSkillIds(rillip), Does.Contain(payoff.Id).And.Contain(bonus));
+            Assert.That(restored.Progress.GetSkillUnlockLevel(rillip, BattleSkills.Find(bonus)), Is.EqualTo(level));
+            Assert.That(restored.Progress.GetEquippedSkills(rillip).Select(skill => skill?.Id),
+                Is.EqualTo(new[] { bonus, setup.Id, "water-pressure-needle", "water-riptide-lance" }));
+
+            var enemyMove = BattleSkills.Find("fire-cinder-brand");
+            _monster.Element = MapElement.Fire;
+            _monster.Passive = PassiveKind.None;
+            _monster.SkillProgression = new[] { enemyMove.Id };
+            _monster.SkillUnlockLevels = new[] { 1 };
+            var stats = new MonsterStats(500, 30, 12, 0);
+            Assert.That(EnemyLoadouts.For(rillip, level, stats, 11, EnemyStrategy.Controller, difficultyTier: 3),
+                Has.Member(setup).And.Member(payoff));
+            var battle = new BattleState(rillip, _monster, false, 11, level, level,
+                playerStats: stats, equippedSkills: new[] { setup, payoff }, enemyStats: stats, enemyEquipment: new[] { enemyMove });
+            Assert.That(battle.TryUseSkill(0), Is.True);
+            Assert.That(battle.EnemyCondition, Is.EqualTo(ElementalCondition.Soaked));
+            Assert.That(battle.TryUseSkill(1), Is.True);
+            Assert.That(battle.LastPlayerCombo, Is.True);
+            Assert.That(battle.EnemyCondition, Is.EqualTo(ElementalCondition.None));
+            Assert.That(battle.GetSkillUses(0), Is.EqualTo(setup.MaxUses - 1));
+            Assert.That(battle.GetSkillUses(1), Is.EqualTo(payoff.MaxUses - 1));
+        }
+
         [Test] public void LockedOrUnassignedMovesCannotBeLearnedOrEquipped()
         {
             var session = new WorldSession(_path);
