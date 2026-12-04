@@ -120,14 +120,14 @@ namespace Aevareth.Editor
                 BattleConditionHudAuthoring.HasSavedBindings();
             var specs = requested.Trim() == "all" ? all.Where(s => MissingAssets(s).Count == 0 && (!s.conditionIndicator || conditionHudReady)).ToArray()
                 : new[] { FindSpec(requested.Trim()) ?? throw new InvalidOperationException("Unknown pipeline skill " + requested + ".") };
-            Produce(specs);
+            Produce(specs, prepareOnly: Environment.GetEnvironmentVariable("AEVARETH_PIPELINE_PREPARE_ONLY") == "1");
         }
 
         /// <summary>
         /// Builds and validates each saved prefab; adds new ids to the roster (then stop: the roster compiles first), and
         /// registers every promoted skill in one catalog pass so several skills can be produced together.
         /// </summary>
-        public static void Produce(IReadOnlyList<Spec> specs)
+        public static void Produce(IReadOnlyList<Spec> specs, bool prepareOnly = false)
         {
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
                 throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
@@ -138,6 +138,11 @@ namespace Aevareth.Editor
             foreach (var spec in specs)
             {
                 var presentation = Prepare(spec, conditionHudReady);
+                if (prepareOnly)
+                {
+                    Debug.Log("AEVARETH_PIPELINE_PREPARED: " + spec.productionId + " saved prefab and import bindings.");
+                    continue;
+                }
                 if (!BattleSkillPipeline.IsPromoted(spec.productionId)) roster.Add(spec.productionId);
                 else if (BattleSkills.Find(spec.productionId) != null) register[spec.productionId] = (presentation, spec.icon);
                 else throw new InvalidOperationException(spec.productionId + " is on the roster but not compiled into BattleSkills yet; rerun after the recompile.");
@@ -322,6 +327,12 @@ namespace Aevareth.Editor
                 // Ranged leans stay small: the stage keeps each monster's feet grounded, so a large lean on a big evolved
                 // sprite becomes a visible slide toward the enemy. Flick was -9/+10 before 2026-11-14 (see RetuneFlickLean).
                 case "flick": score.CasterLean = FlickLean(r); break;
+                case "refract":
+                    score.CasterLean = Curve(0, 0, r - .07f, -3, r + .055f, 2, c, 0, 1, 0);
+                    score.ProjectileArc = 72;
+                    score.ProjectileArcShape = Curve(0, 0, .35f, .67f, .57f, .28f, 1, 0);
+                    score.CasterAnimatesAfterContact = true;
+                    break;
                 case "brace": score.CasterScaleX = Curve(0, 1, r - .1f, 1.05f, r, .98f, r + .12f, 1, 1, 1); break;
                 case "still": score.CasterLean = Curve(0, 0, r, -2, r + .06f, 1, r + .16f, 0, 1, 0); break;
                 case "puff": score.CasterScaleX = Curve(0, 1, r - .1f, 1.06f, r, .97f, r + .1f, 1, 1, 1); break;
@@ -337,7 +348,8 @@ namespace Aevareth.Editor
                 // up as a tilted oval. Only single projectiles are aimed.
                 Row(s, root, f, 1, 4, SkillAuthoredSequence.Anchor.Projectile, r, c, 390, Vector2.zero, s.delivery != "Area", Curve(0, 1, 1, .85f), Curve(0, 1, .95f, 1, 1, .9f)),
                 Row(s, root, f, 2, 4, SkillAuthoredSequence.Anchor.Target, c, .76f, 450, Vector2.zero, false, Curve(0, .7f, 1, 1), Curve(0, 1, .75f, 1, 1, .65f)),
-                Row(s, root, f, 3, 4, SkillAuthoredSequence.Anchor.Target, .76f, .98f, 450, Vector2.zero, false, Curve(0, 1, 1, 1.07f), Curve(0, .7f, 1, 0))
+                Row(s, root, f, 3, 4, s.motion == "refract" ? SkillAuthoredSequence.Anchor.Caster : SkillAuthoredSequence.Anchor.Target,
+                    .76f, .98f, s.motion == "refract" ? 260 : 450, Vector2.zero, false, Curve(0, 1, 1, 1.07f), Curve(0, .7f, 1, 0))
             };
         }
 

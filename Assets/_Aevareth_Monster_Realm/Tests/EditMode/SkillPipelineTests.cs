@@ -24,7 +24,7 @@ namespace Aevareth.Tests.EditMode
             // Ready records plus produced pipeline records (marked Tested); Venom Rupture was promoted by hand-written code.
             var ready = SkillPrototypeCatalog.Load().Where(p => p.Readiness == SkillReadiness.ReadyForVisualProduction ||
                 p.Readiness == SkillReadiness.Tested && p.Record.id != "proto-poison-venom-rupture").ToArray();
-            Assert.That(ready, Has.Length.EqualTo(93));
+            Assert.That(ready, Has.Length.EqualTo(94));
             foreach (var prototype in ready.Where(p => p.Readiness == SkillReadiness.Tested))
                 Assert.That(BattleSkillPipeline.Promoted.Select(BattleSkillPipeline.PrototypeIdOf), Does.Contain(prototype.Record.id),
                     prototype.Record.id + " is marked Tested only after the pipeline promoted it.");
@@ -210,6 +210,21 @@ namespace Aevareth.Tests.EditMode
             Assert.That(specs, Does.Contain("Art/VFX/LeafDart/leaf-dart-atlas.png"));
             Assert.That(specs, Does.Contain("Art/UI/Generated/Icons/Skills/rune_grass-leaf-dart.png"));
             Assert.That(specs, Does.Contain("Resources/Aevareth/BattleHud/Skills/grass-leaf-dart.png"));
+        }
+
+        [Test] public void RazorRefractHasAnAuthoredCandidatePrefab()
+        {
+            const string id = "glass-razor-refract";
+            var spec = PipelineSkillProduction.FindSpec(id);
+            Assert.That(spec, Is.Not.Null);
+            Assert.That(PipelineSkillProduction.MissingAssets(spec), Is.Empty);
+            var presentation = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(spec.prefab);
+            Assert.That(PipelineSkillProduction.Validate(spec, presentation), Is.Empty);
+            var sequence = presentation.AuthoredSequence;
+            Assert.That(sequence.ProjectileArcShape.Evaluate(.35f), Is.GreaterThan(sequence.ProjectileArcShape.Evaluate(.57f)));
+            Assert.That(sequence.Sprites.Any(track => track.Anchor == SkillAuthoredSequence.Anchor.Caster &&
+                track.Start > presentation.ContactTime && track.Frames.Length == 4), Is.True);
+            Assert.That(BattleSkills.Find(id), Is.Null, "Reviewing a saved prefab leaves the playable roster unchanged.");
         }
     }
 }

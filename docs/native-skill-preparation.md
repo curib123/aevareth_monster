@@ -2,9 +2,9 @@
 
 ## Current state
 
-Metal, Crystal, Wood, Glass, Hybrid and Tech still use their existing authored compatible arsenals. This preparation adds one signature design per element to the developer-only prototype catalog as **wave 4 / LogicOnly**. It preserves all 94 prior records and all 107 production skills. The six designs have no original art, rune, rendered audio, saved prefab or native presentation verification, so they are not admitted to the production pipeline, roster, learnsets or saves.
+Metal, Crystal, Wood, Glass, Hybrid and Tech still use their existing authored compatible arsenals. The developer-only prototype catalog has one wave 4 design per element. Five remain **LogicOnly**. Glass has a saved production candidate with original art, audio and a prefab. All six remain outside the playable roster, learnsets and saves.
 
-The existing parser builds their mechanics for Editor lab experiments. `tools/skills/skill_pipeline.py` selects only `ReadyForVisualProduction` and qualifying `Tested` records, so these drafts leave generated production files unchanged. No new runtime mechanism or element mapping is required for this preparation.
+The existing parser builds their mechanics for Editor lab experiments. `tools/skills/skill_pipeline.py` selects only `ReadyForVisualProduction` and qualifying `Tested` records. It generates the Glass candidate's definition and visual specification.
 
 ## Six signature designs
 
@@ -19,11 +19,11 @@ The values below are provisional comparisons against existing skills, not a clai
 | Hybrid | Graft Draw | Direct, level 10; 110 power, 15 uses; heals 10% of actual HP damage | Less power and drain than later Fable Accordion. A flexible strip and rigid plate form one living hinge on the caster; no species transformation. |
 | Tech | Pulse Jammer | Ranged, level 1; 75 power, 20 uses; removes at most one planned-skill use, preserving its final charge | Weaker than Psyshard Sigil and without Mark. One compressed pulse opens into offset circuit corners; it never cancels the enemy action. |
 
-Each record includes its combo rationale, counterplay, original movement design, camera restrictions and five original audio phase briefs. These are specifications for future authored assets; no cue or visual is claimed complete.
+Each record includes its combo rationale, counterplay, original movement design, camera restrictions and five original audio phase briefs. Razor Refract has a 1.9-second saved score with a bent projectile path, native particle contact and caster-side recovery curls. The atlas and rune source prompts are in `tools/artwork/sources/razor-refract/generation.json`. All five cues reproduced byte-for-byte when rendered from the saved prefab and peaked at −3.2 dBFS in the offline check.
 
 ## Smallest complete starter-set roadmap
 
-Four native choices per element would support one full equipment set: a ranged starter, a direct alternative and two different support/defence decisions. Only the bold names below have LogicOnly records today; the other names are design intentions, with no reserved or active IDs. Final learn levels and family assignments require review against each monster's saved progression; promotion itself does not select families.
+Four native choices per element would support one equipment set with a ranged starter, a direct alternative and two support or defence decisions. The bold names have prototype records. The other names are draft concepts. Final learn levels and family assignments require review against each monster's saved progression. Promotion leaves assignment to a separate authoring step.
 
 | Element | Ranged starter | Direct choice | Setup or recovery | Shield |
 | --- | --- | --- | --- | --- |

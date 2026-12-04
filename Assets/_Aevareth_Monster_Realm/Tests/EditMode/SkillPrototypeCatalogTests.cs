@@ -84,7 +84,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(tested, Is.GreaterThanOrEqualTo(10), "The original wave-one mechanics have dedicated lab tests.");
         }
 
-        [Test] public void SixMissingElementsHaveOneIsolatedLogicOnlySignatureEach()
+        [Test] public void SixMissingElementsHaveOneIsolatedPrototypeEach()
         {
             var expected = new[]
             {
@@ -101,11 +101,11 @@ namespace Aevareth.Tests.EditMode
             foreach (var prototype in prepared)
             {
                 string productionId = prototype.Skill.Id.Substring(SkillPrototypeCatalog.IdPrefix.Length);
-                Assert.That(prototype.Readiness, Is.EqualTo(SkillReadiness.LogicOnly));
+                bool builtCandidate = prototype.Skill.Element == MapElement.Glass;
+                Assert.That(prototype.Readiness, Is.EqualTo(builtCandidate ? SkillReadiness.ReadyForVisualProduction : SkillReadiness.LogicOnly));
                 Assert.That(prototype.Record.animation, Does.StartWith("Design (~"));
                 Assert.That(prototype.Record.animation, Does.Contain("Signature:").And.Contain("Finish:"));
-                Assert.That(prototype.Record.placeholder, Does.Contain("not authored"));
-                Assert.That(BattleSkillPipeline.Find(productionId), Is.Null, "Logic-only designs have no generated production entry.");
+                Assert.That(BattleSkillPipeline.Find(productionId), builtCandidate ? Is.Not.Null : Is.Null);
                 Assert.That(BattleSkills.Find(productionId), Is.Null);
                 Assert.That(BattleSkills.NativeLearnset(prototype.Skill.Element), Is.Empty);
                 var monster = Monster(prototype.Skill.Id, prototype.Skill.Element);

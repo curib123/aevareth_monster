@@ -4998,6 +4998,59 @@
    "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-lastfold-descent-",
    "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/mythic-lastfold-descent.prefab",
    "artSource": "tools/artwork/sources/lastfold-descent"
+  },
+  {
+   "productionId": "glass-razor-refract",
+   "prototypeId": "proto-glass-razor-refract",
+   "name": "Razor Refract",
+   "element": "Glass",
+   "category": "Ranged",
+   "motion": "refract",
+   "duration": 1.9,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Asymmetric pane turns",
+    "Bent glass edge flies",
+    "Silver pane snaps",
+    "Two glass curls dissolve"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.53,
+    0.83,
+    0.75
+   ],
+   "edge": [
+    0.18,
+    0.12,
+    0.24,
+    0.55
+   ],
+   "core": [
+    0.95,
+    0.98,
+    0.89,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/RazorRefract/razor-refract-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_glass-razor-refract.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_glass-razor-refract-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-razor-refract-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/glass-razor-refract.prefab",
+   "artSource": "tools/artwork/sources/razor-refract"
   }
  ]
 }

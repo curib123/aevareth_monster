@@ -32,7 +32,8 @@ HAND_AUTHORED_PROMOTIONS = {'proto-poison-venom-rupture'}
 ELEMENTS = {'Grass': ('Grass', 'grass'), 'Air': ('Air', 'air'), 'Electric': ('Electric', 'electric'), 'Fire': ('Fire', 'fire'),
             'Ice': ('Ice', 'ice'), 'Water': ('Water', 'water'), 'Dark': ('Dark', 'dark'), 'Light': ('Light', 'light'),
             'Poison': ('Poison', 'poison'), 'Psychic': ('Psychic', 'psychic'),
-            'Land': ('Land', 'terra'), 'Dragonic': ('Dragonic', 'dragonic'), 'Mythic': ('Mythic', 'mythic')}
+            'Land': ('Land', 'terra'), 'Dragonic': ('Dragonic', 'dragonic'), 'Mythic': ('Mythic', 'mythic'),
+            'Glass': ('Glass', 'glass')}
 
 # Contact particle palette per element: primary, dark edge (with alpha), light core (with alpha); art palette words.
 PALETTE = {
@@ -49,11 +50,13 @@ PALETTE = {
     'Land': ((.76, .53, .27), (.25, .14, .05, .55), (.94, .88, .69, .6), 'ochre and umber stone with ivory mineral seams'),
     'Dragonic': ((.24, .67, .49), (.09, .21, .16, .55), (.73, .38, .25, .6), 'jade scales, bronze and restrained crimson'),
     'Mythic': ((.92, .69, .78), (.17, .25, .28, .45), (.36, .80, .76, .6), 'opal, rose pink and teal woven constellations'),
+    'Glass': ((.53, .83, .75), (.18, .12, .24, .55), (.95, .98, .89, .65), 'grey-green glass, ivory and muted purple edges'),
 }
 
 # Per-skill choreography: duration, motion preset and the four sprite-track names (frames 0-3, 4-7, 8-11, 12-15).
 # Track names are the beats the audio score and art contract refer to; keep them unique within a skill.
 SKILLS = {
+    'proto-glass-razor-refract': (1.9, 'refract', ('Asymmetric pane turns', 'Bent glass edge flies', 'Silver pane snaps', 'Two glass curls dissolve')),
     # --- original wave-one plans
     'proto-land-bramblequake-stomp': (2.3, 'bound', ('Bramble roots coil', 'Heavy double bound', 'Foreleg slam and root burst', 'Roots sink back')),
     'proto-air-emberwake-gale': (2.2, 'hop', ('Cyclone spins up', 'Tight cyclone flight', 'Updraft eruption', 'Updraft disperses')),

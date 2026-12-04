@@ -39,6 +39,10 @@ In the level-50 Grass fixture, Flarecaster dealt 57 HP damage and 17 Burn damage
 
 `Logs/SkillSystemAudit/combos-edit-2.xml` records 75 passing EditMode tests. `combos-play-4.xml` records four passing native camera tests, one per changed skill from each side. The earlier far-plane runs missed pre-contact observations because the camera fixture encoded and wrote images on the live cast clock. The final run records distinct late-flight and impact frames by deferring the writes. Its images and player-side native mixer captures are under `condition-camera-final/`.
 
+## Glass candidate
+
+Razor Refract has its original 16-frame source atlas, rune, a five-phase Glass sound score, an imported prefab and a code-ready rules entry. It is a ranged opening move with 85% offence, 25 uses and 15% shield bypass. It retains an anchored caster and uses a bent projectile followed by native shards on contact. Unity validated the saved prefab and related contracts in `razor-edit.xml` (38/38). `razor-and-conditions-play.xml` includes a passing candidate playback test with cancellation and one contact callback from each direction. The source and data suites are recorded in `source-all.log` (10/10). The candidate remains outside the playable roster while visual, progression and balance review are open.
+
 ## Open verification and production work
 
 | Area | Open work |

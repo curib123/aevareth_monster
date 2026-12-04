@@ -24,7 +24,8 @@ namespace Aevareth.Editor
             {
                 var track = original[i];
                 if (track.Image == null) throw new InvalidOperationException("Missing cast image on " + skill.Id);
-                bool casterReturn = skill.Kind == SkillKind.Direct && track.Anchor == SkillAuthoredSequence.Anchor.Caster &&
+                bool casterReturn = (skill.Kind == SkillKind.Direct || score.CasterAnimatesAfterContact) &&
+                    track.Anchor == SkillAuthoredSequence.Anchor.Caster &&
                     track.Start > owner.ContactTime + .1f;
                 bool wolfContact = skill.Id == MoonclawRendAuthoring.Id && track.Image.name == "Claw rends, slam and dissolve";
                 bool orbitContact = skill.Id == OrbitfallBreakerAuthoring.Id && track.Image.name == "Spiral strike";

@@ -843,6 +843,54 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(_player.IsPlaying, Is.False);
         }
 
+#if UNITY_EDITOR
+        [UnityTest] public IEnumerator RazorRefractCandidateCommitsOnceAndRestoresBothDirections()
+        {
+            const string id = "glass-razor-refract";
+            var skill = BattleSkillPipeline.Find(id);
+            var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(
+                "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/" + id + ".prefab");
+            Assert.That(prefab, Is.Not.Null);
+            _catalog.Configure(new[] { prefab });
+            _player.Configure(_catalog, _arena, Rect("Candidate effects", _arena), false);
+            foreach (bool enemyCaster in new[] { false, true })
+            {
+                var caster = enemyCaster ? _target : _caster;
+                var target = enemyCaster ? _caster : _target;
+                Vector2 home = caster.rectTransform.anchoredPosition;
+                Vector2 targetHome = target.rectTransform.anchoredPosition;
+                int contacts = 0;
+                BattleCinematicPlayer.ImpactResult Resolve()
+                {
+                    contacts++;
+                    return new BattleCinematicPlayer.ImpactResult(true, 17, false);
+                }
+
+                var cancelled = _player.PlaySkill(skill, caster, target, null, enemyCaster, 0, false, Resolve);
+                Assert.That(cancelled.MoveNext(), Is.True);
+                _player.ResetPresentation();
+                Assert.That(cancelled.MoveNext(), Is.False);
+                Assert.That(contacts, Is.Zero);
+
+                var cast = _player.PlaySkill(skill, caster, target, null, enemyCaster, 0, false, Resolve);
+                try
+                {
+                    while (cast.MoveNext())
+                    {
+                        Assert.That(contacts, Is.EqualTo(_player.HasImpacted ? 1 : 0));
+                        Assert.That(caster.rectTransform.anchoredPosition, Is.EqualTo(home));
+                        if (!_player.HasImpacted) Assert.That(target.rectTransform.anchoredPosition, Is.EqualTo(targetHome));
+                        yield return cast.Current;
+                    }
+                }
+                finally { (cast as System.IDisposable)?.Dispose(); }
+                Assert.That(contacts, Is.EqualTo(1));
+                Assert.That(target.rectTransform.anchoredPosition, Is.EqualTo(targetHome));
+                Assert.That(_player.IsPlaying, Is.False);
+            }
+        }
+#endif
+
         private static RectTransform Rect(string name, Transform parent)
         {
             var child = new GameObject(name, typeof(RectTransform)); var rect = (RectTransform)child.transform;

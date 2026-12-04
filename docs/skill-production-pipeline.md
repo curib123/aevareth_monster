@@ -64,6 +64,7 @@ For a cold audio comparison, set `AEVARETH_WORLD_SKILL_SOUND_ONLY=1` on the play
    contact marker. They preserve the five-phase structure and cannot play future impacts during a frame stall.
 3. **Prefab and roster.** In a closed, clean batch Editor:
    `AEVARETH_TEST_SESSION=<token> AEVARETH_PIPELINE_SKILL=<id> Unity.exe -batchmode -nographics -quit -projectPath <project> -executeMethod Aevareth.Editor.PipelineSkillProduction.ProduceFromEnvironment -logFile <log>`.
+   Set `AEVARETH_PIPELINE_PREPARE_ONLY=1` to save and validate the prefab for review without admitting it to the playable roster or registering it in the presentation catalog. Use this pass for candidates undergoing camera or audio review.
    It imports the art and cues, builds the saved prefab from the category template (only when it does not exist),
    validates it and adds the id to the roster. `AEVARETH_PIPELINE_SKILL=all` takes every skill whose assets are complete.
    For existing promoted prefabs, the narrow batch operation

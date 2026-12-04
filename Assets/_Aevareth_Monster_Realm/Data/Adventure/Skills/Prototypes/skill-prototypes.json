@@ -3995,7 +3995,7 @@
    "name": "Razor Refract",
    "element": "Glass",
    "category": "Ranged",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 4,
    "power": 85,
    "uses": 25,
@@ -4034,7 +4034,7 @@
    "animation": "Design (~1.9 s). The caster stays at its anchor and tilts one thin asymmetric clear pane at its cast socket. A single edge slides across the pane, visibly bends once through a second angled surface in the travel lane, then reconnects at the target contact socket. Signature: an off-axis broken rectangle leaves one hairline travelling edge and a brief transparent crescent at contact; no rainbow beam, ice spear or crystal cluster. One hit resolves only when that edge reaches the visible body. Finish: the pane folds into two fine glass curls that dissolve, with both combatants remaining independently anchored and no lingering shard wall.",
    "sfx": "Five original phases: charge: a fingertip-like dry glass edge rub; release: one narrow slicing air tick with a short glass glide; impact: a single crisp thin-pane snap with its high band softened; block: a dull pane tap plus a quiet hairline scrape for the bypass; recovery: two sparse low glass-grain clicks fading to silence. No repeated shattering bed, painful treble burst or copied crystal chord.",
    "camera": "Keep both combatants and the ground anchors readable. One restrained contact emphasis at most; reduced motion removes camera movement and hit-stop while preserving resolution timing. Restore the original camera on completion or cancellation.",
-   "placeholder": "LogicOnly preparation: original atlas, rune, five-phase audio and canonical prefab are not authored. Keep this proto- id outside generated production, promoted roster, active learnsets, presentation catalogs and player saves. Requires the existing closed-Editor promotion and strict.md gates before release."
+   "placeholder": "Production candidate with an original atlas, rune and five-phase Glass material score. Keep it out of playable learnsets and saves until the saved prefab, camera, audio sync and combat release gates pass."
   },
   {
    "id": "proto-hybrid-graft-draw",

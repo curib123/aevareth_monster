@@ -20,7 +20,8 @@ KINDS = {'Ranged': 0, 'Direct': 1, 'Buff': 2, 'Shield': 3, 'Debuff': 4}
 MATERIALS = {'Grass': ('thorn', 'root'), 'Air': ('air', 'air'), 'Electric': ('bolt', 'dash'), 'Fire': ('fire', 'fire'),
              'Ice': ('ice', 'ice'), 'Water': ('water', 'water'), 'Dark': ('raven', 'claw'), 'Light': ('light', 'light'),
              'Poison': ('poison', 'poison'), 'Psychic': ('psychic', 'psychic'),
-             'Land': ('terra', 'terra'), 'Dragonic': ('dragonic', 'dragonic'), 'Mythic': ('mythic', 'mythic')}
+             'Land': ('terra', 'terra'), 'Dragonic': ('dragonic', 'dragonic'), 'Mythic': ('mythic', 'mythic'),
+             'Glass': ('glass', 'glass')}
 
 
 def specs():

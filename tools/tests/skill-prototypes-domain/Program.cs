@@ -22,19 +22,22 @@ internal static class Program
         Check(catalog.Count(p => p.Record.wave == 1) == 75 && catalog.Count(p => p.Record.wave == 3) == 18, "existing wave sizes preserved");
         Check(prepared.Select(p => p.Skill.Id).SequenceEqual(expected), "exact six-element preparation scope");
         Check(prepared.Select(p => p.Skill.Element).Distinct().Count() == 6, "one preparation per missing element");
-        Check(BattleSkills.All.Count == 107 && BattleSkillPipeline.All.Count == 93 && BattleSkillPipeline.Promoted.Count == 93,
-            "production catalogs remain unchanged");
+        Check(BattleSkills.All.Count == 107 && BattleSkillPipeline.All.Count == 94 && BattleSkillPipeline.Promoted.Count == 93,
+            "one new pipeline candidate leaves the published catalog unchanged");
         Check(catalog.Select(p => p.Record.animation).Distinct().Count() == 100, "all original animation designs stay distinct");
 
         foreach (var prototype in prepared)
         {
             string productionId = prototype.Skill.Id.Substring(SkillPrototypeCatalog.IdPrefix.Length);
-            Check(prototype.Readiness == SkillReadiness.LogicOnly, prototype.Skill.Id + " is not ready for production");
+            bool builtCandidate = prototype.Skill.Element == MapElement.Glass;
+            Check(prototype.Readiness == (builtCandidate ? SkillReadiness.ReadyForVisualProduction : SkillReadiness.LogicOnly),
+                prototype.Skill.Id + " has the expected candidate readiness");
             Check(prototype.Record.animation.StartsWith("Design (~", StringComparison.Ordinal) &&
                 prototype.Record.animation.Contains("Signature:") && prototype.Record.animation.Contains("Finish:"), "explicit original movement design");
-            Check(prototype.Record.sfx.Contains("Five original phases") && prototype.Record.placeholder.Contains("not authored"), "honest audio and asset state");
+            Check(prototype.Record.sfx.Contains("Five original phases"), "original audio brief");
             Check(BattleSkills.Find(prototype.Skill.Id) == null && BattleSkills.Find(productionId) == null &&
-                BattleSkillPipeline.Find(productionId) == null && !BattleSkillPipeline.IsPromoted(productionId), "prototype and proposed id stay out of production");
+                (BattleSkillPipeline.Find(productionId) != null) == builtCandidate && !BattleSkillPipeline.IsPromoted(productionId),
+                "prototype and candidate stay out of the playable roster");
             Check(BattleSkills.NativeLearnset(prototype.Skill.Element).Count == 0, "preparation does not masquerade as a shipped native arsenal");
             var hero = Monster("lab-hero", prototype.Skill.Element); var enemy = Monster("lab-enemy", MapElement.Grass);
             hero.SkillProgression = new[] { prototype.Skill.Id, productionId };
@@ -73,7 +76,7 @@ internal static class Program
         Check((tech.PowerPercent, tech.Effects.DisruptUses, tech.MaxUses, tech.UnlockLevel) == (75, 1, 20, 1), "Tech disruption bounds");
         ResolvedSignatures(metal, crystal, wood, glass, hybrid, tech);
         ParserRejections(Path.Combine(Application.dataPath, SkillPrototypeCatalog.RelativePath));
-        Console.WriteLine("PASS skill preparation: " + _checks + " assertions; 100 parsed records, 6 LogicOnly signatures, 107 unchanged production skills.");
+        Console.WriteLine("PASS skill preparation: " + _checks + " assertions; 100 parsed records, one Glass candidate, 107 published skills.");
         Console.WriteLine("Actual prototype parser and combat sources compiled with data adapters; Unity EditMode, asset import, audiovisual output and Android were not run.");
     }
 

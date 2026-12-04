@@ -118,6 +118,12 @@ def _material(kind, seed, blocked=False):
         attack = _noise(.24, seed, 1200, 4300, .009) * .55
         body = _norm(foley.glass(n, 0, 1120, seed + 1, decay=.065)) * .25 + _body(n, seed + 3, 280, .07) * .3
         tail = _noise(.24, seed + 2, 650, 2700, .065) * .12
+    elif kind == 'glass':
+        attack = _noise(.24, seed, 1750, 5500, .006) * .65
+        pane = dsp.lp(foley.glass(n, 0, 1720, seed + 1, decay=.033), 4800)
+        body = _norm(pane) * .45 + _norm(foley.knock(n, 0, seed + 3, f=450, decay=.016)) * .28
+        flecks = foley.crumple(n, 210, seed + 2, lo=1900, hi=4500, bands=3, grain=.0013)
+        tail = _norm(flecks) * dsp.expdecay(n, .028) * .09
     else:
         raise ValueError('No crisp material for ' + kind)
     if blocked:
@@ -151,7 +157,7 @@ def score(skill_id, kind, seed, arrangement, s=None):
                        'seed': (480, 2600), 'water': (1100, 4400), 'dash': (800, 3500), 'bolt': (450, 2300),
                        'air': (600, 4100), 'claw': (180, 1700), 'raven': (450, 2900), 'psychic': (350, 2100),
                        'fire': (300, 2200), 'ice': (900, 4200), 'light': (800, 3600), 'poison': (400, 2500),
-                       'terra': (180, 1500), 'dragonic': (450, 2800), 'mythic': (650, 3100)}
+                       'terra': (180, 1500), 'dragonic': (450, 2800), 'mythic': (650, 3100), 'glass': (1150, 4400)}
             lo, hi = spectra[kind]
             wind = foley.whoosh(n, .015, cue.length * (.88 if charge else .66), cue.length,
                                seed + 10, f_lo=lo, f_hi=hi, q=.6,
@@ -177,7 +183,7 @@ def score(skill_id, kind, seed, arrangement, s=None):
                             'seed': (400, 3100), 'water': (450, 4500), 'dash': (500, 4100), 'bolt': (180, 2700),
                             'air': (400, 3600), 'claw': (300, 3000), 'raven': (900, 4100), 'psychic': (380, 3300),
                             'fire': (220, 3000), 'ice': (600, 4400), 'light': (500, 3800), 'poison': (350, 3200),
-                            'terra': (220, 2500), 'dragonic': (450, 3200), 'mythic': (650, 3400)}
+                            'terra': (220, 2500), 'dragonic': (450, 3200), 'mythic': (650, 3400), 'glass': (850, 3600)}
                 lo, hi = midrange[kind]
                 # A wet slap needs a longer pressure body beneath its fine droplets.
                 body += _noise(.24, event_seed + 1000, lo, hi, .075 if kind == 'water' else .038, .0015) * .8
