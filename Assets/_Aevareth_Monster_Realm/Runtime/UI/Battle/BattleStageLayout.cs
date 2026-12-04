@@ -976,6 +976,25 @@ namespace Aevareth.UI
         public Vector2 HitPoint(Image art) => SkillSocket(art, false);
         public Vector2 GroundPoint(Image art) => art == _enemyArt ? EnemyGround : PlayerGround;
 
+        /// <summary>Fit presentation effects to painted silhouette bounds in the requested local space.</summary>
+        internal Rect VisualBoundsIn(Image art, RectTransform space)
+        {
+            RectTransform socket = art.rectTransform;
+            Rect visible = VisibleRect(art.sprite);
+            Vector2 min = new Vector2(float.PositiveInfinity, float.PositiveInfinity);
+            Vector2 max = new Vector2(float.NegativeInfinity, float.NegativeInfinity);
+            for (int corner = 0; corner < 4; corner++)
+            {
+                Vector2 normalized = new Vector2((corner & 1) == 0 ? visible.xMin : visible.xMax,
+                    (corner & 2) == 0 ? visible.yMin : visible.yMax);
+                Vector2 local = Rect.NormalizedToPoint(socket.rect, FacingPoint(art, normalized));
+                Vector2 projected = space.InverseTransformPoint(socket.TransformPoint(local));
+                min = Vector2.Min(min, projected);
+                max = Vector2.Max(max, projected);
+            }
+            return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+        }
+
         private Vector2 SkillSocket(Image art, bool casting)
         {
             if (art == null || art.sprite == null || Visual(art) == null) return VisualCenter(art);

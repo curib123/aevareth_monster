@@ -233,7 +233,16 @@ namespace Aevareth.Editor
             if (spec.persistent)
             {
                 var art = status != null ? status.Artwork : null;
-                if (art == null || art.Loops.Length == 0 || art.Loops.Any(l => l.Image == null || l.Frames.Length != 4))
+                var aura = status != null ? status.Aura : null;
+                if (aura != null && aura.HasShieldOrbit)
+                {
+                    if (!status.IsShield || aura.FrontRibbon.Rear || !aura.RearRibbon.Rear ||
+                        aura.FrontRibbon.GetComponent<Canvas>()?.overrideSorting != true ||
+                        aura.RearRibbon.GetComponent<Canvas>()?.overrideSorting != true ||
+                        aura.Voice == null || aura.HitCue == null || aura.ExitCue == null)
+                        problems.Add("persistent shield orbit layers or status cues");
+                }
+                else if (art == null || art.Loops.Length == 0 || art.Loops.Any(l => l.Image == null || l.Frames.Length != 4))
                     problems.Add("persistent loop artwork");
                 else if (art.Reaction == null || art.Reaction.name != spec.tracks[3] || art.HitCue == null || art.ExitCue == null)
                     problems.Add("persistent reaction or status cues");

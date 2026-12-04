@@ -1,0 +1,316 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Aevareth.Adventure;
+using Aevareth.Core;
+using Aevareth.UI;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+using UnityEngine.UI;
+
+namespace Aevareth.Tests.PlayMode
+{
+    public sealed partial class AdventureFlowTests
+    {
+        private const string WaterShieldSkill = "water-mirrorpool-shield";
+        private static IEnumerable<bool> WaterShieldMotionSettings() => new[] { false, true };
+
+        [UnityTest]
+        public IEnumerator WaterShieldOrbitOpensAtContactFollowsThePlayerAndReleasesOnBreak()
+        {
+            var skill = BattleSkills.Find(WaterShieldSkill);
+            var lead = AuditLearner(skill);
+            var arena = RealmAdventureCatalog.Load().Worlds.Single(map => map.Element == MapElement.Water);
+            var opponent = arena.EncounterPool.First(monster => monster != null && monster != lead && !monster.IsRetired);
+            yield return OpenAuthoredSkillBattle(lead.Id, skill.Id, SkillLearning.UnlockLevel(lead, skill),
+                auditArena: arena, auditOpponent: opponent);
+
+            var screen = CurrentBattleScreen();
+            var battle = screen.State;
+            var cinematic = SceneComponent<BattleCinematicPlayer>();
+            var statuses = screen.GetComponent<SkillStatusController>();
+            var actor = FindImage("Player Back Art");
+            var prefab = cinematic.Catalog.Find(skill.Id);
+            int slot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == skill.Id);
+            int startingUses = battle.GetSkillUses(slot), startingTurn = battle.TurnNumber;
+            int shieldHp = battle.PlayerMaxHp * skill.ShieldHpPercent / 100;
+
+            // An ordinary authored attack will chip the shield without immediately exhausting it.
+            SetWaterShieldEnemyMove(battle, BattleSkills.Find("grass-leaf-dart"));
+            var enemy = NativeField<object>(battle, "_enemy");
+            enemy.GetType().GetField("Stats", HitTimingMembers).SetValue(enemy,
+                new MonsterStats(10000, Mathf.Max(1, battle.PlayerDefence / 2), 20, 0));
+            enemy.GetType().GetField("Hp", HitTimingMembers).SetValue(enemy, 10000);
+
+            var move = FindButton("BattleMoveButton" + slot);
+            yield return Click(move);
+            yield return WaitFor(() => cinematic.IsPlaying && cinematic.NormalizedTime >= prefab.ReleaseTime,
+                "The Water Shield cast should reach its release before the contact marker.");
+            Assert.That(cinematic.HasImpacted, Is.False);
+            Assert.That(statuses.Find(false, StatusKind.None), Is.Null);
+            screen.enabled = false;
+            yield return null;
+            Assert.That(statuses.ActiveCount, Is.Zero);
+            Assert.That(battle.GetSkillUses(slot), Is.EqualTo(startingUses));
+            Assert.That(battle.TurnNumber, Is.EqualTo(startingTurn));
+            screen.enabled = true;
+            yield return null;
+
+            yield return Click(move);
+            yield return WaitFor(() => cinematic.IsPlaying && cinematic.HasImpacted,
+                "Mirrorpool Shield should open on the confirmed player contact.");
+            statuses.Sample(Time.unscaledTime, false, false);
+            var view = statuses.Find(false, StatusKind.None);
+            var aura = AssertWaterShieldLayers(view, actor);
+            Assert.That(view.RemainingHits, Is.EqualTo(skill.DurationHits));
+            Assert.That(view.ShieldHp, Is.EqualTo(shieldHp));
+            Assert.That(statuses.Find(true, StatusKind.None), Is.Null);
+
+            yield return WaitForBattleAction();
+            Assert.That(battle.LastPlayerDamage, Is.Zero);
+            Assert.That(battle.GetSkillUses(slot), Is.EqualTo(startingUses - 1));
+            Assert.That(battle.LastEnemyShieldAbsorbed, Is.GreaterThan(0).And.LessThan(shieldHp));
+            Assert.That(battle.LastEnemyReflected,
+                Is.EqualTo(Mathf.Max(1, battle.LastEnemyShieldAbsorbed * skill.Effects.ReflectPercent / 100)));
+            Assert.That(view.RemainingHits, Is.EqualTo(skill.DurationHits - 1));
+            Assert.That(view.ShieldHp, Is.EqualTo(shieldHp - battle.LastEnemyShieldAbsorbed));
+            Assert.That(statuses.Find(false, StatusKind.None), Is.SameAs(view));
+            if (!AevarethUiPreferences.Muted) Assert.That(aura.Voice.clip, Is.SameAs(aura.HitCue));
+            yield return new WaitForSecondsRealtime(.5f);
+            AssertWaterShieldMotion(statuses, aura, reduced: false);
+
+            Vector3 home = actor.rectTransform.position;
+            try
+            {
+                actor.rectTransform.position += actor.rectTransform.parent.TransformVector(Vector3.right * 24);
+                statuses.Sample(Time.unscaledTime, false, false);
+                Assert.That(Vector3.Distance(view.rectTransform.position, actor.rectTransform.position), Is.LessThan(.01f));
+            }
+            finally
+            {
+                actor.rectTransform.position = home;
+                statuses.Sample(Time.unscaledTime, false, false);
+            }
+            yield return CaptureWaterShieldOrbit(cinematic, statuses, aura, "player", 66, .04f, reduced: false);
+
+            var fighter = NativeField<object>(battle, "_player");
+            fighter.GetType().GetField("Shield", HitTimingMembers).SetValue(fighter, 1);
+            screen.Fight();
+            yield return WaitForBattleAction();
+            Assert.That(battle.LastEnemyShieldAbsorbed, Is.EqualTo(1));
+            Assert.That(battle.PlayerShield, Is.Zero);
+            Assert.That(statuses.Find(false, StatusKind.None), Is.Null);
+            if (!AevarethUiPreferences.Muted) Assert.That(aura.Voice.clip, Is.SameAs(aura.ExitCue));
+            yield return WaitFor(() => !view.gameObject.activeSelf, "Both water layers should finish their exit.");
+            AssertWaterShieldHidden(aura);
+
+            yield return Click(move);
+            yield return WaitFor(() => statuses.Find(false, StatusKind.None) != null,
+                "The previous Water Shield should be ready for a fresh confirmed cast.");
+            Assert.That(statuses.Find(false, StatusKind.None), Is.SameAs(view), "The existing orbit should be reused.");
+            Assert.That(statuses.ActiveCount, Is.EqualTo(1));
+            yield return WaitForBattleAction();
+        }
+
+        [UnityTest]
+        public IEnumerator WaterShieldOrbitUsesTheFarFighterLayersAndHonorsReducedMotion(
+            [ValueSource(nameof(WaterShieldMotionSettings))] bool reduced)
+        {
+            bool previousMotion = AevarethUiPreferences.ReducedMotion, previousFlash = AevarethUiPreferences.ReducedFlash;
+            try
+            {
+                AevarethUiPreferences.ReducedMotion = reduced;
+                AevarethUiPreferences.ReducedFlash = reduced;
+                var skill = BattleSkills.Find(WaterShieldSkill);
+                var caster = AuditLearner(skill);
+                var opening = BattleSkills.Find("fire-kiln-heart");
+                var lead = AuditLearner(opening);
+                var arena = RealmAdventureCatalog.Load().Worlds.Single(map => map.Element == MapElement.Water);
+                yield return OpenAuthoredSkillBattle(lead.Id, opening.Id, 100, auditArena: arena, auditOpponent: caster,
+                    auditOpponentLevel: SkillLearning.UnlockLevel(caster, skill));
+
+                var screen = CurrentBattleScreen();
+                var battle = screen.State;
+                var cinematic = SceneComponent<BattleCinematicPlayer>();
+                var statuses = screen.GetComponent<SkillStatusController>();
+                var actor = FindImage("Enemy Front Art");
+                SetWaterShieldEnemyMove(battle, skill);
+                int slot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == opening.Id);
+                yield return Click(FindButton("BattleMoveButton" + slot));
+                yield return WaitFor(() => statuses.Find(true, StatusKind.None) != null,
+                    "The Water Shield should open around the enemy when its reply activates.");
+                statuses.Sample(Time.unscaledTime, reduced, reduced);
+                var view = statuses.Find(true, StatusKind.None);
+                var aura = AssertWaterShieldLayers(view, actor);
+                Assert.That(view.ShieldHp, Is.EqualTo(battle.EnemyMaxHp * skill.ShieldHpPercent / 100));
+                Assert.That(view.RemainingHits, Is.EqualTo(skill.DurationHits));
+                Assert.That(statuses.Find(false, StatusKind.None), Is.Null);
+                yield return WaitForBattleAction();
+                yield return new WaitForSecondsRealtime(.4f);
+                Assert.That(battle.LastEnemySkill, Is.SameAs(skill));
+                AssertWaterShieldMotion(statuses, aura, reduced);
+                yield return CaptureWaterShieldOrbit(cinematic, statuses, aura,
+                    reduced ? "enemy-reduced" : "enemy", reduced ? 2 : 8, .34f, reduced);
+
+                screen.enabled = false;
+                yield return null;
+                Assert.That(statuses.ActiveCount, Is.Zero);
+                AssertWaterShieldHidden(aura);
+            }
+            finally
+            {
+                AevarethUiPreferences.ReducedMotion = previousMotion;
+                AevarethUiPreferences.ReducedFlash = previousFlash;
+            }
+        }
+
+        private static void SetWaterShieldEnemyMove(BattleState battle, BattleSkill skill)
+        {
+            typeof(BattleState).GetField("_enemySkills", HitTimingMembers).SetValue(battle, new[] { skill });
+            typeof(BattleState).GetField("_enemyUses", HitTimingMembers).SetValue(battle,
+                new Dictionary<string, int> { { skill.Id, skill.MaxUses } });
+            typeof(BattleState).GetProperty("EnemyIntentSkill", HitTimingMembers).SetValue(battle, skill);
+        }
+
+        private static SkillAuraPresentation AssertWaterShieldLayers(SkillStatusPresentation view, Image actor)
+        {
+            Assert.That(view, Is.Not.Null);
+            Assert.That(view.SourceSkillId, Is.EqualTo(WaterShieldSkill));
+            var renderer = actor.GetComponent<BattleMonsterVisual>().Renderer;
+            Assert.That(renderer, Is.Not.Null);
+            Assert.That(renderer.enabled, Is.True);
+            var aura = view.Aura;
+            Assert.That(aura, Is.Not.Null);
+            Assert.That(aura.HasShieldOrbit, Is.True);
+            Assert.That(aura.Voice, Is.Not.Null);
+            Assert.That(aura.HitCue, Is.Not.Null);
+            Assert.That(aura.ExitCue, Is.Not.Null);
+            Assert.That(aura.FrontRibbon, Is.Not.Null);
+            Assert.That(aura.RearRibbon, Is.Not.Null);
+            Assert.That(aura.FrontRibbon.Rear, Is.False);
+            Assert.That(aura.RearRibbon.Rear, Is.True);
+            Camera camera = actor.canvas.rootCanvas.worldCamera;
+            Assert.That(camera, Is.Not.Null);
+            foreach (var ribbon in new[] { aura.FrontRibbon, aura.RearRibbon })
+            {
+                Assert.That(ribbon.raycastTarget, Is.False);
+                Assert.That((camera.cullingMask & (1 << ribbon.gameObject.layer)) != 0, Is.True,
+                    "The game camera must include both shield layers.");
+                var canvas = ribbon.canvas;
+                Assert.That(canvas, Is.Not.Null);
+                Assert.That(canvas.overrideSorting, Is.True);
+                Assert.That(canvas.sortingLayerID, Is.EqualTo(renderer.sortingLayerID));
+                Assert.That(canvas.sortingOrder, Is.EqualTo(renderer.sortingOrder + (ribbon.Rear ? -1 : 1)),
+                    "The two real render orders must enclose the shield owner's SpriteRenderer.");
+            }
+            return aura;
+        }
+
+        private static void AssertWaterShieldMotion(SkillStatusController statuses, SkillAuraPresentation aura, bool reduced)
+        {
+            float now = Time.unscaledTime;
+            statuses.Sample(now, reduced, reduced);
+            var front = CaptureRenderedGraphic(aura.FrontRibbon);
+            var rear = CaptureRenderedGraphic(aura.RearRibbon);
+            statuses.Sample(now + .42f, reduced, reduced);
+            AssertWaterRibbonChanges(front, CaptureRenderedGraphic(aura.FrontRibbon), reduced);
+            AssertWaterRibbonChanges(rear, CaptureRenderedGraphic(aura.RearRibbon), reduced);
+            statuses.Sample(now, reduced, reduced);
+        }
+
+        private static void AssertWaterRibbonChanges(RenderedGraphicSnapshot before, RenderedGraphicSnapshot after, bool reduced)
+        {
+            Assert.That(before.Triangles.Length, Is.GreaterThan(0), "The water must contribute to the actual canvas mesh.");
+            Assert.That(after.Triangles.Length, Is.GreaterThan(0));
+            bool changed = GeometryChanged(before, after) || !before.Uvs.SequenceEqual(after.Uvs) || !before.Colors.SequenceEqual(after.Colors);
+            Assert.That(changed, Is.EqualTo(!reduced), "Each depth layer should flow only when motion is enabled.");
+        }
+
+        private static void AssertWaterShieldHidden(SkillAuraPresentation aura)
+        {
+            Assert.That(aura.FrontRibbon.isActiveAndEnabled, Is.False);
+            Assert.That(aura.RearRibbon.isActiveAndEnabled, Is.False);
+            Assert.That(aura.Voice.isPlaying, Is.False);
+        }
+
+        private static IEnumerator CaptureWaterShieldOrbit(BattleCinematicPlayer cinematic, SkillStatusController statuses,
+            SkillAuraPresentation aura, string side, int count, float interval, bool reduced)
+        {
+            string configured = Environment.GetEnvironmentVariable("AEVARETH_WATER_SHIELD_CAPTURE_DIR");
+            if (string.IsNullOrWhiteSpace(configured)) yield break;
+            Assert.That(JourneySavePaths.IsTestSession, Is.True);
+            Assert.That(SystemInfo.graphicsDeviceType, Is.Not.EqualTo(UnityEngine.Rendering.GraphicsDeviceType.Null));
+            string folder = Path.Combine(Path.GetFullPath(configured), side);
+            Assert.That((folder + Path.DirectorySeparatorChar).StartsWith(Path.GetFullPath(Application.dataPath) +
+                Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase), Is.False);
+            Directory.CreateDirectory(folder);
+
+            var canvas = cinematic.GetComponentInParent<Canvas>().rootCanvas;
+            var camera = canvas.worldCamera;
+            var scaler = canvas.GetComponent<CanvasScaler>();
+            var stage = canvas.GetComponent<BattleStageLayout>();
+            var portrait = canvas.GetComponent<PortraitFrame>();
+            var target = new RenderTexture(360, 640, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            var pixels = new Texture2D(360, 640, TextureFormat.RGB24, false);
+            var oldTarget = camera.targetTexture;
+            var oldActive = RenderTexture.active;
+            float oldAspect = camera.aspect, oldScale = canvas.scaleFactor;
+            bool oldScaler = scaler.enabled;
+            try
+            {
+                Assert.That(target.Create(), Is.True);
+                camera.targetTexture = target;
+                camera.aspect = 360f / 640;
+                scaler.enabled = false;
+                canvas.scaleFactor = Mathf.Sqrt(360f / scaler.referenceResolution.x * 640f / scaler.referenceResolution.y);
+                yield return null;
+                Canvas.ForceUpdateCanvases();
+                portrait?.ApplyLayout();
+                stage.ApplyResponsiveLayout();
+                Canvas.ForceUpdateCanvases();
+                float start = Time.unscaledTime;
+                statuses.Sample(start, reduced, reduced);
+                Color32[] opening = CaptureBattleParticles(camera, target, pixels);
+                foreach (var ribbon in new[] { aura.FrontRibbon, aura.RearRibbon })
+                {
+                    ribbon.enabled = false;
+                    Color32[] withoutRibbon = CaptureBattleParticles(camera, target, pixels);
+                    aura.Sample(start, reduced, reduced);
+                    Assert.That(opening.SequenceEqual(withoutRibbon), Is.False,
+                        ribbon.name + " must contribute visible pixels to the battle camera.");
+                }
+
+                for (int frame = 0; frame < count; frame++)
+                {
+                    // Keep every other skill and the arena still while testing the water's visible motion.
+                    aura.Sample(start + frame * interval, reduced, reduced);
+                    Color32[] rendered = CaptureBattleParticles(camera, target, pixels);
+                    if (frame == Mathf.Max(1, count / 3))
+                        Assert.That(opening.SequenceEqual(rendered), Is.EqualTo(reduced),
+                            "The battle camera should show the water flowing only when motion is enabled.");
+                    File.WriteAllBytes(Path.Combine(folder, frame.ToString("D3") + ".png"), pixels.EncodeToPNG());
+                }
+            }
+            finally
+            {
+                camera.targetTexture = oldTarget;
+                RenderTexture.active = oldActive;
+                camera.aspect = oldAspect;
+                scaler.enabled = oldScaler;
+                canvas.scaleFactor = oldScale;
+                portrait?.ApplyLayout();
+                stage.ApplyResponsiveLayout();
+                Canvas.ForceUpdateCanvases();
+                statuses.Sample(Time.unscaledTime, reduced, reduced);
+                UnityEngine.Object.Destroy(pixels);
+                target.Release();
+                UnityEngine.Object.Destroy(target);
+            }
+        }
+    }
+}
+#endif

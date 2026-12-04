@@ -77,7 +77,12 @@ namespace Aevareth.Editor
             var grants = families.Select(family => (family.Id, Level: SkillLearning.UnlockLevel(family, skill)))
                 .Where(grant => grant.Level > 0).ToArray();
             var sequence = owner != null ? owner.AuthoredSequence : null;
-            var persistent = owner != null ? owner.GetComponentsInChildren<SkillPersistentArtwork>(true) : Array.Empty<SkillPersistentArtwork>();
+            var aura = owner != null ? owner.GetComponentInChildren<SkillStatusPresentation>(true)?.Aura : null;
+            bool shieldOrbit = aura != null && aura.HasShieldOrbit;
+            var persistent = owner != null && !shieldOrbit ? owner.GetComponentsInChildren<SkillPersistentArtwork>(true) : Array.Empty<SkillPersistentArtwork>();
+            string persistentTracks = shieldOrbit
+                ? $"{aura.RearRibbon.name}:rear orbit;{aura.FrontRibbon.name}:front orbit"
+                : string.Join(";", persistent.Select(PersistentTracks));
             string prefab = AssetReference(owner);
             return CsvRow(new object[]
             {
@@ -103,7 +108,7 @@ namespace Aevareth.Editor
                 sequence != null ? string.Join(";", sequence.StrikeMarkers.Select(marker => marker.ToString("R", CultureInfo.InvariantCulture))) : string.Empty,
                 sequence != null ? string.Join(";", sequence.Sprites.Select(SpriteTrack)) : string.Empty,
                 sequence != null ? string.Join(";", sequence.Particles.Concat(sequence.ImpactParticles).Select(ParticleTrack)) : string.Empty,
-                string.Join(";", persistent.Select(PersistentTracks)), owner != null ? AudioBindings(owner, persistent) : string.Empty,
+                persistentTracks, owner != null ? AudioBindings(owner, persistent, shieldOrbit ? aura : null) : string.Empty,
                 prototype?.Readiness ?? skill.Readiness, prototype?.Record.placeholder ?? skill.VisualProductionSpecification,
                 owner != null ? "BattleSkills.All" : "BattleSkillPipeline.All",
                 BattleSkillPipeline.PrototypeIdOf(skill.Id), owner != null ? "Saved prefab, rune, sprite and cue bindings resolved" : "Runtime definition loaded",
@@ -124,7 +129,7 @@ namespace Aevareth.Editor
             .Select(track => FormattableString.Invariant($"{track.Image?.name}:{track.Frames.Length}frames/{track.FramesPerSecond:R}fps:{AssetReference(track.Frames.FirstOrDefault())}"))
             .Append($"{artwork.name}:reaction:{artwork.ReactionFrames.Length}frames:{AssetReference(artwork.ReactionFrames.FirstOrDefault())}"));
 
-        private static string AudioBindings(BattleSkillPresentation owner, SkillPersistentArtwork[] persistent)
+        private static string AudioBindings(BattleSkillPresentation owner, SkillPersistentArtwork[] persistent, SkillAuraPresentation orbit)
         {
             var bindings = new List<string>();
             Add("charge", owner.Cue(0));
@@ -139,6 +144,11 @@ namespace Aevareth.Editor
             {
                 Add(artwork.name + "/hit", artwork.HitCue);
                 Add(artwork.name + "/exit", artwork.ExitCue);
+            }
+            if (orbit != null)
+            {
+                Add(orbit.name + "/hit", orbit.HitCue);
+                Add(orbit.name + "/exit", orbit.ExitCue);
             }
             return string.Join(";", bindings);
 
@@ -180,6 +190,7 @@ namespace Aevareth.Editor
             evidence["Dawnpetal Mend"] = "docs/grass-skill-expansion.md";
             evidence["Ferric Salvo"] = "docs/metal-skill-expansion.md";
             evidence["Hollow Curse"] = "docs/hollow-curse-presentation.md";
+            evidence["Mirrorpool Shield"] = "docs/water-shield-orbit.md";
             evidence["Geode Eruption"] = evidence["Shatter Bloom"] = "docs/target-centered-skill-expansion.md";
             evidence["Grid Shear"] = evidence["Undertow Collapse"] = evidence["Thornbind"] =
                 "docs/target-centered-skill-expansion.md#grid-shear-undertow-collapse-and-thornbind";

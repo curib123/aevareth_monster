@@ -327,7 +327,9 @@ namespace Aevareth.UI
             for(int i=0,first=receiver?SlotsPerFighter:0;i<SlotsPerFighter;i++)
                 if(_views[first+i]!=null && _views[first+i].IsReplacing && Turns(battle,receiver,i,!enemyCaster)>0)_views[first+i].CancelReplaceFade();
             SynchronizeFighter(battle,receiver,receiver?_enemy:_player,skill.Kind==SkillKind.Shield?0:(int)skill.Status,!enemyCaster);
-            Find(receiver, skill.Kind == SkillKind.Shield ? StatusKind.None : skill.Status)?.Energy?.Restart();
+            var revealed = Find(receiver, skill.Kind == SkillKind.Shield ? StatusKind.None : skill.Status);
+            revealed?.Energy?.Restart();
+            revealed?.Aura?.RestartShieldOrbit();
             int start=receiver?SlotsPerFighter:0,count=0,badge=0;
             for(int i=start;i<start+SlotsPerFighter;i++)if(_views[i]!=null && _views[i].HasStatus && _views[i].gameObject.activeSelf)count++;
             for(int i=start;i<start+SlotsPerFighter;i++)if(_views[i]!=null && _views[i].HasStatus && _views[i].gameObject.activeSelf)_views[i].SetBadgeLayout(badge++,count);
@@ -363,7 +365,25 @@ namespace Aevareth.UI
                 }
                 view.Artwork.Fit(height,art==_enemy,visibleTop,_effectScale,minX,maxX,KeepClearTop(view,visibleTop));
             }
-            if(view.Aura!=null)
+            if (view.Aura != null && view.Aura.HasShieldOrbit)
+            {
+                var space = (RectTransform)view.Aura.transform;
+                Rect bounds;
+                if (_layout != null) bounds = _layout.VisualBoundsIn(art, space);
+                else
+                {
+                    var local = RectTransformUtility.CalculateRelativeRectTransformBounds(space, art.rectTransform);
+                    bounds = Rect.MinMaxRect(local.min.x, local.min.y, local.max.x, local.max.y);
+                }
+                float minX = float.NegativeInfinity, maxX = float.PositiveInfinity;
+                if (view.rectTransform.parent is RectTransform root && root.rect.width > 0f)
+                {
+                    minX = space.InverseTransformPoint(root.TransformPoint(new Vector3(root.rect.xMin + EdgeMargin, 0f, 0f))).x;
+                    maxX = space.InverseTransformPoint(root.TransformPoint(new Vector3(root.rect.xMax - EdgeMargin, 0f, 0f))).x;
+                }
+                view.Aura.FitShieldOrbit(art, bounds, minX, maxX);
+            }
+            else if (view.Aura != null)
             {
                 view.Aura.FollowMonsterHead=true;
                 view.Aura.Fit(height,art==_enemy,visibleTop,_effectScale);

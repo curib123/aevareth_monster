@@ -20,6 +20,20 @@ namespace Aevareth.UI
         private float _visibleTop;
         public AudioSource Voice;
         public AudioClip HitCue, ExitCue;
+        [Header("Shield Orbit")]
+        public SkillShieldRibbon FrontRibbon, RearRibbon;
+        [Range(.25f, .75f)] public float ShieldCenterHeight = .46f;
+        [Range(.45f, .8f)] public float ShieldRadiusWidth = .57f;
+        [Range(.1f, .3f)] public float ShieldRadiusHeight = .20f;
+        [Min(0f)] public float ShieldEdgePadding = 22f;
+        [Range(0f, 1f)] public float ShieldCueVolume = .35f;
+        private Image _shieldTarget;
+        private SpriteRenderer _shieldRenderer;
+        private Canvas _shieldFront, _shieldRear;
+        private Vector2 _shieldCenter, _shieldRadius;
+        private float _shieldStartedAt = float.NegativeInfinity;
+        public bool HasShieldOrbit => FrontRibbon != null && RearRibbon != null;
+
         private int _hits;
         private float _scale = 1, _direction = 1, _lastTime = -1, _hitAt = float.NegativeInfinity;
         private float _exitAt = float.NegativeInfinity;
@@ -43,7 +57,65 @@ namespace Aevareth.UI
         public void SetCounter(int hits)
         {
             if (hits > _hits) _hitAt = float.NegativeInfinity;
+            if (HasShieldOrbit && _hits <= 0 && hits > 0) RestartShieldOrbit();
             _hits = Mathf.Max(0, hits); _exiting = false;
+        }
+
+        public void RestartShieldOrbit()
+        {
+            if (!HasShieldOrbit) return;
+            _shieldStartedAt = _hitAt = float.NegativeInfinity;
+        }
+
+        public void FitShieldOrbit(Image target, Rect visible, float minX, float maxX)
+        {
+            if (_shieldTarget != target)
+            {
+                _shieldTarget = target;
+                _shieldRenderer = target != null ? target.GetComponent<BattleMonsterVisual>()?.Renderer : null;
+            }
+            _shieldCenter = new Vector2(visible.center.x, Mathf.Lerp(visible.yMin, visible.yMax, ShieldCenterHeight));
+            float room = Mathf.Min(_shieldCenter.x - minX, maxX - _shieldCenter.x) - ShieldEdgePadding;
+            float width = Mathf.Clamp(visible.width * ShieldRadiusWidth + 12f, 0f, Mathf.Max(0f, room));
+            _shieldRadius = new Vector2(width, Mathf.Min(visible.height * ShieldRadiusHeight, width * .48f));
+        }
+
+        private void SampleShieldOrbit(float time, bool reducedMotion, bool reducedFlash, float exit, float recoil)
+        {
+            if (_shieldTarget == null || _shieldRadius.x <= 0f || _shieldRadius.y <= 0f || (_hits <= 0 && !_exiting))
+            {
+                FrontRibbon.Hide();
+                RearRibbon.Hide();
+                return;
+            }
+            if (float.IsNegativeInfinity(_shieldStartedAt)) _shieldStartedAt = time;
+            float age = Mathf.Max(0f, time - _shieldStartedAt);
+            float opening = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(age / .25f));
+            float envelope = opening * (1f - exit) * _fade;
+            Vector2 radius = _shieldRadius * (reducedMotion ? 1f : Mathf.Lerp(.74f, 1f, opening));
+            float flow = reducedMotion ? 0f : age;
+            if (reducedMotion) recoil = exit = 0f;
+            FrontRibbon.SetSample(_shieldCenter, radius, flow, envelope, recoil, exit, reducedFlash);
+            RearRibbon.SetSample(_shieldCenter, radius, flow, envelope, recoil, exit, reducedFlash);
+
+            // The art socket can swap render order with its opponent during close attacks.
+            if (_shieldFront == null) _shieldFront = FrontRibbon.GetComponent<Canvas>();
+            if (_shieldRear == null) _shieldRear = RearRibbon.GetComponent<Canvas>();
+            Canvas artCanvas = _shieldTarget.canvas;
+            int layer = _shieldRenderer != null ? _shieldRenderer.sortingLayerID : (artCanvas != null ? artCanvas.sortingLayerID : 0);
+            int order = _shieldRenderer != null ? _shieldRenderer.sortingOrder : (artCanvas != null ? artCanvas.sortingOrder : 0);
+            int cameraLayer = _shieldRenderer != null ? _shieldRenderer.gameObject.layer : _shieldTarget.gameObject.layer;
+            SetCanvasOrder(_shieldRear, cameraLayer, layer, order - 1);
+            SetCanvasOrder(_shieldFront, cameraLayer, layer, order + 1);
+        }
+
+        private static void SetCanvasOrder(Canvas canvas, int cameraLayer, int layer, int order)
+        {
+            if (canvas == null) return;
+            if (canvas.gameObject.layer != cameraLayer) canvas.gameObject.layer = cameraLayer;
+            if (!canvas.overrideSorting) canvas.overrideSorting = true;
+            if (canvas.sortingLayerID != layer) canvas.sortingLayerID = layer;
+            if (canvas.sortingOrder != order) canvas.sortingOrder = order;
         }
 
         public void React()
@@ -60,11 +132,17 @@ namespace Aevareth.UI
 
         public void Sample(float time, bool reducedMotion, bool reducedFlash)
         {
-            if (Preset == null) return;
+            if (Preset == null && !HasShieldOrbit) return;
             float exit = _exiting ? Mathf.Clamp01((Time.unscaledTime - _exitAt) / .35f) : 0;
-            float alpha = (_hits > 0 || _exiting ? 1 : 0) * (1 - exit) * (reducedFlash ? .4f : 1) * _fade;
             float hitAge = Time.unscaledTime - _hitAt;
             float recoil = hitAge >= 0 && hitAge < .45f ? Mathf.Exp(-hitAge * 10) : 0;
+            if (HasShieldOrbit)
+            {
+                SampleShieldOrbit(time, reducedMotion, reducedFlash, exit, recoil);
+                AdvanceVoiceAndExit(exit);
+                return;
+            }
+            float alpha = (_hits > 0 || _exiting ? 1 : 0) * (1 - exit) * (reducedFlash ? .4f : 1) * _fade;
             float clock = reducedMotion ? 0 : time;
             for (int i = 0; i < Bands.Length; i++)
             {
@@ -139,20 +217,40 @@ namespace Aevareth.UI
                 system.Simulate(step, true, restart, false);
             }
             _lastTime = time;
-            if (Voice != null) { Voice.mute = AevarethUiPreferences.Muted; Voice.volume = .25f * AevarethUiPreferences.WorldSfxVolume; }
+            AdvanceVoiceAndExit(exit);
+        }
+
+        private void AdvanceVoiceAndExit(float exit)
+        {
+            if (Voice != null) { Voice.mute = AevarethUiPreferences.Muted; Voice.volume = CueVolume; }
             if (_exiting && exit >= 1) { Stop(); transform.parent.gameObject.SetActive(false); }
         }
 
         public void Stop()
         {
             _hits = 0; _exiting = false; _lastTime = -1; _hitAt = float.NegativeInfinity; _fade = 1f;
+            _shieldStartedAt = float.NegativeInfinity;
+            if (FrontRibbon != null) FrontRibbon.Hide();
+            if (RearRibbon != null) RearRibbon.Hide();
             foreach (var band in Bands) if (band != null) band.enabled = false;
             foreach (var icon in Icons) if (icon != null) icon.enabled = false;
             foreach (var system in Systems) if (system != null) system.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             if (Voice != null) Voice.Stop();
         }
+        private float CueVolume => (HasShieldOrbit ? ShieldCueVolume : .25f) * AevarethUiPreferences.WorldSfxVolume;
+
         private void Play(AudioClip clip)
-        { if (Voice != null && clip != null && !AevarethUiPreferences.Muted) { Voice.volume = .25f * AevarethUiPreferences.WorldSfxVolume; Voice.PlayOneShot(clip); } }
+        {
+            if (Voice == null || clip == null || AevarethUiPreferences.Muted) return;
+            Voice.volume = CueVolume;
+            if (HasShieldOrbit)
+            {
+                Voice.Stop();
+                Voice.clip = clip;
+                Voice.Play();
+            }
+            else Voice.PlayOneShot(clip);
+        }
         private void OnDisable() => Stop();
     }
 }
