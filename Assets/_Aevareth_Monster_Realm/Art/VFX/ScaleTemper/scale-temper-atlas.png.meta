@@ -1,0 +1,648 @@
+fileFormatVersion: 2
+guid: b22cfe623567f7446825431113a3672b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1440104972290251122
+    second: scale-temper-atlas_0
+  - first:
+      213: 5073582426349823473
+    second: scale-temper-atlas_1
+  - first:
+      213: 3191026292694380305
+    second: scale-temper-atlas_2
+  - first:
+      213: 3944514871931448366
+    second: scale-temper-atlas_3
+  - first:
+      213: 2973504249993618737
+    second: scale-temper-atlas_4
+  - first:
+      213: -8538787531445762775
+    second: scale-temper-atlas_5
+  - first:
+      213: -5256973951120379880
+    second: scale-temper-atlas_6
+  - first:
+      213: 7505398902097125121
+    second: scale-temper-atlas_7
+  - first:
+      213: 2830079073511320667
+    second: scale-temper-atlas_8
+  - first:
+      213: -1845299353779273295
+    second: scale-temper-atlas_9
+  - first:
+      213: 8905721575295057266
+    second: scale-temper-atlas_10
+  - first:
+      213: -380013168806342018
+    second: scale-temper-atlas_11
+  - first:
+      213: -7226684266977940263
+    second: scale-temper-atlas_12
+  - first:
+      213: 4652319543999370570
+    second: scale-temper-atlas_13
+  - first:
+      213: -2503923052652479382
+    second: scale-temper-atlas_14
+  - first:
+      213: -6887658637282535206
+    second: scale-temper-atlas_15
+  - first:
+      213: -1184537816164629954
+    second: scale-temper-atlas_16
+  - first:
+      213: 105864330174377029
+    second: scale-temper-atlas_17
+  - first:
+      213: -2688203218556633318
+    second: scale-temper-atlas_18
+  - first:
+      213: 3656140404725791976
+    second: scale-temper-atlas_19
+  - first:
+      213: -7465172054261834280
+    second: scale-temper-atlas_20
+  - first:
+      213: -791284610904312746
+    second: scale-temper-atlas_21
+  - first:
+      213: 3115822227506776474
+    second: scale-temper-atlas_22
+  - first:
+      213: 5460666459674524775
+    second: scale-temper-atlas_23
+  - first:
+      213: -1950419209468406871
+    second: scale-temper-atlas_24
+  - first:
+      213: -5796649216468161053
+    second: scale-temper-atlas_25
+  - first:
+      213: 7389862054222771331
+    second: scale-temper-atlas_26
+  - first:
+      213: -2085110393281224665
+    second: scale-temper-atlas_27
+  - first:
+      213: -5282251457751669061
+    second: scale-temper-atlas_28
+  - first:
+      213: 4916170965641722015
+    second: scale-temper-atlas_29
+  - first:
+      213: 4217738170062191220
+    second: scale-temper-atlas_30
+  - first:
+      213: -4588819952954885631
+    second: scale-temper-atlas_31
+  - first:
+      213: -954676373402092871
+    second: scale-temper-atlas_32
+  - first:
+      213: -331875801481616760
+    second: scale-temper-atlas_33
+  - first:
+      213: -3821064430045296189
+    second: scale-temper-atlas_34
+  - first:
+      213: 7195861794268465279
+    second: scale-temper-atlas_35
+  - first:
+      213: -6283209937080312471
+    second: scale-temper-atlas_36
+  - first:
+      213: 789450038876185759
+    second: scale-temper-atlas_37
+  - first:
+      213: -4925056460789873520
+    second: scale-temper-atlas_38
+  - first:
+      213: 3337361328680415092
+    second: scale-temper-atlas_39
+  - first:
+      213: 5112584380192939767
+    second: scale-temper-atlas_40
+  - first:
+      213: 9183417389503680251
+    second: scale-temper-atlas_41
+  - first:
+      213: 421066587235293699
+    second: scale-temper-atlas_42
+  - first:
+      213: -2620244549622272199
+    second: scale-temper-atlas_43
+  - first:
+      213: 6498704099758906297
+    second: scale-temper-atlas_44
+  - first:
+      213: -4748894544728000735
+    second: scale-temper-atlas_45
+  - first:
+      213: 3032248578566456075
+    second: scale-temper-atlas_46
+  - first:
+      213: -3999010843761610758
+    second: scale-temper-atlas_47
+  - first:
+      213: 912557964963417905
+    second: scale-temper-atlas_48
+  - first:
+      213: -9108406509063994462
+    second: scale-temper-atlas_49
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: scale-temper-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf6a1bb47925a764e944d84325ca2a94
+      internalID: 168384351
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scale-temper-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f9a64ececf36c748a0079fe1fef842c
+      internalID: -1669403385
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scale-temper-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74510b224aa2d924c8571b46c20fd20b
+      internalID: -1086770145
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scale-temper-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2f0d3a6e38a9ab4d83b8313c3aa6b61
+      internalID: -931323406
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scale-temper-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b09ef3989b76eb46996b913a4dbf9d1
+      internalID: -996667380
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scale-temper-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93c6872766738b04eb303ffe33738df6
+      internalID: -1225999882
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scale-temper-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f4c30ee5fbddfe43a331ea5da4f1a09
+      internalID: 394430231
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scale-temper-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd84cef29166ca64593c4c0a027921fb
+      internalID: -1702404236
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scale-temper-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6de7146bd88aca745bff344cbd61977d
+      internalID: 1564369857
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scale-temper-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a99b37a299db6242859b14d71c798f7
+      internalID: -217638913
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scale-temper-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8feafa5c3bac6d34797cb58d55534485
+      internalID: 858168973
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scale-temper-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65bd9d99df2c6b647a9b37ec65a8d536
+      internalID: 1056997814
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scale-temper-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c9ca7f361506d94c85f8ef73a0ffc7b
+      internalID: -515163924
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scale-temper-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ad62b9643c022f499a6db554ad76e34
+      internalID: -1820207701
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scale-temper-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2fd3a636dd010d4cbeb1f5c69cd3a4d
+      internalID: 794877685
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scale-temper-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1793c1e5656328243983a48cd8accf40
+      internalID: 353284545
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 7c3742e60a84a704b8ac52f6696983a0
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      scale-temper-00: 168384351
+      scale-temper-01: -1669403385
+      scale-temper-02: -1086770145
+      scale-temper-03: -931323406
+      scale-temper-04: -996667380
+      scale-temper-05: -1225999882
+      scale-temper-06: 394430231
+      scale-temper-07: -1702404236
+      scale-temper-08: 1564369857
+      scale-temper-09: -217638913
+      scale-temper-10: 858168973
+      scale-temper-11: 1056997814
+      scale-temper-12: -515163924
+      scale-temper-13: -1820207701
+      scale-temper-14: 794877685
+      scale-temper-15: 353284545
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
