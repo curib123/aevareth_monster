@@ -24,7 +24,7 @@ namespace Aevareth.Tests.EditMode
             // Ready records plus produced pipeline records (marked Tested); Venom Rupture was promoted by hand-written code.
             var ready = SkillPrototypeCatalog.Load().Where(p => p.Readiness == SkillReadiness.ReadyForVisualProduction ||
                 p.Readiness == SkillReadiness.Tested && p.Record.id != "proto-poison-venom-rupture").ToArray();
-            Assert.That(ready, Has.Length.EqualTo(125));
+            Assert.That(ready, Has.Length.EqualTo(127));
             foreach (var prototype in ready.Where(p => p.Readiness == SkillReadiness.Tested))
                 Assert.That(BattleSkillPipeline.Promoted.Select(BattleSkillPipeline.PrototypeIdOf), Does.Contain(prototype.Record.id),
                     prototype.Record.id + " is marked Tested only after the pipeline promoted it.");
@@ -229,6 +229,25 @@ namespace Aevareth.Tests.EditMode
             Assert.That(sequence.Sprites.Any(track => track.Anchor == SkillAuthoredSequence.Anchor.Caster &&
                 track.Start > presentation.ContactTime && track.Frames.Length == 4), Is.True);
             Assert.That(BattleSkills.Find(id), Is.SameAs(BattleSkillPipeline.Find(id)));
+        }
+
+        [Test] public void HollowCurseGathersAtTheOpponentAndDissipatesIntoNativeContact()
+        {
+            const string id = "dark-hollow-curse";
+            var presentation = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(SkillPresentationPolishAuthoring.PrefabPath(id));
+            var score = presentation.AuthoredSequence;
+            var ring = score.Sprites.Single(track => track.Anchor == SkillAuthoredSequence.Anchor.Target);
+            Assert.That(score.Sprites.Any(track => track.Anchor == SkillAuthoredSequence.Anchor.Projectile), Is.False);
+            Assert.That((ring.Start, ring.End), Is.EqualTo((presentation.ReleaseTime, presentation.ContactTime)));
+            Assert.That(ring.Offset.x + ring.Travel.x, Is.Zero);
+            Assert.That(ring.Scale.Evaluate(0), Is.LessThan(.6f));
+            Assert.That(ring.Scale.Evaluate(.6f), Is.EqualTo(1f).Within(.001f));
+            Assert.That(ring.Scale.Evaluate(1), Is.LessThan(.75f));
+            Assert.That(ring.Opacity.Evaluate(1), Is.LessThan(.1f));
+            Assert.That(score.ImpactParticles.Any(track => track.Anchor == SkillAuthoredSequence.Anchor.Target &&
+                track.Start == presentation.ContactTime && track.OnlyWhenBlocked), Is.True);
+            Assert.That(score.ImpactParticles.Any(track => track.Anchor == SkillAuthoredSequence.Anchor.Target &&
+                track.Start == presentation.ContactTime && track.SuppressWhenBlocked), Is.True);
         }
     }
 }

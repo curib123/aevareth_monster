@@ -6732,6 +6732,112 @@
    "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-ferric-salvo-",
    "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/metal-ferric-salvo.prefab",
    "artSource": "tools/artwork/sources/ferric-salvo"
+  },
+  {
+   "productionId": "crystal-geode-eruption",
+   "prototypeId": "proto-crystal-geode-eruption",
+   "name": "Geode Eruption",
+   "element": "Crystal",
+   "category": "Ranged",
+   "motion": "ground-crown",
+   "duration": 1.74,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Pearl chips close",
+    "Amethyst crown rises",
+    "Geode rim fractures",
+    "Pearl chips settle"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.65,
+    0.52,
+    0.92
+   ],
+   "edge": [
+    0.17,
+    0.09,
+    0.3,
+    0.59
+   ],
+   "core": [
+    0.85,
+    0.96,
+    1,
+    0.69
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/GeodeEruption/geode-eruption-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_crystal-geode-eruption.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_crystal-geode-eruption-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-geode-eruption-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/crystal-geode-eruption.prefab",
+   "artSource": "tools/artwork/sources/geode-eruption"
+  },
+  {
+   "productionId": "glass-shatter-bloom",
+   "prototypeId": "proto-glass-shatter-bloom",
+   "name": "Shatter Bloom",
+   "element": "Glass",
+   "category": "Ranged",
+   "motion": "mirror-bloom",
+   "duration": 1.62,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Area",
+   "tracks": [
+    "Silver hinges fold",
+    "Mirror panes converge",
+    "Silvered edges shatter",
+    "Last glint falls"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": true,
+   "accent": [
+    0.53,
+    0.83,
+    0.75
+   ],
+   "edge": [
+    0.18,
+    0.12,
+    0.24,
+    0.55
+   ],
+   "core": [
+    0.95,
+    0.98,
+    0.89,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/ShatterBloom/shatter-bloom-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_glass-shatter-bloom.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_glass-shatter-bloom-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-shatter-bloom-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/glass-shatter-bloom.prefab",
+   "artSource": "tools/artwork/sources/shatter-bloom"
   }
  ]
 }

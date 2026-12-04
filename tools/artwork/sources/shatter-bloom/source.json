@@ -1,0 +1,18 @@
+{
+  "skill": "Shatter Bloom",
+  "source_prototype": "proto-glass-shatter-bloom",
+  "production_id": "glass-shatter-bloom",
+  "generation": "Pending: supply atlas-source.png (4x4 transparent) and rune-source.png (1024 round rune) generated from these prompts.",
+  "frame_contract": [
+    "Row 1 frames 0-3 \"Silver hinges fold\": caster-side charge around an open centre for the still-visible caster.",
+    "Row 2 frames 4-7 \"Mirror panes converge\": the elemental formation develops in place at the opponent.",
+    "Row 3 frames 8-11 \"Silvered edges shatter\": runtime contact particle inspiration.",
+    "Row 4 frames 12-15 \"Last glint falls\": the last reflection or fragments settle beside the caster."
+  ],
+  "atlas_prompt": "Use case: stylized-concept. Asset type: production 16-frame VFX animation atlas for a 2D anime-fantasy monster RPG, RANGED Glass skill SHATTER BLOOM. Square 2048x2048 PNG, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows, 16 centered equal 512px cells, read left to right top to bottom; no grid lines, text, letters, numbers or labels. Leave a 15% clear margin inside every cell; NO pixels crossing a cell edge. Original hand-painted crisp game illustration, palette: grey-green glass, ivory and muted purple edges; clean silhouettes and minimal glow. These are effects around the existing monster; never draw a replacement monster, character, face, scenery or ground. Choreography: The caster stays at its anchor. Small mirrored hinges turn at the release socket. A shallow ring of spaced translucent panes develops around the opponent and curves inward on the confirmed hit. Native slivers disperse outward. A final reflection lowers and fades near the caster. Row 1 frames 0-3 \"Silver hinges fold\": caster-side charge around an open centre for the still-visible caster. Row 2 frames 4-7 \"Mirror panes converge\": the elemental formation develops in place at the opponent. Row 3 frames 8-11 \"Silvered edges shatter\": runtime contact particle inspiration. Row 4 frames 12-15 \"Last glint falls\": the last reflection or fragments settle beside the caster. AREA delivery: the effect must visibly expand, surround or converge on the target in rows 2 and 3, with one closing contact beat. Same rendering and palette in all frames. Exact transparency outside the effects: no haze, fog, checkerboard or borders.",
+  "rune_prompt": "Use case: stylized-concept. Asset type: original circular skill rune icon for a polished anime-fantasy 2D monster RPG, SHATTER BLOOM, a Glass Ranged skill. Square PNG with genuine transparent alpha outside one round disk, circle diameter about 82% of canvas, narrow ornate aged-gold rim, solid enamel centre in grey-green glass, ivory and muted purple edges. Centre motif: the skill's signature, \"Silvered edges shatter\", as one bold readable silhouette at 64px. No creature, face, text, numbers, letters, watermark, square panel or checkerboard.",
+  "preparation": "python tools/artwork/pipeline-skill.py glass-shatter-bloom",
+  "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/ShatterBloom/shatter-bloom-atlas.png",
+  "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_glass-shatter-bloom.png",
+  "small_icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_glass-shatter-bloom-small.png"
+}

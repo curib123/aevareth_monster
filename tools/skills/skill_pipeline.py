@@ -86,6 +86,8 @@ SKILLS = {
     'proto-crystal-facet-alignment': (1.82, 'anchored', ('Three prisms tilt', 'Facet slit opens', 'Unequal planes glint', 'Facet seam relaxes')),
     'proto-crystal-geode-shell': (1.98, 'anchored', ('Geode halves emerge', 'Shell closes around a gap', 'Clusters catch stray light', 'Crystal teeth drop')),
     'proto-crystal-fracture-mark': (1.9, 'lean', ('Fault line draws in quartz', 'Crystal splinters orbit inward', 'Rosette fracture holds', 'The fracture draws back')),
+    'proto-crystal-geode-eruption': (1.74, 'ground-crown', ('Pearl chips close', 'Amethyst crown rises', 'Geode rim fractures', 'Pearl chips settle')),
+    'proto-glass-shatter-bloom': (1.62, 'mirror-bloom', ('Silver hinges fold', 'Mirror panes converge', 'Silvered edges shatter', 'Last glint falls')),
     'proto-tech-pulse-jammer': (1.68, 'recoil', ('Circuit corners compress', 'Jammer pulse skips', 'Pulse breaks into traces', 'Traces discharge outward')),
     'proto-tech-servo-feint': (1.85, 'dash', ('Servo arms preload', 'Linkages follow the lunge', 'Pivot snaps into place', 'Linkages release in sequence')),
     'proto-tech-offset-scan': (1.87, 'still', ('Scanner brackets boot', 'Gapped scan sweeps', 'Offset segments cycle', 'Display blanks in strips')),
@@ -314,6 +316,9 @@ def spec(record):
 
 def art_source(record, s):
     rows = ROWS[s['category']]
+    if s['motion'] in ('ground-crown', 'mirror-bloom'):
+        rows = (rows[0], 'the elemental formation develops in place at the opponent',
+                'runtime contact particle inspiration', 'the last reflection or fragments settle beside the caster')
     # Retain the Grass-era source prompt wording as historical generation provenance.
     art_element = 'Land' if record['element'] == 'Grass' else record['element']
     primary, dark, light, words = PALETTE[record['element']]
