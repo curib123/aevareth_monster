@@ -2,11 +2,11 @@
 
 ## Playable regular catalog
 
-The regular catalog now has 135 playable skills. All 18 individual elements have a Ranged, Direct, Buff, Shield and Debuff choice. The audit began with 107 regular skills across 13 individual elements. Hybrid is a separate matchup category. The table counts the regular entries in `BattleSkills.All`. [Published rules](skill-catalog-inventory.csv)
+At the 2026-12-04 reference commit `9c9a531895d7670f17825e1b87f8fae60d3c0528`, `BattleSkills.All` held 138 regular skills. All 18 individual elements have a Ranged, Direct, Buff, Shield and Debuff choice. The earlier audit began with 107 regular skills across 13 individual elements. Hybrid is a separate matchup classification. [Current published inventory](skill-catalog-inventory.csv)
 
 | Element | Ranged | Direct | Buff | Shield | Debuff | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Grass | 5 | 3 | 1 | 1 | 1 | 11 |
+| Grass | 5 | 3 | 2 | 1 | 1 | 12 |
 | Water | 3 | 2 | 1 | 1 | 1 | 8 |
 | Fire | 3 | 2 | 1 | 1 | 1 | 8 |
 | Air | 4 | 2 | 1 | 1 | 1 | 9 |
@@ -17,7 +17,7 @@ The regular catalog now has 135 playable skills. All 18 individual elements have
 | Dark | 4 | 4 | 1 | 1 | 1 | 11 |
 | Psychic | 3 | 3 | 1 | 1 | 1 | 9 |
 | Land | 2 | 2 | 1 | 1 | 1 | 7 |
-| Wood | 1 | 1 | 1 | 1 | 1 | 5 |
+| Wood | 2 | 1 | 1 | 2 | 1 | 7 |
 | Metal | 1 | 1 | 1 | 1 | 1 | 5 |
 | Glass | 1 | 1 | 1 | 1 | 1 | 5 |
 | Crystal | 1 | 1 | 1 | 1 | 1 | 5 |
@@ -71,9 +71,21 @@ The complete host source suite passed all ten check groups in `source-latest.log
 
 | Area | Open work |
 | --- | --- |
-| Regular catalogs and elemental identity | Compare longer encounters across the new five-move native arsenals and the larger legacy arsenals. The original target of approximately 12 regular skills per element remains open. |
+| Regular catalogs and elemental identity | Compare longer encounters across the smaller native arsenals and the larger legacy arsenals. The first planning target is approximately 12 regular skills per individual element, driven by tactical gaps. |
 | Condition interactions | Measure setup, payoff, counters and turn/damage costs against ordinary attacks across full battles. Compare one effect slot with a bounded alternative in controlled scenarios. |
 | Training and loadouts | Measure Tome costs and loadout experimentation against campaign income. |
 | Enemy tactics | Assess complementary loadouts and actual choices across trainer tiers, Guardian encounters and Origin, with stable seeds and player-observable inputs. |
 | Visual and audio quality | Verify new and changed skills from both sides and across form sizes, backgrounds, accessibility, cancellations and repeat casts. Retain prior native evidence for unchanged assets. |
 | Recovery and validation | Exercise exhaustion and resource use through complete journeys. Run wider native regressions and offline package verification after production milestones. Human audiovisual review and physical device verification require separate evidence. |
+
+## Expansion backlog
+
+| Priority | Gap | Candidate and review gate |
+| --- | --- | --- |
+| Metal | Rivet Cast supplies sustained ranged pressure and Seam Wedge pierces defence. The reference Metal roster lacks a ranged shield-bypass option. | Ferric Salvo separates three attacks with limited charges. Verify the charge trade-off and shield split in Steelcrest Citadel. [Ferric Salvo specification](metal-skill-expansion.md) |
+| Crystal | Lattice Spear and Cleavage Step already cover defence piercing and shield break. Geode Shell supplies a durable guard and partial reflection. | Evaluate Resonant Mend as a bounded recovery alternative. Compare recovery against spending a turn on Geode Shell in late Crystal and Origin encounters. |
+| Glass | Razor Refract already bends a shield-piercing projectile and Mirror Petals supplies high reflection. Sliver Step mainly rewards a single strong attack. | Evaluate Shatter Bloom as a low-power setup using the existing Mark condition. Check meaningful payoff timing with Sliver Step and the single-effect limit. |
+| Tech | Pulse Jammer and Offset Scan already cover use disruption and critical suppression. Partition Field covers a one-hit guard. | Evaluate Diagnostic Restore as controlled self recovery. Check the turn cost and finite uses in existing late-world encounters. |
+| Established elements | Grass has twelve moves. Wood has its Rooted pair, an execute and two guard profiles. Several other elements have payoff moves that few or no families can pair directly. | Close reachable setup gaps and verify counterplay before adding attacks with similar effects. [Family audit](skill-family-audit.md) |
+
+The reference for external inspiration was the readable separation of elemental skills and tactical choices in the publisher's Dynamons World listing. GodMon's artwork, names, mechanics, family assignments and timing use its existing production pipeline and battle rules. [Dynamons World publisher listing](https://play.google.com/store/apps/details?id=com.funtomic.dynamons3)

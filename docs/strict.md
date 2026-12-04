@@ -392,7 +392,7 @@ If balance changes are necessary, handle them as an explicitly documented gamepl
 
 ## 15. Future Skill Integration
 
-The project currently has a limited production skill catalog and is intended to expand toward 120 skills.
+The first expansion planning target is approximately twelve regular skills per individual element. Use the published inventory for current counts and prioritize distinct tactical roles over a quota.
 
 Before adding a skill:
 

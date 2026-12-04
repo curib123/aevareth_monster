@@ -1,5 +1,7 @@
 # Elemental arsenals
 
+This page records the November starter arsenal release. Current roster counts, family unlocks, effects and saved bindings are in the [published skill inventory](skill-catalog-inventory.csv). Current condition and compatibility rules are in [combat effects](combat-effects-and-prototypes.md).
+
 The November 2026 arsenal update keeps combat, learning, equipment and saves in
 their existing C# owners. The 80 saved MonsterDefinition assets own individual
 skill progressions, with 7–11 skills per family in the saved draft. Reading a
