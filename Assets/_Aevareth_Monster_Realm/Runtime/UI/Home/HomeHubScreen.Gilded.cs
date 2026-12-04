@@ -106,14 +106,12 @@ namespace Aevareth.UI
             if(_gildedConditionBackground!=null)_gildedConditionBackground.color=_heroSleeping?new Color(.64f,.75f,.77f):new Color(.67f,.78f,.52f);
             string objective=world.GetQuestObjective();int divider=objective.IndexOf(" — ",System.StringComparison.Ordinal);
             if(divider<0)divider=objective.IndexOf(" · ",System.StringComparison.Ordinal);
-            if(_gildedQuestTitle!=null)_gildedQuestTitle.text=divider>=0?objective.Substring(0,divider):objective;
+            if(_gildedQuestTitle!=null)_gildedQuestTitle.text=divider>=0?objective.Substring(0,divider):"Journal";
             if(_gildedQuestGoal!=null)
             {
-                string action=divider>=0?objective.Substring(divider+3):string.Empty;
+                string action=divider>=0?objective.Substring(divider+3):objective;
                 int sentence=action.IndexOf(". ",System.StringComparison.Ordinal);
                 _gildedQuestGoal.text=sentence>=0?action.Substring(0,sentence+1):action;
-                _gildedQuestGoal.fontSize=_gildedQuestGoal.resizeTextMaxSize=36;
-                _gildedQuestGoal.resizeTextMinSize=32;
             }
             int element = (int)monster.Element;
             if (_monsterHealthPanel == null && _gildedElement != null && _gildedElements != null && element >= 0 && element < _gildedElements.Length)

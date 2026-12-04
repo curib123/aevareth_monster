@@ -80,14 +80,16 @@ namespace Aevareth.UI
             {
                 _elementGlyph.color=Color.white;
                 if (!_authoredCompactIcons) Region(_elementGlyph.rectTransform,.61f,.68f,.71f,.94f);
-                Region(_name.rectTransform, .055f, .64f, .59f, .93f);
-                Region(_elementLabel.rectTransform, .21f, .46f, .58f, .62f);
-                if (!_authoredRecoveryLayout) Region(_condition.rectTransform, .055f, .40f, .59f, .63f);
-                _name.fontSize = _name.resizeTextMaxSize = 42;
-                _elementLabel.fontSize = _elementLabel.resizeTextMaxSize = 21;
                 if (!_authoredRecoveryLayout)
                 {
+                    Region(_name.rectTransform, .055f, .64f, .59f, .93f);
+                    Region(_elementLabel.rectTransform, .21f, .46f, .58f, .62f);
+                    Region(_condition.rectTransform, .055f, .40f, .59f, .63f);
+                    _name.fontSize = _name.resizeTextMaxSize = 42;
+                    _name.resizeTextMinSize = 36;
+                    _elementLabel.fontSize = _elementLabel.resizeTextMaxSize = 21;
                     _condition.fontSize = _condition.resizeTextMaxSize = 36;
+                    _condition.resizeTextMinSize = 34;
                     Region((RectTransform)_healthRoot.transform, .045f, .10f, .955f, .32f);
                     _healthLabel.fontSize = _healthLabel.resizeTextMaxSize = 36;
                     _healthLabel.resizeTextMinSize = 34;
@@ -101,15 +103,23 @@ namespace Aevareth.UI
                 Region(_name.rectTransform, .28f, .48f, .64f, .72f);
                 Region(_elementLabel.rectTransform, .28f, .28f, .61f, .46f);
                 _name.fontSize = _name.resizeTextMaxSize = 37;
+                _name.resizeTextMinSize = 19;
                 _elementLabel.fontSize = _elementLabel.resizeTextMaxSize = 25;
             }
-            _name.resizeTextMinSize = _compactGilded ? 36 : 19; _elementLabel.resizeTextMinSize = 18;
-            if (_compactGilded && !_authoredRecoveryLayout) _condition.resizeTextMinSize = 34;
+            _elementLabel.resizeTextMinSize = 18;
             _name.alignment = _elementLabel.alignment = TextAnchor.MiddleLeft;
             if (_portrait == null || _portrait.sprite == null) return;
             Rect bounds = new Rect(0, 0, 1, 1);
             for (int i = 0; i < _sprites.Length && i < _visibleRects.Length; i++)
                 if (_sprites[i] == _portrait.sprite) { bounds = _visibleRects[i]; break; }
+            if (_compactGilded && _authoredRecoveryLayout)
+            {
+                Rect card = _rect.rect;
+                var well = Rect.MinMaxRect(card.xMin + size.x * .59f, card.yMin + size.y * _compactPortraitBottom,
+                    card.xMax - size.x * .025f, card.yMax - size.y * .05f);
+                if (MonsterSilhouetteLayout.FitInRect(_portrait, _portrait.sprite, bounds, well, MonsterSizeContext.Card, maximumStage: 1))
+                    return;
+            }
             MonsterSilhouetteLayout.FitTinted(_portrait, _portrait.sprite, bounds,
                 new Vector2(size.x * (_compactGilded ? .79f : .80f), size.y * (_compactGilded ? _compactPortraitBottom : .055f)),
                 new Vector2(size.x * (_compactGilded ? .37f : .40f), size.y * (_compactGilded ? .94f - _compactPortraitBottom : .88f)), _gildedDiscovered ? Color.white : Color.black, MonsterSizeContext.Card);

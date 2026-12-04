@@ -3,16 +3,81 @@ using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.UI;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 using static Aevareth.Editor.StartupSceneBuilder;
+using static Aevareth.Editor.BattleHudArtworkAuthoring;
 using Object = UnityEngine.Object;
 
 namespace Aevareth.Editor
 {
     public static partial class GildedSceneBuilder
     {
+        [MenuItem("Tools/Aevareth/Home/Polish Companion Cards and Journal Summary")]
+        public static void PolishHomePanels()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var scene = EditorSceneManager.OpenScene(Root + "/Scenes/Home/Home.unity", OpenSceneMode.Additive);
+            try
+            {
+                var hub = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<HomeHubScreen>(true)).Single();
+                var theme = CommerceUiTheme.Load();
+                var collection = Read<RectTransform>(hub, "_collection");
+                var gallery = collection.GetComponent<MonsterRestCollection>();
+                var scroll = Read<ScrollRect>(gallery, "_scroll");
+                CommerceUi.Region((RectTransform)scroll.transform, 0f, 0f, 1f, .82f);
+                var heading = collection.Find("Rest Collection Heading").GetComponent<Text>();
+                CommerceUi.Region(heading.rectTransform, .01f, .83f, .99f, 1f);
+                var strip = scroll.content.GetComponent<HorizontalLayoutGroup>();
+                strip.padding = new RectOffset(8, 8, 4, 4);
+                strip.spacing = 12f;
+
+                var rest = Read<MonsterRestCard>(gallery, "_template");
+                var layout = rest.GetComponent<LayoutElement>();
+                layout.minWidth = layout.preferredWidth = 424f;
+                var panel = rest.GetComponent<MonsterCardPanel>();
+                var fields = new SerializedObject(panel);
+                fields.FindProperty("_authoredRecoveryLayout").boolValue = true;
+                fields.FindProperty("_authoredCompactIcons").boolValue = true;
+                fields.FindProperty("_compactPortraitBottom").floatValue = .32f;
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                var name = Read<Text>(panel, "_name");
+                var condition = Read<Text>(panel, "_condition");
+                var skills = Read<Text>(rest, "_skillCharges");
+                var health = (RectTransform)Read<GameObject>(panel, "_healthRoot").transform;
+                var healthLabel = Read<Text>(panel, "_healthLabel");
+                var glyph = Read<Image>(panel, "_elementGlyph");
+                CommerceUi.Region(name.rectTransform, .055f, .70f, .60f, .96f);
+                CommerceUi.Region(condition.rectTransform, .055f, .48f, .60f, .70f);
+                CommerceUi.Region(skills.rectTransform, .055f, .26f, .60f, .47f);
+                CommerceUi.Region(glyph.rectTransform, .75f, .215f, .83f, .315f);
+                CommerceUi.Region(health, .055f, .035f, .945f, .20f);
+                ResultText(name, theme.Heading, 34, TextAnchor.MiddleLeft);
+                ResultText(condition, theme.Body, 29, TextAnchor.MiddleLeft);
+                ResultText(skills, theme.Body, 27, TextAnchor.MiddleLeft);
+                ResultText(healthLabel, theme.Body, 28, TextAnchor.MiddleCenter);
+                condition.fontStyle = skills.fontStyle = healthLabel.fontStyle = FontStyle.Normal;
+
+                var title = Read<Text>(hub, "_gildedQuestTitle");
+                var goal = Read<Text>(hub, "_gildedQuestGoal");
+                CommerceUi.Region(title.rectTransform, .045f, .55f, .955f, .93f);
+                CommerceUi.Region(goal.rectTransform, .045f, .07f, .955f, .54f);
+                ResultText(title, theme.Heading, 35, TextAnchor.MiddleLeft);
+                title.color = CommerceUi.Title;
+                ResultText(goal, theme.Body, 29, TextAnchor.MiddleLeft);
+                goal.fontStyle = FontStyle.Normal;
+                title.transform.parent.Find("Gilded Quest Rule")?.gameObject.SetActive(false);
+                title.transform.parent.Find("Journal Heading")?.gameObject.SetActive(false);
+                title.transform.parent.Find("Realm Journal Caption")?.gameObject.SetActive(false);
+                Read<Text>(hub, "_objective").gameObject.SetActive(false);
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new System.InvalidOperationException("Could not save the Home panels.");
+            }
+            finally { EditorSceneManager.CloseScene(scene, true); }
+        }
+
         private static void UpgradeHome(Canvas canvas,MonsterDefinition[] catalog)
         {
             var hub=canvas.GetComponent<HomeHubScreen>();var home=canvas.GetComponent<HomeScreen>();
