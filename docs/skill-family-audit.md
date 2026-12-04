@@ -34,7 +34,7 @@ Curse limits the target's healing while it lasts. Mark increases the next damagi
 
 ## Published family changes
 
-The release audit records 1,627 authored grants across the same 174 families and 147 published skills. Every grant from the reference retains its original level. All 44 retired definitions stay outside the active assignments.
+The 147-skill release audit records 1,627 authored grants across 174 active families. The native storm release reports 1,671 grants and 157 playable skills. All 44 retired definitions stay outside the active assignments.
 
 ### Rillip's Soaked pairing
 
@@ -63,6 +63,23 @@ Skyfoal, Jadilo and Silkin's families learn Wyrmcoil Judgment at level 50. Anvil
 ### Heartwood Cadence and Clearvault Ward
 
 Sapado, Twigo, Cedarpaw, Mossalo and Hoppilo learn Heartwood Cadence at level 65. Vitrilo, Shimil and Glintik learn Clearvault Ward at level 50. Glissel and Glasskit learn it at level 55, after Shatter Bloom. All ten grants use the first free milestone at or above the skill's reviewed level. [Target-centered skill expansion](target-centered-skill-expansion.md#heartwood-cadence-and-clearvault-ward)
+
+### Thunder, storm, and heavy formation grants
+
+The reviewed plan selects one new native skill for each of 44 families. These levels use the first free authored milestone at or above the move's nominal level. Two families learn each Ice move. Hurricane Eye can spend Soaked supplied by a teammate. Raybi and Brinelo learn Breakwater Tsunami after Undertow Collapse, and Rillip learns it after Tidecall Arc. [Combat rules and cast times](target-centered-skill-expansion.md#thunder-storms-and-heavy-formations)
+
+| Skill | Families and levels |
+| --- | --- |
+| Thunderhead Verdict | Zapfin at 50. Joltip, Zapgoat, Zapling, and Zappeep at 55. |
+| Hurricane Eye | Mistkin, Bluepip, Zippee, and Silkiro at 45. |
+| Spirewind Tornado | Skylet, Coppa, Dimlet, Ambi, Orkip, Breelet, and Iriwing at 50. |
+| Molten Fault | Sootcalf, Blazepip, Seari, Flaro, and Flintkit at 50. Emberpip at 55. |
+| Gravewake Phantom | Shadee, Duskmew, Bonni, Helmi, and Duskbat at 45. |
+| Breakwater Tsunami | Rillo, Tibbi, Raybi, and Brinelo at 50. Rillip and Crabli at 55. |
+| Iceberg Rise | Snowfawn and Chillpip at 45. |
+| Whitecrag Avalanche | Snowbru at 50. Snowcalf at 55. |
+| Needlestorm Rain | Froslet at 50. Chillcat at 55. |
+| Meteor Crown | Aurali, Rosafawn, Puffel, Viofawn, and Rosiro at 50. |
 
 ## Reading the CSV
 

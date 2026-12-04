@@ -187,6 +187,9 @@ namespace Aevareth.Editor
                 "docs/target-centered-skill-expansion.md#larger-formations-and-support";
             evidence["Heartwood Cadence"] = evidence["Clearvault Ward"] =
                 "docs/target-centered-skill-expansion.md#heartwood-cadence-and-clearvault-ward";
+            foreach (string name in new[] { "Thunderhead Verdict", "Hurricane Eye", "Spirewind Tornado", "Molten Fault",
+                "Gravewake Phantom", "Breakwater Tsunami", "Iceberg Rise", "Whitecrag Avalanche", "Needlestorm Rain", "Meteor Crown" })
+                evidence[name] = "docs/target-centered-skill-expansion.md#thunder-storms-and-heavy-formations";
             return evidence;
         }
 

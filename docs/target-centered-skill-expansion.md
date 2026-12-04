@@ -150,3 +150,32 @@ The prefab comparison against `40becc220` found exactly two matching size edits 
 All 165 final EditMode checks passed, including early and late portrait bounds on both planes, reduced motion and flash, saved prefab bindings, and the existing hit and debuff rules. The XML receipt is `Logs/SkillSystem20261204/skill-size-polish-edit-final.xml`.
 
 All 16 PlayMode checks passed. Each skill ran from both sides of a live battle, with checks for resolved contact, use spending, and restoration. The reduced-settings interruption and replay cases passed for all five. The XML and live camera evidence are under `Logs/SkillSystem20261204/skill-size-polish-play.xml` and `skill-size-polish-live/`. Physical Android playback remains unverified.
+
+## Thunder, storms, and heavy formations
+
+Ten ranged casts keep the caster at its battle anchor while the main effect forms at the active opponent. The hurricane closes a broad eye in one hit, while the tornado rises as a narrow funnel with three separate contacts. The iceberg breaks a shield before damage, the avalanche resolves in two banks of snow, and the needle rain resolves in four falling pulses. These shapes give the larger effects clear contact points and room for the target's silhouette.
+
+| Skill | Cast and contacts | Combat rules | Art brief |
+| --- | --- | --- | --- |
+| Thunderhead Verdict | Electric falling strike. 2.06 s cast, contact at 1.17 s. | One hit at 118% offence, seven uses. Applies two rounds of Shock to a surviving target on a damaging hit. | [Thunderhead art and prompts](../tools/artwork/sources/thunderhead-verdict/imagegen-prompts.txt) |
+| Hurricane Eye | Air area formation. 2.26 s cast, contact at 1.31 s. | One hit at 105% offence, seven uses. Gains 30% power against Soaked and consumes it on contact. | [Hurricane art and prompts](../tools/artwork/sources/hurricane-eye/imagegen-prompts.txt) |
+| Spirewind Tornado | Air ground eruption. 2.28 s cast, contacts at 1.05, 1.34, and 1.66 s. | Three hits share 126% offence, seven uses. Fifteen percent of each hit passes through shields. | [Tornado art and prompts](../tools/artwork/sources/spirewind-tornado/imagegen-prompts.txt) |
+| Molten Fault | Fire ground eruption. 2.12 s cast, contact at 1.18 s. | One hit at 108% offence, seven uses. Gains 35% power against Burn and consumes it on contact. | [Molten Fault art and prompts](../tools/artwork/sources/molten-fault/imagegen-prompts.txt) |
+| Gravewake Phantom | Dark summoned attack. 2.29 s cast, contact at 1.34 s. | One hit at 100% offence, six uses. A hit that deals HP damage removes one use from the opponent's next skill. | [Phantom art and prompts](../tools/artwork/sources/gravewake-phantom/imagegen-prompts.txt) |
+| Breakwater Tsunami | Water area formation. 2.20 s cast, contact at 1.27 s. | One hit at 115% offence, seven uses. A damaging hit applies Soaked for two qualifying incoming attacks to a surviving target. | [Tsunami art and prompts](../tools/artwork/sources/breakwater-tsunami/imagegen-prompts.txt) |
+| Iceberg Rise | Ice ground eruption. 2.17 s cast, contact at 1.22 s. | One hit at 94% offence, six uses. Breaks the target's active shield before resolving the hit. | [Iceberg art and prompts](../tools/artwork/sources/iceberg-rise/imagegen-prompts.txt) |
+| Whitecrag Avalanche | Ice ground eruption. 2.28 s cast, contacts at 1.07 and 1.57 s. | Two hits share 132% offence, seven uses. Gains 25% power if the target starts the cast at or below 30% HP. | [Avalanche art and prompts](../tools/artwork/sources/whitecrag-avalanche/imagegen-prompts.txt) |
+| Needlestorm Rain | Ice falling strike. 2.48 s cast, contacts at 1.14, 1.39, 1.64, and 1.89 s. | Four hits share 104% offence, eight uses. Each ignores 16% of defence. | [Needle rain art and prompts](../tools/artwork/sources/needlestorm-rain/imagegen-prompts.txt) |
+| Meteor Crown | Mythic falling strike. 2.40 s cast, contact at 1.40 s. | One hit at 150% offence, five uses. The meteor develops directly over the receiver and drops to the contact socket. | [Meteor art and prompts](../tools/artwork/sources/meteor-crown/imagegen-prompts.txt) |
+
+The reviewed plan places 44 grants at free level 45, 50, and 55 milestones across seven elements. Each selected family gets one new move. Air's eleven families split between Hurricane Eye and Spirewind Tornado, and each Ice move has two families. Rillip, Raybi, and Brinelo can use Breakwater Tsunami to apply Soaked before an eligible payoff. All six Molten Fault families already learn Flarecaster Salvo for Burn. [Exact family grants](skill-family-audit.md#thunder-storm-and-heavy-formation-grants)
+
+The native registration export records 157 playable skills and 31 projectile deliveries. The baseline comparison checked the 147 earlier combat records and prefab GUIDs, and the earlier milestones in all 174 active learnsets. It confirmed all 44 new grants. The receipts are `Logs/SkillSystem20261204/storm-wave-catalog-delta.log` and `storm-wave-learnset-preservation.log`.
+
+The saved prefab preview run captured 98 frames across both battle directions. The final Iceberg Rise framing leaves a translucent side opening, and the Needlestorm follow-up includes 16 more frames with a visible fourth windup. The previews and the comparison sheet are under `Logs/SkillSystem20261204/storm-wave-previews/` and `storm-wave-needlestorm-final/`.
+
+Sixteen focused Python audio checks passed. All 68 new WAV files matched synthesis from the assigned prefab cues, including 18 separate strike clips. The 72 measured onsets were within 2 ms, and peaks stayed at or below −3.2 dBFS. The receipts are in `Logs/SkillSystem20261204/storm-sfx/`. Manual listening and physical Android playback remain unverified.
+
+All 273 Unity EditMode cases passed. They covered the prefab and sound bindings, ordinary hit and shield behavior, Shock and Soaked, Burn and Soaked consumption, use disruption, save and learnset checks, and Android GLES and Vulkan shader compilation. The receipt is `Logs/SkillSystem20261204/storm-wave-edit.xml`.
+
+All 49 Unity PlayMode cases passed. Live battles covered all ten casts in both directions and checked reduced motion and flash, interruption and replay, individual hit publishing and shield absorption, saved turn reconciliation, and audio on the later strike markers. The XML and camera and mixer captures are under `Logs/SkillSystem20261204/storm-wave-play.xml` and `storm-wave-live/`.

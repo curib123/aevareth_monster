@@ -10,6 +10,8 @@ Wyrmcoil Judgment and Alloy Reforge brought the catalog to 145 and added eight f
 
 Heartwood Cadence and Clearvault Ward brought the catalog to 147 and added ten family grants. Wood gained a three-hit ground formation and Glass gained a larger shield option. [Heartwood Cadence and Clearvault Ward](target-centered-skill-expansion.md#heartwood-cadence-and-clearvault-ward)
 
+The storm expansion adds ten target-centered attacks and 44 native family grants, bringing the released roster to 157 playable skills and 1,671 authored grants. The new rules give Ice a shield-breaking ground formation and two distinct Multi-Hit patterns, pair a Water Soaked setup with an Air payoff, and add a heavy single-contact Mythic strike. [Storm expansion](target-centered-skill-expansion.md#thunder-storms-and-heavy-formations)
+
 ## Playable regular catalog
 
 At the 2026-12-04 reference commit `9c9a531895d7670f17825e1b87f8fae60d3c0528`, `BattleSkills.All` held 138 regular skills. All 18 individual elements have a Ranged, Direct, Buff, Shield and Debuff choice. The earlier audit began with 107 regular skills across 13 individual elements. Hybrid is a separate matchup classification. [Current published inventory](skill-catalog-inventory.csv)

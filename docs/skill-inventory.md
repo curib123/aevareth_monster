@@ -24,28 +24,30 @@ The pre-change repository revision is `9c9a531895d7670f17825e1b87f8fae60d3c0528`
 
 The source baseline capture is under `Logs/SkillSystem20261204/source-inventory-baseline/`. Its playable CSV SHA-256 is `9991f792a8ab321470e3cac689a0380fe33bb9911208c3d348c4ddb5a9bdd350`. At capture the family assets, saved presentation catalog, skill prefabs, rune library and card theme matched the reference revision byte for byte. The current comparison found every original ID and its authored gameplay arguments preserved. It excluded delivery metadata from that comparison. [Combat, save and balance receipts](skill-system-audit.md)
 
-The first release reached 139 published skills. Geode Eruption and Shatter Bloom brought it to 141, Grid Shear and Undertow Collapse brought it to 143, Wyrmcoil Judgment and Alloy Reforge brought it to 145, and Heartwood Cadence and Clearvault Ward brought it to 147. All 138 original entries retained their combat values, prefab GUIDs, audio paths, cast durations, phase timing, strike markers and existing family levels. Hollow Curse's delivery was corrected from Projectile to Enemy Activation. Every current code-ready definition is published. The latest native receipt is in `Logs/SkillSystem20261204/target-formations-wave-4-register.log`. [Ferric Salvo evidence](metal-skill-expansion.md) [Target-centered skill expansion](target-centered-skill-expansion.md)
+The first release reached 139 published skills. Geode Eruption and Shatter Bloom brought it to 141, Grid Shear and Undertow Collapse brought it to 143, Wyrmcoil Judgment and Alloy Reforge brought it to 145, and Heartwood Cadence and Clearvault Ward brought it to 147. All 138 original entries retained their combat values, prefab GUIDs, audio paths, cast durations, phase timing, strike markers and existing family levels. Hollow Curse's delivery was corrected from Projectile to Enemy Activation. The 147-skill release receipt is in `Logs/SkillSystem20261204/target-formations-wave-4-register.log`. [Ferric Salvo evidence](metal-skill-expansion.md) [Target-centered skill expansion](target-centered-skill-expansion.md)
 
-## December 4 release distribution
+## Storm expansion distribution
+
+The native storm release export contains 157 playable skills. Two new Area skills resolve one contact each, and three new Multi-Hit attacks resolve separate contacts. The five remaining attacks each resolve a single hit. [Combat rules and cast times](target-centered-skill-expansion.md#thunder-storms-and-heavy-formations)
 
 | Element | Skills | Element | Skills |
 | --- | ---: | --- | ---: |
 | Grass | 12 | Psychic | 9 |
-| Water | 9 | Land | 7 |
-| Fire | 8 | Dragonic | 8 |
-| Air | 9 | Mythic | 7 |
-| Electric | 10 | Metal | 7 |
-| Ice | 8 | Crystal | 6 |
+| Water | 10 | Land | 7 |
+| Fire | 9 | Dragonic | 8 |
+| Air | 11 | Mythic | 8 |
+| Electric | 11 | Metal | 7 |
+| Ice | 11 | Crystal | 6 |
 | Light | 7 | Wood | 8 |
-| Dark | 11 | Glass | 7 |
+| Dark | 12 | Glass | 7 |
 | Poison | 8 | Tech | 6 |
 
-Functional categories are 72 Offensive, 32 Hybrid, 19 Defensive, 12 Disruption, 11 Support and 1 Recovery.
+Functional categories are 79 Offensive, 35 Hybrid, 19 Defensive, 12 Disruption, 11 Support and 1 Recovery.
 
 | Delivery method | Skills | Delivery method | Skills |
 | --- | ---: | --- | ---: |
-| Self activation | 40 | Falling strike | 4 |
-| Direct strike | 34 | Ground eruption | 3 |
-| Projectile | 31 | Summoned attack | 2 |
+| Self activation | 40 | Falling strike | 7 |
+| Direct strike | 34 | Ground eruption | 7 |
+| Projectile | 31 | Summoned attack | 3 |
 | Enemy activation | 16 | Pulsing beam | 1 |
-| Area formation | 15 | Continuous beam | 1 |
+| Area formation | 17 | Continuous beam | 1 |
