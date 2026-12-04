@@ -937,7 +937,7 @@ namespace Aevareth.UI
                     ? $"{_encounter.Enemy.GetFormName(_battle.EnemyStage)} joined your collection."
                     : _battle.Victory ? "The path ahead is now open." :
                     _battle.PlayerHp <= 0 ? "Your companion fainted and will sleep until it recovers to full HP." :
-                    NeedsFarmRecovery() ? "Your moves are exhausted. Rest at Home for free, or use a Skill Memory Tome in Skills." :
+                    NeedsFarmRecovery() ? ExhaustedMovesNotice :
                     "Your companion is safe. The encounter is waiting on the map.";
                 if (_saveFailed) description = "The battle result is ready, but progress could not be saved. Return to Map will try saving again.";
                 else if (_resolved && _world.Progress.Coins > _coinsBeforeBattle)

@@ -55,6 +55,8 @@ The final-hit feedback reports Burn and Shock when the resolved third strike app
 
 `starter-designs-edit.xml` passed all 27 selected native tests. The lab exercised all 115 prototype records for bounded resolution and one use spent per cast. The published-catalog validator resolved all 107 registered skills and 730 currently bound audio cues.
 
+The retreat card now displays its free Home recovery route when moves run out. The authored result refresh was clearing that notice. `recovery-play-2.xml` passed both the exhaustion-to-Home route and the interrupted-cast keyboard test that had timed out in the earlier joint run.
+
 ## Open verification and production work
 
 | Area | Open work |

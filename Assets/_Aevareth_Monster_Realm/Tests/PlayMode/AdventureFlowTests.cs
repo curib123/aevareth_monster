@@ -1477,6 +1477,7 @@ namespace Aevareth.Tests.PlayMode
             }
             yield return Click(FindButton("BattleMoveButton0",false),false); Assert.That(state.TurnNumber,Is.EqualTo(turn));
             yield return ConfirmBattleRetreat(); yield return WaitForBattleAction();
+            Assert.That(NativeField<Text>(CurrentBattleScreen(), "_resultDescription").text, Does.Contain("Rest at Home to refill"));
             yield return ReturnFromBattle(); yield return WaitForScene(HomePath);
             foreach (var skill in ids.Select(BattleSkills.Find))
                 Assert.That(new WorldSession(WorldPath).Progress.GetSkillUses("aquafin", skill), Is.Zero);

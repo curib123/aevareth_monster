@@ -10,6 +10,8 @@ namespace Aevareth.UI
 {
     public sealed partial class BattleScreen
     {
+        private const string ExhaustedMovesNotice = "Your moves are exhausted. Rest at Home to refill them for free.";
+
         [Header("Battle result modal")]
         [SerializeField] private GameObject _resultCard, _resultProgressionBackdrop;
         [SerializeField] private Image _resultTitleArtwork, _resultElementBackground;
@@ -121,6 +123,7 @@ namespace Aevareth.UI
             SetResultNotice(_saveFailed ? "Progress could not be saved. Use the button below to retry." :
                 _battle != null && _battle.Captured ? _encounter.Enemy.GetFormName(_battle.EnemyStage) + " joined your collection." :
                 defeat ? "Return Home to recover." :
+                _battle != null && !victory && NeedsFarmRecovery() ? ExhaustedMovesNotice :
                 _battle == null ? _resultDescription?.text ?? string.Empty : string.Empty);
         }
 
