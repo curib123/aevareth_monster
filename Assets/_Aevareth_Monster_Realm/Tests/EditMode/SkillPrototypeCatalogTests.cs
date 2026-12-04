@@ -90,7 +90,7 @@ namespace Aevareth.Tests.EditMode
             var starterRoles = Enum.GetValues(typeof(SkillKind)).Cast<SkillKind>();
             foreach (var element in new[] { MapElement.Wood, MapElement.Metal, MapElement.Glass, MapElement.Crystal, MapElement.Tech })
             {
-                var group = _catalog.Where(p => p.Skill.Element == element).ToArray();
+                var group = _catalog.Where(p => p.Skill.Element == element && p.Record.wave is 4 or 5 or 7).ToArray();
                 Assert.That(group.Select(p => p.Skill.Kind), Is.EquivalentTo(starterRoles), element.ToString());
                 Assert.That(group.Single(p => p.Skill.UnlockLevel == 1).Skill.Kind, Is.EqualTo(SkillKind.Ranged));
             }

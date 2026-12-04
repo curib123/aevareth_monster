@@ -26,12 +26,13 @@ namespace Aevareth.Tests.EditMode
         {
             var roles = new[] { SkillKind.Buff, SkillKind.Debuff, SkillKind.Shield };
             var support = BattleSkills.All.Where(s => s.Type != SkillType.Attack).ToArray();
-            Assert.That(support, Has.Length.EqualTo((Elements.All.Count - 1) * roles.Length));
             foreach (var element in Elements.All)
             {
                 var expected = element == MapElement.Hybrid ? System.Array.Empty<SkillKind>() : roles;
-                Assert.That(support.Where(s => s.Element == element).Select(s => s.Kind), Is.EquivalentTo(expected), element.ToString());
+                Assert.That(support.Where(s => s.Element == element).Select(s => s.Kind).Distinct(), Is.EquivalentTo(expected), element.ToString());
             }
+            Assert.That(support.Where(s => s.Element == MapElement.Wood && s.Kind == SkillKind.Shield).Select(s => s.Id),
+                Is.SupersetOf(new[] { "wood-woven-bark", "wood-bark-palisade" }));
         }
 
         private static string[] SupportIds() => BattleSkills.All.Where(s => s.Type != SkillType.Attack).Select(s => s.Id).ToArray();
@@ -202,6 +203,40 @@ namespace Aevareth.Tests.EditMode
         private static BattleState Restore(BattleSnapshot snapshot, MonsterDefinition player, MonsterDefinition enemy) =>
             (BattleState)typeof(BattleState).GetMethod("RestoreSnapshot", BindingFlags.Static | BindingFlags.NonPublic)
                 .Invoke(null, new object[] { snapshot, player, enemy, MonsterStats.For(player,100) });
+
+        [Test] public void TimberfallFinisherStartsAtItsThresholdAndSpendsOneUse()
+        {
+            var timber = BattleSkills.Find("wood-timberfall");
+            var counter = BattleSkills.Find("wood-acorn-knock");
+            var player = ScriptableObject.CreateInstance<MonsterDefinition>();
+            var enemy = ScriptableObject.CreateInstance<MonsterDefinition>();
+            try
+            {
+                player.Id = "finisher-player";
+                enemy.Id = "finisher-enemy";
+                player.Element = enemy.Element = MapElement.Wood;
+                player.SkillProgression = new[] { timber.Id };
+                enemy.SkillProgression = new[] { counter.Id };
+                var starting = new BattleState(player, enemy, false, 42, 100, 100,
+                    playerStats: new MonsterStats(1000, 100, 10, 0), equippedSkills: new[] { timber },
+                    enemyStats: new MonsterStats(1000, 20, 0, 0), enemyEquipment: new[] { counter });
+                var checkpoint = Capture(starting);
+
+                int HitAt(int hp)
+                {
+                    checkpoint.enemy.hp = hp;
+                    var battle = Restore(checkpoint, player, enemy);
+                    Assert.That(battle.TryUseSkill(0), Is.True);
+                    Assert.That(battle.GetSkillUses(0), Is.EqualTo(timber.MaxUses - 1));
+                    Assert.That(battle.LastPlayerHits, Is.EqualTo(1));
+                    return battle.LastPlayerDamage;
+                }
+
+                Assert.That(HitAt(280), Is.GreaterThan(HitAt(281)));
+                Assert.That(HitAt(281), Is.EqualTo(HitAt(500)));
+            }
+            finally { Object.DestroyImmediate(player); Object.DestroyImmediate(enemy); }
+        }
 
         [Test] public void LegacyCheckpointAliasesAndCrossElementEquipmentMigrateWithoutRefundingSpentUses()
         {

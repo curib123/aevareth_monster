@@ -497,6 +497,10 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 02d7f690afae29644b63bad2925fa6fa, type: 3}
   - Id: rune_mythic-storyweave
     Sprite: {fileID: 21300000, guid: c87d73a4e77eb0f44a56f7f8c8ca663a, type: 3}
+  - Id: rune_wood-timberfall
+    Sprite: {fileID: 21300000, guid: ebfc73ca8bb87d84a94426f34dcf36bd, type: 3}
+  - Id: rune_wood-bark-palisade
+    Sprite: {fileID: 21300000, guid: d5fa1fdbc9f47fb478b365d3a049aee2, type: 3}
   _cues:
   - Id: ui_cancel
     Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}

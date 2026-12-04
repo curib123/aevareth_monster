@@ -11,6 +11,7 @@ namespace Aevareth.Tests.EditMode
     public sealed class ElementalLearnsetTests
     {
         private const string Monsters = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters";
+        private static readonly string[] WoodExpansionIds = { "wood-timberfall", "wood-bark-palisade" };
         internal static MonsterDefinition[] LoadPublishedMonsters()
         {
             var monsters = Directory.GetFiles(Monsters, "*.asset")
@@ -42,7 +43,27 @@ namespace Aevareth.Tests.EditMode
         }
 
         internal static IEnumerable<BattleSkill> ExistingRegularArsenal(MonsterDefinition monster) =>
-            SkillLearning.Progression(monster).Where(skill => !MonsterSkillProgressionAuthoring.NativeStarterSkillIds.Contains(skill.Id));
+            SkillLearning.Progression(monster).Where(skill => !MonsterSkillProgressionAuthoring.NativeStarterSkillIds.Contains(skill.Id) &&
+                !WoodExpansionIds.Contains(skill.Id));
+
+        [Test] public void WoodExpansionHasARealNativeUnlockAndRespectsTheExistingOpeners()
+        {
+            var woods = LoadPublishedMonsters().Where(monster => monster.Element == MapElement.Wood).ToArray();
+            Assert.That(woods, Has.Length.EqualTo(7));
+            foreach (var monster in woods)
+            {
+                Assert.That(monster.SkillUnlockLevels[0], Is.EqualTo(1), monster.Id);
+                foreach (string id in WoodExpansionIds)
+                {
+                    var skill = BattleSkills.Find(id);
+                    Assert.That(skill, Is.Not.Null, id);
+                    int level = SkillLearning.UnlockLevel(monster, skill);
+                    Assert.That(level, Is.InRange(skill.UnlockLevel, MonsterGrowth.MaxLevel), monster.Id + "/" + id);
+                    Assert.That(SkillLearning.Eligible(skill, monster, level - 1, default), Is.False, monster.Id);
+                    Assert.That(SkillLearning.Eligible(skill, monster, level, default), Is.True, monster.Id);
+                }
+            }
+        }
 
         [Test] public void NativeStartersAndMajorityRemainWhileCrossElementSkillsAreCurated()
         {

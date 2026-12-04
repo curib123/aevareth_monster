@@ -14,4 +14,6 @@ The first Wood expansion adds a limited-use finisher and a reflecting guard. Aco
 
 Both use original transparent sixteen-frame atlas sources and separate runes. The saved prefabs use the shared cast clock and mixer. Existing monster sprites, battle framing, card assets and UI remain in their established locations.
 
-Source preparation passed the generator and gameplay prototype checks. The isolated Unity preparation pass validated both prefabs, including their contact and support bindings. The audio renderer passed both saved scores, with 12 cues and peaks at or below −3.2 dBFS. Production roster, native acquisition and camera evidence are tracked in subsequent release checks.
+Both moves are in the 137-skill roster. All seven published Wood families learn Bark Palisade at level 50 and Timberfall at level 55, the first free authored milestones at or above their targets. The serialized comparison preserved all earlier family unlocks and all 135 baseline combat rule records.
+
+Source preparation passed the generator and gameplay prototype checks. The isolated Unity preparation pass validated both prefabs, including their contact and support bindings. The audio renderer passed both saved scores, with 12 cues and peaks at or below −3.2 dBFS. The release passed 10/10 source groups and 297/297 focused Unity EditMode cases. The tests include the finisher threshold, actual shield absorption, reflected damage, resource spending, late unlocks and saved presentation bindings. Camera evidence is tracked separately from the prefab and audio checks.

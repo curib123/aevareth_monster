@@ -130,6 +130,8 @@ namespace Aevareth.Adventure
             "terra-bedrock-stance",
             "dragonic-scale-temper",
             "mythic-storyweave",
+            "wood-timberfall",
+            "wood-bark-palisade",
         };
     }
 }

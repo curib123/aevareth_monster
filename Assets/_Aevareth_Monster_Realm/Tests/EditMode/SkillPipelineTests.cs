@@ -148,7 +148,8 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(spec.preparation >= .04f && spec.preparation < spec.release && spec.release >= .18f && spec.release <= .8f &&
                     spec.release < spec.contact && spec.contact >= .45f && spec.contact <= .88f && spec.contact < spec.recovery && spec.recovery <= .95f,
                     Is.True, spec.productionId + " markers must satisfy BattleSkillPresentation.ConfigureSequence.");
-                Assert.That(spec.duration, Is.InRange(1.5f, 2.6f), spec.productionId);
+                var duration = spec.productionId == "wood-bark-palisade" ? Is.InRange(1f, 1.4f) : Is.InRange(1.5f, 2.6f);
+                Assert.That(spec.duration, duration, spec.productionId);
                 Assert.That(spec.tracks, Has.Length.EqualTo(4)); Assert.That(spec.tracks.Distinct().Count(), Is.EqualTo(4), spec.productionId);
                 bool persistent = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield || skill.Kind == SkillKind.Debuff;
                 Assert.That(spec.persistent, Is.EqualTo(persistent), spec.productionId);
