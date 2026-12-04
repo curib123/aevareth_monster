@@ -76,6 +76,43 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(monster.SkillProgression.Length,Is.LessThan(BattleSkills.All.Count));
             }
         }
+
+        [Test] public void InstanceBonusesVaryBySeedWithoutChangingAuthoredMilestones()
+        {
+            foreach (var monster in LoadPublishedMonsters())
+            {
+                var authored = SkillLearning.Progression(monster);
+                var bonuses = ElementalLearnsets.ForInstance(monster, 1205);
+                Assert.That(bonuses.Length, Is.EqualTo(ElementalLearnsets.MaximumInstanceSkills), monster.Id);
+                Assert.That(ElementalLearnsets.ForInstance(monster, 1205).Select(unlock => (unlock.SkillId, unlock.Level)),
+                    Is.EqualTo(bonuses.Select(unlock => (unlock.SkillId, unlock.Level))), monster.Id);
+                Assert.That(Enumerable.Range(1205, 8)
+                    .Select(seed => string.Join(",", ElementalLearnsets.ForInstance(monster, seed).Select(unlock => unlock.SkillId)))
+                    .Distinct().Count(), Is.GreaterThan(1), monster.Id);
+
+                var progression = SkillLearning.Progression(monster, bonuses);
+                Assert.That(progression.Count, Is.EqualTo(authored.Count + bonuses.Length), monster.Id);
+                var levels = progression.Select(skill => SkillLearning.UnlockLevel(monster, skill, bonuses)).ToArray();
+                Assert.That(levels, Is.Ordered.Ascending.And.Unique, monster.Id);
+                foreach (var skill in authored)
+                    Assert.That(SkillLearning.UnlockLevel(monster, skill, bonuses), Is.EqualTo(SkillLearning.UnlockLevel(monster, skill)), skill.Id);
+
+                var primary = ElementalLearnsets.PrimaryLearnsetElement(monster);
+                var moves = bonuses.Select(unlock => BattleSkills.Find(unlock.SkillId)).ToArray();
+                Assert.That(moves.Any(skill => skill.Element != primary), Is.True, monster.Id);
+                Assert.That(moves.Select(skill => skill.PowerPercent), Is.Ordered.Ascending.And.Unique, monster.Id);
+                foreach (var unlock in bonuses)
+                {
+                    var skill = BattleSkills.Find(unlock.SkillId);
+                    Assert.That(skill.Type, Is.EqualTo(SkillType.Attack), skill.Id);
+                    Assert.That(skill.UnlockLevel, Is.LessThanOrEqualTo(unlock.Level), skill.Id);
+                    Assert.That(SkillLearning.UnlockLevel(monster, skill), Is.Zero, skill.Id);
+                    Assert.That(SkillLearning.Eligible(skill, monster, unlock.Level - 1, default, instanceSkills: bonuses), Is.False, skill.Id);
+                    Assert.That(SkillLearning.Eligible(skill, monster, unlock.Level, default, instanceSkills: bonuses), Is.True, skill.Id);
+                }
+            }
+        }
+
         [Test] public void ExplicitChoicesAllowOtherElementsButRejectUnknownsAndDuplicates()
         {
             var choices=new[]{"grass-leaf-dart","water-pressure-needle","grass-leaf-dart","unknown"};

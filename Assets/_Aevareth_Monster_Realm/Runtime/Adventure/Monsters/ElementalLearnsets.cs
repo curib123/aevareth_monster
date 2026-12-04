@@ -4,10 +4,64 @@ using System.Linq;
 
 namespace Aevareth.Adventure
 {
-    /// <summary>Explicit authoring helpers for curated, native-priority mixed-element progressions.</summary>
+    /// <summary>Curated family progressions and their seeded instance additions.</summary>
     public static class ElementalLearnsets
     {
         public const int StarterSkills = 4;
+        public const int MaximumInstanceSkills = 3;
+        private static readonly (int level, int minPower, int maxPower)[] InstanceTiers =
+        {
+            (20, 0, 105),
+            (45, 106, 140),
+            (75, 141, int.MaxValue)
+        };
+
+        /// <summary>Drafts three progressively stronger attacks without displacing family moves or their milestones.</summary>
+        public static InstanceSkillUnlock[] ForInstance(MonsterDefinition monster, int seed)
+        {
+            if (monster == null) throw new ArgumentNullException(nameof(monster));
+            var authored = SkillLearning.Progression(monster);
+            if (monster.IsRetired || !authored.Any(skill => skill.Type == SkillType.Attack) ||
+                (monster.SkillProgression?.Length ?? 0) >= SkillLearning.MaximumAutomaticSkills ||
+                authored.Count >= SkillLearning.MaximumAutomaticSkills) return Array.Empty<InstanceSkillUnlock>();
+
+            var authoredLevels = new HashSet<int>(authored.Select(skill => SkillLearning.UnlockLevel(monster, skill)));
+            var freeLevels = Enumerable.Range(1, MonsterGrowth.MaxLevel / 5).Select(step => step * 5)
+                .Where(level => !authoredLevels.Contains(level)).ToArray();
+            var moves = BattleSkills.All.Where(skill => skill.Type == SkillType.Attack &&
+                skill.Readiness != SkillReadiness.ReadyForVisualProduction && !authored.Contains(skill))
+                .OrderBy(skill => skill.Id, StringComparer.Ordinal).ToList();
+            var random = new Random(SkillLearning.Seed(seed, monster.Id));
+            var primary = PrimaryLearnsetElement(monster);
+            var foreignElements = new HashSet<MapElement>();
+            var result = new List<InstanceSkillUnlock>(MaximumInstanceSkills);
+            int previousLevel = 0, previousPower = 0;
+            int capacity = SkillLearning.MaximumAutomaticSkills - monster.SkillProgression.Length;
+            for (int i = 0; i < Math.Min(InstanceTiers.Length, capacity); i++)
+            {
+                var tier = InstanceTiers[i];
+                int level = freeLevels.FirstOrDefault(candidate => candidate > previousLevel && candidate >= tier.level);
+                if (level == 0) break;
+
+                var legal = moves.Where(skill => skill.UnlockLevel <= level && skill.PowerPercent > previousPower).ToArray();
+                if (legal.Length == 0) continue;
+                var choices = legal.Where(skill => skill.PowerPercent >= tier.minPower && skill.PowerPercent <= tier.maxPower).ToArray();
+                if (choices.Length == 0) choices = legal;
+                var distinct = choices.Where(skill => !foreignElements.Contains(skill.Element)).ToArray();
+                if (distinct.Length != 0) choices = distinct;
+
+                // Keep the family element in the opening and closing bonuses when the tier allows.
+                var preferred = choices.Where(skill => (skill.Element == primary) == (i != 1)).ToArray();
+                if (preferred.Length != 0) choices = preferred;
+                var chosen = choices[random.Next(choices.Length)];
+                result.Add(new InstanceSkillUnlock(chosen.Id, level));
+                if (chosen.Element != primary) foreignElements.Add(chosen.Element);
+                moves.Remove(chosen);
+                previousLevel = level;
+                previousPower = chosen.PowerPercent;
+            }
+            return result.ToArray();
+        }
 
         /// <summary>The element of a production or code-ready pipeline skill, or null for an unknown id.</summary>
         public static MapElement? ElementOf(string skillId) =>

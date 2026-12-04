@@ -1,14 +1,28 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Aevareth.Adventure
 {
+    public readonly struct InstanceSkillUnlock
+    {
+        public string SkillId { get; }
+        public int Level { get; }
+
+        public InstanceSkillUnlock(string skillId, int level)
+        {
+            SkillId = skillId;
+            Level = level;
+        }
+    }
+
     /// <summary>One eligibility boundary for learning, equipment, encounter AI and progression.</summary>
     public static class SkillLearning
     {
         public const int MaximumAutomaticSkills = 21;
 
-        public static IReadOnlyList<BattleSkill> Progression(MonsterDefinition monster)
+        public static IReadOnlyList<BattleSkill> Progression(MonsterDefinition monster,
+            IReadOnlyList<InstanceSkillUnlock> instanceSkills = null)
         {
             var skills = new List<BattleSkill>();
 #if AEVARETH_ANDROID_CHEAT_TEST
@@ -24,11 +38,20 @@ namespace Aevareth.Adventure
                 BattleSkill skill = BattleSkills.Find(monster.SkillProgression[i]);
                 if (skill != null && !skills.Contains(skill)) skills.Add(skill);
             }
-            return skills.AsReadOnly();
+            if (instanceSkills == null || instanceSkills.Count == 0) return skills.AsReadOnly();
+            foreach (var unlock in instanceSkills)
+            {
+                var skill = BattleSkills.Find(BattleSkills.MigrateRetiredId(unlock.SkillId));
+                if (skill != null && !skills.Contains(skill) && UnlockLevel(monster, skill, instanceSkills) > 0)
+                    skills.Add(skill);
+            }
+            // A later authoring pass may add a family move at a level already held by the saved roll.
+            return Array.AsReadOnly(skills.OrderBy(skill => UnlockLevel(monster, skill, instanceSkills)).ToArray());
         }
 
-        // Zero means this skill does not belong to the monster's authored progression.
-        public static int UnlockLevel(MonsterDefinition monster, BattleSkill skill)
+        // Zero means this skill does not belong to the monster's progression.
+        public static int UnlockLevel(MonsterDefinition monster, BattleSkill skill,
+            IReadOnlyList<InstanceSkillUnlock> instanceSkills = null)
         {
 #if AEVARETH_ANDROID_CHEAT_TEST
             if (monster != null && skill != null && BattleSkills.Find(skill.Id) == skill)
@@ -36,24 +59,44 @@ namespace Aevareth.Adventure
 #endif
             if (monster?.SkillProgression == null || skill == null || BattleSkills.Find(skill.Id) != skill) return 0;
             int index = Array.IndexOf(monster.SkillProgression, skill.Id);
-            if (index < 0 || index >= MaximumAutomaticSkills) return 0;
+            if (index >= 0) return AuthoredUnlockLevel(monster, index);
+            if (instanceSkills == null || skill.Type != SkillType.Attack ||
+                skill.Readiness == SkillReadiness.ReadyForVisualProduction ||
+                monster.SkillProgression.Length >= MaximumAutomaticSkills) return 0;
+            int capacity = Math.Min(instanceSkills.Count, MaximumAutomaticSkills - monster.SkillProgression.Length);
+            for (int i = 0; i < capacity; i++)
+            {
+                var unlock = instanceSkills[i];
+                if (BattleSkills.MigrateRetiredId(unlock.SkillId) == skill.Id && ValidMilestone(unlock.Level))
+                    return unlock.Level;
+            }
+            return 0;
+        }
+
+        private static int AuthoredUnlockLevel(MonsterDefinition monster, int index)
+        {
+            if (index >= MaximumAutomaticSkills) return 0;
             if (monster.SkillUnlockLevels != null && monster.SkillUnlockLevels.Length > 0)
             {
                 if (monster.SkillUnlockLevels.Length != monster.SkillProgression.Length) return 0;
                 int level = monster.SkillUnlockLevels[index];
-                return level >= 1 && level <= 100 && (level == 1 || level % 5 == 0) ? level : 0;
+                return ValidMilestone(level) ? level : 0;
             }
             return index == 0 ? 1 : index * 5;
         }
 
-        public static bool Eligible(BattleSkill skill, MonsterDefinition monster, int level, MonsterStats stats, bool nativeOnly = false)
+        internal static bool ValidMilestone(int level) =>
+            level == 1 || level > 0 && level <= MonsterGrowth.MaxLevel && level % 5 == 0;
+
+        public static bool Eligible(BattleSkill skill, MonsterDefinition monster, int level, MonsterStats stats,
+            bool nativeOnly = false, IReadOnlyList<InstanceSkillUnlock> instanceSkills = null)
         {
-            int unlockLevel = UnlockLevel(monster, skill);
+            int unlockLevel = UnlockLevel(monster, skill, instanceSkills);
             return unlockLevel > 0 && unlockLevel <= MonsterGrowth.ClampLevel(level) &&
                 (!nativeOnly || skill.Element == monster.Element) && BattleSkills.IsAvailable(skill.Id);
         }
 
-        // Retained for save and encounter identity compatibility; it does not select skills.
+        // Use the same stable seed mixer for saves, encounters and instance skills.
         public static int Seed(int seed, string identity)
         {
             unchecked
@@ -66,12 +109,13 @@ namespace Aevareth.Adventure
             }
         }
 
-        public static IReadOnlyList<BattleSkill> Generate(MonsterDefinition monster, int level, MonsterStats stats, int seed)
+        public static IReadOnlyList<BattleSkill> Generate(MonsterDefinition monster, int level, MonsterStats stats, int seed,
+            IReadOnlyList<InstanceSkillUnlock> instanceSkills = null)
         {
             if (monster == null) throw new ArgumentNullException(nameof(monster));
             var skills = new List<BattleSkill>();
-            foreach (BattleSkill skill in Progression(monster))
-                if (Eligible(skill, monster, level, stats)) skills.Add(skill);
+            foreach (BattleSkill skill in Progression(monster, instanceSkills))
+                if (Eligible(skill, monster, level, stats, instanceSkills: instanceSkills)) skills.Add(skill);
             return skills.AsReadOnly();
         }
     }
