@@ -28,10 +28,9 @@ namespace Aevareth.Tests.PlayMode
             string savedWorld = File.ReadAllText(WorldPath), savedProfile = File.ReadAllText(ProfilePath);
             yield return Click(FindButton("Companion Nameplate"));
             Assert.That(view.IsDetailOpen, Is.True);
-            yield return Click(FindButton("Monster Evolution Tab"));
             var label = FindText("CodexFormLabel");
             Assert.That(label.text, Does.Contain("Stage 1").And.Not.Contain("base max HP"));
-            yield return Click(FindButton("CodexForm_2"));
+            yield return ClickCodexForm(2);
             Assert.That(label.text, Does.Contain("Stage 2").And.Contain("+4% base max HP"));
             Assert.That(FindText("CodexDetailTitle").text, Is.EqualTo("Unknown form"));
             Assert.That(FindImage("CodexMonsterArt").color, Is.EqualTo(Color.black));
@@ -98,7 +97,6 @@ namespace Aevareth.Tests.PlayMode
             var first=divine.Single(monster=>unseen.name=="CodexEntry_"+monster.Id);
             yield return Click(unseen.Button);
             Assert.That(FindText("CodexDetailTitle").text,Is.EqualTo(first.DisplayName));
-            yield return Click(FindButton("Monster Evolution Tab"));
             Assert.That(view.DetailRoot.GetComponentsInChildren<Button>().Count(button=>button.name.StartsWith("CodexForm_",StringComparison.Ordinal)),Is.EqualTo(3));
             for(int stage=1;stage<=3;stage++)
             {
@@ -422,7 +420,7 @@ namespace Aevareth.Tests.PlayMode
         {EventSystem.current.SetSelectedGameObject(FindButton("CodexEntry_"+id).gameObject);yield return null;yield return null;Canvas.ForceUpdateCanvases();}
         private IEnumerator ClickCodexForm(int stage)
         {
-            if (!FindObject("CodexForm_" + stage).activeInHierarchy) yield return Click(FindButton("Monster Evolution Tab"));
+            if (!FindObject("CodexForm_" + stage).activeInHierarchy) yield return Click(FindButton("Monster Overview Tab"));
             var button = FindButton("CodexForm_" + stage);
             var scroll = button.GetComponentInParent<ScrollRect>();
             Assert.That(scroll, Is.Not.Null);

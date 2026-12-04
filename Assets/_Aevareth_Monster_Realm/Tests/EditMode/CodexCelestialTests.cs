@@ -259,7 +259,7 @@ namespace Aevareth.Tests.EditMode
                 var data=new SerializedObject(view);
                 foreach(string name in new[]{"_monsterPresentation","_monsterHeroBackground","_monsterElementIcon","_unknownHeroBackground","_monsterHeroSlot","_monsterHpBar","_monsterHpFill","_monsterHpValue","_monsterTabs","_monsterGrowth","_monsterGrowthPoints","_monsterSkillNotice","_monsterElementMatchups","_monsterSkillItemCount","_skillLearningConfirmation"})
                     Assert.That(data.FindProperty(name).objectReferenceValue,Is.Not.Null,name);
-                foreach(var item in new[]{("_monsterHeroBackgrounds",Elements.All.Count),("_monsterElementIcons",Elements.All.Count),("_monsterTabButtons",4),("_monsterTabIndicators",4),("_monsterTabIcons",4),("_monsterTabLabels",4),("_monsterFormArt",MonsterGrowth.MaxEvolutionStage),("_monsterGrowthValues",4),("_monsterGrowthButtons",4)})
+                foreach(var item in new[]{("_monsterHeroBackgrounds",Elements.All.Count),("_monsterElementIcons",Elements.All.Count),("_monsterTabButtons",3),("_monsterTabIndicators",3),("_monsterTabIcons",3),("_monsterTabLabels",3),("_monsterFormArt",MonsterGrowth.MaxEvolutionStage),("_monsterGrowthValues",4),("_monsterGrowthButtons",4)})
                 {
                     var array=data.FindProperty(item.Item1);Assert.That(array.arraySize,Is.EqualTo(item.Item2),item.Item1);
                     for(int i=0;i<array.arraySize;i++)Assert.That(array.GetArrayElementAtIndex(i).objectReferenceValue,Is.Not.Null,item.Item1+"["+i+"]");
@@ -461,7 +461,7 @@ namespace Aevareth.Tests.EditMode
             _view.OpenDetail(new WorldSession(_path),"leafkit","leafkit",null,_=>{});InvokeLifecycle(_view,"OnEnable");
             bool Visible(string name)=>Find(name).gameObject.activeInHierarchy;
             var firstPanel=(SkillCardPanel)new SerializedObject(_view).FindProperty("_skillPanels").GetArrayElementAtIndex(0).objectReferenceValue;
-            Assert.That(Visible("CodexForm_1"),Is.False);
+            Assert.That(Visible("CodexForm_1"),Is.True);
             Assert.That(Visible("Codex Stats Grid"),Is.True);
             Assert.That(Visible("CodexDetailBody"),Is.True);
             Assert.That(Visible("Codex Equipped Skills"),Is.False,"Equipped skills belong in the Skills tab.");
@@ -483,13 +483,13 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Visible("Monster Growth"),Is.True);
             foreach(string stat in new[]{"Offence","Defence","Hp","Critical"})
                 Assert.That(Visible("Monster Allocate "+stat),Is.True,stat);
-            Find("Monster Evolution Tab").GetComponent<Button>().onClick.Invoke();
+            Find("Monster Overview Tab").GetComponent<Button>().onClick.Invoke();
             Assert.That(Visible("CodexForm_1"),Is.True);
             Assert.That(Visible("Monster Growth"),Is.False);
             _view.SelectForm(1);
             Assert.That(Find("CodexFormLabel").GetComponent<Text>().text, Does.Contain("Unlocks"));
-            Find("Monster Overview Tab").GetComponent<Button>().onClick.Invoke();
-            Assert.That(Find("CodexForm_1").gameObject.activeInHierarchy, Is.False);
+            Assert.That(Visible("CodexForm_1"), Is.True);
+            Assert.That(Visible("Codex Stats Grid"), Is.True);
         }
 
         [Test] public void GrowthTabSpendsOnlyAvailablePointsThroughWorldSession()

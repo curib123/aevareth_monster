@@ -57,9 +57,9 @@ never offered on a card.
 
 ## Monster details
 
-The shared detail view (Home and Codex) has four tabs: Overview, Skills, Stats and Evolution. Overview shows the family story,
-the stat grid, habitat and matchups. The Evolution tab previews each stage: the current form is labelled, forms not yet earned
-are labelled Preview or show their unlock level, and previewing never changes the monster. Changing form fades the art over
+The shared detail view (Home and Codex) has three tabs: Overview, Skills and Stats. Overview includes the stage previews,
+family story, stat grid, habitat and matchups. Stage cards show the current form, available previews and unlock levels.
+Previewing leaves companion progression intact. Changing form fades the art over
 `_formFadeSeconds`.
 
 For an owned monster the subtitle reads `Lv. n · Lead`, `Equipped` or `Reserve`, and the HP line adds `Sleeping` or

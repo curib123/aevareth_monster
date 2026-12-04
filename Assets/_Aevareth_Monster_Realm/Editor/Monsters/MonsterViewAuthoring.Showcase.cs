@@ -1,13 +1,61 @@
 using System;
+using System.Linq;
+using Aevareth.Core;
 using Aevareth.UI;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace Aevareth.Editor
 {
     public static partial class MonsterViewAuthoring
     {
+        [MenuItem("Tools/Aevareth/Monsters/Merge Evolution into Overview")]
+        public static void MergeEvolutionIntoOverview()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            foreach (string path in new[] { Root + "Home/Home.unity", Root + "World Map/World Map.unity" })
+            {
+                var scene = SceneManager.GetSceneByPath(path);
+                bool opened = !scene.isLoaded;
+                if (opened) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+                try
+                {
+                    var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+                    var data = new SerializedObject(view);
+                    var buttons = data.FindProperty("_monsterTabButtons");
+                    if (buttons.arraySize == 3) continue;
+                    if (buttons.arraySize != 4 ||
+                        !(buttons.GetArrayElementAtIndex(3).objectReferenceValue is Button evolution) ||
+                        evolution.name != "Monster Evolution Tab")
+                        throw new InvalidOperationException("The saved monster tabs are incomplete: " + path);
+                    foreach (string field in new[] { "_monsterTabButtons", "_monsterTabLabels", "_monsterTabIndicators", "_monsterTabIcons" })
+                        data.FindProperty(field).arraySize = 3;
+                    data.FindProperty("_finalFormPortraitScale").floatValue = 1.5f;
+                    PlaceShowcaseTabs(buttons);
+                    data.ApplyModifiedPropertiesWithoutUndo();
+                    UnityEngine.Object.DestroyImmediate(evolution.gameObject);
+                    EditorSceneManager.MarkSceneDirty(scene);
+                    if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save " + path);
+                }
+                finally { if (opened) EditorSceneManager.CloseScene(scene, true); }
+            }
+        }
+
+        private static void PlaceShowcaseTabs(SerializedProperty buttons)
+        {
+            int count = buttons.arraySize;
+            for (int i = 0; i < count; i++)
+            {
+                var button = (Button)buttons.GetArrayElementAtIndex(i).objectReferenceValue;
+                CommerceUi.Region((RectTransform)button.transform, (float)i / count, 0f, (i + 1f) / count, 1f);
+            }
+        }
+
         public static bool AuthorCodexShowcase(SerializedObject data)
         {
             if (data.FindProperty("_detailActions").objectReferenceValue != null) return false;
@@ -30,28 +78,10 @@ namespace Aevareth.Editor
 
             var last = (Button)tabs.GetArrayElementAtIndex(2).objectReferenceValue;
             last.GetComponentInChildren<Text>(true).text = "Stats";
-            var evolution = UnityEngine.Object.Instantiate(last, last.transform.parent, false);
-            evolution.name = "Monster Evolution Tab";
-            foreach (var duplicate in evolution.GetComponentsInChildren<TutorialTarget>(true)) UnityEngine.Object.DestroyImmediate(duplicate);
-            foreach (var field in new[] { "_monsterTabButtons", "_monsterTabLabels", "_monsterTabIndicators", "_monsterTabIcons" })
-            {
-                var values = data.FindProperty(field);
-                var source = values.GetArrayElementAtIndex(2).objectReferenceValue;
-                UnityEngine.Object value = evolution;
-                if (source != null && field != "_monsterTabButtons")
-                {
-                    var transform = source is GameObject obj ? obj.transform : ((Component)source).transform;
-                    var copy = evolution.transform.Find(AnimationUtility.CalculateTransformPath(transform, last.transform));
-                    value = source is GameObject ? (UnityEngine.Object)copy.gameObject : copy.GetComponent(source.GetType());
-                }
-                values.arraySize = 4;
-                values.GetArrayElementAtIndex(3).objectReferenceValue = source == null ? null : value;
-            }
-            evolution.GetComponentInChildren<Text>(true).text = "Evolution";
+            PlaceShowcaseTabs(tabs);
             for (int i = 0; i < tabs.arraySize; i++)
             {
                 var button = (Button)tabs.GetArrayElementAtIndex(i).objectReferenceValue;
-                CommerceUi.Region((RectTransform)button.transform, i / 4f, 0, (i + 1) / 4f, 1);
                 CommerceShellBuilder.Feedback(button, "sfx_ui_tab_switch");
             }
             data.FindProperty("_monsterTabHeight").floatValue = 104f;

@@ -118,7 +118,13 @@ namespace Aevareth.Tests.EditMode
                 codex.SelectForm(stage - 1);
                 CheckContact(stage, .22f);
                 Vector2 reference = PreviousCodexReference(codex.Frame.rect.size, out _);
-                AssertPortraitGrowth(art, reference, MonsterSizeContext.Detail, stage);
+                if (stage == MonsterGrowth.MaxEvolutionStage)
+                {
+                    Rect body = sizing.VisibleBounds(art.sprite, new Rect(0f, 0f, 1f, 1f));
+                    float priorWidth = sizing.FitSpriteSize(art.sprite, body, reference, MonsterSizeContext.Detail).x * sizing.HeroMagnification(stage);
+                    Assert.That(art.rectTransform.rect.width, Is.GreaterThan(priorWidth));
+                }
+                else AssertPortraitGrowth(art, reference, MonsterSizeContext.Detail, stage);
             }
 
             var unknown = Read<MonsterCodexIndex>(codex, "_index").Entries.First(entry => !entry.CanInspect);
@@ -142,7 +148,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void TallCodexFinalFormGrowsByHalfOfItsPreviouslyDisplayedHeight()
+        public void TallCodexFinalFormUsesTheExtraHeightWithoutCoveringTheNameplate()
         {
             Home(540, 960);
             var codex = Read<MonsterCodexView>(canvas.GetComponent<HomeScreen>(), "_codexView");
@@ -170,14 +176,33 @@ namespace Aevareth.Tests.EditMode
             float aboveFoot = visible.yMax - sizing.GroundContact(art.sprite, visible).y;
             Assert.That(ordinaryFit.y * aboveFoot, Is.GreaterThan(oldHeadroom),
                 "This family must exercise the previous header limit.");
-            Assert.That(art.rectTransform.rect.height * aboveFoot, Is.EqualTo(oldHeadroom * 1.5f).Within(2f));
+            float previousHeight = oldHeadroom * sizing.HeroMagnification(stage);
+            float height = art.rectTransform.rect.height * aboveFoot;
+            Assert.That(height, Is.GreaterThan(previousHeight));
+            Assert.That(height, Is.LessThanOrEqualTo(previousHeight * 1.5f + 2f));
             AssertPaintedContact(art, background, visible, .22f);
+            var nameplate = Read<Text>(codex, "_detailElement").rectTransform;
+            Vector3 top = art.rectTransform.TransformPoint(Rect.NormalizedToPoint(art.rectTransform.rect, visible.max));
+            Assert.That(nameplate.InverseTransformPoint(top).y, Is.LessThan(nameplate.rect.yMin));
         }
 
         static Vector2 PreviousCodexReference(Vector2 size, out float heroHeight)
         {
             heroHeight = Mathf.Min(size.y * .53f, 1000f);
             return MonsterStageSizing.BattleReferencePortraitMaximum(size, new Vector2(size.x * .90f, heroHeight * .86f));
+        }
+
+        [Test]
+        public void WideFinalFormGetsOnlyTheExtraScaleThatFitsTheOverview()
+        {
+            Home(540, 960);
+            var codex = Read<MonsterCodexView>(canvas.GetComponent<HomeScreen>(), "_codexView");
+            Assert.That(codex.OpenDetail(Session(), "leafkit", "divine-amethyst-colossus", null), Is.True);
+            codex.SelectForm(2);
+            var art = Read<Image>(codex, "_monsterArt");
+            Rect visible = MonsterStageSizing.Load().VisibleBounds(art.sprite, new Rect(0f, 0f, 1f, 1f));
+            float width = art.rectTransform.rect.width * visible.width;
+            Assert.That(width, Is.LessThanOrEqualTo(codex.Frame.rect.width * 1.08f + 2f));
         }
 
         [TestCase(540,960)]

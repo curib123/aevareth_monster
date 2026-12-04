@@ -89,6 +89,7 @@ namespace Aevareth.UI
         [SerializeField] private Text[] _monsterGrowthValues=Array.Empty<Text>();
         [SerializeField] private Button[] _monsterGrowthButtons=Array.Empty<Button>();
         [SerializeField] private RectTransform _monsterHeroSlot,_monsterHpBar;
+        [SerializeField, Range(1f, 1.5f)] private float _finalFormPortraitScale = 1.5f;
         [SerializeField] private Sprite _unknownHeroBackground;
         [SerializeField] private Image[] _monsterFormArt=Array.Empty<Image>();
         [SerializeField] private Text _monsterSkillNotice, _monsterElementMatchups;
@@ -254,7 +255,7 @@ namespace Aevareth.UI
             if(_entry==null||!_entry.CanInspect)return;
             int next=Mathf.Clamp(index,0,_entry.Forms.Count-1);
             bool changed=_form!=next||_back;
-            if (_monsterTabButtons.Length > 3 && _monsterTab != 3) ShowMonsterTab(3);
+            if (!ShowsEvolution) ShowMonsterTab(0);
             _form=next;_back=false;RefreshDetail();if(changed)PlayFormChange();
         }
         public void SetTab(bool skills)
@@ -552,9 +553,28 @@ namespace Aevareth.UI
             float referenceHeadroom = Mathf.Max(1f, height - referenceHeight * .28f - 12f - referenceGround.y);
             var sizing = MonsterStageSizing.Load();
             Sprite portrait = _monsterArt != null ? _monsterArt.sprite : null;
-            float growth = sizing != null && sizing.TryGetForm(portrait, out _, out int stage)
-                ? Mathf.Clamp01(sizing.HeroMagnification(stage) - 1f) : 0f;
+            int stage = 0;
+            if (sizing != null) sizing.TryGetForm(portrait, out _, out stage);
+            float growth = stage > 0 ? Mathf.Clamp01(sizing.HeroMagnification(stage) - 1f) : 0f;
+            float portraitScale = ShowsEvolution && stage == MonsterGrowth.MaxEvolutionStage ? _finalFormPortraitScale : 1f;
+            Rect body = portrait != null && _bounds.TryGetValue(portrait, out var bounds) ? bounds : new Rect(0f, 0f, 1f, 1f);
+            _detailArtMaximum = MonsterStageSizing.BattleReferencePortraitMaximum(
+                size, new Vector2(width * .90f, referenceHeight * .86f));
+            bool enlargedFinalForm = portraitScale > 1f;
+            Rect heroVisible = body;
+            if (enlargedFinalForm)
+            {
+                MonsterSilhouetteLayout.FitHero(_monsterArt, portrait, body, referenceGround,
+                    _detailArtMaximum, default, MonsterSizeContext.Detail, referenceHeadroom);
+                heroVisible = sizing.VisibleBounds(portrait, body);
+                var art = _monsterArt.rectTransform;
+                // Keep the wider side readable when a form fans out from an off-centre foot contact.
+                float lateralExtent = art.rect.width * Mathf.Max(art.pivot.x - heroVisible.xMin, heroVisible.xMax - art.pivot.x);
+                if (lateralExtent > 0f)
+                    portraitScale = Mathf.Clamp(width * .54f / lateralExtent, 1f, portraitScale);
+            }
             float heroHeight = Mathf.Lerp(referenceHeight, height * .69f, growth);
+            heroHeight = Mathf.Min(height * .80f, heroHeight + height * .36f * (portraitScale - 1f));
             float heroBottom = height - heroHeight;
             _detailArtGround = growth > 0f ? PlaceHeroPanel(width, height, heroHeight) : referenceGround;
             float identityHeight = referenceHeight * Mathf.Lerp(.26f, .16f, growth);
@@ -576,15 +596,18 @@ namespace Aevareth.UI
             float bodyTop=Mathf.Max(25f,tabTop-tabHeight-16f),bodyHeight=Mathf.Max(1f,bodyTop-24f);
             PortraitResponsiveLayout.Place((RectTransform)_detailScroll.transform,width*.5f,(bodyTop+24f)*.5f,inner,bodyHeight);
             PortraitResponsiveLayout.Place(_monsterGrowth,width*.5f,(bodyTop+24f)*.5f,inner,bodyHeight);
-            _detailArtMaximum=MonsterStageSizing.BattleReferencePortraitMaximum(
-                size,new Vector2(width*.90f,referenceHeight*.86f));
-            if (portrait != null)
+            Rect clearance = Rect.MinMaxRect(12f, heroBottom, width - 12f, identityTop - identityHeight - 12f);
+            if (enlargedFinalForm)
             {
-                Rect body = _bounds.TryGetValue(portrait, out var bounds) ? bounds : new Rect(0f, 0f, 1f, 1f);
-                Rect clearance = Rect.MinMaxRect(12f, heroBottom, width - 12f, identityTop - identityHeight - 12f);
+                var art = _monsterArt.rectTransform;
+                art.anchoredPosition = _detailArtGround;
+                float aboveFoot = art.rect.height * (heroVisible.yMax - art.pivot.y);
+                if (aboveFoot > 0f)
+                    art.sizeDelta *= Mathf.Clamp((clearance.yMax - _detailArtGround.y) / aboveFoot, 1f, portraitScale);
+            }
+            else if (portrait != null)
                 MonsterSilhouetteLayout.FitHero(_monsterArt, portrait, body, _detailArtGround,
                     _detailArtMaximum, clearance, MonsterSizeContext.Detail, referenceHeadroom);
-            }
             if(_detailScroll==null||_detailScroll.content==null)return;
             var content=_detailScroll.content;Canvas.ForceUpdateCanvases();float rowWidth=content.rect.width;
             if(rowWidth<=1)rowWidth=inner-26f;
@@ -598,14 +621,6 @@ namespace Aevareth.UI
                     PlaceTop(_detailActions, rowWidth * .5f, top, rowWidth, actionsHeight);
                     top += actionsHeight + 12f;
                 }
-                DetailFamilyStory(rowWidth,ref top);
-                DetailAuthoredText(_stats,rowWidth,ref top);
-                if(_statsGrid!=null&&_statsGrid.gameObject.activeSelf)
-                {float gridHeight=Mathf.Max(_monsterStatsGridHeight,Mathf.Min(bodyHeight*.18f,220f));PlaceTop(_statsGrid,rowWidth*.5f,top,rowWidth,gridHeight);top+=gridHeight+24;}
-                DetailOverviewNotes(rowWidth,ref top);
-            }
-            if (_entry != null && _entry.CanInspect && ShowsEvolution)
-            {
                 DetailAuthoredText(_formLabel,rowWidth,ref top);
                 int count=0;foreach(var form in _forms)if(form!=null&&form.gameObject.activeSelf)count++;
                 float gap=10f,formWidth=(rowWidth-gap*Mathf.Max(0,count-1))/Mathf.Max(1,count);int column=0;
@@ -626,6 +641,11 @@ namespace Aevareth.UI
                     }
                 }
                 if(count>0)top+=formHeight+16f;
+                DetailFamilyStory(rowWidth,ref top);
+                DetailAuthoredText(_stats,rowWidth,ref top);
+                if(_statsGrid!=null&&_statsGrid.gameObject.activeSelf)
+                {float gridHeight=Mathf.Max(_monsterStatsGridHeight,Mathf.Min(bodyHeight*.18f,220f));PlaceTop(_statsGrid,rowWidth*.5f,top,rowWidth,gridHeight);top+=gridHeight+24;}
+                DetailOverviewNotes(rowWidth,ref top);
             }
             if(_entry!=null&&_entry.CanInspect&&_monsterTab==1)
             {

@@ -84,7 +84,6 @@ namespace Aevareth.Tests.PlayMode
 
                         FindButton("Divine Monsters").onClick.Invoke();
                         view.LibraryRoot.GetComponentsInChildren<MonsterCodexCard>()[0].Button.onClick.Invoke();
-                        FindButton("Monster Evolution Tab").onClick.Invoke();
                         yield return new WaitForSecondsRealtime(.3f);
                         var portrait = FindComponent<Image>("CodexMonsterArt").GetComponent<CanvasGroup>();
                         yield return RecordCodexMotion(camera, target, dir, "evolution", FindButton("CodexForm_2"),

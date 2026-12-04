@@ -13,7 +13,7 @@ namespace Aevareth.UI
         [SerializeField] private CanvasGroup _detailArtFade;
         [SerializeField, Min(0f)] private float _formFadeSeconds = .18f;
         private Coroutine _formMotion;
-        private bool ShowsEvolution => _monsterTabButtons.Length > 3 ? _monsterTab == 3 : _monsterTab == 0;
+        private bool ShowsEvolution => _monsterTab == 0;
         private MonsterCodexEntry _populatedSkillsEntry;
         private int LearnSkillItemCount => _monsterSession?.Progress.GetItemCount(ItemIds.LearnSkillItem) ?? 0;
 
@@ -35,7 +35,7 @@ namespace Aevareth.UI
         private void ShowMonsterTab(int tab)
         {
             if(_entry==null||tab<0||tab>=_monsterTabButtons.Length||tab>0&&!_entry.CanInspect)return;
-            if (_monsterTab == 3 && tab != 3)
+            if (_monsterTab == 0 && tab != 0)
             {
                 _form = 0; _back = false;
                 if (_entry.Owned) for (int i=0;i<_entry.Forms.Count;i++) if (_entry.Forms[i].Stage == _entry.CompanionStage) _form = i;
@@ -274,15 +274,11 @@ namespace Aevareth.UI
                 var backLabel=_backArt.GetComponentInChildren<Text>(true);
                 if(backLabel!=null)backLabel.text=_back?"View front":"View back";
             }
-            if (ShowsEvolution && _monsterTabButtons.Length > 3)
+            if (ShowsEvolution)
             {
                 _formLabel.text = "Stage " + form.Stage + (_entry.Owned && form.Stage == _entry.CompanionStage ? " · Current form" :
                     form.Unlocked ? " · Preview" : " · Unlocks at Lv. " + form.Level);
                 if (!form.Unlocked) _detailTitle.text = "Unknown form";
-            }
-            else _formLabel.text="Stage "+form.Stage+(divine?string.Empty:" · Unlocks at Lv. "+form.Level);
-            if (ShowsEvolution)
-            {
                 var familyBonus = _entry.Monster.GetFamilyEvolutionBonus(form.Stage);
                 if (familyBonus.HpPercent > 0) _formLabel.text += " ? +" + familyBonus.HpPercent + "% base max HP";
                 if (familyBonus.DefencePercent > 0) _formLabel.text += " ? +" + familyBonus.DefencePercent + "% base defence";

@@ -47,6 +47,11 @@ Stages 1 and 2 fit within the space available around the circle. Stage 3
 keeps its full magnification on small screens, where wings or tails can extend
 beyond the frame.
 
+The shared Monster View Overview can add up to 50% to the fitted Stage 3
+portrait. The portrait keeps its painted foot contact and scales within the
+space below the nameplate and available frame width. Skills and Stats keep the
+standard hero layout.
+
 Foot placement uses the visible rectangle's bottom center or the artist's
 normalized contact override. `FitInRect` preserves the authored slot with
 `MonsterArtworkSlot`, and live world swaps carry the current ground position

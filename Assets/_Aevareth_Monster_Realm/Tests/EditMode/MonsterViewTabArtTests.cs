@@ -13,7 +13,7 @@ namespace Aevareth.Tests.EditMode
     public sealed class MonsterViewTabArtTests
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
-        private static readonly string[] Names = { "overview", "skills", "stats", "evolution" };
+        private static readonly string[] Names = { "overview", "skills", "stats" };
 
         [SetUp]
         public void RequireIsolatedSession() => ValidationSession.RequireSafeStorage();
@@ -33,6 +33,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(buttons.arraySize, Is.EqualTo(Names.Length));
                 Assert.That(indicators.arraySize, Is.EqualTo(Names.Length));
                 Assert.That(labels.arraySize, Is.EqualTo(Names.Length));
+                Assert.That(view.DetailRoot.GetComponentsInChildren<Button>(true).Any(button => button.name == "Monster Evolution Tab"), Is.False);
 
                 for (int i = 0; i < Names.Length; i++)
                 {
@@ -74,7 +75,6 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(((Button)buttons.GetArrayElementAtIndex(0).objectReferenceValue).interactable, Is.True);
                 Assert.That(((Button)buttons.GetArrayElementAtIndex(1).objectReferenceValue).interactable, Is.False);
                 Assert.That(((Button)buttons.GetArrayElementAtIndex(2).objectReferenceValue).interactable, Is.False);
-                Assert.That(((Button)buttons.GetArrayElementAtIndex(3).objectReferenceValue).interactable, Is.False);
                 view.Close();
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
@@ -128,7 +128,6 @@ namespace Aevareth.Tests.EditMode
                 }
                 Assert.That(rectangles[0].xMax, Is.LessThanOrEqualTo(rectangles[1].xMin + 2));
                 Assert.That(rectangles[1].xMax, Is.LessThanOrEqualTo(rectangles[2].xMin + 2));
-                Assert.That(rectangles[2].xMax, Is.LessThanOrEqualTo(rectangles[3].xMin + 2));
                 Assert.That(rectangles[0].width, Is.EqualTo(rectangles[1].width).Within(1));
                 Assert.That(rectangles[1].width, Is.EqualTo(rectangles[2].width).Within(1));
                 var frame = view.Frame;
