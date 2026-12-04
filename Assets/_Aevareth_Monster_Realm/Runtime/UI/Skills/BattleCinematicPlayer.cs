@@ -641,7 +641,8 @@ namespace Aevareth.UI
             if (blocked) return "BLOCK";
             if (skill.Kind == SkillKind.Shield) return "SHIELD";
             if (skill.Kind == SkillKind.Buff) return skill.Status == StatusKind.None ? string.Empty : skill.Status.ToString().ToUpperInvariant();
-            if (skill.Kind != SkillKind.Debuff) return (critical ? "CRITICAL\n−" : "−") + Mathf.Max(0, damage);
+            if (skill.Kind != SkillKind.Debuff && !debuffApplied.HasValue)
+                return (critical ? "CRITICAL\n−" : "−") + Mathf.Max(0, damage);
 
             string label = string.Empty;
             if (debuffApplied == false) label = "RESIST";
@@ -651,7 +652,8 @@ namespace Aevareth.UI
                 else if (skill.Effects != null && skill.Effects.Applies != ElementalCondition.None)
                     label = skill.Effects.Applies.ToString().ToUpperInvariant();
             }
-            if (damage > 0) return (label.Length == 0 ? "−" : label + "\n−") + damage;
+            if (damage > 0) return (label.Length == 0 ? string.Empty : label + "\n") +
+                (critical ? "CRIT −" : "−") + damage;
             return label;
         }
 

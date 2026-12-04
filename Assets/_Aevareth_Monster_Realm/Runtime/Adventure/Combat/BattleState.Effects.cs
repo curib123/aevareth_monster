@@ -26,7 +26,7 @@ namespace Aevareth.Adventure
         public bool LastEnemyCombo { get; private set; }
         public bool LastPlayerDebuffBlocked { get; private set; }
         public bool LastEnemyDebuffBlocked { get; private set; }
-        /// <summary>The existing debuff roll for each caster. Null means no application was attempted.</summary>
+        /// <summary>The status or condition application for each caster. Null means no application was resolved.</summary>
         public bool? LastPlayerDebuffApplied { get; private set; }
         public bool? LastEnemyDebuffApplied { get; private set; }
         /// <summary>Damage a reflecting shield returned to that side's attacker this turn.</summary>
@@ -124,7 +124,12 @@ namespace Aevareth.Adventure
                 if (combo && effects.ConsumesCondition && target.Condition == effects.Exploits) ClearCondition(target);
                 if (effects.Applies != ElementalCondition.None && target.Hp > 0)
                 {
-                    if (Blocked(damage, absorbed)) LastMessage += " The shield blocked the " + ConditionWord(effects.Applies) + " condition.";
+                    if (Blocked(damage, absorbed))
+                    {
+                        if (player) LastPlayerDebuffBlocked = true;
+                        else LastEnemyDebuffBlocked = true;
+                        LastMessage += " The shield blocked the " + ConditionWord(effects.Applies) + " condition.";
+                    }
                     else if (skill.Kind != SkillKind.Debuff || SupportApplicationSucceeds(caster, target, skill))
                         ApplyCondition(target, effects.Applies, effects.ConditionTurns, effects.ConditionHits);
                 }
@@ -180,6 +185,8 @@ namespace Aevareth.Adventure
             target.Condition = condition;
             target.ConditionTurns = Math.Min(SkillEffects.MaxConditionTurns, turns);
             target.ConditionHits = hits;
+            if (target == _enemy) LastPlayerDebuffApplied = true;
+            else LastEnemyDebuffApplied = true;
             LastMessage += " " + target.Name + " is " + ConditionWord(condition) + " for " +
                 (hits > 0 ? hits + " incoming attacks." : target.ConditionTurns + (target.ConditionTurns == 1 ? " round." : " rounds."));
         }

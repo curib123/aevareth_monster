@@ -97,6 +97,31 @@ namespace Aevareth.Tests.EditMode
             Assert.That(sawApplied && sawResisted, Is.True);
         }
 
+        [TestCase("fire-flarecaster-salvo", ElementalCondition.Burn)]
+        [TestCase("electric-chainspark-lash", ElementalCondition.Shock)]
+        public void AThreeHitSetupPublishesItsConditionOnlyAtTheFinalContact(string id, ElementalCondition condition)
+        {
+            var skill = BattleSkills.Find(id);
+            var quiet = BattleSkills.Find("grass-leaf-dart");
+            var stats = new MonsterStats(1200, 100, 20, 0);
+            var battle = BattleLab.Create(Monster("hero"), Monster("foe"), 11, 50, 50,
+                new[] { skill }, new[] { quiet }, playerStats: stats, enemyStats: stats);
+            var preview = (BattleState)Call(battle, "CreateCinematicPreview");
+            Assert.That(preview.TryUseSkill(0), Is.True);
+            Call(battle, "BeginHitPlayback", preview);
+            for (int hit = 0; hit < 3; hit++)
+            {
+                Assert.That((bool)Call(battle, "TryPublishHit", false, hit), Is.True);
+                Assert.That(battle.LastPlayerDebuffApplied, Is.EqualTo(hit == 2 ? (bool?)true : null));
+                Assert.That(battle.EnemyCondition, Is.EqualTo(hit == 2 ? condition : ElementalCondition.None));
+            }
+            var feedback = typeof(BattleCinematicPlayer).GetMethod("ImpactFeedback", BindingFlags.NonPublic | BindingFlags.Static);
+            var label = feedback.Invoke(null, new object[] { skill, 17, true, false, battle.LastPlayerDebuffApplied });
+            Assert.That(label, Is.EqualTo(condition.ToString().ToUpperInvariant() + "\nCRIT −17"));
+            Call(battle, "CompleteHitPlayback");
+            Assert.That(Snapshot(battle), Is.EqualTo(Snapshot(preview)));
+        }
+
         private BattleState PartyBattle()
         {
             var lead = Monster("lead"); var reserve = Monster("reserve"); var foe = Monster("foe");

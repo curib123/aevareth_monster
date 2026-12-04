@@ -163,6 +163,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Use(battle, 1), Is.Zero);
             Assert.That(battle.LastPlayerHits, Is.EqualTo(3));
             Assert.That(battle.EnemyCondition, Is.EqualTo(ElementalCondition.None));
+            Assert.That(battle.LastPlayerDebuffBlocked, Is.True);
+            Assert.That(battle.LastPlayerDebuffApplied, Is.Null);
         }
 
         [Test] public void LandRootedStrengthensDirectStrikesOnly()
