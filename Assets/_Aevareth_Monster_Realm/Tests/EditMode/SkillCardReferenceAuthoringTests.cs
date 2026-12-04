@@ -25,7 +25,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(slots.arraySize, Is.EqualTo(4), path);
                     for (int i = 0; i < slots.arraySize; i++) AssertCorner((SkillCardPanel)slots.GetArrayElementAtIndex(i).objectReferenceValue, path);
                     var library = new SerializedObject(view).FindProperty("_skillPanels");
-                    Assert.That(library.arraySize, Is.GreaterThanOrEqualTo(BattleSkills.All.Count), path);
+                    Assert.That(library.arraySize, Is.GreaterThanOrEqualTo(SkillLearning.MaximumSavedProgressionSkills), path);
                     for (int i = 0; i < library.arraySize; i++) AssertLock((SkillCardPanel)library.GetArrayElementAtIndex(i).objectReferenceValue, path);
                 }
                 finally { EditorSceneManager.ClosePreviewScene(scene); }
@@ -69,7 +69,7 @@ namespace Aevareth.Tests.EditMode
                     {
                         var cards = viewData.FindProperty(field);
                         if (field == "_equippedPanels") Assert.That(cards.arraySize, Is.EqualTo(4), path);
-                        else Assert.That(cards.arraySize, Is.GreaterThanOrEqualTo(BattleSkills.All.Count), path);
+                        else Assert.That(cards.arraySize, Is.GreaterThanOrEqualTo(SkillLearning.MaximumSavedProgressionSkills), path);
                         for (int i = 0; i < cards.arraySize; i++)
                         {
                             var card = cards.GetArrayElementAtIndex(i).objectReferenceValue as SkillCardPanel;
@@ -97,7 +97,7 @@ namespace Aevareth.Tests.EditMode
                 {
                     var view = scene.GetRootGameObjects().SelectMany(item => item.GetComponentsInChildren<MonsterCodexView>(true)).Single();
                     var cards = new SerializedObject(view).FindProperty("_skillPanels");
-                    Assert.That(cards.arraySize, Is.GreaterThanOrEqualTo(BattleSkills.All.Count), path);
+                    Assert.That(cards.arraySize, Is.GreaterThanOrEqualTo(SkillLearning.MaximumSavedProgressionSkills), path);
                     for (int i = 0; i < cards.arraySize; i++)
                     {
                         var card = (SkillCardPanel)cards.GetArrayElementAtIndex(i).objectReferenceValue;

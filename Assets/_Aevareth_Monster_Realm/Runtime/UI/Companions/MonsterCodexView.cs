@@ -35,6 +35,8 @@ namespace Aevareth.UI
         [SerializeField] private Text _stats, _equippedLabel;
         [SerializeField] private SkillCardPanel[] _equippedPanels=Array.Empty<SkillCardPanel>();
         [SerializeField] private SkillCardPanel[] _skillPanels=Array.Empty<SkillCardPanel>();
+        private SkillCardPanel[] _expandedSkillPanels;
+        private SkillCardPanel[] SkillPanels => _expandedSkillPanels ?? _skillPanels;
         [SerializeField] private ProgressionCelebrationGraphic _runes;
         [SerializeField] private Sprite[] _sprites=Array.Empty<Sprite>();
         [SerializeField] private Rect[] _visibleRects=Array.Empty<Rect>();
@@ -121,7 +123,7 @@ namespace Aevareth.UI
             Listen(_overview,()=>SetTab(false));Listen(_skillsTab,Train);
             for(int i=0;i<_monsterTabButtons.Length;i++){int tab=i;Listen(_monsterTabButtons[i],()=>ShowMonsterTab(tab));}
             for(int i=0;i<_monsterGrowthButtons.Length;i++){MonsterStat stat=(MonsterStat)i;Listen(_monsterGrowthButtons[i],()=>AllocateMonsterStat(stat));}
-            for(int i=0;i<_skillPanels.Length;i++){int slot=i;if(_skillPanels[i]!=null)Listen(_skillPanels[i].GetComponent<Button>(),()=>ChooseMonsterSkill(slot));}
+            for(int i=0;i<SkillPanels.Length;i++)BindSkillPanel(SkillPanels[i],i);
             for(int i=0;i<_equippedPanels.Length;i++){int slot=i;if(_equippedPanels[i]!=null)Listen(_equippedPanels[i].GetComponent<Button>(),()=>EquipMonsterSkill(slot));}
             Listen(_readMore,AdvanceReading);
             for(int i=0;i<_forms.Length;i++){int form=i;Listen(_forms[i],()=>SelectForm(form));}
@@ -214,6 +216,10 @@ namespace Aevareth.UI
         }
         private void Listen(Button button,UnityAction action)
         {if(button==null)return;button.onClick.AddListener(action);_listeners.Add(new KeyValuePair<Button,UnityAction>(button,action));}
+        private void BindSkillPanel(SkillCardPanel panel, int index)
+        {
+            if (panel != null) Listen(panel.GetComponent<Button>(), () => ChooseMonsterSkill(index));
+        }
         private void AdvanceReading()
         {
             if(_detailScroll==null||_detailScroll.content==null||_detailScroll.viewport==null)return;
@@ -517,7 +523,7 @@ namespace Aevareth.UI
                 }
                 if(_skillLibraryLabel==null)_skillLibraryLabel=content.Find("CodexSkillLibraryLabel")?.GetComponent<Text>();
                 DetailText(_skillLibraryLabel,content,rowWidth,ref top,36,TextAnchor.MiddleLeft);
-                foreach(var panel in _skillPanels)if(panel!=null&&panel.gameObject.activeSelf)
+                foreach(var panel in SkillPanels)if(panel!=null&&panel.gameObject.activeSelf)
                 {
                     float cardHeight=panel.LayoutArchive(rowWidth);
                     PlaceTop((RectTransform)panel.transform,rowWidth*.5f,top,rowWidth,cardHeight);top+=cardHeight+14;
@@ -666,7 +672,7 @@ namespace Aevareth.UI
                     float total=Mathf.Max(0,rowTop-12);PlaceTop(_equippedRoot,rowWidth*.5f,top,rowWidth,total);top+=total+16;
                 }
                 DetailAuthoredText(_skillLibraryLabel,rowWidth,ref top);
-                foreach(var panel in _skillPanels)if(panel!=null&&panel.gameObject.activeSelf)
+                foreach(var panel in SkillPanels)if(panel!=null&&panel.gameObject.activeSelf)
                 {float cardHeight=panel.LayoutArchive(rowWidth,true,true);PlaceTop((RectTransform)panel.transform,rowWidth*.5f,top,rowWidth,cardHeight);top+=cardHeight+14;}
             }
             SetContentSize(content,top+24);

@@ -61,7 +61,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(all.Any(item=>item.name==name),Is.False,path+" / "+name);
                 var session=new WorldSession(save);string before=File.ReadAllText(save);
                 var panels=view.GetComponentsInChildren<SkillCardPanel>(true).Where(panel=>panel.name.StartsWith("CodexSkill_",StringComparison.Ordinal)).ToArray();
-                Assert.That(panels.Length, Is.GreaterThanOrEqualTo(BattleSkills.All.Count));
+                Assert.That(panels.Length, Is.GreaterThanOrEqualTo(SkillLearning.MaximumSavedProgressionSkills));
                 Assert.That(panels, Is.Unique);
                 foreach(string id in new[]{"leafkit","aquafin"})
                 {
@@ -76,6 +76,52 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(File.ReadAllText(save),Is.EqualTo(before));view.Close();
             }
             finally{EditorSceneManager.ClosePreviewScene(scene);if(File.Exists(save))File.Delete(save);}
+        }
+
+        [Test]
+        public void ExistingCardTemplateExtendsAFullSkillLibraryAndReusesTheCardsOnReopen()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity");
+            string save = Path.Combine(Path.GetTempPath(), "codex-skill-library-" + Guid.NewGuid().ToString("N") + ".json");
+            try
+            {
+                var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
+                    "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
+                var session = new WorldSession(save);
+                var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+                var data = new SerializedObject(view);
+                var cards = data.FindProperty("_skillPanels");
+                var notice = (UnityEngine.UI.Text)data.FindProperty("_monsterSkillNotice").objectReferenceValue;
+                var template = (SkillCardPanel)cards.GetArrayElementAtIndex(0).objectReferenceValue;
+                for (int i = 1; i < cards.arraySize; i++)
+                    UnityEngine.Object.DestroyImmediate(((SkillCardPanel)cards.GetArrayElementAtIndex(i).objectReferenceValue).gameObject);
+                cards.arraySize = 1;
+                data.ApplyModifiedPropertiesWithoutUndo();
+
+                var expected = session.Progress.GetSkillProgression(monster);
+                Assert.That(expected.Count, Is.GreaterThan(1));
+                Assert.That(view.OpenDetail(session, monster.Id, monster.Id, null), Is.True);
+                view.SetTab(true);
+                SkillCardPanel[] VisibleLibrary() => template.transform.parent.GetComponentsInChildren<SkillCardPanel>()
+                    .Where(card => card.name.StartsWith("CodexSkill_", StringComparison.Ordinal)).ToArray();
+
+                var firstVisit = VisibleLibrary();
+                Assert.That(firstVisit[0], Is.SameAs(template));
+                Assert.That(firstVisit.Select(card => card.Skill), Is.EqualTo(expected));
+                Assert.That(firstVisit.All(card => card.GetComponent<UnityEngine.UI.Button>() != null), Is.True);
+                firstVisit.Last().GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
+                Assert.That(notice.text, Does.StartWith(expected.Last().DisplayName));
+
+                view.Close();
+                Assert.That(view.OpenDetail(session, monster.Id, monster.Id, null), Is.True);
+                view.SetTab(true);
+                Assert.That(VisibleLibrary(), Is.EqualTo(firstVisit));
+            }
+            finally
+            {
+                EditorSceneManager.ClosePreviewScene(scene);
+                if (File.Exists(save)) File.Delete(save);
+            }
         }
     }
 }

@@ -20,6 +20,7 @@ namespace Aevareth.Adventure
     public static class SkillLearning
     {
         public const int MaximumAutomaticSkills = 21;
+        public const int MaximumSavedProgressionSkills = MaximumAutomaticSkills + ElementalLearnsets.MaximumInstanceSkills;
 
         public static IReadOnlyList<BattleSkill> Progression(MonsterDefinition monster,
             IReadOnlyList<InstanceSkillUnlock> instanceSkills = null)

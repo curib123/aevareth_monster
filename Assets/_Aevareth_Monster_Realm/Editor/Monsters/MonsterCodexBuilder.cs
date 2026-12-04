@@ -121,8 +121,8 @@ namespace Aevareth.Editor
             for(int i=0;i<equippedPanels.Length;i++)equippedPanels[i]=InstantiateSkillCard(skillTemplate,equippedRoot,"Codex Equipped Slot "+(i+1),true);
             Text skillLabel=Label("CodexSkillLibraryLabel",detail,"SKILL LIBRARY \u00b7 120",26,true);skillLabel.alignment=TextAnchor.MiddleLeft;skillLabel.color=Gold;
             ScrollRect skillScroll=CardScroll("Codex Skill Library",detail);
-            var skillPanels=new SkillCardPanel[BattleSkills.All.Count];
-            for(int i=0;i<skillPanels.Length;i++)skillPanels[i]=InstantiateSkillCard(skillTemplate,skillScroll.content,"CodexSkill_"+BattleSkills.All[i].Id,false);
+            var skillPanels=new SkillCardPanel[SkillLearning.MaximumSavedProgressionSkills];
+            for(int i=0;i<skillPanels.Length;i++)skillPanels[i]=InstantiateSkillCard(skillTemplate,skillScroll.content,"CodexSkill_"+(i+1),false);
             Text reference=Label("CodexReferenceHint",detail,"Read-only archive \u00b7 Learn and equip from Companions",21);reference.color=new Color(.68f,.75f,.89f);
             var serialized=new SerializedObject(view);
             Set(serialized,"_frame",frame);Set(serialized,"_library",library.gameObject);Set(serialized,"_detail",detail.gameObject);Set(serialized,"_surface",surface);

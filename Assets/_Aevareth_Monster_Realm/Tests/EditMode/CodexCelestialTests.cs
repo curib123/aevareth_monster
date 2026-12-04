@@ -339,10 +339,13 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(reloaded.GetKnownSkillIds(monster), Does.Contain(equipped[1].Id).And.Contain(skill.Id));
                 Assert.That(reloaded.GetItemCount(ItemIds.LearnSkillItem), Is.Zero);
                 Assert.That(count.text, Does.Contain("Skill Memory Tome \u00d7 0"));
-                choose.Invoke(view, new object[] { Array.IndexOf(progression.ToArray(), equipped[1]) });
+                var savedProgression = reloaded.GetSkillProgression(monster);
+                Assert.That(savedProgression.Count, Is.GreaterThan(progression.Count), "Training saves the companion's bonus moves.");
+                choose.Invoke(view, new object[] { Array.IndexOf(savedProgression.ToArray(), equipped[1]) });
                 chooseSlot.Invoke(view, new object[] { 1 });
                 Assert.That(confirmation.IsOpen, Is.False, "Relearning requires another item.");
-                Assert.That(initialState.text, Is.EqualTo("Equipped"));
+                var newState = SkillPanel(view, skill).GetComponentsInChildren<Text>(true).Single(text => text.name == "Skill State");
+                Assert.That(newState.text, Is.EqualTo("Equipped"));
                 view.Close();
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }

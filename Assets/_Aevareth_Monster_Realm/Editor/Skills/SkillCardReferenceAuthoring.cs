@@ -107,7 +107,7 @@ namespace Aevareth.Editor
                 var template = prefab.GetComponentsInChildren<SkillCardPanel>(true);
                 if (template.Length != 1) throw new InvalidOperationException("The dedicated skill card prefab is incomplete.");
                 var equipped = scenes.Select(EquippedCards).ToArray();
-                var library = scenes.Select(scene => CodexCards(scene, "_skillPanels", BattleSkills.All.Count)).ToArray();
+                var library = scenes.Select(scene => CodexCards(scene, "_skillPanels", SkillLearning.MaximumSavedProgressionSkills)).ToArray();
                 foreach (var card in equipped.SelectMany(group => group).Concat(template)) ValidateCorner(card);
                 foreach (var card in library.SelectMany(group => group).Concat(template)) ValidateLock(card);
                 for (int i = 0; i < scenes.Length; i++)
@@ -146,7 +146,7 @@ namespace Aevareth.Editor
                     scenes[i] = SceneManager.GetSceneByPath(Paths[i]);
                     opened[i] = !scenes[i].IsValid() || !scenes[i].isLoaded;
                     if (opened[i]) scenes[i] = EditorSceneManager.OpenScene(Paths[i], OpenSceneMode.Additive);
-                    var cards = CodexCards(scenes[i], "_skillPanels", BattleSkills.All.Count);
+                    var cards = CodexCards(scenes[i], "_skillPanels", SkillLearning.MaximumSavedProgressionSkills);
                     icons[i] = cards.Select(card => new SerializedObject(card).FindProperty("_libraryLockIcon").objectReferenceValue as Image).ToArray();
                     for (int j = 0; j < cards.Length; j++)
                     {

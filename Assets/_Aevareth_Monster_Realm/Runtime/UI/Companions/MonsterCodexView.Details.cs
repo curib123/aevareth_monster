@@ -247,7 +247,7 @@ namespace Aevareth.UI
             if(_skillLibraryLabel==null)_skillLibraryLabel=(_detail.transform.Find("CodexSkillLibraryLabel")??_detailScroll?.content.Find("CodexSkillLibraryLabel"))?.GetComponent<Text>();
             if(_skillLibraryLabel!=null){_skillLibraryLabel.gameObject.SetActive(_entry.CanInspect);_skillLibraryLabel.text="Skill library \u00b7 "+_entry.SkillProgression.Count;}
             if(_skillLibraryLabel!=null)_skillLibraryLabel.gameObject.SetActive(_entry.CanInspect&&skills);
-            foreach(var panel in _skillPanels)if(panel!=null)panel.gameObject.SetActive(_entry.CanInspect&&skills&&panel.Skill!=null);
+            foreach(var panel in SkillPanels)if(panel!=null)panel.gameObject.SetActive(_entry.CanInspect&&skills&&panel.Skill!=null);
             if(_skillFilterRoot!=null)_skillFilterRoot.gameObject.SetActive(false);
             if(_skillFilterEmpty!=null)_skillFilterEmpty.gameObject.SetActive(false);
             if(_monsterSkillNotice!=null)_monsterSkillNotice.gameObject.SetActive(_entry.CanInspect&&skills&&!string.IsNullOrEmpty(_monsterSkillNotice.text));
@@ -322,7 +322,7 @@ namespace Aevareth.UI
             // Entries are immutable read-only snapshots, including learned skills,
             // equipped slots and finite uses. Form/back previews change none of them.
             if(!ReferenceEquals(_populatedSkillsEntry,_entry))PopulateDetailSkills();
-            foreach(var panel in _skillPanels)if(panel!=null)panel.gameObject.SetActive(skills&&panel.Skill!=null);
+            foreach(var panel in SkillPanels)if(panel!=null)panel.gameObject.SetActive(skills&&panel.Skill!=null);
             LayoutDetails(_frame.rect.size);ConfigureNavigation();
         }
         private static void UpdateOverviewArt(Image image,Sprite sprite)
@@ -394,6 +394,26 @@ namespace Aevareth.UI
         private int DetailSkillUses(BattleSkill skill) => skill == null ? -1 :
             _entry.Owned && _monsterSession != null ? _monsterSession.Progress.GetSkillUses(_entry.Id, skill) : _entry.GetSkillUses(skill);
 
+        private SkillCardPanel[] SkillPanelsFor(int count)
+        {
+            var panels = SkillPanels;
+            if (count <= panels.Length || _skillPanels.Length == 0) return panels;
+            // Extend the saved library using the same authored card and parent.
+            var template = _skillPanels[_skillPanels.Length - 1];
+            if (template == null) return panels;
+            int firstExtra = panels.Length;
+            System.Array.Resize(ref panels, count);
+            for (int i = firstExtra; i < panels.Length; i++)
+            {
+                var card = Instantiate(template, template.transform.parent, false);
+                card.name = "CodexSkill_" + (i + 1);
+                card.gameObject.SetActive(false);
+                panels[i] = card;
+                if (isActiveAndEnabled) BindSkillPanel(card, i);
+            }
+            return _expandedSkillPanels = panels;
+        }
+
         private void PopulateDetailSkills()
         {
             var known=new HashSet<string>();foreach(var skill in _entry.KnownSkills)known.Add(skill.Id);
@@ -408,16 +428,18 @@ namespace Aevareth.UI
                 _equippedPanels[i].Show(skill,Rune(skill),DetailSkillUses(skill),string.Empty,false,true);
             }
             var progression=_entry.SkillProgression;
-            for(int i=0;i<_skillPanels.Length;i++)
+            var panels = SkillPanelsFor(progression.Count);
+            for(int i=0;i<panels.Length;i++)
             {
-                if(_skillPanels[i]==null)continue;
-                if(i>=progression.Count){_skillPanels[i].Show(null,null,0,string.Empty,false,true);_skillPanels[i].gameObject.SetActive(false);continue;}
+                var panel = panels[i];
+                if(panel==null)continue;
+                if(i>=progression.Count){panel.Show(null,null,0,string.Empty,false,true);panel.gameObject.SetActive(false);continue;}
                 BattleSkill skill=progression[i];bool unlocked=known.Contains(skill.Id),isEquipped=equipped.Contains(skill.Id);
                 string state=isEquipped?"Equipped":unlocked?"Unlocked \u00b7 Unequipped":
                     "Locked \u00b7 Level "+_entry.GetSkillUnlockLevel(skill);
-                _skillPanels[i].SetCornerRoleVisible(false);
-                _skillPanels[i].SetLibraryLockVisible(true);
-                _skillPanels[i].Show(skill,Rune(skill),unlocked?DetailSkillUses(skill):-1,state,!unlocked,true,
+                panel.SetCornerRoleVisible(false);
+                panel.SetLibraryLockVisible(true);
+                panel.Show(skill,Rune(skill),unlocked?DetailSkillUses(skill):-1,state,!unlocked,true,
                     preserveStateWhenDepleted:true);
             }
             _populatedSkillsEntry=_entry;
