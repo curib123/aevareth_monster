@@ -27,12 +27,21 @@ namespace Aevareth.UI
         [Range(.1f, .45f)] public float ShieldRadiusHeight = .20f;
         [Min(0f)] public float ShieldEdgePadding = 22f;
         [Range(0f, 1f)] public float ShieldCueVolume = .35f;
-        private Image _shieldTarget;
-        private SpriteRenderer _shieldRenderer;
-        private Canvas _shieldFront, _shieldRear;
         private Vector2 _shieldCenter, _shieldRadius;
         private float _shieldStartedAt = float.NegativeInfinity;
         public bool HasShieldOrbit => FrontRibbon != null && RearRibbon != null;
+
+        [Header("Water Buff")]
+        public SkillWaterBuffGraphic FrontWaterBuff, RearWaterBuff;
+        [Range(0f, 1f)] public float WaterBuffCueVolume = .35f;
+        private Rect _waterBuffBounds;
+        private Vector2 _waterBuffHorizontalLimits;
+        private float _waterBuffStartedAt = float.NegativeInfinity;
+        public bool HasWaterBuff => FrontWaterBuff != null && RearWaterBuff != null;
+
+        private Image _layeredTarget;
+        private SpriteRenderer _layeredRenderer;
+        private Canvas _frontCanvas, _rearCanvas;
 
         private int _hits;
         private float _scale = 1, _direction = 1, _lastTime = -1, _hitAt = float.NegativeInfinity;
@@ -58,6 +67,7 @@ namespace Aevareth.UI
         {
             if (hits > _hits) _hitAt = float.NegativeInfinity;
             if (HasShieldOrbit && _hits <= 0 && hits > 0) RestartShieldOrbit();
+            if (HasWaterBuff && _hits <= 0 && hits > 0) RestartWaterBuff();
             _hits = Mathf.Max(0, hits); _exiting = false;
         }
 
@@ -69,20 +79,37 @@ namespace Aevareth.UI
 
         public void FitShieldOrbit(Image target, Rect visible, float minX, float maxX)
         {
-            if (_shieldTarget != target)
-            {
-                _shieldTarget = target;
-                _shieldRenderer = target != null ? target.GetComponent<BattleMonsterVisual>()?.Renderer : null;
-            }
+            FitLayeredTarget(target);
             _shieldCenter = new Vector2(visible.center.x, Mathf.Lerp(visible.yMin, visible.yMax, ShieldCenterHeight));
             float room = Mathf.Min(_shieldCenter.x - minX, maxX - _shieldCenter.x) - ShieldEdgePadding;
             float width = Mathf.Clamp(visible.width * ShieldRadiusWidth + 12f, 0f, Mathf.Max(0f, room));
             _shieldRadius = new Vector2(width, Mathf.Min(visible.height * ShieldRadiusHeight, width * .70f));
         }
 
+        public void RestartWaterBuff()
+        {
+            if (!HasWaterBuff) return;
+            _waterBuffStartedAt = Time.unscaledTime;
+            _hitAt = float.NegativeInfinity;
+        }
+
+        public void FitWaterBuff(Image target, Rect visible, float minX, float maxX)
+        {
+            FitLayeredTarget(target);
+            _waterBuffBounds = visible;
+            _waterBuffHorizontalLimits = new Vector2(minX, maxX);
+        }
+
+        private void FitLayeredTarget(Image target)
+        {
+            if (_layeredTarget == target) return;
+            _layeredTarget = target;
+            _layeredRenderer = target != null ? target.GetComponent<BattleMonsterVisual>()?.Renderer : null;
+        }
+
         private void SampleShieldOrbit(float time, bool reducedMotion, bool reducedFlash, float exit, float recoil)
         {
-            if (_shieldTarget == null || _shieldRadius.x <= 0f || _shieldRadius.y <= 0f || (_hits <= 0 && !_exiting))
+            if (_layeredTarget == null || _shieldRadius.x <= 0f || _shieldRadius.y <= 0f || (_hits <= 0 && !_exiting))
             {
                 FrontRibbon.Hide();
                 RearRibbon.Hide();
@@ -97,16 +124,36 @@ namespace Aevareth.UI
             if (reducedMotion) recoil = exit = 0f;
             FrontRibbon.SetSample(_shieldCenter, radius, flow, envelope, recoil, exit, reducedFlash);
             RearRibbon.SetSample(_shieldCenter, radius, flow, envelope, recoil, exit, reducedFlash);
+            UpdateLayerOrder(FrontRibbon, RearRibbon);
+        }
 
+        private void SampleWaterBuff(float time, bool reducedMotion, bool reducedFlash, float exit, float recoil)
+        {
+            if (_layeredTarget == null || _waterBuffBounds.width <= 0f || _waterBuffBounds.height <= 0f ||
+                (_hits <= 0 && !_exiting) || float.IsNegativeInfinity(_waterBuffStartedAt))
+            {
+                FrontWaterBuff.Hide();
+                RearWaterBuff.Hide();
+                return;
+            }
+            float age = Mathf.Max(0f, time - _waterBuffStartedAt);
+            if (reducedMotion) recoil = 0f;
+            FrontWaterBuff.SetSample(_waterBuffBounds, _waterBuffHorizontalLimits, age, _fade, recoil, exit, reducedMotion, reducedFlash);
+            RearWaterBuff.SetSample(_waterBuffBounds, _waterBuffHorizontalLimits, age, _fade, recoil, exit, reducedMotion, reducedFlash);
+            UpdateLayerOrder(FrontWaterBuff, RearWaterBuff);
+        }
+
+        private void UpdateLayerOrder(Graphic front, Graphic rear)
+        {
             // The art socket can swap render order with its opponent during close attacks.
-            if (_shieldFront == null) _shieldFront = FrontRibbon.GetComponent<Canvas>();
-            if (_shieldRear == null) _shieldRear = RearRibbon.GetComponent<Canvas>();
-            Canvas artCanvas = _shieldTarget.canvas;
-            int layer = _shieldRenderer != null ? _shieldRenderer.sortingLayerID : (artCanvas != null ? artCanvas.sortingLayerID : 0);
-            int order = _shieldRenderer != null ? _shieldRenderer.sortingOrder : (artCanvas != null ? artCanvas.sortingOrder : 0);
-            int cameraLayer = _shieldRenderer != null ? _shieldRenderer.gameObject.layer : _shieldTarget.gameObject.layer;
-            SetCanvasOrder(_shieldRear, cameraLayer, layer, order - 1);
-            SetCanvasOrder(_shieldFront, cameraLayer, layer, order + 1);
+            if (_frontCanvas == null) _frontCanvas = front.GetComponent<Canvas>();
+            if (_rearCanvas == null) _rearCanvas = rear.GetComponent<Canvas>();
+            Canvas artCanvas = _layeredTarget.canvas;
+            int layer = _layeredRenderer != null ? _layeredRenderer.sortingLayerID : (artCanvas != null ? artCanvas.sortingLayerID : 0);
+            int order = _layeredRenderer != null ? _layeredRenderer.sortingOrder : (artCanvas != null ? artCanvas.sortingOrder : 0);
+            int cameraLayer = _layeredRenderer != null ? _layeredRenderer.gameObject.layer : _layeredTarget.gameObject.layer;
+            SetCanvasOrder(_rearCanvas, cameraLayer, layer, order - 1);
+            SetCanvasOrder(_frontCanvas, cameraLayer, layer, order + 1);
         }
 
         private static void SetCanvasOrder(Canvas canvas, int cameraLayer, int layer, int order)
@@ -132,13 +179,14 @@ namespace Aevareth.UI
 
         public void Sample(float time, bool reducedMotion, bool reducedFlash)
         {
-            if (Preset == null && !HasShieldOrbit) return;
+            if (Preset == null && !HasShieldOrbit && !HasWaterBuff) return;
             float exit = _exiting ? Mathf.Clamp01((Time.unscaledTime - _exitAt) / .35f) : 0;
             float hitAge = Time.unscaledTime - _hitAt;
             float recoil = hitAge >= 0 && hitAge < .45f ? Mathf.Exp(-hitAge * 10) : 0;
-            if (HasShieldOrbit)
+            if (HasShieldOrbit || HasWaterBuff)
             {
-                SampleShieldOrbit(time, reducedMotion, reducedFlash, exit, recoil);
+                if (HasShieldOrbit) SampleShieldOrbit(time, reducedMotion, reducedFlash, exit, recoil);
+                else SampleWaterBuff(time, reducedMotion, reducedFlash, exit, recoil);
                 AdvanceVoiceAndExit(exit);
                 return;
             }
@@ -229,21 +277,23 @@ namespace Aevareth.UI
         public void Stop()
         {
             _hits = 0; _exiting = false; _lastTime = -1; _hitAt = float.NegativeInfinity; _fade = 1f;
-            _shieldStartedAt = float.NegativeInfinity;
+            _shieldStartedAt = _waterBuffStartedAt = float.NegativeInfinity;
             if (FrontRibbon != null) FrontRibbon.Hide();
             if (RearRibbon != null) RearRibbon.Hide();
+            if (FrontWaterBuff != null) FrontWaterBuff.Hide();
+            if (RearWaterBuff != null) RearWaterBuff.Hide();
             foreach (var band in Bands) if (band != null) band.enabled = false;
             foreach (var icon in Icons) if (icon != null) icon.enabled = false;
             foreach (var system in Systems) if (system != null) system.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             if (Voice != null) Voice.Stop();
         }
-        private float CueVolume => (HasShieldOrbit ? ShieldCueVolume : .25f) * AevarethUiPreferences.WorldSfxVolume;
+        private float CueVolume => (HasShieldOrbit ? ShieldCueVolume : HasWaterBuff ? WaterBuffCueVolume : .25f) * AevarethUiPreferences.WorldSfxVolume;
 
         private void Play(AudioClip clip)
         {
             if (Voice == null || clip == null || AevarethUiPreferences.Muted) return;
             Voice.volume = CueVolume;
-            if (HasShieldOrbit)
+            if (HasShieldOrbit || HasWaterBuff)
             {
                 Voice.Stop();
                 Voice.clip = clip;

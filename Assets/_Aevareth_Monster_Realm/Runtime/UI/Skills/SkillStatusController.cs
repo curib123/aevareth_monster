@@ -330,6 +330,7 @@ namespace Aevareth.UI
             var revealed = Find(receiver, skill.Kind == SkillKind.Shield ? StatusKind.None : skill.Status);
             revealed?.Energy?.Restart();
             revealed?.Aura?.RestartShieldOrbit();
+            if (revealed?.SourceSkillId == skill.Id) revealed.Aura?.RestartWaterBuff();
             int start=receiver?SlotsPerFighter:0,count=0,badge=0;
             for(int i=start;i<start+SlotsPerFighter;i++)if(_views[i]!=null && _views[i].HasStatus && _views[i].gameObject.activeSelf)count++;
             for(int i=start;i<start+SlotsPerFighter;i++)if(_views[i]!=null && _views[i].HasStatus && _views[i].gameObject.activeSelf)_views[i].SetBadgeLayout(badge++,count);
@@ -365,9 +366,10 @@ namespace Aevareth.UI
                 }
                 view.Artwork.Fit(height,art==_enemy,visibleTop,_effectScale,minX,maxX,KeepClearTop(view,visibleTop));
             }
-            if (view.Aura != null && view.Aura.HasShieldOrbit)
+            var aura = view.Aura;
+            if (aura != null && (aura.HasShieldOrbit || aura.HasWaterBuff))
             {
-                var space = (RectTransform)view.Aura.transform;
+                var space = (RectTransform)aura.transform;
                 Rect bounds;
                 if (_layout != null) bounds = _layout.VisualBoundsIn(art, space);
                 else
@@ -381,12 +383,13 @@ namespace Aevareth.UI
                     minX = space.InverseTransformPoint(root.TransformPoint(new Vector3(root.rect.xMin + EdgeMargin, 0f, 0f))).x;
                     maxX = space.InverseTransformPoint(root.TransformPoint(new Vector3(root.rect.xMax - EdgeMargin, 0f, 0f))).x;
                 }
-                view.Aura.FitShieldOrbit(art, bounds, minX, maxX);
+                if (aura.HasShieldOrbit) aura.FitShieldOrbit(art, bounds, minX, maxX);
+                else aura.FitWaterBuff(art, bounds, minX, maxX);
             }
-            else if (view.Aura != null)
+            else if (aura != null)
             {
-                view.Aura.FollowMonsterHead=true;
-                view.Aura.Fit(height,art==_enemy,visibleTop,_effectScale);
+                aura.FollowMonsterHead=true;
+                aura.Fit(height,art==_enemy,visibleTop,_effectScale);
             }
         }
 

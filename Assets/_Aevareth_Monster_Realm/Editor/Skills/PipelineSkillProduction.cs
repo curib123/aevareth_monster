@@ -242,6 +242,15 @@ namespace Aevareth.Editor
                         aura.Voice == null || aura.HitCue == null || aura.ExitCue == null)
                         problems.Add("persistent shield orbit layers or status cues");
                 }
+                else if (aura != null && aura.HasWaterBuff)
+                {
+                    if (status.IsShield || aura.FrontWaterBuff.Rear || !aura.RearWaterBuff.Rear ||
+                        aura.FrontWaterBuff.GetComponent<Canvas>()?.overrideSorting != true ||
+                        aura.RearWaterBuff.GetComponent<Canvas>()?.overrideSorting != true ||
+                        aura.RearWaterBuff.ActivationArtwork?.texture == null ||
+                        aura.Voice == null || aura.HitCue == null || aura.ExitCue == null)
+                        problems.Add("persistent Water buff layers, activation artwork or status cues");
+                }
                 else if (art == null || art.Loops.Length == 0 || art.Loops.Any(l => l.Image == null || l.Frames.Length != 4))
                     problems.Add("persistent loop artwork");
                 else if (art.Reaction == null || art.Reaction.name != spec.tracks[3] || art.HitCue == null || art.ExitCue == null)
