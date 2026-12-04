@@ -273,18 +273,21 @@ namespace Aevareth.Tests.PlayMode
                         if (name == "arrival") Assert.That(player.HasImpacted, Is.False, id + " arrival must precede contact");
                         if (name == "contact") Assert.That(player.HasImpacted, Is.True, id + " contact must have happened");
                         phases.Add(string.Join("\t", name, player.NormalizedTime.ToString("0.0000", CultureInfo.InvariantCulture), player.HasImpacted));
+                        float readbackStarted = Time.realtimeSinceStartup;
                         captures.Add((name, CaptureBattleParticles(camera, texture, image)));
+                        deadline += Time.realtimeSinceStartup - readbackStarted;
                     }
                     yield return null;
                 }
-                // PNG encoding and disk writes must not advance the wall-clock cast between observations.
+                bool finishedInTime = Time.realtimeSinceStartup < deadline && !player.IsPlaying;
+                // Readback, encoding and file writes belong to the capture, outside the playback budget.
                 foreach (var capture in captures)
                 {
                     image.SetPixels32(capture.Pixels);
                     File.WriteAllBytes(Path.Combine(output, capture.Name + ".png"), image.EncodeToPNG());
                 }
                 File.WriteAllLines(Path.Combine(output, "phases.tsv"), phases);
-                Assert.That(Time.realtimeSinceStartup, Is.LessThan(deadline), id + " enemy cast did not finish");
+                Assert.That(finishedInTime, Is.True, id + " enemy cast did not finish");
                 Assert.That(phase, Is.EqualTo(marks.Length), id);
                 Assert.That(contacted, Is.True);
                 Assert.That(battle.LastEnemySkill, Is.SameAs(skill));
