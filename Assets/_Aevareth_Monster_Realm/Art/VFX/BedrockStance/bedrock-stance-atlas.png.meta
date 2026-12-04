@@ -1,0 +1,693 @@
+fileFormatVersion: 2
+guid: 97ff9fbb623ca8c42a8aaa666f602e90
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8749099148720484038
+    second: bedrock-stance-atlas_0
+  - first:
+      213: 7845188470369573161
+    second: bedrock-stance-atlas_1
+  - first:
+      213: -748176322039243338
+    second: bedrock-stance-atlas_2
+  - first:
+      213: -4118813204097534652
+    second: bedrock-stance-atlas_3
+  - first:
+      213: -3858347851278918037
+    second: bedrock-stance-atlas_4
+  - first:
+      213: 3782452874444427316
+    second: bedrock-stance-atlas_5
+  - first:
+      213: 3342426685484484518
+    second: bedrock-stance-atlas_6
+  - first:
+      213: -5571571346642888772
+    second: bedrock-stance-atlas_7
+  - first:
+      213: 5736226421460184409
+    second: bedrock-stance-atlas_8
+  - first:
+      213: -8943434163260330370
+    second: bedrock-stance-atlas_9
+  - first:
+      213: -3116849681206768383
+    second: bedrock-stance-atlas_10
+  - first:
+      213: -10152129709462876
+    second: bedrock-stance-atlas_11
+  - first:
+      213: -417064667600709810
+    second: bedrock-stance-atlas_12
+  - first:
+      213: 2711766213572853994
+    second: bedrock-stance-atlas_13
+  - first:
+      213: -6390927720312476803
+    second: bedrock-stance-atlas_14
+  - first:
+      213: -7257699000151380768
+    second: bedrock-stance-atlas_15
+  - first:
+      213: 4833047869485143281
+    second: bedrock-stance-atlas_16
+  - first:
+      213: 874492487799521408
+    second: bedrock-stance-atlas_17
+  - first:
+      213: -5735971716957623883
+    second: bedrock-stance-atlas_18
+  - first:
+      213: -1890166872583645742
+    second: bedrock-stance-atlas_19
+  - first:
+      213: -8965678922447087232
+    second: bedrock-stance-atlas_20
+  - first:
+      213: -6595837086156868807
+    second: bedrock-stance-atlas_21
+  - first:
+      213: 1733419975480297598
+    second: bedrock-stance-atlas_22
+  - first:
+      213: 6418862044567596579
+    second: bedrock-stance-atlas_23
+  - first:
+      213: -7437008356198476154
+    second: bedrock-stance-atlas_24
+  - first:
+      213: -8671774815905480737
+    second: bedrock-stance-atlas_25
+  - first:
+      213: -7543835587879131315
+    second: bedrock-stance-atlas_26
+  - first:
+      213: -8439719463565185603
+    second: bedrock-stance-atlas_27
+  - first:
+      213: -636971214873380474
+    second: bedrock-stance-atlas_28
+  - first:
+      213: 5479687290591950479
+    second: bedrock-stance-atlas_29
+  - first:
+      213: -1193656297111545926
+    second: bedrock-stance-atlas_30
+  - first:
+      213: -8265539841971092551
+    second: bedrock-stance-atlas_31
+  - first:
+      213: -5477081247412032288
+    second: bedrock-stance-atlas_32
+  - first:
+      213: 2143419905553482683
+    second: bedrock-stance-atlas_33
+  - first:
+      213: -8000042456123234173
+    second: bedrock-stance-atlas_34
+  - first:
+      213: -2077606056331309857
+    second: bedrock-stance-atlas_35
+  - first:
+      213: 1853002957884272282
+    second: bedrock-stance-atlas_36
+  - first:
+      213: 7228711436772199425
+    second: bedrock-stance-atlas_37
+  - first:
+      213: -6802115732053300504
+    second: bedrock-stance-atlas_38
+  - first:
+      213: -874741142683145648
+    second: bedrock-stance-atlas_39
+  - first:
+      213: 3765249699726639257
+    second: bedrock-stance-atlas_40
+  - first:
+      213: -4839011312059886941
+    second: bedrock-stance-atlas_41
+  - first:
+      213: -9102499770299681139
+    second: bedrock-stance-atlas_42
+  - first:
+      213: -6963572789554493074
+    second: bedrock-stance-atlas_43
+  - first:
+      213: 2067934510811984925
+    second: bedrock-stance-atlas_44
+  - first:
+      213: -5374774362613533340
+    second: bedrock-stance-atlas_45
+  - first:
+      213: -3848153016471578139
+    second: bedrock-stance-atlas_46
+  - first:
+      213: 5044438236818422990
+    second: bedrock-stance-atlas_47
+  - first:
+      213: -5022385459321731155
+    second: bedrock-stance-atlas_48
+  - first:
+      213: -3200696173751728269
+    second: bedrock-stance-atlas_49
+  - first:
+      213: 793138928541341130
+    second: bedrock-stance-atlas_50
+  - first:
+      213: 3016557491343635295
+    second: bedrock-stance-atlas_51
+  - first:
+      213: -8252824433995517754
+    second: bedrock-stance-atlas_52
+  - first:
+      213: -4754559033511584422
+    second: bedrock-stance-atlas_53
+  - first:
+      213: 7197985539921039388
+    second: bedrock-stance-atlas_54
+  - first:
+      213: -888848174116725275
+    second: bedrock-stance-atlas_55
+  - first:
+      213: 4866050383010323459
+    second: bedrock-stance-atlas_56
+  - first:
+      213: -7040330640353649861
+    second: bedrock-stance-atlas_57
+  - first:
+      213: -1921721156320623626
+    second: bedrock-stance-atlas_58
+  - first:
+      213: 5942125300536712001
+    second: bedrock-stance-atlas_59
+  - first:
+      213: -7469892785499838067
+    second: bedrock-stance-atlas_60
+  - first:
+      213: 3025852488872563507
+    second: bedrock-stance-atlas_61
+  - first:
+      213: 1225240643343272077
+    second: bedrock-stance-atlas_62
+  - first:
+      213: 5250221690301116763
+    second: bedrock-stance-atlas_63
+  - first:
+      213: 8675154953948934488
+    second: bedrock-stance-atlas_64
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bedrock-stance-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7961c19478d34834a8238f2eb4b57fe4
+      internalID: 773264373
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bedrock-stance-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61b85569f6769dd41a6824865ca7d529
+      internalID: -1413711319
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bedrock-stance-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5ac165062672174da3a99c9f4a5d546
+      internalID: 2052417127
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bedrock-stance-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 259ed0178a7d2d84e838d51ce5bd643b
+      internalID: -1175048870
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bedrock-stance-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73f05575fba475f408973a1150ff9205
+      internalID: 1010787729
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bedrock-stance-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32c033ea268eb494dbaf5f907d0f15d9
+      internalID: 1856209659
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bedrock-stance-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bec932d2ea2997940879bab355ecc546
+      internalID: -589684292
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bedrock-stance-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7cbb4ae7a10d7f44eafdd91e584ea842
+      internalID: 1987586114
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bedrock-stance-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d879648d1d4dea47b0d399a24cbf688
+      internalID: -1629775277
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bedrock-stance-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2dff156e786d1547a7aac9626f904c4
+      internalID: -1547134099
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bedrock-stance-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a715cf99a85953c4b8149b83124c441e
+      internalID: -554209258
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bedrock-stance-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e403beb81a0e4c4fb83e21127cac5c4
+      internalID: 365227189
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bedrock-stance-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6d1a6c80ca67e84db89cb306bc77cfa
+      internalID: 190634974
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bedrock-stance-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ffe6867738073842b1b56c93ee6fcef
+      internalID: 2041815625
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bedrock-stance-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62dd734944a55ae4582526732fcb6e38
+      internalID: -1785164151
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bedrock-stance-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 023d3dd5c8e1b5e4382d95cf3436f0a7
+      internalID: -928900240
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 8d645ecc540ce734ca190e42e13faf75
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bedrock-stance-00: 773264373
+      bedrock-stance-01: -1413711319
+      bedrock-stance-02: 2052417127
+      bedrock-stance-03: -1175048870
+      bedrock-stance-04: 1010787729
+      bedrock-stance-05: 1856209659
+      bedrock-stance-06: -589684292
+      bedrock-stance-07: 1987586114
+      bedrock-stance-08: -1629775277
+      bedrock-stance-09: -1547134099
+      bedrock-stance-10: -554209258
+      bedrock-stance-11: 365227189
+      bedrock-stance-12: 190634974
+      bedrock-stance-13: 2041815625
+      bedrock-stance-14: -1785164151
+      bedrock-stance-15: -928900240
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
