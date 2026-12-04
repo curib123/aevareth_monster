@@ -40,11 +40,11 @@ def track_windows(s):
     """(start, end, frames) per cast sprite track, mirroring PipelineSkillProduction.cs."""
     r, c, v, p = s['release'], s['contact'], s['recovery'], s['preparation']
     category = s['category']
+    if s['motion'] in ('ground-crown', 'mirror-bloom', 'grid-shear', 'undertow-collapse', 'wyrmcoil', 'alloy-reforge'):
+        return [(.03, r, 4), (r, c, 4), (v, .98, 4)]
     if category == 'Ranged':
         if s['motion'] == 'falling':
             return [(.04, r, 4), (r, c, 8), (c, v, 1)]
-        if s['motion'] in ('ground-crown', 'mirror-bloom', 'grid-shear', 'undertow-collapse'):
-            return [(.03, r, 4), (r, c, 4), (v, .98, 4)]
         if s['productionId'] == 'metal-ferric-salvo':
             return [(.02, r, 4), (r, c, 4), (c, v, s['hits'])]
         return [(.02, r, 4), (r, c, 4), (c, .76, 4), (.76, .98, 4)]
@@ -94,12 +94,13 @@ def _paths(s):
 def arrangement(s):
     t = s['tracks']
     attack = s['category'] in ('Ranged', 'Direct') or s['category'] == 'Debuff'
+    reforge = s['motion'] == 'alloy-reforge'
     events = {
         'charge': [(t[0] + ' begins', (t[0], 0), True), (t[0] + ' peaks', (t[0], 3), True)],
         'release': [(t[1], 'release', True)],
         'impact': [(t[2], 'impact', True)],
-        'block': [('shield catches ' + s['name'].lower(), 'block', True)],
-        'recovery': [(t[3] if attack else t[2] + ' settles', 'recovery', True)],
+        'block': [('plates meet resistance' if reforge else 'shield catches ' + s['name'].lower(), 'block', True)],
+        'recovery': [(t[3] if attack or reforge else t[2] + ' settles', 'recovery', True)],
     }
     if s['category'] == 'Direct':
         events['release'].append((t[1] + ' travel', (t[1], 2), False))

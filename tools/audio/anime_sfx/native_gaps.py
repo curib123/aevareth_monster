@@ -23,6 +23,7 @@ SCORES = {
     'metal-anneal-crack': (311, .043, ('hiss iron', 'hiss plate', 'stone spring', 'iron grit', 'hiss grit', 'iron hiss', 'grit hush')),
     'metal-plate-latch': (197, .054, ('plate spring', 'latch plate', 'plate latch', 'iron stone', 'spring plate', 'latch iron', 'plate grain')),
     'metal-tempered-focus': (420, .075, ('spring grit', 'plate air', 'iron chime', 'plate iron', 'chime grain', 'spring chime', 'plate grit')),
+    'metal-alloy-reforge': (333, .044, ('forge-lock grain', 'forge-quench latch', 'forge-lock forge-quench', 'plate iron', 'iron forge-quench')),
     'glass-sliver-step': (731, .018, ('chip grit', 'air chip', 'chip glass', 'plate chip', 'grit glass')),
     'glass-hairline-trace': (615, .033, ('grain glass', 'air grit', 'chip grain', 'plate glass', 'grain chip', 'chip air', 'glass grit')),
     'glass-mirror-petals': (522, .045, ('glass chip', 'glass chime', 'chime glass', 'plate chip', 'glass air', 'chip chime', 'grit air')),
@@ -43,6 +44,7 @@ SCORES = {
     'tech-grid-shear': (485, .041, ('relay grid', 'grid servo', 'shear latch', 'plate relay', 'relay interlock')),
     'terra-bedrock-stance': (134, .058, ('grit stone', 'stone grain', 'stone thud', 'thud stone', 'grit grain', 'thud grit', 'grain air')),
     'dragonic-scale-temper': (264, .046, ('scale grain', 'scale spring', 'iron scale', 'stone scale', 'scale air', 'scale latch', 'grain scale')),
+    'dragonic-wyrmcoil-judgment': (186, .039, ('scale wyrm-breath', 'wyrm-breath grit', 'wyrm-bite wyrm-breath', 'plate scale', 'hush scale')),
     'mythic-storyweave': (349, .081, ('page chime', 'fiber page', 'chime fiber', 'page wood', 'page chime', 'fiber glass', 'page hush')),
 }
 
@@ -114,6 +116,25 @@ def texture(voice, n, hz, seed):
         sweep = np.linspace(hz * 3.1, hz * .92, n)
         edge = dsp.fm(sweep, 1.76, .62, n) * dsp.ad(n, .0015, .035)
         return edge + foley.knock(n, .016, seed, f=hz * 1.33, decay=.009, gain=.23)
+    if voice == 'wyrm-breath':
+        growl = foley.creak(n, np.linspace(57, 106, n), seed,
+                           formants=(hz * 1.67, hz * 3.61, hz * 8.1), q=2.4, roughness=.54)
+        wind = foley.whoosh(n, 0, seconds * .36, seconds * .89, seed + 1,
+                            f_lo=315, f_hi=1900, q=1.16, flutter=.27, flutter_rate=19)
+        return wind + growl * .42 * dsp.swell(n, .009, seconds * .42, seconds * .90)
+    if voice == 'wyrm-bite':
+        snap = foley.wood_snap(n, 0, seed, f0=hz * 2.7, size=1.17)
+        jaw = foley.thump(n, .009, hz * .82, seed + 1, drop=1.58, decay=.076, harmonics=.62, click=.08)
+        return snap + jaw * .73 + foley.gravel(n, 170, seed + 2, at=.022, until=.10) * .21
+    if voice == 'forge-lock':
+        plates = ((0, .85, .8), (.023, 1.17, .42), (.051, 1.46, .53))
+        return sum(foley.metal(n, at, hz * pitch, seed + index, decay=.058, gain=gain)
+                   for index, (at, pitch, gain) in enumerate(plates))
+    if voice == 'forge-quench':
+        steam = foley.whoosh(n, 0, seconds * .25, seconds * .83, seed,
+                            f_lo=650, f_hi=2800, q=.78, flutter=.12, flutter_rate=27)
+        filings = foley.crumple(n, 360, seed + 1, lo=970, hi=3600, grain=.0017, until=seconds * .7)
+        return steam + filings * .38 * dsp.expdecay(n, .085)
     if voice in ('air', 'hiss', 'hush'):
         lo, hi = {'air': (740, 3950), 'hiss': (880, 3000), 'hush': (290, 1650)}[voice]
         return foley.whoosh(n, 0, seconds * .21, seconds * .8, seed, f_lo=lo, f_hi=hi, q=.74)
@@ -131,7 +152,7 @@ def score(skill_id, seed, arrangement, designed):
         release = phase == 'release'
         settling = phase in ('recovery', 'status-exit')
         length = .19 if charge or settling else .24
-        if release and lead in ('grid', 'undertow'):
+        if release and lead in ('grid', 'undertow', 'wyrm-breath', 'forge-quench'):
             length = cue.length
         n = dsp.samples(length)
         if charge:

@@ -11195,6 +11195,136 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "dragonic-wyrmcoil-judgment",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-wyrmcoil-judgment-charge.wav",
+     "beats": [
+      {
+       "name": "Crescent teeth gather begins",
+       "normalized": 0.03,
+       "seconds": 0.0606
+      },
+      {
+       "name": "Crescent teeth gather peaks",
+       "normalized": 0.2325,
+       "seconds": 0.4697
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-wyrmcoil-judgment-release.wav",
+     "beats": [
+      {
+       "name": "Spectral jaws enclose",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-wyrmcoil-judgment-impact.wav",
+     "beats": [
+      {
+       "name": "Amber horn breaks",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-wyrmcoil-judgment-block.wav",
+     "beats": [
+      {
+       "name": "shield catches wyrmcoil judgment",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-wyrmcoil-judgment-recovery.wav",
+     "beats": [
+      {
+       "name": "Last crown motes fade",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "metal-alloy-reforge",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-alloy-reforge-charge.wav",
+     "beats": [
+      {
+       "name": "Brass seams warm begins",
+       "normalized": 0.03,
+       "seconds": 0.0543
+      },
+      {
+       "name": "Brass seams warm peaks",
+       "normalized": 0.2325,
+       "seconds": 0.4208
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-alloy-reforge-release.wav",
+     "beats": [
+      {
+       "name": "Open plates interlock",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-alloy-reforge-impact.wav",
+     "beats": [
+      {
+       "name": "Warm filings lift",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-alloy-reforge-block.wav",
+     "beats": [
+      {
+       "name": "plates meet resistance",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-alloy-reforge-recovery.wav",
+     "beats": [
+      {
+       "name": "Last pins settle",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }
