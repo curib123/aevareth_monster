@@ -10935,6 +10935,136 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "crystal-geode-eruption",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-geode-eruption-charge.wav",
+     "beats": [
+      {
+       "name": "Pearl chips close begins",
+       "normalized": 0.03,
+       "seconds": 0.0522
+      },
+      {
+       "name": "Pearl chips close peaks",
+       "normalized": 0.2325,
+       "seconds": 0.4046
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-geode-eruption-release.wav",
+     "beats": [
+      {
+       "name": "Amethyst crown rises",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-geode-eruption-impact.wav",
+     "beats": [
+      {
+       "name": "Geode rim fractures",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-geode-eruption-block.wav",
+     "beats": [
+      {
+       "name": "shield catches geode eruption",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-geode-eruption-recovery.wav",
+     "beats": [
+      {
+       "name": "Pearl chips settle",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "glass-shatter-bloom",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-shatter-bloom-charge.wav",
+     "beats": [
+      {
+       "name": "Silver hinges fold begins",
+       "normalized": 0.03,
+       "seconds": 0.0486
+      },
+      {
+       "name": "Silver hinges fold peaks",
+       "normalized": 0.2325,
+       "seconds": 0.3767
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-shatter-bloom-release.wav",
+     "beats": [
+      {
+       "name": "Mirror panes converge",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-shatter-bloom-impact.wav",
+     "beats": [
+      {
+       "name": "Silvered edges shatter",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-shatter-bloom-block.wav",
+     "beats": [
+      {
+       "name": "shield catches shatter bloom",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-shatter-bloom-recovery.wav",
+     "beats": [
+      {
+       "name": "Last glint falls",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }
