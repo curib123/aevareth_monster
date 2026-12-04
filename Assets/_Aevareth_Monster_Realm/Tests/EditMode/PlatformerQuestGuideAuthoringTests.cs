@@ -196,7 +196,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(medallion.enabled || medallion.raycastTarget, Is.False);
             var arrow = (Image)Field(guide, "_arrow");
             Assert.That(arrow.sprite, Is.Not.Null);
-            Assert.That(arrow.enabled || arrow.gameObject.activeSelf, Is.False, "Only the quest marker guides exploration.");
+            Assert.That(arrow.gameObject.activeSelf, Is.True, "The presenter needs an active arrow object to draw its direction.");
+            Assert.That(arrow.enabled, Is.False, "The guide stays hidden until it has a target.");
             Assert.That(arrow.raycastTarget, Is.False);
             Assert.That(Field(guide, "_direction"), Is.SameAs(arrow.rectTransform));
             Assert.That((float)Field(guide, "_spriteForwardDegrees"), Is.EqualTo(-90f));

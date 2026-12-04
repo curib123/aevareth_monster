@@ -18,7 +18,7 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
         [UnityTest]
-        public IEnumerator SavedVerdantShowsOnlyTheShakingQuestSpriteAndHidesWithPause()
+        public IEnumerator SavedVerdantShowsTheObjectiveArrowAndQuestMarkerAndHidesWithPause()
         {
             _keyboard = InputSystem.AddDevice<Keyboard>();
             yield return OpenMap();
@@ -47,15 +47,21 @@ namespace Aevareth.Tests.PlayMode
                 // Stand near the actor without firing its trigger. Actor ranges read the Transform.
                 motor.enabled = false;
                 body.simulated = false;
-                Vector2 stand = point.GuidePosition + Vector2.left * 2f;
+                Vector2 stand = point.GuidePosition + Vector2.left * 4f;
                 body.position = stand;
                 body.transform.position = new Vector3(stand.x, stand.y, body.transform.position.z);
                 yield return WaitFor(() => marker.IsShowing && icon.enabled, "The sprite should appear over the objective actor.");
                 Assert.That(guide.MarkedLocationId, Is.EqualTo(location));
                 Assert.That(presentation.TryGetVisibleBounds(world, location, out Bounds actor), Is.True);
                 Assert.That(Vector2.Distance(marker.Anchor, new Vector2(actor.center.x, actor.max.y)), Is.LessThan(.05f));
-                Assert.That(arrow.isActiveAndEnabled, Is.False);
-                Assert.That(fade.alpha, Is.Zero);
+                yield return WaitFor(() => arrow.isActiveAndEnabled && fade.alpha > 0f,
+                    "The saved arrow should appear below the objective card while travelling.");
+                Assert.That(guide.CurrentAim, Is.EqualTo(PlatformerQuestGuide.Aim.Right));
+                stand = point.GuidePosition + Vector2.right * 4f;
+                body.position = stand;
+                body.transform.position = new Vector3(stand.x, stand.y, body.transform.position.z);
+                yield return WaitFor(() => guide.CurrentAim == PlatformerQuestGuide.Aim.Left,
+                    "Passing the objective should reverse the arrow.");
                 Assert.That(course.GetComponentsInChildren<TextMesh>(true)
                     .Any(text => text.GetComponent<MeshRenderer>().enabled), Is.False);
                 yield return WaitFor(() => Quaternion.Angle(icon.transform.localRotation, Quaternion.identity) > 3f,
@@ -68,9 +74,11 @@ namespace Aevareth.Tests.PlayMode
                 yield return Click(pause);
                 yield return WaitFor(() => course.IsPauseOpen && !marker.IsShowing && !icon.enabled,
                     "Pause must hide the complete marker.");
+                Assert.That(fade.alpha, Is.Zero);
                 yield return PressCollectionKey(Key.Escape);
                 yield return WaitFor(() => !course.IsPauseOpen && marker.IsShowing && icon.enabled,
                     "Returning to the course must restore the same objective guidance.");
+                Assert.That(fade.alpha, Is.Positive);
                 guide.enabled = false;
                 Assert.That(marker.IsShowing || icon.enabled, Is.False, "A disabled guide must clear its marker in the same frame.");
                 marker.Present(true, actor);

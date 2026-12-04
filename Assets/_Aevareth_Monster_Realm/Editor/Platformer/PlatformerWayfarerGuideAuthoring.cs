@@ -197,7 +197,7 @@ namespace Aevareth.Editor
             });
             changed |= Edit(fade, () => { fade.alpha = 0f; fade.interactable = false; fade.blocksRaycasts = false; });
             changed |= Edit(medallion, () => { medallion.enabled = false; medallion.raycastTarget = false; });
-            changed |= Edit(arrow.gameObject, () => { arrow.gameObject.layer = parent.gameObject.layer; arrow.gameObject.SetActive(false); });
+            changed |= Edit(arrow.gameObject, () => { arrow.gameObject.layer = parent.gameObject.layer; arrow.gameObject.SetActive(true); });
             changed |= Edit(arrow, () =>
             {
                 arrow.sprite = arrowSprite; arrow.preserveAspect = true; arrow.raycastTarget = false; arrow.enabled = false;
