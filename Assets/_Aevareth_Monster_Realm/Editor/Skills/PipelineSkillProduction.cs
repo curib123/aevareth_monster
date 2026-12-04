@@ -21,7 +21,7 @@ namespace Aevareth.Editor
     /// recompile) registers the presentation. Existing prefabs are never
     /// rebuilt; Inspector tuning stays designer-owned. See docs/skill-production-pipeline.md.
     /// </summary>
-    public static class PipelineSkillProduction
+    public static partial class PipelineSkillProduction
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         public const string SpecPath = Root + "Data/Adventure/Skills/Pipeline/skill-production-specs.json";
@@ -39,8 +39,9 @@ namespace Aevareth.Editor
             public bool persistent, conditionIndicator;
             public float[] accent, edge, core;
             public string atlas, icon, smallIcon, audioPrefix, prefab, artSource;
-            public bool UsesTargetFormation => motion is "ground-crown" or "mirror-bloom" or "grid-shear" or "undertow-collapse"
-                or "wyrmcoil" or "alloy-reforge" or "heartwood-cadence" or "clearvault-ward";
+            public bool UsesLargeFormation => motion != null && LargeFormations.ContainsKey(motion);
+            public bool UsesTargetFormation => UsesLargeFormation || motion is "ground-crown" or "mirror-bloom" or "grid-shear"
+                or "undertow-collapse" or "wyrmcoil" or "alloy-reforge" or "heartwood-cadence" or "clearvault-ward";
             public Color Accent => Rgba(accent);
             public Color Edge => Rgba(edge);
             public Color Core => Rgba(core);
@@ -306,6 +307,7 @@ namespace Aevareth.Editor
                         else if (spec.motion == "undertow-collapse") UndertowScore(spec, root, score, frames);
                         else if (spec.motion == "wyrmcoil") WyrmcoilScore(spec, root, score, frames);
                         else if (spec.motion == "heartwood-cadence") HeartwoodCadenceScore(spec, root, score, frames);
+                        else if (spec.UsesLargeFormation) LargeFormationScore(spec, root, score, frames);
                         else if (spec.UsesTargetFormation) TargetFormationScore(spec, root, score, frames);
                         else RangedScore(spec, root, score, frames);
                         break;

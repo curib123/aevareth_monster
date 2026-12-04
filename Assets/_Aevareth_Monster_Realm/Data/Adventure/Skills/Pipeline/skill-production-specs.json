@@ -7163,6 +7163,553 @@
    "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-clearvault-ward-",
    "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/glass-clearvault-ward.prefab",
    "artSource": "tools/artwork/sources/clearvault-ward"
+  },
+  {
+   "productionId": "electric-thunderhead-verdict",
+   "prototypeId": "proto-electric-thunderhead-verdict",
+   "name": "Thunderhead Verdict",
+   "element": "Electric",
+   "category": "Ranged",
+   "motion": "thunderhead-verdict",
+   "duration": 2.06,
+   "preparation": 0.05339805825242718,
+   "release": 0.24757281553398058,
+   "contact": 0.5679611650485437,
+   "recovery": 0.8009708737864077,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Static forks gather",
+    "Cloud locks and strikes",
+    "Thunder fractures",
+    "Last arcs fade"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": true,
+   "accent": [
+    1,
+    0.86,
+    0.22
+   ],
+   "edge": [
+    0.2,
+    0.12,
+    0.02,
+    0.5
+   ],
+   "core": [
+    1,
+    1,
+    0.75,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/ThunderheadVerdict/thunderhead-verdict-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_electric-thunderhead-verdict.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_electric-thunderhead-verdict-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-thunderhead-verdict-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/electric-thunderhead-verdict.prefab",
+   "artSource": "tools/artwork/sources/thunderhead-verdict"
+  },
+  {
+   "productionId": "air-hurricane-eye",
+   "prototypeId": "proto-air-hurricane-eye",
+   "name": "Hurricane Eye",
+   "element": "Air",
+   "category": "Ranged",
+   "motion": "hurricane-eye",
+   "duration": 2.26,
+   "preparation": 0.057522123893805316,
+   "release": 0.23008849557522126,
+   "contact": 0.5796460176991152,
+   "recovery": 0.8185840707964603,
+   "hits": 1,
+   "delivery": "Area",
+   "tracks": [
+    "Crosswind gathers",
+    "Storm bands enclose",
+    "The eye contracts",
+    "Crosswind recedes"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.62,
+    0.9,
+    0.96
+   ],
+   "edge": [
+    0.1,
+    0.2,
+    0.3,
+    0.45
+   ],
+   "core": [
+    0.94,
+    1,
+    1,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/HurricaneEye/hurricane-eye-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_air-hurricane-eye.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_air-hurricane-eye-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-hurricane-eye-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/air-hurricane-eye.prefab",
+   "artSource": "tools/artwork/sources/hurricane-eye"
+  },
+  {
+   "productionId": "air-spirewind-tornado",
+   "prototypeId": "proto-air-spirewind-tornado",
+   "name": "Spirewind Tornado",
+   "element": "Air",
+   "category": "Ranged",
+   "motion": "spirewind-tornado",
+   "duration": 2.28,
+   "preparation": 0.048245614035087724,
+   "release": 0.2192982456140351,
+   "contact": 0.46052631578947373,
+   "recovery": 0.8421052631578948,
+   "hits": 3,
+   "delivery": "MultiHit",
+   "tracks": [
+    "Dust lifts",
+    "The funnel climbs",
+    "Three crosswinds strike",
+    "Funnel unwinds"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.62,
+    0.9,
+    0.96
+   ],
+   "edge": [
+    0.1,
+    0.2,
+    0.3,
+    0.45
+   ],
+   "core": [
+    0.94,
+    1,
+    1,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/SpirewindTornado/spirewind-tornado-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_air-spirewind-tornado.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_air-spirewind-tornado-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-spirewind-tornado-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/air-spirewind-tornado.prefab",
+   "artSource": "tools/artwork/sources/spirewind-tornado",
+   "strikeMarkers": [
+    0.46052631578947373,
+    0.5877192982456141,
+    0.7280701754385965
+   ]
+  },
+  {
+   "productionId": "fire-molten-fault",
+   "prototypeId": "proto-fire-molten-fault",
+   "name": "Molten Fault",
+   "element": "Fire",
+   "category": "Ranged",
+   "motion": "molten-fault",
+   "duration": 2.12,
+   "preparation": 0.04716981132075472,
+   "release": 0.25,
+   "contact": 0.5566037735849056,
+   "recovery": 0.8113207547169811,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Stone warms",
+    "Magma widens the fault",
+    "Hot crust snaps",
+    "Embers cool"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    1,
+    0.52,
+    0.14
+   ],
+   "edge": [
+    0.22,
+    0.05,
+    0.02,
+    0.55
+   ],
+   "core": [
+    1,
+    0.92,
+    0.58,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/MoltenFault/molten-fault-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_fire-molten-fault.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_fire-molten-fault-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-molten-fault-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/fire-molten-fault.prefab",
+   "artSource": "tools/artwork/sources/molten-fault"
+  },
+  {
+   "productionId": "dark-gravewake-phantom",
+   "prototypeId": "proto-dark-gravewake-phantom",
+   "name": "Gravewake Phantom",
+   "element": "Dark",
+   "category": "Ranged",
+   "motion": "gravewake-phantom",
+   "duration": 2.29,
+   "preparation": 0.056768558951965066,
+   "release": 0.23580786026200876,
+   "contact": 0.5851528384279476,
+   "recovery": 0.8209606986899562,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Motes breathe",
+    "The phantom unfolds",
+    "Wraith arms close",
+    "Violet wisps vanish"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.56,
+    0.36,
+    0.86
+   ],
+   "edge": [
+    0.06,
+    0.02,
+    0.12,
+    0.6
+   ],
+   "core": [
+    0.86,
+    0.76,
+    1,
+    0.55
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/GravewakePhantom/gravewake-phantom-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dark-gravewake-phantom.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dark-gravewake-phantom-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-gravewake-phantom-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/dark-gravewake-phantom.prefab",
+   "artSource": "tools/artwork/sources/gravewake-phantom"
+  },
+  {
+   "productionId": "water-breakwater-tsunami",
+   "prototypeId": "proto-water-breakwater-tsunami",
+   "name": "Breakwater Tsunami",
+   "element": "Water",
+   "category": "Ranged",
+   "motion": "breakwater-tsunami",
+   "duration": 2.2,
+   "preparation": 0.054545454545454536,
+   "release": 0.2318181818181818,
+   "contact": 0.5772727272727273,
+   "recovery": 0.8181818181818181,
+   "hits": 1,
+   "delivery": "Area",
+   "tracks": [
+    "Crosscurrent coils",
+    "The breaker rises",
+    "The crest folds",
+    "Sea foam drains"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": true,
+   "accent": [
+    0.22,
+    0.66,
+    0.96
+   ],
+   "edge": [
+    0.03,
+    0.12,
+    0.26,
+    0.5
+   ],
+   "core": [
+    0.82,
+    0.96,
+    1,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/BreakwaterTsunami/breakwater-tsunami-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-breakwater-tsunami.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-breakwater-tsunami-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-breakwater-tsunami-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/water-breakwater-tsunami.prefab",
+   "artSource": "tools/artwork/sources/breakwater-tsunami"
+  },
+  {
+   "productionId": "ice-iceberg-rise",
+   "prototypeId": "proto-ice-iceberg-rise",
+   "name": "Iceberg Rise",
+   "element": "Ice",
+   "category": "Ranged",
+   "motion": "iceberg-rise",
+   "duration": 2.17,
+   "preparation": 0.04608294930875576,
+   "release": 0.2350230414746544,
+   "contact": 0.5622119815668203,
+   "recovery": 0.8294930875576038,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Frost scales turn",
+    "Deep ice heaves",
+    "The shelf splits",
+    "Blue shards fall"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.62,
+    0.88,
+    1
+   ],
+   "edge": [
+    0.06,
+    0.14,
+    0.28,
+    0.5
+   ],
+   "core": [
+    0.92,
+    0.98,
+    1,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/IcebergRise/iceberg-rise-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-iceberg-rise.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-iceberg-rise-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-iceberg-rise-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/ice-iceberg-rise.prefab",
+   "artSource": "tools/artwork/sources/iceberg-rise"
+  },
+  {
+   "productionId": "ice-whitecrag-avalanche",
+   "prototypeId": "proto-ice-whitecrag-avalanche",
+   "name": "Whitecrag Avalanche",
+   "element": "Ice",
+   "category": "Ranged",
+   "motion": "whitecrag-avalanche",
+   "duration": 2.28,
+   "preparation": 0.052631578947368425,
+   "release": 0.23245614035087722,
+   "contact": 0.46929824561403516,
+   "recovery": 0.8508771929824562,
+   "hits": 2,
+   "delivery": "MultiHit",
+   "tracks": [
+    "Snow gathers",
+    "White shelves slump",
+    "Two snow banks break",
+    "Powder settles"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.62,
+    0.88,
+    1
+   ],
+   "edge": [
+    0.06,
+    0.14,
+    0.28,
+    0.5
+   ],
+   "core": [
+    0.92,
+    0.98,
+    1,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/WhitecragAvalanche/whitecrag-avalanche-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-whitecrag-avalanche.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-whitecrag-avalanche-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-whitecrag-avalanche-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/ice-whitecrag-avalanche.prefab",
+   "artSource": "tools/artwork/sources/whitecrag-avalanche",
+   "strikeMarkers": [
+    0.46929824561403516,
+    0.6885964912280702
+   ]
+  },
+  {
+   "productionId": "ice-needlestorm-rain",
+   "prototypeId": "proto-ice-needlestorm-rain",
+   "name": "Needlestorm Rain",
+   "element": "Ice",
+   "category": "Ranged",
+   "motion": "needlestorm-rain",
+   "duration": 2.48,
+   "preparation": 0.04435483870967742,
+   "release": 0.217741935483871,
+   "contact": 0.4596774193548387,
+   "recovery": 0.8588709677419355,
+   "hits": 4,
+   "delivery": "MultiHit",
+   "tracks": [
+    "Icicles glitter",
+    "Four cold bands develop",
+    "Needles hit in sequence",
+    "Frost needles break"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.62,
+    0.88,
+    1
+   ],
+   "edge": [
+    0.06,
+    0.14,
+    0.28,
+    0.5
+   ],
+   "core": [
+    0.92,
+    0.98,
+    1,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/NeedlestormRain/needlestorm-rain-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-needlestorm-rain.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-needlestorm-rain-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-needlestorm-rain-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/ice-needlestorm-rain.prefab",
+   "artSource": "tools/artwork/sources/needlestorm-rain",
+   "strikeMarkers": [
+    0.4596774193548387,
+    0.5604838709677419,
+    0.6612903225806451,
+    0.7620967741935484
+   ],
+   "finalFrameAlphaGain": 2
+  },
+  {
+   "productionId": "mythic-meteor-crown",
+   "prototypeId": "proto-mythic-meteor-crown",
+   "name": "Meteor Crown",
+   "element": "Mythic",
+   "category": "Ranged",
+   "motion": "meteor-crown",
+   "duration": 2.4,
+   "preparation": 0.05,
+   "release": 0.22083333333333335,
+   "contact": 0.5833333333333334,
+   "recovery": 0.8208333333333333,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Stardust aligns",
+    "The meteor descends",
+    "The crown fractures",
+    "Star ash falls"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.92,
+    0.69,
+    0.78
+   ],
+   "edge": [
+    0.17,
+    0.25,
+    0.28,
+    0.45
+   ],
+   "core": [
+    0.36,
+    0.8,
+    0.76,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/MeteorCrown/meteor-crown-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_mythic-meteor-crown.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_mythic-meteor-crown-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-meteor-crown-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/mythic-meteor-crown.prefab",
+   "artSource": "tools/artwork/sources/meteor-crown",
+   "finalFrameAlphaGain": 1.5
   }
  ]
 }

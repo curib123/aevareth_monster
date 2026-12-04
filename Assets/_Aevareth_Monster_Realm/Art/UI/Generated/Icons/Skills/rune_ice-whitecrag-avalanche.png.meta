@@ -1,0 +1,429 @@
+fileFormatVersion: 2
+guid: 7bda36da9b02e484c8a8d66f75c06cf7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7031109002516000583
+    second: rune_ice-whitecrag-avalanche_0
+  - first:
+      213: -3889104305202232137
+    second: rune_ice-whitecrag-avalanche_1
+  - first:
+      213: 1238136289716161324
+    second: rune_ice-whitecrag-avalanche_2
+  - first:
+      213: -2470717576425990815
+    second: rune_ice-whitecrag-avalanche_3
+  - first:
+      213: 6067392543272718175
+    second: rune_ice-whitecrag-avalanche_4
+  - first:
+      213: 1397725804981516407
+    second: rune_ice-whitecrag-avalanche_5
+  - first:
+      213: 4515307132871155193
+    second: rune_ice-whitecrag-avalanche_6
+  - first:
+      213: 8851969444039740304
+    second: rune_ice-whitecrag-avalanche_7
+  - first:
+      213: 6673866000187293459
+    second: rune_ice-whitecrag-avalanche_8
+  - first:
+      213: 7411537410971708626
+    second: rune_ice-whitecrag-avalanche_9
+  - first:
+      213: 3618147269376856662
+    second: rune_ice-whitecrag-avalanche_10
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rune_ice-whitecrag-avalanche_0
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 478
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b09bf75d9b7c6e90800000000000000
+      internalID: -7031109002516000583
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_ice-whitecrag-avalanche_1
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 478
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b48af16d30270ac0800000000000000
+      internalID: -3889104305202232137
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_ice-whitecrag-avalanche_2
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 479
+        width: 21
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2b4d04456ebe2110800000000000000
+      internalID: 1238136289716161324
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_ice-whitecrag-avalanche_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 6
+        width: 496
+        height: 472
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16590d4647f36bdd0800000000000000
+      internalID: -2470717576425990815
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_ice-whitecrag-avalanche_4
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 393
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5fcf962f55b33450800000000000000
+      internalID: 6067392543272718175
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_ice-whitecrag-avalanche_5
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 400
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 778f153d638b56310800000000000000
+      internalID: 1397725804981516407
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_ice-whitecrag-avalanche_6
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 386
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fd929a0ae799ae30800000000000000
+      internalID: 4515307132871155193
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_ice-whitecrag-avalanche_7
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 363
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09bc9924f4388da70800000000000000
+      internalID: 8851969444039740304
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_ice-whitecrag-avalanche_8
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 97
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31f78bb74c55e9c50800000000000000
+      internalID: 6673866000187293459
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_ice-whitecrag-avalanche_9
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 19
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dcac7cd1021bd660800000000000000
+      internalID: 7411537410971708626
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_ice-whitecrag-avalanche_10
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 8
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 652d14095cd363230800000000000000
+      internalID: 3618147269376856662
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rune_ice-whitecrag-avalanche_0: -7031109002516000583
+      rune_ice-whitecrag-avalanche_1: -3889104305202232137
+      rune_ice-whitecrag-avalanche_10: 3618147269376856662
+      rune_ice-whitecrag-avalanche_2: 1238136289716161324
+      rune_ice-whitecrag-avalanche_3: -2470717576425990815
+      rune_ice-whitecrag-avalanche_4: 6067392543272718175
+      rune_ice-whitecrag-avalanche_5: 1397725804981516407
+      rune_ice-whitecrag-avalanche_6: 4515307132871155193
+      rune_ice-whitecrag-avalanche_7: 8851969444039740304
+      rune_ice-whitecrag-avalanche_8: 6673866000187293459
+      rune_ice-whitecrag-avalanche_9: 7411537410971708626
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

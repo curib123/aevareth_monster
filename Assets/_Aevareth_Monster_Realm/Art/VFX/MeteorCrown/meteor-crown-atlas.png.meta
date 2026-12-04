@@ -1,0 +1,718 @@
+fileFormatVersion: 2
+guid: c93a8c8c9477d7b44bb513996878b4b6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6211765701420996007
+    second: meteor-crown-atlas_0
+  - first:
+      213: 688108320152494065
+    second: meteor-crown-atlas_1
+  - first:
+      213: 4714375809766975639
+    second: meteor-crown-atlas_2
+  - first:
+      213: -2879261718927377099
+    second: meteor-crown-atlas_3
+  - first:
+      213: 2126413838666334222
+    second: meteor-crown-atlas_4
+  - first:
+      213: 7337013034570730377
+    second: meteor-crown-atlas_5
+  - first:
+      213: 7748229246524776265
+    second: meteor-crown-atlas_6
+  - first:
+      213: 7229394496621262823
+    second: meteor-crown-atlas_7
+  - first:
+      213: 186709048913683005
+    second: meteor-crown-atlas_8
+  - first:
+      213: -8931204061997302496
+    second: meteor-crown-atlas_9
+  - first:
+      213: 932364000702670414
+    second: meteor-crown-atlas_10
+  - first:
+      213: -763346814634310213
+    second: meteor-crown-atlas_11
+  - first:
+      213: -2281918460305112324
+    second: meteor-crown-atlas_12
+  - first:
+      213: 7774779854242808296
+    second: meteor-crown-atlas_13
+  - first:
+      213: 6595097992158494884
+    second: meteor-crown-atlas_14
+  - first:
+      213: 4132335272818435195
+    second: meteor-crown-atlas_15
+  - first:
+      213: 6106082169425476109
+    second: meteor-crown-atlas_16
+  - first:
+      213: -6693660844981211833
+    second: meteor-crown-atlas_17
+  - first:
+      213: 4082552711076142598
+    second: meteor-crown-atlas_18
+  - first:
+      213: 5414114823677460136
+    second: meteor-crown-atlas_19
+  - first:
+      213: -7286953882376010940
+    second: meteor-crown-atlas_20
+  - first:
+      213: 1764781114242995060
+    second: meteor-crown-atlas_21
+  - first:
+      213: -4756492502895618961
+    second: meteor-crown-atlas_22
+  - first:
+      213: 2497646840689840657
+    second: meteor-crown-atlas_23
+  - first:
+      213: 922455506255244091
+    second: meteor-crown-atlas_24
+  - first:
+      213: -2097520450590373183
+    second: meteor-crown-atlas_25
+  - first:
+      213: 3761470846354343025
+    second: meteor-crown-atlas_26
+  - first:
+      213: 6524442322151398035
+    second: meteor-crown-atlas_27
+  - first:
+      213: -5167356086245024762
+    second: meteor-crown-atlas_28
+  - first:
+      213: 3528371667263218038
+    second: meteor-crown-atlas_29
+  - first:
+      213: -3983063127605441731
+    second: meteor-crown-atlas_30
+  - first:
+      213: 384694757603860731
+    second: meteor-crown-atlas_31
+  - first:
+      213: -1497459056640319715
+    second: meteor-crown-atlas_32
+  - first:
+      213: -986812799265727740
+    second: meteor-crown-atlas_33
+  - first:
+      213: -697886078435364060
+    second: meteor-crown-atlas_34
+  - first:
+      213: 3148627030267316462
+    second: meteor-crown-atlas_35
+  - first:
+      213: 2756061388061793962
+    second: meteor-crown-atlas_36
+  - first:
+      213: -2329756320433980616
+    second: meteor-crown-atlas_37
+  - first:
+      213: 204096591045178083
+    second: meteor-crown-atlas_38
+  - first:
+      213: 4507772025646427718
+    second: meteor-crown-atlas_39
+  - first:
+      213: 2674576118643801670
+    second: meteor-crown-atlas_40
+  - first:
+      213: -3948542909834296055
+    second: meteor-crown-atlas_41
+  - first:
+      213: 7993846118431153972
+    second: meteor-crown-atlas_42
+  - first:
+      213: 584386827316751405
+    second: meteor-crown-atlas_43
+  - first:
+      213: -1459546751749315395
+    second: meteor-crown-atlas_44
+  - first:
+      213: 6055297802098731578
+    second: meteor-crown-atlas_45
+  - first:
+      213: 2666400531875891770
+    second: meteor-crown-atlas_46
+  - first:
+      213: 3121656281919819375
+    second: meteor-crown-atlas_47
+  - first:
+      213: 3347187930630072391
+    second: meteor-crown-atlas_48
+  - first:
+      213: -6605529932346254078
+    second: meteor-crown-atlas_49
+  - first:
+      213: -2055201374994360776
+    second: meteor-crown-atlas_50
+  - first:
+      213: 8854612206490184329
+    second: meteor-crown-atlas_51
+  - first:
+      213: -5243203070979278971
+    second: meteor-crown-atlas_52
+  - first:
+      213: -8748470012853762204
+    second: meteor-crown-atlas_53
+  - first:
+      213: -7033276961120667638
+    second: meteor-crown-atlas_54
+  - first:
+      213: -7116379665377895101
+    second: meteor-crown-atlas_55
+  - first:
+      213: -652577680966963289
+    second: meteor-crown-atlas_56
+  - first:
+      213: 6643330559108508955
+    second: meteor-crown-atlas_57
+  - first:
+      213: -7565571609805769962
+    second: meteor-crown-atlas_58
+  - first:
+      213: -8141768151200698311
+    second: meteor-crown-atlas_59
+  - first:
+      213: -682727334942012924
+    second: meteor-crown-atlas_60
+  - first:
+      213: 670436725628951499
+    second: meteor-crown-atlas_61
+  - first:
+      213: -3882199870349623184
+    second: meteor-crown-atlas_62
+  - first:
+      213: 4426660624126980925
+    second: meteor-crown-atlas_63
+  - first:
+      213: -981645139162764043
+    second: meteor-crown-atlas_64
+  - first:
+      213: 6736183453797727114
+    second: meteor-crown-atlas_65
+  - first:
+      213: 408894873730136017
+    second: meteor-crown-atlas_66
+  - first:
+      213: 1807287556175805503
+    second: meteor-crown-atlas_67
+  - first:
+      213: -8248847414692682486
+    second: meteor-crown-atlas_68
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: meteor-crown-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7889b73814b9a3343a332910549366be
+      internalID: -1924817928
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteor-crown-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 706f7f7bb5760194a97df6ddf9e12e24
+      internalID: 1048105165
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteor-crown-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe80f6c8f604cff44956ea090799f547
+      internalID: -1283539880
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteor-crown-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc9ff3e40306dc149a5219433d4b2446
+      internalID: -1562260875
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteor-crown-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 680b39234a3af1c4297a08426221f1d6
+      internalID: 320285974
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteor-crown-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52ea5409695522d4799adf0eb205269c
+      internalID: -668001849
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteor-crown-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68a81ee4e731757489c3b3b82ad8304e
+      internalID: -1605504278
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteor-crown-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d07a90ea20460b4cac755e55035eca6
+      internalID: -617577865
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteor-crown-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71d8ead27e80a304099aeb07cd7494e3
+      internalID: -1710263808
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteor-crown-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b25cfe5658692244b3e572b1a274c38
+      internalID: 2026999995
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteor-crown-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 575bd1608899e43428bf944001e7c354
+      internalID: -1888499989
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteor-crown-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f12014ad0dcc7f468244e10b3ccb2d1
+      internalID: -30415088
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteor-crown-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 677a29aedacf55d4aa17aa7d9f843019
+      internalID: -1123046400
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteor-crown-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d70a58fda7797f245b316629dc18e408
+      internalID: 2146927623
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteor-crown-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4806fa07003a004f95329605ec3a79c
+      internalID: 1188765795
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meteor-crown-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f6c2476a32ca2b40ae9e6f446d9b4ff
+      internalID: -1031615266
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: ed2464762d015504d9b959dcd61b66e6
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      meteor-crown-00: -1924817928
+      meteor-crown-01: 1048105165
+      meteor-crown-02: -1283539880
+      meteor-crown-03: -1562260875
+      meteor-crown-04: 320285974
+      meteor-crown-05: -668001849
+      meteor-crown-06: -1605504278
+      meteor-crown-07: -617577865
+      meteor-crown-08: -1710263808
+      meteor-crown-09: 2026999995
+      meteor-crown-10: -1888499989
+      meteor-crown-11: -30415088
+      meteor-crown-12: -1123046400
+      meteor-crown-13: 2146927623
+      meteor-crown-14: 1188765795
+      meteor-crown-15: -1031615266
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

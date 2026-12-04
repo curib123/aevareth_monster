@@ -148,6 +148,45 @@ namespace Aevareth.Tests.EditMode
             Assert.That(finisher, Is.InRange(plain * 1.3, plain * 1.6));
         }
 
+        [TestCase("water-breakwater-tsunami", "air-hurricane-eye", ElementalCondition.Soaked, 2)]
+        [TestCase("fire-flarecaster-salvo", "fire-molten-fault", ElementalCondition.Burn, 0)]
+        public void LargeFormationsCanSpendTheirElementalSetup(string setupId, string payoffId, ElementalCondition condition, int conditionHits)
+        {
+            var setup = Production(setupId);
+            var payoff = Production(payoffId);
+            var reply = Production("grass-leaf-dart");
+            var battle = Lab(new[] { setup, payoff }, reply);
+            Use(battle, 0);
+            Assert.That(battle.EnemyCondition, Is.EqualTo(condition));
+            Assert.That(battle.EnemyConditionHits, Is.EqualTo(conditionHits));
+            int amplified = Use(battle, 1);
+            Assert.That(battle.LastPlayerCombo, Is.True);
+            Assert.That(battle.EnemyCondition, Is.EqualTo(ElementalCondition.None));
+            Assert.That(battle.LastPlayerHits, Is.EqualTo(1));
+            Assert.That(battle.GetSkillUses(1), Is.EqualTo(payoff.MaxUses - 1));
+            Assert.That(amplified, Is.GreaterThan(Use(Lab(new[] { payoff }, reply), 0)));
+        }
+
+        [Test] public void ThunderheadHitsOnceAndAppliesShock()
+        {
+            var thunder = Production("electric-thunderhead-verdict");
+            var battle = Lab(new[] { thunder }, Production("grass-leaf-dart"));
+            Assert.That(Use(battle, 0), Is.Positive);
+            Assert.That(battle.LastPlayerHits, Is.EqualTo(1));
+            Assert.That(battle.EnemyCondition, Is.EqualTo(ElementalCondition.Shock));
+            Assert.That(battle.EnemyConditionTurns, Is.EqualTo(1));
+        }
+
+        [Test] public void GravewakeTakesOneExtraUseFromTheOpponentsMove()
+        {
+            var phantom = Production("dark-gravewake-phantom");
+            var reply = Production("grass-leaf-dart");
+            var battle = Lab(new[] { phantom }, reply);
+            Assert.That(Use(battle, 0), Is.Positive);
+            Assert.That(battle.LastPlayerDisrupted, Is.EqualTo(1));
+            StringAssert.Contains((reply.MaxUses - 2) + "/", battle.EnemyIntent);
+        }
+
         [TestCase("fire-flarecaster-salvo", "air-emberwake-gale", ElementalCondition.Burn, true)]
         [TestCase("fire-flarecaster-salvo", "fire-pyreclaw-swipe", ElementalCondition.Burn, false)]
         [TestCase("electric-chainspark-lash", "electric-voltstride-knee", ElementalCondition.Shock, true)]

@@ -1,0 +1,12 @@
+Built-in ImageGen. Both supplied as original transparent PNGs.
+
+Atlas
+Original hand-painted high-quality production game sprite atlas for a 2D anime-fantasy monster RPG with slightly angled perspective. Exactly 4 columns by 4 rows, 16 independent complete alpha-transparent square tiles, no missing or merged cells. Leave at least 20px empty clearance on all four sides of every tile. Consistent composition and lighting, coordinate stable object pivots within each row, target formation row bases share a low baseline when grounded and do not draw the terrain. All 16 tile centers exactly at 12.5/37.5/62.5/87.5 percent both axes. Each listed row has four visibly consecutive poses from left to right. Transparent inside gaps and between cells. No text, lettering, underlying character, monster, background, line grid, shadow rectangle, checkerboard, margins painted as solid panel, square bounds haze, progress labels, or heavy uniform glow. Absolutely isolated skill sprite effects only. Use the whole tile for the main art while leaving clear padding.
+Elemental visual: A directional pile of actual tumbling white snow masses and blue-grey rocky ice slabs falling diagonally from left-top toward a target-local lower platform; two distinct rolling lobes, visible rough layers and minute brown stones. Long slanted triangular motion, snow even in shadow. Limited soft powder, visible negative space around the tumbling feet.
+Row 1 small caster charge: Small windblown snow grains collect around a sharp pebble.
+Row 2 around the recipient: Stepped shelf of snow breaks into a rough sloped lobe, tumbling chunks separate downward.
+Row 3 continuous formation develops: A second broader jagged snow front overtakes the first with visible gaps between falling slabs, then both flatten.
+Row 4 sparse recovery: A few discrete peeling flakes and dark pebbles settle low.
+
+Rune
+Original single circular painted fantasy RPG UI skill rune icon, full transparent square canvas, one complete disk, crisp hand painted gold etched narrow rim edged in dark bronze, refined low-gloss enamel. Very readable at 32 pixels. One simple boldly recognizable central magical symbol, generous separate clean outline. No text, glyph letters, full character, glow outside circle, extra objects around icon or backing panel. Disk centered, diameter 80% of square. Central motif and palette match this idea: a slanted arc of two chunky snow slabs rolling down over a tiny blue-grey stone.

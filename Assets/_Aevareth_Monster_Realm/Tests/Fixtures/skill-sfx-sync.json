@@ -11497,6 +11497,716 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "electric-thunderhead-verdict",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-thunderhead-verdict-charge.wav",
+     "beats": [
+      {
+       "name": "Static forks gather begins",
+       "normalized": 0.053398,
+       "seconds": 0.11
+      },
+      {
+       "name": "Static forks gather peaks",
+       "normalized": 0.199029,
+       "seconds": 0.41
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-thunderhead-verdict-release.wav",
+     "beats": [
+      {
+       "name": "Cloud locks and strikes",
+       "normalized": 0.247573,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-thunderhead-verdict-impact.wav",
+     "beats": [
+      {
+       "name": "Thunder fractures",
+       "normalized": 0.567961,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-thunderhead-verdict-block.wav",
+     "beats": [
+      {
+       "name": "shield catches thunderhead verdict",
+       "normalized": 0.567961,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-thunderhead-verdict-recovery.wav",
+     "beats": [
+      {
+       "name": "Last arcs fade",
+       "normalized": 0.800971,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "air-hurricane-eye",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-hurricane-eye-charge.wav",
+     "beats": [
+      {
+       "name": "Crosswind gathers begins",
+       "normalized": 0.057522,
+       "seconds": 0.13
+      },
+      {
+       "name": "Crosswind gathers peaks",
+       "normalized": 0.186947,
+       "seconds": 0.4225
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-hurricane-eye-release.wav",
+     "beats": [
+      {
+       "name": "Storm bands enclose",
+       "normalized": 0.230089,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-hurricane-eye-impact.wav",
+     "beats": [
+      {
+       "name": "The eye contracts",
+       "normalized": 0.579646,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-hurricane-eye-block.wav",
+     "beats": [
+      {
+       "name": "shield catches hurricane eye",
+       "normalized": 0.579646,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-hurricane-eye-recovery.wav",
+     "beats": [
+      {
+       "name": "Crosswind recedes",
+       "normalized": 0.818584,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "air-spirewind-tornado",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-spirewind-tornado-charge.wav",
+     "beats": [
+      {
+       "name": "Dust lifts begins",
+       "normalized": 0.048246,
+       "seconds": 0.11
+      },
+      {
+       "name": "Dust lifts peaks",
+       "normalized": 0.176535,
+       "seconds": 0.4025
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-spirewind-tornado-release.wav",
+     "beats": [
+      {
+       "name": "The funnel climbs",
+       "normalized": 0.219298,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-spirewind-tornado-impact.wav",
+     "beats": [
+      {
+       "name": "Three crosswinds strike",
+       "normalized": 0.460526,
+       "seconds": 0.0
+      },
+      {
+       "name": "Three crosswinds strike hit 2",
+       "normalized": 0.587719,
+       "seconds": 0.355
+      },
+      {
+       "name": "Three crosswinds strike hit 3",
+       "normalized": 0.72807,
+       "seconds": 0.675
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-spirewind-tornado-block.wav",
+     "beats": [
+      {
+       "name": "shield catches spirewind tornado",
+       "normalized": 0.460526,
+       "seconds": 0.0
+      },
+      {
+       "name": "shield catches spirewind tornado hit 2",
+       "normalized": 0.587719,
+       "seconds": 0.355
+      },
+      {
+       "name": "shield catches spirewind tornado hit 3",
+       "normalized": 0.72807,
+       "seconds": 0.675
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-spirewind-tornado-recovery.wav",
+     "beats": [
+      {
+       "name": "Funnel unwinds",
+       "normalized": 0.842105,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "fire-molten-fault",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-molten-fault-charge.wav",
+     "beats": [
+      {
+       "name": "Stone warms begins",
+       "normalized": 0.04717,
+       "seconds": 0.1
+      },
+      {
+       "name": "Stone warms peaks",
+       "normalized": 0.199292,
+       "seconds": 0.4225
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-molten-fault-release.wav",
+     "beats": [
+      {
+       "name": "Magma widens the fault",
+       "normalized": 0.25,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-molten-fault-impact.wav",
+     "beats": [
+      {
+       "name": "Hot crust snaps",
+       "normalized": 0.556604,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-molten-fault-block.wav",
+     "beats": [
+      {
+       "name": "shield catches molten fault",
+       "normalized": 0.556604,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-molten-fault-recovery.wav",
+     "beats": [
+      {
+       "name": "Embers cool",
+       "normalized": 0.811321,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "dark-gravewake-phantom",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-gravewake-phantom-charge.wav",
+     "beats": [
+      {
+       "name": "Motes breathe begins",
+       "normalized": 0.056769,
+       "seconds": 0.13
+      },
+      {
+       "name": "Motes breathe peaks",
+       "normalized": 0.191048,
+       "seconds": 0.4375
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-gravewake-phantom-release.wav",
+     "beats": [
+      {
+       "name": "The phantom unfolds",
+       "normalized": 0.235808,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-gravewake-phantom-impact.wav",
+     "beats": [
+      {
+       "name": "Wraith arms close",
+       "normalized": 0.585153,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-gravewake-phantom-block.wav",
+     "beats": [
+      {
+       "name": "shield catches gravewake phantom",
+       "normalized": 0.585153,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-gravewake-phantom-recovery.wav",
+     "beats": [
+      {
+       "name": "Violet wisps vanish",
+       "normalized": 0.820961,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "water-breakwater-tsunami",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-breakwater-tsunami-charge.wav",
+     "beats": [
+      {
+       "name": "Crosscurrent coils begins",
+       "normalized": 0.054545,
+       "seconds": 0.12
+      },
+      {
+       "name": "Crosscurrent coils peaks",
+       "normalized": 0.1875,
+       "seconds": 0.4125
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-breakwater-tsunami-release.wav",
+     "beats": [
+      {
+       "name": "The breaker rises",
+       "normalized": 0.231818,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-breakwater-tsunami-impact.wav",
+     "beats": [
+      {
+       "name": "The crest folds",
+       "normalized": 0.577273,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-breakwater-tsunami-block.wav",
+     "beats": [
+      {
+       "name": "shield catches breakwater tsunami",
+       "normalized": 0.577273,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-breakwater-tsunami-recovery.wav",
+     "beats": [
+      {
+       "name": "Sea foam drains",
+       "normalized": 0.818182,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "ice-iceberg-rise",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-iceberg-rise-charge.wav",
+     "beats": [
+      {
+       "name": "Frost scales turn begins",
+       "normalized": 0.046083,
+       "seconds": 0.1
+      },
+      {
+       "name": "Frost scales turn peaks",
+       "normalized": 0.187788,
+       "seconds": 0.4075
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-iceberg-rise-release.wav",
+     "beats": [
+      {
+       "name": "Deep ice heaves",
+       "normalized": 0.235023,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-iceberg-rise-impact.wav",
+     "beats": [
+      {
+       "name": "The shelf splits",
+       "normalized": 0.562212,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-iceberg-rise-block.wav",
+     "beats": [
+      {
+       "name": "shield catches iceberg rise",
+       "normalized": 0.562212,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-iceberg-rise-recovery.wav",
+     "beats": [
+      {
+       "name": "Blue shards fall",
+       "normalized": 0.829493,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "ice-whitecrag-avalanche",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-whitecrag-avalanche-charge.wav",
+     "beats": [
+      {
+       "name": "Snow gathers begins",
+       "normalized": 0.052632,
+       "seconds": 0.12
+      },
+      {
+       "name": "Snow gathers peaks",
+       "normalized": 0.1875,
+       "seconds": 0.4275
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-whitecrag-avalanche-release.wav",
+     "beats": [
+      {
+       "name": "White shelves slump",
+       "normalized": 0.232456,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-whitecrag-avalanche-impact.wav",
+     "beats": [
+      {
+       "name": "Two snow banks break",
+       "normalized": 0.469298,
+       "seconds": 0.0
+      },
+      {
+       "name": "Two snow banks break hit 2",
+       "normalized": 0.688596,
+       "seconds": 0.565
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-whitecrag-avalanche-block.wav",
+     "beats": [
+      {
+       "name": "shield catches whitecrag avalanche",
+       "normalized": 0.469298,
+       "seconds": 0.0
+      },
+      {
+       "name": "shield catches whitecrag avalanche hit 2",
+       "normalized": 0.688596,
+       "seconds": 0.565
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-whitecrag-avalanche-recovery.wav",
+     "beats": [
+      {
+       "name": "Powder settles",
+       "normalized": 0.850877,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "ice-needlestorm-rain",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-needlestorm-rain-charge.wav",
+     "beats": [
+      {
+       "name": "Icicles glitter begins",
+       "normalized": 0.044355,
+       "seconds": 0.11
+      },
+      {
+       "name": "Icicles glitter peaks",
+       "normalized": 0.174395,
+       "seconds": 0.4325
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-needlestorm-rain-release.wav",
+     "beats": [
+      {
+       "name": "Four cold bands develop",
+       "normalized": 0.217742,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-needlestorm-rain-impact.wav",
+     "beats": [
+      {
+       "name": "Needles hit in sequence",
+       "normalized": 0.459677,
+       "seconds": 0.0
+      },
+      {
+       "name": "Needles hit in sequence hit 2",
+       "normalized": 0.560484,
+       "seconds": 0.315
+      },
+      {
+       "name": "Needles hit in sequence hit 3",
+       "normalized": 0.66129,
+       "seconds": 0.565
+      },
+      {
+       "name": "Needles hit in sequence hit 4",
+       "normalized": 0.762097,
+       "seconds": 0.815
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-needlestorm-rain-block.wav",
+     "beats": [
+      {
+       "name": "shield catches needlestorm rain",
+       "normalized": 0.459677,
+       "seconds": 0.0
+      },
+      {
+       "name": "shield catches needlestorm rain hit 2",
+       "normalized": 0.560484,
+       "seconds": 0.315
+      },
+      {
+       "name": "shield catches needlestorm rain hit 3",
+       "normalized": 0.66129,
+       "seconds": 0.565
+      },
+      {
+       "name": "shield catches needlestorm rain hit 4",
+       "normalized": 0.762097,
+       "seconds": 0.815
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-needlestorm-rain-recovery.wav",
+     "beats": [
+      {
+       "name": "Frost needles break",
+       "normalized": 0.858871,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "mythic-meteor-crown",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-meteor-crown-charge.wav",
+     "beats": [
+      {
+       "name": "Stardust aligns begins",
+       "normalized": 0.05,
+       "seconds": 0.12
+      },
+      {
+       "name": "Stardust aligns peaks",
+       "normalized": 0.178125,
+       "seconds": 0.4275
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-meteor-crown-release.wav",
+     "beats": [
+      {
+       "name": "The meteor descends",
+       "normalized": 0.220833,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-meteor-crown-impact.wav",
+     "beats": [
+      {
+       "name": "The crown fractures",
+       "normalized": 0.583333,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-meteor-crown-block.wav",
+     "beats": [
+      {
+       "name": "shield catches meteor crown",
+       "normalized": 0.583333,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-meteor-crown-recovery.wav",
+     "beats": [
+      {
+       "name": "Star ash falls",
+       "normalized": 0.820833,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

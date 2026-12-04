@@ -33,6 +33,7 @@ def main(skill_id):
     art.SOURCES = str(sources)
     art.SHEET_SOURCE = str(sources / 'atlas-source.png')
     art.RUNE_SOURCE = str(sources / 'rune-source.png')
+    art.FINAL_FRAME_ALPHA_GAIN = s.get('finalFrameAlphaGain', 1.0)
     art.ATLAS, art.ICON, art.ICON_SMALL = (str(REPO / s[key]) for key in ('atlas', 'icon', 'smallIcon'))
     for path in (art.ATLAS, art.ICON):
         Path(path).parent.mkdir(parents=True, exist_ok=True)

@@ -254,7 +254,7 @@ namespace Aevareth.Tests.PlayMode
             var map = RealmAdventureCatalog.Load().Worlds.Single(m => m.Element == skill.Element);
             // A non-damaging opening turn keeps the opposing caster alive. Both fighters legally
             // know their moves. Only this isolated encounter's planned enemy move is supplied.
-            bool verifyShieldBreak = id == "tech-grid-shear";
+            bool verifyShieldBreak = id is "tech-grid-shear" or "ice-iceberg-rise";
             var openingMove = BattleSkills.Find(verifyShieldBreak ? "metal-plate-latch" : "fire-kiln-heart");
             var lead = AuditLearner(openingMove);
             int enemyLevel = Mathf.Max(15, SkillLearning.UnlockLevel(enemy, skill));
@@ -313,10 +313,12 @@ namespace Aevareth.Tests.PlayMode
                 var marks = new List<float> { prefab.ReleaseTime * .5f, Mathf.Lerp(prefab.ReleaseTime, prefab.ContactTime, .55f),
                     Mathf.Lerp(prefab.ReleaseTime, prefab.ContactTime, .75f), prefab.ContactTime + .065f / prefab.Duration };
                 var names = new List<string> { "gather", "release", "arrival", "contact" };
-                if (id == HeartwoodCadence)
+                bool captureStrikes = id is HeartwoodCadence or SpirewindTornado or WhitecragAvalanche or NeedlestormRain;
+                if (captureStrikes && expected.LastEnemyHits > 1)
                 {
-                    marks.AddRange(prefab.AuthoredSequence.StrikeMarkers.Skip(1).Select(mark => mark + .065f / prefab.Duration));
-                    names.AddRange(new[] { "second-contact", "third-contact" });
+                    marks.AddRange(prefab.AuthoredSequence.StrikeMarkers.Skip(1).Take(expected.LastEnemyHits - 1)
+                        .Select(mark => mark + .065f / prefab.Duration));
+                    names.AddRange(new[] { "second-contact", "third-contact", "fourth-contact" }.Take(expected.LastEnemyHits - 1));
                 }
                 marks.Add(Mathf.Lerp(prefab.RecoveryTime, 1f, .55f));
                 names.Add("recovery");
@@ -346,7 +348,7 @@ namespace Aevareth.Tests.PlayMode
                             Assert.That(player.HasImpacted, Is.True, id + " contact must have happened");
                             if (id == "metal-alloy-reforge")
                                 AssertRecoveryFeedback(player, expected.LastEnemyHealing);
-                            if (id == HeartwoodCadence)
+                            if (captureStrikes)
                                 Assert.That(battle.LastEnemyHits, Is.EqualTo(1), "Only the first strike has resolved.");
                             if (id == ClearvaultWard)
                             {
@@ -360,7 +362,7 @@ namespace Aevareth.Tests.PlayMode
                             {
                                 Assert.That(status.Find(false, StatusKind.None), Is.Null, "The broken shield leaves the HUD at contact.");
                                 Assert.That(NativeField<float>(shieldEnergy, "_hitAt"), Is.GreaterThan(shieldPulse),
-                                    "Grid Shear triggers the visible shield reaction at contact.");
+                                    "Breaking a shield triggers its visible reaction at contact.");
                             }
                             if (playerCondition != null)
                             {
@@ -370,6 +372,7 @@ namespace Aevareth.Tests.PlayMode
                         }
                         if (name == "second-contact") Assert.That(battle.LastEnemyHits, Is.EqualTo(2));
                         if (name == "third-contact") Assert.That(battle.LastEnemyHits, Is.EqualTo(3));
+                        if (name == "fourth-contact") Assert.That(battle.LastEnemyHits, Is.EqualTo(4));
                         phases.Add(string.Join("\t", name, player.NormalizedTime.ToString("0.0000", CultureInfo.InvariantCulture), player.HasImpacted));
                         float readbackStarted = Time.realtimeSinceStartup;
                         captures.Add((name, CaptureBattleParticles(camera, texture, image)));

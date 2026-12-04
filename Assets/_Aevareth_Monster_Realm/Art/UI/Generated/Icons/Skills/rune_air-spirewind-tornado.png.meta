@@ -1,0 +1,533 @@
+fileFormatVersion: 2
+guid: df4c9c413fe41084ab2717a64e8fd21c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6419180391959722876
+    second: rune_air-spirewind-tornado_0
+  - first:
+      213: 7755735808470713883
+    second: rune_air-spirewind-tornado_1
+  - first:
+      213: 3543097896464614389
+    second: rune_air-spirewind-tornado_2
+  - first:
+      213: -5493792806736151000
+    second: rune_air-spirewind-tornado_3
+  - first:
+      213: 833126013189877518
+    second: rune_air-spirewind-tornado_4
+  - first:
+      213: 1757106232455660148
+    second: rune_air-spirewind-tornado_5
+  - first:
+      213: -5399069151817412677
+    second: rune_air-spirewind-tornado_6
+  - first:
+      213: 8023033041966221988
+    second: rune_air-spirewind-tornado_7
+  - first:
+      213: 7258215567729098839
+    second: rune_air-spirewind-tornado_8
+  - first:
+      213: 8868876861949348306
+    second: rune_air-spirewind-tornado_9
+  - first:
+      213: -5060023775029806145
+    second: rune_air-spirewind-tornado_10
+  - first:
+      213: -2068370609433395084
+    second: rune_air-spirewind-tornado_11
+  - first:
+      213: -443383506445188351
+    second: rune_air-spirewind-tornado_12
+  - first:
+      213: -6254552849237905697
+    second: rune_air-spirewind-tornado_13
+  - first:
+      213: 1272697796957379542
+    second: rune_air-spirewind-tornado_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rune_air-spirewind-tornado_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 6
+        width: 500
+        height: 478
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 484861c917d7ae6a0800000000000000
+      internalID: -6419180391959722876
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_air-spirewind-tornado_1
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 403
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b168cab40a8e1ab60800000000000000
+      internalID: 7755735808470713883
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_air-spirewind-tornado_2
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 386
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f30533c3cc9b2130800000000000000
+      internalID: 3543097896464614389
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_air-spirewind-tornado_3
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 341
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82e35e4bc8022c3b0800000000000000
+      internalID: -5493792806736151000
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_air-spirewind-tornado_4
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 145
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0fe155e1bbdf8b00800000000000000
+      internalID: 833126013189877518
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_air-spirewind-tornado_5
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 110
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47205221fce726810800000000000000
+      internalID: 1757106232455660148
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_air-spirewind-tornado_6
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 100
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbf47204637a215b0800000000000000
+      internalID: -5399069151817412677
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_air-spirewind-tornado_7
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 100
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4aa4e973b0a875f60800000000000000
+      internalID: 8023033041966221988
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_air-spirewind-tornado_8
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 92
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75004b96a9c5ab460800000000000000
+      internalID: 7258215567729098839
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_air-spirewind-tornado_9
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 33
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d90c214484941b70800000000000000
+      internalID: 8868876861949348306
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_air-spirewind-tornado_10
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 34
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbb315e8f2f27c9b0800000000000000
+      internalID: -5060023775029806145
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_air-spirewind-tornado_11
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 26
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4704dd0b3ebab43e0800000000000000
+      internalID: -2068370609433395084
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_air-spirewind-tornado_12
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 6
+        width: 24
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 103411fcc09c8d9f0800000000000000
+      internalID: -443383506445188351
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_air-spirewind-tornado_13
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 17
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fde6448525d5339a0800000000000000
+      internalID: -6254552849237905697
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_air-spirewind-tornado_14
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 9
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6db111e37e789a110800000000000000
+      internalID: 1272697796957379542
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rune_air-spirewind-tornado_0: -6419180391959722876
+      rune_air-spirewind-tornado_1: 7755735808470713883
+      rune_air-spirewind-tornado_10: -5060023775029806145
+      rune_air-spirewind-tornado_11: -2068370609433395084
+      rune_air-spirewind-tornado_12: -443383506445188351
+      rune_air-spirewind-tornado_13: -6254552849237905697
+      rune_air-spirewind-tornado_14: 1272697796957379542
+      rune_air-spirewind-tornado_2: 3543097896464614389
+      rune_air-spirewind-tornado_3: -5493792806736151000
+      rune_air-spirewind-tornado_4: 833126013189877518
+      rune_air-spirewind-tornado_5: 1757106232455660148
+      rune_air-spirewind-tornado_6: -5399069151817412677
+      rune_air-spirewind-tornado_7: 8023033041966221988
+      rune_air-spirewind-tornado_8: 7258215567729098839
+      rune_air-spirewind-tornado_9: 8868876861949348306
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

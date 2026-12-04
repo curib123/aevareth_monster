@@ -142,6 +142,16 @@ namespace Aevareth.Adventure
             "metal-alloy-reforge",
             "wood-heartwood-cadence",
             "glass-clearvault-ward",
+            "electric-thunderhead-verdict",
+            "air-hurricane-eye",
+            "air-spirewind-tornado",
+            "fire-molten-fault",
+            "dark-gravewake-phantom",
+            "water-breakwater-tsunami",
+            "ice-iceberg-rise",
+            "ice-whitecrag-avalanche",
+            "ice-needlestorm-rain",
+            "mythic-meteor-crown",
         };
     }
 }

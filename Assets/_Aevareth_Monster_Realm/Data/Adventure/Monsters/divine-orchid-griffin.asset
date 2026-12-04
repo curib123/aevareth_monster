@@ -27,10 +27,11 @@ MonoBehaviour:
   - air-eagle-eye
   - dark-eclipse-shroud
   - air-skyspiral-cyclone
+  - air-spirewind-tornado
   - air-zephyr-shell
   - air-swiftwing-rush
   - air-skyfang-blitz
-  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f00000028000000320000003c0000005000000064000000
   Front: {fileID: 21300000, guid: 12cb293f19e74774aac18bfe54aaf375, type: 3}
   Back: {fileID: 21300000, guid: 12cb293f19e74774aac18bfe54aaf375, type: 3}
   EvolutionFront:

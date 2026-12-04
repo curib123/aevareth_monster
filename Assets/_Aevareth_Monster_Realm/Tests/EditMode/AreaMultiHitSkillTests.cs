@@ -49,13 +49,13 @@ namespace Aevareth.Tests.EditMode
             foreach (var delivery in new[] { SkillDelivery.Area, SkillDelivery.MultiHit })
             {
                 var skills = Delivered(delivery);
-                Assert.That(skills, Has.Length.EqualTo(delivery == SkillDelivery.MultiHit ? 13 : 15), delivery.ToString());
+                Assert.That(skills, Has.Length.EqualTo(delivery == SkillDelivery.MultiHit ? 16 : 17), delivery.ToString());
                 Assert.That(skills.Select(skill => skill.Element).Distinct().Count(), Is.EqualTo(delivery == SkillDelivery.MultiHit ? 12 : 14), delivery + " retains its reviewed elemental coverage.");
                 Assert.That(skills.Select(skill => skill.DisplayName).Distinct().Count(), Is.EqualTo(skills.Length));
             }
-            Assert.That(BattleSkillPipeline.All.Count(skill => skill.Effects != null && skill.Effects.Delivery != SkillDelivery.Standard), Is.EqualTo(28),
+            Assert.That(BattleSkillPipeline.All.Count(skill => skill.Effects != null && skill.Effects.Delivery != SkillDelivery.Standard), Is.EqualTo(33),
                 "Only the reviewed regular Area and Multi-Hit skills use these deliveries.");
-            Assert.That(SkillPrototypeCatalog.Load().Count(p => p.Record.delivery == "Area" || p.Record.delivery == "MultiHit"), Is.EqualTo(28));
+            Assert.That(SkillPrototypeCatalog.Load().Count(p => p.Record.delivery == "Area" || p.Record.delivery == "MultiHit"), Is.EqualTo(33));
             Assert.That(SkillPrototypeCatalog.Load().Select(p => p.Record.element).Where(e => Elements.Contains(e)).Distinct().Count(), Is.EqualTo(13));
         }
 
@@ -95,7 +95,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void EveryNewSkillHasItsOwnSpecWithMatchingDeliveryAndHitBeats()
         {
             var specs = PipelineSkillProduction.LoadSpecs().Where(spec => spec.delivery == "Area" || spec.delivery == "MultiHit").ToArray();
-            Assert.That(specs, Has.Length.EqualTo(28));
+            Assert.That(specs, Has.Length.EqualTo(33));
             foreach (var spec in specs)
             {
                 var skill = BattleSkillPipeline.Find(spec.productionId);
@@ -347,7 +347,7 @@ namespace Aevareth.Tests.EditMode
                 return string.Join("/", skill.Element, skill.Kind, skill.PowerPercent, skill.MaxUses, skill.UnlockLevel, fx.Hits, fx.PiercePercent,
                     fx.ShieldPiercePercent, fx.LifestealPercent, fx.CriticalBonusPoints, fx.FinisherBonusPercent, fx.BreakShield, fx.ConsumesPoison, fx.DisruptUses, fx.Delivery);
             }).ToArray();
-            Assert.That(signature.Distinct().Count(), Is.EqualTo(28));
+            Assert.That(signature.Distinct().Count(), Is.EqualTo(33));
         }
 
         [Test] public void InvalidDeliveryCombinationsAreRejected()

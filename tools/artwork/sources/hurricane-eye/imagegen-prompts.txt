@@ -1,0 +1,12 @@
+Built-in ImageGen. Both supplied as original transparent PNGs.
+
+Atlas
+Original hand-painted high-quality production game sprite atlas for a 2D anime-fantasy monster RPG with slightly angled perspective. Exactly 4 columns by 4 rows, 16 independent complete alpha-transparent square tiles, no missing or merged cells. Leave at least 20px empty clearance on all four sides of every tile. Consistent composition and lighting, coordinate stable object pivots within each row, target formation row bases share a low baseline when grounded and do not draw the terrain. All 16 tile centers exactly at 12.5/37.5/62.5/87.5 percent both axes. Each listed row has four visibly consecutive poses from left to right. Transparent inside gaps and between cells. No text, lettering, underlying character, monster, background, line grid, shadow rectangle, checkerboard, margins painted as solid panel, square bounds haze, progress labels, or heavy uniform glow. Absolutely isolated skill sprite effects only. Use the whole tile for the main art while leaving clear padding.
+Elemental visual: Broad low looping pressure bands in aqua, sea slate and pale turquoise, fast wrapped airflow like a bird's-eye hurricane wrapped around a low empty eye. Breezy beveled arc edges with uneven broad swirling sides. Rounded horizontal silhouette, wide and much lower than tall.
+Row 1 small caster charge: A feathery aqua air knot gathers in four increasing steps.
+Row 2 around the recipient: Two wider low atmospheric streamers develop into an elliptical sideways curl around the empty center.
+Row 3 continuous formation develops: The broad eye opens at peak with asymmetrical pale-edged bands, then the outer ribbons separate.
+Row 4 sparse recovery: Few individual low curving wind wisps unwind into transparent gaps.
+
+Rune
+Original single circular painted fantasy RPG UI skill rune icon, full transparent square canvas, one complete disk, crisp hand painted gold etched narrow rim edged in dark bronze, refined low-gloss enamel. Very readable at 32 pixels. One simple boldly recognizable central magical symbol, generous separate clean outline. No text, glyph letters, full character, glow outside circle, extra objects around icon or backing panel. Disk centered, diameter 80% of square. Central motif and palette match this idea: a sideways turquoise hurricane spiral with a clear eye, pale rounded edges and two contrasting slate-blue swirls.

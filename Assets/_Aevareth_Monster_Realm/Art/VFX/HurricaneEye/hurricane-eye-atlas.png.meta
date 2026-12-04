@@ -1,0 +1,682 @@
+fileFormatVersion: 2
+guid: aa2ac8f37d3df0343abaa98464b5233f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8453707208297353251
+    second: hurricane-eye-atlas_0
+  - first:
+      213: -7139858263237330482
+    second: hurricane-eye-atlas_1
+  - first:
+      213: -4378189694745908541
+    second: hurricane-eye-atlas_2
+  - first:
+      213: -4372312795421615532
+    second: hurricane-eye-atlas_3
+  - first:
+      213: -3754099420071088519
+    second: hurricane-eye-atlas_4
+  - first:
+      213: 5472892622228548924
+    second: hurricane-eye-atlas_5
+  - first:
+      213: -6911446321225859960
+    second: hurricane-eye-atlas_6
+  - first:
+      213: -8349580108947084082
+    second: hurricane-eye-atlas_7
+  - first:
+      213: -5918970178543329013
+    second: hurricane-eye-atlas_8
+  - first:
+      213: 7871437113543655997
+    second: hurricane-eye-atlas_9
+  - first:
+      213: -9218133881690495116
+    second: hurricane-eye-atlas_10
+  - first:
+      213: 633064295320991324
+    second: hurricane-eye-atlas_11
+  - first:
+      213: -7937912742189757128
+    second: hurricane-eye-atlas_12
+  - first:
+      213: 928933205730213522
+    second: hurricane-eye-atlas_13
+  - first:
+      213: 7546601277678651173
+    second: hurricane-eye-atlas_14
+  - first:
+      213: -857563078433967827
+    second: hurricane-eye-atlas_15
+  - first:
+      213: 2247884336572538779
+    second: hurricane-eye-atlas_16
+  - first:
+      213: 8877275071930169598
+    second: hurricane-eye-atlas_17
+  - first:
+      213: -8484717448281018684
+    second: hurricane-eye-atlas_18
+  - first:
+      213: 7196454239449381747
+    second: hurricane-eye-atlas_19
+  - first:
+      213: -2763738705394954173
+    second: hurricane-eye-atlas_20
+  - first:
+      213: 5579296906447446036
+    second: hurricane-eye-atlas_21
+  - first:
+      213: 4584280989467328795
+    second: hurricane-eye-atlas_22
+  - first:
+      213: -2892689964999829653
+    second: hurricane-eye-atlas_23
+  - first:
+      213: 2336696028198242660
+    second: hurricane-eye-atlas_24
+  - first:
+      213: -3357247634061675025
+    second: hurricane-eye-atlas_25
+  - first:
+      213: -2341874796772124841
+    second: hurricane-eye-atlas_26
+  - first:
+      213: 9110870946333729740
+    second: hurricane-eye-atlas_27
+  - first:
+      213: -2647482025166094587
+    second: hurricane-eye-atlas_28
+  - first:
+      213: -1698390948492773505
+    second: hurricane-eye-atlas_29
+  - first:
+      213: 5373552090985236827
+    second: hurricane-eye-atlas_30
+  - first:
+      213: -5099512096359768561
+    second: hurricane-eye-atlas_31
+  - first:
+      213: -4473538117577082811
+    second: hurricane-eye-atlas_32
+  - first:
+      213: -69678004877837072
+    second: hurricane-eye-atlas_33
+  - first:
+      213: 6544016257509999902
+    second: hurricane-eye-atlas_34
+  - first:
+      213: 1681568675283044398
+    second: hurricane-eye-atlas_35
+  - first:
+      213: 4969083082789058541
+    second: hurricane-eye-atlas_36
+  - first:
+      213: -807335380503429565
+    second: hurricane-eye-atlas_37
+  - first:
+      213: 5018717122031995654
+    second: hurricane-eye-atlas_38
+  - first:
+      213: -1440367121253546020
+    second: hurricane-eye-atlas_39
+  - first:
+      213: -2585542238990342472
+    second: hurricane-eye-atlas_40
+  - first:
+      213: -6048486937785012321
+    second: hurricane-eye-atlas_41
+  - first:
+      213: 3900141189798528135
+    second: hurricane-eye-atlas_42
+  - first:
+      213: -43992387700650114
+    second: hurricane-eye-atlas_43
+  - first:
+      213: -4862611663527074423
+    second: hurricane-eye-atlas_44
+  - first:
+      213: -1674219061028513224
+    second: hurricane-eye-atlas_45
+  - first:
+      213: -6688360242555588018
+    second: hurricane-eye-atlas_46
+  - first:
+      213: 5217866928886707750
+    second: hurricane-eye-atlas_47
+  - first:
+      213: -7052735429023540956
+    second: hurricane-eye-atlas_48
+  - first:
+      213: 4022619432017504147
+    second: hurricane-eye-atlas_49
+  - first:
+      213: 7488270380912591181
+    second: hurricane-eye-atlas_50
+  - first:
+      213: 3761272650580416681
+    second: hurricane-eye-atlas_51
+  - first:
+      213: -6570472200987030879
+    second: hurricane-eye-atlas_52
+  - first:
+      213: -7914546963414267077
+    second: hurricane-eye-atlas_53
+  - first:
+      213: 1967004866987729256
+    second: hurricane-eye-atlas_54
+  - first:
+      213: -5652128781621250563
+    second: hurricane-eye-atlas_55
+  - first:
+      213: 1092777517118878267
+    second: hurricane-eye-atlas_56
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: hurricane-eye-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 129d4eb07b3454342ac56ded869f4998
+      internalID: 189010904
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hurricane-eye-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e56309382295f374aa59746505e9953b
+      internalID: 313908342
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hurricane-eye-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 061d6b0a540562748b4aaf8a99ab3a86
+      internalID: 320637084
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hurricane-eye-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ccad9feaad54b048829720cb8c4b83c
+      internalID: -1007873808
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hurricane-eye-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5ecfff2a9eecda4a82d9d370c10ca33
+      internalID: 2083731130
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hurricane-eye-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4dfda7be0d12fb468befbc1721a95e5
+      internalID: -2085149080
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hurricane-eye-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a04f87aeb9bcaa94295fb4314a86c04a
+      internalID: 728923471
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hurricane-eye-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01055f7a93f8ac74ba74ba6ddcb67115
+      internalID: 845986603
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hurricane-eye-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c4873d06c3f1da45a2ee8bde39a8838
+      internalID: -808364260
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hurricane-eye-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04c4861a0e1e9c146be88a1806642b99
+      internalID: -698376450
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hurricane-eye-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33a4b5870091f4c42aa69374cd1f2378
+      internalID: 52038441
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hurricane-eye-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9de3d5b57bcc1941a857a0e4fe88449
+      internalID: 1808233098
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hurricane-eye-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df27976e19cf5914385240000ebda838
+      internalID: 407061967
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hurricane-eye-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4400df10ede8c2449a1848b37e6189c2
+      internalID: -79532312
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hurricane-eye-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00f9dcab56cd72046b20884c7421cf5b
+      internalID: -730853652
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hurricane-eye-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 953feb06f9fc8894d8fa3a84b593a6f8
+      internalID: -1877820664
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 66b108fe8049df64b9506e05ba1b28ba
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      hurricane-eye-00: 189010904
+      hurricane-eye-01: 313908342
+      hurricane-eye-02: 320637084
+      hurricane-eye-03: -1007873808
+      hurricane-eye-04: 2083731130
+      hurricane-eye-05: -2085149080
+      hurricane-eye-06: 728923471
+      hurricane-eye-07: 845986603
+      hurricane-eye-08: -808364260
+      hurricane-eye-09: -698376450
+      hurricane-eye-10: 52038441
+      hurricane-eye-11: 1808233098
+      hurricane-eye-12: 407061967
+      hurricane-eye-13: -79532312
+      hurricane-eye-14: -730853652
+      hurricane-eye-15: -1877820664
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

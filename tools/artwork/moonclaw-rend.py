@@ -36,6 +36,7 @@ ICON = os.path.join(ROOT, "Art", "UI", "Generated", "Icons", "Skills", "rune_dar
 ICON_SMALL = os.path.join(ROOT, "Art", "UI", "Generated", "Icons", "Skills", "rune_dark-moonclaw-rend-small.png")
 CELL = 512
 SHEET = CELL * 4
+FINAL_FRAME_ALPHA_GAIN = 1.0
 
 
 def smooth(x, lo, hi):
@@ -78,8 +79,10 @@ def build_atlas():
     # Confine every frame to its own cell with a soft inner margin.
     margin = 6
     along = np.arange(SHEET, dtype=np.float32) % CELL
-    fx = smooth(along, 0, margin) * (1 - smooth(along, CELL - margin, CELL))
+    fx = smooth(along, 0, margin) * smooth(CELL - 1 - along, 0, margin)
     alpha = alpha * fx[None, :] * fx[:, None]
+    # Keep hand-painted terminal glints legible after compression and the cast's opacity curve.
+    alpha[-CELL:, -CELL:] = np.clip(alpha[-CELL:, -CELL:] * FINAL_FRAME_ALPHA_GAIN, 0, 1)
     rgb = bleed(rgb, alpha)
     out = np.dstack([rgb, alpha])
     os.makedirs(os.path.dirname(ATLAS), exist_ok=True)

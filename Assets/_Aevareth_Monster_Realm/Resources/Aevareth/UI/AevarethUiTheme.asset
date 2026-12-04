@@ -521,6 +521,26 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: dc7d6307f8baeec48b72fdd40fed306b, type: 3}
   - Id: rune_glass-clearvault-ward
     Sprite: {fileID: 21300000, guid: 68e6a13733f6a054e9a7c2a966072087, type: 3}
+  - Id: rune_electric-thunderhead-verdict
+    Sprite: {fileID: 21300000, guid: 582346b6485c29f4e8699c864b71533a, type: 3}
+  - Id: rune_air-hurricane-eye
+    Sprite: {fileID: 21300000, guid: b686a9e29ab06cf4d8f0b453a8cb77b8, type: 3}
+  - Id: rune_air-spirewind-tornado
+    Sprite: {fileID: 21300000, guid: df4c9c413fe41084ab2717a64e8fd21c, type: 3}
+  - Id: rune_fire-molten-fault
+    Sprite: {fileID: 21300000, guid: 125f9ca51e8c2ae4390b26bedfbb1aa9, type: 3}
+  - Id: rune_dark-gravewake-phantom
+    Sprite: {fileID: 21300000, guid: dcbae5d9205ac6a4b897ff2fb18b5e5d, type: 3}
+  - Id: rune_water-breakwater-tsunami
+    Sprite: {fileID: 21300000, guid: 9f2dbd0a36634014783dedd85b19ceb3, type: 3}
+  - Id: rune_ice-iceberg-rise
+    Sprite: {fileID: 21300000, guid: 88cb886abc991d540b18c3a008b5faea, type: 3}
+  - Id: rune_ice-whitecrag-avalanche
+    Sprite: {fileID: 21300000, guid: 7bda36da9b02e484c8a8d66f75c06cf7, type: 3}
+  - Id: rune_ice-needlestorm-rain
+    Sprite: {fileID: 21300000, guid: 948b961915cef354c8f911c5c21d9e97, type: 3}
+  - Id: rune_mythic-meteor-crown
+    Sprite: {fileID: 21300000, guid: 745868daf7e90344f8276b9576fe291b, type: 3}
   _cues:
   - Id: ui_cancel
     Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}

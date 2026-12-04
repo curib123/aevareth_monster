@@ -1,0 +1,709 @@
+fileFormatVersion: 2
+guid: c806b4860003ed242b544964fcd10854
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7400299024643541457
+    second: breakwater-tsunami-atlas_0
+  - first:
+      213: 3857427748948325688
+    second: breakwater-tsunami-atlas_1
+  - first:
+      213: -7420875640112359877
+    second: breakwater-tsunami-atlas_2
+  - first:
+      213: 5745279406514191494
+    second: breakwater-tsunami-atlas_3
+  - first:
+      213: 4616825976570019033
+    second: breakwater-tsunami-atlas_4
+  - first:
+      213: 7896917275074654468
+    second: breakwater-tsunami-atlas_5
+  - first:
+      213: 8528460490337058867
+    second: breakwater-tsunami-atlas_6
+  - first:
+      213: -4272177080097098010
+    second: breakwater-tsunami-atlas_7
+  - first:
+      213: -3092654414253987047
+    second: breakwater-tsunami-atlas_8
+  - first:
+      213: 6426628788005340501
+    second: breakwater-tsunami-atlas_9
+  - first:
+      213: 5496028166998243405
+    second: breakwater-tsunami-atlas_10
+  - first:
+      213: -4030307014935406441
+    second: breakwater-tsunami-atlas_11
+  - first:
+      213: -2480824345271516212
+    second: breakwater-tsunami-atlas_12
+  - first:
+      213: 5603525050913714609
+    second: breakwater-tsunami-atlas_13
+  - first:
+      213: 5804173343828646639
+    second: breakwater-tsunami-atlas_14
+  - first:
+      213: 7008414958093148771
+    second: breakwater-tsunami-atlas_15
+  - first:
+      213: -7136017587927710516
+    second: breakwater-tsunami-atlas_16
+  - first:
+      213: -1391962799050465469
+    second: breakwater-tsunami-atlas_17
+  - first:
+      213: -719099766813827334
+    second: breakwater-tsunami-atlas_18
+  - first:
+      213: -7771356559438929597
+    second: breakwater-tsunami-atlas_19
+  - first:
+      213: -5170295488986127602
+    second: breakwater-tsunami-atlas_20
+  - first:
+      213: 2786866982594461656
+    second: breakwater-tsunami-atlas_21
+  - first:
+      213: 6237904808401653754
+    second: breakwater-tsunami-atlas_22
+  - first:
+      213: -5964734621906287191
+    second: breakwater-tsunami-atlas_23
+  - first:
+      213: -7749114185515876563
+    second: breakwater-tsunami-atlas_24
+  - first:
+      213: 1457310516211864837
+    second: breakwater-tsunami-atlas_25
+  - first:
+      213: 5850946879185502240
+    second: breakwater-tsunami-atlas_26
+  - first:
+      213: 6237932367980528490
+    second: breakwater-tsunami-atlas_27
+  - first:
+      213: 1534871919646102253
+    second: breakwater-tsunami-atlas_28
+  - first:
+      213: 6608435778068876040
+    second: breakwater-tsunami-atlas_29
+  - first:
+      213: 5633189588248236724
+    second: breakwater-tsunami-atlas_30
+  - first:
+      213: -4121566338722781264
+    second: breakwater-tsunami-atlas_31
+  - first:
+      213: -3779201987635370172
+    second: breakwater-tsunami-atlas_32
+  - first:
+      213: 4080700234449173566
+    second: breakwater-tsunami-atlas_33
+  - first:
+      213: 6014383309744532623
+    second: breakwater-tsunami-atlas_34
+  - first:
+      213: 4663860885062853314
+    second: breakwater-tsunami-atlas_35
+  - first:
+      213: -6620417680002309945
+    second: breakwater-tsunami-atlas_36
+  - first:
+      213: -8213893891503203644
+    second: breakwater-tsunami-atlas_37
+  - first:
+      213: 8217289197788343441
+    second: breakwater-tsunami-atlas_38
+  - first:
+      213: -3708883564131882244
+    second: breakwater-tsunami-atlas_39
+  - first:
+      213: -4451056403981250455
+    second: breakwater-tsunami-atlas_40
+  - first:
+      213: -8549234458900210984
+    second: breakwater-tsunami-atlas_41
+  - first:
+      213: -825165720453049588
+    second: breakwater-tsunami-atlas_42
+  - first:
+      213: -5068649312944652242
+    second: breakwater-tsunami-atlas_43
+  - first:
+      213: 8027772134814792743
+    second: breakwater-tsunami-atlas_44
+  - first:
+      213: 6057370348716120538
+    second: breakwater-tsunami-atlas_45
+  - first:
+      213: -8110007582515736843
+    second: breakwater-tsunami-atlas_46
+  - first:
+      213: -8215799224633963213
+    second: breakwater-tsunami-atlas_47
+  - first:
+      213: 6609520203490982650
+    second: breakwater-tsunami-atlas_48
+  - first:
+      213: 6745625833791204616
+    second: breakwater-tsunami-atlas_49
+  - first:
+      213: -7773160781411856515
+    second: breakwater-tsunami-atlas_50
+  - first:
+      213: 8257964764792987197
+    second: breakwater-tsunami-atlas_51
+  - first:
+      213: -1052317846687463875
+    second: breakwater-tsunami-atlas_52
+  - first:
+      213: 5138603222173413318
+    second: breakwater-tsunami-atlas_53
+  - first:
+      213: -8651305167613047116
+    second: breakwater-tsunami-atlas_54
+  - first:
+      213: 1676721348467750822
+    second: breakwater-tsunami-atlas_55
+  - first:
+      213: 5641821841911376378
+    second: breakwater-tsunami-atlas_56
+  - first:
+      213: 5296342889816333408
+    second: breakwater-tsunami-atlas_57
+  - first:
+      213: -4726825942061713222
+    second: breakwater-tsunami-atlas_58
+  - first:
+      213: 3528574040765955578
+    second: breakwater-tsunami-atlas_59
+  - first:
+      213: -6974947138750046090
+    second: breakwater-tsunami-atlas_60
+  - first:
+      213: 3326298060698036223
+    second: breakwater-tsunami-atlas_61
+  - first:
+      213: 9080469686696050739
+    second: breakwater-tsunami-atlas_62
+  - first:
+      213: 8775253334269315989
+    second: breakwater-tsunami-atlas_63
+  - first:
+      213: 8671218156434083624
+    second: breakwater-tsunami-atlas_64
+  - first:
+      213: -3064865375518106588
+    second: breakwater-tsunami-atlas_65
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: breakwater-tsunami-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c49c981fb432d1d48afac8f5cf4784cc
+      internalID: -248508453
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakwater-tsunami-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19bd40c190ac3144b887bbd329b4ae34
+      internalID: -3814383
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakwater-tsunami-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4072ffeb1453b3d4d8f9dc793e371ccb
+      internalID: -636655825
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakwater-tsunami-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9cb3d8b4aa100447b2d4984720d89ad
+      internalID: -577686254
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakwater-tsunami-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64d59f1f252db454686d5912f96eaa61
+      internalID: -1636031683
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakwater-tsunami-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c3503002987f5b41863e3e52db675ed
+      internalID: -581977017
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakwater-tsunami-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16d66da5012b92c47b8f8a13ed0d0e09
+      internalID: -600464312
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakwater-tsunami-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 409760c157c3e73498058610c9080725
+      internalID: -819741464
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakwater-tsunami-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee83b173945bf1f40861b7e69dcd1f1d
+      internalID: 472359150
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakwater-tsunami-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d3ba7c58604e3740a9f1ad73fc1a34c
+      internalID: 772320040
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakwater-tsunami-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bd9b2c992b53134fb9d8e7cc0b2687e
+      internalID: -1830903288
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakwater-tsunami-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f1708691d5c95f41a52b26e269ad89f
+      internalID: -1385277308
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakwater-tsunami-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8725e51ce146ada439e2f692df83cc9e
+      internalID: 1745774916
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakwater-tsunami-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6ac3129986667249840f1c9e8823eda
+      internalID: 539381109
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakwater-tsunami-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2975b8034bc9c794cbe7d76cd3b0c579
+      internalID: 1745754511
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakwater-tsunami-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 758cd550aab23ee439acdd9965ce0170
+      internalID: -2031658864
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: b7646470242914949b5d3db9d94c550f
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      breakwater-tsunami-00: -248508453
+      breakwater-tsunami-01: -3814383
+      breakwater-tsunami-02: -636655825
+      breakwater-tsunami-03: -577686254
+      breakwater-tsunami-04: -1636031683
+      breakwater-tsunami-05: -581977017
+      breakwater-tsunami-06: -600464312
+      breakwater-tsunami-07: -819741464
+      breakwater-tsunami-08: 472359150
+      breakwater-tsunami-09: 772320040
+      breakwater-tsunami-10: -1830903288
+      breakwater-tsunami-11: -1385277308
+      breakwater-tsunami-12: 1745774916
+      breakwater-tsunami-13: 539381109
+      breakwater-tsunami-14: 1745754511
+      breakwater-tsunami-15: -2031658864
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

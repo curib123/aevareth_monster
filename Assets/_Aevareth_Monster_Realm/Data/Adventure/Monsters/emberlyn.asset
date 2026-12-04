@@ -29,10 +29,11 @@ MonoBehaviour:
   - fire-kiln-heart
   - fire-flarecaster-salvo
   - fire-smoke-screen-hex
+  - fire-molten-fault
   - fire-cinderstorm-nova
   - poison-venomthorn-spray
   - fire-emberfist-flurry
-  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f00000028000000320000003c0000005000000064000000
   Front: {fileID: -2690792559708188323, guid: 0650dbfb81a7eeb4b99af61eae9afad4, type: 3}
   Back: {fileID: -2690792559708188323, guid: 0650dbfb81a7eeb4b99af61eae9afad4, type: 3}
   EvolutionFront:

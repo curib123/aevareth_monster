@@ -1,0 +1,718 @@
+fileFormatVersion: 2
+guid: 791f10f3018d85b4dac53ac5053d6934
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7145508478872490442
+    second: spirewind-tornado-atlas_0
+  - first:
+      213: -5437745434410644406
+    second: spirewind-tornado-atlas_1
+  - first:
+      213: 3415206775853897189
+    second: spirewind-tornado-atlas_2
+  - first:
+      213: -8046330732218791414
+    second: spirewind-tornado-atlas_3
+  - first:
+      213: -3293412459707109244
+    second: spirewind-tornado-atlas_4
+  - first:
+      213: -3498222502724886916
+    second: spirewind-tornado-atlas_5
+  - first:
+      213: 8723489210848766653
+    second: spirewind-tornado-atlas_6
+  - first:
+      213: 7725994895158664953
+    second: spirewind-tornado-atlas_7
+  - first:
+      213: -6071748094522584438
+    second: spirewind-tornado-atlas_8
+  - first:
+      213: 2585190712257154319
+    second: spirewind-tornado-atlas_9
+  - first:
+      213: 1721832556075674201
+    second: spirewind-tornado-atlas_10
+  - first:
+      213: 6242086629706587584
+    second: spirewind-tornado-atlas_11
+  - first:
+      213: 5371481792928923702
+    second: spirewind-tornado-atlas_12
+  - first:
+      213: 6740229576931551286
+    second: spirewind-tornado-atlas_13
+  - first:
+      213: -3375019305890860860
+    second: spirewind-tornado-atlas_14
+  - first:
+      213: 8447945074930272779
+    second: spirewind-tornado-atlas_15
+  - first:
+      213: -8494864798665648918
+    second: spirewind-tornado-atlas_16
+  - first:
+      213: -4756031254044620382
+    second: spirewind-tornado-atlas_17
+  - first:
+      213: -6322389090746038469
+    second: spirewind-tornado-atlas_18
+  - first:
+      213: -5665664886539904045
+    second: spirewind-tornado-atlas_19
+  - first:
+      213: -752439538109121556
+    second: spirewind-tornado-atlas_20
+  - first:
+      213: 7363782034166499053
+    second: spirewind-tornado-atlas_21
+  - first:
+      213: 6243983130751498714
+    second: spirewind-tornado-atlas_22
+  - first:
+      213: 7541166323687977825
+    second: spirewind-tornado-atlas_23
+  - first:
+      213: -5932785562345207965
+    second: spirewind-tornado-atlas_24
+  - first:
+      213: 8727410678287966677
+    second: spirewind-tornado-atlas_25
+  - first:
+      213: -9089610516674705192
+    second: spirewind-tornado-atlas_26
+  - first:
+      213: 4955942820880420496
+    second: spirewind-tornado-atlas_27
+  - first:
+      213: 3024143124363563830
+    second: spirewind-tornado-atlas_28
+  - first:
+      213: 2339613155420182741
+    second: spirewind-tornado-atlas_29
+  - first:
+      213: -5301467199980838580
+    second: spirewind-tornado-atlas_30
+  - first:
+      213: 7705662072073314090
+    second: spirewind-tornado-atlas_31
+  - first:
+      213: 2124834441031231258
+    second: spirewind-tornado-atlas_32
+  - first:
+      213: 739246136397707269
+    second: spirewind-tornado-atlas_33
+  - first:
+      213: 1374881969262708183
+    second: spirewind-tornado-atlas_34
+  - first:
+      213: -5787001163695559094
+    second: spirewind-tornado-atlas_35
+  - first:
+      213: -8890737952583728177
+    second: spirewind-tornado-atlas_36
+  - first:
+      213: 170131318356266287
+    second: spirewind-tornado-atlas_37
+  - first:
+      213: -2617532380144654770
+    second: spirewind-tornado-atlas_38
+  - first:
+      213: 4472776339492003877
+    second: spirewind-tornado-atlas_39
+  - first:
+      213: 5633849290536827112
+    second: spirewind-tornado-atlas_40
+  - first:
+      213: 2844722536466941874
+    second: spirewind-tornado-atlas_41
+  - first:
+      213: 1531202269987567553
+    second: spirewind-tornado-atlas_42
+  - first:
+      213: -4903313407241962022
+    second: spirewind-tornado-atlas_43
+  - first:
+      213: -1197378524413962072
+    second: spirewind-tornado-atlas_44
+  - first:
+      213: -3553438471150870405
+    second: spirewind-tornado-atlas_45
+  - first:
+      213: 3899634697681779592
+    second: spirewind-tornado-atlas_46
+  - first:
+      213: -1903554466908059589
+    second: spirewind-tornado-atlas_47
+  - first:
+      213: -6424170091694343540
+    second: spirewind-tornado-atlas_48
+  - first:
+      213: -5867003755706596524
+    second: spirewind-tornado-atlas_49
+  - first:
+      213: 2369621210939016565
+    second: spirewind-tornado-atlas_50
+  - first:
+      213: 6573077523416180291
+    second: spirewind-tornado-atlas_51
+  - first:
+      213: -4596855925633318200
+    second: spirewind-tornado-atlas_52
+  - first:
+      213: 8721297361326871052
+    second: spirewind-tornado-atlas_53
+  - first:
+      213: -1789598670674116767
+    second: spirewind-tornado-atlas_54
+  - first:
+      213: -5782094444531559802
+    second: spirewind-tornado-atlas_55
+  - first:
+      213: -2863170290650205096
+    second: spirewind-tornado-atlas_56
+  - first:
+      213: -7762397234664393807
+    second: spirewind-tornado-atlas_57
+  - first:
+      213: 529825379368584603
+    second: spirewind-tornado-atlas_58
+  - first:
+      213: 7099231225414590384
+    second: spirewind-tornado-atlas_59
+  - first:
+      213: -9208709238213373214
+    second: spirewind-tornado-atlas_60
+  - first:
+      213: -6327029655266353853
+    second: spirewind-tornado-atlas_61
+  - first:
+      213: -6733861001678122183
+    second: spirewind-tornado-atlas_62
+  - first:
+      213: 6502662126740730023
+    second: spirewind-tornado-atlas_63
+  - first:
+      213: 8526434841768661788
+    second: spirewind-tornado-atlas_64
+  - first:
+      213: -973740582792558023
+    second: spirewind-tornado-atlas_65
+  - first:
+      213: 1862539603926303146
+    second: spirewind-tornado-atlas_66
+  - first:
+      213: 4591266478276461666
+    second: spirewind-tornado-atlas_67
+  - first:
+      213: 270958852577492280
+    second: spirewind-tornado-atlas_68
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: spirewind-tornado-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd138f0d5a3643e48a0de6e93e6b50ed
+      internalID: 1356354906
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spirewind-tornado-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88929b1a189f5054e81677a6acc68439
+      internalID: -604361003
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spirewind-tornado-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d97499fab47609b42b1e393ca80b80d8
+      internalID: -1412821678
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spirewind-tornado-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67284c8cf26831f449b3733d07b42673
+      internalID: -541666811
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spirewind-tornado-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96036e83f89d2a14f81c2ecb92cec314
+      internalID: -59480112
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spirewind-tornado-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f19e7c6e0a9b440428ee4613b1dada11
+      internalID: 1130270346
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spirewind-tornado-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c53d7ff7d0dda147af6a26aee10e83b
+      internalID: 503255813
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spirewind-tornado-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6efd83f246db88547a6ecaeae1da35c3
+      internalID: -1864781505
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spirewind-tornado-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4b2c28b20dbfeb4eb7fe4e83ff278bb
+      internalID: 744390369
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spirewind-tornado-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4cfe9ed7e65a3be4fa095d7d8b59daa6
+      internalID: -1440840863
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spirewind-tornado-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0b9d449c8cf79742aee1819da0c56e8
+      internalID: -1459602263
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spirewind-tornado-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54a764aadfd218246b056754f3efc3ea
+      internalID: 1288262925
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spirewind-tornado-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebfdb3d3459817343b300057e62afa4c
+      internalID: -684985269
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spirewind-tornado-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8474a5c1148d7e143bb00c696cb1a613
+      internalID: 1237714792
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spirewind-tornado-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32d83ac6f9568f54ea5dda3407a9414f
+      internalID: 1873054766
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spirewind-tornado-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d378313c07ee9949a9586464c46241f
+      internalID: 822309731
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: d85c2fd9241ccdb4a82c55cc29a1106a
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      spirewind-tornado-00: 1356354906
+      spirewind-tornado-01: -604361003
+      spirewind-tornado-02: -1412821678
+      spirewind-tornado-03: -541666811
+      spirewind-tornado-04: -59480112
+      spirewind-tornado-05: 1130270346
+      spirewind-tornado-06: 503255813
+      spirewind-tornado-07: -1864781505
+      spirewind-tornado-08: 744390369
+      spirewind-tornado-09: -1440840863
+      spirewind-tornado-10: -1459602263
+      spirewind-tornado-11: 1288262925
+      spirewind-tornado-12: -684985269
+      spirewind-tornado-13: 1237714792
+      spirewind-tornado-14: 1873054766
+      spirewind-tornado-15: 822309731
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

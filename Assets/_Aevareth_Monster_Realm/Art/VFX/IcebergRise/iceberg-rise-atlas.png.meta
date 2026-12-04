@@ -1,0 +1,655 @@
+fileFormatVersion: 2
+guid: 544a40ee85e3be5498c1bd81cc6c7c75
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3493207549102526193
+    second: iceberg-rise-atlas_0
+  - first:
+      213: 2035343189628941455
+    second: iceberg-rise-atlas_1
+  - first:
+      213: -630145352522102773
+    second: iceberg-rise-atlas_2
+  - first:
+      213: -3955289249740685019
+    second: iceberg-rise-atlas_3
+  - first:
+      213: 7358517977198865375
+    second: iceberg-rise-atlas_4
+  - first:
+      213: 777933397683759650
+    second: iceberg-rise-atlas_5
+  - first:
+      213: 262101628783055155
+    second: iceberg-rise-atlas_6
+  - first:
+      213: -4821154080342578123
+    second: iceberg-rise-atlas_7
+  - first:
+      213: -2440068485435539621
+    second: iceberg-rise-atlas_8
+  - first:
+      213: -2418700225492655804
+    second: iceberg-rise-atlas_9
+  - first:
+      213: -7010129632993918835
+    second: iceberg-rise-atlas_10
+  - first:
+      213: -6166104824918296536
+    second: iceberg-rise-atlas_11
+  - first:
+      213: -8308380431795597458
+    second: iceberg-rise-atlas_12
+  - first:
+      213: 7531615432384049805
+    second: iceberg-rise-atlas_13
+  - first:
+      213: -2885001662180486478
+    second: iceberg-rise-atlas_14
+  - first:
+      213: -4429177149340919729
+    second: iceberg-rise-atlas_15
+  - first:
+      213: 8306379737605127547
+    second: iceberg-rise-atlas_16
+  - first:
+      213: -5606553315372468326
+    second: iceberg-rise-atlas_17
+  - first:
+      213: 7200454913393330440
+    second: iceberg-rise-atlas_18
+  - first:
+      213: -4633496242620621390
+    second: iceberg-rise-atlas_19
+  - first:
+      213: -5261070676523384855
+    second: iceberg-rise-atlas_20
+  - first:
+      213: -3399303383467545063
+    second: iceberg-rise-atlas_21
+  - first:
+      213: 1629669371806401829
+    second: iceberg-rise-atlas_22
+  - first:
+      213: 7327570130376653770
+    second: iceberg-rise-atlas_23
+  - first:
+      213: 6174409589317719511
+    second: iceberg-rise-atlas_24
+  - first:
+      213: 2149308079303024712
+    second: iceberg-rise-atlas_25
+  - first:
+      213: 3831521699276244697
+    second: iceberg-rise-atlas_26
+  - first:
+      213: -4641849182004694770
+    second: iceberg-rise-atlas_27
+  - first:
+      213: -1347945660289449522
+    second: iceberg-rise-atlas_28
+  - first:
+      213: 7226136878054489547
+    second: iceberg-rise-atlas_29
+  - first:
+      213: -8562598188099356708
+    second: iceberg-rise-atlas_30
+  - first:
+      213: -4649914706327192719
+    second: iceberg-rise-atlas_31
+  - first:
+      213: 569019560376476254
+    second: iceberg-rise-atlas_32
+  - first:
+      213: 5043936468302501456
+    second: iceberg-rise-atlas_33
+  - first:
+      213: 7649870229323783088
+    second: iceberg-rise-atlas_34
+  - first:
+      213: 9211243067918597579
+    second: iceberg-rise-atlas_35
+  - first:
+      213: -4126944084661231271
+    second: iceberg-rise-atlas_36
+  - first:
+      213: -2250019059065683733
+    second: iceberg-rise-atlas_37
+  - first:
+      213: 7632124738814852786
+    second: iceberg-rise-atlas_38
+  - first:
+      213: -5293816765806629530
+    second: iceberg-rise-atlas_39
+  - first:
+      213: 5598638929027935239
+    second: iceberg-rise-atlas_40
+  - first:
+      213: -4587872600266425081
+    second: iceberg-rise-atlas_41
+  - first:
+      213: -9025721430108361254
+    second: iceberg-rise-atlas_42
+  - first:
+      213: 316539536167067623
+    second: iceberg-rise-atlas_43
+  - first:
+      213: 3880801716443107142
+    second: iceberg-rise-atlas_44
+  - first:
+      213: 6169083640184141632
+    second: iceberg-rise-atlas_45
+  - first:
+      213: 8195977138916734538
+    second: iceberg-rise-atlas_46
+  - first:
+      213: 6467794915826394185
+    second: iceberg-rise-atlas_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: iceberg-rise-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21a8131f9b9b465479ff4e749107141c
+      internalID: -1203072839
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: iceberg-rise-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bc02783b4852c4449a561c161dd9c5e
+      internalID: 1498868498
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: iceberg-rise-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df54eadef233bd54e813e79882b0046b
+      internalID: 874477976
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: iceberg-rise-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7223ffbc1999d6942ba017c4e5489ade
+      internalID: -479083698
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: iceberg-rise-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00f6fae376f2f2346bfc00b0a14f4321
+      internalID: 1042648115
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: iceberg-rise-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc0b8ac3d19736440854d74888c10d08
+      internalID: 883047393
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: iceberg-rise-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bb9a366de542b64d923b96a708ff892
+      internalID: -1590595057
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: iceberg-rise-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 196a100a0a44e964d8af060a4b80c19c
+      internalID: -2108395536
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: iceberg-rise-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c8c4fc04a19e084993a1245693337c7
+      internalID: -1013818653
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: iceberg-rise-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81409e0cd60a76d46b326a3dc7737dd9
+      internalID: 1983322567
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: iceberg-rise-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cda7202dddbf95f46842ff3185cea780
+      internalID: -501575641
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: iceberg-rise-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f4e464ffd240a14e995943dd8b6fa12
+      internalID: -1880392673
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: iceberg-rise-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 575ade35e9033ec4892dad7ac252c69c
+      internalID: -190857133
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: iceberg-rise-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e501ff26c9275184c9e71829491ad9ab
+      internalID: 1772601378
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: iceberg-rise-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18a9c22e194466f4fa464eb7136d561d
+      internalID: -1559574314
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: iceberg-rise-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cffbd47959eaf04abfcc7d8fdd6eb9f
+      internalID: 1665145988
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 56afd2e7b67cbd4438377387f82be495
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      iceberg-rise-00: -1203072839
+      iceberg-rise-01: 1498868498
+      iceberg-rise-02: 874477976
+      iceberg-rise-03: -479083698
+      iceberg-rise-04: 1042648115
+      iceberg-rise-05: 883047393
+      iceberg-rise-06: -1590595057
+      iceberg-rise-07: -2108395536
+      iceberg-rise-08: -1013818653
+      iceberg-rise-09: 1983322567
+      iceberg-rise-10: -501575641
+      iceberg-rise-11: -1880392673
+      iceberg-rise-12: -190857133
+      iceberg-rise-13: 1772601378
+      iceberg-rise-14: -1559574314
+      iceberg-rise-15: 1665145988
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

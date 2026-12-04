@@ -16,7 +16,12 @@ namespace Aevareth.Tests.PlayMode
     {
         private static IEnumerable<string> MultiHitTimingSkills() => new[] {
             "dark-nightclaw-triple", "light-prism-lance-salvo",
-            "poison-venomthorn-spray", "psychic-echo-palm-series", "grass-leafsplit-volley", HeartwoodCadence };
+            "poison-venomthorn-spray", "psychic-echo-palm-series", "grass-leafsplit-volley", HeartwoodCadence,
+            SpirewindTornado, WhitecragAvalanche, NeedlestormRain };
+
+        private const string SpirewindTornado = "air-spirewind-tornado";
+        private const string WhitecragAvalanche = "ice-whitecrag-avalanche";
+        private const string NeedlestormRain = "ice-needlestorm-rain";
 
         private const BindingFlags HitTimingMembers = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
 
@@ -45,13 +50,18 @@ namespace Aevareth.Tests.PlayMode
         private static float[] HitTimingMarkers(BattleSkillPresentation presentation, int hits)
         {
             Assert.That(presentation.AuthoredSequence, Is.Not.Null);
-            // Preserve the independently observed contacts of the original attacks and the authored Heartwood score.
+            // Compare saved contact markers with the independently authored rhythm.
             float start = presentation.ContactTime;
             float step = presentation.SkillId == "grass-leafsplit-volley" ? .065f :
                 presentation.SkillId == "dark-nightclaw-triple" || presentation.SkillId == "psychic-echo-palm-series" ? .035f : .04f;
-            var markers = presentation.SkillId == HeartwoodCadence
-                ? new[] { 1.00f / 2.18f, 1.29f / 2.18f, 1.59f / 2.18f }
-                : Enumerable.Range(0, hits).Select(i => start + i * step).ToArray();
+            var markers = presentation.SkillId switch
+            {
+                HeartwoodCadence => new[] { 1.00f / 2.18f, 1.29f / 2.18f, 1.59f / 2.18f },
+                SpirewindTornado => new[] { 1.05f / 2.28f, 1.34f / 2.28f, 1.66f / 2.28f },
+                WhitecragAvalanche => new[] { 1.07f / 2.28f, 1.57f / 2.28f },
+                NeedlestormRain => new[] { 1.14f / 2.48f, 1.39f / 2.48f, 1.64f / 2.48f, 1.89f / 2.48f },
+                _ => Enumerable.Range(0, hits).Select(i => start + i * step).ToArray()
+            };
             Assert.That(presentation.AuthoredSequence.StrikeMarkers, Is.EqualTo(markers).Within(.0001f));
             Assert.That(markers.Last(), Is.LessThan(presentation.RecoveryTime), "Every real strike has an authored contact before recovery.");
             return markers;

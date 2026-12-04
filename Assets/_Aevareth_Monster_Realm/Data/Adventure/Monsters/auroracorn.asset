@@ -28,10 +28,11 @@ MonoBehaviour:
   - mythic-foldstep-press
   - mythic-storyweave
   - mythic-selvedge-shelter
+  - mythic-meteor-crown
   - mythic-fable-accordion
   - mythic-lastfold-descent
   - air-swiftwing-rush
-  SkillUnlockLevels: 01000000050000000a0000000f00000014000000280000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f0000001400000028000000320000003c0000005000000064000000
   Front: {fileID: 21300000, guid: 0820ff79b9764107bb2b5bec684d726a, type: 3}
   Back: {fileID: 21300000, guid: 0820ff79b9764107bb2b5bec684d726a, type: 3}
   EvolutionFront:

@@ -44,6 +44,9 @@ def track_windows(s):
         return [(p, r, 4), (r, v, 13), (v, .98, 4)]
     if s['motion'] == 'clearvault-ward':
         return [(p, r, 3), (r, v, 10), (v, .98, 2)]
+    if s['productionId'] in native_gaps.STORM_SCORES:
+        last = (s.get('strikeMarkers') or [c])[-1]
+        return [(p, r, 4), (r, min(v, last + .12 / s['duration']), 8), (v, .985, 4)]
     if s['motion'] in ('ground-crown', 'mirror-bloom', 'grid-shear', 'undertow-collapse', 'wyrmcoil', 'alloy-reforge'):
         return [(.03, r, 4), (r, c, 4), (v, .98, 4)]
     if category == 'Ranged':

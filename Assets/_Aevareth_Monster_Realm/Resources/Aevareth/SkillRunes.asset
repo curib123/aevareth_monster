@@ -160,6 +160,16 @@ MonoBehaviour:
   - metal-alloy-reforge
   - wood-heartwood-cadence
   - glass-clearvault-ward
+  - electric-thunderhead-verdict
+  - air-hurricane-eye
+  - air-spirewind-tornado
+  - fire-molten-fault
+  - dark-gravewake-phantom
+  - water-breakwater-tsunami
+  - ice-iceberg-rise
+  - ice-whitecrag-avalanche
+  - ice-needlestorm-rain
+  - mythic-meteor-crown
   _sprites:
   - {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}
   - {fileID: 21300000, guid: 44f9bfcd5f60568581114846d87687ed, type: 3}
@@ -308,3 +318,13 @@ MonoBehaviour:
   - {fileID: 21300000, guid: c6fc4d5414ba8f248a4f3d60d267d1fb, type: 3}
   - {fileID: 21300000, guid: dc7d6307f8baeec48b72fdd40fed306b, type: 3}
   - {fileID: 21300000, guid: 68e6a13733f6a054e9a7c2a966072087, type: 3}
+  - {fileID: 21300000, guid: 582346b6485c29f4e8699c864b71533a, type: 3}
+  - {fileID: 21300000, guid: b686a9e29ab06cf4d8f0b453a8cb77b8, type: 3}
+  - {fileID: 21300000, guid: df4c9c413fe41084ab2717a64e8fd21c, type: 3}
+  - {fileID: 21300000, guid: 125f9ca51e8c2ae4390b26bedfbb1aa9, type: 3}
+  - {fileID: 21300000, guid: dcbae5d9205ac6a4b897ff2fb18b5e5d, type: 3}
+  - {fileID: 21300000, guid: 9f2dbd0a36634014783dedd85b19ceb3, type: 3}
+  - {fileID: 21300000, guid: 88cb886abc991d540b18c3a008b5faea, type: 3}
+  - {fileID: 21300000, guid: 7bda36da9b02e484c8a8d66f75c06cf7, type: 3}
+  - {fileID: 21300000, guid: 948b961915cef354c8f911c5c21d9e97, type: 3}
+  - {fileID: 21300000, guid: 745868daf7e90344f8276b9576fe291b, type: 3}

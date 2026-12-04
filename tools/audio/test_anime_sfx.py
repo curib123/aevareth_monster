@@ -93,6 +93,22 @@ class Timeline(unittest.TestCase):
             self.assertEqual([beat['seconds'] for beat in beats], [0.0, .355, .655])
             self.assertEqual(saved.cues[phase].segment_boundaries, (.355, .655))
 
+    def test_storm_strikes_follow_saved_contacts_through_block_and_impact(self):
+        offsets = {
+            'air-spirewind-tornado': (0, .355, .675),
+            'ice-whitecrag-avalanche': (0, .565),
+            'ice-needlestorm-rain': (0, .315, .565, .815),
+        }
+        for skill_id, expected in offsets.items():
+            with self.subTest(skill=skill_id):
+                saved = runner.pipeline.score(skill_id, bootstrap=False)
+                bootstrap = runner.pipeline.score(skill_id, bootstrap=True)
+                for phase in ('impact', 'block'):
+                    cue = saved.cues[phase]
+                    self.assertEqual(cue.beats, bootstrap.cues[phase].beats)
+                    self.assertEqual(tuple(beat['seconds'] for beat in cue.beats), expected)
+                    self.assertEqual(cue.segment_boundaries, expected[1:])
+
     def test_prefab_timing_and_hold_aware_offsets(self):
         s = score.SkillScore('dark-moonclaw-rend')
         self.assertEqual(s.tl.duration, 2.6)
@@ -233,7 +249,8 @@ class Render(unittest.TestCase):
 
     def test_rendering_is_deterministic_and_matches_the_shipped_clips(self):
         with tempfile.TemporaryDirectory() as folder:
-            for skill_id in ('grass-thornbind', 'wood-heartwood-cadence', 'glass-clearvault-ward'):
+            for skill_id in ('grass-thornbind', 'wood-heartwood-cadence', 'glass-clearvault-ward',
+                             'electric-thunderhead-verdict', 'water-breakwater-tsunami', 'ice-needlestorm-rain'):
                 with self.subTest(skill=skill_id):
                     rendered = Path(folder, skill_id)
                     rendered.mkdir()

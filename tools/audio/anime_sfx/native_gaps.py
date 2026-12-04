@@ -7,6 +7,19 @@ from . import crisp, dsp, foley
 
 PHASES = ('charge', 'release', 'impact', 'block', 'recovery', 'status-hit', 'status-exit')
 
+STORM_SCORES = {
+    'electric-thunderhead-verdict': (158, .072, ('static grit', 'thunder-roll static', 'thunder-snap thunder-roll', 'plate static', 'static hush')),
+    'air-hurricane-eye': (193, .087, ('hush grit', 'gale-swells gale-breath', 'gale-front thud', 'plate gale-breath', 'gale-breath hush')),
+    'air-spirewind-tornado': (324, .034, ('fiber air', 'spire-wind grit', 'wind-lash grit', 'plate wind-lash', 'hush fiber')),
+    'fire-molten-fault': (167, .063, ('grit magma', 'magma mineral', 'basalt magma', 'stone plate', 'magma hiss')),
+    'dark-gravewake-phantom': (213, .091, ('spectral-breath grain', 'spectral-rise grain', 'spectral-grip chime', 'wood spectral-breath', 'spectral-breath hush')),
+    'water-breakwater-tsunami': (137, .068, ('undertow drop', 'tide-lift undertow', 'wave-slam sap', 'plate wave-slam', 'undertow drop')),
+    'ice-iceberg-rise': (182, .074, ('grit ice-creak', 'ice-creak chip', 'ice-brittle stone', 'stone chip', 'chip hush')),
+    'ice-whitecrag-avalanche': (112, .054, ('powder grit', 'snow-roll powder', 'snow-crush grit', 'thud powder', 'powder hush')),
+    'ice-needlestorm-rain': (514, .024, ('powder chip', 'needle-fall air', 'needle-tip chip', 'vault-guard needle-tip', 'slivers hush')),
+    'mythic-meteor-crown': (153, .083, ('mineral grit', 'reentry spring', 'meteor-quake chime', 'stone meteor-quake', 'grit chime')),
+}
+
 # Each phase names its lead gesture and a quieter reply. Pitch and reply timing belong to the skill's score.
 SCORES = {
     'wood-acorn-knock': (465, .021, ('seed leaf', 'seed air', 'seed wood', 'wood sap', 'leaf seed')),
@@ -48,7 +61,97 @@ SCORES = {
     'dragonic-scale-temper': (264, .046, ('scale grain', 'scale spring', 'iron scale', 'stone scale', 'scale air', 'scale latch', 'grain scale')),
     'dragonic-wyrmcoil-judgment': (186, .039, ('scale wyrm-breath', 'wyrm-breath grit', 'wyrm-bite wyrm-breath', 'plate scale', 'hush scale')),
     'mythic-storyweave': (349, .081, ('page chime', 'fiber page', 'chime fiber', 'page wood', 'page chime', 'fiber glass', 'page hush')),
+    **STORM_SCORES,
 }
+
+
+def storm_texture(voice, n, hz, seed):
+    """Layer physical Foley primitives for each storm or impact gesture."""
+    seconds = n / dsp.SR
+    if voice == 'static':
+        sparks = foley.crackle(n, 520, seed, lo=1150, hi=3950, cluster=3, ring_q=5)
+        return sparks * dsp.swell(n, 0, seconds * .29, seconds * .82)
+    if voice in ('thunder-roll', 'thunder-snap'):
+        roll = dsp.bp(dsp.noise(n, seed, 'brown'), hz * .99, .8)
+        if voice == 'thunder-roll':
+            envelope = dsp.swell(n, 0, seconds * .65, seconds * .96)
+            charge = foley.creak(n, np.linspace(38, 91, n), seed + 1, (hz, hz * 2.1, hz * 6), q=2.7)
+            return (roll + charge * .34) * envelope
+        layer = foley.thump(n, 0, hz * .64, seed + 1, decay=.108, drop=1.9, harmonics=.66, click=.12)
+        static = foley.crackle(n, 1050, seed + 2, lo=1300, hi=4200, cluster=5, ring_q=4)
+        return layer + (roll * .41 + static * .46) * dsp.expdecay(n, .047)
+    if voice in ('gale-breath', 'gale-swells', 'gale-front', 'spire-wind', 'wind-lash'):
+        lo, hi, peak, end, q, flutter, rate = {
+            'gale-breath': (175, 1260, .33, .94, .58, .15, 8),
+            'gale-swells': (195, 1860, .68, .98, .66, .34, 7),
+            'gale-front': (150, 2490, .11, .81, .56, .22, 9),
+            'spire-wind': (380, 3480, .63, .89, 1.44, .56, 24),
+            'wind-lash': (450, 3650, .055, .52, 1.02, .10, 33),
+        }[voice]
+        air = foley.whoosh(n, 0, seconds * peak, seconds * end, seed,
+                            f_lo=lo, f_hi=hi, q=q, flutter=flutter, flutter_rate=rate)
+        if voice == 'gale-swells':
+            return air + foley.whoosh(n, seconds * .31, seconds * .43, seconds * .59, seed + 1,
+                                      f_lo=210, f_hi=1390, q=.6) * .36
+        return air
+    if voice in ('magma', 'basalt'):
+        steam = foley.fizz(n, 1350, seed, lo=680, hi=3100)
+        blisters = foley.bubbles(n, 39, seed + 1, r_min=2.4, r_max=6.8, rise=.29, until=seconds * .66)
+        hiss = steam * dsp.swell(n, 0, seconds * .28, seconds * .91) + blisters * .39
+        return hiss if voice == 'magma' else foley.stone_crack(n, 0, seed + 2, size=1.21) + hiss * .43
+    if voice in ('spectral-breath', 'spectral-rise', 'spectral-grip'):
+        opening = .41 if voice == 'spectral-rise' else .23
+        breath = foley.whoosh(n, 0, seconds * opening, seconds * .94, seed,
+                              f_lo=275, f_hi=1120, q=1.27, flutter=.54, flutter_rate=17)
+        speech = foley.creak(n, np.linspace(71, 45 if voice == 'spectral-grip' else 91, n), seed + 1,
+                            (hz * 1.6, hz * 3.04, hz * 7.1), q=3.1, roughness=.47)
+        body = speech * dsp.swell(n, 0, seconds * .26, seconds * .92) * .43
+        if voice == 'spectral-grip':
+            body += foley.thump(n, 0, hz * .75, seed + 2, drop=1.65, decay=.071, harmonics=.63, click=.06)
+        return breath * .68 + body
+    if voice in ('tide-lift', 'wave-slam'):
+        curl = foley.whoosh(n, 0, seconds * (.66 if voice == 'tide-lift' else .084), seconds * .91, seed,
+                            f_lo=240, f_hi=2110, q=.72, flutter=.29, flutter_rate=15)
+        wash = foley.splash(n, .014, seed + 1, size=.97, droplets=12, spread=.075)
+        return curl + wash * (.31 if voice == 'tide-lift' else .86)
+    if voice in ('ice-creak', 'ice-brittle'):
+        if voice == 'ice-creak':
+            tension = foley.creak(n, np.linspace(38, 115, n), seed,
+                                  (hz * 1.7, hz * 4.18, hz * 7.6), q=4.4, roughness=.42)
+            grit = foley.crumple(n, 445, seed + 1, lo=480, hi=3500, grain=.004)
+            return (tension + grit * .46) * dsp.swell(n, 0, seconds * .55, seconds * .9)
+        splinters = sum(foley.glass(n, when, hz * ratio, seed + i, decay=.048, gain=gain)
+                        for i, (when, ratio, gain) in enumerate(((0, 2.05, .69), (.026, 2.88, .46), (.074, 3.6, .31))))
+        return foley.stone_crack(n, 0, seed + 3, size=.93) + splinters
+    if voice in ('powder', 'snow-roll', 'snow-crush'):
+        powder = foley.crumple(n, 840, seed, lo=410, hi=3900, bands=6, grain=.006, alpha=2.3)
+        rolling = dsp.swell(n, 0, seconds * (.60 if voice == 'snow-roll' else .16), seconds * .94)
+        if voice == 'powder':
+            return powder * rolling
+        rubble = foley.gravel(n, 415, seed + 1, until=seconds * .79) * rolling
+        if voice == 'snow-roll':
+            return rubble + powder * rolling * .45
+        return rubble + powder * rolling * .57 + foley.thump(n, .009, hz * .87, seed + 2, decay=.089,
+                                                                drop=1.32, harmonics=.61, click=.06)
+    if voice == 'needle-fall':
+        air = foley.whoosh(n, 0, seconds * .56, seconds * .88, seed, f_lo=595, f_hi=2920, q=.85,
+                            flutter=.52, flutter_rate=34)
+        return air + foley.fizz(n, 420, seed + 1, lo=1210, hi=4030) * dsp.expdecay(n, .124) * .35
+    if voice == 'needle-tip':
+        ice = foley.glass(n, 0, hz * 1.19, seed, decay=.039)
+        snow = foley.knock(n, .009, seed + 1, f=437 + hz * .19, decay=.031)
+        return ice * .72 + snow * .79
+    if voice == 'reentry':
+        streak = foley.whoosh(n, 0, seconds * .73, seconds * .97, seed,
+                               f_lo=235, f_hi=2770, q=.94, flutter=.24, flutter_rate=23)
+        grit = foley.crumple(n, 660, seed + 1, lo=680, hi=3400, grain=.0029, at=seconds * .38)
+        return streak + grit * dsp.swell(n, seconds * .38, seconds * .82, seconds) * .46
+    if voice == 'meteor-quake':
+        core = foley.thump(n, 0, hz * .67, seed, drop=1.62, decay=.12, harmonics=.67, click=.11)
+        fracture = foley.stone_crack(n, .017, seed + 1, size=1.33)
+        amber = foley.metal(n, .037, hz * 2.38, seed + 2, decay=.086, gain=.49)
+        return core + fracture * .69 + amber
+    return None
 
 
 def texture(voice, n, hz, seed):
@@ -170,11 +273,15 @@ def texture(voice, n, hz, seed):
     if voice in ('air', 'hiss', 'hush'):
         lo, hi = {'air': (740, 3950), 'hiss': (880, 3000), 'hush': (290, 1650)}[voice]
         return foley.whoosh(n, 0, seconds * .21, seconds * .8, seed, f_lo=lo, f_hi=hi, q=.74)
+    storm = storm_texture(voice, n, hz, seed)
+    if storm is not None:
+        return storm
     raise ValueError('Unknown foley voice ' + voice)
 
 
 def score(skill_id, seed, arrangement, designed):
     base_hz, reply_delay, gestures = SCORES[skill_id]
+    storm = skill_id in STORM_SCORES
     for phase, events in arrangement.items():
         cue = designed.cue(phase)
         phase_no = PHASES.index(phase)
@@ -185,8 +292,10 @@ def score(skill_id, seed, arrangement, designed):
         heartwood_hit = lead == 'heartwood-break'
         settling = phase in ('recovery', 'status-exit')
         length = .19 if charge or settling else .24
-        if release and lead in ('grid', 'undertow', 'wyrm-breath', 'forge-quench', 'heartwood-rise', 'vault-unfold'):
+        if release and (storm or lead in ('grid', 'undertow', 'wyrm-breath', 'forge-quench', 'heartwood-rise', 'vault-unfold')):
             length = cue.length
+        if storm and phase == 'impact':
+            length = .30
         if phase == 'impact' and lead == 'vault-seal':
             cue.trim = -2.5
         n = dsp.samples(length)
@@ -202,6 +311,8 @@ def score(skill_id, seed, arrangement, designed):
                 continue
             event_seed = seed + phase_no * 137 + beat * 23
             beat_pitch = (1.12, 1.00, .83)[beat] if heartwood_hit else 1 + beat * .16
+            if lead == 'snow-crush':
+                beat_pitch = 1 - beat * .14
             hz = base_hz * beat_pitch * (.72 if blocked else .84 if settling else 1)
             cutoff = 3350 if blocked else 5100
             attack = crisp._noise(n / dsp.SR, event_seed, 480 + hz * .6, cutoff, .008)
@@ -221,7 +332,7 @@ def score(skill_id, seed, arrangement, designed):
             gain = .55 if charge else .72 if release else .47 if settling else 1
             if heartwood_hit:
                 gain *= (.83, 1.02, 1.19)[beat]
-            attack_gain = .43 if heartwood_hit else .41 if settling else .59
+            attack_gain = .39 if lead == 'needle-tip' else .43 if heartwood_hit else .41 if settling else .59
             cue.hit(name, at, attack * attack_gain, body, tail, gain=gain)
         cue.tail_fade = .025 if charge or release else .06
         cue.notes = lead + ' with a ' + reply + ' reply, aligned to the authored ' + phase + ' markers'

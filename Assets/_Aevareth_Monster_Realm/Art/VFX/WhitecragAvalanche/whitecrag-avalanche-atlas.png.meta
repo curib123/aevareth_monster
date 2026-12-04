@@ -1,0 +1,739 @@
+fileFormatVersion: 2
+guid: eb1ebd5f607d62249bbbca1c9a094cca
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6159720780005713135
+    second: whitecrag-avalanche-atlas_0
+  - first:
+      213: -7454166243959393665
+    second: whitecrag-avalanche-atlas_1
+  - first:
+      213: 8505979935588086115
+    second: whitecrag-avalanche-atlas_2
+  - first:
+      213: 6597231751631488316
+    second: whitecrag-avalanche-atlas_3
+  - first:
+      213: -1541989740461861457
+    second: whitecrag-avalanche-atlas_4
+  - first:
+      213: -6982365281498775603
+    second: whitecrag-avalanche-atlas_5
+  - first:
+      213: -2152737640268807563
+    second: whitecrag-avalanche-atlas_6
+  - first:
+      213: -4564598620201421056
+    second: whitecrag-avalanche-atlas_7
+  - first:
+      213: 2345701865633408143
+    second: whitecrag-avalanche-atlas_8
+  - first:
+      213: -1419915448019740035
+    second: whitecrag-avalanche-atlas_9
+  - first:
+      213: 910615363234688477
+    second: whitecrag-avalanche-atlas_10
+  - first:
+      213: 7897130836663105269
+    second: whitecrag-avalanche-atlas_11
+  - first:
+      213: 9149536577637527959
+    second: whitecrag-avalanche-atlas_12
+  - first:
+      213: 3804007389180479881
+    second: whitecrag-avalanche-atlas_13
+  - first:
+      213: 4466592266497098587
+    second: whitecrag-avalanche-atlas_14
+  - first:
+      213: -2479986344021131205
+    second: whitecrag-avalanche-atlas_15
+  - first:
+      213: 592005441430533978
+    second: whitecrag-avalanche-atlas_16
+  - first:
+      213: -4177913971818435086
+    second: whitecrag-avalanche-atlas_17
+  - first:
+      213: 168622356063268568
+    second: whitecrag-avalanche-atlas_18
+  - first:
+      213: -4991856011512119702
+    second: whitecrag-avalanche-atlas_19
+  - first:
+      213: 76042680995259211
+    second: whitecrag-avalanche-atlas_20
+  - first:
+      213: -4105860514612392628
+    second: whitecrag-avalanche-atlas_21
+  - first:
+      213: 8052543656781586015
+    second: whitecrag-avalanche-atlas_22
+  - first:
+      213: 3674141690855629856
+    second: whitecrag-avalanche-atlas_23
+  - first:
+      213: -2894170881061316690
+    second: whitecrag-avalanche-atlas_24
+  - first:
+      213: -4804855840837397374
+    second: whitecrag-avalanche-atlas_25
+  - first:
+      213: 2709170148599739582
+    second: whitecrag-avalanche-atlas_26
+  - first:
+      213: 8247046606389349492
+    second: whitecrag-avalanche-atlas_27
+  - first:
+      213: 4487717956457318259
+    second: whitecrag-avalanche-atlas_28
+  - first:
+      213: -4813511531904311249
+    second: whitecrag-avalanche-atlas_29
+  - first:
+      213: 1204459255361669241
+    second: whitecrag-avalanche-atlas_30
+  - first:
+      213: 2608202878852365102
+    second: whitecrag-avalanche-atlas_31
+  - first:
+      213: 8145215684245282404
+    second: whitecrag-avalanche-atlas_32
+  - first:
+      213: 7432936144693590452
+    second: whitecrag-avalanche-atlas_33
+  - first:
+      213: 5456478161990959927
+    second: whitecrag-avalanche-atlas_34
+  - first:
+      213: 6327922629656096611
+    second: whitecrag-avalanche-atlas_35
+  - first:
+      213: 1835308888177463276
+    second: whitecrag-avalanche-atlas_36
+  - first:
+      213: 8989671553171195940
+    second: whitecrag-avalanche-atlas_37
+  - first:
+      213: 2898499657203881061
+    second: whitecrag-avalanche-atlas_38
+  - first:
+      213: -2124359936882077805
+    second: whitecrag-avalanche-atlas_39
+  - first:
+      213: -4787710125156680008
+    second: whitecrag-avalanche-atlas_40
+  - first:
+      213: -6670065253673039433
+    second: whitecrag-avalanche-atlas_41
+  - first:
+      213: -4922009307616621033
+    second: whitecrag-avalanche-atlas_42
+  - first:
+      213: -5468198009568934202
+    second: whitecrag-avalanche-atlas_43
+  - first:
+      213: -8005126314932757373
+    second: whitecrag-avalanche-atlas_44
+  - first:
+      213: -2315743772031787751
+    second: whitecrag-avalanche-atlas_45
+  - first:
+      213: -3503629300771376360
+    second: whitecrag-avalanche-atlas_46
+  - first:
+      213: -1977464769689318059
+    second: whitecrag-avalanche-atlas_47
+  - first:
+      213: 5538404772774038892
+    second: whitecrag-avalanche-atlas_48
+  - first:
+      213: -1800134309316659899
+    second: whitecrag-avalanche-atlas_49
+  - first:
+      213: 2747001075521264574
+    second: whitecrag-avalanche-atlas_50
+  - first:
+      213: -6617275061472997224
+    second: whitecrag-avalanche-atlas_51
+  - first:
+      213: -9036538710944140303
+    second: whitecrag-avalanche-atlas_52
+  - first:
+      213: 7243590923340645137
+    second: whitecrag-avalanche-atlas_53
+  - first:
+      213: -3337193902900579837
+    second: whitecrag-avalanche-atlas_54
+  - first:
+      213: 4749263478102172379
+    second: whitecrag-avalanche-atlas_55
+  - first:
+      213: 698241033008025672
+    second: whitecrag-avalanche-atlas_56
+  - first:
+      213: 1220837427441718776
+    second: whitecrag-avalanche-atlas_57
+  - first:
+      213: -2720203718945398446
+    second: whitecrag-avalanche-atlas_58
+  - first:
+      213: -7463783625206948845
+    second: whitecrag-avalanche-atlas_59
+  - first:
+      213: 5622828724310662919
+    second: whitecrag-avalanche-atlas_60
+  - first:
+      213: -1154541595109076204
+    second: whitecrag-avalanche-atlas_61
+  - first:
+      213: 1235424359122328327
+    second: whitecrag-avalanche-atlas_62
+  - first:
+      213: 5364482976541618142
+    second: whitecrag-avalanche-atlas_63
+  - first:
+      213: -8002587654383783431
+    second: whitecrag-avalanche-atlas_64
+  - first:
+      213: 1230642604893921339
+    second: whitecrag-avalanche-atlas_65
+  - first:
+      213: 8135832087626736368
+    second: whitecrag-avalanche-atlas_66
+  - first:
+      213: -198456078822450374
+    second: whitecrag-avalanche-atlas_67
+  - first:
+      213: -3609843391416644866
+    second: whitecrag-avalanche-atlas_68
+  - first:
+      213: -2434369815703972291
+    second: whitecrag-avalanche-atlas_69
+  - first:
+      213: 1741001551030804564
+    second: whitecrag-avalanche-atlas_70
+  - first:
+      213: -1950171286309886600
+    second: whitecrag-avalanche-atlas_71
+  - first:
+      213: -4823489858530349816
+    second: whitecrag-avalanche-atlas_72
+  - first:
+      213: 2486097558364752858
+    second: whitecrag-avalanche-atlas_73
+  - first:
+      213: 4703425024398087268
+    second: whitecrag-avalanche-atlas_74
+  - first:
+      213: 391294289544438762
+    second: whitecrag-avalanche-atlas_75
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: whitecrag-avalanche-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b8e64e7a105bc74e844e86a8e7f2f97
+      internalID: 574408369
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whitecrag-avalanche-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a20b185d67ca6a4abd1a21e84e62ae1
+      internalID: 1322946327
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whitecrag-avalanche-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9580607349f13e247b0a5cf201d1099f
+      internalID: -1005042574
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whitecrag-avalanche-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10c1433a6e51b8f43b45da8f38ba56e8
+      internalID: -1862973393
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whitecrag-avalanche-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d03f2842d84eb5d43b745da20154e1a3
+      internalID: -757272277
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whitecrag-avalanche-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f548c07a95f9614429e0b6bb3d8436d7
+      internalID: 734020867
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whitecrag-avalanche-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14b986c3d4225744290112ef7ddd6080
+      internalID: -1288618179
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whitecrag-avalanche-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67ff5b8fe4b78ca419674c9a87e17dff
+      internalID: -839881707
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whitecrag-avalanche-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a4a4a2068fafef44bdeb88067e1bdba
+      internalID: 172584292
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whitecrag-avalanche-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba260b3bf40aa9342985afbe6b1f52cf
+      internalID: -165763460
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whitecrag-avalanche-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33c34a82b3d101245abe3a9b54a41cca
+      internalID: 654972928
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whitecrag-avalanche-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 092418163863c6948afc51cd3b7958bc
+      internalID: 2146000928
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whitecrag-avalanche-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbe46a013c8846443bb4d6f8bd654e48
+      internalID: 1050511100
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whitecrag-avalanche-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8067935918d465945ab1ed7aed94615d
+      internalID: -1181921554
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whitecrag-avalanche-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f54f4ed2e275cc43ae6035e00e7d0c4
+      internalID: 757923715
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whitecrag-avalanche-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5792f09eb6471a649a9f6784391d6156
+      internalID: -561020500
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: bdd52df3969b144418c13aae1a4e088e
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      whitecrag-avalanche-00: 574408369
+      whitecrag-avalanche-01: 1322946327
+      whitecrag-avalanche-02: -1005042574
+      whitecrag-avalanche-03: -1862973393
+      whitecrag-avalanche-04: -757272277
+      whitecrag-avalanche-05: 734020867
+      whitecrag-avalanche-06: -1288618179
+      whitecrag-avalanche-07: -839881707
+      whitecrag-avalanche-08: 172584292
+      whitecrag-avalanche-09: -165763460
+      whitecrag-avalanche-10: 654972928
+      whitecrag-avalanche-11: 2146000928
+      whitecrag-avalanche-12: 1050511100
+      whitecrag-avalanche-13: -1181921554
+      whitecrag-avalanche-14: 757923715
+      whitecrag-avalanche-15: -561020500
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

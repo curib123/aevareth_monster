@@ -29,10 +29,11 @@ MonoBehaviour:
   - ice-crystal-poise
   - ice-rimeshard-volley
   - dark-umbral-veil
+  - ice-iceberg-rise
   - ice-whiteout-basin
   - ice-frostbite-fang
   - ice-permafrost-seal
-  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f000000280000002d0000003c0000005000000064000000
   Front: {fileID: -2690792559708188323, guid: e1db6941fa4ab5b4daa4cfc71da7e906, type: 3}
   Back: {fileID: -2690792559708188323, guid: e1db6941fa4ab5b4daa4cfc71da7e906, type: 3}
   EvolutionFront:

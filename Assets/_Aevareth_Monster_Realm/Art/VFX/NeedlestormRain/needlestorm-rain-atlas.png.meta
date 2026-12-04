@@ -1,0 +1,754 @@
+fileFormatVersion: 2
+guid: 16a12d7176c76804fa505187a858b732
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3890504254182507322
+    second: needlestorm-rain-atlas_0
+  - first:
+      213: 3360743148011770861
+    second: needlestorm-rain-atlas_1
+  - first:
+      213: -1165630206947125683
+    second: needlestorm-rain-atlas_2
+  - first:
+      213: 1944418744592214239
+    second: needlestorm-rain-atlas_3
+  - first:
+      213: -1733098228890501776
+    second: needlestorm-rain-atlas_4
+  - first:
+      213: -6238246192612899250
+    second: needlestorm-rain-atlas_5
+  - first:
+      213: 3512748389599962669
+    second: needlestorm-rain-atlas_6
+  - first:
+      213: 4070155331455734129
+    second: needlestorm-rain-atlas_7
+  - first:
+      213: 8631895265617234479
+    second: needlestorm-rain-atlas_8
+  - first:
+      213: 2912039623688634758
+    second: needlestorm-rain-atlas_9
+  - first:
+      213: -6735322053286886937
+    second: needlestorm-rain-atlas_10
+  - first:
+      213: -6310241716413809894
+    second: needlestorm-rain-atlas_11
+  - first:
+      213: -5213566710991911274
+    second: needlestorm-rain-atlas_12
+  - first:
+      213: 2892669996293220875
+    second: needlestorm-rain-atlas_13
+  - first:
+      213: -9216070025788321116
+    second: needlestorm-rain-atlas_14
+  - first:
+      213: 4692835535543828041
+    second: needlestorm-rain-atlas_15
+  - first:
+      213: 6078800595777244871
+    second: needlestorm-rain-atlas_16
+  - first:
+      213: -1214953789930596475
+    second: needlestorm-rain-atlas_17
+  - first:
+      213: -2638671752369965741
+    second: needlestorm-rain-atlas_18
+  - first:
+      213: 3888687692399544392
+    second: needlestorm-rain-atlas_19
+  - first:
+      213: -3439768436010730922
+    second: needlestorm-rain-atlas_20
+  - first:
+      213: -1718960289234988837
+    second: needlestorm-rain-atlas_21
+  - first:
+      213: -1933049046819902553
+    second: needlestorm-rain-atlas_22
+  - first:
+      213: 3488050938752366268
+    second: needlestorm-rain-atlas_23
+  - first:
+      213: -2706309612778913673
+    second: needlestorm-rain-atlas_24
+  - first:
+      213: -3670586183750929433
+    second: needlestorm-rain-atlas_25
+  - first:
+      213: 4572689399506835256
+    second: needlestorm-rain-atlas_26
+  - first:
+      213: -5514420189792048897
+    second: needlestorm-rain-atlas_27
+  - first:
+      213: -4096402184800025446
+    second: needlestorm-rain-atlas_28
+  - first:
+      213: -1905934604235981324
+    second: needlestorm-rain-atlas_29
+  - first:
+      213: -6864306069522240711
+    second: needlestorm-rain-atlas_30
+  - first:
+      213: -2102254601578222329
+    second: needlestorm-rain-atlas_31
+  - first:
+      213: -759360872064633255
+    second: needlestorm-rain-atlas_32
+  - first:
+      213: 4953020877809014312
+    second: needlestorm-rain-atlas_33
+  - first:
+      213: 8478411444869859959
+    second: needlestorm-rain-atlas_34
+  - first:
+      213: -4704626467818122896
+    second: needlestorm-rain-atlas_35
+  - first:
+      213: 9071639045466553965
+    second: needlestorm-rain-atlas_36
+  - first:
+      213: 329125458089109031
+    second: needlestorm-rain-atlas_37
+  - first:
+      213: -1379228914859549645
+    second: needlestorm-rain-atlas_38
+  - first:
+      213: 1944413471191337611
+    second: needlestorm-rain-atlas_39
+  - first:
+      213: 2356648267166172448
+    second: needlestorm-rain-atlas_40
+  - first:
+      213: 4331022169453776883
+    second: needlestorm-rain-atlas_41
+  - first:
+      213: -8961149259806634306
+    second: needlestorm-rain-atlas_42
+  - first:
+      213: 3120991578587730894
+    second: needlestorm-rain-atlas_43
+  - first:
+      213: -1782740652201077877
+    second: needlestorm-rain-atlas_44
+  - first:
+      213: -272818206886752412
+    second: needlestorm-rain-atlas_45
+  - first:
+      213: 4862909941455579378
+    second: needlestorm-rain-atlas_46
+  - first:
+      213: 6963159153211128179
+    second: needlestorm-rain-atlas_47
+  - first:
+      213: -7631727070110643165
+    second: needlestorm-rain-atlas_48
+  - first:
+      213: -6783026827287962423
+    second: needlestorm-rain-atlas_49
+  - first:
+      213: -8776605197912648055
+    second: needlestorm-rain-atlas_50
+  - first:
+      213: -7882568266884007002
+    second: needlestorm-rain-atlas_51
+  - first:
+      213: -1469520555706128640
+    second: needlestorm-rain-atlas_52
+  - first:
+      213: -3346616753131017231
+    second: needlestorm-rain-atlas_53
+  - first:
+      213: 82755512980184677
+    second: needlestorm-rain-atlas_54
+  - first:
+      213: 6859952552622410157
+    second: needlestorm-rain-atlas_55
+  - first:
+      213: 3131929296541852803
+    second: needlestorm-rain-atlas_56
+  - first:
+      213: 7752514801154565162
+    second: needlestorm-rain-atlas_57
+  - first:
+      213: 4855077834814508794
+    second: needlestorm-rain-atlas_58
+  - first:
+      213: 7432373596636866343
+    second: needlestorm-rain-atlas_59
+  - first:
+      213: 5581670965995602764
+    second: needlestorm-rain-atlas_60
+  - first:
+      213: -5651522426644527927
+    second: needlestorm-rain-atlas_61
+  - first:
+      213: 5840033434208341091
+    second: needlestorm-rain-atlas_62
+  - first:
+      213: -5072879131405293504
+    second: needlestorm-rain-atlas_63
+  - first:
+      213: 5098821463602249240
+    second: needlestorm-rain-atlas_64
+  - first:
+      213: 3011390304443639945
+    second: needlestorm-rain-atlas_65
+  - first:
+      213: -4317868232981124833
+    second: needlestorm-rain-atlas_66
+  - first:
+      213: 3305954854947766349
+    second: needlestorm-rain-atlas_67
+  - first:
+      213: -8133208283663325967
+    second: needlestorm-rain-atlas_68
+  - first:
+      213: 2538860916174631994
+    second: needlestorm-rain-atlas_69
+  - first:
+      213: -1990347230522617763
+    second: needlestorm-rain-atlas_70
+  - first:
+      213: -5403698141785317098
+    second: needlestorm-rain-atlas_71
+  - first:
+      213: -6699898867860855059
+    second: needlestorm-rain-atlas_72
+  - first:
+      213: 7807720558374223577
+    second: needlestorm-rain-atlas_73
+  - first:
+      213: 3303385502903088885
+    second: needlestorm-rain-atlas_74
+  - first:
+      213: 7172110308163129022
+    second: needlestorm-rain-atlas_75
+  - first:
+      213: 8910303651192889470
+    second: needlestorm-rain-atlas_76
+  - first:
+      213: 2736284106610943175
+    second: needlestorm-rain-atlas_77
+  - first:
+      213: -1198232659558021584
+    second: needlestorm-rain-atlas_78
+  - first:
+      213: 8159602537072394257
+    second: needlestorm-rain-atlas_79
+  - first:
+      213: 1320814759672111376
+    second: needlestorm-rain-atlas_80
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: needlestorm-rain-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcae78e4a10670642bdff9c0b8b6eab3
+      internalID: -1870453620
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: needlestorm-rain-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55d703080a1f9dd479366a10603b8e42
+      internalID: 1833096612
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: needlestorm-rain-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0599acb4b4e55f41be130de49626944
+      internalID: 1948210875
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: needlestorm-rain-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df2f41c3216b64f4eb9975681efdeeb1
+      internalID: 381881692
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: needlestorm-rain-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93cb8215e253bfc4b9f5ed14839a0a05
+      internalID: -362670084
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: needlestorm-rain-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1f4c126b299a5044b558b84a9677a7a
+      internalID: 1980761830
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: needlestorm-rain-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6a98f91f0e382b43a922cdbacd0e9e8
+      internalID: -582108349
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: needlestorm-rain-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92c2926b82e24654088f19936c22e6fc
+      internalID: -908295805
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: needlestorm-rain-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b72fc34c65f74834b8e1670beb4e0fa7
+      internalID: -1314922760
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: needlestorm-rain-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 147f843701aefc842bccedcfd8319768
+      internalID: -205839486
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: needlestorm-rain-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 809dffd58c43dde488f23992cf9396f0
+      internalID: 1114028916
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: needlestorm-rain-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2e341f62386bac44b54339b3cc9faf1
+      internalID: 1329213516
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: needlestorm-rain-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2b98daacbe346b44be594f8342a6833
+      internalID: -124283272
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: needlestorm-rain-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d8f011b04833cc4d809033105963f6a
+      internalID: -1038658956
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: needlestorm-rain-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d6614dc152a037448003eec89aa1e8a
+      internalID: 1077040698
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: needlestorm-rain-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 837a344f11514224498a5cdf4cfb85bc
+      internalID: -365074967
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 12195eafa78363440aa3bdb916b6ecc1
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      needlestorm-rain-00: -1870453620
+      needlestorm-rain-01: 1833096612
+      needlestorm-rain-02: 1948210875
+      needlestorm-rain-03: 381881692
+      needlestorm-rain-04: -362670084
+      needlestorm-rain-05: 1980761830
+      needlestorm-rain-06: -582108349
+      needlestorm-rain-07: -908295805
+      needlestorm-rain-08: -1314922760
+      needlestorm-rain-09: -205839486
+      needlestorm-rain-10: 1114028916
+      needlestorm-rain-11: 1329213516
+      needlestorm-rain-12: -124283272
+      needlestorm-rain-13: -1038658956
+      needlestorm-rain-14: 1077040698
+      needlestorm-rain-15: -365074967
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

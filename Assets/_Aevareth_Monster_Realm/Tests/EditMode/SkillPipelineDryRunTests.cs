@@ -70,7 +70,9 @@ namespace Aevareth.Tests.EditMode
                         Assert.That(score.CasterAdvance.Evaluate(spec.contact), Is.EqualTo(1).Within(.01f), spec.productionId + " reaches the target at contact.");
                     for (float t = 0; t <= 1; t += .01f)
                         Assert.That(score.CasterOpacity.Evaluate(t), Is.InRange(-.001f, 1.001f), spec.productionId);
-                    if (spec.motion is "heartwood-cadence" or "clearvault-ward")
+                    if (spec.UsesLargeFormation)
+                        Assert.That(score.Sprites.Select(track => track.Frames.Length), Is.EqualTo(new[] { 4, 8, 4 }), spec.productionId);
+                    else if (spec.motion is "heartwood-cadence" or "clearvault-ward")
                     {
                         Assert.That(score.Sprites[1].Frames.Distinct().Count(), Is.GreaterThanOrEqualTo(8), spec.productionId);
                         Assert.That(score.Sprites.All(track => track.Frames.Length >= 2), Is.True, spec.productionId);
@@ -102,7 +104,8 @@ namespace Aevareth.Tests.EditMode
         {
             var score = presentation.AuthoredSequence;
             bool heartwood = spec.motion == "heartwood-cadence", clearvault = spec.motion == "clearvault-ward";
-            bool ground = heartwood || clearvault || spec.motion is "ground-crown" or "undertow-collapse" or "wyrmcoil" or "alloy-reforge";
+            bool ground = spec.UsesLargeFormation || heartwood || clearvault || spec.motion is "ground-crown" or "undertow-collapse"
+                or "wyrmcoil" or "alloy-reforge";
             var anchor = ground ? SkillAuthoredSequence.Anchor.TargetGround : SkillAuthoredSequence.Anchor.Target;
             Assert.That(score.Sprites.Select(track => track.Anchor), Is.EqualTo(new[]
             {
@@ -110,7 +113,17 @@ namespace Aevareth.Tests.EditMode
             }));
             var formation = score.Sprites[1];
             Assert.That(formation.Start, Is.EqualTo(spec.release));
-            if (heartwood)
+            if (spec.UsesLargeFormation)
+            {
+                Assert.That(score.Sprites[0].Start, Is.EqualTo(spec.preparation));
+                Assert.That(formation.End, Is.GreaterThan(spec.contact).And.LessThanOrEqualTo(spec.recovery));
+                if (spec.hits > 1)
+                {
+                    Assert.That(score.StrikeMarkers, Is.EqualTo(spec.strikeMarkers));
+                    Assert.That(formation.End, Is.GreaterThan(score.StrikeMarkers.Last()));
+                }
+            }
+            else if (heartwood)
             {
                 Assert.That(score.StrikeMarkers, Is.EqualTo(new[] { 1.00f / 2.18f, 1.29f / 2.18f, 1.59f / 2.18f }).Within(.0001f));
                 Assert.That(formation.End, Is.GreaterThan(score.StrikeMarkers.Last()));
@@ -142,13 +155,25 @@ namespace Aevareth.Tests.EditMode
                 foreach (bool reduced in new[] { false, true })
                 {
                     presentation.Sample(from, to, time, reduced, false, floor);
-                    var expected = (ground ? floor : to) + formation.Offset - new Vector2(540, 960);
                     Assert.That(formation.Image.enabled, Is.True);
-                    Assert.That(Vector2.Distance(formation.Image.rectTransform.anchoredPosition, expected), Is.LessThan(.01f));
+                    var position = formation.Image.rectTransform.anchoredPosition;
+                    if (spec.UsesLargeFormation)
+                    {
+                        // A push on the monster's ground point moves the whole formation, regardless of the illustrated travel.
+                        var groundMove = new Vector2(17f, -31f);
+                        presentation.Sample(from, to, time, reduced, false, floor + groundMove);
+                        Assert.That(Vector2.Distance(formation.Image.rectTransform.anchoredPosition, position + groundMove), Is.LessThan(.01f));
+                    }
+                    else
+                    {
+                        var expected = (ground ? floor : to) + formation.Offset - new Vector2(540, 960);
+                        Assert.That(Vector2.Distance(position, expected), Is.LessThan(.01f));
+                    }
                 }
-                if (heartwood || clearvault)
+                if (spec.UsesLargeFormation || heartwood || clearvault)
                 {
-                    presentation.Sample(from, to, heartwood ? score.StrikeMarkers.Last() : spec.contact, false, false, floor);
+                    float lastContact = score.StrikeMarkers.Length == 0 ? spec.contact : score.StrikeMarkers.Last();
+                    presentation.Sample(from, to, lastContact, false, false, floor);
                     Assert.That(formation.Image.enabled, Is.True);
                 }
                 presentation.Sample(from, to, formation.End, false, false, floor);

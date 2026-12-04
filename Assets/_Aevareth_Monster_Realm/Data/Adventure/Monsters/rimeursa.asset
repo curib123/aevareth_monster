@@ -29,10 +29,11 @@ MonoBehaviour:
   - ice-permafrost-seal
   - ice-rimeshard-volley
   - ice-glacial-bastion
+  - ice-whitecrag-avalanche
   - dark-hexfang-bite
   - ice-hailstep-volley
   - ice-frostbite-fang
-  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f00000028000000320000003c0000005000000064000000
   Front: {fileID: -2690792559708188323, guid: 7f595f16696352749a005f1cb2542b3e, type: 3}
   Back: {fileID: -2690792559708188323, guid: 7f595f16696352749a005f1cb2542b3e, type: 3}
   EvolutionFront:

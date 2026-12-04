@@ -199,6 +199,16 @@ SKILLS = {
     'proto-mythic-selvedge-shelter': (2.05, 'anchored', ('Selvedge strips rise', 'Open weave canopy closes', 'Selvedge canopy loop', 'Weave catches and loosens')),
     'proto-mythic-fable-accordion': (2.4, 'squash', ('Pleat seed gathers', 'Pleat bands surround', 'Accordion seam closes', 'Pleat threads retract')),
     'proto-mythic-lastfold-descent': (2.5, 'aerial', ('Lastfold canopy gathers', 'Visible folded body descent', 'Single diagonal fold press', 'Lastfold unfurls home')),
+    'proto-electric-thunderhead-verdict': (2.06, 'thunderhead-verdict', ('Static forks gather', 'Cloud locks and strikes', 'Thunder fractures', 'Last arcs fade')),
+    'proto-air-hurricane-eye': (2.26, 'hurricane-eye', ('Crosswind gathers', 'Storm bands enclose', 'The eye contracts', 'Crosswind recedes')),
+    'proto-air-spirewind-tornado': (2.28, 'spirewind-tornado', ('Dust lifts', 'The funnel climbs', 'Three crosswinds strike', 'Funnel unwinds')),
+    'proto-fire-molten-fault': (2.12, 'molten-fault', ('Stone warms', 'Magma widens the fault', 'Hot crust snaps', 'Embers cool')),
+    'proto-dark-gravewake-phantom': (2.29, 'gravewake-phantom', ('Motes breathe', 'The phantom unfolds', 'Wraith arms close', 'Violet wisps vanish')),
+    'proto-water-breakwater-tsunami': (2.20, 'breakwater-tsunami', ('Crosscurrent coils', 'The breaker rises', 'The crest folds', 'Sea foam drains')),
+    'proto-ice-iceberg-rise': (2.17, 'iceberg-rise', ('Frost scales turn', 'Deep ice heaves', 'The shelf splits', 'Blue shards fall')),
+    'proto-ice-whitecrag-avalanche': (2.28, 'whitecrag-avalanche', ('Snow gathers', 'White shelves slump', 'Two snow banks break', 'Powder settles')),
+    'proto-ice-needlestorm-rain': (2.48, 'needlestorm-rain', ('Icicles glitter', 'Four cold bands develop', 'Needles hit in sequence', 'Frost needles break')),
+    'proto-mythic-meteor-crown': (2.40, 'meteor-crown', ('Stardust aligns', 'The meteor descends', 'The crown fractures', 'Star ash falls')),
 }
 
 # Normalized markers per category: (preparation, release, contact, recovery).
@@ -210,6 +220,20 @@ MARKER_OVERRIDES = {'proto-land-leafsplit-volley': (.05, .28, .50, .80),
                     'proto-metal-alloy-reforge': (.06, .30, .60, .82),
                     'proto-wood-heartwood-cadence': tuple(time / 2.18 for time in (.10, .53, 1.00, 1.83)),
                     'proto-glass-clearvault-ward': tuple(time / 1.88 for time in (.09, .49, .97, 1.36))}
+
+# Authored seconds for the large, local formations. Normalize against their cast duration.
+LOCAL_FORMATION_TIMES = {
+    'proto-electric-thunderhead-verdict': (0.11, 0.51, 1.17, 1.65),
+    'proto-air-hurricane-eye': (0.13, 0.52, 1.31, 1.85),
+    'proto-air-spirewind-tornado': (0.11, 0.50, 1.05, 1.92),
+    'proto-fire-molten-fault': (0.10, 0.53, 1.18, 1.72),
+    'proto-dark-gravewake-phantom': (0.13, 0.54, 1.34, 1.88),
+    'proto-water-breakwater-tsunami': (0.12, 0.51, 1.27, 1.80),
+    'proto-ice-iceberg-rise': (0.10, 0.51, 1.22, 1.80),
+    'proto-ice-whitecrag-avalanche': (0.12, 0.53, 1.07, 1.94),
+    'proto-ice-needlestorm-rain': (0.11, 0.54, 1.14, 2.13),
+    'proto-mythic-meteor-crown': (0.12, 0.53, 1.40, 1.97),
+}
 
 # Existing authored assets may be reused by a new production record. The override is explicit so the generated spec and
 # provenance record make it impossible to accidentally create a same-looking replacement atlas or rune.
@@ -300,6 +324,8 @@ def spec(record):
     slug = pid.split('-', 1)[1]
     category = record['category']
     prep, release, contact, recovery = MARKER_OVERRIDES.get(record['id'], MARKERS[category])
+    if record['id'] in LOCAL_FORMATION_TIMES:
+        prep, release, contact, recovery = (time / duration for time in LOCAL_FORMATION_TIMES[record['id']])
     primary, dark, light, words = PALETTE[record['element']]
     status = category in ('Shield', 'Debuff') or category == 'Buff' and record['status'] != 'None'
     base = 'Assets/_Aevareth_Monster_Realm/'
@@ -323,6 +349,8 @@ def spec(record):
     strike_times = record.get('strikeTimes')
     if strike_times:
         result['strikeMarkers'] = [time / duration for time in strike_times]
+    if 'finalFrameAlphaGain' in record:
+        result['finalFrameAlphaGain'] = record['finalFrameAlphaGain']
     return result
 
 
@@ -336,6 +364,10 @@ def art_source(record, s):
     if s['motion'] == 'heartwood-cadence':
         rows = (rows[0], 'two split trunks rise at the opponent’s ground socket',
                 'trunks brace and bend on each contact; native particles own hit feedback', 'the pair retracts into the ground')
+    if record['id'] in LOCAL_FORMATION_TIMES:
+        rows = (rows[0], 'the large formation develops in place at or directly above the opponent',
+                'the formation reaches its marked contacts; native particles own the hit feedback',
+                'the remaining formation falls or dissipates beside the receiver')
     # Retain the Grass-era source prompt wording as historical generation provenance.
     art_element = 'Land' if record['element'] == 'Grass' else record['element']
     primary, dark, light, words = PALETTE[record['element']]

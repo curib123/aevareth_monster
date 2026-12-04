@@ -1,0 +1,616 @@
+fileFormatVersion: 2
+guid: ccd97b782654d7e4abb68af5b8a7e3d9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3974181080099014781
+    second: gravewake-phantom-atlas_0
+  - first:
+      213: -2061678518954242228
+    second: gravewake-phantom-atlas_1
+  - first:
+      213: 5572025460907190685
+    second: gravewake-phantom-atlas_2
+  - first:
+      213: 4055463864828756553
+    second: gravewake-phantom-atlas_3
+  - first:
+      213: 3952782483143609130
+    second: gravewake-phantom-atlas_4
+  - first:
+      213: -7971552249123184445
+    second: gravewake-phantom-atlas_5
+  - first:
+      213: -7358168180415864640
+    second: gravewake-phantom-atlas_6
+  - first:
+      213: 6207627797788037779
+    second: gravewake-phantom-atlas_7
+  - first:
+      213: -6899668564056747947
+    second: gravewake-phantom-atlas_8
+  - first:
+      213: -626918804386241405
+    second: gravewake-phantom-atlas_9
+  - first:
+      213: 1882249958611625552
+    second: gravewake-phantom-atlas_10
+  - first:
+      213: -7877501896160135373
+    second: gravewake-phantom-atlas_11
+  - first:
+      213: 1737002578992721639
+    second: gravewake-phantom-atlas_12
+  - first:
+      213: -12805993210161564
+    second: gravewake-phantom-atlas_13
+  - first:
+      213: -2197998302078820608
+    second: gravewake-phantom-atlas_14
+  - first:
+      213: 4507465097535885122
+    second: gravewake-phantom-atlas_15
+  - first:
+      213: -1840736342894111614
+    second: gravewake-phantom-atlas_16
+  - first:
+      213: -573075351646117005
+    second: gravewake-phantom-atlas_17
+  - first:
+      213: -1374686267353465535
+    second: gravewake-phantom-atlas_18
+  - first:
+      213: 8587030373905881320
+    second: gravewake-phantom-atlas_19
+  - first:
+      213: -8097429598419829312
+    second: gravewake-phantom-atlas_20
+  - first:
+      213: -4041642381876248777
+    second: gravewake-phantom-atlas_21
+  - first:
+      213: 2466477041757823196
+    second: gravewake-phantom-atlas_22
+  - first:
+      213: 9071649865546676133
+    second: gravewake-phantom-atlas_23
+  - first:
+      213: 7779555275611860823
+    second: gravewake-phantom-atlas_24
+  - first:
+      213: 1601929701463854310
+    second: gravewake-phantom-atlas_25
+  - first:
+      213: -9165071164002358133
+    second: gravewake-phantom-atlas_26
+  - first:
+      213: -5960320077110300107
+    second: gravewake-phantom-atlas_27
+  - first:
+      213: 8861566148794131559
+    second: gravewake-phantom-atlas_28
+  - first:
+      213: 4499845107393264627
+    second: gravewake-phantom-atlas_29
+  - first:
+      213: 1693242844718520151
+    second: gravewake-phantom-atlas_30
+  - first:
+      213: -7051308662473428586
+    second: gravewake-phantom-atlas_31
+  - first:
+      213: -4091526634901621018
+    second: gravewake-phantom-atlas_32
+  - first:
+      213: -242272534451386934
+    second: gravewake-phantom-atlas_33
+  - first:
+      213: 5444221420403795906
+    second: gravewake-phantom-atlas_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: gravewake-phantom-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d22fa5d2edb8b0b4aa2866afc2a4a5e0
+      internalID: -1249765215
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gravewake-phantom-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f39c59d083b3a494aae54c4d4855b1ee
+      internalID: 654592741
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gravewake-phantom-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4732c15c9e8dc894a9dffb1f44f0432d
+      internalID: 1169499091
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gravewake-phantom-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aaf9ec7054bbc3c459b6fb39a024f42d
+      internalID: 962127836
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gravewake-phantom-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a9370c2859a7e04ba1fbd44d1db4405
+      internalID: -1736291349
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gravewake-phantom-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfaabf7dc4914114f823f0e3dac6acba
+      internalID: 295797547
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gravewake-phantom-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8812e94f6eaf3df4994ddc05843d7a6b
+      internalID: -1720667733
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gravewake-phantom-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15cda0f6d314fe54bad6614d8f5fc9cd
+      internalID: -50866825
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gravewake-phantom-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40caf8b627f25f3419baab95be8e7bad
+      internalID: 693968632
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gravewake-phantom-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 368e24ff31160134d928c4818f27f64c
+      internalID: 186815293
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gravewake-phantom-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8648842f95615444dae1cf6a3a043255
+      internalID: -2094610541
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gravewake-phantom-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa0a692a7a551a647af9fe928539c36f
+      internalID: -406981137
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gravewake-phantom-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d7665adbd88502459410ff0b7619f78
+      internalID: 1235056558
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gravewake-phantom-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ec6dcb2d7706344e89f16e37628c595
+      internalID: -1710520597
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gravewake-phantom-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bf4c199f429f474ca58db1e31a955ec
+      internalID: -628173324
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gravewake-phantom-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6f5066b58718fe488e2424f3f22ee43
+      internalID: 75051383
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 49009e0d8315a9b46a4d0bcc0173fb7b
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      gravewake-phantom-00: -1249765215
+      gravewake-phantom-01: 654592741
+      gravewake-phantom-02: 1169499091
+      gravewake-phantom-03: 962127836
+      gravewake-phantom-04: -1736291349
+      gravewake-phantom-05: 295797547
+      gravewake-phantom-06: -1720667733
+      gravewake-phantom-07: -50866825
+      gravewake-phantom-08: 693968632
+      gravewake-phantom-09: 186815293
+      gravewake-phantom-10: -2094610541
+      gravewake-phantom-11: -406981137
+      gravewake-phantom-12: 1235056558
+      gravewake-phantom-13: -1710520597
+      gravewake-phantom-14: -628173324
+      gravewake-phantom-15: 75051383
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

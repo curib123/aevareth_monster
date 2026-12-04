@@ -30,10 +30,11 @@ MonoBehaviour:
   - air-emberwake-gale
   - ice-rimeshard-volley
   - ice-glacial-bastion
+  - ice-whitecrag-avalanche
   - ice-hailstep-volley
   - ice-frostbite-fang
   - ice-permafrost-seal
-  SkillUnlockLevels: 01000000050000000a0000000f0000002300000032000000460000005500000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f000000230000003200000037000000460000005500000064000000
   Front: {fileID: -2690792559708188323, guid: e2a89a60dfcd46b419db44ef8cfbb66e, type: 3}
   Back: {fileID: -2690792559708188323, guid: e2a89a60dfcd46b419db44ef8cfbb66e, type: 3}
   EvolutionFront:

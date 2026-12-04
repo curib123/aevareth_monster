@@ -1,0 +1,814 @@
+fileFormatVersion: 2
+guid: f04237bfe5043bd48a8043431941e4c5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6556164586250451291
+    second: molten-fault-atlas_0
+  - first:
+      213: -8943086133216321781
+    second: molten-fault-atlas_1
+  - first:
+      213: 4728032222265441914
+    second: molten-fault-atlas_2
+  - first:
+      213: -2960017918723400343
+    second: molten-fault-atlas_3
+  - first:
+      213: 6673363937382787280
+    second: molten-fault-atlas_4
+  - first:
+      213: -6176139329113563403
+    second: molten-fault-atlas_5
+  - first:
+      213: -8363695636581461871
+    second: molten-fault-atlas_6
+  - first:
+      213: -7250633035613816780
+    second: molten-fault-atlas_7
+  - first:
+      213: 6725160623528538841
+    second: molten-fault-atlas_8
+  - first:
+      213: 554629516996383943
+    second: molten-fault-atlas_9
+  - first:
+      213: 1398240015352940887
+    second: molten-fault-atlas_10
+  - first:
+      213: -3149805653089285677
+    second: molten-fault-atlas_11
+  - first:
+      213: -9185348440660290918
+    second: molten-fault-atlas_12
+  - first:
+      213: 5926996220377210704
+    second: molten-fault-atlas_13
+  - first:
+      213: -1984297275507669637
+    second: molten-fault-atlas_14
+  - first:
+      213: 5654250278781212330
+    second: molten-fault-atlas_15
+  - first:
+      213: 4741524558229032946
+    second: molten-fault-atlas_16
+  - first:
+      213: 1958675735067487481
+    second: molten-fault-atlas_17
+  - first:
+      213: 4107675157359287982
+    second: molten-fault-atlas_18
+  - first:
+      213: 984885955267642863
+    second: molten-fault-atlas_19
+  - first:
+      213: -5835377903668063478
+    second: molten-fault-atlas_20
+  - first:
+      213: -5480632300141986659
+    second: molten-fault-atlas_21
+  - first:
+      213: -7287332856352298394
+    second: molten-fault-atlas_22
+  - first:
+      213: -2155801115859219666
+    second: molten-fault-atlas_23
+  - first:
+      213: -7184697466208118430
+    second: molten-fault-atlas_24
+  - first:
+      213: 1456111214663300983
+    second: molten-fault-atlas_25
+  - first:
+      213: -4034761354167200037
+    second: molten-fault-atlas_26
+  - first:
+      213: -3315378281657497202
+    second: molten-fault-atlas_27
+  - first:
+      213: 5169367986863412936
+    second: molten-fault-atlas_28
+  - first:
+      213: 6182549069688582462
+    second: molten-fault-atlas_29
+  - first:
+      213: -2628426179895864451
+    second: molten-fault-atlas_30
+  - first:
+      213: -4795000155827960754
+    second: molten-fault-atlas_31
+  - first:
+      213: 30009522148205844
+    second: molten-fault-atlas_32
+  - first:
+      213: -6424910063445987250
+    second: molten-fault-atlas_33
+  - first:
+      213: 2496439747723774029
+    second: molten-fault-atlas_34
+  - first:
+      213: 2289810405409761521
+    second: molten-fault-atlas_35
+  - first:
+      213: 3513898116548571539
+    second: molten-fault-atlas_36
+  - first:
+      213: 9214044876206911761
+    second: molten-fault-atlas_37
+  - first:
+      213: -8782653269389700352
+    second: molten-fault-atlas_38
+  - first:
+      213: 3976565263334374894
+    second: molten-fault-atlas_39
+  - first:
+      213: -1725434768218159391
+    second: molten-fault-atlas_40
+  - first:
+      213: -879657708642634400
+    second: molten-fault-atlas_41
+  - first:
+      213: -9119145856821747625
+    second: molten-fault-atlas_42
+  - first:
+      213: -5989210165538403459
+    second: molten-fault-atlas_43
+  - first:
+      213: 8110726763999213903
+    second: molten-fault-atlas_44
+  - first:
+      213: -4290475464818542329
+    second: molten-fault-atlas_45
+  - first:
+      213: -6925621370085587035
+    second: molten-fault-atlas_46
+  - first:
+      213: -1146922176877618373
+    second: molten-fault-atlas_47
+  - first:
+      213: -2293749405629183888
+    second: molten-fault-atlas_48
+  - first:
+      213: 7556820388066973428
+    second: molten-fault-atlas_49
+  - first:
+      213: -7410832306932541021
+    second: molten-fault-atlas_50
+  - first:
+      213: 8160295032054852036
+    second: molten-fault-atlas_51
+  - first:
+      213: -4320708954225602027
+    second: molten-fault-atlas_52
+  - first:
+      213: 8586499985158417003
+    second: molten-fault-atlas_53
+  - first:
+      213: -6850457126121171384
+    second: molten-fault-atlas_54
+  - first:
+      213: 8187908650488068227
+    second: molten-fault-atlas_55
+  - first:
+      213: 4927806341255905175
+    second: molten-fault-atlas_56
+  - first:
+      213: 8111332448372099291
+    second: molten-fault-atlas_57
+  - first:
+      213: -675060603691471611
+    second: molten-fault-atlas_58
+  - first:
+      213: 2609746926367567263
+    second: molten-fault-atlas_59
+  - first:
+      213: -6062555752783420134
+    second: molten-fault-atlas_60
+  - first:
+      213: 4317878143657039652
+    second: molten-fault-atlas_61
+  - first:
+      213: -6588187955236707554
+    second: molten-fault-atlas_62
+  - first:
+      213: -5456701269707335978
+    second: molten-fault-atlas_63
+  - first:
+      213: -4693442814540210817
+    second: molten-fault-atlas_64
+  - first:
+      213: -3865593388913696921
+    second: molten-fault-atlas_65
+  - first:
+      213: -240768409069629400
+    second: molten-fault-atlas_66
+  - first:
+      213: -4306797148903750827
+    second: molten-fault-atlas_67
+  - first:
+      213: 4284858121591969715
+    second: molten-fault-atlas_68
+  - first:
+      213: 3638658349628317802
+    second: molten-fault-atlas_69
+  - first:
+      213: 8609306728765580661
+    second: molten-fault-atlas_70
+  - first:
+      213: -2445238507919685518
+    second: molten-fault-atlas_71
+  - first:
+      213: 7508330248191652205
+    second: molten-fault-atlas_72
+  - first:
+      213: 3373144678947056199
+    second: molten-fault-atlas_73
+  - first:
+      213: 5931561632290473026
+    second: molten-fault-atlas_74
+  - first:
+      213: 2594543725118741833
+    second: molten-fault-atlas_75
+  - first:
+      213: -6418950963164428472
+    second: molten-fault-atlas_76
+  - first:
+      213: -970959935283189558
+    second: molten-fault-atlas_77
+  - first:
+      213: -3007289015011041147
+    second: molten-fault-atlas_78
+  - first:
+      213: -6523224312055239922
+    second: molten-fault-atlas_79
+  - first:
+      213: 2260006783223436625
+    second: molten-fault-atlas_80
+  - first:
+      213: 5162598330054639358
+    second: molten-fault-atlas_81
+  - first:
+      213: 8175690414413055735
+    second: molten-fault-atlas_82
+  - first:
+      213: -5953912710070781561
+    second: molten-fault-atlas_83
+  - first:
+      213: 1164469864747156277
+    second: molten-fault-atlas_84
+  - first:
+      213: -3252930517590599971
+    second: molten-fault-atlas_85
+  - first:
+      213: -8601661896253966992
+    second: molten-fault-atlas_86
+  - first:
+      213: 1135299001499359084
+    second: molten-fault-atlas_87
+  - first:
+      213: 201669723532625899
+    second: molten-fault-atlas_88
+  - first:
+      213: -9009610164350048923
+    second: molten-fault-atlas_89
+  - first:
+      213: -3399512463980890595
+    second: molten-fault-atlas_90
+  - first:
+      213: 2256634864579638865
+    second: molten-fault-atlas_91
+  - first:
+      213: 7311249745806285547
+    second: molten-fault-atlas_92
+  - first:
+      213: 3931370980447439589
+    second: molten-fault-atlas_93
+  - first:
+      213: -6171325288316520717
+    second: molten-fault-atlas_94
+  - first:
+      213: -7634193694722046447
+    second: molten-fault-atlas_95
+  - first:
+      213: -7680882665654119006
+    second: molten-fault-atlas_96
+  - first:
+      213: -9044456674245681131
+    second: molten-fault-atlas_97
+  - first:
+      213: -2127126437549406371
+    second: molten-fault-atlas_98
+  - first:
+      213: -1239814003303049827
+    second: molten-fault-atlas_99
+  - first:
+      213: -4926078075221427320
+    second: molten-fault-atlas_100
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: molten-fault-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 420f9f0741ce2e64bbb057a26b5babe0
+      internalID: -1087709175
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: molten-fault-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b59e30ab36a8afa46aec992c919a2536
+      internalID: 444584443
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: molten-fault-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f6e6ac64476c324dbff73a4fbe35220
+      internalID: 803921415
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: molten-fault-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 374f850190f6d314ead3860b3dcd7028
+      internalID: 832859291
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: molten-fault-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1791c437127f1624195e806341b98ad9
+      internalID: -709965747
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: molten-fault-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c271b2ffeb4f3804287eed380e2ed90f
+      internalID: 1084377816
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: molten-fault-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc588ddc5b9c5cd46837324234387bcc
+      internalID: 1902501985
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: molten-fault-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 906b85aab61dc884e8b51316828d77a7
+      internalID: -1357814080
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: molten-fault-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36a2ee5a48f68a8499cd163a18212b65
+      internalID: 2105767591
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: molten-fault-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 005ab8b29271bf448883a6b713753843
+      internalID: -822003000
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: molten-fault-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96591ef550a58374e9593f3fbeca23df
+      internalID: -1591311523
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: molten-fault-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2e8e9a7244f2174dbc4ee3422a5515a
+      internalID: 635285894
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: molten-fault-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86ebb12ac87882c41ac28c5bf855428a
+      internalID: 284344158
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: molten-fault-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b01284cf8a19f34bb9690507ca4d5a7
+      internalID: -1319769734
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: molten-fault-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fafe252172c3ae4d905c85627a1c74c
+      internalID: -822696027
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: molten-fault-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d5850ee564cabc45bf03c07978a9adb
+      internalID: -185705424
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 5075aa8908ecf7a46ac345f344ca1d1e
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      molten-fault-00: -1087709175
+      molten-fault-01: 444584443
+      molten-fault-02: 803921415
+      molten-fault-03: 832859291
+      molten-fault-04: -709965747
+      molten-fault-05: 1084377816
+      molten-fault-06: 1902501985
+      molten-fault-07: -1357814080
+      molten-fault-08: 2105767591
+      molten-fault-09: -822003000
+      molten-fault-10: -1591311523
+      molten-fault-11: 635285894
+      molten-fault-12: 284344158
+      molten-fault-13: -1319769734
+      molten-fault-14: -822696027
+      molten-fault-15: -185705424
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
