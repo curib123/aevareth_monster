@@ -69,8 +69,16 @@ internal static class Program
             Check(battle.PlayerHp > 0 && battle.PlayerHp <= battle.PlayerMaxHp && battle.EnemyHp > 0 && battle.EnemyHp <= battle.EnemyMaxHp,
                 "resolved HP stays bounded");
             Check(battle.CaptureSnapshot().IsValid, "lab turn produces structurally valid combat state");
-            ThrowsArgument(() => BattleState.RestoreSnapshot(battle.CaptureSnapshot(), hero, enemy, stats),
-                "prototype state cannot resume as a production save");
+            if (promoted)
+            {
+                var restored = BattleState.RestoreSnapshot(battle.CaptureSnapshot(), hero, enemy, stats);
+                Check(restored.Skills.Single().Id == productionId &&
+                    restored.GetSkillUses(0) == restored.Skills[0].MaxUses,
+                    "the regular fallback discards the prototype identity and its spent use");
+            }
+            else
+                ThrowsArgument(() => BattleState.RestoreSnapshot(battle.CaptureSnapshot(), hero, enemy, stats),
+                    "a checkpoint with no playable fallback is rejected");
 
             if (promoted) continue;
             foreach (string folder in new[] { "Data/Adventure/Monsters", "Resources" })

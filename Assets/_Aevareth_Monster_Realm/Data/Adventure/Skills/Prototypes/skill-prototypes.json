@@ -4449,13 +4449,13 @@
    "applies": "None",
    "exploits": "None",
    "hits": 1,
-   "combos": "Reduces the target's offence by 20% for two attacks. Buys time for Sapwood Mend when slower recovery is needed.",
+   "combos": "Reduces the target's offence by 24% for two attacks. Buys time for Sapwood Mend when slower recovery is needed.",
    "counterplay": "A shield can stop the debuff. Acorn Knock's Rooted condition replaces Weaken when applied.",
    "animation": "Two briar runners unfurl, cross around the target, and leave a small thorn knot that sinks as the effect expires.",
    "camera": "Keep the arena fixed and the caster anchored. Show the status activation and expiry on the affected fighter.",
    "sfx": "Five original phases. Twigs catch during charge, dry thorns rush past, and woven wood flexes on contact before a brief leaf fall.",
    "placeholder": "Ready for original art, audio and native playback review.",
-   "supportOffencePercent": -20,
+   "supportOffencePercent": -24,
    "applicationChancePercent": 90
   },
   {
