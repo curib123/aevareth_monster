@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8496929548e463380ad525564e7f5a1, type: 3}
+  m_Name: Land
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.ElementalShieldStyle
+  Element: 10
+  Master: {fileID: 2800000, guid: 6a47b53be7e15984ea07295a607969da, type: 3}
+  Highlight: {r: 0.76, g: 0.53, b: 0.27, a: 1}
+  PanelCount: 4
+  Period: 4.7
+  ArcCoverage: 0.7
+  BandWidth: 0.34
+  Tilt: 0.18
+  Opacity: 0.9
+  Wave: 0.12
+  GatherSeconds: 0.36
+  ExpireSeconds: 0.35
+  Particles: 8
+  Recoil: 0.16
+  SpinDirection: 1
+  UvRadii: {x: 0.33, y: 0.49}

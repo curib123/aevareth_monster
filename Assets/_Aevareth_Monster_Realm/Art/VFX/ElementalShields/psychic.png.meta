@@ -1,0 +1,1053 @@
+fileFormatVersion: 2
+guid: 9bbed752397f83e468f56663ad03380e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5126300740797948313
+    second: psychic_0
+  - first:
+      213: 927810441223323204
+    second: psychic_1
+  - first:
+      213: 779221973109347579
+    second: psychic_2
+  - first:
+      213: -4986382968206249110
+    second: psychic_3
+  - first:
+      213: -875234570610734388
+    second: psychic_4
+  - first:
+      213: -230672039933376840
+    second: psychic_5
+  - first:
+      213: 1414999039323883223
+    second: psychic_6
+  - first:
+      213: 3917248837867201289
+    second: psychic_7
+  - first:
+      213: 3871408221736744684
+    second: psychic_8
+  - first:
+      213: -6434595948011396893
+    second: psychic_9
+  - first:
+      213: 4984658706936102525
+    second: psychic_10
+  - first:
+      213: 4152535011578805548
+    second: psychic_11
+  - first:
+      213: 2565540949312397850
+    second: psychic_12
+  - first:
+      213: -8574851244467147147
+    second: psychic_13
+  - first:
+      213: 7430712788989995038
+    second: psychic_14
+  - first:
+      213: -40447067322653282
+    second: psychic_15
+  - first:
+      213: 1917761593767816625
+    second: psychic_16
+  - first:
+      213: -2261461979949718142
+    second: psychic_17
+  - first:
+      213: -6615318725864197282
+    second: psychic_18
+  - first:
+      213: 548417471076798210
+    second: psychic_19
+  - first:
+      213: 5429285372474950416
+    second: psychic_20
+  - first:
+      213: -314806823596079826
+    second: psychic_21
+  - first:
+      213: -3438026512886366987
+    second: psychic_22
+  - first:
+      213: -2532915063880645704
+    second: psychic_23
+  - first:
+      213: -6171784387934117500
+    second: psychic_24
+  - first:
+      213: 5348528199455716038
+    second: psychic_25
+  - first:
+      213: -6147742990719841590
+    second: psychic_26
+  - first:
+      213: -7049760196601277919
+    second: psychic_27
+  - first:
+      213: -7962247240644975270
+    second: psychic_28
+  - first:
+      213: -5994941532900177618
+    second: psychic_29
+  - first:
+      213: 4220868806992260628
+    second: psychic_30
+  - first:
+      213: 2371488297685239994
+    second: psychic_31
+  - first:
+      213: -2614161628188882706
+    second: psychic_32
+  - first:
+      213: 3905964265775674049
+    second: psychic_33
+  - first:
+      213: 5092237528161023137
+    second: psychic_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 70
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: psychic_0
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 17
+        width: 1207
+        height: 1180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 991651b0d57442740800000000000000
+      internalID: 5126300740797948313
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_1
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 1082
+        width: 152
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44eb3083eae30ec00800000000000000
+      internalID: 927810441223323204
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_2
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 1189
+        width: 46
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf49c5c814a50da00800000000000000
+      internalID: 779221973109347579
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_3
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 1148
+        width: 80
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6332020c1fcccab0800000000000000
+      internalID: -4986382968206249110
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_4
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 1180
+        width: 20
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cca0b939bca8ad3f0800000000000000
+      internalID: -875234570610734388
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_5
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 1058
+        width: 226
+        height: 165
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b60828700d7cccf0800000000000000
+      internalID: -230672039933376840
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_6
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 1112
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d64b68112613a310800000000000000
+      internalID: 1414999039323883223
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_7
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 1154
+        width: 11
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 903e2e5401ddc5630800000000000000
+      internalID: 3917248837867201289
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_8
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 1158
+        width: 20
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce6352d14410ab530800000000000000
+      internalID: 3871408221736744684
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_9
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 1148
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e0ec95c319b3b6a0800000000000000
+      internalID: -6434595948011396893
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_10
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 706
+        width: 158
+        height: 322
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7efb712fa01d2540800000000000000
+      internalID: 4984658706936102525
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_11
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 833
+        width: 136
+        height: 202
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2df68a8794c0a930800000000000000
+      internalID: 4152535011578805548
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_12
+      rect:
+        serializedVersion: 2
+        x: 1173
+        y: 837
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a12eb7c86e1aa9320800000000000000
+      internalID: 2565540949312397850
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_13
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 806
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57e28b38932000980800000000000000
+      internalID: -8574851244467147147
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_14
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 790
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1863b779e13f1760800000000000000
+      internalID: 7430712788989995038
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_15
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 792
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e95e6084b9d407ff0800000000000000
+      internalID: -40447067322653282
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_16
+      rect:
+        serializedVersion: 2
+        x: 1151
+        y: 775
+        width: 14
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bdea6042024d9a10800000000000000
+      internalID: 1917761593767816625
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_17
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 725
+        width: 41
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 285ab0c9f4cad90e0800000000000000
+      internalID: -2261461979949718142
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_18
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 789
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e53ffd41baaa134a0800000000000000
+      internalID: -6615318725864197282
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_19
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 781
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20f8628c8ce5c9700800000000000000
+      internalID: 548417471076798210
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_20
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 781
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 013089ad742b85b40800000000000000
+      internalID: 5429285372474950416
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_21
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 689
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e25cfa2acd491abf0800000000000000
+      internalID: -314806823596079826
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_22
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 504
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fc780b1a1da940d0800000000000000
+      internalID: -3438026512886366987
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 285
+        width: 144
+        height: 210
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b3882b5b2749dcd0800000000000000
+      internalID: -2532915063880645704
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_24
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 479
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 481a2e67cca695aa0800000000000000
+      internalID: -6171784387934117500
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_25
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 483
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c2b7b74f0ac93a40800000000000000
+      internalID: 5348528199455716038
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_26
+      rect:
+        serializedVersion: 2
+        x: 1097
+        y: 240
+        width: 78
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aca0fb37254deaaa0800000000000000
+      internalID: -6147742990719841590
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_27
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 347
+        width: 82
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12294e1d3783a2e90800000000000000
+      internalID: -7049760196601277919
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_28
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 280
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a55a587025a608190800000000000000
+      internalID: -7962247240644975270
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_29
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 120
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e29cf3a3070bdcca0800000000000000
+      internalID: -5994941532900177618
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_30
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 95
+        width: 21
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41eec4c11d9839a30800000000000000
+      internalID: 4220868806992260628
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_31
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 31
+        width: 314
+        height: 208
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab84684ca0839e020800000000000000
+      internalID: 2371488297685239994
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_32
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 79
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee8485e79d1a8bbd0800000000000000
+      internalID: -2614161628188882706
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_33
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 55
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c2bde61ec5c43630800000000000000
+      internalID: 3905964265775674049
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic_34
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 48
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a473f15d034ba640800000000000000
+      internalID: 5092237528161023137
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      psychic_0: 5126300740797948313
+      psychic_1: 927810441223323204
+      psychic_10: 4984658706936102525
+      psychic_11: 4152535011578805548
+      psychic_12: 2565540949312397850
+      psychic_13: -8574851244467147147
+      psychic_14: 7430712788989995038
+      psychic_15: -40447067322653282
+      psychic_16: 1917761593767816625
+      psychic_17: -2261461979949718142
+      psychic_18: -6615318725864197282
+      psychic_19: 548417471076798210
+      psychic_2: 779221973109347579
+      psychic_20: 5429285372474950416
+      psychic_21: -314806823596079826
+      psychic_22: -3438026512886366987
+      psychic_23: -2532915063880645704
+      psychic_24: -6171784387934117500
+      psychic_25: 5348528199455716038
+      psychic_26: -6147742990719841590
+      psychic_27: -7049760196601277919
+      psychic_28: -7962247240644975270
+      psychic_29: -5994941532900177618
+      psychic_3: -4986382968206249110
+      psychic_30: 4220868806992260628
+      psychic_31: 2371488297685239994
+      psychic_32: -2614161628188882706
+      psychic_33: 3905964265775674049
+      psychic_34: 5092237528161023137
+      psychic_4: -875234570610734388
+      psychic_5: -230672039933376840
+      psychic_6: 1414999039323883223
+      psychic_7: 3917248837867201289
+      psychic_8: 3871408221736744684
+      psychic_9: -6434595948011396893
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
