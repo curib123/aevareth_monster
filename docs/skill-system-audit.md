@@ -6,6 +6,8 @@ The target-centered release reached 141 with Geode Eruption and Shatter Bloom, a
 
 Grid Shear and Undertow Collapse brought the target-centered release to 143 and added seven family grants. Thornbind now starts at the opponent's ground socket. [Target-centered expansion and battle verification](target-centered-skill-expansion.md#grid-shear-undertow-collapse-and-thornbind)
 
+Wyrmcoil Judgment and Alloy Reforge brought the catalog to 145 and added eight family grants. Grid Shear and Undertow Collapse gained larger formation tracks, and pure recovery casts show the HP they actually restore on contact. [Larger formations and support](target-centered-skill-expansion.md#larger-formations-and-support)
+
 ## Playable regular catalog
 
 At the 2026-12-04 reference commit `9c9a531895d7670f17825e1b87f8fae60d3c0528`, `BattleSkills.All` held 138 regular skills. All 18 individual elements have a Ranged, Direct, Buff, Shield and Debuff choice. The earlier audit began with 107 regular skills across 13 individual elements. Hybrid is a separate matchup classification. [Current published inventory](skill-catalog-inventory.csv)

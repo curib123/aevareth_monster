@@ -183,6 +183,8 @@ namespace Aevareth.Editor
             evidence["Geode Eruption"] = evidence["Shatter Bloom"] = "docs/target-centered-skill-expansion.md";
             evidence["Grid Shear"] = evidence["Undertow Collapse"] = evidence["Thornbind"] =
                 "docs/target-centered-skill-expansion.md#grid-shear-undertow-collapse-and-thornbind";
+            evidence["Wyrmcoil Judgment"] = evidence["Alloy Reforge"] =
+                "docs/target-centered-skill-expansion.md#larger-formations-and-support";
             return evidence;
         }
 

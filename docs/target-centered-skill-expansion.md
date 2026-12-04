@@ -86,3 +86,28 @@ Thornbind's body-relative startup offsets put the roots too high on airborne tar
 - The graphics-enabled EditMode run passed 230 cases, including four Thornbind ground and clasp cases and Android GLES and Vulkan shader compilation. The final combat and HUD regression run passed 136 cases, including both absorbed and unshielded Undertow hits. Receipts are under `Logs/SkillSystem20261204/target-formations-wave-2-edit.xml` and `target-formations-wave-2-release-edit.xml`.
 - The final PlayMode run passed all 14 cases. It captured both battle directions in Neonvault Sanctum, Tideglass Coast and Verdant Reach, plus the prior Shatter Bloom checks in Clearpane Terraces. Grid Shear and Undertow Collapse replayed after interruption with reduced motion and flash, against Stage 3 and Stage 1 opponents respectively. In the far-side Grid Shear cast, the shield value was visible at arrival and cleared on the resolved hit while the authored reaction played. The XML receipt is `Logs/SkillSystem20261204/target-formations-wave-2-play-final.xml`. Live camera and mixer captures are under `Logs/SkillSystem20261204/target-formations-wave-2-live-final/`.
 - Each new skill has five original cues. All ten WAVs matched the saved-prefab renders byte for byte. The 12 measured onsets were within 2 ms of their authored timing, and peak levels stayed at or below −3.2 dBFS. The files and timing receipts are under `Logs/SkillSystem20261204/target-formation-audio-wave-2/`. Manual listening and physical-device playback remain unverified.
+
+## Larger formations and support
+
+The 143-skill reference at `83d0b2a3b` gives Dragonic a critical area strike in Crown Vise and high-power Direct finishers. Wyrmcoil Judgment provides a lower-charge route to recovery through damage. The six native Metal skills cover pressure, shield, stat changes and debuff. Alloy Reforge fills the unserved Metal recovery and cleanse role.
+
+| Skill | Gameplay | Authored unlock |
+| --- | --- | --- |
+| Wyrmcoil Judgment | Dragonic Ranged Summoned Attack. One hit at 125% offence. Seven uses. Lifesteal gives 25% of HP damage dealt, with the existing Renewal passive applying separately where relevant. | Level 50 for Skyfoal, Jadilo and Silkin's families. |
+| Alloy Reforge | Metal self recovery. Four uses. Clears harmful effects, then restores up to 16% of the caster's maximum HP. The existing impact label shows the amount actually restored. | Level 55 for Anvilio, Bronziko, Coggo, Rivilo and Rivetty's families. |
+
+Wyrmcoil grows a violet coil and two opposing amber fangs around the receiver's grounded position. The open centre gives the receiver space before the jaws close. Native shards and vapor mark the bite. Alloy Reforge gathers brass seams and turns a broad low set of plates until the lugs interlock around the caster. Native sparks show the activation, then the last pieces settle. Both casts use separate charge, formation and recovery tracks with original audio. [Wyrmcoil art and prompts](../tools/artwork/sources/wyrmcoil-judgment/imagegen-prompts.txt) [Alloy Reforge art and prompts](../tools/artwork/sources/alloy-reforge/imagegen-prompts.txt)
+
+Grid Shear's vertical grid increased from 374 to 424 reference units. Undertow Collapse increased from 415 to 470 with its existing shallow scale curve. These are cast formation adjustments, with the other tracks and native contacts following their original scores.
+
+### Verification receipts
+
+| Check | Result |
+| --- | --- |
+| Published inventory | 145 playable skills, 31 projectile deliveries, eight new family grants. The 143 preceding skills matched their saved prefab GUIDs, audio, cast timings, gameplay rules and learnset milestones. |
+| Native EditMode | 240 passed. Claimed and shield-absorbed lifesteal, cleanse before recovery, exact family unlocks, restored-HP text, both larger formation bounds, and Android GLES/Vulkan contact shaders. |
+| Native PlayMode | 13 passed. Both directions for all four spells in Dragonspire Aerie, Steelcrest Citadel, Neonvault Sanctum and Tideglass Coast. Reduced motion and flash, interruption and replay, and the actual recovery and shield outcomes passed. |
+| Recovery feedback follow-up | Three passed. Alloy Reforge showed the actual restored HP on contact from either direction, with the pale green label visible against the arena. The reduced-settings interruption and replay case passed again. |
+| Audio | Ten focused Python checks passed. The ten new WAVs match their saved-prefab renders, with 12 onsets within 2 ms and peaks at or below −3.2 dBFS. |
+
+The XML and camera evidence are in `Logs/SkillSystem20261204/target-formations-wave-3-{edit,play,recovery}.xml`, `target-formations-wave-3-live/`, and `target-formations-wave-3-recovery-live/`. The timing receipts are in `Logs/SkillSystem20261204/target-formation-audio-wave-3/`. Physical Android playback and manual listening remain unverified.

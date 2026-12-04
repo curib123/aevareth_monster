@@ -34,7 +34,7 @@ Curse limits the target's healing while it lasts. Mark increases the next damagi
 
 ## Published family changes
 
-The release audit records 1,609 authored grants across the same 174 families and 143 published skills. Every grant from the reference retains its original level. All 44 retired definitions stay outside the active assignments.
+The release audit records 1,617 authored grants across the same 174 families and 145 published skills. Every grant from the reference retains its original level. All 44 retired definitions stay outside the active assignments.
 
 ### Rillip's Soaked pairing
 
@@ -55,6 +55,10 @@ Gembo, Opaloo, Pebgem and Amepip learn Geode Eruption at level 50. Glissel and G
 ### Grid Shear and Undertow Collapse
 
 Bytelo, Bunbit, Neono, Pulso and Neopurr's families learn Grid Shear at level 50. Raybi and Brinelo's families learn Undertow Collapse at level 45, after Waterlogged Drag. The reviewed plan retains every prior skill and level and uses the existing first free milestones. [Target-centered skill expansion](target-centered-skill-expansion.md#grid-shear-undertow-collapse-and-thornbind)
+
+### Wyrmcoil Judgment and Alloy Reforge
+
+Skyfoal, Jadilo and Silkin's families learn Wyrmcoil Judgment at level 50. Anvilio, Bronziko, Coggo, Rivilo and Rivetty's families learn Alloy Reforge at level 55. All eight additions use available milestones in the existing authored arrays. [Target-centered skill expansion](target-centered-skill-expansion.md#larger-formations-and-support)
 
 ## Reading the CSV
 
