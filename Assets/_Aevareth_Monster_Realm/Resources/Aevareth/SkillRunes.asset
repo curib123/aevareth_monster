@@ -154,6 +154,8 @@ MonoBehaviour:
   - metal-ferric-salvo
   - crystal-geode-eruption
   - glass-shatter-bloom
+  - tech-grid-shear
+  - water-undertow-collapse
   _sprites:
   - {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}
   - {fileID: 21300000, guid: 44f9bfcd5f60568581114846d87687ed, type: 3}
@@ -296,3 +298,5 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 1f61ff66ad5b5aa4394be2d2e4f8758d, type: 3}
   - {fileID: 21300000, guid: 4b6854b34b0887b47b1e4d1fa0cd56b4, type: 3}
   - {fileID: 21300000, guid: 686e2802eda2acc49b16e7567890854b, type: 3}
+  - {fileID: 21300000, guid: d47ed2834f97b784cadf4b03650d75ab, type: 3}
+  - {fileID: 21300000, guid: 995109423a01ba945b23dc3a62df32c9, type: 3}

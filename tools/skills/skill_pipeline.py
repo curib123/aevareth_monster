@@ -88,9 +88,11 @@ SKILLS = {
     'proto-crystal-fracture-mark': (1.9, 'lean', ('Fault line draws in quartz', 'Crystal splinters orbit inward', 'Rosette fracture holds', 'The fracture draws back')),
     'proto-crystal-geode-eruption': (1.74, 'ground-crown', ('Pearl chips close', 'Amethyst crown rises', 'Geode rim fractures', 'Pearl chips settle')),
     'proto-glass-shatter-bloom': (1.62, 'mirror-bloom', ('Silver hinges fold', 'Mirror panes converge', 'Silvered edges shatter', 'Last glint falls')),
+    'proto-water-undertow-collapse': (1.84, 'undertow-collapse', ('A bead curls', 'Whirlpool draws inward', 'Low foam breaks apart', 'Shallow ripples settle')),
     'proto-tech-pulse-jammer': (1.68, 'recoil', ('Circuit corners compress', 'Jammer pulse skips', 'Pulse breaks into traces', 'Traces discharge outward')),
     'proto-tech-servo-feint': (1.85, 'dash', ('Servo arms preload', 'Linkages follow the lunge', 'Pivot snaps into place', 'Linkages release in sequence')),
     'proto-tech-offset-scan': (1.87, 'still', ('Scanner brackets boot', 'Gapped scan sweeps', 'Offset segments cycle', 'Display blanks in strips')),
+    'proto-tech-grid-shear': (1.67, 'grid-shear', ('Relay contacts close', 'Vertical grid opens', 'Sheared grid scatters', 'Stray pixels switch off')),
     'proto-tech-partition-field': (1.84, 'anchored', ('Emitter pins unfold', 'Ceramic grid projects', 'Grid panels hold apart', 'Panel pixels drain')),
     'proto-tech-clock-sync': (1.91, 'anchored', ('Missing ticks fill in', 'Timing contacts align', 'One interval pulses', 'Timing traces blink out')),
     'proto-terra-bedrock-stance': (1.98, 'anchored', ('Bedrock wedges rise', 'Three ledges settle', 'Open stone cradle holds', 'Anchors sink into grit')),
@@ -316,7 +318,7 @@ def spec(record):
 
 def art_source(record, s):
     rows = ROWS[s['category']]
-    if s['motion'] in ('ground-crown', 'mirror-bloom'):
+    if s['motion'] in ('ground-crown', 'mirror-bloom', 'grid-shear', 'undertow-collapse'):
         rows = (rows[0], 'the elemental formation develops in place at the opponent',
                 'runtime contact particle inspiration', 'the last reflection or fragments settle beside the caster')
     # Retain the Grass-era source prompt wording as historical generation provenance.

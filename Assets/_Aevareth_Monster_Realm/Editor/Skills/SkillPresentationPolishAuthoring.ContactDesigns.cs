@@ -11,8 +11,9 @@ namespace Aevareth.Editor
         {
             public readonly Gesture Gesture;
             public readonly float Angle, Aperture, Span;
-            public Contact(Gesture gesture, float angle, float aperture, float span)
-            { Gesture = gesture; Angle = angle; Aperture = aperture; Span = span; }
+            public readonly bool Grounded;
+            public Contact(Gesture gesture, float angle, float aperture, float span, bool grounded = false)
+            { Gesture = gesture; Angle = angle; Aperture = aperture; Span = span; Grounded = grounded; }
 
             public bool Axial => Gesture == Gesture.Pierce || Gesture == Gesture.Rake;
             public bool Inward => Gesture == Gesture.Gather || Gesture == Gesture.Seal;
@@ -26,6 +27,7 @@ namespace Aevareth.Editor
             "metal-ferric-salvo" => new Contact(Gesture.Fracture, -24, 79, 106),
             "crystal-geode-eruption" => new Contact(Gesture.Rise, 90, 64, 125),
             "glass-shatter-bloom" => new Contact(Gesture.Fracture, -20, 108, 116),
+            "tech-grid-shear" => new Contact(Gesture.Fall, -90, 43, 106),
             "grass-seed-lance" => new Contact(Gesture.Pierce, 0, 35, 154),
             "grass-leafsplit-volley" => new Contact(Gesture.Rake, -16, 96, 118),
             "grass-thornspire-barrage" => new Contact(Gesture.Rise, 76, 62, 146),
@@ -43,6 +45,7 @@ namespace Aevareth.Editor
             "water-tidal-hammerfin" => new Contact(Gesture.Fracture, 101, 146, 185),
             "water-torrent-combo" => new Contact(Gesture.Rake, 17, 94, 145),
             "water-tidebloom-surge" => new Contact(Gesture.Bloom, 75, 326, 182),
+            "water-undertow-collapse" => new Contact(Gesture.Orbit, 12, 272, 108, grounded: true),
             "water-waterlogged-drag" => new Contact(Gesture.Fall, -84, 76, 119),
             "water-restoring-current" => new Contact(Gesture.Orbit, 42, 288, 122),
             "water-mirrorpool-shield" => new Contact(Gesture.Seal, 8, 360, 155),

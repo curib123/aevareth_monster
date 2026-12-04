@@ -1,0 +1,883 @@
+fileFormatVersion: 2
+guid: 36a7d1ddabfa4874481d84b83aba936c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2726168480041962248
+    second: undertow-collapse-atlas_0
+  - first:
+      213: -6268466896978507582
+    second: undertow-collapse-atlas_1
+  - first:
+      213: 8963220696857423647
+    second: undertow-collapse-atlas_2
+  - first:
+      213: -1618978013075665424
+    second: undertow-collapse-atlas_3
+  - first:
+      213: -4793300378953440699
+    second: undertow-collapse-atlas_4
+  - first:
+      213: -97769070098850776
+    second: undertow-collapse-atlas_5
+  - first:
+      213: -1587517344090674796
+    second: undertow-collapse-atlas_6
+  - first:
+      213: 6232230709275550525
+    second: undertow-collapse-atlas_7
+  - first:
+      213: -7616297318998771150
+    second: undertow-collapse-atlas_8
+  - first:
+      213: 1999016221566132875
+    second: undertow-collapse-atlas_9
+  - first:
+      213: -6086183121685845390
+    second: undertow-collapse-atlas_10
+  - first:
+      213: 2984286120014078506
+    second: undertow-collapse-atlas_11
+  - first:
+      213: 3698830029286338837
+    second: undertow-collapse-atlas_12
+  - first:
+      213: -8114656868326492116
+    second: undertow-collapse-atlas_13
+  - first:
+      213: 6440653324413222426
+    second: undertow-collapse-atlas_14
+  - first:
+      213: -609916152902670587
+    second: undertow-collapse-atlas_15
+  - first:
+      213: -144713937663852111
+    second: undertow-collapse-atlas_16
+  - first:
+      213: -5614510579716131053
+    second: undertow-collapse-atlas_17
+  - first:
+      213: -7337019838615398417
+    second: undertow-collapse-atlas_18
+  - first:
+      213: 5303582977300919750
+    second: undertow-collapse-atlas_19
+  - first:
+      213: 8943408867656108396
+    second: undertow-collapse-atlas_20
+  - first:
+      213: -5767086454852232728
+    second: undertow-collapse-atlas_21
+  - first:
+      213: 6563409424868122091
+    second: undertow-collapse-atlas_22
+  - first:
+      213: 5004144187585902216
+    second: undertow-collapse-atlas_23
+  - first:
+      213: 4832275992037756790
+    second: undertow-collapse-atlas_24
+  - first:
+      213: -4643882252825983157
+    second: undertow-collapse-atlas_25
+  - first:
+      213: -4071330862749306446
+    second: undertow-collapse-atlas_26
+  - first:
+      213: -8481489343792131539
+    second: undertow-collapse-atlas_27
+  - first:
+      213: 1286460898961773554
+    second: undertow-collapse-atlas_28
+  - first:
+      213: 5482796033944395483
+    second: undertow-collapse-atlas_29
+  - first:
+      213: 6712361937874115568
+    second: undertow-collapse-atlas_30
+  - first:
+      213: -4223546892537059080
+    second: undertow-collapse-atlas_31
+  - first:
+      213: -2255600878787803160
+    second: undertow-collapse-atlas_32
+  - first:
+      213: 1321651651703688155
+    second: undertow-collapse-atlas_33
+  - first:
+      213: -8243005469862667380
+    second: undertow-collapse-atlas_34
+  - first:
+      213: -3991667704084925259
+    second: undertow-collapse-atlas_35
+  - first:
+      213: 7913943810752531987
+    second: undertow-collapse-atlas_36
+  - first:
+      213: 5469254265514660998
+    second: undertow-collapse-atlas_37
+  - first:
+      213: 4531151038343457567
+    second: undertow-collapse-atlas_38
+  - first:
+      213: -2696287418811974807
+    second: undertow-collapse-atlas_39
+  - first:
+      213: 1796426701787055065
+    second: undertow-collapse-atlas_40
+  - first:
+      213: 8881039229373267202
+    second: undertow-collapse-atlas_41
+  - first:
+      213: -5105358342482742944
+    second: undertow-collapse-atlas_42
+  - first:
+      213: -686615655733829619
+    second: undertow-collapse-atlas_43
+  - first:
+      213: -924934006626443372
+    second: undertow-collapse-atlas_44
+  - first:
+      213: 4872433648928088315
+    second: undertow-collapse-atlas_45
+  - first:
+      213: -9167562863669889390
+    second: undertow-collapse-atlas_46
+  - first:
+      213: -1785350049434472618
+    second: undertow-collapse-atlas_47
+  - first:
+      213: 6725832872813246084
+    second: undertow-collapse-atlas_48
+  - first:
+      213: -547066011624870959
+    second: undertow-collapse-atlas_49
+  - first:
+      213: -635809502853080715
+    second: undertow-collapse-atlas_50
+  - first:
+      213: 405258368832967147
+    second: undertow-collapse-atlas_51
+  - first:
+      213: -2292900449472179591
+    second: undertow-collapse-atlas_52
+  - first:
+      213: 7115622241371026010
+    second: undertow-collapse-atlas_53
+  - first:
+      213: -4311312449260812480
+    second: undertow-collapse-atlas_54
+  - first:
+      213: -3449428049951203521
+    second: undertow-collapse-atlas_55
+  - first:
+      213: 2745191452498976170
+    second: undertow-collapse-atlas_56
+  - first:
+      213: 7454875147822157260
+    second: undertow-collapse-atlas_57
+  - first:
+      213: 1019211913442443753
+    second: undertow-collapse-atlas_58
+  - first:
+      213: -3453126500633298039
+    second: undertow-collapse-atlas_59
+  - first:
+      213: 925942068735717081
+    second: undertow-collapse-atlas_60
+  - first:
+      213: 7390698835973437744
+    second: undertow-collapse-atlas_61
+  - first:
+      213: -6931180957904592177
+    second: undertow-collapse-atlas_62
+  - first:
+      213: -1151540355139403666
+    second: undertow-collapse-atlas_63
+  - first:
+      213: 8426500313382950599
+    second: undertow-collapse-atlas_64
+  - first:
+      213: -6603646519283004321
+    second: undertow-collapse-atlas_65
+  - first:
+      213: 6134469088909275545
+    second: undertow-collapse-atlas_66
+  - first:
+      213: -5216467898587861075
+    second: undertow-collapse-atlas_67
+  - first:
+      213: -8824537101179958485
+    second: undertow-collapse-atlas_68
+  - first:
+      213: -2563851957566874987
+    second: undertow-collapse-atlas_69
+  - first:
+      213: 9044266330738970373
+    second: undertow-collapse-atlas_70
+  - first:
+      213: 1636666782175364724
+    second: undertow-collapse-atlas_71
+  - first:
+      213: -3758222048144030969
+    second: undertow-collapse-atlas_72
+  - first:
+      213: 6366069700509719355
+    second: undertow-collapse-atlas_73
+  - first:
+      213: -7726651891712382656
+    second: undertow-collapse-atlas_74
+  - first:
+      213: 1122566924785050169
+    second: undertow-collapse-atlas_75
+  - first:
+      213: 4089832624713838596
+    second: undertow-collapse-atlas_76
+  - first:
+      213: 3055293043496632036
+    second: undertow-collapse-atlas_77
+  - first:
+      213: 2219184428664138023
+    second: undertow-collapse-atlas_78
+  - first:
+      213: 2848057930704378705
+    second: undertow-collapse-atlas_79
+  - first:
+      213: -8014931920937083298
+    second: undertow-collapse-atlas_80
+  - first:
+      213: 302946918673642585
+    second: undertow-collapse-atlas_81
+  - first:
+      213: -5131888954725559153
+    second: undertow-collapse-atlas_82
+  - first:
+      213: -2198589016527263867
+    second: undertow-collapse-atlas_83
+  - first:
+      213: -3504648977387417138
+    second: undertow-collapse-atlas_84
+  - first:
+      213: 436667568615508399
+    second: undertow-collapse-atlas_85
+  - first:
+      213: -8921766129743533536
+    second: undertow-collapse-atlas_86
+  - first:
+      213: 8101124719708779655
+    second: undertow-collapse-atlas_87
+  - first:
+      213: -483751428377802288
+    second: undertow-collapse-atlas_88
+  - first:
+      213: -2753661825455789500
+    second: undertow-collapse-atlas_89
+  - first:
+      213: 4765304198380074918
+    second: undertow-collapse-atlas_90
+  - first:
+      213: 3046406020105063799
+    second: undertow-collapse-atlas_91
+  - first:
+      213: -6848109711974497457
+    second: undertow-collapse-atlas_92
+  - first:
+      213: -5231296605718430790
+    second: undertow-collapse-atlas_93
+  - first:
+      213: -3221078074302805829
+    second: undertow-collapse-atlas_94
+  - first:
+      213: -8782085606858160062
+    second: undertow-collapse-atlas_95
+  - first:
+      213: 5769273579180588848
+    second: undertow-collapse-atlas_96
+  - first:
+      213: 5447372074734412285
+    second: undertow-collapse-atlas_97
+  - first:
+      213: 5072188955810768107
+    second: undertow-collapse-atlas_98
+  - first:
+      213: 2046983984932472325
+    second: undertow-collapse-atlas_99
+  - first:
+      213: -3193332815135511564
+    second: undertow-collapse-atlas_100
+  - first:
+      213: 2865899657378890807
+    second: undertow-collapse-atlas_101
+  - first:
+      213: 3900110207355935327
+    second: undertow-collapse-atlas_102
+  - first:
+      213: 5337958869323054846
+    second: undertow-collapse-atlas_103
+  - first:
+      213: 1740353024473585338
+    second: undertow-collapse-atlas_104
+  - first:
+      213: -9047647242098876069
+    second: undertow-collapse-atlas_105
+  - first:
+      213: -7011193004056130474
+    second: undertow-collapse-atlas_106
+  - first:
+      213: -8148232422063277924
+    second: undertow-collapse-atlas_107
+  - first:
+      213: -6338781325879015316
+    second: undertow-collapse-atlas_108
+  - first:
+      213: 4727518006833679286
+    second: undertow-collapse-atlas_109
+  - first:
+      213: 9166215526501053657
+    second: undertow-collapse-atlas_110
+  - first:
+      213: -5957788728948132492
+    second: undertow-collapse-atlas_111
+  - first:
+      213: 5495573334614856270
+    second: undertow-collapse-atlas_112
+  - first:
+      213: -5508536793698867332
+    second: undertow-collapse-atlas_113
+  - first:
+      213: -3583134887951783926
+    second: undertow-collapse-atlas_114
+  - first:
+      213: -7120143840127277371
+    second: undertow-collapse-atlas_115
+  - first:
+      213: -3295159023370861356
+    second: undertow-collapse-atlas_116
+  - first:
+      213: 8368352936982113970
+    second: undertow-collapse-atlas_117
+  - first:
+      213: 3899203422044877429
+    second: undertow-collapse-atlas_118
+  - first:
+      213: -9204189417708821602
+    second: undertow-collapse-atlas_119
+  - first:
+      213: 6154611733529287844
+    second: undertow-collapse-atlas_120
+  - first:
+      213: -3391324340745269137
+    second: undertow-collapse-atlas_121
+  - first:
+      213: -5885480714923014418
+    second: undertow-collapse-atlas_122
+  - first:
+      213: 4902581390092081178
+    second: undertow-collapse-atlas_123
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: undertow-collapse-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18356f8771beff641b862c5fdb2c86ba
+      internalID: -1127967046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: undertow-collapse-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71aac238574c4a644af78c4bc705413e
+      internalID: 1811243014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: undertow-collapse-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 661d543be939fd644a3c6fa270406b12
+      internalID: 1480140099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: undertow-collapse-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61ec437221b1c3647bbb0705773cf224
+      internalID: 1341136856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: undertow-collapse-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39acef3c4df42544b99694a2bd1037dc
+      internalID: 1937839095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: undertow-collapse-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 898b9c6f5d1997c42b99301a10b606d8
+      internalID: -1043789570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: undertow-collapse-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2ef9da10e9a52d4093153df39afb5f0
+      internalID: 769641432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: undertow-collapse-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11ce705c25d3ed646be56368afd9f90d
+      internalID: -1852592629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: undertow-collapse-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d54809d23d7dd84bb27b208db169067
+      internalID: 1330847408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: undertow-collapse-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48844881bf2e2554291f6a88963e76d4
+      internalID: 340888628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: undertow-collapse-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09f4c9b24f9192749a26be26c4adce5b
+      internalID: 567116053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: undertow-collapse-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c29ff62ac6e77884bba0eb7f8e88d0ba
+      internalID: -567584057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: undertow-collapse-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 825124bc789a28446933b45969d00fca
+      internalID: -1017948601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: undertow-collapse-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a82dc602a704a2147a334137bca75bd9
+      internalID: 647309304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: undertow-collapse-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 238442c8386e69144b5b4071da1a3d6d
+      internalID: -696401824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: undertow-collapse-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc9967d560744b244b455fe6fdc92087
+      internalID: -1811497167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0893a4b944670734bbfa3e540881208c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      undertow-collapse-00: -1127967046
+      undertow-collapse-01: 1811243014
+      undertow-collapse-02: 1480140099
+      undertow-collapse-03: 1341136856
+      undertow-collapse-04: 1937839095
+      undertow-collapse-05: -1043789570
+      undertow-collapse-06: 769641432
+      undertow-collapse-07: -1852592629
+      undertow-collapse-08: 1330847408
+      undertow-collapse-09: 340888628
+      undertow-collapse-10: 567116053
+      undertow-collapse-11: -567584057
+      undertow-collapse-12: -1017948601
+      undertow-collapse-13: 647309304
+      undertow-collapse-14: -696401824
+      undertow-collapse-15: -1811497167
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

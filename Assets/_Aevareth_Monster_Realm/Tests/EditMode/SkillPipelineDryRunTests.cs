@@ -85,7 +85,7 @@ namespace Aevareth.Tests.EditMode
                         Assert.That(score.Sprites.Any(track => track.Anchor == SkillAuthoredSequence.Anchor.Caster &&
                             track.Start == spec.recovery), Is.True);
                     }
-                    if (spec.motion is "ground-crown" or "mirror-bloom")
+                    if (spec.UsesTargetFormation)
                         AssertTargetFormation(spec, presentation);
                 }
                 finally { Object.DestroyImmediate(root); }
@@ -95,7 +95,7 @@ namespace Aevareth.Tests.EditMode
         private static void AssertTargetFormation(PipelineSkillProduction.Spec spec, BattleSkillPresentation presentation)
         {
             var score = presentation.AuthoredSequence;
-            bool ground = spec.motion == "ground-crown";
+            bool ground = spec.motion is "ground-crown" or "undertow-collapse";
             var anchor = ground ? SkillAuthoredSequence.Anchor.TargetGround : SkillAuthoredSequence.Anchor.Target;
             Assert.That(score.Sprites.Select(track => track.Anchor), Is.EqualTo(new[]
             {
@@ -107,6 +107,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(score.Sprites[2].Start, Is.EqualTo(spec.recovery));
             Assert.That(score.UseParticleImpacts, Is.True);
             Assert.That(score.ImpactParticles, Is.Not.Empty);
+            if (spec.motion == "undertow-collapse")
+                Assert.That(score.ImpactParticles.Select(track => track.Anchor).Distinct(), Is.EqualTo(new[] { anchor }));
             foreach (bool farCaster in new[] { false, true })
             {
                 var from = farCaster ? new Vector2(832, 1030) : new Vector2(214, 810);

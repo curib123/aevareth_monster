@@ -6838,6 +6838,112 @@
    "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-shatter-bloom-",
    "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/glass-shatter-bloom.prefab",
    "artSource": "tools/artwork/sources/shatter-bloom"
+  },
+  {
+   "productionId": "tech-grid-shear",
+   "prototypeId": "proto-tech-grid-shear",
+   "name": "Grid Shear",
+   "element": "Tech",
+   "category": "Ranged",
+   "motion": "grid-shear",
+   "duration": 1.67,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Relay contacts close",
+    "Vertical grid opens",
+    "Sheared grid scatters",
+    "Stray pixels switch off"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.22,
+    0.78,
+    0.9
+   ],
+   "edge": [
+    0.06,
+    0.15,
+    0.29,
+    0.55
+   ],
+   "core": [
+    0.68,
+    1,
+    0.85,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/GridShear/grid-shear-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_tech-grid-shear.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_tech-grid-shear-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-grid-shear-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/tech-grid-shear.prefab",
+   "artSource": "tools/artwork/sources/grid-shear"
+  },
+  {
+   "productionId": "water-undertow-collapse",
+   "prototypeId": "proto-water-undertow-collapse",
+   "name": "Undertow Collapse",
+   "element": "Water",
+   "category": "Ranged",
+   "motion": "undertow-collapse",
+   "duration": 1.84,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Area",
+   "tracks": [
+    "A bead curls",
+    "Whirlpool draws inward",
+    "Low foam breaks apart",
+    "Shallow ripples settle"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.22,
+    0.66,
+    0.96
+   ],
+   "edge": [
+    0.03,
+    0.12,
+    0.26,
+    0.5
+   ],
+   "core": [
+    0.82,
+    0.96,
+    1,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/UndertowCollapse/undertow-collapse-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-undertow-collapse.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-undertow-collapse-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-undertow-collapse-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/water-undertow-collapse.prefab",
+   "artSource": "tools/artwork/sources/undertow-collapse"
   }
  ]
 }

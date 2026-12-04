@@ -509,6 +509,10 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 4b6854b34b0887b47b1e4d1fa0cd56b4, type: 3}
   - Id: rune_glass-shatter-bloom
     Sprite: {fileID: 21300000, guid: 686e2802eda2acc49b16e7567890854b, type: 3}
+  - Id: rune_tech-grid-shear
+    Sprite: {fileID: 21300000, guid: d47ed2834f97b784cadf4b03650d75ab, type: 3}
+  - Id: rune_water-undertow-collapse
+    Sprite: {fileID: 21300000, guid: 995109423a01ba945b23dc3a62df32c9, type: 3}
   _cues:
   - Id: ui_cancel
     Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}

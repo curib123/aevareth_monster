@@ -1,0 +1,775 @@
+fileFormatVersion: 2
+guid: 0ee8d524879593e479fded9716f82846
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8707233787570323345
+    second: grid-shear-atlas_0
+  - first:
+      213: -1923292668727425476
+    second: grid-shear-atlas_1
+  - first:
+      213: 6819239432263629682
+    second: grid-shear-atlas_2
+  - first:
+      213: -512200587212682164
+    second: grid-shear-atlas_3
+  - first:
+      213: 5634530024487300645
+    second: grid-shear-atlas_4
+  - first:
+      213: 3460811176594466754
+    second: grid-shear-atlas_5
+  - first:
+      213: 5081983023015419268
+    second: grid-shear-atlas_6
+  - first:
+      213: 7893513010214992281
+    second: grid-shear-atlas_7
+  - first:
+      213: 6057692255128868097
+    second: grid-shear-atlas_8
+  - first:
+      213: 1837100548990682919
+    second: grid-shear-atlas_9
+  - first:
+      213: -3953084499375517311
+    second: grid-shear-atlas_10
+  - first:
+      213: 4600751290199400685
+    second: grid-shear-atlas_11
+  - first:
+      213: -3301215330664349714
+    second: grid-shear-atlas_12
+  - first:
+      213: -4830975410683067629
+    second: grid-shear-atlas_13
+  - first:
+      213: -1991857932595960678
+    second: grid-shear-atlas_14
+  - first:
+      213: 133557484049856383
+    second: grid-shear-atlas_15
+  - first:
+      213: 256898447287220436
+    second: grid-shear-atlas_16
+  - first:
+      213: 7086686294063458279
+    second: grid-shear-atlas_17
+  - first:
+      213: 6028993099070858839
+    second: grid-shear-atlas_18
+  - first:
+      213: -5845493957389621444
+    second: grid-shear-atlas_19
+  - first:
+      213: -8962818865783254824
+    second: grid-shear-atlas_20
+  - first:
+      213: -210810985329930224
+    second: grid-shear-atlas_21
+  - first:
+      213: 7365264316357867920
+    second: grid-shear-atlas_22
+  - first:
+      213: -6139032739184051490
+    second: grid-shear-atlas_23
+  - first:
+      213: -6164118792717919003
+    second: grid-shear-atlas_24
+  - first:
+      213: -7135891172741759159
+    second: grid-shear-atlas_25
+  - first:
+      213: -4104550909281158262
+    second: grid-shear-atlas_26
+  - first:
+      213: 7348663433030923056
+    second: grid-shear-atlas_27
+  - first:
+      213: -7307581462315321807
+    second: grid-shear-atlas_28
+  - first:
+      213: -8154598292651879915
+    second: grid-shear-atlas_29
+  - first:
+      213: -2478125671121704004
+    second: grid-shear-atlas_30
+  - first:
+      213: 157203667066827739
+    second: grid-shear-atlas_31
+  - first:
+      213: -7353590975969472099
+    second: grid-shear-atlas_32
+  - first:
+      213: 2764412383775993151
+    second: grid-shear-atlas_33
+  - first:
+      213: -2186877939949310555
+    second: grid-shear-atlas_34
+  - first:
+      213: -5446642134735287553
+    second: grid-shear-atlas_35
+  - first:
+      213: -3114799996676062964
+    second: grid-shear-atlas_36
+  - first:
+      213: 114680448016243802
+    second: grid-shear-atlas_37
+  - first:
+      213: 2881448043020106647
+    second: grid-shear-atlas_38
+  - first:
+      213: 5229520695693256048
+    second: grid-shear-atlas_39
+  - first:
+      213: -5089031354233716339
+    second: grid-shear-atlas_40
+  - first:
+      213: -7289307674299224511
+    second: grid-shear-atlas_41
+  - first:
+      213: 3263339534500430545
+    second: grid-shear-atlas_42
+  - first:
+      213: -1561648382605669167
+    second: grid-shear-atlas_43
+  - first:
+      213: 7603453786380992900
+    second: grid-shear-atlas_44
+  - first:
+      213: 1311092608954471791
+    second: grid-shear-atlas_45
+  - first:
+      213: 986066954975811072
+    second: grid-shear-atlas_46
+  - first:
+      213: 1291682096161267970
+    second: grid-shear-atlas_47
+  - first:
+      213: -9139286380208854399
+    second: grid-shear-atlas_48
+  - first:
+      213: 1740134631552428667
+    second: grid-shear-atlas_49
+  - first:
+      213: -4315884570043184543
+    second: grid-shear-atlas_50
+  - first:
+      213: 7494423191406108497
+    second: grid-shear-atlas_51
+  - first:
+      213: -6440135877310089843
+    second: grid-shear-atlas_52
+  - first:
+      213: -974200707311355831
+    second: grid-shear-atlas_53
+  - first:
+      213: -7549782981988148200
+    second: grid-shear-atlas_54
+  - first:
+      213: -5769107917310699663
+    second: grid-shear-atlas_55
+  - first:
+      213: -4487388394166432700
+    second: grid-shear-atlas_56
+  - first:
+      213: -6094283350827222415
+    second: grid-shear-atlas_57
+  - first:
+      213: 8298346820638845742
+    second: grid-shear-atlas_58
+  - first:
+      213: 3938630148948758334
+    second: grid-shear-atlas_59
+  - first:
+      213: 6917643928221474174
+    second: grid-shear-atlas_60
+  - first:
+      213: 3236321164403392572
+    second: grid-shear-atlas_61
+  - first:
+      213: -6101652393107571902
+    second: grid-shear-atlas_62
+  - first:
+      213: 396315234303245524
+    second: grid-shear-atlas_63
+  - first:
+      213: 6725982070048841186
+    second: grid-shear-atlas_64
+  - first:
+      213: 7919931921552077600
+    second: grid-shear-atlas_65
+  - first:
+      213: -727095289629092638
+    second: grid-shear-atlas_66
+  - first:
+      213: -2651650840360158815
+    second: grid-shear-atlas_67
+  - first:
+      213: 6137981395037489849
+    second: grid-shear-atlas_68
+  - first:
+      213: -6334991476766646069
+    second: grid-shear-atlas_69
+  - first:
+      213: -7002031387477663820
+    second: grid-shear-atlas_70
+  - first:
+      213: 1061631547647127392
+    second: grid-shear-atlas_71
+  - first:
+      213: 1616018725407072137
+    second: grid-shear-atlas_72
+  - first:
+      213: -5775056626969926979
+    second: grid-shear-atlas_73
+  - first:
+      213: 1618227670605272494
+    second: grid-shear-atlas_74
+  - first:
+      213: 6607794779349635636
+    second: grid-shear-atlas_75
+  - first:
+      213: 5079786768115149509
+    second: grid-shear-atlas_76
+  - first:
+      213: -8319907716637252219
+    second: grid-shear-atlas_77
+  - first:
+      213: -2628424055903763679
+    second: grid-shear-atlas_78
+  - first:
+      213: -2594151600744890252
+    second: grid-shear-atlas_79
+  - first:
+      213: 2060517091993276126
+    second: grid-shear-atlas_80
+  - first:
+      213: -6906995815160037227
+    second: grid-shear-atlas_81
+  - first:
+      213: 1768299213758012396
+    second: grid-shear-atlas_82
+  - first:
+      213: 7658360722610772515
+    second: grid-shear-atlas_83
+  - first:
+      213: -6533283405978471765
+    second: grid-shear-atlas_84
+  - first:
+      213: 3960835571139570750
+    second: grid-shear-atlas_85
+  - first:
+      213: -2623027456263322615
+    second: grid-shear-atlas_86
+  - first:
+      213: 5328245902908397728
+    second: grid-shear-atlas_87
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: grid-shear-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 587619012dfa4fb46b329db7e758d79a
+      internalID: 1412508595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grid-shear-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 656240d91a508344089e5ea30dc80287
+      internalID: 17093639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grid-shear-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 872ea257fc3cafa4b85abe4b19d84c6c
+      internalID: 562641393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grid-shear-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1b7da0e18d38a54b809b6d4eb5dcffa
+      internalID: -1082578002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grid-shear-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17970550d1c3a4c44a9d7ca322047ab1
+      internalID: 1260873238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grid-shear-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbe9a7ab6f0bdce47859a52551ff3c2b
+      internalID: -2073426209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grid-shear-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fc4f1b0bb4875040b697df7b7367e4b
+      internalID: 1160380593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grid-shear-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42bc6ce196487e84aa90501565d57ea8
+      internalID: 2132479681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grid-shear-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4609a0960554d845982c6a3dbb76754
+      internalID: 2068385913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grid-shear-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7388ac735d6e684380d619ac8dedf2f
+      internalID: -1703679873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grid-shear-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17e257b1c99c9ef49a77297c6ac6a4e9
+      internalID: 1733143698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grid-shear-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b18f2f98931e83242a68c3d6d70913f2
+      internalID: 531053793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grid-shear-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8b5d4fd4cc9c8e4aa4423c7acf56e64
+      internalID: 2005527821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grid-shear-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95cee7ffea03f934b8a036fcfef9004b
+      internalID: 409860283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grid-shear-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 287a88ca68e63944ea1dbb34dd07bbd8
+      internalID: 1044113415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grid-shear-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bb4f664af99d564fb172f27d55061fb
+      internalID: 176353656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 09866e99e3eceb544ad8b1c473858376
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      grid-shear-00: 1412508595
+      grid-shear-01: 17093639
+      grid-shear-02: 562641393
+      grid-shear-03: -1082578002
+      grid-shear-04: 1260873238
+      grid-shear-05: -2073426209
+      grid-shear-06: 1160380593
+      grid-shear-07: 2132479681
+      grid-shear-08: 2068385913
+      grid-shear-09: -1703679873
+      grid-shear-10: 1733143698
+      grid-shear-11: 531053793
+      grid-shear-12: 2005527821
+      grid-shear-13: 409860283
+      grid-shear-14: 1044113415
+      grid-shear-15: 176353656
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

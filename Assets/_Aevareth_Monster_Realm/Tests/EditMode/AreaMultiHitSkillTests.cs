@@ -11,12 +11,13 @@ using Object = UnityEngine.Object;
 namespace Aevareth.Tests.EditMode
 {
     /// <summary>
-    /// The fourteen Area and twelve Multi-Hit skills. They are Ranged or Direct attacks with an Area or Multi-Hit delivery, code-ready
-    /// in the pipeline and not promoted until their art exists. These tests cover their rules, isolation and combat resolution.
+    /// Area and Multi-Hit attacks use the existing Ranged and Direct kinds. These tests cover their rules,
+    /// target isolation and combat resolution alongside the other target-centered attacks.
     /// </summary>
     public sealed class AreaMultiHitSkillTests
     {
         private const string ShatterBloomId = "glass-shatter-bloom";
+        private const string UndertowCollapseId = "water-undertow-collapse";
         private static readonly string[] Elements = { "Grass", "Air", "Electric", "Fire", "Ice", "Water", "Dark", "Light", "Poison", "Psychic", "Land", "Dragonic", "Mythic" };
         private readonly List<Object> _assets = new List<Object>();
 
@@ -38,8 +39,8 @@ namespace Aevareth.Tests.EditMode
             return monster;
         }
 
-        private BattleState Lab(BattleSkill[] player, BattleSkill enemy, MonsterStats? playerStats = null, MonsterStats? enemyStats = null) =>
-            BattleLab.Create(Monster("hero", MapElement.Grass), Monster("foe", MapElement.Grass), 7, 20, 20, player, new[] { enemy },
+        private BattleState Lab(BattleSkill[] player, BattleSkill enemy, MonsterStats? playerStats = null, MonsterStats? enemyStats = null, int seed = 7) =>
+            BattleLab.Create(Monster("hero", MapElement.Grass), Monster("foe", MapElement.Grass), seed, 20, 20, player, new[] { enemy },
                 playerStats: playerStats, enemyStats: enemyStats);
 
         [Test] public void AreaIncludesGlassAndMultiHitIncludesMetal()
@@ -47,13 +48,13 @@ namespace Aevareth.Tests.EditMode
             foreach (var delivery in new[] { SkillDelivery.Area, SkillDelivery.MultiHit })
             {
                 var skills = Delivered(delivery);
-                Assert.That(skills, Has.Length.EqualTo(delivery == SkillDelivery.MultiHit ? 12 : 14), delivery.ToString());
+                Assert.That(skills, Has.Length.EqualTo(delivery == SkillDelivery.MultiHit ? 12 : 15), delivery.ToString());
                 Assert.That(skills.Select(skill => skill.Element).Distinct().Count(), Is.EqualTo(delivery == SkillDelivery.MultiHit ? 11 : 14), delivery + " retains its reviewed elemental coverage.");
                 Assert.That(skills.Select(skill => skill.DisplayName).Distinct().Count(), Is.EqualTo(skills.Length));
             }
-            Assert.That(BattleSkillPipeline.All.Count(skill => skill.Effects != null && skill.Effects.Delivery != SkillDelivery.Standard), Is.EqualTo(26),
+            Assert.That(BattleSkillPipeline.All.Count(skill => skill.Effects != null && skill.Effects.Delivery != SkillDelivery.Standard), Is.EqualTo(27),
                 "Only the reviewed regular Area and Multi-Hit skills use these deliveries.");
-            Assert.That(SkillPrototypeCatalog.Load().Count(p => p.Record.delivery == "Area" || p.Record.delivery == "MultiHit"), Is.EqualTo(26));
+            Assert.That(SkillPrototypeCatalog.Load().Count(p => p.Record.delivery == "Area" || p.Record.delivery == "MultiHit"), Is.EqualTo(27));
             Assert.That(SkillPrototypeCatalog.Load().Select(p => p.Record.element).Where(e => Elements.Contains(e)).Distinct().Count(), Is.EqualTo(13));
         }
 
@@ -65,7 +66,12 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(skill.Type, Is.EqualTo(SkillType.Attack));
                 Assert.That(skill.EnergyCost, Is.Zero, "Usage counts only.");
                 Assert.That(skill.MaxUses, Is.InRange(5, 25), skill.Id);
-                Assert.That(skill.PowerPercent, skill.Id == ShatterBloomId ? Is.EqualTo(60) : Is.InRange(100, 175), skill.Id);
+                Assert.That(skill.PowerPercent, skill.Id switch
+                {
+                    ShatterBloomId => Is.EqualTo(60),
+                    UndertowCollapseId => Is.EqualTo(96),
+                    _ => Is.InRange(100, 175)
+                }, skill.Id);
                 Assert.That(skill.UnlockLevel % 5, Is.Zero, skill.Id);
                 Assert.That(skill.Description, Is.Not.Empty);
                 // A delivery skill joins the production catalog only when the pipeline tool promotes it with its art.
@@ -88,7 +94,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void EveryNewSkillHasItsOwnSpecWithMatchingDeliveryAndHitBeats()
         {
             var specs = PipelineSkillProduction.LoadSpecs().Where(spec => spec.delivery == "Area" || spec.delivery == "MultiHit").ToArray();
-            Assert.That(specs, Has.Length.EqualTo(26));
+            Assert.That(specs, Has.Length.EqualTo(27));
             foreach (var spec in specs)
             {
                 var skill = BattleSkillPipeline.Find(spec.productionId);
@@ -135,11 +141,11 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
-        private static void RaiseEnemyShield(BattleState battle, int shield)
+        private static void RaiseEnemyShield(BattleState battle, int shield, int reflection = 0)
         {
             const System.Reflection.BindingFlags all = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
             object enemy = typeof(BattleState).GetField("_enemy", all).GetValue(battle);
-            foreach (var pair in new[] { ("Shield", shield), ("ShieldTurns", 3), ("ShieldHits", 3) })
+            foreach (var pair in new[] { ("Shield", shield), ("ShieldTurns", 3), ("ShieldHits", 3), ("ShieldReflect", reflection) })
             {
                 var member = enemy.GetType().GetField(pair.Item1, all);
                 if (member != null) member.SetValue(enemy, pair.Item2);
@@ -179,6 +185,65 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.LastPlayerHits, Is.EqualTo(3));
             Assert.That(battle.LastPlayerDamage, Is.GreaterThan(0));
             Assert.That(battle.LastPlayerShieldAbsorbed, Is.GreaterThan(battle.LastPlayerDamage));
+        }
+
+        [Test] public void GridShearRemovesAReflectingShieldBeforeItsSingleHit()
+        {
+            var shear = BattleSkillPipeline.Find("tech-grid-shear");
+            Assert.That((shear.Kind, shear.Target, shear.DeliveryMethod, shear.Effects.Delivery),
+                Is.EqualTo((SkillKind.Ranged, SkillTarget.Opponent, SkillDeliveryMethod.EnemyActivation, SkillDelivery.Standard)));
+            Assert.That((shear.PowerPercent, shear.MaxUses, shear.HitCount, shear.Effects.BreakShield),
+                Is.EqualTo((82, 6, 1, true)));
+            var battle = Lab(new[] { shear }, BattleSkills.Find("grass-leaf-dart"));
+            int enemyHp = battle.EnemyHp;
+            int damage = battle.PreviewSkillDamage(0);
+            RaiseEnemyShield(battle, 500, 40);
+
+            Assert.That(battle.TryUseSkill(0), Is.True);
+            Assert.That(battle.LastPlayerHits, Is.EqualTo(1));
+            Assert.That(battle.EnemyShield, Is.Zero);
+            Assert.That(battle.LastPlayerShieldAbsorbed, Is.Zero);
+            Assert.That(battle.LastPlayerReflected, Is.Zero);
+            Assert.That(battle.LastPlayerDamage, Is.EqualTo(damage).And.GreaterThan(0));
+            Assert.That(battle.EnemyHpAfterPlayerAction, Is.EqualTo(enemyHp - damage));
+            Assert.That(battle.GetSkillUses(0), Is.EqualTo(5));
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void UndertowCollapseUsesOneHitAndConsumesSoakedFromWaterloggedDrag(bool shielded)
+        {
+            var undertow = BattleSkillPipeline.Find(UndertowCollapseId);
+            Assert.That((undertow.Kind, undertow.Target, undertow.DeliveryMethod, undertow.Effects.Delivery),
+                Is.EqualTo((SkillKind.Ranged, SkillTarget.Opponent, SkillDeliveryMethod.AreaFormation, SkillDelivery.Area)));
+            Assert.That((undertow.PowerPercent, undertow.MaxUses, undertow.HitCount, undertow.Effects.Exploits,
+                undertow.Effects.ExploitBonusPercent, undertow.Effects.ConsumesCondition),
+                Is.EqualTo((96, 8, 1, ElementalCondition.Soaked, 45, true)));
+            var setup = BattleSkills.Find("water-waterlogged-drag");
+            var reply = BattleSkills.Find("grass-leaf-dart");
+            var player = new MonsterStats(500, 50, 20, 0);
+            var enemy = new MonsterStats(300, 1, 20, 0);
+            var plain = Lab(new[] { undertow }, reply, player, enemy, seed: 11);
+            Assert.That(plain.TryUseSkill(0), Is.True);
+            Assert.That(plain.LastPlayerCombo, Is.False);
+
+            var combo = Lab(new[] { setup, undertow }, reply, player, enemy, seed: 11);
+            Assert.That(combo.TryUseSkill(0), Is.True);
+            Assert.That(combo.EnemyCondition, Is.EqualTo(ElementalCondition.Soaked));
+            int enemyHp = combo.EnemyHp;
+            int damage = combo.PreviewSkillDamage(1);
+            Assert.That(damage, Is.GreaterThan(plain.LastPlayerDamage));
+            Assert.That(combo.EnemyCondition, Is.EqualTo(ElementalCondition.Soaked), "Preview preserves Soaked.");
+            if (shielded) RaiseEnemyShield(combo, 500);
+            Assert.That(combo.TryUseSkill(1), Is.True);
+            Assert.That(combo.LastPlayerHits, Is.EqualTo(1));
+            Assert.That(combo.LastPlayerCombo, Is.True);
+            Assert.That(combo.LastPlayerDamage, Is.EqualTo(shielded ? 0 : damage));
+            Assert.That(combo.LastPlayerShieldAbsorbed, Is.EqualTo(shielded ? damage : 0));
+            Assert.That(combo.EnemyHpAfterPlayerAction, Is.EqualTo(shielded ? enemyHp : enemyHp - damage));
+            Assert.That(combo.EnemyCondition, Is.EqualTo(ElementalCondition.None));
+            Assert.That(combo.GetSkillUses(0), Is.EqualTo(setup.MaxUses - 1));
+            Assert.That(combo.GetSkillUses(1), Is.EqualTo(7));
         }
 
         [TestCase(199, 59, 58)]
@@ -254,7 +319,7 @@ namespace Aevareth.Tests.EditMode
                 return string.Join("/", skill.Element, skill.Kind, skill.PowerPercent, skill.MaxUses, skill.UnlockLevel, fx.Hits, fx.PiercePercent,
                     fx.ShieldPiercePercent, fx.LifestealPercent, fx.CriticalBonusPoints, fx.FinisherBonusPercent, fx.BreakShield, fx.ConsumesPoison, fx.DisruptUses, fx.Delivery);
             }).ToArray();
-            Assert.That(signature.Distinct().Count(), Is.EqualTo(26));
+            Assert.That(signature.Distinct().Count(), Is.EqualTo(27));
         }
 
         [Test] public void InvalidDeliveryCombinationsAreRejected()

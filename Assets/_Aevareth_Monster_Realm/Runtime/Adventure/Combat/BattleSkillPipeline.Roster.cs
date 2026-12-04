@@ -136,6 +136,8 @@ namespace Aevareth.Adventure
             "metal-ferric-salvo",
             "crystal-geode-eruption",
             "glass-shatter-bloom",
+            "tech-grid-shear",
+            "water-undertow-collapse",
         };
     }
 }

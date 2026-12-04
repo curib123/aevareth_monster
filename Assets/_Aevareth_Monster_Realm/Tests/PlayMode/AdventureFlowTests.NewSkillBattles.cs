@@ -36,6 +36,12 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest] public IEnumerator ShatterBloomReducedFormationRestoresAfterInterruptAndReplay()
             => TargetFormationCastsWithReducedPresentation("glass-shatter-bloom", 6, 1);
 
+        [UnityTest] public IEnumerator GridShearReducedFormationRestoresAfterInterruptAndReplay()
+            => TargetFormationCastsWithReducedPresentation("tech-grid-shear", 6, 3);
+
+        [UnityTest] public IEnumerator UndertowCollapseReducedFormationRestoresAfterInterruptAndReplay()
+            => TargetFormationCastsWithReducedPresentation("water-undertow-collapse", 8, 1);
+
         private IEnumerator TargetFormationCastsWithReducedPresentation(string id, int maximumUses, int targetStage)
         {
             bool motion = AevarethUiPreferences.ReducedMotion, flash = AevarethUiPreferences.ReducedFlash;

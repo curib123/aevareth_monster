@@ -38,6 +38,7 @@ namespace Aevareth.Editor
             public bool persistent, conditionIndicator;
             public float[] accent, edge, core;
             public string atlas, icon, smallIcon, audioPrefix, prefab, artSource;
+            public bool UsesTargetFormation => motion is "ground-crown" or "mirror-bloom" or "grid-shear" or "undertow-collapse";
             public Color Accent => Rgba(accent);
             public Color Edge => Rgba(edge);
             public Color Core => Rgba(core);
@@ -299,8 +300,9 @@ namespace Aevareth.Editor
                         if (spec.motion == "leafsplit") LeafsplitScore(spec, root, score, frames);
                         else if (spec.productionId == "metal-ferric-salvo") FerricSalvoScore(spec, root, score, frames);
                         else if (spec.motion == "falling") FallingScore(spec, root, score, frames);
-                        else if (spec.motion is "ground-crown" or "mirror-bloom")
-                            TargetFormationScore(spec, root, score, frames);
+                        else if (spec.motion == "grid-shear") GridShearScore(spec, root, score, frames);
+                        else if (spec.motion == "undertow-collapse") UndertowScore(spec, root, score, frames);
+                        else if (spec.UsesTargetFormation) TargetFormationScore(spec, root, score, frames);
                         else RangedScore(spec, root, score, frames);
                         break;
                     case "Debuff": DebuffScore(spec, root, score, frames, skill.DealsDamage); break;
@@ -418,6 +420,39 @@ namespace Aevareth.Editor
                 spec.recovery, .98f, ground ? 194 : 216, new Vector2(42, -40), false,
                 Curve(0, 1, 1, .93f), Curve(0, .55f, .5f, .35f, 1, 0));
             score.Sprites = new[] { charge, formation, recovery };
+        }
+
+        private static void GridShearScore(Spec s, GameObject root, SkillAuthoredSequence score, Sprite[] frames)
+        {
+            float r = s.release, c = s.contact;
+            score.CasterAnimatesAfterContact = true;
+            score.CasterLean = Curve(0, 0, r - .06f, 2, r + .04f, -2.5f, c, -1, s.recovery, 0);
+            var charge = Row(s, root, frames, 0, 4, SkillAuthoredSequence.Anchor.Caster, .03f, r,
+                214, new Vector2(54, 40), false, Curve(0, .83f, 1, 1), Curve(0, 0, .23f, .92f, 1, .82f));
+            var grid = Row(s, root, frames, 1, 4, SkillAuthoredSequence.Anchor.Target, r, c,
+                374, new Vector2(0, 76), false, Curve(0, 1, 1, 1), Curve(0, .32f, .19f, .82f, .63f, .86f, 1, 1));
+            grid.ScaleX = Curve(0, .91f, .62f, .91f, .8f, 1, 1, .85f);
+            var recovery = Row(s, root, frames, 3, 4, SkillAuthoredSequence.Anchor.Caster, s.recovery, .98f,
+                182, new Vector2(36, 45), false, Curve(0, 1, 1, .88f), Curve(0, .64f, .38f, .57f, 1, 0));
+            score.Sprites = new[] { charge, grid, recovery };
+        }
+
+        private static void UndertowScore(Spec s, GameObject root, SkillAuthoredSequence score, Sprite[] frames)
+        {
+            float r = s.release, c = s.contact;
+            score.CasterAnimatesAfterContact = true;
+            score.CasterScaleX = Curve(0, 1, r - .08f, .97f, r + .06f, 1.025f, c, 1, 1, 1);
+            score.CasterLift = Curve(0, 0, r - .08f, 5, r + .08f, 10, c, 0, 1, 0);
+            var charge = Row(s, root, frames, 0, 4, SkillAuthoredSequence.Anchor.Caster, .03f, r,
+                274, new Vector2(52, 12), false, Curve(0, .75f, .6f, 1, 1, 1), Curve(0, 0, .21f, .86f, 1, .75f));
+            var pool = Row(s, root, frames, 1, 4, SkillAuthoredSequence.Anchor.TargetGround, r, c,
+                415, new Vector2(0, 42), false, Curve(0, .82f, .46f, 1.07f, .76f, 1, 1, .84f),
+                Curve(0, .37f, .25f, .78f, .7f, .91f, 1, .96f));
+            pool.ScaleY = Curve(0, .7f, .54f, .76f, 1, .61f);
+            pool.Rotation = Curve(0, -6, .38f, 3, .7f, 6, 1, 1);
+            var recovery = Row(s, root, frames, 3, 4, SkillAuthoredSequence.Anchor.Caster, s.recovery, .98f,
+                190, new Vector2(36, -31), false, Curve(0, .86f, 1, 1), Curve(0, .51f, .45f, .35f, 1, 0));
+            score.Sprites = new[] { charge, pool, recovery };
         }
 
         private static void FallingScore(Spec s, GameObject root, SkillAuthoredSequence score, Sprite[] frames)
