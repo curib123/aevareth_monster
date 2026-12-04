@@ -1,5 +1,7 @@
 # Skill and combat audit
 
+The December 4 release has 139 playable regular skills across 174 active families. Ferric Salvo adds one Metal attack and five level-50 grants. Rillip gained an authored Tidecall Arc pairing. Seven original delivery classifications and three effect flags were corrected. The reference comparison preserved all 138 original IDs, gameplay parameters, family unlock levels and saved cast bindings. [Published inventory](skill-inventory.md) · [Family audit](skill-family-audit.md) · [Ferric Salvo verification](metal-skill-expansion.md)
+
 ## Playable regular catalog
 
 At the 2026-12-04 reference commit `9c9a531895d7670f17825e1b87f8fae60d3c0528`, `BattleSkills.All` held 138 regular skills. All 18 individual elements have a Ranged, Direct, Buff, Shield and Debuff choice. The earlier audit began with 107 regular skills across 13 individual elements. Hybrid is a separate matchup classification. [Current published inventory](skill-catalog-inventory.csv)
