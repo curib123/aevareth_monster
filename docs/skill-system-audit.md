@@ -37,6 +37,8 @@ The [damage and charges chart](figures/skill-damage-and-uses.svg) shows the obse
 
 The [combo damage chart](figures/skill-combo-damage.svg) compares nine playable setup and payoff pairs over two turns. Across 513 comparisons, both Burn routes outdamaged repeating the payoff in all 57 trials per route. Chainspark Lash with Voltstride Knee and Venomglass Dart with Venom Rupture dealt less two-turn damage than repeating their payoffs in these fixtures. Both use one fewer payoff charge. The Shock fixture has zero baseline critical chance, so it does not measure Shock's defensive value. These results establish a damage trade-off without measuring sustained win rate or counterplay.
 
+The current [campaign build comparison](figures/skill-audit-campaign-builds.png) covers 1,056 native simulations over eight allocations, matchups from four worlds and two starting readiness levels. Offence won 66/66 at both readiness levels and averaged 9.0–9.1 turns. At 75% readiness, Hybrid won 62/66, Defence 57/66, Critical 55/66 and Support 52/66. These fixtures shared legal moves among allocations. The sampled Offence advantage remains a balance issue. See `matched-builds-edit.xml` for the four passing test groups and trial outputs.
+
 ## Published Burn and Shock setups
 
 Flarecaster Salvo applies Burn and Chainspark Lash applies Shock on a surviving target after a damaging cast. The first completed round spends one of three rounds. A voluntary switch spends another, leaving one round for the payoff. Fully absorbed casts apply neither condition. Emberwake Gale and Voltstride Knee consume their conditions. Pyreclaw Swipe leaves Burn in place for its remaining tick. Both setup moves retain their original three hits, charge budgets, power, art and sound.
@@ -58,6 +60,8 @@ The final-hit feedback reports Burn and Shock when the resolved third strike app
 `starter-designs-edit.xml` passed all 27 selected native tests. The lab exercised all 115 prototype records for bounded resolution and one use spent per cast. The published-catalog validator resolved all 107 registered skills and 730 currently bound audio cues.
 
 The retreat card now displays its free Home recovery route when moves run out. The authored result refresh was clearing that notice. `recovery-play-2.xml` passed both the exhaustion-to-Home route and the interrupted-cast keyboard test that had timed out in the earlier joint run.
+
+The complete host source suite passed all ten check groups in `source-latest.log`. Native results above cover the selected skill, combat and recovery tests. The complete Unity suites, current offline Android package and human playback assessments still need verification.
 
 ## Open verification and production work
 
