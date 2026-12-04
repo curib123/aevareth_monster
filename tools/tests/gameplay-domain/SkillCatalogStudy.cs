@@ -96,13 +96,14 @@ internal static class SkillCatalogStudy
         using var writer = File.CreateText(path);
         writer.WriteLine("skill,element,kind,power,uses,nominalUnlock,status,duration,application,hits,delivery,condition," +
             "conditionTurns,conditionHits,exploits,bonus,consumes,defencePiercing,shieldPiercing,breakShield,criticalBonus," +
-            "finisherThreshold,finisherBonus,healing,lifesteal,shield,reflection,disruption,readiness");
+            "finisherThreshold,finisherBonus,healing,lifesteal,shield,reflection,disruption,readiness," +
+            "category,target,deliveryMethod,tier,components");
         foreach (BattleSkill skill in skills)
         {
             var effects = skill.Effects;
             writer.WriteLine(string.Join(",", new object[] {
                 skill.Id, skill.Element, skill.Kind, skill.PowerPercent, skill.MaxUses, skill.UnlockLevel, skill.Status,
-                skill.DurationHits, skill.ApplicationChancePercent, skill.DealsDamage ? effects?.Hits ?? 1 : 0,
+                skill.DurationHits, skill.ApplicationChancePercent, skill.HitCount,
                 effects?.Delivery ?? SkillDelivery.Standard, effects?.Applies ?? ElementalCondition.None,
                 effects?.ConditionTurns ?? 0, effects?.ConditionHits ?? 0, effects?.Exploits ?? ElementalCondition.None,
                 effects?.ExploitBonusPercent ?? 0, effects?.ConsumesCondition ?? false,
@@ -111,7 +112,8 @@ internal static class SkillCatalogStudy
                 effects?.FinisherThresholdPercent ?? 0, effects?.FinisherBonusPercent ?? 0, effects?.SelfHealPercent ?? 0,
                 (effects?.LifestealPercent ?? 0) + (skill.Behavior == SkillBehavior.Drain ? 20 : 0),
                 skill.Kind == SkillKind.Shield ? skill.ShieldHpPercent : 0, effects?.ReflectPercent ?? 0,
-                effects?.DisruptUses ?? 0, skill.Readiness
+                effects?.DisruptUses ?? 0, skill.Readiness, skill.Category, skill.Target, skill.DeliveryMethod, skill.Tier,
+                skill.EffectComponents.ToString().Replace(", ", "|")
             }));
         }
     }

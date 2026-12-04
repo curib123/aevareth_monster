@@ -11,12 +11,11 @@ namespace Aevareth.Adventure
     public enum SkillType { Attack = 0, Buff = 1, Debuff = 2, Shield = 3 }
     public enum StatusKind { None, Empower, Guard, Focus, Weaken, Poison, Sunder }
     public enum SkillRole { Ranged, Direct, Buff, Shield, Debuff }
-    public enum SkillTier { Beginner, Intermediate, Advanced }
     public enum SkillBehavior { Standard, Piercing, Drain, Stance, Cleanse, Sunder, Shatter }
     public enum SkillReadiness { LogicOnly = 0, ReadyForVisualProduction = 1, VisualsIntegrated = 2, Tested = 3, ProductionReady = 4 }
 
     /// <summary>Immutable shared rules. Each definition has a reusable presentation prefab.</summary>
-    public sealed class BattleSkill
+    public sealed partial class BattleSkill
     {
         public string Id { get; }
         public string DisplayName { get; }
@@ -30,8 +29,9 @@ namespace Aevareth.Adventure
         /// Uses the same resolved-hit classification in combat and the battle HUD.
         /// Self-support and status-only moves have no elemental damage matchup.
         /// </summary>
-        public bool DealsDamage => Kind == SkillKind.Ranged || Kind == SkillKind.Direct ||
-            Kind == SkillKind.Debuff && PowerPercent > 0;
+        public bool DealsDamage => HasDamage(Kind, PowerPercent);
+        internal static bool HasDamage(SkillKind kind, int power) =>
+            kind == SkillKind.Ranged || kind == SkillKind.Direct || kind == SkillKind.Debuff && power > 0;
         public SkillType Type => Kind == SkillKind.Buff ? SkillType.Buff : Kind == SkillKind.Debuff ? SkillType.Debuff :
             Kind == SkillKind.Shield ? SkillType.Shield : SkillType.Attack;
         public StatusKind Status { get; }
@@ -52,15 +52,14 @@ namespace Aevareth.Adventure
         public string VisualProductionSpecification { get; }
         public bool HasSupportModifiers => SupportOffencePercent != 0 || SupportDefencePercent != 0 || SupportCriticalPoints != 0;
         public SkillRole Role => (SkillRole)Kind;
-        public SkillTier Tier => UnlockLevel >= 20 ? SkillTier.Advanced :
-            UnlockLevel >= 10 ? SkillTier.Intermediate : SkillTier.Beginner;
         internal BattleSkill(string id, string displayName, MapElement element, int energyCost, int powerPercent,
             SkillKind kind = SkillKind.Ranged, StatusKind status = StatusKind.None, int durationTurns = 0,
             int unlockLevel = 1, SkillBehavior behavior = SkillBehavior.Standard,
             int durationHits = 0, int maxUses = 0,
             SkillEffects effects = null, int supportOffencePercent = 0, int supportDefencePercent = 0,
             int supportCriticalPoints = 0, int shieldHpPercent = 0, int applicationChancePercent = 100,
-            SkillReadiness readiness = SkillReadiness.ProductionReady, string visualProductionSpecification = null)
+            SkillReadiness readiness = SkillReadiness.ProductionReady, string visualProductionSpecification = null,
+            SkillDeliveryMethod deliveryMethod = SkillDeliveryMethod.Inferred, SkillTier? tier = null)
         {
             if (maxUses < 0 || maxUses > 99) throw new ArgumentOutOfRangeException(nameof(maxUses));
             if (Math.Abs(supportOffencePercent) > 60 || Math.Abs(supportDefencePercent) > 60 ||
@@ -103,6 +102,11 @@ namespace Aevareth.Adventure
                 kind == SkillKind.Buff || kind == SkillKind.Shield || kind == SkillKind.Debuff ? durationTurns : 0;
             UnlockLevel = unlockLevel;
             Behavior = behavior;
+            DeliveryMethod = ResolveDeliveryMethod(deliveryMethod);
+            Tier = tier ?? TierAtLevel(unlockLevel);
+            if (!Enum.IsDefined(typeof(SkillTier), Tier)) throw new ArgumentOutOfRangeException(nameof(tier));
+            EffectComponents = ResolveComponents();
+            Category = ResolveCategory();
             string duration = DurationHits > 0 ? DurationHits + (kind == SkillKind.Shield ? " absorbed hits" :
                 status == StatusKind.Empower || status == StatusKind.Focus || status == StatusKind.Weaken ?
                     " attacks made by the affected monster" : " hits received by the affected monster") : durationTurns + " turns";
@@ -173,7 +177,8 @@ namespace Aevareth.Adventure
                     SkillKind.Ranged,StatusKind.None,0,15,SkillBehavior.Piercing,maxUses:20),
                 new BattleSkill("water-pressure-needle","Pressure Needle",MapElement.Water,0,90,
                     SkillKind.Ranged,StatusKind.None,0,1,SkillBehavior.Piercing),
-                new BattleSkill("electric-lightning-strike","Lightning Strike",MapElement.Electric,0,180,unlockLevel:85,maxUses:8),
+                new BattleSkill("electric-lightning-strike","Lightning Strike",MapElement.Electric,0,180,unlockLevel:85,maxUses:8,
+                    deliveryMethod:SkillDeliveryMethod.FallingStrike),
                 new BattleSkill("air-skyfang-blitz","Skyfang Blitz",MapElement.Air,0,200,SkillKind.Direct,unlockLevel:100,maxUses:6),
                 // Distinct roles (2026-11-12): Moonclaw Rend is Dark's lifesteal strike (180% + Drain) and Orbitfall Breaker
                 // the shield breaker (Shatter); both keep one gameplay hit, their uses and their presentation.
@@ -181,7 +186,8 @@ namespace Aevareth.Adventure
                 new BattleSkill("psychic-orbitfall-breaker","Orbitfall Breaker",MapElement.Psychic,0,200,SkillKind.Direct,unlockLevel:100,behavior:SkillBehavior.Shatter,maxUses:5),
                 new BattleSkill("dark-nightraven-volley","Nightraven Volley",MapElement.Dark,0,140,unlockLevel:30,maxUses:15),
                 new BattleSkill("poison-venomglass-dart","Venomglass Dart",MapElement.Poison,0,75,
-                    SkillKind.Debuff,StatusKind.Poison,3,20,maxUses:5,applicationChancePercent:90),
+                    SkillKind.Debuff,StatusKind.Poison,3,20,maxUses:5,applicationChancePercent:90,
+                    deliveryMethod:SkillDeliveryMethod.Projectile),
                 new BattleSkill("poison-venom-rupture","Venom Rupture",MapElement.Poison,0,130,
                     SkillKind.Direct,unlockLevel:100,maxUses:8,
                     effects:new SkillEffects(finisherThresholdPercent:35,finisherBonusPercent:30,consumesPoison:true)),

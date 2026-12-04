@@ -165,9 +165,8 @@ namespace Aevareth.UI
             if (_feedback != null) _feedbackPose = new Pose(_feedback.rectTransform);
             _casterColor = caster.color;
             _targetColor = target.color;
-            bool self = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield;
-            bool attacking = skill.Kind == SkillKind.Ranged || skill.Kind == SkillKind.Direct ||
-                skill.Kind == SkillKind.Debuff && skill.PowerPercent > 0;
+            bool self = skill.Target == SkillTarget.Self;
+            bool attacking = skill.DealsDamage;
             bool blocked = debuffBlocked || attacking && damage <= 0;
             Vector2 from = layout != null ? self ? layout.HitPoint(caster) : layout.CastPoint(caster) : Center(caster, null);
             Vector2 to = self ? from : layout != null ? layout.HitPoint(target) : Center(target, null);

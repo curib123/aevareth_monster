@@ -60,7 +60,7 @@ namespace Aevareth.Adventure
                 }
                 return;
             }
-            if (skill.Kind == SkillKind.Debuff)
+            if (skill.Target == SkillTarget.Opponent)
             {
                 if (ShieldBlocksDebuff(target, player)) { LastMessage += " The shield blocked it."; return; }
                 if (skill.Status != StatusKind.None) InstallSupport(caster, target, skill);
@@ -100,7 +100,7 @@ namespace Aevareth.Adventure
             {
                 target.StatusTurns[(int)StatusKind.Poison] = target.StatusHits[(int)StatusKind.Poison] = 0;
             }
-            int hits = effects.Hits, landed = 0, damage = 0, absorbed = 0, reflected = 0;
+            int hits = skill.HitCount, landed = 0, damage = 0, absorbed = 0, reflected = 0;
             for (int hit = 0; hit < hits && target.Hp > 0 && caster.Hp > 0; hit++)
             {
                 int share = (int)Math.Min(int.MaxValue, power / hits + (hit == 0 ? power % hits : 0));

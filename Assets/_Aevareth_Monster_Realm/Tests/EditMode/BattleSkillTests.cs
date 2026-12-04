@@ -42,6 +42,43 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void CombatClassificationPreservesTargetsHitsAndPresentationRolesAcrossTheRegistry()
+        {
+            foreach (var move in BattleSkills.All)
+            {
+                bool self = move.Kind == SkillKind.Buff || move.Kind == SkillKind.Shield;
+                Assert.That(move.Target, Is.EqualTo(self ? SkillTarget.Self : SkillTarget.Opponent), move.Id);
+                Assert.That(move.Role.ToString(), Is.EqualTo(move.Kind.ToString()), move.Id);
+                Assert.That(move.HitCount, Is.EqualTo(move.DealsDamage ? move.Effects?.Hits ?? 1 : 0), move.Id);
+                Assert.That(move.EffectComponents.HasFlag(SkillEffectComponents.Damage), Is.EqualTo(move.DealsDamage), move.Id);
+                Assert.That(move.EffectComponents.HasFlag(SkillEffectComponents.MultiHit), Is.EqualTo(move.HitCount > 1), move.Id);
+                Assert.That(move.DeliveryMethod, Is.Not.EqualTo(SkillDeliveryMethod.Inferred), move.Id);
+            }
+        }
+
+        [TestCase("grass-leaf-dart", SkillCategory.Offensive, SkillDeliveryMethod.Projectile, SkillTier.Basic,
+            SkillEffectComponents.Damage)]
+        [TestCase("electric-lightning-strike", SkillCategory.Offensive, SkillDeliveryMethod.FallingStrike, SkillTier.Expert,
+            SkillEffectComponents.Damage)]
+        [TestCase("grass-root-aegis", SkillCategory.Defensive, SkillDeliveryMethod.SelfActivation, SkillTier.Common,
+            SkillEffectComponents.Shield)]
+        [TestCase("poison-venomglass-dart", SkillCategory.Hybrid, SkillDeliveryMethod.Projectile, SkillTier.Advanced,
+            SkillEffectComponents.Damage | SkillEffectComponents.StatusApplication)]
+        [TestCase("wood-sapwood-mend", SkillCategory.Hybrid, SkillDeliveryMethod.SelfActivation, SkillTier.Common,
+            SkillEffectComponents.Healing | SkillEffectComponents.DefenceModifier | SkillEffectComponents.StatusApplication)]
+        [TestCase("dark-moonclaw-rend", SkillCategory.Hybrid, SkillDeliveryMethod.DirectStrike, SkillTier.Expert,
+            SkillEffectComponents.Damage | SkillEffectComponents.LifeSteal)]
+        public void ClassificationDescribesTheActualCombinedEffects(string id, SkillCategory category,
+            SkillDeliveryMethod delivery, SkillTier tier, SkillEffectComponents components)
+        {
+            var skill = BattleSkills.Find(id);
+            Assert.That(skill.Category, Is.EqualTo(category));
+            Assert.That(skill.DeliveryMethod, Is.EqualTo(delivery));
+            Assert.That(skill.Tier, Is.EqualTo(tier));
+            Assert.That(skill.EffectComponents, Is.EqualTo(components));
+        }
+
+        [Test]
         public void ActiveCatalogHasUniqueIdsAndRejectsUnknownElements()
         {
             Assert.That(BattleSkills.All, Has.Count.EqualTo(14 + BattleSkillPipeline.Promoted.Count), "Hand-authored skills plus promoted pipeline skills.");

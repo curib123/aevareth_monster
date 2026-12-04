@@ -132,7 +132,7 @@ namespace Aevareth.Adventure
         /// <summary>Damage-only effects are meaningless on support skills, and support-only effects on attacks.</summary>
         internal void Validate(SkillKind kind, int power)
         {
-            bool damaging = kind == SkillKind.Ranged || kind == SkillKind.Direct || kind == SkillKind.Debuff && power > 0;
+            bool damaging = BattleSkill.HasDamage(kind, power);
             if (!damaging && (Hits > 1 || PiercePercent > 0 || BreakShield || ShieldPiercePercent > 0 || LifestealPercent > 0 ||
                     CriticalBonusPoints > 0 || FinisherBonusPercent > 0 || Exploits != ElementalCondition.None || ConsumesPoison || DisruptUses > 0))
                 throw new ArgumentException("Damage effects need a damaging skill.");

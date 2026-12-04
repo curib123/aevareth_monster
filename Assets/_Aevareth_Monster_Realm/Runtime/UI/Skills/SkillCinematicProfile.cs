@@ -86,8 +86,8 @@ namespace Aevareth.UI
         {
             if (skill == null) throw new ArgumentNullException(nameof(skill));
             int seed = Seed(skill.Id), element = (int)skill.Element;
-            bool self = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield;
-            bool direct = skill.Kind == SkillKind.Direct;
+            bool self = skill.Target == SkillTarget.Self;
+            bool direct = skill.DeliveryMethod == SkillDeliveryMethod.DirectStrike;
             float variation = (seed % 17) / 16f;
             var primary = BattleSkillGraphic.ElementColor(skill.Element);
             return new SkillCinematicProfile
