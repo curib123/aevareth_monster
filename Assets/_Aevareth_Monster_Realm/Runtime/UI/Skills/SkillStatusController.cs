@@ -401,6 +401,7 @@ namespace Aevareth.UI
                 React(target, StatusKind.Guard); React(target, StatusKind.Sunder); React(target, StatusKind.Poison);
             }
             if (absorbed > 0 || shieldShattered) React(target, StatusKind.None);
+            if (shieldShattered) Hide(target, animateExit: true);
         }
 
         private void React(int start, StatusKind status)

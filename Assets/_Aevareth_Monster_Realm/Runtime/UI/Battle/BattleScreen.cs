@@ -433,7 +433,7 @@ namespace Aevareth.UI
                         if (feedbackStart < 0)
                         {
                             feedbackStart = Time.unscaledTime;
-                            ReactToHit(false, _battle.LastPlayerDamage, skill.Behavior == SkillBehavior.Shatter);
+                            ReactToHit(false, _battle.LastPlayerDamage, skill);
                             _statusPresentation?.PresentActivation(_battle,skill,false);
                             RefreshStatusHud(playerPhase: true);
                         }
@@ -456,7 +456,7 @@ namespace Aevareth.UI
             bool accepted = _world != null && _world.TryPublishBattleHit(_battle, enemy, index);
             if (!accepted) return new BattleCinematicPlayer.ImpactResult(false, 0, false);
             var skill = enemy ? _battle.LastEnemySkill : _battle.LastPlayerSkill;
-            ReactToHit(enemy, _battle.PublishedHitDamage, skill?.Behavior == SkillBehavior.Shatter);
+            ReactToHit(enemy, _battle.PublishedHitDamage, skill);
             if (skill != null) _statusPresentation?.PresentActivation(_battle, skill, enemy);
             RefreshStatusHud();
             SetDisplayedHp(_battle.PlayerHp, _battle.EnemyHp);
@@ -589,7 +589,7 @@ namespace Aevareth.UI
                             if (feedbackStart < 0)
                             {
                                 feedbackStart = Time.unscaledTime;
-                                ReactToHit(enemyCaster, damage, skill.Behavior == SkillBehavior.Shatter);
+                                ReactToHit(enemyCaster, damage, skill);
                                 _statusPresentation?.PresentActivation(_battle,skill,enemyCaster);
                                 RefreshStatusHud(playerPhase: !enemyCaster);
                             }
@@ -609,7 +609,7 @@ namespace Aevareth.UI
             _cinematicPlayer?.PlaySkillCue(skill, 1);
             yield return new WaitForSecondsRealtime(.35f);
             _cinematicPlayer?.PlaySkillCue(skill, damage <= 0 && skill.PowerPercent > 0 ? 3 : 2, critical);
-            ReactToHit(enemyCaster, damage, skill.Behavior == SkillBehavior.Shatter);
+            ReactToHit(enemyCaster, damage, skill);
             SetDisplayedHp(playerHp, enemyHp);
             RefreshStatusHud(playerPhase: !enemyCaster);
             yield return new WaitForSecondsRealtime(.3f);
@@ -617,10 +617,11 @@ namespace Aevareth.UI
             yield return new WaitForSecondsRealtime(.25f);
         }
 
-        private void ReactToHit(bool enemyCaster, int damage, bool shieldShattered = false)
+        private void ReactToHit(bool enemyCaster, int damage, BattleSkill skill = null)
         {
             if (_statusPresentation == null || _battle == null) return;
             int absorbed = enemyCaster ? _battle.LastEnemyShieldAbsorbed : _battle.LastPlayerShieldAbsorbed;
+            bool shieldShattered = skill?.Effects?.BreakShield == true || skill?.Behavior == SkillBehavior.Shatter;
             _statusPresentation.ReactToHit(enemyCaster, damage, absorbed, shieldShattered);
         }
 
