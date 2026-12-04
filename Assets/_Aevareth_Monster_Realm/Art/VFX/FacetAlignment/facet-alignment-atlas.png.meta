@@ -1,0 +1,720 @@
+fileFormatVersion: 2
+guid: 99f8b48a430c0cb42b204f16a179c69b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2838272958739224105
+    second: facet-alignment-atlas_0
+  - first:
+      213: 229681270400736898
+    second: facet-alignment-atlas_1
+  - first:
+      213: 5140602409768469530
+    second: facet-alignment-atlas_2
+  - first:
+      213: 22855713207708559
+    second: facet-alignment-atlas_3
+  - first:
+      213: 6674706278480741460
+    second: facet-alignment-atlas_4
+  - first:
+      213: -7640021087967217704
+    second: facet-alignment-atlas_5
+  - first:
+      213: -9219510723114248545
+    second: facet-alignment-atlas_6
+  - first:
+      213: 690393671869992113
+    second: facet-alignment-atlas_7
+  - first:
+      213: 6282144541482278148
+    second: facet-alignment-atlas_8
+  - first:
+      213: -2660700695321510454
+    second: facet-alignment-atlas_9
+  - first:
+      213: 965331848924343433
+    second: facet-alignment-atlas_10
+  - first:
+      213: -28092728387857620
+    second: facet-alignment-atlas_11
+  - first:
+      213: 3195427319936096801
+    second: facet-alignment-atlas_12
+  - first:
+      213: -2310259684765674088
+    second: facet-alignment-atlas_13
+  - first:
+      213: 4705623352478183637
+    second: facet-alignment-atlas_14
+  - first:
+      213: 7185176065928437264
+    second: facet-alignment-atlas_15
+  - first:
+      213: 2106853379577050212
+    second: facet-alignment-atlas_16
+  - first:
+      213: -4474281928991267428
+    second: facet-alignment-atlas_17
+  - first:
+      213: -8791735147209867193
+    second: facet-alignment-atlas_18
+  - first:
+      213: 1172457079902239708
+    second: facet-alignment-atlas_19
+  - first:
+      213: -4144005907949947182
+    second: facet-alignment-atlas_20
+  - first:
+      213: 2440820860904537179
+    second: facet-alignment-atlas_21
+  - first:
+      213: -8636486866294767654
+    second: facet-alignment-atlas_22
+  - first:
+      213: 2856287575623218142
+    second: facet-alignment-atlas_23
+  - first:
+      213: -8947195772004280518
+    second: facet-alignment-atlas_24
+  - first:
+      213: 2173934339410034583
+    second: facet-alignment-atlas_25
+  - first:
+      213: -5552340814335704718
+    second: facet-alignment-atlas_26
+  - first:
+      213: 8360369162530215388
+    second: facet-alignment-atlas_27
+  - first:
+      213: 5079550109995054786
+    second: facet-alignment-atlas_28
+  - first:
+      213: 2015337059953171120
+    second: facet-alignment-atlas_29
+  - first:
+      213: 5776368806581861480
+    second: facet-alignment-atlas_30
+  - first:
+      213: -2809861801618254800
+    second: facet-alignment-atlas_31
+  - first:
+      213: 6761889948292901
+    second: facet-alignment-atlas_32
+  - first:
+      213: 112983064773234420
+    second: facet-alignment-atlas_33
+  - first:
+      213: -5519032630153516335
+    second: facet-alignment-atlas_34
+  - first:
+      213: 4027083336373480893
+    second: facet-alignment-atlas_35
+  - first:
+      213: -7391768198784279086
+    second: facet-alignment-atlas_36
+  - first:
+      213: -2237209996353763175
+    second: facet-alignment-atlas_37
+  - first:
+      213: -9097907951094633998
+    second: facet-alignment-atlas_38
+  - first:
+      213: -7298769494153630520
+    second: facet-alignment-atlas_39
+  - first:
+      213: -8050227930414316084
+    second: facet-alignment-atlas_40
+  - first:
+      213: 410542405047849439
+    second: facet-alignment-atlas_41
+  - first:
+      213: -1620264201120468264
+    second: facet-alignment-atlas_42
+  - first:
+      213: 6562078057200945282
+    second: facet-alignment-atlas_43
+  - first:
+      213: 7369001158640341064
+    second: facet-alignment-atlas_44
+  - first:
+      213: -298209773831461085
+    second: facet-alignment-atlas_45
+  - first:
+      213: -3297456326194102741
+    second: facet-alignment-atlas_46
+  - first:
+      213: -5094523794235317032
+    second: facet-alignment-atlas_47
+  - first:
+      213: -8421813557573778082
+    second: facet-alignment-atlas_48
+  - first:
+      213: 4627542384757492932
+    second: facet-alignment-atlas_49
+  - first:
+      213: -4406006685583796913
+    second: facet-alignment-atlas_50
+  - first:
+      213: -7617239403280057564
+    second: facet-alignment-atlas_51
+  - first:
+      213: -878893518430916655
+    second: facet-alignment-atlas_52
+  - first:
+      213: -3701992085945445456
+    second: facet-alignment-atlas_53
+  - first:
+      213: 2655998440391670864
+    second: facet-alignment-atlas_54
+  - first:
+      213: 3161675033111472191
+    second: facet-alignment-atlas_55
+  - first:
+      213: 3021222982701000248
+    second: facet-alignment-atlas_56
+  - first:
+      213: -5538689124835924216
+    second: facet-alignment-atlas_57
+  - first:
+      213: -8684530135858142804
+    second: facet-alignment-atlas_58
+  - first:
+      213: -6166861316854274730
+    second: facet-alignment-atlas_59
+  - first:
+      213: -4828552932301389396
+    second: facet-alignment-atlas_60
+  - first:
+      213: 8572488826182821598
+    second: facet-alignment-atlas_61
+  - first:
+      213: -8542429934345268005
+    second: facet-alignment-atlas_62
+  - first:
+      213: -6756967441018594594
+    second: facet-alignment-atlas_63
+  - first:
+      213: 2016949155716290100
+    second: facet-alignment-atlas_64
+  - first:
+      213: -4217077123047269733
+    second: facet-alignment-atlas_65
+  - first:
+      213: -5052504208259502652
+    second: facet-alignment-atlas_66
+  - first:
+      213: 8637408710973303813
+    second: facet-alignment-atlas_67
+  - first:
+      213: 3162432676040756748
+    second: facet-alignment-atlas_68
+  - first:
+      213: -1724635050091849715
+    second: facet-alignment-atlas_69
+  - first:
+      213: -2195654824501253025
+    second: facet-alignment-atlas_70
+  - first:
+      213: -3899848453733274117
+    second: facet-alignment-atlas_71
+  - first:
+      213: 3300716608526088453
+    second: facet-alignment-atlas_72
+  - first:
+      213: -4767002865240053068
+    second: facet-alignment-atlas_73
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: facet-alignment-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef88048bd9a8ac3468dcb5de4d28dfe0
+      internalID: 40323761
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facet-alignment-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c4e30b914a38fd43b1f226f044fe8c4
+      internalID: -707004691
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facet-alignment-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bf9216fd63c28a439af69f43e3c9f6f
+      internalID: 1094922244
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facet-alignment-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa35734d2dc0c974e9dff68620e875c1
+      internalID: 1066764116
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facet-alignment-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec480677627483747bdbb52028dd57a1
+      internalID: 1173431929
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facet-alignment-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b3e5f9221622fc45bc865a545ca061d
+      internalID: -2015533279
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facet-alignment-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a09f04b9560f6bf4db3acef01e5d268d
+      internalID: 298131759
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facet-alignment-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d60873f5bf4068e48891ce7e9f5ece92
+      internalID: -236268509
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facet-alignment-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d35668282f7542d49b5d61a700dc8b49
+      internalID: 867356766
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facet-alignment-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c050a2b781f8fe5438ab1eb00495a844
+      internalID: 821261835
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facet-alignment-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73e62dce8a008b8408d6881772b98124
+      internalID: -1611558788
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facet-alignment-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f75cbc12926b43468350493e92809cb
+      internalID: -202425326
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facet-alignment-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f0e3b7f4cb1da743a4b84dc3d1f8ba1
+      internalID: 1262810355
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facet-alignment-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96e3c2d704c25ce468b915feea0c514a
+      internalID: 974097029
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facet-alignment-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98446e592ce7b5e4f9cf9a0beb226d23
+      internalID: 544588282
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facet-alignment-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfa32f4deb552244eb32ac5b6324f9f7
+      internalID: -1772653961
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 707d3001c6daf0941aede8b83d45b7cb
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      facet-alignment-00: 40323761
+      facet-alignment-01: -707004691
+      facet-alignment-02: 1094922244
+      facet-alignment-03: 1066764116
+      facet-alignment-04: 1173431929
+      facet-alignment-05: -2015533279
+      facet-alignment-06: 298131759
+      facet-alignment-07: -236268509
+      facet-alignment-08: 867356766
+      facet-alignment-09: 821261835
+      facet-alignment-10: -1611558788
+      facet-alignment-11: -202425326
+      facet-alignment-12: 1262810355
+      facet-alignment-13: 974097029
+      facet-alignment-14: 544588282
+      facet-alignment-15: -1772653961
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

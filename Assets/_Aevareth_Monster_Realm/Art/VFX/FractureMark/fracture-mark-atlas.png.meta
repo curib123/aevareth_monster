@@ -1,0 +1,720 @@
+fileFormatVersion: 2
+guid: 0618fdf754d8cf844bdaf200400de808
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1736821304965070979
+    second: fracture-mark-atlas_0
+  - first:
+      213: 5801519152832726066
+    second: fracture-mark-atlas_1
+  - first:
+      213: -2650726021701505988
+    second: fracture-mark-atlas_2
+  - first:
+      213: 3275020782341217459
+    second: fracture-mark-atlas_3
+  - first:
+      213: -4162815347718969108
+    second: fracture-mark-atlas_4
+  - first:
+      213: 4012305145001950338
+    second: fracture-mark-atlas_5
+  - first:
+      213: 8939155074976045986
+    second: fracture-mark-atlas_6
+  - first:
+      213: 7791433587985420053
+    second: fracture-mark-atlas_7
+  - first:
+      213: 9144769090609844248
+    second: fracture-mark-atlas_8
+  - first:
+      213: -2823750549134888435
+    second: fracture-mark-atlas_9
+  - first:
+      213: 3798370679280549968
+    second: fracture-mark-atlas_10
+  - first:
+      213: 3893990559727307166
+    second: fracture-mark-atlas_11
+  - first:
+      213: 4718636655593228905
+    second: fracture-mark-atlas_12
+  - first:
+      213: -4690092906916176350
+    second: fracture-mark-atlas_13
+  - first:
+      213: 196468654910764699
+    second: fracture-mark-atlas_14
+  - first:
+      213: 2800586672549210761
+    second: fracture-mark-atlas_15
+  - first:
+      213: 316729893272538795
+    second: fracture-mark-atlas_16
+  - first:
+      213: -8051874980762526543
+    second: fracture-mark-atlas_17
+  - first:
+      213: 6147166008410108609
+    second: fracture-mark-atlas_18
+  - first:
+      213: 3041059222029714340
+    second: fracture-mark-atlas_19
+  - first:
+      213: 853467401527064349
+    second: fracture-mark-atlas_20
+  - first:
+      213: 4053409855664678985
+    second: fracture-mark-atlas_21
+  - first:
+      213: -2960309846507975630
+    second: fracture-mark-atlas_22
+  - first:
+      213: -8769464652571982372
+    second: fracture-mark-atlas_23
+  - first:
+      213: -6775019404706007268
+    second: fracture-mark-atlas_24
+  - first:
+      213: -1485727182118819003
+    second: fracture-mark-atlas_25
+  - first:
+      213: -2902926309876730032
+    second: fracture-mark-atlas_26
+  - first:
+      213: 564587828126851752
+    second: fracture-mark-atlas_27
+  - first:
+      213: 2727843917066927087
+    second: fracture-mark-atlas_28
+  - first:
+      213: -2991902131800330016
+    second: fracture-mark-atlas_29
+  - first:
+      213: 4027810994033769429
+    second: fracture-mark-atlas_30
+  - first:
+      213: 6496855874233868199
+    second: fracture-mark-atlas_31
+  - first:
+      213: 8096467730337388449
+    second: fracture-mark-atlas_32
+  - first:
+      213: -4068830700287549500
+    second: fracture-mark-atlas_33
+  - first:
+      213: 8411367664940254081
+    second: fracture-mark-atlas_34
+  - first:
+      213: 6171974592706701547
+    second: fracture-mark-atlas_35
+  - first:
+      213: 3217694788773588626
+    second: fracture-mark-atlas_36
+  - first:
+      213: -1273463032381883665
+    second: fracture-mark-atlas_37
+  - first:
+      213: 1112054239133049259
+    second: fracture-mark-atlas_38
+  - first:
+      213: 7158875793915553087
+    second: fracture-mark-atlas_39
+  - first:
+      213: 45459741545717428
+    second: fracture-mark-atlas_40
+  - first:
+      213: -1829293068617888040
+    second: fracture-mark-atlas_41
+  - first:
+      213: 4849487160270985048
+    second: fracture-mark-atlas_42
+  - first:
+      213: 2144025558302940421
+    second: fracture-mark-atlas_43
+  - first:
+      213: 852671566061695104
+    second: fracture-mark-atlas_44
+  - first:
+      213: -1434298825346714178
+    second: fracture-mark-atlas_45
+  - first:
+      213: 1676062559618795243
+    second: fracture-mark-atlas_46
+  - first:
+      213: 334238281992903398
+    second: fracture-mark-atlas_47
+  - first:
+      213: -8994303761188877371
+    second: fracture-mark-atlas_48
+  - first:
+      213: 750245546652386399
+    second: fracture-mark-atlas_49
+  - first:
+      213: -251831878097639816
+    second: fracture-mark-atlas_50
+  - first:
+      213: -7097743687312220519
+    second: fracture-mark-atlas_51
+  - first:
+      213: -8104010127775651902
+    second: fracture-mark-atlas_52
+  - first:
+      213: 2317096613206502983
+    second: fracture-mark-atlas_53
+  - first:
+      213: -3667072732475924125
+    second: fracture-mark-atlas_54
+  - first:
+      213: -4244725468983791689
+    second: fracture-mark-atlas_55
+  - first:
+      213: -7307701963573850954
+    second: fracture-mark-atlas_56
+  - first:
+      213: -7177368064955254376
+    second: fracture-mark-atlas_57
+  - first:
+      213: 4141093234133148348
+    second: fracture-mark-atlas_58
+  - first:
+      213: 470147748921983391
+    second: fracture-mark-atlas_59
+  - first:
+      213: -5203082836176925180
+    second: fracture-mark-atlas_60
+  - first:
+      213: 4250228774249194938
+    second: fracture-mark-atlas_61
+  - first:
+      213: 2392027661668146117
+    second: fracture-mark-atlas_62
+  - first:
+      213: 3843538491877458265
+    second: fracture-mark-atlas_63
+  - first:
+      213: -1730822984905255295
+    second: fracture-mark-atlas_64
+  - first:
+      213: 4268305425731289827
+    second: fracture-mark-atlas_65
+  - first:
+      213: 7035415382648224210
+    second: fracture-mark-atlas_66
+  - first:
+      213: -1013880092988063520
+    second: fracture-mark-atlas_67
+  - first:
+      213: -4423499264721254888
+    second: fracture-mark-atlas_68
+  - first:
+      213: -5210612289210096003
+    second: fracture-mark-atlas_69
+  - first:
+      213: 4135610122788563320
+    second: fracture-mark-atlas_70
+  - first:
+      213: 7114834360940766107
+    second: fracture-mark-atlas_71
+  - first:
+      213: -2806342711889387767
+    second: fracture-mark-atlas_72
+  - first:
+      213: -5737134785634159775
+    second: fracture-mark-atlas_73
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fracture-mark-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9708a2a725f42d946ad900755fb0838e
+      internalID: -15271492
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fracture-mark-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b4e99b4142f9e342bc85b00d69b9dd4
+      internalID: 1559647947
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fracture-mark-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: deb085730cb083147b51dcc6c1be2518
+      internalID: 488324998
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fracture-mark-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06aa03e53ae547c40ab1e8d80ec8e627
+      internalID: 297803515
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fracture-mark-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c6541107ca7161439e37896e33dfd78
+      internalID: -1495981616
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fracture-mark-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f63d44e41bddb7443a821b832aa124a2
+      internalID: -943665897
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fracture-mark-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 728a7c5da8a47b94c940cdb021482b14
+      internalID: 1522930239
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fracture-mark-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55ba4a531cb3132498d60f75552dbe1c
+      internalID: -1685047216
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fracture-mark-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c0c759c616a0054f8de9fa7f58caabb
+      internalID: -414353905
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fracture-mark-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39360a545d9952440b05646f7f8ac6e8
+      internalID: 539199093
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fracture-mark-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b15b3d3b4ddc5b44fbfa23097a926b9e
+      internalID: -638603689
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fracture-mark-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb263908124ea4d4fa9ec08b1a2767f4
+      internalID: -1310511601
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fracture-mark-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50b7b08e4a4d84b49bd25cbbac9d79a8
+      internalID: -1722380814
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fracture-mark-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25caaf3f0d3103741ae7d8e2386d4931
+      internalID: -175515404
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fracture-mark-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ebd661adee14fb4cac29c8700c2e3d4
+      internalID: 944065985
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fracture-mark-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed2cc3c03065ccd4ba5fc491897b44b4
+      internalID: -538132934
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 6cb776b0321a94c4aac294eafbd26adc
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fracture-mark-00: -15271492
+      fracture-mark-01: 1559647947
+      fracture-mark-02: 488324998
+      fracture-mark-03: 297803515
+      fracture-mark-04: -1495981616
+      fracture-mark-05: -943665897
+      fracture-mark-06: 1522930239
+      fracture-mark-07: -1685047216
+      fracture-mark-08: -414353905
+      fracture-mark-09: 539199093
+      fracture-mark-10: -638603689
+      fracture-mark-11: -1310511601
+      fracture-mark-12: -1722380814
+      fracture-mark-13: -175515404
+      fracture-mark-14: 944065985
+      fracture-mark-15: -538132934
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

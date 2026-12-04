@@ -1,0 +1,711 @@
+fileFormatVersion: 2
+guid: 1057e04ad0870634ca04510c8b4a0fe7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5217182207855750651
+    second: cleavage-step-atlas_0
+  - first:
+      213: 2658244188280897448
+    second: cleavage-step-atlas_1
+  - first:
+      213: -1704468401961480800
+    second: cleavage-step-atlas_2
+  - first:
+      213: -7965775920673693947
+    second: cleavage-step-atlas_3
+  - first:
+      213: -2998528179206807847
+    second: cleavage-step-atlas_4
+  - first:
+      213: 3385705060955303193
+    second: cleavage-step-atlas_5
+  - first:
+      213: 1025474212844824887
+    second: cleavage-step-atlas_6
+  - first:
+      213: -2766562315312156699
+    second: cleavage-step-atlas_7
+  - first:
+      213: -1434734397371265806
+    second: cleavage-step-atlas_8
+  - first:
+      213: 739686236309543592
+    second: cleavage-step-atlas_9
+  - first:
+      213: -1074225091741309163
+    second: cleavage-step-atlas_10
+  - first:
+      213: -8991728614576842293
+    second: cleavage-step-atlas_11
+  - first:
+      213: 3269900402066384170
+    second: cleavage-step-atlas_12
+  - first:
+      213: 5165025569266612765
+    second: cleavage-step-atlas_13
+  - first:
+      213: -3192108101964337449
+    second: cleavage-step-atlas_14
+  - first:
+      213: 171792714035476914
+    second: cleavage-step-atlas_15
+  - first:
+      213: -7473214870362098738
+    second: cleavage-step-atlas_16
+  - first:
+      213: -8932417171403916562
+    second: cleavage-step-atlas_17
+  - first:
+      213: 461108789077771879
+    second: cleavage-step-atlas_18
+  - first:
+      213: 6864711567488663639
+    second: cleavage-step-atlas_19
+  - first:
+      213: -5821821478508698733
+    second: cleavage-step-atlas_20
+  - first:
+      213: 2235587537743318955
+    second: cleavage-step-atlas_21
+  - first:
+      213: -5120075839439657362
+    second: cleavage-step-atlas_22
+  - first:
+      213: 692633111011267405
+    second: cleavage-step-atlas_23
+  - first:
+      213: 8193774370991957416
+    second: cleavage-step-atlas_24
+  - first:
+      213: 2092152537227136891
+    second: cleavage-step-atlas_25
+  - first:
+      213: -3094947913608716096
+    second: cleavage-step-atlas_26
+  - first:
+      213: 8544714872096546948
+    second: cleavage-step-atlas_27
+  - first:
+      213: -2464874249312699449
+    second: cleavage-step-atlas_28
+  - first:
+      213: 97022945606459342
+    second: cleavage-step-atlas_29
+  - first:
+      213: 3942557733857475452
+    second: cleavage-step-atlas_30
+  - first:
+      213: -5335400493127375318
+    second: cleavage-step-atlas_31
+  - first:
+      213: -3844280712943585558
+    second: cleavage-step-atlas_32
+  - first:
+      213: -1501813748635927303
+    second: cleavage-step-atlas_33
+  - first:
+      213: -8719968402862473686
+    second: cleavage-step-atlas_34
+  - first:
+      213: 3716724353685030522
+    second: cleavage-step-atlas_35
+  - first:
+      213: -4447022634890794738
+    second: cleavage-step-atlas_36
+  - first:
+      213: -7855687889428134184
+    second: cleavage-step-atlas_37
+  - first:
+      213: 5391984194945176108
+    second: cleavage-step-atlas_38
+  - first:
+      213: 741565348432502261
+    second: cleavage-step-atlas_39
+  - first:
+      213: -8789912214369062640
+    second: cleavage-step-atlas_40
+  - first:
+      213: 1923330171582640556
+    second: cleavage-step-atlas_41
+  - first:
+      213: -1018535292732585638
+    second: cleavage-step-atlas_42
+  - first:
+      213: -8138558335987122806
+    second: cleavage-step-atlas_43
+  - first:
+      213: -3633849468819660083
+    second: cleavage-step-atlas_44
+  - first:
+      213: -3647226196840471216
+    second: cleavage-step-atlas_45
+  - first:
+      213: -2395289234150588905
+    second: cleavage-step-atlas_46
+  - first:
+      213: 1759944227514803536
+    second: cleavage-step-atlas_47
+  - first:
+      213: 4648584581324187919
+    second: cleavage-step-atlas_48
+  - first:
+      213: 6030191129387354645
+    second: cleavage-step-atlas_49
+  - first:
+      213: -3322608595054089494
+    second: cleavage-step-atlas_50
+  - first:
+      213: -8880210181753144971
+    second: cleavage-step-atlas_51
+  - first:
+      213: -3713899770310637591
+    second: cleavage-step-atlas_52
+  - first:
+      213: 9069319897766421556
+    second: cleavage-step-atlas_53
+  - first:
+      213: -9000980408734997121
+    second: cleavage-step-atlas_54
+  - first:
+      213: -3984079127104412016
+    second: cleavage-step-atlas_55
+  - first:
+      213: -6647421709509580407
+    second: cleavage-step-atlas_56
+  - first:
+      213: -1953555114102863352
+    second: cleavage-step-atlas_57
+  - first:
+      213: 525803894290664403
+    second: cleavage-step-atlas_58
+  - first:
+      213: 825224722360644603
+    second: cleavage-step-atlas_59
+  - first:
+      213: -7572385863102742936
+    second: cleavage-step-atlas_60
+  - first:
+      213: -5631907372260147409
+    second: cleavage-step-atlas_61
+  - first:
+      213: -2079055475291092058
+    second: cleavage-step-atlas_62
+  - first:
+      213: 5598572409799820015
+    second: cleavage-step-atlas_63
+  - first:
+      213: -4778574790628692417
+    second: cleavage-step-atlas_64
+  - first:
+      213: 1092426649661460161
+    second: cleavage-step-atlas_65
+  - first:
+      213: 8037191491142360551
+    second: cleavage-step-atlas_66
+  - first:
+      213: -1294239072586066914
+    second: cleavage-step-atlas_67
+  - first:
+      213: -8031983889815841154
+    second: cleavage-step-atlas_68
+  - first:
+      213: 8594095569023631884
+    second: cleavage-step-atlas_69
+  - first:
+      213: 1579649060673883655
+    second: cleavage-step-atlas_70
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: cleavage-step-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20e22874f4d7cca4e87a05fe29304039
+      internalID: -988430143
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleavage-step-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 527304239bd7ee34ab0341f7dc479c36
+      internalID: -1190184553
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleavage-step-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d55d54b35d316ac44b30710776561279
+      internalID: 404027087
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleavage-step-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db716a02d8cf92649b7cb67e7b85fb68
+      internalID: 989287470
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleavage-step-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d6074e528cc1724e862e19a1c035afe
+      internalID: 238872955
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleavage-step-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96c3a43060fbdf3499a88ae76d903795
+      internalID: 244476416
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleavage-step-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c282a4e520682634491fc109e7c1c53f
+      internalID: -1690773644
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleavage-step-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecc4aaa703d158b469ece5ae2a77f652
+      internalID: -661881190
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleavage-step-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa81fe77bd948dc438aff5cc25084236
+      internalID: -611081796
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleavage-step-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8eca35cf79f1c594e9380d668a63b5d6
+      internalID: 1620549441
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleavage-step-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9745c991e90862b4aa7827670988dffd
+      internalID: 750155713
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleavage-step-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ac843f9cc7beeb4590d4e2bceb86657
+      internalID: -1129881981
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleavage-step-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c7e5d66da1916746a8e5809dffdbf5e
+      internalID: 2059247045
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleavage-step-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adef042a9b10aca4bbd9f6a979d9507d
+      internalID: -1367789
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleavage-step-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e73c0402bbde86743a9f0608ac3321ac
+      internalID: -827415656
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleavage-step-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb6cffb23509b86478223c7be1acdc17
+      internalID: -28205990
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: bad507fe771e97340b945608d18824f9
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      cleavage-step-00: -988430143
+      cleavage-step-01: -1190184553
+      cleavage-step-02: 404027087
+      cleavage-step-03: 989287470
+      cleavage-step-04: 238872955
+      cleavage-step-05: 244476416
+      cleavage-step-06: -1690773644
+      cleavage-step-07: -661881190
+      cleavage-step-08: -611081796
+      cleavage-step-09: 1620549441
+      cleavage-step-10: 750155713
+      cleavage-step-11: -1129881981
+      cleavage-step-12: 2059247045
+      cleavage-step-13: -1367789
+      cleavage-step-14: -827415656
+      cleavage-step-15: -28205990
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
