@@ -1,0 +1,774 @@
+fileFormatVersion: 2
+guid: bdb734fea4a6faa40a7558c43dd27c21
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2588580005925192243
+    second: storyweave-atlas_0
+  - first:
+      213: -877967876397336453
+    second: storyweave-atlas_1
+  - first:
+      213: 6229254030431489316
+    second: storyweave-atlas_2
+  - first:
+      213: 2402362917823550628
+    second: storyweave-atlas_3
+  - first:
+      213: 6069130232432575467
+    second: storyweave-atlas_4
+  - first:
+      213: -5782991215970660421
+    second: storyweave-atlas_5
+  - first:
+      213: 562197037381517589
+    second: storyweave-atlas_6
+  - first:
+      213: 61258382742657456
+    second: storyweave-atlas_7
+  - first:
+      213: 5679785695932159143
+    second: storyweave-atlas_8
+  - first:
+      213: -5001600928023660948
+    second: storyweave-atlas_9
+  - first:
+      213: -1494310474513923762
+    second: storyweave-atlas_10
+  - first:
+      213: -7522344048437831493
+    second: storyweave-atlas_11
+  - first:
+      213: 6782073615226632931
+    second: storyweave-atlas_12
+  - first:
+      213: 8983779689354874552
+    second: storyweave-atlas_13
+  - first:
+      213: 2424961777358226614
+    second: storyweave-atlas_14
+  - first:
+      213: 2042207467724329045
+    second: storyweave-atlas_15
+  - first:
+      213: 159759044478585095
+    second: storyweave-atlas_16
+  - first:
+      213: 6606122841961059131
+    second: storyweave-atlas_17
+  - first:
+      213: -7024872939508399845
+    second: storyweave-atlas_18
+  - first:
+      213: -6146362378227631520
+    second: storyweave-atlas_19
+  - first:
+      213: 2012801401276076044
+    second: storyweave-atlas_20
+  - first:
+      213: -2830901251654720414
+    second: storyweave-atlas_21
+  - first:
+      213: 1589739959773386093
+    second: storyweave-atlas_22
+  - first:
+      213: -1378238752045097878
+    second: storyweave-atlas_23
+  - first:
+      213: -7336312785400984091
+    second: storyweave-atlas_24
+  - first:
+      213: -4723919526373954168
+    second: storyweave-atlas_25
+  - first:
+      213: -590483154303977515
+    second: storyweave-atlas_26
+  - first:
+      213: -262954229199843403
+    second: storyweave-atlas_27
+  - first:
+      213: -6877720236302103741
+    second: storyweave-atlas_28
+  - first:
+      213: 5017857631596078129
+    second: storyweave-atlas_29
+  - first:
+      213: -8344085127431282124
+    second: storyweave-atlas_30
+  - first:
+      213: 2504843287455420974
+    second: storyweave-atlas_31
+  - first:
+      213: -3616130465759441751
+    second: storyweave-atlas_32
+  - first:
+      213: -3436314060713412512
+    second: storyweave-atlas_33
+  - first:
+      213: -5462002884988396457
+    second: storyweave-atlas_34
+  - first:
+      213: 3631071058644710577
+    second: storyweave-atlas_35
+  - first:
+      213: 1913329335612608942
+    second: storyweave-atlas_36
+  - first:
+      213: 2461239308353736440
+    second: storyweave-atlas_37
+  - first:
+      213: -4149191612230523756
+    second: storyweave-atlas_38
+  - first:
+      213: -815511543912481608
+    second: storyweave-atlas_39
+  - first:
+      213: -3547279401050658128
+    second: storyweave-atlas_40
+  - first:
+      213: 6671457256026565199
+    second: storyweave-atlas_41
+  - first:
+      213: -7052458416804795808
+    second: storyweave-atlas_42
+  - first:
+      213: 861440538006058745
+    second: storyweave-atlas_43
+  - first:
+      213: -4448422373428008363
+    second: storyweave-atlas_44
+  - first:
+      213: 1339681615072243261
+    second: storyweave-atlas_45
+  - first:
+      213: 532899351544104038
+    second: storyweave-atlas_46
+  - first:
+      213: -8667870154103172932
+    second: storyweave-atlas_47
+  - first:
+      213: 7809561547430624638
+    second: storyweave-atlas_48
+  - first:
+      213: -4863147364980157723
+    second: storyweave-atlas_49
+  - first:
+      213: 8639881808104763651
+    second: storyweave-atlas_50
+  - first:
+      213: 4073760041381561285
+    second: storyweave-atlas_51
+  - first:
+      213: -3368426612872249003
+    second: storyweave-atlas_52
+  - first:
+      213: -3395243198703993216
+    second: storyweave-atlas_53
+  - first:
+      213: 8770883091989366372
+    second: storyweave-atlas_54
+  - first:
+      213: -7447368166339139323
+    second: storyweave-atlas_55
+  - first:
+      213: -5272632669195392335
+    second: storyweave-atlas_56
+  - first:
+      213: -6141252243043157073
+    second: storyweave-atlas_57
+  - first:
+      213: 1654246319372587946
+    second: storyweave-atlas_58
+  - first:
+      213: -3257468279613753948
+    second: storyweave-atlas_59
+  - first:
+      213: 1892724937557443825
+    second: storyweave-atlas_60
+  - first:
+      213: -5673878041275063940
+    second: storyweave-atlas_61
+  - first:
+      213: -7268977363707956508
+    second: storyweave-atlas_62
+  - first:
+      213: -1317829169593145673
+    second: storyweave-atlas_63
+  - first:
+      213: 6132107166519155890
+    second: storyweave-atlas_64
+  - first:
+      213: -1550436553337166922
+    second: storyweave-atlas_65
+  - first:
+      213: -8573885545409784645
+    second: storyweave-atlas_66
+  - first:
+      213: 5487195426356122494
+    second: storyweave-atlas_67
+  - first:
+      213: 7676609028262298659
+    second: storyweave-atlas_68
+  - first:
+      213: -4517059389803505491
+    second: storyweave-atlas_69
+  - first:
+      213: 5992223741587555691
+    second: storyweave-atlas_70
+  - first:
+      213: 2943845229732779995
+    second: storyweave-atlas_71
+  - first:
+      213: 2455215938280533790
+    second: storyweave-atlas_72
+  - first:
+      213: -8696893820250745322
+    second: storyweave-atlas_73
+  - first:
+      213: -6017200810690418642
+    second: storyweave-atlas_74
+  - first:
+      213: 5302038880593202846
+    second: storyweave-atlas_75
+  - first:
+      213: 6315529351933670479
+    second: storyweave-atlas_76
+  - first:
+      213: -5526226127264496537
+    second: storyweave-atlas_77
+  - first:
+      213: -1278454416474511250
+    second: storyweave-atlas_78
+  - first:
+      213: -3757092761431597873
+    second: storyweave-atlas_79
+  - first:
+      213: -6063438436910613365
+    second: storyweave-atlas_80
+  - first:
+      213: -8988456068181992898
+    second: storyweave-atlas_81
+  - first:
+      213: 3497328973903687397
+    second: storyweave-atlas_82
+  - first:
+      213: 7371462464675092086
+    second: storyweave-atlas_83
+  - first:
+      213: -4174783880422675255
+    second: storyweave-atlas_84
+  - first:
+      213: -4747204197351369008
+    second: storyweave-atlas_85
+  - first:
+      213: 3124849660354866736
+    second: storyweave-atlas_86
+  - first:
+      213: -8978941750941787653
+    second: storyweave-atlas_87
+  - first:
+      213: -8699544655946122684
+    second: storyweave-atlas_88
+  - first:
+      213: 8352772968320575282
+    second: storyweave-atlas_89
+  - first:
+      213: 7571881644457099512
+    second: storyweave-atlas_90
+  - first:
+      213: 9042058141161834849
+    second: storyweave-atlas_91
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: storyweave-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b11cdf189b7a9ce4eb5c9bc19d43a1b7
+      internalID: -523079287
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: storyweave-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6837e03e97b2b914880a041965f1fe04
+      internalID: 2073814193
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: storyweave-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42f66c707d25f7a4193d161c5882a05a
+      internalID: 640593467
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: storyweave-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e7ef26bf77e9824b95dee3fd37ce0e6
+      internalID: -387975635
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: storyweave-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 141e1b543adb0db47b5bee6c7379ab78
+      internalID: -2011611878
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: storyweave-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bff8e6cc8b5020c4db29a16b2657c0ee
+      internalID: 600218060
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: storyweave-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef76305e8176f384fa6de9cc6827d3b7
+      internalID: 1401474483
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: storyweave-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a99ffb58b9064464aaf0b2ea0de4c868
+      internalID: -1054023869
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: storyweave-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d20fe9e610db42458c078b1ef10d309
+      internalID: -1906199500
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: storyweave-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5b34f987f8a0cf489e78d90731f94b4
+      internalID: -2029907630
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: storyweave-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75a4a3982ecf6524a9b0390d9d7c475e
+      internalID: 1594317306
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: storyweave-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5834e6c582d28a84196555080e120e73
+      internalID: 2076583060
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: storyweave-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02c604f3bc2469945acbf99af31533bc
+      internalID: 661555197
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: storyweave-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 625038d185e94294999a6c281f5bfcfa
+      internalID: 1617844490
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: storyweave-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 600d0a0d6ecda0944ac1b4d9c31a9982
+      internalID: 2130946048
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: storyweave-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e09157401b3e7814eb7a464516c85257
+      internalID: 490162368
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: c73da1a8cd77323489f23915984a1486
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      storyweave-00: -523079287
+      storyweave-01: 2073814193
+      storyweave-02: 640593467
+      storyweave-03: -387975635
+      storyweave-04: -2011611878
+      storyweave-05: 600218060
+      storyweave-06: 1401474483
+      storyweave-07: -1054023869
+      storyweave-08: -1906199500
+      storyweave-09: -2029907630
+      storyweave-10: 1594317306
+      storyweave-11: 2076583060
+      storyweave-12: 661555197
+      storyweave-13: 1617844490
+      storyweave-14: 2130946048
+      storyweave-15: 490162368
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
