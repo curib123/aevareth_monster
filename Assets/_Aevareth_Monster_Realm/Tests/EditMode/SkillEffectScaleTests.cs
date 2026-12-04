@@ -88,6 +88,57 @@ namespace Aevareth.Tests.EditMode
             Assert.That(grove, Is.LessThan(Prefab("grass-thornbind").GetComponentInChildren<SkillPersistentArtwork>(true).EffectScale));
         }
 
+        [TestCase(false, false)]
+        [TestCase(false, true)]
+        [TestCase(true, false)]
+        [TestCase(true, true)]
+        public void ThornbindRootsFollowTheGroundAndItsClaspFollowsTheOpponent(bool enemyCaster, bool reducedMotion)
+        {
+            var owner = Object.Instantiate(Prefab("grass-thornbind"));
+            try
+            {
+                var score = owner.AuthoredSequence;
+                var rect = (RectTransform)score.transform;
+                rect.sizeDelta = new Vector2(1080f, 1920f);
+                var briars = score.Sprites.Single(track => track.Image.name == "Creeping ground briars");
+                var accent = score.Sprites.Single(track => track.Image.name == "Illustrated thornbind accent");
+                var soil = score.Particles.Single(track => track.System.name == "Stirred bramble soil");
+                var clasp = score.Sprites.Single(track => track.Image.name == "Asymmetric thorn clasp");
+                Assert.That(briars.Anchor, Is.EqualTo(SkillAuthoredSequence.Anchor.TargetGround));
+                Assert.That(accent.Anchor, Is.EqualTo(SkillAuthoredSequence.Anchor.TargetGround));
+                Assert.That(soil.Anchor, Is.EqualTo(SkillAuthoredSequence.Anchor.TargetGround));
+                Assert.That(clasp.Anchor, Is.EqualTo(SkillAuthoredSequence.Anchor.Target));
+
+                var source = enemyCaster ? new Vector2(830f, 1280f) : new Vector2(300f, 720f);
+                var ground = enemyCaster ? new Vector2(300f, 660f) : new Vector2(830f, 1130f);
+                var lowSocket = ground + Vector2.up * 65f;
+                var highSocket = ground + Vector2.up * 215f;
+                var localGround = rect.rect.min + ground;
+                float creepTime = Mathf.Lerp(briars.Start, briars.End, .55f);
+                void Sample(Vector2 socket, float time) => score.Sample(source, socket, time, owner.Duration,
+                    owner.ReleaseTime, owner.ContactTime, reducedMotion, false, targetGround: ground);
+
+                Sample(lowSocket, creepTime);
+                Assert.That(briars.Image.enabled, Is.True);
+                var earlyBriars = briars.Image.rectTransform.anchoredPosition;
+                Assert.That(earlyBriars.x, Is.EqualTo(localGround.x).Within(.01f));
+                Assert.That(earlyBriars.y - localGround.y, Is.InRange(45f, 81f));
+                Sample(highSocket, creepTime);
+                Assert.That(briars.Image.rectTransform.anchoredPosition, Is.EqualTo(earlyBriars));
+                Assert.That(accent.Image.rectTransform.anchoredPosition.y, Is.EqualTo(localGround.y + accent.Offset.y).Within(.01f));
+                if (!reducedMotion)
+                    Assert.That(soil.System.transform.localPosition.y, Is.EqualTo(localGround.y + soil.Offset.y).Within(.01f));
+
+                float claspTime = Mathf.Lerp(owner.ReleaseTime, owner.ContactTime, .55f);
+                Sample(lowSocket, claspTime);
+                float lowClasp = clasp.Image.rectTransform.anchoredPosition.y;
+                Sample(highSocket, claspTime);
+                Assert.That(clasp.Image.enabled, Is.True);
+                Assert.That(clasp.Image.rectTransform.anchoredPosition.y - lowClasp, Is.EqualTo(150f).Within(.01f));
+            }
+            finally { Object.DestroyImmediate(owner.gameObject); }
+        }
+
         [Test] public void EffectScaleResizesCastSpritesWithoutMovingThem()
         {
             var instance = Object.Instantiate(Prefab("electric-lightning-strike").gameObject);

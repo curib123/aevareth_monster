@@ -1311,9 +1311,9 @@ MonoBehaviour:
     - {fileID: -869700541, guid: 8000f10ff633a534a828cbd01305b3be, type: 3}
     - {fileID: -323329950, guid: 8000f10ff633a534a828cbd01305b3be, type: 3}
     - {fileID: 371418114, guid: 8000f10ff633a534a828cbd01305b3be, type: 3}
-    Anchor: 1
-    Offset: {x: 0, y: -100}
-    Travel: {x: 0, y: 0}
+    Anchor: 3
+    Offset: {x: 0, y: 45}
+    Travel: {x: 0, y: 36}
     Size: {x: 480, y: 340}
     Start: 0.15
     End: 0.47857144
@@ -1887,8 +1887,8 @@ MonoBehaviour:
     EndAtContact: 1
     Frames:
     - {fileID: 9027134516013434627, guid: ee6e6d7a6a3774849bbf5779062d6b8b, type: 3}
-    Anchor: 1
-    Offset: {x: 0, y: -140}
+    Anchor: 3
+    Offset: {x: 0, y: 6}
     Travel: {x: 0, y: 0}
     Size: {x: 460, y: 115}
     Start: 0.15
@@ -2094,8 +2094,8 @@ MonoBehaviour:
     OnlyWhenBlocked: 0
     AlignToTravel: 0
     AboveCaster: 0
-    Anchor: 1
-    Offset: {x: 0, y: -120}
+    Anchor: 3
+    Offset: {x: 0, y: 6}
     Start: 0.15
     End: 0.7
   - System: {fileID: 7729591928994635823}

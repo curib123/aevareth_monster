@@ -308,8 +308,8 @@ namespace Aevareth.Editor
                     contour.Image.transform.SetSiblingIndex(hero.Image.transform.GetSiblingIndex());
                     contour.EndAtContact = true;
                     layers.Add(contour);
-                    var roots = Layer(owner, names[1], shapes["elemental-shapes_5"], SkillAuthoredSequence.Anchor.Target,
-                        score.Sprites[0].Start, contact + .08f, new Vector2(460, 115), new Vector2(0, -140), .28f,
+                    var roots = Layer(owner, names[1], shapes["elemental-shapes_5"], SkillAuthoredSequence.Anchor.TargetGround,
+                        score.Sprites[0].Start, contact + .08f, new Vector2(460, 115), ThornbindAuthoring.GroundAccentOffset, .28f,
                         new Color(.32f, .16f, .2f), new Color(.65f, .38f, .3f));
                     roots.EndAtContact = true;
                     roots.Image.transform.SetAsFirstSibling();

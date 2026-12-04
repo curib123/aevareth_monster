@@ -14,6 +14,12 @@ namespace Aevareth.Editor
         private const string Root="Assets/_Aevareth_Monster_Realm/";
         public const string Sheet=Root+"Art/VFX/Thornbind/thornbind-atlas.png";
         public const string Prefab=Root+"Prefabs/Skills/"+Id+".prefab";
+        private const string Briars = "Creeping ground briars";
+        private const string Soil = "Stirred bramble soil";
+        // Lift the frame centre with the existing scale curve so the painted root base stays at the soil.
+        private static readonly Vector2 BriarsStart = new Vector2(0f, 45f);
+        private static readonly Vector2 BriarsRise = new Vector2(0f, 36f);
+        internal static readonly Vector2 GroundAccentOffset = new Vector2(0f, 6f);
         private static AudioClip Cue(string name)=>AssetDatabase.LoadAssetAtPath<AudioClip>(Root+"Audio/Skills/Thornbind/"+name+".wav")??throw new InvalidOperationException("Missing Thornbind cue "+name);
 
         [MenuItem("Tools/Aevareth/Skills/Author Thornbind Cinematic")]
@@ -36,16 +42,18 @@ namespace Aevareth.Editor
                 score.CameraTilt=Curve(0,0,.15f,.6f,.48f,.6f,.7f,-.9f,1,0);
                 score.Sprites=new[]
                 {
-                    Track(root,"Creeping ground briars",frames.Take(4).ToArray(),SkillAuthoredSequence.Anchor.Target,.15f,1.34f/2.8f,new Vector2(480,340),new Vector2(0,-100),4.35f,false,false,Curve(0,.55f,1,1),Curve(0,0,.15f,1,.9f,1,1,0)),
+                    Track(root,Briars,frames.Take(4).ToArray(),SkillAuthoredSequence.Anchor.TargetGround,.15f,1.34f/2.8f,new Vector2(480,340),BriarsStart,4.35f,false,false,Curve(0,.55f,1,1),Curve(0,0,.15f,1,.9f,1,1,0)),
                     Track(root,"Asymmetric thorn clasp",frames.Skip(4).Take(4).ToArray(),SkillAuthoredSequence.Anchor.Target,1.34f/2.8f,.73f,new Vector2(520,480),new Vector2(0,20),6.45f,false,false,Curve(0,.85f,.8f,1,1,1),Curve(0,.8f,.2f,1,.9f,1,1,0)),
                     Track(root,"Prickly knot impact",frames.Skip(12).Take(2).ToArray(),SkillAuthoredSequence.Anchor.Target,.7f,.9f,new Vector2(330,330),new Vector2(0,-70),8,false,false,Curve(0,.65f,.25f,1,1,1.1f),Curve(0,1,.6f,.7f,1,0))
                 };
+                score.Sprites[0].Travel=BriarsRise;
                 score.Particles=new[]
                 {
-                    Particles(root,"Stirred bramble soil",material,frames[15],SkillAuthoredSequence.Anchor.Target,.15f,.7f,16,18,30,true,new Color(.65f,.58f,.45f)),
+                    Particles(root,Soil,material,frames[15],SkillAuthoredSequence.Anchor.TargetGround,.15f,.7f,16,18,30,true,new Color(.65f,.58f,.45f)),
                     Particles(root,"Snapped thorn splinters",material,frames[15],SkillAuthoredSequence.Anchor.Target,.7f,.94f,24,0,100,false,new Color(.65f,.38f,.45f))
                 };
-                score.Particles[0].Offset=score.Particles[1].Offset=new Vector2(0,-120);
+                score.Particles[0].Offset=GroundAccentOffset;
+                score.Particles[1].Offset=new Vector2(0,-120);
                 owner.Configure(BattleSkills.Find(Id),owner.Graphic,null,owner.Artwork,Cue("charge"),Cue("release"),Cue("impact"),2.8f,Cue("block"),Cue("recovery"));
                 owner.ConfigureSequence(null,.15f,1.34f/2.8f,.7f,2.35f/2.8f,1,.035f);
                 owner.ConfigureAuthoredSequence(score); score.ResetEffect();
@@ -67,17 +75,34 @@ namespace Aevareth.Editor
             finally { PrefabUtility.UnloadPrefabContents(root); }
             AssetDatabase.SaveAssets(); Validate(AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(Prefab));
         }
+        [MenuItem("Tools/Aevareth/Skills/Ground Thornbind Briars")]
         public static void PolishGroundBriars()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes(); CommerceShellBuilder.Guard(allowScopedSession:true);
             var root=PrefabUtility.LoadPrefabContents(Prefab);
             try
             {
-                root.GetComponent<SkillAuthoredSequence>().Sprites[0].Offset=new Vector2(0,-100);
-                PrefabUtility.SaveAsPrefabAsset(root,Prefab);
+                if (AlignGroundBriars(root.GetComponent<SkillAuthoredSequence>()) && PrefabUtility.SaveAsPrefabAsset(root, Prefab) == null)
+                    throw new InvalidOperationException("Could not save Thornbind's ground tracks.");
             }
             finally { PrefabUtility.UnloadPrefabContents(root); }
             AssetDatabase.SaveAssets();
+        }
+
+        private static bool AlignGroundBriars(SkillAuthoredSequence sequence)
+        {
+            var briars = sequence.Sprites.Single(track => track.Image != null && track.Image.name == Briars);
+            var accent = sequence.Sprites.Single(track => track.Image != null && track.Image.name == "Illustrated thornbind accent");
+            var soil = sequence.Particles.Single(track => track.System != null && track.System.name == Soil);
+            const SkillAuthoredSequence.Anchor ground = SkillAuthoredSequence.Anchor.TargetGround;
+            if (briars.Anchor == ground && briars.Offset == BriarsStart && briars.Travel == BriarsRise &&
+                accent.Anchor == ground && accent.Offset == GroundAccentOffset && soil.Anchor == ground && soil.Offset == GroundAccentOffset)
+                return false;
+            briars.Anchor = accent.Anchor = soil.Anchor = ground;
+            briars.Offset = BriarsStart;
+            briars.Travel = BriarsRise;
+            accent.Offset = soil.Offset = GroundAccentOffset;
+            return true;
         }
         private static void Validate(BattleSkillPresentation owner)
         {
