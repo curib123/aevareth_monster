@@ -84,6 +84,44 @@ namespace Aevareth.Tests.EditMode
             Assert.That(preview, Is.EqualTo(Use(battle, 0)));
         }
 
+        [Test] public void ClearvaultWardStartsAtItsOwnHpCapAndBreaksWithoutReflection()
+        {
+            var ward = Production("glass-clearvault-ward");
+            Assert.That((ward.Element, ward.Kind, ward.Target, ward.DeliveryMethod, ward.EffectComponents),
+                Is.EqualTo((MapElement.Glass, SkillKind.Shield, SkillTarget.Self, SkillDeliveryMethod.SelfActivation, SkillEffectComponents.Shield)));
+            Assert.That((ward.ShieldHpPercent, ward.DurationHits, ward.HitCount, ward.MaxUses), Is.EqualTo((28, 2, 0, 3)));
+
+            var attack = Production("grass-leaf-dart");
+            var battle = BattleLab.Create(Monster("hero", MapElement.Glass), Monster("foe", MapElement.Grass), 11, 40, 40,
+                new[] { ward }, new[] { attack }, playerStats: new MonsterStats(600, 40, 25, 0), enemyStats: new MonsterStats(700, 360, 25, 0));
+            Assert.That(Use(battle, 0), Is.Zero);
+            var applied = battle.StatusAfterPlayerAction(false);
+            Assert.That(applied.Shield, Is.EqualTo(168));
+            Assert.That(applied.ShieldHits, Is.EqualTo(2));
+            Assert.That(battle.StatusAfterPlayerAction(true).Shield, Is.Zero);
+            Assert.That(battle.GetSkillUses(0), Is.EqualTo(2));
+            Assert.That(battle.LastEnemyShieldAbsorbed, Is.EqualTo(168));
+            Assert.That(battle.LastEnemyDamage, Is.GreaterThan(0));
+            Assert.That(battle.LastEnemyReflected, Is.Zero);
+            Assert.That(battle.PlayerShield, Is.Zero);
+            Assert.That(battle.PlayerShieldHits, Is.Zero);
+        }
+
+        [Test] public void ClearvaultWardBlocksEnemySunderWithoutSpendingAnAbsorption()
+        {
+            var ward = Production("glass-clearvault-ward");
+            var sunder = Production("glass-hairline-trace");
+            var battle = Lab(new[] { ward }, sunder);
+            typeof(BattleState).GetProperty(nameof(BattleState.EnemyIntentSkill)).SetValue(battle, sunder);
+
+            Assert.That(Use(battle, 0), Is.Zero);
+            Assert.That(battle.LastEnemySkill, Is.SameAs(sunder));
+            Assert.That(battle.LastEnemyDebuffBlocked, Is.True);
+            Assert.That(battle.GetStatusHits(false, StatusKind.Sunder), Is.Zero);
+            Assert.That(battle.PlayerShield, Is.EqualTo(battle.PlayerMaxHp * 28 / 100));
+            Assert.That(battle.PlayerShieldHits, Is.EqualTo(2));
+        }
+
         [Test] public void WaterSoakedAmplifiesElectricAndTidecallArcConsumesIt()
         {
             var combo = Lab(new[] { P("Waterlogged Drag"), P("Tidecall Arc") });

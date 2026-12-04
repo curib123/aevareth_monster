@@ -46,7 +46,9 @@ namespace Aevareth.Editor
                         track.End = owner.ContactTime;
                         track.FramesPerSecond = track.Frames.Length / ((track.End - track.Start) * owner.Duration);
                     }
-                    if (track.End > owner.ContactTime && !casterReturn && !volleyFlight)
+                    // An established ground formation can keep moving after the first contact.
+                    bool groundFormation = track.Anchor == SkillAuthoredSequence.Anchor.TargetGround && track.Start < owner.ContactTime;
+                    if (track.End > owner.ContactTime && !casterReturn && !volleyFlight && !groundFormation)
                         track.EndAtContact = true;
                     retained.Add(track);
                 }

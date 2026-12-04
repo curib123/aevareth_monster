@@ -91,6 +91,8 @@ SKILLS = {
     'proto-water-undertow-collapse': (1.84, 'undertow-collapse', ('A bead curls', 'Whirlpool draws inward', 'Low foam breaks apart', 'Shallow ripples settle')),
     'proto-dragonic-wyrmcoil-judgment': (2.02, 'wyrmcoil', ('Crescent teeth gather', 'Spectral jaws enclose', 'Amber horn breaks', 'Last crown motes fade')),
     'proto-metal-alloy-reforge': (1.81, 'alloy-reforge', ('Brass seams warm', 'Open plates interlock', 'Warm filings lift', 'Last pins settle')),
+    'proto-wood-heartwood-cadence': (2.18, 'heartwood-cadence', ('Heartwood seed', 'Split trunks rise', 'Three grain breaks', 'Loose splinters sink')),
+    'proto-glass-clearvault-ward': (1.88, 'clearvault-ward', ('Glass hinges gather', 'Vault architecture unfolds', 'Keystone shimmers', 'Glass corners settle')),
     'proto-tech-pulse-jammer': (1.68, 'recoil', ('Circuit corners compress', 'Jammer pulse skips', 'Pulse breaks into traces', 'Traces discharge outward')),
     'proto-tech-servo-feint': (1.85, 'dash', ('Servo arms preload', 'Linkages follow the lunge', 'Pivot snaps into place', 'Linkages release in sequence')),
     'proto-tech-offset-scan': (1.87, 'still', ('Scanner brackets boot', 'Gapped scan sweeps', 'Offset segments cycle', 'Display blanks in strips')),
@@ -205,7 +207,9 @@ MARKERS = {'Ranged': (.06, .30, .60, .82), 'Direct': (.08, .26, .56, .82), 'Debu
 
 # A short ranged signature can tighten the shared markers without introducing a runtime timing exception.
 MARKER_OVERRIDES = {'proto-land-leafsplit-volley': (.05, .28, .50, .80),
-                    'proto-metal-alloy-reforge': (.06, .30, .60, .82)}
+                    'proto-metal-alloy-reforge': (.06, .30, .60, .82),
+                    'proto-wood-heartwood-cadence': tuple(time / 2.18 for time in (.10, .53, 1.00, 1.83)),
+                    'proto-glass-clearvault-ward': tuple(time / 1.88 for time in (.09, .49, .97, 1.36))}
 
 # Existing authored assets may be reused by a new production record. The override is explicit so the generated spec and
 # provenance record make it impossible to accidentally create a same-looking replacement atlas or rune.
@@ -316,6 +320,9 @@ def spec(record):
         'artSource': f'tools/artwork/sources/{slug}',
     }
     result.update(ASSET_REUSE.get(record['id'], {}))
+    strike_times = record.get('strikeTimes')
+    if strike_times:
+        result['strikeMarkers'] = [time / duration for time in strike_times]
     return result
 
 
@@ -326,6 +333,9 @@ def art_source(record, s):
                 'runtime contact particle inspiration', 'the last reflection or fragments settle beside the caster')
     if s['motion'] == 'alloy-reforge':
         rows = (rows[0], rows[1], 'runtime contact particle inspiration', 'the last metal filings settle beside the caster')
+    if s['motion'] == 'heartwood-cadence':
+        rows = (rows[0], 'two split trunks rise at the opponent’s ground socket',
+                'trunks brace and bend on each contact; native particles own hit feedback', 'the pair retracts into the ground')
     # Retain the Grass-era source prompt wording as historical generation provenance.
     art_element = 'Land' if record['element'] == 'Grass' else record['element']
     primary, dark, light, words = PALETTE[record['element']]

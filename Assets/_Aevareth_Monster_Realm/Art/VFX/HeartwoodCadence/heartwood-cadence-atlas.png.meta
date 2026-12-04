@@ -1,0 +1,670 @@
+fileFormatVersion: 2
+guid: e018346f03b840a48884bf6be660ce63
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2219559589468957148
+    second: heartwood-cadence-atlas_0
+  - first:
+      213: -7799789370181455316
+    second: heartwood-cadence-atlas_1
+  - first:
+      213: 3119358782846104063
+    second: heartwood-cadence-atlas_2
+  - first:
+      213: -7791821204281080446
+    second: heartwood-cadence-atlas_3
+  - first:
+      213: -446161008502133743
+    second: heartwood-cadence-atlas_4
+  - first:
+      213: -1182376204575948885
+    second: heartwood-cadence-atlas_5
+  - first:
+      213: -1597084154138337888
+    second: heartwood-cadence-atlas_6
+  - first:
+      213: -2450576057587276937
+    second: heartwood-cadence-atlas_7
+  - first:
+      213: -390752059980626871
+    second: heartwood-cadence-atlas_8
+  - first:
+      213: 3596874249935992601
+    second: heartwood-cadence-atlas_9
+  - first:
+      213: -7293266047036272985
+    second: heartwood-cadence-atlas_10
+  - first:
+      213: 5954397338586881407
+    second: heartwood-cadence-atlas_11
+  - first:
+      213: 532899602871659207
+    second: heartwood-cadence-atlas_12
+  - first:
+      213: 4995326403836710232
+    second: heartwood-cadence-atlas_13
+  - first:
+      213: -7834100808664730401
+    second: heartwood-cadence-atlas_14
+  - first:
+      213: 35394201620876126
+    second: heartwood-cadence-atlas_15
+  - first:
+      213: -8970410322714371690
+    second: heartwood-cadence-atlas_16
+  - first:
+      213: 3463662744207656388
+    second: heartwood-cadence-atlas_17
+  - first:
+      213: -2802177208064958055
+    second: heartwood-cadence-atlas_18
+  - first:
+      213: 8734236011368165406
+    second: heartwood-cadence-atlas_19
+  - first:
+      213: 2158724995855899252
+    second: heartwood-cadence-atlas_20
+  - first:
+      213: -1458702081280232848
+    second: heartwood-cadence-atlas_21
+  - first:
+      213: 3064233835780918240
+    second: heartwood-cadence-atlas_22
+  - first:
+      213: -2329779452690483628
+    second: heartwood-cadence-atlas_23
+  - first:
+      213: -4749402476201759693
+    second: heartwood-cadence-atlas_24
+  - first:
+      213: -8952395571613693031
+    second: heartwood-cadence-atlas_25
+  - first:
+      213: -7420985560114115258
+    second: heartwood-cadence-atlas_26
+  - first:
+      213: -1112877675391848814
+    second: heartwood-cadence-atlas_27
+  - first:
+      213: -7901863303189080737
+    second: heartwood-cadence-atlas_28
+  - first:
+      213: -1126804680893401422
+    second: heartwood-cadence-atlas_29
+  - first:
+      213: -7534158702360924623
+    second: heartwood-cadence-atlas_30
+  - first:
+      213: -742390106644299793
+    second: heartwood-cadence-atlas_31
+  - first:
+      213: 5962445578486636228
+    second: heartwood-cadence-atlas_32
+  - first:
+      213: 6462516429653725995
+    second: heartwood-cadence-atlas_33
+  - first:
+      213: -3527763506805358030
+    second: heartwood-cadence-atlas_34
+  - first:
+      213: 9080708641166077479
+    second: heartwood-cadence-atlas_35
+  - first:
+      213: -7341642407427618710
+    second: heartwood-cadence-atlas_36
+  - first:
+      213: 8985771051304680252
+    second: heartwood-cadence-atlas_37
+  - first:
+      213: -2187452151729908010
+    second: heartwood-cadence-atlas_38
+  - first:
+      213: -5506416368464146032
+    second: heartwood-cadence-atlas_39
+  - first:
+      213: -7038634842467803788
+    second: heartwood-cadence-atlas_40
+  - first:
+      213: 6786749429298577594
+    second: heartwood-cadence-atlas_41
+  - first:
+      213: 5987168087720999356
+    second: heartwood-cadence-atlas_42
+  - first:
+      213: 5857751633469190468
+    second: heartwood-cadence-atlas_43
+  - first:
+      213: -888996445775361193
+    second: heartwood-cadence-atlas_44
+  - first:
+      213: 8009731286461015613
+    second: heartwood-cadence-atlas_45
+  - first:
+      213: -4477937049097465237
+    second: heartwood-cadence-atlas_46
+  - first:
+      213: 638648624263428642
+    second: heartwood-cadence-atlas_47
+  - first:
+      213: 7366632599656692658
+    second: heartwood-cadence-atlas_48
+  - first:
+      213: -533634983842062545
+    second: heartwood-cadence-atlas_49
+  - first:
+      213: 5525413881274425430
+    second: heartwood-cadence-atlas_50
+  - first:
+      213: -2911531752206153832
+    second: heartwood-cadence-atlas_51
+  - first:
+      213: -3284172630103593327
+    second: heartwood-cadence-atlas_52
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: heartwood-cadence-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91d75c33b4c867f488e7a0a6dc54442a
+      internalID: 603310699
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartwood-cadence-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d375d149eb7b0d440b6891df3c9f054b
+      internalID: 2004252428
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartwood-cadence-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3812607bb645ff04dac15835329538a2
+      internalID: 1932075294
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartwood-cadence-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7efbab057fe3b004192da91bb9ccf700
+      internalID: -56257934
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartwood-cadence-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c33cdcdc0b76d448a3f978dbf98623f
+      internalID: 95185372
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartwood-cadence-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb6f79c5cb62e824f94c0717afa90502
+      internalID: -252492455
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartwood-cadence-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42064d0092c16e34fade0572f96bf9a3
+      internalID: -254797343
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartwood-cadence-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ec4c54015c7366449af62aad1e9390c
+      internalID: 1103022732
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartwood-cadence-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec16b4cfbd8989a469841e0e8635f038
+      internalID: -456088901
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartwood-cadence-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bebb909ec0ffc324881b667d08285ab4
+      internalID: 1486049731
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartwood-cadence-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09983803143bb5b48a0ff54456151079
+      internalID: 103157140
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartwood-cadence-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da86c0e561971a64f9bbd6a731e0a54d
+      internalID: 1003583823
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartwood-cadence-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 245a3af627b41a7489e1fda4e6463370
+      internalID: 1777383230
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartwood-cadence-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f328cc4bf61161543a9c4dd69a364852
+      internalID: -1728995222
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartwood-cadence-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be64fc0faf2ec2343a63f8dce0c78fc8
+      internalID: 1837225220
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartwood-cadence-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf92a0b442b43704cb3ac52443c1f2f4
+      internalID: -781620272
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: c491960c9dcf32a4bb847dcd44725f88
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      heartwood-cadence-00: 603310699
+      heartwood-cadence-01: 2004252428
+      heartwood-cadence-02: 1932075294
+      heartwood-cadence-03: -56257934
+      heartwood-cadence-04: 95185372
+      heartwood-cadence-05: -252492455
+      heartwood-cadence-06: -254797343
+      heartwood-cadence-07: 1103022732
+      heartwood-cadence-08: -456088901
+      heartwood-cadence-09: 1486049731
+      heartwood-cadence-10: 103157140
+      heartwood-cadence-11: 1003583823
+      heartwood-cadence-12: 1777383230
+      heartwood-cadence-13: -1728995222
+      heartwood-cadence-14: 1837225220
+      heartwood-cadence-15: -781620272
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

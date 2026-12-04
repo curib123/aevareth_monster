@@ -7050,6 +7050,119 @@
    "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-alloy-reforge-",
    "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/metal-alloy-reforge.prefab",
    "artSource": "tools/artwork/sources/alloy-reforge"
+  },
+  {
+   "productionId": "wood-heartwood-cadence",
+   "prototypeId": "proto-wood-heartwood-cadence",
+   "name": "Heartwood Cadence",
+   "element": "Wood",
+   "category": "Ranged",
+   "motion": "heartwood-cadence",
+   "duration": 2.18,
+   "preparation": 0.045871559633027525,
+   "release": 0.24311926605504586,
+   "contact": 0.4587155963302752,
+   "recovery": 0.8394495412844036,
+   "hits": 3,
+   "delivery": "MultiHit",
+   "tracks": [
+    "Heartwood seed",
+    "Split trunks rise",
+    "Three grain breaks",
+    "Loose splinters sink"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.61,
+    0.75,
+    0.28
+   ],
+   "edge": [
+    0.2,
+    0.12,
+    0.05,
+    0.57
+   ],
+   "core": [
+    0.96,
+    0.81,
+    0.37,
+    0.67
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/HeartwoodCadence/heartwood-cadence-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_wood-heartwood-cadence.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_wood-heartwood-cadence-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-heartwood-cadence-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/wood-heartwood-cadence.prefab",
+   "artSource": "tools/artwork/sources/heartwood-cadence",
+   "strikeMarkers": [
+    0.4587155963302752,
+    0.591743119266055,
+    0.7293577981651376
+   ]
+  },
+  {
+   "productionId": "glass-clearvault-ward",
+   "prototypeId": "proto-glass-clearvault-ward",
+   "name": "Clearvault Ward",
+   "element": "Glass",
+   "category": "Shield",
+   "motion": "clearvault-ward",
+   "duration": 1.88,
+   "preparation": 0.047872340425531915,
+   "release": 0.26063829787234044,
+   "contact": 0.5159574468085106,
+   "recovery": 0.723404255319149,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Glass hinges gather",
+    "Vault architecture unfolds",
+    "Keystone shimmers",
+    "Glass corners settle"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.53,
+    0.83,
+    0.75
+   ],
+   "edge": [
+    0.18,
+    0.12,
+    0.24,
+    0.55
+   ],
+   "core": [
+    0.95,
+    0.98,
+    0.89,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/ClearvaultWard/clearvault-ward-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_glass-clearvault-ward.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_glass-clearvault-ward-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-clearvault-ward-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/glass-clearvault-ward.prefab",
+   "artSource": "tools/artwork/sources/clearvault-ward"
   }
  ]
 }

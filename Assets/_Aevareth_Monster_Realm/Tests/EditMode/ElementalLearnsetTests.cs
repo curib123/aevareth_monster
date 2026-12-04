@@ -20,6 +20,8 @@ namespace Aevareth.Tests.EditMode
         private const string WaterExpansionId = "water-undertow-collapse";
         private const string DragonicExpansionId = "dragonic-wyrmcoil-judgment";
         private const string MetalRecoveryId = "metal-alloy-reforge";
+        private const string WoodCadenceId = "wood-heartwood-cadence";
+        private const string GlassWardId = "glass-clearvault-ward";
         internal static MonsterDefinition[] LoadPublishedMonsters()
         {
             var monsters = Directory.GetFiles(Monsters, "*.asset")
@@ -54,7 +56,8 @@ namespace Aevareth.Tests.EditMode
             SkillLearning.Progression(monster).Where(skill => !MonsterSkillProgressionAuthoring.NativeStarterSkillIds.Contains(skill.Id) &&
                 !WoodExpansionIds.Contains(skill.Id) && skill.Id != GrassRecoveryId && skill.Id != MetalExpansionId &&
                 skill.Id != CrystalExpansionId && skill.Id != GlassExpansionId && skill.Id != TechExpansionId &&
-                skill.Id != WaterExpansionId && skill.Id != DragonicExpansionId && skill.Id != MetalRecoveryId);
+                skill.Id != WaterExpansionId && skill.Id != DragonicExpansionId && skill.Id != MetalRecoveryId &&
+                skill.Id != WoodCadenceId && skill.Id != GlassWardId);
 
         [Test] public void WoodExpansionHasARealNativeUnlockAndRespectsTheExistingOpeners()
         {
@@ -110,6 +113,7 @@ namespace Aevareth.Tests.EditMode
         [TestCase(WaterExpansionId, MapElement.Water, 45, "mantarill,ringcoil")]
         [TestCase(DragonicExpansionId, MapElement.Dragonic, 50, "divine-skyribbon,garnetdrake,veildrake")]
         [TestCase(MetalRecoveryId, MapElement.Metal, 55, "anviljack,bronzetalon,cogwyrm,hammerclad,rivetsnout")]
+        [TestCase(WoodCadenceId, MapElement.Wood, 65, "barkhart,boughowl,cedarhare,grovetort,mossleap")]
         public void TargetFormationsUnlockForReviewedFamiliesAtTheirMilestones(string skillId, MapElement element, int level, string familyIds)
         {
             var skill = BattleSkills.Find(skillId);
@@ -125,6 +129,23 @@ namespace Aevareth.Tests.EditMode
                 if (skillId == WaterExpansionId)
                     Assert.That(SkillLearning.UnlockLevel(family, BattleSkills.Find("water-waterlogged-drag")),
                         Is.InRange(1, level - 1), family.Id + " already knows its Soaked setup.");
+            }
+        }
+
+        [Test] public void ClearvaultWardUsesTheFirstFreeGlassMilestoneFromLevelFifty()
+        {
+            var ward = BattleSkills.Find(GlassWardId);
+            Assert.That(ward, Is.Not.Null);
+            var families = LoadPublishedMonsters().Where(monster => monster.SkillProgression.Contains(GlassWardId)).ToArray();
+            Assert.That(families.Select(monster => monster.Id), Is.EquivalentTo(new[] { "coilglass", "glasswing", "gleamgecko", "prismotter", "sharddrake" }));
+            foreach (var family in families)
+            {
+                int bloomLevel = SkillLearning.UnlockLevel(family, BattleSkills.Find(GlassExpansionId));
+                int level = bloomLevel == 50 ? 55 : 50;
+                Assert.That(family.Element, Is.EqualTo(MapElement.Glass), family.Id);
+                Assert.That(SkillLearning.UnlockLevel(family, ward), Is.EqualTo(level), family.Id);
+                Assert.That(SkillLearning.Eligible(ward, family, level - 1, default), Is.False, family.Id);
+                Assert.That(SkillLearning.Eligible(ward, family, level, default, nativeOnly: true), Is.True, family.Id);
             }
         }
 

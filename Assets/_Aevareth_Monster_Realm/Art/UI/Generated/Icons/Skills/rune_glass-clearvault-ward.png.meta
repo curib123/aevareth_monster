@@ -1,0 +1,637 @@
+fileFormatVersion: 2
+guid: 68e6a13733f6a054e9a7c2a966072087
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2667156721493742353
+    second: rune_glass-clearvault-ward_0
+  - first:
+      213: -5190388337363168436
+    second: rune_glass-clearvault-ward_1
+  - first:
+      213: -157991294346034662
+    second: rune_glass-clearvault-ward_2
+  - first:
+      213: 3560169584799844218
+    second: rune_glass-clearvault-ward_3
+  - first:
+      213: -3189477183369014762
+    second: rune_glass-clearvault-ward_4
+  - first:
+      213: 5466002328198155916
+    second: rune_glass-clearvault-ward_5
+  - first:
+      213: 3530617499074929726
+    second: rune_glass-clearvault-ward_6
+  - first:
+      213: -4646111921580751295
+    second: rune_glass-clearvault-ward_7
+  - first:
+      213: 4799215897426994846
+    second: rune_glass-clearvault-ward_8
+  - first:
+      213: -544371043521096621
+    second: rune_glass-clearvault-ward_9
+  - first:
+      213: -387662413655308664
+    second: rune_glass-clearvault-ward_10
+  - first:
+      213: -2046404127863967105
+    second: rune_glass-clearvault-ward_11
+  - first:
+      213: -789714469199779019
+    second: rune_glass-clearvault-ward_12
+  - first:
+      213: -6289357475481626500
+    second: rune_glass-clearvault-ward_13
+  - first:
+      213: -7343080781316732090
+    second: rune_glass-clearvault-ward_14
+  - first:
+      213: -6969754588740767280
+    second: rune_glass-clearvault-ward_15
+  - first:
+      213: -2294067855469715315
+    second: rune_glass-clearvault-ward_16
+  - first:
+      213: -5526760048821758194
+    second: rune_glass-clearvault-ward_17
+  - first:
+      213: 2773100021350884154
+    second: rune_glass-clearvault-ward_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rune_glass-clearvault-ward_0
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 41
+        width: 371
+        height: 448
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1131ee038e4a30520800000000000000
+      internalID: 2667156721493742353
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_glass-clearvault-ward_1
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 440
+        width: 40
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4353299e4908f7b0800000000000000
+      internalID: -5190388337363168436
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_glass-clearvault-ward_2
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 487
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1286ee31c3becdf0800000000000000
+      internalID: -157991294346034662
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_glass-clearvault-ward_3
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 475
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a770522ff53486130800000000000000
+      internalID: 3560169584799844218
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_glass-clearvault-ward_4
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 423
+        width: 61
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 612931a7663bcb3d0800000000000000
+      internalID: -3189477183369014762
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_glass-clearvault-ward_5
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 482
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8e85b948242bdb40800000000000000
+      internalID: 5466002328198155916
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_glass-clearvault-ward_6
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 353
+        width: 32
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e34a32ec8e54ff030800000000000000
+      internalID: 3530617499074929726
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_glass-clearvault-ward_7
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 361
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 146c87fc2d1b58fb0800000000000000
+      internalID: -4646111921580751295
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_glass-clearvault-ward_8
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 354
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e962b8e6e6d3a9240800000000000000
+      internalID: 4799215897426994846
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_glass-clearvault-ward_9
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 344
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3549aec8b610278f0800000000000000
+      internalID: -544371043521096621
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_glass-clearvault-ward_10
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 315
+        width: 31
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8860e45b61fbe9af0800000000000000
+      internalID: -387662413655308664
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_glass-clearvault-ward_11
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 297
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7276cbb946b993e0800000000000000
+      internalID: -2046404127863967105
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_glass-clearvault-ward_12
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 284
+        width: 21
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53b6c55dfde5a05f0800000000000000
+      internalID: -789714469199779019
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_glass-clearvault-ward_13
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 202
+        width: 20
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c785870d2b6b7b8a0800000000000000
+      internalID: -6289357475481626500
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_glass-clearvault-ward_14
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 229
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64b4e984fe2281a90800000000000000
+      internalID: -7343080781316732090
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_glass-clearvault-ward_15
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 186
+        width: 20
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d1357ef025764f90800000000000000
+      internalID: -6969754588740767280
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_glass-clearvault-ward_16
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 18
+        width: 40
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d80e510a075d920e0800000000000000
+      internalID: -2294067855469715315
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_glass-clearvault-ward_17
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 9
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e07982384010d43b0800000000000000
+      internalID: -5526760048821758194
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_glass-clearvault-ward_18
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 10
+        width: 27
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a336f33e6c70c7620800000000000000
+      internalID: 2773100021350884154
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rune_glass-clearvault-ward_0: 2667156721493742353
+      rune_glass-clearvault-ward_1: -5190388337363168436
+      rune_glass-clearvault-ward_10: -387662413655308664
+      rune_glass-clearvault-ward_11: -2046404127863967105
+      rune_glass-clearvault-ward_12: -789714469199779019
+      rune_glass-clearvault-ward_13: -6289357475481626500
+      rune_glass-clearvault-ward_14: -7343080781316732090
+      rune_glass-clearvault-ward_15: -6969754588740767280
+      rune_glass-clearvault-ward_16: -2294067855469715315
+      rune_glass-clearvault-ward_17: -5526760048821758194
+      rune_glass-clearvault-ward_18: 2773100021350884154
+      rune_glass-clearvault-ward_2: -157991294346034662
+      rune_glass-clearvault-ward_3: 3560169584799844218
+      rune_glass-clearvault-ward_4: -3189477183369014762
+      rune_glass-clearvault-ward_5: 5466002328198155916
+      rune_glass-clearvault-ward_6: 3530617499074929726
+      rune_glass-clearvault-ward_7: -4646111921580751295
+      rune_glass-clearvault-ward_8: 4799215897426994846
+      rune_glass-clearvault-ward_9: -544371043521096621
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

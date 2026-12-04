@@ -18,6 +18,7 @@ namespace Aevareth.Tests.EditMode
     {
         private const string ShatterBloomId = "glass-shatter-bloom";
         private const string UndertowCollapseId = "water-undertow-collapse";
+        private const string HeartwoodCadenceId = "wood-heartwood-cadence";
         private static readonly string[] Elements = { "Grass", "Air", "Electric", "Fire", "Ice", "Water", "Dark", "Light", "Poison", "Psychic", "Land", "Dragonic", "Mythic" };
         private readonly List<Object> _assets = new List<Object>();
 
@@ -48,13 +49,13 @@ namespace Aevareth.Tests.EditMode
             foreach (var delivery in new[] { SkillDelivery.Area, SkillDelivery.MultiHit })
             {
                 var skills = Delivered(delivery);
-                Assert.That(skills, Has.Length.EqualTo(delivery == SkillDelivery.MultiHit ? 12 : 15), delivery.ToString());
-                Assert.That(skills.Select(skill => skill.Element).Distinct().Count(), Is.EqualTo(delivery == SkillDelivery.MultiHit ? 11 : 14), delivery + " retains its reviewed elemental coverage.");
+                Assert.That(skills, Has.Length.EqualTo(delivery == SkillDelivery.MultiHit ? 13 : 15), delivery.ToString());
+                Assert.That(skills.Select(skill => skill.Element).Distinct().Count(), Is.EqualTo(delivery == SkillDelivery.MultiHit ? 12 : 14), delivery + " retains its reviewed elemental coverage.");
                 Assert.That(skills.Select(skill => skill.DisplayName).Distinct().Count(), Is.EqualTo(skills.Length));
             }
-            Assert.That(BattleSkillPipeline.All.Count(skill => skill.Effects != null && skill.Effects.Delivery != SkillDelivery.Standard), Is.EqualTo(27),
+            Assert.That(BattleSkillPipeline.All.Count(skill => skill.Effects != null && skill.Effects.Delivery != SkillDelivery.Standard), Is.EqualTo(28),
                 "Only the reviewed regular Area and Multi-Hit skills use these deliveries.");
-            Assert.That(SkillPrototypeCatalog.Load().Count(p => p.Record.delivery == "Area" || p.Record.delivery == "MultiHit"), Is.EqualTo(27));
+            Assert.That(SkillPrototypeCatalog.Load().Count(p => p.Record.delivery == "Area" || p.Record.delivery == "MultiHit"), Is.EqualTo(28));
             Assert.That(SkillPrototypeCatalog.Load().Select(p => p.Record.element).Where(e => Elements.Contains(e)).Distinct().Count(), Is.EqualTo(13));
         }
 
@@ -94,7 +95,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void EveryNewSkillHasItsOwnSpecWithMatchingDeliveryAndHitBeats()
         {
             var specs = PipelineSkillProduction.LoadSpecs().Where(spec => spec.delivery == "Area" || spec.delivery == "MultiHit").ToArray();
-            Assert.That(specs, Has.Length.EqualTo(27));
+            Assert.That(specs, Has.Length.EqualTo(28));
             foreach (var spec in specs)
             {
                 var skill = BattleSkillPipeline.Find(spec.productionId);
@@ -185,6 +186,33 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.LastPlayerHits, Is.EqualTo(3));
             Assert.That(battle.LastPlayerDamage, Is.GreaterThan(0));
             Assert.That(battle.LastPlayerShieldAbsorbed, Is.GreaterThan(battle.LastPlayerDamage));
+        }
+
+        [Test] public void HeartwoodCadencePiercesDefenceAcrossThreeStrikes()
+        {
+            var cadence = BattleSkills.Find(HeartwoodCadenceId);
+            Assert.That((cadence.Element, cadence.Kind, cadence.Target, cadence.DeliveryMethod, cadence.Effects.Delivery),
+                Is.EqualTo((MapElement.Wood, SkillKind.Ranged, SkillTarget.Opponent, SkillDeliveryMethod.GroundEruption, SkillDelivery.MultiHit)));
+            Assert.That((cadence.PowerPercent, cadence.MaxUses, cadence.HitCount, cadence.Effects.PiercePercent), Is.EqualTo((120, 8, 3, 18)));
+            Assert.That(cadence.EffectComponents, Is.EqualTo(SkillEffectComponents.Damage | SkillEffectComponents.MultiHit | SkillEffectComponents.DefencePiercing));
+
+            var prototype = SkillPrototypeCatalog.Load().Single(entry => entry.Record.id == BattleSkillPipeline.PrototypeIdOf(cadence.Id));
+            var fixture = JsonUtility.FromJson<SkillPrototypeRecord>(JsonUtility.ToJson(prototype.Record));
+            fixture.id = "proto-fixture-cadence-no-pierce";
+            fixture.pierce = 0;
+            var noPierce = SkillPrototypeCatalog.Parse("{\"system\":\"AevarethSkillPrototypes\",\"version\":1,\"skills\":[" +
+                JsonUtility.ToJson(fixture) + "]}").Single().Skill;
+            var quiet = BattleSkills.Find("ice-crystal-poise");
+            var caster = new MonsterStats(600, 150, 40, 0);
+            var target = new MonsterStats(800, 20, 120, 0);
+            var plain = Lab(new[] { noPierce }, quiet, caster, target);
+            var pierced = Lab(new[] { cadence }, quiet, caster, target);
+            Assert.That(pierced.PreviewSkillDamage(0), Is.GreaterThan(plain.PreviewSkillDamage(0)));
+            int enemyHp = pierced.EnemyHp;
+            Assert.That(pierced.TryUseSkill(0), Is.True);
+            Assert.That(pierced.LastPlayerHits, Is.EqualTo(3));
+            Assert.That(pierced.EnemyHpAfterPlayerAction, Is.EqualTo(enemyHp - pierced.LastPlayerDamage));
+            Assert.That(pierced.GetSkillUses(0), Is.EqualTo(7));
         }
 
         [Test] public void GridShearRemovesAReflectingShieldBeforeItsSingleHit()
@@ -319,7 +347,7 @@ namespace Aevareth.Tests.EditMode
                 return string.Join("/", skill.Element, skill.Kind, skill.PowerPercent, skill.MaxUses, skill.UnlockLevel, fx.Hits, fx.PiercePercent,
                     fx.ShieldPiercePercent, fx.LifestealPercent, fx.CriticalBonusPoints, fx.FinisherBonusPercent, fx.BreakShield, fx.ConsumesPoison, fx.DisruptUses, fx.Delivery);
             }).ToArray();
-            Assert.That(signature.Distinct().Count(), Is.EqualTo(27));
+            Assert.That(signature.Distinct().Count(), Is.EqualTo(28));
         }
 
         [Test] public void InvalidDeliveryCombinationsAreRejected()

@@ -158,6 +158,8 @@ MonoBehaviour:
   - water-undertow-collapse
   - dragonic-wyrmcoil-judgment
   - metal-alloy-reforge
+  - wood-heartwood-cadence
+  - glass-clearvault-ward
   _sprites:
   - {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}
   - {fileID: 21300000, guid: 44f9bfcd5f60568581114846d87687ed, type: 3}
@@ -304,3 +306,5 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 995109423a01ba945b23dc3a62df32c9, type: 3}
   - {fileID: 21300000, guid: b7d6af3526ab7854b9b31f9fc0e56169, type: 3}
   - {fileID: 21300000, guid: c6fc4d5414ba8f248a4f3d60d267d1fb, type: 3}
+  - {fileID: 21300000, guid: dc7d6307f8baeec48b72fdd40fed306b, type: 3}
+  - {fileID: 21300000, guid: 68e6a13733f6a054e9a7c2a966072087, type: 3}

@@ -33,13 +33,14 @@ namespace Aevareth.Editor
         {
             public string productionId, prototypeId, name, element, category, motion, delivery, assetReuse;
             public float duration, preparation, release, contact, recovery;
+            public float[] strikeMarkers;
             public int hits;
             public string[] tracks, phases;
             public bool persistent, conditionIndicator;
             public float[] accent, edge, core;
             public string atlas, icon, smallIcon, audioPrefix, prefab, artSource;
             public bool UsesTargetFormation => motion is "ground-crown" or "mirror-bloom" or "grid-shear" or "undertow-collapse"
-                or "wyrmcoil" or "alloy-reforge";
+                or "wyrmcoil" or "alloy-reforge" or "heartwood-cadence" or "clearvault-ward";
             public Color Accent => Rgba(accent);
             public Color Edge => Rgba(edge);
             public Color Core => Rgba(core);
@@ -304,11 +305,13 @@ namespace Aevareth.Editor
                         else if (spec.motion == "grid-shear") GridShearScore(spec, root, score, frames);
                         else if (spec.motion == "undertow-collapse") UndertowScore(spec, root, score, frames);
                         else if (spec.motion == "wyrmcoil") WyrmcoilScore(spec, root, score, frames);
+                        else if (spec.motion == "heartwood-cadence") HeartwoodCadenceScore(spec, root, score, frames);
                         else if (spec.UsesTargetFormation) TargetFormationScore(spec, root, score, frames);
                         else RangedScore(spec, root, score, frames);
                         break;
                     case "Debuff": DebuffScore(spec, root, score, frames, skill.DealsDamage); break;
                     case "Buff" when spec.motion == "alloy-reforge": AlloyReforgeScore(spec, root, score, frames); break;
+                    case "Shield" when spec.motion == "clearvault-ward": ClearvaultWardScore(spec, root, score, frames); break;
                     default: SupportScore(spec, root, score, frames); break;
                 }
                 view.Configure(skill, null, null, AssetDatabase.LoadAssetAtPath<Sprite>(spec.icon), Cue(spec, "charge"), Cue(spec, "release"),
@@ -320,7 +323,7 @@ namespace Aevareth.Editor
                 {
                     SkillPresentationPolishAuthoring.AddContactParticles(root, view, spec.Accent, spec.Edge, spec.Core,
                         spec.category == "Direct" ? .72f : .65f, new Vector2(0, -65), "Impact " + spec.name.ToLowerInvariant() + " fragments");
-                    if (spec.motion != "leafsplit" && spec.productionId != "metal-ferric-salvo")
+                    if (spec.motion != "leafsplit" && spec.productionId != "metal-ferric-salvo" && spec.strikeMarkers is not { Length: > 0 })
                         SkillPresentationPolishAuthoring.AddDirectTargetReaction(score, spec.contact, spec.recovery,
                             spec.category == "Direct" ? 23 : 16, spec.category == "Direct" ? 4 : 2, spec.category == "Direct" ? -4 : -3);
                 }
@@ -493,6 +496,44 @@ namespace Aevareth.Editor
             var recovery = Row(s, root, frames, 3, 4, SkillAuthoredSequence.Anchor.Caster, s.recovery, .98f,
                 210, new Vector2(27, -61), false, Curve(0, 1, 1, .8f), Curve(0, .54f, 1, 0));
             score.Sprites = new[] { charge, plates, recovery };
+        }
+
+        private static void HeartwoodCadenceScore(Spec s, GameObject root, SkillAuthoredSequence score, Sprite[] frames)
+        {
+            float release = s.release, recovery = s.recovery;
+            score.StrikeMarkers = s.strikeMarkers;
+            score.CasterAnimatesAfterContact = true;
+            score.CasterLean = Curve(0, 0, release - .08f, -3, release + .04f, 3, s.contact, 1.5f, recovery, 0);
+            score.CasterScaleY = Curve(0, 1, release - .07f, .963f, release + .05f, 1.025f, s.contact, 1);
+            var charge = Row(s, root, frames, 0, 4, SkillAuthoredSequence.Anchor.Caster, s.preparation, release,
+                240, new Vector2(52, -18), false, Curve(0, .8f, 1, 1), Curve(0, 0, .2f, .94f, 1, .78f));
+            // Lead with small roots, then unfold, compress and split at the three resolved contacts.
+            var poses = new[] { 4, 4, 5, 6, 7, 8, 9, 10, 9, 10, 11, 13, 14 }.Select(index => frames[index]).ToArray();
+            var trunks = Track(root, s.tracks[1], poses, SkillAuthoredSequence.Anchor.TargetGround, release, recovery,
+                Vector2.one * 564, new Vector2(0, 230), Fps(s, poses.Length, release, recovery), false, false,
+                Curve(0, .94f, .33f, 1, 1, 1), Curve(0, .4f, .17f, .91f, .77f, .99f, .90f, .83f, 1, 0));
+            var settle = Row(s, root, frames, 3, 4, SkillAuthoredSequence.Anchor.Caster, recovery, .98f,
+                148, new Vector2(55, -47), false, Curve(0, 1, 1, .83f), Curve(0, .55f, 1, 0));
+            score.Sprites = new[] { charge, trunks, settle };
+        }
+
+        private static void ClearvaultWardScore(Spec s, GameObject root, SkillAuthoredSequence score, Sprite[] frames)
+        {
+            float release = s.release, contact = s.contact;
+            score.CasterAnimatesAfterContact = true;
+            score.CasterScaleY = Curve(0, 1, release, .981f, contact, 1.03f, s.recovery, 1);
+            var charge = Row(s, root, frames, 0, 3, SkillAuthoredSequence.Anchor.Caster, s.preparation, release,
+                253, new Vector2(43, 27), false, Curve(0, .85f, 1, 1), Curve(0, 0, .24f, .93f, 1, .79f));
+            var panes = frames.Skip(4).Take(8).Concat(new[] { frames[10], frames[11] }).ToArray();
+            // Match the feet to the self-targeted ground point; the opening remains clear at activation.
+            var vault = Track(root, s.tracks[1], panes, SkillAuthoredSequence.Anchor.TargetGround, release, s.recovery,
+                Vector2.one * 508, new Vector2(0, 222), Fps(s, panes.Length, release, s.recovery), false, false,
+                Curve(0, .95f, .5f, 1, 1, 1), Curve(0, .45f, .28f, .92f, .67f, .96f, 1, 0));
+            vault.ScaleX = Curve(0, .93f, .52f, 1.04f, .68f, 1, 1, 1);
+            var settle = Track(root, s.tracks[3], frames.Skip(14).Take(2).ToArray(), SkillAuthoredSequence.Anchor.Caster,
+                s.recovery, .98f, Vector2.one * 192, new Vector2(38, -53), Fps(s, 2, s.recovery, .98f), false, false,
+                Curve(0, 1, 1, .84f), Curve(0, .64f, 1, 0));
+            score.Sprites = new[] { charge, vault, settle };
         }
 
         private static void FallingScore(Spec s, GameObject root, SkillAuthoredSequence score, Sprite[] frames)

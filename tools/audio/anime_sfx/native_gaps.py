@@ -15,6 +15,7 @@ SCORES = {
     'wood-woven-bark': (176, .048, ('grain leaf', 'fiber wood', 'wood snap', 'wood stone', 'grain fiber', 'snap wood', 'leaf grain')),
     'wood-briar-tangle': (398, .029, ('leaf snap', 'fiber air', 'snap leaf', 'wood fiber', 'grain snap', 'fiber leaf', 'grain leaf')),
     'wood-timberfall': (148, .051, ('grain wood', 'hush air', 'thud snap', 'wood grit', 'fiber grain')),
+    'wood-heartwood-cadence': (236, .039, ('fiber grain', 'heartwood-rise wood', 'heartwood-break snap', 'plate heartwood-break', 'mulch fiber')),
     'wood-bark-palisade': (228, .034, ('fiber wood', 'wood latch', 'grain snap', 'wood thud', 'leaf grain', 'snap chime', 'leaf hush')),
     'grass-dawnpetal-mend': (388, .047, ('leaf seed', 'air sap', 'drop leaf', 'wood sap', 'leaf air')),
     'metal-rivet-cast': (559, .017, ('latch plate', 'spring air', 'latch stone', 'stone plate', 'spring latch')),
@@ -28,6 +29,7 @@ SCORES = {
     'glass-hairline-trace': (615, .033, ('grain glass', 'air grit', 'chip grain', 'plate glass', 'grain chip', 'chip air', 'glass grit')),
     'glass-mirror-petals': (522, .045, ('glass chip', 'glass chime', 'chime glass', 'plate chip', 'glass air', 'chip chime', 'grit air')),
     'glass-clear-facet': (666, .074, ('hush glass', 'chip hush', 'glass drop', 'glass plate', 'hush drop', 'glass hush', 'hush air')),
+    'glass-clearvault-ward': (608, .056, ('hush glass', 'vault-unfold chime', 'vault-seal spring', 'vault-guard glass', 'hush chime', 'vault-guard chime', 'vault-seal hush')),
     'glass-shatter-bloom': (708, .026, ('glass latch', 'air slivers', 'glass chip', 'plate hush', 'slivers glass')),
     'water-undertow-collapse': (307, .053, ('drop undertow', 'undertow drop', 'breaker sap', 'plate drop', 'drop undertow')),
     'crystal-lattice-spear': (467, .026, ('chime stone', 'chip air', 'stone chime', 'stone glass', 'chime grit')),
@@ -89,6 +91,36 @@ def texture(voice, n, hz, seed):
     if voice == 'slivers':
         return sum(foley.glass(n, seconds * offset, hz * pitch, seed + index, decay=.021, gain=gain)
                    for index, (offset, pitch, gain) in enumerate(((.07, .86, .34), (.20, 1.11, .53), (.34, 1.31, .70))))
+    if voice == 'heartwood-rise':
+        fibres = foley.creak(n, np.linspace(46, 128, n), seed, formants=(hz, hz * 2.25, hz * 4.6),
+                             q=3.8, roughness=.43)
+        soil = foley.gravel(n, 230, seed + 1, at=seconds * .12, until=seconds * .74)
+        envelope = dsp.swell(n, .009, seconds * .55, seconds * .96)
+        return (fibres + soil * .57) * envelope
+    if voice == 'heartwood-break':
+        trunk = foley.thump(n, 0, hz * .67, seed, drop=1.46, decay=.082, harmonics=.63, click=.07)
+        splits = foley.wood_snap(n, .014, seed + 1, f0=hz * 1.63, size=.95)
+        bark = foley.crumple(n, 430, seed + 2, lo=370, hi=2700, bands=5, grain=.004,
+                            at=.029, until=.106)
+        return trunk + splits * .67 + bark * .37
+    if voice == 'mulch':
+        leaves = foley.crumple(n, 490, seed, lo=520, hi=2800, bands=5, grain=.0035)
+        soil = foley.gravel(n, 145, seed + 1, at=.019, until=.094)
+        return (leaves + soil * .45) * dsp.ad(n, .008, .047)
+    if voice == 'vault-unfold':
+        seams = ((.03, .78, .61), (.30, 1.03, .84), (.56, 1.32, .70))
+        glass = sum(foley.glass(n, seconds * at, hz * pitch, seed + index, decay=.049, gain=gain)
+                    for index, (at, pitch, gain) in enumerate(seams))
+        air = foley.whoosh(n, 0, seconds * .46, seconds * .91, seed + 3, f_lo=550, f_hi=2800, q=.75)
+        return glass + air * .43
+    if voice == 'vault-seal':
+        outer = foley.glass(n, 0, hz * .97, seed, decay=.046)
+        inner = foley.glass(n, .013, hz * 1.55, seed + 1, decay=.038)
+        return outer + inner * .47 + foley.metal(n, .022, hz * .68, seed + 2, decay=.034) * .37
+    if voice == 'vault-guard':
+        rim = foley.knock(n, 0, seed, f=hz * .82, decay=.023)
+        flex = foley.glass(n, .018, hz * .63, seed + 1, decay=.036)
+        return rim + flex * .54
     if voice == 'mineral':
         vibration = foley.creak(n, np.linspace(69, 131, n), seed, formants=(hz, hz * 2.36, hz * 5.1), q=4.3)
         grit = foley.crumple(n, 410, seed + 1, lo=460, hi=2800, bands=4, grain=.0034)
@@ -150,10 +182,13 @@ def score(skill_id, seed, arrangement, designed):
         blocked = phase == 'block'
         charge = phase == 'charge'
         release = phase == 'release'
+        heartwood_hit = lead == 'heartwood-break'
         settling = phase in ('recovery', 'status-exit')
         length = .19 if charge or settling else .24
-        if release and lead in ('grid', 'undertow', 'wyrm-breath', 'forge-quench'):
+        if release and lead in ('grid', 'undertow', 'wyrm-breath', 'forge-quench', 'heartwood-rise', 'vault-unfold'):
             length = cue.length
+        if phase == 'impact' and lead == 'vault-seal':
+            cue.trim = -2.5
         n = dsp.samples(length)
         if charge:
             breath = foley.whoosh(cue.n, .012, cue.length * .68, cue.length, seed + 37,
@@ -166,7 +201,8 @@ def score(skill_id, seed, arrangement, designed):
                 cue.beat(name, at, verify=False)
                 continue
             event_seed = seed + phase_no * 137 + beat * 23
-            hz = base_hz * (1 + beat * .16) * (.72 if blocked else .84 if settling else 1)
+            beat_pitch = (1.12, 1.00, .83)[beat] if heartwood_hit else 1 + beat * .16
+            hz = base_hz * beat_pitch * (.72 if blocked else .84 if settling else 1)
             cutoff = 3350 if blocked else 5100
             attack = crisp._noise(n / dsp.SR, event_seed, 480 + hz * .6, cutoff, .008)
             body = dsp.lp(crisp._norm(texture(lead, n, hz, event_seed + 2)), cutoff) * .63
@@ -178,12 +214,15 @@ def score(skill_id, seed, arrangement, designed):
                 body += crisp._body(n, event_seed + 7, 120 + hz * .18, .043) * .29
             if phase == 'impact':
                 contact = crisp._noise(n / dsp.SR, event_seed + 11, 200 + hz * .35, 2200 + hz, .063, .004)
-                body += contact * .72
+                body += contact * (.24 if lead == 'vault-seal' else .51 if heartwood_hit else .72)
             if charge or settling:
                 body *= dsp.expdecay(n, .026 if charge else .051)
                 tail *= dsp.expdecay(n, .052 if charge else .088)
-            cue.hit(name, at, attack * (.41 if settling else .59), body, tail,
-                    gain=.55 if charge else .72 if release else .47 if settling else 1)
+            gain = .55 if charge else .72 if release else .47 if settling else 1
+            if heartwood_hit:
+                gain *= (.83, 1.02, 1.19)[beat]
+            attack_gain = .43 if heartwood_hit else .41 if settling else .59
+            cue.hit(name, at, attack * attack_gain, body, tail, gain=gain)
         cue.tail_fade = .025 if charge or release else .06
         cue.notes = lead + ' with a ' + reply + ' reply, aligned to the authored ' + phase + ' markers'
     return designed

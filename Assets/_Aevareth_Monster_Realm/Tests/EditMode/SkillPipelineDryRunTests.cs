@@ -70,11 +70,17 @@ namespace Aevareth.Tests.EditMode
                         Assert.That(score.CasterAdvance.Evaluate(spec.contact), Is.EqualTo(1).Within(.01f), spec.productionId + " reaches the target at contact.");
                     for (float t = 0; t <= 1; t += .01f)
                         Assert.That(score.CasterOpacity.Evaluate(t), Is.InRange(-.001f, 1.001f), spec.productionId);
-                    foreach (var track in score.Sprites)
+                    if (spec.motion is "heartwood-cadence" or "clearvault-ward")
                     {
-                        int expected = spec.motion == "falling" && track.Image.name == spec.tracks[1] ? 8 : 4;
-                        Assert.That(track.Frames, Has.Length.EqualTo(expected), spec.productionId + " / " + track.Image.name);
+                        Assert.That(score.Sprites[1].Frames.Distinct().Count(), Is.GreaterThanOrEqualTo(8), spec.productionId);
+                        Assert.That(score.Sprites.All(track => track.Frames.Length >= 2), Is.True, spec.productionId);
                     }
+                    else
+                        foreach (var track in score.Sprites)
+                        {
+                            int expected = spec.motion == "falling" && track.Image.name == spec.tracks[1] ? 8 : 4;
+                            Assert.That(track.Frames, Has.Length.EqualTo(expected), spec.productionId + " / " + track.Image.name);
+                        }
                     Assert.That(score.Sprites.All(track => track.Start < track.End && track.Start >= 0 && track.End <= 1), Is.True, spec.productionId);
                     if (spec.productionId == "metal-ferric-salvo")
                     {
@@ -95,7 +101,8 @@ namespace Aevareth.Tests.EditMode
         private static void AssertTargetFormation(PipelineSkillProduction.Spec spec, BattleSkillPresentation presentation)
         {
             var score = presentation.AuthoredSequence;
-            bool ground = spec.motion is "ground-crown" or "undertow-collapse" or "wyrmcoil" or "alloy-reforge";
+            bool heartwood = spec.motion == "heartwood-cadence", clearvault = spec.motion == "clearvault-ward";
+            bool ground = heartwood || clearvault || spec.motion is "ground-crown" or "undertow-collapse" or "wyrmcoil" or "alloy-reforge";
             var anchor = ground ? SkillAuthoredSequence.Anchor.TargetGround : SkillAuthoredSequence.Anchor.Target;
             Assert.That(score.Sprites.Select(track => track.Anchor), Is.EqualTo(new[]
             {
@@ -103,7 +110,23 @@ namespace Aevareth.Tests.EditMode
             }));
             var formation = score.Sprites[1];
             Assert.That(formation.Start, Is.EqualTo(spec.release));
-            Assert.That(formation.End, Is.EqualTo(spec.contact));
+            if (heartwood)
+            {
+                Assert.That(score.StrikeMarkers, Is.EqualTo(new[] { 1.00f / 2.18f, 1.29f / 2.18f, 1.59f / 2.18f }).Within(.0001f));
+                Assert.That(formation.End, Is.GreaterThan(score.StrikeMarkers.Last()));
+            }
+            else if (clearvault)
+            {
+                Assert.That(formation.End, Is.GreaterThan(spec.contact));
+                var status = presentation.GetComponentInChildren<SkillStatusPresentation>(true);
+                Assert.That(status, Is.Not.Null);
+                Assert.That(status.IsShield, Is.True);
+                Assert.That(status.SourceSkillId, Is.EqualTo(spec.productionId));
+                Assert.That(status.Artwork.Loops, Is.Not.Empty);
+                Assert.That(status.Artwork.HitCue, Is.Not.Null);
+                Assert.That(status.Artwork.ExitCue, Is.Not.Null);
+            }
+            else Assert.That(formation.End, Is.EqualTo(spec.contact));
             Assert.That(score.Sprites[2].Start, Is.EqualTo(spec.recovery));
             Assert.That(score.UseParticleImpacts, Is.True);
             Assert.That(score.ImpactParticles, Is.Not.Empty);
@@ -113,7 +136,8 @@ namespace Aevareth.Tests.EditMode
             {
                 var from = farCaster ? new Vector2(832, 1030) : new Vector2(214, 810);
                 var to = farCaster ? new Vector2(214, 775) : new Vector2(832, 980);
-                var floor = to + new Vector2(8, -142);
+                // The battle player passes the caster's floor point for a self-targeted cast.
+                var floor = (clearvault ? from : to) + new Vector2(8, -142);
                 var time = Mathf.Lerp(spec.release, spec.contact, .86f);
                 foreach (bool reduced in new[] { false, true })
                 {
@@ -122,7 +146,12 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(formation.Image.enabled, Is.True);
                     Assert.That(Vector2.Distance(formation.Image.rectTransform.anchoredPosition, expected), Is.LessThan(.01f));
                 }
-                presentation.Sample(from, to, spec.contact, false, false, floor);
+                if (heartwood || clearvault)
+                {
+                    presentation.Sample(from, to, heartwood ? score.StrikeMarkers.Last() : spec.contact, false, false, floor);
+                    Assert.That(formation.Image.enabled, Is.True);
+                }
+                presentation.Sample(from, to, formation.End, false, false, floor);
                 Assert.That(formation.Image.enabled, Is.False);
             }
         }

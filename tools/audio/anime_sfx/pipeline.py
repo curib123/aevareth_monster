@@ -40,6 +40,10 @@ def track_windows(s):
     """(start, end, frames) per cast sprite track, mirroring PipelineSkillProduction.cs."""
     r, c, v, p = s['release'], s['contact'], s['recovery'], s['preparation']
     category = s['category']
+    if s['motion'] == 'heartwood-cadence':
+        return [(p, r, 4), (r, v, 13), (v, .98, 4)]
+    if s['motion'] == 'clearvault-ward':
+        return [(p, r, 3), (r, v, 10), (v, .98, 2)]
     if s['motion'] in ('ground-crown', 'mirror-bloom', 'grid-shear', 'undertow-collapse', 'wyrmcoil', 'alloy-reforge'):
         return [(.03, r, 4), (r, c, 4), (v, .98, 4)]
     if category == 'Ranged':
@@ -74,7 +78,8 @@ class SpecTimeline:
         hits = int(s['hits'])
         if hits > beats:
             end, beats = self.recovery, hits
-        self.strike_markers = [start + i * (end - start) / beats for i in range(hits)] if hits > 1 else []
+        self.strike_markers = s.get('strikeMarkers') or (
+            [start + i * (end - start) / beats for i in range(hits)] if hits > 1 else [])
 
     def frame_time(self, track, frame):
         return track['start'] + frame / (track['fps'] * self.duration)
@@ -94,13 +99,17 @@ def _paths(s):
 def arrangement(s):
     t = s['tracks']
     attack = s['category'] in ('Ranged', 'Direct') or s['category'] == 'Debuff'
-    reforge = s['motion'] == 'alloy-reforge'
+    block_name = {
+        'metal-alloy-reforge': 'plates meet resistance',
+        'glass-clearvault-ward': 'vault damps the blow',
+    }.get(s['productionId'], 'shield catches ' + s['name'].lower())
+    charge_peak = track_windows(s)[0][2] - 1
     events = {
-        'charge': [(t[0] + ' begins', (t[0], 0), True), (t[0] + ' peaks', (t[0], 3), True)],
+        'charge': [(t[0] + ' begins', (t[0], 0), True), (t[0] + ' peaks', (t[0], charge_peak), True)],
         'release': [(t[1], 'release', True)],
         'impact': [(t[2], 'impact', True)],
-        'block': [('plates meet resistance' if reforge else 'shield catches ' + s['name'].lower(), 'block', True)],
-        'recovery': [(t[3] if attack or reforge else t[2] + ' settles', 'recovery', True)],
+        'block': [(block_name, 'block', True)],
+        'recovery': [(t[3] if attack or s['motion'] in ('alloy-reforge', 'clearvault-ward') else t[2] + ' settles', 'recovery', True)],
     }
     if s['category'] == 'Direct':
         events['release'].append((t[1] + ' travel', (t[1], 2), False))

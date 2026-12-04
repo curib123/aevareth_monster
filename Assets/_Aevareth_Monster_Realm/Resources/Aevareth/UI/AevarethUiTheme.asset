@@ -517,6 +517,10 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: b7d6af3526ab7854b9b31f9fc0e56169, type: 3}
   - Id: rune_metal-alloy-reforge
     Sprite: {fileID: 21300000, guid: c6fc4d5414ba8f248a4f3d60d267d1fb, type: 3}
+  - Id: rune_wood-heartwood-cadence
+    Sprite: {fileID: 21300000, guid: dc7d6307f8baeec48b72fdd40fed306b, type: 3}
+  - Id: rune_glass-clearvault-ward
+    Sprite: {fileID: 21300000, guid: 68e6a13733f6a054e9a7c2a966072087, type: 3}
   _cues:
   - Id: ui_cancel
     Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}

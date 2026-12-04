@@ -310,10 +310,16 @@ namespace Aevareth.Tests.PlayMode
                 float shieldPulse = shieldEnergy != null ? NativeField<float>(shieldEnergy, "_hitAt") : 0;
                 int generation = NativeField<int>(player, "_generation");
                 bool contacted = false; int phase = 0;
-                var marks = new[] { prefab.ReleaseTime * .5f, Mathf.Lerp(prefab.ReleaseTime, prefab.ContactTime, .55f),
-                    Mathf.Lerp(prefab.ReleaseTime, prefab.ContactTime, .75f),
-                    prefab.ContactTime + .065f / prefab.Duration, Mathf.Lerp(prefab.RecoveryTime, 1f, .55f) };
-                var names = new[] { "gather", "release", "arrival", "contact", "recovery" };
+                var marks = new List<float> { prefab.ReleaseTime * .5f, Mathf.Lerp(prefab.ReleaseTime, prefab.ContactTime, .55f),
+                    Mathf.Lerp(prefab.ReleaseTime, prefab.ContactTime, .75f), prefab.ContactTime + .065f / prefab.Duration };
+                var names = new List<string> { "gather", "release", "arrival", "contact" };
+                if (id == HeartwoodCadence)
+                {
+                    marks.AddRange(prefab.AuthoredSequence.StrikeMarkers.Skip(1).Select(mark => mark + .065f / prefab.Duration));
+                    names.AddRange(new[] { "second-contact", "third-contact" });
+                }
+                marks.Add(Mathf.Lerp(prefab.RecoveryTime, 1f, .55f));
+                names.Add("recovery");
                 var phases = new List<string> { "phase\tnormalized\timpacted" };
                 var captures = new List<(string Name, Color32[] Pixels)>();
                 float deadline = Time.realtimeSinceStartup + 12f;
@@ -323,7 +329,7 @@ namespace Aevareth.Tests.PlayMode
                     if (playerCondition != null && !player.HasImpacted)
                         Assert.That(playerCondition.isActiveAndEnabled && playerCondition.text.Length > 0, Is.False,
                             "The enemy's condition label must wait for the resolved contact.");
-                    if (phase < marks.Length && player.NormalizedTime >= marks[phase])
+                    if (phase < marks.Count && player.NormalizedTime >= marks[phase])
                     {
                         string name = names[phase++];
                         if (name == "arrival")
@@ -340,6 +346,16 @@ namespace Aevareth.Tests.PlayMode
                             Assert.That(player.HasImpacted, Is.True, id + " contact must have happened");
                             if (id == "metal-alloy-reforge")
                                 AssertRecoveryFeedback(player, expected.LastEnemyHealing);
+                            if (id == HeartwoodCadence)
+                                Assert.That(battle.LastEnemyHits, Is.EqualTo(1), "Only the first strike has resolved.");
+                            if (id == ClearvaultWard)
+                            {
+                                var ward = status.Find(true, StatusKind.None);
+                                Assert.That(ward, Is.Not.Null, "The ward appears on the enemy caster at contact.");
+                                Assert.That(ward.ShieldHp, Is.EqualTo(battle.EnemyMaxHp * 28 / 100));
+                                Assert.That(ward.RemainingHits, Is.EqualTo(2));
+                                Assert.That(status.Find(false, StatusKind.None), Is.Null);
+                            }
                             if (shieldEnergy != null)
                             {
                                 Assert.That(status.Find(false, StatusKind.None), Is.Null, "The broken shield leaves the HUD at contact.");
@@ -352,6 +368,8 @@ namespace Aevareth.Tests.PlayMode
                                 Assert.That(playerCondition.text, Does.StartWith("MARK · "));
                             }
                         }
+                        if (name == "second-contact") Assert.That(battle.LastEnemyHits, Is.EqualTo(2));
+                        if (name == "third-contact") Assert.That(battle.LastEnemyHits, Is.EqualTo(3));
                         phases.Add(string.Join("\t", name, player.NormalizedTime.ToString("0.0000", CultureInfo.InvariantCulture), player.HasImpacted));
                         float readbackStarted = Time.realtimeSinceStartup;
                         captures.Add((name, CaptureBattleParticles(camera, texture, image)));
@@ -368,7 +386,7 @@ namespace Aevareth.Tests.PlayMode
                 }
                 File.WriteAllLines(Path.Combine(output, "phases.tsv"), phases);
                 Assert.That(finishedInTime, Is.True, id + " enemy cast did not finish");
-                Assert.That(phase, Is.EqualTo(marks.Length), id);
+                Assert.That(phase, Is.EqualTo(marks.Count), id);
                 Assert.That(contacted, Is.True);
                 Assert.That(battle.LastEnemySkill, Is.SameAs(skill));
                 Assert.That(battle.LastEnemyDamage, Is.EqualTo(expected.LastEnemyDamage));

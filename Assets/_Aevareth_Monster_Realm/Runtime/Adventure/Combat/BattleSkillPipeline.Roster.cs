@@ -140,6 +140,8 @@ namespace Aevareth.Adventure
             "water-undertow-collapse",
             "dragonic-wyrmcoil-judgment",
             "metal-alloy-reforge",
+            "wood-heartwood-cadence",
+            "glass-clearvault-ward",
         };
     }
 }

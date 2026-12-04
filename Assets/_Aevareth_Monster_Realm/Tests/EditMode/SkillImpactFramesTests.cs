@@ -47,8 +47,8 @@ namespace Aevareth.Tests.EditMode
                     track.Frames.All(sprite => sprite != null) && !track.Suppressed), Is.True, skill.Id);
                 foreach (var track in score.Sprites.Where(track => track.Start >= owner.ContactTime))
                 {
-                    Assert.That(skill.Kind, Is.EqualTo(SkillKind.Direct), skill.Id + " post-contact sprite");
-                    Assert.That(track.Anchor, Is.EqualTo(SkillAuthoredSequence.Anchor.Caster), skill.Id + " return trail");
+                    Assert.That(skill.Kind == SkillKind.Direct || score.CasterAnimatesAfterContact, Is.True, skill.Id + " post-contact sprite");
+                    Assert.That(track.Anchor, Is.EqualTo(SkillAuthoredSequence.Anchor.Caster), skill.Id + " recovery artwork");
                     Assert.That(track.Start, Is.GreaterThan(owner.ContactTime + .1f), skill.Id);
                 }
                 Assert.That(score.Glows.All(glow => glow.Image != null && glow.Source >= 0 &&

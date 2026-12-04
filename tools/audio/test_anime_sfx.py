@@ -82,6 +82,17 @@ class Timeline(unittest.TestCase):
             for phase in ('impact', 'block'):
                 self.assertEqual(crisp._position(saved.cue(phase), ('strike', i)), saved.offset(phase, time))
 
+    def test_heartwood_cadence_preserves_three_nonuniform_contact_beats(self):
+        skill_id = 'wood-heartwood-cadence'
+        saved = runner.pipeline.score(skill_id, bootstrap=False)
+        bootstrap = runner.pipeline.score(skill_id, bootstrap=True)
+        for phase in ('impact', 'block'):
+            beats = saved.cues[phase].beats
+            self.assertEqual(beats, bootstrap.cues[phase].beats)
+            self.assertEqual(len(beats), 3)
+            self.assertEqual([beat['seconds'] for beat in beats], [0.0, .355, .655])
+            self.assertEqual(saved.cues[phase].segment_boundaries, (.355, .655))
+
     def test_prefab_timing_and_hold_aware_offsets(self):
         s = score.SkillScore('dark-moonclaw-rend')
         self.assertEqual(s.tl.duration, 2.6)
@@ -222,13 +233,17 @@ class Render(unittest.TestCase):
 
     def test_rendering_is_deterministic_and_matches_the_shipped_clips(self):
         with tempfile.TemporaryDirectory() as folder:
-            report = runner.render('grass-thornbind', folder)
-            self.assertEqual(runner.check(report), [])
-            for phase, cue in report['cues'].items():
-                rendered = os.path.join(folder, 'grass-thornbind', os.path.basename(cue['path']))
-                shipped = os.path.join(REPO, cue['path'])
-                digest = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
-                self.assertEqual(digest(rendered), digest(shipped), phase + ' differs from the shipped clip')
+            for skill_id in ('grass-thornbind', 'wood-heartwood-cadence', 'glass-clearvault-ward'):
+                with self.subTest(skill=skill_id):
+                    rendered = Path(folder, skill_id)
+                    rendered.mkdir()
+                    designed = runner.load(skill_id).score()
+                    report = designed.finish(out_dir=rendered)
+                    self.assertEqual(runner.check(report), [])
+                    for path in rendered.glob('*.wav'):
+                        shipped = Path(REPO, report['cues']['impact']['path']).with_name(path.name)
+                        digest = lambda wav: hashlib.sha256(wav.read_bytes()).hexdigest()
+                        self.assertEqual(digest(path), digest(shipped), path.name + ' differs from the shipped clip')
 
 
 if __name__ == '__main__':

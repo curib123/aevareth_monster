@@ -11325,6 +11325,178 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "wood-heartwood-cadence",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-heartwood-cadence-charge.wav",
+     "beats": [
+      {
+       "name": "Heartwood seed begins",
+       "normalized": 0.045872,
+       "seconds": 0.1
+      },
+      {
+       "name": "Heartwood seed peaks",
+       "normalized": 0.193807,
+       "seconds": 0.4225
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-heartwood-cadence-release.wav",
+     "beats": [
+      {
+       "name": "Split trunks rise",
+       "normalized": 0.243119,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-heartwood-cadence-impact.wav",
+     "beats": [
+      {
+       "name": "Three grain breaks",
+       "normalized": 0.458716,
+       "seconds": 0.0
+      },
+      {
+       "name": "Three grain breaks hit 2",
+       "normalized": 0.591743,
+       "seconds": 0.355
+      },
+      {
+       "name": "Three grain breaks hit 3",
+       "normalized": 0.729358,
+       "seconds": 0.655
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-heartwood-cadence-block.wav",
+     "beats": [
+      {
+       "name": "shield catches heartwood cadence",
+       "normalized": 0.458716,
+       "seconds": 0.0
+      },
+      {
+       "name": "shield catches heartwood cadence hit 2",
+       "normalized": 0.591743,
+       "seconds": 0.355
+      },
+      {
+       "name": "shield catches heartwood cadence hit 3",
+       "normalized": 0.729358,
+       "seconds": 0.655
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-heartwood-cadence-recovery.wav",
+     "beats": [
+      {
+       "name": "Loose splinters sink",
+       "normalized": 0.839449,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "glass-clearvault-ward",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-clearvault-ward-charge.wav",
+     "beats": [
+      {
+       "name": "Glass hinges gather begins",
+       "normalized": 0.047872,
+       "seconds": 0.09
+      },
+      {
+       "name": "Glass hinges gather peaks",
+       "normalized": 0.189716,
+       "seconds": 0.3567
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-clearvault-ward-release.wav",
+     "beats": [
+      {
+       "name": "Vault architecture unfolds",
+       "normalized": 0.260638,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-clearvault-ward-impact.wav",
+     "beats": [
+      {
+       "name": "Keystone shimmers",
+       "normalized": 0.515957,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-clearvault-ward-block.wav",
+     "beats": [
+      {
+       "name": "vault damps the blow",
+       "normalized": 0.515957,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-clearvault-ward-recovery.wav",
+     "beats": [
+      {
+       "name": "Glass corners settle",
+       "normalized": 0.723404,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-clearvault-ward-status-hit.wav",
+     "beats": [
+      {
+       "name": "Glass corners settle reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-clearvault-ward-status-exit.wav",
+     "beats": [
+      {
+       "name": "Glass corners settle fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

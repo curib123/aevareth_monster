@@ -1,0 +1,658 @@
+fileFormatVersion: 2
+guid: 0d3e3ea1ea4224249a3a0f0aaf621d97
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1105728541628052104
+    second: clearvault-ward-atlas_0
+  - first:
+      213: -3662694148115156486
+    second: clearvault-ward-atlas_1
+  - first:
+      213: 4861564308358050417
+    second: clearvault-ward-atlas_2
+  - first:
+      213: 5888712883497613451
+    second: clearvault-ward-atlas_3
+  - first:
+      213: -5958518460951105130
+    second: clearvault-ward-atlas_4
+  - first:
+      213: 6780561286665418713
+    second: clearvault-ward-atlas_5
+  - first:
+      213: 3375420369634556928
+    second: clearvault-ward-atlas_6
+  - first:
+      213: -8486348890545671299
+    second: clearvault-ward-atlas_7
+  - first:
+      213: 1026271214484162428
+    second: clearvault-ward-atlas_8
+  - first:
+      213: 3304854972718375711
+    second: clearvault-ward-atlas_9
+  - first:
+      213: 4251784366313913271
+    second: clearvault-ward-atlas_10
+  - first:
+      213: -7083435529681349342
+    second: clearvault-ward-atlas_11
+  - first:
+      213: -4615637509529826378
+    second: clearvault-ward-atlas_12
+  - first:
+      213: -3580287245674798577
+    second: clearvault-ward-atlas_13
+  - first:
+      213: 1558785627185332708
+    second: clearvault-ward-atlas_14
+  - first:
+      213: 5099328538346324239
+    second: clearvault-ward-atlas_15
+  - first:
+      213: -8373922965064908507
+    second: clearvault-ward-atlas_16
+  - first:
+      213: 6838412125201612945
+    second: clearvault-ward-atlas_17
+  - first:
+      213: -2306692161988969874
+    second: clearvault-ward-atlas_18
+  - first:
+      213: 3234317143272749595
+    second: clearvault-ward-atlas_19
+  - first:
+      213: 3245261193785146646
+    second: clearvault-ward-atlas_20
+  - first:
+      213: -7394470728343245204
+    second: clearvault-ward-atlas_21
+  - first:
+      213: 131922802971418674
+    second: clearvault-ward-atlas_22
+  - first:
+      213: 2611082620520977415
+    second: clearvault-ward-atlas_23
+  - first:
+      213: 3646130609841001841
+    second: clearvault-ward-atlas_24
+  - first:
+      213: 139433182753541520
+    second: clearvault-ward-atlas_25
+  - first:
+      213: 3209584210905402853
+    second: clearvault-ward-atlas_26
+  - first:
+      213: -6797430214909578549
+    second: clearvault-ward-atlas_27
+  - first:
+      213: 4847110634393795301
+    second: clearvault-ward-atlas_28
+  - first:
+      213: -1688438152233354839
+    second: clearvault-ward-atlas_29
+  - first:
+      213: -3781431708510359402
+    second: clearvault-ward-atlas_30
+  - first:
+      213: -7368946841987051038
+    second: clearvault-ward-atlas_31
+  - first:
+      213: 5948586556178898195
+    second: clearvault-ward-atlas_32
+  - first:
+      213: -7713125369853839148
+    second: clearvault-ward-atlas_33
+  - first:
+      213: 7516236028506395191
+    second: clearvault-ward-atlas_34
+  - first:
+      213: 2340484978050351035
+    second: clearvault-ward-atlas_35
+  - first:
+      213: -8446307041196382172
+    second: clearvault-ward-atlas_36
+  - first:
+      213: -5808644040586015038
+    second: clearvault-ward-atlas_37
+  - first:
+      213: 3360189506772021714
+    second: clearvault-ward-atlas_38
+  - first:
+      213: 7330167450062774678
+    second: clearvault-ward-atlas_39
+  - first:
+      213: 7181342849329121373
+    second: clearvault-ward-atlas_40
+  - first:
+      213: -3360067086852576747
+    second: clearvault-ward-atlas_41
+  - first:
+      213: 3026473208390617110
+    second: clearvault-ward-atlas_42
+  - first:
+      213: 3323935177913659570
+    second: clearvault-ward-atlas_43
+  - first:
+      213: -8170816183088490278
+    second: clearvault-ward-atlas_44
+  - first:
+      213: 4216732433276816770
+    second: clearvault-ward-atlas_45
+  - first:
+      213: 7046449584391451113
+    second: clearvault-ward-atlas_46
+  - first:
+      213: -1943167775264854504
+    second: clearvault-ward-atlas_47
+  - first:
+      213: 5408393787169318574
+    second: clearvault-ward-atlas_48
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: clearvault-ward-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5ce784a7db94ba46941d2b2f1f2e177
+      internalID: 427994506
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clearvault-ward-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db9e24f5bacf7114db13cd159713609c
+      internalID: -69114958
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clearvault-ward-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 889c448e459868246928ec37dcaa7f36
+      internalID: 2080173471
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clearvault-ward-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a256f6a7a83c7eb4db34f78244638d16
+      internalID: -1523570059
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clearvault-ward-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92da55e0ae1ec4546a87c82b6be5e250
+      internalID: 1154952807
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clearvault-ward-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df3a17c7f50980c428237a047237f5af
+      internalID: -1266540165
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clearvault-ward-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59ec5fd600091af4ab44c5b2b84c8c92
+      internalID: -976140880
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clearvault-ward-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d36d3bbaaa2bf945b7394fb3335cb31
+      internalID: 2027097730
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clearvault-ward-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbda02e1020319a4c95d84d7e8f80f39
+      internalID: -857022805
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clearvault-ward-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9da9e3a1669d88348a7001a28ac2e7de
+      internalID: 1671883723
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clearvault-ward-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78391ba98bfe7ae4d91c207f24bcf412
+      internalID: -1559131248
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clearvault-ward-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c75475ddd06e4004791f4d822d0167ba
+      internalID: 1411903808
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clearvault-ward-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f773023b0684b1649ac45c2291dad2f2
+      internalID: -2035075361
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clearvault-ward-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6fcbc917873c95429e916141ba0525a
+      internalID: 1127297471
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clearvault-ward-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01f974ccba424434eb580419d2277edd
+      internalID: 374228896
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clearvault-ward-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e93ad016de7fd0d4aa330c01961a596b
+      internalID: 1996339432
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 6b4174ac2c38a0f4d89f9347d4ddb556
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      clearvault-ward-00: 427994506
+      clearvault-ward-01: -69114958
+      clearvault-ward-02: 2080173471
+      clearvault-ward-03: -1523570059
+      clearvault-ward-04: 1154952807
+      clearvault-ward-05: -1266540165
+      clearvault-ward-06: -976140880
+      clearvault-ward-07: 2027097730
+      clearvault-ward-08: -857022805
+      clearvault-ward-09: 1671883723
+      clearvault-ward-10: -1559131248
+      clearvault-ward-11: 1411903808
+      clearvault-ward-12: -2035075361
+      clearvault-ward-13: 1127297471
+      clearvault-ward-14: 374228896
+      clearvault-ward-15: 1996339432
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

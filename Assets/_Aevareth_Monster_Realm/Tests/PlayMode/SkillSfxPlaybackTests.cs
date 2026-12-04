@@ -83,7 +83,7 @@ namespace Aevareth.Tests.PlayMode
 
         private static IEnumerable<string> MultiHitAudioCases()
         {
-            foreach (string id in new[] { "dark-nightclaw-triple", "light-prism-lance-salvo", "poison-venomthorn-spray", "psychic-echo-palm-series" })
+            foreach (string id in new[] { "dark-nightclaw-triple", "light-prism-lance-salvo", "poison-venomthorn-spray", "psychic-echo-palm-series", "wood-heartwood-cadence" })
             foreach (string mode in new[] { "normal", "critical", "reduced" })
                 yield return id + ":" + mode;
         }

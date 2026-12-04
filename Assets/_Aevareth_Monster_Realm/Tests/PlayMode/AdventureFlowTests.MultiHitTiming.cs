@@ -16,7 +16,7 @@ namespace Aevareth.Tests.PlayMode
     {
         private static IEnumerable<string> MultiHitTimingSkills() => new[] {
             "dark-nightclaw-triple", "light-prism-lance-salvo",
-            "poison-venomthorn-spray", "psychic-echo-palm-series", "grass-leafsplit-volley" };
+            "poison-venomthorn-spray", "psychic-echo-palm-series", "grass-leafsplit-volley", HeartwoodCadence };
 
         private const BindingFlags HitTimingMembers = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
 
@@ -45,11 +45,13 @@ namespace Aevareth.Tests.PlayMode
         private static float[] HitTimingMarkers(BattleSkillPresentation presentation, int hits)
         {
             Assert.That(presentation.AuthoredSequence, Is.Not.Null);
-            // These are the independently observed pre-migration normalized contacts.
+            // Preserve the independently observed contacts of the original attacks and the authored Heartwood score.
             float start = presentation.ContactTime;
             float step = presentation.SkillId == "grass-leafsplit-volley" ? .065f :
                 presentation.SkillId == "dark-nightclaw-triple" || presentation.SkillId == "psychic-echo-palm-series" ? .035f : .04f;
-            var markers = Enumerable.Range(0, hits).Select(i => start + i * step).ToArray();
+            var markers = presentation.SkillId == HeartwoodCadence
+                ? new[] { 1.00f / 2.18f, 1.29f / 2.18f, 1.59f / 2.18f }
+                : Enumerable.Range(0, hits).Select(i => start + i * step).ToArray();
             Assert.That(presentation.AuthoredSequence.StrikeMarkers, Is.EqualTo(markers).Within(.0001f));
             Assert.That(markers.Last(), Is.LessThan(presentation.RecoveryTime), "Every real strike has an authored contact before recovery.");
             return markers;

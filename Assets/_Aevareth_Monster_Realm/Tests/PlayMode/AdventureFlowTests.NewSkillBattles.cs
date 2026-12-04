@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.UI;
@@ -10,6 +11,9 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
+        private const string HeartwoodCadence = "wood-heartwood-cadence";
+        private const string ClearvaultWard = "glass-clearvault-ward";
+
         [UnityTest] public IEnumerator MoonclawRendInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("dark-moonclaw-rend", 6, true);
         [UnityTest] public IEnumerator OrbitfallBreakerInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("psychic-orbitfall-breaker", 5, true);
         [UnityTest] public IEnumerator NightravenVolleyInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("dark-nightraven-volley", 15, false);
@@ -48,6 +52,77 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest] public IEnumerator AlloyReforgeReducedFormationRestoresAfterInterruptAndReplay()
             => TargetFormationCastsWithReducedPresentation("metal-alloy-reforge", 4, 1);
 
+        [UnityTest] public IEnumerator HeartwoodCadenceReducedFormationRestoresAfterInterruptAndReplay()
+            => TargetFormationCastsWithReducedPresentation(HeartwoodCadence, 8, 3);
+
+        [UnityTest] public IEnumerator ClearvaultWardReducedFormationRestoresAfterInterruptAndReplay()
+            => TargetFormationCastsWithReducedPresentation(ClearvaultWard, 3, 1);
+
+        [UnityTest]
+        public IEnumerator ClearvaultWardAppearsAtContactAndClearsAfterTwoAbsorbedHits()
+        {
+            var fixture = Fixture(BattleSkills.Find(ClearvaultWard));
+            yield return OpenAuthoredSkillBattle(fixture.monster, ClearvaultWard, fixture.level);
+            var screen = CurrentBattleScreen();
+            var battle = screen.State;
+            var player = SceneComponent<BattleCinematicPlayer>();
+            var statuses = screen.GetComponent<SkillStatusController>();
+            var presentation = player.Catalog.Find(ClearvaultWard);
+            var reply = BattleSkills.Find("grass-leaf-dart");
+            typeof(BattleState).GetField("_enemySkills", HitTimingMembers).SetValue(battle, new[] { reply });
+            typeof(BattleState).GetField("_enemyUses", HitTimingMembers).SetValue(battle, new Dictionary<string, int> { { reply.Id, reply.MaxUses } });
+            typeof(BattleState).GetProperty("EnemyIntentSkill", HitTimingMembers).SetValue(battle, reply);
+            var enemy = NativeField<object>(battle, "_enemy");
+            // Keep the enemy alive for two real responses and leave shield HP after the first one.
+            enemy.GetType().GetField("Stats", HitTimingMembers).SetValue(enemy,
+                new MonsterStats(10000, Mathf.Max(1, battle.PlayerDefence / 2), 20, 0));
+            enemy.GetType().GetField("Hp", HitTimingMembers).SetValue(enemy, 10000);
+
+            int slot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == ClearvaultWard);
+            int shield = battle.PlayerMaxHp * 28 / 100, hp = battle.PlayerHp;
+            var move = FindButton("BattleMoveButton" + slot);
+            yield return Click(move);
+            float forming = Mathf.Lerp(presentation.ReleaseTime, presentation.ContactTime, .4f);
+            yield return WaitFor(() => player.IsPlaying && player.NormalizedTime >= forming, "The vault forms before the protection applies.");
+            Assert.That(player.HasImpacted, Is.False);
+            Assert.That(statuses.Find(false, StatusKind.None), Is.Null);
+            Assert.That(battle.PlayerShield, Is.Zero);
+            Assert.That(battle.GetSkillUses(slot), Is.EqualTo(3));
+
+            yield return WaitFor(() => player.IsPlaying && player.HasImpacted, "The shield should publish at the contact marker.");
+            var ward = statuses.Find(false, StatusKind.None);
+            Assert.That(ward, Is.Not.Null);
+            Assert.That(ward.SourceSkillId, Is.EqualTo(ClearvaultWard));
+            Assert.That(ward.RemainingHits, Is.EqualTo(2));
+            Assert.That(ward.ShieldHp, Is.EqualTo(shield));
+            Assert.That(statuses.Find(true, StatusKind.None), Is.Null);
+            Assert.That(ward.Artwork, Is.Not.Null);
+            float beforeAbsorption = NativeField<float>(ward.Artwork, "_hitAt");
+            yield return WaitForBattleAction();
+            Assert.That(battle.GetSkillUses(slot), Is.EqualTo(2));
+            Assert.That(battle.LastPlayerHits, Is.Zero);
+            Assert.That(battle.LastPlayerDamage, Is.Zero);
+            Assert.That(battle.LastEnemyReflected, Is.Zero);
+            Assert.That(battle.LastEnemyShieldAbsorbed, Is.GreaterThan(0).And.LessThan(shield));
+            Assert.That(battle.PlayerHp, Is.EqualTo(hp));
+            Assert.That(statuses.Find(false, StatusKind.None), Is.SameAs(ward));
+            Assert.That(ward.RemainingHits, Is.EqualTo(1));
+            Assert.That(ward.ShieldHp, Is.EqualTo(shield - battle.LastEnemyShieldAbsorbed));
+            Assert.That(NativeField<float>(ward.Artwork, "_hitAt"), Is.GreaterThan(beforeAbsorption));
+
+            screen.Fight();
+            yield return WaitForBattleAction();
+            Assert.That(battle.LastEnemyShieldAbsorbed, Is.GreaterThan(0));
+            Assert.That(battle.LastEnemyReflected, Is.Zero);
+            Assert.That(battle.PlayerHp, Is.EqualTo(hp));
+            Assert.That(battle.PlayerShield, Is.Zero);
+            Assert.That(battle.PlayerShieldHits, Is.Zero);
+            Assert.That(statuses.Find(false, StatusKind.None), Is.Null);
+            yield return WaitFor(() => !ward.gameObject.activeSelf, "The last absorbed hit clears the pooled vault artwork.");
+            Assert.That(ward.Artwork.Voice.isPlaying, Is.False);
+            Assert.That(battle.GetSkillUses(slot), Is.EqualTo(2));
+        }
+
         private IEnumerator TargetFormationCastsWithReducedPresentation(string id, int maximumUses, int targetStage)
         {
             bool motion = AevarethUiPreferences.ReducedMotion, flash = AevarethUiPreferences.ReducedFlash;
@@ -73,7 +148,7 @@ namespace Aevareth.Tests.PlayMode
 
         /// <summary>
         /// A live production battle: an interrupted cast spends nothing and restores every pose; a full cast commits exactly one
-        /// hit (hp and uses change only from the contact marker on), the enemy does not move before it, and the caster's
+        /// turn (hp and uses change only from the contact marker on), the enemy does not move before it, and the caster's
         /// position, scale, rotation and opacity are exactly restored afterwards.
         /// </summary>
         private IEnumerator NewSkillCastsOnceAtContact(string id, int maximumUses, bool travels, bool reducedMotion = false, int level = 0,
@@ -153,7 +228,7 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(expectedContactAdvance, Is.GreaterThan(12f), "This live pairing has room for a visible approach.");
             }
 
-            // A full cast: exactly one committed hit, none before contact, enemy still until then, everything restored.
+            // A full cast: one committed turn, no effects before contact, enemy still until then, everything restored.
             yield return Click(FindButton("BattleMoveButton" + slot));
             if (interruptedFormation != null)
                 Assert.That(NativeField<BattleSkillPresentation>(player, "_active"), Is.SameAs(interruptedFormation),
@@ -185,7 +260,7 @@ namespace Aevareth.Tests.PlayMode
                 yield return null;
             }
             yield return WaitForBattleAction();
-            Assert.That(commits, Is.EqualTo(1), "Decorative strikes and particles never commit another hit.");
+            Assert.That(commits, Is.EqualTo(1), "All resolved contacts belong to the same turn.");
             if (travels)
             {
                 Assert.That(contactAdvance, Is.Not.Null, "The player's contact pose was sampled.");
