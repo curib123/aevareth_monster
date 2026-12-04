@@ -114,13 +114,24 @@ namespace Aevareth.Editor
         public static void ProduceFromEnvironment()
         {
             string requested = Environment.GetEnvironmentVariable(SkillVariable);
-            if (string.IsNullOrWhiteSpace(requested)) throw new InvalidOperationException("Set " + SkillVariable + " to a pipeline skill id or 'all'.");
+            if (string.IsNullOrWhiteSpace(requested))
+                throw new InvalidOperationException("Set " + SkillVariable + " to a comma-separated list of skill IDs or 'all'.");
             var all = LoadSpecs();
-            bool conditionHudReady = !all.Any(s => s.conditionIndicator && MissingAssets(s).Count == 0) ||
-                BattleConditionHudAuthoring.HasSavedBindings();
-            var specs = requested.Trim() == "all" ? all.Where(s => string.IsNullOrEmpty(s.divineFamilyId) &&
-                MissingAssets(s).Count == 0 && (!s.conditionIndicator || conditionHudReady)).ToArray()
-                : new[] { FindSpec(requested.Trim()) ?? throw new InvalidOperationException("Unknown pipeline skill " + requested + ".") };
+            Spec[] specs;
+            if (requested.Trim() == "all")
+            {
+                bool conditionHudReady = !all.Any(s => s.conditionIndicator && MissingAssets(s).Count == 0) ||
+                    BattleConditionHudAuthoring.HasSavedBindings();
+                specs = all.Where(s => string.IsNullOrEmpty(s.divineFamilyId) &&
+                    MissingAssets(s).Count == 0 && (!s.conditionIndicator || conditionHudReady)).ToArray();
+            }
+            else
+            {
+                var byId = all.ToDictionary(s => s.productionId, StringComparer.Ordinal);
+                specs = requested.Split(',').Select(id => id.Trim()).Distinct(StringComparer.Ordinal)
+                    .Select(id => byId.TryGetValue(id, out var spec) ? spec :
+                        throw new InvalidOperationException("Unknown pipeline skill " + id + ".")).ToArray();
+            }
             Produce(specs, prepareOnly: Environment.GetEnvironmentVariable("AEVARETH_PIPELINE_PREPARE_ONLY") == "1");
         }
 

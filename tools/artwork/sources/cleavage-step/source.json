@@ -1,0 +1,18 @@
+{
+  "skill": "Cleavage Step",
+  "source_prototype": "proto-crystal-cleavage-step",
+  "production_id": "crystal-cleavage-step",
+  "generation": "Pending: supply atlas-source.png (4x4 transparent) and rune-source.png (1024 round rune) generated from these prompts.",
+  "frame_contract": [
+    "Row 1 frames 0-3 \"Monolith leans into a fault\": anticipation effects around an open centre for the caster.",
+    "Row 2 frames 4-7 \"Tall edge rides the step\": the travel or transformation effect leading RIGHT, never a detached bullet.",
+    "Row 3 frames 8-11 \"Fault breaks at the base\": contact at the target: a centred strike and directional scatter.",
+    "Row 4 frames 12-15 \"Facets glide outward\": recovery effects dissolving behind the returning monster."
+  ],
+  "atlas_prompt": "Use case: stylized-concept. Asset type: production 16-frame VFX animation atlas for a 2D anime-fantasy monster RPG, DIRECT Crystal skill CLEAVAGE STEP. Square 2048x2048 PNG, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows, 16 centered equal 512px cells, read left to right top to bottom; no grid lines, text, letters, numbers or labels. Leave a 15% clear margin inside every cell; NO pixels crossing a cell edge. Original hand-painted crisp game illustration, palette: purple crystal, turquoise facets and pearl-lit edges; clean silhouettes and minimal glow. These are effects around the existing monster; never draw a replacement monster, character, face, scenery or ground. Choreography: A broad mineral wedge tilts forward with the caster. Signature: it fractures along one clean plane on contact. Finish: the two faces hinge down while the caster returns and restores position. Row 1 frames 0-3 \"Monolith leans into a fault\": anticipation effects around an open centre for the caster. Row 2 frames 4-7 \"Tall edge rides the step\": the travel or transformation effect leading RIGHT, never a detached bullet. Row 3 frames 8-11 \"Fault breaks at the base\": contact at the target: a centred strike and directional scatter. Row 4 frames 12-15 \"Facets glide outward\": recovery effects dissolving behind the returning monster. Same rendering and palette in all frames. Exact transparency outside the effects: no haze, fog, checkerboard or borders.",
+  "rune_prompt": "Use case: stylized-concept. Asset type: original circular skill rune icon for a polished anime-fantasy 2D monster RPG, CLEAVAGE STEP, a Crystal Direct skill. Square PNG with genuine transparent alpha outside one round disk, circle diameter about 82% of canvas, narrow ornate aged-gold rim, solid enamel centre in purple crystal, turquoise facets and pearl-lit edges. Centre motif: the skill's signature, \"Fault breaks at the base\", as one bold readable silhouette at 64px. No creature, face, text, numbers, letters, watermark, square panel or checkerboard.",
+  "preparation": "python tools/artwork/pipeline-skill.py crystal-cleavage-step",
+  "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/CleavageStep/cleavage-step-atlas.png",
+  "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_crystal-cleavage-step.png",
+  "small_icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_crystal-cleavage-step-small.png"
+}

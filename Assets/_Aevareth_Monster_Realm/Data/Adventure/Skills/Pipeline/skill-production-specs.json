@@ -5000,6 +5000,169 @@
    "artSource": "tools/artwork/sources/lastfold-descent"
   },
   {
+   "productionId": "metal-seam-wedge",
+   "prototypeId": "proto-metal-seam-wedge",
+   "name": "Seam Wedge",
+   "element": "Metal",
+   "category": "Direct",
+   "motion": "lunge",
+   "duration": 2.0,
+   "preparation": 0.08,
+   "release": 0.26,
+   "contact": 0.56,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Steel wedge hooks",
+    "Wedge rides the shoulder",
+    "Off-centre seam splits",
+    "Plane retracts to the shoulder"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.65,
+    0.73,
+    0.83
+   ],
+   "edge": [
+    0.13,
+    0.19,
+    0.23,
+    0.58
+   ],
+   "core": [
+    0.98,
+    0.83,
+    0.53,
+    0.66
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/SeamWedge/seam-wedge-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_metal-seam-wedge.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_metal-seam-wedge-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-seam-wedge-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/metal-seam-wedge.prefab",
+   "artSource": "tools/artwork/sources/seam-wedge"
+  },
+  {
+   "productionId": "crystal-facet-alignment",
+   "prototypeId": "proto-crystal-facet-alignment",
+   "name": "Facet Alignment",
+   "element": "Crystal",
+   "category": "Buff",
+   "motion": "anchored",
+   "duration": 1.82,
+   "preparation": 0.12,
+   "release": 0.4,
+   "contact": 0.7,
+   "recovery": 0.86,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Three prisms tilt",
+    "Facet slit opens",
+    "Unequal planes glint",
+    "Facet seam relaxes"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.65,
+    0.52,
+    0.92
+   ],
+   "edge": [
+    0.17,
+    0.09,
+    0.3,
+    0.59
+   ],
+   "core": [
+    0.85,
+    0.96,
+    1,
+    0.69
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/FacetAlignment/facet-alignment-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_crystal-facet-alignment.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_crystal-facet-alignment-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-facet-alignment-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/crystal-facet-alignment.prefab",
+   "artSource": "tools/artwork/sources/facet-alignment"
+  },
+  {
+   "productionId": "wood-sapwood-mend",
+   "prototypeId": "proto-wood-sapwood-mend",
+   "name": "Sapwood Mend",
+   "element": "Wood",
+   "category": "Buff",
+   "motion": "anchored",
+   "duration": 1.94,
+   "preparation": 0.12,
+   "release": 0.4,
+   "contact": 0.7,
+   "recovery": 0.86,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Amber seam beads",
+    "Sap bridges the split",
+    "Bark seam brightens",
+    "Sap ring lets go"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.61,
+    0.75,
+    0.28
+   ],
+   "edge": [
+    0.2,
+    0.12,
+    0.05,
+    0.57
+   ],
+   "core": [
+    0.96,
+    0.81,
+    0.37,
+    0.67
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/SapwoodMend/sapwood-mend-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_wood-sapwood-mend.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_wood-sapwood-mend-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-sapwood-mend-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/wood-sapwood-mend.prefab",
+   "artSource": "tools/artwork/sources/sapwood-mend"
+  },
+  {
    "productionId": "glass-razor-refract",
    "prototypeId": "proto-glass-razor-refract",
    "name": "Razor Refract",
@@ -5051,6 +5214,870 @@
    "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-razor-refract-",
    "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/glass-razor-refract.prefab",
    "artSource": "tools/artwork/sources/razor-refract"
+  },
+  {
+   "productionId": "tech-pulse-jammer",
+   "prototypeId": "proto-tech-pulse-jammer",
+   "name": "Pulse Jammer",
+   "element": "Tech",
+   "category": "Ranged",
+   "motion": "recoil",
+   "duration": 1.68,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Circuit corners compress",
+    "Jammer pulse skips",
+    "Pulse breaks into traces",
+    "Traces discharge outward"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.22,
+    0.78,
+    0.9
+   ],
+   "edge": [
+    0.06,
+    0.15,
+    0.29,
+    0.55
+   ],
+   "core": [
+    0.68,
+    1,
+    0.85,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/PulseJammer/pulse-jammer-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_tech-pulse-jammer.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_tech-pulse-jammer-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-pulse-jammer-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/tech-pulse-jammer.prefab",
+   "artSource": "tools/artwork/sources/pulse-jammer"
+  },
+  {
+   "productionId": "wood-acorn-knock",
+   "prototypeId": "proto-wood-acorn-knock",
+   "name": "Acorn Knock",
+   "element": "Wood",
+   "category": "Ranged",
+   "motion": "flick",
+   "duration": 1.78,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Sap cup winds tight",
+    "Acorn darts and tumbles",
+    "Seed shell pops",
+    "Two oak whorls settle"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": true,
+   "accent": [
+    0.61,
+    0.75,
+    0.28
+   ],
+   "edge": [
+    0.2,
+    0.12,
+    0.05,
+    0.57
+   ],
+   "core": [
+    0.96,
+    0.81,
+    0.37,
+    0.67
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/AcornKnock/acorn-knock-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_wood-acorn-knock.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_wood-acorn-knock-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-acorn-knock-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/wood-acorn-knock.prefab",
+   "artSource": "tools/artwork/sources/acorn-knock"
+  },
+  {
+   "productionId": "wood-bough-lever",
+   "prototypeId": "proto-wood-bough-lever",
+   "name": "Bough Lever",
+   "element": "Wood",
+   "category": "Direct",
+   "motion": "bound",
+   "duration": 2.05,
+   "preparation": 0.08,
+   "release": 0.26,
+   "contact": 0.56,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Bough cants up",
+    "Fork sweeps with the body",
+    "Bough cracks through roots",
+    "Twig wake follows home"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.61,
+    0.75,
+    0.28
+   ],
+   "edge": [
+    0.2,
+    0.12,
+    0.05,
+    0.57
+   ],
+   "core": [
+    0.96,
+    0.81,
+    0.37,
+    0.67
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/BoughLever/bough-lever-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_wood-bough-lever.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_wood-bough-lever-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-bough-lever-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/wood-bough-lever.prefab",
+   "artSource": "tools/artwork/sources/bough-lever"
+  },
+  {
+   "productionId": "wood-woven-bark",
+   "prototypeId": "proto-wood-woven-bark",
+   "name": "Woven Bark",
+   "element": "Wood",
+   "category": "Shield",
+   "motion": "anchored",
+   "duration": 1.91,
+   "preparation": 0.12,
+   "release": 0.4,
+   "contact": 0.7,
+   "recovery": 0.86,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Wicker slats fan out",
+    "Bark slats weave upright",
+    "Two bark wings hold",
+    "Wicker curls and falls"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.61,
+    0.75,
+    0.28
+   ],
+   "edge": [
+    0.2,
+    0.12,
+    0.05,
+    0.57
+   ],
+   "core": [
+    0.96,
+    0.81,
+    0.37,
+    0.67
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/WovenBark/woven-bark-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_wood-woven-bark.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_wood-woven-bark-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-woven-bark-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/wood-woven-bark.prefab",
+   "artSource": "tools/artwork/sources/woven-bark"
+  },
+  {
+   "productionId": "metal-rivet-cast",
+   "prototypeId": "proto-metal-rivet-cast",
+   "name": "Rivet Cast",
+   "element": "Metal",
+   "category": "Ranged",
+   "motion": "brace",
+   "duration": 1.67,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Head clamps square",
+    "Rivet skips toe-first",
+    "Steel head rings",
+    "Offset sparks cool"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.65,
+    0.73,
+    0.83
+   ],
+   "edge": [
+    0.13,
+    0.19,
+    0.23,
+    0.58
+   ],
+   "core": [
+    0.98,
+    0.83,
+    0.53,
+    0.66
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/RivetCast/rivet-cast-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_metal-rivet-cast.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_metal-rivet-cast-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-rivet-cast-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/metal-rivet-cast.prefab",
+   "artSource": "tools/artwork/sources/rivet-cast"
+  },
+  {
+   "productionId": "metal-anneal-crack",
+   "prototypeId": "proto-metal-anneal-crack",
+   "name": "Anneal Crack",
+   "element": "Metal",
+   "category": "Debuff",
+   "motion": "lean",
+   "duration": 1.91,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Copper edge blushes",
+    "Hot fracture walks",
+    "Fracture cools in layers",
+    "Flakes shed in one direction"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.65,
+    0.73,
+    0.83
+   ],
+   "edge": [
+    0.13,
+    0.19,
+    0.23,
+    0.58
+   ],
+   "core": [
+    0.98,
+    0.83,
+    0.53,
+    0.66
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/AnnealCrack/anneal-crack-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_metal-anneal-crack.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_metal-anneal-crack-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-anneal-crack-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/metal-anneal-crack.prefab",
+   "artSource": "tools/artwork/sources/anneal-crack"
+  },
+  {
+   "productionId": "metal-plate-latch",
+   "prototypeId": "proto-metal-plate-latch",
+   "name": "Plate Latch",
+   "element": "Metal",
+   "category": "Shield",
+   "motion": "anchored",
+   "duration": 1.87,
+   "preparation": 0.12,
+   "release": 0.4,
+   "contact": 0.7,
+   "recovery": 0.86,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Iron tabs swing upright",
+    "Latch bars meet",
+    "Two leaves hold open",
+    "Bar retracts with chips"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.65,
+    0.73,
+    0.83
+   ],
+   "edge": [
+    0.13,
+    0.19,
+    0.23,
+    0.58
+   ],
+   "core": [
+    0.98,
+    0.83,
+    0.53,
+    0.66
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/PlateLatch/plate-latch-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_metal-plate-latch.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_metal-plate-latch-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-plate-latch-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/metal-plate-latch.prefab",
+   "artSource": "tools/artwork/sources/plate-latch"
+  },
+  {
+   "productionId": "glass-sliver-step",
+   "prototypeId": "proto-glass-sliver-step",
+   "name": "Sliver Step",
+   "element": "Glass",
+   "category": "Direct",
+   "motion": "zigzag",
+   "duration": 1.88,
+   "preparation": 0.08,
+   "release": 0.26,
+   "contact": 0.56,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Chevron facets lean",
+    "Glass skirt trails the dash",
+    "Thin corner scores once",
+    "Glass corner folds away"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.53,
+    0.83,
+    0.75
+   ],
+   "edge": [
+    0.18,
+    0.12,
+    0.24,
+    0.55
+   ],
+   "core": [
+    0.95,
+    0.98,
+    0.89,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/SliverStep/sliver-step-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_glass-sliver-step.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_glass-sliver-step-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-sliver-step-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/glass-sliver-step.prefab",
+   "artSource": "tools/artwork/sources/sliver-step"
+  },
+  {
+   "productionId": "glass-hairline-trace",
+   "prototypeId": "proto-glass-hairline-trace",
+   "name": "Hairline Trace",
+   "element": "Glass",
+   "category": "Debuff",
+   "motion": "still",
+   "duration": 1.92,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "One flaw glints",
+    "Hairline runs across panes",
+    "Glass fault advances",
+    "The last split unthreads"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.53,
+    0.83,
+    0.75
+   ],
+   "edge": [
+    0.18,
+    0.12,
+    0.24,
+    0.55
+   ],
+   "core": [
+    0.95,
+    0.98,
+    0.89,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/HairlineTrace/hairline-trace-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_glass-hairline-trace.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_glass-hairline-trace-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-hairline-trace-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/glass-hairline-trace.prefab",
+   "artSource": "tools/artwork/sources/hairline-trace"
+  },
+  {
+   "productionId": "glass-mirror-petals",
+   "prototypeId": "proto-glass-mirror-petals",
+   "name": "Mirror Petals",
+   "element": "Glass",
+   "category": "Shield",
+   "motion": "anchored",
+   "duration": 1.84,
+   "preparation": 0.12,
+   "release": 0.4,
+   "contact": 0.7,
+   "recovery": 0.86,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Mirror blades part",
+    "Petals interleave",
+    "Three petals hold their angle",
+    "Broken petals turn outward"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.53,
+    0.83,
+    0.75
+   ],
+   "edge": [
+    0.18,
+    0.12,
+    0.24,
+    0.55
+   ],
+   "core": [
+    0.95,
+    0.98,
+    0.89,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/MirrorPetals/mirror-petals-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_glass-mirror-petals.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_glass-mirror-petals-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-mirror-petals-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/glass-mirror-petals.prefab",
+   "artSource": "tools/artwork/sources/mirror-petals"
+  },
+  {
+   "productionId": "crystal-lattice-spear",
+   "prototypeId": "proto-crystal-lattice-spear",
+   "name": "Lattice Spear",
+   "element": "Crystal",
+   "category": "Ranged",
+   "motion": "still",
+   "duration": 1.85,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Unequal prisms align",
+    "Prism spear cuts forward",
+    "Crystal point scatters",
+    "Crystal fringe descends"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.65,
+    0.52,
+    0.92
+   ],
+   "edge": [
+    0.17,
+    0.09,
+    0.3,
+    0.59
+   ],
+   "core": [
+    0.85,
+    0.96,
+    1,
+    0.69
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/LatticeSpear/lattice-spear-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_crystal-lattice-spear.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_crystal-lattice-spear-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-lattice-spear-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/crystal-lattice-spear.prefab",
+   "artSource": "tools/artwork/sources/lattice-spear"
+  },
+  {
+   "productionId": "crystal-cleavage-step",
+   "prototypeId": "proto-crystal-cleavage-step",
+   "name": "Cleavage Step",
+   "element": "Crystal",
+   "category": "Direct",
+   "motion": "glide",
+   "duration": 2.08,
+   "preparation": 0.08,
+   "release": 0.26,
+   "contact": 0.56,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Monolith leans into a fault",
+    "Tall edge rides the step",
+    "Fault breaks at the base",
+    "Facets glide outward"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.65,
+    0.52,
+    0.92
+   ],
+   "edge": [
+    0.17,
+    0.09,
+    0.3,
+    0.59
+   ],
+   "core": [
+    0.85,
+    0.96,
+    1,
+    0.69
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/CleavageStep/cleavage-step-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_crystal-cleavage-step.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_crystal-cleavage-step-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-cleavage-step-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/crystal-cleavage-step.prefab",
+   "artSource": "tools/artwork/sources/cleavage-step"
+  },
+  {
+   "productionId": "crystal-geode-shell",
+   "prototypeId": "proto-crystal-geode-shell",
+   "name": "Geode Shell",
+   "element": "Crystal",
+   "category": "Shield",
+   "motion": "anchored",
+   "duration": 1.98,
+   "preparation": 0.12,
+   "release": 0.4,
+   "contact": 0.7,
+   "recovery": 0.86,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Geode halves emerge",
+    "Shell closes around a gap",
+    "Clusters catch stray light",
+    "Crystal teeth drop"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.65,
+    0.52,
+    0.92
+   ],
+   "edge": [
+    0.17,
+    0.09,
+    0.3,
+    0.59
+   ],
+   "core": [
+    0.85,
+    0.96,
+    1,
+    0.69
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/GeodeShell/geode-shell-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_crystal-geode-shell.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_crystal-geode-shell-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-geode-shell-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/crystal-geode-shell.prefab",
+   "artSource": "tools/artwork/sources/geode-shell"
+  },
+  {
+   "productionId": "tech-servo-feint",
+   "prototypeId": "proto-tech-servo-feint",
+   "name": "Servo Feint",
+   "element": "Tech",
+   "category": "Direct",
+   "motion": "dash",
+   "duration": 1.85,
+   "preparation": 0.08,
+   "release": 0.26,
+   "contact": 0.56,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Servo arms preload",
+    "Linkages follow the lunge",
+    "Pivot snaps into place",
+    "Linkages release in sequence"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.22,
+    0.78,
+    0.9
+   ],
+   "edge": [
+    0.06,
+    0.15,
+    0.29,
+    0.55
+   ],
+   "core": [
+    0.68,
+    1,
+    0.85,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/ServoFeint/servo-feint-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_tech-servo-feint.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_tech-servo-feint-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-servo-feint-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/tech-servo-feint.prefab",
+   "artSource": "tools/artwork/sources/servo-feint"
+  },
+  {
+   "productionId": "tech-offset-scan",
+   "prototypeId": "proto-tech-offset-scan",
+   "name": "Offset Scan",
+   "element": "Tech",
+   "category": "Debuff",
+   "motion": "still",
+   "duration": 1.87,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Scanner brackets boot",
+    "Gapped scan sweeps",
+    "Offset segments cycle",
+    "Display blanks in strips"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.22,
+    0.78,
+    0.9
+   ],
+   "edge": [
+    0.06,
+    0.15,
+    0.29,
+    0.55
+   ],
+   "core": [
+    0.68,
+    1,
+    0.85,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/OffsetScan/offset-scan-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_tech-offset-scan.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_tech-offset-scan-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-offset-scan-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/tech-offset-scan.prefab",
+   "artSource": "tools/artwork/sources/offset-scan"
+  },
+  {
+   "productionId": "tech-partition-field",
+   "prototypeId": "proto-tech-partition-field",
+   "name": "Partition Field",
+   "element": "Tech",
+   "category": "Shield",
+   "motion": "anchored",
+   "duration": 1.84,
+   "preparation": 0.12,
+   "release": 0.4,
+   "contact": 0.7,
+   "recovery": 0.86,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Emitter pins unfold",
+    "Ceramic grid projects",
+    "Grid panels hold apart",
+    "Panel pixels drain"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.22,
+    0.78,
+    0.9
+   ],
+   "edge": [
+    0.06,
+    0.15,
+    0.29,
+    0.55
+   ],
+   "core": [
+    0.68,
+    1,
+    0.85,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/PartitionField/partition-field-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_tech-partition-field.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_tech-partition-field-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-partition-field-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/tech-partition-field.prefab",
+   "artSource": "tools/artwork/sources/partition-field"
   },
   {
    "productionId": "light-crownwake-roar",
@@ -5106,6 +6133,446 @@
    "artSource": "tools/artwork/sources/crownwake-roar",
    "divineFamilyId": "divine-starroar",
    "material": "crownwake"
+  },
+  {
+   "productionId": "wood-briar-tangle",
+   "prototypeId": "proto-wood-briar-tangle",
+   "name": "Briar Tangle",
+   "element": "Wood",
+   "category": "Debuff",
+   "motion": "lean",
+   "duration": 1.99,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Two shoot tips open",
+    "Thorn cinch reaches",
+    "Briar knot creeps",
+    "Thorns sink one by one"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.61,
+    0.75,
+    0.28
+   ],
+   "edge": [
+    0.2,
+    0.12,
+    0.05,
+    0.57
+   ],
+   "core": [
+    0.96,
+    0.81,
+    0.37,
+    0.67
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/BriarTangle/briar-tangle-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_wood-briar-tangle.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_wood-briar-tangle-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-briar-tangle-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/wood-briar-tangle.prefab",
+   "artSource": "tools/artwork/sources/briar-tangle"
+  },
+  {
+   "productionId": "metal-tempered-focus",
+   "prototypeId": "proto-metal-tempered-focus",
+   "name": "Tempered Focus",
+   "element": "Metal",
+   "category": "Buff",
+   "motion": "anchored",
+   "duration": 1.95,
+   "preparation": 0.12,
+   "release": 0.4,
+   "contact": 0.7,
+   "recovery": 0.86,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Anvil jaw tilts",
+    "Quenched edge locks",
+    "Quench seam breathes",
+    "Warm scale falls"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.65,
+    0.73,
+    0.83
+   ],
+   "edge": [
+    0.13,
+    0.19,
+    0.23,
+    0.58
+   ],
+   "core": [
+    0.98,
+    0.83,
+    0.53,
+    0.66
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/TemperedFocus/tempered-focus-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_metal-tempered-focus.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_metal-tempered-focus-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-tempered-focus-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/metal-tempered-focus.prefab",
+   "artSource": "tools/artwork/sources/tempered-focus"
+  },
+  {
+   "productionId": "glass-clear-facet",
+   "prototypeId": "proto-glass-clear-facet",
+   "name": "Clear Facet",
+   "element": "Glass",
+   "category": "Buff",
+   "motion": "anchored",
+   "duration": 1.9,
+   "preparation": 0.12,
+   "release": 0.4,
+   "contact": 0.7,
+   "recovery": 0.86,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Two angled faces catch light",
+    "Optical seam clears",
+    "Clear seam breathes",
+    "Reflections peel apart"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.53,
+    0.83,
+    0.75
+   ],
+   "edge": [
+    0.18,
+    0.12,
+    0.24,
+    0.55
+   ],
+   "core": [
+    0.95,
+    0.98,
+    0.89,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/ClearFacet/clear-facet-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_glass-clear-facet.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_glass-clear-facet-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-clear-facet-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/glass-clear-facet.prefab",
+   "artSource": "tools/artwork/sources/clear-facet"
+  },
+  {
+   "productionId": "crystal-fracture-mark",
+   "prototypeId": "proto-crystal-fracture-mark",
+   "name": "Fracture Mark",
+   "element": "Crystal",
+   "category": "Debuff",
+   "motion": "lean",
+   "duration": 1.9,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Fault line draws in quartz",
+    "Crystal splinters orbit inward",
+    "Rosette fracture holds",
+    "The fracture draws back"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.65,
+    0.52,
+    0.92
+   ],
+   "edge": [
+    0.17,
+    0.09,
+    0.3,
+    0.59
+   ],
+   "core": [
+    0.85,
+    0.96,
+    1,
+    0.69
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/FractureMark/fracture-mark-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_crystal-fracture-mark.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_crystal-fracture-mark-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-fracture-mark-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/crystal-fracture-mark.prefab",
+   "artSource": "tools/artwork/sources/fracture-mark"
+  },
+  {
+   "productionId": "tech-clock-sync",
+   "prototypeId": "proto-tech-clock-sync",
+   "name": "Clock Sync",
+   "element": "Tech",
+   "category": "Buff",
+   "motion": "anchored",
+   "duration": 1.91,
+   "preparation": 0.12,
+   "release": 0.4,
+   "contact": 0.7,
+   "recovery": 0.86,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Missing ticks fill in",
+    "Timing contacts align",
+    "One interval pulses",
+    "Timing traces blink out"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.22,
+    0.78,
+    0.9
+   ],
+   "edge": [
+    0.06,
+    0.15,
+    0.29,
+    0.55
+   ],
+   "core": [
+    0.68,
+    1,
+    0.85,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/ClockSync/clock-sync-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_tech-clock-sync.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_tech-clock-sync-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-clock-sync-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/tech-clock-sync.prefab",
+   "artSource": "tools/artwork/sources/clock-sync"
+  },
+  {
+   "productionId": "terra-bedrock-stance",
+   "prototypeId": "proto-terra-bedrock-stance",
+   "name": "Bedrock Stance",
+   "element": "Land",
+   "category": "Buff",
+   "motion": "anchored",
+   "duration": 1.98,
+   "preparation": 0.12,
+   "release": 0.4,
+   "contact": 0.7,
+   "recovery": 0.86,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Bedrock wedges rise",
+    "Three ledges settle",
+    "Open stone cradle holds",
+    "Anchors sink into grit"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.76,
+    0.53,
+    0.27
+   ],
+   "edge": [
+    0.25,
+    0.14,
+    0.05,
+    0.55
+   ],
+   "core": [
+    0.94,
+    0.88,
+    0.69,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/BedrockStance/bedrock-stance-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_terra-bedrock-stance.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_terra-bedrock-stance-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-bedrock-stance-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/terra-bedrock-stance.prefab",
+   "artSource": "tools/artwork/sources/bedrock-stance"
+  },
+  {
+   "productionId": "dragonic-scale-temper",
+   "prototypeId": "proto-dragonic-scale-temper",
+   "name": "Scale Temper",
+   "element": "Dragonic",
+   "category": "Buff",
+   "motion": "anchored",
+   "duration": 1.92,
+   "preparation": 0.12,
+   "release": 0.4,
+   "contact": 0.7,
+   "recovery": 0.86,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Two scale edges warm",
+    "Scale hooks flex in sequence",
+    "Overlapping spine plates glow",
+    "Brassy shavings shed"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.24,
+    0.67,
+    0.49
+   ],
+   "edge": [
+    0.09,
+    0.21,
+    0.16,
+    0.55
+   ],
+   "core": [
+    0.73,
+    0.38,
+    0.25,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/ScaleTemper/scale-temper-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dragonic-scale-temper.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dragonic-scale-temper-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-scale-temper-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/dragonic-scale-temper.prefab",
+   "artSource": "tools/artwork/sources/scale-temper"
+  },
+  {
+   "productionId": "mythic-storyweave",
+   "prototypeId": "proto-mythic-storyweave",
+   "name": "Storyweave",
+   "element": "Mythic",
+   "category": "Buff",
+   "motion": "anchored",
+   "duration": 2.02,
+   "preparation": 0.12,
+   "release": 0.4,
+   "contact": 0.7,
+   "recovery": 0.86,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Three filaments rise",
+    "An open knot forms",
+    "Opal thread follows breath",
+    "A last ribbon unspools"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.92,
+    0.69,
+    0.78
+   ],
+   "edge": [
+    0.17,
+    0.25,
+    0.28,
+    0.45
+   ],
+   "core": [
+    0.36,
+    0.8,
+    0.76,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/Storyweave/storyweave-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_mythic-storyweave.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_mythic-storyweave-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-storyweave-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/mythic-storyweave.prefab",
+   "artSource": "tools/artwork/sources/storyweave"
   }
  ]
 }

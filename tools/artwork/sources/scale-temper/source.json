@@ -1,0 +1,18 @@
+{
+  "skill": "Scale Temper",
+  "source_prototype": "proto-dragonic-scale-temper",
+  "production_id": "dragonic-scale-temper",
+  "generation": "Pending: supply atlas-source.png (4x4 transparent) and rune-source.png (1024 round rune) generated from these prompts.",
+  "frame_contract": [
+    "Row 1 frames 0-3 \"Two scale edges warm\": energy gathering around an open centre for the caster.",
+    "Row 2 frames 4-7 \"Scale hooks flex in sequence\": the activation forming around the caster.",
+    "Row 3 frames 8-11 \"Overlapping spine plates glow\": a compact looping indicator that sits above the caster (four loop frames).",
+    "Row 4 frames 12-15 \"Brassy shavings shed\": the indicator reacting to a hit, then fading out."
+  ],
+  "atlas_prompt": "Use case: stylized-concept. Asset type: production 16-frame VFX animation atlas for a 2D anime-fantasy monster RPG, BUFF Dragonic skill SCALE TEMPER. Square 2048x2048 PNG, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows, 16 centered equal 512px cells, read left to right top to bottom; no grid lines, text, letters, numbers or labels. Leave a 15% clear margin inside every cell; NO pixels crossing a cell edge. Original hand-painted crisp game illustration, palette: jade scales, bronze and restrained crimson; clean silhouettes and minimal glow. These are effects around the existing monster; never draw a replacement monster, character, face, scenery or ground. Choreography: Three uneven scale hooks flex and close at the flanks. Two warm edges hold and later shed their grained shavings. Row 1 frames 0-3 \"Two scale edges warm\": energy gathering around an open centre for the caster. Row 2 frames 4-7 \"Scale hooks flex in sequence\": the activation forming around the caster. Row 3 frames 8-11 \"Overlapping spine plates glow\": a compact looping indicator that sits above the caster (four loop frames). Row 4 frames 12-15 \"Brassy shavings shed\": the indicator reacting to a hit, then fading out. Same rendering and palette in all frames. Exact transparency outside the effects: no haze, fog, checkerboard or borders.",
+  "rune_prompt": "Use case: stylized-concept. Asset type: original circular skill rune icon for a polished anime-fantasy 2D monster RPG, SCALE TEMPER, a Dragonic Buff skill. Square PNG with genuine transparent alpha outside one round disk, circle diameter about 82% of canvas, narrow ornate aged-gold rim, solid enamel centre in jade scales, bronze and restrained crimson. Centre motif: the skill's signature, \"Overlapping spine plates glow\", as one bold readable silhouette at 64px. No creature, face, text, numbers, letters, watermark, square panel or checkerboard.",
+  "preparation": "python tools/artwork/pipeline-skill.py dragonic-scale-temper",
+  "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/ScaleTemper/scale-temper-atlas.png",
+  "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dragonic-scale-temper.png",
+  "small_icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dragonic-scale-temper-small.png"
+}

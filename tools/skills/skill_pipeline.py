@@ -33,7 +33,8 @@ ELEMENTS = {'Grass': ('Grass', 'grass'), 'Air': ('Air', 'air'), 'Electric': ('El
             'Ice': ('Ice', 'ice'), 'Water': ('Water', 'water'), 'Dark': ('Dark', 'dark'), 'Light': ('Light', 'light'),
             'Poison': ('Poison', 'poison'), 'Psychic': ('Psychic', 'psychic'),
             'Land': ('Land', 'terra'), 'Dragonic': ('Dragonic', 'dragonic'), 'Mythic': ('Mythic', 'mythic'),
-            'Glass': ('Glass', 'glass')}
+            'Wood': ('Wood', 'wood'), 'Metal': ('Metal', 'metal'), 'Glass': ('Glass', 'glass'),
+            'Crystal': ('Crystal', 'crystal'), 'Tech': ('Tech', 'tech')}
 
 # Contact particle palette per element: primary, dark edge (with alpha), light core (with alpha); art palette words.
 PALETTE = {
@@ -51,6 +52,10 @@ PALETTE = {
     'Dragonic': ((.24, .67, .49), (.09, .21, .16, .55), (.73, .38, .25, .6), 'jade scales, bronze and restrained crimson'),
     'Mythic': ((.92, .69, .78), (.17, .25, .28, .45), (.36, .80, .76, .6), 'opal, rose pink and teal woven constellations'),
     'Glass': ((.53, .83, .75), (.18, .12, .24, .55), (.95, .98, .89, .65), 'grey-green glass, ivory and muted purple edges'),
+    'Wood': ((.61, .75, .28), (.20, .12, .05, .57), (.96, .81, .37, .67), 'elm bark, fern greens and honey sap'),
+    'Metal': ((.65, .73, .83), (.13, .19, .23, .58), (.98, .83, .53, .66), 'cool steel, charcoal scale and brass wear lines'),
+    'Crystal': ((.65, .52, .92), (.17, .09, .30, .59), (.85, .96, 1, .69), 'purple crystal, turquoise facets and pearl-lit edges'),
+    'Tech': ((.22, .78, .90), (.06, .15, .29, .55), (.68, 1, .85, .65), 'navy circuit ceramic, mint traces and cobalt halftones'),
 }
 
 # Per-skill choreography: duration, motion preset and the four sprite-track names (frames 0-3, 4-7, 8-11, 12-15).
@@ -58,6 +63,34 @@ PALETTE = {
 SKILLS = {
     'proto-light-crownwake-roar': (2.05, 'crownwake', ('Mane crest gathers', 'Aurora roar travels', 'Crown breach opens', 'Mane threads settle')),
     'proto-glass-razor-refract': (1.9, 'refract', ('Asymmetric pane turns', 'Bent glass edge flies', 'Silver pane snaps', 'Two glass curls dissolve')),
+    # Native starter sets and the missing Land, Dragonic and Mythic buffs.
+    'proto-wood-acorn-knock': (1.78, 'flick', ('Sap cup winds tight', 'Acorn darts and tumbles', 'Seed shell pops', 'Two oak whorls settle')),
+    'proto-wood-bough-lever': (2.05, 'bound', ('Bough cants up', 'Fork sweeps with the body', 'Bough cracks through roots', 'Twig wake follows home')),
+    'proto-wood-sapwood-mend': (1.94, 'anchored', ('Amber seam beads', 'Sap bridges the split', 'Bark seam brightens', 'Sap ring lets go')),
+    'proto-wood-woven-bark': (1.91, 'anchored', ('Wicker slats fan out', 'Bark slats weave upright', 'Two bark wings hold', 'Wicker curls and falls')),
+    'proto-wood-briar-tangle': (1.99, 'lean', ('Two shoot tips open', 'Thorn cinch reaches', 'Briar knot creeps', 'Thorns sink one by one')),
+    'proto-metal-rivet-cast': (1.67, 'brace', ('Head clamps square', 'Rivet skips toe-first', 'Steel head rings', 'Offset sparks cool')),
+    'proto-metal-seam-wedge': (2.0, 'lunge', ('Steel wedge hooks', 'Wedge rides the shoulder', 'Off-centre seam splits', 'Plane retracts to the shoulder')),
+    'proto-metal-anneal-crack': (1.91, 'lean', ('Copper edge blushes', 'Hot fracture walks', 'Fracture cools in layers', 'Flakes shed in one direction')),
+    'proto-metal-plate-latch': (1.87, 'anchored', ('Iron tabs swing upright', 'Latch bars meet', 'Two leaves hold open', 'Bar retracts with chips')),
+    'proto-metal-tempered-focus': (1.95, 'anchored', ('Anvil jaw tilts', 'Quenched edge locks', 'Quench seam breathes', 'Warm scale falls')),
+    'proto-glass-sliver-step': (1.88, 'zigzag', ('Chevron facets lean', 'Glass skirt trails the dash', 'Thin corner scores once', 'Glass corner folds away')),
+    'proto-glass-hairline-trace': (1.92, 'still', ('One flaw glints', 'Hairline runs across panes', 'Glass fault advances', 'The last split unthreads')),
+    'proto-glass-mirror-petals': (1.84, 'anchored', ('Mirror blades part', 'Petals interleave', 'Three petals hold their angle', 'Broken petals turn outward')),
+    'proto-glass-clear-facet': (1.90, 'anchored', ('Two angled faces catch light', 'Optical seam clears', 'Clear seam breathes', 'Reflections peel apart')),
+    'proto-crystal-lattice-spear': (1.85, 'still', ('Unequal prisms align', 'Prism spear cuts forward', 'Crystal point scatters', 'Crystal fringe descends')),
+    'proto-crystal-cleavage-step': (2.08, 'glide', ('Monolith leans into a fault', 'Tall edge rides the step', 'Fault breaks at the base', 'Facets glide outward')),
+    'proto-crystal-facet-alignment': (1.82, 'anchored', ('Three prisms tilt', 'Facet slit opens', 'Unequal planes glint', 'Facet seam relaxes')),
+    'proto-crystal-geode-shell': (1.98, 'anchored', ('Geode halves emerge', 'Shell closes around a gap', 'Clusters catch stray light', 'Crystal teeth drop')),
+    'proto-crystal-fracture-mark': (1.9, 'lean', ('Fault line draws in quartz', 'Crystal splinters orbit inward', 'Rosette fracture holds', 'The fracture draws back')),
+    'proto-tech-pulse-jammer': (1.68, 'recoil', ('Circuit corners compress', 'Jammer pulse skips', 'Pulse breaks into traces', 'Traces discharge outward')),
+    'proto-tech-servo-feint': (1.85, 'dash', ('Servo arms preload', 'Linkages follow the lunge', 'Pivot snaps into place', 'Linkages release in sequence')),
+    'proto-tech-offset-scan': (1.87, 'still', ('Scanner brackets boot', 'Gapped scan sweeps', 'Offset segments cycle', 'Display blanks in strips')),
+    'proto-tech-partition-field': (1.84, 'anchored', ('Emitter pins unfold', 'Ceramic grid projects', 'Grid panels hold apart', 'Panel pixels drain')),
+    'proto-tech-clock-sync': (1.91, 'anchored', ('Missing ticks fill in', 'Timing contacts align', 'One interval pulses', 'Timing traces blink out')),
+    'proto-terra-bedrock-stance': (1.98, 'anchored', ('Bedrock wedges rise', 'Three ledges settle', 'Open stone cradle holds', 'Anchors sink into grit')),
+    'proto-dragonic-scale-temper': (1.92, 'anchored', ('Two scale edges warm', 'Scale hooks flex in sequence', 'Overlapping spine plates glow', 'Brassy shavings shed')),
+    'proto-mythic-storyweave': (2.02, 'anchored', ('Three filaments rise', 'An open knot forms', 'Opal thread follows breath', 'A last ribbon unspools')),
     # --- original wave-one plans
     'proto-land-bramblequake-stomp': (2.3, 'bound', ('Bramble roots coil', 'Heavy double bound', 'Foreleg slam and root burst', 'Roots sink back')),
     'proto-air-emberwake-gale': (2.2, 'hop', ('Cyclone spins up', 'Tight cyclone flight', 'Updraft eruption', 'Updraft disperses')),
@@ -202,7 +235,10 @@ def production_id(record):
 
 def production_rules(record):
     """The production definition: the lab rules, with the owner's documented exceptions."""
-    rules = dict(record)
+    rules = dict.fromkeys(('pierce', 'shieldPierce', 'lifesteal', 'critBonus', 'finisherThreshold', 'finisherBonus',
+                           'conditionTurns', 'exploitBonus', 'selfHeal', 'reflect', 'disrupt'), 0)
+    rules.update(dict.fromkeys(('breakShield', 'consumes', 'consumesPoison', 'cleanseSelf'), False))
+    rules.update(record)
     if record['id'] == 'proto-fire-cinder-brand':
         rules['applies'], rules['conditionTurns'] = 'None', 0   # 2026-11-14: plain Fire Ranged, no Burn (owner decision).
     return rules
@@ -305,11 +341,12 @@ def art_source(record, s):
         f'circle diameter about 82% of canvas, narrow ornate aged-gold rim, solid enamel centre in {words}. Centre motif: the skill\'s signature, '
         f'"{s["tracks"][2]}", as one bold readable silhouette at 64px. No creature, face, text, numbers, letters, watermark, square panel or checkerboard.')
     if s['element'] in ('Land', 'Dragonic', 'Mythic'):
-        detailed_brief = runpy.run_path(os.path.join(REPO, 'tools', 'artwork', 'pipeline_briefs.py'))['brief']
-        atlas_prompt = detailed_brief(s['productionId'], 'atlas', s)
-        rune_prompt = detailed_brief(s['productionId'], 'rune', s)
-        if delivery == 'Area':
-            lines.append('AREA delivery: one closing contact on the opposing active monster only.')
+        briefs = runpy.run_path(os.path.join(REPO, 'tools', 'artwork', 'pipeline_briefs.py'))
+        if s['productionId'] in briefs['DIRECTION']:
+            atlas_prompt = briefs['brief'](s['productionId'], 'atlas', s)
+            rune_prompt = briefs['brief'](s['productionId'], 'rune', s)
+            if delivery == 'Area':
+                lines.append('AREA delivery: one closing contact on the opposing active monster only.')
     if s.get('assetReuse'):
         generation = ('Reuse the existing Leaf Dart atlas, imported 16 sprite subassets, rune, small battle artwork and '
                       'serialized material bindings; do not generate or write any new image or sprite assets.')

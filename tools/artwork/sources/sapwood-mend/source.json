@@ -1,0 +1,18 @@
+{
+  "skill": "Sapwood Mend",
+  "source_prototype": "proto-wood-sapwood-mend",
+  "production_id": "wood-sapwood-mend",
+  "generation": "Pending: supply atlas-source.png (4x4 transparent) and rune-source.png (1024 round rune) generated from these prompts.",
+  "frame_contract": [
+    "Row 1 frames 0-3 \"Amber seam beads\": energy gathering around an open centre for the caster.",
+    "Row 2 frames 4-7 \"Sap bridges the split\": the activation forming around the caster.",
+    "Row 3 frames 8-11 \"Bark seam brightens\": a compact looping indicator that sits above the caster (four loop frames).",
+    "Row 4 frames 12-15 \"Sap ring lets go\": the indicator reacting to a hit, then fading out."
+  ],
+  "atlas_prompt": "Use case: stylized-concept. Asset type: production 16-frame VFX animation atlas for a 2D anime-fantasy monster RPG, BUFF Wood skill SAPWOOD MEND. Square 2048x2048 PNG, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows, 16 centered equal 512px cells, read left to right top to bottom; no grid lines, text, letters, numbers or labels. Leave a 15% clear margin inside every cell; NO pixels crossing a cell edge. Original hand-painted crisp game illustration, palette: elm bark, fern greens and honey sap; clean silhouettes and minimal glow. These are effects around the existing monster; never draw a replacement monster, character, face, scenery or ground. Choreography: Design (~2.0 s). The caster remains anchored while three short cut-bark strips rise from its existing ground socket, leaving its outline visible. Sap follows a single branching grain upward and closes one pale seam near the flank. Signature: a small golden sap bead crosses the seam and the bark grain brightens once at the accepted heal, rather than a shower of leaves or a water ring. Finish: an open wooden bracket follows the caster as Guard, recoils on qualifying hits and peels into curling dry fibres at authoritative expiry. No new terrain, invented limb, continuing heal pulse or opaque trunk around the monster. Row 1 frames 0-3 \"Amber seam beads\": energy gathering around an open centre for the caster. Row 2 frames 4-7 \"Sap bridges the split\": the activation forming around the caster. Row 3 frames 8-11 \"Bark seam brightens\": a compact looping indicator that sits above the caster (four loop frames). Row 4 frames 12-15 \"Sap ring lets go\": the indicator reacting to a hit, then fading out. Same rendering and palette in all frames. Exact transparency outside the effects: no haze, fog, checkerboard or borders.",
+  "rune_prompt": "Use case: stylized-concept. Asset type: original circular skill rune icon for a polished anime-fantasy 2D monster RPG, SAPWOOD MEND, a Wood Buff skill. Square PNG with genuine transparent alpha outside one round disk, circle diameter about 82% of canvas, narrow ornate aged-gold rim, solid enamel centre in elm bark, fern greens and honey sap. Centre motif: the skill's signature, \"Bark seam brightens\", as one bold readable silhouette at 64px. No creature, face, text, numbers, letters, watermark, square panel or checkerboard.",
+  "preparation": "python tools/artwork/pipeline-skill.py wood-sapwood-mend",
+  "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/SapwoodMend/sapwood-mend-atlas.png",
+  "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_wood-sapwood-mend.png",
+  "small_icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_wood-sapwood-mend-small.png"
+}

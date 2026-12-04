@@ -1,0 +1,18 @@
+{
+  "skill": "Facet Alignment",
+  "source_prototype": "proto-crystal-facet-alignment",
+  "production_id": "crystal-facet-alignment",
+  "generation": "Pending: supply atlas-source.png (4x4 transparent) and rune-source.png (1024 round rune) generated from these prompts.",
+  "frame_contract": [
+    "Row 1 frames 0-3 \"Three prisms tilt\": energy gathering around an open centre for the caster.",
+    "Row 2 frames 4-7 \"Facet slit opens\": the activation forming around the caster.",
+    "Row 3 frames 8-11 \"Unequal planes glint\": a compact looping indicator that sits above the caster (four loop frames).",
+    "Row 4 frames 12-15 \"Facet seam relaxes\": the indicator reacting to a hit, then fading out."
+  ],
+  "atlas_prompt": "Use case: stylized-concept. Asset type: production 16-frame VFX animation atlas for a 2D anime-fantasy monster RPG, BUFF Crystal skill FACET ALIGNMENT. Square 2048x2048 PNG, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows, 16 centered equal 512px cells, read left to right top to bottom; no grid lines, text, letters, numbers or labels. Leave a 15% clear margin inside every cell; NO pixels crossing a cell edge. Original hand-painted crisp game illustration, palette: purple crystal, turquoise facets and pearl-lit edges; clean silhouettes and minimal glow. These are effects around the existing monster; never draw a replacement monster, character, face, scenery or ground. Choreography: Design (~1.8 s). The caster stays anchored and draws three unequal translucent mineral planes above its brow; each turns around its own short axis instead of orbiting the body. Signature: their cut edges briefly line up into one thin amber-white slit, then separate into a sparse three-facet indicator over the caster. Activation grants Focus once. Finish: the planes remain attached to the status socket with a slow angular glint; each qualifying outgoing attack extinguishes one of two small glints, and authoritative expiry fractures the remaining edge into fine grit. No projectile, target movement, dazzling full-screen lens or persistent visual after expiry. Row 1 frames 0-3 \"Three prisms tilt\": energy gathering around an open centre for the caster. Row 2 frames 4-7 \"Facet slit opens\": the activation forming around the caster. Row 3 frames 8-11 \"Unequal planes glint\": a compact looping indicator that sits above the caster (four loop frames). Row 4 frames 12-15 \"Facet seam relaxes\": the indicator reacting to a hit, then fading out. Same rendering and palette in all frames. Exact transparency outside the effects: no haze, fog, checkerboard or borders.",
+  "rune_prompt": "Use case: stylized-concept. Asset type: original circular skill rune icon for a polished anime-fantasy 2D monster RPG, FACET ALIGNMENT, a Crystal Buff skill. Square PNG with genuine transparent alpha outside one round disk, circle diameter about 82% of canvas, narrow ornate aged-gold rim, solid enamel centre in purple crystal, turquoise facets and pearl-lit edges. Centre motif: the skill's signature, \"Unequal planes glint\", as one bold readable silhouette at 64px. No creature, face, text, numbers, letters, watermark, square panel or checkerboard.",
+  "preparation": "python tools/artwork/pipeline-skill.py crystal-facet-alignment",
+  "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/FacetAlignment/facet-alignment-atlas.png",
+  "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_crystal-facet-alignment.png",
+  "small_icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_crystal-facet-alignment-small.png"
+}

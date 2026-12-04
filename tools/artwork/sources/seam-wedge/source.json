@@ -1,0 +1,18 @@
+{
+  "skill": "Seam Wedge",
+  "source_prototype": "proto-metal-seam-wedge",
+  "production_id": "metal-seam-wedge",
+  "generation": "Pending: supply atlas-source.png (4x4 transparent) and rune-source.png (1024 round rune) generated from these prompts.",
+  "frame_contract": [
+    "Row 1 frames 0-3 \"Steel wedge hooks\": anticipation effects around an open centre for the caster.",
+    "Row 2 frames 4-7 \"Wedge rides the shoulder\": the travel or transformation effect leading RIGHT, never a detached bullet.",
+    "Row 3 frames 8-11 \"Off-centre seam splits\": contact at the target: a centred strike and directional scatter.",
+    "Row 4 frames 12-15 \"Plane retracts to the shoulder\": recovery effects dissolving behind the returning monster."
+  ],
+  "atlas_prompt": "Use case: stylized-concept. Asset type: production 16-frame VFX animation atlas for a 2D anime-fantasy monster RPG, DIRECT Metal skill SEAM WEDGE. Square 2048x2048 PNG, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows, 16 centered equal 512px cells, read left to right top to bottom; no grid lines, text, letters, numbers or labels. Leave a 15% clear margin inside every cell; NO pixels crossing a cell edge. Original hand-painted crisp game illustration, palette: cool steel, charcoal scale and brass wear lines; clean silhouettes and minimal glow. These are effects around the existing monster; never draw a replacement monster, character, face, scenery or ground. Choreography: Design (~2.05 s). A narrow split-steel seam forms along the leading shoulder while the visible caster braces. It lowers into a short diagonal drive along the authored depth lane; the seam opens like a mechanical wedge only as the shoulder reaches the target body. Signature: two offset steel lips separate around one dark central notch, then one short shower of low sparks marks a single contact. Finish: the lips slide shut, the caster retraces its grounded approach and the hot edge cools. Row 1 frames 0-3 \"Steel wedge hooks\": anticipation effects around an open centre for the caster. Row 2 frames 4-7 \"Wedge rides the shoulder\": the travel or transformation effect leading RIGHT, never a detached bullet. Row 3 frames 8-11 \"Off-centre seam splits\": contact at the target: a centred strike and directional scatter. Row 4 frames 12-15 \"Plane retracts to the shoulder\": recovery effects dissolving behind the returning monster. Same rendering and palette in all frames. Exact transparency outside the effects: no haze, fog, checkerboard or borders.",
+  "rune_prompt": "Use case: stylized-concept. Asset type: original circular skill rune icon for a polished anime-fantasy 2D monster RPG, SEAM WEDGE, a Metal Direct skill. Square PNG with genuine transparent alpha outside one round disk, circle diameter about 82% of canvas, narrow ornate aged-gold rim, solid enamel centre in cool steel, charcoal scale and brass wear lines. Centre motif: the skill's signature, \"Off-centre seam splits\", as one bold readable silhouette at 64px. No creature, face, text, numbers, letters, watermark, square panel or checkerboard.",
+  "preparation": "python tools/artwork/pipeline-skill.py metal-seam-wedge",
+  "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/SeamWedge/seam-wedge-atlas.png",
+  "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_metal-seam-wedge.png",
+  "small_icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_metal-seam-wedge-small.png"
+}

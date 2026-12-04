@@ -26,7 +26,7 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(sprite.name, Is.EqualTo("rune_" + (skill.Id == "grass-leafsplit-volley" ? "grass-leaf-dart" : skill.Id)));
                 count++;
             }
-            Assert.That(count, Is.EqualTo(107 + BattleSkills.All.Count(skill => skill.IsDivineSignature)),
+            Assert.That(count, Is.EqualTo(BattleSkills.All.Count(skill => skill.Readiness != SkillReadiness.ReadyForVisualProduction)),
                 "Every published combat skill has its authored rune or the configured shared art.");
         }
     }

@@ -27,7 +27,7 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void OriginalNinetyFourDefinitionsKeepTheirShapeAlongsideNewPreparations()
         {
-            Assert.That(_catalog.Count(p => !p.Skill.IsDivineSignature), Is.EqualTo(115));
+            Assert.That(_catalog.Count(p => !p.Skill.IsDivineSignature), Is.EqualTo(123));
             Assert.That(_catalog.Where(p => p.Skill.IsDivineSignature).Select(p => p.Skill.Id),
                 Does.Contain("proto-light-crownwake-roar"));
             var original = _catalog.Where(p => p.Record.wave < 4).ToArray();
@@ -85,19 +85,16 @@ namespace Aevareth.Tests.EditMode
             Assert.That(tested, Is.GreaterThanOrEqualTo(10), "The original wave-one mechanics have dedicated lab tests.");
         }
 
-        [Test] public void FiveIndividualElementsHaveFourDistinctStarterSetRolesInTheLab()
+        [Test] public void FiveIndividualElementsHaveAllFiveStarterSetRolesInTheLab()
         {
             var newDesigns = _catalog.Where(p => p.Record.wave == 5).ToArray();
             Assert.That(newDesigns, Has.Length.EqualTo(15));
-            Assert.That(newDesigns.Select(p => p.Readiness).Distinct(), Is.EqualTo(new[] { SkillReadiness.LogicOnly }));
-            var starterRoles = new[] { SkillKind.Ranged, SkillKind.Direct, SkillKind.Shield };
+            var starterRoles = Enum.GetValues(typeof(SkillKind)).Cast<SkillKind>();
             foreach (var element in new[] { MapElement.Wood, MapElement.Metal, MapElement.Glass, MapElement.Crystal, MapElement.Tech })
             {
                 var group = _catalog.Where(p => p.Skill.Element == element && !p.Skill.IsDivineSignature).ToArray();
-                var support = element == MapElement.Wood || element == MapElement.Crystal ? SkillKind.Buff : SkillKind.Debuff;
-                Assert.That(group.Select(p => p.Skill.Kind), Is.EquivalentTo(starterRoles.Append(support)), element.ToString());
+                Assert.That(group.Select(p => p.Skill.Kind), Is.EquivalentTo(starterRoles), element.ToString());
                 Assert.That(group.Single(p => p.Skill.UnlockLevel == 1).Skill.Kind, Is.EqualTo(SkillKind.Ranged));
-                Assert.That(group.All(p => BattleSkills.Find(p.Skill.Id.Substring(SkillPrototypeCatalog.IdPrefix.Length)) == null), Is.True);
             }
         }
 
@@ -118,13 +115,15 @@ namespace Aevareth.Tests.EditMode
             foreach (var prototype in prepared)
             {
                 string productionId = prototype.Skill.Id.Substring(SkillPrototypeCatalog.IdPrefix.Length);
-                bool builtCandidate = prototype.Skill.Element == MapElement.Glass;
-                Assert.That(prototype.Readiness, Is.EqualTo(builtCandidate ? SkillReadiness.ReadyForVisualProduction : SkillReadiness.LogicOnly));
+                bool builtCandidate = prototype.Skill.Element != MapElement.Hybrid;
+                Assert.That(prototype.Readiness, builtCandidate
+                    ? Is.EqualTo(SkillReadiness.ReadyForVisualProduction).Or.EqualTo(SkillReadiness.Tested)
+                    : Is.EqualTo(SkillReadiness.LogicOnly));
                 Assert.That(prototype.Record.animation, Does.StartWith("Design (~"));
                 Assert.That(prototype.Record.animation, Does.Contain("Signature:").And.Contain("Finish:"));
                 Assert.That(BattleSkillPipeline.Find(productionId), builtCandidate ? Is.Not.Null : Is.Null);
-                Assert.That(BattleSkills.Find(productionId), Is.Null);
-                Assert.That(BattleSkills.NativeLearnset(prototype.Skill.Element), Is.Empty);
+                Assert.That(BattleSkills.Find(productionId), Is.SameAs(BattleSkillPipeline.IsPromoted(productionId)
+                    ? BattleSkillPipeline.Find(productionId) : null));
                 var monster = Monster(prototype.Skill.Id, prototype.Skill.Element);
                 monster.SkillProgression = new[] { prototype.Skill.Id, productionId };
                 Assert.That(SkillLearning.Eligible(prototype.Skill, monster, 100, MonsterStats.For(monster, 100)), Is.False);

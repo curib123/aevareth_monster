@@ -18,14 +18,21 @@ internal static class Program
         var prepared = catalog.Where(p => p.Record.wave == 4).ToArray();
         string[] expected = { "proto-metal-seam-wedge", "proto-crystal-facet-alignment", "proto-wood-sapwood-mend",
             "proto-glass-razor-refract", "proto-hybrid-graft-draw", "proto-tech-pulse-jammer" };
-        Check(catalog.Count == 116 && catalog.Count(p => p.Record.wave < 4) == 94 && catalog.Count(p => p.Record.wave == 5) == 15,
-            "115 regular prototypes and one Divine signature design");
+        Check(catalog.Count == 124 && catalog.Count(p => p.Record.wave < 4) == 94 && catalog.Count(p => p.Record.wave == 5) == 15,
+            "the original records plus eight new regular roles");
         Check(catalog.Count(p => p.Record.wave == 1) == 75 && catalog.Count(p => p.Record.wave == 3) == 18, "existing wave sizes preserved");
         Check(prepared.Select(p => p.Skill.Id).SequenceEqual(expected), "exact six-element preparation scope");
         Check(prepared.Select(p => p.Skill.Element).Distinct().Count() == 6, "one preparation per missing element");
-        Check(BattleSkills.All.Count(s => !s.IsDivineSignature) == 107 && BattleSkillPipeline.All.Count(s => !s.IsDivineSignature) == 94 &&
-            BattleSkills.All.Count(s => !s.IsDivineSignature && BattleSkillPipeline.IsPromoted(s.Id)) == 93,
+        var starterElements = new[] { MapElement.Wood, MapElement.Metal, MapElement.Glass, MapElement.Crystal, MapElement.Tech };
+        var newPrototypes = catalog.Where(p => p.Record.wave == 7 || p.Record.wave is 4 or 5 && starterElements.Contains(p.Skill.Element)).ToArray();
+        var newProductionIds = newPrototypes.Select(p => BattleSkillPipeline.All.Single(skill =>
+            BattleSkillPipeline.PrototypeIdOf(skill.Id) == p.Record.id).Id).ToArray();
+        Check(newProductionIds.Length == 28 && BattleSkillPipeline.All.Count(s => !s.IsDivineSignature) == 121 &&
+            BattleSkills.All.Count(s => !s.IsDivineSignature && !newProductionIds.Contains(s.Id)) == 107,
             "the regular catalog and production boundary remain intact");
+        foreach (var element in starterElements)
+            Check(newPrototypes.Where(p => p.Skill.Element == element).Select(p => p.Skill.Kind).OrderBy(k => k)
+                .SequenceEqual(Enum.GetValues<SkillKind>().OrderBy(k => k)), element + " has all five roles");
         var crownwake = catalog.Single(p => p.Skill.IsDivineSignature).Skill;
         Check(crownwake.DivineFamilyId == "divine-starroar" && crownwake.MaxUses == 2 &&
             crownwake.Effects.ShieldPiercePercent == 25 && crownwake.Effects.LifestealPercent == 25,
@@ -35,16 +42,18 @@ internal static class Program
         foreach (var prototype in prepared)
         {
             string productionId = prototype.Skill.Id.Substring(SkillPrototypeCatalog.IdPrefix.Length);
-            bool builtCandidate = prototype.Skill.Element == MapElement.Glass;
-            Check(prototype.Readiness == (builtCandidate ? SkillReadiness.ReadyForVisualProduction : SkillReadiness.LogicOnly),
+            bool builtCandidate = prototype.Skill.Element != MapElement.Hybrid;
+            bool promoted = BattleSkillPipeline.IsPromoted(productionId);
+            Check(builtCandidate ? prototype.Readiness is SkillReadiness.ReadyForVisualProduction or SkillReadiness.Tested
+                    : prototype.Readiness == SkillReadiness.LogicOnly,
                 prototype.Skill.Id + " has the expected candidate readiness");
             Check(prototype.Record.animation.StartsWith("Design (~", StringComparison.Ordinal) &&
                 prototype.Record.animation.Contains("Signature:") && prototype.Record.animation.Contains("Finish:"), "explicit original movement design");
             Check(prototype.Record.sfx.Contains("Five original phases"), "original audio brief");
-            Check(BattleSkills.Find(prototype.Skill.Id) == null && BattleSkills.Find(productionId) == null &&
-                (BattleSkillPipeline.Find(productionId) != null) == builtCandidate && !BattleSkillPipeline.IsPromoted(productionId),
-                "prototype and candidate stay out of the playable roster");
-            Check(BattleSkills.NativeLearnset(prototype.Skill.Element).Count == 0, "preparation does not masquerade as a shipped native arsenal");
+            Check(BattleSkills.Find(prototype.Skill.Id) == null && (BattleSkills.Find(productionId) != null) == promoted &&
+                (BattleSkillPipeline.Find(productionId) != null) == builtCandidate, "only the promoted production identity is playable");
+            Check(BattleSkills.NativeLearnset(prototype.Skill.Element).Any(s => s.Id == productionId) == promoted,
+                "only the registered production move contributes to the native arsenal");
             var hero = Monster("lab-hero", prototype.Skill.Element); var enemy = Monster("lab-enemy", MapElement.Grass);
             hero.SkillProgression = new[] { prototype.Skill.Id, productionId };
             var stats = new MonsterStats(1000, 100, 0, 0);
@@ -63,6 +72,7 @@ internal static class Program
             ThrowsArgument(() => BattleState.RestoreSnapshot(battle.CaptureSnapshot(), hero, enemy, stats),
                 "prototype state cannot resume as a production save");
 
+            if (promoted) continue;
             foreach (string folder in new[] { "Data/Adventure/Monsters", "Resources" })
             {
                 string directory = Path.Combine(Application.dataPath, "_Aevareth_Monster_Realm", folder);
@@ -82,7 +92,7 @@ internal static class Program
         Check((tech.PowerPercent, tech.Effects.DisruptUses, tech.MaxUses, tech.UnlockLevel) == (75, 1, 20, 1), "Tech disruption bounds");
         ResolvedSignatures(metal, crystal, wood, glass, hybrid, tech);
         ParserRejections(Path.Combine(Application.dataPath, SkillPrototypeCatalog.RelativePath));
-        Console.WriteLine("PASS skill preparation: " + _checks + " assertions; 116 parsed records, " + BattleSkills.All.Count + " published skills.");
+        Console.WriteLine("PASS skill preparation: " + _checks + " assertions; " + catalog.Count + " parsed records, " + BattleSkills.All.Count + " published skills.");
         Console.WriteLine("Actual prototype parser and combat sources compiled with data adapters; Unity EditMode, asset import, audiovisual output and Android were not run.");
     }
 
