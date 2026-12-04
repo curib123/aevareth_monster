@@ -44,7 +44,7 @@ def track_windows(s):
         if s['motion'] == 'falling':
             return [(.04, r, 4), (r, c, 8), (c, v, 1)]
         if s['motion'] in ('ground-crown', 'mirror-bloom'):
-            return [(.02, r, 4), (r, c, 4), (v, .98, 4)]
+            return [(.03, r, 4), (r, c, 4), (v, .98, 4)]
         if s['productionId'] == 'metal-ferric-salvo':
             return [(.02, r, 4), (r, c, 4), (c, v, s['hits'])]
         return [(.02, r, 4), (r, c, 4), (c, .76, 4), (.76, .98, 4)]
