@@ -103,10 +103,12 @@ namespace Aevareth.UI
             float taper = Mathf.SmoothStep(0f, 1f, Mathf.Min(progress, 1f - progress) * 5.2f);
             float width = radius * Style.BandWidth * (bank > 0 ? 1f : .73f);
             width *= (.67f + .33f * taper) * (1f + .15f * wave + .29f * impact) * (1f - .31f * _exit);
-            float localAlpha = opacity * taper * (.78f + .15f * depth);
+            float flash = _softFlash ? .35f : 1f;
+            float localAlpha = opacity * taper * (.78f + .15f * depth + .22f * impact * flash);
             float artAngle = angle - phase + .10f * Style.Wave * depth;
             var uvDirection = new Vector2(Mathf.Cos(artAngle), Mathf.Sin(artAngle));
-            var tint = Color.Lerp(color, Style.Highlight, (.17f * impact + .11f * _reflection) * (_softFlash ? .42f : 1f));
+            float rebound = _reflection * Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((1f + side * _impactSide) * .5f));
+            var tint = Color.Lerp(color, Style.Highlight, (.27f * impact + .28f * rebound) * flash);
 
             AddVertex(mesh, point - across * width, uvDirection, 0f, tint, 0f);
             AddVertex(mesh, point - across * width * .54f, uvDirection, .26f, tint, localAlpha);
@@ -139,10 +141,12 @@ namespace Aevareth.UI
 
                 float bob = Mathf.Sin(phase * 2f + i * 1.74f);
                 float impact = ImpactAt(side);
-                float spread = 1f + .18f * impact + .29f * _exit;
-                float y = -depth * _radius.y * .88f + _radius.y * (.39f * bob + (seed % 1f - .5f) * .32f);
-                var center = _center + new Vector2(side * _radius.x * spread, y - _radius.y * _exit * .27f);
-                center.x += _impactSide * _reflection * _radius.x * .28f * impact;
+                float drift = _exit * (.64f + .36f * Mathf.Abs(side));
+                float spread = 1f + .25f * impact + Style.ExitDrift.x * drift;
+                float y = -depth * _radius.y * .88f + _radius.y *
+                    (.39f * bob + (seed % 1f - .5f) * .32f + Style.ExitDrift.y * drift);
+                var center = _center + new Vector2(side * _radius.x * spread, y);
+                center.x += _impactSide * _reflection * _radius.x * .42f * impact;
                 float size = Mathf.Clamp(_radius.x * (.027f + (i % 3) * .008f), 2f, 12f) * (1f + .68f * impact);
                 Vector2 uv = Vector2.one * .5f + new Vector2(Mathf.Cos(seed * Turn), Mathf.Sin(seed * Turn)) *
                     Mathf.Lerp(Style.UvRadii.x, Style.UvRadii.y, .67f);

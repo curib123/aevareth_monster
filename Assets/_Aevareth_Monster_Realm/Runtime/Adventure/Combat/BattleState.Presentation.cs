@@ -22,6 +22,7 @@ namespace Aevareth.Adventure
         }
         private StatusFrame _playerStatusAfterPlayerAction, _enemyStatusAfterPlayerAction;
         public StatusFrame StatusAfterPlayerAction(bool enemy)=>enemy?_enemyStatusAfterPlayerAction:_playerStatusAfterPlayerAction;
+        internal string GetSupportSkillId(bool enemy) => (enemy ? _enemy : _player).SupportSkillId;
         private static StatusFrame CaptureStatusFrame(Fighter fighter)=>new StatusFrame(fighter.StatusHits,fighter.StatusTurns,
             fighter.Shield,fighter.ShieldHits,fighter.ShieldTurns,fighter.Condition,fighter.ConditionTurns,fighter.ConditionHits);
     }

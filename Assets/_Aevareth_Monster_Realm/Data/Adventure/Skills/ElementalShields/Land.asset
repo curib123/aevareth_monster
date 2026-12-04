@@ -22,9 +22,10 @@ MonoBehaviour:
   Tilt: 0.18
   Opacity: 0.9
   Wave: 0.12
-  GatherSeconds: 0.36
-  ExpireSeconds: 0.35
-  Particles: 8
-  Recoil: 0.16
+  GatherSeconds: 0.43
+  ExpireSeconds: 0.45
+  ExitDrift: {x: 0.3, y: -0.68}
+  Particles: 10
+  Recoil: 0.64
   SpinDirection: 1
   UvRadii: {x: 0.33, y: 0.49}

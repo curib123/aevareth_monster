@@ -7,10 +7,11 @@ Supply, in tools/artwork/sources/<slug>/ (the folder whose source.json holds the
   rune-source.png    a round rune on a transparent square
 The script writes the 2048 x 2048 atlas and both rune sizes at the spec's paths (the same cleanup, edge-colour bleed
 and premultiplied resampling every produced skill uses), then validates the 16 cells. See docs/skill-production-pipeline.md.
+For an elemental Shield, --legacy-atlas exports the archived atlas to Builds without changing the game assets.
 """
+import argparse
 import importlib.util
 import json
-import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -18,13 +19,20 @@ REPO = HERE.parent.parent
 SPECS = REPO / 'Assets/_Aevareth_Monster_Realm/Data/Adventure/Skills/Pipeline/skill-production-specs.json'
 
 
-def main(skill_id):
+def main(skill_id, legacy_atlas=False):
     specs = {s['productionId']: s for s in json.loads(SPECS.read_text(encoding='utf-8'))['skills']}
     if skill_id not in specs:
         raise SystemExit('Unknown pipeline skill ' + skill_id)
     s = specs[skill_id]
+    modern_shield = s['category'] == 'Shield' and (REPO / 'Assets/_Aevareth_Monster_Realm/Data/Adventure/Skills/ElementalShields'
+                                                  / (s['element'] + '.asset')).is_file()
+    if legacy_atlas and not modern_shield:
+        raise SystemExit('--legacy-atlas applies only to migrated elemental Shields.')
+    if modern_shield and not legacy_atlas:
+        raise SystemExit('This Shield uses an elemental master. Use --legacy-atlas to export the historical atlas outside Assets.')
     sources = REPO / s['artSource']
-    for name in ('atlas-source.png', 'rune-source.png'):
+    required = ('atlas-source.png',) if legacy_atlas else ('atlas-source.png', 'rune-source.png')
+    for name in required:
         if not (sources / name).exists():
             raise SystemExit('Supply ' + str(sources / name) + ' (prompts: ' + str(sources / 'source.json') + ')')
     module = importlib.util.spec_from_file_location('skill_art', HERE / 'moonclaw-rend.py')
@@ -35,10 +43,13 @@ def main(skill_id):
     art.RUNE_SOURCE = str(sources / 'rune-source.png')
     art.FINAL_FRAME_ALPHA_GAIN = s.get('finalFrameAlphaGain', 1.0)
     art.ATLAS, art.ICON, art.ICON_SMALL = (str(REPO / s[key]) for key in ('atlas', 'icon', 'smallIcon'))
-    for path in (art.ATLAS, art.ICON):
-        Path(path).parent.mkdir(parents=True, exist_ok=True)
+    if legacy_atlas:
+        art.ATLAS = str(REPO / 'Builds/LegacyShieldArt' / skill_id / Path(art.ATLAS).name)
+    Path(art.ATLAS).parent.mkdir(parents=True, exist_ok=True)
     art.build_atlas()
-    art.build_icons()
+    if not legacy_atlas:
+        Path(art.ICON).parent.mkdir(parents=True, exist_ok=True)
+        art.build_icons()
     import numpy as np
     from PIL import Image
     alpha = np.asarray(Image.open(art.ATLAS))[..., 3]
@@ -49,10 +60,13 @@ def main(skill_id):
         cell = alpha[y:y + 512, x:x + 512]
         assert max(cell[0].max(), cell[-1].max(), cell[:, 0].max(), cell[:, -1].max()) <= 8, f'frame {frame} touches its cell edge'
         assert (cell > 100).sum() > 100, f'frame {frame} is empty'
-    print('Validated sixteen transparent ' + s['name'] + ' frames and two rune sizes.')
+    print('Validated sixteen transparent ' + s['name'] + ' frames'
+          + (f' at {art.ATLAS}.' if legacy_atlas else ' and two rune sizes.'))
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 2:
-        raise SystemExit(__doc__)
-    main(sys.argv[1])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('skill_id')
+    parser.add_argument('--legacy-atlas', action='store_true', help='Export the previous atlas for a migrated Shield outside Unity Assets.')
+    args = parser.parse_args()
+    main(args.skill_id, args.legacy_atlas)

@@ -199,6 +199,13 @@ namespace Aevareth.UI
                 }
                 _fighterItemSources.TryGetValue(FighterKey(battle, enemy), out string itemStyle);
                 BattleSkill source = itemStyle == null ? _sources[index] : null;
+                if (itemStyle == null && source == null && !playerPhase && slot <= (int)StatusKind.Focus)
+                {
+                    var savedSource = BattleSkills.Find(battle.GetSupportSkillId(enemy));
+                    if (savedSource != null && (slot == 0 ? savedSource.Kind == SkillKind.Shield :
+                        savedSource.Kind == SkillKind.Buff && (int)savedSource.Status == slot))
+                        _sources[index] = source = savedSource;
+                }
                 if (itemStyle == null && source == null && slot == (int)StatusKind.Poison && _catalog != null)
                 {
                     // Older checkpoints keep Poison counters without cast history; only an unambiguous source is safe.

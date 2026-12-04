@@ -305,9 +305,10 @@ namespace Aevareth.Tests.PlayMode
                 FindButton("BattleMoveButton" + slot).onClick.Invoke();
                 yield return WaitFor(() => player.IsPlaying && NativeField<Image>(player, "_caster") == caster, id + " opposing turn");
                 var status = screen.GetComponent<SkillStatusController>();
-                var shieldEnergy = verifyShieldBreak ? status.Find(false, StatusKind.None)?.Energy : null;
-                if (verifyShieldBreak) Assert.That(shieldEnergy, Is.Not.Null, "The cast must have a visible shield to break.");
-                float shieldPulse = shieldEnergy != null ? NativeField<float>(shieldEnergy, "_hitAt") : 0;
+                var shieldOrbit = verifyShieldBreak
+                    ? AssertElementalShieldLayers(status.Find(false, StatusKind.None), target, openingMove.Id)
+                    : null;
+                float shieldPulse = shieldOrbit != null ? NativeField<float>(shieldOrbit, "_hitAt") : 0;
                 int generation = NativeField<int>(player, "_generation");
                 bool contacted = false; int phase = 0;
                 var marks = new List<float> { prefab.ReleaseTime * .5f, Mathf.Lerp(prefab.ReleaseTime, prefab.ContactTime, .55f),
@@ -337,10 +338,10 @@ namespace Aevareth.Tests.PlayMode
                         if (name == "arrival")
                         {
                             Assert.That(player.HasImpacted, Is.False, id + " arrival must precede contact");
-                            if (shieldEnergy != null)
+                            if (shieldOrbit != null)
                             {
                                 Assert.That(status.Find(false, StatusKind.None), Is.Not.Null);
-                                Assert.That(NativeField<float>(shieldEnergy, "_hitAt"), Is.EqualTo(shieldPulse));
+                                Assert.That(NativeField<float>(shieldOrbit, "_hitAt"), Is.EqualTo(shieldPulse));
                             }
                         }
                         if (name == "contact")
@@ -358,10 +359,10 @@ namespace Aevareth.Tests.PlayMode
                                 Assert.That(ward.RemainingHits, Is.EqualTo(2));
                                 Assert.That(status.Find(false, StatusKind.None), Is.Null);
                             }
-                            if (shieldEnergy != null)
+                            if (shieldOrbit != null)
                             {
                                 Assert.That(status.Find(false, StatusKind.None), Is.Null, "The broken shield leaves the HUD at contact.");
-                                Assert.That(NativeField<float>(shieldEnergy, "_hitAt"), Is.GreaterThan(shieldPulse),
+                                Assert.That(NativeField<float>(shieldOrbit, "_hitAt"), Is.GreaterThan(shieldPulse),
                                     "Breaking a shield triggers its visible reaction at contact.");
                             }
                             if (playerCondition != null)

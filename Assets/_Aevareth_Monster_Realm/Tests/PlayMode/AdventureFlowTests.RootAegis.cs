@@ -21,7 +21,8 @@ namespace Aevareth.Tests.PlayMode
             int slot=Enumerable.Range(0,battle.Skills.Count).Single(i=>battle.Skills[i].Id=="grass-root-aegis");
             var shield = battle.Skills[slot];
             int hp=battle.PlayerHp,enemyHp=battle.EnemyHp,turn=battle.TurnNumber;
-            var caster=FindImage("Player Back Art").rectTransform;
+            var casterImage = FindImage("Player Back Art");
+            var caster = casterImage.rectTransform;
             Vector2 origin=caster.anchoredPosition; Vector3 scale=caster.localScale;
             var arena=NativeField<RectTransform>(cinematic,"_arena"); Vector2 cameraOrigin=arena.anchoredPosition;
             yield return Click(FindButton("BattleMoveButton"+slot)); yield return new WaitForSecondsRealtime(.6f);
@@ -38,7 +39,7 @@ namespace Aevareth.Tests.PlayMode
                 if(!string.IsNullOrEmpty(directory))CaptureSkillFrame(cinematic,directory,"root-aegis",phase.Item1);
             }
             var view=statuses.Find(false,StatusKind.None);
-            Assert.That(view, Is.Not.Null);
+            var orbit = AssertElementalShieldLayers(view, casterImage, shield.Id);
             Assert.That(view.RemainingHits, Is.EqualTo(shield.DurationHits));
             Assert.That(view.ShieldHp, Is.EqualTo(battle.PlayerMaxHp * shield.ShieldHpPercent / 100));
             yield return WaitForBattleAction();
@@ -50,7 +51,8 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(battle.PlayerHp,Is.EqualTo(hp)); Assert.That(battle.EnemyHp,Is.EqualTo(enemyHp));
             Assert.That(battle.LastEnemyShieldAbsorbed,Is.GreaterThan(0));
             yield return new WaitForSecondsRealtime(.8f);
-            Assert.That(view.Artwork.Loops[0].Image.enabled, Is.True);
+            Assert.That(CaptureRenderedGraphic(orbit.FrontRibbon).Triangles, Is.Not.Empty);
+            Assert.That(CaptureRenderedGraphic(orbit.RearRibbon).Triangles, Is.Not.Empty);
             Assert.That(battle.PlayerShieldHits, Is.EqualTo(remaining));
             if(!string.IsNullOrEmpty(directory))CaptureSkillFrame(cinematic,directory,"root-aegis","persistent");
             int grovebark = Enumerable.Range(0, battle.Skills.Count)
@@ -83,7 +85,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator RootAegisCanBreakFromShieldHpBeforeItsThreeHitCap()
+        public IEnumerator RootAegisCanBreakFromShieldHpBeforeItsHitCap()
         {
             yield return OpenAuthoredSkillBattle("barkskip","grass-root-aegis",15,0,false,null,"habitat-dawnfen");
             var screen=CurrentBattleScreen(); var battle=screen.State; var statuses=screen.GetComponent<SkillStatusController>();
@@ -104,7 +106,13 @@ namespace Aevareth.Tests.PlayMode
             var arena=NativeField<RectTransform>(SceneComponent<BattleCinematicPlayer>(),"_arena");
             var roots=arena.GetComponentsInChildren<SkillStatusPresentation>(true).Where(v=>v.SourceSkillId=="grass-root-aegis").ToArray();
             Assert.That(roots,Is.Not.Empty);
-            Assert.That(roots.All(v=>!v.gameObject.activeSelf && !v.Artwork.Voice.isPlaying),Is.True);
+            foreach (var view in roots)
+            {
+                Assert.That(view.gameObject.activeSelf, Is.False);
+                Assert.That(view.Aura, Is.Not.Null);
+                Assert.That(view.Aura.FrontRibbon.isActiveAndEnabled || view.Aura.RearRibbon.isActiveAndEnabled, Is.False);
+                Assert.That(view.Aura.Voice.isPlaying, Is.False);
+            }
         }
     }
 }

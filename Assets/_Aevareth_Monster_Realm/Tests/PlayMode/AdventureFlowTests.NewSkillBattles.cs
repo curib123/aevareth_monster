@@ -96,8 +96,8 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(ward.RemainingHits, Is.EqualTo(2));
             Assert.That(ward.ShieldHp, Is.EqualTo(shield));
             Assert.That(statuses.Find(true, StatusKind.None), Is.Null);
-            Assert.That(ward.Artwork, Is.Not.Null);
-            float beforeAbsorption = NativeField<float>(ward.Artwork, "_hitAt");
+            var orbit = AssertElementalShieldLayers(ward, FindImage("Player Back Art"), ClearvaultWard);
+            float beforeAbsorption = NativeField<float>(orbit, "_hitAt");
             yield return WaitForBattleAction();
             Assert.That(battle.GetSkillUses(slot), Is.EqualTo(2));
             Assert.That(battle.LastPlayerHits, Is.Zero);
@@ -108,7 +108,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(statuses.Find(false, StatusKind.None), Is.SameAs(ward));
             Assert.That(ward.RemainingHits, Is.EqualTo(1));
             Assert.That(ward.ShieldHp, Is.EqualTo(shield - battle.LastEnemyShieldAbsorbed));
-            Assert.That(NativeField<float>(ward.Artwork, "_hitAt"), Is.GreaterThan(beforeAbsorption));
+            Assert.That(NativeField<float>(orbit, "_hitAt"), Is.GreaterThan(beforeAbsorption));
 
             screen.Fight();
             yield return WaitForBattleAction();
@@ -119,7 +119,8 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(battle.PlayerShieldHits, Is.Zero);
             Assert.That(statuses.Find(false, StatusKind.None), Is.Null);
             yield return WaitFor(() => !ward.gameObject.activeSelf, "The last absorbed hit clears the pooled vault artwork.");
-            Assert.That(ward.Artwork.Voice.isPlaying, Is.False);
+            Assert.That(orbit.FrontRibbon.isActiveAndEnabled || orbit.RearRibbon.isActiveAndEnabled, Is.False);
+            Assert.That(orbit.Voice.isPlaying, Is.False);
             Assert.That(battle.GetSkillUses(slot), Is.EqualTo(2));
         }
 
@@ -200,9 +201,11 @@ namespace Aevareth.Tests.PlayMode
                 yield return WaitFor(() => player.IsPlaying && player.NormalizedTime >= forming, "The local formation should appear before contact.");
                 Assert.That(player.NormalizedTime, Is.LessThan(contact));
                 interruptedFormation = NativeField<BattleSkillPresentation>(player, "_active");
+                bool casterFormation = battle.Skills[slot].Kind == SkillKind.Shield;
                 Assert.That(interruptedFormation.AuthoredSequence.Sprites.Any(track => track.Image != null && track.Image.enabled &&
                     track.Image.color.a > .03f &&
-                    track.Anchor is SkillAuthoredSequence.Anchor.Target or SkillAuthoredSequence.Anchor.TargetGround), Is.True);
+                    (casterFormation ? track.Anchor == SkillAuthoredSequence.Anchor.Caster :
+                        track.Anchor is SkillAuthoredSequence.Anchor.Target or SkillAuthoredSequence.Anchor.TargetGround)), Is.True);
             }
             Assert.That(player.IsPlaying, Is.True);
             Assert.That(battle.TurnNumber, Is.EqualTo(turn)); Assert.That(battle.GetSkillUses(slot), Is.EqualTo(uses)); Assert.That(battle.EnemyHp, Is.EqualTo(hp));

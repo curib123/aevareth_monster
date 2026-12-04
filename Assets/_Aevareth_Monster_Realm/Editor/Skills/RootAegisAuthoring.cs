@@ -15,6 +15,8 @@ namespace Aevareth.Editor
         private const string Root="Assets/_Aevareth_Monster_Realm/";
         public const string Sheet=Root+"Art/VFX/RootAegis/root-aegis-atlas.png";
         public const string Prefab=Root+"Prefabs/Skills/"+Id+".prefab";
+        internal static bool HasElementalOrbit => AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(Prefab)
+            ?.GetComponentInChildren<SkillStatusPresentation>(true)?.Aura?.HasShieldOrbit == true;
         private static AudioClip Cue(string name)=>AssetDatabase.LoadAssetAtPath<AudioClip>(Root+"Audio/Skills/RootAegis/"+name+".wav")??throw new InvalidOperationException("Missing Root Aegis cue "+name);
 
         [MenuItem("Tools/Aevareth/Skills/Author Root Aegis Cinematic")]
@@ -23,6 +25,7 @@ namespace Aevareth.Editor
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes(); CommerceShellBuilder.Guard(allowScopedSession:true);
             var existing=AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(Prefab);
             if(existing==null || existing.SkillId!=Id)throw new InvalidOperationException("Missing Root Aegis prefab.");
+            if (HasElementalOrbit) { WaterShieldOrbitAuthoring.AuthorElement(MapElement.Grass); return; }
             if(existing.AuthoredSequence!=null) { Validate(existing); return; }
             var frames=ImportFrames(Sheet,"aegis");
             var material=CreateMaterial(Root+"Art/VFX/RootAegis/amber-wood.mat",Sheet,"Amber Wood");
@@ -76,6 +79,7 @@ namespace Aevareth.Editor
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
             CommerceShellBuilder.Guard(allowScopedSession:true);
+            RequireOriginalPresentation();
             string path=EditorUtility.OpenFilePanel("Choose the 16-frame Root Aegis PNG",string.Empty,"png");
             if(string.IsNullOrEmpty(path))return;
             byte[] bytes=File.ReadAllBytes(path);
@@ -101,6 +105,7 @@ namespace Aevareth.Editor
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
             CommerceShellBuilder.Guard(allowScopedSession:true);
+            RequireOriginalPresentation();
             var frames=ImportFrames(Sheet,"aegis");
             var root=PrefabUtility.LoadPrefabContents(Prefab);
             try
@@ -138,6 +143,12 @@ namespace Aevareth.Editor
             finally { PrefabUtility.UnloadPrefabContents(root); }
             AssetDatabase.SaveAssets();
             Validate(AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(Prefab));
+        }
+
+        private static void RequireOriginalPresentation()
+        {
+            if (HasElementalOrbit)
+                throw new InvalidOperationException("Root Aegis uses the authored Grass orbit. Use the elemental Shield authoring tool.");
         }
 
         private static void ConfigureCastShield(SkillAuthoredSequence score,Sprite[] frames)

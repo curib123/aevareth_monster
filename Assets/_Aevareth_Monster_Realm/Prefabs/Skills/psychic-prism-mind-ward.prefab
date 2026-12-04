@@ -16065,7 +16065,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 585594769, guid: bb9bdf262250a4a438684d47fc47b654, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -16270,7 +16270,6 @@ GameObject:
   - component: {fileID: 471751413821036563}
   - component: {fileID: 3206292022749074639}
   - component: {fileID: 4542267071206477799}
-  - component: {fileID: 166834860172037378}
   - component: {fileID: 1528639157576072192}
   m_Layer: 0
   m_Name: SkillStatusFallback(Clone)
@@ -16340,61 +16339,6 @@ MonoBehaviour:
   _artwork: {fileID: 0}
   _aura: {fileID: 3901879788446108689}
   _energy: {fileID: 0}
---- !u!114 &166834860172037378
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5221638058456853958}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae221df5781ab424e8697f02b8c1741b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.SkillPersistentArtwork
-  Loops:
-  - Image: {fileID: 8646904224307840712}
-    Frames:
-    - {fileID: 1026524245, guid: bb9bdf262250a4a438684d47fc47b654, type: 3}
-    - {fileID: 1787899495, guid: bb9bdf262250a4a438684d47fc47b654, type: 3}
-    - {fileID: 219556910, guid: bb9bdf262250a4a438684d47fc47b654, type: 3}
-    - {fileID: 2087732732, guid: bb9bdf262250a4a438684d47fc47b654, type: 3}
-    Position: {x: 0, y: 0}
-    Size: {x: 175, y: 225}
-    IdleScale: 1
-    IdleHeadOffsetX: 0
-    MinimumHits: 0
-    FramesPerSecond: 5
-    Phase: 0
-    Bob: 1
-    Sway: 0
-    Drift: {x: 0, y: 0}
-    CycleSeconds: 0.8
-    Opacity: 0.96
-    ScalePulse: 0.018
-    OpacityPulse: 0.07
-  Reaction: {fileID: 7903306171037952324}
-  ReactionFrames:
-  - {fileID: 585594769, guid: bb9bdf262250a4a438684d47fc47b654, type: 3}
-  - {fileID: -1188424743, guid: bb9bdf262250a4a438684d47fc47b654, type: 3}
-  - {fileID: 1564222626, guid: bb9bdf262250a4a438684d47fc47b654, type: 3}
-  - {fileID: 1615829110, guid: bb9bdf262250a4a438684d47fc47b654, type: 3}
-  HitFrameCount: 2
-  HideLoopDuringReaction: 0
-  ReactionTravel: {x: 9, y: 0}
-  ReactionOrigin: {x: 0, y: 0}
-  ExitTravel: {x: 0, y: -20}
-  ExitStartFrame: 2
-  ReactionDuration: 0.36
-  Voice: {fileID: 1528639157576072192}
-  HitCue: {fileID: 8300000, guid: 71a63e4c568b3504185c0d4aadab01f3, type: 3}
-  ExitCue: {fileID: 8300000, guid: 4df43391bafe15e4593f3dd3967b3076, type: 3}
-  Volume: 0.35
-  ReferenceHeight: 400
-  EffectScale: 0.65
-  FollowMonsterHead: 1
-  HeadGap: 12
-  TransparentTopMargin: 0.22
 --- !u!82 &1528639157576072192
 AudioSource:
   m_ObjectHideFlags: 0
@@ -26647,7 +26591,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1026524245, guid: bb9bdf262250a4a438684d47fc47b654, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

@@ -39,6 +39,9 @@ namespace Aevareth.Editor
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
             CommerceShellBuilder.Guard(allowScopedSession:true);
 
+            var indices = Enumerable.Range(0, SkillIds.Length)
+                .Where(index => SkillIds[index] != RootAegisAuthoring.Id || !RootAegisAuthoring.HasElementalOrbit).ToArray();
+            var names = string.Join(" and ", indices.Select(index => SkillIds[index]));
             var file=EditorUtility.OpenFilePanel(
                 "Choose Clean Minimal Round 1 skill atlas ZIP",string.Empty,"zip");
             if(string.IsNullOrEmpty(file))return;
@@ -48,8 +51,9 @@ namespace Aevareth.Editor
             using(var stream=File.OpenRead(file))
             using(var zip=new ZipArchive(stream,ZipArchiveMode.Read))
             {
-                foreach(string skillId in SkillIds)
+                foreach(int index in indices)
                 {
+                    string skillId = SkillIds[index];
                     var entries=zip.Entries.Where(entry=>
                         string.Equals(entry.Name,skillId+".png",
                             StringComparison.Ordinal)).ToArray();
@@ -74,7 +78,7 @@ namespace Aevareth.Editor
                     images.Add(skillId,bytes);
                 }
             }
-            for(int index=0;index<SkillIds.Length;index++)
+            foreach(int index in indices)
             {
                 var prefab=AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(
                     "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/"+
@@ -85,12 +89,10 @@ namespace Aevareth.Editor
                         "Missing existing skill prefab or atlas: "+SkillIds[index]);
             }
             if(!EditorUtility.DisplayDialog("Import clean skill animations?",
-                "Replace only Root Aegis and Thornbind " +
-                "artwork from the ZIP. The original Leaf Dart, Pressure Needle, " +
-                "Grove Focus, and Seed Lance reference sprites remain untouched. " +
+                "Replace the archived atlas artwork for " + names + " from the ZIP. " +
                 "Existing PNG meta GUIDs, prefab mechanics and normal saves are preserved.",
-                "Import two skills","Cancel"))return;
-            for(int index=0;index<SkillIds.Length;index++)
+                "Import skills","Cancel"))return;
+            foreach(int index in indices)
             {
                 string sheet=Sheets[index];
                 File.WriteAllBytes(sheet,images[SkillIds[index]]);
@@ -120,12 +122,9 @@ namespace Aevareth.Editor
                 importer.SaveAndReimport();
             }
             AssetDatabase.SaveAssets();
-            Debug.Log("AEVARETH_CLEAN_BATCH01_IMPORT: two existing sprite atlases replaced "+
-                "with clean 16-frame artwork; protected four original skills untouched.");
-            EditorUtility.DisplayDialog("Original Four Animations Imported",
-                "Root Aegis and Thornbind now use " +
-                "the clean redraws. Check their animations in the existing " +
-                "three-monster skill showcase and run the Unity native tests.",
+            Debug.Log("AEVARETH_CLEAN_BATCH01_IMPORT: archived sprite atlases refreshed for " + names);
+            EditorUtility.DisplayDialog("Original Atlases Imported",
+                names + " now use the supplied 16-frame atlas artwork.",
                 "OK");
         }
     }

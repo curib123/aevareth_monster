@@ -23,8 +23,9 @@ MonoBehaviour:
   Opacity: 0.9
   Wave: 0.61
   GatherSeconds: 0.36
-  ExpireSeconds: 0.35
-  Particles: 8
-  Recoil: 0.16
+  ExpireSeconds: 0.39
+  ExitDrift: {x: 0.52, y: -0.15}
+  Particles: 11
+  Recoil: 0.58
   SpinDirection: 1
   UvRadii: {x: 0.33, y: 0.49}

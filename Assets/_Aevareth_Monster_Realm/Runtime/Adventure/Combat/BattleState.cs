@@ -438,6 +438,7 @@ namespace Aevareth.Adventure
             if (skill.Kind == SkillKind.Shield)
             {
                 ClearEffects(caster);
+                caster.SupportSkillId = skill.Id;
                 caster.Shield = Saturate(Math.Max(1L, (long)caster.Stats.MaxHp * skill.ShieldHpPercent / 100));
                 caster.ShieldHits = skill.DurationHits;
                 caster.ShieldTurns = caster.ShieldHits > 0 ? 1 : duration;

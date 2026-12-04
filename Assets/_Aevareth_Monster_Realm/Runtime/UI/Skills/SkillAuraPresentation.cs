@@ -71,7 +71,11 @@ namespace Aevareth.UI
         public void SetCounter(int hits)
         {
             if (hits > _hits) _hitAt = float.NegativeInfinity;
-            if (HasShieldOrbit && _hits <= 0 && hits > 0) RestartShieldOrbit();
+            if (HasShieldOrbit && _hits <= 0 && hits > 0)
+            {
+                RestartShieldOrbit();
+                if (_layeredTarget != null) UpdateLayerOrder(FrontRibbon, RearRibbon);
+            }
             if (HasWaterBuff && _hits <= 0 && hits > 0) RestartWaterBuff();
             _hits = Mathf.Max(0, hits); _exiting = false;
             _shieldExitCueAt = float.PositiveInfinity;
