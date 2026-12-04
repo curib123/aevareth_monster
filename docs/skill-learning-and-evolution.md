@@ -10,7 +10,9 @@ Companions unlock skills at their authored learnset levels. New evolution thresh
 | Unlocked · Unequipped | Unlocked and available to learn into a slot |
 | Equipped | In one of the four slots |
 
-A skill becomes unlocked when the companion reaches its level. Unlocking is derived from the level and also recorded in the saved learned list, so a skill is never relocked or lost, including when it is replaced or skipped.
+A skill becomes unlocked when the companion reaches its level. Unlocking is derived from the level and also recorded in the saved learned list. Replacing a move or skipping its free choice preserves the unlock.
+
+Each companion's bonus moves are stored with their unlock levels. The authored family limit controls the size of a new roll. Later authored additions retain the saved bonus moves, even when all family milestones are full. If the family later learns one of those same moves, the earlier unlock applies to the companion and its library shows the move once.
 
 ## The first unlock opportunity is free
 

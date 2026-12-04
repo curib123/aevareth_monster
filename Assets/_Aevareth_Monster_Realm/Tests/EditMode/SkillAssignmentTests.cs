@@ -238,6 +238,45 @@ namespace Aevareth.Tests.EditMode
             Assert.That(afterCatalogUpdate.GetSkillUnlockLevel(_monster, bonus), Is.EqualTo(milestone));
         }
 
+        [Test] public void FullFamilyExpansionKeepsAnEquippedSavedInstanceMoveAndItsEarlierLevel()
+        {
+            const int level = 80;
+            var catalog = new[] { _monster };
+            File.WriteAllText(_path, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"skillSeed\":12345," +
+                "\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" + MonsterGrowth.ExperienceForLevel(level) + "}]," +
+                "\"inventory\":[{\"itemId\":\"" + ItemIds.LearnSkillItem + "\",\"count\":1}]}");
+            var session = new WorldSession(_path);
+            Assert.That(session.InitializeCompanionSkills(_monster.Id, catalog), Is.True, session.LastError);
+            var original = session.Progress.GetSkillProgression(_monster);
+            var bonus = original.First(skill => !_monster.SkillProgression.Contains(skill.Id));
+            int milestone = session.Progress.GetSkillUnlockLevel(_monster, bonus);
+            string equipped = session.Progress.GetEquippedSkills(_monster)[0].Id;
+            Assert.That(session.TryLearnSkill(_monster.Id, bonus.Id, 0, equipped, _monster.Id, catalog, "equip-frozen-move"), Is.True, session.LastError);
+
+            var free = Enumerable.Range(1, MonsterGrowth.MaxLevel / 5).Select(step => step * 5)
+                .Where(unlock => !_monster.SkillUnlockLevels.Contains(unlock)).ToArray();
+            var additions = BattleSkills.All.Where(skill => !original.Contains(skill)).Take(free.Length).ToArray();
+            var expanded = _monster.SkillProgression.Zip(_monster.SkillUnlockLevels, (id, unlock) => (id, unlock))
+                .Concat(additions.Zip(free, (skill, unlock) => (id: skill.Id, unlock))).OrderBy(entry => entry.unlock).ToArray();
+            Assert.That(expanded, Has.Length.EqualTo(SkillLearning.MaximumAutomaticSkills));
+            _monster.SkillProgression = expanded.Select(entry => entry.id).ToArray();
+            _monster.SkillUnlockLevels = expanded.Select(entry => entry.unlock).ToArray();
+
+            void CheckSavedMove()
+            {
+                var restored = new WorldSession(_path).Progress;
+                Assert.That(restored.GetSkillProgression(_monster).Count(skill => skill == bonus), Is.EqualTo(1));
+                Assert.That(restored.GetSkillUnlockLevel(_monster, bonus), Is.EqualTo(milestone));
+                Assert.That(restored.GetEquippedSkills(_monster)[0], Is.EqualTo(bonus));
+            }
+
+            CheckSavedMove();
+            int laterIndex = Array.IndexOf(_monster.SkillProgression, additions.Last().Id);
+            Assert.That(_monster.SkillUnlockLevels[laterIndex], Is.GreaterThan(level));
+            _monster.SkillProgression[laterIndex] = bonus.Id;
+            CheckSavedMove();
+        }
+
         [Test] public void SparseAndLegacySlotsRetainSavedDataButOnlyExposeUnlockedMoves()
         {
             var known = SkillLearning.Progression(_monster);
