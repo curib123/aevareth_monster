@@ -566,7 +566,7 @@
     "recovery"
    ],
    "persistent": false,
-   "conditionIndicator": false,
+   "conditionIndicator": true,
    "accent": [
     1,
     0.86,
@@ -835,7 +835,7 @@
     "recovery"
    ],
    "persistent": false,
-   "conditionIndicator": false,
+   "conditionIndicator": true,
    "accent": [
     1,
     0.52,

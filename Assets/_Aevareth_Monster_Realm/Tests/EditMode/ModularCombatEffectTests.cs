@@ -109,6 +109,62 @@ namespace Aevareth.Tests.EditMode
             Assert.That(finisher, Is.InRange(plain * 1.3, plain * 1.6));
         }
 
+        [TestCase("fire-flarecaster-salvo", "air-emberwake-gale", ElementalCondition.Burn, true)]
+        [TestCase("fire-flarecaster-salvo", "fire-pyreclaw-swipe", ElementalCondition.Burn, false)]
+        [TestCase("electric-chainspark-lash", "electric-voltstride-knee", ElementalCondition.Shock, true)]
+        public void PublishedComboSurvivesPartySwitchAndResolvesFromLegalLoadouts(
+            string setupId, string payoffId, ElementalCondition condition, bool consumes)
+        {
+            var setup = Production(setupId);
+            var payoff = Production(payoffId);
+            var families = ElementalLearnsetTests.LoadPublishedMonsters();
+            var lead = families.First(m => m.Element == setup.Element && SkillLearning.UnlockLevel(m, setup) > 0);
+            var reserve = families.First(m => m != lead && m.Element == payoff.Element && SkillLearning.UnlockLevel(m, payoff) > 0);
+            int leadLevel = SkillLearning.UnlockLevel(lead, setup);
+            int reserveLevel = SkillLearning.UnlockLevel(reserve, payoff);
+            var enemy = Monster("combo-target", MapElement.Grass);
+            var enemyMove = Production("grass-leaf-dart");
+            enemy.SkillProgression = new[] { enemyMove.Id };
+            var stats = new MonsterStats(1500, 100, 30, 0);
+            var battle = new BattleState(lead, enemy, false, 11, leadLevel, 50, playerStats: stats,
+                enemyStats: stats, equippedSkills: new[] { setup }, enemyEquipment: new[] { enemyMove });
+            battle.ConfigurePlayerParty(new[] {
+                new BattlePartyMember(lead, leadLevel, stats.MaxHp, stats, new[] { setup }),
+                new BattlePartyMember(reserve, reserveLevel, stats.MaxHp, stats, new[] { payoff })
+            });
+
+            Assert.That(battle.TryUseSkill(0), Is.True);
+            Assert.That(battle.LastPlayerHits, Is.EqualTo(3));
+            Assert.That(battle.GetPartySkillUses(0, 0), Is.EqualTo(setup.MaxUses - 1));
+            Assert.That(battle.EnemyCondition, Is.EqualTo(condition));
+            Assert.That(battle.EnemyConditionTurns, Is.EqualTo(2));
+            Assert.That(battle.TrySwitchPlayer(1), Is.True);
+            Assert.That(battle.EnemyConditionTurns, Is.EqualTo(1));
+            Assert.That(battle.TryUseSkill(0), Is.True);
+            Assert.That(battle.LastPlayerCombo, Is.True);
+            Assert.That(battle.GetPartySkillUses(1, 0), Is.EqualTo(payoff.MaxUses - 1));
+            if (condition == ElementalCondition.Burn)
+                Assert.That(battle.LastEnemyBurnDamage, Is.EqualTo(consumes ? 0 : stats.MaxHp / 20),
+                    "Only the consuming attack prevents the final scheduled Burn tick.");
+            Assert.That(battle.EnemyCondition, Is.EqualTo(ElementalCondition.None));
+        }
+
+        [TestCase("fire-flarecaster-salvo")]
+        [TestCase("electric-chainspark-lash")]
+        public void FullyAbsorbedSetupDoesNotApplyItsCondition(string setupId)
+        {
+            var shield = Production("grass-root-aegis");
+            var battle = BattleLab.Create(Monster("hero", MapElement.Grass), Monster("guard", MapElement.Grass),
+                11, 50, 50, new[] { Production("dark-abyssal-orb"), Production(setupId) }, new[] { shield },
+                EnemyStrategy.Guardian, playerStats: new MonsterStats(800, 40, 30, 0),
+                enemyStats: new MonsterStats(400, 5, 20, 0));
+            for (int turn = 0; turn < 8 && battle.EnemyShield == 0; turn++) Use(battle, 0);
+            Assert.That(battle.EnemyShield, Is.GreaterThan(0));
+            Assert.That(Use(battle, 1), Is.Zero);
+            Assert.That(battle.LastPlayerHits, Is.EqualTo(3));
+            Assert.That(battle.EnemyCondition, Is.EqualTo(ElementalCondition.None));
+        }
+
         [Test] public void LandRootedStrengthensDirectStrikesOnly()
         {
             var direct = Production("electric-lightning-dash");

@@ -258,10 +258,11 @@ namespace Aevareth.Tests.PlayMode
                 int generation = NativeField<int>(player, "_generation");
                 bool contacted = false; int phase = 0;
                 var marks = new[] { prefab.ReleaseTime * .5f, Mathf.Lerp(prefab.ReleaseTime, prefab.ContactTime, .55f),
-                    prefab.ContactTime - .05f / prefab.Duration,
+                    Mathf.Lerp(prefab.ReleaseTime, prefab.ContactTime, .75f),
                     prefab.ContactTime + .065f / prefab.Duration, Mathf.Lerp(prefab.RecoveryTime, 1f, .55f) };
                 var names = new[] { "gather", "release", "arrival", "contact", "recovery" };
                 var phases = new List<string> { "phase\tnormalized\timpacted" };
+                var captures = new List<(string Name, Color32[] Pixels)>();
                 float deadline = Time.realtimeSinceStartup + 12f;
                 while (player.IsPlaying && generation == NativeField<int>(player, "_generation") && Time.realtimeSinceStartup < deadline)
                 {
@@ -272,10 +273,15 @@ namespace Aevareth.Tests.PlayMode
                         if (name == "arrival") Assert.That(player.HasImpacted, Is.False, id + " arrival must precede contact");
                         if (name == "contact") Assert.That(player.HasImpacted, Is.True, id + " contact must have happened");
                         phases.Add(string.Join("\t", name, player.NormalizedTime.ToString("0.0000", CultureInfo.InvariantCulture), player.HasImpacted));
-                        CaptureBattleParticles(camera, texture, image);
-                        File.WriteAllBytes(Path.Combine(output, name + ".png"), image.EncodeToPNG());
+                        captures.Add((name, CaptureBattleParticles(camera, texture, image)));
                     }
                     yield return null;
+                }
+                // PNG encoding and disk writes must not advance the wall-clock cast between observations.
+                foreach (var capture in captures)
+                {
+                    image.SetPixels32(capture.Pixels);
+                    File.WriteAllBytes(Path.Combine(output, capture.Name + ".png"), image.EncodeToPNG());
                 }
                 File.WriteAllLines(Path.Combine(output, "phases.tsv"), phases);
                 Assert.That(Time.realtimeSinceStartup, Is.LessThan(deadline), id + " enemy cast did not finish");

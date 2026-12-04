@@ -1,0 +1,52 @@
+# Skill and combat audit
+
+## Playable catalog baseline
+
+The catalog at the start of this audit contained 107 regular skills across 13 of the 18 individual elements. The role counts come from the playable `BattleSkills.All` registry. Hybrid is a separate matchup category and is outside the 18 individual elements.
+
+| Element | Ranged | Direct | Buff | Shield | Debuff | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Grass | 5 | 3 | 1 | 1 | 1 | 11 |
+| Water | 3 | 2 | 1 | 1 | 1 | 8 |
+| Fire | 3 | 2 | 1 | 1 | 1 | 8 |
+| Air | 4 | 2 | 1 | 1 | 1 | 9 |
+| Electric | 4 | 3 | 1 | 1 | 1 | 10 |
+| Ice | 4 | 1 | 1 | 1 | 1 | 8 |
+| Poison | 3 | 2 | 1 | 1 | 1 | 8 |
+| Light | 3 | 1 | 1 | 1 | 1 | 7 |
+| Dark | 4 | 4 | 1 | 1 | 1 | 11 |
+| Psychic | 3 | 3 | 1 | 1 | 1 | 9 |
+| Land | 2 | 2 | 0 | 1 | 1 | 6 |
+| Wood | 0 | 0 | 0 | 0 | 0 | 0 |
+| Metal | 0 | 0 | 0 | 0 | 0 | 0 |
+| Glass | 0 | 0 | 0 | 0 | 0 | 0 |
+| Crystal | 0 | 0 | 0 | 0 | 0 | 0 |
+| Tech | 0 | 0 | 0 | 0 | 0 | 0 |
+| Dragonic | 2 | 2 | 0 | 1 | 1 | 6 |
+| Mythic | 2 | 2 | 0 | 1 | 1 | 6 |
+
+The project has 52 active Divine family definitions. Their currently authored progressions use regular skills. The [original visual audit](skill-animation-visual-audit.md) has per-skill camera and mixer observations for the 107-skill catalog. The [native skill preparation](native-skill-preparation.md) lists the initial prototypes and their release gates.
+
+## Reproducing the measurements
+
+Run the [headless skill study](../tools/tests/gameplay-domain/README.md#skill-catalog-measurements) to generate the current inventory, 19 defending matchups per skill at each of three fixture levels, and an SVG comparing first-cast damage with charge budgets. The first run recorded **6,099** matchup observations. The source runner calls `BattleState.TryUseSkill` for each cast with identical base stats across skills, and verifies that the cast spends one charge. It measures opening-turn output in a controlled fixture. It does not measure win rate, full encounters, conditioned payoff damage or native presentation. Existing [campaign and Origin build studies](gameplay-quality.md) provide the earlier battle samples.
+
+## Published Burn and Shock setups
+
+Flarecaster Salvo applies Burn and Chainspark Lash applies Shock on a surviving target after a damaging cast. The first completed round spends one of three rounds. A voluntary switch spends another, leaving one round for the payoff. Fully absorbed casts apply neither condition. Emberwake Gale and Voltstride Knee consume their conditions. Pyreclaw Swipe leaves Burn in place for its remaining tick. Both setup moves retain their original three hits, charge budgets, power, art and sound.
+
+In the level-50 Grass fixture, Flarecaster dealt 57 HP damage and 17 Burn damage on its first round. Cinder Brand dealt 39 HP and applied no condition. Chainspark dealt 67 HP and applied Shock. These are controlled first casts. Combo tests separately confirmed authored learnset eligibility, both sides of a voluntary switch and complete shield absorption.
+
+`Logs/SkillSystemAudit/combos-edit-2.xml` records 75 passing EditMode tests. `combos-play-4.xml` records four passing native camera tests, one per changed skill from each side. The earlier far-plane runs missed pre-contact observations because the camera fixture encoded and wrote images on the live cast clock. The final run records distinct late-flight and impact frames by deferring the writes. Its images and player-side native mixer captures are under `condition-camera-final/`.
+
+## Open verification and production work
+
+| Area | Open work |
+| --- | --- |
+| Regular catalogs and elemental identity | Finish native starter sets for uncovered elements, then fill role and progression gaps. Preserve established skills until any replacement is justified by measurements. |
+| Divine signatures | Bind each unique skill to its exact Divine family, then verify level, actual battle form, enemy use, saves and migration. Author and verify each signature's distinct presentation before release. |
+| Condition interactions | Measure setup, payoff, counters and turn/damage costs against ordinary attacks across full battles. Compare one effect slot with a bounded alternative in controlled scenarios. |
+| Training and loadouts | Remove unused requirement fields or enforce intentional requirements. Measure Tome costs and loadout experimentation against campaign income. Recheck the four-slot save and progression paths. |
+| Enemy tactics | Assess complementary loadouts and actual choices across trainer tiers, Guardian encounters and Origin, with stable seeds and player-observable inputs. |
+| Visual and audio quality | Verify new and changed skills from both sides and across form sizes, backgrounds, accessibility, cancellations and repeat casts. Retain prior native evidence for unchanged assets. |
+| Recovery and validation | Exercise exhaustion and resource use through complete journeys. Run wider native regressions and offline package verification after production milestones. Human audiovisual review and physical device verification require separate evidence. |
