@@ -34,7 +34,7 @@ Curse limits the target's healing while it lasts. Mark increases the next damagi
 
 ## Published family changes
 
-The release audit records 1,602 authored grants across the same 174 families and 141 published skills. Every grant from the reference retains its original level. All 44 retired definitions stay outside the active assignments.
+The release audit records 1,609 authored grants across the same 174 families and 143 published skills. Every grant from the reference retains its original level. All 44 retired definitions stay outside the active assignments.
 
 ### Rillip's Soaked pairing
 
@@ -51,6 +51,10 @@ All five active Metal families gain Ferric Salvo at level 50, the first free mil
 ### Geode Eruption and Shatter Bloom
 
 Gembo, Opaloo, Pebgem and Amepip learn Geode Eruption at level 50. Glissel and Glasskit learn Shatter Bloom at level 50 and already know Sliver Step by then. The existing milestones for all 218 definitions were retained. The sampled bonus rolls use the expanded pool for new companions. Existing companions retain their recorded bonus unlocks. [Target-centered skill expansion](target-centered-skill-expansion.md)
+
+### Grid Shear and Undertow Collapse
+
+Bytelo, Bunbit, Neono, Pulso and Neopurr's families learn Grid Shear at level 50. Raybi and Brinelo's families learn Undertow Collapse at level 45, after Waterlogged Drag. The reviewed plan retains every prior skill and level and uses the existing first free milestones. [Target-centered skill expansion](target-centered-skill-expansion.md#grid-shear-undertow-collapse-and-thornbind)
 
 ## Reading the CSV
 

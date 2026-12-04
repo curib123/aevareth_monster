@@ -50,3 +50,39 @@ The release inventory confirmed 141 playable skills, six added level-50 grants, 
 - After the condition HUD timing fix, all 194 focused combat and presentation cases passed in `Logs/SkillSystem20261204/formations-condition-edit.xml`. The HUD uses the existing player-action snapshot until the opponent's contact. Conditions, durations and saves follow the same combat rules.
 - Native PlayMode passed all nine cases in `Logs/SkillSystem20261204/formations-play-final.xml`. They covered both cast directions in Sapphire Spires, Clearpane Terraces and Umbral Hollow, Stage 1 and Stage 3 opponents, reduced motion and flash, and cancellation and replay of the same pooled presentation. The player cast of Shatter Bloom applied Mark, and the enemy cast displayed it at resolved contact after a quiet pre-contact formation. Live camera images and mixer captures are under `Logs/SkillSystem20261204/formations-live-final/`.
 - The audio pipeline passed 17 tests on the preceding catalog, then verified the two saved scores against all ten shipped WAVs. The automated measurement reported zero onset error across 12 phase beats. The timing receipts are under `Logs/SkillSystem20261204/target-centered-audio/`. Manual listening and physical Android playback remain unverified.
+
+## Grid Shear, Undertow Collapse, and Thornbind
+
+The 141-skill reference at `653f274fe` contains 31 projectile deliveries. Tech has five skills and lacks a native shield breaker. Its pressure options span Pulse Jammer's use disruption, Offset Scan's critical debuff, and Servo Feint's approach. Water already has a Soaked setup in Waterlogged Drag and a life-stealing area in Tidebloom Surge. It lacks a native attack that spends Soaked for greater power.
+
+| Skill | Classification and contact | Authored unlock |
+| --- | --- | --- |
+| Grid Shear | Tech Ranged, Offensive, Enemy Activation. Six uses. One hit at 82% offence after breaking the current shield. | Level 50 for Bytelo, Bunbit, Neono, Pulso and Neopurr's families. |
+| Undertow Collapse | Water Ranged, Offensive, single-opponent Area Formation. Eight uses. One hit at 96% offence with 45% more power against Soaked. The hit spends Soaked even when a shield absorbs the damage. | Level 45 for Raybi and Brinelo's families, which already learn Waterlogged Drag. Rillip has Tidecall Arc for Soaked. |
+
+Grid Shear draws a narrow descending line between open holographic rails at the opponent. Fragments split away at contact while the existing shield reacts to the resolved break. Undertow Collapse winds two low waves into an open whirlpool around the opponent's ground socket. The water closes into a short native spray, and drops settle beside the caster. Both use separate preparation, formation and recovery tracks, native contact particles, and original phase cues. [Grid Shear art prompts](../tools/artwork/sources/grid-shear/imagegen-prompts.txt) [Undertow Collapse art prompts](../tools/artwork/sources/undertow-collapse/imagegen-prompts.txt)
+
+Thornbind's body-relative startup offsets put the roots too high on airborne targets. The briars, soil and low accent now follow the opponent's authored ground socket. The clasp continues to close at the body socket when Weaken is attempted.
+
+### Production backlog
+
+| Candidate | Evidence to review before production |
+| --- | --- |
+| Metal caster repair | Six published Metal moves cover damage, stat changes and shields. Measure the role of a small restorative cleanse beside Plate Latch and existing off-element recovery grants. |
+| Dragonic target summon | The current ranged windup is a flying Scale Piston, with Crest Forfeit covering opponent-side disruption. Verify that a brief local summon has a distinct role from Crown Vise and the existing Direct moves. |
+| Poison ground hazard | Toxic Spore Rain already resolves three falling contacts. Miasma Bloom provides a conditional payoff. A new local hazard needs a separate combat purpose before visual production. |
+
+### Verification matrix
+
+| Skill | Gameplay | Presentation |
+| --- | --- | --- |
+| Grid Shear | Break an intact reflecting shield before damage. Resolve one hit and spend one charge. | Capture both cast directions, then interrupt and repeat with reduced motion and flash against a Stage 3 opponent. Verify the shield reacts at contact. |
+| Undertow Collapse | Compare ordinary and Soaked damage. Verify that the hit spends Soaked with and without a full shield absorb. | Capture both cast directions, then interrupt and repeat with reduced motion and flash against a Stage 1 opponent. |
+| Thornbind | Preserve successful Weaken application and hit-based expiry. | Compare the root base with the ground socket on both sides, including airborne forms. Verify the clasp against the body socket, then test post-impact interruption. |
+
+### Verification receipts
+
+- The native export contains 143 playable skills, 31 projectile deliveries and seven new authored grants. The comparator matched the prior 141 skills on combat rules, timing, audio, prefab GUIDs and old family milestones. The log is `Logs/SkillSystem20261204/target-formations-wave-2-delta.log`. [Published inventory](skill-inventory.md)
+- The graphics-enabled EditMode run passed 230 cases, including four Thornbind ground and clasp cases and Android GLES and Vulkan shader compilation. The final combat and HUD regression run passed 136 cases, including both absorbed and unshielded Undertow hits. Receipts are under `Logs/SkillSystem20261204/target-formations-wave-2-edit.xml` and `target-formations-wave-2-release-edit.xml`.
+- The final PlayMode run passed all 14 cases. It captured both battle directions in Neonvault Sanctum, Tideglass Coast and Verdant Reach, plus the prior Shatter Bloom checks in Clearpane Terraces. Grid Shear and Undertow Collapse replayed after interruption with reduced motion and flash, against Stage 3 and Stage 1 opponents respectively. In the far-side Grid Shear cast, the shield value was visible at arrival and cleared on the resolved hit while the authored reaction played. The XML receipt is `Logs/SkillSystem20261204/target-formations-wave-2-play-final.xml`. Live camera and mixer captures are under `Logs/SkillSystem20261204/target-formations-wave-2-live-final/`.
+- Each new skill has five original cues. All ten WAVs matched the saved-prefab renders byte for byte. The 12 measured onsets were within 2 ms of their authored timing, and peak levels stayed at or below −3.2 dBFS. The files and timing receipts are under `Logs/SkillSystem20261204/target-formation-audio-wave-2/`. Manual listening and physical-device playback remain unverified.

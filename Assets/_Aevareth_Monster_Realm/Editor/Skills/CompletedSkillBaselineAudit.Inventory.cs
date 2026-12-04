@@ -181,6 +181,8 @@ namespace Aevareth.Editor
             evidence["Ferric Salvo"] = "docs/metal-skill-expansion.md";
             evidence["Hollow Curse"] = "docs/hollow-curse-presentation.md";
             evidence["Geode Eruption"] = evidence["Shatter Bloom"] = "docs/target-centered-skill-expansion.md";
+            evidence["Grid Shear"] = evidence["Undertow Collapse"] = evidence["Thornbind"] =
+                "docs/target-centered-skill-expansion.md#grid-shear-undertow-collapse-and-thornbind";
             return evidence;
         }
 
