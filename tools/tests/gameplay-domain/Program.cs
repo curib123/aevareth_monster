@@ -7,6 +7,12 @@ internal static class Program
 {
     private static void Main(string[] args)
     {
+        if (args.Length == 2 && args[0] == "--skill-study")
+        {
+            Resources.Root = Path.Combine(Directory.GetCurrentDirectory(), "Assets/_Aevareth_Monster_Realm/Resources");
+            SkillCatalogStudy.Export(args[1]);
+            return;
+        }
         string repository=Array.Find(args,value=>value!="--damage-study")??Directory.GetCurrentDirectory();
         Resources.Root=Path.Combine(repository,"Assets/_Aevareth_Monster_Realm/Resources");
         Console.WriteLine("Headless checks of production gameplay source; Unity import, UI and native serialization require Editor validation.");
