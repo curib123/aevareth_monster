@@ -66,9 +66,14 @@ namespace Aevareth.Adventure
 
         internal void AdvanceCappedEvolution(MonsterDefinition monster, int stage)
         {
+            var signature = BattleSkills.DivineSignatureFor(monster.Id);
+            int level = MonsterGrowth.MaxLevel;
+            bool unlockSignature = SkillLearning.Eligible(signature, monster, level, default, stage: stage) &&
+                !SkillLearning.Eligible(signature, monster, level, default, stage: GetMonsterStage(monster));
+            if (unlockSignature) MaterializeSkills(monster);
             _monsterForms[monster.Id] = new MonsterFormAnchor
-                { monsterId = monster.Id, stage = stage, level = MonsterGrowth.MaxLevel };
-            PendingProgression[monster.Id] = new PendingMonsterProgression
+                { monsterId = monster.Id, stage = stage, level = level };
+            var pending = new PendingMonsterProgression
             {
                 monsterId = monster.Id,
                 beforeExperience = MonsterGrowth.MaxExperience,
@@ -76,6 +81,8 @@ namespace Aevareth.Adventure
                 growthPresented = true,
                 evolutionStages = { stage }
             };
+            if (unlockSignature) RecordSkillUnlock(monster, signature, level, stage, pending);
+            PendingProgression[monster.Id] = pending;
         }
 
         public int GetWildEncounterGeneration(string mapId, string nodeId) =>

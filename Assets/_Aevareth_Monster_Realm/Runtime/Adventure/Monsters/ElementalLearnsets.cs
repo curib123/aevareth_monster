@@ -9,9 +9,12 @@ namespace Aevareth.Adventure
     {
         public const int StarterSkills = 4;
 
-        /// <summary>The element of a production or code-ready pipeline skill, or null for an unknown id.</summary>
-        public static MapElement? ElementOf(string skillId) =>
-            (BattleSkills.Find(skillId) ?? BattleSkillPipeline.Find(skillId))?.Element;
+        /// <summary>The element of a regular production or code-ready pipeline skill.</summary>
+        public static MapElement? ElementOf(string skillId)
+        {
+            var skill = BattleSkills.Find(skillId) ?? BattleSkillPipeline.Find(skillId);
+            return skill == null || skill.IsDivineSignature ? (MapElement?)null : skill.Element;
+        }
 
         /// <summary>Retain distinct known choices in authored order; migrate retired support identifiers.</summary>
         public static string[] Order(MapElement element, IReadOnlyList<string> progression)
@@ -43,7 +46,8 @@ namespace Aevareth.Adventure
         {
             if (monster == null) throw new ArgumentNullException(nameof(monster));
             if (BattleSkills.NativeLearnset(monster.Element).Count > 0) return monster.Element;
-            return monster.SkillProgression?.Select(BattleSkills.Find).FirstOrDefault(skill => skill != null && skill.DealsDamage)?.Element ?? monster.Element;
+            return monster.SkillProgression?.Select(BattleSkills.Find)
+                .FirstOrDefault(skill => skill != null && !skill.IsDivineSignature && skill.DealsDamage)?.Element ?? monster.Element;
         }
 
         /// <summary>
@@ -62,11 +66,12 @@ namespace Aevareth.Adventure
             var random = new Random(SkillLearning.Seed(authoringSeed, monster.Id));
             var selected = new List<BattleSkill>(native);
             var foreignElements = new HashSet<MapElement>();
-            int quota = Math.Min((native.Count + 1) / 3, SkillLearning.MaximumAutomaticSkills - native.Count);
+            int signatureSlots = monster.Kind == MonsterKind.Divine && BattleSkills.DivineSignatureFor(monster.Id) != null ? 1 : 0;
+            int quota = Math.Min((native.Count + 1) / 3, SkillLearning.MaximumAutomaticSkills - native.Count - signatureSlots);
             for (int i = 0; i < quota; i++)
             {
                 bool support = selected.Count(s => s.Type != SkillType.Attack) < 2 && i == quota - 1 && random.Next(3) == 0;
-                var candidates = BattleSkills.All.Where(s => s.Element != primary && !foreignElements.Contains(s.Element) &&
+                var candidates = BattleSkills.All.Where(s => !s.IsDivineSignature && s.Element != primary && !foreignElements.Contains(s.Element) &&
                     (support ? s.Type != SkillType.Attack : s.Type == SkillType.Attack) &&
                     (i == 0 ? s.UnlockLevel <= 35 : s.UnlockLevel >= 15)).OrderBy(s => s.Id, StringComparer.Ordinal).ToArray();
                 if (candidates.Length == 0) continue;

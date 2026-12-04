@@ -264,23 +264,27 @@ namespace Aevareth.Adventure
             return 1;
         }
 
-        private static IReadOnlyList<BattleSkill> LabEquipment(IReadOnlyList<BattleSkill> equipped)
+        private static IReadOnlyList<BattleSkill> LabEquipment(IReadOnlyList<BattleSkill> equipped, MonsterDefinition monster,
+            int level, int stage)
         {
             if (equipped == null || equipped.Count == 0 || equipped.Count > 4) throw new ArgumentException("Equip one to four moves.", nameof(equipped));
             var copy = new List<BattleSkill>();
             var ids = new HashSet<string>(StringComparer.Ordinal);
             foreach (var skill in equipped)
-                if (skill == null || !ids.Add(skill.Id)) throw new ArgumentException("Lab equipment contains an empty or duplicate move.", nameof(equipped));
-                else copy.Add(skill);
+            {
+                if (skill == null || !ids.Add(skill.Id) || skill.IsDivineSignature && !SkillLearning.CanTestSignature(skill, monster, level, stage))
+                    throw new ArgumentException("Lab equipment contains a locked, empty or duplicate move.", nameof(equipped));
+                copy.Add(skill);
+            }
             return copy.AsReadOnly();
         }
 
         /// <summary>A battle whose equipment bypasses the production learnsets. Reached only through the Editor-only <c>BattleLab</c>.</summary>
         internal static BattleState CreateLab(MonsterDefinition player, MonsterDefinition enemy, int seed, int playerLevel, int enemyLevel,
             IReadOnlyList<BattleSkill> playerSkills, IReadOnlyList<BattleSkill> enemySkills, EnemyStrategy strategy, int difficultyTier,
-            MonsterStats? playerStats, MonsterStats? enemyStats) =>
+            MonsterStats? playerStats, MonsterStats? enemyStats, int playerStage, int enemyStage) =>
             new BattleState(player, enemy, false, seed, playerLevel, enemyLevel, null, playerStats, playerSkills, null, null, enemyStats,
-                strategy, difficultyTier, 1f, null, false, enemySkills, false, true);
+                strategy, difficultyTier, 1f, null, false, enemySkills, false, true, playerStage, enemyStage);
     }
 
 #if UNITY_EDITOR
@@ -292,8 +296,10 @@ namespace Aevareth.Adventure
     {
         public static BattleState Create(MonsterDefinition player, MonsterDefinition enemy, int seed, int playerLevel, int enemyLevel,
             IReadOnlyList<BattleSkill> playerSkills, IReadOnlyList<BattleSkill> enemySkills,
-            EnemyStrategy strategy = EnemyStrategy.Balanced, int difficultyTier = 0, MonsterStats? playerStats = null, MonsterStats? enemyStats = null) =>
-            BattleState.CreateLab(player, enemy, seed, playerLevel, enemyLevel, playerSkills, enemySkills, strategy, difficultyTier, playerStats, enemyStats);
+            EnemyStrategy strategy = EnemyStrategy.Balanced, int difficultyTier = 0, MonsterStats? playerStats = null, MonsterStats? enemyStats = null,
+            int playerStage = 0, int enemyStage = 0) =>
+            BattleState.CreateLab(player, enemy, seed, playerLevel, enemyLevel, playerSkills, enemySkills, strategy, difficultyTier,
+                playerStats, enemyStats, playerStage, enemyStage);
     }
 #endif
 }

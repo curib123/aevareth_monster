@@ -93,11 +93,11 @@ namespace Aevareth.Adventure
                 }
                 var fighter=new Fighter(member.Definition,member.Stats,_rules,member.Stage);
                 var source = member.Skills ?? EnemyLoadouts.For(member.Definition, member.Level, member.Stats,
-                    member.SkillSeed, member.Strategy, _rules.useUtilityTactics ? member.DifficultyTier : 0);
+                    member.SkillSeed, member.Strategy, _rules.useUtilityTactics ? member.DifficultyTier : 0, stage: member.Stage);
                 var skills=new List<BattleSkill>();var ids=new HashSet<string>(StringComparer.Ordinal);
                 foreach(var skill in source)
                 {
-                    if(!SkillLearning.Eligible(skill,member.Definition,member.Level,member.Stats)||!ids.Add(skill.Id))
+                    if(!SkillLearning.Eligible(skill,member.Definition,member.Level,member.Stats,stage: member.Stage)||!ids.Add(skill.Id))
                         throw new ArgumentException("The trainer team has invalid moves.",nameof(members));
                     skills.Add(skill);
                 }

@@ -255,6 +255,9 @@ namespace Aevareth.UI
                 }
                 foreach (ProgressionLevelStep step in record.Levels)
                     foreach (BattleSkill unlocked in step.NewSkills) yield return PlaySkillUnlock(record, unlocked, step.Level);
+                if (record.BeforeExperience == record.AfterExperience)
+                    foreach (BattleSkill unlocked in record.NewSkills)
+                        if (unlocked.IsDivineSignature) yield return PlaySkillUnlock(record, unlocked, record.FinalLevel);
                 SetExp(record.AfterExperience, record.FinalLevel, true);
                 Set(_skills, record.NewSkills.Count > 0 ? "Unlocked: " + SkillNames(record.NewSkills) : string.Empty);
                 if (CurrentIndex + 1 < _records.Count) yield return Wait(.45f);

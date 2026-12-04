@@ -55,6 +55,9 @@ namespace Aevareth.Adventure
         public const int CampaignChapterCount = 24;
         public const int DivineCaptureGuaranteeFailures = 12;
         public const int DivineCaptureGuaranteeHpPercent = 25;
+        [Header("Divine signature skills")]
+        [Range(1, MonsterGrowth.MaxLevel)] public int DivineSignatureMinimumLevel = 100;
+        [Range(1, MonsterGrowth.MaxEvolutionStage)] public int DivineSignatureMinimumStage = 3;
         private static GameBalance _current;
         public static GameBalance Current
         {
@@ -202,7 +205,9 @@ namespace Aevareth.Adventure
         [FormerlySerializedAs("EvolutionFive")] public int TrainingBonusLevelTwo=80;
         [Tooltip("Wild form weights for stages 1 to 3. Stages above the individual's level are excluded. Habitat overrides live on the map node.")]
         public int[] WildEvolutionStageWeights = { 10, 15, 20 };
-        public bool IsValid => HpGrowthPercent>=0&&HpGrowthPercent<=20&&AttackGrowthPercent>=0&&AttackGrowthPercent<=20&&
+        public bool IsValid => DivineSignatureMinimumLevel >= 1 && DivineSignatureMinimumLevel <= MonsterGrowth.MaxLevel &&
+            DivineSignatureMinimumStage >= 1 && DivineSignatureMinimumStage <= MonsterGrowth.MaxEvolutionStage &&
+            HpGrowthPercent>=0&&HpGrowthPercent<=20&&AttackGrowthPercent>=0&&AttackGrowthPercent<=20&&
             Finite(AllocationSoftCap)&&AllocationSoftCap>0&&Finite(MaximumAllocationBonus)&&MaximumAllocationBonus>=0&&MaximumAllocationBonus<=1&&
             Finite(MaximumCriticalBonus)&&MaximumCriticalBonus>=0&&MaximumCriticalBonus<=.5f&&Finite(EnemyTrainingFraction)&&EnemyTrainingFraction>=0&&EnemyTrainingFraction<=1.5f&&
             StrongPercent>=100&&StrongPercent<=200&&WeakPercent>0&&WeakPercent<=100&&NeutralPercent==100&&CriticalPercent>=100&&CriticalPercent<=200&&DamageDefencePercent>=0&&DamageDefencePercent<=100&&MinimumDamage>=1&&MinimumDamage<=100&&

@@ -48,7 +48,9 @@ namespace Aevareth.Tests.EditMode
                 {
                     var stats = MonsterStats.For(monster, level);
                     var selected = SkillLearning.Generate(monster, level, stats, 1).Select(s => s.Id).ToArray();
-                    Assert.That(selected.Length, Is.EqualTo(monster.SkillUnlockLevels.Count(unlock => unlock <= level)), monster.Id + " level " + level);
+                    var signature = BattleSkills.DivineSignatureFor(monster.Id);
+                    int signatureCount = SkillLearning.Eligible(signature, monster, level, stats) ? 1 : 0;
+                    Assert.That(selected.Length, Is.EqualTo(monster.SkillUnlockLevels.Count(unlock => unlock <= level) + signatureCount), monster.Id + " level " + level);
                     Assert.That(selected.Distinct().Count(), Is.EqualTo(selected.Length), monster.Id);
                     Assert.That(selected.Take(previous.Length), Is.EqualTo(previous), monster.Id);
                     Assert.That(SkillLearning.Generate(monster, level, stats, 999).Select(s => s.Id), Is.EqualTo(selected));

@@ -136,7 +136,7 @@ namespace Aevareth.Adventure
                 {
                     record.beforeExperience = MonsterGrowth.MigrateExperience(record.beforeExperience, sourceCurve, GameBalance.Current.ExperienceCurve);
                     record.afterExperience = MonsterGrowth.MigrateExperience(record.afterExperience, sourceCurve, GameBalance.Current.ExperienceCurve);
-                    if (record.beforeExperience == record.afterExperience && !record.IsCappedEvolution(MonsterGrowth.MaxExperience)) continue;
+                    if (record.beforeExperience == record.afterExperience && !record.IsCappedProgression(MonsterGrowth.MaxExperience)) continue;
                 }
                 record.evolutionStages.RemoveAll(stage => stage > MonsterGrowth.MaxEvolutionStage);
                 if (!record.IsEmpty) yield return record;
@@ -157,16 +157,19 @@ namespace Aevareth.Adventure
                     !Array.Exists(experience, saved => saved.monsterId == record.monsterId && saved.experience >= record.afterExperience) ||
                     record.evolutionStages == null || record.skillUnlocks == null || record.IsEmpty) return false;
                 if (record.beforeExperience == record.afterExperience &&
-                    (!record.IsCappedEvolution(maximumExperience) || forms == null ||
+                    (!record.IsCappedProgression(maximumExperience) || forms == null ||
                      !Array.Exists(forms, form => form != null && form.monsterId == record.monsterId &&
-                         form.level == MonsterGrowth.MaxLevel && form.stage == record.evolutionStages[0]))) return false;
+                         form.level == MonsterGrowth.MaxLevel &&
+                         (record.evolutionStages.Count == 0 || form.stage == record.evolutionStages[0])))) return false;
                 var stages = new HashSet<int>();
                 foreach (int stage in record.evolutionStages)
                     if (stage < 2 || stage > 5 || !stages.Add(stage)) return false;
                 var skills = new HashSet<string>(StringComparer.Ordinal);
                 foreach (var unlock in record.skillUnlocks)
                     if (!ValidMonsterId(unlock.skillId) || !skills.Add(unlock.skillId) ||
-                        unlock.slot < PendingSkillChoice || unlock.slot >= 4 || (unlock.slot >= 0 && unlock.revealed)) return false;
+                        unlock.slot < PendingSkillChoice || unlock.slot >= 4 || (unlock.slot >= 0 && unlock.revealed) ||
+                        (record.beforeExperience == record.afterExperience && BattleSkills.Find(unlock.skillId)?.IsDivineSignature == false))
+                        return false;
             }
             return true;
         }

@@ -69,7 +69,7 @@ namespace Aevareth.UI
             _pendingMonsterSkill = null;
             BattleSkill skill = progression[index];
             AevarethUiRuntime.PlayCue("sfx_ui_tab_switch");
-            string state = "Unlocks at level " + SkillLearning.UnlockLevel(_entry.Monster, skill);
+            string state = "Unlocks at " + SkillLearningConfirmation.UnlockRequirement(_entry.Monster, skill);
             bool unlocked = _entry.Owned && _monsterSession != null && HasMonsterSkill(_entry.KnownSkills, skill);
             bool unequipped = unlocked && !HasMonsterSkill(_entry.EquippedSkills, skill);
             if (unlocked)
@@ -84,7 +84,8 @@ namespace Aevareth.UI
                 }
             }
             if (_monsterSkillNotice != null)
-                _monsterSkillNotice.text = skill.DisplayName + " \u00b7 " + state + "\n" + skill.Description + ElementMatchupText.ForSkill(skill);
+                _monsterSkillNotice.text = skill.DisplayName + (skill.IsDivineSignature ? " \u00b7 Divine signature" : string.Empty) +
+                    " \u00b7 " + state + "\n" + skill.Description + ElementMatchupText.ForSkill(skill);
             RefreshDetail();
             if (unequipped && _detailScroll != null)
             {
@@ -414,7 +415,7 @@ namespace Aevareth.UI
                 if(i>=progression.Count){_skillPanels[i].Show(null,null,0,string.Empty,false,true);_skillPanels[i].gameObject.SetActive(false);continue;}
                 BattleSkill skill=progression[i];bool unlocked=known.Contains(skill.Id),isEquipped=equipped.Contains(skill.Id);
                 string state=isEquipped?"Equipped":unlocked?"Unlocked \u00b7 Unequipped":
-                    "Locked \u00b7 Level "+SkillLearning.UnlockLevel(_entry.Monster,skill);
+                    "Locked \u00b7 " + SkillLearningConfirmation.UnlockRequirement(_entry.Monster, skill, capitalized: true);
                 _skillPanels[i].SetCornerRoleVisible(false);
                 _skillPanels[i].SetLibraryLockVisible(true);
                 _skillPanels[i].Show(skill,Rune(skill),unlocked?DetailSkillUses(skill):-1,state,!unlocked,true,

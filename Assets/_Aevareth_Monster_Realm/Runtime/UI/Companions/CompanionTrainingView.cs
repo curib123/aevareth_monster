@@ -243,7 +243,7 @@ namespace Aevareth.UI
             var known = new HashSet<string>(_session.Progress.GetKnownSkillIds(_monster), StringComparer.Ordinal);
             if (!known.Contains(id))
             {
-                Refresh(); SetStatus(skill.DisplayName + " unlocks at level " + SkillLearning.UnlockLevel(_monster, skill) + ". " + skill.Description, false);
+                Refresh(); SetStatus(skill.DisplayName + " unlocks at " + SkillLearningConfirmation.UnlockRequirement(_monster, skill) + ". " + skill.Description, false);
                 AevarethUiSkin.ApplyStatusLabel(_status, "state_lock"); AevarethUiRuntime.PlayCue("ui_locked"); return;
             }
             var equipped = _session.Progress.GetEquippedSkills(_monster);
@@ -374,7 +374,7 @@ namespace Aevareth.UI
                 row.Border.color = selected ? Gold : new Color(.27f, .36f, .44f);
                 row.State.text = equippedSlot >= 0 ? "EQUIPPED IN SLOT " + (equippedSlot + 1) :
                     selected ? "SELECTED · CHOOSE A SLOT ABOVE" : unlocked ? "UNLOCKED · UNEQUIPPED" :
-                    "LOCKED · LEVEL " + SkillLearning.UnlockLevel(_monster, skill);
+                    "LOCKED · " + SkillLearningConfirmation.UnlockRequirement(_monster, skill).ToUpperInvariant();
                 row.State.color = _commercePresentation ? CommerceUi.Ink : unlocked ? Gold : Muted;
                 row.Action.text = equippedSlot >= 0 ? "EQUIPPED" : selected ? "SELECTED" : unlocked ? "LEARN MOVE" : "LV. " + SkillLearning.UnlockLevel(_monster, skill);
                 SkillCardPanel.Attach(row.Button).Show(skill,SkillArtworkView.Resolve(skill),unlocked?progress.GetSkillUses(_monster.Id,skill):-1,row.State.text,!unlocked,
