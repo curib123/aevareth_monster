@@ -1,0 +1,696 @@
+fileFormatVersion: 2
+guid: 9e1e358c694a7b74ca34cc81f3c24345
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6329573916135368206
+    second: rivet-cast-atlas_0
+  - first:
+      213: -1396471515425672188
+    second: rivet-cast-atlas_1
+  - first:
+      213: 6734133701558317394
+    second: rivet-cast-atlas_2
+  - first:
+      213: -6536478542020757679
+    second: rivet-cast-atlas_3
+  - first:
+      213: -6091787702955643741
+    second: rivet-cast-atlas_4
+  - first:
+      213: -1158786378635752985
+    second: rivet-cast-atlas_5
+  - first:
+      213: 5287166208742037962
+    second: rivet-cast-atlas_6
+  - first:
+      213: 3852538703279345982
+    second: rivet-cast-atlas_7
+  - first:
+      213: -4119079209542362738
+    second: rivet-cast-atlas_8
+  - first:
+      213: -1712833768474796027
+    second: rivet-cast-atlas_9
+  - first:
+      213: 2966232657635445198
+    second: rivet-cast-atlas_10
+  - first:
+      213: 241665151448622415
+    second: rivet-cast-atlas_11
+  - first:
+      213: -2650789759244514938
+    second: rivet-cast-atlas_12
+  - first:
+      213: 2888549389346835718
+    second: rivet-cast-atlas_13
+  - first:
+      213: 1309376542424460640
+    second: rivet-cast-atlas_14
+  - first:
+      213: -7182879057131687914
+    second: rivet-cast-atlas_15
+  - first:
+      213: 100560129083544266
+    second: rivet-cast-atlas_16
+  - first:
+      213: -6952426964180705702
+    second: rivet-cast-atlas_17
+  - first:
+      213: 5505762545866127892
+    second: rivet-cast-atlas_18
+  - first:
+      213: 5235494027827721363
+    second: rivet-cast-atlas_19
+  - first:
+      213: -3163266256269199532
+    second: rivet-cast-atlas_20
+  - first:
+      213: 6755843707572064899
+    second: rivet-cast-atlas_21
+  - first:
+      213: -2570094486587796936
+    second: rivet-cast-atlas_22
+  - first:
+      213: 5579993916653502342
+    second: rivet-cast-atlas_23
+  - first:
+      213: 2098567435742211885
+    second: rivet-cast-atlas_24
+  - first:
+      213: -1493978946748484303
+    second: rivet-cast-atlas_25
+  - first:
+      213: -8907365694606330136
+    second: rivet-cast-atlas_26
+  - first:
+      213: 7524616198513394012
+    second: rivet-cast-atlas_27
+  - first:
+      213: 7972390008356365946
+    second: rivet-cast-atlas_28
+  - first:
+      213: 313311882879422023
+    second: rivet-cast-atlas_29
+  - first:
+      213: 2363008278399996764
+    second: rivet-cast-atlas_30
+  - first:
+      213: -8602749303502338793
+    second: rivet-cast-atlas_31
+  - first:
+      213: -7213024317462581574
+    second: rivet-cast-atlas_32
+  - first:
+      213: 1525783562561211460
+    second: rivet-cast-atlas_33
+  - first:
+      213: 860886944084384562
+    second: rivet-cast-atlas_34
+  - first:
+      213: 4120253749761089129
+    second: rivet-cast-atlas_35
+  - first:
+      213: -7133070912640197782
+    second: rivet-cast-atlas_36
+  - first:
+      213: -9197653812393059728
+    second: rivet-cast-atlas_37
+  - first:
+      213: -4874920920870099619
+    second: rivet-cast-atlas_38
+  - first:
+      213: 2020348231902763808
+    second: rivet-cast-atlas_39
+  - first:
+      213: -2570921464284489467
+    second: rivet-cast-atlas_40
+  - first:
+      213: -4313285134566485276
+    second: rivet-cast-atlas_41
+  - first:
+      213: 7595946791969968191
+    second: rivet-cast-atlas_42
+  - first:
+      213: 1131921604667272282
+    second: rivet-cast-atlas_43
+  - first:
+      213: -3673106909482233107
+    second: rivet-cast-atlas_44
+  - first:
+      213: -489375629819446362
+    second: rivet-cast-atlas_45
+  - first:
+      213: 8231810101968478728
+    second: rivet-cast-atlas_46
+  - first:
+      213: 8479371732931577933
+    second: rivet-cast-atlas_47
+  - first:
+      213: 5080097757071131909
+    second: rivet-cast-atlas_48
+  - first:
+      213: 3778561891848223580
+    second: rivet-cast-atlas_49
+  - first:
+      213: -2923188858349376228
+    second: rivet-cast-atlas_50
+  - first:
+      213: 606175920735892008
+    second: rivet-cast-atlas_51
+  - first:
+      213: 1563636021784669996
+    second: rivet-cast-atlas_52
+  - first:
+      213: 3836832987873499524
+    second: rivet-cast-atlas_53
+  - first:
+      213: -277634964312611618
+    second: rivet-cast-atlas_54
+  - first:
+      213: -5253186984263237816
+    second: rivet-cast-atlas_55
+  - first:
+      213: -16592557835102580
+    second: rivet-cast-atlas_56
+  - first:
+      213: 7148955715436693335
+    second: rivet-cast-atlas_57
+  - first:
+      213: -7995566259270512610
+    second: rivet-cast-atlas_58
+  - first:
+      213: 7960182006572433908
+    second: rivet-cast-atlas_59
+  - first:
+      213: -5762370705820784259
+    second: rivet-cast-atlas_60
+  - first:
+      213: -3515378399557382229
+    second: rivet-cast-atlas_61
+  - first:
+      213: -7383551908520870146
+    second: rivet-cast-atlas_62
+  - first:
+      213: 1510621151660122128
+    second: rivet-cast-atlas_63
+  - first:
+      213: 5011892351063427926
+    second: rivet-cast-atlas_64
+  - first:
+      213: 7439326138840686627
+    second: rivet-cast-atlas_65
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rivet-cast-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63141a1162cb3f4468fb80882c47a388
+      internalID: 1916198116
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rivet-cast-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4856972e94c704640a77f5afbb0cd8a2
+      internalID: -255316834
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rivet-cast-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d01bbd47e6bdfe747bf270f86b70bb92
+      internalID: -873719286
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rivet-cast-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfbab7707eb75c640bb649d5fe32807c
+      internalID: -1243982607
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rivet-cast-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e53553c512b70f4d837586e91fe257f
+      internalID: 2046800061
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rivet-cast-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00a0c844de6a1a447b7433d8038dd8ea
+      internalID: 887311382
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rivet-cast-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25ccdfe143d26f84f9d9372276ba6c8e
+      internalID: -737048414
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rivet-cast-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ba936cda7bfe94429ed8c66406ccc61
+      internalID: 273817137
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rivet-cast-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ac3b65ab76087746accffa29ec56982
+      internalID: -814933863
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rivet-cast-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b683f7edcdba14438061c0b56e6bc64
+      internalID: -2090501832
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rivet-cast-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f881596b0642c6f42a514eec3e09e77e
+      internalID: -347142078
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rivet-cast-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbb69dad23a3ab24796906fe4a2db0bb
+      internalID: -960624906
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rivet-cast-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a9284757de879c42bf8f13510f25883
+      internalID: -741376127
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rivet-cast-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b722b5b074e21a4282f7be08929a37c
+      internalID: -1737997208
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rivet-cast-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8b2b3a746054b243a20427d3f40042f
+      internalID: -1050000250
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rivet-cast-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f140169095cd1be4fa4fa92a703121ab
+      internalID: -8659954
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: fae955806724b9a459b21d924a10ecc4
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rivet-cast-00: 1916198116
+      rivet-cast-01: -255316834
+      rivet-cast-02: -873719286
+      rivet-cast-03: -1243982607
+      rivet-cast-04: 2046800061
+      rivet-cast-05: 887311382
+      rivet-cast-06: -737048414
+      rivet-cast-07: 273817137
+      rivet-cast-08: -814933863
+      rivet-cast-09: -2090501832
+      rivet-cast-10: -347142078
+      rivet-cast-11: -960624906
+      rivet-cast-12: -741376127
+      rivet-cast-13: -1737997208
+      rivet-cast-14: -1050000250
+      rivet-cast-15: -8659954
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

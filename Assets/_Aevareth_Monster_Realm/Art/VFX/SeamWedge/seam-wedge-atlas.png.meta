@@ -1,0 +1,690 @@
+fileFormatVersion: 2
+guid: 8d0d10c70c5a95b4a8cb7177724a7107
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2509658056726081642
+    second: seam-wedge-atlas_0
+  - first:
+      213: -5230275751106382329
+    second: seam-wedge-atlas_1
+  - first:
+      213: -818417372913230874
+    second: seam-wedge-atlas_2
+  - first:
+      213: -3340947810363550806
+    second: seam-wedge-atlas_3
+  - first:
+      213: 5030121486635516234
+    second: seam-wedge-atlas_4
+  - first:
+      213: -606206697128925027
+    second: seam-wedge-atlas_5
+  - first:
+      213: -4732425411744338565
+    second: seam-wedge-atlas_6
+  - first:
+      213: 3836100636779757768
+    second: seam-wedge-atlas_7
+  - first:
+      213: -8335762202620821069
+    second: seam-wedge-atlas_8
+  - first:
+      213: -7515578052797239520
+    second: seam-wedge-atlas_9
+  - first:
+      213: -5786143940624091202
+    second: seam-wedge-atlas_10
+  - first:
+      213: 2400362856152849758
+    second: seam-wedge-atlas_11
+  - first:
+      213: -8773474527029789736
+    second: seam-wedge-atlas_12
+  - first:
+      213: -5744210100003410483
+    second: seam-wedge-atlas_13
+  - first:
+      213: -2913249226080413915
+    second: seam-wedge-atlas_14
+  - first:
+      213: -8159323206885097080
+    second: seam-wedge-atlas_15
+  - first:
+      213: 3962541077739511462
+    second: seam-wedge-atlas_16
+  - first:
+      213: -1691190741796407970
+    second: seam-wedge-atlas_17
+  - first:
+      213: 348557226304771284
+    second: seam-wedge-atlas_18
+  - first:
+      213: 6140353491857347614
+    second: seam-wedge-atlas_19
+  - first:
+      213: 4218865661195817296
+    second: seam-wedge-atlas_20
+  - first:
+      213: -3332969935750188314
+    second: seam-wedge-atlas_21
+  - first:
+      213: 7938729101970859681
+    second: seam-wedge-atlas_22
+  - first:
+      213: -4270717366319296013
+    second: seam-wedge-atlas_23
+  - first:
+      213: -1676261008369881997
+    second: seam-wedge-atlas_24
+  - first:
+      213: -8809857425090608646
+    second: seam-wedge-atlas_25
+  - first:
+      213: 3340761951394883464
+    second: seam-wedge-atlas_26
+  - first:
+      213: -6211177612514696473
+    second: seam-wedge-atlas_27
+  - first:
+      213: 6766980699954723203
+    second: seam-wedge-atlas_28
+  - first:
+      213: -2160159936588180786
+    second: seam-wedge-atlas_29
+  - first:
+      213: -3463359067280228134
+    second: seam-wedge-atlas_30
+  - first:
+      213: 168079728287582087
+    second: seam-wedge-atlas_31
+  - first:
+      213: -7368707556830307246
+    second: seam-wedge-atlas_32
+  - first:
+      213: 2138627663230971952
+    second: seam-wedge-atlas_33
+  - first:
+      213: 1459150058198081651
+    second: seam-wedge-atlas_34
+  - first:
+      213: 1414166142188703933
+    second: seam-wedge-atlas_35
+  - first:
+      213: -7127334892538048974
+    second: seam-wedge-atlas_36
+  - first:
+      213: -2631069771571772170
+    second: seam-wedge-atlas_37
+  - first:
+      213: -1300111914925555931
+    second: seam-wedge-atlas_38
+  - first:
+      213: 2643586990212494158
+    second: seam-wedge-atlas_39
+  - first:
+      213: -2117126836884943957
+    second: seam-wedge-atlas_40
+  - first:
+      213: -9007228817642635736
+    second: seam-wedge-atlas_41
+  - first:
+      213: -3047473597339729929
+    second: seam-wedge-atlas_42
+  - first:
+      213: -7034507858436502708
+    second: seam-wedge-atlas_43
+  - first:
+      213: -5326601775973192735
+    second: seam-wedge-atlas_44
+  - first:
+      213: 7708870226891342844
+    second: seam-wedge-atlas_45
+  - first:
+      213: -3038071773718588797
+    second: seam-wedge-atlas_46
+  - first:
+      213: 8732776518766772864
+    second: seam-wedge-atlas_47
+  - first:
+      213: 5819596521352854444
+    second: seam-wedge-atlas_48
+  - first:
+      213: 1829887795631951903
+    second: seam-wedge-atlas_49
+  - first:
+      213: -5728846718456874211
+    second: seam-wedge-atlas_50
+  - first:
+      213: 4596983526745750535
+    second: seam-wedge-atlas_51
+  - first:
+      213: -8602041745335006947
+    second: seam-wedge-atlas_52
+  - first:
+      213: 4353305183538297151
+    second: seam-wedge-atlas_53
+  - first:
+      213: 9019162263808511911
+    second: seam-wedge-atlas_54
+  - first:
+      213: -2801257939562776919
+    second: seam-wedge-atlas_55
+  - first:
+      213: 4591933152048710142
+    second: seam-wedge-atlas_56
+  - first:
+      213: -7352884878052625822
+    second: seam-wedge-atlas_57
+  - first:
+      213: -2888558005408807176
+    second: seam-wedge-atlas_58
+  - first:
+      213: -8351890584442604203
+    second: seam-wedge-atlas_59
+  - first:
+      213: 2234595762801699017
+    second: seam-wedge-atlas_60
+  - first:
+      213: 5426218093844425487
+    second: seam-wedge-atlas_61
+  - first:
+      213: -8674028336989784831
+    second: seam-wedge-atlas_62
+  - first:
+      213: -8950020507464039906
+    second: seam-wedge-atlas_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: seam-wedge-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d305541f019971247a774335aef3639e
+      internalID: 1717629504
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seam-wedge-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76f5182ed1aded14f89d5d7dbd0953e4
+      internalID: -1983480778
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seam-wedge-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7202c1455758c4148be7a5e9b6e3abea
+      internalID: 307107805
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seam-wedge-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f640abd480b9e04491b51575a34727d
+      internalID: -1214864448
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seam-wedge-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b070ba712c9fd9445b5586f01f2d623e
+      internalID: -1177600163
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seam-wedge-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63982ad6f973316498cd7fa542040e41
+      internalID: 586510448
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seam-wedge-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 425e1491edc457f48b82f8306c5419eb
+      internalID: -449864396
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seam-wedge-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd7ec09b1545f484591cea918396e64f
+      internalID: 2040125051
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seam-wedge-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c350b250704992c44aec9afae3ab4401
+      internalID: 831289361
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seam-wedge-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7e280cd768946f4ca73ff859102fc7e
+      internalID: 744736273
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seam-wedge-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84824455ccbbe2646a94474ae9753dbd
+      internalID: 889253268
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seam-wedge-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90c83ae42d1dbff45823bb62d2dd4a08
+      internalID: -979440949
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seam-wedge-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6de74372918c0314ca5a2fa942126811
+      internalID: -1438089105
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seam-wedge-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2a38feb4c4e6b0499115311ba60fd6c
+      internalID: -133329835
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seam-wedge-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13f38efc505fe8746a00c47903c9f0cb
+      internalID: 1369751318
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seam-wedge-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aed5c1695b36a00448b910d9f6759f6a
+      internalID: 1057108556
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: dfb327ac9945c3f4d825ab30c6cadd27
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      seam-wedge-00: 1717629504
+      seam-wedge-01: -1983480778
+      seam-wedge-02: 307107805
+      seam-wedge-03: -1214864448
+      seam-wedge-04: -1177600163
+      seam-wedge-05: 586510448
+      seam-wedge-06: -449864396
+      seam-wedge-07: 2040125051
+      seam-wedge-08: 831289361
+      seam-wedge-09: 744736273
+      seam-wedge-10: 889253268
+      seam-wedge-11: -979440949
+      seam-wedge-12: -1438089105
+      seam-wedge-13: -133329835
+      seam-wedge-14: 1369751318
+      seam-wedge-15: 1057108556
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

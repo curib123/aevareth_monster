@@ -1,0 +1,708 @@
+fileFormatVersion: 2
+guid: 9d564d3dd9e9a8d4ab070e7c932c8385
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4966185054256064384
+    second: tempered-focus-atlas_0
+  - first:
+      213: -5410618494009201281
+    second: tempered-focus-atlas_1
+  - first:
+      213: 76020886199815835
+    second: tempered-focus-atlas_2
+  - first:
+      213: 834986625566918921
+    second: tempered-focus-atlas_3
+  - first:
+      213: 2060165998181949409
+    second: tempered-focus-atlas_4
+  - first:
+      213: 4626882491539056443
+    second: tempered-focus-atlas_5
+  - first:
+      213: 1740821938211645209
+    second: tempered-focus-atlas_6
+  - first:
+      213: -4627118808470191046
+    second: tempered-focus-atlas_7
+  - first:
+      213: 2549758791648094447
+    second: tempered-focus-atlas_8
+  - first:
+      213: 2464276351127555274
+    second: tempered-focus-atlas_9
+  - first:
+      213: -2499624594734373347
+    second: tempered-focus-atlas_10
+  - first:
+      213: -3735654409612140060
+    second: tempered-focus-atlas_11
+  - first:
+      213: 6001419032336008867
+    second: tempered-focus-atlas_12
+  - first:
+      213: 7111098402138785192
+    second: tempered-focus-atlas_13
+  - first:
+      213: 1345825995647647192
+    second: tempered-focus-atlas_14
+  - first:
+      213: -4240504950961097469
+    second: tempered-focus-atlas_15
+  - first:
+      213: 4383375559778071744
+    second: tempered-focus-atlas_16
+  - first:
+      213: 3560902505952159368
+    second: tempered-focus-atlas_17
+  - first:
+      213: 8903598681013969548
+    second: tempered-focus-atlas_18
+  - first:
+      213: -2447371058983211155
+    second: tempered-focus-atlas_19
+  - first:
+      213: 3881579933860470834
+    second: tempered-focus-atlas_20
+  - first:
+      213: -8066437056633903623
+    second: tempered-focus-atlas_21
+  - first:
+      213: 8986374122855145484
+    second: tempered-focus-atlas_22
+  - first:
+      213: -3064432313467364787
+    second: tempered-focus-atlas_23
+  - first:
+      213: 2432103350929000715
+    second: tempered-focus-atlas_24
+  - first:
+      213: -7834360265495418020
+    second: tempered-focus-atlas_25
+  - first:
+      213: -854163650679868601
+    second: tempered-focus-atlas_26
+  - first:
+      213: -7011664177509664058
+    second: tempered-focus-atlas_27
+  - first:
+      213: -5958111291478174841
+    second: tempered-focus-atlas_28
+  - first:
+      213: -8546246940404634961
+    second: tempered-focus-atlas_29
+  - first:
+      213: 7702570357632753959
+    second: tempered-focus-atlas_30
+  - first:
+      213: -5894502554536586204
+    second: tempered-focus-atlas_31
+  - first:
+      213: 5849272555572716750
+    second: tempered-focus-atlas_32
+  - first:
+      213: -8877925334425269075
+    second: tempered-focus-atlas_33
+  - first:
+      213: 2178231048229854421
+    second: tempered-focus-atlas_34
+  - first:
+      213: -2387473326726217890
+    second: tempered-focus-atlas_35
+  - first:
+      213: 58409946517546450
+    second: tempered-focus-atlas_36
+  - first:
+      213: -3379784632178741573
+    second: tempered-focus-atlas_37
+  - first:
+      213: -2093336265528475557
+    second: tempered-focus-atlas_38
+  - first:
+      213: 3370397562499154062
+    second: tempered-focus-atlas_39
+  - first:
+      213: -2638942819359852856
+    second: tempered-focus-atlas_40
+  - first:
+      213: -6745259090278034983
+    second: tempered-focus-atlas_41
+  - first:
+      213: 1186216169391652630
+    second: tempered-focus-atlas_42
+  - first:
+      213: 5041942190520429099
+    second: tempered-focus-atlas_43
+  - first:
+      213: 3470682587649919411
+    second: tempered-focus-atlas_44
+  - first:
+      213: -5833318185337410278
+    second: tempered-focus-atlas_45
+  - first:
+      213: 596704680269675684
+    second: tempered-focus-atlas_46
+  - first:
+      213: 8502195764150602172
+    second: tempered-focus-atlas_47
+  - first:
+      213: 1695631099921236038
+    second: tempered-focus-atlas_48
+  - first:
+      213: 2718668232978885099
+    second: tempered-focus-atlas_49
+  - first:
+      213: -344674944130233783
+    second: tempered-focus-atlas_50
+  - first:
+      213: -6141339741126469752
+    second: tempered-focus-atlas_51
+  - first:
+      213: -3631419743952396967
+    second: tempered-focus-atlas_52
+  - first:
+      213: 1959529188454641581
+    second: tempered-focus-atlas_53
+  - first:
+      213: -7004864055477459924
+    second: tempered-focus-atlas_54
+  - first:
+      213: 6075161322474772113
+    second: tempered-focus-atlas_55
+  - first:
+      213: -1836374556883843912
+    second: tempered-focus-atlas_56
+  - first:
+      213: 2183222278630108006
+    second: tempered-focus-atlas_57
+  - first:
+      213: -5784297406987965368
+    second: tempered-focus-atlas_58
+  - first:
+      213: -8269184222978180843
+    second: tempered-focus-atlas_59
+  - first:
+      213: -5025870974977225440
+    second: tempered-focus-atlas_60
+  - first:
+      213: -4752501689216034294
+    second: tempered-focus-atlas_61
+  - first:
+      213: 6817705273498707759
+    second: tempered-focus-atlas_62
+  - first:
+      213: 1656232090243120359
+    second: tempered-focus-atlas_63
+  - first:
+      213: 838960305668948007
+    second: tempered-focus-atlas_64
+  - first:
+      213: -4386461027917554020
+    second: tempered-focus-atlas_65
+  - first:
+      213: 2824893480316932070
+    second: tempered-focus-atlas_66
+  - first:
+      213: -229231362340662832
+    second: tempered-focus-atlas_67
+  - first:
+      213: 5743711503066344870
+    second: tempered-focus-atlas_68
+  - first:
+      213: -2826980527017030423
+    second: tempered-focus-atlas_69
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tempered-focus-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13eb12a4add408b48828812830218ab3
+      internalID: 1449535700
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempered-focus-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d19f2125c5db1e74b971b0d1497693c5
+      internalID: 635690662
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempered-focus-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 292f834db9b026a4fb51f7f47c4809c5
+      internalID: -299130659
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempered-focus-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79ffd7665be3ce047ba05453c08683bd
+      internalID: -180193167
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempered-focus-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c92ac5e0da2f01546be18f0e9376177d
+      internalID: -1258377594
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempered-focus-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a217884ab239cf84098ba13acf7f1c1f
+      internalID: -814086819
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempered-focus-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a5a11974617196419b6142a013e13cb
+      internalID: -1498965991
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempered-focus-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21cbb5d1fa200ff4bb1aff542b2177e8
+      internalID: 454474688
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempered-focus-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b2feb3e63fda0c45a3390af97421116
+      internalID: 526655413
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempered-focus-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7999777b5a3a914c9e4ee2505c6c897
+      internalID: -679569352
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempered-focus-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4404140736a6f264abde6e2309f5f2fc
+      internalID: -625636659
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempered-focus-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0241c6216f8ab544d93646e38de85672
+      internalID: 1748642239
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempered-focus-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d740e4e4dae0c454091bb20d3cdc6abd
+      internalID: 881350439
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempered-focus-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c801a3341d32bda4a97c52d6a2825233
+      internalID: 704537213
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempered-focus-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81b3596858a82b64d949e7168696311f
+      internalID: -1699739940
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempered-focus-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a46dafa9533509f4db84b0ef79367da9
+      internalID: 1560400809
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 7c3e5da94f7d44842bba323845db2c5d
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tempered-focus-00: 1449535700
+      tempered-focus-01: 635690662
+      tempered-focus-02: -299130659
+      tempered-focus-03: -180193167
+      tempered-focus-04: -1258377594
+      tempered-focus-05: -814086819
+      tempered-focus-06: -1498965991
+      tempered-focus-07: 454474688
+      tempered-focus-08: 526655413
+      tempered-focus-09: -679569352
+      tempered-focus-10: -625636659
+      tempered-focus-11: 1748642239
+      tempered-focus-12: 881350439
+      tempered-focus-13: 704537213
+      tempered-focus-14: -1699739940
+      tempered-focus-15: 1560400809
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

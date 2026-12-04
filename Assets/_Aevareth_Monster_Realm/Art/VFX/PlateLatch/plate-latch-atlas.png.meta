@@ -1,0 +1,678 @@
+fileFormatVersion: 2
+guid: f8f0ffb8614630d41bafc66e98acca90
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 673535163233883787
+    second: plate-latch-atlas_0
+  - first:
+      213: 2940778846204601782
+    second: plate-latch-atlas_1
+  - first:
+      213: 3811840567772018078
+    second: plate-latch-atlas_2
+  - first:
+      213: 9149293294337477354
+    second: plate-latch-atlas_3
+  - first:
+      213: -1911682097285484971
+    second: plate-latch-atlas_4
+  - first:
+      213: -2209976026561030259
+    second: plate-latch-atlas_5
+  - first:
+      213: 4944926258206755041
+    second: plate-latch-atlas_6
+  - first:
+      213: 1303425011004974229
+    second: plate-latch-atlas_7
+  - first:
+      213: -8228936918261930827
+    second: plate-latch-atlas_8
+  - first:
+      213: -4180343006760608475
+    second: plate-latch-atlas_9
+  - first:
+      213: 3879916902259581706
+    second: plate-latch-atlas_10
+  - first:
+      213: -1061843303595452900
+    second: plate-latch-atlas_11
+  - first:
+      213: 7612629471627328579
+    second: plate-latch-atlas_12
+  - first:
+      213: -2732515385954699787
+    second: plate-latch-atlas_13
+  - first:
+      213: 6947188608421786176
+    second: plate-latch-atlas_14
+  - first:
+      213: -2060032555818661369
+    second: plate-latch-atlas_15
+  - first:
+      213: 8022794214147876525
+    second: plate-latch-atlas_16
+  - first:
+      213: 4119831974383429259
+    second: plate-latch-atlas_17
+  - first:
+      213: -6124255231732074138
+    second: plate-latch-atlas_18
+  - first:
+      213: 8901618190781579139
+    second: plate-latch-atlas_19
+  - first:
+      213: 1755620635534986196
+    second: plate-latch-atlas_20
+  - first:
+      213: 2201794421055092832
+    second: plate-latch-atlas_21
+  - first:
+      213: -2525886527695729163
+    second: plate-latch-atlas_22
+  - first:
+      213: -8239290584521122549
+    second: plate-latch-atlas_23
+  - first:
+      213: 7689867323629933488
+    second: plate-latch-atlas_24
+  - first:
+      213: -5908724268443461580
+    second: plate-latch-atlas_25
+  - first:
+      213: 7842116555823800353
+    second: plate-latch-atlas_26
+  - first:
+      213: -3925340827032572526
+    second: plate-latch-atlas_27
+  - first:
+      213: -2291480508335101044
+    second: plate-latch-atlas_28
+  - first:
+      213: 6604743868033670796
+    second: plate-latch-atlas_29
+  - first:
+      213: -4513287775194663714
+    second: plate-latch-atlas_30
+  - first:
+      213: 4311466005448185307
+    second: plate-latch-atlas_31
+  - first:
+      213: -8097633732412868857
+    second: plate-latch-atlas_32
+  - first:
+      213: -5961505871477047302
+    second: plate-latch-atlas_33
+  - first:
+      213: -7932747700257573607
+    second: plate-latch-atlas_34
+  - first:
+      213: 3868970041161685311
+    second: plate-latch-atlas_35
+  - first:
+      213: 3252255704016096444
+    second: plate-latch-atlas_36
+  - first:
+      213: 6742870480630313412
+    second: plate-latch-atlas_37
+  - first:
+      213: 8061764075128042094
+    second: plate-latch-atlas_38
+  - first:
+      213: -8639990659061820020
+    second: plate-latch-atlas_39
+  - first:
+      213: -4229507853890332771
+    second: plate-latch-atlas_40
+  - first:
+      213: -5913116654607112904
+    second: plate-latch-atlas_41
+  - first:
+      213: -1102783910683014677
+    second: plate-latch-atlas_42
+  - first:
+      213: -7300740923354919135
+    second: plate-latch-atlas_43
+  - first:
+      213: 8513238555191497935
+    second: plate-latch-atlas_44
+  - first:
+      213: -3263286353991304882
+    second: plate-latch-atlas_45
+  - first:
+      213: 5257029429869028487
+    second: plate-latch-atlas_46
+  - first:
+      213: 8578409223020022665
+    second: plate-latch-atlas_47
+  - first:
+      213: 2332767798497312781
+    second: plate-latch-atlas_48
+  - first:
+      213: 2356509407047220256
+    second: plate-latch-atlas_49
+  - first:
+      213: -3643118682817699614
+    second: plate-latch-atlas_50
+  - first:
+      213: 2255293720737008451
+    second: plate-latch-atlas_51
+  - first:
+      213: 2575003215608484841
+    second: plate-latch-atlas_52
+  - first:
+      213: -3146676221988727399
+    second: plate-latch-atlas_53
+  - first:
+      213: -2159833326508218031
+    second: plate-latch-atlas_54
+  - first:
+      213: -5706919402401940569
+    second: plate-latch-atlas_55
+  - first:
+      213: 8026035977139668666
+    second: plate-latch-atlas_56
+  - first:
+      213: -3623062232049806496
+    second: plate-latch-atlas_57
+  - first:
+      213: 6140238591000435612
+    second: plate-latch-atlas_58
+  - first:
+      213: 7131329582070497611
+    second: plate-latch-atlas_59
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: plate-latch-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c288f07c0ef8d294e98cee8e19646c3d
+      internalID: 1082564251
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plate-latch-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 251d63c6e430dc24797af0e0579d4afa
+      internalID: -1788700334
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plate-latch-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1c5179264a72f5458fb7c427c072191
+      internalID: -160449529
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plate-latch-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3d25d30b475f9743bcbde6e4024f824
+      internalID: -1906709108
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plate-latch-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99d004e2bfa738d4f901c9326a7d127f
+      internalID: -683166269
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plate-latch-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da5b7b0dc2a829045b002af721192c29
+      internalID: 1105316630
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plate-latch-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19659e2431555df4ea04d74ac8bac370
+      internalID: -680046732
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plate-latch-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b396b99869e5b374a93be6a8410bf02f
+      internalID: -1378702057
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plate-latch-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c34e40daf2ae8fa4fb4495808ec0d73b
+      internalID: -929296016
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plate-latch-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 452a74ef4ced2b74f86cf29bda28d02d
+      internalID: 427681774
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plate-latch-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69a1478425bd084408f9020be8aa20ea
+      internalID: 1066678690
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plate-latch-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 658de96a473848043ab7cef4600da999
+      internalID: 1262789643
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plate-latch-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 864b10f5b1204be488b97658407e45ff
+      internalID: 462685879
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plate-latch-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 261bf78e8836e1e4e8306d37a5b5dac1
+      internalID: -964748754
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plate-latch-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef7a40e461cea8847928fa81a0a769a0
+      internalID: -1264692495
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plate-latch-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1fadc5f719346c4bbff166aafdf2376
+      internalID: -1463879218
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: f44e5602d8695be4da1889576e594f66
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      plate-latch-00: 1082564251
+      plate-latch-01: -1788700334
+      plate-latch-02: -160449529
+      plate-latch-03: -1906709108
+      plate-latch-04: -683166269
+      plate-latch-05: 1105316630
+      plate-latch-06: -680046732
+      plate-latch-07: -1378702057
+      plate-latch-08: -929296016
+      plate-latch-09: 427681774
+      plate-latch-10: 1066678690
+      plate-latch-11: 1262789643
+      plate-latch-12: 462685879
+      plate-latch-13: -964748754
+      plate-latch-14: -1264692495
+      plate-latch-15: -1463879218
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

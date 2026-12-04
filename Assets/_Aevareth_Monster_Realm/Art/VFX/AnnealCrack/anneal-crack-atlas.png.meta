@@ -1,0 +1,660 @@
+fileFormatVersion: 2
+guid: c76030fb1f09b4848a3b25f026b8eb20
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3999491218902073605
+    second: anneal-crack-atlas_0
+  - first:
+      213: -6418791156933586672
+    second: anneal-crack-atlas_1
+  - first:
+      213: -4833586219010232699
+    second: anneal-crack-atlas_2
+  - first:
+      213: 5334773300784957839
+    second: anneal-crack-atlas_3
+  - first:
+      213: 6738819197205685630
+    second: anneal-crack-atlas_4
+  - first:
+      213: 7286853293061185345
+    second: anneal-crack-atlas_5
+  - first:
+      213: -5921368523145925169
+    second: anneal-crack-atlas_6
+  - first:
+      213: 4531269600524371207
+    second: anneal-crack-atlas_7
+  - first:
+      213: 5934187496546034065
+    second: anneal-crack-atlas_8
+  - first:
+      213: -5608393371192469116
+    second: anneal-crack-atlas_9
+  - first:
+      213: -1813728554324374278
+    second: anneal-crack-atlas_10
+  - first:
+      213: -2181067954957468129
+    second: anneal-crack-atlas_11
+  - first:
+      213: 4386376426980896488
+    second: anneal-crack-atlas_12
+  - first:
+      213: -1740646956491904982
+    second: anneal-crack-atlas_13
+  - first:
+      213: 3756078504501117070
+    second: anneal-crack-atlas_14
+  - first:
+      213: -1573553129209884330
+    second: anneal-crack-atlas_15
+  - first:
+      213: -8952630801366704384
+    second: anneal-crack-atlas_16
+  - first:
+      213: 7555584832086210554
+    second: anneal-crack-atlas_17
+  - first:
+      213: -9002843851986002189
+    second: anneal-crack-atlas_18
+  - first:
+      213: 8984540392795012852
+    second: anneal-crack-atlas_19
+  - first:
+      213: 6040920841924745677
+    second: anneal-crack-atlas_20
+  - first:
+      213: -8085938938134746097
+    second: anneal-crack-atlas_21
+  - first:
+      213: 4892099986921518960
+    second: anneal-crack-atlas_22
+  - first:
+      213: 5314905067988895135
+    second: anneal-crack-atlas_23
+  - first:
+      213: 815926268826789535
+    second: anneal-crack-atlas_24
+  - first:
+      213: -5888164339629283208
+    second: anneal-crack-atlas_25
+  - first:
+      213: 1293812540794633369
+    second: anneal-crack-atlas_26
+  - first:
+      213: 4008799223845438791
+    second: anneal-crack-atlas_27
+  - first:
+      213: 7308027555644687534
+    second: anneal-crack-atlas_28
+  - first:
+      213: -4895504128714796912
+    second: anneal-crack-atlas_29
+  - first:
+      213: 9130901994019297399
+    second: anneal-crack-atlas_30
+  - first:
+      213: -1001011383666773154
+    second: anneal-crack-atlas_31
+  - first:
+      213: -7606976841748379567
+    second: anneal-crack-atlas_32
+  - first:
+      213: -6751972710419973438
+    second: anneal-crack-atlas_33
+  - first:
+      213: -7499202251302344819
+    second: anneal-crack-atlas_34
+  - first:
+      213: -7942399083558462268
+    second: anneal-crack-atlas_35
+  - first:
+      213: 6774384499877508780
+    second: anneal-crack-atlas_36
+  - first:
+      213: -3893073527101561425
+    second: anneal-crack-atlas_37
+  - first:
+      213: -1428137438650464614
+    second: anneal-crack-atlas_38
+  - first:
+      213: -7581189383205887279
+    second: anneal-crack-atlas_39
+  - first:
+      213: 3487839475942594777
+    second: anneal-crack-atlas_40
+  - first:
+      213: 8649060707456052901
+    second: anneal-crack-atlas_41
+  - first:
+      213: 24221215395568058
+    second: anneal-crack-atlas_42
+  - first:
+      213: 6735041336338418231
+    second: anneal-crack-atlas_43
+  - first:
+      213: -1903076412782400443
+    second: anneal-crack-atlas_44
+  - first:
+      213: 1267255615880085108
+    second: anneal-crack-atlas_45
+  - first:
+      213: 5829663312740430520
+    second: anneal-crack-atlas_46
+  - first:
+      213: 5142276066859423616
+    second: anneal-crack-atlas_47
+  - first:
+      213: -1393730002185847892
+    second: anneal-crack-atlas_48
+  - first:
+      213: -4576003641558300650
+    second: anneal-crack-atlas_49
+  - first:
+      213: 4014894744835658006
+    second: anneal-crack-atlas_50
+  - first:
+      213: 4049946731086284553
+    second: anneal-crack-atlas_51
+  - first:
+      213: -867492850213317604
+    second: anneal-crack-atlas_52
+  - first:
+      213: -9074031212214265640
+    second: anneal-crack-atlas_53
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: anneal-crack-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad89dfbb886c265488ac7d4a81120381
+      internalID: 434449034
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anneal-crack-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ca390708a7bcba4390dca081d86a531
+      internalID: 1923018853
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anneal-crack-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8fc7a414e97ab44889abc513450dd5d
+      internalID: 968312211
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anneal-crack-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: beae6b989a6f27f42bffb0ba2329e4b4
+      internalID: 1591776702
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anneal-crack-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 572c9d01b8bc3e34594440500528e690
+      internalID: -674082517
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anneal-crack-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bcee39e6f1bce84fbfc84b4d7be56a8
+      internalID: 1283394195
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anneal-crack-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a706d72e75d17f542b35056374742b4a
+      internalID: -728438992
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anneal-crack-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acdf13fb676cdf74f96ae58453858ce3
+      internalID: 615038282
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anneal-crack-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57dcdcb7778999c4f88f547609f03bce
+      internalID: -1170112035
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anneal-crack-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af7e519e8f072ce47a4f8a27f82cae3e
+      internalID: 1503382062
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anneal-crack-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ae6e5398aea48447965fac0bc09bef1
+      internalID: -1439133187
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anneal-crack-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72f5a28880913b643a27b401b03ebe69
+      internalID: -815147153
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anneal-crack-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 094f58f05e3a1c54e9989e13c575e059
+      internalID: 2091668159
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anneal-crack-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25de83705e2cac840820a62d6697f987
+      internalID: 1056022849
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anneal-crack-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11480bbae40397648be9d02f3ee585ed
+      internalID: -1088756512
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anneal-crack-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d653a3a4d8b3e7488a930b5a4f4a545
+      internalID: -174158226
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 80b28b1dde655704d822b046280ae47a
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      anneal-crack-00: 434449034
+      anneal-crack-01: 1923018853
+      anneal-crack-02: 968312211
+      anneal-crack-03: 1591776702
+      anneal-crack-04: -674082517
+      anneal-crack-05: 1283394195
+      anneal-crack-06: -728438992
+      anneal-crack-07: 615038282
+      anneal-crack-08: -1170112035
+      anneal-crack-09: 1503382062
+      anneal-crack-10: -1439133187
+      anneal-crack-11: -815147153
+      anneal-crack-12: 2091668159
+      anneal-crack-13: 1056022849
+      anneal-crack-14: -1088756512
+      anneal-crack-15: -174158226
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
