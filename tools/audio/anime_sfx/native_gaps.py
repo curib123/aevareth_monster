@@ -27,11 +27,13 @@ SCORES = {
     'glass-hairline-trace': (615, .033, ('grain glass', 'air grit', 'chip grain', 'plate glass', 'grain chip', 'chip air', 'glass grit')),
     'glass-mirror-petals': (522, .045, ('glass chip', 'glass chime', 'chime glass', 'plate chip', 'glass air', 'chip chime', 'grit air')),
     'glass-clear-facet': (666, .074, ('hush glass', 'chip hush', 'glass drop', 'glass plate', 'hush drop', 'glass hush', 'hush air')),
+    'glass-shatter-bloom': (708, .026, ('glass latch', 'air slivers', 'glass chip', 'plate hush', 'slivers glass')),
     'crystal-lattice-spear': (467, .026, ('chime stone', 'chip air', 'stone chime', 'stone glass', 'chime grit')),
     'crystal-cleavage-step': (241, .032, ('grit stone', 'stone air', 'stone chip', 'stone plate', 'grit chip')),
     'crystal-facet-alignment': (387, .068, ('grit chip', 'glass chip', 'chime stone', 'plate chime', 'chime air', 'glass chime', 'chip air')),
     'crystal-geode-shell': (184, .058, ('stone grit', 'stone glass', 'stone latch', 'stone chip', 'stone hush', 'chime stone', 'grit glass')),
     'crystal-fracture-mark': (524, .045, ('chip stone', 'glass hush', 'chip stone', 'stone glass', 'chip grit', 'glass grit', 'stone air')),
+    'crystal-geode-eruption': (238, .043, ('chime grit', 'thud mineral', 'stone chip', 'thud stone', 'grit chime')),
     'tech-pulse-jammer': (287, .027, ('relay scan', 'scan relay', 'relay stone', 'plate scan', 'relay hush', 'relay scan', 'scan hush')),
     'tech-servo-feint': (337, .015, ('servo latch', 'air servo', 'latch relay', 'plate latch', 'servo air')),
     'tech-offset-scan': (421, .038, ('scan relay', 'scan air', 'relay scan', 'plate relay', 'air scan', 'relay air', 'scan relay')),
@@ -71,6 +73,13 @@ def texture(voice, n, hz, seed):
     if voice in ('glass', 'chip', 'chime'):
         decay, ratio = {'glass': (.054, 1.30), 'chip': (.023, 1.55), 'chime': (.077, 1.0)}[voice]
         return foley.glass(n, 0, hz * ratio, seed, decay=decay)
+    if voice == 'slivers':
+        return sum(foley.glass(n, seconds * offset, hz * pitch, seed + index, decay=.021, gain=gain)
+                   for index, (offset, pitch, gain) in enumerate(((.07, .86, .34), (.20, 1.11, .53), (.34, 1.31, .70))))
+    if voice == 'mineral':
+        vibration = foley.creak(n, np.linspace(69, 131, n), seed, formants=(hz, hz * 2.36, hz * 5.1), q=4.3)
+        grit = foley.crumple(n, 410, seed + 1, lo=460, hi=2800, bands=4, grain=.0034)
+        return (vibration + grit * .25) * dsp.swell(n, .012, seconds * .54, seconds)
     if voice == 'stone':
         return foley.stone_crack(n, 0, seed, size=.84)
     if voice == 'thud':
