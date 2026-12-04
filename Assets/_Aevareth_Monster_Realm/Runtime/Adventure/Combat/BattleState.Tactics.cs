@@ -112,6 +112,12 @@ namespace Aevareth.Adventure
             double missing = (double)(EnemyMaxHp - _enemy.Hp) / EnemyMaxHp;
             double recoveryUtility = Unit(3 * (healing + shieldGain * .75) / EnemyMaxHp) * (.25 + .75 * missing);
             double tacticalUtility = cleanses ? 1 : buff && missing < .5 ? .75 : shield ? .5 : 0;
+            if (shield && effects?.ReflectPercent > 0)
+            {
+                int incoming = Damage(_player, _enemy, null, false);
+                double returnDamage = Math.Min(shieldGain, incoming) * effects.ReflectPercent / 100;
+                tacticalUtility = Unit(tacticalUtility + 3 * returnDamage / PlayerMaxHp);
+            }
             if (buff && (skill.SupportOffencePercent > 0 || status == StatusKind.Empower))
             {
                 int increase = skill.HasSupportModifiers ? skill.SupportOffencePercent : 30;

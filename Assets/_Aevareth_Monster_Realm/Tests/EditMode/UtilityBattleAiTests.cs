@@ -107,6 +107,23 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void ReflectingShieldValuesObservableIncomingPressureWithinItsCapacity()
+        {
+            const string reflecting = "wood-bark-palisade", ordinary = "wood-woven-bark";
+            var state = Snapshot(Battle(31, 4, reflecting, ordinary));
+            state.enemy.hp = 500;
+            int Score(string id) => (int)typeof(BattleState).GetMethod("UtilityScore", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(Restore(state), new object[] { BattleSkills.Find(id) });
+            int lowPressure = Score(reflecting), ordinaryScore = Score(ordinary);
+            state.playerStats.offence = 500;
+            int atCapacity = Score(reflecting);
+            Assert.That(atCapacity, Is.GreaterThan(lowPressure));
+            Assert.That(Score(ordinary), Is.EqualTo(ordinaryScore));
+            state.playerStats.offence = 1000;
+            Assert.That(Score(reflecting), Is.EqualTo(atCapacity));
+        }
+
+        [Test]
         public void AdvancedControllerEquipsAndExecutesItsLearnedConditionPair()
         {
             const string setup = "electric-chainspark-lash", payoff = "electric-voltstride-knee";

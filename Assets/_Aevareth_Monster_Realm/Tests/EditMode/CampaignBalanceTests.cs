@@ -63,20 +63,31 @@ namespace Aevareth.Tests.EditMode
                         EnemyStats(member), index == 0 ? enemySeed : SkillLearning.Seed(seed, member.Monster.Id + "/trainer/" + index),
                         node.Strategy, node.DifficultyTier, stage: member.Stage)).ToArray());
                     int skillUses = 0, command;
+                    long outgoing = 0, incoming = 0, healing = 0, shielded = 0, reflected = 0;
+                    int applications = 0, payoffs = 0;
+                    var casts = new Dictionary<string, int>(StringComparer.Ordinal);
                     for (command = 0; command < 180 && !battle.IsOver; command++)
                     {
                         int move = battle.NeedsPlayerReplacement ? -1 : pick(battle, battle.PlayerMonster.Passive, battle.EnemyMonster.Passive);
                         if (move >= 0)
                         {
+                            BattleSkill cast = battle.Skills[move];
                             Assert.That(battle.TryUseSkill(move), Is.True);
                             skillUses++;
+                            casts[cast.Id] = casts.TryGetValue(cast.Id, out int count) ? count + 1 : 1;
+                            applications += cast.Effects?.Applies != null && cast.Effects.Applies != ElementalCondition.None &&
+                                battle.LastPlayerDebuffApplied == true ? 1 : 0;
+                            payoffs += battle.LastPlayerCombo ? 1 : 0;
+                            RecordTurn();
                             continue;
                         }
                         int reserve = Enumerable.Range(0, battle.PlayerPartyCount).Where(battle.CanSwitchPlayer)
                             .Where(index => battle.NeedsPlayerReplacement || Enumerable.Range(0, battle.GetPartySkills(index).Count)
                                 .Any(slot => battle.GetPartySkillUses(index, slot) > 0)).DefaultIfEmpty(-1).First();
                         if (reserve < 0) break;
+                        int previousTurn = battle.TurnNumber;
                         Assert.That(battle.TrySwitchPlayer(reserve), Is.True);
+                        if (battle.TurnNumber > previousTurn) RecordTurn();
                     }
                     Assert.That(command, Is.LessThan(180), $"{world}/{id} stalled with the {build.Name} build.");
                     var remaining = Enumerable.Range(0, battle.PlayerPartyCount).Select(battle.GetPartyMember).ToArray();
@@ -85,6 +96,22 @@ namespace Aevareth.Tests.EditMode
                     int support = Enumerable.Range(0, battle.PlayerPartyCount).Sum(index => battle.GetPartyContribution(index).SupportActions);
                     TestContext.WriteLine(FormattableString.Invariant(
                         $"TRAINING_BUILD,{world},{level},{id},{build.Name},{lead.Definition.Id},{seed},{battle.Victory},{battle.TurnNumber},{skillUses},{survivors},{health:F1},{support},{readiness}"));
+                    var remainingUses = Enumerable.Range(0, battle.PlayerPartyCount).Select(member =>
+                        Enumerable.Range(0, battle.GetPartySkills(member).Count).Select(slot => battle.GetPartySkillUses(member, slot)))
+                        .SelectMany(uses => uses).ToArray();
+                    string usedMoves = string.Join('|', casts.OrderBy(entry => entry.Key, StringComparer.Ordinal)
+                        .Select(entry => FormattableString.Invariant($"{entry.Key}={entry.Value}")));
+                    TestContext.WriteLine(FormattableString.Invariant(
+                        $"TRAINING_BUILD_EFFECTS,{world},{id},{build.Name},{lead.Definition.Id},{seed},{readiness},{outgoing},{incoming},{healing},{shielded},{reflected},{applications},{payoffs},{remainingUses.Sum()},{remainingUses.Count(uses => uses == 0)},{usedMoves}"));
+
+                    void RecordTurn()
+                    {
+                        outgoing += battle.LastPlayerDamage;
+                        incoming += battle.LastEnemyDamage;
+                        healing += battle.LastPlayerHealing;
+                        shielded += battle.LastEnemyShieldAbsorbed;
+                        reflected += battle.LastEnemyReflected;
+                    }
                 }
 
                 BattleSkill[] SharedMoves(MonsterDefinition monster)
