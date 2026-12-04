@@ -24,7 +24,7 @@ namespace Aevareth.Tests.EditMode
             // Ready records plus produced pipeline records (marked Tested); Venom Rupture was promoted by hand-written code.
             var ready = SkillPrototypeCatalog.Load().Where(p => p.Readiness == SkillReadiness.ReadyForVisualProduction ||
                 p.Readiness == SkillReadiness.Tested && p.Record.id != "proto-poison-venom-rupture").ToArray();
-            Assert.That(ready, Has.Length.EqualTo(123));
+            Assert.That(ready, Has.Length.EqualTo(124));
             foreach (var prototype in ready.Where(p => p.Readiness == SkillReadiness.Tested))
                 Assert.That(BattleSkillPipeline.Promoted.Select(BattleSkillPipeline.PrototypeIdOf), Does.Contain(prototype.Record.id),
                     prototype.Record.id + " is marked Tested only after the pipeline promoted it.");
@@ -148,10 +148,12 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(spec.preparation >= .04f && spec.preparation < spec.release && spec.release >= .18f && spec.release <= .8f &&
                     spec.release < spec.contact && spec.contact >= .45f && spec.contact <= .88f && spec.contact < spec.recovery && spec.recovery <= .95f,
                     Is.True, spec.productionId + " markers must satisfy BattleSkillPresentation.ConfigureSequence.");
-                var duration = spec.productionId == "wood-bark-palisade" ? Is.InRange(1f, 1.4f) : Is.InRange(1.5f, 2.6f);
+                var duration = spec.productionId == "wood-bark-palisade" || skill.Category == SkillCategory.Recovery
+                    ? Is.InRange(1f, 1.4f) : Is.InRange(1.5f, 2.6f);
                 Assert.That(spec.duration, duration, spec.productionId);
                 Assert.That(spec.tracks, Has.Length.EqualTo(4)); Assert.That(spec.tracks.Distinct().Count(), Is.EqualTo(4), spec.productionId);
-                bool persistent = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield || skill.Kind == SkillKind.Debuff;
+                bool persistent = skill.Kind == SkillKind.Shield || skill.Kind == SkillKind.Debuff ||
+                    skill.Kind == SkillKind.Buff && skill.Status != StatusKind.None;
                 Assert.That(spec.persistent, Is.EqualTo(persistent), spec.productionId);
                 var phases = new[] { "charge", "release", "impact", "block", "recovery" }.Concat(persistent ? new[] { "status-hit", "status-exit" } : Array.Empty<string>());
                 Assert.That(spec.phases, Is.EqualTo(phases), spec.productionId);

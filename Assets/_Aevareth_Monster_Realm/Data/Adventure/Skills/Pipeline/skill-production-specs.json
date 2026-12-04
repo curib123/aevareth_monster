@@ -6626,6 +6626,59 @@
    "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-bark-palisade-",
    "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/wood-bark-palisade.prefab",
    "artSource": "tools/artwork/sources/bark-palisade"
+  },
+  {
+   "productionId": "grass-dawnpetal-mend",
+   "prototypeId": "proto-grass-dawnpetal-mend",
+   "name": "Dawnpetal Mend",
+   "element": "Grass",
+   "category": "Buff",
+   "motion": "blossom",
+   "duration": 1.12,
+   "preparation": 0.12,
+   "release": 0.4,
+   "contact": 0.7,
+   "recovery": 0.86,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Leaves circle a seed",
+    "Sun filament lifts",
+    "Dawnpetal opens",
+    "Pollen drifts upward"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.55,
+    0.78,
+    0.28
+   ],
+   "edge": [
+    0.16,
+    0.1,
+    0.04,
+    0.55
+   ],
+   "core": [
+    0.92,
+    1,
+    0.62,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/DawnpetalMend/dawnpetal-mend-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_grass-dawnpetal-mend.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_grass-dawnpetal-mend-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-dawnpetal-mend-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/grass-dawnpetal-mend.prefab",
+   "artSource": "tools/artwork/sources/dawnpetal-mend"
   }
  ]
 }

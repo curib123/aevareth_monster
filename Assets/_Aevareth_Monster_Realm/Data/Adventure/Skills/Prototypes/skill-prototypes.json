@@ -4642,6 +4642,30 @@
    "camera": "Keep the stage fixed. The activation, absorption and expiry stay centred on the protected monster in both positions. Reduced flashes soften the amber edge and retain the dark bark silhouette.",
    "sfx": "Five original phases plus distinct absorption and expiry cues. Dry fibre and a hollow knock introduce the rising staves. A hinged double click confirms formation, followed by a scrape and thin pitched reply for an absorbed hit. Cracked leaves close the effect on expiry.",
    "placeholder": "Original hollow bark staves and bronze rune, with saved shield absorption and expiry cues."
+  },
+  {
+   "id": "proto-grass-dawnpetal-mend",
+   "name": "Dawnpetal Mend",
+   "element": "Grass",
+   "category": "Buff",
+   "readiness": "ReadyForVisualProduction",
+   "wave": 8,
+   "power": 0,
+   "uses": 3,
+   "unlockLevel": 25,
+   "status": "None",
+   "statusTurns": 0,
+   "behavior": "Standard",
+   "applies": "None",
+   "exploits": "None",
+   "hits": 1,
+   "selfHeal": 17,
+   "combos": "Restores 17% of the caster's maximum HP. It can restore a weakened fighter without replacing an effect already active on that fighter.",
+   "counterplay": "Curse cuts the recovery in half. Three casts limit sustained recovery. An opponent can attack while the caster spends its turn healing.",
+   "animation": "Leaf tips turn around a golden seed at the anchored caster's forward flank. The seed lifts through a slim sun filament and opens to a brief upright flower. Pollen rises when HP is restored and the petals fade before the fighter returns to idle.",
+   "camera": "Keep both fighters fixed. The healing effect stays near the caster without covering its silhouette. Reduced flashes retain the leaf outlines and soften the golden pollen.",
+   "sfx": "Five original phases. Dry leaves gather around a seed click, a soft airflow follows the lift, a sap droplet marks the heal, a muted wood texture supplies blocked feedback, and the last light leaf settles at recovery.",
+   "placeholder": "Original leaf, seed and flower atlas with a brass-edged rune and runtime pollen."
   }
  ]
 }

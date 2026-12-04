@@ -70,6 +70,7 @@ SKILLS = {
     'proto-wood-briar-tangle': (1.99, 'lean', ('Two shoot tips open', 'Thorn cinch reaches', 'Briar knot creeps', 'Thorns sink one by one')),
     'proto-wood-timberfall': (1.52, 'falling', ('Sap grain assembles', 'Trunk falls through the opening', 'Timber closes the fall', 'Splinters drift low')),
     'proto-wood-bark-palisade': (1.24, 'anchored', ('Fern fibres prise up', 'Bark wings pivot', 'Amber seam confirms the guard', 'Staves shed their grain')),
+    'proto-grass-dawnpetal-mend': (1.12, 'blossom', ('Leaves circle a seed', 'Sun filament lifts', 'Dawnpetal opens', 'Pollen drifts upward')),
     'proto-metal-rivet-cast': (1.67, 'brace', ('Head clamps square', 'Rivet skips toe-first', 'Steel head rings', 'Offset sparks cool')),
     'proto-metal-seam-wedge': (2.0, 'lunge', ('Steel wedge hooks', 'Wedge rides the shoulder', 'Off-centre seam splits', 'Plane retracts to the shoulder')),
     'proto-metal-anneal-crack': (1.91, 'lean', ('Copper edge blushes', 'Hot fracture walks', 'Fracture cools in layers', 'Flakes shed in one direction')),
@@ -288,7 +289,7 @@ def spec(record):
     category = record['category']
     prep, release, contact, recovery = MARKER_OVERRIDES.get(record['id'], MARKERS[category])
     primary, dark, light, words = PALETTE[record['element']]
-    status = category in ('Buff', 'Shield') or category == 'Debuff'
+    status = category in ('Shield', 'Debuff') or category == 'Buff' and record['status'] != 'None'
     base = 'Assets/_Aevareth_Monster_Realm/'
     phases = ['charge', 'release', 'impact', 'block', 'recovery'] + (['status-hit', 'status-exit'] if status else [])
     result = {

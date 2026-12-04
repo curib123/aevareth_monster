@@ -573,6 +573,9 @@ namespace Aevareth.Editor
         {
             float p = s.preparation, r = s.release, c = s.contact;
             bool shield = s.category == "Shield";
+            bool blossom = s.motion == "blossom";
+            Vector2 offset = blossom ? new Vector2(65, 85) : Vector2.zero;
+            var (gatherSize, openingSize, contactSize) = blossom ? (180, 225, 245) : shield ? (260, 270, 260) : (360, 420, 300);
             score.CasterAdvance = Curve(0, 0, 1, 0);
             score.CasterLean = Curve(0, 0, p, -4, r, -2, c, 2, 1, 0);
             score.CasterScaleX = Curve(0, 1, p, 1.03f, c, 1.03f, 1, 1);
@@ -583,9 +586,9 @@ namespace Aevareth.Editor
             score.CasterTopGap = 12f;
             score.Sprites = new[]
             {
-                Row(s, root, f, 0, 4, SkillAuthoredSequence.Anchor.Caster, p, r, shield ? 260 : 360, Vector2.zero, false, Curve(0, .65f, 1, 1), Curve(0, 0, .1f, 1, .9f, 1, 1, 0)),
-                Row(s, root, f, 1, 4, SkillAuthoredSequence.Anchor.Caster, r, c, shield ? 270 : 420, Vector2.zero, false, Curve(0, .8f, 1, 1), Curve(0, .8f, .1f, 1, .9f, 1, 1, .6f)),
-                Row(s, root, f, 2, 4, SkillAuthoredSequence.Anchor.Caster, c, .92f, shield ? 260 : 300, Vector2.zero, false, Curve(0, 1, 1, 1), Curve(0, 1, .8f, 1, 1, 0))
+                Row(s, root, f, 0, 4, SkillAuthoredSequence.Anchor.Caster, p, r, gatherSize, offset, false, Curve(0, .65f, 1, 1), Curve(0, 0, .1f, 1, .9f, 1, 1, 0)),
+                Row(s, root, f, 1, 4, SkillAuthoredSequence.Anchor.Caster, r, c, openingSize, offset, false, Curve(0, .8f, 1, 1), Curve(0, .8f, .1f, 1, .9f, 1, 1, .6f)),
+                Row(s, root, f, 2, 4, SkillAuthoredSequence.Anchor.Caster, c, .92f, contactSize, offset, false, Curve(0, 1, 1, 1), Curve(0, 1, .8f, 1, 1, 0))
             };
         }
 

@@ -1,0 +1,660 @@
+fileFormatVersion: 2
+guid: f750558d2aa2154459e22c91aa86b371
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8814977526301788644
+    second: dawnpetal-mend-atlas_0
+  - first:
+      213: 5314384313081198204
+    second: dawnpetal-mend-atlas_1
+  - first:
+      213: 5022356691305389616
+    second: dawnpetal-mend-atlas_2
+  - first:
+      213: 7311599917113221002
+    second: dawnpetal-mend-atlas_3
+  - first:
+      213: 2447201440697941024
+    second: dawnpetal-mend-atlas_4
+  - first:
+      213: 1642394067934334602
+    second: dawnpetal-mend-atlas_5
+  - first:
+      213: -409933962735531234
+    second: dawnpetal-mend-atlas_6
+  - first:
+      213: 3608115425397607717
+    second: dawnpetal-mend-atlas_7
+  - first:
+      213: -2229275956977878388
+    second: dawnpetal-mend-atlas_8
+  - first:
+      213: 1033863802745200572
+    second: dawnpetal-mend-atlas_9
+  - first:
+      213: 8588734975485165335
+    second: dawnpetal-mend-atlas_10
+  - first:
+      213: 4760830677963066421
+    second: dawnpetal-mend-atlas_11
+  - first:
+      213: -2609288167081775847
+    second: dawnpetal-mend-atlas_12
+  - first:
+      213: 5512654231901708289
+    second: dawnpetal-mend-atlas_13
+  - first:
+      213: -8150892275525358872
+    second: dawnpetal-mend-atlas_14
+  - first:
+      213: -3216181402670597641
+    second: dawnpetal-mend-atlas_15
+  - first:
+      213: -5965406120563324003
+    second: dawnpetal-mend-atlas_16
+  - first:
+      213: 538898982625067653
+    second: dawnpetal-mend-atlas_17
+  - first:
+      213: -8972021094039013630
+    second: dawnpetal-mend-atlas_18
+  - first:
+      213: -6418473676981899344
+    second: dawnpetal-mend-atlas_19
+  - first:
+      213: -2314743468135853586
+    second: dawnpetal-mend-atlas_20
+  - first:
+      213: -8349264201989913343
+    second: dawnpetal-mend-atlas_21
+  - first:
+      213: 4264421275650377182
+    second: dawnpetal-mend-atlas_22
+  - first:
+      213: -732144612681113094
+    second: dawnpetal-mend-atlas_23
+  - first:
+      213: 7516564085382908805
+    second: dawnpetal-mend-atlas_24
+  - first:
+      213: 8940508758129641213
+    second: dawnpetal-mend-atlas_25
+  - first:
+      213: -4846839953771867197
+    second: dawnpetal-mend-atlas_26
+  - first:
+      213: -8215626531985438750
+    second: dawnpetal-mend-atlas_27
+  - first:
+      213: 7618293243683617032
+    second: dawnpetal-mend-atlas_28
+  - first:
+      213: 840014288061979358
+    second: dawnpetal-mend-atlas_29
+  - first:
+      213: -966985586137817445
+    second: dawnpetal-mend-atlas_30
+  - first:
+      213: -2539700435267532640
+    second: dawnpetal-mend-atlas_31
+  - first:
+      213: 5646958240546601157
+    second: dawnpetal-mend-atlas_32
+  - first:
+      213: 8913889768221123718
+    second: dawnpetal-mend-atlas_33
+  - first:
+      213: 1425399096842667317
+    second: dawnpetal-mend-atlas_34
+  - first:
+      213: 326788506981109199
+    second: dawnpetal-mend-atlas_35
+  - first:
+      213: -3239104628012855298
+    second: dawnpetal-mend-atlas_36
+  - first:
+      213: -4832219427238007524
+    second: dawnpetal-mend-atlas_37
+  - first:
+      213: -7949410546504032529
+    second: dawnpetal-mend-atlas_38
+  - first:
+      213: -5062547959425334142
+    second: dawnpetal-mend-atlas_39
+  - first:
+      213: 3673435711551105584
+    second: dawnpetal-mend-atlas_40
+  - first:
+      213: 3516177462333706075
+    second: dawnpetal-mend-atlas_41
+  - first:
+      213: 7700964388666303672
+    second: dawnpetal-mend-atlas_42
+  - first:
+      213: 4368924547871452747
+    second: dawnpetal-mend-atlas_43
+  - first:
+      213: 3283292012103437767
+    second: dawnpetal-mend-atlas_44
+  - first:
+      213: -2220846532014477575
+    second: dawnpetal-mend-atlas_45
+  - first:
+      213: -899955441314447696
+    second: dawnpetal-mend-atlas_46
+  - first:
+      213: -7223068366365703954
+    second: dawnpetal-mend-atlas_47
+  - first:
+      213: 2941569338105689904
+    second: dawnpetal-mend-atlas_48
+  - first:
+      213: 7139575276369030817
+    second: dawnpetal-mend-atlas_49
+  - first:
+      213: -8069448356251753293
+    second: dawnpetal-mend-atlas_50
+  - first:
+      213: -2508718417154264414
+    second: dawnpetal-mend-atlas_51
+  - first:
+      213: -4670917384491125418
+    second: dawnpetal-mend-atlas_52
+  - first:
+      213: 5037601659269161687
+    second: dawnpetal-mend-atlas_53
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: dawnpetal-mend-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1aace3f0483bd574dbfacf8b63ea897e
+      internalID: -1044674498
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnpetal-mend-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a8f5f17af59612499c660123f13f99b
+      internalID: -1356349639
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnpetal-mend-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b20a0fb9196f96949921d4cbd572fe6d
+      internalID: 1344176494
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnpetal-mend-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0360952f726bd9419bdf192d31f3ade
+      internalID: -603230187
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnpetal-mend-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83ba26c141d48a84389f71ce68d05fc0
+      internalID: 1338302293
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnpetal-mend-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0780ca2ff760c244dbaea95a3571d758
+      internalID: 454838261
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnpetal-mend-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 626e51a7e13d80c4a8761f275ff1a5c8
+      internalID: 855686023
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnpetal-mend-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50530d597891f0c4d808e4748a0be578
+      internalID: 2133752079
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnpetal-mend-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd2a8fbb30288bb49803251c16940cf5
+      internalID: -222349309
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnpetal-mend-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61b4dd1759cfedc499ab8287d37f199d
+      internalID: 1035854627
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnpetal-mend-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5dcb86e0bcd4aa4680ea4015d2a25b1
+      internalID: -2125796606
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnpetal-mend-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89132981643598940bc3cb81d95604aa
+      internalID: -1741042493
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnpetal-mend-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c32556b58af58248b9ca3ae64935181
+      internalID: -2108763897
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnpetal-mend-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba18576806a32f44da8b0264034e0637
+      internalID: 378607974
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnpetal-mend-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c37293f792352ea418698eebefa9f132
+      internalID: -135349346
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnpetal-mend-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0081e4adb49e7b441be8fe76fa23bdaa
+      internalID: 269463113
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: ae013cfed295f1a4aa0045ca0943d2b8
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      dawnpetal-mend-00: -1044674498
+      dawnpetal-mend-01: -1356349639
+      dawnpetal-mend-02: 1344176494
+      dawnpetal-mend-03: -603230187
+      dawnpetal-mend-04: 1338302293
+      dawnpetal-mend-05: 454838261
+      dawnpetal-mend-06: 855686023
+      dawnpetal-mend-07: 2133752079
+      dawnpetal-mend-08: -222349309
+      dawnpetal-mend-09: 1035854627
+      dawnpetal-mend-10: -2125796606
+      dawnpetal-mend-11: -1741042493
+      dawnpetal-mend-12: -2108763897
+      dawnpetal-mend-13: 378607974
+      dawnpetal-mend-14: -135349346
+      dawnpetal-mend-15: 269463113
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

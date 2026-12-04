@@ -33,6 +33,7 @@ namespace Aevareth.Editor
             "grass-thornbind" => new Contact(Gesture.Gather, 38, 245, 138),
             "grass-root-aegis" => new Contact(Gesture.Seal, 90, 164, 142),
             "grass-grovebark-bulwark" => new Contact(Gesture.Rise, 87, 117, 126),
+            "grass-dawnpetal-mend" => new Contact(Gesture.Bloom, 82, 202, 119),
 
             "water-pressure-needle" => new Contact(Gesture.Pierce, 0, 28, 134),
             "water-riptide-lance" => new Contact(Gesture.Orbit, 25, 218, 145),

@@ -39,6 +39,8 @@ namespace Aevareth.UI
         static SkillCardPanel(){Font.textureRebuilt+=_=>_fontRevision++;}
         public Image Icon=>_artwork!=null?_artwork.Icon:_icon;
         public BattleSkill Skill=>_skill;
+        private static string RoleLabel(BattleSkill skill) => skill.Category == SkillCategory.Recovery
+            ? nameof(SkillCategory.Recovery) : skill.Type.ToString();
         public static SkillCardPanel Attach(Button button)
         {
             var panel=button.GetComponent<SkillCardPanel>();
@@ -125,7 +127,7 @@ namespace Aevareth.UI
             }
             _artwork.Show(skill,locked||depleted);
             _title.text=skill?.DisplayName??"Empty slot";
-            _role.text=skill!=null?Elements.DisplayName(skill.Element)+" · "+skill.Type:string.Empty;
+            _role.text=skill!=null?Elements.DisplayName(skill.Element)+" · "+RoleLabel(skill):string.Empty;
             _role.gameObject.SetActive(skill!=null);
             if(_roleIcon!=null){_roleIcon.gameObject.SetActive(skill!=null&&!authoredBattleLayout);if(skill!=null)_roleIcon.SetRole(skill.Role);}
             if(_cornerRoleIcon!=null){_cornerRoleIcon.gameObject.SetActive(_showCornerRole&&skill!=null);if(skill!=null)_cornerRoleIcon.SetRole(skill.Role);}
@@ -174,7 +176,7 @@ namespace Aevareth.UI
         public void LayoutBattle()
         {
             _role.text=_skill==null ? string.Empty :
-                _skill.Type + " · " + Elements.DisplayName(_skill.Element);
+                RoleLabel(_skill) + " · " + Elements.DisplayName(_skill.Element);
             _role.gameObject.SetActive(_skill!=null);
             _effect.gameObject.SetActive(false);
             if (_roleIcon != null) _roleIcon.gameObject.SetActive(false);
@@ -200,7 +202,7 @@ namespace Aevareth.UI
             _role.gameObject.SetActive(_skill!=null);_effect.gameObject.SetActive((!compact||libraryRow)&&_skill!=null);
             if(_skill!=null)
             {
-                _role.text=Elements.DisplayName(_skill.Element)+" · "+_skill.Type;
+                _role.text=Elements.DisplayName(_skill.Element)+" · "+RoleLabel(_skill);
                 _uses.text=_shownUses<0?_skill.MaxUses+" uses":Mathf.Clamp(_shownUses,0,_skill.MaxUses)+" / "+_skill.MaxUses+" uses";
             }
             if(_archiveLabels==null)_archiveLabels=new[]{_title,_role,_effect,_uses,_state};

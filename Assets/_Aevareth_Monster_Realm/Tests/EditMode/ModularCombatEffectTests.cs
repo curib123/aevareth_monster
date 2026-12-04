@@ -217,6 +217,24 @@ namespace Aevareth.Tests.EditMode
             Assert.That(cursed.LastEnemyHealing, Is.EqualTo(Math.Min(missing, cursed.LastEnemyDamage * 30 / 100 / 2)), "A Curse halves lifesteal.");
         }
 
+        [Test] public void DawnpetalMendRestoresHealthWithoutReplacingAnExistingGuard()
+        {
+            var mend = P("Dawnpetal Mend");
+            Assert.That(mend.Category, Is.EqualTo(SkillCategory.Recovery));
+            Assert.That(mend.Target, Is.EqualTo(SkillTarget.Self));
+            Assert.That(mend.EffectComponents, Is.EqualTo(SkillEffectComponents.Healing));
+            var battle = Lab(new[] { mend, Production("grass-grovebark-bulwark") }, Production("grass-leaf-dart"));
+            Use(battle, 1);
+            int guard = battle.GetStatusHits(false, StatusKind.Guard);
+            Assert.That(guard, Is.Positive);
+            int missing = battle.PlayerMaxHp - battle.PlayerHp;
+            Assert.That(missing, Is.Positive);
+            Assert.That(Use(battle, 0), Is.Zero);
+            Assert.That(battle.LastPlayerHealing, Is.EqualTo(Math.Min(missing, battle.PlayerMaxHp * 17 / 100)));
+            Assert.That(battle.StatusAfterPlayerAction(false).Hits(StatusKind.Guard), Is.EqualTo(guard));
+            Assert.That(battle.GetSkillUses(0), Is.EqualTo(2));
+        }
+
         [Test] public void LightPurgeCleansesACurseBeforeItsBuffAndRecovery()
         {
             var battle = Lab(new[] { P("Dawnward Purge") }, P("Withering Curse"));

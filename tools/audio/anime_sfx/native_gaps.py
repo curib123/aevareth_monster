@@ -16,6 +16,7 @@ SCORES = {
     'wood-briar-tangle': (398, .029, ('leaf snap', 'fiber air', 'snap leaf', 'wood fiber', 'grain snap', 'fiber leaf', 'grain leaf')),
     'wood-timberfall': (148, .051, ('grain wood', 'hush air', 'thud snap', 'wood grit', 'fiber grain')),
     'wood-bark-palisade': (228, .034, ('fiber wood', 'wood latch', 'grain snap', 'wood thud', 'leaf grain', 'snap chime', 'leaf hush')),
+    'grass-dawnpetal-mend': (388, .047, ('leaf seed', 'air sap', 'drop leaf', 'wood sap', 'leaf air')),
     'metal-rivet-cast': (559, .017, ('latch plate', 'spring air', 'latch stone', 'stone plate', 'spring latch')),
     'metal-seam-wedge': (249, .034, ('grain stone', 'iron spring', 'iron stone', 'plate stone', 'grit iron')),
     'metal-anneal-crack': (311, .043, ('hiss iron', 'hiss plate', 'stone spring', 'iron grit', 'hiss grit', 'iron hiss', 'grit hush')),
