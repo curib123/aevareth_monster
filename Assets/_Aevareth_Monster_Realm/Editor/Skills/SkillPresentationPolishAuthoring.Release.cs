@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.Core;
@@ -20,6 +21,13 @@ namespace Aevareth.Editor
         [MenuItem("Tools/Aevareth/Skills/Recompose Elemental Contact Silhouettes")]
         public static void RecomposeContactOptics() => ApplyCatalogRefinement(true);
 
+        internal static void MarkRefinedContact(GameObject prefab)
+        {
+            string[] labels = AssetDatabase.GetLabels(prefab);
+            if (labels.Contains(ElementalContactLabel) && labels.Contains(StagedContactLabel)) return;
+            AssetDatabase.SetLabels(prefab, labels.Append(ElementalContactLabel).Append(StagedContactLabel).Distinct().ToArray());
+        }
+
         private static void ApplyCatalogRefinement(bool contactsOnly)
         {
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
@@ -29,24 +37,25 @@ namespace Aevareth.Editor
             if (catalog == null || catalog.Count != BattleSkills.All.Count)
                 throw new InvalidOperationException("The saved cast catalog must match the playable skills.");
             var specs = PipelineSkillProduction.LoadSpecs().ToDictionary(s => s.productionId, StringComparer.Ordinal);
+            // Saving a prefab can invalidate the catalog's loaded component references.
+            var pending = new List<(BattleSkill Skill, string Path, bool Refined, bool Staged)>();
             foreach (var skill in BattleSkills.All)
             {
                 var view = catalog.Find(skill.Id);
-                if (view == null || AssetDatabase.GetAssetPath(view) != PrefabPath(skill.Id) || view.AuthoredSequence == null ||
+                string path = PrefabPath(skill.Id);
+                if (view == null || AssetDatabase.GetAssetPath(view) != path || view.AuthoredSequence == null ||
                     view.Artwork == null || view.Cues.Any(c => c == null) || view.RecoveryCue == null)
                     throw new InvalidOperationException("Incomplete saved skill: " + skill.Id);
-                if (contactsOnly && !AssetDatabase.GetLabels(view.gameObject).Contains(ElementalContactLabel))
-                    throw new InvalidOperationException("Refine the initial catalog before restaging contact: " + skill.Id);
-            }
-            int changed = 0;
-            foreach (var skill in BattleSkills.All)
-            {
-                var saved = catalog.Find(skill.Id).gameObject;
-                string[] labels = AssetDatabase.GetLabels(saved);
+                string[] labels = AssetDatabase.GetLabels(view.gameObject);
                 bool refined = labels.Contains(ElementalContactLabel);
                 bool staged = labels.Contains(StagedContactLabel);
-                if (refined && staged && !MissingDebuffGuard(catalog.Find(skill.Id).AuthoredSequence, skill)) continue;
-                var path = AssetDatabase.GetAssetPath(saved);
+                if (contactsOnly && !refined)
+                    throw new InvalidOperationException("Refine the initial catalog before restaging contact: " + skill.Id);
+                if (!refined || !staged || MissingDebuffGuard(view.AuthoredSequence, skill))
+                    pending.Add((skill, path, refined, staged));
+            }
+            foreach (var (skill, path, refined, staged) in pending)
+            {
                 var root = PrefabUtility.LoadPrefabContents(path);
                 try
                 {
@@ -61,12 +70,10 @@ namespace Aevareth.Editor
                         throw new InvalidOperationException("Could not save " + path);
                 }
                 finally { PrefabUtility.UnloadPrefabContents(root); }
-                saved = AssetDatabase.LoadAssetAtPath<GameObject>(path);
-                AssetDatabase.SetLabels(saved, labels.Append(ElementalContactLabel).Append(StagedContactLabel).Distinct().ToArray());
-                changed++;
+                MarkRefinedContact(AssetDatabase.LoadAssetAtPath<GameObject>(path));
             }
-            AssetDatabase.SaveAssets();
-            Debug.Log($"AEVARETH_ELEMENTAL_CONTACTS: updated {changed} of {catalog.Count} saved presentations.");
+            if (pending.Count > 0) AssetDatabase.SaveAssets();
+            Debug.Log($"AEVARETH_ELEMENTAL_CONTACTS: updated {pending.Count} of {BattleSkills.All.Count} saved presentations.");
         }
 
         public static void RefineSkill(BattleSkillPresentation owner, BattleSkill skill, PipelineSkillProduction.Spec spec = null)

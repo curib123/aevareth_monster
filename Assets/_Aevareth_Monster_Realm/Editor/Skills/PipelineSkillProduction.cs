@@ -116,6 +116,10 @@ namespace Aevareth.Editor
             string requested = Environment.GetEnvironmentVariable(SkillVariable);
             if (string.IsNullOrWhiteSpace(requested))
                 throw new InvalidOperationException("Set " + SkillVariable + " to a comma-separated list of skill IDs or 'all'.");
+            bool registerOnly = Environment.GetEnvironmentVariable("AEVARETH_PIPELINE_REGISTER_ONLY") == "1";
+            bool prepareOnly = Environment.GetEnvironmentVariable("AEVARETH_PIPELINE_PREPARE_ONLY") == "1";
+            if (registerOnly && (requested.Trim() == "all" || prepareOnly))
+                throw new InvalidOperationException("Select the exact prepared skill IDs to register.");
             var all = LoadSpecs();
             Spec[] specs;
             if (requested.Trim() == "all")
@@ -132,14 +136,14 @@ namespace Aevareth.Editor
                     .Select(id => byId.TryGetValue(id, out var spec) ? spec :
                         throw new InvalidOperationException("Unknown pipeline skill " + id + ".")).ToArray();
             }
-            Produce(specs, prepareOnly: Environment.GetEnvironmentVariable("AEVARETH_PIPELINE_PREPARE_ONLY") == "1");
+            Produce(specs, prepareOnly, registerOnly);
         }
 
         /// <summary>
         /// Builds and validates each saved prefab; adds new ids to the roster (then stop: the roster compiles first), and
         /// registers every promoted skill in one catalog pass so several skills can be produced together.
         /// </summary>
-        public static void Produce(IReadOnlyList<Spec> specs, bool prepareOnly = false)
+        public static void Produce(IReadOnlyList<Spec> specs, bool prepareOnly = false, bool registerOnly = false)
         {
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
                 throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
@@ -149,7 +153,9 @@ namespace Aevareth.Editor
             var register = new Dictionary<string, (BattleSkillPresentation presentation, string icon)>(StringComparer.Ordinal);
             foreach (var spec in specs)
             {
-                var presentation = Prepare(spec, conditionHudReady);
+                if (registerOnly && !BattleSkillPipeline.IsPromoted(spec.productionId))
+                    throw new InvalidOperationException(spec.productionId + " must be prepared and compiled into the roster before registration.");
+                var presentation = Prepare(spec, conditionHudReady, registerOnly);
                 if (prepareOnly)
                 {
                     Debug.Log("AEVARETH_PIPELINE_PREPARED: " + spec.productionId + " saved prefab and import bindings.");
@@ -162,6 +168,9 @@ namespace Aevareth.Editor
             if (register.Count > 0)
             {
                 SkillAssetImport.Register(register);
+                if (registerOnly)
+                    foreach (var entry in register.Values)
+                        SkillPresentationPolishAuthoring.MarkRefinedContact(entry.presentation.gameObject);
                 foreach (string id in register.Keys)
                     Debug.Log("AEVARETH_PIPELINE_REGISTERED: " + id + " presentation, rune and " + SkillAssetImport.AssignToMonsters(id) + " monster progressions.");
             }
@@ -174,7 +183,7 @@ namespace Aevareth.Editor
             AssetDatabase.SaveAssets();
         }
 
-        private static BattleSkillPresentation Prepare(Spec spec, bool conditionHudReady)
+        private static BattleSkillPresentation Prepare(Spec spec, bool conditionHudReady, bool registerOnly)
         {
             var skill = BattleSkillPipeline.Find(spec.productionId) ??
                 throw new InvalidOperationException(spec.productionId + " has no generated production definition.");
@@ -196,10 +205,13 @@ namespace Aevareth.Editor
                     "Run Tools/Aevareth/Project/Author Battle Condition Indicators first.");
             var missing = MissingAssets(spec);
             if (missing.Count > 0) throw new InvalidOperationException(spec.name + " is missing: " + string.Join(", ", missing));
-            SkillAssetImport.ConfigureImporters(spec.name, spec.atlas, spec.icon, spec.smallIcon, spec.audioPrefix, spec.phases, !string.IsNullOrEmpty(spec.assetReuse));
-            if (AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(spec.prefab) == null) CreatePrefab(spec, skill);
+            if (!registerOnly)
+            {
+                SkillAssetImport.ConfigureImporters(spec.name, spec.atlas, spec.icon, spec.smallIcon, spec.audioPrefix, spec.phases, !string.IsNullOrEmpty(spec.assetReuse));
+                if (AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(spec.prefab) == null) CreatePrefab(spec, skill);
+            }
             var presentation = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(spec.prefab);
-            BindStrikeCues(spec, presentation);
+            if (!registerOnly) BindStrikeCues(spec, presentation);
             var problems = Validate(spec, presentation);
             if (problems.Count > 0) throw new InvalidOperationException(spec.name + " prefab is incomplete: " + string.Join("; ", problems));
             return presentation;
@@ -272,7 +284,9 @@ namespace Aevareth.Editor
             var root = BuildPresentation(spec, skill);
             try
             {
-                if (PrefabUtility.SaveAsPrefabAsset(root, spec.prefab) == null) throw new InvalidOperationException("Could not save " + spec.name + ".");
+                var saved = PrefabUtility.SaveAsPrefabAsset(root, spec.prefab);
+                if (saved == null) throw new InvalidOperationException("Could not save " + spec.name + ".");
+                SkillPresentationPolishAuthoring.MarkRefinedContact(saved);
             }
             finally { UnityEngine.Object.DestroyImmediate(root); }
         }
