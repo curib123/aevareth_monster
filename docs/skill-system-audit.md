@@ -1,6 +1,8 @@
 # Skill and combat audit
 
-The December 4 release has 139 playable regular skills across 174 active families. Ferric Salvo adds one Metal attack and five level-50 grants. Rillip gained an authored Tidecall Arc pairing. Seven original delivery classifications and three effect flags were corrected. The reference comparison preserved all 138 original IDs, gameplay parameters, family unlock levels and saved cast bindings. [Published inventory](skill-inventory.md) · [Family audit](skill-family-audit.md) · [Ferric Salvo verification](metal-skill-expansion.md)
+The first December 4 release reached 139 playable regular skills across 174 active families. Ferric Salvo added one Metal attack and five level-50 grants. Rillip gained an authored Tidecall Arc pairing. Seven original delivery classifications and three effect flags were corrected. The reference comparison preserved all 138 original IDs, gameplay parameters, family unlock levels and saved cast bindings. [Published inventory](skill-inventory.md) · [Family audit](skill-family-audit.md) · [Ferric Salvo verification](metal-skill-expansion.md)
+
+The target-centered release reached 141 with Geode Eruption and Shatter Bloom, added six level-50 family grants, and corrected Hollow Curse's classification and release timing. [Target-centered skill expansion](target-centered-skill-expansion.md)
 
 ## Playable regular catalog
 

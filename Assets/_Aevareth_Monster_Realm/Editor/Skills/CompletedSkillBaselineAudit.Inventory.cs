@@ -179,6 +179,8 @@ namespace Aevareth.Editor
             evidence["Timberfall"] = evidence["Bark Palisade"] = "docs/wood-skill-expansion.md";
             evidence["Dawnpetal Mend"] = "docs/grass-skill-expansion.md";
             evidence["Ferric Salvo"] = "docs/metal-skill-expansion.md";
+            evidence["Hollow Curse"] = "docs/hollow-curse-presentation.md";
+            evidence["Geode Eruption"] = evidence["Shatter Bloom"] = "docs/target-centered-skill-expansion.md";
             return evidence;
         }
 

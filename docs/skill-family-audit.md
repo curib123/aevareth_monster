@@ -34,7 +34,7 @@ Curse limits the target's healing while it lasts. Mark increases the next damagi
 
 ## Published family changes
 
-The release audit records 1,596 authored grants across the same 174 families and 139 published skills. Every grant from the reference retains its original level. All 44 retired definitions stay outside the active assignments.
+The release audit records 1,602 authored grants across the same 174 families and 141 published skills. Every grant from the reference retains its original level. All 44 retired definitions stay outside the active assignments.
 
 ### Rillip's Soaked pairing
 
@@ -47,6 +47,10 @@ Unity EditMode passed the Rillip regression, all 18 skill-assignment cases, all 
 ### Ferric Salvo
 
 All five active Metal families gain Ferric Salvo at level 50, the first free milestone at or above its nominal level 35. The same-grant check compares each old skill ID and its level with the reference and verifies the five additions. Pre-existing stats, evolution fields, sprite references and family asset GUIDs retain their original bytes. [Ferric Salvo specification](metal-skill-expansion.md)
+
+### Geode Eruption and Shatter Bloom
+
+Gembo, Opaloo, Pebgem and Amepip learn Geode Eruption at level 50. Glissel and Glasskit learn Shatter Bloom at level 50 and already know Sliver Step by then. The existing milestones for all 218 definitions were retained. The sampled bonus rolls use the expanded pool for new companions. Existing companions retain their recorded bonus unlocks. [Target-centered skill expansion](target-centered-skill-expansion.md)
 
 ## Reading the CSV
 

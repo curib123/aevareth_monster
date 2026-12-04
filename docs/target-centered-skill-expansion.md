@@ -29,3 +29,24 @@ Charge uses low chimes behind a small granite scrape. A downward knock marks rel
 Two thin oxidized silver hinges fold inward at the caster's release socket. At the target, an open semicircle of smoke-cyan mirror panes grows from short slivers. It spreads horizontally with generous gaps and twists inward as one formation. The caster stays at its anchor. The outer facets bow toward the body at the single combat event, then native silver slivers and pearl sparks separate outward. The persistent Mark uses the existing condition feedback only after a successful application. The rims should read against bright arenas and stay translucent over the target. Reduced motion keeps the ring stationary, and reduced flashes mute the reflected highlight. Use one target track and the existing capped native contact layers. Recover with a short falling glint near the caster.
 
 Charge sounds like two quiet glass plates settling into mounts. A narrow air sweep marks release, a silver glass rattle grows through the same cue, and a short layered crack marks hit or a flat plate tap marks block. The last high fragment fades before idle. Mark's lifetime uses its existing game-wide feedback.
+
+## Production
+
+Both formations use the current battle clock and the active opponent's authored layout sockets. Their saved sprite tracks cover caster preparation, target formation and caster recovery. Native particles own contact, block and target dissipation. The original third atlas row remains in each source sheet for future art reference. [Geode Eruption art inputs](../tools/artwork/sources/geode-eruption) [Shatter Bloom art inputs](../tools/artwork/sources/shatter-bloom)
+
+| Skill | Review |
+| --- | --- |
+| Hollow Curse | Correct the delivery class and improve target-side gathering and fade. [Presentation review](hollow-curse-presentation.md) |
+| Geode Eruption | Verify ground placement for both cast directions, the 30% HP boundary, one charge at contact, and restoration after interruption. |
+| Shatter Bloom | Verify target placement for both cast directions, Mark on surviving targets that take damage, Sliver Step follow-up, and restoration after interruption. |
+
+The family audit remains the backlog for later designs. It tracks which families have a native opening, the gaps between unlocks, overlaps in their pools, and the roles already represented. [Family audit](skill-family-audit.md)
+
+## Verification
+
+The release inventory confirmed 141 playable skills, six added level-50 grants, and no unpublished code-ready skills. The 139 preceding entries kept their gameplay parameters, family unlocks, prefab GUIDs, timings and audio bindings. Hollow Curse's delivery classification was the only changed combat catalog field. [Published inventory](skill-inventory.md)
+
+- Native EditMode covered the finisher boundary, full and partial shield absorption, lethal damage, charge use, Mark's Sliver Step follow-up, the saved track anchors and family eligibility. The headless receipt is `Logs/SkillSystem20261204/formations-edit.xml`. The 24 surface tests that require graphics passed in the 30-case graphics run recorded in `formations-render-edit.xml`. The same run compiled the shared shaders for Android GLES and Vulkan.
+- After the condition HUD timing fix, all 194 focused combat and presentation cases passed in `Logs/SkillSystem20261204/formations-condition-edit.xml`. The HUD uses the existing player-action snapshot until the opponent's contact. Conditions, durations and saves follow the same combat rules.
+- Native PlayMode passed all nine cases in `Logs/SkillSystem20261204/formations-play-final.xml`. They covered both cast directions in Sapphire Spires, Clearpane Terraces and Umbral Hollow, Stage 1 and Stage 3 opponents, reduced motion and flash, and cancellation and replay of the same pooled presentation. The player cast of Shatter Bloom applied Mark, and the enemy cast displayed it at resolved contact after a quiet pre-contact formation. Live camera images and mixer captures are under `Logs/SkillSystem20261204/formations-live-final/`.
+- The audio pipeline passed 17 tests on the preceding catalog, then verified the two saved scores against all ten shipped WAVs. The automated measurement reported zero onset error across 12 phase beats. The timing receipts are under `Logs/SkillSystem20261204/target-centered-audio/`. Manual listening and physical Android playback remain unverified.
