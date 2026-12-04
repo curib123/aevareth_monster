@@ -92,7 +92,8 @@ namespace Aevareth.Adventure
                     continue;
                 }
                 var fighter=new Fighter(member.Definition,member.Stats,_rules,member.Stage);
-                var source=member.Skills??EnemyLoadouts.For(member.Definition,member.Level,member.Stats,member.SkillSeed,member.Strategy);
+                var source = member.Skills ?? EnemyLoadouts.For(member.Definition, member.Level, member.Stats,
+                    member.SkillSeed, member.Strategy, _rules.useUtilityTactics ? member.DifficultyTier : 0);
                 var skills=new List<BattleSkill>();var ids=new HashSet<string>(StringComparer.Ordinal);
                 foreach(var skill in source)
                 {

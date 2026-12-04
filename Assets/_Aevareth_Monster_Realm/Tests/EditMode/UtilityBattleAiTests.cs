@@ -107,6 +107,34 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void AdvancedControllerEquipsAndExecutesItsLearnedConditionPair()
+        {
+            const string setup = "electric-chainspark-lash", payoff = "electric-voltstride-knee";
+            var player = Monster("player", "grass-leaf-dart");
+            var enemy = Monster("enemy", "electric-lightning-dash", setup, payoff, "electric-faraday-lattice",
+                "grass-thornbind");
+            enemy.Element = MapElement.Electric;
+            enemy.SkillUnlockLevels = new[] { 80, 15, 65, 45, 10 };
+            var playerStats = new MonsterStats(1000, 20, 20, 0);
+            var enemyStats = new MonsterStats(1000, 80, 20, 0);
+            var legacy = EnemyLoadouts.For(enemy, 50, enemyStats, 11, EnemyStrategy.Controller, 2);
+            Assert.That(legacy.Select(s => s.Id), Does.Not.Contain(payoff));
+
+            var battle = new BattleState(player, enemy, true, 11, 80, 80, playerStats: playerStats,
+                enemyStats: enemyStats, strategy: EnemyStrategy.Controller, difficultyTier: 5);
+            Assert.That(Snapshot(battle).enemyMoves.Select(m => m.id), Is.EquivalentTo(new[] {
+                "electric-lightning-dash", setup, payoff, "electric-faraday-lattice"
+            }));
+            Assert.That(battle.EnemyIntentSkill.Id, Is.EqualTo(setup));
+            battle.Attack(false);
+            Assert.That(battle.PlayerCondition, Is.EqualTo(ElementalCondition.Shock));
+            Assert.That(battle.EnemyIntentSkill.Id, Is.EqualTo(payoff));
+            battle.Attack(false);
+            Assert.That(battle.LastEnemyCombo, Is.True);
+            Assert.That(battle.PlayerCondition, Is.EqualTo(ElementalCondition.None));
+        }
+
+        [Test]
         public void ChoiceVariesAmongGoodMovesAndHigherDifficultyNarrowsTheBand()
         {
             var lowerTierChoices = new HashSet<string>();

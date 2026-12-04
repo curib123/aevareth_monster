@@ -142,7 +142,8 @@ namespace Aevareth.Adventure
                 ValidateEquipment(equippedSkills ?? DefaultEquipment(player, PlayerLevel, _player.Stats), PlayerLevel, player, _player.Stats);
             var enemySkills = new List<BattleSkill>();
             EnemySkillSeed = enemySkillSeed ?? SkillLearning.Seed(seed, enemy.Id);
-            IReadOnlyList<BattleSkill> available=enemyEquipment??EnemyLoadouts.For(enemy,EnemyLevel,_enemy.Stats,EnemySkillSeed,Strategy);
+            IReadOnlyList<BattleSkill> available = enemyEquipment ?? EnemyLoadouts.For(enemy, EnemyLevel, _enemy.Stats,
+                EnemySkillSeed, Strategy, _rules.useUtilityTactics ? DifficultyTier : 0);
             if(available.Count==0||available.Count>4)throw new ArgumentException("An opponent needs one to four equipped moves.",nameof(enemyEquipment));
             var enemyIds=new HashSet<string>(StringComparer.Ordinal);
             foreach(var move in available)

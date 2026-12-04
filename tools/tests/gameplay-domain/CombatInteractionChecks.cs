@@ -13,7 +13,29 @@ internal static class CombatInteractionChecks
         _checks = 0;
         PoisonOwnership();
         PrismReceipts();
-        Console.WriteLine("PASS combat interactions: " + _checks + " Poison ownership and Prism receipt assertions.");
+        EnemyComboCheckpoint();
+        Console.WriteLine("PASS combat interactions: " + _checks + " Poison, Prism and enemy combo checkpoint assertions.");
+    }
+
+    private static void EnemyComboCheckpoint()
+    {
+        var player = Monster("combo-target", MapElement.Grass, "grass-leaf-dart");
+        var enemy = Monster("combo-caster", MapElement.Electric, "electric-lightning-dash");
+        enemy.SkillProgression = new[] { "electric-lightning-dash", "electric-chainspark-lash",
+            "electric-voltstride-knee", "electric-faraday-lattice", "grass-thornbind" };
+        enemy.SkillUnlockLevels = new[] { 80, 15, 65, 45, 10 };
+        var playerStats = new MonsterStats(1000, 20, 20, 0);
+        var battle = new BattleState(player, enemy, true, 11, 80, 80, playerStats: playerStats,
+            enemyStats: new MonsterStats(1000, 80, 20, 0), strategy: EnemyStrategy.Controller, difficultyTier: 5);
+        battle.Attack(false);
+        Check(battle.PlayerCondition == ElementalCondition.Shock, "advanced Controller sets up Shock");
+        var checkpoint = battle.CaptureSnapshot();
+        var resumed = BattleState.RestoreSnapshot(checkpoint, player, enemy, playerStats);
+        Check(resumed.EnemyIntentSkill?.Id == "electric-voltstride-knee", "accepted checkpoint retains the legal payoff");
+        resumed.Attack(false);
+        Check(resumed.LastEnemyCombo && resumed.PlayerCondition == ElementalCondition.None, "resumed payoff consumes Shock");
+        Check(resumed.CaptureSnapshot().enemyMoves.Single(move => move.id == "electric-voltstride-knee").uses ==
+            BattleSkills.Find("electric-voltstride-knee").MaxUses - 1, "payoff spends exactly one charge after reload");
     }
 
     internal static void PoisonOwnership()
