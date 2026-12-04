@@ -9,11 +9,15 @@ namespace Aevareth.UI
     {
         [Tooltip("Draw the far half on the authored canvas behind the monster.")]
         public bool Rear;
+        [Tooltip("Painted current unwrapped along the orbit, with foam along the upper edge.")]
+        public Texture2D Current;
         [SerializeField, Range(.15f, .9f)] private float _turnsPerSecond = .42f;
-        [SerializeField, Range(.045f, .14f)] private float _ribbonWidth = .092f;
-        [SerializeField] private Color _deepWater = new Color(.035f, .29f, .42f);
-        [SerializeField] private Color _surface = new Color(.18f, .71f, .79f);
-        [SerializeField] private Color _foam = new Color(.87f, .99f, .94f);
+        [SerializeField, Range(.045f, .16f)] private float _ribbonWidth = .128f;
+        [SerializeField] private Color _deepWater = new Color(.69f, .84f, .96f);
+        [SerializeField] private Color _surface = new Color(.92f, 1f, 1f);
+        [SerializeField] private Color _foam = new Color(.97f, 1f, .93f);
+
+        public override Texture mainTexture => Current != null ? Current : base.mainTexture;
 
         private const int Segments = 40, Rows = 8;
         private const float Turn = 2f * Mathf.PI;
@@ -45,8 +49,8 @@ namespace Aevareth.UI
 
             float phase = Mathf.Repeat(_flow * _turnsPerSecond, 1f) * Turn;
             float firstAngle = Rear ? Mathf.PI : 0f;
-            float opacity = _envelope * (_softFlash ? .58f : 1f);
-            float width = Mathf.Clamp(_radius.x * _ribbonWidth, 6f, 20f) * (1f - .42f * _exit);
+            float opacity = _envelope * (_softFlash ? .64f : 1f);
+            float width = Mathf.Clamp(_radius.x * _ribbonWidth, 8f, 29f) * (1f - .42f * _exit);
             for (int i = 0; i <= Segments; i++)
             {
                 float angle = firstAngle + Mathf.PI * i / Segments;
@@ -55,18 +59,20 @@ namespace Aevareth.UI
                 float depth = Mathf.Sin(angle);
                 float crest = Mathf.Max(Crest(angle - phase), .72f * Crest(angle - phase + 2.55f));
                 float ripple = .5f + .5f * Mathf.Sin(angle * 11f - phase * 3f);
-                float halfWidth = width * (.55f + .45f * crest + .16f * ripple + .12f * depth + .28f * _recoil);
-                float localAlpha = opacity * (.74f + .21f * depth) * (.57f + .43f * crest);
-                float foam = localAlpha * (.18f + .76f * crest * (.45f + .55f * ripple) + .09f * _recoil);
+                float halfWidth = width * (.69f + .31f * crest + .12f * ripple + .15f * depth + .22f * _recoil);
+                float crestWidth = halfWidth * (1f + .32f * crest);
+                float localAlpha = opacity * (.79f + .17f * depth) * (.78f + .22f * crest);
+                float foam = localAlpha * (.80f + .18f * crest + .05f * _recoil);
+                float u = (angle - phase) / Mathf.PI;
 
-                AddVertex(mesh, point - across * halfWidth, _surface, 0f);
-                AddVertex(mesh, point - across * halfWidth * .76f, _deepWater, localAlpha * .93f);
-                AddVertex(mesh, point - across * halfWidth * .47f, _surface, localAlpha * .87f);
-                AddVertex(mesh, point - across * halfWidth * .23f, _foam, foam);
-                AddVertex(mesh, point + across * halfWidth * .03f, _surface, localAlpha * .39f);
-                AddVertex(mesh, point + across * halfWidth * .40f, _surface, localAlpha * .51f);
-                AddVertex(mesh, point + across * halfWidth * .71f, _foam, foam * .53f);
-                AddVertex(mesh, point + across * halfWidth, _foam, 0f);
+                AddVertex(mesh, point - across * crestWidth, _foam, 0f, u, .98f);
+                AddVertex(mesh, point - across * crestWidth * .83f, _foam, foam * .78f, u, .92f);
+                AddVertex(mesh, point - across * crestWidth * .60f, _foam, foam, u, .81f);
+                AddVertex(mesh, point - across * crestWidth * .28f, _surface, localAlpha, u, .67f);
+                AddVertex(mesh, point + across * halfWidth * .12f, _surface, localAlpha * .86f, u, .49f);
+                AddVertex(mesh, point + across * halfWidth * .48f, _surface, localAlpha, u, .30f);
+                AddVertex(mesh, point + across * halfWidth * .77f, _deepWater, localAlpha * .90f, u, .11f);
+                AddVertex(mesh, point + across * halfWidth, _deepWater, 0f, u, .02f);
 
                 if (i == 0) continue;
                 int previous = (i - 1) * Rows;
@@ -104,15 +110,15 @@ namespace Aevareth.UI
                 Vector2 point = OrbitPoint(angle, phase, out Vector2 tangent);
                 var across = new Vector2(-tangent.y, tangent.x);
                 float taper = 1f - i * .18f;
-                float drop = Mathf.Clamp(_radius.x * .031f, 2f, 6f) * taper;
-                point += across * (drop * (2f + i * .58f) + 10f * _exit);
-                float alpha = opacity * strength * taper * Mathf.SmoothStep(.14f, .75f, Mathf.Abs(depth));
+                float drop = Mathf.Clamp(_radius.x * .037f, 2.5f, 7f) * taper;
+                point -= across * (drop * (3.2f + i * .36f) + 12f * _exit);
+                float alpha = opacity * strength * taper * Mathf.SmoothStep(.15f, .93f, Mathf.Abs(depth));
                 int start = mesh.currentVertCount;
-                AddVertex(mesh, point, _foam, alpha);
-                AddVertex(mesh, point + tangent * (drop * 2.2f), _surface, 0f);
-                AddVertex(mesh, point + across * drop, _surface, 0f);
-                AddVertex(mesh, point - tangent * drop, _surface, 0f);
-                AddVertex(mesh, point - across * drop, _surface, 0f);
+                AddVertex(mesh, point, _foam, alpha, .31f, .90f);
+                AddVertex(mesh, point + tangent * (drop * 1.45f), _surface, 0f, .30f, .88f);
+                AddVertex(mesh, point + across * drop, _surface, 0f, .31f, .86f);
+                AddVertex(mesh, point - tangent * drop, _surface, 0f, .32f, .88f);
+                AddVertex(mesh, point - across * drop, _foam, 0f, .31f, .94f);
                 for (int side = 0; side < 4; side++)
                     mesh.AddTriangle(start, start + side + 1, start + (side + 1) % 4 + 1);
             }
@@ -124,10 +130,10 @@ namespace Aevareth.UI
             return arc * arc * arc * arc;
         }
 
-        private static void AddVertex(VertexHelper mesh, Vector2 point, Color tint, float alpha)
+        private static void AddVertex(VertexHelper mesh, Vector2 point, Color tint, float alpha, float u, float v)
         {
             tint.a *= alpha;
-            mesh.AddVert(new Vector3(point.x, point.y, 0f), tint, Vector2.zero);
+            mesh.AddVert(new Vector3(point.x, point.y, 0f), tint, new Vector2(u, v));
         }
     }
 }

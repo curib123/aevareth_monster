@@ -191,6 +191,9 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(aura.ExitCue, Is.Not.Null);
             Assert.That(aura.FrontRibbon, Is.Not.Null);
             Assert.That(aura.RearRibbon, Is.Not.Null);
+            Assert.That(aura.FrontRibbon.Current, Is.Not.Null);
+            Assert.That(aura.FrontRibbon.mainTexture, Is.SameAs(aura.RearRibbon.mainTexture));
+            Assert.That(aura.FrontRibbon.Current.wrapModeU, Is.EqualTo(TextureWrapMode.Mirror));
             Assert.That(aura.FrontRibbon.Rear, Is.False);
             Assert.That(aura.RearRibbon.Rear, Is.True);
             Camera camera = actor.canvas.rootCanvas.worldCamera;

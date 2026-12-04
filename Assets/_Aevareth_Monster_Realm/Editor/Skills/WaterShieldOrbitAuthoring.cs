@@ -12,6 +12,7 @@ namespace Aevareth.Editor
     public static class WaterShieldOrbitAuthoring
     {
         private const string Id = "water-mirrorpool-shield";
+        private const string CurrentPath = "Assets/_Aevareth_Monster_Realm/Art/VFX/MirrorpoolShield/mirrorpool-shield-current.png";
 
         [MenuItem("Tools/Aevareth/Skills/Author Water Shield Orbit")]
         public static void Author()
@@ -19,6 +20,7 @@ namespace Aevareth.Editor
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
                 throw new InvalidOperationException("Author the Water shield in a closed batch Editor with scoped test storage.");
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var current = ImportCurrent();
             string path = SkillPresentationPolishAuthoring.PrefabPath(Id);
             var root = PrefabUtility.LoadPrefabContents(path);
             try
@@ -36,6 +38,7 @@ namespace Aevareth.Editor
                     throw new InvalidOperationException("The Water preset and both authored depth layers are required.");
                 AuthorSorting(orbit.RearRibbon, 9);
                 AuthorSorting(orbit.FrontRibbon, 12);
+                orbit.RearRibbon.Current = orbit.FrontRibbon.Current = current;
                 orbit.FollowMonsterHead = false;
                 orbit.ShieldEdgePadding = 36f;
                 orbit.Voice = oldArtwork.Voice;
@@ -64,6 +67,23 @@ namespace Aevareth.Editor
                     throw new InvalidOperationException("The Water shield prefab could not be saved.");
             }
             finally { PrefabUtility.UnloadPrefabContents(root); }
+        }
+
+        private static Texture2D ImportCurrent()
+        {
+            var importer = AssetImporter.GetAtPath(CurrentPath) as TextureImporter;
+            if (importer == null) throw new InvalidOperationException("The painted Water Shield current is required.");
+            importer.textureType = TextureImporterType.Default;
+            importer.alphaSource = TextureImporterAlphaSource.None;
+            importer.mipmapEnabled = true;
+            importer.wrapModeU = TextureWrapMode.Mirror;
+            importer.wrapModeV = TextureWrapMode.Clamp;
+            importer.filterMode = FilterMode.Trilinear;
+            importer.maxTextureSize = 512;
+            importer.SetPlatformTextureSettings(new TextureImporterPlatformSettings { name = "Android", overridden = true,
+                maxTextureSize = 512, format = TextureImporterFormat.ASTC_6x6, compressionQuality = 70 });
+            if (AssetDatabase.WriteImportSettingsIfDirty(CurrentPath)) AssetDatabase.ImportAsset(CurrentPath);
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(CurrentPath);
         }
 
         private static SkillAuthoredSequence.SpriteTrack SetCastTrack(SkillAuthoredSequence score, string name, float size, Vector2 offset)

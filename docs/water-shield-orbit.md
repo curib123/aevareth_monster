@@ -8,6 +8,17 @@ Mirrorpool Shield introduces the Water Shield Orbit on its canonical battle pref
 - Both halves sample the same elapsed time and orbit geometry. Uneven water crests and foam wakes pass between the halves at the ellipse's sides. The current's center follows the painted sprite's visible torso, with its width fitted to the silhouette and constrained by the arena edges.
 - The aura starts its opening sweep at the confirmed shield activation. An absorbed hit pulses the current, and the exit fades both halves together when the shield expires or breaks. It uses Mirrorpool's existing hit and exit clips on the same AudioSource. Reduced motion keeps a fixed pose, and reduced flash softens the highlights.
 
+## Painted current
+
+Both layers share a 512 × 128 painting with a deep blue underside, cyan caustics, and a pale foam lip. The ribbon meshes supply the silhouette and fade at the outer edges. The artwork travels around the body with the crests, using mirrored horizontal sampling to join the turn. The authoring tool sets the import to mipmapped ASTC 6×6 on Android. [Current texture](../Assets/_Aevareth_Monster_Realm/Art/VFX/MirrorpoolShield/mirrorpool-shield-current.png)
+
+<details>
+<summary>Built-in image generation prompt</summary>
+
+> Use case: stylized-concept. Paint one game VFX texture for the surface of an animated fantasy Water Shield in a richly detailed painted monster RPG. This is an UNWRAPPED tile sampler that will be UV-warped around an oval by Unity, so the texture should be a flat rectangular edge-to-edge micro painting, extremely wide landscape composition, flowing strictly left to right. Horizontal wrap is important: both vertical ends should have the same running current height, brightness, direction and base colors so they can join as an endlessly looping river. Divide height into a dark indigo/deep ultramarine lower third, a saturated sapphire and teal body across the middle with long distinct sweeping translucent aqua contours, and an upper thin band of aquamarine white seafoam brushing and tapering in and out. A few soft broad organic caustic shapes with silky cyan highlights, details should remain readable in a 12 pixel tall rendered ribbon. Water surface shading in the style of a beautiful hand-painted 2D fantasy game VFX sprite. Organic water motion, elegant, long sweeping bold strokes, middle is saturated dark navy and cyan with white in a restrained thin glint. Paint fills all four edges with color, no transparency, no text, no objects, no ring or ribbon shape, no border, no checkerboard, no background or scenery, no beige, no grid, no isolated splash in the middle, no static photographed sea from overhead. The same sample will be compressed to a 512x128 tile after generation.
+
+</details>
+
 ## Authoring and tuning
 
 The explicit editor command is **Tools → Aevareth → Skills → Author Water Shield Orbit**. Run its batch method `Aevareth.Editor.WaterShieldOrbitAuthoring.Author` in a closed Unity Editor with an `AEVARETH_TEST_SESSION` token. The tool saves both ribbon canvases under the status template in the existing prefab.
