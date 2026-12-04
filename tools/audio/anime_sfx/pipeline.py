@@ -43,6 +43,8 @@ def track_windows(s):
     if category == 'Ranged':
         if s['motion'] == 'falling':
             return [(.04, r, 4), (r, c, 8), (c, v, 1)]
+        if s['productionId'] == 'metal-ferric-salvo':
+            return [(.02, r, 4), (r, c, 4), (c, v, s['hits'])]
         return [(.02, r, 4), (r, c, 4), (c, .76, 4), (.76, .98, 4)]
     if category == 'Direct':
         return [(.03, r, 4), (r, c, 4), (c, .70, 4), (v, .98, 4)]
@@ -99,6 +101,9 @@ def arrangement(s):
     }
     if s['category'] == 'Direct':
         events['release'].append((t[1] + ' travel', (t[1], 2), False))
+    if s['productionId'] == 'metal-ferric-salvo':
+        for index in range(1, s['hits']):
+            events['release'].append((f'Wedge {index + 1} releases', s['release'] + index * .065, True))
     for hit in range(1, max(1, int(s['hits']))):
         events['impact'].append((t[2] + ' hit ' + str(hit + 1), ('strike', hit), True))
         events['block'].append(('shield catches ' + s['name'].lower() + ' hit ' + str(hit + 1), ('strike', hit), True))

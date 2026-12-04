@@ -70,8 +70,21 @@ namespace Aevareth.Tests.EditMode
                         Assert.That(score.CasterAdvance.Evaluate(spec.contact), Is.EqualTo(1).Within(.01f), spec.productionId + " reaches the target at contact.");
                     for (float t = 0; t <= 1; t += .01f)
                         Assert.That(score.CasterOpacity.Evaluate(t), Is.InRange(-.001f, 1.001f), spec.productionId);
-                    Assert.That(score.Sprites.All(track => track.Frames.Length == 4), Is.True, spec.productionId);
+                    foreach (var track in score.Sprites)
+                    {
+                        int expected = spec.motion == "falling" && track.Image.name == spec.tracks[1] ? 8 : 4;
+                        Assert.That(track.Frames, Has.Length.EqualTo(expected), spec.productionId + " / " + track.Image.name);
+                    }
                     Assert.That(score.Sprites.All(track => track.Start < track.End && track.Start >= 0 && track.End <= 1), Is.True, spec.productionId);
+                    if (spec.productionId == "metal-ferric-salvo")
+                    {
+                        var wedges = score.Sprites.Where(track => track.IndependentFlight).ToArray();
+                        Assert.That(wedges, Has.Length.EqualTo(3));
+                        Assert.That(wedges.Select(track => track.End), Is.EqualTo(score.StrikeMarkers));
+                        Assert.That(wedges.All(track => !track.EndAtContact), Is.True);
+                        Assert.That(score.Sprites.Any(track => track.Anchor == SkillAuthoredSequence.Anchor.Caster &&
+                            track.Start == spec.recovery), Is.True);
+                    }
                 }
                 finally { Object.DestroyImmediate(root); }
             }

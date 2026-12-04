@@ -297,6 +297,7 @@ namespace Aevareth.Editor
                     case "Direct": DirectScore(spec, root, score, frames); break;
                     case "Ranged":
                         if (spec.motion == "leafsplit") LeafsplitScore(spec, root, score, frames);
+                        else if (spec.productionId == "metal-ferric-salvo") FerricSalvoScore(spec, root, score, frames);
                         else if (spec.motion == "falling") FallingScore(spec, root, score, frames);
                         else RangedScore(spec, root, score, frames);
                         break;
@@ -312,7 +313,7 @@ namespace Aevareth.Editor
                 {
                     SkillPresentationPolishAuthoring.AddContactParticles(root, view, spec.Accent, spec.Edge, spec.Core,
                         spec.category == "Direct" ? .72f : .65f, new Vector2(0, -65), "Impact " + spec.name.ToLowerInvariant() + " fragments");
-                    if (spec.motion != "leafsplit")
+                    if (spec.motion != "leafsplit" && spec.productionId != "metal-ferric-salvo")
                         SkillPresentationPolishAuthoring.AddDirectTargetReaction(score, spec.contact, spec.recovery,
                             spec.category == "Direct" ? 23 : 16, spec.category == "Direct" ? 4 : 2, spec.category == "Direct" ? -4 : -3);
                 }
@@ -396,6 +397,35 @@ namespace Aevareth.Editor
             fall.Travel = new Vector2(0, -287);
             fall.TravelProgress = Curve(0, 0, .28f, .061f, .69f, .46f, 1, 1);
             score.Sprites = new[] { charge, fall };
+        }
+
+        private static void FerricSalvoScore(Spec spec, GameObject root, SkillAuthoredSequence score, Sprite[] frames)
+        {
+            float release = spec.release, contact = spec.contact, recovery = spec.recovery;
+            score.CasterAnimatesAfterContact = true;
+            score.CasterScaleX = Curve(0, 1, release - .08f, 1.04f, release, .98f, release + .18f, 1, 1, 1);
+            score.ProjectileProgress = new AnimationCurve(new Keyframe(0, 0, 0, .55f), new Keyframe(1, 1, 1.5f, 0));
+            score.StrikeMarkers = Enumerable.Range(0, spec.hits)
+                .Select(index => Mathf.Lerp(contact, recovery, index / (float)spec.hits)).ToArray();
+            var tracks = new List<SkillAuthoredSequence.SpriteTrack>
+            {
+                Row(spec, root, frames, 0, 4, SkillAuthoredSequence.Anchor.Caster, .02f, release, 310, new Vector2(42, 25), false,
+                    Curve(0, .57f, 1, 1), Curve(0, 0, .24f, 1, 1, 1))
+            };
+            for (int i = 0; i < spec.hits; i++)
+            {
+                float start = release + i * .065f, end = score.StrikeMarkers[i];
+                var flight = Track(root, i == 0 ? spec.tracks[1] : spec.tracks[1] + " " + (i + 1), frames.Skip(4).Take(4).ToArray(),
+                    SkillAuthoredSequence.Anchor.Projectile, start, end, new Vector2(225, 225), Vector2.zero,
+                    Fps(spec, 4, start, end), false, true, Curve(0, .72f, .42f, 1, 1, .84f), Curve(0, 1, 1, 1));
+                flight.IndependentFlight = true;
+                flight.FlightLaneHeight = (i - 1) * 33f;
+                flight.Rotation = Curve(0, (i - 1) * 10f, 1, 0);
+                tracks.Add(flight);
+            }
+            tracks.Add(Row(spec, root, frames, 3, 4, SkillAuthoredSequence.Anchor.Caster, recovery, .98f, 225, new Vector2(40, -28), false,
+                Curve(0, .85f, 1, 1), Curve(0, .65f, 1, 0)));
+            score.Sprites = tracks.ToArray();
         }
 
         private static void LeafsplitScore(Spec s, GameObject root, SkillAuthoredSequence score, Sprite[] f)

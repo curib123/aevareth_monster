@@ -59,7 +59,13 @@ namespace Aevareth.Editor
                     throw new InvalidOperationException("The authored battle needs both grounded monster images.");
                 MapDefinition[] maps = AssetDatabase.FindAssets("t:MapDefinition", new[] { Root + "/Data/Adventure/Maps" })
                     .Select(guid => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
-                foreach (var group in BattleSkills.All.GroupBy(skill => skill.Element))
+                string[] requested = (Environment.GetEnvironmentVariable("AEVARETH_PREVIEW_SKILL_IDS") ?? "")
+                    .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(id => id.Trim()).Distinct().ToArray();
+                var selected = requested.Length == 0 ? BattleSkills.All : requested.Select(id => BattleSkills.Find(id) ??
+                    BattleSkillPipeline.Find(id) ?? throw new ArgumentException("Unknown skill " + id)).ToArray();
+                bool enemyCast = Environment.GetEnvironmentVariable("AEVARETH_PREVIEW_ENEMY_CAST") == "1";
+                if (enemyCast) (casterArt, targetArt) = (targetArt, casterArt);
+                foreach (var group in selected.GroupBy(skill => skill.Element))
                 {
                     var element = group.Key;
                     MapDefinition map = maps.FirstOrDefault(candidate => candidate != null && candidate.Element == element &&
@@ -78,7 +84,9 @@ namespace Aevareth.Editor
                     for (int index = 0; index < native.Count; index++)
                     {
                         BattleSkill skill = native[index];
-                        BattleSkillPresentation prefab = catalog.Find(skill.Id);
+                        var spec = PipelineSkillProduction.FindSpec(skill.Id);
+                        BattleSkillPresentation prefab = catalog.Find(skill.Id) ?? (spec == null ? null :
+                            AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(spec.prefab));
                         if (prefab == null || prefab.Artwork == null || prefab.AuthoredSequence == null)
                             throw new InvalidOperationException("Missing authored skill presentation: " + skill.Id);
                         GameObject created = PrefabUtility.InstantiatePrefab(prefab.gameObject, effectRoot) as GameObject;
@@ -91,12 +99,14 @@ namespace Aevareth.Editor
                             rect.localScale = Vector3.one;
                             rect.localRotation = Quaternion.identity;
                             instance.BeginCast(1, false);
-                            instance.BeginCinematicCaster(casterArt, false);
-                            for (int phaseIndex = 0; phaseIndex < Phases.Length; phaseIndex++)
+                            instance.BeginCinematicCaster(casterArt, enemyCast);
+                            var samples = PhaseNames.Select((name, index) => (Name: name, Time: instance.LocalTime(Phases[index]))).ToList();
+                            if (requested.Length > 0 && skill.HitCount > 1)
+                                for (int hit = 0; hit < skill.HitCount; hit++)
+                                    samples.Add(("strike-" + (hit + 1), instance.StrikeTime(hit, skill.HitCount) - .012f));
+                            foreach (var sample in samples.OrderBy(sample => sample.Time))
                             {
-                                // Every authored move is inspected at all four presentation phases.
-                                float phase = Phases[phaseIndex];
-                                string phaseName = PhaseNames[phaseIndex];
+                                string phaseName = sample.Name;
                                 string path = Path.Combine(elementOutput, skill.Id + "-" + phaseName + ".png");
                                 if (message != null) message.text = skill.DisplayName + "  ·  " +
                                     skill.Kind + "  ·  " + phaseName.ToUpperInvariant();
@@ -109,20 +119,20 @@ namespace Aevareth.Editor
                                     to = self ? from : layout.HitPoint(targetArt);
                                     var stride = skill.Kind == SkillKind.Direct ? layout.DirectStrikeDisplacement(casterArt, targetArt) : Vector2.zero;
                                     instance.AuthoredSequence.ConfigureCasterMotion(stride, from - casterArt.rectTransform.anchoredPosition,
-                                        false, layout.VisualTop(casterArt).y - from.y);
+                                        enemyCast, layout.VisualTop(casterArt).y - from.y);
                                     // Sample after PortraitFrame and CanvasScaler changes, so no layout reset erases the effect.
-                                    instance.Sample(from, to, instance.LocalTime(phase), false, false);
+                                    instance.Sample(from, to, sample.Time, false, false);
                                 });
                                 manifest.Frames.Add(new CaptureFrame
                                 {
                                     SkillId = skill.Id, Element = Elements.DisplayName(element), Kind = skill.Kind.ToString(),
-                                    Phase = phaseName, NormalizedTime = instance.LocalTime(phase), Seconds = instance.LocalTime(phase) * instance.Duration,
+                                    Phase = phaseName, NormalizedTime = sample.Time, Seconds = sample.Time * instance.Duration,
                                     DurationSeconds = instance.Duration, ReleaseSeconds = instance.Duration * instance.ReleaseTime,
                                     ImpactSeconds = instance.Duration * instance.ContactTime, Prefab = AssetDatabase.GetAssetPath(prefab),
                                     Artwork = AssetDatabase.GetAssetPath(prefab.Artwork), Image = path,
                                     From = from, To = to, ContactParticles = instance.AuthoredSequence.ImpactParticles.Sum(track => track.System.particleCount)
                                 });
-                                if (phaseIndex == 2) impacts.Add(path);
+                                if (phaseName == "impact") impacts.Add(path);
                                 if (index == 0) phases.Add(path);
                             }
                         }
@@ -132,7 +142,7 @@ namespace Aevareth.Editor
                     WriteContactSheet(phases, 2, Path.Combine(output, elementName + "-four-cast-phases.png"));
                 }
                 File.WriteAllText(Path.Combine(output, "actual-prefab-capture-manifest.json"), JsonUtility.ToJson(manifest, true));
-                WriteProvenance(output, catalog);
+                if (requested.Length == 0) WriteProvenance(output, catalog);
                 Debug.Log("Rendered " + manifest.Frames.Count + " actual skill prefab frames to " + output);
             }
             finally { RestoreScenes(previous); }
@@ -143,7 +153,8 @@ namespace Aevareth.Editor
             string configured = Environment.GetEnvironmentVariable("AEVARETH_PREVIEW_DIR");
             string parent = Path.GetFullPath(string.IsNullOrWhiteSpace(configured) ?
                 Path.Combine(Application.dataPath, "../Logs/ElementalSkillPreviews") : configured);
-            string output = Path.Combine(parent, "skill-prefabs");
+            string output = Path.Combine(parent, Environment.GetEnvironmentVariable("AEVARETH_PREVIEW_ENEMY_CAST") == "1" ?
+                "skill-prefabs-enemy" : "skill-prefabs");
             string assets = Path.GetFullPath(Application.dataPath).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
                 + Path.DirectorySeparatorChar;
             if ((output.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar).StartsWith(assets, StringComparison.OrdinalIgnoreCase))

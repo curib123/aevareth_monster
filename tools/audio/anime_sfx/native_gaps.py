@@ -18,6 +18,7 @@ SCORES = {
     'wood-bark-palisade': (228, .034, ('fiber wood', 'wood latch', 'grain snap', 'wood thud', 'leaf grain', 'snap chime', 'leaf hush')),
     'grass-dawnpetal-mend': (388, .047, ('leaf seed', 'air sap', 'drop leaf', 'wood sap', 'leaf air')),
     'metal-rivet-cast': (559, .017, ('latch plate', 'spring air', 'latch stone', 'stone plate', 'spring latch')),
+    'metal-ferric-salvo': (342, .024, ('spring iron', 'latch hiss', 'iron grit', 'plate thud', 'latch grain')),
     'metal-seam-wedge': (249, .034, ('grain stone', 'iron spring', 'iron stone', 'plate stone', 'grit iron')),
     'metal-anneal-crack': (311, .043, ('hiss iron', 'hiss plate', 'stone spring', 'iron grit', 'hiss grit', 'iron hiss', 'grit hush')),
     'metal-plate-latch': (197, .054, ('plate spring', 'latch plate', 'plate latch', 'iron stone', 'spring plate', 'latch iron', 'plate grain')),

@@ -27,9 +27,12 @@ namespace Aevareth.Editor
                 bool casterReturn = (skill.Kind == SkillKind.Direct || score.CasterAnimatesAfterContact) &&
                     track.Anchor == SkillAuthoredSequence.Anchor.Caster &&
                     track.Start > owner.ContactTime + .1f;
+                bool volleyFlight = track.Anchor == SkillAuthoredSequence.Anchor.Projectile &&
+                    (track.IndependentFlight || skill.Id == "grass-leafsplit-volley");
                 bool wolfContact = skill.Id == MoonclawRendAuthoring.Id && track.Image.name == "Claw rends, slam and dissolve";
                 bool orbitContact = skill.Id == OrbitfallBreakerAuthoring.Id && track.Image.name == "Spiral strike";
-                bool retire = track.Suppressed || wolfContact || orbitContact || (!casterReturn && track.Start >= owner.ContactTime - .0001f);
+                bool retire = track.Suppressed || wolfContact || orbitContact ||
+                    (!casterReturn && !volleyFlight && track.Start >= owner.ContactTime - .0001f);
                 remap[i] = retire ? -1 : retained.Count;
                 if (retire)
                 {
@@ -43,9 +46,7 @@ namespace Aevareth.Editor
                         track.End = owner.ContactTime;
                         track.FramesPerSecond = track.Frames.Length / ((track.End - track.Start) * owner.Duration);
                     }
-                    // The split volley launches later leaves while the first one is already hitting.
-                    if (track.End > owner.ContactTime && !casterReturn &&
-                        !(skill.Id == "grass-leafsplit-volley" && track.Anchor == SkillAuthoredSequence.Anchor.Projectile))
+                    if (track.End > owner.ContactTime && !casterReturn && !volleyFlight)
                         track.EndAtContact = true;
                     retained.Add(track);
                 }
