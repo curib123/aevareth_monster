@@ -1,6 +1,22 @@
 # Skill animation and VFX audit
 
-The review covers the 107 playable skills registered in the battle catalog. Each skill was cast from the move button in its elemental battle arena and from the opposing monster’s position in a separate encounter. The contact pass also rendered every skill against each of the 25 authored world backdrops.
+The original camera review covered 107 playable skills. Each skill was cast from the move button in its elemental battle arena and from the opposing monster’s position in a separate encounter. The contact pass also rendered every skill against each of the 25 authored world backdrops.
+
+## Baseline at 138 published skills
+
+An offline audit at the `9c9a53189` playable roster resolved all 138 saved catalog prefab GUIDs and inspected their direct PNG and WAV references plus local ParticleSystem components. It excludes prepared moves and dependencies reached only through another asset. The local receipt is `Logs/SkillSystem20261204/serialized-skill-budget.log`.
+
+| Saved assets | Baseline measurement |
+| --- | --- |
+| Direct texture references | 278 distinct PNGs totaling 262.9 MiB on disk, including 141 under `Art/VFX`. All 278 have mipmaps and Read/Write disabled. Android uses an explicit ASTC 6×6 override for 274 and platform defaults for four. |
+| Native particle components | 919 saved ParticleSystems. The median sum of authored particle caps per prefab is 24, with a range of 9–101. Pressure Needle has the largest sum, 101 across ten systems. These caps give the authored component limits. Live counts depend on overlapping phases, access settings and cast history. |
+| Direct audio references | Every prefab binds five unique primary phase clips, for 690 primary clips and 923 distinct WAVs including alternate branches and support cues. The 48 kHz mono PCM16 sources total 535.456 seconds and 49.1 MiB on disk. The highest source peak is −3.2 dBFS. Zero of 25,701,864 source samples reach digital saturation. |
+
+The 107-skill graphics evidence below remains the broadest combined camera and mixer comparison. Separate releases document matching-arena tests for 28 native starters, two Wood moves and Dawnpetal Mend. The Dawnpetal camera fixture used full-health casters, with recovery verified in EditMode. [Native starters](skill-system-audit.md#native-starter-release) · [Wood verification](wood-skill-expansion.md) · [Grass verification](grass-skill-expansion.md)
+
+Two retained desktop `SavedSkillsReuseSamplingBuffersWithinTheParticleBudget` receipts each sampled 107 prefabs and recorded a peak of 41 live particles. The managed-allocation counter reported unavailable in both. Their timings represent warmed sample calls in the desktop fixture. [Desktop verification context](../BETA_READINESS.md)
+
+For the expanded catalog, repeat the warm sample and pool cleanup check, then prioritize both cast sides for the largest authored particle budgets, the newest skills under reduced motion and flash, and audio on blocked or interrupted multi-hit casts. Match desktop and Android graphics settings before comparing capture results. APK payload size, texture residency, frame pacing, thermal behavior and speaker playback still need their own measurements.
 
 ## What the battle camera revealed
 
