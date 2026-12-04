@@ -8,6 +8,8 @@ This inspects serialized source; it does not replace Unity asset-import tests.
 """
 
 import argparse
+import csv
+import json
 import math
 from pathlib import Path
 import re
@@ -81,10 +83,36 @@ def check_trail_choices(world, story, entries):
     return len(caches)
 
 
+def write_divine_inventory(assets, monsters, output):
+    manifest = json.loads((assets / "Art/Monsters/manifest.json").read_text(encoding="utf-8"))
+    by_id = {scalar(monster, "Id", 2): monster for monster in monsters.values()}
+    passives = (assets / "Runtime/Adventure/Monsters/MonsterStats.cs").read_text(encoding="utf-8")
+    enum = re.search(r"enum PassiveKind\s*\{([^}]+)\}", passives).group(1)
+    passive_names = {int(value): label for label, value in re.findall(r"(\w+)\s*=\s*(\d+)", enum)}
+    rows = []
+    for family in sorted(manifest["monsters"], key=lambda entry: entry["id"]):
+        if family.get("kind") != 1 or family.get("retired", False):
+            continue
+        monster = by_id[family["id"]]
+        require(number(monster, "Kind", 2) == 1 and not number(monster, "IsRetired", 2), family["id"])
+        stages = {stage["stage"]: stage["name"] for stage in family["stages"]}
+        progression = re.search(r"^  SkillProgression:\n((?:  - [^\n]+\n)+)", monster, re.M)
+        require(progression is not None, f"No authored skill progression for {family['id']}")
+        moves = [line.removeprefix("  - ") for line in progression.group(1).splitlines()]
+        rows.append((family["id"], family["name"], family["element"], passive_names[number(monster, "Passive", 2)],
+                     family["finalStage"], stages.get(3, ""), number(monster, "LockedEvolutionStage", 2), len(moves), moves[-1]))
+    with output.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(("familyId", "name", "element", "passive", "forms", "stage3Name", "lockedStage", "learnsetSize", "lastAuthoredMove"))
+        writer.writerows(rows)
+    print(f"Wrote {len(rows)} active Divine family profiles to {output}.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", help="Git commit before the balance change; enables exact preservation checks")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
+    parser.add_argument("--divine-inventory", type=Path, help="Export active Divine family and progression data to CSV")
     args = parser.parse_args()
     root = args.root.resolve()
     assets = root / "Assets/_Aevareth_Monster_Realm"
@@ -92,6 +120,8 @@ def main():
     by_guid = {guid(path.with_suffix(".asset.meta").read_text()): path for path in maps}
     monsters = {guid(path.with_suffix(".asset.meta").read_text()): path.read_text()
                 for path in (assets / "Data/Adventure/Monsters").glob("*.asset")}
+    if args.divine_inventory is not None:
+        write_divine_inventory(assets, monsters, args.divine_inventory)
 
     def eligible_stage(monster_guid, level):
         monster = monsters[monster_guid]

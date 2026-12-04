@@ -25,7 +25,9 @@ The catalog at the start of this audit contained 107 regular skills across 13 of
 | Dragonic | 2 | 2 | 0 | 1 | 1 | 6 |
 | Mythic | 2 | 2 | 0 | 1 | 1 | 6 |
 
-The project has 52 active Divine family definitions. Their currently authored progressions use regular skills. The [original visual audit](skill-animation-visual-audit.md) has per-skill camera and mixer observations for the 107-skill catalog. The [native skill preparation](native-skill-preparation.md) lists the initial prototypes and their release gates.
+The [Divine inventory](divine-skill-inventory.csv) lists all 52 active families with their elements, passives, Stage 3 names and latest authored learnset entries. All 52 have three forms and a selectable Stage 3. Their authored progressions currently use regular skills. Regenerate the inventory with `python -I tools/tests/validate_gameplay_assets.py --divine-inventory docs/divine-skill-inventory.csv`.
+
+The [original visual audit](skill-animation-visual-audit.md) has per-skill camera and mixer observations for the 107-skill catalog. The [native skill preparation](native-skill-preparation.md) lists the initial prototypes and their release gates.
 
 ## Reproducing the measurements
 
