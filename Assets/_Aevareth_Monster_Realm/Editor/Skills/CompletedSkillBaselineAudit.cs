@@ -10,7 +10,7 @@ namespace Aevareth.Editor
     /// <summary>
     /// Validates the actual published catalog, its authored presentations and production learnsets.
     /// </summary>
-    public static class CompletedSkillBaselineAudit
+    public static partial class CompletedSkillBaselineAudit
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         [MenuItem("Tools/Aevareth/Skills/Validate Published Skill Presentations")]
