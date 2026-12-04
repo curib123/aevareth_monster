@@ -1,0 +1,735 @@
+fileFormatVersion: 2
+guid: b581b26d518e90448a846b288798f571
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3806222683993642118
+    second: mirror-petals-atlas_0
+  - first:
+      213: 5665352238481755163
+    second: mirror-petals-atlas_1
+  - first:
+      213: -2538533054675521760
+    second: mirror-petals-atlas_2
+  - first:
+      213: -1064113162990255023
+    second: mirror-petals-atlas_3
+  - first:
+      213: -6516757994947210082
+    second: mirror-petals-atlas_4
+  - first:
+      213: -4298680071297917235
+    second: mirror-petals-atlas_5
+  - first:
+      213: 507905239971921458
+    second: mirror-petals-atlas_6
+  - first:
+      213: 4749970972410307120
+    second: mirror-petals-atlas_7
+  - first:
+      213: -8760793840749728492
+    second: mirror-petals-atlas_8
+  - first:
+      213: -15573972020225508
+    second: mirror-petals-atlas_9
+  - first:
+      213: -548308728746597014
+    second: mirror-petals-atlas_10
+  - first:
+      213: 7582480864481060901
+    second: mirror-petals-atlas_11
+  - first:
+      213: -5364974036892410203
+    second: mirror-petals-atlas_12
+  - first:
+      213: 4910514541063604864
+    second: mirror-petals-atlas_13
+  - first:
+      213: 1034198378100281838
+    second: mirror-petals-atlas_14
+  - first:
+      213: 7370338474105304564
+    second: mirror-petals-atlas_15
+  - first:
+      213: 8724219529787044148
+    second: mirror-petals-atlas_16
+  - first:
+      213: 3579696726541997613
+    second: mirror-petals-atlas_17
+  - first:
+      213: 7590897453576521840
+    second: mirror-petals-atlas_18
+  - first:
+      213: -7553399258556963892
+    second: mirror-petals-atlas_19
+  - first:
+      213: -8657811981339348634
+    second: mirror-petals-atlas_20
+  - first:
+      213: 1234539180318655312
+    second: mirror-petals-atlas_21
+  - first:
+      213: 1398907802982130463
+    second: mirror-petals-atlas_22
+  - first:
+      213: 7797350128605055482
+    second: mirror-petals-atlas_23
+  - first:
+      213: 7827619143322135635
+    second: mirror-petals-atlas_24
+  - first:
+      213: 3371902118982836204
+    second: mirror-petals-atlas_25
+  - first:
+      213: 7717375314669608160
+    second: mirror-petals-atlas_26
+  - first:
+      213: -4505299494012925352
+    second: mirror-petals-atlas_27
+  - first:
+      213: -6864253202247595470
+    second: mirror-petals-atlas_28
+  - first:
+      213: -7457746477910427075
+    second: mirror-petals-atlas_29
+  - first:
+      213: 4193778348266780922
+    second: mirror-petals-atlas_30
+  - first:
+      213: -387148907269154151
+    second: mirror-petals-atlas_31
+  - first:
+      213: -8689009202101185639
+    second: mirror-petals-atlas_32
+  - first:
+      213: -1140194336158978506
+    second: mirror-petals-atlas_33
+  - first:
+      213: -6856302127724659528
+    second: mirror-petals-atlas_34
+  - first:
+      213: -163034691194723655
+    second: mirror-petals-atlas_35
+  - first:
+      213: -7003279943183522443
+    second: mirror-petals-atlas_36
+  - first:
+      213: 4443254307620414824
+    second: mirror-petals-atlas_37
+  - first:
+      213: -1262369834007675477
+    second: mirror-petals-atlas_38
+  - first:
+      213: 716730253172199458
+    second: mirror-petals-atlas_39
+  - first:
+      213: 5839673924933550645
+    second: mirror-petals-atlas_40
+  - first:
+      213: 7478872606856047102
+    second: mirror-petals-atlas_41
+  - first:
+      213: -3419193929643838177
+    second: mirror-petals-atlas_42
+  - first:
+      213: 24232075919308338
+    second: mirror-petals-atlas_43
+  - first:
+      213: -7446151897476319606
+    second: mirror-petals-atlas_44
+  - first:
+      213: 7589667856748935090
+    second: mirror-petals-atlas_45
+  - first:
+      213: 3178505596959307123
+    second: mirror-petals-atlas_46
+  - first:
+      213: -698142392714089385
+    second: mirror-petals-atlas_47
+  - first:
+      213: -7887175861904340159
+    second: mirror-petals-atlas_48
+  - first:
+      213: -2532217892291221485
+    second: mirror-petals-atlas_49
+  - first:
+      213: 1727082450451722195
+    second: mirror-petals-atlas_50
+  - first:
+      213: 6758418954529005196
+    second: mirror-petals-atlas_51
+  - first:
+      213: 5444394387173733855
+    second: mirror-petals-atlas_52
+  - first:
+      213: 7878089436257191548
+    second: mirror-petals-atlas_53
+  - first:
+      213: -1418164568681986747
+    second: mirror-petals-atlas_54
+  - first:
+      213: -1601034722623768169
+    second: mirror-petals-atlas_55
+  - first:
+      213: 7411193174885788317
+    second: mirror-petals-atlas_56
+  - first:
+      213: -5547837445276162100
+    second: mirror-petals-atlas_57
+  - first:
+      213: -7490875868217633570
+    second: mirror-petals-atlas_58
+  - first:
+      213: -6576361050242613609
+    second: mirror-petals-atlas_59
+  - first:
+      213: -7160094709447521956
+    second: mirror-petals-atlas_60
+  - first:
+      213: -5272580305317265340
+    second: mirror-petals-atlas_61
+  - first:
+      213: -270415502608240374
+    second: mirror-petals-atlas_62
+  - first:
+      213: -6445191253602267266
+    second: mirror-petals-atlas_63
+  - first:
+      213: 2059666353312614406
+    second: mirror-petals-atlas_64
+  - first:
+      213: -2139600923349690622
+    second: mirror-petals-atlas_65
+  - first:
+      213: -4215883336524544896
+    second: mirror-petals-atlas_66
+  - first:
+      213: -7622607935823742093
+    second: mirror-petals-atlas_67
+  - first:
+      213: -3264153815556213219
+    second: mirror-petals-atlas_68
+  - first:
+      213: 644180299898576582
+    second: mirror-petals-atlas_69
+  - first:
+      213: 7978053540365779493
+    second: mirror-petals-atlas_70
+  - first:
+      213: -5584321703561584381
+    second: mirror-petals-atlas_71
+  - first:
+      213: 4155313443193735609
+    second: mirror-petals-atlas_72
+  - first:
+      213: 5508246519562904229
+    second: mirror-petals-atlas_73
+  - first:
+      213: 4806990715795737180
+    second: mirror-petals-atlas_74
+  - first:
+      213: 7437510555995095339
+    second: mirror-petals-atlas_75
+  - first:
+      213: 2859481574692094087
+    second: mirror-petals-atlas_76
+  - first:
+      213: 8155273070556908174
+    second: mirror-petals-atlas_77
+  - first:
+      213: 857563305187145385
+    second: mirror-petals-atlas_78
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: mirror-petals-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0783d370ca2b93642805d05b4d4c249b
+      internalID: -1470784574
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror-petals-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91ff8a0d290ab3c46990e43e1088b938
+      internalID: 1546564568
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror-petals-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37404841677dd7741bed4285b3f0fa26
+      internalID: 1752565975
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror-petals-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e22c10d39b4f6cf48989fdd7b55be73a
+      internalID: -1421095132
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror-petals-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5185ef9a7b9dd3e45a379678f3fa221b
+      internalID: -905447568
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror-petals-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05503ab06f4eba74cb46c2bc57b0b608
+      internalID: -1989881953
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror-petals-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b68a27d425b40ac42ab060dfb6ff6277
+      internalID: 1281058452
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror-petals-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15ee4f1068dd7444fbfdc094cd32f040
+      internalID: 2059564860
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror-petals-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3760e82c69721ba419ad99eb543bf74c
+      internalID: -919137687
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror-petals-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6aef4b4cf573ea428298645e5983b20
+      internalID: -1592393719
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror-petals-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aaf159eb44f17d046964dd05ad4bcddb
+      internalID: 149448962
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror-petals-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0597510800e18e04db0ec3c035990503
+      internalID: -2131115686
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror-petals-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cc5a7090df189444a2525c268f0bc11
+      internalID: -2128406813
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror-petals-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38682fa61f05e9445a6a8b90c227e9d3
+      internalID: -1420992877
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror-petals-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2e65c16db49f8e489b9b824811e8a33
+      internalID: 1332514835
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror-petals-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48d14671d4a539b4aa1d2a3121626cc1
+      internalID: 1375139793
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: a0e4e6583d16cc04eb619e1876a076fe
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      mirror-petals-00: -1470784574
+      mirror-petals-01: 1546564568
+      mirror-petals-02: 1752565975
+      mirror-petals-03: -1421095132
+      mirror-petals-04: -905447568
+      mirror-petals-05: -1989881953
+      mirror-petals-06: 1281058452
+      mirror-petals-07: 2059564860
+      mirror-petals-08: -919137687
+      mirror-petals-09: -1592393719
+      mirror-petals-10: 149448962
+      mirror-petals-11: -2131115686
+      mirror-petals-12: -2128406813
+      mirror-petals-13: -1420992877
+      mirror-petals-14: 1332514835
+      mirror-petals-15: 1375139793
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

@@ -1,0 +1,729 @@
+fileFormatVersion: 2
+guid: b5c7e59e9539bf04e858344cf51ab758
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2247646875930055402
+    second: sliver-step-atlas_0
+  - first:
+      213: 2617790042851974647
+    second: sliver-step-atlas_1
+  - first:
+      213: -1120749166526267981
+    second: sliver-step-atlas_2
+  - first:
+      213: 7461980481885551273
+    second: sliver-step-atlas_3
+  - first:
+      213: 8721874480994431228
+    second: sliver-step-atlas_4
+  - first:
+      213: 4200760147242653069
+    second: sliver-step-atlas_5
+  - first:
+      213: -6871060896641863190
+    second: sliver-step-atlas_6
+  - first:
+      213: 3875173878490848507
+    second: sliver-step-atlas_7
+  - first:
+      213: -7598241293382446899
+    second: sliver-step-atlas_8
+  - first:
+      213: 2892878664322274907
+    second: sliver-step-atlas_9
+  - first:
+      213: 2946226482475548328
+    second: sliver-step-atlas_10
+  - first:
+      213: 6101099721825015019
+    second: sliver-step-atlas_11
+  - first:
+      213: -5166053167639450188
+    second: sliver-step-atlas_12
+  - first:
+      213: 4473325070773256251
+    second: sliver-step-atlas_13
+  - first:
+      213: 7276213507342337898
+    second: sliver-step-atlas_14
+  - first:
+      213: -4505425506868170746
+    second: sliver-step-atlas_15
+  - first:
+      213: 8319728905003417588
+    second: sliver-step-atlas_16
+  - first:
+      213: -4977301235602802701
+    second: sliver-step-atlas_17
+  - first:
+      213: -8918342831590714224
+    second: sliver-step-atlas_18
+  - first:
+      213: 8162621368041341934
+    second: sliver-step-atlas_19
+  - first:
+      213: 4794866335673012227
+    second: sliver-step-atlas_20
+  - first:
+      213: -5078084492971754522
+    second: sliver-step-atlas_21
+  - first:
+      213: -7683123346126463016
+    second: sliver-step-atlas_22
+  - first:
+      213: -8872943935277778438
+    second: sliver-step-atlas_23
+  - first:
+      213: -8525733665835039490
+    second: sliver-step-atlas_24
+  - first:
+      213: -5589095755276091928
+    second: sliver-step-atlas_25
+  - first:
+      213: 4660813987487974156
+    second: sliver-step-atlas_26
+  - first:
+      213: -7027284099518271344
+    second: sliver-step-atlas_27
+  - first:
+      213: -193859291098109464
+    second: sliver-step-atlas_28
+  - first:
+      213: 8734857580863770013
+    second: sliver-step-atlas_29
+  - first:
+      213: -4009381603041409941
+    second: sliver-step-atlas_30
+  - first:
+      213: -9206490523261010855
+    second: sliver-step-atlas_31
+  - first:
+      213: 530584057076311043
+    second: sliver-step-atlas_32
+  - first:
+      213: 2901150745326039848
+    second: sliver-step-atlas_33
+  - first:
+      213: 2161953997706854520
+    second: sliver-step-atlas_34
+  - first:
+      213: 5428340752318642083
+    second: sliver-step-atlas_35
+  - first:
+      213: -6046768420816245156
+    second: sliver-step-atlas_36
+  - first:
+      213: 6517399679804065011
+    second: sliver-step-atlas_37
+  - first:
+      213: -5325462669372823401
+    second: sliver-step-atlas_38
+  - first:
+      213: 8708534358054405743
+    second: sliver-step-atlas_39
+  - first:
+      213: -3072766607866390969
+    second: sliver-step-atlas_40
+  - first:
+      213: -5626052508850542539
+    second: sliver-step-atlas_41
+  - first:
+      213: -3620176434012459513
+    second: sliver-step-atlas_42
+  - first:
+      213: 5348536073295041938
+    second: sliver-step-atlas_43
+  - first:
+      213: -1212182429279665866
+    second: sliver-step-atlas_44
+  - first:
+      213: 54449122894148977
+    second: sliver-step-atlas_45
+  - first:
+      213: -6312527783396876870
+    second: sliver-step-atlas_46
+  - first:
+      213: -6990670822232965133
+    second: sliver-step-atlas_47
+  - first:
+      213: 6807625332882670124
+    second: sliver-step-atlas_48
+  - first:
+      213: -7481220208617339681
+    second: sliver-step-atlas_49
+  - first:
+      213: 5999431580474699425
+    second: sliver-step-atlas_50
+  - first:
+      213: -803812462127185388
+    second: sliver-step-atlas_51
+  - first:
+      213: 8217012213915386772
+    second: sliver-step-atlas_52
+  - first:
+      213: -5045035179232236814
+    second: sliver-step-atlas_53
+  - first:
+      213: 4751591834487911255
+    second: sliver-step-atlas_54
+  - first:
+      213: -7742112592122770663
+    second: sliver-step-atlas_55
+  - first:
+      213: -6363596926323212308
+    second: sliver-step-atlas_56
+  - first:
+      213: -9110027137849404517
+    second: sliver-step-atlas_57
+  - first:
+      213: -7073061355176001427
+    second: sliver-step-atlas_58
+  - first:
+      213: -2598002780297428533
+    second: sliver-step-atlas_59
+  - first:
+      213: 7739908467027643172
+    second: sliver-step-atlas_60
+  - first:
+      213: -7744057967498268697
+    second: sliver-step-atlas_61
+  - first:
+      213: -6263821079453530804
+    second: sliver-step-atlas_62
+  - first:
+      213: 1024543626167047392
+    second: sliver-step-atlas_63
+  - first:
+      213: -4189427017914194907
+    second: sliver-step-atlas_64
+  - first:
+      213: 498051251428493442
+    second: sliver-step-atlas_65
+  - first:
+      213: 355579060683025735
+    second: sliver-step-atlas_66
+  - first:
+      213: 5699956588879857100
+    second: sliver-step-atlas_67
+  - first:
+      213: -6746324624174760775
+    second: sliver-step-atlas_68
+  - first:
+      213: -4512984065141097461
+    second: sliver-step-atlas_69
+  - first:
+      213: 6652852717918501029
+    second: sliver-step-atlas_70
+  - first:
+      213: 4648428333120963650
+    second: sliver-step-atlas_71
+  - first:
+      213: -5801164057760178005
+    second: sliver-step-atlas_72
+  - first:
+      213: -8264797187002981012
+    second: sliver-step-atlas_73
+  - first:
+      213: -5030541490759005866
+    second: sliver-step-atlas_74
+  - first:
+      213: -831851596449233560
+    second: sliver-step-atlas_75
+  - first:
+      213: 3575351424858960700
+    second: sliver-step-atlas_76
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: sliver-step-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96bc205c18608f446b8fa09bc5571d58
+      internalID: -1858855658
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sliver-step-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 725a28a7daae6a24b9f6cde575d9e7a3
+      internalID: 873876822
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sliver-step-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8fa182828661eb4d87140f750003620
+      internalID: -1297476336
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sliver-step-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1904841e81410f4caf0e909fe83a147
+      internalID: 1274102895
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sliver-step-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d9ba5204f5072a459e801cc9b727781
+      internalID: 1908752564
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sliver-step-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb7305fed1b30c348a35e0c61a8c4961
+      internalID: -615162101
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sliver-step-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b538356cc9431c140aab433ef5a2c64f
+      internalID: 2099553284
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sliver-step-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 068b090ffaefc9c4184cbf5962c368ee
+      internalID: -1221320900
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sliver-step-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e2eccab6be31aa438c4779c8a640ad7
+      internalID: 744653179
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sliver-step-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3bca783fbc4d8241b468cd6e1004a12
+      internalID: 1044301347
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sliver-step-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 048c9014f3222764aa1e4e9d4bfe5477
+      internalID: 1371508145
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sliver-step-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e72774115378c36418bbb29ea85ca8d3
+      internalID: 914685236
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sliver-step-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c97c6a890d69ce45b986d970cb9567f
+      internalID: -1411152109
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sliver-step-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 676417eb36d07884195b10b3093fd2d9
+      internalID: 332075864
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sliver-step-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bcca56ae514ed048b0a214e6054b37c
+      internalID: -1402921782
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sliver-step-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95a3c010f44583e428fa2d479795a46c
+      internalID: 1630727481
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 971de11aafb6fb24fae1a7b8fad53b42
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      sliver-step-00: -1858855658
+      sliver-step-01: 873876822
+      sliver-step-02: -1297476336
+      sliver-step-03: 1274102895
+      sliver-step-04: 1908752564
+      sliver-step-05: -615162101
+      sliver-step-06: 2099553284
+      sliver-step-07: -1221320900
+      sliver-step-08: 744653179
+      sliver-step-09: 1044301347
+      sliver-step-10: 1371508145
+      sliver-step-11: 914685236
+      sliver-step-12: -1411152109
+      sliver-step-13: 332075864
+      sliver-step-14: -1402921782
+      sliver-step-15: 1630727481
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

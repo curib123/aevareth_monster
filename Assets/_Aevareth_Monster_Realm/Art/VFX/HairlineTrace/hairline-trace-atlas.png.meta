@@ -1,0 +1,699 @@
+fileFormatVersion: 2
+guid: badbddf499e1c6c45b2e832edc2e2b58
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4692689961633954291
+    second: hairline-trace-atlas_0
+  - first:
+      213: -393962185906439880
+    second: hairline-trace-atlas_1
+  - first:
+      213: 7402145725038503886
+    second: hairline-trace-atlas_2
+  - first:
+      213: 4706359286070441253
+    second: hairline-trace-atlas_3
+  - first:
+      213: 3801654603178025093
+    second: hairline-trace-atlas_4
+  - first:
+      213: -7243698339688311997
+    second: hairline-trace-atlas_5
+  - first:
+      213: 3198030616478683208
+    second: hairline-trace-atlas_6
+  - first:
+      213: 8189013018868494794
+    second: hairline-trace-atlas_7
+  - first:
+      213: 6955731577550397280
+    second: hairline-trace-atlas_8
+  - first:
+      213: 3556056026020210394
+    second: hairline-trace-atlas_9
+  - first:
+      213: 6726571793716207258
+    second: hairline-trace-atlas_10
+  - first:
+      213: 7147723031705584850
+    second: hairline-trace-atlas_11
+  - first:
+      213: 9060279239393454925
+    second: hairline-trace-atlas_12
+  - first:
+      213: 5925884707043285719
+    second: hairline-trace-atlas_13
+  - first:
+      213: -3265982346521375447
+    second: hairline-trace-atlas_14
+  - first:
+      213: -6717352767614072097
+    second: hairline-trace-atlas_15
+  - first:
+      213: 7253585882456134723
+    second: hairline-trace-atlas_16
+  - first:
+      213: -848668997711589341
+    second: hairline-trace-atlas_17
+  - first:
+      213: 4179837791078365982
+    second: hairline-trace-atlas_18
+  - first:
+      213: 7101774581589789606
+    second: hairline-trace-atlas_19
+  - first:
+      213: 8445355533774917205
+    second: hairline-trace-atlas_20
+  - first:
+      213: 227007325778801720
+    second: hairline-trace-atlas_21
+  - first:
+      213: -8530548999651347507
+    second: hairline-trace-atlas_22
+  - first:
+      213: -1098982069868759351
+    second: hairline-trace-atlas_23
+  - first:
+      213: 165304260196933146
+    second: hairline-trace-atlas_24
+  - first:
+      213: 3167620468904508619
+    second: hairline-trace-atlas_25
+  - first:
+      213: -7493850092464851787
+    second: hairline-trace-atlas_26
+  - first:
+      213: 2680215277921141608
+    second: hairline-trace-atlas_27
+  - first:
+      213: -8176658736433508017
+    second: hairline-trace-atlas_28
+  - first:
+      213: 3081501620484385291
+    second: hairline-trace-atlas_29
+  - first:
+      213: -7330662218980227283
+    second: hairline-trace-atlas_30
+  - first:
+      213: -5588243094568899145
+    second: hairline-trace-atlas_31
+  - first:
+      213: -2665134446191630830
+    second: hairline-trace-atlas_32
+  - first:
+      213: 8232422192414437068
+    second: hairline-trace-atlas_33
+  - first:
+      213: -1415977607073082799
+    second: hairline-trace-atlas_34
+  - first:
+      213: -5533319248970662861
+    second: hairline-trace-atlas_35
+  - first:
+      213: -5437577879801207049
+    second: hairline-trace-atlas_36
+  - first:
+      213: 740730593341852295
+    second: hairline-trace-atlas_37
+  - first:
+      213: 3864745126572141439
+    second: hairline-trace-atlas_38
+  - first:
+      213: -9071485425934600076
+    second: hairline-trace-atlas_39
+  - first:
+      213: -7507574649473906624
+    second: hairline-trace-atlas_40
+  - first:
+      213: -2384705407767046307
+    second: hairline-trace-atlas_41
+  - first:
+      213: -302979623641945600
+    second: hairline-trace-atlas_42
+  - first:
+      213: -6724612633297757288
+    second: hairline-trace-atlas_43
+  - first:
+      213: 7106319166682784819
+    second: hairline-trace-atlas_44
+  - first:
+      213: 43015231835713569
+    second: hairline-trace-atlas_45
+  - first:
+      213: -640393379293974319
+    second: hairline-trace-atlas_46
+  - first:
+      213: 25980510374901417
+    second: hairline-trace-atlas_47
+  - first:
+      213: 5231132810605851051
+    second: hairline-trace-atlas_48
+  - first:
+      213: -2869242297373291566
+    second: hairline-trace-atlas_49
+  - first:
+      213: -3779856612355570155
+    second: hairline-trace-atlas_50
+  - first:
+      213: 8745188259114576240
+    second: hairline-trace-atlas_51
+  - first:
+      213: 3550233124750464896
+    second: hairline-trace-atlas_52
+  - first:
+      213: 5730898233847497262
+    second: hairline-trace-atlas_53
+  - first:
+      213: 8349653130952231955
+    second: hairline-trace-atlas_54
+  - first:
+      213: -1843911645507025611
+    second: hairline-trace-atlas_55
+  - first:
+      213: -2261349706417843775
+    second: hairline-trace-atlas_56
+  - first:
+      213: 4617862727865821217
+    second: hairline-trace-atlas_57
+  - first:
+      213: -1105514624629299107
+    second: hairline-trace-atlas_58
+  - first:
+      213: -3051517714240139848
+    second: hairline-trace-atlas_59
+  - first:
+      213: -9009764364990510927
+    second: hairline-trace-atlas_60
+  - first:
+      213: 7505012869940662162
+    second: hairline-trace-atlas_61
+  - first:
+      213: 945743353440912645
+    second: hairline-trace-atlas_62
+  - first:
+      213: 8922026551443776391
+    second: hairline-trace-atlas_63
+  - first:
+      213: 2917973439138104193
+    second: hairline-trace-atlas_64
+  - first:
+      213: -9091344597811770273
+    second: hairline-trace-atlas_65
+  - first:
+      213: -1023542855069147388
+    second: hairline-trace-atlas_66
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: hairline-trace-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4c80f6c433270541bc1d5527381e247
+      internalID: 404622552
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hairline-trace-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9680dceb3c53b594d962d7ee96261c29
+      internalID: 472236110
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hairline-trace-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85cd1367821343946a9af50fecdc0019
+      internalID: 904385520
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hairline-trace-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 631ce005e6f591442a7229a6f1f893a5
+      internalID: 1662597269
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hairline-trace-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2aceaf69d3f02b64398f50aa27e60ddb
+      internalID: 1962897370
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hairline-trace-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb021bee2360a834698079b62a2ec944
+      internalID: 635391954
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hairline-trace-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42d89d32adb6b1d4abd55372e405eac4
+      internalID: -62494766
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hairline-trace-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50d19b0fa6ad1d24d9d68866a17d68dc
+      internalID: -1178286832
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hairline-trace-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d00baafcfd5d1a54289dfab70f8676b7
+      internalID: 1972241724
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hairline-trace-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5509d1577d728954f8b732dfca75b453
+      internalID: -433905951
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hairline-trace-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b278ade098b188344a02a3e09d14b765
+      internalID: 1527003931
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hairline-trace-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ce1b64fc7227f94aa665a5f554eeecf
+      internalID: 1118898246
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hairline-trace-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f259d48f40c970c4081b63efd99b08dd
+      internalID: 1488307810
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hairline-trace-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0fad82d2cdd3c14688297339cda3bb8
+      internalID: 685763398
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hairline-trace-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d08d682625ee60545a75ee82f78ccd34
+      internalID: 1004569389
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hairline-trace-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c07c1fd20bfb524398f633109139fa7
+      internalID: 696336154
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 479f250423f9b524dba01cd5762d045e
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      hairline-trace-00: 404622552
+      hairline-trace-01: 472236110
+      hairline-trace-02: 904385520
+      hairline-trace-03: 1662597269
+      hairline-trace-04: 1962897370
+      hairline-trace-05: 635391954
+      hairline-trace-06: -62494766
+      hairline-trace-07: -1178286832
+      hairline-trace-08: 1972241724
+      hairline-trace-09: -433905951
+      hairline-trace-10: 1527003931
+      hairline-trace-11: 1118898246
+      hairline-trace-12: 1488307810
+      hairline-trace-13: 685763398
+      hairline-trace-14: 1004569389
+      hairline-trace-15: 696336154
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

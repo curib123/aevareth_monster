@@ -1,0 +1,750 @@
+fileFormatVersion: 2
+guid: 41f799549c9d77649a33ddc034ae7af5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6115172498704871316
+    second: clear-facet-atlas_0
+  - first:
+      213: 7460501353097335567
+    second: clear-facet-atlas_1
+  - first:
+      213: -3015531404439512624
+    second: clear-facet-atlas_2
+  - first:
+      213: 3263962110348072188
+    second: clear-facet-atlas_3
+  - first:
+      213: 5787362394639944792
+    second: clear-facet-atlas_4
+  - first:
+      213: -6068978544911323986
+    second: clear-facet-atlas_5
+  - first:
+      213: 194087109369510259
+    second: clear-facet-atlas_6
+  - first:
+      213: 8372643460859804284
+    second: clear-facet-atlas_7
+  - first:
+      213: -5113714742500162499
+    second: clear-facet-atlas_8
+  - first:
+      213: -1410798619369013565
+    second: clear-facet-atlas_9
+  - first:
+      213: -8645440263066856446
+    second: clear-facet-atlas_10
+  - first:
+      213: -6899287227547047348
+    second: clear-facet-atlas_11
+  - first:
+      213: 6077265259933889473
+    second: clear-facet-atlas_12
+  - first:
+      213: -3930561046766543076
+    second: clear-facet-atlas_13
+  - first:
+      213: 3116330606759163974
+    second: clear-facet-atlas_14
+  - first:
+      213: 4252511691787495719
+    second: clear-facet-atlas_15
+  - first:
+      213: -3456547381601690030
+    second: clear-facet-atlas_16
+  - first:
+      213: -2942935341490118741
+    second: clear-facet-atlas_17
+  - first:
+      213: -1884468049530056616
+    second: clear-facet-atlas_18
+  - first:
+      213: 8258894660467968519
+    second: clear-facet-atlas_19
+  - first:
+      213: -6151530784143806672
+    second: clear-facet-atlas_20
+  - first:
+      213: 5398222575792920321
+    second: clear-facet-atlas_21
+  - first:
+      213: -9162293931893737313
+    second: clear-facet-atlas_22
+  - first:
+      213: 1759406730039135180
+    second: clear-facet-atlas_23
+  - first:
+      213: -4564562848677234446
+    second: clear-facet-atlas_24
+  - first:
+      213: 8916884836303754584
+    second: clear-facet-atlas_25
+  - first:
+      213: 916570785553173621
+    second: clear-facet-atlas_26
+  - first:
+      213: -5780151340014986701
+    second: clear-facet-atlas_27
+  - first:
+      213: 6383780786006937165
+    second: clear-facet-atlas_28
+  - first:
+      213: 6715999994341655863
+    second: clear-facet-atlas_29
+  - first:
+      213: 4106174276382892836
+    second: clear-facet-atlas_30
+  - first:
+      213: 3429083196342059275
+    second: clear-facet-atlas_31
+  - first:
+      213: 8827539732796199769
+    second: clear-facet-atlas_32
+  - first:
+      213: 8042817706773610089
+    second: clear-facet-atlas_33
+  - first:
+      213: -9026911761340360628
+    second: clear-facet-atlas_34
+  - first:
+      213: -2068139828537662576
+    second: clear-facet-atlas_35
+  - first:
+      213: -6099126163622709581
+    second: clear-facet-atlas_36
+  - first:
+      213: -7643098630478190098
+    second: clear-facet-atlas_37
+  - first:
+      213: 5392859410723499794
+    second: clear-facet-atlas_38
+  - first:
+      213: 8797531377217827222
+    second: clear-facet-atlas_39
+  - first:
+      213: -2421492582328968979
+    second: clear-facet-atlas_40
+  - first:
+      213: 4514585791770961833
+    second: clear-facet-atlas_41
+  - first:
+      213: 6150678081833089634
+    second: clear-facet-atlas_42
+  - first:
+      213: 6517365391944110448
+    second: clear-facet-atlas_43
+  - first:
+      213: 5478982797034964770
+    second: clear-facet-atlas_44
+  - first:
+      213: 4433155352793493825
+    second: clear-facet-atlas_45
+  - first:
+      213: 3582525514847440200
+    second: clear-facet-atlas_46
+  - first:
+      213: 8833446846414201640
+    second: clear-facet-atlas_47
+  - first:
+      213: 7355553532789020114
+    second: clear-facet-atlas_48
+  - first:
+      213: 5443732395749045898
+    second: clear-facet-atlas_49
+  - first:
+      213: -5190998149263244149
+    second: clear-facet-atlas_50
+  - first:
+      213: 9088879494127494630
+    second: clear-facet-atlas_51
+  - first:
+      213: 1735388934060925678
+    second: clear-facet-atlas_52
+  - first:
+      213: 7559253485098799596
+    second: clear-facet-atlas_53
+  - first:
+      213: 7161797435203714150
+    second: clear-facet-atlas_54
+  - first:
+      213: 7546878439292780575
+    second: clear-facet-atlas_55
+  - first:
+      213: -7358088506687819358
+    second: clear-facet-atlas_56
+  - first:
+      213: 3615082414803769405
+    second: clear-facet-atlas_57
+  - first:
+      213: 5963248753150448987
+    second: clear-facet-atlas_58
+  - first:
+      213: -7895323995092749880
+    second: clear-facet-atlas_59
+  - first:
+      213: -3533446470575927180
+    second: clear-facet-atlas_60
+  - first:
+      213: -4188032726433200615
+    second: clear-facet-atlas_61
+  - first:
+      213: 877233747256848125
+    second: clear-facet-atlas_62
+  - first:
+      213: 5589599971140207263
+    second: clear-facet-atlas_63
+  - first:
+      213: -8355624479370081336
+    second: clear-facet-atlas_64
+  - first:
+      213: 6123589382576485413
+    second: clear-facet-atlas_65
+  - first:
+      213: 3739651425108721395
+    second: clear-facet-atlas_66
+  - first:
+      213: 1282456748584296079
+    second: clear-facet-atlas_67
+  - first:
+      213: -5918333115293068990
+    second: clear-facet-atlas_68
+  - first:
+      213: -624415483266880917
+    second: clear-facet-atlas_69
+  - first:
+      213: -6320445844880959561
+    second: clear-facet-atlas_70
+  - first:
+      213: -6572091022711401081
+    second: clear-facet-atlas_71
+  - first:
+      213: 8405027478470238826
+    second: clear-facet-atlas_72
+  - first:
+      213: -6090959394973246165
+    second: clear-facet-atlas_73
+  - first:
+      213: -3677349407788219835
+    second: clear-facet-atlas_74
+  - first:
+      213: -341167827492975195
+    second: clear-facet-atlas_75
+  - first:
+      213: -7119148504257815439
+    second: clear-facet-atlas_76
+  - first:
+      213: -8019378867333267830
+    second: clear-facet-atlas_77
+  - first:
+      213: -6273932161991943773
+    second: clear-facet-atlas_78
+  - first:
+      213: 7034416161628914366
+    second: clear-facet-atlas_79
+  - first:
+      213: -4668857655912008701
+    second: clear-facet-atlas_80
+  - first:
+      213: 9157508963428114144
+    second: clear-facet-atlas_81
+  - first:
+      213: -2324860399363786699
+    second: clear-facet-atlas_82
+  - first:
+      213: -1813971379354198821
+    second: clear-facet-atlas_83
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: clear-facet-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b8a96abed305394695e352b4ee4c413
+      internalID: -159265124
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear-facet-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddbcab746788c7344b2088ab8d4f1e15
+      internalID: -664340717
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear-facet-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a870a5234193d04bacd7f15b903d3c6
+      internalID: 811943591
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear-facet-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 332f35c83275f94408a01ca80174ac1e
+      internalID: -941632316
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear-facet-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60a8261e03e0bb94b84d6f546a4e4c3a
+      internalID: -707880145
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear-facet-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc29dad0c172663468d825577003ceff
+      internalID: -764560375
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear-facet-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2da5ddcda92683d4ebeea557fe4b12d4
+      internalID: 1064395929
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear-facet-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb5e2490d7d23374e9c9c94b7a3a5819
+      internalID: 2145850771
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear-facet-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca9b50366c080a34e9362682efa861e6
+      internalID: 1712634690
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear-facet-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ff73076642cbf942b6523444580c251
+      internalID: 234383926
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear-facet-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 342c62a9f859b9243ae08f8830481548
+      internalID: 2146819948
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear-facet-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90cc7567e50ee814a84abad353251c9b
+      internalID: -337558572
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear-facet-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f29331acbc46a3341ae64557e4174fe2
+      internalID: -2085351845
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear-facet-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b21ecf04aeac8254d85f4675078386f2
+      internalID: -1658304916
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear-facet-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7c0c5268b2a3a9498ef69194dd2a619
+      internalID: 346752766
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clear-facet-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0d9d8323a928204482a6f44718227e5
+      internalID: -227572273
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: a786bebba2afe9a4eb783139351bcaa3
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      clear-facet-00: -159265124
+      clear-facet-01: -664340717
+      clear-facet-02: 811943591
+      clear-facet-03: -941632316
+      clear-facet-04: -707880145
+      clear-facet-05: -764560375
+      clear-facet-06: 1064395929
+      clear-facet-07: 2145850771
+      clear-facet-08: 1712634690
+      clear-facet-09: 234383926
+      clear-facet-10: 2146819948
+      clear-facet-11: -337558572
+      clear-facet-12: -2085351845
+      clear-facet-13: -1658304916
+      clear-facet-14: 346752766
+      clear-facet-15: -227572273
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
