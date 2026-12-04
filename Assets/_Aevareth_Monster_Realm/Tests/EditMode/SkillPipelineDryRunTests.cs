@@ -85,8 +85,43 @@ namespace Aevareth.Tests.EditMode
                         Assert.That(score.Sprites.Any(track => track.Anchor == SkillAuthoredSequence.Anchor.Caster &&
                             track.Start == spec.recovery), Is.True);
                     }
+                    if (spec.motion is "ground-crown" or "mirror-bloom")
+                        AssertTargetFormation(spec, presentation);
                 }
                 finally { Object.DestroyImmediate(root); }
+            }
+        }
+
+        private static void AssertTargetFormation(PipelineSkillProduction.Spec spec, BattleSkillPresentation presentation)
+        {
+            var score = presentation.AuthoredSequence;
+            bool ground = spec.motion == "ground-crown";
+            var anchor = ground ? SkillAuthoredSequence.Anchor.TargetGround : SkillAuthoredSequence.Anchor.Target;
+            Assert.That(score.Sprites.Select(track => track.Anchor), Is.EqualTo(new[]
+            {
+                SkillAuthoredSequence.Anchor.Caster, anchor, SkillAuthoredSequence.Anchor.Caster
+            }));
+            var formation = score.Sprites[1];
+            Assert.That(formation.Start, Is.EqualTo(spec.release));
+            Assert.That(formation.End, Is.EqualTo(spec.contact));
+            Assert.That(score.Sprites[2].Start, Is.EqualTo(spec.recovery));
+            Assert.That(score.UseParticleImpacts, Is.True);
+            Assert.That(score.ImpactParticles, Is.Not.Empty);
+            foreach (bool farCaster in new[] { false, true })
+            {
+                var from = farCaster ? new Vector2(832, 1030) : new Vector2(214, 810);
+                var to = farCaster ? new Vector2(214, 775) : new Vector2(832, 980);
+                var floor = to + new Vector2(8, -142);
+                var time = Mathf.Lerp(spec.release, spec.contact, .86f);
+                foreach (bool reduced in new[] { false, true })
+                {
+                    presentation.Sample(from, to, time, reduced, false, floor);
+                    var expected = (ground ? floor : to) + formation.Offset - new Vector2(540, 960);
+                    Assert.That(formation.Image.enabled, Is.True);
+                    Assert.That(Vector2.Distance(formation.Image.rectTransform.anchoredPosition, expected), Is.LessThan(.01f));
+                }
+                presentation.Sample(from, to, spec.contact, false, false, floor);
+                Assert.That(formation.Image.enabled, Is.False);
             }
         }
 

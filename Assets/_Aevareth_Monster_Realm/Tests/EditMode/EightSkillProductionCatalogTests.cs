@@ -26,7 +26,7 @@ namespace Aevareth.Tests.EditMode
         {
             Assert.That(BattleSkills.All.Select(skill => skill.Id),
                 Is.EqualTo(HandAuthored.Concat(BattleSkillPipeline.Promoted)));
-            Assert.That(BattleSkills.All, Has.Count.EqualTo(139));
+            Assert.That(BattleSkills.All, Has.Count.EqualTo(141));
             Assert.That(BattleSkills.All.All(skill => skill.EnergyCost == 0 && skill.MaxUses > 0), Is.True);
             foreach (MapElement element in Elements.All)
             {

@@ -14,6 +14,8 @@ namespace Aevareth.Tests.EditMode
         private static readonly string[] WoodExpansionIds = { "wood-timberfall", "wood-bark-palisade" };
         private const string GrassRecoveryId = "grass-dawnpetal-mend";
         private const string MetalExpansionId = "metal-ferric-salvo";
+        private const string CrystalExpansionId = "crystal-geode-eruption";
+        private const string GlassExpansionId = "glass-shatter-bloom";
         internal static MonsterDefinition[] LoadPublishedMonsters()
         {
             var monsters = Directory.GetFiles(Monsters, "*.asset")
@@ -46,7 +48,8 @@ namespace Aevareth.Tests.EditMode
 
         internal static IEnumerable<BattleSkill> ExistingRegularArsenal(MonsterDefinition monster) =>
             SkillLearning.Progression(monster).Where(skill => !MonsterSkillProgressionAuthoring.NativeStarterSkillIds.Contains(skill.Id) &&
-                !WoodExpansionIds.Contains(skill.Id) && skill.Id != GrassRecoveryId && skill.Id != MetalExpansionId);
+                !WoodExpansionIds.Contains(skill.Id) && skill.Id != GrassRecoveryId && skill.Id != MetalExpansionId &&
+                skill.Id != CrystalExpansionId && skill.Id != GlassExpansionId);
 
         [Test] public void WoodExpansionHasARealNativeUnlockAndRespectsTheExistingOpeners()
         {
@@ -93,6 +96,23 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(SkillLearning.UnlockLevel(family, salvo), Is.EqualTo(50), family.Id);
                 Assert.That(SkillLearning.Eligible(salvo, family, 49, default), Is.False, family.Id);
                 Assert.That(SkillLearning.Eligible(salvo, family, 50, default, nativeOnly: true), Is.True, family.Id);
+            }
+        }
+
+        [TestCase(CrystalExpansionId, MapElement.Crystal, "divine-amethyst-colossus,divine-gemcarapace,geodepaw,opalume")]
+        [TestCase(GlassExpansionId, MapElement.Glass, "glasswing,prismotter")]
+        public void TargetFormationsUnlockForReviewedFamiliesAtLevelFifty(string skillId, MapElement element, string familyIds)
+        {
+            var skill = BattleSkills.Find(skillId);
+            Assert.That(skill, Is.Not.Null, skillId);
+            var families = LoadPublishedMonsters().Where(monster => monster.SkillProgression.Contains(skillId)).ToArray();
+            Assert.That(families.Select(monster => monster.Id), Is.EquivalentTo(familyIds.Split(',')));
+            foreach (var family in families)
+            {
+                Assert.That(family.Element, Is.EqualTo(element), family.Id);
+                Assert.That(SkillLearning.UnlockLevel(family, skill), Is.EqualTo(50), family.Id);
+                Assert.That(SkillLearning.Eligible(skill, family, 49, default), Is.False, family.Id);
+                Assert.That(SkillLearning.Eligible(skill, family, 50, default, nativeOnly: true), Is.True, family.Id);
             }
         }
 

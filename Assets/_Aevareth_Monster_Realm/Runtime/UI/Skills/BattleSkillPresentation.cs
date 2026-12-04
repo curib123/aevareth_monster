@@ -142,10 +142,11 @@ namespace Aevareth.UI
         private static float Remap(float time, float start, float end, float from, float to) =>
             Mathf.Lerp(from, to, Mathf.InverseLerp(start, end, time));
 
-        public void Sample(Vector2 from, Vector2 to, float normalizedTime, bool reducedMotion, bool blocked)
+        public void Sample(Vector2 from, Vector2 to, float normalizedTime, bool reducedMotion, bool blocked, Vector2? targetGround = null)
         {
             if (_authoredSequence != null)
-                _authoredSequence.Sample(from, to, normalizedTime, Duration, ReleaseTime, ContactTime, reducedMotion, AevarethUiPreferences.ReducedFlash, blocked);
+                _authoredSequence.Sample(from, to, normalizedTime, Duration, ReleaseTime, ContactTime, reducedMotion,
+                    AevarethUiPreferences.ReducedFlash, blocked, targetGround);
             float time = CanonicalTime(normalizedTime);
             if (_cinematicCutIn != null) _cinematicCutIn.Sample(time, reducedMotion, AevarethUiPreferences.ReducedFlash, _cinematicCritical);
             if(_nativeVfx!=null)_nativeVfx.Sample(from,to,time,reducedMotion,blocked,AevarethUiPreferences.ReducedFlash);

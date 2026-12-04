@@ -1,0 +1,724 @@
+fileFormatVersion: 2
+guid: 1b5ba1859efd9fb49bb8249f95381fab
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -39768788308477490
+    second: geode-eruption-atlas_0
+  - first:
+      213: 5204449195802337045
+    second: geode-eruption-atlas_1
+  - first:
+      213: -2513744473492083964
+    second: geode-eruption-atlas_2
+  - first:
+      213: -9060017495312692286
+    second: geode-eruption-atlas_3
+  - first:
+      213: 1490186991481508361
+    second: geode-eruption-atlas_4
+  - first:
+      213: 583017396889533046
+    second: geode-eruption-atlas_5
+  - first:
+      213: 3986598842212697466
+    second: geode-eruption-atlas_6
+  - first:
+      213: 3856563761158080017
+    second: geode-eruption-atlas_7
+  - first:
+      213: -6893266868055727261
+    second: geode-eruption-atlas_8
+  - first:
+      213: 3117636498453785555
+    second: geode-eruption-atlas_9
+  - first:
+      213: -7394479353596500978
+    second: geode-eruption-atlas_10
+  - first:
+      213: -1772858579671028935
+    second: geode-eruption-atlas_11
+  - first:
+      213: 2267920711797827750
+    second: geode-eruption-atlas_12
+  - first:
+      213: -7442927026515948223
+    second: geode-eruption-atlas_13
+  - first:
+      213: -6291866701469428165
+    second: geode-eruption-atlas_14
+  - first:
+      213: -9090830149685651787
+    second: geode-eruption-atlas_15
+  - first:
+      213: 3939317736631917389
+    second: geode-eruption-atlas_16
+  - first:
+      213: 2520583858467238431
+    second: geode-eruption-atlas_17
+  - first:
+      213: 7283490614762011764
+    second: geode-eruption-atlas_18
+  - first:
+      213: 1574858830687046042
+    second: geode-eruption-atlas_19
+  - first:
+      213: -2762938064606841927
+    second: geode-eruption-atlas_20
+  - first:
+      213: 2454891259803022023
+    second: geode-eruption-atlas_21
+  - first:
+      213: 5335369376671924138
+    second: geode-eruption-atlas_22
+  - first:
+      213: -7307601457972522245
+    second: geode-eruption-atlas_23
+  - first:
+      213: 4380359779563506177
+    second: geode-eruption-atlas_24
+  - first:
+      213: -6723934859498241551
+    second: geode-eruption-atlas_25
+  - first:
+      213: -6164667830832352685
+    second: geode-eruption-atlas_26
+  - first:
+      213: 2855404675708530328
+    second: geode-eruption-atlas_27
+  - first:
+      213: 4205163344460108099
+    second: geode-eruption-atlas_28
+  - first:
+      213: 7773427346518498156
+    second: geode-eruption-atlas_29
+  - first:
+      213: 620355154917040403
+    second: geode-eruption-atlas_30
+  - first:
+      213: -6846992483574704619
+    second: geode-eruption-atlas_31
+  - first:
+      213: 7461684166673620034
+    second: geode-eruption-atlas_32
+  - first:
+      213: 738219534412622306
+    second: geode-eruption-atlas_33
+  - first:
+      213: 5403953132635821780
+    second: geode-eruption-atlas_34
+  - first:
+      213: 5491671772593081857
+    second: geode-eruption-atlas_35
+  - first:
+      213: -6548434957983092804
+    second: geode-eruption-atlas_36
+  - first:
+      213: -4706405070697855576
+    second: geode-eruption-atlas_37
+  - first:
+      213: -723339373928921778
+    second: geode-eruption-atlas_38
+  - first:
+      213: -6564674249480418497
+    second: geode-eruption-atlas_39
+  - first:
+      213: -9047075782597150322
+    second: geode-eruption-atlas_40
+  - first:
+      213: -7175822835887420713
+    second: geode-eruption-atlas_41
+  - first:
+      213: -5530600988818121495
+    second: geode-eruption-atlas_42
+  - first:
+      213: -8185886309471241071
+    second: geode-eruption-atlas_43
+  - first:
+      213: -2748441339095376023
+    second: geode-eruption-atlas_44
+  - first:
+      213: -277412773131135349
+    second: geode-eruption-atlas_45
+  - first:
+      213: -6962945872035849465
+    second: geode-eruption-atlas_46
+  - first:
+      213: -4117086200683031861
+    second: geode-eruption-atlas_47
+  - first:
+      213: 8226245326414671101
+    second: geode-eruption-atlas_48
+  - first:
+      213: 1611737241098363729
+    second: geode-eruption-atlas_49
+  - first:
+      213: -1547114999645757097
+    second: geode-eruption-atlas_50
+  - first:
+      213: 4984857148713292849
+    second: geode-eruption-atlas_51
+  - first:
+      213: -9174929145940100830
+    second: geode-eruption-atlas_52
+  - first:
+      213: 5680659078650640947
+    second: geode-eruption-atlas_53
+  - first:
+      213: 2299130986604552801
+    second: geode-eruption-atlas_54
+  - first:
+      213: -8408352212255619710
+    second: geode-eruption-atlas_55
+  - first:
+      213: -6688818146154137479
+    second: geode-eruption-atlas_56
+  - first:
+      213: 1964537996786855595
+    second: geode-eruption-atlas_57
+  - first:
+      213: 2206141578297323209
+    second: geode-eruption-atlas_58
+  - first:
+      213: 3332790700737843057
+    second: geode-eruption-atlas_59
+  - first:
+      213: -5790309387757104174
+    second: geode-eruption-atlas_60
+  - first:
+      213: 3627954680361154078
+    second: geode-eruption-atlas_61
+  - first:
+      213: 8584470085495719447
+    second: geode-eruption-atlas_62
+  - first:
+      213: -812210115113686080
+    second: geode-eruption-atlas_63
+  - first:
+      213: -2839743438641972618
+    second: geode-eruption-atlas_64
+  - first:
+      213: 5608342788117759788
+    second: geode-eruption-atlas_65
+  - first:
+      213: -8670098289090551920
+    second: geode-eruption-atlas_66
+  - first:
+      213: 6950840386230457444
+    second: geode-eruption-atlas_67
+  - first:
+      213: -2815627628543539658
+    second: geode-eruption-atlas_68
+  - first:
+      213: 2744846214499242812
+    second: geode-eruption-atlas_69
+  - first:
+      213: -4569648477236479462
+    second: geode-eruption-atlas_70
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: geode-eruption-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f8a2987592f29a4bac7f5cfa3ac01f3
+      internalID: 1301768738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: geode-eruption-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a9bea629ad28f74d8b164856383dd1f
+      internalID: -66053399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: geode-eruption-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e401eddb4f0c264aa40d40df8763013
+      internalID: -711079513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: geode-eruption-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 548a6a598bd35e4478774de035a4a1f8
+      internalID: -1366698839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: geode-eruption-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 185d27bf5d065c740a63c97959ba4c17
+      internalID: 268870381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: geode-eruption-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76c5165316785dd43bcee7946ffc12e6
+      internalID: 1946328155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: geode-eruption-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5aaa49910ec4ab54384543c36b461b40
+      internalID: 397164288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: geode-eruption-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e04d54c43492ca42bbd49c4fe14c6be
+      internalID: -1108982258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: geode-eruption-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62d392c77b2c6ec47ab278cc6b1fe1d6
+      internalID: -1117280628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: geode-eruption-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78ce657f0ebc14c4f874027ea545c25c
+      internalID: 219800042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: geode-eruption-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b30d7be3546fe94f9d66f69fab86372
+      internalID: 289729600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: geode-eruption-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7586098b278fdf944a58522a9a3cf20d
+      internalID: -1934200508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: geode-eruption-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae22c64e59fd8554f8f62dd0c06e1851
+      internalID: -115517384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: geode-eruption-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5d28afc83ea8cd499c1c4ee7ac8ebce
+      internalID: 1855677347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: geode-eruption-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8499e960b39bf1d479ee372b406a4d22
+      internalID: 361605348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: geode-eruption-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a29edb0097177b4c95f1a62bcd93899
+      internalID: 1015098527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 835abb7e9f965994bbcd19cfb7d9dbac
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      geode-eruption-00: 1301768738
+      geode-eruption-01: -66053399
+      geode-eruption-02: -711079513
+      geode-eruption-03: -1366698839
+      geode-eruption-04: 268870381
+      geode-eruption-05: 1946328155
+      geode-eruption-06: 397164288
+      geode-eruption-07: -1108982258
+      geode-eruption-08: -1117280628
+      geode-eruption-09: 219800042
+      geode-eruption-10: 289729600
+      geode-eruption-11: -1934200508
+      geode-eruption-12: -115517384
+      geode-eruption-13: 1855677347
+      geode-eruption-14: 361605348
+      geode-eruption-15: 1015098527
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -16,6 +16,7 @@ namespace Aevareth.Tests.EditMode
     /// </summary>
     public sealed class AreaMultiHitSkillTests
     {
+        private const string ShatterBloomId = "glass-shatter-bloom";
         private static readonly string[] Elements = { "Grass", "Air", "Electric", "Fire", "Ice", "Water", "Dark", "Light", "Poison", "Psychic", "Land", "Dragonic", "Mythic" };
         private readonly List<Object> _assets = new List<Object>();
 
@@ -37,8 +38,9 @@ namespace Aevareth.Tests.EditMode
             return monster;
         }
 
-        private BattleState Lab(BattleSkill[] player, BattleSkill enemy) =>
-            BattleLab.Create(Monster("hero", MapElement.Grass), Monster("foe", MapElement.Grass), 7, 20, 20, player, new[] { enemy });
+        private BattleState Lab(BattleSkill[] player, BattleSkill enemy, MonsterStats? playerStats = null, MonsterStats? enemyStats = null) =>
+            BattleLab.Create(Monster("hero", MapElement.Grass), Monster("foe", MapElement.Grass), 7, 20, 20, player, new[] { enemy },
+                playerStats: playerStats, enemyStats: enemyStats);
 
         [Test] public void AreaIncludesGlassAndMultiHitIncludesMetal()
         {
@@ -63,7 +65,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(skill.Type, Is.EqualTo(SkillType.Attack));
                 Assert.That(skill.EnergyCost, Is.Zero, "Usage counts only.");
                 Assert.That(skill.MaxUses, Is.InRange(5, 25), skill.Id);
-                Assert.That(skill.PowerPercent, Is.InRange(100, 175), skill.Id);
+                Assert.That(skill.PowerPercent, skill.Id == ShatterBloomId ? Is.EqualTo(60) : Is.InRange(100, 175), skill.Id);
                 Assert.That(skill.UnlockLevel % 5, Is.Zero, skill.Id);
                 Assert.That(skill.Description, Is.Not.Empty);
                 // A delivery skill joins the production catalog only when the pipeline tool promotes it with its art.
@@ -177,6 +179,71 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.LastPlayerHits, Is.EqualTo(3));
             Assert.That(battle.LastPlayerDamage, Is.GreaterThan(0));
             Assert.That(battle.LastPlayerShieldAbsorbed, Is.GreaterThan(battle.LastPlayerDamage));
+        }
+
+        [TestCase(199, 59, 58)]
+        [TestCase(200, 60, 58)]
+        [TestCase(201, 61, 47)]
+        public void GeodeEruptionResolvesOneHitAndBoostsDamageAtOrBelowThirtyPercent(int enemyMaxHp, int remainingHp, int damage)
+        {
+            var geode = BattleSkillPipeline.Find("crystal-geode-eruption");
+            Assert.That((geode.Kind, geode.Category, geode.DeliveryMethod, geode.HitCount),
+                Is.EqualTo((SkillKind.Ranged, SkillCategory.Offensive, SkillDeliveryMethod.GroundEruption, 1)));
+            var setup = BattleSkills.Find("dark-abyssal-orb");
+            var reply = BattleSkills.Find("grass-leaf-dart");
+            var battle = Lab(new[] { setup, geode }, reply, new MonsterStats(500, 50, 20, 0), new MonsterStats(enemyMaxHp, 1, 20, 0));
+            Assert.That(battle.TryUseSkill(0), Is.True);
+            Assert.That(battle.TryUseSkill(0), Is.True);
+            Assert.That(battle.EnemyHp, Is.EqualTo(remainingHp));
+            Assert.That(battle.PreviewSkillDamage(1), Is.EqualTo(damage));
+            Assert.That(battle.TryUseSkill(1), Is.True);
+            Assert.That(battle.LastPlayerHits, Is.EqualTo(1));
+            Assert.That(battle.LastPlayerDamage, Is.EqualTo(damage));
+            Assert.That(battle.EnemyHpAfterPlayerAction, Is.EqualTo(remainingHp - damage));
+            Assert.That(battle.GetSkillUses(1), Is.EqualTo(6));
+        }
+
+        [TestCase(200, 0, 20, ElementalCondition.Mark)]
+        [TestCase(200, 8, 12, ElementalCondition.Mark)]
+        [TestCase(200, 44, 0, ElementalCondition.None)]
+        [TestCase(20, 0, 20, ElementalCondition.None)]
+        public void ShatterBloomMarksOnlyAfterDamageToASurvivingTarget(int enemyHp, int shield, int damage, ElementalCondition condition)
+        {
+            var bloom = BattleSkillPipeline.Find(ShatterBloomId);
+            Assert.That((bloom.Kind, bloom.Category, bloom.DeliveryMethod, bloom.HitCount, bloom.Effects.ConditionTurns),
+                Is.EqualTo((SkillKind.Ranged, SkillCategory.Hybrid, SkillDeliveryMethod.AreaFormation, 1, 2)));
+            var reply = BattleSkills.Find("grass-leaf-dart");
+            var battle = Lab(new[] { bloom }, reply, new MonsterStats(500, 50, 20, 0), new MonsterStats(enemyHp, 1, 20, 0));
+            if (shield > 0) RaiseEnemyShield(battle, shield);
+
+            Assert.That(battle.TryUseSkill(0), Is.True);
+            Assert.That(battle.LastPlayerHits, Is.EqualTo(1));
+            Assert.That(battle.LastPlayerDamage, Is.EqualTo(damage));
+            Assert.That(battle.LastPlayerShieldAbsorbed, Is.EqualTo(Math.Min(shield, 20)));
+            Assert.That(battle.LastPlayerDebuffBlocked, Is.EqualTo(shield >= 20));
+            Assert.That(battle.LastPlayerDebuffApplied == true, Is.EqualTo(condition == ElementalCondition.Mark));
+            Assert.That(battle.EnemyCondition, Is.EqualTo(condition));
+            Assert.That(battle.EnemyConditionTurns, Is.EqualTo(condition == ElementalCondition.Mark ? 1 : 0));
+            Assert.That(battle.GetSkillUses(0), Is.EqualTo(5));
+        }
+
+        [Test] public void ShatterBloomMarkMakesTheSameSliverStepRollCriticalAndIsSpent()
+        {
+            var bloom = BattleSkillPipeline.Find(ShatterBloomId);
+            var payoff = BattleSkillPipeline.Find("glass-sliver-step");
+            var reply = BattleSkills.Find("grass-leaf-dart");
+            var player = new MonsterStats(500, 50, 20, 0);
+            var enemy = new MonsterStats(200, 1, 20, 0);
+            var marked = Lab(new[] { bloom, payoff }, reply, player, enemy);
+            var ordinary = Lab(new[] { payoff }, reply, player, enemy);
+            Assert.That(marked.TryUseSkill(0), Is.True);
+            Assert.That(marked.EnemyCondition, Is.EqualTo(ElementalCondition.Mark));
+            Assert.That(marked.TryUseSkill(1), Is.True);
+            Assert.That(ordinary.TryUseSkill(0), Is.True);
+            Assert.That(marked.LastPlayerCritical, Is.True);
+            Assert.That(ordinary.LastPlayerCritical, Is.False);
+            Assert.That(marked.LastPlayerDamage, Is.GreaterThan(ordinary.LastPlayerDamage));
+            Assert.That(marked.EnemyCondition, Is.EqualTo(ElementalCondition.None));
         }
 
         [Test] public void EachNewSkillHasItsOwnDistinctMechanicOrNumbers()

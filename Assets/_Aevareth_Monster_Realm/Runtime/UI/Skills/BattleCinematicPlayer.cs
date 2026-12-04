@@ -170,6 +170,7 @@ namespace Aevareth.UI
             bool blocked = debuffBlocked || attacking && damage <= 0;
             Vector2 from = layout != null ? self ? layout.HitPoint(caster) : layout.CastPoint(caster) : Center(caster, null);
             Vector2 to = self ? from : layout != null ? layout.HitPoint(target) : Center(target, null);
+            Vector2? targetGround = layout != null ? layout.GroundPoint(self ? caster : target) : null;
             Vector2 separation = to - from;
             float distance = separation.magnitude;
             // Only a direct physical strike moves the monster across the battlefield.
@@ -281,7 +282,7 @@ namespace Aevareth.UI
                     ApplyChoreography(skill, _active.CanonicalTime(time), enemyCaster, attacking, critical, blocked);
                     // An impact belongs to the struck monster alone: the shared arena (both monsters) never zooms, pans or tilts.
                     _arenaPose.Restore(_arena);
-                    _active.Sample(from, to, time, _reducedMotion, blocked);
+                    _active.Sample(from, to, time, _reducedMotion, blocked, targetGround);
                     _layout?.ConstrainCinematicFrame(_caster, false, HasImpacted && attacking ? _target : null);
                     if (_feedback != null && contacted)
                     {

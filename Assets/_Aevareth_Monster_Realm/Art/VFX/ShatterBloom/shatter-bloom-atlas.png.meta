@@ -1,0 +1,712 @@
+fileFormatVersion: 2
+guid: 2932bc73c044a18409cf1e2f324a924c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6936852876938715806
+    second: shatter-bloom-atlas_0
+  - first:
+      213: -258756573896413722
+    second: shatter-bloom-atlas_1
+  - first:
+      213: 6283982035328018949
+    second: shatter-bloom-atlas_2
+  - first:
+      213: 4048235149675834139
+    second: shatter-bloom-atlas_3
+  - first:
+      213: -1260079661332758178
+    second: shatter-bloom-atlas_4
+  - first:
+      213: -9169331037231785762
+    second: shatter-bloom-atlas_5
+  - first:
+      213: 741665908008366378
+    second: shatter-bloom-atlas_6
+  - first:
+      213: -1574776844375395852
+    second: shatter-bloom-atlas_7
+  - first:
+      213: -4088122041082841641
+    second: shatter-bloom-atlas_8
+  - first:
+      213: -1472956153302659083
+    second: shatter-bloom-atlas_9
+  - first:
+      213: 3756254020742458057
+    second: shatter-bloom-atlas_10
+  - first:
+      213: 8369575986975205392
+    second: shatter-bloom-atlas_11
+  - first:
+      213: 2686144393807045188
+    second: shatter-bloom-atlas_12
+  - first:
+      213: 1538926500484921857
+    second: shatter-bloom-atlas_13
+  - first:
+      213: -8211511536940174160
+    second: shatter-bloom-atlas_14
+  - first:
+      213: 5450834908113715159
+    second: shatter-bloom-atlas_15
+  - first:
+      213: -1246361312992919345
+    second: shatter-bloom-atlas_16
+  - first:
+      213: 5121587451754571159
+    second: shatter-bloom-atlas_17
+  - first:
+      213: 1460914121963099130
+    second: shatter-bloom-atlas_18
+  - first:
+      213: -7002510798859824363
+    second: shatter-bloom-atlas_19
+  - first:
+      213: -5956912603426972134
+    second: shatter-bloom-atlas_20
+  - first:
+      213: 3138219595978373664
+    second: shatter-bloom-atlas_21
+  - first:
+      213: -5415307774933971456
+    second: shatter-bloom-atlas_22
+  - first:
+      213: -175740449187890664
+    second: shatter-bloom-atlas_23
+  - first:
+      213: 7382494814046673482
+    second: shatter-bloom-atlas_24
+  - first:
+      213: 830221599387674810
+    second: shatter-bloom-atlas_25
+  - first:
+      213: 867373087773422357
+    second: shatter-bloom-atlas_26
+  - first:
+      213: 224377153560668392
+    second: shatter-bloom-atlas_27
+  - first:
+      213: 1243361665842605502
+    second: shatter-bloom-atlas_28
+  - first:
+      213: -3115015372842466313
+    second: shatter-bloom-atlas_29
+  - first:
+      213: -761549946734226970
+    second: shatter-bloom-atlas_30
+  - first:
+      213: -6353770944440991286
+    second: shatter-bloom-atlas_31
+  - first:
+      213: -7038017044044164107
+    second: shatter-bloom-atlas_32
+  - first:
+      213: 3861343202116618468
+    second: shatter-bloom-atlas_33
+  - first:
+      213: 4397423109838036683
+    second: shatter-bloom-atlas_34
+  - first:
+      213: -2286352649177729997
+    second: shatter-bloom-atlas_35
+  - first:
+      213: 1904841336954456585
+    second: shatter-bloom-atlas_36
+  - first:
+      213: 6872905391825869814
+    second: shatter-bloom-atlas_37
+  - first:
+      213: -4618155180083051612
+    second: shatter-bloom-atlas_38
+  - first:
+      213: -8033621712805059046
+    second: shatter-bloom-atlas_39
+  - first:
+      213: 8214321398362203338
+    second: shatter-bloom-atlas_40
+  - first:
+      213: -3627165125698642212
+    second: shatter-bloom-atlas_41
+  - first:
+      213: 6258626710820644384
+    second: shatter-bloom-atlas_42
+  - first:
+      213: 9143171402871240717
+    second: shatter-bloom-atlas_43
+  - first:
+      213: 8582777587286135533
+    second: shatter-bloom-atlas_44
+  - first:
+      213: 7429715914790132569
+    second: shatter-bloom-atlas_45
+  - first:
+      213: 589259120125978027
+    second: shatter-bloom-atlas_46
+  - first:
+      213: -4252127541350362012
+    second: shatter-bloom-atlas_47
+  - first:
+      213: -8084063745050388081
+    second: shatter-bloom-atlas_48
+  - first:
+      213: 8936085291273963850
+    second: shatter-bloom-atlas_49
+  - first:
+      213: -7895193184733648488
+    second: shatter-bloom-atlas_50
+  - first:
+      213: -3573357284191895522
+    second: shatter-bloom-atlas_51
+  - first:
+      213: 720665663834992199
+    second: shatter-bloom-atlas_52
+  - first:
+      213: -6422167895865406604
+    second: shatter-bloom-atlas_53
+  - first:
+      213: -4863187799910906260
+    second: shatter-bloom-atlas_54
+  - first:
+      213: 8226390535288948896
+    second: shatter-bloom-atlas_55
+  - first:
+      213: -3369017037124311797
+    second: shatter-bloom-atlas_56
+  - first:
+      213: -8428264402532555474
+    second: shatter-bloom-atlas_57
+  - first:
+      213: -5207021336305410080
+    second: shatter-bloom-atlas_58
+  - first:
+      213: 270433153309628625
+    second: shatter-bloom-atlas_59
+  - first:
+      213: 6145624755706996951
+    second: shatter-bloom-atlas_60
+  - first:
+      213: 5392672869589695667
+    second: shatter-bloom-atlas_61
+  - first:
+      213: 2660555838848740487
+    second: shatter-bloom-atlas_62
+  - first:
+      213: -5269615811606558557
+    second: shatter-bloom-atlas_63
+  - first:
+      213: -1861209904504605769
+    second: shatter-bloom-atlas_64
+  - first:
+      213: -9001336583296662125
+    second: shatter-bloom-atlas_65
+  - first:
+      213: 4784623307154351767
+    second: shatter-bloom-atlas_66
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: shatter-bloom-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de107b2fdb2ee99438bac7000fdd37ca
+      internalID: -696989557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shatter-bloom-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96726b0c9d6011045a019943c314607c
+      internalID: -1337916327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shatter-bloom-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37d089cb4615d024bb1dd4210062bc5f
+      internalID: -610882372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shatter-bloom-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3349a010e3e2f71478e3db86d360407f
+      internalID: 1138659287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shatter-bloom-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c08678ba930ca904cb25d2ab5c9dcd7f
+      internalID: 468152060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shatter-bloom-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c2fbc4d8b8ab3947afca5f83f464d92
+      internalID: 1600679621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shatter-bloom-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f211e5675e31f954dbf9776868377cf2
+      internalID: -616234159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shatter-bloom-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d61409ae5b6a4f64fa481150c724eb53
+      internalID: -1067662533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shatter-bloom-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 937245b41c57f6941b97abb2a2d05ae1
+      internalID: 781318411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shatter-bloom-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca9c013107185f5428e96985bfd7887e
+      internalID: -1370728003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shatter-bloom-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08a4f29bcb6240e48a97b357a25dc43d
+      internalID: 1163269502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shatter-bloom-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8846d85892973940ab602ec296ba292
+      internalID: 587284588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shatter-bloom-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c04aaa3f23ffc64eafd5003a8e67f42
+      internalID: 317388742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shatter-bloom-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c8dfb88595e676459ffcc5d7a73d250
+      internalID: 1901911995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shatter-bloom-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad7a6834b3e02d74bb03fd6a9a5a120f
+      internalID: 1238155519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shatter-bloom-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba0b9d78f4c10ad4aaeec7f5b3662702
+      internalID: -1447757831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3a9d6490c071d1445a17a03c1635301d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      shatter-bloom-00: -696989557
+      shatter-bloom-01: -1337916327
+      shatter-bloom-02: -610882372
+      shatter-bloom-03: 1138659287
+      shatter-bloom-04: 468152060
+      shatter-bloom-05: 1600679621
+      shatter-bloom-06: -616234159
+      shatter-bloom-07: -1067662533
+      shatter-bloom-08: 781318411
+      shatter-bloom-09: -1370728003
+      shatter-bloom-10: 1163269502
+      shatter-bloom-11: 587284588
+      shatter-bloom-12: 317388742
+      shatter-bloom-13: 1901911995
+      shatter-bloom-14: 1238155519
+      shatter-bloom-15: -1447757831
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

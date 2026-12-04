@@ -974,6 +974,7 @@ namespace Aevareth.UI
         public Vector2 VisualTop(Image art) => VisualPoint(art, 1f);
         public Vector2 CastPoint(Image art) => SkillSocket(art, true);
         public Vector2 HitPoint(Image art) => SkillSocket(art, false);
+        public Vector2 GroundPoint(Image art) => art == _enemyArt ? EnemyGround : PlayerGround;
 
         private Vector2 SkillSocket(Image art, bool casting)
         {

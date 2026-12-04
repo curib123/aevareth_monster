@@ -30,6 +30,28 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest] public IEnumerator AbyssalOrbLiveCastsRenderFromBothSides()
             => CaptureLiveSkillCasts(new[] { "dark-abyssal-orb" }, false, MapElement.Dark, true);
 
+        [UnityTest] public IEnumerator GeodeEruptionReducedFormationRestoresAfterInterruptAndReplay()
+            => TargetFormationCastsWithReducedPresentation("crystal-geode-eruption", 7, 3);
+
+        [UnityTest] public IEnumerator ShatterBloomReducedFormationRestoresAfterInterruptAndReplay()
+            => TargetFormationCastsWithReducedPresentation("glass-shatter-bloom", 6, 1);
+
+        private IEnumerator TargetFormationCastsWithReducedPresentation(string id, int maximumUses, int targetStage)
+        {
+            bool motion = AevarethUiPreferences.ReducedMotion, flash = AevarethUiPreferences.ReducedFlash;
+            try
+            {
+                AevarethUiPreferences.ReducedMotion = true;
+                AevarethUiPreferences.ReducedFlash = true;
+                yield return NewSkillCastsOnceAtContact(id, maximumUses, false, reducedMotion: true, targetStage: targetStage);
+            }
+            finally
+            {
+                AevarethUiPreferences.ReducedMotion = motion;
+                AevarethUiPreferences.ReducedFlash = flash;
+            }
+        }
+
         // The monster's idle breathing moves its scale by about one percent; anything more is a leftover cast offset.
         private static void AssertIdlePose(RectTransform caster, Vector3 scale, Quaternion rotation)
         {
@@ -43,7 +65,7 @@ namespace Aevareth.Tests.PlayMode
         /// position, scale, rotation and opacity are exactly restored afterwards.
         /// </summary>
         private IEnumerator NewSkillCastsOnceAtContact(string id, int maximumUses, bool travels, bool reducedMotion = false, int level = 0,
-            string monsterId = null)
+            string monsterId = null, int targetStage = 0)
         {
             if (monsterId == null)
             {
@@ -51,8 +73,21 @@ namespace Aevareth.Tests.PlayMode
                 monsterId = fixture.monster;
                 level = Mathf.Max(level, fixture.level);
             }
-            yield return OpenAuthoredSkillBattle(monsterId, id, level);
+            if (targetStage == 0) yield return OpenAuthoredSkillBattle(monsterId, id, level);
+            else
+            {
+                var map = RealmAdventureCatalog.Load().Worlds.Single(world => world.Element == BattleSkills.Find(id).Element);
+                int opponentLevel = targetStage == 1
+                    ? Enumerable.Range(1, MonsterGrowth.MaxLevel).Last(value => MonsterGrowth.EvolutionStageForLevel(value) == 1)
+                    : Mathf.Max(level, 65);
+                var opponent = map.EncounterPool.Where(candidate => candidate != null && candidate.Id != monsterId &&
+                    !candidate.IsRetired && candidate.GetEvolutionStage(opponentLevel) == targetStage)
+                    .OrderByDescending(candidate => MonsterStats.For(candidate, opponentLevel).MaxHp).First();
+                yield return OpenAuthoredSkillBattle(monsterId, id, level, auditArena: map, auditOpponent: opponent,
+                    auditOpponentLevel: opponentLevel);
+            }
             var screen = CurrentBattleScreen(); var battle = screen.State;
+            if (targetStage != 0) Assert.That(battle.EnemyStage, Is.EqualTo(targetStage));
             int slot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == id);
             Assert.That(battle.Skills[slot].MaxUses, Is.EqualTo(maximumUses));
             Assert.That(battle.GetSkillUses(slot), Is.EqualTo(maximumUses), "A fresh battle starts with every use.");
@@ -70,7 +105,18 @@ namespace Aevareth.Tests.PlayMode
 
             // Interrupted before the contact marker: nothing is spent and every pose is back at once.
             yield return Click(FindButton("BattleMoveButton" + slot));
-            yield return new WaitForSecondsRealtime(.65f);
+            BattleSkillPresentation interruptedFormation = null;
+            if (targetStage == 0) yield return new WaitForSecondsRealtime(.65f);
+            else
+            {
+                float forming = Mathf.Lerp(presentation.ReleaseTime, contact, .28f);
+                yield return WaitFor(() => player.IsPlaying && player.NormalizedTime >= forming, "The local formation should appear before contact.");
+                Assert.That(player.NormalizedTime, Is.LessThan(contact));
+                interruptedFormation = NativeField<BattleSkillPresentation>(player, "_active");
+                Assert.That(interruptedFormation.AuthoredSequence.Sprites.Any(track => track.Image != null && track.Image.enabled &&
+                    track.Image.color.a > .03f &&
+                    track.Anchor is SkillAuthoredSequence.Anchor.Target or SkillAuthoredSequence.Anchor.TargetGround), Is.True);
+            }
             Assert.That(player.IsPlaying, Is.True);
             Assert.That(battle.TurnNumber, Is.EqualTo(turn)); Assert.That(battle.GetSkillUses(slot), Is.EqualTo(uses)); Assert.That(battle.EnemyHp, Is.EqualTo(hp));
             screen.enabled = false; yield return null; screen.enabled = true; yield return null;
@@ -80,6 +126,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(arena.anchoredPosition, Is.EqualTo(cameraOrigin)); Assert.That(arena.localScale, Is.EqualTo(cameraScale));
             foreach (var sequence in arena.GetComponentsInChildren<SkillAuthoredSequence>(true))
                 Assert.That(sequence.Sprites.All(track => track.Image == null || !track.Image.enabled), Is.True, "No effect sprite is left on screen.");
+            if (interruptedFormation != null) AssertFormationCleared(interruptedFormation);
 
             // The painted bodies set the safe horizontal run-up. The saved motion curve sets the contact pose.
             float facing = Mathf.Sign(targetOrigin.x - origin.x);
@@ -96,6 +143,9 @@ namespace Aevareth.Tests.PlayMode
 
             // A full cast: exactly one committed hit, none before contact, enemy still until then, everything restored.
             yield return Click(FindButton("BattleMoveButton" + slot));
+            if (interruptedFormation != null)
+                Assert.That(NativeField<BattleSkillPresentation>(player, "_active"), Is.SameAs(interruptedFormation),
+                    "The replay uses the same pooled formation.");
             float? contactAdvance = null;
             float maxToward = 0; int commits = 0, previous = turn; float firstChange = -1;
             double deadline = Time.realtimeSinceStartupAsDouble + 12;
@@ -161,6 +211,15 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(player.IsPlaying, Is.False);
             foreach (var track in arena.GetComponentsInChildren<SkillAuthoredSequence>(true).SelectMany(s => s.Particles.Concat(s.ImpactParticles)))
                 Assert.That(track.System.particleCount, Is.Zero, "Particles are cleaned up.");
+            if (interruptedFormation != null) AssertFormationCleared(interruptedFormation);
+        }
+
+        private static void AssertFormationCleared(BattleSkillPresentation instance)
+        {
+            Assert.That(instance.gameObject.activeSelf, Is.False);
+            var score = instance.AuthoredSequence;
+            Assert.That(score.Sprites.All(track => track.Image == null || !track.Image.enabled), Is.True);
+            Assert.That(score.Particles.Concat(score.ImpactParticles).All(track => track.System == null || track.System.particleCount == 0), Is.True);
         }
     }
 }

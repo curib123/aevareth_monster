@@ -299,6 +299,8 @@ namespace Aevareth.Editor
                         if (spec.motion == "leafsplit") LeafsplitScore(spec, root, score, frames);
                         else if (spec.productionId == "metal-ferric-salvo") FerricSalvoScore(spec, root, score, frames);
                         else if (spec.motion == "falling") FallingScore(spec, root, score, frames);
+                        else if (spec.motion is "ground-crown" or "mirror-bloom")
+                            TargetFormationScore(spec, root, score, frames);
                         else RangedScore(spec, root, score, frames);
                         break;
                     case "Debuff": DebuffScore(spec, root, score, frames, skill.DealsDamage); break;
@@ -383,6 +385,39 @@ namespace Aevareth.Editor
                 Row(s, root, f, 3, 4, casterRecovery ? SkillAuthoredSequence.Anchor.Caster : SkillAuthoredSequence.Anchor.Target,
                     .76f, .98f, casterRecovery ? 260 : 450, Vector2.zero, false, Curve(0, 1, 1, 1.07f), Curve(0, .7f, 1, 0))
             };
+        }
+
+        private static void TargetFormationScore(Spec spec, GameObject root, SkillAuthoredSequence score, Sprite[] frames)
+        {
+            bool ground = spec.motion == "ground-crown";
+            float release = spec.release, contact = spec.contact;
+            score.CasterAnimatesAfterContact = true;
+            score.CasterLean = ground
+                ? Curve(0, 0, release - .07f, -3, release, 2, contact, 1, spec.recovery, 0)
+                : Curve(0, 0, release - .05f, 2, release + .06f, -3, contact, -1, spec.recovery, 0);
+            if (ground)
+                score.CasterScaleY = Curve(0, 1, release - .07f, .97f, release, 1.035f, contact, 1, 1, 1);
+            Camera(score, spec, ground ? .022f : .014f, ground ? 2 : 0);
+
+            var charge = Row(spec, root, frames, 0, 4, SkillAuthoredSequence.Anchor.Caster, .03f, release,
+                ground ? 260 : 214, new Vector2(50, 42), false, Curve(0, .84f, 1, 1),
+                Curve(0, 0, .23f, .88f, .86f, 1, 1, .72f));
+            // The mineral atlas grows upwards from a common baseline. The mirror atlas instead
+            // narrows toward the hit socket as progressively taller panes open around it.
+            var formation = Row(spec, root, frames, 1, 4,
+                ground ? SkillAuthoredSequence.Anchor.TargetGround : SkillAuthoredSequence.Anchor.Target,
+                release, contact, ground ? 316 : 372, new Vector2(0, ground ? 129 : 42), false,
+                Curve(0, 1, 1, 1), ground ? Curve(0, .54f, .24f, .95f, .88f, 1, 1, .94f)
+                    : Curve(0, .33f, .23f, .72f, .76f, .9f, 1, .8f));
+            if (!ground)
+            {
+                formation.ScaleX = Curve(0, 1.04f, .45f, 1, .76f, .78f, 1, .59f);
+                formation.Rotation = Curve(0, -7, .5f, 3, .78f, -2, 1, 0);
+            }
+            var recovery = Row(spec, root, frames, 3, 4, SkillAuthoredSequence.Anchor.Caster,
+                spec.recovery, .98f, ground ? 194 : 216, new Vector2(42, -40), false,
+                Curve(0, 1, 1, .93f), Curve(0, .55f, .5f, .35f, 1, 0));
+            score.Sprites = new[] { charge, formation, recovery };
         }
 
         private static void FallingScore(Spec s, GameObject root, SkillAuthoredSequence score, Sprite[] frames)

@@ -8,7 +8,7 @@ namespace Aevareth.UI
     [DisallowMultipleComponent]
     public sealed partial class SkillAuthoredSequence : MonoBehaviour
     {
-        public enum Anchor { Caster, Target, Projectile }
+        public enum Anchor { Caster, Target, Projectile, TargetGround }
 
         [Serializable]
         public sealed class SpriteTrack
@@ -177,7 +177,8 @@ namespace Aevareth.UI
                 _strikeDelta * CasterAdvance.Evaluate(time);
         }
 
-        public void Sample(Vector2 from, Vector2 to, float time, float duration, float release, float contact, bool reduced, bool softFlash, bool blocked = false)
+        public void Sample(Vector2 from, Vector2 to, float time, float duration, float release, float contact, bool reduced,
+            bool softFlash, bool blocked = false, Vector2? targetGround = null)
         {
             if (_rect == null) _rect = (RectTransform)transform;
             float direction = _facing == 0 ? to.x < from.x ? -1 : 1 : _facing;
@@ -188,7 +189,7 @@ namespace Aevareth.UI
             Vector2 launch = EmissionPoint(origin, release, direction, reduced);
             from = EmissionPoint(from, time, direction, reduced);
             Vector2 projectile = time < release ? from : ProjectilePoint(launch, to, time, release, contact);
-            SampleDepth(from, launch, to, projectile, time, duration, release, contact, direction, reduced, softFlash);
+            SampleDepth(from, launch, to, projectile, targetGround ?? to, time, duration, release, contact, direction, reduced, softFlash);
             foreach (var track in Sprites)
             {
                 if (track.Image == null) continue;
@@ -218,7 +219,7 @@ namespace Aevareth.UI
                 float lane = ownFlight && !reduced ? track.FlightLaneHeight : 0;
                 Vector2 trackLaunch = ownFlight ? EmissionPoint(origin, launchTime, direction, reduced) : launch;
                 Vector2 trackPoint = ownFlight ? ProjectilePoint(trackLaunch, to, time, launchTime, landingTime, lane) : projectile;
-                Vector2 point = Point(track.Anchor, from, to, trackPoint) + new Vector2(offset.x * direction, offset.y);
+                Vector2 point = Point(track.Anchor, from, to, trackPoint, targetGround ?? to) + new Vector2(offset.x * direction, offset.y);
                 float tiltDownstage = 0;
                 Vector2 reach = direction < 0 && track.EnemyMeleeReach != Vector2.zero ? track.EnemyMeleeReach : track.MeleeReach;
                 if (track.Anchor == Anchor.Caster && (reach != Vector2.zero || track.TurnMeleeDownstage))
@@ -257,7 +258,7 @@ namespace Aevareth.UI
             }
             // Glows copy the frame each original track has just shown, so they cannot run ahead or behind it.
             SampleGlows(time, duration, reduced, softFlash);
-            SampleParticles(Particles, from, to, projectile, time, duration, direction, reduced, softFlash, blocked);
+            SampleParticles(Particles, from, to, projectile, time, duration, direction, reduced, softFlash, blocked, targetGround: targetGround);
             if (UseParticleImpacts)
             {
                 int strike = 0;
@@ -277,7 +278,7 @@ namespace Aevareth.UI
                     if (strike < StrikeMarkers.Length - 1) angle += (strike % 2 == 0 ? 9f : -9f) * direction;
                 }
                 SampleParticles(ImpactParticles, casterCenter, to, projectile, time, duration, direction, reduced,
-                    softFlash, blocked, offset, strike != _previousStrike, angle, weight);
+                    softFlash, blocked, offset, strike != _previousStrike, angle, weight, targetGround);
                 if (ImpactGraph != null)
                     ImpactGraph.Sample(Local(to), (time - hit) * duration,
                         ShowContactGlints && AllowsGpuGraph && !reduced && !blocked && time >= hit && time < 1, softFlash);
@@ -288,7 +289,7 @@ namespace Aevareth.UI
 
         private void SampleParticles(ParticleTrack[] tracks, Vector2 from, Vector2 to, Vector2 projectile,
             float time, float duration, float direction, bool reduced, bool softFlash, bool blocked,
-            float beatOffset = 0f, bool newBeat = false, float attackAngle = 0f, float beatScale = 1f)
+            float beatOffset = 0f, bool newBeat = false, float attackAngle = 0f, float beatScale = 1f, Vector2? targetGround = null)
         {
             foreach (var track in tracks)
             {
@@ -305,7 +306,7 @@ namespace Aevareth.UI
                     track.WasVisible = false;
                     continue;
                 }
-                Vector2 point = Point(track.Anchor, from, to, projectile) + new Vector2(track.Offset.x * direction, track.Offset.y);
+                Vector2 point = Point(track.Anchor, from, to, projectile, targetGround ?? to) + new Vector2(track.Offset.x * direction, track.Offset.y);
                 if (track.AboveCaster) point.y += _casterTopFromHitPoint;
                 track.System.transform.localPosition = new Vector3(Local(point).x, Local(point).y, -.1f);
                 if (track.AlignToTravel) track.System.transform.localRotation = Quaternion.Euler(0, 0, attackAngle);
@@ -330,8 +331,13 @@ namespace Aevareth.UI
             }
         }
 
-        private static Vector2 Point(Anchor anchor, Vector2 from, Vector2 to, Vector2 projectile) =>
-            anchor == Anchor.Caster ? from : anchor == Anchor.Target ? to : projectile;
+        private static Vector2 Point(Anchor anchor, Vector2 from, Vector2 to, Vector2 projectile, Vector2 targetGround) => anchor switch
+        {
+            Anchor.Caster => from,
+            Anchor.Target => to,
+            Anchor.TargetGround => targetGround,
+            _ => projectile
+        };
         private Vector2 Local(Vector2 point) => _rect.rect.min + Vector2.Scale(point / new Vector2(1080, 1920), _rect.rect.size);
 
         public void ResetEffect()

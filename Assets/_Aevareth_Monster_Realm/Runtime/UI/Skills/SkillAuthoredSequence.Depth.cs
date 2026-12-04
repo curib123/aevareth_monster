@@ -112,7 +112,7 @@ namespace Aevareth.UI
             }
         }
 
-        private void SampleDepth(Vector2 caster, Vector2 launch, Vector2 target, Vector2 projectile,
+        private void SampleDepth(Vector2 caster, Vector2 launch, Vector2 target, Vector2 projectile, Vector2 targetGround,
             float time, float duration, float release, float contact, float direction, bool reduced, bool softFlash)
         {
             ApplyQuality();
@@ -135,7 +135,7 @@ namespace Aevareth.UI
                     if (track.OrbitRadius > 0)
                     {
                         float angle = sample * (ElementPreset != null ? ElementPreset.Spin : 180) * Mathf.Deg2Rad * 3;
-                        point = Point(track.Anchor, caster, target, projectile) + new Vector2(Mathf.Cos(angle) * track.OrbitRadius * direction, Mathf.Sin(angle) * track.OrbitRadius * .32f);
+                        point = Point(track.Anchor, caster, target, projectile, targetGround) + new Vector2(Mathf.Cos(angle) * track.OrbitRadius * direction, Mathf.Sin(angle) * track.OrbitRadius * .32f);
                     }
                     else point = ProjectilePoint(launch, target, sample, release, contact);
                     Vector2 local = Local(point);
@@ -157,7 +157,7 @@ namespace Aevareth.UI
                 // caster's facing; a positive X offset must not stay screen-right
                 // when the same skill is cast from the enemy side.
                 Vector2 offset = new Vector2(track.Offset.x * direction, track.Offset.y);
-                Vector2 local = Local(Point(track.Anchor, caster, target, projectile) + offset);
+                Vector2 local = Local(Point(track.Anchor, caster, target, projectile, targetGround) + offset);
                 var transform = track.Renderer.transform;
                 transform.localPosition = new Vector3(local.x, local.y, -.08f);
                 float scale = track.Scale.Evaluate(age);

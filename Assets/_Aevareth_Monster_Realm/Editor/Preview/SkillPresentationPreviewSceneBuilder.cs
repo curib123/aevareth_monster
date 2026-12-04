@@ -121,7 +121,7 @@ namespace Aevareth.Editor
                                     instance.AuthoredSequence.ConfigureCasterMotion(stride, from - casterArt.rectTransform.anchoredPosition,
                                         enemyCast, layout.VisualTop(casterArt).y - from.y);
                                     // Sample after PortraitFrame and CanvasScaler changes, so no layout reset erases the effect.
-                                    instance.Sample(from, to, sample.Time, false, false);
+                                    instance.Sample(from, to, sample.Time, false, false, layout.GroundPoint(self ? casterArt : targetArt));
                                 });
                                 manifest.Frames.Add(new CaptureFrame
                                 {

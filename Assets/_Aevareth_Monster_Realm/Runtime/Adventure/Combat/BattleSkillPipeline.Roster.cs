@@ -134,6 +134,8 @@ namespace Aevareth.Adventure
             "wood-bark-palisade",
             "grass-dawnpetal-mend",
             "metal-ferric-salvo",
+            "crystal-geode-eruption",
+            "glass-shatter-bloom",
         };
     }
 }

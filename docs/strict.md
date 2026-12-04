@@ -118,7 +118,7 @@ Allowed local casting motions:
 
 The monster must not travel toward the enemy as part of the attack.
 
-Projectiles or elemental effects must:
+Existing projectile casts must:
 
 - Originate from the correct caster position.
 - Follow an intentional trajectory.
@@ -129,6 +129,8 @@ Projectiles or elemental effects must:
 - Dissipate naturally after contact.
 
 Avoid static projectiles, incorrect depth, or impacts appearing before the projectile reaches the enemy.
+
+New Ranged skills use stationary casts with formations at or around the target. Keep the anticipation on the caster, form the effect at the intended hit or ground socket, then line up its peak and dissipation with the resolved contact. A formation can cover the active opponent's space and still resolve one hit on that opponent.
 
 ## 6. Buff, Debuff, and Shield Animation Rules
 

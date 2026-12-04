@@ -24,6 +24,8 @@ namespace Aevareth.Editor
         {
             "grass-leaf-dart" => new Contact(Gesture.Rake, 24, 74, 124),
             "metal-ferric-salvo" => new Contact(Gesture.Fracture, -24, 79, 106),
+            "crystal-geode-eruption" => new Contact(Gesture.Rise, 90, 64, 125),
+            "glass-shatter-bloom" => new Contact(Gesture.Fracture, -20, 108, 116),
             "grass-seed-lance" => new Contact(Gesture.Pierce, 0, 35, 154),
             "grass-leafsplit-volley" => new Contact(Gesture.Rake, -16, 96, 118),
             "grass-thornspire-barrage" => new Contact(Gesture.Rise, 76, 62, 146),
