@@ -66,8 +66,7 @@ For a cold audio comparison, set `AEVARETH_WORLD_SKILL_SOUND_ONLY=1` on the play
    `AEVARETH_TEST_SESSION=<token> AEVARETH_PIPELINE_SKILL=<id> Unity.exe -batchmode -nographics -quit -projectPath <project> -executeMethod Aevareth.Editor.PipelineSkillProduction.ProduceFromEnvironment -logFile <log>`.
    Set `AEVARETH_PIPELINE_PREPARE_ONLY=1` to save and validate the prefab for review without admitting it to the playable roster or registering it in the presentation catalog. Use this pass for candidates undergoing camera or audio review.
    It imports the art and cues, builds the saved prefab from the category template (only when it does not exist),
-   validates it and adds the id to the roster. `AEVARETH_PIPELINE_SKILL=all` takes regular skills whose assets are complete.
-   For a new Divine signature, select its exact id after validating the prepared prefab.
+   validates it and adds the id to the roster. `AEVARETH_PIPELINE_SKILL=all` takes skills whose assets are complete.
    For existing promoted prefabs, the narrow batch operation
    `Aevareth.Editor.PipelineSkillProduction.BindPromotedStrikeCues` binds the authored clips without rebuilding trees.
 4. **Registration.** Run the same command again. The roster is now compiled into `BattleSkills`. The tool registers the
@@ -81,8 +80,6 @@ For a cold audio comparison, set `AEVARETH_WORLD_SKILL_SOUND_ONLY=1` on the play
    any timing change. Mark the lab record `Tested` and commit.
 
 Run `Tools/Aevareth/Skills/Pipeline/Report Pipeline Skill Assets` at any time to list each skill's state and missing files.
-
-For a Divine signature, bind `divineFamilyId` in the lab record. The Editor checks the active family's identity, element and evolution support before promotion. The playable registry supplies the signature to its owner. Keep the family's authored regular progression intact. Set the signature level and form requirements in the `GameBalance` asset. Test progression, the four-slot loadout, enemy use, recovery and checkpoint restoration with that family. [Divine signature designs](divine-signature-designs.md)
 
 ## Area and Multi-Hit skills (twenty, code-ready)
 

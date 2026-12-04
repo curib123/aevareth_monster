@@ -25,8 +25,6 @@ The regular catalog now has 135 playable skills. All 18 individual elements have
 | Dragonic | 2 | 2 | 1 | 1 | 1 | 7 |
 | Mythic | 2 | 2 | 1 | 1 | 1 | 7 |
 
-The [Divine inventory](divine-skill-inventory.csv) lists all 52 active families with their elements, passives, Stage 3 names and latest authored regular moves. All 52 have three forms and a selectable Stage 3. Regenerate the inventory with `python -I tools/tests/validate_gameplay_assets.py --divine-inventory docs/divine-skill-inventory.csv`.
-
 The [original visual audit](skill-animation-visual-audit.md) has per-skill camera and mixer observations for the 107-skill catalog. The [native skill preparation](native-skill-preparation.md) lists the initial prototypes and their release gates.
 
 ## Reproducing the measurements
@@ -57,14 +55,6 @@ Wood, Metal, Glass, Crystal and Tech each gained five native moves. Bedrock Stan
 
 The source study recorded 7,695 first-cast samples and 684 matched two-turn comparisons. The receipts under `Logs/NativeStarterRelease/` include all ten source groups in `source-final.log`, 371 passing EditMode cases in `production-edit-final.xml`, and 59 passing PlayMode cases in `battle-cameras.xml`. Live camera evidence covers all 28 player casts and all 28 opposing casts in their matching arenas. The saved-prefab audio check covers 176 cast and support cues. Android playback and full-encounter balance remain open.
 
-## Divine signatures
-
-Crownwake Roar, exclusive to the Starroar family, is the first playable signature. At level 100 and actual Stage 3, Roarion can equip it in an existing skill slot. It strikes once at 160% offence, sends 25% of the hit through a shield and heals for 25% of the HP damage dealt. It has two uses per full recovery. Eligible enemy Roarion can equip it through its ordinary loadout. Existing eligible companions can find it in training and keep their saved loadout. Newly eligible companions receive the standard free slot choice.
-
-The receipts under `Logs/DivineSignatures/` cover 226 EditMode cases in `production-edit.xml`, seven PlayMode cases in `production-play-final.xml`, four accessibility and cancellation cases in `accessibility-play.xml` and contact rendering against all 25 world backgrounds in `world-matrix.xml`. The battle-camera evidence includes both real casting directions, the player-side stereo mix, and the saved phase frames. The first enemy-side run timed out during the capture. The passing rerun excluded the synchronous camera readbacks and file writes from the playback timeout while retaining the phase, damage and pose checks. `source-final.log` records all ten passing source groups. Android playback and full-encounter balance remain open.
-
-The remaining 51 families have individual designs that still need gameplay implementation, original assets, and native validation. [Divine signature designs](divine-signature-designs.md)
-
 ## Combat and progression regressions
 
 The final-hit feedback reports Burn and Shock when the resolved third strike applies them, alongside distinct shield block and critical feedback. Advanced Controller and Adaptive enemies can now equip an eligible setup and payoff together. A training regression confirms an Electric Controller applies Shock, uses Voltstride Knee and consumes the condition. A source checkpoint test repeats that sequence across a reload and verifies the remaining charge count. The unused offence, defence and form thresholds were removed from regular skill definitions. Family-authored unlocks remain the eligibility source for published regular skills.
@@ -82,7 +72,6 @@ The complete host source suite passed all ten check groups in `source-latest.log
 | Area | Open work |
 | --- | --- |
 | Regular catalogs and elemental identity | Compare longer encounters across the new five-move native arsenals and the larger legacy arsenals. The original target of approximately 12 regular skills per element remains open. |
-| Divine signatures | Implement and verify the remaining 51 family designs. Measure the published signature's charge budget and counterplay over full encounters. |
 | Condition interactions | Measure setup, payoff, counters and turn/damage costs against ordinary attacks across full battles. Compare one effect slot with a bounded alternative in controlled scenarios. |
 | Training and loadouts | Measure Tome costs and loadout experimentation against campaign income. |
 | Enemy tactics | Assess complementary loadouts and actual choices across trainer tiers, Guardian encounters and Origin, with stable seeds and player-observable inputs. |
