@@ -29528,7 +29528,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 300, y: 300}
+  m_SizeDelta: {x: 366, y: 366}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3082713422331174909
 CanvasRenderer:
@@ -30624,7 +30624,7 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    Size: {x: 300, y: 300}
+    Size: {x: 366, y: 366}
     Start: 0.3
     End: 0.6
     FramesPerSecond: 17.54386

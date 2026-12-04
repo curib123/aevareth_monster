@@ -132,3 +132,21 @@ Heartwood raises two split trunks around the opponent's ground socket while the 
 - All 247 Unity EditMode checks passed. They covered the production spec and prefab, skill assignment and save checkpoints, defence piercing, the blocked Sunder and clear shield outcomes, and Android GLES and Vulkan shader compilation. Three additional checks passed on saved cast tracks and legacy atlas imports. The receipts are `Logs/SkillSystem20261204/target-formations-wave-4-edit.xml` and `target-formations-wave-4-saved-tracks.xml`.
 - All 14 Unity PlayMode checks passed. They covered both directions in Cedarheart Grove and Clearpane Terraces, three separately resolved and voiced contacts, shield break and expiry, and restoration after interruption with reduced motion and flash enabled. The receipt and live camera and mixer captures are under `Logs/SkillSystem20261204/target-formations-wave-4-play.xml` and `target-formations-wave-4-live/`. An additional 32 saved-prefab frames show both skills from both sides.
 - All 18 new WAVs matched their saved-prefab renders. All 18 measured onsets landed within the measurement resolution, and peaks stayed at or below −3.2 dBFS. The full audio suite passed 17 of 18 checks. Its one failure, Shatter Bloom's charge-tone prominence, reproduces against the unchanged baseline. The timing, synthesis and baseline receipts are under `Logs/SkillSystem20261204/target-formation-audio-wave-4/`. Manual listening and physical Android playback remain unverified.
+
+## Larger effects for existing skills
+
+Five existing skills use larger formation sprite tracks. The reference units below are the authored square size before each skill's animation curves. Geode Eruption's center rises by 30 units to keep the base of the growing crystals on the target's platform.
+
+| Skill | Formation | Before | After |
+| --- | --- | ---: | ---: |
+| Geode Eruption | Rising amethyst crown | 316 | 388 |
+| Timberfall | Descending trunk | 300 | 366 |
+| Shatter Bloom | Converging mirror panes | 372 | 444 |
+| Hollow Curse | Hollow shadow ring | 460 | 484 |
+| Permafrost Seal | Frost plate | 460 | 500 |
+
+The prefab comparison against `40becc220` found exactly two matching size edits per skill, plus Geode Eruption's height adjustment. Hollow Curse's late rotation needed a narrower footprint to clear the far edge, so the final size uses 484 units. Native camera comparisons use the same portrait framing and release timing before and after for both battle directions. The frames and both side-by-side comparisons are under `Logs/SkillSystem20261204/skill-size-polish-previews/`. The full prefab comparison is `Logs/SkillSystem20261204/skill-size-polish-prefab-delta.log`.
+
+All 165 final EditMode checks passed, including early and late portrait bounds on both planes, reduced motion and flash, saved prefab bindings, and the existing hit and debuff rules. The XML receipt is `Logs/SkillSystem20261204/skill-size-polish-edit-final.xml`.
+
+All 16 PlayMode checks passed. Each skill ran from both sides of a live battle, with checks for resolved contact, use spending, and restoration. The reduced-settings interruption and replay cases passed for all five. The XML and live camera evidence are under `Logs/SkillSystem20261204/skill-size-polish-play.xml` and `skill-size-polish-live/`. Physical Android playback remains unverified.

@@ -414,7 +414,8 @@ namespace Aevareth.Editor
             // narrows toward the hit socket as progressively taller panes open around it.
             var formation = Row(spec, root, frames, 1, 4,
                 ground ? SkillAuthoredSequence.Anchor.TargetGround : SkillAuthoredSequence.Anchor.Target,
-                release, contact, ground ? 316 : 372, new Vector2(0, ground ? 129 : 42), false,
+                release, contact, ground ? SkillEffectScaleAuthoring.GeodeEruptionFormationSize : SkillEffectScaleAuthoring.ShatterBloomFormationSize,
+                new Vector2(0, ground ? SkillEffectScaleAuthoring.GeodeEruptionFormationHeight : 42), false,
                 Curve(0, 1, 1, 1), ground ? Curve(0, .54f, .24f, .95f, .88f, 1, 1, .94f)
                     : Curve(0, .33f, .23f, .72f, .76f, .9f, 1, .8f));
             if (!ground)
@@ -543,7 +544,8 @@ namespace Aevareth.Editor
             var charge = Row(s, root, frames, 0, 4, SkillAuthoredSequence.Anchor.Caster, .04f, release,
                 280, new Vector2(0, 70), false, Curve(0, .48f, 1, 1), Curve(0, 0, .18f, 1, 1, 1));
             var fall = Track(root, s.tracks[1], frames.Skip(4).Take(8).ToArray(), SkillAuthoredSequence.Anchor.Target,
-                release, contact, new Vector2(300, 300), new Vector2(0, 330), Fps(s, 8, release, contact), false, false,
+                release, contact, Vector2.one * SkillEffectScaleAuthoring.TimberfallFormationSize, new Vector2(0, 330),
+                Fps(s, 8, release, contact), false, false,
                 Curve(0, .86f, 1, 1), Curve(0, .48f, .22f, 1, 1, 1));
             fall.Travel = new Vector2(0, -287);
             fall.TravelProgress = Curve(0, 0, .28f, .061f, .69f, .46f, 1, 1);
@@ -738,6 +740,12 @@ namespace Aevareth.Editor
         private static void DebuffScore(Spec s, GameObject root, SkillAuthoredSequence score, Sprite[] f, bool damaging)
         {
             float r = s.release, c = s.contact;
+            float formationSize = s.productionId switch
+            {
+                "dark-hollow-curse" => SkillEffectScaleAuthoring.HollowCurseFormationSize,
+                "ice-permafrost-seal" => SkillEffectScaleAuthoring.PermafrostSealFormationSize,
+                _ => 460f
+            };
             score.CasterAdvance = Curve(0, 0, 1, 0);
             score.CasterLean = Curve(0, 0, .18f, -5, r, -3, r + .08f, 4, r + .2f, 0, 1, 0);
             score.CasterScaleY = Curve(0, 1, .18f, .975f, r + .06f, 1.025f, r + .2f, 1, 1, 1);
@@ -745,7 +753,7 @@ namespace Aevareth.Editor
             score.Sprites = new[]
             {
                 Row(s, root, f, 0, 4, SkillAuthoredSequence.Anchor.Caster, .02f, r, 420, Vector2.zero, false, Curve(0, .75f, 1, 1), Curve(0, 0, .15f, 1, 1, 1)),
-                Row(s, root, f, 1, 4, SkillAuthoredSequence.Anchor.Target, r, c, 460, Vector2.zero, false, Curve(0, .8f, 1, 1), Curve(0, 0, .15f, 1, .9f, 1, 1, .85f)),
+                Row(s, root, f, 1, 4, SkillAuthoredSequence.Anchor.Target, r, c, formationSize, Vector2.zero, false, Curve(0, .8f, 1, 1), Curve(0, 0, .15f, 1, .9f, 1, 1, .85f)),
                 Row(s, root, f, 2, 4, SkillAuthoredSequence.Anchor.Target, c, .95f, 380, Vector2.zero, false, Curve(0, .9f, 1, 1), Curve(0, 1, .8f, 1, 1, 0))
             };
         }

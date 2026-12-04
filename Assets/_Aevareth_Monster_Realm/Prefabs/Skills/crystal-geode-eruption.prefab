@@ -4938,7 +4938,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 316, y: 316}
+  m_SizeDelta: {x: 388, y: 388}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4250013539003920588
 CanvasRenderer:
@@ -30760,7 +30760,7 @@ MonoBehaviour:
     - {fileID: 397164288, guid: 1b5ba1859efd9fb49bb8249f95381fab, type: 3}
     - {fileID: -1108982258, guid: 1b5ba1859efd9fb49bb8249f95381fab, type: 3}
     Anchor: 3
-    Offset: {x: 0, y: 129}
+    Offset: {x: 0, y: 159}
     Travel: {x: 0, y: 0}
     TravelProgress:
       serializedVersion: 2
@@ -30768,7 +30768,7 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    Size: {x: 316, y: 316}
+    Size: {x: 388, y: 388}
     Start: 0.3
     End: 0.6
     FramesPerSecond: 7.662835

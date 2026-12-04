@@ -19,6 +19,12 @@ namespace Aevareth.Editor
         private const string PrefabFolder = "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/";
         internal const float GridShearFormationSize = 424f;
         internal const float UndertowFormationSize = 470f;
+        internal const float GeodeEruptionFormationSize = 388f;
+        internal const float GeodeEruptionFormationHeight = 159f;
+        internal const float ShatterBloomFormationSize = 444f;
+        internal const float TimberfallFormationSize = 366f;
+        internal const float HollowCurseFormationSize = 484f;
+        internal const float PermafrostSealFormationSize = 500f;
 
         public readonly struct Scale
         {
@@ -74,10 +80,17 @@ namespace Aevareth.Editor
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
             AuthorFormationSize("tech-grid-shear", "Vertical grid opens", SkillAuthoredSequence.Anchor.Target, GridShearFormationSize);
             AuthorFormationSize("water-undertow-collapse", "Whirlpool draws inward", SkillAuthoredSequence.Anchor.TargetGround, UndertowFormationSize);
+            AuthorFormationSize("crystal-geode-eruption", "Amethyst crown rises", SkillAuthoredSequence.Anchor.TargetGround,
+                GeodeEruptionFormationSize, GeodeEruptionFormationHeight);
+            AuthorFormationSize("glass-shatter-bloom", "Mirror panes converge", SkillAuthoredSequence.Anchor.Target, ShatterBloomFormationSize);
+            AuthorFormationSize("wood-timberfall", "Trunk falls through the opening", SkillAuthoredSequence.Anchor.Target, TimberfallFormationSize);
+            AuthorFormationSize("dark-hollow-curse", "Curse ring travels", SkillAuthoredSequence.Anchor.Target, HollowCurseFormationSize);
+            AuthorFormationSize("ice-permafrost-seal", "Cracked plate forms", SkillAuthoredSequence.Anchor.Target, PermafrostSealFormationSize);
             AssetDatabase.SaveAssets();
         }
 
-        private static void AuthorFormationSize(string id, string trackName, SkillAuthoredSequence.Anchor anchor, float referenceSize)
+        private static void AuthorFormationSize(string id, string trackName, SkillAuthoredSequence.Anchor anchor, float referenceSize,
+            float? groundAlignedHeight = null)
         {
             string path = PrefabFolder + id + ".prefab";
             var root = PrefabUtility.LoadPrefabContents(path);
@@ -90,8 +103,11 @@ namespace Aevareth.Editor
 
                 var size = Vector2.one * referenceSize;
                 var image = formation.Image.rectTransform;
-                if (formation.Size == size && image.sizeDelta == size) return;
+                var offset = formation.Offset;
+                if (groundAlignedHeight.HasValue) offset.y = groundAlignedHeight.Value;
+                if (formation.Size == size && image.sizeDelta == size && formation.Offset == offset) return;
                 formation.Size = image.sizeDelta = size;
+                formation.Offset = offset;
                 if (PrefabUtility.SaveAsPrefabAsset(root, path) == null)
                     throw new InvalidOperationException("Could not save " + path);
             }

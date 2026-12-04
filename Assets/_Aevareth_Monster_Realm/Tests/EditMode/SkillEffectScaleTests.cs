@@ -141,6 +141,11 @@ namespace Aevareth.Tests.EditMode
 
         [TestCase("tech-grid-shear", "Vertical grid opens", SkillAuthoredSequence.Anchor.Target, 424f, 76f)]
         [TestCase("water-undertow-collapse", "Whirlpool draws inward", SkillAuthoredSequence.Anchor.TargetGround, 470f, 42f)]
+        [TestCase("crystal-geode-eruption", "Amethyst crown rises", SkillAuthoredSequence.Anchor.TargetGround, 388f, 159f)]
+        [TestCase("glass-shatter-bloom", "Mirror panes converge", SkillAuthoredSequence.Anchor.Target, 444f, 42f)]
+        [TestCase("wood-timberfall", "Trunk falls through the opening", SkillAuthoredSequence.Anchor.Target, 366f, 330f)]
+        [TestCase("dark-hollow-curse", "Curse ring travels", SkillAuthoredSequence.Anchor.Target, 484f, 18f)]
+        [TestCase("ice-permafrost-seal", "Cracked plate forms", SkillAuthoredSequence.Anchor.Target, 500f, -15f)]
         public void LargerFormationsStayOnTargetAndWithinThePortraitFrame(string id, string trackName,
             SkillAuthoredSequence.Anchor anchor, float size, float heightOffset)
         {
@@ -157,21 +162,25 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(formation.End, Is.EqualTo(owner.ContactTime));
                 Assert.That(formation.Size, Is.EqualTo(Vector2.one * size));
                 Assert.That(image.sizeDelta, Is.EqualTo(formation.Size));
+                Assert.That(formation.Offset, Is.EqualTo(Vector2.up * heightOffset));
 
                 foreach (bool enemy in new[] { false, true })
                 foreach (bool reduced in new[] { false, true })
+                foreach (float phase in new[] { .46f, .84f })
                 {
                     var caster = enemy ? new Vector2(786, 870) : new Vector2(308, 465);
                     var target = enemy ? new Vector2(308, 465) : new Vector2(786, 870);
                     var ground = enemy ? new Vector2(308, 274) : new Vector2(786, 706);
-                    float time = Mathf.Lerp(owner.ReleaseTime, owner.ContactTime, .46f);
+                    float time = Mathf.Lerp(owner.ReleaseTime, owner.ContactTime, phase);
                     score.Sample(caster, target, time, owner.Duration, owner.ReleaseTime, owner.ContactTime, reduced, reduced,
                         targetGround: ground);
 
                     Assert.That(formation.Image.enabled, Is.True);
                     var socket = anchor == SkillAuthoredSequence.Anchor.TargetGround ? ground : target;
-                    var expected = rect.rect.min + socket + Vector2.up * heightOffset;
-                    Assert.That(Vector2.Distance(image.anchoredPosition, expected), Is.LessThan(.01f));
+                    var origin = rect.rect.min + socket + formation.Offset;
+                    Assert.That(image.anchoredPosition.x, Is.EqualTo(origin.x).Within(.01f));
+                    float endY = origin.y + formation.Travel.y;
+                    Assert.That(image.anchoredPosition.y, Is.InRange(Mathf.Min(origin.y, endY) - .01f, Mathf.Max(origin.y, endY) + .01f));
                     var bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(rect, image);
                     Assert.That(bounds.min.x, Is.GreaterThanOrEqualTo(rect.rect.xMin + 16));
                     Assert.That(bounds.max.x, Is.LessThanOrEqualTo(rect.rect.xMax - 16));

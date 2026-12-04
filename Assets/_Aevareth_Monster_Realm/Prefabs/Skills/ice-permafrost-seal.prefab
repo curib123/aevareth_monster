@@ -10453,7 +10453,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 460, y: 460}
+  m_SizeDelta: {x: 500, y: 500}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7995881247689767982
 CanvasRenderer:
@@ -11309,7 +11309,7 @@ MonoBehaviour:
     Anchor: 1
     Offset: {x: 0, y: -15}
     Travel: {x: 0, y: 15}
-    Size: {x: 460, y: 460}
+    Size: {x: 500, y: 500}
     Start: 0.3
     End: 0.6
     FramesPerSecond: 7.4074073
