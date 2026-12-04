@@ -15,6 +15,29 @@ namespace Aevareth.Editor
 {
     public static partial class BattleGroundPerspectiveAuthoring
     {
+        private const float FinalFormHeightScale = 1.2f;
+
+        [MenuItem("Tools/Aevareth/Battle/Author Final Form Height")]
+        public static void AuthorFinalFormHeight()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Author final form height in a scoped batch Editor.");
+            string before = File.ReadAllText(ScenePath);
+            var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var stage = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleStageLayout>(true)).Single();
+                var data = new SerializedObject(stage);
+                data.FindProperty("_finalFormHeightScale").floatValue = FinalFormHeightScale;
+                data.ApplyModifiedPropertiesWithoutUndo();
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save final form height.");
+                MergeLayerBlocks(before, new HashSet<string> { LocalId(stage) }, new HashSet<string>());
+            }
+            finally { EditorSceneManager.CloseScene(scene, true); }
+        }
+
         [MenuItem("Tools/Aevareth/Battle/Author Reference Painting Contacts")]
         public static void AuthorReferencePaintingContacts()
         {
@@ -84,6 +107,7 @@ namespace Aevareth.Editor
                 data.FindProperty("_referenceStageTwoScale").floatValue = 1.3f;
                 data.FindProperty("_referenceStageThreeScale").floatValue = 1.5f;
                 data.FindProperty("_finalFormDisplayScale").floatValue = 1.05f;
+                data.FindProperty("_finalFormHeightScale").floatValue = FinalFormHeightScale;
                 data.FindProperty("_finalFormBodyFraction").floatValue = .68f;
                 data.FindProperty("_finalFormApproachGap").floatValue = 80f;
                 data.FindProperty("_directStrikeFarScale").floatValue = .80f;

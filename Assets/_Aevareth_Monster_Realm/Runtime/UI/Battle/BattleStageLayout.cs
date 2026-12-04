@@ -63,6 +63,8 @@ namespace Aevareth.UI
         [SerializeField, Min(1f)] private float _referenceStageThreeScale = 1.5f;
         [Tooltip("Uniform scale applied to the fitted Stage 3 fighter about its ground contact.")]
         [SerializeField, Range(.1f, 1.5f)] private float _finalFormDisplayScale = 1.05f;
+        [Tooltip("Additional Stage 3 height when there is room between the health plates.")]
+        [SerializeField, Range(1f, 1.35f)] private float _finalFormHeightScale = 1f;
         [Tooltip("Horizontal size target for lighter Stage 3 silhouettes. Painted height fills the fighter slot.")]
         [SerializeField, Range(.1f, 1f)] private float _finalFormBodyFraction = .68f;
         [Tooltip("Horizontal space between final-form bodies for a direct attack, in arena units.")]
@@ -935,6 +937,7 @@ namespace Aevareth.UI
             var body = Rect.MinMaxRect(-radius, (visible.yMin - contact.y) * fitted.y + fittedLift,
                 radius, (visible.yMax - contact.y) * fitted.y + fittedLift);
             float limit = RoomAt(PlayerGround, EnemyGround);
+            float heightLimit = HeightRoomAt(PlayerGround, EnemyGround);
             if (_environmentMotion != null && _environmentMotion.PaintingTransform != null && _map?.BattleArt != null &&
                 TryGroundAnchors(_map.Element, out Vector2 paintedPlayer, out Vector2 paintedEnemy))
             {
@@ -946,12 +949,21 @@ namespace Aevareth.UI
                 paintedEnemy.x = Mathf.Clamp(paintedEnemy.x, band.xMin + halfSlot * farScale, band.xMax - halfSlot * farScale);
                 // Reserve both placements so painting changes and mixed matchups cannot resize the other fighter.
                 limit = Mathf.Min(limit, RoomAt(paintedPlayer, paintedEnemy));
+                heightLimit = Mathf.Min(heightLimit, HeightRoomAt(paintedPlayer, paintedEnemy));
             }
-            return gain * Mathf.Min(1f, Mathf.Max(.01f, limit) / _finalFormDisplayScale);
+
+            float displayScale = Mathf.Min(_finalFormDisplayScale, Mathf.Max(.01f, limit));
+            float displayHeight = Mathf.Max(displayScale, Mathf.Min(_finalFormDisplayScale * _finalFormHeightScale, heightLimit));
+            float y = gain.y * displayHeight;
+            // Width still respects the approach lane. It must never magnify the art more than its height.
+            return new Vector2(Mathf.Min(gain.x * displayScale, y), y) / _finalFormDisplayScale;
 
             float RoomAt(Vector2 player, Vector2 enemy) => Mathf.Min(ExtentAt(player, band, body),
                 ExtentAt(enemy, band, body) / farScale,
                 (enemy.x - player.x - _finalFormApproachGap) / (radius * (1f + farScale)));
+            float HeightRoomAt(Vector2 player, Vector2 enemy) => Mathf.Min(
+                VerticalExtentAt(player.y, band, body.yMin, body.yMax),
+                VerticalExtentAt(enemy.y, band, body.yMin, body.yMax) / farScale);
         }
 
         public Vector2 VisualCenter(Image art) => VisualPoint(art, 0.5f);

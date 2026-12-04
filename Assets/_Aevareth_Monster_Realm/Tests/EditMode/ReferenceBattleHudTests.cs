@@ -65,6 +65,7 @@ namespace Aevareth.Tests.EditMode
                 var stageTwoScale = settings.FindProperty("_referenceStageTwoScale");
                 var stageThreeScale = settings.FindProperty("_referenceStageThreeScale");
                 var displayScale = settings.FindProperty("_finalFormDisplayScale");
+                var heightScale = settings.FindProperty("_finalFormHeightScale");
                 Assert.That(stage.DirectStrikeFarScale, Is.EqualTo(.80f).Within(.001f));
                 var extent = settings.FindProperty("_referenceMonsterExtent");
                 Assert.That(extent.floatValue, Is.EqualTo(540f));
@@ -75,6 +76,8 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(stageThreeScale.floatValue, Is.EqualTo(1.5f));
                 const float authoredDisplayScale = .7f * 1.5f;
                 Assert.That(displayScale.floatValue, Is.EqualTo(authoredDisplayScale));
+                const float authoredHeightScale = 1.2f;
+                Assert.That(heightScale.floatValue, Is.EqualTo(authoredHeightScale));
 
                 extent.floatValue = referenceExtent;
                 stageOneScale.floatValue = stageTwoScale.floatValue = stageThreeScale.floatValue = 1f;
@@ -86,11 +89,11 @@ namespace Aevareth.Tests.EditMode
                 stageOneScale.floatValue = authoredStageOneScale;
                 stageTwoScale.floatValue = 1.3f;
                 stageThreeScale.floatValue = 1.5f;
-                displayScale.floatValue = .7f;
+                heightScale.floatValue = 1f;
                 settings.ApplyModifiedPropertiesWithoutUndo();
                 stage.Configure(map, monster, monster, 100, 100, 3, 3);
                 Rect previousNear = VisibleBounds(stage, content, near), previousFar = VisibleBounds(stage, content, far);
-                displayScale.floatValue = authoredDisplayScale;
+                heightScale.floatValue = authoredHeightScale;
                 settings.ApplyModifiedPropertiesWithoutUndo();
                 CheckPair(1, 2);
                 CheckPair(3, 1);
@@ -126,9 +129,10 @@ namespace Aevareth.Tests.EditMode
                     if (form == 3)
                     {
                         Rect previous = art == near ? previousNear : previousFar;
-                        Assert.That(painted.height, Is.GreaterThan(previous.height + .01f));
-                        Assert.That(painted.height, Is.LessThanOrEqualTo(previous.height * 1.5f + .02f));
-                        Assert.That(painted.width / previous.width, Is.EqualTo(painted.height / previous.height).Within(.001f));
+                        Assert.That(painted.height, Is.InRange(previous.height - .02f, previous.height * authoredHeightScale + .02f));
+                        if (referenceExtent == 100f)
+                            Assert.That(painted.height / previous.height, Is.EqualTo(authoredHeightScale).Within(.001f));
+                        Assert.That(painted.width / painted.height, Is.LessThanOrEqualTo(previous.width / previous.height + .001f));
                         Assert.That(painted.yMin, Is.EqualTo(previous.yMin).Within(.02f));
                     }
                     else
@@ -214,7 +218,8 @@ namespace Aevareth.Tests.EditMode
                 var sizing = MonsterStageSizing.Load();
                 var finals = new List<(MonsterDefinition monster, Vector2 near, Vector2 far)>();
                 float finalHeightRatio = settings.FindProperty("_referenceStageThreeScale").floatValue *
-                    settings.FindProperty("_finalFormDisplayScale").floatValue;
+                    settings.FindProperty("_finalFormDisplayScale").floatValue *
+                    settings.FindProperty("_finalFormHeightScale").floatValue;
                 foreach (var monster in families)
                 {
                     Assert.That(monster.EvolutionFront.Length, Is.GreaterThanOrEqualTo(MonsterGrowth.MaxEvolutionStage), monster.Id);
@@ -280,7 +285,9 @@ namespace Aevareth.Tests.EditMode
                         {
                             Rect body = art == near ? nearBody : farBody;
                             AssertIdleBounds(stage, content, art, body, finalForm, lower, upper, label);
-                            if (!finalForm)
+                            if (finalForm)
+                                Assert.That(body.width / body.height, Is.LessThanOrEqualTo(aspect + .01f), label + " avoids horizontal stretching.");
+                            else
                                 Assert.That(body.width / body.height, Is.EqualTo(aspect).Within(.01f), label);
                         }
                         Rect nearMainBody = finalForm ? VisibleBounds(stage, content, near, true) : nearBody;

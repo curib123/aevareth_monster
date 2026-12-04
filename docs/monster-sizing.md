@@ -23,9 +23,10 @@ Two monsters at the same stage and slot therefore have the same longest
 visible axis. Their width-to-height ratios and original sprite pivots can
 still differ. Transparent PNG padding stays outside that measurement.
 
-Battle fits each Stage 3 monster's painted height to its reference slot,
-then displays it at 70% of the fitted width and height. The reduction applies
-at both battle depths around the fighter's ground contact or authored hover.
+Battle fits each Stage 3 monster's painted height to its reference slot and
+reserves extra vertical room when the HUD permits it. The approach lane
+limits width separately at both battle depths. Scaling follows the fighter's
+ground contact or authored hover.
 [Battle World depth composition](battle-world-depth.md)
 
 `StageScales` retains the visual ratios of archived stages 4 and 5 relative to

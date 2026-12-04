@@ -10,12 +10,12 @@ fit can reduce that target to leave room for Stage 3. Stage 2 uses 1.3×
 the resulting Stage 1 size. The Stage 3 reference slot is 1.5× the Stage 1
 slot. Each final form's painted height fills that reference slot. Painted
 area, body height and attack clearance determine the fitted width.
-The battle scene targets Stage 3 at 105% of both fitted dimensions, anchored
-at its ground contact or authored hover. This targets a 50% increase over the
-previous 70% display size. Final forms are uniformly limited by the health plates,
-screen edges and direct-attack clearance at both the calibration and painted
-contacts. The same fit applies at both depths, preserving proportions and
-perspective; Stage 1 and Stage 2 sizes stay unchanged.
+The battle scene targets Stage 3 at 105% of the fitted size, with an extra
+20% height target where there is room between the health plates. Side margins
+and direct-attack clearance limit width independently, so a wide body can
+still use the available height. Width magnification is capped at height
+magnification. Both depths use the same fit, anchored at ground contact or
+authored hover. Stage 1 and Stage 2 keep their existing sizes.
 
 To refresh the measurements after an art edit, run
 `Aevareth.Editor.MonsterStageSizingAuthoring.BakeBattleFinalFormSizes`
@@ -66,6 +66,9 @@ their horizon defaults. The second styles and positions the saved battle HUD.
 
 - `Aevareth.Editor.BattleGroundPerspectiveAuthoring.AuthorDepthPlanes`
 - `Aevareth.Editor.BattleGroundPerspectiveAuthoring.AuthorReferenceComposition`
+
+Use `Aevareth.Editor.BattleGroundPerspectiveAuthoring.AuthorFinalFormHeight`
+to apply just the saved Stage 3 height setting.
 
 For portrait camera evidence, run
 `Aevareth.Editor.BattleGroundPerspectiveAuthoring.CaptureBattleWorlds` with
