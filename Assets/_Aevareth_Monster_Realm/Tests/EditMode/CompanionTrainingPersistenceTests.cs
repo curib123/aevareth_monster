@@ -107,11 +107,12 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.TryAllocateStat(_monster.Id, MonsterStat.Critical, _monster.Id, new[] { _monster }), Is.False);
             Assert.That(File.ReadAllText(_path), Is.EqualTo(original));
         }
-        [TestCase(1, 1)] [TestCase(10, 3)] [TestCase(40, 5)] [TestCase(100, 9)]
-        public void AuthoredMovesAreDerivedFromLevelWithoutAWrite(int level, int count)
+        [TestCase(1)] [TestCase(10)] [TestCase(40)] [TestCase(100)]
+        public void AuthoredMovesAreDerivedFromLevelWithoutAWrite(int level)
         {
             var session = Session(level); string original = File.ReadAllText(_path);
-            Assert.That(session.Progress.GetKnownSkillIds(_monster).Count, Is.EqualTo(count));
+            var expected = _monster.SkillProgression.Where((_, index) => _monster.SkillUnlockLevels[index] <= level);
+            Assert.That(session.Progress.GetKnownSkillIds(_monster), Is.EquivalentTo(expected));
             Assert.That(session.Progress.GetEquippedSkills(_monster).Count, Is.EqualTo(4));
             Assert.That(File.ReadAllText(_path), Is.EqualTo(original));
         }
@@ -119,12 +120,15 @@ namespace Aevareth.Tests.EditMode
         public void AuthoredCrossElementSkillsAndFourDistinctSlotsPersistAndRespectUnlockLevels()
         {
             var session = Session(1);
-            BattleSkill crossElement = SkillLearning.Progression(_monster)[4];
-            BattleSkill late = SkillLearning.Progression(_monster)[5];
+            BattleSkill crossElement = BattleSkills.Find("fire-flarecaster-salvo");
+            BattleSkill late = BattleSkills.Find("electric-stormveil-surge");
+            int crossElementLevel = SkillLearning.UnlockLevel(_monster, crossElement);
             Assert.That(crossElement.Element, Is.Not.EqualTo(_monster.Element));
+            Assert.That(crossElementLevel, Is.GreaterThan(1));
+            Assert.That(SkillLearning.UnlockLevel(_monster, late), Is.GreaterThan(crossElementLevel));
             Assert.That(Learn(session, late.Id, 0), Is.False);
             Assert.That(Learn(session, crossElement.Id, 0), Is.False);
-            session = Session(SkillLearning.UnlockLevel(_monster, crossElement), learnItems: 1);
+            session = Session(crossElementLevel, learnItems: 1);
             Assert.That(Learn(session, late.Id, 0), Is.False);
             Assert.That(Learn(session, crossElement.Id, -1), Is.False);
             Assert.That(Learn(session, crossElement.Id, 4), Is.False);
