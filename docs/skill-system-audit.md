@@ -84,7 +84,15 @@ The final-hit feedback reports Burn and Shock when the resolved third strike app
 
 The retreat card now displays its free Home recovery route when moves run out. The authored result refresh was clearing that notice. `recovery-play-2.xml` passed both the exhaustion-to-Home route and the interrupted-cast keyboard test that had timed out in the earlier joint run.
 
-The complete host source suite passed all ten check groups in `source-latest.log`. Native results above cover the selected skill, combat and recovery tests. The complete Unity suites, current offline Android package and human playback assessments still need verification.
+The complete host source suite passed all ten check groups in `source-latest.log`. Native results above cover the selected skill, combat and recovery tests. Full Unity suite results and human playback assessments remain open.
+
+## December 4 Android package
+
+Unity 6000.5.6f1 built the 139-skill release and the final Stage 3 battle sizing at runtime commit `970734434291baa81a7f46b637cf00c1e4f81bc0`. The build included 32 scenes and completed in 1,328.93 seconds with zero errors and five warnings. Two CS0414 warnings identify the unused `OnboardingScreen._characterScenePath` and `MonsterCodexView._skillFilterHeight` fields. The three IL2CPP warnings concern separate C++ files for the large `TMP_TextParsingUtilities` static constructor, `TextMeshPro.GenerateTextMesh` and `TextMeshProUGUI.GenerateTextMesh` methods.
+
+The APK is `Logs/SkillSystem20261204/android/Aevareth-skill-system.apk`, 742,799,737 bytes with SHA-256 `b1c223f0beb2721eb036ef8b9b0a85447e98d4bf568bec8bd08e7eeb5aeabdfa`. The ZIP check passed CRC validation for all 2,707 entries, including seven AArch64 ELF libraries. Android SDK Build Tools 36.0.0 verified the v2 signature and read the portrait launcher, `arm64-v8a` ABI, test package `com.aevareth.monster.adventure.test`, version 1.0 code 1, minimum SDK 26 and target and compile SDK 36 directly from the APK.
+
+All 30 tracked `ProjectSettings` files match the reference revision after Git checkout line-ending normalization, and `ProjectSettings.asset` matches byte for byte. The Unity receipt and build log are `Logs/SkillSystem20261204/android/build-receipt.json` and `Logs/SkillSystem20261204/android-build.log`. Physical Android playback, safe-area behavior and device performance remain open.
 
 ## Open verification and production work
 
@@ -95,7 +103,7 @@ The complete host source suite passed all ten check groups in `source-latest.log
 | Training and loadouts | Measure Tome costs and loadout experimentation against campaign income. |
 | Enemy tactics | Assess complementary loadouts and actual choices across trainer tiers, Guardian encounters and Origin, with stable seeds and player-observable inputs. |
 | Visual and audio quality | Verify new and changed skills from both sides and across form sizes, backgrounds, accessibility, cancellations and repeat casts. Retain prior native evidence for unchanged assets. |
-| Recovery and validation | Exercise exhaustion and resource use through complete journeys. Run wider native regressions and offline package verification after production milestones. Human audiovisual review and physical device verification require separate evidence. |
+| Recovery and validation | Exercise exhaustion and resource use through complete journeys. Run wider native regressions and rebuild the offline package after later production milestones. Human audiovisual review and physical device verification require separate evidence. |
 
 ## Expansion backlog
 
