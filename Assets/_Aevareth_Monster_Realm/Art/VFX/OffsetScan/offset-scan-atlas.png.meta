@@ -1,0 +1,891 @@
+fileFormatVersion: 2
+guid: 81acf19f2db52304bb85ccb40e243c6a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5415207710744209499
+    second: offset-scan-atlas_0
+  - first:
+      213: 8175426935636384117
+    second: offset-scan-atlas_1
+  - first:
+      213: -2223469029345997355
+    second: offset-scan-atlas_2
+  - first:
+      213: 5437590520122226990
+    second: offset-scan-atlas_3
+  - first:
+      213: -7339929637461411339
+    second: offset-scan-atlas_4
+  - first:
+      213: -3768067689684934859
+    second: offset-scan-atlas_5
+  - first:
+      213: 8423499716100811325
+    second: offset-scan-atlas_6
+  - first:
+      213: -124897186060501831
+    second: offset-scan-atlas_7
+  - first:
+      213: 3571458254991829214
+    second: offset-scan-atlas_8
+  - first:
+      213: -18057876519901886
+    second: offset-scan-atlas_9
+  - first:
+      213: 7908074635953946836
+    second: offset-scan-atlas_10
+  - first:
+      213: 8307642791196937902
+    second: offset-scan-atlas_11
+  - first:
+      213: 1449655907847343754
+    second: offset-scan-atlas_12
+  - first:
+      213: -4537796545448275313
+    second: offset-scan-atlas_13
+  - first:
+      213: -7967811356868924784
+    second: offset-scan-atlas_14
+  - first:
+      213: 1358968589507108793
+    second: offset-scan-atlas_15
+  - first:
+      213: 7021804994502076581
+    second: offset-scan-atlas_16
+  - first:
+      213: 4049867832050778014
+    second: offset-scan-atlas_17
+  - first:
+      213: 4165546392995797651
+    second: offset-scan-atlas_18
+  - first:
+      213: -4005644896065191000
+    second: offset-scan-atlas_19
+  - first:
+      213: 572083527549665069
+    second: offset-scan-atlas_20
+  - first:
+      213: 8968516544051041477
+    second: offset-scan-atlas_21
+  - first:
+      213: 9029271801603585894
+    second: offset-scan-atlas_22
+  - first:
+      213: -1331468363939155111
+    second: offset-scan-atlas_23
+  - first:
+      213: 4766115560427347059
+    second: offset-scan-atlas_24
+  - first:
+      213: -4942022351562904070
+    second: offset-scan-atlas_25
+  - first:
+      213: -1087085819415301351
+    second: offset-scan-atlas_26
+  - first:
+      213: 4203584373284202890
+    second: offset-scan-atlas_27
+  - first:
+      213: 472208341923041416
+    second: offset-scan-atlas_28
+  - first:
+      213: 4231918229001656449
+    second: offset-scan-atlas_29
+  - first:
+      213: 1254761592549035255
+    second: offset-scan-atlas_30
+  - first:
+      213: -4731634455984846065
+    second: offset-scan-atlas_31
+  - first:
+      213: -7520238374018736276
+    second: offset-scan-atlas_32
+  - first:
+      213: 4663060606015709254
+    second: offset-scan-atlas_33
+  - first:
+      213: 2437390632335449199
+    second: offset-scan-atlas_34
+  - first:
+      213: 4205459210461902861
+    second: offset-scan-atlas_35
+  - first:
+      213: -6395929827934720707
+    second: offset-scan-atlas_36
+  - first:
+      213: 1652755980595165390
+    second: offset-scan-atlas_37
+  - first:
+      213: -2010552309778298235
+    second: offset-scan-atlas_38
+  - first:
+      213: 6039198268023607996
+    second: offset-scan-atlas_39
+  - first:
+      213: -9192357779664674524
+    second: offset-scan-atlas_40
+  - first:
+      213: -2993017366048817851
+    second: offset-scan-atlas_41
+  - first:
+      213: 542941759628893918
+    second: offset-scan-atlas_42
+  - first:
+      213: -4847368564759010156
+    second: offset-scan-atlas_43
+  - first:
+      213: 6886515806022821555
+    second: offset-scan-atlas_44
+  - first:
+      213: -5094795037611584467
+    second: offset-scan-atlas_45
+  - first:
+      213: -1042950635058997921
+    second: offset-scan-atlas_46
+  - first:
+      213: 796824951448915431
+    second: offset-scan-atlas_47
+  - first:
+      213: -4476158496276408925
+    second: offset-scan-atlas_48
+  - first:
+      213: 5926161745445897630
+    second: offset-scan-atlas_49
+  - first:
+      213: 877406687400206771
+    second: offset-scan-atlas_50
+  - first:
+      213: 1678966104629469563
+    second: offset-scan-atlas_51
+  - first:
+      213: 5963099398754417754
+    second: offset-scan-atlas_52
+  - first:
+      213: -5872435780627400683
+    second: offset-scan-atlas_53
+  - first:
+      213: 7900970350799104877
+    second: offset-scan-atlas_54
+  - first:
+      213: -6550553656324807222
+    second: offset-scan-atlas_55
+  - first:
+      213: 5851874798260607310
+    second: offset-scan-atlas_56
+  - first:
+      213: 3916127044519973954
+    second: offset-scan-atlas_57
+  - first:
+      213: 5181391456568107487
+    second: offset-scan-atlas_58
+  - first:
+      213: 3191743816051113702
+    second: offset-scan-atlas_59
+  - first:
+      213: 1279337554552455189
+    second: offset-scan-atlas_60
+  - first:
+      213: 5523564449195257453
+    second: offset-scan-atlas_61
+  - first:
+      213: -2138832181286280980
+    second: offset-scan-atlas_62
+  - first:
+      213: 2114666332776362745
+    second: offset-scan-atlas_63
+  - first:
+      213: -4473336842938473540
+    second: offset-scan-atlas_64
+  - first:
+      213: -7500458584735884289
+    second: offset-scan-atlas_65
+  - first:
+      213: 2094441334702160409
+    second: offset-scan-atlas_66
+  - first:
+      213: 6954140929260387163
+    second: offset-scan-atlas_67
+  - first:
+      213: 4152577763114445394
+    second: offset-scan-atlas_68
+  - first:
+      213: 6957316106772035911
+    second: offset-scan-atlas_69
+  - first:
+      213: -5620029701945842923
+    second: offset-scan-atlas_70
+  - first:
+      213: -1841059138641389740
+    second: offset-scan-atlas_71
+  - first:
+      213: -4452872063720840915
+    second: offset-scan-atlas_72
+  - first:
+      213: 1418972860066947791
+    second: offset-scan-atlas_73
+  - first:
+      213: -417447170794287438
+    second: offset-scan-atlas_74
+  - first:
+      213: 3938736888974105793
+    second: offset-scan-atlas_75
+  - first:
+      213: -1909093524891181711
+    second: offset-scan-atlas_76
+  - first:
+      213: -8780396874119965112
+    second: offset-scan-atlas_77
+  - first:
+      213: 5053949902013261397
+    second: offset-scan-atlas_78
+  - first:
+      213: 4760674412447791333
+    second: offset-scan-atlas_79
+  - first:
+      213: -1774363125333751003
+    second: offset-scan-atlas_80
+  - first:
+      213: -6114478469265222936
+    second: offset-scan-atlas_81
+  - first:
+      213: 2384048038847166307
+    second: offset-scan-atlas_82
+  - first:
+      213: 1782412917327818130
+    second: offset-scan-atlas_83
+  - first:
+      213: 4509545649597325183
+    second: offset-scan-atlas_84
+  - first:
+      213: -7368342368314536100
+    second: offset-scan-atlas_85
+  - first:
+      213: 3512587506624436421
+    second: offset-scan-atlas_86
+  - first:
+      213: 5273888501704919352
+    second: offset-scan-atlas_87
+  - first:
+      213: -7402270193228615030
+    second: offset-scan-atlas_88
+  - first:
+      213: 5122697283920431556
+    second: offset-scan-atlas_89
+  - first:
+      213: -7013261794555991631
+    second: offset-scan-atlas_90
+  - first:
+      213: 4899001620384677893
+    second: offset-scan-atlas_91
+  - first:
+      213: -458228815668728485
+    second: offset-scan-atlas_92
+  - first:
+      213: 248563988649455456
+    second: offset-scan-atlas_93
+  - first:
+      213: 583488690771282852
+    second: offset-scan-atlas_94
+  - first:
+      213: -5247460938163144378
+    second: offset-scan-atlas_95
+  - first:
+      213: 4355954346734094654
+    second: offset-scan-atlas_96
+  - first:
+      213: -7839292441339272523
+    second: offset-scan-atlas_97
+  - first:
+      213: 929998022220051622
+    second: offset-scan-atlas_98
+  - first:
+      213: 3087046248573878939
+    second: offset-scan-atlas_99
+  - first:
+      213: 2067160937317477673
+    second: offset-scan-atlas_100
+  - first:
+      213: -3578276990003421280
+    second: offset-scan-atlas_101
+  - first:
+      213: 849369342987659058
+    second: offset-scan-atlas_102
+  - first:
+      213: -1566195383675307725
+    second: offset-scan-atlas_103
+  - first:
+      213: 5872754561052794993
+    second: offset-scan-atlas_104
+  - first:
+      213: 7125997921911265238
+    second: offset-scan-atlas_105
+  - first:
+      213: 8378860317438984429
+    second: offset-scan-atlas_106
+  - first:
+      213: -3304000075996193594
+    second: offset-scan-atlas_107
+  - first:
+      213: -6393706721666396634
+    second: offset-scan-atlas_108
+  - first:
+      213: -4703067325855740192
+    second: offset-scan-atlas_109
+  - first:
+      213: -6882158002583087968
+    second: offset-scan-atlas_110
+  - first:
+      213: 1670052665701778553
+    second: offset-scan-atlas_111
+  - first:
+      213: -4407577053383145829
+    second: offset-scan-atlas_112
+  - first:
+      213: -4604554596807742161
+    second: offset-scan-atlas_113
+  - first:
+      213: 863989102315327646
+    second: offset-scan-atlas_114
+  - first:
+      213: 7549303747141902125
+    second: offset-scan-atlas_115
+  - first:
+      213: 6459610852516237802
+    second: offset-scan-atlas_116
+  - first:
+      213: 4942842679742163200
+    second: offset-scan-atlas_117
+  - first:
+      213: 2713827324004258211
+    second: offset-scan-atlas_118
+  - first:
+      213: 426477370631836474
+    second: offset-scan-atlas_119
+  - first:
+      213: -5685679659339840662
+    second: offset-scan-atlas_120
+  - first:
+      213: -6203024384594164686
+    second: offset-scan-atlas_121
+  - first:
+      213: 8180711796169687677
+    second: offset-scan-atlas_122
+  - first:
+      213: -7948635602962679490
+    second: offset-scan-atlas_123
+  - first:
+      213: 8889165475169378634
+    second: offset-scan-atlas_124
+  - first:
+      213: -7835129124499377560
+    second: offset-scan-atlas_125
+  - first:
+      213: -1237683945672255154
+    second: offset-scan-atlas_126
+  - first:
+      213: 1508342643903009792
+    second: offset-scan-atlas_127
+  - first:
+      213: -5560360216885799175
+    second: offset-scan-atlas_128
+  - first:
+      213: 6194078771356228197
+    second: offset-scan-atlas_129
+  - first:
+      213: -2169012247827697256
+    second: offset-scan-atlas_130
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: offset-scan-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3d1e9c7b153b7c4bbca936ef1891e7f
+      internalID: 1522597583
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: offset-scan-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa45a8d30552dea4b999e3cb4dbb8a27
+      internalID: -1837075511
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: offset-scan-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18e0fd0bcdce89d4687a38fd75f846d0
+      internalID: 1991338504
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: offset-scan-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ccf381f4f1de0b4ea52cb4609769222
+      internalID: 1223634711
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: offset-scan-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72a42ef9537662747a0f19e88ec94b82
+      internalID: -1918272907
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: offset-scan-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdccd3139818af7418906e593961ea97
+      internalID: -1560337152
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: offset-scan-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05d86d6d228219547a5d07feccadfeef
+      internalID: 546756101
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: offset-scan-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c61677efa9f203f43a2e3c1b65f8bb73
+      internalID: -252105089
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: offset-scan-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60d52d1b6d802bb4ebc7ad8459dadedc
+      internalID: 1841073115
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: offset-scan-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57237f6550d06a74aa55ba64054dc42a
+      internalID: 642716838
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: offset-scan-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfe41011d31328d4eb52cba25680f7f3
+      internalID: 1428393671
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: offset-scan-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a3353f78347ff3429878ebb2cefc539
+      internalID: 89063475
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: offset-scan-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49f85156a08bec34c8ccedd51ebaad87
+      internalID: 1007987603
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: offset-scan-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f3219c1ee8331441a48f1af0207623b
+      internalID: 390738474
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: offset-scan-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66f66b075411f354b825e3e3915dec20
+      internalID: 2056028941
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: offset-scan-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71b10ec0a302f2e4494e416ef0a1d490
+      internalID: -1550791366
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 66db4ba5a494c304bb0e47e8b06f534f
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      offset-scan-00: 1522597583
+      offset-scan-01: -1837075511
+      offset-scan-02: 1991338504
+      offset-scan-03: 1223634711
+      offset-scan-04: -1918272907
+      offset-scan-05: -1560337152
+      offset-scan-06: 546756101
+      offset-scan-07: -252105089
+      offset-scan-08: 1841073115
+      offset-scan-09: 642716838
+      offset-scan-10: 1428393671
+      offset-scan-11: 89063475
+      offset-scan-12: 1007987603
+      offset-scan-13: 390738474
+      offset-scan-14: 2056028941
+      offset-scan-15: -1550791366
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

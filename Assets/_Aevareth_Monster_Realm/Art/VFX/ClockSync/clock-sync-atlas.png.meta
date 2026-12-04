@@ -1,0 +1,723 @@
+fileFormatVersion: 2
+guid: 228e450fe15eadb42b26ca213b4e12b4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5627501297104021077
+    second: clock-sync-atlas_0
+  - first:
+      213: 4695711843027927405
+    second: clock-sync-atlas_1
+  - first:
+      213: 6789571837470277479
+    second: clock-sync-atlas_2
+  - first:
+      213: -7944513993960912274
+    second: clock-sync-atlas_3
+  - first:
+      213: -6801863782025250259
+    second: clock-sync-atlas_4
+  - first:
+      213: 9003845271741200323
+    second: clock-sync-atlas_5
+  - first:
+      213: 1015317249879054162
+    second: clock-sync-atlas_6
+  - first:
+      213: -2442900253339615535
+    second: clock-sync-atlas_7
+  - first:
+      213: -6247429077731776562
+    second: clock-sync-atlas_8
+  - first:
+      213: 7716105131246481845
+    second: clock-sync-atlas_9
+  - first:
+      213: 1360776457817792902
+    second: clock-sync-atlas_10
+  - first:
+      213: -9142815939639267245
+    second: clock-sync-atlas_11
+  - first:
+      213: -2274860846722573150
+    second: clock-sync-atlas_12
+  - first:
+      213: 2572853752624128668
+    second: clock-sync-atlas_13
+  - first:
+      213: -1657675024460746530
+    second: clock-sync-atlas_14
+  - first:
+      213: 7658920142898680586
+    second: clock-sync-atlas_15
+  - first:
+      213: -938496375441739435
+    second: clock-sync-atlas_16
+  - first:
+      213: -7977016980361534308
+    second: clock-sync-atlas_17
+  - first:
+      213: -3806058189102024294
+    second: clock-sync-atlas_18
+  - first:
+      213: -2495644772193638179
+    second: clock-sync-atlas_19
+  - first:
+      213: -561880553742029752
+    second: clock-sync-atlas_20
+  - first:
+      213: -6881489409157496824
+    second: clock-sync-atlas_21
+  - first:
+      213: 1025563105568676443
+    second: clock-sync-atlas_22
+  - first:
+      213: 3816457449700333748
+    second: clock-sync-atlas_23
+  - first:
+      213: -8369880715004981795
+    second: clock-sync-atlas_24
+  - first:
+      213: 3094331707293247336
+    second: clock-sync-atlas_25
+  - first:
+      213: -3391199293728260087
+    second: clock-sync-atlas_26
+  - first:
+      213: -7171840930072487102
+    second: clock-sync-atlas_27
+  - first:
+      213: 3812426109130038646
+    second: clock-sync-atlas_28
+  - first:
+      213: 1469501181696639570
+    second: clock-sync-atlas_29
+  - first:
+      213: -7279297368280569313
+    second: clock-sync-atlas_30
+  - first:
+      213: -82743354091867688
+    second: clock-sync-atlas_31
+  - first:
+      213: -8836562160859941520
+    second: clock-sync-atlas_32
+  - first:
+      213: -6748479003626896268
+    second: clock-sync-atlas_33
+  - first:
+      213: 8592523962354158404
+    second: clock-sync-atlas_34
+  - first:
+      213: 7084553440177883327
+    second: clock-sync-atlas_35
+  - first:
+      213: 7695457397039264223
+    second: clock-sync-atlas_36
+  - first:
+      213: -1091042305970233770
+    second: clock-sync-atlas_37
+  - first:
+      213: 1434202085099979129
+    second: clock-sync-atlas_38
+  - first:
+      213: -6046405321555291111
+    second: clock-sync-atlas_39
+  - first:
+      213: 1875406881609621420
+    second: clock-sync-atlas_40
+  - first:
+      213: 1181165852671440573
+    second: clock-sync-atlas_41
+  - first:
+      213: -685795996552855565
+    second: clock-sync-atlas_42
+  - first:
+      213: 8825095595370644934
+    second: clock-sync-atlas_43
+  - first:
+      213: -1656483612662254883
+    second: clock-sync-atlas_44
+  - first:
+      213: -8075235633190029367
+    second: clock-sync-atlas_45
+  - first:
+      213: -2304147398651016836
+    second: clock-sync-atlas_46
+  - first:
+      213: 2732143138413744166
+    second: clock-sync-atlas_47
+  - first:
+      213: 7387576333996171484
+    second: clock-sync-atlas_48
+  - first:
+      213: -3605119662066699136
+    second: clock-sync-atlas_49
+  - first:
+      213: 4279281506628084219
+    second: clock-sync-atlas_50
+  - first:
+      213: 6164491942948542157
+    second: clock-sync-atlas_51
+  - first:
+      213: 1283676471850654901
+    second: clock-sync-atlas_52
+  - first:
+      213: 1720581001670820944
+    second: clock-sync-atlas_53
+  - first:
+      213: -4073242684050022968
+    second: clock-sync-atlas_54
+  - first:
+      213: 1980411566899202156
+    second: clock-sync-atlas_55
+  - first:
+      213: 1294032804663596129
+    second: clock-sync-atlas_56
+  - first:
+      213: -8170299736218861633
+    second: clock-sync-atlas_57
+  - first:
+      213: 7010276951212602532
+    second: clock-sync-atlas_58
+  - first:
+      213: 3651601723379430577
+    second: clock-sync-atlas_59
+  - first:
+      213: 2238889326578227030
+    second: clock-sync-atlas_60
+  - first:
+      213: 8246217768460177646
+    second: clock-sync-atlas_61
+  - first:
+      213: -4566438839219580000
+    second: clock-sync-atlas_62
+  - first:
+      213: 3115534397154006332
+    second: clock-sync-atlas_63
+  - first:
+      213: 8592440840650159318
+    second: clock-sync-atlas_64
+  - first:
+      213: 15413288515756283
+    second: clock-sync-atlas_65
+  - first:
+      213: -7749299020818890544
+    second: clock-sync-atlas_66
+  - first:
+      213: 560903958891576607
+    second: clock-sync-atlas_67
+  - first:
+      213: -5746564547063419360
+    second: clock-sync-atlas_68
+  - first:
+      213: 6104955919802104957
+    second: clock-sync-atlas_69
+  - first:
+      213: -6291148046233354305
+    second: clock-sync-atlas_70
+  - first:
+      213: -6458864887633178835
+    second: clock-sync-atlas_71
+  - first:
+      213: 6353585077465557094
+    second: clock-sync-atlas_72
+  - first:
+      213: -1071895892217476341
+    second: clock-sync-atlas_73
+  - first:
+      213: -6287584159528368506
+    second: clock-sync-atlas_74
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: clock-sync-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db0bf196b1f85194585463ed537f9799
+      internalID: -346967642
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clock-sync-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f706c9bbf1df36468744a114deb916d
+      internalID: -467642901
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clock-sync-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a87c41adb8759044a8560c530177afb
+      internalID: 1076631015
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clock-sync-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60316dfdd078c2d4f831b8ba5f6ed62d
+      internalID: 968546493
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clock-sync-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12ad6de3bc661b54f9181e08b6b4b8dc
+      internalID: -2086066538
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clock-sync-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b502eb14d72e874cb0dd5cbf7c9a2e6
+      internalID: 2033641394
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clock-sync-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb02a0f235cfb98499be8010d3f09cde
+      internalID: 1033567640
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clock-sync-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d995967adca40a4d992bf18b5751046
+      internalID: 432016173
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clock-sync-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b95bd78d5a0dfee42b9c1939e186b72a
+      internalID: -761357026
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clock-sync-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0edfff9863c63c8449e09e805bcc4808
+      internalID: 1034312951
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clock-sync-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a670fff50b9cf4e4db84208f5f107b94
+      internalID: -2093223074
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clock-sync-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69ab00474a60584439c80045bb1457a7
+      internalID: -1448523050
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clock-sync-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06212dd5503b71e42a50ff3674e88d44
+      internalID: -1612607904
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clock-sync-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4cf04fee4d21fa499d8fe1f4094d8a9
+      internalID: 724625107
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clock-sync-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bd290867c2425b4986ba657118bfcd4
+      internalID: 982229031
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clock-sync-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1364640071e85a47a24f5be74e951c9
+      internalID: 905436083
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: e4775ea23f5634b408ce0b8b74a90975
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      clock-sync-00: -346967642
+      clock-sync-01: -467642901
+      clock-sync-02: 1076631015
+      clock-sync-03: 968546493
+      clock-sync-04: -2086066538
+      clock-sync-05: 2033641394
+      clock-sync-06: 1033567640
+      clock-sync-07: 432016173
+      clock-sync-08: -761357026
+      clock-sync-09: 1034312951
+      clock-sync-10: -2093223074
+      clock-sync-11: -1448523050
+      clock-sync-12: -1612607904
+      clock-sync-13: 724625107
+      clock-sync-14: 982229031
+      clock-sync-15: 905436083
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

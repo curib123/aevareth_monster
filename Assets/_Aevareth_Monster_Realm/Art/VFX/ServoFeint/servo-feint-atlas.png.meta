@@ -1,0 +1,714 @@
+fileFormatVersion: 2
+guid: c7a351354b9d9394d8d51c41a9600adf
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8558257210929742117
+    second: servo-feint-atlas_0
+  - first:
+      213: -506666678273227971
+    second: servo-feint-atlas_1
+  - first:
+      213: 4502000381981339257
+    second: servo-feint-atlas_2
+  - first:
+      213: 8746311617113852706
+    second: servo-feint-atlas_3
+  - first:
+      213: -7866440152525494207
+    second: servo-feint-atlas_4
+  - first:
+      213: -3978937073178797322
+    second: servo-feint-atlas_5
+  - first:
+      213: 3345922377113894034
+    second: servo-feint-atlas_6
+  - first:
+      213: 6360669556728746620
+    second: servo-feint-atlas_7
+  - first:
+      213: 858933650520849522
+    second: servo-feint-atlas_8
+  - first:
+      213: 1041561585598707954
+    second: servo-feint-atlas_9
+  - first:
+      213: -2555105620026577110
+    second: servo-feint-atlas_10
+  - first:
+      213: -8236896502081759100
+    second: servo-feint-atlas_11
+  - first:
+      213: -7669599183614150725
+    second: servo-feint-atlas_12
+  - first:
+      213: 3584157134816949486
+    second: servo-feint-atlas_13
+  - first:
+      213: -8069327229587835001
+    second: servo-feint-atlas_14
+  - first:
+      213: -444382997504278608
+    second: servo-feint-atlas_15
+  - first:
+      213: 7803624928004081501
+    second: servo-feint-atlas_16
+  - first:
+      213: 7576500928970722572
+    second: servo-feint-atlas_17
+  - first:
+      213: -8005126329059656068
+    second: servo-feint-atlas_18
+  - first:
+      213: 2813937162976557637
+    second: servo-feint-atlas_19
+  - first:
+      213: -632417229852608515
+    second: servo-feint-atlas_20
+  - first:
+      213: -7262766277866586880
+    second: servo-feint-atlas_21
+  - first:
+      213: -5480414492582750648
+    second: servo-feint-atlas_22
+  - first:
+      213: -2305708247398285855
+    second: servo-feint-atlas_23
+  - first:
+      213: -914993454835651356
+    second: servo-feint-atlas_24
+  - first:
+      213: -8533313042477837893
+    second: servo-feint-atlas_25
+  - first:
+      213: -6108660962484858379
+    second: servo-feint-atlas_26
+  - first:
+      213: -3239903076517909617
+    second: servo-feint-atlas_27
+  - first:
+      213: -8338730585495642119
+    second: servo-feint-atlas_28
+  - first:
+      213: 1087412206558509353
+    second: servo-feint-atlas_29
+  - first:
+      213: 183646024562373293
+    second: servo-feint-atlas_30
+  - first:
+      213: -7447550209488834938
+    second: servo-feint-atlas_31
+  - first:
+      213: -5333892773783547261
+    second: servo-feint-atlas_32
+  - first:
+      213: -3394499719334153289
+    second: servo-feint-atlas_33
+  - first:
+      213: -3649420009526936945
+    second: servo-feint-atlas_34
+  - first:
+      213: 3461960855981450389
+    second: servo-feint-atlas_35
+  - first:
+      213: -7968050182843233704
+    second: servo-feint-atlas_36
+  - first:
+      213: 6434505792249166182
+    second: servo-feint-atlas_37
+  - first:
+      213: 3564942975764567501
+    second: servo-feint-atlas_38
+  - first:
+      213: 376642527098256199
+    second: servo-feint-atlas_39
+  - first:
+      213: 4119268397551614042
+    second: servo-feint-atlas_40
+  - first:
+      213: -6044547411141997206
+    second: servo-feint-atlas_41
+  - first:
+      213: -358456670200897310
+    second: servo-feint-atlas_42
+  - first:
+      213: 7213675138401309361
+    second: servo-feint-atlas_43
+  - first:
+      213: 3524116246000601351
+    second: servo-feint-atlas_44
+  - first:
+      213: -6160078718556880917
+    second: servo-feint-atlas_45
+  - first:
+      213: 3296814295986646881
+    second: servo-feint-atlas_46
+  - first:
+      213: 4016358898314201143
+    second: servo-feint-atlas_47
+  - first:
+      213: 1716895498121257508
+    second: servo-feint-atlas_48
+  - first:
+      213: -4329446377799288825
+    second: servo-feint-atlas_49
+  - first:
+      213: 4262002673700306891
+    second: servo-feint-atlas_50
+  - first:
+      213: -4170837863679429982
+    second: servo-feint-atlas_51
+  - first:
+      213: -7295322076772376406
+    second: servo-feint-atlas_52
+  - first:
+      213: -8424639126424032204
+    second: servo-feint-atlas_53
+  - first:
+      213: -6550004862808461819
+    second: servo-feint-atlas_54
+  - first:
+      213: -5462751632031189738
+    second: servo-feint-atlas_55
+  - first:
+      213: -3664587177702012452
+    second: servo-feint-atlas_56
+  - first:
+      213: 6351681745304835014
+    second: servo-feint-atlas_57
+  - first:
+      213: 4884499581440685699
+    second: servo-feint-atlas_58
+  - first:
+      213: 3227317894654778132
+    second: servo-feint-atlas_59
+  - first:
+      213: -898575699837218889
+    second: servo-feint-atlas_60
+  - first:
+      213: -2054619691754775530
+    second: servo-feint-atlas_61
+  - first:
+      213: -5833702235782169051
+    second: servo-feint-atlas_62
+  - first:
+      213: 3114321855312776754
+    second: servo-feint-atlas_63
+  - first:
+      213: 6698229862252476047
+    second: servo-feint-atlas_64
+  - first:
+      213: -3729863135122332401
+    second: servo-feint-atlas_65
+  - first:
+      213: 3430641512702682536
+    second: servo-feint-atlas_66
+  - first:
+      213: 2896797615182739717
+    second: servo-feint-atlas_67
+  - first:
+      213: 6672810830712441454
+    second: servo-feint-atlas_68
+  - first:
+      213: -3897704427221994265
+    second: servo-feint-atlas_69
+  - first:
+      213: -2347401105129848317
+    second: servo-feint-atlas_70
+  - first:
+      213: -4669000465938328344
+    second: servo-feint-atlas_71
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: servo-feint-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e0c3294fdeb3384e9569cff688c8d24
+      internalID: 1379094914
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: servo-feint-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9aa8641da04ec9448054b9e12b36b65
+      internalID: 1860818858
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: servo-feint-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3791448e5db9b4b41a396061addb15a2
+      internalID: 575407269
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: servo-feint-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1a467e138ddbe4479654ac3982072e1
+      internalID: 200757719
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: servo-feint-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e9b42de5d3154a468f9df0f55ff2d51
+      internalID: -1208903138
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: servo-feint-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acac92bc88c07e04c9c409bb4622e7c8
+      internalID: 1007641122
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: servo-feint-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 754a152f0d567da4a8d5ba14bbc452f1
+      internalID: 1066335818
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: servo-feint-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91ee7390ed3678d41927c0ec24e80899
+      internalID: -618880844
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: servo-feint-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6088145fb81560d488391ec1659fe33b
+      internalID: -993976669
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: servo-feint-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 624ddd4c3088a6243b91b0fe52b9157f
+      internalID: 1428268759
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: servo-feint-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f583b734bc5a4004aa5e0e489774bd5a
+      internalID: 416647315
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: servo-feint-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa839bf8313bf1d4dab9640e0303e83c
+      internalID: 1756947360
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: servo-feint-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91a508c1ba42d0f4fa23d2d1d1642d1f
+      internalID: 148236920
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: servo-feint-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c34e08027e35ded488289237864a18ec
+      internalID: 1849138771
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: servo-feint-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79cb305b0a40de64f85a22f6f2f647f6
+      internalID: 913005359
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: servo-feint-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cb757429e3fb8548b3b2a8f03ff46ba
+      internalID: 277892096
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: a8474ce0a6d03434c8f341504db46521
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      servo-feint-00: 1379094914
+      servo-feint-01: 1860818858
+      servo-feint-02: 575407269
+      servo-feint-03: 200757719
+      servo-feint-04: -1208903138
+      servo-feint-05: 1007641122
+      servo-feint-06: 1066335818
+      servo-feint-07: -618880844
+      servo-feint-08: -993976669
+      servo-feint-09: 1428268759
+      servo-feint-10: 416647315
+      servo-feint-11: 1756947360
+      servo-feint-12: 148236920
+      servo-feint-13: 1849138771
+      servo-feint-14: 913005359
+      servo-feint-15: 277892096
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
