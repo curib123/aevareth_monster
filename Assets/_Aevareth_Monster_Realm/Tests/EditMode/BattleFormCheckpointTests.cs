@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -80,75 +79,43 @@ namespace Aevareth.Tests.EditMode
             return (BattleState)typeof(BattleState).GetMethod(method, BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, args);
         }
 
-        [Test] public void SignatureEquipmentRequiresItsDivineFamilyAndActualSavedFormOnBothSides()
+        [TestCase(false)]
+        [TestCase(true)]
+        public void RetiredCrownwakeLoadoutResumesWithRegularMovesAndTheirSavedUses(bool party)
         {
+            const string removed = "light-crownwake-roar";
+            _lead.Id = "divine-starroar";
             _lead.Kind = MonsterKind.Divine;
-            _enemyReserve.Kind = MonsterKind.Divine;
-            var constructor = typeof(BattleSkill).GetConstructors(BindingFlags.Instance | BindingFlags.NonPublic).Single();
-            var parameters = constructor.GetParameters();
-            var arguments = parameters.Select(p => p.HasDefaultValue ? p.DefaultValue : null).ToArray();
-            arguments[0] = "test-divine-family-only";
-            arguments[1] = "Test signature";
-            arguments[2] = _lead.Element;
-            arguments[3] = 0;
-            arguments[4] = 200;
-            arguments[Array.FindIndex(parameters, p => p.Name == "divineFamilyId")] = _lead.Id;
-            var signature = (BattleSkill)constructor.Invoke(arguments);
-            var byId = (Dictionary<string, BattleSkill>)typeof(BattleSkills).GetField("ById", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
-            var signatures = (Dictionary<string, BattleSkill>)typeof(BattleSkills).GetField("DivineSignatures", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
-            byId.Add(signature.Id, signature);
-            signatures.Add(_lead.Id, signature);
-            try
+            _lead.Element = MapElement.Light;
+            _lead.SkillProgression = new[] { "light-sunpierce-ray", "light-radiant-lance-charge" };
+            var opener = BattleSkills.Find(_lead.SkillProgression[0]);
+            var regular = BattleSkills.Find(_lead.SkillProgression[1]);
+            var stats = MonsterStats.For(_lead, 100, stage: 3);
+            var battle = new BattleState(_lead, _enemy, false, 72, 100, 90, playerStats: stats,
+                equippedSkills: new[] { opener, regular }, playerStage: 3, enemyStage: 2);
+            if (party)
             {
-                Assert.That(signature.MaxUses, Is.EqualTo(2));
-                int level = GameBalance.Current.DivineSignatureMinimumLevel;
-                int form = GameBalance.Current.DivineSignatureMinimumStage;
-                Assert.That((level, form), Is.EqualTo((100, 3)));
-                var regular = BattleSkills.Find(_lead.SkillProgression[0]);
-                var loadout = new[] { regular, signature };
-                _enemyReserve.SkillProgression = new[] { regular.Id, signature.Id };
-                Assert.That(SkillLearning.Progression(_lead), Has.Member(signature));
-                Assert.That(SkillLearning.Progression(_enemyReserve), Has.No.Member(signature));
-                Assert.That(SkillLearning.Eligible(signature, _lead, level - 1, default, stage: form), Is.False);
-                Assert.That(SkillLearning.Eligible(signature, _lead, level, default, stage: form - 1), Is.False);
-                Assert.That(SkillLearning.Eligible(signature, _enemyReserve, level, default, stage: form), Is.False);
-                Assert.That(SkillLearning.Eligible(signature, _lead, level, default, stage: form), Is.True);
-                _lead.Kind = MonsterKind.Wild;
-                Assert.That(SkillLearning.Eligible(signature, _lead, level, default, stage: form), Is.False);
-                _lead.Kind = MonsterKind.Divine;
-                _lead.IsRetired = true;
-                Assert.That(SkillLearning.Eligible(signature, _lead, level, default, stage: form), Is.False);
-                _lead.IsRetired = false;
-                Assert.Throws<ArgumentException>(() => new BattleState(_lead, _enemy, false, 72, level, level,
-                    equippedSkills: loadout, playerStage: form - 1));
-                Assert.Throws<ArgumentException>(() => new BattleState(_reserve, _enemy, false, 72, level, level,
-                    equippedSkills: loadout, playerStage: form));
-
-                var battle = new BattleState(_lead, _enemy, false, 72, level, level,
-                    equippedSkills: loadout, playerStage: form);
-                Assert.That(battle.TryUseSkill(1), Is.True);
-                var checkpoint = JsonUtility.FromJson<BattleSnapshot>(JsonUtility.ToJson(Snapshot(battle)));
-                var restored = Restore(checkpoint);
-                Assert.That(restored.Skills[1], Is.SameAs(signature));
-                Assert.That(restored.GetSkillUses(1), Is.EqualTo(1));
-                checkpoint.playerStage = form - 1;
-                Assert.That(Restore(checkpoint).Skills, Has.No.Member(signature));
-
-                var foe = new BattleState(_enemy, _lead, true, 72, level, level, enemyStage: form);
-                Assert.That(foe.EnemySkills, Has.Member(signature));
-                Assert.That(foe.EnemySkills.Count, Is.LessThanOrEqualTo(4));
-                foe.Attack(false);
-                Assert.That(foe.LastEnemySkill, Is.SameAs(signature));
-                Assert.That(new BattleState(_enemy, _lead, true, 72, level, level, enemyStage: form - 1).EnemySkills,
-                    Has.No.Member(signature));
-                Assert.Throws<ArgumentException>(() => new BattleState(_enemy, _enemyReserve, true, 72, level, level,
-                    enemyStage: form, enemyEquipment: loadout));
+                var reserveStats = MonsterStats.For(_reserve, 90);
+                battle.ConfigurePlayerParty(new[] {
+                    new BattlePartyMember(_lead, 100, stats.MaxHp, stats, battle.Skills, stage: 3),
+                    new BattlePartyMember(_reserve, 90, reserveStats.MaxHp, reserveStats, null, stage: 2) });
             }
-            finally
-            {
-                signatures.Remove(_lead.Id);
-                byId.Remove(signature.Id);
-            }
+
+            var checkpoint = Snapshot(battle);
+            checkpoint.playerMoves[0] = new BattleMoveSnapshot { id = removed, uses = 1, maxUses = 2 };
+            checkpoint.playerMoves[1].uses = regular.MaxUses - 1;
+            if (party)
+                checkpoint.playerParty[checkpoint.activePlayerIndex].moves = checkpoint.playerMoves;
+            Assert.That(checkpoint.IsValid, Is.True);
+
+            var restored = Restore(JsonUtility.FromJson<BattleSnapshot>(JsonUtility.ToJson(checkpoint)));
+            Assert.That(BattleSkills.Find(removed), Is.Null);
+            Assert.That(restored.PlayerStage, Is.EqualTo(3));
+            Assert.That(restored.Skills, Is.EqualTo(new[] { regular, opener }));
+            Assert.That(restored.GetSkillUses(0), Is.EqualTo(regular.MaxUses - 1));
+            Assert.That(restored.GetSkillUses(1), Is.EqualTo(opener.MaxUses));
+            Assert.That(restored.TryUseSkill(0), Is.True);
+            Assert.That(restored.GetSkillUses(0), Is.EqualTo(regular.MaxUses - 2));
         }
 
         [Test] public void EarlierFormsUseTheirOwnStatsAndKeepTheirSkillsAndRandomSequenceAfterRestore()

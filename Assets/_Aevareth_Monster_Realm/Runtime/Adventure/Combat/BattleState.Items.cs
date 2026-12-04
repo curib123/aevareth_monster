@@ -451,9 +451,9 @@ namespace Aevareth.Adventure
             if(state==null||!state.IsValid)throw new ArgumentException("This battle checkpoint is invalid.");
             if(state.version==3)throw new ArgumentException("A party checkpoint requires all saved party companions.");
             MonsterStats frozen=state.version>=2?state.playerStats.Stats:stats;
-            var skills=SavedSkills(state.playerMoves,player,state.playerLevel,frozen,state.playerStage);
+            var skills=SavedSkills(state.playerMoves,player,state.playerLevel,frozen);
             var enemyStats=state.version>=2?state.enemyStats.Stats:MonsterStats.LegacyFor(enemy,state.enemyLevel,default);
-            var enemyEquipment=SavedSkills(state.enemyMoves,enemy,state.enemyLevel,enemyStats,state.enemyStage);
+            var enemyEquipment=SavedSkills(state.enemyMoves,enemy,state.enemyLevel,enemyStats);
             var battle=new BattleState(player,enemy,state.trainer,state.seed,state.playerLevel,state.enemyLevel,Math.Min(state.player.hp,frozen.MaxHp),frozen,skills,null,state.enemySkillSeed,
                 state.version>=2?(MonsterStats?)state.enemyStats.Stats:MonsterStats.LegacyFor(enemy,state.enemyLevel,default),
                 state.version>=2?(EnemyStrategy)state.strategy:EnemyStrategy.Balanced,state.difficultyTier,state.version>=2?state.captureResistance:1,state.version>=2?state.rules:new CombatRuleSnapshot{version=1},true,enemyEquipment,true,
@@ -482,8 +482,8 @@ namespace Aevareth.Adventure
                 if(id==enemy.Id)activeEnemy=enemy;
                 else if(!byId.TryGetValue(id,out activeEnemy))throw new ArgumentException("A saved trainer companion is unavailable.");
             }
-            var activeSkills=SavedSkills(active.moves,activeDefinition,active.level,active.stats.Stats,active.stage);
-            var enemySkills=SavedSkills(state.enemyMoves,activeEnemy,state.enemyLevel,state.enemyStats.Stats,state.enemyStage);
+            var activeSkills=SavedSkills(active.moves,activeDefinition,active.level,active.stats.Stats);
+            var enemySkills=SavedSkills(state.enemyMoves,activeEnemy,state.enemyLevel,state.enemyStats.Stats);
             var battle=new BattleState(activeDefinition,activeEnemy,state.trainer,state.seed,active.level,state.enemyLevel,
                 Math.Max(1,active.fighter.hp),active.stats.Stats,activeSkills,null,state.enemySkillSeed,state.enemyStats.Stats,
                 (EnemyStrategy)state.strategy,state.difficultyTier,state.captureResistance,state.rules,true,enemySkills,true,
@@ -497,7 +497,7 @@ namespace Aevareth.Adventure
                 ValidateMonster(definition,nameof(definitions));
                 int stage=definition.ResolveCompanionEvolutionStage(saved.level,saved.stage);
                 var fighter=new Fighter(definition,saved.stats.Stats,battle._rules,stage);RestoreFighter(saved.fighter,fighter);
-                var skills=SavedSkills(saved.moves,definition,saved.level,saved.stats.Stats,saved.stage);var uses=new Dictionary<string,int>(StringComparer.Ordinal);
+                var skills=SavedSkills(saved.moves,definition,saved.level,saved.stats.Stats);var uses=new Dictionary<string,int>(StringComparer.Ordinal);
                 foreach(var skill in skills)uses.Add(skill.Id,skill.MaxUses);
                 RestoreMoves(saved.moves,skills,uses);
                 battle._playerParty.Add(new PartyFighter{Definition=definition,Level=saved.level,Stage=stage,Fighter=fighter,Skills=skills,Uses=uses,
@@ -517,7 +517,7 @@ namespace Aevareth.Adventure
                     ValidateMonster(definition,nameof(definitions));
                     int stage=definition.ResolveEvolutionStage(saved.level,saved.stage);
                     var fighter=new Fighter(definition,saved.stats.Stats,battle._rules,stage);RestoreFighter(saved.fighter,fighter);
-                    var skills=SavedSkills(saved.moves,definition,saved.level,saved.stats.Stats,saved.stage);var uses=new Dictionary<string,int>(StringComparer.Ordinal);
+                    var skills=SavedSkills(saved.moves,definition,saved.level,saved.stats.Stats);var uses=new Dictionary<string,int>(StringComparer.Ordinal);
                     foreach(var skill in skills)uses.Add(skill.Id,skill.MaxUses);
                     RestoreMoves(saved.moves,skills,uses);
                     battle._enemyTeam.Add(new EnemyFighter{Definition=definition,Level=saved.level,Stage=stage,SkillSeed=saved.skillSeed,Strategy=(EnemyStrategy)saved.strategy,
@@ -531,7 +531,7 @@ namespace Aevareth.Adventure
             battle.Challenge=(EndlessChallengeKind)state.endlessChallenge;
             battle.SnapshotPlayerPhase();battle.PlanEnemyIntent();return battle;
         }
-        private static IReadOnlyList<BattleSkill> SavedSkills(BattleMoveSnapshot[] saved,MonsterDefinition monster,int level,MonsterStats stats,int stage)
+        private static IReadOnlyList<BattleSkill> SavedSkills(BattleMoveSnapshot[] saved,MonsterDefinition monster,int level,MonsterStats stats)
         {
             var skills=new List<BattleSkill>();
             int slotCount = Math.Min(4, saved.Length);
@@ -539,15 +539,13 @@ namespace Aevareth.Adventure
             {
                 if (skills.Count == slotCount) break;
                 var skill=BattleSkills.Find(BattleSkills.MigrateRetiredId(move.id));
-                // Signature moves have always been saved with their explicit form and charge cap.
-                if (SkillLearning.Eligible(skill, monster, level, stats, stage: stage) &&
-                    (!skill.IsDivineSignature || stage > 0 && move.maxUses > 0) && !skills.Contains(skill)) skills.Add(skill);
+                if(SkillLearning.Eligible(skill,monster,level,stats)&&!skills.Contains(skill))skills.Add(skill);
             }
             if (skills.Count < slotCount)
-                foreach(var skill in SkillLearning.Generate(monster,level,stats,0,stage: stage))
+                foreach(var skill in SkillLearning.Generate(monster,level,stats,0))
                 {
                     if (skills.Count == slotCount) break;
-                    if (!skill.IsDivineSignature && !skills.Contains(skill)) skills.Add(skill);
+                    if (!skills.Contains(skill)) skills.Add(skill);
                 }
             return skills.AsReadOnly();
         }

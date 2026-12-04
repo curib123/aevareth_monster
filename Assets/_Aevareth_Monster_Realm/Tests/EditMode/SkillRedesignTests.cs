@@ -36,7 +36,7 @@ namespace Aevareth.Tests.EditMode
             {
                 var skills = BattleSkills.NativeLearnset(element);
                 Assert.That(skills.Select(skill => skill.Id),
-                    Is.EquivalentTo(BattleSkills.All.Where(skill => skill.Element == element && !skill.IsDivineSignature).Select(skill => skill.Id)), element.ToString());
+                    Is.EquivalentTo(BattleSkills.All.Where(skill => skill.Element == element).Select(skill => skill.Id)), element.ToString());
                 Assert.That(BattleSkills.ForElement(element),
                     Is.EqualTo(skills.Where(skill => skill.DealsDamage).Take(4)), element.ToString());
                 if (element != MapElement.Hybrid)

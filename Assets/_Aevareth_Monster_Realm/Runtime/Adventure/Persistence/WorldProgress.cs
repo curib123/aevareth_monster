@@ -230,17 +230,27 @@ namespace Aevareth.Adventure
             }
 
             MonsterStats beforeStats = GetMonsterStats(monster);
-            int beforeStage = GetMonsterStage(monster, beforeLevel);
             MaterializeSkills(monster);
+            string[] equipped = _equippedSkills[id];
             _monsterExperience[id] = after;
             pending ??= new PendingMonsterProgression { monsterId = id, beforeExperience = before };
             pending.afterExperience = after;
             // New growth must be presented again, even when an earlier part of this receipt was already shown.
             if (presentGrowth) pending.growthPresented = false;
-            int afterStage = GetMonsterStage(monster, afterLevel);
-            foreach (BattleSkill skill in FindSkillUnlocks(monster, beforeLevel, beforeStats, beforeStage)
+            foreach (BattleSkill skill in FindSkillUnlocks(monster, beforeLevel, beforeStats)
                 .OrderBy(skill => SkillLearning.UnlockLevel(monster, skill)))
-                RecordSkillUnlock(monster, skill, afterLevel, afterStage, presentGrowth ? pending : null);
+            {
+                RecordUnlockedSkill(id, skill.Id);
+                int slot = Array.IndexOf(equipped, skill.Id);
+                if (slot < 0)
+                {
+                    // A slot is free when it is empty or holds a saved move this companion can no longer use.
+                    slot = Array.FindIndex(equipped, saved =>
+                        !SkillLearning.Eligible(BattleSkills.Find(saved), monster, afterLevel, default));
+                    if (slot >= 0) equipped[slot] = skill.Id;
+                }
+                if (presentGrowth) pending.skillUnlocks.Add(new PendingSkillUnlock { skillId = skill.Id, slot = slot });
+            }
             if (!presentGrowth) return;
             for (int level = beforeLevel + 1; level <= afterLevel; level++)
             {

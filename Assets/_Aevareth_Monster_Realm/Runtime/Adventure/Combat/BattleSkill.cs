@@ -22,7 +22,7 @@ namespace Aevareth.Adventure
         public string DisplayName { get; }
         public MapElement Element { get; }
         public int EnergyCost { get; }
-        /// <summary>Casts after a full recovery. Signatures default to two charges.</summary>
+        /// <summary>Casts per battle: 15 for Direct, 25 for Ranged and 10 otherwise, unless the skill sets its own cap.</summary>
         public int MaxUses { get; }
         public int PowerPercent { get; }
         public SkillKind Kind { get; }
@@ -39,8 +39,6 @@ namespace Aevareth.Adventure
         /// <summary>Qualifying-hit budget, independent of the move's remaining casting uses.</summary>
         public int DurationHits { get; }
         public int UnlockLevel { get; }
-        public string DivineFamilyId { get; }
-        public bool IsDivineSignature => DivineFamilyId != null;
         public string Description { get; }
         public SkillBehavior Behavior { get; }
         /// <summary>Optional modular effects resolved by the battle engine; null keeps the standard path.</summary>
@@ -54,7 +52,7 @@ namespace Aevareth.Adventure
         public string VisualProductionSpecification { get; }
         public bool HasSupportModifiers => SupportOffencePercent != 0 || SupportDefencePercent != 0 || SupportCriticalPoints != 0;
         public SkillRole Role => (SkillRole)Kind;
-        public SkillTier Tier => IsDivineSignature || UnlockLevel >= 20 ? SkillTier.Advanced :
+        public SkillTier Tier => UnlockLevel >= 20 ? SkillTier.Advanced :
             UnlockLevel >= 10 ? SkillTier.Intermediate : SkillTier.Beginner;
         internal BattleSkill(string id, string displayName, MapElement element, int energyCost, int powerPercent,
             SkillKind kind = SkillKind.Ranged, StatusKind status = StatusKind.None, int durationTurns = 0,
@@ -62,12 +60,9 @@ namespace Aevareth.Adventure
             int durationHits = 0, int maxUses = 0,
             SkillEffects effects = null, int supportOffencePercent = 0, int supportDefencePercent = 0,
             int supportCriticalPoints = 0, int shieldHpPercent = 0, int applicationChancePercent = 100,
-            SkillReadiness readiness = SkillReadiness.ProductionReady, string visualProductionSpecification = null,
-            string divineFamilyId = null)
+            SkillReadiness readiness = SkillReadiness.ProductionReady, string visualProductionSpecification = null)
         {
             if (maxUses < 0 || maxUses > 99) throw new ArgumentOutOfRangeException(nameof(maxUses));
-            if (divineFamilyId != null && (string.IsNullOrWhiteSpace(divineFamilyId) || divineFamilyId.Trim() != divineFamilyId))
-                throw new ArgumentException("Specify the exact Divine family ID for a signature skill.", nameof(divineFamilyId));
             if (Math.Abs(supportOffencePercent) > 60 || Math.Abs(supportDefencePercent) > 60 ||
                 Math.Abs(supportCriticalPoints) > 30 || shieldHpPercent < 0 || shieldHpPercent > 50 ||
                 applicationChancePercent < 1 || applicationChancePercent > 100)
@@ -95,8 +90,7 @@ namespace Aevareth.Adventure
             if (durationHits < 0 || durationHits > 100 || (durationHits > 0 && kind != SkillKind.Buff && kind != SkillKind.Shield && kind != SkillKind.Debuff))
                 throw new ArgumentOutOfRangeException(nameof(durationHits));
             Id = id;
-            DivineFamilyId = divineFamilyId;
-            MaxUses = maxUses > 0 ? maxUses : IsDivineSignature ? 2 : kind == SkillKind.Direct ? 15 : kind == SkillKind.Ranged ? 25 : 10;
+            MaxUses = maxUses > 0 ? maxUses : kind == SkillKind.Direct ? 15 : kind == SkillKind.Ranged ? 25 : 10;
             DisplayName = displayName;
             Element = element;
             // Keep the old constructor readable; casts spend uses only.
@@ -162,8 +156,6 @@ namespace Aevareth.Adventure
             new Dictionary<MapElement,IReadOnlyList<BattleSkill>>();
         private static readonly Dictionary<MapElement,IReadOnlyList<BattleSkill>> Initial =
             new Dictionary<MapElement,IReadOnlyList<BattleSkill>>();
-        private static readonly Dictionary<string, BattleSkill> DivineSignatures =
-            new Dictionary<string, BattleSkill>(StringComparer.Ordinal);
         public static IReadOnlyList<BattleSkill> All { get; }
 
         static BattleSkills()
@@ -199,14 +191,10 @@ namespace Aevareth.Adventure
             // validated their saved presentation and added them to the roster (BattleSkillPipeline.Roster.cs).
             active=active.Concat(BattleSkillPipeline.PromotedSkills()).Concat(MissingSupportSkills()).ToArray();
             All=Array.AsReadOnly(active);
-            foreach (var skill in active)
-            {
-                ById.Add(skill.Id, skill);
-                if (skill.IsDivineSignature) DivineSignatures.Add(skill.DivineFamilyId, skill);
-            }
+            foreach(var skill in active)ById.Add(skill.Id,skill);
             foreach(MapElement element in Elements.All)
             {
-                var own = active.Where(s => s.Element == element && !s.IsDivineSignature).OrderBy(s => s.UnlockLevel).ToArray();
+                var own = active.Where(s => s.Element == element).OrderBy(s => s.UnlockLevel).ToArray();
                 Native.Add(element, Array.AsReadOnly(own));
                 Initial.Add(element, Array.AsReadOnly(own.Where(s => s.DealsDamage).Take(4).ToArray()));
             }
@@ -216,6 +204,7 @@ namespace Aevareth.Adventure
         // Verdant Surge and the Ultimate tier were removed; its slot falls back to Seed Lance,
         // another retained Grass ranged move.
         public static string MigrateRetiredId(string id) =>
+            id == RemovedCrownwakeRoarId ? string.Empty :
             id == "grass-grove-focus" ? "grass-grovebark-bulwark" :
             id == "grass-monolith-ward" ? "grass-root-aegis" :
             id == "water-brine-veil" ? "water-waterlogged-drag" :
@@ -227,8 +216,6 @@ namespace Aevareth.Adventure
         {
             return id != null && ById.TryGetValue(id, out var skill) ? skill : null;
         }
-        public static BattleSkill DivineSignatureFor(string familyId) =>
-            familyId != null && DivineSignatures.TryGetValue(familyId, out var skill) ? skill : null;
         public static IReadOnlyList<BattleSkill> NativeLearnset(MapElement element) =>
             Native.TryGetValue(element,out var skills)?skills:
             throw new ArgumentOutOfRangeException(nameof(element));

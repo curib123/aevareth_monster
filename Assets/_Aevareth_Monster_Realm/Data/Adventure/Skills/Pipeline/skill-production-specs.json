@@ -6080,61 +6080,6 @@
    "artSource": "tools/artwork/sources/partition-field"
   },
   {
-   "productionId": "light-crownwake-roar",
-   "prototypeId": "proto-light-crownwake-roar",
-   "name": "Crownwake Roar",
-   "element": "Light",
-   "category": "Ranged",
-   "motion": "crownwake",
-   "duration": 2.05,
-   "preparation": 0.06,
-   "release": 0.3,
-   "contact": 0.6,
-   "recovery": 0.82,
-   "hits": 1,
-   "delivery": "Area",
-   "tracks": [
-    "Mane crest gathers",
-    "Aurora roar travels",
-    "Crown breach opens",
-    "Mane threads settle"
-   ],
-   "phases": [
-    "charge",
-    "release",
-    "impact",
-    "block",
-    "recovery"
-   ],
-   "persistent": false,
-   "conditionIndicator": false,
-   "accent": [
-    0.25,
-    0.83,
-    0.72
-   ],
-   "edge": [
-    0.2,
-    0.08,
-    0.35,
-    0.59
-   ],
-   "core": [
-    1,
-    0.86,
-    0.5,
-    0.75
-   ],
-   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/CrownwakeRoar/crownwake-roar-atlas.png",
-   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_light-crownwake-roar.png",
-   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_light-crownwake-roar-small.png",
-   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-crownwake-roar-",
-   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/light-crownwake-roar.prefab",
-   "artSource": "tools/artwork/sources/crownwake-roar",
-   "divineFamilyId": "divine-starroar",
-   "material": "crownwake"
-  },
-  {
    "productionId": "wood-briar-tangle",
    "prototypeId": "proto-wood-briar-tangle",
    "name": "Briar Tangle",

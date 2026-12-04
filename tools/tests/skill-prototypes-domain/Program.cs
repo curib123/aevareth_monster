@@ -18,7 +18,7 @@ internal static class Program
         var prepared = catalog.Where(p => p.Record.wave == 4).ToArray();
         string[] expected = { "proto-metal-seam-wedge", "proto-crystal-facet-alignment", "proto-wood-sapwood-mend",
             "proto-glass-razor-refract", "proto-hybrid-graft-draw", "proto-tech-pulse-jammer" };
-        Check(catalog.Count == 124 && catalog.Count(p => p.Record.wave < 4) == 94 && catalog.Count(p => p.Record.wave == 5) == 15,
+        Check(catalog.Count == 123 && catalog.Count(p => p.Record.wave < 4) == 94 && catalog.Count(p => p.Record.wave == 5) == 15,
             "the original records plus eight new regular roles");
         Check(catalog.Count(p => p.Record.wave == 1) == 75 && catalog.Count(p => p.Record.wave == 3) == 18, "existing wave sizes preserved");
         Check(prepared.Select(p => p.Skill.Id).SequenceEqual(expected), "exact six-element preparation scope");
@@ -27,16 +27,12 @@ internal static class Program
         var newPrototypes = catalog.Where(p => p.Record.wave == 7 || p.Record.wave is 4 or 5 && starterElements.Contains(p.Skill.Element)).ToArray();
         var newProductionIds = newPrototypes.Select(p => BattleSkillPipeline.All.Single(skill =>
             BattleSkillPipeline.PrototypeIdOf(skill.Id) == p.Record.id).Id).ToArray();
-        Check(newProductionIds.Length == 28 && BattleSkillPipeline.All.Count(s => !s.IsDivineSignature) == 121 &&
-            BattleSkills.All.Count(s => !s.IsDivineSignature && !newProductionIds.Contains(s.Id)) == 107,
+        Check(newProductionIds.Length == 28 && BattleSkillPipeline.All.Count == 121 &&
+            BattleSkills.All.Count(s => !newProductionIds.Contains(s.Id)) == 107,
             "the regular catalog and production boundary remain intact");
         foreach (var element in starterElements)
             Check(newPrototypes.Where(p => p.Skill.Element == element).Select(p => p.Skill.Kind).OrderBy(k => k)
                 .SequenceEqual(Enum.GetValues<SkillKind>().OrderBy(k => k)), element + " has all five roles");
-        var crownwake = catalog.Single(p => p.Skill.IsDivineSignature).Skill;
-        Check(crownwake.DivineFamilyId == "divine-starroar" && crownwake.MaxUses == 2 &&
-            crownwake.Effects.ShieldPiercePercent == 25 && crownwake.Effects.LifestealPercent == 25,
-            "Crownwake Roar has exact family ownership, two uses, shield bypass and damage-based healing");
         Check(catalog.Select(p => p.Record.animation).Distinct().Count() == catalog.Count, "all original animation designs stay distinct");
 
         foreach (var prototype in prepared)

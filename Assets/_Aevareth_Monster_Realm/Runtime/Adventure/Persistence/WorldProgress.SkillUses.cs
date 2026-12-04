@@ -15,8 +15,8 @@ namespace Aevareth.Adventure
         private readonly Dictionary<string,SkillUseRecord> _skillUses = new Dictionary<string,SkillUseRecord>(StringComparer.Ordinal);
         private void InitializeSkillUses(IEnumerable<SkillUseRecord> records)
         { if(records!=null) foreach(var r in records)
-            { string current=RestoreSavedSkillId(r.MonsterId,r.SkillId);
-              if(current.Length==0)continue;
+            { string current=BattleSkills.MigrateRetiredId(r.SkillId);
+              if(string.IsNullOrEmpty(current))continue;
               string key=NodeKey(r.MonsterId,current);
               int spent=_skillUses.TryGetValue(key,out var previous)?Math.Max(previous.Spent,r.Spent):r.Spent;
               _skillUses[key]=new SkillUseRecord(r.MonsterId,current,spent); } }

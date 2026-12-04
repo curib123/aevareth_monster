@@ -2,6 +2,8 @@ namespace Aevareth.Adventure
 {
     public static partial class BattleSkills
     {
+        internal const string RemovedCrownwakeRoarId = "light-crownwake-roar";
+
         // Pre-arsenal checkpoints stored remaining uses only. Preserve spent casts when caps shrink or IDs merge.
         internal static int MaximumUsesBeforeArsenal(string id)
         {

@@ -129,16 +129,13 @@ namespace Aevareth.Editor
         internal static int AssignToMonsters(string id)
         {
             int assigned = 0;
-            var skill = BattleSkills.Find(id);
             foreach (string guid in AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "Data/Adventure/Monsters" }))
             {
                 var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid));
-                if (monster == null) continue;
-                bool authored = monster.SkillProgression.Contains(id);
-                if (authored && (skill == null || skill.IsDivineSignature))
-                    throw new InvalidOperationException(monster.Id + " has an invalid regular assignment: " + id);
-                if (authored || (skill?.IsDivineSignature == true && SkillLearning.UnlockLevel(monster, skill) > 0))
-                    assigned++;
+                if (monster == null || !monster.SkillProgression.Contains(id)) continue;
+                if (!BattleSkills.IsAvailable(id))
+                    throw new InvalidOperationException(monster.Id + " has an unavailable assignment: " + id);
+                assigned++;
             }
             return assigned;
         }

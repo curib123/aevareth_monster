@@ -26,10 +26,11 @@ namespace Aevareth.Tests.EditMode
         {
             Assert.That(BattleSkills.All.Select(skill => skill.Id),
                 Is.EqualTo(HandAuthored.Concat(BattleSkillPipeline.Promoted)));
+            Assert.That(BattleSkills.All, Has.Count.EqualTo(135));
             Assert.That(BattleSkills.All.All(skill => skill.EnergyCost == 0 && skill.MaxUses > 0), Is.True);
             foreach (MapElement element in Elements.All)
             {
-                var own = BattleSkills.All.Where(skill => skill.Element == element && !skill.IsDivineSignature).OrderBy(skill => skill.UnlockLevel).ToArray();
+                var own = BattleSkills.All.Where(skill => skill.Element == element).OrderBy(skill => skill.UnlockLevel).ToArray();
                 Assert.That(BattleSkills.NativeLearnset(element), Is.EqualTo(own), element.ToString());
                 Assert.That(BattleSkills.ForElement(element), Is.EqualTo(own.Where(skill => skill.DealsDamage).Take(4)), element.ToString());
             }
@@ -92,7 +93,7 @@ namespace Aevareth.Tests.EditMode
         public void CurrentMonsterProgressionsUseActiveSkillsAndWaterStartsWithPressureNeedle()
         {
             var files = Directory.GetFiles(Root + "Data/Adventure/Monsters", "*.asset");
-            var active = BattleSkills.All.Where(skill => !skill.IsDivineSignature).Select(skill => skill.Id).ToArray();
+            var active = BattleSkills.All.Select(skill => skill.Id).ToArray();
             foreach (string path in files)
             {
                 var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(path);

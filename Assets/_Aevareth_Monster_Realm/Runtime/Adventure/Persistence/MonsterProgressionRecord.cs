@@ -33,8 +33,7 @@ namespace Aevareth.Adventure
         public static MonsterProgressionRecord Create(MonsterDefinition monster, WorldProgress before, WorldProgress after)
         {
             if (before == null || after == null) throw new ArgumentNullException(nameof(before));
-            var skills = after.FindSkillUnlocks(monster, before.GetMonsterLevel(monster.Id), before.GetMonsterStats(monster),
-                before.GetMonsterStage(monster));
+            var skills = after.FindSkillUnlocks(monster, before.GetMonsterLevel(monster.Id), before.GetMonsterStats(monster));
             return new MonsterProgressionRecord(monster, before.GetMonsterExperience(monster.Id),
                 after.GetMonsterExperience(monster.Id), after.GetAllocation(monster.Id), skills, progress: after);
         }
@@ -43,12 +42,10 @@ namespace Aevareth.Adventure
             PendingMonsterProgression pending)
         {
             var skills = new List<BattleSkill>();
-            int level = progress.GetMonsterLevel(monster.Id);
-            int stage = progress.GetMonsterStage(monster, level);
             foreach (var unlock in pending.skillUnlocks)
             {
                 BattleSkill skill = BattleSkills.Find(unlock.skillId);
-                if (SkillLearning.Eligible(skill, monster, level, default, stage: stage)) skills.Add(skill);
+                if (SkillLearning.UnlockLevel(monster, skill) > 0) skills.Add(skill);
             }
             return new MonsterProgressionRecord(monster, pending.beforeExperience, pending.afterExperience,
                 progress.GetAllocation(monster.Id), skills, pending.evolutionStages, progress)
@@ -65,21 +62,18 @@ namespace Aevareth.Adventure
         {
             int beforeLevel = MonsterGrowth.LevelFromExperience(pending.beforeExperience);
             int afterLevel = MonsterGrowth.LevelFromExperience(pending.afterExperience);
-            bool capped = pending.IsCappedProgression(MonsterGrowth.MaxExperience);
             bool changed = false;
             for (int i = pending.skillUnlocks.Count - 1; i >= 0; i--)
             {
                 BattleSkill skill = BattleSkills.Find(pending.skillUnlocks[i].skillId);
-                bool newlyEligible = skill?.IsDivineSignature == true
-                    ? capped || !SkillLearning.Eligible(skill, monster, beforeLevel, default, stage: StageForLevel(beforeLevel))
-                    : SkillLearning.UnlockLevel(monster, skill) > beforeLevel;
-                if (newlyEligible && SkillLearning.Eligible(skill, monster, afterLevel, default, stage: StageForLevel(afterLevel))) continue;
+                if (SkillLearning.UnlockLevel(monster, skill) > beforeLevel &&
+                    SkillLearning.Eligible(skill, monster, afterLevel, default)) continue;
                 pending.skillUnlocks.RemoveAt(i);
                 changed = true;
             }
             changed |= pending.evolutionStages.RemoveAll(stage =>
             {
-                if (capped)
+                if (pending.IsCappedEvolution(MonsterGrowth.MaxExperience))
                     return monster.LockedEvolutionStage > 0 || !monster.HasEvolutionStage(stage) || StageForLevel(afterLevel) != stage;
                 if (NeedsLegacyEvolutionHistory(monster, progress, stage, beforeLevel, afterLevel)) return false;
                 for (int level = beforeLevel + 1; level <= afterLevel; level++)
@@ -153,7 +147,7 @@ namespace Aevareth.Adventure
                 MonsterStats stats = MonsterStats.For(monster, level, allocation, stage);
                 MonsterStats beforeStats = MonsterStats.For(monster, level - 1, allocation, beforeStage);
                 foreach (BattleSkill skill in skills)
-                    if (!notified.Contains(skill.Id) && SkillLearning.Eligible(skill, monster, level, stats, stage: stage))
+                    if (!notified.Contains(skill.Id) && SkillLearning.Eligible(skill, monster, level, stats))
                     { unlocked.Add(skill); notified.Add(skill.Id); }
                 int points = MonsterGrowth.PointBudget(level, forms) - MonsterGrowth.PointBudget(level - 1, forms);
                 levels.Add(new ProgressionLevelStep(level - 1, level, beforeStats,
@@ -191,9 +185,8 @@ namespace Aevareth.Adventure
         public bool growthPresented;
         public bool IsEmpty => evolutionStages.Count == 0 && skillUnlocks.Count == 0;
 
-        internal bool IsCappedProgression(int maximumExperience) => beforeExperience == maximumExperience &&
-            afterExperience == maximumExperience && growthPresented && evolutionStages != null && skillUnlocks != null &&
-            (evolutionStages.Count == 1 || evolutionStages.Count == 0 && skillUnlocks.Count > 0);
+        internal bool IsCappedEvolution(int maximumExperience) => beforeExperience == maximumExperience &&
+            afterExperience == maximumExperience && growthPresented && evolutionStages?.Count == 1 && skillUnlocks?.Count == 0;
 
         public PendingMonsterProgression Copy() => new PendingMonsterProgression
         {

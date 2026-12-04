@@ -28,8 +28,8 @@ namespace Aevareth.Adventure
                 foreach (var record in learned)
                     foreach (string id in record.Value)
                     {
-                        string skillId = RestoreSavedSkillId(record.Key, id);
-                        if (skillId.Length > 0) RecordUnlockedSkill(record.Key, skillId);
+                        string current = BattleSkills.MigrateRetiredId(id);
+                        if (!string.IsNullOrEmpty(current)) RecordUnlockedSkill(record.Key, current);
                     }
             if (equipped != null)
                 foreach (var record in equipped)
@@ -38,19 +38,12 @@ namespace Aevareth.Adventure
                     var used = new HashSet<string>(StringComparer.Ordinal);
                     for (int i = 0; i < slots.Length; i++)
                     {
-                        slots[i] = RestoreSavedSkillId(record.Key, slots[i]);
+                        slots[i] = BattleSkills.MigrateRetiredId(slots[i]) ?? slots[i] ?? string.Empty;
                         if (!used.Add(slots[i])) slots[i] = string.Empty;
                     }
                     _equippedSkills.Add(record.Key, slots);
                 }
             if (fixedSlots != null) _fixedSkillSlots.UnionWith(fixedSlots);
-        }
-
-        private static string RestoreSavedSkillId(string monsterId, string skillId)
-        {
-            string id = BattleSkills.MigrateRetiredId(skillId) ?? skillId ?? string.Empty;
-            var skill = BattleSkills.Find(id);
-            return skill?.IsDivineSignature == true && skill.DivineFamilyId != monsterId ? string.Empty : id;
         }
 
         public StatAllocation GetAllocation(string monsterId) => !string.IsNullOrEmpty(monsterId) &&
@@ -77,37 +70,20 @@ namespace Aevareth.Adventure
             if (monster == null) return Array.Empty<string>();
             var skills = new List<string>();
             int level = GetMonsterLevel(monster.Id);
-            int stage = GetMonsterStage(monster, level);
             MonsterStats stats = GetMonsterStats(monster);
             foreach (BattleSkill skill in SkillLearning.Progression(monster))
-                if (SkillLearning.Eligible(skill, monster, level, stats, stage: stage)) skills.Add(skill.Id);
+                if (SkillLearning.Eligible(skill, monster, level, stats)) skills.Add(skill.Id);
             return skills.AsReadOnly();
         }
 
-        internal List<BattleSkill> FindSkillUnlocks(MonsterDefinition monster, int beforeLevel, MonsterStats beforeStats, int beforeStage)
+        internal List<BattleSkill> FindSkillUnlocks(MonsterDefinition monster, int beforeLevel, MonsterStats beforeStats)
         {
             var skills = new List<BattleSkill>();
             int level = GetMonsterLevel(monster.Id);
             MonsterStats stats = GetMonsterStats(monster);
-            foreach (var skill in SkillLearning.Generate(monster, level, stats, 0, stage: GetMonsterStage(monster, level)))
-                if (!SkillLearning.Eligible(skill, monster, beforeLevel, beforeStats, stage: beforeStage)) skills.Add(skill);
+            foreach (var skill in SkillLearning.Generate(monster, level, stats, 0))
+                if (!SkillLearning.Eligible(skill, monster, beforeLevel, beforeStats)) skills.Add(skill);
             return skills;
-        }
-
-        private void RecordSkillUnlock(MonsterDefinition monster, BattleSkill skill, int level, int stage,
-            PendingMonsterProgression pending)
-        {
-            RecordUnlockedSkill(monster.Id, skill.Id);
-            var equipped = _equippedSkills[monster.Id];
-            int slot = Array.IndexOf(equipped, skill.Id);
-            if (slot < 0)
-            {
-                // Only empty slots or moves this companion can no longer use can be filled automatically.
-                slot = Array.FindIndex(equipped, saved =>
-                    !SkillLearning.Eligible(BattleSkills.Find(saved), monster, level, default, stage: stage));
-                if (slot >= 0) equipped[slot] = skill.Id;
-            }
-            pending?.skillUnlocks.Add(new PendingSkillUnlock { skillId = skill.Id, slot = slot });
         }
 
         /// <summary>Legacy gaps receive their original fallbacks until their first fixed loadout is saved.</summary>
@@ -127,16 +103,15 @@ namespace Aevareth.Adventure
             var moves = new BattleSkill[4];
             var used = new HashSet<string>(StringComparer.Ordinal);
             int level = GetMonsterLevel(monster.Id);
-            int stage = GetMonsterStage(monster, level);
             MonsterStats stats = GetMonsterStats(monster);
             if (saved != null)
                 for (int i = 0; i < moves.Length && i < saved.Length; i++)
                 {
                     BattleSkill skill = BattleSkills.Find(saved[i]);
-                    if (SkillLearning.Eligible(skill, monster, level, stats, stage: stage) && used.Add(skill.Id)) moves[i] = skill;
+                    if (SkillLearning.Eligible(skill, monster, level, stats) && used.Add(skill.Id)) moves[i] = skill;
                 }
             if (fillGaps)
-                foreach (BattleSkill skill in SkillLearning.Generate(monster, level, stats, 0, stage: stage))
+                foreach (BattleSkill skill in SkillLearning.Generate(monster, level, stats, 0))
                 {
                     int slot = Array.IndexOf(moves, null);
                     if (slot < 0) break;

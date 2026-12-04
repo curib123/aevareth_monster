@@ -7,18 +7,16 @@ namespace Aevareth.Adventure
     public static class EnemyLoadouts
     {
         public static IReadOnlyList<BattleSkill> For(MonsterDefinition monster, int level, MonsterStats stats, int seed,
-            EnemyStrategy strategy, int difficultyTier = 0, int stage = 0)
+            EnemyStrategy strategy, int difficultyTier = 0)
         {
-            var known = SkillLearning.Generate(monster, level, stats, seed, stage: stage);
+            var known = SkillLearning.Generate(monster, level, stats, seed);
             var slots = new List<BattleSkill>(4);
             int UnlockLevel(BattleSkill skill) => SkillLearning.UnlockLevel(monster, skill);
             void Add(BattleSkill skill)
             {
                 if (skill != null && slots.Count < 4 && !slots.Contains(skill)) slots.Add(skill);
             }
-            var signature = known.FirstOrDefault(s => s.IsDivineSignature);
-            Add(signature);
-            Add(known.Where(s => s.Type == SkillType.Attack && s != signature).OrderByDescending(UnlockLevel).FirstOrDefault());
+            Add(known.Where(s => s.Type == SkillType.Attack).OrderByDescending(UnlockLevel).FirstOrDefault());
             if (difficultyTier >= 3 && (strategy == EnemyStrategy.Controller || strategy == EnemyStrategy.Adaptive))
             {
                 foreach (var payoff in known.Where(s => s.Effects != null).OrderByDescending(s => s.PowerPercent))

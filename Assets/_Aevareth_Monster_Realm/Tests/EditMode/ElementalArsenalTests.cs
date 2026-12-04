@@ -25,7 +25,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void ProductionArsenalsHaveTheirAuthoredSupportRoles()
         {
             var roles = new[] { SkillKind.Buff, SkillKind.Debuff, SkillKind.Shield };
-            var support = BattleSkills.All.Where(s => !s.IsDivineSignature && s.Type != SkillType.Attack).ToArray();
+            var support = BattleSkills.All.Where(s => s.Type != SkillType.Attack).ToArray();
             Assert.That(support, Has.Length.EqualTo((Elements.All.Count - 1) * roles.Length));
             foreach (var element in Elements.All)
             {

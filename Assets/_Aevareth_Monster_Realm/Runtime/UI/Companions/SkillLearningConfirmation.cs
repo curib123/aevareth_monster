@@ -15,10 +15,6 @@ namespace Aevareth.UI
         internal const string ItemName = "Skill Memory Tome";
         public bool IsOpen => gameObject.activeInHierarchy;
 
-        internal static string UnlockRequirement(MonsterDefinition monster, BattleSkill skill, bool capitalized = false) =>
-            (capitalized ? "Level " : "level ") + SkillLearning.UnlockLevel(monster, skill) + (skill.IsDivineSignature
-            ? " \u00b7 Stage " + GameBalance.Current.DivineSignatureMinimumStage : string.Empty);
-
         public void Show(BattleSkill skill, BattleSkill previous, int slot, int items, Action confirmed, Action canceled)
         {
             _title.text = previous == null ? "Learn skill" : "Replace skill";

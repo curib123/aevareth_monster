@@ -124,12 +124,6 @@ def _material(kind, seed, blocked=False):
         body = _norm(pane) * .45 + _norm(foley.knock(n, 0, seed + 3, f=450, decay=.016)) * .28
         flecks = foley.crumple(n, 210, seed + 2, lo=1900, hi=4500, bands=3, grain=.0013)
         tail = _norm(flecks) * dsp.expdecay(n, .028) * .09
-    elif kind == 'crownwake':
-        attack = _noise(.24, seed, 500, 3300, .013) * .64
-        growl = foley.creak(n, np.linspace(109, 63, n), seed + 1, formants=(275, 610, 1250), q=2.7,
-                            roughness=.18, gain_env=dsp.ad(n, .006, .055))
-        body = _body(n, seed + 3, 120, .045) * .48 + _norm(growl) * .31
-        tail = _noise(.24, seed + 2, 750, 2900, .037) * .15
     else:
         raise ValueError('No crisp material for ' + kind)
     if blocked:
@@ -163,8 +157,7 @@ def score(skill_id, kind, seed, arrangement, s=None):
                        'seed': (480, 2600), 'water': (1100, 4400), 'dash': (800, 3500), 'bolt': (450, 2300),
                        'air': (600, 4100), 'claw': (180, 1700), 'raven': (450, 2900), 'psychic': (350, 2100),
                        'fire': (300, 2200), 'ice': (900, 4200), 'light': (800, 3600), 'poison': (400, 2500),
-                       'terra': (180, 1500), 'dragonic': (450, 2800), 'mythic': (650, 3100), 'glass': (1150, 4400),
-                       'crownwake': (260, 1700)}
+                       'terra': (180, 1500), 'dragonic': (450, 2800), 'mythic': (650, 3100), 'glass': (1150, 4400)}
             lo, hi = spectra[kind]
             wind = foley.whoosh(n, .015, cue.length * (.88 if charge else .66), cue.length,
                                seed + 10, f_lo=lo, f_hi=hi, q=.6,
@@ -190,8 +183,7 @@ def score(skill_id, kind, seed, arrangement, s=None):
                             'seed': (400, 3100), 'water': (450, 4500), 'dash': (500, 4100), 'bolt': (180, 2700),
                             'air': (400, 3600), 'claw': (300, 3000), 'raven': (900, 4100), 'psychic': (380, 3300),
                             'fire': (220, 3000), 'ice': (600, 4400), 'light': (500, 3800), 'poison': (350, 3200),
-                            'terra': (220, 2500), 'dragonic': (450, 3200), 'mythic': (650, 3400), 'glass': (850, 3600),
-                            'crownwake': (260, 2200)}
+                            'terra': (220, 2500), 'dragonic': (450, 3200), 'mythic': (650, 3400), 'glass': (850, 3600)}
                 lo, hi = midrange[kind]
                 # A wet slap needs a longer pressure body beneath its fine droplets.
                 body += _noise(.24, event_seed + 1000, lo, hi, .075 if kind == 'water' else .038, .0015) * .8
@@ -207,10 +199,6 @@ def score(skill_id, kind, seed, arrangement, s=None):
                 body *= .35; tail *= .5
                 envelope = dsp.expdecay(len(attack), min(.025, max(.006, (cue.length - at) * .18)))
                 attack *= envelope; body *= envelope; tail *= envelope
-                if kind == 'crownwake':
-                    strings = foley.wood(len(body), 0, 392, event_seed + 5, decay=.035, strike=.18)
-                    strings += foley.wood(len(body), .065, 523, event_seed + 6, decay=.035, strike=.16)
-                    body += dsp.lp(_norm(strings), 2600) * .24
             gain = .45 if charge else .32 if recovery else .75 if phase == 'release' else 1
             if any(word in name for word in ('chip', 'husk', 'boom ring', 'rings collapse')):
                 gain *= .45

@@ -27,7 +27,7 @@ namespace Aevareth.Editor
         public static string[] For(MonsterDefinition monster)
         {
             if(monster==null)throw new ArgumentNullException(nameof(monster));
-            var ids=BattleSkills.All.Where(skill=>!skill.IsDivineSignature).Select(skill=>skill.Id).ToArray();
+            var ids=BattleSkills.All.Select(skill=>skill.Id).ToArray();
             if(monster.Element==MapElement.Water)
             {
                 string water=ids[7];
@@ -72,7 +72,7 @@ namespace Aevareth.Editor
             if (ids.Any(id => !NativeStarterIds.Contains(id)))
                 throw new InvalidOperationException("Select only reviewed native starter ids in AEVARETH_NATIVE_STARTER_SKILLS.");
             var skills = ids.Select(BattleSkills.Find).ToArray();
-            if (skills.Any(skill => skill == null || skill.IsDivineSignature || skill.Readiness == SkillReadiness.ReadyForVisualProduction))
+            if (skills.Any(skill => skill == null || skill.Readiness == SkillReadiness.ReadyForVisualProduction))
                 throw new InvalidOperationException("Publish the selected native starters before assigning them.");
 
             var families = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { MonsterDirectory })
@@ -104,14 +104,14 @@ namespace Aevareth.Editor
         {
             if (family == null) throw new ArgumentNullException(nameof(family));
             if (additions == null) throw new ArgumentNullException(nameof(additions));
-            if (additions.Any(skill => skill == null || skill.IsDivineSignature || skill.Element != family.Element ||
+            if (additions.Any(skill => skill == null || skill.Element != family.Element ||
                 BattleSkills.Find(skill.Id) != skill))
                 throw new ArgumentException("Only a published regular skill of the family's element can be added.", nameof(additions));
             var ids = family.SkillProgression ?? Array.Empty<string>();
             var levels = family.SkillUnlockLevels is { Length: > 0 } ? family.SkillUnlockLevels :
                 Enumerable.Range(0, ids.Length).Select(index => index == 0 ? 1 : index * 5).ToArray();
             if (ids.Length != levels.Length || ids.Distinct(StringComparer.Ordinal).Count() != ids.Length ||
-                ids.Any(id => BattleSkills.Find(id) is not { IsDivineSignature: false }) ||
+                ids.Any(id => BattleSkills.Find(id) == null) ||
                 (levels.Length > 0 && levels[0] != 1) || !levels.SequenceEqual(levels.OrderBy(level => level)) ||
                 levels.Distinct().Count() != levels.Length ||
                 levels.Any(level => level < 1 || level > MonsterGrowth.MaxLevel || (level != 1 && level % 5 != 0)))
@@ -119,8 +119,7 @@ namespace Aevareth.Editor
 
             var missing = additions.Where(skill => !ids.Contains(skill.Id)).Distinct()
                 .OrderBy(skill => skill.UnlockLevel).ThenBy(skill => skill.Id, StringComparer.Ordinal).ToArray();
-            int signatureSlots = family.Kind == MonsterKind.Divine ? 1 : 0;
-            if (ids.Length + missing.Length > SkillLearning.MaximumAutomaticSkills - signatureSlots)
+            if (ids.Length + missing.Length > SkillLearning.MaximumAutomaticSkills)
                 throw new InvalidOperationException(family.Id + " has too few free skill milestones.");
 
             var progression = new SortedDictionary<int, string>();

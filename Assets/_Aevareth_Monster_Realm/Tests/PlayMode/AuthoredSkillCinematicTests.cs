@@ -520,27 +520,12 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest] public IEnumerator ReducedMotionAndFlashPreserveQuietIdentityAndExactImpactWithoutPoseOrTintChanges()
-            => QuietCastPreservesIdentityAndExactImpact(_skill);
-
-#if UNITY_EDITOR
-        [UnityTest] public IEnumerator CrownwakeRoarRespectsReducedMotionAndFlash()
-        {
-            const string id = "light-crownwake-roar";
-            var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(
-                "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/" + id + ".prefab");
-            Assert.That(prefab, Is.Not.Null);
-            _catalog.Configure(new[] { prefab });
-            yield return QuietCastPreservesIdentityAndExactImpact(BattleSkills.Find(id));
-        }
-#endif
-
-        private IEnumerator QuietCastPreservesIdentityAndExactImpact(BattleSkill skill)
         {
             string key = AevarethUiPreferences.ReducedFlashKey;
             bool hadPreference = PlayerPrefs.HasKey(key); int preference = PlayerPrefs.GetInt(key);
             PlayerPrefs.SetInt(key, 1); _player.ReducedMotion = true;
             Vector2 casterHome = _caster.rectTransform.anchoredPosition, targetHome = _target.rectTransform.anchoredPosition;
-            var cast = _player.PlaySkill(skill, _caster, _target, null, false, 12, true);
+            var cast = _player.PlaySkill(_skill, _caster, _target, null, false, 12, true);
             bool readable = false, impact = false;
             try
             {
@@ -859,20 +844,15 @@ namespace Aevareth.Tests.PlayMode
         }
 
 #if UNITY_EDITOR
-        [UnityTest] public IEnumerator RazorRefractCandidateCommitsOnceAndRestoresBothDirections()
-            => RangedCastCommitsOnceAndRestoresBothDirections("glass-razor-refract");
-
-        [UnityTest] public IEnumerator CrownwakeRoarCommitsOnceAndRestoresBothDirections()
-            => RangedCastCommitsOnceAndRestoresBothDirections("light-crownwake-roar");
-
-        private IEnumerator RangedCastCommitsOnceAndRestoresBothDirections(string id)
+        [UnityTest] public IEnumerator RazorRefractCommitsOnceAndRestoresBothDirections()
         {
+            const string id = "glass-razor-refract";
             var skill = BattleSkillPipeline.Find(id);
             var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(
                 "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/" + id + ".prefab");
             Assert.That(prefab, Is.Not.Null);
             _catalog.Configure(new[] { prefab });
-            _player.Configure(_catalog, _arena, Rect("Candidate effects", _arena), false);
+            _player.Configure(_catalog, _arena, Rect("Razor Refract effects", _arena), false);
             foreach (bool enemyCaster in new[] { false, true })
             {
                 var caster = enemyCaster ? _target : _caster;

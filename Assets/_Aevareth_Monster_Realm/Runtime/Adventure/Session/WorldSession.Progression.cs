@@ -124,6 +124,7 @@ namespace Aevareth.Adventure
             if (data.version < 15 || data.pendingProgression == null) yield break;
             foreach (var record in data.pendingProgression)
             {
+                record.skillUnlocks.RemoveAll(unlock => unlock.skillId == BattleSkills.RemovedCrownwakeRoarId);
                 if (legacyExperience)
                 {
                     record.beforeExperience = MonsterGrowth.MigrateLegacyExperience(record.beforeExperience);
@@ -136,7 +137,7 @@ namespace Aevareth.Adventure
                 {
                     record.beforeExperience = MonsterGrowth.MigrateExperience(record.beforeExperience, sourceCurve, GameBalance.Current.ExperienceCurve);
                     record.afterExperience = MonsterGrowth.MigrateExperience(record.afterExperience, sourceCurve, GameBalance.Current.ExperienceCurve);
-                    if (record.beforeExperience == record.afterExperience && !record.IsCappedProgression(MonsterGrowth.MaxExperience)) continue;
+                    if (record.beforeExperience == record.afterExperience && !record.IsCappedEvolution(MonsterGrowth.MaxExperience)) continue;
                 }
                 record.evolutionStages.RemoveAll(stage => stage > MonsterGrowth.MaxEvolutionStage);
                 if (!record.IsEmpty) yield return record;
@@ -156,8 +157,9 @@ namespace Aevareth.Adventure
                     record.afterExperience > maximumExperience ||
                     !Array.Exists(experience, saved => saved.monsterId == record.monsterId && saved.experience >= record.afterExperience) ||
                     record.evolutionStages == null || record.skillUnlocks == null || record.IsEmpty) return false;
+                // The removed move could share a max-level receipt with an unacknowledged evolution.
                 if (record.beforeExperience == record.afterExperience &&
-                    (!record.IsCappedProgression(maximumExperience) || forms == null ||
+                    ((!record.IsCappedEvolution(maximumExperience) && !IsRetiredUnlockReceipt(record, maximumExperience)) || forms == null ||
                      !Array.Exists(forms, form => form != null && form.monsterId == record.monsterId &&
                          form.level == MonsterGrowth.MaxLevel &&
                          (record.evolutionStages.Count == 0 || form.stage == record.evolutionStages[0])))) return false;
@@ -167,11 +169,14 @@ namespace Aevareth.Adventure
                 var skills = new HashSet<string>(StringComparer.Ordinal);
                 foreach (var unlock in record.skillUnlocks)
                     if (!ValidMonsterId(unlock.skillId) || !skills.Add(unlock.skillId) ||
-                        unlock.slot < PendingSkillChoice || unlock.slot >= 4 || (unlock.slot >= 0 && unlock.revealed) ||
-                        (record.beforeExperience == record.afterExperience && BattleSkills.Find(unlock.skillId)?.IsDivineSignature == false))
-                        return false;
+                        unlock.slot < PendingSkillChoice || unlock.slot >= 4 || (unlock.slot >= 0 && unlock.revealed)) return false;
             }
             return true;
         }
+
+        private static bool IsRetiredUnlockReceipt(PendingMonsterProgression record, int maximumExperience) =>
+            record.monsterId == "divine-starroar" && record.beforeExperience == maximumExperience &&
+            record.afterExperience == maximumExperience && record.growthPresented && record.evolutionStages.Count <= 1 &&
+            record.skillUnlocks.Count == 1 && record.skillUnlocks[0].skillId == BattleSkills.RemovedCrownwakeRoarId;
     }
 }

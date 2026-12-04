@@ -69,15 +69,8 @@ namespace Aevareth.Adventure
         {
             if (slot < 0 || slot >= 4) return TrainingError("Choose one of the four skill slots.");
             BattleSkill skill = BattleSkills.Find(skillId);
-            if (!SkillLearning.Eligible(skill, monster, Progress.GetMonsterLevel(monster.Id), Progress.GetMonsterStats(monster),
-                stage: Progress.GetMonsterStage(monster)))
-            {
-                if (skill?.IsDivineSignature != true)
-                    return TrainingError("This skill is unavailable at the companion's current level.");
-                int unlockLevel = SkillLearning.UnlockLevel(monster, skill);
-                return TrainingError(unlockLevel == 0 ? "This signature belongs to another Divine family." :
-                    "This signature requires level " + unlockLevel + " and Stage " + GameBalance.Current.DivineSignatureMinimumStage + ".");
-            }
+            if (!SkillLearning.Eligible(skill, monster, Progress.GetMonsterLevel(monster.Id), Progress.GetMonsterStats(monster)))
+                return TrainingError("This skill is unavailable at the companion's current level.");
             IReadOnlyList<BattleSkill> equipped = Progress.GetEquippedSkills(monster);
             if ((equipped[slot]?.Id ?? string.Empty) != (expectedSkillId ?? string.Empty))
                 return TrainingError("This slot changed. Choose its skill again before confirming.");

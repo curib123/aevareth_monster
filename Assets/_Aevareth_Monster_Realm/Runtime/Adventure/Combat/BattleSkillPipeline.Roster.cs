@@ -102,7 +102,6 @@ namespace Aevareth.Adventure
             "mythic-selvedge-shelter",
             "mythic-fable-accordion",
             "mythic-lastfold-descent",
-            "light-crownwake-roar",
             "metal-seam-wedge",
             "crystal-facet-alignment",
             "wood-sapwood-mend",

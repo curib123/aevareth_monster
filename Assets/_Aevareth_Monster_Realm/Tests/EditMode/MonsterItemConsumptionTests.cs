@@ -1,8 +1,6 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using Aevareth.Adventure;
 using NUnit.Framework;
 using UnityEditor;
@@ -140,81 +138,52 @@ namespace Aevareth.Tests.EditMode
 
         [TestCase(true)]
         [TestCase(false)]
-        public void DivineSignatureUnlockKeepsOneChoiceAcrossReloads(bool cappedEvolution)
+        public void RemovedCrownwakeClearsItsSlotAndKeepsCappedEvolutionReceipt(bool evolutionPending)
         {
-            const string id = "light-crownwake-roar";
-            var signature = BattleSkillPipeline.Find(id);
-            Assert.That(signature, Is.Not.Null);
-            string hero = signature.DivineFamilyId;
+            const string heroId = "divine-starroar";
+            const string removed = "light-crownwake-roar";
+            const string openerId = "light-sunpierce-ray";
+            const string otherId = "light-dawnward-purge";
+            int cap = MonsterGrowth.MaxExperience;
             var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
-                "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/" + hero + ".asset");
-            Assert.That(monster, Is.Not.Null);
+                "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/divine-starroar.asset");
             var catalog = new[] { monster };
-            // Exercise the real candidate when the test runs before its separate presentation promotion.
-            var byId = Registry("ById");
-            var signatures = Registry("DivineSignatures");
-            bool temporary = BattleSkills.Find(id) == null;
-            if (temporary)
-            {
-                signatures.Add(hero, signature);
-                byId.Add(id, signature);
-            }
-            try
-            {
-                int experience = MonsterGrowth.MaxExperience - (cappedEvolution ? 0 : 1);
-                File.WriteAllText(_path, "{\"version\":" + WorldSession.CurrentSaveVersion +
-                    ",\"experienceCurve\":" + JsonUtility.ToJson(GameBalance.Current.ExperienceCurve) +
-                    ",\"monsterExperience\":[{\"monsterId\":\"" + hero + "\",\"experience\":" + experience + "}]," +
-                    "\"monsterForms\":[{\"monsterId\":\"" + hero + "\",\"stage\":" + (cappedEvolution ? 2 : 3) +
-                    ",\"level\":" + MonsterGrowth.LevelFromExperience(experience) + "}]," +
-                    "\"inventory\":[{\"itemId\":\"" + Berry + "\",\"count\":1}]}");
-                var session = new WorldSession(_path);
-                Assert.That(session.LastError, Is.Empty);
-                Assert.That(session.Progress.GetKnownSkillIds(monster), Does.Not.Contain(id));
-                var prior = session.Progress.GetEquippedSkills(monster).ToArray();
-                Assert.That(prior.All(skill => skill != null), Is.True);
-                Assert.That(session.TryLearnSkill(hero, id, 0, prior[0].Id, hero, catalog, "premature"), Is.False);
-                Assert.That(session.LastError, Does.Contain("Stage 3"));
+            var opener = BattleSkills.Find(openerId);
+            File.WriteAllText(_path, "{\"version\":" + WorldSession.CurrentSaveVersion +
+                ",\"experienceCurve\":" + JsonUtility.ToJson(GameBalance.Current.ExperienceCurve) +
+                ",\"monsterExperience\":[{\"monsterId\":\"" + heroId + "\",\"experience\":" + cap + "}]," +
+                "\"monsterForms\":[{\"monsterId\":\"" + heroId + "\",\"stage\":3,\"level\":100}]," +
+                "\"learnedSkills\":[{\"monsterId\":\"" + heroId +
+                    "\",\"skillIds\":[\"" + removed + "\",\"" + openerId + "\"]}]," +
+                "\"equippedSkills\":[{\"monsterId\":\"" + heroId + "\",\"fixedSlots\":true," +
+                    "\"skillIds\":[\"" + openerId + "\",\"" + removed + "\",\"\",\"" + otherId + "\"]}]," +
+                "\"skillUses\":[{\"monsterId\":\"" + heroId + "\",\"skillId\":\"" + removed + "\",\"spent\":1}," +
+                    "{\"monsterId\":\"" + heroId + "\",\"skillId\":\"" + openerId + "\",\"spent\":2}]," +
+                "\"pendingProgression\":[{\"monsterId\":\"" + heroId + "\",\"beforeExperience\":" + cap +
+                    ",\"afterExperience\":" + cap + ",\"growthPresented\":true,\"evolutionStages\":[" +
+                    (evolutionPending ? "3" : "") + "],\"skillUnlocks\":[{\"skillId\":\"" + removed + "\",\"slot\":1}]}]}");
 
-                Assert.That(session.TryUseMonsterItem(_items, Berry, hero, hero, catalog, "earn-third-form"), Is.True, session.LastError);
-                var reopened = new WorldSession(_path);
-                var receipt = reopened.GetPendingProgression(catalog).Single();
-                Assert.That(receipt.EarnedExperience, Is.EqualTo(cappedEvolution ? 0 : 1));
-                Assert.That(receipt.Evolutions.Select(step => step.Stage),
-                    Is.EqualTo(cappedEvolution ? new[] { 3 } : Array.Empty<int>()));
-                Assert.That(receipt.NewSkills.Where(skill => skill.IsDivineSignature).Select(skill => skill.Id), Is.EqualTo(new[] { id }));
-                Assert.That(reopened.Progress.GetEquippedSkills(monster), Is.EqualTo(prior));
-                Assert.That(reopened.TryCompleteEvolution(hero, 3), Is.True, reopened.LastError);
+            var session = new WorldSession(_path);
+            Assert.That(session.LastError, Is.Empty);
+            Assert.That(session.Progress.GetMonsterStage(monster), Is.EqualTo(3));
+            Assert.That(session.Progress.GetKnownSkillIds(monster), Does.Not.Contain(removed));
+            var expected = new[] { openerId, null, null, otherId };
+            Assert.That(session.Progress.GetEquippedSkills(monster).Select(skill => skill?.Id), Is.EqualTo(expected));
+            Assert.That(session.Progress.GetSkillUses(heroId, opener), Is.EqualTo(opener.MaxUses - 2));
+            Assert.That(session.GetPendingSkillUnlockSlot(heroId, removed), Is.EqualTo(WorldSession.NoPendingSkillUnlock));
+            Assert.That(session.HasPendingEvolution(heroId, 3), Is.EqualTo(evolutionPending));
+            Assert.That(session.GetPendingProgression(catalog).SelectMany(record => record.NewSkills), Is.Empty);
+            if (evolutionPending)
+                Assert.That(session.TryCompleteEvolution(heroId, 3), Is.True, session.LastError);
+            Assert.That(session.HasPendingProgression, Is.False);
+            Assert.That(session.Save(), Is.True, session.LastError);
 
-                var settledForm = new WorldSession(_path);
-                Assert.That(settledForm.LastError, Is.Empty);
-                receipt = settledForm.GetPendingProgression(catalog).Single();
-                Assert.That(receipt.Evolutions, Is.Empty);
-                Assert.That(receipt.NewSkills.Where(skill => skill.IsDivineSignature).Select(skill => skill.Id), Is.EqualTo(new[] { id }));
-                Assert.That(settledForm.TryRevealSkillUnlock(hero, id), Is.True, settledForm.LastError);
-                Assert.That(settledForm.TryResolveSkillUnlock(hero, id, 0, prior[0].Id, hero, catalog), Is.True, settledForm.LastError);
-                foreach (var regular in receipt.NewSkills.Where(skill => !skill.IsDivineSignature))
-                    Assert.That(settledForm.TryResolveSkillUnlock(hero, regular.Id, WorldSession.PendingSkillChoice,
-                        null, hero, catalog), Is.True, settledForm.LastError);
-
-                var final = new WorldSession(_path);
-                Assert.That(final.GetPendingProgression(catalog), Is.Empty);
-                Assert.That(final.Progress.GetEquippedSkills(monster).Select(skill => skill.Id),
-                    Is.EqualTo(new[] { id }.Concat(prior.Skip(1).Select(skill => skill.Id))));
-                Assert.That(final.Progress.GetSkillUses(hero, BattleSkills.Find(id)), Is.EqualTo(2));
-                Assert.That(final.Progress.GetMonsterExperience(hero), Is.EqualTo(MonsterGrowth.MaxExperience));
-            }
-            finally
-            {
-                if (temporary)
-                {
-                    signatures.Remove(hero);
-                    byId.Remove(id);
-                }
-            }
-
-            Dictionary<string, BattleSkill> Registry(string field) => (Dictionary<string, BattleSkill>)typeof(BattleSkills)
-                .GetField(field, BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
+            Assert.That(File.ReadAllText(_path), Does.Not.Contain(removed));
+            var reopened = new WorldSession(_path);
+            Assert.That(reopened.LastError, Is.Empty);
+            Assert.That(reopened.Progress.GetMonsterStage(monster), Is.EqualTo(3));
+            Assert.That(reopened.Progress.GetEquippedSkills(monster).Select(skill => skill?.Id), Is.EqualTo(expected));
+            Assert.That(reopened.Progress.GetSkillUses(heroId, opener), Is.EqualTo(opener.MaxUses - 2));
         }
 
         [Test]

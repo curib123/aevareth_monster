@@ -42,8 +42,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         internal static IEnumerable<BattleSkill> ExistingRegularArsenal(MonsterDefinition monster) =>
-            SkillLearning.Progression(monster).Where(skill => !skill.IsDivineSignature &&
-                !MonsterSkillProgressionAuthoring.NativeStarterSkillIds.Contains(skill.Id));
+            SkillLearning.Progression(monster).Where(skill => !MonsterSkillProgressionAuthoring.NativeStarterSkillIds.Contains(skill.Id));
 
         [Test] public void NativeStartersAndMajorityRemainWhileCrossElementSkillsAreCurated()
         {
@@ -54,7 +53,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(skills[0].Element,Is.EqualTo(primary),monster.Id);
                 Assert.That(skills.Count(s=>s.Element==primary),Is.GreaterThanOrEqualTo(skills.Length*.7),monster.Id);
                 Assert.That(skills.Any(s=>s.Element!=primary),Is.True,monster.Id);
-                foreach(var skill in SkillLearning.Progression(monster).Where(skill => !skill.IsDivineSignature))
+                foreach(var skill in SkillLearning.Progression(monster))
                     AssertFollowsRule(monster,skill);
             }
         }

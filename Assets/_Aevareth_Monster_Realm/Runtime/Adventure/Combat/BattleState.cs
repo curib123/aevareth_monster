@@ -138,22 +138,17 @@ namespace Aevareth.Adventure
                     throw new ArgumentOutOfRangeException(nameof(currentHp), "A battle companion needs positive current HP.");
                 _player.Hp = currentHp.Value;
             }
-            Skills = labEquipment ? LabEquipment(equippedSkills, player, PlayerLevel, PlayerStage) :
-                ValidateEquipment(equippedSkills ?? DefaultEquipment(player, PlayerLevel, _player.Stats, PlayerStage),
-                    PlayerLevel, player, _player.Stats, PlayerStage);
+            Skills = labEquipment ? LabEquipment(equippedSkills) :
+                ValidateEquipment(equippedSkills ?? DefaultEquipment(player, PlayerLevel, _player.Stats), PlayerLevel, player, _player.Stats);
             var enemySkills = new List<BattleSkill>();
             EnemySkillSeed = enemySkillSeed ?? SkillLearning.Seed(seed, enemy.Id);
             IReadOnlyList<BattleSkill> available = enemyEquipment ?? EnemyLoadouts.For(enemy, EnemyLevel, _enemy.Stats,
-                EnemySkillSeed, Strategy, _rules.useUtilityTactics ? DifficultyTier : 0, stage: EnemyStage);
+                EnemySkillSeed, Strategy, _rules.useUtilityTactics ? DifficultyTier : 0);
             if(available.Count==0||available.Count>4)throw new ArgumentException("An opponent needs one to four equipped moves.",nameof(enemyEquipment));
             var enemyIds=new HashSet<string>(StringComparer.Ordinal);
-            foreach (var move in available)
+            foreach(var move in available)
             {
-                bool legal = move != null && (labEquipment
-                    ? !move.IsDivineSignature || SkillLearning.CanTestSignature(move, enemy, EnemyLevel, EnemyStage)
-                    : SkillLearning.Eligible(move, enemy, EnemyLevel, _enemy.Stats, stage: EnemyStage));
-                if (!legal || !enemyIds.Add(move.Id))
-                    throw new ArgumentException("Enemy equipment contains locked, unknown or duplicate moves.", nameof(enemyEquipment));
+                if(move==null||(!labEquipment&&!SkillLearning.Eligible(move,enemy,EnemyLevel,_enemy.Stats))||!enemyIds.Add(move.Id))throw new ArgumentException("Enemy equipment contains locked, unknown or duplicate moves.",nameof(enemyEquipment));
                 enemySkills.Add(move);
             }
             _enemySkills = enemySkills.AsReadOnly();
@@ -777,8 +772,7 @@ namespace Aevareth.Adventure
             return summary;
         }
 
-        private static IReadOnlyList<BattleSkill> ValidateEquipment(IReadOnlyList<BattleSkill> equipped, int level,
-            MonsterDefinition monster, MonsterStats stats, int stage)
+        private static IReadOnlyList<BattleSkill> ValidateEquipment(IReadOnlyList<BattleSkill> equipped, int level, MonsterDefinition monster, MonsterStats stats)
         {
             if (equipped.Count == 0 || equipped.Count > 4) throw new ArgumentException("Equip one to four known moves.", nameof(equipped));
             var copy = new List<BattleSkill>();
@@ -787,7 +781,7 @@ namespace Aevareth.Adventure
             {
                 BattleSkill skill = equipped[i];
                 if (skill == null) continue;
-                if (!SkillLearning.Eligible(skill, monster, level, stats, stage: stage) || !ids.Add(skill.Id))
+                if (!SkillLearning.Eligible(skill, monster, level, stats) || !ids.Add(skill.Id))
                     throw new ArgumentException("Equipment contains a locked, duplicate or unknown move.", nameof(equipped));
                 copy.Add(skill);
             }
@@ -795,10 +789,10 @@ namespace Aevareth.Adventure
             return copy.AsReadOnly();
         }
 
-        private static IReadOnlyList<BattleSkill> DefaultEquipment(MonsterDefinition monster, int level, MonsterStats stats, int stage)
+        private static IReadOnlyList<BattleSkill> DefaultEquipment(MonsterDefinition monster, int level, MonsterStats stats)
         {
             var result = new List<BattleSkill>();
-            foreach (BattleSkill skill in SkillLearning.Generate(monster, level, stats, 0, stage: stage))
+            foreach (BattleSkill skill in SkillLearning.Generate(monster, level, stats, 0))
             {
                 if (result.Count == 4) break;
                 result.Add(skill);
