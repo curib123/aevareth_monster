@@ -18,6 +18,28 @@ def read_rows(directory, name):
         return list(csv.DictReader(stream))
 
 
+def plot_combos(directory):
+    pair_rows = defaultdict(list)
+    for row in read_rows(directory, 'combo-payoffs.csv'):
+        pair_rows[(row['setup'], row['payoff'])].append(row)
+    figure, axis = plt.subplots(figsize=(9.6, 5.3), layout='constrained')
+    def display_name(move):
+        return move.split('-', 1)[1].replace('-', ' ').title()
+
+    labels, differences = [], []
+    for (setup, payoff), trials in pair_rows.items():
+        labels.append(display_name(setup) + ' → ' + display_name(payoff))
+        differences.append(median(int(row['setupThenPayoffDamage']) - int(row['payoffRepeatedDamage']) for row in trials))
+    axis.barh(labels, differences, color=['#168986' if value >= 0 else '#a84d3b' for value in differences])
+    axis.axvline(0, color='#333333', linewidth=.8)
+    axis.invert_yaxis()
+    axis.set(title='Two-turn damage gained or lost by using a combo setup',
+             xlabel='Median HP lost by defender · setup + payoff minus payoff twice')
+    axis.grid(axis='x', alpha=.22)
+    figure.savefig(directory / 'skill-combo-damage.svg')
+    plt.close(figure)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('study', type=Path)
@@ -55,6 +77,7 @@ def main():
         axes.legend(frameon=False, fontsize=8)
     figure.savefig(directory / 'skill-damage-and-uses.svg')
     plt.close(figure)
+    plot_combos(directory)
 
 
 if __name__ == '__main__':

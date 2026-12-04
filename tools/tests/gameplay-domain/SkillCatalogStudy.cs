@@ -46,6 +46,49 @@ internal static class SkillCatalogStudy
             }
         }
         Console.WriteLine(FormattableString.Invariant($"{skills.Length} skill definitions and {count} matchup samples from BattleState."));
+        WriteCombos(Path.Combine(output, "combo-payoffs.csv"), skills, attacker, defender, response);
+    }
+
+    private static void WriteCombos(string path, BattleSkill[] skills, MonsterDefinition attacker,
+        MonsterDefinition defender, BattleSkill response)
+    {
+        using var rows = File.CreateText(path);
+        rows.WriteLine("setup,payoff,defender,seed,comboTriggered,setupThenPayoffDamage,payoffRepeatedDamage,comboCasterHp,payoffOnlyCasterHp");
+        const int level = 50;
+        int count = 0;
+        foreach (BattleSkill payoff in skills)
+        {
+            foreach (var setup in skills.Where(move => move != payoff && EnemyLoadouts.SetsUp(move, payoff)))
+            {
+                attacker.Element = payoff.Element;
+                attacker.SkillProgression = new[] { setup.Id, payoff.Id };
+                var attackStats = MonsterStats.For(attacker, level);
+                foreach (MapElement element in Elements.All)
+                {
+                    defender.Element = element;
+                    var targetStats = MonsterStats.For(defender, level);
+                    foreach (int seed in new[] { 7, 43, 109 })
+                    {
+                        var combo = TurnPair(0);
+                        var repeat = TurnPair(1);
+                        rows.WriteLine(string.Join(",", new object[] { setup.Id, payoff.Id, element, seed, combo.LastPlayerCombo,
+                            targetStats.MaxHp - combo.EnemyHp, targetStats.MaxHp - repeat.EnemyHp, combo.PlayerHp, repeat.PlayerHp }));
+                        count++;
+
+                        BattleState TurnPair(int firstSlot)
+                        {
+                            var battle = new BattleState(attacker, defender, false, seed, level, level,
+                                playerStats: attackStats, equippedSkills: new[] { setup, payoff },
+                                enemyStats: targetStats, enemyEquipment: new[] { response });
+                            if (!battle.TryUseSkill(firstSlot) || !battle.IsOver && !battle.TryUseSkill(1))
+                                throw new InvalidOperationException("Cannot resolve two-turn comparison for " + payoff.Id);
+                            return battle;
+                        }
+                    }
+                }
+            }
+        }
+        Console.WriteLine(FormattableString.Invariant($"{count} matched two-turn setup and payoff comparisons from BattleState."));
     }
 
     private static void WriteInventory(string path, BattleSkill[] skills)

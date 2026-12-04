@@ -33,6 +33,8 @@ Run the [headless skill study](../tools/tests/gameplay-domain/README.md#skill-ca
 
 The [damage and charges chart](figures/skill-damage-and-uses.svg) shows the observed first-cast results. The [elemental matchup chart](figures/element-matchups.png) shows the damage modifiers used by the resolver. A second source run produced identical inventory and matchup CSVs.
 
+The [combo damage chart](figures/skill-combo-damage.svg) compares nine playable setup and payoff pairs over two turns. Across 513 comparisons, both Burn routes outdamaged repeating the payoff in all 57 trials per route. Chainspark Lash with Voltstride Knee and Venomglass Dart with Venom Rupture dealt less two-turn damage than repeating their payoffs in these fixtures. Both use one fewer payoff charge. The Shock fixture has zero baseline critical chance, so it does not measure Shock's defensive value. These results establish a damage trade-off without measuring sustained win rate or counterplay.
+
 ## Published Burn and Shock setups
 
 Flarecaster Salvo applies Burn and Chainspark Lash applies Shock on a surviving target after a damaging cast. The first completed round spends one of three rounds. A voluntary switch spends another, leaving one round for the payoff. Fully absorbed casts apply neither condition. Emberwake Gale and Voltstride Knee consume their conditions. Pyreclaw Swipe leaves Burn in place for its remaining tick. Both setup moves retain their original three hits, charge budgets, power, art and sound.
