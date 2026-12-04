@@ -2,7 +2,7 @@
 
 ## Playable catalog baseline
 
-The catalog at the start of this audit contained 107 regular skills across 13 of the 18 individual elements. The role counts come from the playable `BattleSkills.All` registry. Hybrid is a separate matchup category and is outside the 18 individual elements.
+The catalog at the start of this audit contained 107 regular skills across 13 of the 18 individual elements. The role counts come from the playable `BattleSkills.All` registry. The [per-skill inventory](skill-catalog-inventory.csv) captures the current published rules. Hybrid is a separate matchup category and is outside the 18 individual elements.
 
 | Element | Ranged | Direct | Buff | Shield | Debuff | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -30,6 +30,8 @@ The project has 52 active Divine family definitions. Their currently authored pr
 ## Reproducing the measurements
 
 Run the [headless skill study](../tools/tests/gameplay-domain/README.md#skill-catalog-measurements) to generate the current inventory, 19 defending matchups per skill at each of three fixture levels, and an SVG comparing first-cast damage with charge budgets. The first run recorded **6,099** matchup observations. The source runner calls `BattleState.TryUseSkill` for each cast with identical base stats across skills, and verifies that the cast spends one charge. It measures opening-turn output in a controlled fixture. It does not measure win rate, full encounters, conditioned payoff damage or native presentation. Existing [campaign and Origin build studies](gameplay-quality.md) provide the earlier battle samples.
+
+The [damage and charges chart](figures/skill-damage-and-uses.svg) shows the observed first-cast results. The [elemental matchup chart](figures/element-matchups.png) shows the damage modifiers used by the resolver. A second source run produced identical inventory and matchup CSVs.
 
 ## Published Burn and Shock setups
 
