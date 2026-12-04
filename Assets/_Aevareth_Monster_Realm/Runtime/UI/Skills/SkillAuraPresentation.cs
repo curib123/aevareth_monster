@@ -24,7 +24,7 @@ namespace Aevareth.UI
         public SkillShieldRibbon FrontRibbon, RearRibbon;
         [Range(.25f, .75f)] public float ShieldCenterHeight = .46f;
         [Range(.45f, .8f)] public float ShieldRadiusWidth = .57f;
-        [Range(.1f, .3f)] public float ShieldRadiusHeight = .20f;
+        [Range(.1f, .45f)] public float ShieldRadiusHeight = .20f;
         [Min(0f)] public float ShieldEdgePadding = 22f;
         [Range(0f, 1f)] public float ShieldCueVolume = .35f;
         private Image _shieldTarget;
@@ -77,7 +77,7 @@ namespace Aevareth.UI
             _shieldCenter = new Vector2(visible.center.x, Mathf.Lerp(visible.yMin, visible.yMax, ShieldCenterHeight));
             float room = Mathf.Min(_shieldCenter.x - minX, maxX - _shieldCenter.x) - ShieldEdgePadding;
             float width = Mathf.Clamp(visible.width * ShieldRadiusWidth + 12f, 0f, Mathf.Max(0f, room));
-            _shieldRadius = new Vector2(width, Mathf.Min(visible.height * ShieldRadiusHeight, width * .48f));
+            _shieldRadius = new Vector2(width, Mathf.Min(visible.height * ShieldRadiusHeight, width * .70f));
         }
 
         private void SampleShieldOrbit(float time, bool reducedMotion, bool reducedFlash, float exit, float recoil)

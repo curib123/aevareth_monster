@@ -95,7 +95,7 @@ namespace Aevareth.Tests.PlayMode
                 actor.rectTransform.position = home;
                 statuses.Sample(Time.unscaledTime, false, false);
             }
-            yield return CaptureWaterShieldOrbit(cinematic, statuses, aura, "player", 66, .04f, reduced: false);
+            yield return CaptureWaterShieldOrbit(cinematic, statuses, aura, "player", 76, .04f, reduced: false);
 
             var fighter = NativeField<object>(battle, "_player");
             fighter.GetType().GetField("Shield", HitTimingMembers).SetValue(fighter, 1);
@@ -193,7 +193,9 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(aura.RearRibbon, Is.Not.Null);
             Assert.That(aura.FrontRibbon.Current, Is.Not.Null);
             Assert.That(aura.FrontRibbon.mainTexture, Is.SameAs(aura.RearRibbon.mainTexture));
-            Assert.That(aura.FrontRibbon.Current.wrapModeU, Is.EqualTo(TextureWrapMode.Mirror));
+            Assert.That(aura.FrontRibbon.Current.width, Is.EqualTo(aura.FrontRibbon.Current.height));
+            Assert.That(aura.FrontRibbon.Current.wrapModeU, Is.EqualTo(TextureWrapMode.Clamp));
+            Assert.That(aura.FrontRibbon.Current.wrapModeV, Is.EqualTo(TextureWrapMode.Clamp));
             Assert.That(aura.FrontRibbon.Rear, Is.False);
             Assert.That(aura.RearRibbon.Rear, Is.True);
             Camera camera = actor.canvas.rootCanvas.worldCamera;
@@ -219,18 +221,46 @@ namespace Aevareth.Tests.PlayMode
             statuses.Sample(now, reduced, reduced);
             var front = CaptureRenderedGraphic(aura.FrontRibbon);
             var rear = CaptureRenderedGraphic(aura.RearRibbon);
-            statuses.Sample(now + .42f, reduced, reduced);
-            AssertWaterRibbonChanges(front, CaptureRenderedGraphic(aura.FrontRibbon), reduced);
-            AssertWaterRibbonChanges(rear, CaptureRenderedGraphic(aura.RearRibbon), reduced);
+            AssertWaterShieldClones(front, rear);
+            bool changesDepth = false;
+            int samples = reduced ? 1 : 8;
+            for (int sample = 1; sample <= samples; sample++)
+            {
+                statuses.Sample(now + sample * .21f, reduced, reduced);
+                var nextFront = CaptureRenderedGraphic(aura.FrontRibbon);
+                var nextRear = CaptureRenderedGraphic(aura.RearRibbon);
+                AssertWaterShieldClones(nextFront, nextRear);
+                changesDepth |= front.Vertices.Length != nextFront.Vertices.Length;
+                if (sample == 1)
+                {
+                    AssertWaterRibbonChanges(front, nextFront, reduced);
+                    AssertWaterRibbonChanges(rear, nextRear, reduced);
+                }
+            }
+            Assert.That(changesDepth, Is.EqualTo(!reduced), "The copies must cross between the two render layers during the orbit.");
             statuses.Sample(now, reduced, reduced);
+        }
+
+        private static void AssertWaterShieldClones(RenderedGraphicSnapshot front, RenderedGraphicSnapshot rear)
+        {
+            Assert.That(front.Vertices.Length + rear.Vertices.Length, Is.EqualTo(3 * 4),
+                "The front and rear layers must draw exactly three shield quads in total.");
+            var corners = new[] { Vector2.zero, Vector2.right, Vector2.up, Vector2.one };
+            foreach (var layer in new[] { front, rear })
+            {
+                Assert.That(layer.Vertices.Length, Is.EqualTo(4).Or.EqualTo(8),
+                    "Each depth layer should carry one or two of the evenly spaced shields.");
+                Assert.That(layer.Triangles.Length, Is.EqualTo(layer.Vertices.Length / 4 * 6));
+                for (int quad = 0; quad < layer.Vertices.Length / 4; quad++)
+                    Assert.That(layer.Uvs.Skip(quad * 4).Take(4), Is.EquivalentTo(corners),
+                        "Every copy should show the full shield artwork.");
+            }
         }
 
         private static void AssertWaterRibbonChanges(RenderedGraphicSnapshot before, RenderedGraphicSnapshot after, bool reduced)
         {
-            Assert.That(before.Triangles.Length, Is.GreaterThan(0), "The water must contribute to the actual canvas mesh.");
-            Assert.That(after.Triangles.Length, Is.GreaterThan(0));
             bool changed = GeometryChanged(before, after) || !before.Uvs.SequenceEqual(after.Uvs) || !before.Colors.SequenceEqual(after.Colors);
-            Assert.That(changed, Is.EqualTo(!reduced), "Each depth layer should flow only when motion is enabled.");
+            Assert.That(changed, Is.EqualTo(!reduced), "Each depth layer should move only when motion is enabled.");
         }
 
         private static void AssertWaterShieldHidden(SkillAuraPresentation aura)
@@ -277,26 +307,34 @@ namespace Aevareth.Tests.PlayMode
                 Canvas.ForceUpdateCanvases();
                 float start = Time.unscaledTime;
                 statuses.Sample(start, reduced, reduced);
-                Color32[] opening = CaptureBattleParticles(camera, target, pixels);
-                foreach (var ribbon in new[] { aura.FrontRibbon, aura.RearRibbon })
-                {
-                    ribbon.enabled = false;
-                    Color32[] withoutRibbon = CaptureBattleParticles(camera, target, pixels);
-                    aura.Sample(start, reduced, reduced);
-                    Assert.That(opening.SequenceEqual(withoutRibbon), Is.False,
-                        ribbon.name + " must contribute visible pixels to the battle camera.");
-                }
-
+                Color32[] opening = null;
+                var layers = new[] { aura.FrontRibbon, aura.RearRibbon };
+                var layerVisible = new bool[layers.Length];
                 for (int frame = 0; frame < count; frame++)
                 {
                     // Keep every other skill and the arena still while testing the water's visible motion.
-                    aura.Sample(start + frame * interval, reduced, reduced);
+                    float time = start + frame * interval;
+                    aura.Sample(time, reduced, reduced);
                     Color32[] rendered = CaptureBattleParticles(camera, target, pixels);
+                    if (frame == 0) opening = rendered;
                     if (frame == Mathf.Max(1, count / 3))
                         Assert.That(opening.SequenceEqual(rendered), Is.EqualTo(reduced),
-                            "The battle camera should show the water flowing only when motion is enabled.");
+                            "The battle camera should show the shields rotating only when motion is enabled.");
                     File.WriteAllBytes(Path.Combine(folder, frame.ToString("D3") + ".png"), pixels.EncodeToPNG());
+
+                    // The monster can fully cover a rear copy at some points of the orbit.
+                    for (int layer = 0; layer < layers.Length; layer++)
+                    {
+                        if (layerVisible[layer]) continue;
+                        layers[layer].enabled = false;
+                        Color32[] withoutLayer = CaptureBattleParticles(camera, target, pixels);
+                        aura.Sample(time, reduced, reduced);
+                        layerVisible[layer] = !rendered.SequenceEqual(withoutLayer);
+                    }
                 }
+                Assert.That(layerVisible[0], Is.True, "The front shields must contribute to the camera image.");
+                if (!reduced)
+                    Assert.That(layerVisible[1], Is.True, "The rear shields must pass visibly behind the monster.");
             }
             finally
             {

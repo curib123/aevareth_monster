@@ -69,6 +69,13 @@
       "replacement": "Prefabs/UI/CommerceShell.prefab",
       "reason": "Inventory now shares the approved clean parchment catalog and item dialog style authored in the commerce prefab.",
       "retainedFor": "The explicit earlier separate-commerce authoring tool still references this artwork; retain for compatibility and design history."
+    },
+    {
+      "asset": "Art/VFX/MirrorpoolShield/mirrorpool-shield-current.png",
+      "guid": "5072960c250f64c449939f17f19a8419",
+      "replacement": "Art/VFX/MirrorpoolShield/glowing-swirling-water-shield.png",
+      "reason": "Three orbiting copies of the supplied shield artwork replace the painted ribbon texture in Mirrorpool Shield.",
+      "retainedFor": "Keep the original texture and GUID while archived Mirrorpool Shield ribbon revisions may be restored."
     }
   ]
 }

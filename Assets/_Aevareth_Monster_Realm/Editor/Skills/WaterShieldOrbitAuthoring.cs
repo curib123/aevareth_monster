@@ -12,7 +12,7 @@ namespace Aevareth.Editor
     public static class WaterShieldOrbitAuthoring
     {
         private const string Id = "water-mirrorpool-shield";
-        private const string CurrentPath = "Assets/_Aevareth_Monster_Realm/Art/VFX/MirrorpoolShield/mirrorpool-shield-current.png";
+        private const string ArtworkPath = "Assets/_Aevareth_Monster_Realm/Art/VFX/MirrorpoolShield/glowing-swirling-water-shield.png";
 
         [MenuItem("Tools/Aevareth/Skills/Author Water Shield Orbit")]
         public static void Author()
@@ -20,7 +20,7 @@ namespace Aevareth.Editor
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
                 throw new InvalidOperationException("Author the Water shield in a closed batch Editor with scoped test storage.");
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
-            var current = ImportCurrent();
+            var artwork = ImportArtwork();
             string path = SkillPresentationPolishAuthoring.PrefabPath(Id);
             var root = PrefabUtility.LoadPrefabContents(path);
             try
@@ -38,9 +38,11 @@ namespace Aevareth.Editor
                     throw new InvalidOperationException("The Water preset and both authored depth layers are required.");
                 AuthorSorting(orbit.RearRibbon, 9);
                 AuthorSorting(orbit.FrontRibbon, 12);
-                orbit.RearRibbon.Current = orbit.FrontRibbon.Current = current;
+                orbit.RearRibbon.Current = orbit.FrontRibbon.Current = artwork;
                 orbit.FollowMonsterHead = false;
-                orbit.ShieldEdgePadding = 36f;
+                orbit.ShieldCenterHeight = .53f;
+                orbit.ShieldRadiusHeight = .38f;
+                orbit.ShieldEdgePadding = 74f;
                 orbit.Voice = oldArtwork.Voice;
                 orbit.HitCue = oldArtwork.HitCue;
                 orbit.ExitCue = oldArtwork.ExitCue;
@@ -69,21 +71,23 @@ namespace Aevareth.Editor
             finally { PrefabUtility.UnloadPrefabContents(root); }
         }
 
-        private static Texture2D ImportCurrent()
+        private static Texture2D ImportArtwork()
         {
-            var importer = AssetImporter.GetAtPath(CurrentPath) as TextureImporter;
-            if (importer == null) throw new InvalidOperationException("The painted Water Shield current is required.");
+            var importer = AssetImporter.GetAtPath(ArtworkPath) as TextureImporter;
+            if (importer == null) throw new InvalidOperationException("The supplied Water Shield artwork is required.");
             importer.textureType = TextureImporterType.Default;
-            importer.alphaSource = TextureImporterAlphaSource.None;
+            importer.spriteImportMode = SpriteImportMode.None;
+            importer.alphaSource = TextureImporterAlphaSource.FromInput;
+            importer.alphaIsTransparency = true;
             importer.mipmapEnabled = true;
-            importer.wrapModeU = TextureWrapMode.Mirror;
-            importer.wrapModeV = TextureWrapMode.Clamp;
+            importer.npotScale = TextureImporterNPOTScale.ToNearest;
+            importer.wrapMode = TextureWrapMode.Clamp;
             importer.filterMode = FilterMode.Trilinear;
-            importer.maxTextureSize = 512;
+            importer.maxTextureSize = 1024;
             importer.SetPlatformTextureSettings(new TextureImporterPlatformSettings { name = "Android", overridden = true,
                 maxTextureSize = 512, format = TextureImporterFormat.ASTC_6x6, compressionQuality = 70 });
-            if (AssetDatabase.WriteImportSettingsIfDirty(CurrentPath)) AssetDatabase.ImportAsset(CurrentPath);
-            return AssetDatabase.LoadAssetAtPath<Texture2D>(CurrentPath);
+            if (AssetDatabase.WriteImportSettingsIfDirty(ArtworkPath)) AssetDatabase.ImportAsset(ArtworkPath);
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(ArtworkPath) ?? throw new InvalidOperationException("Could not import the Water Shield artwork.");
         }
 
         private static SkillAuthoredSequence.SpriteTrack SetCastTrack(SkillAuthoredSequence score, string name, float size, Vector2 offset)
@@ -107,7 +111,7 @@ namespace Aevareth.Editor
 
         private static SkillShieldRibbon CreateLayer(Transform parent, bool rear)
         {
-            var child = new GameObject(rear ? "Rear Water Ribbon" : "Front Water Ribbon",
+            var child = new GameObject(rear ? "Rear Water Shields" : "Front Water Shields",
                 typeof(RectTransform), typeof(Canvas), typeof(CanvasRenderer), typeof(SkillShieldRibbon));
             child.layer = parent.gameObject.layer;
             child.transform.SetParent(parent, false);
@@ -121,6 +125,7 @@ namespace Aevareth.Editor
         {
             // Sorted canvases must be on the UI layer rendered by the battle camera.
             ribbon.gameObject.layer = LayerMask.NameToLayer("UI");
+            ribbon.gameObject.name = ribbon.Rear ? "Rear Water Shields" : "Front Water Shields";
             var canvas = new SerializedObject(ribbon.GetComponent<Canvas>());
             // The native setter needs an active canvas hierarchy.
             canvas.FindProperty("m_OverrideSorting").boolValue = true;
