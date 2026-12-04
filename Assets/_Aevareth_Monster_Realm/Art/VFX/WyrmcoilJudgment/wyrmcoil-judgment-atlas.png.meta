@@ -1,0 +1,724 @@
+fileFormatVersion: 2
+guid: 2998c14372cc7e74b9d12c8bf0e5b781
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1095699499621022107
+    second: wyrmcoil-judgment-atlas_0
+  - first:
+      213: -6197108219920911473
+    second: wyrmcoil-judgment-atlas_1
+  - first:
+      213: 92095070793825137
+    second: wyrmcoil-judgment-atlas_2
+  - first:
+      213: -6504640476718311906
+    second: wyrmcoil-judgment-atlas_3
+  - first:
+      213: -1533779475414891935
+    second: wyrmcoil-judgment-atlas_4
+  - first:
+      213: 4845220412402986318
+    second: wyrmcoil-judgment-atlas_5
+  - first:
+      213: 8253904314274250434
+    second: wyrmcoil-judgment-atlas_6
+  - first:
+      213: 8924732202292382169
+    second: wyrmcoil-judgment-atlas_7
+  - first:
+      213: -2073712107939285978
+    second: wyrmcoil-judgment-atlas_8
+  - first:
+      213: -8951914917378284325
+    second: wyrmcoil-judgment-atlas_9
+  - first:
+      213: -5136250426411928154
+    second: wyrmcoil-judgment-atlas_10
+  - first:
+      213: -4105254757628758782
+    second: wyrmcoil-judgment-atlas_11
+  - first:
+      213: 4594503595999448422
+    second: wyrmcoil-judgment-atlas_12
+  - first:
+      213: -603982978669014648
+    second: wyrmcoil-judgment-atlas_13
+  - first:
+      213: -8475785703135452668
+    second: wyrmcoil-judgment-atlas_14
+  - first:
+      213: 1237896931362825338
+    second: wyrmcoil-judgment-atlas_15
+  - first:
+      213: 1759628231872985997
+    second: wyrmcoil-judgment-atlas_16
+  - first:
+      213: -3898383139482159009
+    second: wyrmcoil-judgment-atlas_17
+  - first:
+      213: 2858975686053487746
+    second: wyrmcoil-judgment-atlas_18
+  - first:
+      213: 9064366853894651127
+    second: wyrmcoil-judgment-atlas_19
+  - first:
+      213: -7595867930570828383
+    second: wyrmcoil-judgment-atlas_20
+  - first:
+      213: 8693824472033844649
+    second: wyrmcoil-judgment-atlas_21
+  - first:
+      213: -2170722013464678
+    second: wyrmcoil-judgment-atlas_22
+  - first:
+      213: -6689204333862209480
+    second: wyrmcoil-judgment-atlas_23
+  - first:
+      213: 8254587580563265657
+    second: wyrmcoil-judgment-atlas_24
+  - first:
+      213: 8119893032848529851
+    second: wyrmcoil-judgment-atlas_25
+  - first:
+      213: -3164689260478317575
+    second: wyrmcoil-judgment-atlas_26
+  - first:
+      213: 877432503863521745
+    second: wyrmcoil-judgment-atlas_27
+  - first:
+      213: -6633915576843665105
+    second: wyrmcoil-judgment-atlas_28
+  - first:
+      213: -6922711736814393904
+    second: wyrmcoil-judgment-atlas_29
+  - first:
+      213: -1857128486080136417
+    second: wyrmcoil-judgment-atlas_30
+  - first:
+      213: 2829117680365271328
+    second: wyrmcoil-judgment-atlas_31
+  - first:
+      213: 5999076353652406891
+    second: wyrmcoil-judgment-atlas_32
+  - first:
+      213: 5303146154201914273
+    second: wyrmcoil-judgment-atlas_33
+  - first:
+      213: 6218410390099404039
+    second: wyrmcoil-judgment-atlas_34
+  - first:
+      213: -7308745224515603213
+    second: wyrmcoil-judgment-atlas_35
+  - first:
+      213: -184151635010331326
+    second: wyrmcoil-judgment-atlas_36
+  - first:
+      213: -9157597386862231161
+    second: wyrmcoil-judgment-atlas_37
+  - first:
+      213: -8066091679281781273
+    second: wyrmcoil-judgment-atlas_38
+  - first:
+      213: -4494811205403090260
+    second: wyrmcoil-judgment-atlas_39
+  - first:
+      213: -7735657983225000250
+    second: wyrmcoil-judgment-atlas_40
+  - first:
+      213: -4462729554102419503
+    second: wyrmcoil-judgment-atlas_41
+  - first:
+      213: -6433610704572906230
+    second: wyrmcoil-judgment-atlas_42
+  - first:
+      213: -7064969272532949408
+    second: wyrmcoil-judgment-atlas_43
+  - first:
+      213: -6371391099465281245
+    second: wyrmcoil-judgment-atlas_44
+  - first:
+      213: -2789320636957726884
+    second: wyrmcoil-judgment-atlas_45
+  - first:
+      213: -236876284281840949
+    second: wyrmcoil-judgment-atlas_46
+  - first:
+      213: 375478330244506323
+    second: wyrmcoil-judgment-atlas_47
+  - first:
+      213: 5275917895164558594
+    second: wyrmcoil-judgment-atlas_48
+  - first:
+      213: -4696457154137383016
+    second: wyrmcoil-judgment-atlas_49
+  - first:
+      213: 2202256050344879161
+    second: wyrmcoil-judgment-atlas_50
+  - first:
+      213: -3331097020904039402
+    second: wyrmcoil-judgment-atlas_51
+  - first:
+      213: -2460295651274179760
+    second: wyrmcoil-judgment-atlas_52
+  - first:
+      213: 8107352959803917127
+    second: wyrmcoil-judgment-atlas_53
+  - first:
+      213: -1530864169294675582
+    second: wyrmcoil-judgment-atlas_54
+  - first:
+      213: 7276972076470040235
+    second: wyrmcoil-judgment-atlas_55
+  - first:
+      213: 3434433459195002766
+    second: wyrmcoil-judgment-atlas_56
+  - first:
+      213: -4181825239847178791
+    second: wyrmcoil-judgment-atlas_57
+  - first:
+      213: -127610777364634634
+    second: wyrmcoil-judgment-atlas_58
+  - first:
+      213: 534142063542290339
+    second: wyrmcoil-judgment-atlas_59
+  - first:
+      213: 8751783601956081915
+    second: wyrmcoil-judgment-atlas_60
+  - first:
+      213: -6669554221034032747
+    second: wyrmcoil-judgment-atlas_61
+  - first:
+      213: 8151979068985884807
+    second: wyrmcoil-judgment-atlas_62
+  - first:
+      213: -1736927775106518125
+    second: wyrmcoil-judgment-atlas_63
+  - first:
+      213: 5253175979339053605
+    second: wyrmcoil-judgment-atlas_64
+  - first:
+      213: -8394213114998775223
+    second: wyrmcoil-judgment-atlas_65
+  - first:
+      213: -8035083527097246166
+    second: wyrmcoil-judgment-atlas_66
+  - first:
+      213: -5625809369210832194
+    second: wyrmcoil-judgment-atlas_67
+  - first:
+      213: 7179698063687806284
+    second: wyrmcoil-judgment-atlas_68
+  - first:
+      213: -5117056894690709462
+    second: wyrmcoil-judgment-atlas_69
+  - first:
+      213: -2787603594990042846
+    second: wyrmcoil-judgment-atlas_70
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: wyrmcoil-judgment-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6803f23ec6e01e04fb9e3f9774f5c40f
+      internalID: -1679068154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wyrmcoil-judgment-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b4cfdbd5bf2c344792d689a7c00f50c
+      internalID: -312238075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wyrmcoil-judgment-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86a9e94c2934f574a8bf11670d473cb4
+      internalID: -35249048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wyrmcoil-judgment-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 843a61d0a82006e43bb004f65929da8c
+      internalID: 1902630496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wyrmcoil-judgment-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ef2ea385f581ef46a8463d1030c9a18
+      internalID: -2059520381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wyrmcoil-judgment-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c47e174586135249a105608f0a8949c
+      internalID: 239692221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wyrmcoil-judgment-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8459e692380cc1d439ca35db2d6ea839
+      internalID: 1994675678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wyrmcoil-judgment-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 748a4df6abaf67b4a92f1709034a0d69
+      internalID: -1525107589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wyrmcoil-judgment-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71a9755133c6f664484479442479fd9d
+      internalID: -630401458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wyrmcoil-judgment-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52a29efa24d9b24449b996aea5023b77
+      internalID: -1190184339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wyrmcoil-judgment-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68ca52bd664062d45b74a29ff1dd77b9
+      internalID: 398394246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wyrmcoil-judgment-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b507f95185d6df04db06cfbe5cd097a8
+      internalID: -1406293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wyrmcoil-judgment-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df078665321a9b5488f655628491d53d
+      internalID: 796536890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wyrmcoil-judgment-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f4d1fb08fd353240944546fc51fbd24
+      internalID: 1998958919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wyrmcoil-judgment-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fe791251123fa841ad9741656a6ca40
+      internalID: -131764871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wyrmcoil-judgment-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8259141aa3111fd44ac9fbbaf518e6ca
+      internalID: 2054458121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: baa06bc39971a4f40ae7c8872c30070f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      wyrmcoil-judgment-00: -1679068154
+      wyrmcoil-judgment-01: -312238075
+      wyrmcoil-judgment-02: -35249048
+      wyrmcoil-judgment-03: 1902630496
+      wyrmcoil-judgment-04: -2059520381
+      wyrmcoil-judgment-05: 239692221
+      wyrmcoil-judgment-06: 1994675678
+      wyrmcoil-judgment-07: -1525107589
+      wyrmcoil-judgment-08: -630401458
+      wyrmcoil-judgment-09: -1190184339
+      wyrmcoil-judgment-10: 398394246
+      wyrmcoil-judgment-11: -1406293
+      wyrmcoil-judgment-12: 796536890
+      wyrmcoil-judgment-13: 1998958919
+      wyrmcoil-judgment-14: -131764871
+      wyrmcoil-judgment-15: 2054458121
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

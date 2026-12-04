@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Aevareth.Adventure;
+using Aevareth.Core;
 using Aevareth.UI;
 using UnityEditor;
 using UnityEngine;
@@ -11,12 +12,13 @@ namespace Aevareth.Editor
     /// <summary>
     /// Per-skill effect sizes. Each skill has its own cast scale (sprites, meshes, trails, particles) and, for Buff, Debuff and
     /// Shield skills, its own persistent-effect scale on top of the Battle status controller baseline. Chosen from native
-    /// battle captures of each skill; every skill not listed keeps its authored size (1). Explicit, additive and idempotent: only
-    /// the two EffectScale fields are written, so artwork, timing, positions and GUIDs are untouched.
+    /// battle captures of each skill. The scale pass writes EffectScale, and the target formation pass sizes individual tracks.
     /// </summary>
     public static class SkillEffectScaleAuthoring
     {
         private const string PrefabFolder = "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/";
+        internal const float GridShearFormationSize = 424f;
+        internal const float UndertowFormationSize = 470f;
 
         public readonly struct Scale
         {
@@ -64,5 +66,36 @@ namespace Aevareth.Editor
 
         /// <summary>Batch entry: -executeMethod Aevareth.Editor.SkillEffectScaleAuthoring.AuthorBatch</summary>
         public static void AuthorBatch() => Author();
+
+        public static void AuthorTargetFormationSizes()
+        {
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Size target formations in a closed batch Editor with scoped test storage.");
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            AuthorFormationSize("tech-grid-shear", "Vertical grid opens", SkillAuthoredSequence.Anchor.Target, GridShearFormationSize);
+            AuthorFormationSize("water-undertow-collapse", "Whirlpool draws inward", SkillAuthoredSequence.Anchor.TargetGround, UndertowFormationSize);
+            AssetDatabase.SaveAssets();
+        }
+
+        private static void AuthorFormationSize(string id, string trackName, SkillAuthoredSequence.Anchor anchor, float referenceSize)
+        {
+            string path = PrefabFolder + id + ".prefab";
+            var root = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var owner = root.GetComponent<BattleSkillPresentation>();
+                var formation = owner?.AuthoredSequence?.Sprites.SingleOrDefault(track => track.Image != null && track.Image.name == trackName);
+                if (owner == null || owner.SkillId != id || formation == null || formation.Anchor != anchor)
+                    throw new InvalidOperationException("Missing target formation " + trackName + " in " + path);
+
+                var size = Vector2.one * referenceSize;
+                var image = formation.Image.rectTransform;
+                if (formation.Size == size && image.sizeDelta == size) return;
+                formation.Size = image.sizeDelta = size;
+                if (PrefabUtility.SaveAsPrefabAsset(root, path) == null)
+                    throw new InvalidOperationException("Could not save " + path);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+        }
     }
 }

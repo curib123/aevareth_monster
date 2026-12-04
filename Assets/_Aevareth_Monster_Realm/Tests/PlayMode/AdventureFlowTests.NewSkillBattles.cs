@@ -42,6 +42,12 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest] public IEnumerator UndertowCollapseReducedFormationRestoresAfterInterruptAndReplay()
             => TargetFormationCastsWithReducedPresentation("water-undertow-collapse", 8, 1);
 
+        [UnityTest] public IEnumerator WyrmcoilJudgmentReducedFormationRestoresAfterInterruptAndReplay()
+            => TargetFormationCastsWithReducedPresentation("dragonic-wyrmcoil-judgment", 7, 3);
+
+        [UnityTest] public IEnumerator AlloyReforgeReducedFormationRestoresAfterInterruptAndReplay()
+            => TargetFormationCastsWithReducedPresentation("metal-alloy-reforge", 4, 1);
+
         private IEnumerator TargetFormationCastsWithReducedPresentation(string id, int maximumUses, int targetStage)
         {
             bool motion = AevarethUiPreferences.ReducedMotion, flash = AevarethUiPreferences.ReducedFlash;

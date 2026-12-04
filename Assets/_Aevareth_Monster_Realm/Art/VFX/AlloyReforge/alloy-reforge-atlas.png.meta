@@ -1,0 +1,712 @@
+fileFormatVersion: 2
+guid: 49989ebf3a22c9045b502368142f8d44
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -916736992169003973
+    second: alloy-reforge-atlas_0
+  - first:
+      213: -2857999454014191626
+    second: alloy-reforge-atlas_1
+  - first:
+      213: 989067278247140242
+    second: alloy-reforge-atlas_2
+  - first:
+      213: 6290439280833645000
+    second: alloy-reforge-atlas_3
+  - first:
+      213: 4000572789654617920
+    second: alloy-reforge-atlas_4
+  - first:
+      213: -8162750256952593656
+    second: alloy-reforge-atlas_5
+  - first:
+      213: -767906307361281471
+    second: alloy-reforge-atlas_6
+  - first:
+      213: -3502349557723097287
+    second: alloy-reforge-atlas_7
+  - first:
+      213: -2361320927321820487
+    second: alloy-reforge-atlas_8
+  - first:
+      213: 5636182486715892995
+    second: alloy-reforge-atlas_9
+  - first:
+      213: 7698680266496065330
+    second: alloy-reforge-atlas_10
+  - first:
+      213: 5151199513738880782
+    second: alloy-reforge-atlas_11
+  - first:
+      213: 3990002790625587828
+    second: alloy-reforge-atlas_12
+  - first:
+      213: -1861144461844768478
+    second: alloy-reforge-atlas_13
+  - first:
+      213: 6067104251283377541
+    second: alloy-reforge-atlas_14
+  - first:
+      213: -1504312542714690624
+    second: alloy-reforge-atlas_15
+  - first:
+      213: 7985681999867131508
+    second: alloy-reforge-atlas_16
+  - first:
+      213: 6687148364310656342
+    second: alloy-reforge-atlas_17
+  - first:
+      213: -5853883891304899024
+    second: alloy-reforge-atlas_18
+  - first:
+      213: 1848371263997716798
+    second: alloy-reforge-atlas_19
+  - first:
+      213: 1015673535033415418
+    second: alloy-reforge-atlas_20
+  - first:
+      213: 4338290218742556509
+    second: alloy-reforge-atlas_21
+  - first:
+      213: 6183490011902356089
+    second: alloy-reforge-atlas_22
+  - first:
+      213: 7861031351566003272
+    second: alloy-reforge-atlas_23
+  - first:
+      213: 2669742933209414766
+    second: alloy-reforge-atlas_24
+  - first:
+      213: -7239544877005345481
+    second: alloy-reforge-atlas_25
+  - first:
+      213: -5510742240336552243
+    second: alloy-reforge-atlas_26
+  - first:
+      213: 8272578236759947115
+    second: alloy-reforge-atlas_27
+  - first:
+      213: 5784358659850507147
+    second: alloy-reforge-atlas_28
+  - first:
+      213: 1583327345951893019
+    second: alloy-reforge-atlas_29
+  - first:
+      213: -2353533471475476598
+    second: alloy-reforge-atlas_30
+  - first:
+      213: -1001818343107258772
+    second: alloy-reforge-atlas_31
+  - first:
+      213: 3991279859090533190
+    second: alloy-reforge-atlas_32
+  - first:
+      213: -7786723627871243472
+    second: alloy-reforge-atlas_33
+  - first:
+      213: 1956107286037153076
+    second: alloy-reforge-atlas_34
+  - first:
+      213: 4184957875877525310
+    second: alloy-reforge-atlas_35
+  - first:
+      213: 4205577128187495155
+    second: alloy-reforge-atlas_36
+  - first:
+      213: 2516675044474147030
+    second: alloy-reforge-atlas_37
+  - first:
+      213: -5696808917324789459
+    second: alloy-reforge-atlas_38
+  - first:
+      213: -6893625784680877485
+    second: alloy-reforge-atlas_39
+  - first:
+      213: 4863799204715997290
+    second: alloy-reforge-atlas_40
+  - first:
+      213: 7308894299900574059
+    second: alloy-reforge-atlas_41
+  - first:
+      213: -3603162441314648046
+    second: alloy-reforge-atlas_42
+  - first:
+      213: 3395395252903758129
+    second: alloy-reforge-atlas_43
+  - first:
+      213: 8939934839225482759
+    second: alloy-reforge-atlas_44
+  - first:
+      213: -4051616838727836393
+    second: alloy-reforge-atlas_45
+  - first:
+      213: 339605316935562815
+    second: alloy-reforge-atlas_46
+  - first:
+      213: -4861451081084943960
+    second: alloy-reforge-atlas_47
+  - first:
+      213: -4677497401132438356
+    second: alloy-reforge-atlas_48
+  - first:
+      213: -1069351249072864863
+    second: alloy-reforge-atlas_49
+  - first:
+      213: -909298227328360860
+    second: alloy-reforge-atlas_50
+  - first:
+      213: 714147554255398589
+    second: alloy-reforge-atlas_51
+  - first:
+      213: -5169338692895501604
+    second: alloy-reforge-atlas_52
+  - first:
+      213: 4050859699173728371
+    second: alloy-reforge-atlas_53
+  - first:
+      213: 5160871116533978411
+    second: alloy-reforge-atlas_54
+  - first:
+      213: -2638895143034147242
+    second: alloy-reforge-atlas_55
+  - first:
+      213: 7894562303229679284
+    second: alloy-reforge-atlas_56
+  - first:
+      213: 612054299696908599
+    second: alloy-reforge-atlas_57
+  - first:
+      213: -1946472607789360735
+    second: alloy-reforge-atlas_58
+  - first:
+      213: 3636194764979030688
+    second: alloy-reforge-atlas_59
+  - first:
+      213: 8923482702966972269
+    second: alloy-reforge-atlas_60
+  - first:
+      213: -7513633991916925178
+    second: alloy-reforge-atlas_61
+  - first:
+      213: -5055392694180788366
+    second: alloy-reforge-atlas_62
+  - first:
+      213: -7005563580003546525
+    second: alloy-reforge-atlas_63
+  - first:
+      213: 6896906974981468878
+    second: alloy-reforge-atlas_64
+  - first:
+      213: -933285398986967394
+    second: alloy-reforge-atlas_65
+  - first:
+      213: -2212058854986511575
+    second: alloy-reforge-atlas_66
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: alloy-reforge-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a79eceb414ff0f444abdfbc58fdb4949
+      internalID: 1196254511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alloy-reforge-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16d2900a340b8124f89f544754a1a981
+      internalID: 963698112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alloy-reforge-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4e8a2a495bc51e4fa6156c27ab8c6bb
+      internalID: -56435494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alloy-reforge-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4354937a1b4fa6046baf2412b2039ffe
+      internalID: -552842416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alloy-reforge-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77546f949fa9b2a46b45da60468e5177
+      internalID: -100438232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alloy-reforge-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32b4d51fe08c6354a9ea55f79a0838fe
+      internalID: -1453820982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alloy-reforge-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1f3b50566bb9854c90b72bf27d86003
+      internalID: 1443453866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alloy-reforge-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 820760165a0116d47a28d9d3f2de1d2d
+      internalID: -2027041735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alloy-reforge-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae3e31729937d6d4ebaaec171d6d2339
+      internalID: -1781523108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alloy-reforge-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3dc43f0c37b66864e8d8e507356dba63
+      internalID: 262846945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alloy-reforge-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9d8e84b74e588848b089760cbe4c00b
+      internalID: -1001222761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alloy-reforge-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d951e6dbc33fb149ba67b29b02717de
+      internalID: -1665953179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alloy-reforge-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 764c6118d1d9e6f40907808197aaf1ca
+      internalID: -1614573921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alloy-reforge-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddb5e06fa0e09af4a9650263a7ac09bd
+      internalID: -595499949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alloy-reforge-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 727fd51feeb749840a2d2a5300f42121
+      internalID: 1151430781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alloy-reforge-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68e7bd144b1175b439c97051662e827d
+      internalID: -1717780277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7b8061bdaa269bb4daad0fa61f3b17d4
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      alloy-reforge-00: 1196254511
+      alloy-reforge-01: 963698112
+      alloy-reforge-02: -56435494
+      alloy-reforge-03: -552842416
+      alloy-reforge-04: -100438232
+      alloy-reforge-05: -1453820982
+      alloy-reforge-06: 1443453866
+      alloy-reforge-07: -2027041735
+      alloy-reforge-08: -1781523108
+      alloy-reforge-09: 262846945
+      alloy-reforge-10: -1001222761
+      alloy-reforge-11: -1665953179
+      alloy-reforge-12: -1614573921
+      alloy-reforge-13: -595499949
+      alloy-reforge-14: 1151430781
+      alloy-reforge-15: -1717780277
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

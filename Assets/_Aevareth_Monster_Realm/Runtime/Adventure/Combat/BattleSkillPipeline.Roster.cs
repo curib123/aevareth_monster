@@ -138,6 +138,8 @@ namespace Aevareth.Adventure
             "glass-shatter-bloom",
             "tech-grid-shear",
             "water-undertow-collapse",
+            "dragonic-wyrmcoil-judgment",
+            "metal-alloy-reforge",
         };
     }
 }

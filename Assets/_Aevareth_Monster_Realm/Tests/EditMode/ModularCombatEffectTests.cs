@@ -218,6 +218,73 @@ namespace Aevareth.Tests.EditMode
             Assert.That(cursed.LastEnemyHealing, Is.EqualTo(Math.Min(missing, cursed.LastEnemyDamage * 30 / 100 / 2)), "A Curse halves lifesteal.");
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void WyrmcoilJudgmentLifestealUsesOnlyHpDamage(bool fullyShielded)
+        {
+            var judgment = BattleSkillPipeline.Find("dragonic-wyrmcoil-judgment");
+            Assert.That((judgment.Kind, judgment.Target, judgment.DeliveryMethod, judgment.Effects.Delivery),
+                Is.EqualTo((SkillKind.Ranged, SkillTarget.Opponent, SkillDeliveryMethod.SummonedAttack, SkillDelivery.Standard)));
+            Assert.That((judgment.PowerPercent, judgment.MaxUses, judgment.HitCount, judgment.Effects.LifestealPercent),
+                Is.EqualTo((125, 7, 1, 25)));
+            var foe = Production(fullyShielded ? "grass-root-aegis" : "grass-leaf-dart");
+            var battle = BattleLab.Create(Monster("hero", MapElement.Grass), Monster("foe", MapElement.Grass),
+                11, 50, 50, new[] { Production("dark-abyssal-orb"), judgment }, new[] { foe },
+                fullyShielded ? EnemyStrategy.Guardian : EnemyStrategy.Balanced,
+                playerStats: new MonsterStats(800, 40, 30, 0),
+                enemyStats: new MonsterStats(400, fullyShielded ? 5 : 80, 20, 0));
+            Use(battle, 0);
+            if (fullyShielded)
+            {
+                for (int turn = 1; turn < 8 && battle.EnemyShield == 0; turn++) Use(battle, 0);
+                Assert.That(battle.EnemyShield, Is.Positive);
+            }
+
+            int oldPlayerHp = battle.PlayerHp, oldEnemyHp = battle.EnemyHp;
+            int missing = battle.PlayerMaxHp - oldPlayerHp;
+            Assert.That(missing, Is.Positive);
+            int damage = Use(battle, 1);
+            Assert.That(battle.LastPlayerHits, Is.EqualTo(1));
+            Assert.That(battle.GetSkillUses(1), Is.EqualTo(6));
+            if (fullyShielded)
+            {
+                Assert.That(damage, Is.Zero);
+                Assert.That(battle.LastPlayerShieldAbsorbed, Is.Positive);
+            }
+            else
+                Assert.That(damage, Is.GreaterThanOrEqualTo(4));
+            int healed = Math.Min(missing, damage * 25 / 100);
+            Assert.That(battle.LastPlayerHealing, Is.EqualTo(healed));
+            Assert.That(battle.PlayerHpAfterPlayerAction, Is.EqualTo(oldPlayerHp + healed));
+            Assert.That(battle.EnemyHpAfterPlayerAction, Is.EqualTo(oldEnemyHp - damage));
+        }
+
+        [Test] public void AlloyReforgeCleansesBeforeHealingAndSpendsOneUse()
+        {
+            var reforge = BattleSkillPipeline.Find("metal-alloy-reforge");
+            Assert.That((reforge.Kind, reforge.Status, reforge.Target, reforge.DeliveryMethod, reforge.PowerPercent),
+                Is.EqualTo((SkillKind.Buff, StatusKind.None, SkillTarget.Self, SkillDeliveryMethod.SelfActivation, 0)));
+            Assert.That((reforge.MaxUses, reforge.Effects.SelfHealPercent, reforge.Effects.CleanseSelf), Is.EqualTo((4, 16, true)));
+            Assert.That(reforge.EffectComponents, Is.EqualTo(SkillEffectComponents.Healing | SkillEffectComponents.StatusRemoval));
+            var battle = BattleLab.Create(Monster("hero", MapElement.Grass), Monster("foe", MapElement.Grass),
+                11, 20, 20, new[] { Production("grass-leaf-dart"), reforge }, new[] { P("Hexfang Bite") },
+                playerStats: new MonsterStats(500, 50, 20, 0), enemyStats: new MonsterStats(800, 100, 20, 0));
+            Use(battle, 0);
+            Assert.That(battle.PlayerCondition, Is.EqualTo(ElementalCondition.Curse));
+            int oldPlayerHp = battle.PlayerHp, oldEnemyHp = battle.EnemyHp;
+            int healingLimit = battle.PlayerMaxHp * 16 / 100;
+            Assert.That(battle.PlayerMaxHp - oldPlayerHp, Is.GreaterThanOrEqualTo(healingLimit),
+                "There is room to observe the full heal before the opponent can attack again.");
+
+            Assert.That(Use(battle, 1), Is.Zero);
+            Assert.That(battle.LastPlayerHits, Is.Zero);
+            Assert.That(battle.StatusAfterPlayerAction(false).Condition, Is.EqualTo(ElementalCondition.None));
+            Assert.That(battle.LastPlayerHealing, Is.EqualTo(healingLimit));
+            Assert.That(battle.PlayerHpAfterPlayerAction, Is.EqualTo(oldPlayerHp + healingLimit));
+            Assert.That(battle.EnemyHpAfterPlayerAction, Is.EqualTo(oldEnemyHp));
+            Assert.That(battle.GetSkillUses(1), Is.EqualTo(3));
+        }
+
         [Test] public void DawnpetalMendRestoresHealthWithoutReplacingAnExistingGuard()
         {
             var mend = P("Dawnpetal Mend");

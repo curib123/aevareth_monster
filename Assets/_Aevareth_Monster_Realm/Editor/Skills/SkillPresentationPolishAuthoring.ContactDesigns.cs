@@ -28,6 +28,8 @@ namespace Aevareth.Editor
             "crystal-geode-eruption" => new Contact(Gesture.Rise, 90, 64, 125),
             "glass-shatter-bloom" => new Contact(Gesture.Fracture, -20, 108, 116),
             "tech-grid-shear" => new Contact(Gesture.Fall, -90, 43, 106),
+            "dragonic-wyrmcoil-judgment" => new Contact(Gesture.Fracture, 76, 138, 156),
+            "metal-alloy-reforge" => new Contact(Gesture.Seal, 90, 211, 140, grounded: true),
             "grass-seed-lance" => new Contact(Gesture.Pierce, 0, 35, 154),
             "grass-leafsplit-volley" => new Contact(Gesture.Rake, -16, 96, 118),
             "grass-thornspire-barrage" => new Contact(Gesture.Rise, 76, 62, 146),

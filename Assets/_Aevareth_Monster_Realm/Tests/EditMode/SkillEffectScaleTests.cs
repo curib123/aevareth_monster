@@ -139,6 +139,49 @@ namespace Aevareth.Tests.EditMode
             finally { Object.DestroyImmediate(owner.gameObject); }
         }
 
+        [TestCase("tech-grid-shear", "Vertical grid opens", SkillAuthoredSequence.Anchor.Target, 424f, 76f)]
+        [TestCase("water-undertow-collapse", "Whirlpool draws inward", SkillAuthoredSequence.Anchor.TargetGround, 470f, 42f)]
+        public void LargerFormationsStayOnTargetAndWithinThePortraitFrame(string id, string trackName,
+            SkillAuthoredSequence.Anchor anchor, float size, float heightOffset)
+        {
+            var owner = Object.Instantiate(Prefab(id));
+            try
+            {
+                var score = owner.AuthoredSequence;
+                var rect = (RectTransform)score.transform;
+                rect.sizeDelta = new Vector2(1080, 1920);
+                var formation = score.Sprites.Single(track => track.Image.name == trackName);
+                var image = formation.Image.rectTransform;
+                Assert.That(formation.Anchor, Is.EqualTo(anchor));
+                Assert.That(formation.Start, Is.EqualTo(owner.ReleaseTime));
+                Assert.That(formation.End, Is.EqualTo(owner.ContactTime));
+                Assert.That(formation.Size, Is.EqualTo(Vector2.one * size));
+                Assert.That(image.sizeDelta, Is.EqualTo(formation.Size));
+
+                foreach (bool enemy in new[] { false, true })
+                foreach (bool reduced in new[] { false, true })
+                {
+                    var caster = enemy ? new Vector2(786, 870) : new Vector2(308, 465);
+                    var target = enemy ? new Vector2(308, 465) : new Vector2(786, 870);
+                    var ground = enemy ? new Vector2(308, 274) : new Vector2(786, 706);
+                    float time = Mathf.Lerp(owner.ReleaseTime, owner.ContactTime, .46f);
+                    score.Sample(caster, target, time, owner.Duration, owner.ReleaseTime, owner.ContactTime, reduced, reduced,
+                        targetGround: ground);
+
+                    Assert.That(formation.Image.enabled, Is.True);
+                    var socket = anchor == SkillAuthoredSequence.Anchor.TargetGround ? ground : target;
+                    var expected = rect.rect.min + socket + Vector2.up * heightOffset;
+                    Assert.That(Vector2.Distance(image.anchoredPosition, expected), Is.LessThan(.01f));
+                    var bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(rect, image);
+                    Assert.That(bounds.min.x, Is.GreaterThanOrEqualTo(rect.rect.xMin + 16));
+                    Assert.That(bounds.max.x, Is.LessThanOrEqualTo(rect.rect.xMax - 16));
+                    Assert.That(bounds.min.y, Is.GreaterThanOrEqualTo(rect.rect.yMin));
+                    Assert.That(bounds.max.y, Is.LessThanOrEqualTo(rect.rect.yMax));
+                }
+            }
+            finally { Object.DestroyImmediate(owner.gameObject); }
+        }
+
         [Test] public void EffectScaleResizesCastSpritesWithoutMovingThem()
         {
             var instance = Object.Instantiate(Prefab("electric-lightning-strike").gameObject);

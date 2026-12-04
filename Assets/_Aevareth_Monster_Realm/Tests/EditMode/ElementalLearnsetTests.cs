@@ -18,6 +18,8 @@ namespace Aevareth.Tests.EditMode
         private const string GlassExpansionId = "glass-shatter-bloom";
         private const string TechExpansionId = "tech-grid-shear";
         private const string WaterExpansionId = "water-undertow-collapse";
+        private const string DragonicExpansionId = "dragonic-wyrmcoil-judgment";
+        private const string MetalRecoveryId = "metal-alloy-reforge";
         internal static MonsterDefinition[] LoadPublishedMonsters()
         {
             var monsters = Directory.GetFiles(Monsters, "*.asset")
@@ -52,7 +54,7 @@ namespace Aevareth.Tests.EditMode
             SkillLearning.Progression(monster).Where(skill => !MonsterSkillProgressionAuthoring.NativeStarterSkillIds.Contains(skill.Id) &&
                 !WoodExpansionIds.Contains(skill.Id) && skill.Id != GrassRecoveryId && skill.Id != MetalExpansionId &&
                 skill.Id != CrystalExpansionId && skill.Id != GlassExpansionId && skill.Id != TechExpansionId &&
-                skill.Id != WaterExpansionId);
+                skill.Id != WaterExpansionId && skill.Id != DragonicExpansionId && skill.Id != MetalRecoveryId);
 
         [Test] public void WoodExpansionHasARealNativeUnlockAndRespectsTheExistingOpeners()
         {
@@ -106,6 +108,8 @@ namespace Aevareth.Tests.EditMode
         [TestCase(GlassExpansionId, MapElement.Glass, 50, "glasswing,prismotter")]
         [TestCase(TechExpansionId, MapElement.Tech, 50, "bytebell,circuitbun,neonraptor,pulsefin,voltsable")]
         [TestCase(WaterExpansionId, MapElement.Water, 45, "mantarill,ringcoil")]
+        [TestCase(DragonicExpansionId, MapElement.Dragonic, 50, "divine-skyribbon,garnetdrake,veildrake")]
+        [TestCase(MetalRecoveryId, MapElement.Metal, 55, "anviljack,bronzetalon,cogwyrm,hammerclad,rivetsnout")]
         public void TargetFormationsUnlockForReviewedFamiliesAtTheirMilestones(string skillId, MapElement element, int level, string familyIds)
         {
             var skill = BattleSkills.Find(skillId);

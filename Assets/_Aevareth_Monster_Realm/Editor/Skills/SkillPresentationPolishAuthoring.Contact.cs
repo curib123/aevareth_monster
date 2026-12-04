@@ -53,10 +53,10 @@ namespace Aevareth.Editor
                 }
                 if (track.System == null) throw new InvalidOperationException(skill.Id + " has an unbound contact emitter.");
                 layers.Add(track);
-                track.Anchor = self ? SkillAuthoredSequence.Anchor.Caster :
-                    design.Grounded ? SkillAuthoredSequence.Anchor.TargetGround : SkillAuthoredSequence.Anchor.Target;
-                track.Offset = new Vector2(0, self ? 58 : design.Grounded ? 24 : 0);
-                track.AboveCaster = self;
+                track.Anchor = design.Grounded ? SkillAuthoredSequence.Anchor.TargetGround :
+                    self ? SkillAuthoredSequence.Anchor.Caster : SkillAuthoredSequence.Anchor.Target;
+                track.Offset = new Vector2(0, design.Grounded ? 24 : self ? 58 : 0);
+                track.AboveCaster = self && !design.Grounded;
                 track.AlignToTravel = !gentle && design.Axial && index is 1 or 2 or 3 or 4;
                 track.Impact = true;
                 track.Essential = index == 1 || index == 5;

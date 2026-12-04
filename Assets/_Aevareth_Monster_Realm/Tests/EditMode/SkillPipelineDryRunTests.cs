@@ -95,7 +95,7 @@ namespace Aevareth.Tests.EditMode
         private static void AssertTargetFormation(PipelineSkillProduction.Spec spec, BattleSkillPresentation presentation)
         {
             var score = presentation.AuthoredSequence;
-            bool ground = spec.motion is "ground-crown" or "undertow-collapse";
+            bool ground = spec.motion is "ground-crown" or "undertow-collapse" or "wyrmcoil" or "alloy-reforge";
             var anchor = ground ? SkillAuthoredSequence.Anchor.TargetGround : SkillAuthoredSequence.Anchor.Target;
             Assert.That(score.Sprites.Select(track => track.Anchor), Is.EqualTo(new[]
             {
@@ -107,7 +107,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(score.Sprites[2].Start, Is.EqualTo(spec.recovery));
             Assert.That(score.UseParticleImpacts, Is.True);
             Assert.That(score.ImpactParticles, Is.Not.Empty);
-            if (spec.motion == "undertow-collapse")
+            if (spec.motion is "undertow-collapse" or "alloy-reforge")
                 Assert.That(score.ImpactParticles.Select(track => track.Anchor).Distinct(), Is.EqualTo(new[] { anchor }));
             foreach (bool farCaster in new[] { false, true })
             {

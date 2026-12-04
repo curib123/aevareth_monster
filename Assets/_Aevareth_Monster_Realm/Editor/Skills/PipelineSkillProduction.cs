@@ -38,7 +38,8 @@ namespace Aevareth.Editor
             public bool persistent, conditionIndicator;
             public float[] accent, edge, core;
             public string atlas, icon, smallIcon, audioPrefix, prefab, artSource;
-            public bool UsesTargetFormation => motion is "ground-crown" or "mirror-bloom" or "grid-shear" or "undertow-collapse";
+            public bool UsesTargetFormation => motion is "ground-crown" or "mirror-bloom" or "grid-shear" or "undertow-collapse"
+                or "wyrmcoil" or "alloy-reforge";
             public Color Accent => Rgba(accent);
             public Color Edge => Rgba(edge);
             public Color Core => Rgba(core);
@@ -302,10 +303,12 @@ namespace Aevareth.Editor
                         else if (spec.motion == "falling") FallingScore(spec, root, score, frames);
                         else if (spec.motion == "grid-shear") GridShearScore(spec, root, score, frames);
                         else if (spec.motion == "undertow-collapse") UndertowScore(spec, root, score, frames);
+                        else if (spec.motion == "wyrmcoil") WyrmcoilScore(spec, root, score, frames);
                         else if (spec.UsesTargetFormation) TargetFormationScore(spec, root, score, frames);
                         else RangedScore(spec, root, score, frames);
                         break;
                     case "Debuff": DebuffScore(spec, root, score, frames, skill.DealsDamage); break;
+                    case "Buff" when spec.motion == "alloy-reforge": AlloyReforgeScore(spec, root, score, frames); break;
                     default: SupportScore(spec, root, score, frames); break;
                 }
                 view.Configure(skill, null, null, AssetDatabase.LoadAssetAtPath<Sprite>(spec.icon), Cue(spec, "charge"), Cue(spec, "release"),
@@ -430,7 +433,8 @@ namespace Aevareth.Editor
             var charge = Row(s, root, frames, 0, 4, SkillAuthoredSequence.Anchor.Caster, .03f, r,
                 214, new Vector2(54, 40), false, Curve(0, .83f, 1, 1), Curve(0, 0, .23f, .92f, 1, .82f));
             var grid = Row(s, root, frames, 1, 4, SkillAuthoredSequence.Anchor.Target, r, c,
-                374, new Vector2(0, 76), false, Curve(0, 1, 1, 1), Curve(0, .32f, .19f, .82f, .63f, .86f, 1, 1));
+                SkillEffectScaleAuthoring.GridShearFormationSize, new Vector2(0, 76), false,
+                Curve(0, 1, 1, 1), Curve(0, .32f, .19f, .82f, .63f, .86f, 1, 1));
             grid.ScaleX = Curve(0, .91f, .62f, .91f, .8f, 1, 1, .85f);
             var recovery = Row(s, root, frames, 3, 4, SkillAuthoredSequence.Anchor.Caster, s.recovery, .98f,
                 182, new Vector2(36, 45), false, Curve(0, 1, 1, .88f), Curve(0, .64f, .38f, .57f, 1, 0));
@@ -446,13 +450,49 @@ namespace Aevareth.Editor
             var charge = Row(s, root, frames, 0, 4, SkillAuthoredSequence.Anchor.Caster, .03f, r,
                 274, new Vector2(52, 12), false, Curve(0, .75f, .6f, 1, 1, 1), Curve(0, 0, .21f, .86f, 1, .75f));
             var pool = Row(s, root, frames, 1, 4, SkillAuthoredSequence.Anchor.TargetGround, r, c,
-                415, new Vector2(0, 42), false, Curve(0, .82f, .46f, 1.07f, .76f, 1, 1, .84f),
+                SkillEffectScaleAuthoring.UndertowFormationSize, new Vector2(0, 42), false, Curve(0, .82f, .46f, 1.07f, .76f, 1, 1, .84f),
                 Curve(0, .37f, .25f, .78f, .7f, .91f, 1, .96f));
             pool.ScaleY = Curve(0, .7f, .54f, .76f, 1, .61f);
             pool.Rotation = Curve(0, -6, .38f, 3, .7f, 6, 1, 1);
             var recovery = Row(s, root, frames, 3, 4, SkillAuthoredSequence.Anchor.Caster, s.recovery, .98f,
                 190, new Vector2(36, -31), false, Curve(0, .86f, 1, 1), Curve(0, .51f, .45f, .35f, 1, 0));
             score.Sprites = new[] { charge, pool, recovery };
+        }
+
+        private static void WyrmcoilScore(Spec s, GameObject root, SkillAuthoredSequence score, Sprite[] frames)
+        {
+            float r = s.release, c = s.contact;
+            score.CasterAnimatesAfterContact = true;
+            score.CasterLean = Curve(0, 0, r - .09f, -4, r + .035f, 2.5f, c, 1, s.recovery, 0);
+            score.CasterScaleY = Curve(0, 1, r - .08f, .97f, r + .05f, 1.026f, c, 1);
+            var charge = Row(s, root, frames, 0, 4, SkillAuthoredSequence.Anchor.Caster, .03f, r,
+                288, new Vector2(53, 48), false, Curve(0, .72f, .72f, 1, 1, 1), Curve(0, 0, .24f, .92f, 1, .84f));
+            var jaws = Row(s, root, frames, 1, 4, SkillAuthoredSequence.Anchor.TargetGround, r, c,
+                538, new Vector2(0, 200), false, Curve(0, .86f, .62f, 1, 1, 1),
+                Curve(0, .46f, .22f, .91f, .82f, 1, 1, .97f));
+            // The silhouette opens first. Only the final pose closes on the hit socket.
+            jaws.ScaleX = Curve(0, 1, .53f, 1.07f, .79f, 1.025f, 1, .80f);
+            jaws.ScaleY = Curve(0, .94f, .62f, 1, 1, 1);
+            var recovery = Row(s, root, frames, 3, 4, SkillAuthoredSequence.Anchor.Caster, s.recovery, .98f,
+                232, new Vector2(34, 39), false, Curve(0, 1, 1, .75f), Curve(0, .64f, .36f, .53f, 1, 0));
+            score.Sprites = new[] { charge, jaws, recovery };
+        }
+
+        private static void AlloyReforgeScore(Spec s, GameObject root, SkillAuthoredSequence score, Sprite[] frames)
+        {
+            float r = s.release, c = s.contact;
+            score.CasterAnimatesAfterContact = true;
+            score.CasterScaleY = Curve(0, 1, r, .985f, c, 1.03f, s.recovery, 1);
+            var charge = Row(s, root, frames, 0, 4, SkillAuthoredSequence.Anchor.Caster, .03f, r,
+                244, new Vector2(45, -17), false, Curve(0, .76f, 1, 1), Curve(0, 0, .2f, .89f, 1, .83f));
+            var plates = Row(s, root, frames, 1, 4, SkillAuthoredSequence.Anchor.TargetGround, r, c,
+                522, new Vector2(0, 66), false, Curve(0, .90f, .64f, 1, 1, 1),
+                Curve(0, .45f, .18f, .86f, .74f, .97f, 1, .97f));
+            plates.ScaleY = Curve(0, .73f, .7f, .82f, 1, .78f);
+            plates.Rotation = Curve(0, 6, .62f, -2, 1, 0);
+            var recovery = Row(s, root, frames, 3, 4, SkillAuthoredSequence.Anchor.Caster, s.recovery, .98f,
+                210, new Vector2(27, -61), false, Curve(0, 1, 1, .8f), Curve(0, .54f, 1, 0));
+            score.Sprites = new[] { charge, plates, recovery };
         }
 
         private static void FallingScore(Spec s, GameObject root, SkillAuthoredSequence score, Sprite[] frames)

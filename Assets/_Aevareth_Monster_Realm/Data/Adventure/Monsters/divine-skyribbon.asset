@@ -28,10 +28,11 @@ MonoBehaviour:
   - dragonic-overlap-coat
   - dragonic-scale-temper
   - grass-seed-lance
+  - dragonic-wyrmcoil-judgment
   - dark-nightraven-volley
   - dragonic-crown-vise
   - dragonic-regal-piledive
-  SkillUnlockLevels: 01000000050000000a0000000f00000014000000280000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f0000001400000028000000320000003c0000005000000064000000
   Front: {fileID: 21300000, guid: 42cb21b1abea2c94bbf91c11d343f414, type: 3}
   Back: {fileID: 21300000, guid: 42cb21b1abea2c94bbf91c11d343f414, type: 3}
   EvolutionFront:

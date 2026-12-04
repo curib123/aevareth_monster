@@ -89,6 +89,8 @@ SKILLS = {
     'proto-crystal-geode-eruption': (1.74, 'ground-crown', ('Pearl chips close', 'Amethyst crown rises', 'Geode rim fractures', 'Pearl chips settle')),
     'proto-glass-shatter-bloom': (1.62, 'mirror-bloom', ('Silver hinges fold', 'Mirror panes converge', 'Silvered edges shatter', 'Last glint falls')),
     'proto-water-undertow-collapse': (1.84, 'undertow-collapse', ('A bead curls', 'Whirlpool draws inward', 'Low foam breaks apart', 'Shallow ripples settle')),
+    'proto-dragonic-wyrmcoil-judgment': (2.02, 'wyrmcoil', ('Crescent teeth gather', 'Spectral jaws enclose', 'Amber horn breaks', 'Last crown motes fade')),
+    'proto-metal-alloy-reforge': (1.81, 'alloy-reforge', ('Brass seams warm', 'Open plates interlock', 'Warm filings lift', 'Last pins settle')),
     'proto-tech-pulse-jammer': (1.68, 'recoil', ('Circuit corners compress', 'Jammer pulse skips', 'Pulse breaks into traces', 'Traces discharge outward')),
     'proto-tech-servo-feint': (1.85, 'dash', ('Servo arms preload', 'Linkages follow the lunge', 'Pivot snaps into place', 'Linkages release in sequence')),
     'proto-tech-offset-scan': (1.87, 'still', ('Scanner brackets boot', 'Gapped scan sweeps', 'Offset segments cycle', 'Display blanks in strips')),
@@ -202,7 +204,8 @@ MARKERS = {'Ranged': (.06, .30, .60, .82), 'Direct': (.08, .26, .56, .82), 'Debu
            'Buff': (.12, .40, .70, .86), 'Shield': (.12, .40, .70, .86)}
 
 # A short ranged signature can tighten the shared markers without introducing a runtime timing exception.
-MARKER_OVERRIDES = {'proto-land-leafsplit-volley': (.05, .28, .50, .80)}
+MARKER_OVERRIDES = {'proto-land-leafsplit-volley': (.05, .28, .50, .80),
+                    'proto-metal-alloy-reforge': (.06, .30, .60, .82)}
 
 # Existing authored assets may be reused by a new production record. The override is explicit so the generated spec and
 # provenance record make it impossible to accidentally create a same-looking replacement atlas or rune.
@@ -318,9 +321,11 @@ def spec(record):
 
 def art_source(record, s):
     rows = ROWS[s['category']]
-    if s['motion'] in ('ground-crown', 'mirror-bloom', 'grid-shear', 'undertow-collapse'):
+    if s['motion'] in ('ground-crown', 'mirror-bloom', 'grid-shear', 'undertow-collapse', 'wyrmcoil'):
         rows = (rows[0], 'the elemental formation develops in place at the opponent',
                 'runtime contact particle inspiration', 'the last reflection or fragments settle beside the caster')
+    if s['motion'] == 'alloy-reforge':
+        rows = (rows[0], rows[1], 'runtime contact particle inspiration', 'the last metal filings settle beside the caster')
     # Retain the Grass-era source prompt wording as historical generation provenance.
     art_element = 'Land' if record['element'] == 'Grass' else record['element']
     primary, dark, light, words = PALETTE[record['element']]
