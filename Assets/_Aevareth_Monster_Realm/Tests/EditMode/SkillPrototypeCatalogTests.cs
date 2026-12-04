@@ -27,7 +27,9 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void OriginalNinetyFourDefinitionsKeepTheirShapeAlongsideNewPreparations()
         {
-            Assert.That(_catalog.Count, Is.EqualTo(115));
+            Assert.That(_catalog.Count(p => !p.Skill.IsDivineSignature), Is.EqualTo(115));
+            Assert.That(_catalog.Where(p => p.Skill.IsDivineSignature).Select(p => p.Skill.Id),
+                Does.Contain("proto-light-crownwake-roar"));
             var original = _catalog.Where(p => p.Record.wave < 4).ToArray();
             Assert.That(original, Has.Length.EqualTo(94));
             var byKind = original.GroupBy(p => p.Skill.Kind).ToDictionary(g => g.Key, g => g.Count());
@@ -91,7 +93,7 @@ namespace Aevareth.Tests.EditMode
             var starterRoles = new[] { SkillKind.Ranged, SkillKind.Direct, SkillKind.Shield };
             foreach (var element in new[] { MapElement.Wood, MapElement.Metal, MapElement.Glass, MapElement.Crystal, MapElement.Tech })
             {
-                var group = _catalog.Where(p => p.Skill.Element == element).ToArray();
+                var group = _catalog.Where(p => p.Skill.Element == element && !p.Skill.IsDivineSignature).ToArray();
                 var support = element == MapElement.Wood || element == MapElement.Crystal ? SkillKind.Buff : SkillKind.Debuff;
                 Assert.That(group.Select(p => p.Skill.Kind), Is.EquivalentTo(starterRoles.Append(support)), element.ToString());
                 Assert.That(group.Single(p => p.Skill.UnlockLevel == 1).Skill.Kind, Is.EqualTo(SkillKind.Ranged));
@@ -140,7 +142,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void AuthoredPrototypesHaveTheirOwnSequenceWithASignatureAndAFinish()
         {
             var authored = _catalog.Where(p => p.Record.animation.StartsWith("Sequence (~", StringComparison.Ordinal)).ToArray();
-            Assert.That(authored.Length, Is.EqualTo(85));
+            Assert.That(authored.Count(p => !p.Skill.IsDivineSignature), Is.EqualTo(85));
             foreach (var prototype in authored)
             {
                 // A promoted runtime entry may retain the lab record's ReadyForVisualProduction status; Tested is also
@@ -179,9 +181,17 @@ namespace Aevareth.Tests.EditMode
             var foe = BattleSkills.Find("grass-leaf-dart");
             foreach (var prototype in _catalog)
             {
-                var player = Monster("hero", prototype.Skill.Element);
+                var player = Monster(prototype.Skill.DivineFamilyId ?? "hero", prototype.Skill.Element);
                 var enemy = Monster("foe", MapElement.Grass);
-                var battle = BattleLab.Create(player, enemy, 3, 30, 30, new[] { prototype.Skill }, new[] { foe });
+                int level = 30, stage = 0;
+                if (prototype.Skill.IsDivineSignature)
+                {
+                    player.Kind = MonsterKind.Divine;
+                    player.EvolutionFront = new Sprite[MonsterGrowth.MaxEvolutionStage];
+                    level = GameBalance.Current.DivineSignatureMinimumLevel;
+                    stage = GameBalance.Current.DivineSignatureMinimumStage;
+                }
+                var battle = BattleLab.Create(player, enemy, 3, level, level, new[] { prototype.Skill }, new[] { foe }, playerStage: stage);
                 int enemyBefore = battle.EnemyHp;
                 Assert.That(battle.TryUseSkill(0), Is.True, prototype.Skill.Id + ": " + battle.LastMessage);
                 Assert.That(battle.GetSkillUses(0), Is.EqualTo(prototype.Skill.MaxUses - 1), prototype.Skill.Id + " spends exactly one use.");

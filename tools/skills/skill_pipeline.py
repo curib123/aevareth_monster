@@ -56,6 +56,7 @@ PALETTE = {
 # Per-skill choreography: duration, motion preset and the four sprite-track names (frames 0-3, 4-7, 8-11, 12-15).
 # Track names are the beats the audio score and art contract refer to; keep them unique within a skill.
 SKILLS = {
+    'proto-light-crownwake-roar': (2.05, 'crownwake', ('Mane crest gathers', 'Aurora roar travels', 'Crown breach opens', 'Mane threads settle')),
     'proto-glass-razor-refract': (1.9, 'refract', ('Asymmetric pane turns', 'Bent glass edge flies', 'Silver pane snaps', 'Two glass curls dissolve')),
     # --- original wave-one plans
     'proto-land-bramblequake-stomp': (2.3, 'bound', ('Bramble roots coil', 'Heavy double bound', 'Foreleg slam and root burst', 'Roots sink back')),
@@ -237,6 +238,8 @@ def cs_definition(record):
             '' if r.get('delivery', 'Standard') in ('', 'Standard') else ', delivery: SkillDelivery.' + r['delivery']))
     if r.get('conditionHits', 0):
         named[-1] = named[-1][:-1] + ', conditionHits: ' + str(r['conditionHits']) + ')'
+    if r.get('divineFamilyId'):
+        named.append('divineFamilyId: ' + json.dumps(r['divineFamilyId']))
     return '            Entry("{}", new BattleSkill({}, {})),'.format(r['id'], ', '.join(args), ', '.join(named))
 
 
@@ -266,6 +269,10 @@ def spec(record):
         'prefab': base + f'Prefabs/Skills/{pid}.prefab',
         'artSource': f'tools/artwork/sources/{slug}',
     }
+    if record.get('divineFamilyId'):
+        result['divineFamilyId'] = record['divineFamilyId']
+    if record['id'] == 'proto-light-crownwake-roar':
+        result.update(material='crownwake', accent=[.25, .83, .72], edge=[.20, .08, .35, .59], core=[1, .86, .50, .75])
     result.update(ASSET_REUSE.get(record['id'], {}))
     return result
 

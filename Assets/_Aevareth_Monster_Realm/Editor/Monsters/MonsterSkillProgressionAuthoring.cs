@@ -12,7 +12,7 @@ namespace Aevareth.Editor
         public static string[] For(MonsterDefinition monster)
         {
             if(monster==null)throw new ArgumentNullException(nameof(monster));
-            var ids=BattleSkills.All.Select(skill=>skill.Id).ToArray();
+            var ids=BattleSkills.All.Where(skill=>!skill.IsDivineSignature).Select(skill=>skill.Id).ToArray();
             if(monster.Element==MapElement.Water)
             {
                 string water=ids[7];

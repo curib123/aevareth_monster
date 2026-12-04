@@ -13,7 +13,7 @@ internal static class SkillCatalogStudy
         var defender = Fighter("skill-audit-defender", 120, 12, 12);
         var response = BattleSkills.Find("grass-leaf-dart");
         defender.SkillProgression = new[] { response.Id };
-        var skills = BattleSkills.All.OrderBy(skill => skill.Element).ThenBy(skill => skill.UnlockLevel)
+        var skills = BattleSkills.All.Where(skill => !skill.IsDivineSignature).OrderBy(skill => skill.Element).ThenBy(skill => skill.UnlockLevel)
             .ThenBy(skill => skill.Id, StringComparer.Ordinal).ToArray();
         WriteInventory(Path.Combine(output, "skill-inventory.csv"), skills);
 

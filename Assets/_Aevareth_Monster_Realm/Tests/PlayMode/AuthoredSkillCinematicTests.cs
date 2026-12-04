@@ -845,8 +845,13 @@ namespace Aevareth.Tests.PlayMode
 
 #if UNITY_EDITOR
         [UnityTest] public IEnumerator RazorRefractCandidateCommitsOnceAndRestoresBothDirections()
+            => RangedCastCommitsOnceAndRestoresBothDirections("glass-razor-refract");
+
+        [UnityTest] public IEnumerator CrownwakeRoarCommitsOnceAndRestoresBothDirections()
+            => RangedCastCommitsOnceAndRestoresBothDirections("light-crownwake-roar");
+
+        private IEnumerator RangedCastCommitsOnceAndRestoresBothDirections(string id)
         {
-            const string id = "glass-razor-refract";
             var skill = BattleSkillPipeline.Find(id);
             var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(
                 "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/" + id + ".prefab");

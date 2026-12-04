@@ -10,7 +10,7 @@ namespace Aevareth.Adventure
     [Serializable]
     public sealed class SkillPrototypeRecord
     {
-        public string id, name, element, category, readiness, status, behavior, applies, exploits, delivery;
+        public string id, name, element, category, readiness, status, behavior, applies, exploits, delivery, divineFamilyId;
         public int wave, power, uses, unlockLevel, statusTurns;
         public int supportOffencePercent, supportDefencePercent, supportCriticalPoints, shieldHpPercent;
         public int applicationChancePercent = 100;
@@ -103,7 +103,7 @@ namespace Aevareth.Adventure
                     maxUses: r.uses, effects: effects,
                     supportOffencePercent:r.supportOffencePercent, supportDefencePercent:r.supportDefencePercent,
                     supportCriticalPoints:r.supportCriticalPoints, shieldHpPercent:r.shieldHpPercent,
-                    applicationChancePercent:r.applicationChancePercent);
+                    applicationChancePercent:r.applicationChancePercent, divineFamilyId: r.divineFamilyId);
             }
             catch (ArgumentException error)
             {

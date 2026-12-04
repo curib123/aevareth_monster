@@ -18,7 +18,7 @@ namespace Aevareth.Editor
     /// spec (Data/Adventure/Skills/Pipeline/skill-production-specs.json), art contract and audio score already exist; a skill
     /// is produced by supplying its atlas, runes and cues at the spec's paths and running this tool twice in a closed batch
     /// Editor: the first run builds and validates the saved prefab and adds the id to the roster, the second (after the
-    /// recompile) registers the presentation and appends the id to the monster progressions. Existing prefabs are never
+    /// recompile) registers the presentation. Existing prefabs are never
     /// rebuilt; Inspector tuning stays designer-owned. See docs/skill-production-pipeline.md.
     /// </summary>
     public static class PipelineSkillProduction
@@ -31,7 +31,7 @@ namespace Aevareth.Editor
         [Serializable]
         public sealed class Spec
         {
-            public string productionId, prototypeId, name, element, category, motion, delivery, assetReuse;
+            public string productionId, prototypeId, name, element, category, motion, delivery, assetReuse, divineFamilyId;
             public float duration, preparation, release, contact, recovery;
             public int hits;
             public string[] tracks, phases;
@@ -118,7 +118,8 @@ namespace Aevareth.Editor
             var all = LoadSpecs();
             bool conditionHudReady = !all.Any(s => s.conditionIndicator && MissingAssets(s).Count == 0) ||
                 BattleConditionHudAuthoring.HasSavedBindings();
-            var specs = requested.Trim() == "all" ? all.Where(s => MissingAssets(s).Count == 0 && (!s.conditionIndicator || conditionHudReady)).ToArray()
+            var specs = requested.Trim() == "all" ? all.Where(s => string.IsNullOrEmpty(s.divineFamilyId) &&
+                MissingAssets(s).Count == 0 && (!s.conditionIndicator || conditionHudReady)).ToArray()
                 : new[] { FindSpec(requested.Trim()) ?? throw new InvalidOperationException("Unknown pipeline skill " + requested + ".") };
             Produce(specs, prepareOnly: Environment.GetEnvironmentVariable("AEVARETH_PIPELINE_PREPARE_ONLY") == "1");
         }
@@ -166,6 +167,19 @@ namespace Aevareth.Editor
         {
             var skill = BattleSkillPipeline.Find(spec.productionId) ??
                 throw new InvalidOperationException(spec.productionId + " has no generated production definition.");
+            if (!string.Equals(skill.DivineFamilyId ?? string.Empty, spec.divineFamilyId ?? string.Empty, StringComparison.Ordinal))
+                throw new InvalidOperationException(spec.name + " has inconsistent Divine family bindings.");
+            if (skill.IsDivineSignature)
+            {
+                var owner = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/" + skill.DivineFamilyId + ".asset");
+                if (owner == null || owner.Id != skill.DivineFamilyId || owner.IsRetired || owner.Kind != MonsterKind.Divine ||
+                    owner.Element != skill.Element || !owner.HasEvolutionStage(GameBalance.Current.DivineSignatureMinimumStage) ||
+                    owner.SkillProgression.Length >= SkillLearning.MaximumAutomaticSkills)
+                    throw new InvalidOperationException(spec.name + " needs its active Divine family and a free progression slot.");
+                var published = BattleSkills.DivineSignatureFor(owner.Id);
+                if (published != null && published.Id != skill.Id)
+                    throw new InvalidOperationException(owner.Id + " already has a published Divine signature.");
+            }
             if (spec.conditionIndicator && !conditionHudReady)
                 throw new InvalidOperationException(spec.name + " applies an elemental condition, but the saved Battle condition indicators are not authored. " +
                     "Run Tools/Aevareth/Project/Author Battle Condition Indicators first.");
@@ -197,6 +211,8 @@ namespace Aevareth.Editor
             if (score.Sprites.Any(t => t.Start >= presentation.ContactTime && t.Anchor != SkillAuthoredSequence.Anchor.Caster))
                 problems.Add("an impact sprite is still bound");
             if (!score.UseParticleImpacts || !score.ImpactParticles.Any(t => t.System != null)) problems.Add("no procedural contact");
+            if (!string.IsNullOrEmpty(spec.divineFamilyId) && presentation.CinematicProfile == null)
+                problems.Add("no Divine cinematic profile");
             if (presentation.RecoveryCue == null) problems.Add("no recovery cue");
             if (spec.hits > 1 && (presentation.ImpactStrikeCues.Count != spec.hits || presentation.BlockStrikeCues.Count != spec.hits ||
                 presentation.ImpactStrikeCues.Any(c => c == null) || presentation.BlockStrikeCues.Any(c => c == null)))
@@ -288,6 +304,17 @@ namespace Aevareth.Editor
                 }
                 if (spec.persistent) AuthorStatus(spec, root, skill, frames);
                 SkillPresentationPolishAuthoring.RefineSkill(view, skill, spec);
+                if (skill.IsDivineSignature)
+                {
+                    SkillCinematicAuthoring.ConfigurePrefab(view, skill);
+                    var profile = view.CinematicProfile;
+                    profile.Primary = spec.Accent;
+                    profile.Secondary = spec.Core;
+                    profile.Zoom = profile.Tilt = 0f;
+                    profile.Pan = Vector2.zero;
+                    profile.CutInOpacity = .54f;
+                    profile.CutInTravel = 30f;
+                }
                 score.ResetEffect();
                 return root;
             }
@@ -333,6 +360,12 @@ namespace Aevareth.Editor
                     score.ProjectileArcShape = Curve(0, 0, .35f, .67f, .57f, .28f, 1, 0);
                     score.CasterAnimatesAfterContact = true;
                     break;
+                case "crownwake":
+                    score.CasterLean = Curve(0, 0, r - .09f, -4, r, 3, r + .12f, 1, c, 0, 1, 0);
+                    score.ProjectileArc = 0;
+                    score.ProjectileProgress = Curve(0, 0, .25f, .14f, .65f, .62f, 1, 1);
+                    score.CasterAnimatesAfterContact = true;
+                    break;
                 case "brace": score.CasterScaleX = Curve(0, 1, r - .1f, 1.05f, r, .98f, r + .12f, 1, 1, 1); break;
                 case "still": score.CasterLean = Curve(0, 0, r, -2, r + .06f, 1, r + .16f, 0, 1, 0); break;
                 case "puff": score.CasterScaleX = Curve(0, 1, r - .1f, 1.06f, r, .97f, r + .1f, 1, 1, 1); break;
@@ -341,6 +374,7 @@ namespace Aevareth.Editor
             score.CasterScaleX = s.motion == "brace" || s.motion == "puff" ? score.CasterScaleX : Curve(0, 1, r - .1f, 1.025f, r + .06f, .98f, r + .2f, 1, 1, 1);
             if (s.motion != "squash") score.CasterScaleY = Curve(0, 1, r - .1f, .975f, r + .06f, 1.025f, r + .2f, 1, 1, 1);
             Camera(score, s, .035f, 4);
+            bool casterRecovery = s.motion == "refract" || s.motion == "crownwake";
             score.Sprites = new[]
             {
                 Row(s, root, f, 0, 4, SkillAuthoredSequence.Anchor.Caster, .02f, r, 430, Vector2.zero, false, Curve(0, .75f, 1, 1), Curve(0, 0, .15f, 1, 1, 1)),
@@ -348,8 +382,8 @@ namespace Aevareth.Editor
                 // up as a tilted oval. Only single projectiles are aimed.
                 Row(s, root, f, 1, 4, SkillAuthoredSequence.Anchor.Projectile, r, c, 390, Vector2.zero, s.delivery != "Area", Curve(0, 1, 1, .85f), Curve(0, 1, .95f, 1, 1, .9f)),
                 Row(s, root, f, 2, 4, SkillAuthoredSequence.Anchor.Target, c, .76f, 450, Vector2.zero, false, Curve(0, .7f, 1, 1), Curve(0, 1, .75f, 1, 1, .65f)),
-                Row(s, root, f, 3, 4, s.motion == "refract" ? SkillAuthoredSequence.Anchor.Caster : SkillAuthoredSequence.Anchor.Target,
-                    .76f, .98f, s.motion == "refract" ? 260 : 450, Vector2.zero, false, Curve(0, 1, 1, 1.07f), Curve(0, .7f, 1, 0))
+                Row(s, root, f, 3, 4, casterRecovery ? SkillAuthoredSequence.Anchor.Caster : SkillAuthoredSequence.Anchor.Target,
+                    .76f, .98f, casterRecovery ? 260 : 450, Vector2.zero, false, Curve(0, 1, 1, 1.07f), Curve(0, .7f, 1, 0))
             };
         }
 

@@ -24,7 +24,7 @@ namespace Aevareth.Tests.EditMode
             // Ready records plus produced pipeline records (marked Tested); Venom Rupture was promoted by hand-written code.
             var ready = SkillPrototypeCatalog.Load().Where(p => p.Readiness == SkillReadiness.ReadyForVisualProduction ||
                 p.Readiness == SkillReadiness.Tested && p.Record.id != "proto-poison-venom-rupture").ToArray();
-            Assert.That(ready, Has.Length.EqualTo(94));
+            Assert.That(ready, Has.Length.EqualTo(95));
             foreach (var prototype in ready.Where(p => p.Readiness == SkillReadiness.Tested))
                 Assert.That(BattleSkillPipeline.Promoted.Select(BattleSkillPipeline.PrototypeIdOf), Does.Contain(prototype.Record.id),
                     prototype.Record.id + " is marked Tested only after the pipeline promoted it.");
@@ -36,6 +36,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(production, Is.Not.Null, prototype.Record.id);
                 Assert.That(production.Id, Does.Not.StartWith(SkillPrototypeCatalog.IdPrefix));
                 Assert.That(production.DisplayName, Is.EqualTo(lab.DisplayName));
+                Assert.That(production.DivineFamilyId, Is.EqualTo(lab.DivineFamilyId));
                 Assert.That((production.Element, production.Kind, production.PowerPercent, production.MaxUses, production.UnlockLevel),
                     Is.EqualTo((lab.Element, lab.Kind, lab.PowerPercent, lab.MaxUses, lab.UnlockLevel)), production.Id);
                 Assert.That((production.Status, production.DurationHits, production.Behavior, production.EnergyCost),
@@ -140,6 +141,7 @@ namespace Aevareth.Tests.EditMode
             foreach (var spec in specs)
             {
                 var skill = BattleSkillPipeline.Find(spec.productionId);
+                Assert.That(spec.divineFamilyId ?? string.Empty, Is.EqualTo(skill.DivineFamilyId ?? string.Empty));
                 string slug = spec.productionId.Substring(spec.productionId.IndexOf('-') + 1);
                 Assert.That(spec.name, Is.EqualTo(skill.DisplayName));
                 Assert.That(spec.category, Is.EqualTo(skill.Kind.ToString()));
