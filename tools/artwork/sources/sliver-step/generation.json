@@ -1,0 +1,12 @@
+{
+  "generator": "tools/artwork/author-regular-gap-art.py",
+  "method": "Original faceted drawings with hand-authored contours, supersampled into RGBA sprites.",
+  "motif": "A long diagonal sliver between two stepped echoes",
+  "composition": "hook",
+  "animation": "sweep",
+  "palette": [
+    "#293447",
+    "#80c3b7",
+    "#eefbd0"
+  ]
+}

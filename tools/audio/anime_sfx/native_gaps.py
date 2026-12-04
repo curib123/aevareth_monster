@@ -1,0 +1,132 @@
+"""Original short foley scores for the native catalog additions."""
+
+import numpy as np
+
+from . import crisp, dsp, foley
+
+
+PHASES = ('charge', 'release', 'impact', 'block', 'recovery', 'status-hit', 'status-exit')
+
+# Each phase names its lead gesture and a quieter reply. Pitch and reply timing belong to the skill's score.
+SCORES = {
+    'wood-acorn-knock': (465, .021, ('seed leaf', 'seed air', 'seed wood', 'wood sap', 'leaf seed')),
+    'wood-bough-lever': (209, .037, ('grain fiber', 'snap grain', 'wood grit', 'wood plate', 'fiber leaf')),
+    'wood-sapwood-mend': (321, .062, ('sap grain', 'leaf sap', 'drop wood', 'fiber drop', 'leaf drop', 'drop leaf', 'fiber sap')),
+    'wood-woven-bark': (176, .048, ('grain leaf', 'fiber wood', 'wood snap', 'wood stone', 'grain fiber', 'snap wood', 'leaf grain')),
+    'wood-briar-tangle': (398, .029, ('leaf snap', 'fiber air', 'snap leaf', 'wood fiber', 'grain snap', 'fiber leaf', 'grain leaf')),
+    'metal-rivet-cast': (559, .017, ('latch plate', 'spring air', 'latch stone', 'stone plate', 'spring latch')),
+    'metal-seam-wedge': (249, .034, ('grain stone', 'iron spring', 'iron stone', 'plate stone', 'grit iron')),
+    'metal-anneal-crack': (311, .043, ('hiss iron', 'hiss plate', 'stone spring', 'iron grit', 'hiss grit', 'iron hiss', 'grit hush')),
+    'metal-plate-latch': (197, .054, ('plate spring', 'latch plate', 'plate latch', 'iron stone', 'spring plate', 'latch iron', 'plate grain')),
+    'metal-tempered-focus': (420, .075, ('spring grit', 'plate air', 'iron chime', 'plate iron', 'chime grain', 'spring chime', 'plate grit')),
+    'glass-sliver-step': (731, .018, ('chip grit', 'air chip', 'chip glass', 'plate chip', 'grit glass')),
+    'glass-hairline-trace': (615, .033, ('grain glass', 'air grit', 'chip grain', 'plate glass', 'grain chip', 'chip air', 'glass grit')),
+    'glass-mirror-petals': (522, .045, ('glass chip', 'glass chime', 'chime glass', 'plate chip', 'glass air', 'chip chime', 'grit air')),
+    'glass-clear-facet': (666, .074, ('hush glass', 'chip hush', 'glass drop', 'glass plate', 'hush drop', 'glass hush', 'hush air')),
+    'crystal-lattice-spear': (467, .026, ('chime stone', 'chip air', 'stone chime', 'stone glass', 'chime grit')),
+    'crystal-cleavage-step': (241, .032, ('grit stone', 'stone air', 'stone chip', 'stone plate', 'grit chip')),
+    'crystal-facet-alignment': (387, .068, ('grit chip', 'glass chip', 'chime stone', 'plate chime', 'chime air', 'glass chime', 'chip air')),
+    'crystal-geode-shell': (184, .058, ('stone grit', 'stone glass', 'stone latch', 'stone chip', 'stone hush', 'chime stone', 'grit glass')),
+    'crystal-fracture-mark': (524, .045, ('chip stone', 'glass hush', 'chip stone', 'stone glass', 'chip grit', 'glass grit', 'stone air')),
+    'tech-pulse-jammer': (287, .027, ('relay scan', 'scan relay', 'relay stone', 'plate scan', 'relay hush', 'relay scan', 'scan hush')),
+    'tech-servo-feint': (337, .015, ('servo latch', 'air servo', 'latch relay', 'plate latch', 'servo air')),
+    'tech-offset-scan': (421, .038, ('scan relay', 'scan air', 'relay scan', 'plate relay', 'air scan', 'relay air', 'scan relay')),
+    'tech-partition-field': (218, .051, ('relay plate', 'plate relay', 'plate scan', 'plate latch', 'relay plate', 'plate relay', 'scan air')),
+    'tech-clock-sync': (575, .072, ('latch interlock', 'interlock scan', 'relay interlock', 'plate relay', 'interlock air', 'latch scan', 'interlock hush')),
+    'terra-bedrock-stance': (134, .058, ('grit stone', 'stone grain', 'stone thud', 'thud stone', 'grit grain', 'thud grit', 'grain air')),
+    'dragonic-scale-temper': (264, .046, ('scale grain', 'scale spring', 'iron scale', 'stone scale', 'scale air', 'scale latch', 'grain scale')),
+    'mythic-storyweave': (349, .081, ('page chime', 'fiber page', 'chime fiber', 'page wood', 'page chime', 'fiber glass', 'page hush')),
+}
+
+
+def texture(voice, n, hz, seed):
+    """A close-miked material gesture capped to the game's useful midrange."""
+    seconds = n / dsp.SR
+    if voice in ('seed', 'wood', 'snap'):
+        if voice == 'seed':
+            return foley.seed_tap(n, 0, hz, seed)
+        if voice == 'snap':
+            return foley.wood_snap(n, 0, seed, f0=hz * 1.12, size=.68)
+        return foley.wood(n, 0, hz, seed, decay=.047)
+    if voice in ('leaf', 'fiber', 'grain', 'grit', 'page'):
+        rate, low, high, grain = {
+            'leaf': (650, 760, 4200, .0020),
+            'fiber': (920, 460, 2500, .0030),
+            'grain': (430, 370, 2700, .0045),
+            'grit': (330, 490, 3300, .0040),
+            'page': (780, 690, 3600, .0034),
+        }[voice]
+        return foley.crumple(n, rate, seed, lo=low, hi=high, bands=5, grain=grain) * dsp.ad(n, .006, .067)
+    if voice in ('sap', 'drop'):
+        return foley.splash(n, 0, seed, size=.35, droplets=4, spread=.095) if voice == 'sap' else foley.drip(n, 0, radius_mm=1.6)
+    if voice in ('plate', 'iron', 'spring', 'scale'):
+        if voice == 'scale':
+            return foley.wood(n, 0, hz * .92, seed, decay=.05) + foley.glass(n, .019, hz * 1.52, seed + 1, decay=.029) * .25
+        decay, ratio = {'plate': (.065, .84), 'iron': (.041, .70), 'spring': (.078, 1.26)}[voice]
+        return foley.metal(n, 0, hz * ratio, seed, decay=decay)
+    if voice in ('glass', 'chip', 'chime'):
+        decay, ratio = {'glass': (.054, 1.30), 'chip': (.023, 1.55), 'chime': (.077, 1.0)}[voice]
+        return foley.glass(n, 0, hz * ratio, seed, decay=decay)
+    if voice == 'stone':
+        return foley.stone_crack(n, 0, seed, size=.84)
+    if voice == 'thud':
+        return foley.thump(n, 0, hz, seed, drop=1.23, decay=.075, click=.11)
+    if voice in ('latch', 'relay', 'interlock'):
+        click = foley.knock(n, 0, seed, f=hz * 2.2, decay=.011)
+        if voice == 'latch':
+            return click + foley.metal(n, .016, hz * 1.3, seed + 1, decay=.019) * .3
+        gap = .026 if voice == 'interlock' else .013
+        return click + foley.knock(n, gap, seed + 1, f=hz * 2.75, decay=.012, gain=.50)
+    if voice in ('scan', 'servo'):
+        ratios = (.75, 1.6) if voice == 'servo' else (1.45, 1.1)
+        sweep = np.linspace(hz * ratios[0], hz * ratios[1], n)
+        return dsp.fm(sweep, 2.02, .42, n) * dsp.ad(n, .004, .028 if voice == 'scan' else .058)
+    if voice in ('air', 'hiss', 'hush'):
+        lo, hi = {'air': (740, 3950), 'hiss': (880, 3000), 'hush': (290, 1650)}[voice]
+        return foley.whoosh(n, 0, seconds * .21, seconds * .8, seed, f_lo=lo, f_hi=hi, q=.74)
+    raise ValueError('Unknown foley voice ' + voice)
+
+
+def score(skill_id, seed, arrangement, designed):
+    base_hz, reply_delay, gestures = SCORES[skill_id]
+    for phase, events in arrangement.items():
+        cue = designed.cue(phase)
+        phase_no = PHASES.index(phase)
+        lead, reply = gestures[phase_no].split()
+        blocked = phase == 'block'
+        charge = phase == 'charge'
+        release = phase == 'release'
+        settling = phase in ('recovery', 'status-exit')
+        n = dsp.samples(.19 if charge or settling else .24)
+        if charge:
+            breath = foley.whoosh(cue.n, .012, cue.length * .68, cue.length, seed + 37,
+                                 f_lo=220 + base_hz * .8, f_hi=1900 + base_hz * 2.4,
+                                 q=.57, flutter=.16, flutter_rate=25)
+            cue.add(crisp._norm(breath), gain=.085)
+        for beat, (name, marker, verified) in enumerate(events):
+            at = crisp._position(cue, marker)
+            if not verified:
+                cue.beat(name, at, verify=False)
+                continue
+            event_seed = seed + phase_no * 137 + beat * 23
+            hz = base_hz * (1 + beat * .16) * (.72 if blocked else .84 if settling else 1)
+            cutoff = 3350 if blocked else 5100
+            attack = crisp._noise(n / dsp.SR, event_seed, 480 + hz * .6, cutoff, .008)
+            body = dsp.lp(crisp._norm(texture(lead, n, hz, event_seed + 2)), cutoff) * .63
+            tail = np.zeros(n)
+            reply_sound = dsp.lp(crisp._norm(texture(reply, n, hz * 1.22, event_seed + 3)), cutoff - 500)
+            dsp.place(tail, reply_sound, reply_delay * (.65 if blocked else 1), gain=.33 if settling else .26)
+            if phase in ('impact', 'block'):
+                # Reinforce the audible contact on a small speaker before the textured reply.
+                body += crisp._body(n, event_seed + 7, 120 + hz * .18, .043) * .29
+            if phase == 'impact':
+                contact = crisp._noise(n / dsp.SR, event_seed + 11, 200 + hz * .35, 2200 + hz, .063, .004)
+                body += contact * .72
+            if charge or settling:
+                body *= dsp.expdecay(n, .026 if charge else .051)
+                tail *= dsp.expdecay(n, .052 if charge else .088)
+            cue.hit(name, at, attack * (.41 if settling else .59), body, tail,
+                    gain=.55 if charge else .72 if release else .47 if settling else 1)
+        cue.tail_fade = .025 if charge or release else .06
+        cue.notes = lead + ' with a ' + reply + ' reply, aligned to the authored ' + phase + ' markers'
+    return designed

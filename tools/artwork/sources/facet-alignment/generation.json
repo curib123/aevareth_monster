@@ -1,0 +1,12 @@
+{
+  "generator": "tools/artwork/author-regular-gap-art.py",
+  "method": "Original faceted drawings with hand-authored contours, supersampled into RGBA sprites.",
+  "motif": "An angled crown of four point-cut crystals",
+  "composition": "crown",
+  "animation": "unfurl",
+  "palette": [
+    "#47356a",
+    "#ae83cb",
+    "#f8de9c"
+  ]
+}

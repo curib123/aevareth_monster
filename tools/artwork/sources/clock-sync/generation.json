@@ -1,0 +1,12 @@
+{
+  "generator": "tools/artwork/author-regular-gap-art.py",
+  "method": "Original faceted drawings with hand-authored contours, supersampled into RGBA sprites.",
+  "motif": "Uneven timing wheel with a winding escapement",
+  "composition": "crown",
+  "animation": "unfurl",
+  "palette": [
+    "#344459",
+    "#75aaa2",
+    "#f2d991"
+  ]
+}

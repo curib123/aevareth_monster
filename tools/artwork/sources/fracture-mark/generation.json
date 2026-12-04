@@ -1,0 +1,12 @@
+{
+  "generator": "tools/artwork/author-regular-gap-art.py",
+  "method": "Original faceted drawings with hand-authored contours, supersampled into RGBA sprites.",
+  "motif": "An off-center split hex seal with a falling point",
+  "composition": "hook",
+  "animation": "cinch",
+  "palette": [
+    "#492c5e",
+    "#bb75ba",
+    "#f7c5d9"
+  ]
+}

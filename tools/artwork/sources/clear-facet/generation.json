@@ -1,0 +1,12 @@
+{
+  "generator": "tools/artwork/author-regular-gap-art.py",
+  "method": "Original faceted drawings with hand-authored contours, supersampled into RGBA sprites.",
+  "motif": "An open diamond with a suspended transparent corner",
+  "composition": "frame",
+  "animation": "brace",
+  "palette": [
+    "#315160",
+    "#83c1cd",
+    "#fbf7cb"
+  ]
+}

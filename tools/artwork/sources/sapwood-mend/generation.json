@@ -1,0 +1,12 @@
+{
+  "generator": "tools/artwork/author-regular-gap-art.py",
+  "method": "Original faceted drawings with hand-authored contours, supersampled into RGBA sprites.",
+  "motif": "Sap beads returning into a budding spiral",
+  "composition": "crown",
+  "animation": "unfurl",
+  "palette": [
+    "#384c32",
+    "#88a95e",
+    "#f0e6a9"
+  ]
+}

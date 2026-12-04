@@ -1,0 +1,12 @@
+{
+  "generator": "tools/artwork/author-regular-gap-art.py",
+  "method": "Original faceted drawings with hand-authored contours, supersampled into RGBA sprites.",
+  "motif": "Opposed hooked briars cinching an asymmetric knot",
+  "composition": "hook",
+  "animation": "cinch",
+  "palette": [
+    "#392c36",
+    "#a47182",
+    "#e9b790"
+  ]
+}

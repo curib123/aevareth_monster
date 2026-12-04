@@ -1,0 +1,12 @@
+{
+  "generator": "tools/artwork/author-regular-gap-art.py",
+  "method": "Original faceted drawings with hand-authored contours, supersampled into RGBA sprites.",
+  "motif": "Pyramidal crystal splitting on a diagonal cleft",
+  "composition": "hook",
+  "animation": "sweep",
+  "palette": [
+    "#38436c",
+    "#7cb1d8",
+    "#f8bcdf"
+  ]
+}

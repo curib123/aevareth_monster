@@ -1,0 +1,12 @@
+{
+  "generator": "tools/artwork/author-regular-gap-art.py",
+  "method": "Original faceted drawings with hand-authored contours, supersampled into RGBA sprites.",
+  "motif": "Aged anvil cheek enclosing a red temper bead",
+  "composition": "crown",
+  "animation": "unfurl",
+  "palette": [
+    "#4a333c",
+    "#a8665e",
+    "#ffdf8d"
+  ]
+}

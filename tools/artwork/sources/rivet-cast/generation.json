@@ -1,0 +1,12 @@
+{
+  "generator": "tools/artwork/author-regular-gap-art.py",
+  "method": "Original faceted drawings with hand-authored contours, supersampled into RGBA sprites.",
+  "motif": "A brass rivet with cap, collar and keyed shaft",
+  "composition": "side",
+  "animation": "dart",
+  "palette": [
+    "#3e3b42",
+    "#a59a78",
+    "#fff0b6"
+  ]
+}

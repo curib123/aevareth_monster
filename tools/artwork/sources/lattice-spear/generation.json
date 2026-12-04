@@ -1,0 +1,12 @@
+{
+  "generator": "tools/artwork/author-regular-gap-art.py",
+  "method": "Original faceted drawings with hand-authored contours, supersampled into RGBA sprites.",
+  "motif": "A sharp crystal spear with a broken matrix",
+  "composition": "side",
+  "animation": "dart",
+  "palette": [
+    "#3b2e64",
+    "#ac8ce3",
+    "#ffdefa"
+  ]
+}

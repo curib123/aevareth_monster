@@ -1,0 +1,12 @@
+{
+  "generator": "tools/artwork/author-regular-gap-art.py",
+  "method": "Original faceted drawings with hand-authored contours, supersampled into RGBA sprites.",
+  "motif": "A traveling fracture with a doubled contour",
+  "composition": "side",
+  "animation": "cinch",
+  "palette": [
+    "#363047",
+    "#a6a5cd",
+    "#f5dfcf"
+  ]
+}

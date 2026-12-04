@@ -1,0 +1,12 @@
+{
+  "generator": "tools/artwork/author-regular-gap-art.py",
+  "method": "Original faceted drawings with hand-authored contours, supersampled into RGBA sprites.",
+  "motif": "A hooked servo arm hinged in three sections",
+  "composition": "hook",
+  "animation": "sweep",
+  "palette": [
+    "#413c59",
+    "#a891c1",
+    "#f7ca91"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "generator": "tools/artwork/author-regular-gap-art.py",
+  "method": "Original faceted drawings with hand-authored contours, supersampled into RGBA sprites.",
+  "motif": "A copper acorn with a split oak cap",
+  "composition": "side",
+  "animation": "dart",
+  "palette": [
+    "#4c2d22",
+    "#b27d4e",
+    "#f2d58d"
+  ]
+}

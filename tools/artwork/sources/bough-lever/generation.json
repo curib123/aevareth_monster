@@ -1,0 +1,12 @@
+{
+  "generator": "tools/artwork/author-regular-gap-art.py",
+  "method": "Original faceted drawings with hand-authored contours, supersampled into RGBA sprites.",
+  "motif": "An angular lever branch with splintered heel",
+  "composition": "hook",
+  "animation": "sweep",
+  "palette": [
+    "#50342d",
+    "#a58958",
+    "#f4d08a"
+  ]
+}

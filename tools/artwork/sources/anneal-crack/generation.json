@@ -1,0 +1,12 @@
+{
+  "generator": "tools/artwork/author-regular-gap-art.py",
+  "method": "Original faceted drawings with hand-authored contours, supersampled into RGBA sprites.",
+  "motif": "A snapped hot metal plate and a blunt fracture line",
+  "composition": "side",
+  "animation": "cinch",
+  "palette": [
+    "#542f36",
+    "#bd6559",
+    "#ffe093"
+  ]
+}

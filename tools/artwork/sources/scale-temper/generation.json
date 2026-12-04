@@ -1,0 +1,12 @@
+{
+  "generator": "tools/artwork/author-regular-gap-art.py",
+  "method": "Original faceted drawings with hand-authored contours, supersampled into RGBA sprites.",
+  "motif": "Interlocked jade scale tongs",
+  "composition": "side",
+  "animation": "brace",
+  "palette": [
+    "#173448",
+    "#72b7a3",
+    "#e9e891"
+  ]
+}

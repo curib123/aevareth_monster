@@ -1,0 +1,12 @@
+{
+  "generator": "tools/artwork/author-regular-gap-art.py",
+  "method": "Original faceted drawings with hand-authored contours, supersampled into RGBA sprites.",
+  "motif": "Three folded petals with uneven reflective planes",
+  "composition": "crown",
+  "animation": "unfurl",
+  "palette": [
+    "#343754",
+    "#939bc8",
+    "#f7d9ed"
+  ]
+}

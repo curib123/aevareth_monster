@@ -1,0 +1,12 @@
+{
+  "generator": "tools/artwork/author-regular-gap-art.py",
+  "method": "Original faceted drawings with hand-authored contours, supersampled into RGBA sprites.",
+  "motif": "A leaning wicker lattice with alternating broad slats",
+  "composition": "frame",
+  "animation": "brace",
+  "palette": [
+    "#4f3427",
+    "#ad7a57",
+    "#e3c08a"
+  ]
+}

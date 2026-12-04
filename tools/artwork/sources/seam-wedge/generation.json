@@ -1,0 +1,12 @@
+{
+  "generator": "tools/artwork/author-regular-gap-art.py",
+  "method": "Original faceted drawings with hand-authored contours, supersampled into RGBA sprites.",
+  "motif": "A wedge opening a heat-stained seam",
+  "composition": "hook",
+  "animation": "sweep",
+  "palette": [
+    "#474052",
+    "#9b83a7",
+    "#f9cf83"
+  ]
+}

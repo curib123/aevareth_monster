@@ -1,0 +1,12 @@
+{
+  "generator": "tools/artwork/author-regular-gap-art.py",
+  "method": "Original faceted drawings with hand-authored contours, supersampled into RGBA sprites.",
+  "motif": "An interrupted antenna and three offset signal bars",
+  "composition": "hook",
+  "animation": "dart",
+  "palette": [
+    "#334d61",
+    "#68c0c8",
+    "#e3ffc3"
+  ]
+}

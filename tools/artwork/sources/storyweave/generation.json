@@ -1,0 +1,12 @@
+{
+  "generator": "tools/artwork/author-regular-gap-art.py",
+  "method": "Original faceted drawings with hand-authored contours, supersampled into RGBA sprites.",
+  "motif": "Folded pages opening into a thread constellation",
+  "composition": "crown",
+  "animation": "unfurl",
+  "palette": [
+    "#52385d",
+    "#a786d0",
+    "#ffe0a7"
+  ]
+}

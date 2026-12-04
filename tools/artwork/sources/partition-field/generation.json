@@ -1,0 +1,12 @@
+{
+  "generator": "tools/artwork/author-regular-gap-art.py",
+  "method": "Original faceted drawings with hand-authored contours, supersampled into RGBA sprites.",
+  "motif": "Three projected plates locking around a vacant slot",
+  "composition": "frame",
+  "animation": "brace",
+  "palette": [
+    "#35485c",
+    "#73bac9",
+    "#e4f3bf"
+  ]
+}

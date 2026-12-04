@@ -10,7 +10,7 @@ import json
 import os
 import zlib
 
-from . import crisp
+from . import crisp, native_gaps
 from .score import SkillScore
 from .unity_yaml import REPO, ROOT
 
@@ -114,10 +114,14 @@ def score(skill_id, bootstrap=None):
     melee = s['category'] == 'Direct'
     # A production spec may explicitly select an existing material language (Leaf Dart's crisp leaf texture is reused by
     # Leafsplit Volley). The id-specific seed still makes every composed sequence unique.
-    kind = s.get('material') or MATERIALS[s['element']][1 if melee else 0]
     seed = 40000 + zlib.crc32(skill_id.encode('utf-8')) % 50000
     designed = SkillScore(skill_id, SpecTimeline(s), _paths(s)) if bootstrap else SkillScore(skill_id)
-    composed = crisp.score(skill_id, kind, seed, arrangement(s), s=designed)
+    events = arrangement(s)
+    if skill_id in native_gaps.SCORES:
+        composed = native_gaps.score(skill_id, seed, events, designed)
+    else:
+        kind = s.get('material') or MATERIALS[s['element']][1 if melee else 0]
+        composed = crisp.score(skill_id, kind, seed, events, s=designed)
     if int(s['hits']) > 1:
         for phase in ('impact', 'block'):
             cue = composed.cues[phase]

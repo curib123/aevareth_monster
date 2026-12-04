@@ -1,0 +1,12 @@
+{
+  "generator": "tools/artwork/author-regular-gap-art.py",
+  "method": "Original faceted drawings with hand-authored contours, supersampled into RGBA sprites.",
+  "motif": "Broken amethyst shell segments around an open geode",
+  "composition": "frame",
+  "animation": "brace",
+  "palette": [
+    "#553462",
+    "#b087b5",
+    "#f8cfb9"
+  ]
+}
