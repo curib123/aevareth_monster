@@ -7,11 +7,11 @@ namespace Aevareth.Adventure
     public static class EnemyLoadouts
     {
         public static IReadOnlyList<BattleSkill> For(MonsterDefinition monster, int level, MonsterStats stats, int seed,
-            EnemyStrategy strategy, int difficultyTier = 0)
+            EnemyStrategy strategy, int difficultyTier = 0, IReadOnlyList<InstanceSkillUnlock> instanceSkills = null)
         {
-            var known = SkillLearning.Generate(monster, level, stats, seed);
+            var known = SkillLearning.Generate(monster, level, stats, seed, instanceSkills);
             var slots = new List<BattleSkill>(4);
-            int UnlockLevel(BattleSkill skill) => SkillLearning.UnlockLevel(monster, skill);
+            int UnlockLevel(BattleSkill skill) => SkillLearning.UnlockLevel(monster, skill, instanceSkills);
             void Add(BattleSkill skill)
             {
                 if (skill != null && slots.Count < 4 && !slots.Contains(skill)) slots.Add(skill);

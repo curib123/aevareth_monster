@@ -58,6 +58,12 @@ namespace Aevareth.Adventure
         internal BattleMoveSnapshot Copy() => new BattleMoveSnapshot{id=id,uses=uses,maxUses=maxUses};
     }
     [Serializable]
+    public struct BattleSkillUnlockSnapshot
+    {
+        public string id;
+        public int level;
+    }
+    [Serializable]
     public sealed class BattleStatsSnapshot
     {
         public int hp,offence,defence;public float critical;
@@ -119,6 +125,8 @@ namespace Aevareth.Adventure
         public string message;
         public BattleFighterSnapshot player,enemy;
         public BattleMoveSnapshot[] playerMoves,enemyMoves;
+        public bool hasEnemyInstanceSkills;
+        public BattleSkillUnlockSnapshot[] enemyInstanceSkills;
         public BattlePartyFighterSnapshot[] playerParty;
         public int activePlayerIndex;
         public int enemyPoisonOwnerIndex=-1;
@@ -130,7 +138,7 @@ namespace Aevareth.Adventure
             endlessChallenge>=0&&endlessChallenge<=(int)EndlessChallengeKind.Rearguard&&
             (version==1||(strategy>=0&&strategy<=4&&difficultyTier>=0&&difficultyTier<=5&&!float.IsNaN(captureResistance)&&!float.IsInfinity(captureResistance)&&captureResistance>=0&&captureResistance<=3&&playerStats!=null&&playerStats.IsValid&&enemyStats!=null&&enemyStats.IsValid&&rules!=null&&rules.IsValid))&&randomPosition>=0&&randomPosition<=1000000&&turn>=0&&playerLevel>=1&&playerLevel<=100&&enemyLevel>=1&&enemyLevel<=100&&enemySkillSeed>=0&&
             player!=null&&player.Valid(version==3&&needsPlayerReplacement)&&enemy!=null&&enemy.IsValid&&
-            ValidMoves(playerMoves,0)&&playerMoves.Length>0&&ValidMoves(enemyMoves,0)&&
+            ValidMoves(playerMoves,0)&&playerMoves.Length>0&&ValidMoves(enemyMoves,0)&&ValidEnemyInstanceSkills()&&
             (version!=3||(ValidParty()&&ValidEnemyTeam()));
         internal void ClampRemovedForms()
         {
@@ -146,6 +154,25 @@ namespace Aevareth.Adventure
         }
 
         private bool ValidStage(int stage) => formVersion == 0 ? stage == 0 : formVersion == 1 && stage >= 1 && stage <= 5;
+        private bool ValidEnemyInstanceSkills()
+        {
+            int count = enemyInstanceSkills?.Length ?? 0;
+            if (!hasEnemyInstanceSkills) return count == 0;
+            if (trainer || count > ElementalLearnsets.MaximumInstanceSkills) return false;
+            int previousLevel = 0;
+            var ids = new HashSet<string>(StringComparer.Ordinal);
+            for (int i = 0; i < count; i++)
+            {
+                var unlock = enemyInstanceSkills[i];
+                if (string.IsNullOrWhiteSpace(unlock.id) || unlock.id.Length > 128 || !ids.Add(unlock.id) ||
+                    unlock.level <= previousLevel || !SkillLearning.ValidMilestone(unlock.level))
+                    return false;
+                foreach (char character in unlock.id)
+                    if (char.IsControl(character)) return false;
+                previousLevel = unlock.level;
+            }
+            return true;
+        }
         private bool ValidEnemyTeam()
         {
             if(enemyTeam==null||enemyTeam.Length==0)return activeEnemyIndex==0;
@@ -205,6 +232,7 @@ namespace Aevareth.Adventure
         {
             var copy=(BattleSnapshot)MemberwiseClone();copy.player=player?.Copy();copy.enemy=enemy?.Copy();copy.playerStats=playerStats?.Copy();copy.enemyStats=enemyStats?.Copy();copy.rules=rules?.Copy();
             copy.playerMoves=CopyMoves(playerMoves);copy.enemyMoves=CopyMoves(enemyMoves);
+            copy.enemyInstanceSkills = enemyInstanceSkills == null ? null : (BattleSkillUnlockSnapshot[])enemyInstanceSkills.Clone();
             if(playerParty!=null){copy.playerParty=new BattlePartyFighterSnapshot[playerParty.Length];for(int i=0;i<playerParty.Length;i++)copy.playerParty[i]=playerParty[i]?.Copy();}
             if(enemyTeam!=null){copy.enemyTeam=new BattleEnemyFighterSnapshot[enemyTeam.Length];for(int i=0;i<enemyTeam.Length;i++)copy.enemyTeam[i]=enemyTeam[i]?.Copy();}return copy;
         }
@@ -417,6 +445,16 @@ namespace Aevareth.Adventure
                 strategy=(int)Strategy,difficultyTier=DifficultyTier,captureResistance=CaptureResistance,divineCaptureFailures=DivineCaptureFailures,endlessChallenge=(int)Challenge,
                 playerStats=BattleStatsSnapshot.From(_player.Stats),enemyStats=BattleStatsSnapshot.From(_enemy.Stats),rules=_rules.Copy(),
                 playerMoves=SnapshotMoves(Skills,_playerUses),enemyMoves=SnapshotMoves(_enemySkills,_enemyUses)};
+            if (EnemyInstanceSkillUnlocks != null)
+            {
+                snapshot.hasEnemyInstanceSkills = true;
+                snapshot.enemyInstanceSkills = new BattleSkillUnlockSnapshot[EnemyInstanceSkillUnlocks.Count];
+                for (int i = 0; i < snapshot.enemyInstanceSkills.Length; i++)
+                {
+                    var unlock = EnemyInstanceSkillUnlocks[i];
+                    snapshot.enemyInstanceSkills[i] = new BattleSkillUnlockSnapshot { id = unlock.SkillId, level = unlock.Level };
+                }
+            }
             if(_playerParty!=null)
             {
                 snapshot.version=3;snapshot.activePlayerIndex=ActivePlayerIndex;snapshot.needsPlayerReplacement=NeedsPlayerReplacement;snapshot.enemyPoisonOwnerIndex=_enemyPoisonOwnerIndex;
@@ -446,18 +484,23 @@ namespace Aevareth.Adventure
             conditionHits=fighter.ConditionHits,supportSkillId=fighter.SupportSkillId};
         private static BattleMoveSnapshot[] SnapshotMoves(IReadOnlyList<BattleSkill> skills,Dictionary<string,int> uses)
         {var moves=new BattleMoveSnapshot[skills.Count];for(int i=0;i<skills.Count;i++)moves[i]=new BattleMoveSnapshot{id=skills[i].Id,uses=uses[skills[i].Id],maxUses=skills[i].MaxUses};return moves;}
-        internal static BattleState RestoreSnapshot(BattleSnapshot state,MonsterDefinition player,MonsterDefinition enemy,MonsterStats stats)
+        internal static BattleState RestoreSnapshot(BattleSnapshot state,MonsterDefinition player,MonsterDefinition enemy,MonsterStats stats) =>
+            RestoreSnapshotWithInstanceSkills(state,player,enemy,stats,null);
+
+        internal static BattleState RestoreSnapshotWithInstanceSkills(BattleSnapshot state,MonsterDefinition player,MonsterDefinition enemy,MonsterStats stats,
+            IReadOnlyList<InstanceSkillUnlock> playerInstanceSkills)
         {
             if(state==null||!state.IsValid)throw new ArgumentException("This battle checkpoint is invalid.");
             if(state.version==3)throw new ArgumentException("A party checkpoint requires all saved party companions.");
             MonsterStats frozen=state.version>=2?state.playerStats.Stats:stats;
-            var skills=SavedSkills(state.playerMoves,player,state.playerLevel,frozen);
+            var skills=SavedSkills(state.playerMoves,player,state.playerLevel,frozen,playerInstanceSkills);
             var enemyStats=state.version>=2?state.enemyStats.Stats:MonsterStats.LegacyFor(enemy,state.enemyLevel,default);
-            var enemyEquipment=SavedSkills(state.enemyMoves,enemy,state.enemyLevel,enemyStats);
+            var enemyInstanceSkills=RestoreEnemyInstanceSkills(state);
+            var enemyEquipment=SavedSkills(state.enemyMoves,enemy,state.enemyLevel,enemyStats,enemyInstanceSkills);
             var battle=new BattleState(player,enemy,state.trainer,state.seed,state.playerLevel,state.enemyLevel,Math.Min(state.player.hp,frozen.MaxHp),frozen,skills,null,state.enemySkillSeed,
                 state.version>=2?(MonsterStats?)state.enemyStats.Stats:MonsterStats.LegacyFor(enemy,state.enemyLevel,default),
                 state.version>=2?(EnemyStrategy)state.strategy:EnemyStrategy.Balanced,state.difficultyTier,state.version>=2?state.captureResistance:1,state.version>=2?state.rules:new CombatRuleSnapshot{version=1},true,enemyEquipment,true,
-                playerStage:state.playerStage,enemyStage:state.enemyStage);
+                playerStage:state.playerStage,enemyStage:state.enemyStage,playerInstanceSkills:playerInstanceSkills,enemyInstanceSkills:enemyInstanceSkills);
             RestoreFighter(state.player,battle._player);RestoreFighter(state.enemy,battle._enemy);
             RestoreMoves(state.playerMoves,battle.Skills,battle._playerUses);RestoreMoves(state.enemyMoves,battle._enemySkills,battle._enemyUses);
             battle._random=BattleRandom.Restore(state.seed,state.randomPosition);battle.TurnNumber=state.turn;battle.LastMessage=state.message;
@@ -465,7 +508,11 @@ namespace Aevareth.Adventure
             battle.Challenge=(EndlessChallengeKind)state.endlessChallenge;
             battle.SnapshotPlayerPhase();battle.PlanEnemyIntent();return battle;
         }
-        internal static BattleState RestorePartySnapshot(BattleSnapshot state,MonsterDefinition enemy,IReadOnlyList<MonsterDefinition> definitions)
+        internal static BattleState RestorePartySnapshot(BattleSnapshot state,MonsterDefinition enemy,IReadOnlyList<MonsterDefinition> definitions) =>
+            RestorePartySnapshotWithInstanceSkills(state,enemy,definitions,null);
+
+        internal static BattleState RestorePartySnapshotWithInstanceSkills(BattleSnapshot state,MonsterDefinition enemy,IReadOnlyList<MonsterDefinition> definitions,
+            Func<string, IReadOnlyList<InstanceSkillUnlock>> instanceSkillsFor)
         {
             if(state==null||state.version!=3||!state.IsValid||definitions==null)
                 throw new ArgumentException("This party checkpoint is invalid.");
@@ -482,12 +529,14 @@ namespace Aevareth.Adventure
                 if(id==enemy.Id)activeEnemy=enemy;
                 else if(!byId.TryGetValue(id,out activeEnemy))throw new ArgumentException("A saved trainer companion is unavailable.");
             }
-            var activeSkills=SavedSkills(active.moves,activeDefinition,active.level,active.stats.Stats);
-            var enemySkills=SavedSkills(state.enemyMoves,activeEnemy,state.enemyLevel,state.enemyStats.Stats);
+            var activeInstanceSkills=instanceSkillsFor?.Invoke(active.monsterId);
+            var activeSkills=SavedSkills(active.moves,activeDefinition,active.level,active.stats.Stats,activeInstanceSkills);
+            var enemyInstanceSkills=RestoreEnemyInstanceSkills(state);
+            var enemySkills=SavedSkills(state.enemyMoves,activeEnemy,state.enemyLevel,state.enemyStats.Stats,enemyInstanceSkills);
             var battle=new BattleState(activeDefinition,activeEnemy,state.trainer,state.seed,active.level,state.enemyLevel,
                 Math.Max(1,active.fighter.hp),active.stats.Stats,activeSkills,null,state.enemySkillSeed,state.enemyStats.Stats,
                 (EnemyStrategy)state.strategy,state.difficultyTier,state.captureResistance,state.rules,true,enemySkills,true,
-                playerStage:state.playerStage,enemyStage:state.enemyStage);
+                playerStage:state.playerStage,enemyStage:state.enemyStage,playerInstanceSkills:activeInstanceSkills,enemyInstanceSkills:enemyInstanceSkills);
             RestoreFighter(state.enemy,battle._enemy);
             RestoreMoves(state.enemyMoves,battle._enemySkills,battle._enemyUses);
             battle._playerParty=new List<PartyFighter>(state.playerParty.Length);
@@ -497,7 +546,8 @@ namespace Aevareth.Adventure
                 ValidateMonster(definition,nameof(definitions));
                 int stage=definition.ResolveCompanionEvolutionStage(saved.level,saved.stage);
                 var fighter=new Fighter(definition,saved.stats.Stats,battle._rules,stage);RestoreFighter(saved.fighter,fighter);
-                var skills=SavedSkills(saved.moves,definition,saved.level,saved.stats.Stats);var uses=new Dictionary<string,int>(StringComparer.Ordinal);
+                var skills=SavedSkills(saved.moves,definition,saved.level,saved.stats.Stats,instanceSkillsFor?.Invoke(saved.monsterId));
+                var uses=new Dictionary<string,int>(StringComparer.Ordinal);
                 foreach(var skill in skills)uses.Add(skill.Id,skill.MaxUses);
                 RestoreMoves(saved.moves,skills,uses);
                 battle._playerParty.Add(new PartyFighter{Definition=definition,Level=saved.level,Stage=stage,Fighter=fighter,Skills=skills,Uses=uses,
@@ -531,7 +581,19 @@ namespace Aevareth.Adventure
             battle.Challenge=(EndlessChallengeKind)state.endlessChallenge;
             battle.SnapshotPlayerPhase();battle.PlanEnemyIntent();return battle;
         }
-        private static IReadOnlyList<BattleSkill> SavedSkills(BattleMoveSnapshot[] saved,MonsterDefinition monster,int level,MonsterStats stats)
+        private static IReadOnlyList<InstanceSkillUnlock> RestoreEnemyInstanceSkills(BattleSnapshot state)
+        {
+            if (!state.hasEnemyInstanceSkills) return null;
+            var unlocks = new InstanceSkillUnlock[state.enemyInstanceSkills?.Length ?? 0];
+            for (int i = 0; i < unlocks.Length; i++)
+            {
+                var saved = state.enemyInstanceSkills[i];
+                unlocks[i] = new InstanceSkillUnlock(saved.id, saved.level);
+            }
+            return unlocks;
+        }
+        private static IReadOnlyList<BattleSkill> SavedSkills(BattleMoveSnapshot[] saved,MonsterDefinition monster,int level,MonsterStats stats,
+            IReadOnlyList<InstanceSkillUnlock> instanceSkills = null)
         {
             var skills=new List<BattleSkill>();
             int slotCount = Math.Min(4, saved.Length);
@@ -539,10 +601,10 @@ namespace Aevareth.Adventure
             {
                 if (skills.Count == slotCount) break;
                 var skill=BattleSkills.Find(BattleSkills.MigrateRetiredId(move.id));
-                if(SkillLearning.Eligible(skill,monster,level,stats)&&!skills.Contains(skill))skills.Add(skill);
+                if(SkillLearning.Eligible(skill,monster,level,stats,instanceSkills:instanceSkills)&&!skills.Contains(skill))skills.Add(skill);
             }
             if (skills.Count < slotCount)
-                foreach(var skill in SkillLearning.Generate(monster,level,stats,0))
+                foreach(var skill in SkillLearning.Generate(monster,level,stats,0,instanceSkills))
                 {
                     if (skills.Count == slotCount) break;
                     if (!skills.Contains(skill)) skills.Add(skill);

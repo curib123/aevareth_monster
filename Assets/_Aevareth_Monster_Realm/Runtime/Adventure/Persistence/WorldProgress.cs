@@ -36,7 +36,7 @@ namespace Aevareth.Adventure
         public IReadOnlyDictionary<string, int> MonsterExperience { get; }
 
         public WorldProgress() : this(string.Empty, Array.Empty<string>(), Array.Empty<string>(),
-            Array.Empty<string>(), skillSeed: SkillLearning.Seed(Environment.TickCount, Guid.NewGuid().ToString("N"))) { }
+            Array.Empty<string>(), skillSeed: CreateSkillSeed()) { }
 
         internal WorldProgress(string currentMapId, IEnumerable<string> completedNodes,
             IEnumerable<string> storyFlags, IEnumerable<string> capturedMonsterIds, int coins = 0,
@@ -59,17 +59,20 @@ namespace Aevareth.Adventure
             IEnumerable<string> fixedSkillSlots = null,
             IEnumerable<PendingMonsterProgression> pendingProgression = null,
             IEnumerable<MonsterFormAnchor> monsterForms = null,
-            IEnumerable<WildEncounterGenerationData> wildEncounterGenerations = null)
+            IEnumerable<WildEncounterGenerationData> wildEncounterGenerations = null,
+            IEnumerable<KeyValuePair<string, IReadOnlyList<InstanceSkillUnlock>>> instanceSkillUnlocks = null,
+            int legacyInstanceSeed = 0)
         {
             CurrentMapId = currentMapId ?? string.Empty;
             InitializeSanctuary(monsterHealth, farmSlots);
             if (monsterRecovery != null) foreach (var record in monsterRecovery) _monsterRecovery.Add(record.MonsterId, record);
-            InitializeTraining(statAllocations, learnedSkills, equippedSkills, fixedSkillSlots);
+            InitializeTraining(statAllocations, learnedSkills, equippedSkills, fixedSkillSlots, instanceSkillUnlocks);
             InitializeMonsterForms(monsterForms, wildEncounterGenerations);
             if (pendingProgression != null)
                 foreach (var pending in pendingProgression) PendingProgression.Add(pending.monsterId, pending.Copy());
             InitializeSkillUses(skillUses);
             _skillSeed = skillSeed;
+            if (_skillSeed == 0) _legacyInstanceSeed = legacyInstanceSeed > 0 ? legacyInstanceSeed : CreateSkillSeed();
             if (monsterSkillSeeds != null)
                 foreach (var record in monsterSkillSeeds) _monsterSkillSeeds.Add(record.Key, record.Value);
             ActiveMonsterId = activeMonsterId ?? string.Empty;
@@ -199,7 +202,7 @@ namespace Aevareth.Adventure
                 _currentNodes, ActiveMonsterId, _monsterExperience, _seenMonsterIds, _facings, _depletedWildNodes,
                 _monsterHealth, _farmSlots, _statAllocations, _learnedSkills, _equippedSkills, _skillUses.Values, _skillSeed, _monsterSkillSeeds, _monsterRecovery.Values,
                 _inventory,_commerceTransactions,_commerceClaims,PendingItemBattle,_equippedMonsterIds,Crystals,
-                _fixedSkillSlots,PendingProgression.Values,MonsterForms,WildEncounterGenerations);
+                _fixedSkillSlots,PendingProgression.Values,MonsterForms,WildEncounterGenerations,InstanceSkillUnlocks,_legacyInstanceSeed);
             copy.Periodic = Periodic.Clone();
             copy.InitializeScenarios(ExportScenarios());
             copy.Endless = Endless;
@@ -232,13 +235,14 @@ namespace Aevareth.Adventure
             MonsterStats beforeStats = GetMonsterStats(monster);
             MaterializeSkills(monster);
             string[] equipped = _equippedSkills[id];
+            var instance = GetInstanceSkillUnlocks(id);
             _monsterExperience[id] = after;
             pending ??= new PendingMonsterProgression { monsterId = id, beforeExperience = before };
             pending.afterExperience = after;
             // New growth must be presented again, even when an earlier part of this receipt was already shown.
             if (presentGrowth) pending.growthPresented = false;
             foreach (BattleSkill skill in FindSkillUnlocks(monster, beforeLevel, beforeStats)
-                .OrderBy(skill => SkillLearning.UnlockLevel(monster, skill)))
+                .OrderBy(skill => GetSkillUnlockLevel(monster, skill)))
             {
                 RecordUnlockedSkill(id, skill.Id);
                 int slot = Array.IndexOf(equipped, skill.Id);
@@ -246,7 +250,7 @@ namespace Aevareth.Adventure
                 {
                     // A slot is free when it is empty or holds a saved move this companion can no longer use.
                     slot = Array.FindIndex(equipped, saved =>
-                        !SkillLearning.Eligible(BattleSkills.Find(saved), monster, afterLevel, default));
+                        !SkillLearning.Eligible(BattleSkills.Find(saved), monster, afterLevel, default, instanceSkills: instance));
                     if (slot >= 0) equipped[slot] = skill.Id;
                 }
                 if (presentGrowth) pending.skillUnlocks.Add(new PendingSkillUnlock { skillId = skill.Id, slot = slot });

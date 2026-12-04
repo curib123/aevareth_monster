@@ -6,12 +6,44 @@ namespace Aevareth.Adventure
     public sealed partial class WorldProgress
     {
         private readonly int _skillSeed;
+        private readonly int _legacyInstanceSeed;
         private readonly Dictionary<string, int> _monsterSkillSeeds = new Dictionary<string, int>(StringComparer.Ordinal);
+        private readonly Dictionary<string, IReadOnlyList<InstanceSkillUnlock>> _instanceSkillUnlocks =
+            new Dictionary<string, IReadOnlyList<InstanceSkillUnlock>>(StringComparer.Ordinal);
         internal int SkillSeed => _skillSeed;
         internal IEnumerable<KeyValuePair<string, int>> MonsterSkillSeeds => _monsterSkillSeeds;
+        internal IEnumerable<KeyValuePair<string, IReadOnlyList<InstanceSkillUnlock>>> InstanceSkillUnlocks => _instanceSkillUnlocks;
         public bool HasRandomSkills(string monsterId) => _skillSeed > 0 || _monsterSkillSeeds.ContainsKey(monsterId);
         internal int GetSkillSeed(string monsterId) => _monsterSkillSeeds.TryGetValue(monsterId, out int seed) ? seed : SkillLearning.Seed(_skillSeed, monsterId);
         internal void SetSkillSeed(string monsterId, int seed) => _monsterSkillSeeds[monsterId] = seed;
+        private static int CreateSkillSeed() => SkillLearning.Seed(Environment.TickCount, Guid.NewGuid().ToString("N"));
+        internal IReadOnlyList<InstanceSkillUnlock> GetInstanceSkillUnlocks(string monsterId) =>
+            !string.IsNullOrEmpty(monsterId) && _instanceSkillUnlocks.TryGetValue(monsterId, out var unlocks)
+                ? unlocks : Array.Empty<InstanceSkillUnlock>();
+
+        public IReadOnlyList<BattleSkill> GetSkillProgression(MonsterDefinition monster) =>
+            SkillLearning.Progression(monster, GetInstanceSkillUnlocks(monster?.Id));
+
+        public int GetSkillUnlockLevel(MonsterDefinition monster, BattleSkill skill) =>
+            SkillLearning.UnlockLevel(monster, skill, GetInstanceSkillUnlocks(monster?.Id));
+
+        private void StoreInstanceSkills(string monsterId, IReadOnlyList<InstanceSkillUnlock> unlocks)
+        {
+            var copy = new InstanceSkillUnlock[unlocks.Count];
+            for (int slot = 0; slot < copy.Length; slot++) copy[slot] = unlocks[slot];
+            _instanceSkillUnlocks.Add(monsterId, Array.AsReadOnly(copy));
+        }
+
+        internal bool InitializeInstanceSkills(MonsterDefinition monster, IReadOnlyList<InstanceSkillUnlock> encounterUnlocks = null)
+        {
+            if (_instanceSkillUnlocks.ContainsKey(monster.Id)) return false;
+            // Seedless journeys gain companion rolls without changing existing world and reward seeds.
+            if (!HasRandomSkills(monster.Id)) SetSkillSeed(monster.Id, SkillLearning.Seed(_legacyInstanceSeed, monster.Id));
+            // A captured wild keeps the roll from its battle. Persist empty rolls too so that later catalog changes
+            // cannot introduce a different progression for the same companion.
+            StoreInstanceSkills(monster.Id, encounterUnlocks ?? ElementalLearnsets.ForInstance(monster, GetSkillSeed(monster.Id)));
+            return true;
+        }
 
         private readonly Dictionary<string, StatAllocation> _statAllocations = new Dictionary<string, StatAllocation>(StringComparer.Ordinal);
         private readonly Dictionary<string, List<string>> _learnedSkills = new Dictionary<string, List<string>>(StringComparer.Ordinal);
@@ -20,8 +52,10 @@ namespace Aevareth.Adventure
 
         private void InitializeTraining(IEnumerable<KeyValuePair<string, StatAllocation>> allocations,
             IEnumerable<KeyValuePair<string, List<string>>> learned, IEnumerable<KeyValuePair<string, string[]>> equipped,
-            IEnumerable<string> fixedSlots)
+            IEnumerable<string> fixedSlots, IEnumerable<KeyValuePair<string, IReadOnlyList<InstanceSkillUnlock>>> instanceSkills)
         {
+            if (instanceSkills != null)
+                foreach (var record in instanceSkills) StoreInstanceSkills(record.Key, record.Value);
             if (allocations != null)
                 foreach (var record in allocations) _statAllocations.Add(record.Key, record.Value);
             if (learned != null)
@@ -71,8 +105,8 @@ namespace Aevareth.Adventure
             var skills = new List<string>();
             int level = GetMonsterLevel(monster.Id);
             MonsterStats stats = GetMonsterStats(monster);
-            foreach (BattleSkill skill in SkillLearning.Progression(monster))
-                if (SkillLearning.Eligible(skill, monster, level, stats)) skills.Add(skill.Id);
+            foreach (BattleSkill skill in SkillLearning.Generate(monster, level, stats, 0, GetInstanceSkillUnlocks(monster.Id)))
+                skills.Add(skill.Id);
             return skills.AsReadOnly();
         }
 
@@ -81,8 +115,9 @@ namespace Aevareth.Adventure
             var skills = new List<BattleSkill>();
             int level = GetMonsterLevel(monster.Id);
             MonsterStats stats = GetMonsterStats(monster);
-            foreach (var skill in SkillLearning.Generate(monster, level, stats, 0))
-                if (!SkillLearning.Eligible(skill, monster, beforeLevel, beforeStats)) skills.Add(skill);
+            var instance = GetInstanceSkillUnlocks(monster.Id);
+            foreach (var skill in SkillLearning.Generate(monster, level, stats, 0, instance))
+                if (!SkillLearning.Eligible(skill, monster, beforeLevel, beforeStats, instanceSkills: instance)) skills.Add(skill);
             return skills;
         }
 
@@ -104,14 +139,15 @@ namespace Aevareth.Adventure
             var used = new HashSet<string>(StringComparer.Ordinal);
             int level = GetMonsterLevel(monster.Id);
             MonsterStats stats = GetMonsterStats(monster);
+            var instance = GetInstanceSkillUnlocks(monster.Id);
             if (saved != null)
                 for (int i = 0; i < moves.Length && i < saved.Length; i++)
                 {
                     BattleSkill skill = BattleSkills.Find(saved[i]);
-                    if (SkillLearning.Eligible(skill, monster, level, stats) && used.Add(skill.Id)) moves[i] = skill;
+                    if (SkillLearning.Eligible(skill, monster, level, stats, instanceSkills: instance) && used.Add(skill.Id)) moves[i] = skill;
                 }
             if (fillGaps)
-                foreach (BattleSkill skill in SkillLearning.Generate(monster, level, stats, 0))
+                foreach (BattleSkill skill in SkillLearning.Generate(monster, level, stats, 0, instance))
                 {
                     int slot = Array.IndexOf(moves, null);
                     if (slot < 0) break;
@@ -124,14 +160,16 @@ namespace Aevareth.Adventure
         {
             if (monster == null) return false;
             bool changed = false;
-            foreach (string id in GetKnownSkillIds(monster))
-                changed |= RecordUnlockedSkill(monster.Id, id);
             if (!HasFixedSkillSlots(monster.Id))
             {
+                // Freeze the existing slots and authored defaults before drafting additions.
                 _equippedSkills[monster.Id] = SkillSlotIds(GetEquippedSkills(monster));
                 _fixedSkillSlots.Add(monster.Id);
                 changed = true;
             }
+            changed |= InitializeInstanceSkills(monster);
+            foreach (string id in GetKnownSkillIds(monster))
+                changed |= RecordUnlockedSkill(monster.Id, id);
             return changed;
         }
 
@@ -164,6 +202,7 @@ namespace Aevareth.Adventure
         }
 
         internal bool HasFixedSkillSlots(string monsterId) => _fixedSkillSlots.Contains(monsterId);
+        internal bool HasSavedSkillSlots(string monsterId) => _equippedSkills.ContainsKey(monsterId);
         internal IEnumerable<KeyValuePair<string, StatAllocation>> StatAllocations => _statAllocations;
         internal IEnumerable<KeyValuePair<string, List<string>>> LearnedSkills => _learnedSkills;
         internal IEnumerable<KeyValuePair<string, string[]>> EquippedSkills => _equippedSkills;

@@ -45,6 +45,7 @@ namespace Aevareth.Adventure
             public SkillUseData[] skillUses;
             public int skillSeed;
             public SkillSeedData[] monsterSkillSeeds;
+            public InstanceSkillsData[] instanceSkillUnlocks;
             public RecoveryData[] monsterRecovery;
             public ItemData[] inventory;
             public CommerceTransactionData[] commerceTransactions;
@@ -191,6 +192,7 @@ namespace Aevareth.Adventure
                         !ValidSkills(data.learnedSkills, false) || !ValidSkills(data.equippedSkills, true))) ||
                     (data.version >= 9 && !ValidSkillUses(data.skillUses)) ||
                     (data.version >= 10 && (data.skillSeed < 0 || !ValidSkillSeeds(data.monsterSkillSeeds))) ||
+                    !ValidInstanceSkills(data.instanceSkillUnlocks) ||
                     (data.version >= 11 && !ValidRecovery(data.monsterRecovery)) ||
                     (data.version >= 12 && !ValidCommerce(data.inventory,data.commerceTransactions,data.commerceClaims,ReadPendingItemBattle(data))) ||
                     (data.version >= 14 && (!ValidEquippedParty(data.equippedMonsterIds) || !ValidPeriodic(data.periodicRewards))) ||
@@ -249,7 +251,8 @@ namespace Aevareth.Adventure
                     data.version >= 15 ? ReadFixedSkillSlots(data.equippedSkills) : null,
                     ReadPendingProgression(data, legacyExperience, sourceCurve),
                     data.version >= MonsterFormSaveVersion ? data.monsterForms : null,
-                    data.version >= MonsterFormSaveVersion ? data.wildEncounterGenerations : null);
+                    data.version >= MonsterFormSaveVersion ? data.wildEncounterGenerations : null,
+                    ReadInstanceSkills(data.instanceSkillUnlocks));
                 Progress.Periodic = ReadPeriodic(data.periodicRewards);
                 if(data.version<GameplayBalanceSaveVersion)Progress.MigrateLegacyEvolutionStages();
                 if(data.version>=GameplayBalanceSaveVersion)Progress.InitializeCaptureProtection(data.divineCaptureFailures);
@@ -1167,9 +1170,18 @@ namespace Aevareth.Adventure
             }
             if (captured && Encounter.Enemy.Id != Encounter.StarterId && !WasCaptured(Encounter.Enemy.Id))
             {
-                updated.SetSkillSeed(Encounter.Enemy.Id, battle != null ? battle.EnemySkillSeed : SkillLearning.Seed(updated.GetSkillSeed(Encounter.Enemy.Id), Encounter.Node.Id));
-                updated.MaterializeSkills(Encounter.Enemy);
-                if (battle != null) updated.SetCapturedSkillLoadout(Encounter.Enemy, battle.EnemySkills);
+                var enemy = Encounter.Enemy;
+                bool returning = enemy.Id == Encounter.CompanionId || Progress.HasSavedSkillSlots(enemy.Id) ||
+                    Progress.MonsterExperience.ContainsKey(enemy.Id);
+                if (!returning)
+                {
+                    int encounterSeed = battle?.EnemySkillSeed ?? 0;
+                    updated.SetSkillSeed(enemy.Id, encounterSeed > 0 ? encounterSeed :
+                        SkillLearning.Seed(updated.GetSkillSeed(enemy.Id), Encounter.Node.Id));
+                    updated.InitializeInstanceSkills(enemy, battle?.EnemyInstanceSkillUnlocks);
+                }
+                updated.MaterializeSkills(enemy);
+                if (!returning && battle != null) updated.SetCapturedSkillLoadout(enemy, battle.EnemySkills);
             }
             if (!ApplyScenarioBattleResult(updated, battle, victory, captured)) return false;
             if (battle != null)
@@ -1360,6 +1372,7 @@ namespace Aevareth.Adventure
                     equippedSkills = ToEquippedSkills(progress),
                     skillSeed = progress.SkillSeed,
                     monsterSkillSeeds = ToSkillSeeds(progress),
+                    instanceSkillUnlocks = ToInstanceSkills(progress),
                     monsterRecovery = ToRecovery(progress),
                     inventory = ToInventory(progress),
                     commerceTransactions = ToCommerceTransactions(progress),

@@ -69,7 +69,8 @@ namespace Aevareth.Adventure
         {
             if (slot < 0 || slot >= 4) return TrainingError("Choose one of the four skill slots.");
             BattleSkill skill = BattleSkills.Find(skillId);
-            if (!SkillLearning.Eligible(skill, monster, Progress.GetMonsterLevel(monster.Id), Progress.GetMonsterStats(monster)))
+            if (!SkillLearning.Eligible(skill, monster, Progress.GetMonsterLevel(monster.Id), Progress.GetMonsterStats(monster),
+                instanceSkills: Progress.GetInstanceSkillUnlocks(monster.Id)))
                 return TrainingError("This skill is unavailable at the companion's current level.");
             IReadOnlyList<BattleSkill> equipped = Progress.GetEquippedSkills(monster);
             if ((equipped[slot]?.Id ?? string.Empty) != (expectedSkillId ?? string.Empty))

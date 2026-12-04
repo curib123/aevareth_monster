@@ -240,10 +240,10 @@ namespace Aevareth.Adventure
             bool returning = state.MonsterExperience.ContainsKey(companion.Id);
             state.Capture(companion.Id);
             if (!returning)
-            {
                 state.InitializeMonsterExperience(companion.Id, MonsterGrowth.ClampLevel(companion.AcquiredLevelOverride));
-                if (!state.HasRandomSkills(companion.Id)) state.SetSkillSeed(companion.Id, SkillLearning.Seed(state.SkillSeed, companion.Id));
-                state.MaterializeSkills(companion);
+            state.MaterializeSkills(companion);
+            if (!returning)
+            {
                 state.SetMonsterHp(companion.Id, state.GetMonsterStats(companion).MaxHp);
                 state.ReconcileRecovery(companion, RecoveryNow);
             }

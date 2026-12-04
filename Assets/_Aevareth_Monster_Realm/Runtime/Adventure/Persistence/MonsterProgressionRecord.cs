@@ -45,7 +45,7 @@ namespace Aevareth.Adventure
             foreach (var unlock in pending.skillUnlocks)
             {
                 BattleSkill skill = BattleSkills.Find(unlock.skillId);
-                if (SkillLearning.UnlockLevel(monster, skill) > 0) skills.Add(skill);
+                if (progress.GetSkillUnlockLevel(monster, skill) > 0) skills.Add(skill);
             }
             return new MonsterProgressionRecord(monster, pending.beforeExperience, pending.afterExperience,
                 progress.GetAllocation(monster.Id), skills, pending.evolutionStages, progress)
@@ -62,12 +62,13 @@ namespace Aevareth.Adventure
         {
             int beforeLevel = MonsterGrowth.LevelFromExperience(pending.beforeExperience);
             int afterLevel = MonsterGrowth.LevelFromExperience(pending.afterExperience);
+            var instanceSkills = progress?.GetInstanceSkillUnlocks(monster.Id);
             bool changed = false;
             for (int i = pending.skillUnlocks.Count - 1; i >= 0; i--)
             {
                 BattleSkill skill = BattleSkills.Find(pending.skillUnlocks[i].skillId);
-                if (SkillLearning.UnlockLevel(monster, skill) > beforeLevel &&
-                    SkillLearning.Eligible(skill, monster, afterLevel, default)) continue;
+                int unlockLevel = SkillLearning.UnlockLevel(monster, skill, instanceSkills);
+                if (unlockLevel > beforeLevel && unlockLevel <= afterLevel) continue;
                 pending.skillUnlocks.RemoveAt(i);
                 changed = true;
             }
@@ -136,6 +137,7 @@ namespace Aevareth.Adventure
             NewSkills = skills.AsReadOnly();
             var levels = new List<ProgressionLevelStep>();
             var evolutions = new List<ProgressionEvolutionStep>();
+            var instanceSkills = progress?.GetInstanceSkillUnlocks(monster.Id);
             if (cappedEvolution)
                 evolutions.Add(new ProgressionEvolutionStep(InitialStage, FinalStage, FinalLevel, BeforePortrait,
                     AfterPortrait, BeforeStats, AfterStats));
@@ -147,7 +149,7 @@ namespace Aevareth.Adventure
                 MonsterStats stats = MonsterStats.For(monster, level, allocation, stage);
                 MonsterStats beforeStats = MonsterStats.For(monster, level - 1, allocation, beforeStage);
                 foreach (BattleSkill skill in skills)
-                    if (!notified.Contains(skill.Id) && SkillLearning.Eligible(skill, monster, level, stats))
+                    if (!notified.Contains(skill.Id) && SkillLearning.Eligible(skill, monster, level, stats, instanceSkills: instanceSkills))
                     { unlocked.Add(skill); notified.Add(skill.Id); }
                 int points = MonsterGrowth.PointBudget(level, forms) - MonsterGrowth.PointBudget(level - 1, forms);
                 levels.Add(new ProgressionLevelStep(level - 1, level, beforeStats,

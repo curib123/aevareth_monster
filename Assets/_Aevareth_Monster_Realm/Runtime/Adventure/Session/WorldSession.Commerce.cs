@@ -73,7 +73,6 @@ namespace Aevareth.Adventure
                 return CommerceFail(monsterCrystalPriced?"Not enough crystals for this companion.":"Not enough coins for this companion.");
             if(!updated.Capture(monster.Id)) return CommerceFail("Already owned.");
             updated.InitializeMonsterExperience(monster.Id,catalog.MonsterPurchaseLevelFor(monster));
-            if(!updated.HasRandomSkills(monster.Id)) updated.SetSkillSeed(monster.Id,SkillLearning.Seed(updated.SkillSeed,monster.Id));
             updated.MaterializeSkills(monster);
             updated.SetMonsterHp(monster.Id,updated.GetMonsterStats(monster).MaxHp);
             updated.ReconcileRecovery(monster, RecoveryNow);

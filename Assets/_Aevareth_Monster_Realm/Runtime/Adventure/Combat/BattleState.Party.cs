@@ -13,11 +13,13 @@ namespace Aevareth.Adventure
         public MonsterStats Stats { get; }
         public IReadOnlyList<BattleSkill> Skills { get; }
         public IReadOnlyDictionary<string, int> RemainingUses { get; }
+        internal IReadOnlyList<InstanceSkillUnlock> InstanceSkills { get; }
 
         public BattlePartyMember(MonsterDefinition definition, int level, int currentHp, MonsterStats stats,
-            IReadOnlyList<BattleSkill> skills, IReadOnlyDictionary<string, int> remainingUses = null, int stage = 0)
+            IReadOnlyList<BattleSkill> skills, IReadOnlyDictionary<string, int> remainingUses = null, int stage = 0,
+            IReadOnlyList<InstanceSkillUnlock> instanceSkills = null)
         { Definition = definition; Level = level; Stage = definition != null ? definition.ResolveCompanionEvolutionStage(level, stage) : 0;
-            CurrentHp = currentHp; Stats = stats; Skills = skills; RemainingUses = remainingUses; }
+            CurrentHp = currentHp; Stats = stats; Skills = skills; RemainingUses = remainingUses; InstanceSkills = instanceSkills; }
     }
 
     /// <summary>Read-only live battle information for a party-selection presentation.</summary>
@@ -140,8 +142,8 @@ namespace Aevareth.Adventure
                         Skills = Skills, Uses = _playerUses });
                     continue;
                 }
-                var skills = ValidateEquipment(member.Skills ?? DefaultEquipment(member.Definition, member.Level, member.Stats),
-                    member.Level, member.Definition, member.Stats);
+                var skills = ValidateEquipment(member.Skills ?? DefaultEquipment(member.Definition, member.Level, member.Stats, member.InstanceSkills),
+                    member.Level, member.Definition, member.Stats, member.InstanceSkills);
                 var fighter = new Fighter(member.Definition, member.Stats, _rules, member.Stage) { Hp = member.CurrentHp };
                 var uses = new Dictionary<string, int>(StringComparer.Ordinal);
                 foreach (var skill in skills)

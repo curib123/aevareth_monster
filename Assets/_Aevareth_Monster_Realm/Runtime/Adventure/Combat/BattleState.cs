@@ -28,6 +28,7 @@ namespace Aevareth.Adventure
         public int PlayerStage { get; private set; }
         public int EnemyStage { get; private set; }
         public int EnemySkillSeed { get; private set; }
+        internal IReadOnlyList<InstanceSkillUnlock> EnemyInstanceSkillUnlocks { get; }
         public EnemyStrategy Strategy { get; private set; }
         public int DifficultyTier { get; private set; }
         public float CaptureResistance { get; private set; }
@@ -105,13 +106,15 @@ namespace Aevareth.Adventure
             int playerLevel, int enemyLevel, int? currentHp = null, MonsterStats? playerStats = null,
             IReadOnlyList<BattleSkill> equippedSkills = null, IReadOnlyDictionary<string,int> remainingUses = null, int? enemySkillSeed = null,
             MonsterStats? enemyStats=null,EnemyStrategy strategy=EnemyStrategy.Balanced,int difficultyTier=0,float captureResistance=1,CombatRuleSnapshot combatRules=null,bool inventoryCaptureOnly=false,IReadOnlyList<BattleSkill> enemyEquipment=null,
-            int playerStage=0,int enemyStage=0)
-            :this(player,enemy,isTrainer,seed,playerLevel,enemyLevel,currentHp,playerStats,equippedSkills,remainingUses,enemySkillSeed,enemyStats,strategy,difficultyTier,captureResistance,combatRules,inventoryCaptureOnly,enemyEquipment,false,false,playerStage,enemyStage) { }
+            int playerStage=0,int enemyStage=0,IReadOnlyList<InstanceSkillUnlock> playerInstanceSkills=null,
+            IReadOnlyList<InstanceSkillUnlock> enemyInstanceSkills=null)
+            :this(player,enemy,isTrainer,seed,playerLevel,enemyLevel,currentHp,playerStats,equippedSkills,remainingUses,enemySkillSeed,enemyStats,strategy,difficultyTier,captureResistance,combatRules,inventoryCaptureOnly,enemyEquipment,false,false,playerStage,enemyStage,playerInstanceSkills,enemyInstanceSkills) { }
 
         private BattleState(MonsterDefinition player,MonsterDefinition enemy,bool isTrainer,int seed,int playerLevel,int enemyLevel,
             int? currentHp,MonsterStats? playerStats,IReadOnlyList<BattleSkill> equippedSkills,IReadOnlyDictionary<string,int> remainingUses,int? enemySkillSeed,
             MonsterStats? enemyStats,EnemyStrategy strategy,int difficultyTier,float captureResistance,CombatRuleSnapshot combatRules,bool inventoryCaptureOnly,IReadOnlyList<BattleSkill> enemyEquipment,bool trustedCheckpoint,bool labEquipment=false,
-            int playerStage=0,int enemyStage=0)
+            int playerStage=0,int enemyStage=0,IReadOnlyList<InstanceSkillUnlock> playerInstanceSkills=null,
+            IReadOnlyList<InstanceSkillUnlock> enemyInstanceSkills=null)
         {
             ValidateMonster(player, nameof(player));
             ValidateMonster(enemy, nameof(enemy));
@@ -132,6 +135,11 @@ namespace Aevareth.Adventure
             _enemy = new Fighter(enemy, enemyStats??MonsterStats.For(enemy,EnemyLevel, stage: EnemyStage),_rules,EnemyStage);
             if (_player.Stats.MaxHp <= 0 || _player.Stats.Offence <= 0)
                 throw new ArgumentException("Battle stats need positive health and offence.", nameof(playerStats));
+            if (enemyInstanceSkills != null)
+            {
+                if (isTrainer) throw new ArgumentException("Trainer moves must follow their authored loadout.", nameof(enemyInstanceSkills));
+                EnemyInstanceSkillUnlocks = new List<InstanceSkillUnlock>(enemyInstanceSkills).AsReadOnly();
+            }
             if (currentHp.HasValue)
             {
                 if (currentHp.Value <= 0 || currentHp.Value > PlayerMaxHp)
@@ -139,16 +147,19 @@ namespace Aevareth.Adventure
                 _player.Hp = currentHp.Value;
             }
             Skills = labEquipment ? LabEquipment(equippedSkills) :
-                ValidateEquipment(equippedSkills ?? DefaultEquipment(player, PlayerLevel, _player.Stats), PlayerLevel, player, _player.Stats);
+                ValidateEquipment(equippedSkills ?? DefaultEquipment(player, PlayerLevel, _player.Stats, playerInstanceSkills),
+                    PlayerLevel, player, _player.Stats, playerInstanceSkills);
             var enemySkills = new List<BattleSkill>();
             EnemySkillSeed = enemySkillSeed ?? SkillLearning.Seed(seed, enemy.Id);
             IReadOnlyList<BattleSkill> available = enemyEquipment ?? EnemyLoadouts.For(enemy, EnemyLevel, _enemy.Stats,
-                EnemySkillSeed, Strategy, _rules.useUtilityTactics ? DifficultyTier : 0);
+                EnemySkillSeed, Strategy, _rules.useUtilityTactics ? DifficultyTier : 0, EnemyInstanceSkillUnlocks);
             if(available.Count==0||available.Count>4)throw new ArgumentException("An opponent needs one to four equipped moves.",nameof(enemyEquipment));
             var enemyIds=new HashSet<string>(StringComparer.Ordinal);
             foreach(var move in available)
             {
-                if(move==null||(!labEquipment&&!SkillLearning.Eligible(move,enemy,EnemyLevel,_enemy.Stats))||!enemyIds.Add(move.Id))throw new ArgumentException("Enemy equipment contains locked, unknown or duplicate moves.",nameof(enemyEquipment));
+                if (move == null || (!labEquipment && !SkillLearning.Eligible(move, enemy, EnemyLevel, _enemy.Stats, instanceSkills: EnemyInstanceSkillUnlocks)) ||
+                    !enemyIds.Add(move.Id))
+                    throw new ArgumentException("Enemy equipment contains locked, unknown or duplicate moves.", nameof(enemyEquipment));
                 enemySkills.Add(move);
             }
             _enemySkills = enemySkills.AsReadOnly();
@@ -772,7 +783,8 @@ namespace Aevareth.Adventure
             return summary;
         }
 
-        private static IReadOnlyList<BattleSkill> ValidateEquipment(IReadOnlyList<BattleSkill> equipped, int level, MonsterDefinition monster, MonsterStats stats)
+        private static IReadOnlyList<BattleSkill> ValidateEquipment(IReadOnlyList<BattleSkill> equipped, int level,
+            MonsterDefinition monster, MonsterStats stats, IReadOnlyList<InstanceSkillUnlock> instanceSkills)
         {
             if (equipped.Count == 0 || equipped.Count > 4) throw new ArgumentException("Equip one to four known moves.", nameof(equipped));
             var copy = new List<BattleSkill>();
@@ -781,7 +793,7 @@ namespace Aevareth.Adventure
             {
                 BattleSkill skill = equipped[i];
                 if (skill == null) continue;
-                if (!SkillLearning.Eligible(skill, monster, level, stats) || !ids.Add(skill.Id))
+                if (!SkillLearning.Eligible(skill, monster, level, stats, instanceSkills: instanceSkills) || !ids.Add(skill.Id))
                     throw new ArgumentException("Equipment contains a locked, duplicate or unknown move.", nameof(equipped));
                 copy.Add(skill);
             }
@@ -789,10 +801,11 @@ namespace Aevareth.Adventure
             return copy.AsReadOnly();
         }
 
-        private static IReadOnlyList<BattleSkill> DefaultEquipment(MonsterDefinition monster, int level, MonsterStats stats)
+        private static IReadOnlyList<BattleSkill> DefaultEquipment(MonsterDefinition monster, int level, MonsterStats stats,
+            IReadOnlyList<InstanceSkillUnlock> instanceSkills)
         {
             var result = new List<BattleSkill>();
-            foreach (BattleSkill skill in SkillLearning.Generate(monster, level, stats, 0))
+            foreach (BattleSkill skill in SkillLearning.Generate(monster, level, stats, 0, instanceSkills))
             {
                 if (result.Count == 4) break;
                 result.Add(skill);

@@ -194,12 +194,16 @@ namespace Aevareth.Adventure
             var encounter=new EncounterContext(map,node,enemy,encounterLevel,saved.scenarioOccurrenceId,savedStage,restoringSavedForm:endless||saved.legacyCampaignBalance);encounter.InstanceId=string.IsNullOrEmpty(saved.encounterId)?"legacy-"+SkillLearning.Seed(saved.state.seed,saved.mapId+"/"+saved.nodeId):saved.encounterId;encounter.BindCompanion(companion.Id,starterId);encounter.CompanionDefinition=companion;
             encounter.EndlessOccurrenceId=saved.endlessOccurrenceId;
             if(encounter.IsTrainer!=saved.state.trainer)return CommerceFail("The saved battle's encounter rules changed. Your save is preserved.");
+            if(saved.state.hasEnemyInstanceSkills&&!CanRollEncounterSkills(encounter))
+                return CommerceFail("The saved battle's opponent progression is unavailable. Your save is preserved.");
             EncounterContext previous=Encounter;Encounter=encounter;
             if(!IsValidPendingEncounter()){Encounter=previous;return CommerceFail("The saved battle's encounter is unavailable. Your save is preserved.");}
             try
             {
                 MonsterStats compatible=saved.state.version==1?MonsterStats.LegacyFor(companion,saved.state.playerLevel,Progress.GetAllocation(companion.Id)):Progress.GetMonsterStats(companion);
-                BattleState restored=saved.state.version==3 ? BattleState.RestorePartySnapshot(saved.state,enemy,monsters) : BattleState.RestoreSnapshot(saved.state,companion,enemy,compatible);
+                BattleState restored=saved.state.version==3
+                    ? BattleState.RestorePartySnapshotWithInstanceSkills(saved.state,enemy,monsters,Progress.GetInstanceSkillUnlocks)
+                    : BattleState.RestoreSnapshotWithInstanceSkills(saved.state,companion,enemy,compatible,Progress.GetInstanceSkillUnlocks(companion.Id));
                 restored.ReconcileRestoredSkillUses(Progress,saved.state);
                 _activeBattleEncounter=Encounter;_activeBattle=restored;_committedItemBattle=null;LastError=string.Empty;return true;
             }

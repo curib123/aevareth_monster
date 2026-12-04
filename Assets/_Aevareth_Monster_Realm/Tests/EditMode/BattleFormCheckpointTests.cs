@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -77,6 +78,58 @@ namespace Aevareth.Tests.EditMode
                 ? new object[] { snapshot, _enemy, new[] { _lead, _reserve, _enemy, _enemyReserve } }
                 : new object[] { snapshot, _lead, _enemy, MonsterStats.For(_lead, snapshot.playerLevel) };
             return (BattleState)typeof(BattleState).GetMethod(method, BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, args);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void AssignedMovesAndTheirUsesSurviveCheckpoint(bool party)
+        {
+            var leadRoll = ElementalLearnsets.ForInstance(_lead, 72);
+            var reserveUnlock = Enumerable.Range(1, 8).SelectMany(seed => ElementalLearnsets.ForInstance(_reserve, seed))
+                .First(unlock => leadRoll.All(lead => lead.SkillId != unlock.SkillId));
+            var reserveRoll = new[] { reserveUnlock };
+            var enemyRoll = ElementalLearnsets.ForInstance(_enemy, 11);
+            var leadMove = BattleSkills.Find(leadRoll[0].SkillId);
+            var reserveMove = BattleSkills.Find(reserveUnlock.SkillId);
+            var enemyMove = BattleSkills.Find(enemyRoll[0].SkillId);
+            var leadStats = MonsterStats.For(_lead, 90);
+            var battle = new BattleState(_lead, _enemy, false, 72, 90, 90, playerStats: leadStats,
+                equippedSkills: new[] { leadMove }, enemyEquipment: new[] { enemyMove },
+                playerInstanceSkills: leadRoll, enemyInstanceSkills: enemyRoll);
+            Assert.Throws<ArgumentException>(() => new BattleState(_lead, _enemy, false, 72, 90, 90,
+                equippedSkills: new[] { reserveMove }, playerInstanceSkills: leadRoll));
+            if (party)
+            {
+                var reserveStats = MonsterStats.For(_reserve, 90);
+                battle.ConfigurePlayerParty(new[] {
+                    new BattlePartyMember(_lead, 90, leadStats.MaxHp, leadStats, battle.Skills,
+                        stage: battle.PlayerStage, instanceSkills: leadRoll),
+                    new BattlePartyMember(_reserve, 90, reserveStats.MaxHp, reserveStats, new[] { reserveMove }, instanceSkills: reserveRoll)
+                });
+                Assert.That(battle.TrySwitchPlayer(1), Is.True);
+            }
+            Assert.That(battle.TryUseSkill(0), Is.True);
+            var checkpoint = JsonUtility.FromJson<BattleSnapshot>(JsonUtility.ToJson(Snapshot(battle)));
+            var invalid = checkpoint.Copy();
+            invalid.enemyInstanceSkills[0].level = 2;
+            Assert.That(invalid.IsValid, Is.False);
+
+            Func<string, IReadOnlyList<InstanceSkillUnlock>> rollsFor = id => id == _lead.Id ? leadRoll : reserveRoll;
+            var restored = party
+                ? (BattleState)typeof(BattleState).GetMethod("RestorePartySnapshotWithInstanceSkills", BindingFlags.Static | BindingFlags.NonPublic)
+                    .Invoke(null, new object[] { checkpoint, _enemy, new[] { _lead, _reserve }, rollsFor })
+                : (BattleState)typeof(BattleState).GetMethod("RestoreSnapshotWithInstanceSkills", BindingFlags.Static | BindingFlags.NonPublic)
+                    .Invoke(null, new object[] { checkpoint, _lead, _enemy, leadStats, leadRoll });
+            var activeMove = party ? reserveMove : leadMove;
+            Assert.That(restored.Skills, Is.EqualTo(new[] { activeMove }));
+            Assert.That(restored.GetSkillUses(0), Is.EqualTo(activeMove.MaxUses - 1));
+            Assert.That(restored.EnemySkills, Is.EqualTo(new[] { enemyMove }));
+            var restoredCheckpoint = Snapshot(restored);
+            Assert.That(restoredCheckpoint.enemyMoves[0].uses, Is.EqualTo(checkpoint.enemyMoves[0].uses));
+            Assert.That(restoredCheckpoint.enemyInstanceSkills.Select(unlock => (unlock.id, unlock.level)),
+                Is.EqualTo(enemyRoll.Select(unlock => (unlock.SkillId, unlock.Level))));
+            if (party)
+                Assert.That(restoredCheckpoint.playerParty[0].moves.Single().id, Is.EqualTo(leadMove.Id));
         }
 
         [TestCase(false)]

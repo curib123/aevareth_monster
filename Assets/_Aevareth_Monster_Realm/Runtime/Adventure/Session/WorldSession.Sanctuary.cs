@@ -45,12 +45,19 @@ namespace Aevareth.Adventure
             if (IsEndlessSlot(Encounter.Map, Encounter.Node)) seed = EndlessSeed(Encounter.Map, Encounter.Node, "battle");
             var strategy = EncounterStrategy(Encounter.Map, Encounter.Node);
             int difficulty = EncounterDifficulty(Encounter.Map, Encounter.Node);
+            int enemySkillSeed = SkillLearning.Seed(seed, Encounter.Enemy.Id);
+            bool tutorialTarget = TutorialCaptureOffered && !HasUsedTutorialCapture &&
+                Encounter.Enemy.Kind == MonsterKind.Wild && !OwnsOpponent(null);
+            var enemyInstanceSkills = CanRollEncounterSkills(Encounter) && !tutorialTarget
+                ? ElementalLearnsets.ForInstance(Encounter.Enemy, SkillLearning.Seed(assigned.SkillSeed, Encounter.InstanceId))
+                : null;
             var pending=new BattleState(monster, Encounter.Enemy, Encounter.IsTrainer, seed,
                 assigned.GetMonsterLevel(monster.Id), Encounter.Level, assigned.GetMonsterHp(monster),
-                assigned.GetMonsterStats(monster), assigned.GetEquippedSkills(monster), assigned.GetBattleSkillUses(monster), SkillLearning.Seed(seed, Encounter.Enemy.Id),
+                assigned.GetMonsterStats(monster), assigned.GetEquippedSkills(monster), assigned.GetBattleSkillUses(monster), enemySkillSeed,
                 EncounterEnemyStats(Encounter.Enemy,Encounter.Level,strategy,difficulty,Encounter.Stage),
                 strategy,difficulty,Encounter.Node.CaptureResistance,inventoryCaptureOnly:true,
-                playerStage:assigned.GetMonsterStage(monster),enemyStage:Encounter.Stage);
+                playerStage:assigned.GetMonsterStage(monster),enemyStage:Encounter.Stage,
+                playerInstanceSkills:assigned.GetInstanceSkillUnlocks(monster.Id),enemyInstanceSkills:enemyInstanceSkills);
             var party = new List<BattlePartyMember>();
             AddBattlePartyMember(party, monster, assigned);
             foreach (var member in ready) if (member.Id != monster.Id) AddBattlePartyMember(party, member, assigned);
@@ -84,11 +91,15 @@ namespace Aevareth.Adventure
             Progress=assigned;_committedItemBattle=null;_activeBattleEncounter=Encounter;_activeBattle=pending;return pending;
         }
 
+        private static bool CanRollEncounterSkills(EncounterContext encounter) =>
+            !encounter.IsTrainer && encounter.Node.Trigger == NodeTrigger.Wild && !encounter.Node.RequiresCapture &&
+            string.IsNullOrEmpty(encounter.Node.ScenarioEncounterId);
+
         private static void AddBattlePartyMember(List<BattlePartyMember> party, MonsterDefinition monster, WorldProgress progress)
         {
             party.Add(new BattlePartyMember(monster, progress.GetMonsterLevel(monster.Id), progress.GetMonsterHp(monster),
                 progress.GetMonsterStats(monster), progress.GetEquippedSkills(monster), progress.GetBattleSkillUses(monster),
-                stage:progress.GetMonsterStage(monster)));
+                stage:progress.GetMonsterStage(monster),instanceSkills:progress.GetInstanceSkillUnlocks(monster.Id)));
         }
 
         private static int TrainerMemberSeed(int battleSeed,string monsterId,int slot) =>

@@ -122,8 +122,9 @@ namespace Aevareth.Adventure
                 if (monster == null || monster.IsRetired || monster.Kind != MonsterKind.Divine || monster.Id == _recoveryStarter ||
                     ownedIds.Contains(monster.Id) || !updated.HasAcquiredScenarioMonster(monster.Id, _recoveryStarter) ||
                     CollectionCapacityError(monster, _recoveryStarter, _recoveryCatalog, updated).Length > 0) continue;
-                // Release retained the acquired companion's experience, forms, skills and health. Restore only its ownership.
+                // Release retained this companion's progress and loadout. Materialize instance skills for older saves.
                 if (!updated.Capture(monster.Id)) continue;
+                updated.MaterializeSkills(monster);
                 ownedIds.Add(monster.Id);
                 owned.Add(monster);
                 changed = true;
