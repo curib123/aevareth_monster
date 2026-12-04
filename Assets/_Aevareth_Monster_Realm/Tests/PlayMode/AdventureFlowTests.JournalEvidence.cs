@@ -44,6 +44,9 @@ namespace Aevareth.Tests.PlayMode
             string profile = File.ReadAllText(ProfilePath);
             yield return Click(opener);
             var journal = SceneComponent<AdventureJournalView>();
+            var entries = journal.GetComponentsInChildren<UnityEngine.UI.ScrollRect>().Single(scroll => scroll.name == "Journal Entries");
+            Assert.That(entries.viewport.rect.height, Is.GreaterThanOrEqualTo(entries.content.rect.height - .5f));
+            Assert.That(journal.GetComponentsInChildren<UnityEngine.UI.Text>().Any(label => label.name == "Current Quest Objective"), Is.False);
             yield return Click(ActiveCommerceButton("Journal Side Quest Tab"));
             Assert.That(FindObject("CampaignObjective_clearpane-sparring-bond").activeInHierarchy, Is.True);
 

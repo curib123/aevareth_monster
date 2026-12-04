@@ -10,7 +10,6 @@ namespace Aevareth.UI
     public sealed class AdventureJournalView:MonoBehaviour
     {
         [SerializeField] private RealmPanel _panel;
-        [SerializeField] private Text _objective;
         [SerializeField] private Image _rowTemplate;
         [SerializeField] private Text _textTemplate,_headingTemplate;
         [SerializeField] private Button _buttonTemplate,_primaryButtonTemplate;
@@ -59,7 +58,6 @@ namespace Aevareth.UI
 #endif
             if(_panel==null)throw new InvalidOperationException("Journal requires its editor-authored hierarchy.");
             _panel.Open("Journey Journal",_theme,()=>{RememberNavigation();closed?.Invoke();});
-            _objective.text=StoryChronicle.RecapFor(_session);
             _tabs[2].GetComponentInChildren<Text>().text=_session.ScenariosEnabled?"Milestones":"Postgame";
             if(_session.ScenariosEnabled)_resumeEvidence=null;
             _tabs[0].onClick.RemoveAllListeners();_tabs[0].onClick.AddListener(ShowStory);
@@ -76,9 +74,6 @@ namespace Aevareth.UI
             if(_panel!=null)return;
             _theme=theme;_panel=GetComponent<RealmPanel>()??gameObject.AddComponent<RealmPanel>();_panel.Author(theme);
             var body=_panel.Body;
-            _objective=CommerceUi.Text("Current Quest Objective",body,"",_theme,.015f,.90f,.985f,.995f,38);
-            _objective.rectTransform.anchorMin=new Vector2(.015f,1);_objective.rectTransform.anchorMax=new Vector2(.985f,1);
-            _objective.rectTransform.pivot=new Vector2(.5f,1);_objective.rectTransform.anchoredPosition=Vector2.zero;_objective.rectTransform.sizeDelta=new Vector2(0,140);
             _tabs=new[]{
                 CommerceUi.Button("Journal Quest Tab",body,"Story",_theme,.015f,.825f,.315f,.89f,null,false,38),
                 CommerceUi.Button("Journal Side Quest Tab",body,"Side quests",_theme,.34f,.825f,.66f,.89f,null,false,38),
@@ -86,10 +81,10 @@ namespace Aevareth.UI
             foreach(var tab in _tabs)
             {
                 var rect=(RectTransform)tab.transform;rect.anchorMin=new Vector2(rect.anchorMin.x,1);rect.anchorMax=new Vector2(rect.anchorMax.x,1);
-                rect.pivot=new Vector2(.5f,1);rect.anchoredPosition=new Vector2(0,-148);rect.sizeDelta=new Vector2(0,144);
+                rect.pivot=new Vector2(.5f,1);rect.anchoredPosition=Vector2.zero;rect.sizeDelta=new Vector2(0,124);
             }
             _entries=CommerceUi.Scroll("Journal Entries",body,.015f,.015f,.985f,.81f,out _list);
-            var entriesRect=(RectTransform)_entries.transform;entriesRect.anchorMax=new Vector2(.985f,1);entriesRect.offsetMax=new Vector2(0,-308);
+            var entriesRect=(RectTransform)_entries.transform;entriesRect.anchorMax=new Vector2(.985f,1);entriesRect.offsetMax=new Vector2(0,-140);
             _status=CommerceUi.Text("Journal Status",body,"",theme,.015f,0,.985f,.06f,36);
             var templates=CommerceUi.Rect("Journal Authored Templates",transform);
             _rowTemplate=CommerceUi.Surface("Journal Row Template",templates,theme);
@@ -140,9 +135,6 @@ namespace Aevareth.UI
         public void Show(bool challenges)
         {
             _building=true;_challenges=challenges;_evidenceQuestId=null;SetStatus(string.Empty);
-            bool postgameLocked = challenges && !_session.ScenariosEnabled &&
-                !(_session.ExplorationContent ? _session.PostgameUnlocked : _session.IsPostgameAdventureAvailable);
-            _panel.SetMaximumLogicalHeight(postgameLocked ? 1300 : 0);
             CommerceUi.Clear(_list);Canvas.ForceUpdateCanvases();int index=0;_rowTop=0;
             for(int i=0;i<_tabs.Length;i++)
             {
@@ -351,7 +343,6 @@ namespace Aevareth.UI
         {
             if(_lastCommandFrame==Time.frameCount)return;_lastCommandFrame=Time.frameCount;
             if(!command(Guid.NewGuid().ToString("N"))){SetStatus(_session.LastError);return;}
-            _objective.text=StoryChronicle.RecapFor(_session);
             Show(_challenges);SetStatus(success);_changed?.Invoke();
         }
         private void BuildJob(RealmQuest job, ref int index)
@@ -583,7 +574,10 @@ namespace Aevareth.UI
                     }
                     row.anchoredPosition=new Vector2(0,-top);row.sizeDelta=new Vector2(0,height);top+=height+14;
                 }
-                _list.sizeDelta=new Vector2(0,Mathf.Max(1,top));Canvas.ForceUpdateCanvases();
+                _list.sizeDelta=new Vector2(0,Mathf.Max(1,top));
+                var frame = (RectTransform)_panel.Body.parent;
+                _panel.SetMaximumLogicalHeight(top + frame.rect.height - viewport.y + 24f);
+                Canvas.ForceUpdateCanvases();
                 _entries.StopMovement();_entries.verticalNormalizedPosition=position;
                 _measuredWidth=_list.rect.width;_measuredViewport=_entries.viewport.rect.size;_fontMetricsDirty=false;
                 if(_settlePasses>0)_settlePasses--;_panel.PreserveRestoredScroll();

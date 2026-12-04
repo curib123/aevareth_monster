@@ -78,7 +78,7 @@ namespace Aevareth.UI
             var metrics=PortraitResponsiveLayout.Calculate(_overlay.rect.size,display,safe);
             PortraitResponsiveLayout.ApplyRoot(_frame,metrics);
             if(_maximumLogicalHeight>0)_frame.sizeDelta=new Vector2(_frame.sizeDelta.x,Mathf.Min(_frame.sizeDelta.y,_maximumLogicalHeight));
-            if(_close!=null)
+            if(_close!=null&&_close.transform.parent==_frame)
             {
                 var closeRect=(RectTransform)_close.transform;closeRect.anchorMin=closeRect.anchorMax=Vector2.one;closeRect.pivot=Vector2.one*.5f;
                 closeRect.anchoredPosition=new Vector2(-94,-Mathf.Max(74,_frame.rect.height*.055f));closeRect.sizeDelta=new Vector2(144,144);
