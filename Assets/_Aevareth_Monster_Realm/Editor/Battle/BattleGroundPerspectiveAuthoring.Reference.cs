@@ -59,7 +59,7 @@ namespace Aevareth.Editor
                     var anchor = anchors.GetArrayElementAtIndex(index >= 0 ? index : anchors.arraySize++);
                     anchor.FindPropertyRelative("Element").intValue = (int)element;
                     anchor.FindPropertyRelative("Player").vector2Value = new Vector2(307.8f, 364.8f);
-                    anchor.FindPropertyRelative("Enemy").vector2Value = new Vector2(799.2f, 940.8f);
+                    anchor.FindPropertyRelative("Enemy").vector2Value = new Vector2(786.24f, 940.8f);
                     anchor.FindPropertyRelative("PaintingContacts").boolValue = true;
                 }
                 data.ApplyModifiedPropertiesWithoutUndo();

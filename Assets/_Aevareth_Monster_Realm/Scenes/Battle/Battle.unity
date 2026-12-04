@@ -6421,79 +6421,79 @@ MonoBehaviour:
   _elementGroundAnchors:
   - Element: 0
     Player: {x: 307.8, y: 364.8}
-    Enemy: {x: 799.2, y: 940.8}
+    Enemy: {x: 786.24, y: 940.8}
     PaintingContacts: 1
   - Element: 1
     Player: {x: 307.8, y: 364.8}
-    Enemy: {x: 799.2, y: 940.8}
+    Enemy: {x: 786.24, y: 940.8}
     PaintingContacts: 1
   - Element: 2
     Player: {x: 307.8, y: 364.8}
-    Enemy: {x: 799.2, y: 940.8}
+    Enemy: {x: 786.24, y: 940.8}
     PaintingContacts: 1
   - Element: 3
     Player: {x: 307.8, y: 364.8}
-    Enemy: {x: 799.2, y: 940.8}
+    Enemy: {x: 786.24, y: 940.8}
     PaintingContacts: 1
   - Element: 4
     Player: {x: 307.8, y: 364.8}
-    Enemy: {x: 799.2, y: 940.8}
+    Enemy: {x: 786.24, y: 940.8}
     PaintingContacts: 1
   - Element: 5
     Player: {x: 307.8, y: 364.8}
-    Enemy: {x: 799.2, y: 940.8}
+    Enemy: {x: 786.24, y: 940.8}
     PaintingContacts: 1
   - Element: 6
     Player: {x: 307.8, y: 364.8}
-    Enemy: {x: 799.2, y: 940.8}
+    Enemy: {x: 786.24, y: 940.8}
     PaintingContacts: 1
   - Element: 7
     Player: {x: 307.8, y: 364.8}
-    Enemy: {x: 799.2, y: 940.8}
+    Enemy: {x: 786.24, y: 940.8}
     PaintingContacts: 1
   - Element: 8
     Player: {x: 307.8, y: 364.8}
-    Enemy: {x: 799.2, y: 940.8}
+    Enemy: {x: 786.24, y: 940.8}
     PaintingContacts: 1
   - Element: 9
     Player: {x: 307.8, y: 364.8}
-    Enemy: {x: 799.2, y: 940.8}
+    Enemy: {x: 786.24, y: 940.8}
     PaintingContacts: 1
   - Element: 10
     Player: {x: 307.8, y: 364.8}
-    Enemy: {x: 799.2, y: 940.8}
+    Enemy: {x: 786.24, y: 940.8}
     PaintingContacts: 1
   - Element: 11
     Player: {x: 307.8, y: 364.8}
-    Enemy: {x: 799.2, y: 940.8}
+    Enemy: {x: 786.24, y: 940.8}
     PaintingContacts: 1
   - Element: 12
     Player: {x: 307.8, y: 364.8}
-    Enemy: {x: 799.2, y: 940.8}
+    Enemy: {x: 786.24, y: 940.8}
     PaintingContacts: 1
   - Element: 13
     Player: {x: 307.8, y: 364.8}
-    Enemy: {x: 799.2, y: 940.8}
+    Enemy: {x: 786.24, y: 940.8}
     PaintingContacts: 1
   - Element: 14
     Player: {x: 307.8, y: 364.8}
-    Enemy: {x: 799.2, y: 940.8}
+    Enemy: {x: 786.24, y: 940.8}
     PaintingContacts: 1
   - Element: 15
     Player: {x: 307.8, y: 364.8}
-    Enemy: {x: 799.2, y: 940.8}
+    Enemy: {x: 786.24, y: 940.8}
     PaintingContacts: 1
   - Element: 16
     Player: {x: 307.8, y: 364.8}
-    Enemy: {x: 799.2, y: 940.8}
+    Enemy: {x: 786.24, y: 940.8}
     PaintingContacts: 1
   - Element: 18
     Player: {x: 307.8, y: 364.8}
-    Enemy: {x: 799.2, y: 940.8}
+    Enemy: {x: 786.24, y: 940.8}
     PaintingContacts: 1
   - Element: 17
     Player: {x: 307.8, y: 364.8}
-    Enemy: {x: 799.2, y: 940.8}
+    Enemy: {x: 786.24, y: 940.8}
     PaintingContacts: 1
   _enemyHealthPanel: {fileID: 198835908}
   _playerHealthPanel: {fileID: 1996009514}

@@ -34,7 +34,7 @@ beneath its landing surface.
 | Contact | Normalized source coordinates, bottom-left origin | Equivalent coordinates, top-left origin | Serialized anchor units |
 |---|---|---|---|
 | Player | `(0.285, 0.19)` | `(28.5%, 81%)` | `(307.8, 364.8)` |
-| Enemy | `(0.74, 0.49)` | `(74%, 51%)` | `(799.2, 940.8)` |
+| Enemy | `(0.728, 0.49)` | `(72.8%, 51%)` | `(786.24, 940.8)` |
 
 The serialized values use the existing 1080 × 1920 logical anchor space;
 they are not the PNG's pixel dimensions. `PaintingContacts = true` tells
@@ -49,7 +49,7 @@ shift contacts inward on the broad landing surfaces to preserve visibility.
 `_referenceEnemyContact = (0.80, 0.41)` remain the fitting calibration.
 The layout first computes the existing sprite sizes at those contacts, then
 translates the fitted sprites to the painted contacts. Changing the historical
-enemy contact to `(0.74, 0.49)` would alter the available fitting room and can
+enemy contact to `(0.728, 0.49)` would alter the available fitting room and can
 change monster sizes. Preserve the existing size multipliers and
 `MonsterStageSizing.asset`; background replacement does not require rebaking
 monster measurements.

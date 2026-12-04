@@ -176,7 +176,7 @@ namespace Aevareth.Tests.EditMode
                 // Source contacts follow the actual cover crop. A tall crop can nudge the near
                 // landing inward to reserve the same growth envelope for every monster.
                 Vector2 paintedNear = ProjectPaintingPoint(stage, content, new Vector2(.285f, .19f));
-                Vector2 paintedFar = ProjectPaintingPoint(stage, content, new Vector2(.74f, .49f));
+                Vector2 paintedFar = ProjectPaintingPoint(stage, content, new Vector2(.728f, .49f));
                 Assert.That(nearContact.x, Is.EqualTo(Mathf.Max(paintedNear.x, 268.5f)).Within(.1f));
                 Assert.That(nearContact.y, Is.EqualTo(paintedNear.y).Within(.1f));
                 Assert.That(farContact.x, Is.EqualTo(paintedFar.x).Within(.1f));
