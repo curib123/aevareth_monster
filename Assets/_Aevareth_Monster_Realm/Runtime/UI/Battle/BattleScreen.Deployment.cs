@@ -26,10 +26,14 @@ namespace Aevareth.UI
         private IEnumerator PresentPlayerSwitch(bool forced)
         {
             if (_battle.HasPendingHitPlayback) PublishCinematicHit(false, 0);
+            _statusPresentation?.ClearPlayerBuffForSwitch();
             RefreshFighterPresentation();
             SetControls(false);
             if (_playerDeployment != null)
                 yield return _playerDeployment.Play(_battle.PlayerElement, ReducedMotion, AevarethUiPreferences.ReducedFlash);
+            _statusPresentation?.PresentPlayerBuffAfterDeployment(_battle, playerPhase: !forced);
+            UpdateStatusLabel(_playerStatus, false);
+            RefreshHealthEffectIcons();
             if (!forced) yield return PresentResolvedAction(BattleAction.Switch);
             else
             {

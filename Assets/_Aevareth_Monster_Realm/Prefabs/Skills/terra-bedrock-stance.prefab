@@ -4916,6 +4916,7 @@ GameObject:
   - component: {fileID: 9092132227399552278}
   - component: {fileID: 6236219199440366686}
   - component: {fileID: 4599295371951349908}
+  - component: {fileID: 1840534417139050865}
   m_Layer: 0
   m_Name: SkillStatusFallback(Clone)
   m_TagString: Untagged
@@ -4940,6 +4941,7 @@ RectTransform:
   - {fileID: 6471233904904644469}
   - {fileID: 2265476279986885714}
   - {fileID: 8139298409045951768}
+  - {fileID: 4350079844428685257}
   m_Father: {fileID: 6350107364003251829}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -4983,6 +4985,7 @@ MonoBehaviour:
   _artwork: {fileID: 6236219199440366686}
   _aura: {fileID: 0}
   _energy: {fileID: 7100081856824891658}
+  _buffIndicators: {fileID: 1840534417139050865}
 --- !u!114 &6236219199440366686
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26436,3 +26439,118 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
+--- !u!114 &1840534417139050865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 370235552431882988}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 486b669feecb4dfbadfa53295e39109f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.SkillBuffHitIndicators
+  _unit: {fileID: 1036367241950691542}
+  _frames:
+  - {fileID: -1629775277, guid: 97ff9fbb623ca8c42a8aaa666f602e90, type: 3}
+  - {fileID: -1547134099, guid: 97ff9fbb623ca8c42a8aaa666f602e90, type: 3}
+  - {fileID: -554209258, guid: 97ff9fbb623ca8c42a8aaa666f602e90, type: 3}
+  - {fileID: 365227189, guid: 97ff9fbb623ca8c42a8aaa666f602e90, type: 3}
+  _accent: {r: 0.76, g: 0.53, b: 0.27, a: 1}
+  _framesPerSecond: 5
+  _bob: 2
+  _headGap: 12
+  _maxSize: 74
+  _transition: 0.24
+--- !u!1 &5747763608108448788
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4350079844428685257}
+  - component: {fileID: 8191155972199354056}
+  - component: {fileID: 1036367241950691542}
+  - component: {fileID: 7683797607689733722}
+  m_Layer: 5
+  m_Name: Buff Hit Indicator Unit
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &4350079844428685257
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5747763608108448788}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 953027968066571923}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 84, y: 84}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &8191155972199354056
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5747763608108448788}
+  m_CullTransparentMesh: 1
+--- !u!114 &1036367241950691542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5747763608108448788}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: -1629775277, guid: 97ff9fbb623ca8c42a8aaa666f602e90, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7683797607689733722
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5747763608108448788}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0.025, g: 0.035, b: 0.06, a: 0.85}
+  m_EffectDistance: {x: 2.5, y: -2.5}
+  m_UseGraphicAlpha: 1

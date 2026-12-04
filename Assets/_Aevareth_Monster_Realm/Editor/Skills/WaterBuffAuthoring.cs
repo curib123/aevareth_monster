@@ -22,7 +22,7 @@ namespace Aevareth.Editor
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
                 throw new InvalidOperationException("Author Restoring Current in a closed batch Editor with scoped test storage.");
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
-            var artwork = ImportArtwork(ArtworkPath, TextureImporterAlphaSource.FromInput, TextureWrapMode.Clamp, 1024);
+            var artwork = ImportActivationSprite().texture;
             var ribbon = ImportArtwork(RibbonPath, TextureImporterAlphaSource.None, TextureWrapMode.Mirror, 512);
             string path = SkillPresentationPolishAuthoring.PrefabPath(Id);
             var root = PrefabUtility.LoadPrefabContents(path);
@@ -113,12 +113,31 @@ namespace Aevareth.Editor
             return child;
         }
 
-        private static Texture2D ImportArtwork(string path, TextureImporterAlphaSource alpha, TextureWrapMode wrapU, int maximumSize)
+        internal static Sprite ImportActivationSprite()
+        {
+            var before = AssetDatabase.LoadAssetAtPath<Texture2D>(ArtworkPath);
+            if (before == null || !AssetDatabase.TryGetGUIDAndLocalFileIdentifier(before, out string guid, out long textureId))
+                throw new InvalidOperationException("The original Water Buff Texture2D is required.");
+
+            // The supplied PNG already has a dormant full-image slice in its import metadata.
+            var texture = ImportArtwork(ArtworkPath, TextureImporterAlphaSource.FromInput, TextureWrapMode.Clamp, 1024, SpriteImportMode.Multiple);
+            var sprite = AssetDatabase.LoadAllAssetRepresentationsAtPath(ArtworkPath).OfType<Sprite>().SingleOrDefault();
+            if (sprite == null || sprite.texture != texture ||
+                !AssetDatabase.TryGetGUIDAndLocalFileIdentifier(texture, out string savedGuid, out long savedId) ||
+                savedGuid != guid || savedId != textureId ||
+                !AssetDatabase.TryGetGUIDAndLocalFileIdentifier(sprite, out string sliceGuid, out long sliceId) ||
+                sliceGuid != guid || sliceId != -5867217580959925490L)
+                throw new InvalidOperationException("Water Buff sprite import must preserve the original Texture2D and full-image slice IDs.");
+            return sprite;
+        }
+
+        private static Texture2D ImportArtwork(string path, TextureImporterAlphaSource alpha, TextureWrapMode wrapU, int maximumSize,
+            SpriteImportMode spriteMode = SpriteImportMode.None)
         {
             var importer = AssetImporter.GetAtPath(path) as TextureImporter;
             if (importer == null) throw new InvalidOperationException("The Restoring Current artwork is required at " + path);
-            importer.textureType = TextureImporterType.Default;
-            importer.spriteImportMode = SpriteImportMode.None;
+            importer.textureType = spriteMode == SpriteImportMode.None ? TextureImporterType.Default : TextureImporterType.Sprite;
+            importer.spriteImportMode = spriteMode;
             importer.alphaSource = alpha;
             importer.alphaIsTransparency = alpha == TextureImporterAlphaSource.FromInput;
             importer.mipmapEnabled = true;

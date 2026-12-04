@@ -48,6 +48,7 @@ namespace Aevareth.UI
         private BattleState _battle;
         private int _observedTurn = -1;
         private int _observedPlayer = -1, _observedEnemy = -1;
+        private int _deployedBuffPlayer = -1;
         public int ActiveCount
         {
             get { int count = 0; for (int i = 0; i < _views.Length; i++) if (_views[i] != null && _views[i].gameObject.activeSelf && _views[i].HasStatus) count++; return count; }
@@ -118,6 +119,7 @@ namespace Aevareth.UI
             {
                 Clear(); _battle = battle; _observedTurn = -1;
                 _observedPlayer = _observedEnemy = -1;
+                _deployedBuffPlayer = -1;
                 _fighterSources.Clear();
                 _fighterItemSources.Clear();
                 for (int i = 0; i < _sources.Length; i++) _sources[i] = null;
@@ -140,7 +142,12 @@ namespace Aevareth.UI
         private void ChangeFighter(bool enemy,int previous,int next)
         {
             int start=enemy?SlotsPerFighter:0,side=enemy?1:0;
-            for(int i=0;i<SlotsPerFighter;i++)Hide(start+i);
+            for (int i = 0; i < SlotsPerFighter; i++)
+            {
+                if (!enemy && next == _deployedBuffPlayer && _views[i]?.BuffIndicators != null) continue;
+                Hide(start + i);
+            }
+            if (!enemy) _deployedBuffPlayer = -1;
             if(previous>=0)
             {
                 int key=previous*2+side;
@@ -199,6 +206,8 @@ namespace Aevareth.UI
                 }
                 _fighterItemSources.TryGetValue(FighterKey(battle, enemy), out string itemStyle);
                 BattleSkill source = itemStyle == null ? _sources[index] : null;
+                if (itemStyle == null)
+                    source = battle.GetBuffSource(enemy, (StatusKind)slot, playerPhase) ?? source;
                 if (itemStyle == null && source == null && !playerPhase && slot <= (int)StatusKind.Focus)
                 {
                     var savedSource = BattleSkills.Find(battle.GetSupportSkillId(enemy));
@@ -252,6 +261,22 @@ namespace Aevareth.UI
 
         private static int FighterKey(BattleState battle, bool enemy) => (enemy ? battle.ActiveEnemyIndex : battle.ActivePlayerIndex) * 2 + (enemy ? 1 : 0);
 
+        public void ClearPlayerBuffForSwitch()
+        {
+            _deployedBuffPlayer = -1;
+            for (int slot = (int)StatusKind.Empower; slot <= (int)StatusKind.Focus; slot++)
+                if (_views[slot]?.BuffIndicators != null) Hide(slot);
+        }
+
+        public void PresentPlayerBuffAfterDeployment(BattleState battle, bool playerPhase)
+        {
+            if (battle == null || battle != _battle) return;
+            _deployedBuffPlayer = battle.ActivePlayerIndex;
+            for (int slot = (int)StatusKind.Empower; slot <= (int)StatusKind.Focus; slot++)
+                if (battle.GetBuffSource(false, (StatusKind)slot, playerPhase) != null)
+                    SynchronizeFighter(battle, false, _player, slot, playerPhase);
+        }
+
         public void BeginItemReplacementFade(ItemDefinition item, int targetIndex, float seconds, bool reducedMotion)
         {
             if (reducedMotion || _battle == null || item == null ||
@@ -260,7 +285,7 @@ namespace Aevareth.UI
             if (!enemy && targetIndex != _battle.ActivePlayerIndex) return;
             int start = enemy ? SlotsPerFighter : 0;
             for (int i = start; i < start + SlotsPerFighter; i++)
-                if (_views[i] != null) _views[i].BeginReplaceFade(seconds);
+                _views[i]?.BeginReplaceFade(seconds);
         }
 
         /// <summary>Remember accepted presentation identity even if the screen is interrupted before activation.</summary>
@@ -363,7 +388,27 @@ namespace Aevareth.UI
             else
                 visibleTop=art.rectTransform.rect.height*(1f-art.rectTransform.pivot.y);
             view.SetHeadAnchor(visibleTop);
-            if(view.Artwork!=null)
+            if (view.BuffIndicators != null)
+            {
+                var space = view.rectTransform;
+                Rect body;
+                if (_layout != null) body = _layout.VisualBoundsIn(art, space);
+                else
+                {
+                    var local = RectTransformUtility.CalculateRelativeRectTransformBounds(space, art.rectTransform);
+                    body = Rect.MinMaxRect(local.min.x, local.min.y, local.max.x, local.max.y);
+                }
+                float left = float.NegativeInfinity, right = float.PositiveInfinity;
+                float top = KeepClearTop(view, body.yMax);
+                if (space.parent is RectTransform bounds && bounds.rect.width > 0f)
+                {
+                    left = space.InverseTransformPoint(bounds.TransformPoint(new Vector3(bounds.rect.xMin + EdgeMargin, 0f, 0f))).x;
+                    right = space.InverseTransformPoint(bounds.TransformPoint(new Vector3(bounds.rect.xMax - EdgeMargin, 0f, 0f))).x;
+                    top = Mathf.Min(top, space.InverseTransformPoint(bounds.TransformPoint(new Vector3(0f, bounds.rect.yMax - EdgeMargin, 0f))).y);
+                }
+                view.BuffIndicators.Fit(body, left, right, top);
+            }
+            if(view.Artwork!=null && view.BuffIndicators == null)
             {
                 view.Artwork.FollowMonsterHead=true;
                 // The effect's left and right limits are the status root's edges, in the view's own space.
@@ -447,7 +492,24 @@ namespace Aevareth.UI
         private void React(int start, StatusKind status)
         {
             var view = _views[start + (int)status];
-            if (view != null) view.ReactToHit();
+            if (view != null && view.BuffIndicators == null) view.ReactToHit();
+        }
+
+        /// <summary>Refresh existing Buff counters from this contact's published combat frame.</summary>
+        public void PresentBuffHits(BattleState battle, bool playerPhase)
+        {
+            if (battle == null || battle != _battle) return;
+            for (int side = 0; side < 2; side++)
+            for (int slot = (int)StatusKind.Empower; slot <= (int)StatusKind.Focus; slot++)
+            {
+                int index = side * SlotsPerFighter + slot;
+                var view = _views[index];
+                if (view == null || !view.gameObject.activeSelf || view.BuffIndicators == null || view.RemainingHits <= 0) continue;
+                int remaining = Hits(battle, side != 0, slot, playerPhase);
+                if (remaining == view.RemainingHits) continue;
+                if (remaining == 0) Hide(index, animateExit: true);
+                else view.SetBuffHitCount(remaining);
+            }
         }
 
         /// <summary>Follows the art; deliberately does not poll a future atomic BattleState during choreography.</summary>
@@ -462,7 +524,7 @@ namespace Aevareth.UI
                 FitArtwork(view,art);
                 view.Sample(time, reducedMotion, reducedFlash);
                 // A fully faded, replaced effect is removed; the activation marker still performs its own cleanup.
-                if (view.ReplaceFadeFinished) Hide(i);
+                if (view.ReplaceFadeFinished && view.BuffIndicators == null) Hide(i);
             }
         }
 

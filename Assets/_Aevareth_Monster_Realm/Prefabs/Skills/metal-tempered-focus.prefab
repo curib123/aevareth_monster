@@ -24777,6 +24777,7 @@ GameObject:
   - component: {fileID: 5940292612726141021}
   - component: {fileID: 7749085758755884143}
   - component: {fileID: 2578468817742834246}
+  - component: {fileID: 5175269355686745192}
   m_Layer: 0
   m_Name: SkillStatusFallback(Clone)
   m_TagString: Untagged
@@ -24801,6 +24802,7 @@ RectTransform:
   - {fileID: 8435798091384048845}
   - {fileID: 6489319159057316394}
   - {fileID: 379343430031177293}
+  - {fileID: 2236531260099840457}
   m_Father: {fileID: 2523967186349788451}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -24844,6 +24846,7 @@ MonoBehaviour:
   _artwork: {fileID: 7749085758755884143}
   _aura: {fileID: 0}
   _energy: {fileID: 6984692737110382537}
+  _buffIndicators: {fileID: 5175269355686745192}
 --- !u!114 &7749085758755884143
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26436,3 +26439,118 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &283198821067797042
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2236531260099840457}
+  - component: {fileID: 2606815024853413217}
+  - component: {fileID: 5646261200015201318}
+  - component: {fileID: 8546396576323947494}
+  m_Layer: 5
+  m_Name: Buff Hit Indicator Unit
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &2236531260099840457
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 283198821067797042}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 694095140197617907}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 84, y: 84}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &2606815024853413217
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 283198821067797042}
+  m_CullTransparentMesh: 1
+--- !u!114 &5646261200015201318
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 283198821067797042}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 526655413, guid: 9d564d3dd9e9a8d4ab070e7c932c8385, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8546396576323947494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 283198821067797042}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0.025, g: 0.035, b: 0.06, a: 0.85}
+  m_EffectDistance: {x: 2.5, y: -2.5}
+  m_UseGraphicAlpha: 1
+--- !u!114 &5175269355686745192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4703490758573086785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 486b669feecb4dfbadfa53295e39109f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.SkillBuffHitIndicators
+  _unit: {fileID: 5646261200015201318}
+  _frames:
+  - {fileID: 526655413, guid: 9d564d3dd9e9a8d4ab070e7c932c8385, type: 3}
+  - {fileID: -679569352, guid: 9d564d3dd9e9a8d4ab070e7c932c8385, type: 3}
+  - {fileID: -625636659, guid: 9d564d3dd9e9a8d4ab070e7c932c8385, type: 3}
+  - {fileID: 1748642239, guid: 9d564d3dd9e9a8d4ab070e7c932c8385, type: 3}
+  _accent: {r: 0.65, g: 0.73, b: 0.83, a: 1}
+  _framesPerSecond: 5
+  _bob: 2
+  _headGap: 12
+  _maxSize: 74
+  _transition: 0.24

@@ -435,6 +435,7 @@ namespace Aevareth.UI
                             feedbackStart = Time.unscaledTime;
                             ReactToHit(false, _battle.LastPlayerDamage, skill);
                             _statusPresentation?.PresentActivation(_battle,skill,false);
+                            _statusPresentation?.PresentBuffHits(_battle, playerPhase: true);
                             RefreshStatusHud(playerPhase: true);
                         }
                         float blend = Mathf.SmoothStep(0, 1, (Time.unscaledTime - feedbackStart) / .4f);
@@ -457,7 +458,11 @@ namespace Aevareth.UI
             if (!accepted) return new BattleCinematicPlayer.ImpactResult(false, 0, false);
             var skill = enemy ? _battle.LastEnemySkill : _battle.LastPlayerSkill;
             ReactToHit(enemy, _battle.PublishedHitDamage, skill, _battle.PublishedHitAbsorbed, _battle.PublishedHitReflected);
-            if (skill != null) _statusPresentation?.PresentActivation(_battle, skill, enemy);
+            if (skill != null)
+            {
+                _statusPresentation?.PresentActivation(_battle, skill, enemy);
+                _statusPresentation?.PresentBuffHits(_battle, playerPhase: false);
+            }
             RefreshStatusHud();
             SetDisplayedHp(_battle.PlayerHp, _battle.EnemyHp);
             return new BattleCinematicPlayer.ImpactResult(true, _battle.PublishedHitDamage,
@@ -593,6 +598,7 @@ namespace Aevareth.UI
                                 feedbackStart = Time.unscaledTime;
                                 ReactToHit(enemyCaster, damage, skill);
                                 _statusPresentation?.PresentActivation(_battle,skill,enemyCaster);
+                                _statusPresentation?.PresentBuffHits(_battle, playerPhase: !enemyCaster);
                                 RefreshStatusHud(playerPhase: !enemyCaster);
                             }
                             float blend = Mathf.SmoothStep(0, 1, (Time.unscaledTime - feedbackStart) / .4f);
@@ -612,6 +618,7 @@ namespace Aevareth.UI
             yield return new WaitForSecondsRealtime(.35f);
             _cinematicPlayer?.PlaySkillCue(skill, damage <= 0 && skill.PowerPercent > 0 ? 3 : 2, critical);
             ReactToHit(enemyCaster, damage, skill);
+            _statusPresentation?.PresentBuffHits(_battle, playerPhase: !enemyCaster);
             SetDisplayedHp(playerHp, enemyHp);
             RefreshStatusHud(playerPhase: !enemyCaster);
             yield return new WaitForSecondsRealtime(.3f);
@@ -659,7 +666,15 @@ namespace Aevareth.UI
             {
                 elapsed += Time.unscaledDeltaTime;
                 float t = Mathf.Clamp01(elapsed / duration);
-                if (!reacted && t >= .5f) { reacted = true; ReactToHit(enemyCaster, damage); }
+                if (!reacted && t >= .5f)
+                {
+                    reacted = true;
+                    ReactToHit(enemyCaster, damage);
+                    _statusPresentation?.PresentBuffHits(_battle, playerPhase: !enemyCaster);
+                    UpdateStatusLabel(_playerStatus, false);
+                    UpdateStatusLabel(_enemyStatus, true);
+                    RefreshHealthEffectIcons();
+                }
                 float pulse = ReducedMotion ? 0f : Mathf.Sin(t * Mathf.PI);
                 if (attacker != null)
                 {

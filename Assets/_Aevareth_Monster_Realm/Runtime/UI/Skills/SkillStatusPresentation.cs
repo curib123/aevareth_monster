@@ -16,6 +16,9 @@ namespace Aevareth.UI
         [SerializeField] private SkillPersistentArtwork _artwork;
         [SerializeField] private SkillAuraPresentation _aura;
         [SerializeField] private MonsterEnergyVfx _energy;
+        [SerializeField] private SkillBuffHitIndicators _buffIndicators;
+        public SkillBuffHitIndicators BuffIndicators => _buffIndicators;
+        public void ConfigureBuffIndicators(SkillBuffHitIndicators indicators) => _buffIndicators = indicators;
         public MonsterEnergyVfx Energy => _energy;
         public void ConfigureEnergy(MonsterEnergyVfx energy) => _energy = energy;
         public void BindEnergy(Image target, string styleId) => _energy?.Bind(target, styleId, true);
@@ -109,17 +112,35 @@ namespace Aevareth.UI
             _hitBased = hitBased;
             _radius = Mathf.Clamp(radius, 80f, 180f);
             SetBadgeLayout(badgeIndex,badgeCount);
-            if (_counter != null)
-            {
-                // Plain language for the player: what the effect does and how long it lasts.
-                string remaining = _turns + (_hitBased ? (_turns == 1 ? " hit left" : " hits left") :
-                    (_turns == 1 ? " turn left" : " turns left"));
-                _counter.text = _shield ? "Shield " + _shieldHp + " HP · " + remaining : Name(_status) + " · " + remaining;
-            }
+            UpdateCounterText();
             gameObject.SetActive(_turns > 0 && (!_shield || _shieldHp > 0));
-            if(_artwork!=null)_artwork.SetCounter(_turns);
-            if (_aura != null) _aura.SetCounter(_turns);
+            UpdateArtworkCounters();
             SetVerticesDirty();
+        }
+
+        internal void SetBuffHitCount(int remaining)
+        {
+            bool consumed = remaining < _turns;
+            _turns = remaining;
+            UpdateCounterText();
+            UpdateArtworkCounters();
+            if (consumed) ReactToHit();
+        }
+
+        private void UpdateCounterText()
+        {
+            if (_counter == null) return;
+            string remaining = _turns + (_hitBased ? (_turns == 1 ? " hit left" : " hits left") :
+                (_turns == 1 ? " turn left" : " turns left"));
+            _counter.text = _shield ? "Shield " + _shieldHp + " HP · " + remaining : Name(_status) + " · " + remaining;
+        }
+
+        private void UpdateArtworkCounters()
+        {
+            bool useIndicators = _buffIndicators != null && _hitBased;
+            _buffIndicators?.SetCount(useIndicators ? _turns : 0);
+            if (_artwork != null) _artwork.SetCounter(_turns, useIndicators);
+            if (_aura != null) _aura.SetCounter(_turns);
         }
 
         /// <summary>Follow the visible monster head while preserving badge rows and text.</summary>
@@ -180,13 +201,18 @@ namespace Aevareth.UI
         public void Sample(float time, bool reducedMotion, bool reducedFlash)
         {
             float fade = IsReplacing ? 1f - Mathf.Clamp01((Time.unscaledTime - _replaceFadeAt) / _replaceFadeSeconds) : 1f;
+            // The existing effect can fade in anticipation. Keep its charges until replacement is confirmed.
+            bool dissolving = _buffIndicators != null && _buffIndicators.Sample(time, reducedMotion, reducedFlash, 1f);
             if(_artwork!=null){_artwork.SetFade(fade);_artwork.Sample(time,reducedMotion,reducedFlash);}
             if (_aura != null) { _aura.SetFade(fade); _aura.Sample(time,reducedMotion,reducedFlash); }
             if (_energy != null)
             {
                 _energy.SetFade(fade); _energy.Sample(time, reducedMotion, reducedFlash);
-                if (!HasStatus && _energy.Finished && _artwork == null && _aura == null) gameObject.SetActive(false);
+                if (!HasStatus && _energy.Finished && _artwork == null && _aura == null && !dissolving) gameObject.SetActive(false);
             }
+            if (_buffIndicators != null && !HasStatus && !dissolving && _aura == null &&
+                (_artwork == null || !_artwork.IsExiting) && (_energy == null || _energy.Finished))
+                gameObject.SetActive(false);
             if (_phase == 0f && _quiet == reducedFlash) return;
             _phase = 0f; _quiet = reducedFlash; SetVerticesDirty();
         }
@@ -194,6 +220,7 @@ namespace Aevareth.UI
         public void ClearStatus()
         {
             _replaceFadeAt = float.NegativeInfinity;
+            _buffIndicators?.Clear();
             if(_artwork!=null)_artwork.Stop();
             if (_aura != null) _aura.Stop();
             if (_energy != null) _energy.Stop();
@@ -204,24 +231,26 @@ namespace Aevareth.UI
 
         public bool EndStatus()
         {
+            _buffIndicators?.SetCount(0);
+            bool buffExit = _buffIndicators != null && _buffIndicators.IsDissolving;
             bool energyExit = _energy != null && _energy.BeginExit();
             if (_aura != null)
             {
                 _turns = _shieldHp = 0;
                 if (_counter != null) _counter.text = string.Empty;
-                SetVerticesDirty(); return _aura.BeginExit();
+                SetVerticesDirty(); return _aura.BeginExit() || buffExit;
             }
             if(_artwork==null)
             {
                 _turns = _shieldHp = 0;
                 if (_counter != null) _counter.text = string.Empty;
-                return energyExit;
+                return energyExit || buffExit;
             }
             if(_artwork.IsExiting)return true;
             _turns=_shieldHp=0;
             if(_counter!=null)_counter.text=string.Empty;
             SetVerticesDirty();
-            return _artwork.BeginExit() || energyExit;
+            return _artwork.BeginExit() || energyExit || buffExit;
         }
 
         protected override void OnPopulateMesh(VertexHelper mesh)

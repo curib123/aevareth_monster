@@ -206,6 +206,17 @@ namespace Aevareth.Adventure
             return status == StatusKind.None || (int)status < 0 || (int)status >= fighter.StatusHits.Length ? 0 : fighter.StatusHits[(int)status];
         }
 
+        internal BattleSkill GetBuffSource(bool enemy, StatusKind status, bool playerPhase = false)
+        {
+            if (status == StatusKind.None || status >= StatusKind.Weaken) return null;
+            var frame = playerPhase ? StatusAfterPlayerAction(enemy) : default;
+            int hits = playerPhase ? frame.Hits(status) : GetStatusHits(enemy, status);
+            if (hits <= 0) return null;
+            string id = playerPhase ? frame.SupportSkillId : (enemy ? _enemy : _player).SupportSkillId;
+            var skill = BattleSkills.Find(id);
+            return skill != null && skill.Kind == SkillKind.Buff && skill.Status == status ? skill : null;
+        }
+
         public bool TryUseSkill(int index)
         {
             if (IsOver || NeedsPlayerReplacement || index < 0 || index >= Skills.Count) return false;

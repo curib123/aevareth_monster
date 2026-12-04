@@ -648,7 +648,8 @@ namespace Aevareth.UI
             if (skill.Kind == SkillKind.Shield) return "SHIELD";
             if (skill.Kind == SkillKind.Buff)
             {
-                if (skill.Status != StatusKind.None) return skill.Status.ToString().ToUpperInvariant();
+                if (skill.Status != StatusKind.None)
+                    return skill.DurationHits > 0 ? string.Empty : skill.Status.ToString().ToUpperInvariant();
                 return healing > 0 ? $"+{healing} HP" : string.Empty;
             }
             if (skill.Kind != SkillKind.Debuff && !debuffApplied.HasValue)

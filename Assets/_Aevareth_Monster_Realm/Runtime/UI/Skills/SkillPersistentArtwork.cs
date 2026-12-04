@@ -55,7 +55,7 @@ namespace Aevareth.UI
         private float _sizeScale = 1f, _minX = float.NegativeInfinity, _maxX = float.PositiveInfinity, _maxTop = float.PositiveInfinity;
         private int _hits, _reactingHit;
         private float _hitAt = float.NegativeInfinity, _scale = 1, _direction = 1;
-        private bool _exiting;
+        private bool _exiting, _artDelegated;
         private Vector2 _reactionOrigin;
         public int VisibleLoops { get { int n=0; foreach(var t in Loops) if(t.Image!=null && t.Image.enabled)n++; return n; } }
         public bool IsExiting => _exiting;
@@ -63,7 +63,13 @@ namespace Aevareth.UI
         /// <summary>Quiet presentation-only opacity multiplier used while another support replaces this effect.</summary>
         public void SetFade(float fade) => _fade = Mathf.Clamp01(fade);
 
-        public void SetCounter(int hits) { if(hits>_hits)_hitAt=float.NegativeInfinity; _hits=hits; _exiting=false; }
+        public void SetCounter(int hits, bool artDelegated = false)
+        {
+            if (hits > _hits) _hitAt = float.NegativeInfinity;
+            _hits = hits;
+            _exiting = false;
+            _artDelegated = artDelegated;
+        }
         public void Fit(float height, bool enemy = false, float visibleTop = 0f, float sizeScale = 1f,
             float minX = float.NegativeInfinity, float maxX = float.PositiveInfinity, float maxTop = float.PositiveInfinity)
         {
@@ -144,7 +150,7 @@ namespace Aevareth.UI
             foreach(var t in Loops)
             {
                 if(t.Image==null)continue;
-                t.Image.enabled=!_exiting && _hits>=t.MinimumHits &&
+                t.Image.enabled=!_artDelegated && !_exiting && _hits>=t.MinimumHits &&
                     !(reacting && (HideLoopDuringReaction || t.MinimumHits==_reactingHit)) &&
                     t.Frames.Length>0;
                 if(!t.Image.enabled)continue;
@@ -175,7 +181,7 @@ namespace Aevareth.UI
             }
             if(Reaction!=null)
             {
-                Reaction.enabled=reacting && ReactionFrames.Length>0;
+                Reaction.enabled=!_artDelegated && reacting && ReactionFrames.Length>0;
                 if(Reaction.enabled)
                 {
                     float u=Mathf.Clamp01(age/ReactionDuration);
