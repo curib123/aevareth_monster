@@ -4679,7 +4679,7 @@
    "category": "Ranged",
    "deliveryMethod": "Projectile",
    "delivery": "MultiHit",
-   "readiness": "ReadyForVisualProduction",
+   "readiness": "Tested",
    "wave": 8,
    "power": 114,
    "uses": 8,

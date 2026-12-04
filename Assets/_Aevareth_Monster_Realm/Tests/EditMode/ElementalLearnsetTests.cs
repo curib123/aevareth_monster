@@ -13,6 +13,7 @@ namespace Aevareth.Tests.EditMode
         private const string Monsters = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters";
         private static readonly string[] WoodExpansionIds = { "wood-timberfall", "wood-bark-palisade" };
         private const string GrassRecoveryId = "grass-dawnpetal-mend";
+        private const string MetalExpansionId = "metal-ferric-salvo";
         internal static MonsterDefinition[] LoadPublishedMonsters()
         {
             var monsters = Directory.GetFiles(Monsters, "*.asset")
@@ -45,7 +46,7 @@ namespace Aevareth.Tests.EditMode
 
         internal static IEnumerable<BattleSkill> ExistingRegularArsenal(MonsterDefinition monster) =>
             SkillLearning.Progression(monster).Where(skill => !MonsterSkillProgressionAuthoring.NativeStarterSkillIds.Contains(skill.Id) &&
-                !WoodExpansionIds.Contains(skill.Id) && skill.Id != GrassRecoveryId);
+                !WoodExpansionIds.Contains(skill.Id) && skill.Id != GrassRecoveryId && skill.Id != MetalExpansionId);
 
         [Test] public void WoodExpansionHasARealNativeUnlockAndRespectsTheExistingOpeners()
         {
@@ -78,6 +79,20 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(level, Is.InRange(mend.UnlockLevel, MonsterGrowth.MaxLevel), family.Id);
                 Assert.That(SkillLearning.Eligible(mend, family, level - 1, default), Is.False, family.Id);
                 Assert.That(SkillLearning.Eligible(mend, family, level, default), Is.True, family.Id);
+            }
+        }
+
+        [Test] public void MetalFamiliesLearnFerricSalvoAtLevelFifty()
+        {
+            var salvo = BattleSkills.Find(MetalExpansionId);
+            Assert.That(salvo, Is.Not.Null);
+            var families = LoadPublishedMonsters().Where(monster => monster.Element == MapElement.Metal).ToArray();
+            Assert.That(families, Has.Length.EqualTo(5));
+            foreach (var family in families)
+            {
+                Assert.That(SkillLearning.UnlockLevel(family, salvo), Is.EqualTo(50), family.Id);
+                Assert.That(SkillLearning.Eligible(salvo, family, 49, default), Is.False, family.Id);
+                Assert.That(SkillLearning.Eligible(salvo, family, 50, default, nativeOnly: true), Is.True, family.Id);
             }
         }
 

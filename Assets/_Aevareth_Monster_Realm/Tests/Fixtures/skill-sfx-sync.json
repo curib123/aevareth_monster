@@ -10840,6 +10840,101 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "metal-ferric-salvo",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-ferric-salvo-charge.wav",
+     "beats": [
+      {
+       "name": "Bronze jaws rise begins",
+       "normalized": 0.02,
+       "seconds": 0.0358
+      },
+      {
+       "name": "Bronze jaws rise peaks",
+       "normalized": 0.23,
+       "seconds": 0.4117
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-ferric-salvo-release.wav",
+     "beats": [
+      {
+       "name": "Slotted wedges converge",
+       "normalized": 0.3,
+       "seconds": 0.0
+      },
+      {
+       "name": "Wedge 2 releases",
+       "normalized": 0.365,
+       "seconds": 0.1164
+      },
+      {
+       "name": "Wedge 3 releases",
+       "normalized": 0.43,
+       "seconds": 0.2327
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-ferric-salvo-impact.wav",
+     "beats": [
+      {
+       "name": "Steel chips ring",
+       "normalized": 0.6,
+       "seconds": 0.0
+      },
+      {
+       "name": "Steel chips ring hit 2",
+       "normalized": 0.673333,
+       "seconds": 0.1963
+      },
+      {
+       "name": "Steel chips ring hit 3",
+       "normalized": 0.746667,
+       "seconds": 0.3275
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-ferric-salvo-block.wav",
+     "beats": [
+      {
+       "name": "shield catches ferric salvo",
+       "normalized": 0.6,
+       "seconds": 0.0
+      },
+      {
+       "name": "shield catches ferric salvo hit 2",
+       "normalized": 0.673333,
+       "seconds": 0.1963
+      },
+      {
+       "name": "shield catches ferric salvo hit 3",
+       "normalized": 0.746667,
+       "seconds": 0.3275
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-ferric-salvo-recovery.wav",
+     "beats": [
+      {
+       "name": "Brass dust settles",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

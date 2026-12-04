@@ -36,6 +36,8 @@ To repeat the [world battle visual audit](skill-animation-visual-audit.md), set 
 
 For a cold audio comparison, set `AEVARETH_WORLD_SKILL_SOUND_ONLY=1` on the player-turn case. It records the stereo listener mix and the production camera’s render timestamps under `latency/`. To capture the successful branch of a chance-based debuff, select that skill, set `AEVARETH_WORLD_SKILL_REQUIRE_APPLICATION=1`, and use a separate evidence directory. The test checks the outcome of the normal roll so the original resisted encounter stays available for comparison.
 
+To inspect a saved candidate before promotion, set `AEVARETH_PREVIEW_SKILL_IDS` to its production ID in a graphics-enabled batch and run `Aevareth.Editor.SkillPresentationPreviewSceneBuilder.RenderPreviews`. Set `AEVARETH_PREVIEW_ENEMY_CAST=1` for the opposing side. Multi-hit candidates include frames just before every strike. These preview samples complement the live battle tests.
+
 ### Source artwork and promotion
 
 1. **Art.** Generate an original `atlas-source.png` (4 x 4 transparent frames) and a `rune-source.png` from the prompts

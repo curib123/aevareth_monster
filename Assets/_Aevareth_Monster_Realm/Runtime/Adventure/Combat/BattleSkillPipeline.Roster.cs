@@ -133,6 +133,7 @@ namespace Aevareth.Adventure
             "wood-timberfall",
             "wood-bark-palisade",
             "grass-dawnpetal-mend",
+            "metal-ferric-salvo",
         };
     }
 }
