@@ -92,11 +92,12 @@ namespace Aevareth.Editor
             if (existing != null)
             {
                 ValidateAuthored(screenFields, layoutFields, theme, safe, gilded, form);
-                return false; // A rerun validates the migration without overwriting Inspector tuning.
+                return UseBackArrow(back);
             }
 
             foreach (string name in new[] { "Gilded Heading Divider", "Gilded Setup Header Rule", "Gilded Step Left", "Gilded Step Right", "Gilded Step Line" })
                 Hide(safe, name);
+            UseBackArrow(back);
             foreach (string field in new[] { "_subtitle", "_detailPanel", "_detailTitle", "_detailDescription", "_stepOrnament", "_headerRule" })
                 (layoutFields.FindProperty(field).objectReferenceValue as Component)?.gameObject.SetActive(false);
             SetText(title.GetComponent<Text>(), theme.Heading, 50, TextAnchor.MiddleCenter, "Your adventurer");
@@ -183,6 +184,21 @@ namespace Aevareth.Editor
             layoutFields.ApplyModifiedPropertiesWithoutUndo(); screenFields.ApplyModifiedPropertiesWithoutUndo();
             layout.ApplyLayout();
             ValidateAuthored(new SerializedObject(screen), new SerializedObject(layout), theme, safe, gilded, form);
+            return true;
+        }
+
+        private static bool UseBackArrow(Button back)
+        {
+            var medallion = back.transform.Find("Gilded Back Medallion");
+            if (medallion == null) return false;
+            var arrow = FantasyUiStyle.Sprite("Icons/Navigation/nav_back.png");
+            Require(arrow != null, "The shared Back arrow is required.");
+            var face = back.GetComponent<Image>();
+            face.sprite = arrow;
+            face.color = Color.white;
+            var mask = back.GetComponent<Mask>();
+            if (mask != null) Object.DestroyImmediate(mask);
+            Object.DestroyImmediate(medallion.gameObject);
             return true;
         }
 

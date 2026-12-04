@@ -78,6 +78,10 @@ namespace Aevareth.Tests.EditMode
             }
             Assert.That(Read<Text>(_screen, "_confirmLabel").text, Is.EqualTo("Save & continue"));
             Assert.That(Read<Text>(_screen, "_confirmLabel").font, Is.EqualTo(theme.Heading));
+            var back = Read<Button>(_screen, "_backButton");
+            Assert.That(back.image.sprite.name, Is.EqualTo("nav_back"));
+            Assert.That(back.GetComponent<Mask>(), Is.Null);
+            Assert.That(back.transform.Find("Gilded Back Medallion"), Is.Null);
             Assert.That(_safe.Find(CharacterSelectionAuthoring.DisclosureName).GetComponent<Text>().text,
                 Is.EqualTo(CharacterSelectionAuthoring.DisclosureText));
             Assert.That(fields.FindProperty("_nextScenePath").stringValue,
