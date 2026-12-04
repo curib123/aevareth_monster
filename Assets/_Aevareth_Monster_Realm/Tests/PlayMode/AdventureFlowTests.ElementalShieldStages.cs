@@ -46,6 +46,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(stage, Is.Not.Null);
             Assert.That(statusRoot, Is.Not.Null);
             string output = Environment.GetEnvironmentVariable("AEVARETH_ELEMENTAL_SHIELD_CAPTURE_DIR");
+            bool profile = Environment.GetEnvironmentVariable("AEVARETH_PROFILE_SHIELD_REBUILD") == "1";
             using var proof = string.IsNullOrWhiteSpace(output) ? null :
                 new ElementalShieldPortraitCapture(cinematic, Path.Combine(output, "stage-matrix"), "shield");
             if (proof != null)
@@ -89,6 +90,8 @@ namespace Aevareth.Tests.PlayMode
                                 AssertElementalShieldLayers(view, actor, skill.Id);
                                 var body = (Rect)bounds.Invoke(stage, new object[] { actor, (RectTransform)aura.transform });
                                 AssertStageShieldExtent(body, aura, camera, skill.Id + " stage " + form + " " + actor.name);
+                                if (profile && form == MonsterGrowth.MaxEvolutionStage)
+                                    ProfileShieldRebuild(aura, skill.Id, actor == playerArt ? "player" : "enemy");
                             }
                             proof?.Capture(skill.Element + "-stage-" + form);
                         }
@@ -110,6 +113,31 @@ namespace Aevareth.Tests.PlayMode
             finally
             {
                 stage.Configure(arena, battle.EnemyMonster, battle.PlayerMonster, battle.EnemyLevel, battle.PlayerLevel, farStage, nearStage);
+            }
+        }
+
+        private static void ProfileShieldRebuild(SkillAuraPresentation aura, string skillId, string side)
+        {
+            var front = aura.FrontRibbon;
+            var rear = aura.RearRibbon;
+            float start = Time.unscaledTime + front.Style.GatherSeconds;
+            float step = front.Style.Period / 128f;
+            foreach (bool reduced in new[] { false, true })
+            {
+                const int warmup = 128, samples = 384;
+                long started = 0;
+                for (int frame = 0; frame < warmup + samples; frame++)
+                {
+                    if (frame == warmup)
+                        started = System.Diagnostics.Stopwatch.GetTimestamp();
+                    aura.Sample(start + frame * step, reduced, false);
+                    front.Rebuild(CanvasUpdate.PreRender);
+                    rear.Rebuild(CanvasUpdate.PreRender);
+                }
+                long ticks = System.Diagnostics.Stopwatch.GetTimestamp() - started;
+                double microseconds = ticks * 1_000_000d / (System.Diagnostics.Stopwatch.Frequency * (double)samples);
+                TestContext.WriteLine($"SHIELD_REBUILD {skillId} {side} reduced={reduced} samples={samples} " +
+                    $"averageUs={microseconds.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)}");
             }
         }
 

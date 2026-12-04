@@ -47,4 +47,6 @@ The final visual pass adds a small authored shadow to the pooled artwork and rem
 
 All 113 focused EditMode regressions passed after the visual polish. The catalog and generated skill pipeline checks also passed for all 157 published prefabs. [EditMode results](../Logs/SkillSystem20261204/buff-indicators-polished-edit.xml)
 
+A supplementary native run also passed Light and Dark on both fighter sides after the contrast change. These portraits cover activation, the settled row, and the next qualifying hit in each element's own arena. [PlayMode results](../Logs/SkillSystem20261204/elemental-shields-rebuild-profile.xml) · [Light and Dark portraits](../Logs/SkillSystem20261204/buff-indicators-contrast-light-dark/)
+
 The native measurements and images are desktop Editor evidence. Physical Android performance, touch layouts, and device playback remain unverified.
