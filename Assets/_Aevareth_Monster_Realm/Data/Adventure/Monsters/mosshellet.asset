@@ -27,11 +27,12 @@ MonoBehaviour:
   - grass-root-aegis
   - grass-seed-lance
   - grass-grovebark-bulwark
+  - grass-dawnpetal-mend
   - poison-miasma-bloom
   - grass-quakeroot-ring
   - electric-voltstride-knee
   - grass-rootbind-crush
-  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f00000019000000280000003c0000005000000064000000
   Front: {fileID: -2690792559708188323, guid: 70c10fe45f044bb4da35b49f14eafc19, type: 3}
   Back: {fileID: -2690792559708188323, guid: 70c10fe45f044bb4da35b49f14eafc19, type: 3}
   EvolutionFront:

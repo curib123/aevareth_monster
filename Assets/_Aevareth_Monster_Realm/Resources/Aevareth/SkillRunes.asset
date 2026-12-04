@@ -150,6 +150,7 @@ MonoBehaviour:
   - mythic-storyweave
   - wood-timberfall
   - wood-bark-palisade
+  - grass-dawnpetal-mend
   _sprites:
   - {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}
   - {fileID: 21300000, guid: 44f9bfcd5f60568581114846d87687ed, type: 3}
@@ -288,3 +289,4 @@ MonoBehaviour:
   - {fileID: 21300000, guid: c87d73a4e77eb0f44a56f7f8c8ca663a, type: 3}
   - {fileID: 21300000, guid: ebfc73ca8bb87d84a94426f34dcf36bd, type: 3}
   - {fileID: 21300000, guid: d5fa1fdbc9f47fb478b365d3a049aee2, type: 3}
+  - {fileID: 21300000, guid: 5ac5e2d993a5c0748a3a9e39a9017e10, type: 3}

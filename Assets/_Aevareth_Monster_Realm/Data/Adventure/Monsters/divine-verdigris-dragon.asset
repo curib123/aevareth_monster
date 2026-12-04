@@ -27,11 +27,12 @@ MonoBehaviour:
   - terra-fault-shoulder
   - grass-seed-lance
   - grass-root-aegis
+  - grass-dawnpetal-mend
   - air-skyspiral-cyclone
   - grass-bramblequake-stomp
   - grass-rootfist-barrage
   - grass-rootbind-crush
-  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f00000019000000280000003c0000005000000064000000
   Front: {fileID: 21300000, guid: 89ac8dd2b9961a145bc4ab6285f50af1, type: 3}
   Back: {fileID: 21300000, guid: 89ac8dd2b9961a145bc4ab6285f50af1, type: 3}
   EvolutionFront:

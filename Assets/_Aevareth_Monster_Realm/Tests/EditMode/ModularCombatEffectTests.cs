@@ -235,6 +235,17 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.GetSkillUses(0), Is.EqualTo(2));
         }
 
+        [Test] public void CurseHalvesThePublishedDawnpetalMend()
+        {
+            var battle = Lab(new[] { Production("grass-dawnpetal-mend") }, P("Hexfang Bite"));
+            Use(battle, 0);
+            Assert.That(battle.PlayerCondition, Is.EqualTo(ElementalCondition.Curse));
+            int missing = battle.PlayerMaxHp - battle.PlayerHp;
+            Assert.That(missing, Is.Positive);
+            Use(battle, 0);
+            Assert.That(battle.LastPlayerHealing, Is.EqualTo(Math.Min(missing, battle.PlayerMaxHp * 17 / 100 / 2)));
+        }
+
         [Test] public void LightPurgeCleansesACurseBeforeItsBuffAndRecovery()
         {
             var battle = Lab(new[] { P("Dawnward Purge") }, P("Withering Curse"));

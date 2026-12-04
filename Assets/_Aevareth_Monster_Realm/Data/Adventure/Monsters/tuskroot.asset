@@ -27,11 +27,12 @@ MonoBehaviour:
   - grass-root-aegis
   - grass-thornspire-barrage
   - electric-stormveil-surge
+  - grass-dawnpetal-mend
   - psychic-foresight-palm
   - grass-bramblequake-stomp
   - grass-rootfist-barrage
   - grass-rootbind-crush
-  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f00000019000000280000003c0000005000000064000000
   Front: {fileID: 9207541054723020084, guid: 673be07dcf7860245967cc49aafac7d5, type: 3}
   Back: {fileID: 9207541054723020084, guid: 673be07dcf7860245967cc49aafac7d5, type: 3}
   EvolutionFront:

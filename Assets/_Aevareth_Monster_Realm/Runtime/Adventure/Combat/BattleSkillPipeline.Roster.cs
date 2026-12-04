@@ -132,6 +132,7 @@ namespace Aevareth.Adventure
             "mythic-storyweave",
             "wood-timberfall",
             "wood-bark-palisade",
+            "grass-dawnpetal-mend",
         };
     }
 }

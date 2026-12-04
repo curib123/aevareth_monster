@@ -10775,6 +10775,71 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "grass-dawnpetal-mend",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-dawnpetal-mend-charge.wav",
+     "beats": [
+      {
+       "name": "Leaves circle a seed begins",
+       "normalized": 0.12,
+       "seconds": 0.1344
+      },
+      {
+       "name": "Leaves circle a seed peaks",
+       "normalized": 0.33,
+       "seconds": 0.3696
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-dawnpetal-mend-release.wav",
+     "beats": [
+      {
+       "name": "Sun filament lifts",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-dawnpetal-mend-impact.wav",
+     "beats": [
+      {
+       "name": "Dawnpetal opens",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-dawnpetal-mend-block.wav",
+     "beats": [
+      {
+       "name": "shield catches dawnpetal mend",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-dawnpetal-mend-recovery.wav",
+     "beats": [
+      {
+       "name": "Dawnpetal opens settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

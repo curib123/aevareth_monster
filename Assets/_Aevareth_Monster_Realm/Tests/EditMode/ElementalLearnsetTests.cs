@@ -12,6 +12,7 @@ namespace Aevareth.Tests.EditMode
     {
         private const string Monsters = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters";
         private static readonly string[] WoodExpansionIds = { "wood-timberfall", "wood-bark-palisade" };
+        private const string GrassRecoveryId = "grass-dawnpetal-mend";
         internal static MonsterDefinition[] LoadPublishedMonsters()
         {
             var monsters = Directory.GetFiles(Monsters, "*.asset")
@@ -44,7 +45,7 @@ namespace Aevareth.Tests.EditMode
 
         internal static IEnumerable<BattleSkill> ExistingRegularArsenal(MonsterDefinition monster) =>
             SkillLearning.Progression(monster).Where(skill => !MonsterSkillProgressionAuthoring.NativeStarterSkillIds.Contains(skill.Id) &&
-                !WoodExpansionIds.Contains(skill.Id));
+                !WoodExpansionIds.Contains(skill.Id) && skill.Id != GrassRecoveryId);
 
         [Test] public void WoodExpansionHasARealNativeUnlockAndRespectsTheExistingOpeners()
         {
@@ -62,6 +63,21 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(SkillLearning.Eligible(skill, monster, level - 1, default), Is.False, monster.Id);
                     Assert.That(SkillLearning.Eligible(skill, monster, level, default), Is.True, monster.Id);
                 }
+            }
+        }
+
+        [Test] public void GrassFamiliesLearnDawnpetalMendAtAnAuthoredMilestone()
+        {
+            var mend = BattleSkills.Find(GrassRecoveryId);
+            Assert.That(mend, Is.Not.Null);
+            var families = LoadPublishedMonsters().Where(monster => monster.Element == MapElement.Grass).ToArray();
+            Assert.That(families, Has.Length.EqualTo(7));
+            foreach (var family in families)
+            {
+                int level = SkillLearning.UnlockLevel(family, mend);
+                Assert.That(level, Is.InRange(mend.UnlockLevel, MonsterGrowth.MaxLevel), family.Id);
+                Assert.That(SkillLearning.Eligible(mend, family, level - 1, default), Is.False, family.Id);
+                Assert.That(SkillLearning.Eligible(mend, family, level, default), Is.True, family.Id);
             }
         }
 
