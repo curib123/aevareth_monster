@@ -68,6 +68,8 @@ SKILLS = {
     'proto-wood-sapwood-mend': (1.94, 'anchored', ('Amber seam beads', 'Sap bridges the split', 'Bark seam brightens', 'Sap ring lets go')),
     'proto-wood-woven-bark': (1.91, 'anchored', ('Wicker slats fan out', 'Bark slats weave upright', 'Two bark wings hold', 'Wicker curls and falls')),
     'proto-wood-briar-tangle': (1.99, 'lean', ('Two shoot tips open', 'Thorn cinch reaches', 'Briar knot creeps', 'Thorns sink one by one')),
+    'proto-wood-timberfall': (1.52, 'falling', ('Sap grain assembles', 'Trunk falls through the opening', 'Timber closes the fall', 'Splinters drift low')),
+    'proto-wood-bark-palisade': (1.24, 'anchored', ('Fern fibres prise up', 'Bark wings pivot', 'Amber seam confirms the guard', 'Staves shed their grain')),
     'proto-metal-rivet-cast': (1.67, 'brace', ('Head clamps square', 'Rivet skips toe-first', 'Steel head rings', 'Offset sparks cool')),
     'proto-metal-seam-wedge': (2.0, 'lunge', ('Steel wedge hooks', 'Wedge rides the shoulder', 'Off-centre seam splits', 'Plane retracts to the shoulder')),
     'proto-metal-anneal-crack': (1.91, 'lean', ('Copper edge blushes', 'Hot fracture walks', 'Fracture cools in layers', 'Flakes shed in one direction')),
@@ -273,6 +275,8 @@ def cs_definition(record):
             '' if r.get('delivery', 'Standard') in ('', 'Standard') else ', delivery: SkillDelivery.' + r['delivery']))
     if r.get('conditionHits', 0):
         named[-1] = named[-1][:-1] + ', conditionHits: ' + str(r['conditionHits']) + ')'
+    if r.get('deliveryMethod'):
+        named.append('deliveryMethod: SkillDeliveryMethod.' + r['deliveryMethod'])
     return '            Entry("{}", new BattleSkill({}, {})),'.format(r['id'], ', '.join(args), ', '.join(named))
 
 

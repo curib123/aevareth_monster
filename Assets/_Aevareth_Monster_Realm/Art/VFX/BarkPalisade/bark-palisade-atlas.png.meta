@@ -1,0 +1,642 @@
+fileFormatVersion: 2
+guid: b8f6a28eafb6b174fb0ee3cb527e9839
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6342600610832082618
+    second: bark-palisade-atlas_0
+  - first:
+      213: 6453870476947296618
+    second: bark-palisade-atlas_1
+  - first:
+      213: -7789300417872854366
+    second: bark-palisade-atlas_2
+  - first:
+      213: 2594077196941075613
+    second: bark-palisade-atlas_3
+  - first:
+      213: -1388677380933929360
+    second: bark-palisade-atlas_4
+  - first:
+      213: -9044459028867961375
+    second: bark-palisade-atlas_5
+  - first:
+      213: -7745036555447650906
+    second: bark-palisade-atlas_6
+  - first:
+      213: 800667578689382431
+    second: bark-palisade-atlas_7
+  - first:
+      213: -3190456976477987436
+    second: bark-palisade-atlas_8
+  - first:
+      213: -4093162566237851316
+    second: bark-palisade-atlas_9
+  - first:
+      213: 7301460920512986939
+    second: bark-palisade-atlas_10
+  - first:
+      213: 2577960776187185558
+    second: bark-palisade-atlas_11
+  - first:
+      213: -5912896900332269265
+    second: bark-palisade-atlas_12
+  - first:
+      213: -8407423991950074918
+    second: bark-palisade-atlas_13
+  - first:
+      213: 2768524906539192940
+    second: bark-palisade-atlas_14
+  - first:
+      213: -4440868097264353149
+    second: bark-palisade-atlas_15
+  - first:
+      213: 6181399107666951520
+    second: bark-palisade-atlas_16
+  - first:
+      213: -2673263919554586694
+    second: bark-palisade-atlas_17
+  - first:
+      213: -3961024229474664000
+    second: bark-palisade-atlas_18
+  - first:
+      213: 5196620154902445098
+    second: bark-palisade-atlas_19
+  - first:
+      213: 5290213342757059528
+    second: bark-palisade-atlas_20
+  - first:
+      213: 4079202618760934446
+    second: bark-palisade-atlas_21
+  - first:
+      213: 1082034428358957667
+    second: bark-palisade-atlas_22
+  - first:
+      213: -8080238776116098679
+    second: bark-palisade-atlas_23
+  - first:
+      213: 5685131593684249861
+    second: bark-palisade-atlas_24
+  - first:
+      213: -6190242782248683133
+    second: bark-palisade-atlas_25
+  - first:
+      213: -6212542129966383037
+    second: bark-palisade-atlas_26
+  - first:
+      213: -8384550096219810651
+    second: bark-palisade-atlas_27
+  - first:
+      213: 8062838039870103974
+    second: bark-palisade-atlas_28
+  - first:
+      213: -8463080406956216894
+    second: bark-palisade-atlas_29
+  - first:
+      213: -7879746510999762638
+    second: bark-palisade-atlas_30
+  - first:
+      213: 5821581842223792957
+    second: bark-palisade-atlas_31
+  - first:
+      213: -2537747157519009439
+    second: bark-palisade-atlas_32
+  - first:
+      213: 3713187061232838447
+    second: bark-palisade-atlas_33
+  - first:
+      213: -4302250795537943641
+    second: bark-palisade-atlas_34
+  - first:
+      213: -3399248590928725408
+    second: bark-palisade-atlas_35
+  - first:
+      213: 5619764506477644904
+    second: bark-palisade-atlas_36
+  - first:
+      213: -1327154650739575364
+    second: bark-palisade-atlas_37
+  - first:
+      213: 4833504505818241617
+    second: bark-palisade-atlas_38
+  - first:
+      213: 3230394749187444612
+    second: bark-palisade-atlas_39
+  - first:
+      213: 1603390313600247272
+    second: bark-palisade-atlas_40
+  - first:
+      213: 6940038666457842987
+    second: bark-palisade-atlas_41
+  - first:
+      213: -5697217081816701931
+    second: bark-palisade-atlas_42
+  - first:
+      213: -6616581071365820941
+    second: bark-palisade-atlas_43
+  - first:
+      213: 772992871094629235
+    second: bark-palisade-atlas_44
+  - first:
+      213: 190806007284001418
+    second: bark-palisade-atlas_45
+  - first:
+      213: 7710467230205519613
+    second: bark-palisade-atlas_46
+  - first:
+      213: 7838500422942475820
+    second: bark-palisade-atlas_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bark-palisade-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fd9435dae64bbb46b57bd88766282c2
+      internalID: 1744125560
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bark-palisade-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9334350f52b8a4746a2540b79a9aa615
+      internalID: 1160584199
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bark-palisade-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fc3e8d3267c76047b4a4aad11befd67
+      internalID: -778393804
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bark-palisade-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6637918ba52a7e84e859d06c17e77bc8
+      internalID: -1030435565
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bark-palisade-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b35d1ac95eaeec444904f03d7a9c9afd
+      internalID: -71323351
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bark-palisade-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4b870f7cf9ca294ba5ff5ac6d82c0b7
+      internalID: -695034663
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bark-palisade-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e5322e03514f7947b112d3507d5f44a
+      internalID: -1026492570
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bark-palisade-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ca95c4d3b24c8b4981c8552544f2817
+      internalID: 930727401
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bark-palisade-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6eaa37086b9540b4ca1e8933093d4d74
+      internalID: -1518995180
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bark-palisade-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91da521d329700c42ba8252a739c66e2
+      internalID: -887858597
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bark-palisade-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75f279822d99000489c371a9031afa6b
+      internalID: 1781796201
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bark-palisade-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26b665882a229aa4492f4f3b2bd818ca
+      internalID: -1822536114
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bark-palisade-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2beadf41180bdc40ac128f2c26b0d1c
+      internalID: 1452933730
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bark-palisade-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08467a33084b9654ea4dbdbaef6a3109
+      internalID: -2023309016
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bark-palisade-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5944a4bbbd3aecc4c850e820f7969bca
+      internalID: -1123915255
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bark-palisade-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d34f5822fe91fb46ae9f428260ef8d8
+      internalID: -333531210
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 09fc6a2c3feea2d4bb122396371bfebf
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bark-palisade-00: 1744125560
+      bark-palisade-01: 1160584199
+      bark-palisade-02: -778393804
+      bark-palisade-03: -1030435565
+      bark-palisade-04: -71323351
+      bark-palisade-05: -695034663
+      bark-palisade-06: -1026492570
+      bark-palisade-07: 930727401
+      bark-palisade-08: -1518995180
+      bark-palisade-09: -887858597
+      bark-palisade-10: 1781796201
+      bark-palisade-11: -1822536114
+      bark-palisade-12: 1452933730
+      bark-palisade-13: -2023309016
+      bark-palisade-14: -1123915255
+      bark-palisade-15: -333531210
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

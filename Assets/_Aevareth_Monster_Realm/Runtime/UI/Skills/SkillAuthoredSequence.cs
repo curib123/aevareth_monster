@@ -20,6 +20,8 @@ namespace Aevareth.UI
             public Anchor Anchor;
             public Vector2 Offset;
             public Vector2 Travel;
+            [Tooltip("Optional timing curve for local travel. Reduced motion samples the end of the path.")]
+            public AnimationCurve TravelProgress;
             public Vector2 Size = new Vector2(240, 240);
             [Range(0, 1)] public float Start, End = 1;
             public float FramesPerSecond = 12;
@@ -198,7 +200,9 @@ namespace Aevareth.UI
                 int frame = Mathf.FloorToInt((time - track.Start) * duration * track.FramesPerSecond);
                 frame = track.Loop ? frame % track.Frames.Length : Mathf.Min(frame, track.Frames.Length - 1);
                 track.Image.sprite = track.Frames[frame];
-                Vector2 offset = track.Offset + track.Travel * age;
+                var travel = track.TravelProgress;
+                float progress = travel == null || travel.length == 0 ? age : reduced ? 1 : Mathf.Clamp01(travel.Evaluate(age));
+                Vector2 offset = track.Offset + track.Travel * progress;
                 if (AnchorCasterSpritesAboveMonster && track.Anchor == Anchor.Caster)
                 {
                     float halfHeight = track.Size.y * EffectScale * _rect.rect.height / 1920f * .5f *

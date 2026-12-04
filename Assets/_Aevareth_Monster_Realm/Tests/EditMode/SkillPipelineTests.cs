@@ -24,7 +24,7 @@ namespace Aevareth.Tests.EditMode
             // Ready records plus produced pipeline records (marked Tested); Venom Rupture was promoted by hand-written code.
             var ready = SkillPrototypeCatalog.Load().Where(p => p.Readiness == SkillReadiness.ReadyForVisualProduction ||
                 p.Readiness == SkillReadiness.Tested && p.Record.id != "proto-poison-venom-rupture").ToArray();
-            Assert.That(ready, Has.Length.EqualTo(121));
+            Assert.That(ready, Has.Length.EqualTo(123));
             foreach (var prototype in ready.Where(p => p.Readiness == SkillReadiness.Tested))
                 Assert.That(BattleSkillPipeline.Promoted.Select(BattleSkillPipeline.PrototypeIdOf), Does.Contain(prototype.Record.id),
                     prototype.Record.id + " is marked Tested only after the pipeline promoted it.");
@@ -40,6 +40,7 @@ namespace Aevareth.Tests.EditMode
                     Is.EqualTo((lab.Element, lab.Kind, lab.PowerPercent, lab.MaxUses, lab.UnlockLevel)), production.Id);
                 Assert.That((production.Status, production.DurationHits, production.Behavior, production.EnergyCost),
                     Is.EqualTo((lab.Status, lab.DurationHits, lab.Behavior, 0)), production.Id);
+                Assert.That(production.DeliveryMethod, Is.EqualTo(lab.DeliveryMethod), production.Id);
                 if (production.Id == "fire-cinder-brand")
                 {
                     // 2026-11-14 owner decision: production Cinder Brand is a plain Fire ranged hit without the lab's Burn.

@@ -10,7 +10,7 @@ namespace Aevareth.Adventure
     [Serializable]
     public sealed class SkillPrototypeRecord
     {
-        public string id, name, element, category, readiness, status, behavior, applies, exploits, delivery;
+        public string id, name, element, category, readiness, status, behavior, applies, exploits, delivery, deliveryMethod;
         public int wave, power, uses, unlockLevel, statusTurns;
         public int supportOffencePercent, supportDefencePercent, supportCriticalPoints, shieldHpPercent;
         public int applicationChancePercent = 100;
@@ -87,7 +87,8 @@ namespace Aevareth.Adventure
             var applies = Parse<ElementalCondition>(r.applies, where);
             var exploits = Parse<ElementalCondition>(r.exploits, where);
             var delivery = string.IsNullOrEmpty(r.delivery) ? SkillDelivery.Standard : Parse<SkillDelivery>(r.delivery, where);
-            bool damaging = kind == SkillKind.Ranged || kind == SkillKind.Direct || kind == SkillKind.Debuff && r.power > 0;
+            var method = string.IsNullOrEmpty(r.deliveryMethod) ? SkillDeliveryMethod.Inferred : Parse<SkillDeliveryMethod>(r.deliveryMethod, where);
+            bool damaging = BattleSkill.HasDamage(kind, r.power);
             if (damaging ? r.power < 40 || r.power > 220 : r.power != 0) throw new InvalidDataException(where + ": power is outside the supported range.");
             if (r.uses < 1 || r.uses > 30 || r.statusTurns < 0 || r.statusTurns > 5) throw new InvalidDataException(where + ": uses or duration out of range.");
             bool anyEffect = r.hits != 1 || r.pierce > 0 || r.breakShield || r.shieldPierce > 0 || r.lifesteal > 0 || r.critBonus > 0 ||
@@ -103,7 +104,7 @@ namespace Aevareth.Adventure
                     maxUses: r.uses, effects: effects,
                     supportOffencePercent:r.supportOffencePercent, supportDefencePercent:r.supportDefencePercent,
                     supportCriticalPoints:r.supportCriticalPoints, shieldHpPercent:r.shieldHpPercent,
-                    applicationChancePercent:r.applicationChancePercent);
+                    applicationChancePercent:r.applicationChancePercent, deliveryMethod:method);
             }
             catch (ArgumentException error)
             {

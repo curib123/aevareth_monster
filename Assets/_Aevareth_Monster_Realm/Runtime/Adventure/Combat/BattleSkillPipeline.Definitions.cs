@@ -129,6 +129,8 @@ namespace Aevareth.Adventure
             Entry("proto-terra-bedrock-stance", new BattleSkill("terra-bedrock-stance", "Bedrock Stance", MapElement.Land, 0, 0, SkillKind.Buff, StatusKind.Guard, 3, 20, SkillBehavior.Standard, maxUses: 4, supportDefencePercent: 28)),
             Entry("proto-dragonic-scale-temper", new BattleSkill("dragonic-scale-temper", "Scale Temper", MapElement.Dragonic, 0, 0, SkillKind.Buff, StatusKind.Empower, 2, 20, SkillBehavior.Standard, maxUses: 4, supportOffencePercent: 24, supportDefencePercent: 10)),
             Entry("proto-mythic-storyweave", new BattleSkill("mythic-storyweave", "Storyweave", MapElement.Mythic, 0, 0, SkillKind.Buff, StatusKind.Focus, 2, 20, SkillBehavior.Standard, maxUses: 3, supportCriticalPoints: 15, effects: new SkillEffects(1, 0, false, 0, 0, 0, 0, 0, ElementalCondition.None, 0, ElementalCondition.None, 0, false, false, 12, false, 0, 0))),
+            Entry("proto-wood-timberfall", new BattleSkill("wood-timberfall", "Timberfall", MapElement.Wood, 0, 127, SkillKind.Ranged, StatusKind.None, 0, 40, SkillBehavior.Standard, maxUses: 7, effects: new SkillEffects(1, 0, false, 0, 0, 0, 28, 25, ElementalCondition.None, 0, ElementalCondition.None, 0, false, false, 0, false, 0, 0), deliveryMethod: SkillDeliveryMethod.FallingStrike)),
+            Entry("proto-wood-bark-palisade", new BattleSkill("wood-bark-palisade", "Bark Palisade", MapElement.Wood, 0, 0, SkillKind.Shield, StatusKind.None, 2, 35, SkillBehavior.Standard, maxUses: 3, shieldHpPercent: 16, effects: new SkillEffects(1, 0, false, 0, 0, 0, 0, 0, ElementalCondition.None, 0, ElementalCondition.None, 0, false, false, 0, false, 32, 0))),
         };
     }
 }

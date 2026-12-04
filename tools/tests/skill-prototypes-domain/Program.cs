@@ -18,8 +18,8 @@ internal static class Program
         var prepared = catalog.Where(p => p.Record.wave == 4).ToArray();
         string[] expected = { "proto-metal-seam-wedge", "proto-crystal-facet-alignment", "proto-wood-sapwood-mend",
             "proto-glass-razor-refract", "proto-hybrid-graft-draw", "proto-tech-pulse-jammer" };
-        Check(catalog.Count == 123 && catalog.Count(p => p.Record.wave < 4) == 94 && catalog.Count(p => p.Record.wave == 5) == 15,
-            "the original records plus eight new regular roles");
+        Check(catalog.Count == 125 && catalog.Count(p => p.Record.wave < 4) == 94 && catalog.Count(p => p.Record.wave == 5) == 15,
+            "the original records plus the regular expansions");
         Check(catalog.Count(p => p.Record.wave == 1) == 75 && catalog.Count(p => p.Record.wave == 3) == 18, "existing wave sizes preserved");
         Check(prepared.Select(p => p.Skill.Id).SequenceEqual(expected), "exact six-element preparation scope");
         Check(prepared.Select(p => p.Skill.Element).Distinct().Count() == 6, "one preparation per missing element");
@@ -27,9 +27,18 @@ internal static class Program
         var newPrototypes = catalog.Where(p => p.Record.wave == 7 || p.Record.wave is 4 or 5 && starterElements.Contains(p.Skill.Element)).ToArray();
         var newProductionIds = newPrototypes.Select(p => BattleSkillPipeline.All.Single(skill =>
             BattleSkillPipeline.PrototypeIdOf(skill.Id) == p.Record.id).Id).ToArray();
-        Check(newProductionIds.Length == 28 && BattleSkillPipeline.All.Count == 121 &&
-            BattleSkills.All.Count(s => !newProductionIds.Contains(s.Id)) == 107,
+        var expansionIds = new[] { "wood-timberfall", "wood-bark-palisade" };
+        Check(newProductionIds.Length == 28 && BattleSkillPipeline.All.Count == 123 &&
+            BattleSkills.All.Count(s => !newProductionIds.Contains(s.Id) && !expansionIds.Contains(s.Id)) == 107,
             "the regular catalog and production boundary remain intact");
+        foreach (string id in expansionIds)
+        {
+            var prototype = catalog.Single(move => move.Record.id == "proto-" + id);
+            var definition = BattleSkillPipeline.Find(id);
+            Check(definition != null && prototype.Skill.DeliveryMethod == definition.DeliveryMethod &&
+                prototype.Skill.EffectComponents == definition.EffectComponents &&
+                BattleSkills.IsAvailable(id) == BattleSkillPipeline.IsPromoted(id), id + " shares lab and release rules");
+        }
         foreach (var element in starterElements)
             Check(newPrototypes.Where(p => p.Skill.Element == element).Select(p => p.Skill.Kind).OrderBy(k => k)
                 .SequenceEqual(Enum.GetValues<SkillKind>().OrderBy(k => k)), element + " has all five roles");

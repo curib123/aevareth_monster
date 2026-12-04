@@ -63,17 +63,33 @@ namespace Aevareth.Editor
         [MenuItem("Tools/Aevareth/Skills/Assign Native Starter Skills")]
         public static void AuthorNativeStarterSkills()
         {
+            string selection = Environment.GetEnvironmentVariable("AEVARETH_NATIVE_STARTER_SKILLS");
+            string[] ids = string.IsNullOrWhiteSpace(selection) ? NativeStarterIds : SelectedSkillIds(selection);
+            if (ids.Any(id => !NativeStarterIds.Contains(id)))
+                throw new InvalidOperationException("Select only reviewed native starter ids in AEVARETH_NATIVE_STARTER_SKILLS.");
+            AuthorNativeSkills(ids);
+        }
+
+        [MenuItem("Tools/Aevareth/Skills/Assign Native Expansion Skills")]
+        public static void AuthorNativeExpansionSkills()
+        {
+            string selection = Environment.GetEnvironmentVariable("AEVARETH_NATIVE_EXPANSION_SKILLS");
+            if (string.IsNullOrWhiteSpace(selection))
+                throw new InvalidOperationException("Select the published skill IDs in AEVARETH_NATIVE_EXPANSION_SKILLS.");
+            AuthorNativeSkills(SelectedSkillIds(selection));
+        }
+
+        private static string[] SelectedSkillIds(string selection) =>
+            selection.Split(',').Select(id => id.Trim()).Distinct(StringComparer.Ordinal).ToArray();
+
+        private static void AuthorNativeSkills(string[] ids)
+        {
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
                 throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
-            string selection = Environment.GetEnvironmentVariable("AEVARETH_NATIVE_STARTER_SKILLS");
-            string[] ids = string.IsNullOrWhiteSpace(selection) ? NativeStarterIds :
-                selection.Split(',').Select(id => id.Trim()).Distinct(StringComparer.Ordinal).ToArray();
-            if (ids.Any(id => !NativeStarterIds.Contains(id)))
-                throw new InvalidOperationException("Select only reviewed native starter ids in AEVARETH_NATIVE_STARTER_SKILLS.");
             var skills = ids.Select(BattleSkills.Find).ToArray();
             if (skills.Any(skill => skill == null || skill.Readiness == SkillReadiness.ReadyForVisualProduction))
-                throw new InvalidOperationException("Publish the selected native starters before assigning them.");
+                throw new InvalidOperationException("Publish the selected skills before assigning them.");
 
             var families = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { MonsterDirectory })
                 .Select(guid => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid)))

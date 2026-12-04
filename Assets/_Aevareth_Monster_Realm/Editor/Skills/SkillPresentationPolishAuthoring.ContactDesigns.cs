@@ -128,6 +128,9 @@ namespace Aevareth.Editor
             "terra-silt-burden" => new Contact(Gesture.Fall, -91, 71, 121),
             "terra-strata-lock" => new Contact(Gesture.Seal, 0, 187, 148),
 
+            "wood-timberfall" => new Contact(Gesture.Fall, -90, 112, 174),
+            "wood-bark-palisade" => new Contact(Gesture.Seal, 0, 194, 128),
+
             "dragonic-crest-forfeit" => new Contact(Gesture.Fall, -72, 101, 125),
             "dragonic-crown-vise" => new Contact(Gesture.Gather, 45, 360, 174),
             "dragonic-keel-drive" => new Contact(Gesture.Pierce, 9, 41, 157),

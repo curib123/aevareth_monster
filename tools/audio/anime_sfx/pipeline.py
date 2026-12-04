@@ -41,6 +41,8 @@ def track_windows(s):
     r, c, v, p = s['release'], s['contact'], s['recovery'], s['preparation']
     category = s['category']
     if category == 'Ranged':
+        if s['motion'] == 'falling':
+            return [(.04, r, 4), (r, c, 8), (c, v, 1)]
         return [(.02, r, 4), (r, c, 4), (c, .76, 4), (.76, .98, 4)]
     if category == 'Direct':
         return [(.03, r, 4), (r, c, 4), (c, .70, 4), (v, .98, 4)]

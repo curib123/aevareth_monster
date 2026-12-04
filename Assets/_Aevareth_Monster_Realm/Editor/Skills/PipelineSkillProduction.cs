@@ -295,7 +295,11 @@ namespace Aevareth.Editor
                 switch (spec.category)
                 {
                     case "Direct": DirectScore(spec, root, score, frames); break;
-                    case "Ranged": if (spec.motion == "leafsplit") LeafsplitScore(spec, root, score, frames); else RangedScore(spec, root, score, frames); break;
+                    case "Ranged":
+                        if (spec.motion == "leafsplit") LeafsplitScore(spec, root, score, frames);
+                        else if (spec.motion == "falling") FallingScore(spec, root, score, frames);
+                        else RangedScore(spec, root, score, frames);
+                        break;
                     case "Debuff": DebuffScore(spec, root, score, frames, skill.DealsDamage); break;
                     default: SupportScore(spec, root, score, frames); break;
                 }
@@ -378,6 +382,20 @@ namespace Aevareth.Editor
                 Row(s, root, f, 3, 4, casterRecovery ? SkillAuthoredSequence.Anchor.Caster : SkillAuthoredSequence.Anchor.Target,
                     .76f, .98f, casterRecovery ? 260 : 450, Vector2.zero, false, Curve(0, 1, 1, 1.07f), Curve(0, .7f, 1, 0))
             };
+        }
+
+        private static void FallingScore(Spec s, GameObject root, SkillAuthoredSequence score, Sprite[] frames)
+        {
+            float release = s.release, contact = s.contact;
+            score.CasterLean = Curve(0, 0, release - .06f, -3, release, 2, contact, 0, 1, 0);
+            var charge = Row(s, root, frames, 0, 4, SkillAuthoredSequence.Anchor.Caster, .04f, release,
+                280, new Vector2(0, 70), false, Curve(0, .48f, 1, 1), Curve(0, 0, .18f, 1, 1, 1));
+            var fall = Track(root, s.tracks[1], frames.Skip(4).Take(8).ToArray(), SkillAuthoredSequence.Anchor.Target,
+                release, contact, new Vector2(300, 300), new Vector2(0, 330), Fps(s, 8, release, contact), false, false,
+                Curve(0, .86f, 1, 1), Curve(0, .48f, .22f, 1, 1, 1));
+            fall.Travel = new Vector2(0, -287);
+            fall.TravelProgress = Curve(0, 0, .28f, .061f, .69f, .46f, 1, 1);
+            score.Sprites = new[] { charge, fall };
         }
 
         private static void LeafsplitScore(Spec s, GameObject root, SkillAuthoredSequence score, Sprite[] f)

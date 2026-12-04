@@ -6518,6 +6518,114 @@
    "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-storyweave-",
    "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/mythic-storyweave.prefab",
    "artSource": "tools/artwork/sources/storyweave"
+  },
+  {
+   "productionId": "wood-timberfall",
+   "prototypeId": "proto-wood-timberfall",
+   "name": "Timberfall",
+   "element": "Wood",
+   "category": "Ranged",
+   "motion": "falling",
+   "duration": 1.52,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Sap grain assembles",
+    "Trunk falls through the opening",
+    "Timber closes the fall",
+    "Splinters drift low"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.61,
+    0.75,
+    0.28
+   ],
+   "edge": [
+    0.2,
+    0.12,
+    0.05,
+    0.57
+   ],
+   "core": [
+    0.96,
+    0.81,
+    0.37,
+    0.67
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/Timberfall/timberfall-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_wood-timberfall.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_wood-timberfall-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-timberfall-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/wood-timberfall.prefab",
+   "artSource": "tools/artwork/sources/timberfall"
+  },
+  {
+   "productionId": "wood-bark-palisade",
+   "prototypeId": "proto-wood-bark-palisade",
+   "name": "Bark Palisade",
+   "element": "Wood",
+   "category": "Shield",
+   "motion": "anchored",
+   "duration": 1.24,
+   "preparation": 0.12,
+   "release": 0.4,
+   "contact": 0.7,
+   "recovery": 0.86,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Fern fibres prise up",
+    "Bark wings pivot",
+    "Amber seam confirms the guard",
+    "Staves shed their grain"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.61,
+    0.75,
+    0.28
+   ],
+   "edge": [
+    0.2,
+    0.12,
+    0.05,
+    0.57
+   ],
+   "core": [
+    0.96,
+    0.81,
+    0.37,
+    0.67
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/BarkPalisade/bark-palisade-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_wood-bark-palisade.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_wood-bark-palisade-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-bark-palisade-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/wood-bark-palisade.prefab",
+   "artSource": "tools/artwork/sources/bark-palisade"
   }
  ]
 }

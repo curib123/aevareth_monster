@@ -159,7 +159,7 @@ namespace Aevareth.Adventure
             if (PiercePercent > 0) parts.Add("Ignores " + PiercePercent + "% more defence.");
             if (CriticalBonusPoints > 0) parts.Add("+" + CriticalBonusPoints + " critical chance.");
             if (LifestealPercent > 0) parts.Add("Restores " + LifestealPercent + "% of damage as HP.");
-            if (FinisherBonusPercent > 0) parts.Add("+" + FinisherBonusPercent + "% power below " + FinisherThresholdPercent + "% HP.");
+            if (FinisherBonusPercent > 0) parts.Add("+" + FinisherBonusPercent + "% power at or below " + FinisherThresholdPercent + "% target HP.");
             if (Exploits != ElementalCondition.None)
                 parts.Add("+" + ExploitBonusPercent + "% power against " + Exploits + (ConsumesCondition ? ", ending it." : "."));
             if (ConsumesPoison) parts.Add("Consumes Poison for +" + PoisonChargeBonusPercent + "% power per charge.");
@@ -168,7 +168,7 @@ namespace Aevareth.Adventure
             if (DisruptUses > 0) parts.Add("Removes one use from the opponent's next skill.");
             if (SelfHealPercent > 0) parts.Add("Restores " + SelfHealPercent + "% maximum HP.");
             if (CleanseSelf) parts.Add("Cleanses the caster's harmful effects.");
-            if (ReflectPercent > 0) parts.Add("Reflects " + ReflectPercent + "% of absorbed damage once.");
+            if (ReflectPercent > 0) parts.Add("Returns " + ReflectPercent + "% of each absorbed hit to the attacker.");
             return string.Join(" ", parts);
         }
     }
