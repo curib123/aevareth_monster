@@ -6,6 +6,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using static Aevareth.Editor.BattleHudArtworkAuthoring;
 
 namespace Aevareth.Editor
 {
@@ -75,7 +76,9 @@ namespace Aevareth.Editor
                     slot.FindPropertyRelative("Health").objectReferenceValue = health;
                     slot.FindPropertyRelative("Status").objectReferenceValue = status;
                 }
-                fields.ApplyModifiedPropertiesWithoutUndo(); sheet.gameObject.SetActive(false);
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                ConfigurePicker(view, theme);
+                sheet.gameObject.SetActive(false);
                 screenFields.FindProperty("_partyView").objectReferenceValue = view;
                 screenFields.FindProperty("_switchButton").objectReferenceValue = launcher;
                 screenFields.ApplyModifiedPropertiesWithoutUndo();
@@ -85,60 +88,8 @@ namespace Aevareth.Editor
             finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
         }
 
-        /// <summary>Updates only the existing four authored cards without rebuilding the battle screen.</summary>
         [MenuItem("Tools/Aevareth/Battle/Tune Party Cards")]
-        public static void TunePartyCards()
-        {
-            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
-            var trackSprite = AssetDatabase.LoadAssetAtPath<Sprite>(TrackPath);
-            var fillSprite = AssetDatabase.LoadAssetAtPath<Sprite>(FillPath);
-            if (trackSprite == null || fillSprite == null) throw new InvalidOperationException("The existing progress bar sprites are missing.");
-            var scene = SceneManager.GetSceneByPath(ScenePath);
-            bool opened = !scene.IsValid() || !scene.isLoaded;
-            try
-            {
-                if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
-                var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattlePartyView>(true)).Single();
-                var slots = new SerializedObject(view).FindProperty("_slots");
-                if (slots == null || slots.arraySize != 4) throw new InvalidOperationException("The existing four party cards are required.");
-                var cards = new CardReferences[4];
-                for (int i = 0; i < cards.Length; i++)
-                {
-                    var slot = slots.GetArrayElementAtIndex(i);
-                    cards[i] = new CardReferences {
-                        Button = slot.FindPropertyRelative("Button").objectReferenceValue as Button,
-                        Portrait = slot.FindPropertyRelative("Portrait").objectReferenceValue as Image,
-                        Element = slot.FindPropertyRelative("Element").objectReferenceValue as Image,
-                        Fill = slot.FindPropertyRelative("HpFill").objectReferenceValue as Image,
-                        Name = slot.FindPropertyRelative("Name").objectReferenceValue as Text,
-                        Health = slot.FindPropertyRelative("Health").objectReferenceValue as Text,
-                        Status = slot.FindPropertyRelative("Status").objectReferenceValue as Text };
-                    ValidateCard(cards[i]);
-                }
-                foreach (var card in cards)
-                    ConfigureCard(card.Button, card.Portrait, card.Element, card.Name, card.Health, card.Status, card.Fill, trackSprite, fillSprite);
-                EditorSceneManager.MarkSceneDirty(scene);
-                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("The tuned battle scene could not be saved.");
-            }
-            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
-        }
-
-        private sealed class CardReferences
-        {
-            public Button Button;
-            public Image Portrait, Element, Fill;
-            public Text Name, Health, Status;
-        }
-
-        private static void ValidateCard(CardReferences card)
-        {
-            if (card.Button == null || card.Portrait == null || card.Element == null || card.Fill == null ||
-                card.Name == null || card.Health == null || card.Status == null || card.Fill.transform.parent == null ||
-                card.Fill.transform.parent.GetComponent<Image>() == null || card.Fill.transform.parent.parent != card.Button.transform ||
-                card.Portrait.transform.parent != card.Button.transform || card.Element.transform.parent != card.Button.transform ||
-                card.Name.transform.parent != card.Button.transform || card.Health.transform.parent != card.Button.transform || card.Status.transform.parent != card.Button.transform)
-                throw new InvalidOperationException("The existing party card hierarchy or bindings have changed.");
-        }
+        public static void TunePartyCards() => RedesignPicker();
 
         private static void ConfigureCard(Button button, Image portrait, Image element, Text name, Text health, Text status,
             Image fill, Sprite trackSprite, Sprite fillSprite)
@@ -173,6 +124,88 @@ namespace Aevareth.Editor
             fill.sprite = fillSprite; fill.type = Image.Type.Filled; fill.fillMethod = Image.FillMethod.Horizontal;
             fill.fillOrigin = (int)Image.OriginHorizontal.Left; fill.fillAmount = 1f;
             fill.color = new Color(.22f, .67f, .35f, 1f); fill.preserveAspect = false; fill.enabled = true; fill.raycastTarget = false;
+        }
+
+        [MenuItem("Tools/Aevareth/Battle/Redesign Companion Picker")]
+        public static void RedesignPicker()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattlePartyView>(true)).Single();
+                if (!ConfigurePicker(view, CommerceUiTheme.Load())) return;
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the companion picker.");
+            }
+            finally { EditorSceneManager.CloseScene(scene, true); }
+        }
+
+        private static bool ConfigurePicker(BattlePartyView view, CommerceUiTheme theme)
+        {
+            var fields = new SerializedObject(view);
+            var title = (Text)fields.FindProperty("_title").objectReferenceValue;
+            var panel = (RectTransform)title.transform.parent;
+            if (panel.name == "Companion Picker Header") return false;
+            var close = (Button)fields.FindProperty("_close").objectReferenceValue;
+            var face = panel.GetComponent<Image>();
+            face.sprite = theme.Paper;
+            face.color = Color.white;
+            panel.parent.GetComponent<Image>().color = new Color(.01f, .025f, .035f, .74f);
+            var oldFrame = panel.Find("Gilded Frame");
+            if (oldFrame != null) UnityEngine.Object.DestroyImmediate(oldFrame.gameObject);
+            CommerceUi.Region(panel, .055f, .5f, .945f, .5f);
+            panel.pivot = new Vector2(.5f, .5f);
+            var layout = panel.gameObject.AddComponent<VerticalLayoutGroup>();
+            layout.padding = new RectOffset(24, 24, 20, 24);
+            layout.spacing = 12f;
+            layout.childControlWidth = layout.childControlHeight = true;
+            layout.childForceExpandWidth = true;
+            layout.childForceExpandHeight = false;
+            panel.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            var header = CommerceUi.Rect("Companion Picker Header", panel);
+            header.SetAsFirstSibling();
+            header.gameObject.AddComponent<LayoutElement>().preferredHeight = 112f;
+            title.transform.SetParent(header, false);
+            CommerceUi.Region(title.rectTransform, .14f, .06f, .86f, 1f);
+            ResultText(title, theme.Heading, 48, TextAnchor.MiddleCenter);
+            title.color = CommerceUi.Title;
+            close.transform.SetParent(header, false);
+            CommerceUi.PositionCloseButton(close, .93f, .52f, .93f, .52f);
+            ((RectTransform)close.transform).sizeDelta = new Vector2(108f, 108f);
+            ResultRule("Companion Picker Title Rule", header, .04f, 0f, .96f, CommerceUi.Gold, 2f);
+
+            var slots = fields.FindProperty("_slots");
+            for (int i = 0; i < slots.arraySize; i++)
+            {
+                var slot = slots.GetArrayElementAtIndex(i);
+                var button = (Button)slot.FindPropertyRelative("Button").objectReferenceValue;
+                var portrait = (Image)slot.FindPropertyRelative("Portrait").objectReferenceValue;
+                var element = (Image)slot.FindPropertyRelative("Element").objectReferenceValue;
+                var fill = (Image)slot.FindPropertyRelative("HpFill").objectReferenceValue;
+                var name = (Text)slot.FindPropertyRelative("Name").objectReferenceValue;
+                var health = (Text)slot.FindPropertyRelative("Health").objectReferenceValue;
+                var status = (Text)slot.FindPropertyRelative("Status").objectReferenceValue;
+                var row = button.image;
+                row.sprite = null;
+                row.color = new Color(.78f, .68f, .48f, .28f);
+                button.transform.Find("Gilded Frame")?.gameObject.SetActive(false);
+                button.gameObject.AddComponent<LayoutElement>().preferredHeight = 148f;
+                slot.FindPropertyRelative("Availability").objectReferenceValue = button.gameObject.AddComponent<CanvasGroup>();
+                CommerceUi.Region(portrait.rectTransform, .025f, .07f, .245f, .94f);
+                CommerceUi.Region(element.rectTransform, .26f, .608f, .322f, .93f);
+                CommerceUi.Region(name.rectTransform, .337f, .59f, .96f, .96f);
+                CommerceUi.Region(health.rectTransform, .66f, .24f, .96f, .59f);
+                CommerceUi.Region(status.rectTransform, .27f, .24f, .65f, .59f);
+                CommerceUi.Region(fill.transform.parent as RectTransform, .27f, .13f, .96f, .21f);
+                ResultText(name, theme.Heading, 38, TextAnchor.MiddleLeft);
+                ResultText(health, theme.Body, 31, TextAnchor.MiddleRight);
+                ResultText(status, theme.Body, 28, TextAnchor.MiddleLeft);
+                health.fontStyle = status.fontStyle = FontStyle.Normal;
+            }
+            fields.ApplyModifiedPropertiesWithoutUndo();
+            return true;
         }
     }
 }

@@ -182,10 +182,17 @@ namespace Aevareth.Tests.PlayMode
             int before=battle.TurnNumber;
             yield return Click(FindButton("BattleSwitchButton"));
             Assert.That(view.IsOpen,Is.True);
+            Canvas.ForceUpdateCanvases();
+            float previousBottom = float.PositiveInfinity;
             for(int i=1;i<=4;i++)
             {
                 var slot=FindButton("Party Slot "+i,false);
                 Assert.That(slot.gameObject.activeInHierarchy,Is.True);
+                var row = (RectTransform)slot.transform;
+                Assert.That(row.rect.height, Is.Positive);
+                Assert.That(row.localPosition.y + row.rect.yMax, Is.LessThan(previousBottom),
+                    "Each successive companion has a separate row in the picker panel.");
+                previousBottom = row.localPosition.y + row.rect.yMin;
                 Assert.That(slot.transform.Find("Monster Art").GetComponent<Image>().sprite,Is.Not.Null);
                 Assert.That(slot.transform.Find("Element").GetComponent<Image>().sprite,Is.Not.Null);
                 var fill=slot.transform.Find("HP Track/HP Fill").GetComponent<Image>();

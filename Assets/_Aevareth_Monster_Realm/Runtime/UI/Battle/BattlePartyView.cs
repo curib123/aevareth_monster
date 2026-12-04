@@ -14,6 +14,7 @@ namespace Aevareth.UI
         [Serializable] private sealed class Slot
         {
             public Button Button;
+            public CanvasGroup Availability;
             public Image Portrait, Element, HpFill;
             public Text Name, Health, Status;
             [NonSerialized] public MonsterArtworkSlot PortraitSlot;
@@ -75,11 +76,11 @@ namespace Aevareth.UI
                 var member = _battle.GetPartyMember(i);
                 bool available = _eligible == null || _eligible(i);
                 slot.Button.interactable = available;
+                if (slot.Availability != null) slot.Availability.alpha = available ? 1f : .62f;
                 if (slot.Portrait != null)
                 {
                     slot.Portrait.sprite = member.Definition != null ? member.Definition.GetFrontForStage(member.Stage) : null;
                     slot.Portrait.enabled = slot.Portrait.sprite != null;
-                    FitPortrait(slot);
                 }
                 int element = member.Definition != null ? (int)member.Definition.Element : -1;
                 if (slot.Element != null)
@@ -108,6 +109,9 @@ namespace Aevareth.UI
                         ? (string.IsNullOrEmpty(member.Status) ? "Active" : "Active · " + member.Status) : member.Status;
                 if (first == null && available) first = slot.Button;
             }
+            LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)_sheet.transform);
+            foreach (var slot in _slots)
+                if (slot?.Button != null && slot.Button.gameObject.activeSelf) FitPortrait(slot);
             CommerceUi.Navigate(_sheet.transform);
             CommerceUi.Focus(first != null ? first : _close);
         }
@@ -122,7 +126,7 @@ namespace Aevareth.UI
         {
             if (slot?.Portrait == null || slot.Portrait.sprite == null) return;
             MonsterSilhouetteLayout.FitInRect(slot.Portrait, slot.Portrait.sprite, new Rect(0, 0, 1, 1),
-                slot.PortraitSlot.Resolve(slot.Portrait.rectTransform), MonsterSizeContext.Card);
+                slot.PortraitSlot.Resolve(slot.Portrait.rectTransform), MonsterSizeContext.Card, maximumStage: 1);
         }
         private void OnRectTransformDimensionsChange()
         {
