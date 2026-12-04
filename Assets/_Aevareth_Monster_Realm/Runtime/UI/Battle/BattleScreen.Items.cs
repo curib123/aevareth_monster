@@ -86,7 +86,7 @@ namespace Aevareth.UI
                     if (!activated && elapsed >= (energy != null ? energy.Buildup : duration * .4f))
                     {
                         _statusPresentation?.PresentItemActivation(_battle, item, _itemTargetIndex);
-                        RefreshStatusHud(); activated = true;
+                        RefreshStatusHud(playerPhase: true); activated = true;
                     }
                     elapsed+=Time.unscaledDeltaTime;yield return null;
                 }

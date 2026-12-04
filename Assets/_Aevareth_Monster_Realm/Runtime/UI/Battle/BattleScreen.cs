@@ -435,7 +435,7 @@ namespace Aevareth.UI
                             feedbackStart = Time.unscaledTime;
                             ReactToHit(false, _battle.LastPlayerDamage, skill.Behavior == SkillBehavior.Shatter);
                             _statusPresentation?.PresentActivation(_battle,skill,false);
-                            RefreshStatusHud();
+                            RefreshStatusHud(playerPhase: true);
                         }
                         float blend = Mathf.SmoothStep(0, 1, (Time.unscaledTime - feedbackStart) / .4f);
                         SetInterpolatedHp(Mathf.Lerp(oldPlayerHp, _battle.PlayerHpAfterPlayerAction, blend),
@@ -528,6 +528,11 @@ namespace Aevareth.UI
             SetDisplayedHp(_battle.PlayerHpAfterPlayerAction, _battle.EnemyHpAfterPlayerAction);
             if (_battle.LastEnemyActed && !_battle.Captured)
             {
+                if (!_battle.HasPendingHitPlayback)
+                {
+                    RefreshConditionHud(playerPhase: true);
+                    RefreshHealthEffectIcons();
+                }
                 if (_battle.LastEnemySkill != null)
                 {
                     var outcome = _battle.PendingHitOutcome ?? _battle;
@@ -586,7 +591,7 @@ namespace Aevareth.UI
                                 feedbackStart = Time.unscaledTime;
                                 ReactToHit(enemyCaster, damage, skill.Behavior == SkillBehavior.Shatter);
                                 _statusPresentation?.PresentActivation(_battle,skill,enemyCaster);
-                                RefreshStatusHud();
+                                RefreshStatusHud(playerPhase: !enemyCaster);
                             }
                             float blend = Mathf.SmoothStep(0, 1, (Time.unscaledTime - feedbackStart) / .4f);
                             SetInterpolatedHp(Mathf.Lerp(oldPlayer, playerHp, blend), Mathf.Lerp(oldEnemy, enemyHp, blend));
@@ -606,6 +611,7 @@ namespace Aevareth.UI
             _cinematicPlayer?.PlaySkillCue(skill, damage <= 0 && skill.PowerPercent > 0 ? 3 : 2, critical);
             ReactToHit(enemyCaster, damage, skill.Behavior == SkillBehavior.Shatter);
             SetDisplayedHp(playerHp, enemyHp);
+            RefreshStatusHud(playerPhase: !enemyCaster);
             yield return new WaitForSecondsRealtime(.3f);
             _cinematicPlayer?.PlaySkillCue(skill, 4);
             yield return new WaitForSecondsRealtime(.25f);
@@ -1177,11 +1183,11 @@ namespace Aevareth.UI
             SetControls(isActiveAndEnabled && !_busy && !_loading && !_battle.IsOver);
         }
 
-        private void RefreshStatusHud()
+        private void RefreshStatusHud(bool playerPhase = false)
         {
             UpdateStatusLabel(_playerStatus, false);
             UpdateStatusLabel(_enemyStatus, true);
-            RefreshConditionHud();
+            RefreshConditionHud(playerPhase);
             RefreshHealthEffectIcons();
         }
 

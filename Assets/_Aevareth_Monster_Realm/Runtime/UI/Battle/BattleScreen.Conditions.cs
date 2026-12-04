@@ -16,8 +16,20 @@ namespace Aevareth.UI
                 (rounds == 1 ? " ROUND LEFT" : " ROUNDS LEFT");
         }
 
-        private void RefreshConditionHud()
+        private void RefreshConditionHud(bool playerPhase)
         {
+            // Single-contact turns are committed together. The player's reveal uses
+            // the combat snapshot that precedes the enemy's response.
+            if (playerPhase && _battle != null)
+            {
+                var player = _battle.StatusAfterPlayerAction(false);
+                var enemy = _battle.StatusAfterPlayerAction(true);
+                SetCondition(_playerCondition, _battle.PlayerHpAfterPlayerAction > 0 ? player.Condition : ElementalCondition.None,
+                    player.ConditionTurns, player.ConditionHits);
+                SetCondition(_enemyCondition, _battle.EnemyHpAfterPlayerAction > 0 ? enemy.Condition : ElementalCondition.None,
+                    enemy.ConditionTurns, enemy.ConditionHits);
+                return;
+            }
             bool visible = _battle != null && !_battle.IsOver;
             SetCondition(_playerCondition, visible ? _battle.PlayerCondition : ElementalCondition.None,
                 visible ? _battle.PlayerConditionTurns : 0, visible ? _battle.PlayerConditionHits : 0);

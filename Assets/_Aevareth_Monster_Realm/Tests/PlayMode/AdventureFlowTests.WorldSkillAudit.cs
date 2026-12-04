@@ -238,6 +238,13 @@ namespace Aevareth.Tests.PlayMode
             var expected = HitTimingPreview(battle);
             Assert.That(expected.TryUseSkill(slot), Is.True);
             Assert.That(expected.LastEnemySkill, Is.SameAs(skill));
+            Text playerCondition = null;
+            if (id == "glass-shatter-bloom")
+            {
+                playerCondition = NativeField<Text>(screen, "_playerCondition");
+                Assert.That(playerCondition, Is.Not.Null, "The authored battle scene binds the player condition label.");
+                Assert.That(expected.PlayerCondition, Is.EqualTo(ElementalCondition.Mark), "This fixture must resolve an actual Mark.");
+            }
             var camera = player.GetComponentInParent<Canvas>().rootCanvas.worldCamera;
             var canvas = player.GetComponentInParent<Canvas>().rootCanvas;
             var scaler = canvas.GetComponent<CanvasScaler>();
@@ -267,11 +274,22 @@ namespace Aevareth.Tests.PlayMode
                 while (player.IsPlaying && generation == NativeField<int>(player, "_generation") && Time.realtimeSinceStartup < deadline)
                 {
                     contacted |= player.HasImpacted;
+                    if (playerCondition != null && !player.HasImpacted)
+                        Assert.That(playerCondition.isActiveAndEnabled && playerCondition.text.Length > 0, Is.False,
+                            "The enemy's condition label must wait for the resolved contact.");
                     if (phase < marks.Length && player.NormalizedTime >= marks[phase])
                     {
                         string name = names[phase++];
                         if (name == "arrival") Assert.That(player.HasImpacted, Is.False, id + " arrival must precede contact");
-                        if (name == "contact") Assert.That(player.HasImpacted, Is.True, id + " contact must have happened");
+                        if (name == "contact")
+                        {
+                            Assert.That(player.HasImpacted, Is.True, id + " contact must have happened");
+                            if (playerCondition != null)
+                            {
+                                Assert.That(playerCondition.isActiveAndEnabled, Is.True, "The resolved Mark must be visible on the player.");
+                                Assert.That(playerCondition.text, Does.StartWith("MARK · "));
+                            }
+                        }
                         phases.Add(string.Join("\t", name, player.NormalizedTime.ToString("0.0000", CultureInfo.InvariantCulture), player.HasImpacted));
                         float readbackStarted = Time.realtimeSinceStartup;
                         captures.Add((name, CaptureBattleParticles(camera, texture, image)));
