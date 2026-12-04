@@ -86,6 +86,10 @@ including both battle depths, canonical forms, painted contacts and strike
 clearance. The saved-scene preview produced 50 images across ten arenas with
 standard, tall and compact portrait frames. Receipts and renders are under
 `Logs/SkillSystem20261204/stage-extent-edit-final.xml` and `stage-extent-previews/`.
+Four graphics-enabled PlayMode checks then passed at the saved size. They
+covered Ferric Salvo from both battle sides and shared reduced-motion and
+reduced-flash behavior. See `stage-extent-play.xml` and
+`ferric-live-final-extent/` in the same log directory.
 
 The 2026-11-30 size increase passed 59 focused EditMode checks across the
 roster, seven viewport/safe-area cases, painted contacts, shared depth,
