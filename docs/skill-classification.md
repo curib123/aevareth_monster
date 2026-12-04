@@ -17,7 +17,7 @@ An authored stat modifier package takes precedence over the legacy status magnit
 
 ## Saved delivery review
 
-The review at `9c9a531895d7670f17825e1b87f8fae60d3c0528` matched each of the 138 playable IDs to its saved `SkillAuthoredSequence`. The scores account for 34 Direct, 48 Ranged, 18 Debuff, 19 Buff and 19 Shield moves. For opponent casts, the review used release and contact track names and anchors, the authored trajectories and the retained [battle-camera observations](skill-animation-visual-audit.md) where available. The seven classifications below changed. Projectile falls and contact spreads that are secondary to a travelling projectile retain Projectile.
+The review at `9c9a531895d7670f17825e1b87f8fae60d3c0528` matched each of the 138 playable IDs to its saved `SkillAuthoredSequence`. The scores account for 34 Direct, 48 Ranged, 18 Debuff, 19 Buff and 19 Shield moves. For opponent casts, the review used release and contact track names and anchors, the authored trajectories and the retained [battle-camera observations](skill-animation-visual-audit.md) where available. The table records seven reviewed deliveries, including Hollow Curse's later correction after inspecting its target track. Projectile falls and contact spreads that are secondary to a travelling projectile retain Projectile.
 
 | Skill | Delivery | Saved motion |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ The review at `9c9a531895d7670f17825e1b87f8fae60d3c0528` matched each of the 138
 | Sunpierce Ray | ContinuousBeam | Lenses collapse into a single narrow ray spanning the gap. |
 | Toxic Spore Rain | FallingStrike | Rising spores gather overhead and fall onto the opponent across three contacts. |
 | Waterlogged Drag | FallingStrike | The water sheet pours down onto the target, where Soaked can resolve. |
-| Hollow Curse | Projectile | A traveling seal rolls from the caster and tightens around the target. |
+| Hollow Curse | EnemyActivation | The caster's charge develops into a ring at the target's hit socket, where it compresses into native contact. [Hollow Curse formation](hollow-curse-presentation.md) |
 
 `SkillDelivery` still describes the existing area and multi-hit contact contracts. A single-target area keeps one resolved hit. A falling strike can have one contact or several. An anchored target activation can carry a status and, where the existing definition supports it, a hit. `SkillKind`, `SkillType` and the saved role keep their existing numeric compatibility.
 

@@ -88,7 +88,7 @@ namespace Aevareth.Tests.EditMode
         [TestCase("light-sunpierce-ray", SkillDeliveryMethod.ContinuousBeam, 1)]
         [TestCase("poison-toxic-spore-rain", SkillDeliveryMethod.FallingStrike, 3)]
         [TestCase("water-waterlogged-drag", SkillDeliveryMethod.FallingStrike, 1)]
-        [TestCase("dark-hollow-curse", SkillDeliveryMethod.Projectile, 0)]
+        [TestCase("dark-hollow-curse", SkillDeliveryMethod.EnemyActivation, 0)]
         public void ReviewedDeliveryDescribesTheCutWithoutChangingTargetOrHitCount(string id,
             SkillDeliveryMethod delivery, int hits)
         {

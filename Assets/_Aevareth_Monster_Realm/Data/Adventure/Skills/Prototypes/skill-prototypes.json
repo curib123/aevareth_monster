@@ -2875,7 +2875,7 @@
   },
   {
    "id": "proto-dark-hollow-curse",
-   "deliveryMethod": "Projectile",
+   "deliveryMethod": "EnemyActivation",
    "name": "Hollow Curse",
    "element": "Dark",
    "category": "Debuff",

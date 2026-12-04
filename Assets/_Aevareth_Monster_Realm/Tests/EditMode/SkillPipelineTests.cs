@@ -239,7 +239,7 @@ namespace Aevareth.Tests.EditMode
             var ring = score.Sprites.Single(track => track.Anchor == SkillAuthoredSequence.Anchor.Target);
             Assert.That(score.Sprites.Any(track => track.Anchor == SkillAuthoredSequence.Anchor.Projectile), Is.False);
             Assert.That((ring.Start, ring.End), Is.EqualTo((presentation.ReleaseTime, presentation.ContactTime)));
-            Assert.That(ring.Offset.x + ring.Travel.x, Is.Zero);
+            Assert.That((ring.Offset.x, ring.Travel.x), Is.EqualTo((0f, 0f)));
             Assert.That(ring.Scale.Evaluate(0), Is.LessThan(.6f));
             Assert.That(ring.Scale.Evaluate(.6f), Is.EqualTo(1f).Within(.001f));
             Assert.That(ring.Scale.Evaluate(1), Is.LessThan(.75f));

@@ -1,0 +1,13 @@
+# Hollow Curse formation
+
+`dark-hollow-curse` is a Dark Debuff with four uses. It attempts to apply Curse to the active opponent without dealing damage. The nominal 95% application chance is reduced by elemental resistance. An intact shield blocks the cast. A successful Curse lasts three incoming attacks and halves skill and passive healing while active.
+
+The saved cast had two illustrated tracks. The first gathers at the caster, and the second is centered on the opponent's hit socket throughout release. It moves only 18 reference units down toward that socket. The earlier classification called the target track a projectile. Its saved recipient and movement fit `EnemyActivation` with `SkillKind.Debuff`.
+
+The historical camera strip at `Logs/SkillWorldQA/review/targets/dark-hollow-curse.jpg` shows the crescent at the opponent through `.5797` and its sudden cutoff at `.6000`, when the resisted result appears. The old opacity curve ended at 85%. The same four ring frames now grow from half size at release, reach their full size mid-formation, then compress and fade before the contact marker. Native contact particles take over at the existing marker and retain their distinct blocked branch. The existing status appears only when the combat resolver applies Curse.
+
+The saved cast retains its 1.9-second duration, release marker `.30`, contact `.60`, recovery `.82`, charge and recovery tracks, and all original sound bindings. The target track keeps its existing socket, rotation, offset, frames and timings. The formation uses the same target socket for either casting direction.
+
+Run **Tools › Aevareth › Skills › Refine Hollow Curse Formation** in a scoped batch Editor to reapply the two saved curves. `HollowCurseGathersAtTheOpponentAndDissipatesIntoNativeContact` checks the saved release and native impact bindings. The 360 × 640 saved-prefab previews show the violet formation over the intended monster from either side. The local captures are under `Logs/SkillSystem20261204/formations-previews`. Live battle cases check the application and play the original cues through the battle mixer. [Production verification workflow](skill-production-pipeline.md)
+
+Native EditMode passed the saved curve and zero-hit delivery checks. The live Umbral Hollow camera captured the violet ring at the intended opponent in both directions. The player cast was resisted and the enemy cast applied Curse. The original charge, release, contact and recovery cues were observed in the player cast. The test receipt is `Logs/SkillSystem20261204/formations-play.xml`, with images and mixer output in `Logs/SkillSystem20261204/formations-live/`.

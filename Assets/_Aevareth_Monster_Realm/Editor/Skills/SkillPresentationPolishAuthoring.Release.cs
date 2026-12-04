@@ -14,12 +14,34 @@ namespace Aevareth.Editor
     {
         public const string ElementalContactLabel = "aevareth-elemental-contact";
         private const string StagedContactLabel = "aevareth-staged-contact";
+        private const string HollowCurseId = "dark-hollow-curse";
+        private const string HollowCurseFormationTrack = "Curse ring travels";
 
         [MenuItem("Tools/Aevareth/Skills/Refine Catalog Releases and Elemental Contacts")]
         public static void RefineCatalog() => ApplyCatalogRefinement(false);
 
         [MenuItem("Tools/Aevareth/Skills/Recompose Elemental Contact Silhouettes")]
         public static void RecomposeContactOptics() => ApplyCatalogRefinement(true);
+
+        [MenuItem("Tools/Aevareth/Skills/Refine Hollow Curse Formation")]
+        public static void RefineHollowCurseFormation()
+        {
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            string path = PrefabPath(HollowCurseId);
+            var root = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var view = root.GetComponent<BattleSkillPresentation>();
+                var ring = view.AuthoredSequence.Sprites.Single(track => track.Image != null && track.Image.name == HollowCurseFormationTrack);
+                if (ring.Anchor != SkillAuthoredSequence.Anchor.Target || ring.Start != view.ReleaseTime || ring.End != view.ContactTime)
+                    throw new InvalidOperationException("Hollow Curse has no matching target-centered release track.");
+                if (ScoreHollowCurseFormation(ring) && PrefabUtility.SaveAsPrefabAsset(root, path) == null)
+                    throw new InvalidOperationException("Could not save the Hollow Curse formation.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+        }
 
         internal static void MarkRefinedContact(GameObject prefab)
         {
@@ -200,7 +222,7 @@ namespace Aevareth.Editor
             var score = view.AuthoredSequence;
             SetFlight(score, skill.Id);
             if (skill.Kind == SkillKind.Direct) score.CasterAnimatesAfterContact = true;
-            if (spec != null && spec.motion != "falling")
+            if (spec != null && spec.motion is not ("falling" or "ground-crown" or "mirror-bloom"))
             {
                 float release = view.ReleaseTime, contact = view.ContactTime;
                 var flight = score.Sprites.First(t => t.Image != null && t.Image.name == spec.tracks[1]);
@@ -216,6 +238,7 @@ namespace Aevareth.Editor
                     flight.Offset.y = landingOffset - lift;
                     flight.Travel.y = lift;
                 }
+                if (skill.Id == HollowCurseId) ScoreHollowCurseFormation(flight);
                 if (skill.Id == "grass-leafsplit-volley")
                 {
                     var leaves = score.Sprites.Where(t => t.Anchor == SkillAuthoredSequence.Anchor.Projectile).ToArray();
@@ -240,6 +263,16 @@ namespace Aevareth.Editor
                 score.CasterAdvance = Curve(0, 0, view.ReleaseTime, 0, .43f, .40f, c, .9f, .64f, .94f, .73f, .65f, .89f, 0, 1, 0);
                 score.CasterLift = Curve(0, 0, view.ReleaseTime, 0, .40f, 62, c, 0, .67f, 2, .75f, 24, .89f, 0, 1, 0);
             }
+        }
+
+        private static bool ScoreHollowCurseFormation(SkillAuthoredSequence.SpriteTrack ring)
+        {
+            var scale = Curve(0, .5f, .6f, 1f, 1f, .67f);
+            var opacity = Curve(0, 0, .24f, .66f, .65f, .84f, .87f, .65f, 1f, .05f);
+            if (ring.Scale.keys.SequenceEqual(scale.keys) && ring.Opacity.keys.SequenceEqual(opacity.keys)) return false;
+            ring.Scale = scale;
+            ring.Opacity = opacity;
+            return true;
         }
 
         private static (float tilt, float stretch, float lift) ReleaseGesture(BattleSkill skill, PipelineSkillProduction.Spec spec)
