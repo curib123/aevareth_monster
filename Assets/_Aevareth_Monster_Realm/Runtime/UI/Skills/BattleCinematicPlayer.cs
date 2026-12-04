@@ -13,10 +13,14 @@ namespace Aevareth.UI
         public readonly struct ImpactResult
         {
             public readonly bool Accepted, Critical, Combo, DebuffBlocked;
-            public readonly int Damage;
+            public readonly int Damage, Healing;
             public readonly bool? DebuffApplied;
-            public ImpactResult(bool accepted, int damage, bool critical, bool combo = false, bool debuffBlocked = false, bool? debuffApplied = null)
-            { Accepted = accepted; Damage = damage; Critical = critical; Combo = combo; DebuffBlocked = debuffBlocked; DebuffApplied = debuffApplied; }
+            public ImpactResult(bool accepted, int damage, bool critical, bool combo = false, bool debuffBlocked = false,
+                bool? debuffApplied = null, int healing = 0)
+            {
+                Accepted = accepted; Damage = damage; Critical = critical; Combo = combo;
+                DebuffBlocked = debuffBlocked; DebuffApplied = debuffApplied; Healing = healing;
+            }
         }
         private static string MutedPreference => AevarethUiPreferences.MutedKey;
         private static string MotionPreference => AevarethUiPreferences.ReducedMotionKey;
@@ -109,7 +113,8 @@ namespace Aevareth.UI
         public IEnumerator PlaySkill(BattleSkill skill, Image caster, Image target,
             BattleStageLayout layout, bool enemyCaster, int damage, bool critical,
             System.Func<ImpactResult> resolveAtImpact = null, bool combo = false,
-            System.Func<int, ImpactResult> resolveNextStrike = null, bool debuffBlocked = false, bool? debuffApplied = null)
+            System.Func<int, ImpactResult> resolveNextStrike = null, bool debuffBlocked = false, bool? debuffApplied = null,
+            int healing = 0)
         {
             ResetPresentation();
             if (!isActiveAndEnabled || skill == null || caster == null || target == null ||
@@ -227,6 +232,7 @@ namespace Aevareth.UI
                             ImpactResult result = resolveAtImpact();
                             if (!result.Accepted || generation != _generation || !isActiveAndEnabled) yield break;
                             damage = result.Damage;
+                            healing = result.Healing;
                             critical = result.Critical;
                             combo = result.Combo;
                             debuffApplied = result.DebuffApplied;
@@ -244,7 +250,7 @@ namespace Aevareth.UI
                         PlayCue(impactCue, skill, blocked ? 3 : 2, critical);
                         // A damaging hit briefly ducks the battle music under its impact cue.
                         if (attacking && !blocked && !_muted) AevarethAudioDirector.DuckForImpact(critical ? .45f : .55f);
-                        ShowFeedback(skill, self ? caster : target, layout, damage, critical, blocked, debuffApplied);
+                        ShowFeedback(skill, self ? caster : target, layout, damage, critical, blocked, debuffApplied, healing);
                         // A blocking save must not prepay the impact accent or the next strike.
                         if (resolveAtImpact != null) sampledAt = Time.realtimeSinceStartupAsDouble;
                     }
@@ -636,11 +642,15 @@ namespace Aevareth.UI
             rect.SetAsLastSibling();
         }
 
-        private static string ImpactFeedback(BattleSkill skill, int damage, bool critical, bool blocked, bool? debuffApplied)
+        private static string ImpactFeedback(BattleSkill skill, int damage, bool critical, bool blocked, bool? debuffApplied, int healing)
         {
             if (blocked) return "BLOCK";
             if (skill.Kind == SkillKind.Shield) return "SHIELD";
-            if (skill.Kind == SkillKind.Buff) return skill.Status == StatusKind.None ? string.Empty : skill.Status.ToString().ToUpperInvariant();
+            if (skill.Kind == SkillKind.Buff)
+            {
+                if (skill.Status != StatusKind.None) return skill.Status.ToString().ToUpperInvariant();
+                return healing > 0 ? $"+{healing} HP" : string.Empty;
+            }
             if (skill.Kind != SkillKind.Debuff && !debuffApplied.HasValue)
                 return (critical ? "CRITICAL\n−" : "−") + Mathf.Max(0, damage);
 
@@ -658,12 +668,13 @@ namespace Aevareth.UI
         }
 
         private void ShowFeedback(BattleSkill skill, Image receiver, BattleStageLayout layout,
-            int damage, bool critical, bool blocked, bool? debuffApplied)
+            int damage, bool critical, bool blocked, bool? debuffApplied, int healing = 0)
         {
             if (_feedback == null) return;
-            _feedback.text = ImpactFeedback(skill, damage, critical, blocked, debuffApplied);
+            _feedback.text = ImpactFeedback(skill, damage, critical, blocked, debuffApplied, healing);
             if (_feedback.text.Length == 0) { _feedback.gameObject.SetActive(false); return; }
-            Color elementTint = BattleSkillGraphic.ElementColor(skill.Element);
+            bool healed = !blocked && skill.Kind == SkillKind.Buff && skill.Status == StatusKind.None && healing > 0;
+            Color elementTint = healed ? new Color(.76f, 1f, .70f) : BattleSkillGraphic.ElementColor(skill.Element);
             if (skill.Kind == SkillKind.Debuff && skill.Element == MapElement.Dark)
                 elementTint = Color.Lerp(elementTint, Color.white, .72f);
             _feedback.color = blocked ? new Color(0.67f, 0.91f, 1f) : critical ? new Color(1f, 0.87f, 0.39f) : elementTint;

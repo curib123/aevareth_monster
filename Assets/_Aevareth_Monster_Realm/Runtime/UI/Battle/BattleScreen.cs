@@ -420,7 +420,7 @@ namespace Aevareth.UI
                 if (accepted && _battle.IsOver) ResolveResult();
                 if (accepted && _skillPanel != null) _skillPanel.Refresh();
                 return new BattleCinematicPlayer.ImpactResult(accepted, _battle.LastPlayerDamage, _battle.LastPlayerCritical,
-                    _battle.LastPlayerCombo, _battle.LastPlayerDebuffBlocked, _battle.LastPlayerDebuffApplied);
+                    _battle.LastPlayerCombo, _battle.LastPlayerDebuffBlocked, _battle.LastPlayerDebuffApplied, _battle.LastPlayerHealing);
             }, resolveNextStrike: index => PublishCinematicHit(false, index));
             float feedbackStart = -1;
             try
@@ -463,7 +463,8 @@ namespace Aevareth.UI
             return new BattleCinematicPlayer.ImpactResult(true, _battle.PublishedHitDamage,
                 _battle.PublishedHitCritical, _battle.PublishedHitCombo,
                 enemy ? _battle.LastEnemyDebuffBlocked : _battle.LastPlayerDebuffBlocked,
-                enemy ? _battle.LastEnemyDebuffApplied : _battle.LastPlayerDebuffApplied);
+                enemy ? _battle.LastEnemyDebuffApplied : _battle.LastPlayerDebuffApplied,
+                enemy ? _battle.LastEnemyHealing : _battle.LastPlayerHealing);
         }
 
         private void OnApplicationPause(bool paused)
@@ -578,7 +579,8 @@ namespace Aevareth.UI
                     combo: enemyCaster ? _battle.LastEnemyCombo : _battle.LastPlayerCombo,
                     resolveNextStrike: presentingHits ? index => PublishCinematicHit(enemyCaster, index) : (Func<int, BattleCinematicPlayer.ImpactResult>)null,
                     debuffBlocked: enemyCaster ? _battle.LastEnemyDebuffBlocked : _battle.LastPlayerDebuffBlocked,
-                    debuffApplied: enemyCaster ? _battle.LastEnemyDebuffApplied : _battle.LastPlayerDebuffApplied);
+                    debuffApplied: enemyCaster ? _battle.LastEnemyDebuffApplied : _battle.LastPlayerDebuffApplied,
+                    healing: enemyCaster ? _battle.LastEnemyHealing : _battle.LastPlayerHealing);
                 try
                 {
                     while (cast.MoveNext())

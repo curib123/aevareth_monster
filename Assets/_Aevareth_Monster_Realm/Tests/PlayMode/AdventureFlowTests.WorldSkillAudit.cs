@@ -47,6 +47,8 @@ namespace Aevareth.Tests.PlayMode
             yield return OpenAuthoredSkillBattle(caster.Id, id, level, auditArena: map, auditOpponent: opponent);
             var screen = CurrentBattleScreen();
             var battle = screen.State;
+            bool healingCast = PrepareWorldHealingCapture(id, screen, false);
+            int originalCasterHp = battle.PlayerHp;
             var player = SceneComponent<BattleCinematicPlayer>();
             var canvas = player.GetComponentInParent<Canvas>().rootCanvas;
             var camera = canvas.worldCamera;
@@ -93,6 +95,7 @@ namespace Aevareth.Tests.PlayMode
                 int originalUses = battle.GetSkillUses(slot), originalHp = battle.EnemyHp;
                 var expected = HitTimingPreview(battle);
                 Assert.That(expected.TryUseSkill(slot), Is.True);
+                if (healingCast) Assert.That(expected.LastPlayerHealing, Is.Positive);
                 Vector3 sourceHome = actor.rectTransform.localPosition, targetHome = receiver.rectTransform.localPosition;
                 string F(float v) => v.ToString("0.0000", CultureInfo.InvariantCulture);
                 var arena = NativeField<RectTransform>(player, "_arena");
@@ -128,12 +131,19 @@ namespace Aevareth.Tests.PlayMode
                 float start = Time.realtimeSinceStartup;
                 int lastSample = -1, lastHits = -1;
                 bool impacted = false, spentEarly = false;
+                bool healingLabelObserved = false;
                 while (player.IsPlaying && NativeField<int>(player, "_generation") == castGeneration && Time.realtimeSinceStartup < deadline)
                 {
                     float time = player.NormalizedTime;
                     foreach (var voice in voices) if (voice.clip != null) observed.Add(voice.clip);
-                    if (!player.HasImpacted && (battle.GetSkillUses(slot) != originalUses || battle.EnemyHp != originalHp))
+                    if (!player.HasImpacted && (battle.GetSkillUses(slot) != originalUses || battle.EnemyHp != originalHp ||
+                        healingCast && battle.PlayerHp != originalCasterHp))
                         spentEarly = true;
+                    if (id == "metal-alloy-reforge" && player.HasImpacted && !healingLabelObserved)
+                    {
+                        AssertRecoveryFeedback(player, expected.LastPlayerHealing);
+                        healingLabelObserved = true;
+                    }
                     int tick = Mathf.FloorToInt(time * prefab.Duration * 20);
                     if (tick != lastSample || impacted != player.HasImpacted || lastHits != battle.LastPlayerHits)
                     {
@@ -187,6 +197,8 @@ namespace Aevareth.Tests.PlayMode
                 yield return WaitForBattleAction();
                 Assert.That(battle.GetSkillUses(slot), Is.EqualTo(expected.GetSkillUses(slot)));
                 Assert.That(battle.EnemyHpAfterPlayerAction, Is.EqualTo(expected.EnemyHpAfterPlayerAction));
+                if (healingCast) Assert.That(battle.LastPlayerHealing, Is.EqualTo(expected.LastPlayerHealing));
+                if (id == "metal-alloy-reforge") Assert.That(healingLabelObserved, Is.True);
                 TestContext.WriteLine($"WORLD_SKILL_TURN {map.Id}/{id} frames={frames.Count-1} clips={observed.Count} hits={lastHits}");
             }
             finally
@@ -211,6 +223,27 @@ namespace Aevareth.Tests.PlayMode
                 .ThenBy(m => m.Id, StringComparer.Ordinal).First();
         }
 
+        private static bool PrepareWorldHealingCapture(string id, BattleScreen screen, bool enemyCaster)
+        {
+            if (id is not ("metal-alloy-reforge" or "dragonic-wyrmcoil-judgment")) return false;
+            var battle = screen.State;
+            var caster = NativeField<object>(battle, enemyCaster ? "_enemy" : "_player");
+            int maximum = enemyCaster ? battle.EnemyMaxHp : battle.PlayerMaxHp;
+            caster.GetType().GetField("Hp", HitTimingMembers).SetValue(caster, maximum * 3 / 5);
+            typeof(BattleScreen).GetMethod("SetDisplayedHp", HitTimingMembers)
+                .Invoke(screen, new object[] { battle.PlayerHp, battle.EnemyHp });
+            return true;
+        }
+
+        private static void AssertRecoveryFeedback(BattleCinematicPlayer player, int healing)
+        {
+            var label = NativeField<Text>(player, "_feedback");
+            Assert.That(label.isActiveAndEnabled, Is.True);
+            Assert.That(label.text, Is.EqualTo($"+{healing} HP"));
+            Assert.That(label.color.g, Is.GreaterThan(.95f));
+            Assert.That(label.color.g, Is.GreaterThan(Mathf.Max(label.color.r, label.color.b)));
+        }
+
         [UnityTest]
         public IEnumerator WorldSkillEnemyTurnPlaysFromTheFarPlane([ValueSource(nameof(AuditSkillIds))] string id)
         {
@@ -228,6 +261,7 @@ namespace Aevareth.Tests.PlayMode
             yield return OpenAuthoredSkillBattle(lead.Id, openingMove.Id, 100, auditArena: map, auditOpponent: enemy, auditOpponentLevel: enemyLevel);
             var screen = CurrentBattleScreen();
             var battle = screen.State;
+            bool healingCast = PrepareWorldHealingCapture(id, screen, true);
             typeof(BattleState).GetField("_enemySkills", HitTimingMembers).SetValue(battle, new[] { skill });
             typeof(BattleState).GetField("_enemyUses", HitTimingMembers).SetValue(battle, new Dictionary<string,int> { { id, skill.MaxUses } });
             typeof(BattleState).GetProperty("EnemyIntentSkill", HitTimingMembers).SetValue(battle, skill);
@@ -239,6 +273,7 @@ namespace Aevareth.Tests.PlayMode
             var expected = HitTimingPreview(battle);
             Assert.That(expected.TryUseSkill(slot), Is.True);
             Assert.That(expected.LastEnemySkill, Is.SameAs(skill));
+            if (healingCast) Assert.That(expected.LastEnemyHealing, Is.Positive);
             if (verifyShieldBreak)
             {
                 Assert.That(expected.StatusAfterPlayerAction(false).Shield, Is.Positive);
@@ -303,6 +338,8 @@ namespace Aevareth.Tests.PlayMode
                         if (name == "contact")
                         {
                             Assert.That(player.HasImpacted, Is.True, id + " contact must have happened");
+                            if (id == "metal-alloy-reforge")
+                                AssertRecoveryFeedback(player, expected.LastEnemyHealing);
                             if (shieldEnergy != null)
                             {
                                 Assert.That(status.Find(false, StatusKind.None), Is.Null, "The broken shield leaves the HUD at contact.");
@@ -335,6 +372,7 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(contacted, Is.True);
                 Assert.That(battle.LastEnemySkill, Is.SameAs(skill));
                 Assert.That(battle.LastEnemyDamage, Is.EqualTo(expected.LastEnemyDamage));
+                if (healingCast) Assert.That(battle.LastEnemyHealing, Is.EqualTo(expected.LastEnemyHealing));
                 Assert.That(Vector3.Distance(caster.rectTransform.localPosition,home), Is.LessThan(1f));
                 Assert.That(Vector3.Distance(target.rectTransform.localPosition,otherHome), Is.LessThan(1f));
             }

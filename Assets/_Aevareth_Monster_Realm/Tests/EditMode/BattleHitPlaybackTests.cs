@@ -66,7 +66,7 @@ namespace Aevareth.Tests.EditMode
             bool sawApplied = false, sawResisted = false;
             var feedback = typeof(BattleCinematicPlayer).GetMethod("ImpactFeedback", BindingFlags.NonPublic | BindingFlags.Static);
             string Text(int damage, bool blocked, bool? applied) =>
-                (string)feedback.Invoke(null, new object[] { skill, damage, false, blocked, applied });
+                (string)feedback.Invoke(null, new object[] { skill, damage, false, blocked, applied, 0 });
             Assert.That(Text(0, true, null), Is.EqualTo("BLOCK"));
             Assert.That(Text(0, false, null), Is.Empty);
             Assert.That(Text(7, false, null), Is.EqualTo("−7"));
@@ -116,10 +116,19 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(battle.EnemyCondition, Is.EqualTo(hit == 2 ? condition : ElementalCondition.None));
             }
             var feedback = typeof(BattleCinematicPlayer).GetMethod("ImpactFeedback", BindingFlags.NonPublic | BindingFlags.Static);
-            var label = feedback.Invoke(null, new object[] { skill, 17, true, false, battle.LastPlayerDebuffApplied });
+            var label = feedback.Invoke(null, new object[] { skill, 17, true, false, battle.LastPlayerDebuffApplied, 0 });
             Assert.That(label, Is.EqualTo(condition.ToString().ToUpperInvariant() + "\nCRIT −17"));
             Call(battle, "CompleteHitPlayback");
             Assert.That(Snapshot(battle), Is.EqualTo(Snapshot(preview)));
+        }
+
+        [TestCase(0, "")]
+        [TestCase(16, "+16 HP")]
+        public void PureRecoveryFeedbackShowsOnlyHpActuallyRecovered(int healing, string label)
+        {
+            var skill = BattleSkillPipeline.Find("metal-alloy-reforge");
+            var feedback = typeof(BattleCinematicPlayer).GetMethod("ImpactFeedback", BindingFlags.NonPublic | BindingFlags.Static);
+            Assert.That(feedback.Invoke(null, new object[] { skill, 0, false, false, null, healing }), Is.EqualTo(label));
         }
 
         private BattleState PartyBattle()
