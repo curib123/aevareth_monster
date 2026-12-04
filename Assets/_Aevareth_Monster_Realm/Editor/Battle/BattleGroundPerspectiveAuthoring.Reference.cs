@@ -15,24 +15,26 @@ namespace Aevareth.Editor
 {
     public static partial class BattleGroundPerspectiveAuthoring
     {
-        private const float FinalFormHeightScale = 1.2f;
+        private const float FinalFormDisplayScale = .92f;
+        private const float FinalFormHeightScale = 1f;
 
         [MenuItem("Tools/Aevareth/Battle/Author Final Form Height")]
         public static void AuthorFinalFormHeight()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
-                throw new InvalidOperationException("Author final form height in a scoped batch Editor.");
+                throw new InvalidOperationException("Author final form sizing in a scoped batch Editor.");
             string before = File.ReadAllText(ScenePath);
             var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
             try
             {
                 var stage = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleStageLayout>(true)).Single();
                 var data = new SerializedObject(stage);
+                data.FindProperty("_finalFormDisplayScale").floatValue = FinalFormDisplayScale;
                 data.FindProperty("_finalFormHeightScale").floatValue = FinalFormHeightScale;
-                data.ApplyModifiedPropertiesWithoutUndo();
+                if (!data.ApplyModifiedPropertiesWithoutUndo()) return;
                 EditorSceneManager.MarkSceneDirty(scene);
-                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save final form height.");
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save final form sizing.");
                 MergeLayerBlocks(before, new HashSet<string> { LocalId(stage) }, new HashSet<string>());
             }
             finally { EditorSceneManager.CloseScene(scene, true); }
@@ -106,7 +108,7 @@ namespace Aevareth.Editor
                 data.FindProperty("_referenceStageOneScale").floatValue = .80f;
                 data.FindProperty("_referenceStageTwoScale").floatValue = 1.3f;
                 data.FindProperty("_referenceStageThreeScale").floatValue = 1.5f;
-                data.FindProperty("_finalFormDisplayScale").floatValue = 1.05f;
+                data.FindProperty("_finalFormDisplayScale").floatValue = FinalFormDisplayScale;
                 data.FindProperty("_finalFormHeightScale").floatValue = FinalFormHeightScale;
                 data.FindProperty("_finalFormBodyFraction").floatValue = .68f;
                 data.FindProperty("_finalFormApproachGap").floatValue = 80f;

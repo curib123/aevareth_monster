@@ -8,14 +8,13 @@ form at both contacts and uses a fixed Stage 1 size within each viewport.
 Stage 1 targets 0.80× the unscaled fitted silhouette. The shared viewport
 fit can reduce that target to leave room for Stage 3. Stage 2 uses 1.3×
 the resulting Stage 1 size. The Stage 3 reference slot is 1.5× the Stage 1
-slot. Each final form's painted height fills that reference slot. Painted
-area, body height and attack clearance determine the fitted width.
-The battle scene targets Stage 3 at 105% of the fitted size, with an extra
-20% height target where there is room between the health plates. Side margins
-and direct-attack clearance limit width independently, so a wide body can
-still use the available height. Width magnification is capped at height
-magnification. Both depths use the same fit, anchored at ground contact or
-authored hover. Stage 1 and Stage 2 keep their existing sizes.
+slot. Painted area, body height and attack clearance determine each form's
+initial fit in that slot.
+The battle scene displays Stage 3 at 92% of that reference fit and uses a 1.0×
+height multiplier. The resulting cap on its longest visible axis is about 6%
+above Stage 2. Wide forms fit within that cap through uniform scaling after
+the existing optical fit. Side margins and direct-attack clearance still
+apply at both depths. Stage 1 and Stage 2 use the same reference reserve.
 
 To refresh the measurements after an art edit, run
 `Aevareth.Editor.MonsterStageSizingAuthoring.BakeBattleFinalFormSizes`
@@ -68,7 +67,7 @@ their horizon defaults. The second styles and positions the saved battle HUD.
 - `Aevareth.Editor.BattleGroundPerspectiveAuthoring.AuthorReferenceComposition`
 
 Use `Aevareth.Editor.BattleGroundPerspectiveAuthoring.AuthorFinalFormHeight`
-to apply just the saved Stage 3 height setting.
+to apply the two saved Stage 3 display settings.
 
 For portrait camera evidence, run
 `Aevareth.Editor.BattleGroundPerspectiveAuthoring.CaptureBattleWorlds` with
@@ -81,6 +80,12 @@ active Stage 3 form on both sides in Verdant Reach and four mixed pairs at
 the same camera settings.
 The native layout tests exercise the entire active Stage 1–3 catalog and
 check critical shape and safe-area limits across all worlds.
+
+The December 4 longest-axis adjustment passed all 29 focused EditMode cases,
+including both battle depths, canonical forms, painted contacts and strike
+clearance. The saved-scene preview produced 50 images across ten arenas with
+standard, tall and compact portrait frames. Receipts and renders are under
+`Logs/SkillSystem20261204/stage-extent-edit-final.xml` and `stage-extent-previews/`.
 
 The 2026-11-30 size increase passed 59 focused EditMode checks across the
 roster, seven viewport/safe-area cases, painted contacts, shared depth,

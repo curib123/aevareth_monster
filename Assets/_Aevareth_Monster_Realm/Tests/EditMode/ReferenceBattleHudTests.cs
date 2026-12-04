@@ -74,10 +74,11 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(stageOneScale.floatValue, Is.EqualTo(authoredStageOneScale));
                 Assert.That(stageTwoScale.floatValue, Is.EqualTo(1.3f));
                 Assert.That(stageThreeScale.floatValue, Is.EqualTo(1.5f));
-                const float authoredDisplayScale = .7f * 1.5f;
+                const float authoredDisplayScale = .92f;
                 Assert.That(displayScale.floatValue, Is.EqualTo(authoredDisplayScale));
-                const float authoredHeightScale = 1.2f;
-                Assert.That(heightScale.floatValue, Is.EqualTo(authoredHeightScale));
+                Assert.That(heightScale.floatValue, Is.EqualTo(1f));
+                float stageThreeToStageTwo = stageThreeScale.floatValue * displayScale.floatValue / stageTwoScale.floatValue;
+                Assert.That(stageThreeToStageTwo, Is.InRange(1.05f, 1.08f));
 
                 extent.floatValue = referenceExtent;
                 stageOneScale.floatValue = stageTwoScale.floatValue = stageThreeScale.floatValue = 1f;
@@ -89,11 +90,6 @@ namespace Aevareth.Tests.EditMode
                 stageOneScale.floatValue = authoredStageOneScale;
                 stageTwoScale.floatValue = 1.3f;
                 stageThreeScale.floatValue = 1.5f;
-                heightScale.floatValue = 1f;
-                settings.ApplyModifiedPropertiesWithoutUndo();
-                stage.Configure(map, monster, monster, 100, 100, 3, 3);
-                Rect previousNear = VisibleBounds(stage, content, near), previousFar = VisibleBounds(stage, content, far);
-                heightScale.floatValue = authoredHeightScale;
                 settings.ApplyModifiedPropertiesWithoutUndo();
                 CheckPair(1, 2);
                 CheckPair(3, 1);
@@ -128,12 +124,10 @@ namespace Aevareth.Tests.EditMode
                     Rect painted = VisibleBounds(stage, content, art);
                     if (form == 3)
                     {
-                        Rect previous = art == near ? previousNear : previousFar;
-                        Assert.That(painted.height, Is.InRange(previous.height - .02f, previous.height * authoredHeightScale + .02f));
+                        float stageTwoExtent = baseline * fittedStageOneScale * stageTwoScale.floatValue;
+                        Assert.That(BodyExtent(painted), Is.LessThanOrEqualTo(stageTwoExtent * stageThreeToStageTwo + .02f));
                         if (referenceExtent == 100f)
-                            Assert.That(painted.height / previous.height, Is.EqualTo(authoredHeightScale).Within(.001f));
-                        Assert.That(painted.width / painted.height, Is.LessThanOrEqualTo(previous.width / previous.height + .001f));
-                        Assert.That(painted.yMin, Is.EqualTo(previous.yMin).Within(.02f));
+                            Assert.That(BodyExtent(painted) / stageTwoExtent, Is.EqualTo(stageThreeToStageTwo).Within(.001f));
                     }
                     else
                         Assert.That(BodyExtent(painted) / baseline,
@@ -217,7 +211,7 @@ namespace Aevareth.Tests.EditMode
                 Image far = images.Single(image => image.name == "Enemy Front Art");
                 var sizing = MonsterStageSizing.Load();
                 var finals = new List<(MonsterDefinition monster, Vector2 near, Vector2 far)>();
-                float finalHeightRatio = settings.FindProperty("_referenceStageThreeScale").floatValue *
+                float finalExtentRatio = settings.FindProperty("_referenceStageThreeScale").floatValue *
                     settings.FindProperty("_finalFormDisplayScale").floatValue *
                     settings.FindProperty("_finalFormHeightScale").floatValue;
                 foreach (var monster in families)
@@ -273,11 +267,10 @@ namespace Aevareth.Tests.EditMode
                         bool finalForm = stageIndex == MonsterGrowth.MaxEvolutionStage;
                         if (finalForm)
                         {
-                            float previousHeightRatio = settings.FindProperty("_referenceStageThreeScale").floatValue * .7f;
-                            Assert.That(nearBody.height, Is.InRange(firstNearExtent * previousHeightRatio + .001f,
-                                firstNearExtent * finalHeightRatio + .03f), label + " foreground grows within the Stage 3 target.");
-                            Assert.That(farBody.height, Is.InRange(firstFarExtent * previousHeightRatio + .001f,
-                                firstFarExtent * finalHeightRatio + .03f), label + " background grows within the Stage 3 target.");
+                            Assert.That(nearExtent, Is.InRange(firstNearExtent, firstNearExtent * finalExtentRatio + .03f),
+                                label + " foreground grows within the Stage 3 target.");
+                            Assert.That(farExtent, Is.InRange(firstFarExtent, firstFarExtent * finalExtentRatio + .03f),
+                                label + " background grows within the Stage 3 target.");
                             Assert.That(farBody.width / nearBody.width, Is.EqualTo(stage.DirectStrikeFarScale).Within(.001f), label);
                             finals.Add((monster, nearBody.size, farBody.size));
                         }
@@ -378,8 +371,9 @@ namespace Aevareth.Tests.EditMode
                 var stage = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BattleStageLayout>(true)).Single();
                 PreparePreviewCanvas(stage, 1080f, 1760f);
                 UseFullSizeFinalForms(stage);
-                // A narrow authored lane keeps this fixture exercising cropped tips after the uniform fit limit.
+                // Use the upper authored height allowance to retain a cropped-tip stress case.
                 var settings = new SerializedObject(stage);
+                settings.FindProperty("_finalFormHeightScale").floatValue = 1.35f;
                 settings.FindProperty("_finalFormApproachGap").floatValue = 16f;
                 settings.ApplyModifiedPropertiesWithoutUndo();
                 var content = (RectTransform)stage.transform.Find("Portrait Content");

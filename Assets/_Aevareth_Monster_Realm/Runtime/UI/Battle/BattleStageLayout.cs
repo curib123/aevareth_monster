@@ -62,7 +62,7 @@ namespace Aevareth.UI
         [Tooltip("Stage 3 reference size relative to Stage 1, before accounting for the painted body.")]
         [SerializeField, Min(1f)] private float _referenceStageThreeScale = 1.5f;
         [Tooltip("Uniform scale applied to the fitted Stage 3 fighter about its ground contact.")]
-        [SerializeField, Range(.1f, 1.5f)] private float _finalFormDisplayScale = 1.05f;
+        [SerializeField, Range(.1f, 1.5f)] private float _finalFormDisplayScale = .92f;
         [Tooltip("Additional Stage 3 height when there is room between the health plates.")]
         [SerializeField, Range(1f, 1.35f)] private float _finalFormHeightScale = 1f;
         [Tooltip("Horizontal size target for lighter Stage 3 silhouettes. Painted height fills the fighter slot.")]
@@ -841,6 +841,7 @@ namespace Aevareth.UI
             Vector2 coreX = default;
             if (referenceBand.HasValue && stage == MonsterGrowth.MaxEvolutionStage)
             {
+                Vector2 basePaintedSize = Vector2.Scale(fittedSize, visible.size);
                 float farScale = PerspectiveScaleAt(EnemyGround.y);
                 Vector2 nearSize = art == _enemyArt ? fittedSize / farScale : fittedSize;
                 MonsterStageSizing.BattleFinalFormMeasure measure = default;
@@ -848,6 +849,9 @@ namespace Aevareth.UI
                 finalGain = FinalFormMagnification(nearSize, visible, contact, presentation.HoverHeight,
                     measure, referenceBand.Value, farScale);
                 fittedSize = Vector2.Scale(fittedSize, finalGain) * _finalFormDisplayScale;
+                Vector2 paintedSize = Vector2.Scale(fittedSize, visible.size);
+                float stageExtent = Mathf.Max(basePaintedSize.x, basePaintedSize.y) * _finalFormDisplayScale * _finalFormHeightScale;
+                fittedSize *= Mathf.Min(1f, stageExtent / Mathf.Max(paintedSize.x, paintedSize.y));
                 coreX = measure.OpticalSpan > 0f ? measure.CoreX : new Vector2(visible.xMin, visible.xMax);
             }
             SetDirectBody(art, visible, contact, coreX, finalGain);

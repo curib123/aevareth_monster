@@ -57,7 +57,7 @@ namespace Aevareth.Tests.EditMode
                 var policy = settings.FindProperty("_monsterSizing").objectReferenceValue as MonsterStageSizing;
                 Assert.That(policy, Is.SameAs(MonsterStageSizing.Load()));
                 float stageTwoScale = settings.FindProperty("_referenceStageTwoScale").floatValue;
-                float finalHeightRatio = settings.FindProperty("_referenceStageThreeScale").floatValue *
+                float finalExtentRatio = settings.FindProperty("_referenceStageThreeScale").floatValue *
                     settings.FindProperty("_finalFormDisplayScale").floatValue *
                     settings.FindProperty("_finalFormHeightScale").floatValue;
                 var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset");
@@ -91,11 +91,10 @@ namespace Aevareth.Tests.EditMode
                         }
                         else
                         {
-                            float previousHeightRatio = settings.FindProperty("_referenceStageThreeScale").floatValue * .7f;
-                            Assert.That(nearSize.y, Is.InRange(firstNear * previousHeightRatio + .001f,
-                                firstNear * finalHeightRatio + .03f), monster.Id + " near final form");
-                            Assert.That(farSize.y, Is.InRange(firstFar * previousHeightRatio + .001f,
-                                firstFar * finalHeightRatio + .03f), monster.Id + " far final form");
+                            Assert.That(Mathf.Max(nearSize.x, nearSize.y), Is.InRange(firstNear,
+                                firstNear * finalExtentRatio + .03f), monster.Id + " near final form");
+                            Assert.That(Mathf.Max(farSize.x, farSize.y), Is.InRange(firstFar,
+                                firstFar * finalExtentRatio + .03f), monster.Id + " far final form");
                         }
                         Assert.That(Vector2.Distance(near.rectTransform.anchoredPosition, layout.PlayerGround), Is.LessThan(.001f));
                         Assert.That(Vector2.Distance(far.rectTransform.anchoredPosition, layout.EnemyGround), Is.LessThan(.001f));
