@@ -4,13 +4,13 @@ The published catalog contains 20 Buff skills. One hit-limited Buff is available
 
 The repeated units use each Buff's original status artwork. Restoring Current uses the supplied Water image already bound to its activation. Its separate water ribbon stays active while the Guard is in effect. The unit design is authored in the existing status prefab and reused for each live hit.
 
-Guard consumes its budget on qualifying incoming attacks. Focus and Empower consume theirs on qualifying attacks by the buffed fighter. The row reads the combat state published at the presentation contact. A multi-hit technique consumes a single Buff charge at the attack's final published strike. Replacement, expiry and fighter switches use the existing status controller and the new fighter's confirmed state.
+Guard consumes its budget on qualifying incoming attacks. Focus and Empower consume theirs on qualifying attacks by the buffed fighter. The row reads the combat frame at contact, including the midpoint of a basic strike. A multi-hit technique consumes one Buff charge at the final published strike. A fighter's row clears before switching out and returns from its own status snapshot on redeployment. Checkpoint restoration uses the existing saved support source ID to select the artwork.
 
-The holder follows the bounds of the visible monster sprite. Its units recenter as the count changes, and the consumed unit fades and releases restrained fragments. Reduced motion still shows each charge without floating or drifting. The existing HUD still names the effect. Hit-limited Buffs omit the transient role label at contact so it does not overlap the new row. The two instant recoveries use their existing casting presentations.
+The row fits the bounds of the visible monster sprite and the existing health panels. It pools a mark and two textured fragments per hit. The remaining marks recenter when a charge is spent. Reduced motion keeps the row still, and reduced flash lowers its maximum opacity. The existing HUD still names the effect. Hit-limited Buffs omit the transient role label at contact to keep the row clear. The two instant recoveries use their existing casting presentations.
 
 ## Saved asset verification
 
-The closed Unity Editor authored the 18 templates in the existing skill prefabs. A record-by-record comparison found six additive objects or components per prefab, including a small UI shadow on the unit sprite. The three required connections are the only changes to existing records. The original Water PNG is byte-identical, the activation RawImage still points to its Texture2D, and both orbit layers keep their separately authored ribbon texture. The importer enables its existing full-image sprite slice for the charge unit. [Authoring log](../Logs/SkillSystem20261204/buff-indicators-contrast-author.log)
+The explicit Unity Editor command `Aevareth.Editor.SkillBuffHitIndicatorAuthoring.Author` wrote the 18 templates into the existing skill prefabs. A record-by-record comparison found six additive objects or components per prefab, including a small UI shadow on the unit sprite. The three required connections are the only changes to existing records. The original Water PNG is byte-identical, the activation RawImage still points to its Texture2D, and both orbit layers keep their separately authored ribbon texture. The importer enables its existing full-image sprite slice for the charge unit. [Authoring log](../Logs/SkillSystem20261204/buff-indicators-contrast-author.log)
 
 ## Inventory
 
@@ -36,24 +36,6 @@ The closed Unity Editor authored the 18 templates in the existing skill prefabs.
 | Wood | `wood-sapwood-mend` | Guard | 2 | SapwoodMend/sapwood-mend-atlas.png (sapwood-mend-08 to sapwood-mend-11) | `rune_wood-sapwood-mend` |
 | Glass | `glass-clear-facet` | Focus | 2 | ClearFacet/clear-facet-atlas.png (clear-facet-08 to clear-facet-11) | `rune_glass-clear-facet` |
 | Tech | `tech-clock-sync` | Empower | 3 | ClockSync/clock-sync-atlas.png (clock-sync-08 to clock-sync-11) | `rune_tech-clock-sync` |
-
-## Native verification
-
-The roster run passed 48 PlayMode cases. It covered all 20 Buff casts from both sides, a real qualifying attack for each persistent Buff and side, the two instant recoveries, and event-by-event multi-hit consumption. It also checked same-skill refresh, interruption, switch and return, and replacement by a Shield or Burn. The stage matrix checked 108 combinations across all 18 persistent Buffs, three evolution stages, and both sides with reduced motion and flash. [Roster results](../Logs/SkillSystem20261204/buff-indicators-roster-play.xml) · [Native portrait captures](../Logs/SkillSystem20261204/buff-indicators-roster/)
-
-The existing Water Buff and replacement tests also passed. They check the Water spiral, actual heal and finite hit budget, both depth layers on the enemy, and clean transitions when a Shield or Buff replaces the other. [Neighbor regression results](../Logs/SkillSystem20261204/buff-indicators-final-play.xml)
-
-The final contrast rerun passed 15 PlayMode cases, including eight live roster casts, the complete stage matrix, Water and replacement regressions. The shadow improved the count in the live Ice and Water portraits on both fighter sides. The supplied Water effect remains softer against bright water and blue stone. [Contrast results](../Logs/SkillSystem20261204/buff-indicators-polished-play.xml) · [Contrast portrait captures](../Logs/SkillSystem20261204/buff-indicators-polished/)
-
-## Battle behavior
-
-Guard spends its budget on qualifying incoming attacks. Empower and Focus spend it on qualifying outgoing attacks. The presentation reads the published frame at each contact, including the visible midpoint of a basic attack. An authored multi-hit skill spends one count on its final recorded strike. A support replacement or condition drops the old count when the resolver publishes it.
-
-One shared component pools a mark and two reusable textured fragments per hit. The row fits the monster's painted silhouette against the existing portrait and health-panel bounds. The remaining marks move toward the center after a spend. Reduced motion keeps the layout still, and reduced flash reduces the maximum opacity.
-
-At deployment, the outgoing fighter's row clears before the sprite is replaced. A returning fighter gets its own row from its confirmed status snapshot before the opposing reply. The existing saved support source ID supplies the exact prefab artwork on restoration. Instant recovery still uses its original cast and audio.
-
-The explicit Editor authoring command is `Aevareth.Editor.SkillBuffHitIndicatorAuthoring.Author`. It wrote a reusable inactive Image on each of the 18 persistent Buff status prefabs. The Water importer added a Sprite subasset backed by the same original Texture2D identity. Existing Buff and Shield PNG pixels were preserved. [Authoring log](../Logs/SkillSystem20261204/buff-hit-indicators-author.log)
 
 ## Native verification
 
