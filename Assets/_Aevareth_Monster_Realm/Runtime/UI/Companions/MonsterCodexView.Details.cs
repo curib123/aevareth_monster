@@ -176,6 +176,8 @@ namespace Aevareth.UI
             }
             _detailTitle.text=_entry.DisplayName;
             bool divine=_entry.Monster.Kind==MonsterKind.Divine;
+            bool unseenDivine = divine && !_entry.Discovered;
+            MonsterSilhouetteLayout.SetDivineSilhouette(_monsterArt, unseenDivine);
             string discovery=divine?"Divine":_entry.Discovered?"Discovered":"Undiscovered";
             _detailElement.text=_monsterPresentation!=null
                 ?(_entry.Owned?"Lv. "+_entry.CompanionLevel+" \u00b7 "+Elements.DisplayName(_entry.Monster.Element):_entry.CanInspect?Elements.DisplayName(_entry.Monster.Element)+" \u00b7 "+discovery:discovery)
@@ -199,7 +201,13 @@ namespace Aevareth.UI
                 label.color=_gilded?(i==_form?new Color(.48f,.32f,.10f):new Color(.063f,.173f,.188f)):(i==_form?new Color(.98f,.81f,.4f):new Color(.94f,.9f,.79f));
                 _forms[i].interactable=true;
                 if(i<_monsterFormArt.Length&&_monsterFormArt[i]!=null)
-                {_monsterFormArt[i].sprite=_entry.Forms[i].Front;_monsterFormArt[i].enabled=_monsterFormArt[i].sprite!=null;_monsterFormArt[i].color=_entry.Forms[i].Unlocked?Color.white:Color.black;}
+                {
+                    var art = _monsterFormArt[i];
+                    art.sprite = stageCard.Front;
+                    art.enabled = stageCard.Front != null;
+                    art.color = _entry.Discovered && stageCard.Unlocked ? Color.white : Color.black;
+                    MonsterSilhouetteLayout.SetDivineSilhouette(art, unseenDivine);
+                }
             }
             _backArt.gameObject.SetActive(false);
             if(_overview!=null)_overview.gameObject.SetActive(false);
@@ -259,7 +267,7 @@ namespace Aevareth.UI
             if(!hasBack)_back=false;
             _backArt.gameObject.SetActive(hasBack);
             Art(_monsterArt,_back?form.Back:form.Front,Vector2.zero,Vector2.one);
-            _monsterArt.color=form.Unlocked?Color.white:Color.black;
+            _monsterArt.color=_entry.Discovered&&form.Unlocked?Color.white:Color.black;
             if(_runes!=null)_runes.SetFrame(_entry.Monster.Element,0,true,true);
             if(_backArt!=null)
             {

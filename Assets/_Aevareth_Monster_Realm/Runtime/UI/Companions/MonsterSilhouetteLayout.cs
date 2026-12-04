@@ -6,6 +6,17 @@ namespace Aevareth.UI
     /// <summary>Fits the visible artwork; the padded texture never determines its feet.</summary>
     public static class MonsterSilhouetteLayout
     {
+        private static Material _divineSilhouette;
+
+        internal static void SetDivineSilhouette(Image image, bool visible)
+        {
+            if (image == null) return;
+            if (visible && _divineSilhouette == null) _divineSilhouette = CommerceUiTheme.Load()?.DivineSilhouette;
+            if (_divineSilhouette == null) return;
+            if (visible) image.material = _divineSilhouette;
+            else if (image.material == _divineSilhouette) image.material = null;
+        }
+
         public static void Fit(Image image, Sprite sprite, Rect visible, Vector2 ground, Vector2 maximum,
             MonsterSizeContext context = MonsterSizeContext.Interface) =>
             FitTinted(image,sprite,visible,ground,maximum,Color.white,context);

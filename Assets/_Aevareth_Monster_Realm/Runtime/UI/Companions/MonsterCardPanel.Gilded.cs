@@ -55,7 +55,7 @@ namespace Aevareth.UI
                     MonsterSilhouetteLayout.FitTinted(_portrait,_portrait.sprite,visible,
                         new Vector2(size.x*.5f,size.y*_gridPortraitBottom),
                         new Vector2(size.x*.94f,size.y*(.98f-_gridPortraitBottom)),
-                        _gildedDiscovered?Color.white:Color.black,MonsterSizeContext.Card, maximumStage: 1);
+                        _portraitTint,MonsterSizeContext.Card, maximumStage: 1);
                 }
                 return;
             }
@@ -122,7 +122,7 @@ namespace Aevareth.UI
             }
             MonsterSilhouetteLayout.FitTinted(_portrait, _portrait.sprite, bounds,
                 new Vector2(size.x * (_compactGilded ? .79f : .80f), size.y * (_compactGilded ? _compactPortraitBottom : .055f)),
-                new Vector2(size.x * (_compactGilded ? .37f : .40f), size.y * (_compactGilded ? .94f - _compactPortraitBottom : .88f)), _gildedDiscovered ? Color.white : Color.black, MonsterSizeContext.Card);
+                new Vector2(size.x * (_compactGilded ? .37f : .40f), size.y * (_compactGilded ? .94f - _compactPortraitBottom : .88f)), _portraitTint, MonsterSizeContext.Card);
             // The Home art button deliberately shares this image with the portrait fitter.
             if(_portrait.GetComponent<Button>()!=null)_portrait.raycastTarget=true;
         }

@@ -90,6 +90,27 @@ namespace Aevareth.Editor
             rect.anchorMax = new Vector2(maximum, rect.anchorMax.y);
         }
 
+        [MenuItem("Tools/Aevareth/Monsters/Author Divine Silhouette Material")]
+        public static void AuthorDivineSilhouette()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            const string path = "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/DivineSilhouette.mat";
+            var theme = CommerceUiTheme.Load();
+            var shader = Shader.Find("Aevareth/UI/Divine Silhouette");
+            if (theme == null || shader == null)
+                throw new InvalidOperationException("The shared Codex theme and Divine silhouette shader are required.");
+            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (material == null)
+            {
+                material = new Material(shader);
+                AssetDatabase.CreateAsset(material, path);
+            }
+            if (theme.DivineSilhouette == material) return;
+            theme.DivineSilhouette = material;
+            EditorUtility.SetDirty(theme);
+            AssetDatabase.SaveAssetIfDirty(theme);
+        }
+
         public static void RenderDivinePreview()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();

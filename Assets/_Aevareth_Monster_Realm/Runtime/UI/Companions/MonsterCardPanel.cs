@@ -23,6 +23,7 @@ namespace Aevareth.UI
         private RectTransform _rect;
         private bool _codexLibraryCard;
         private bool _homeCollectionCard;
+        private Color _portraitTint = Color.white;
 
         /// <summary>Opt-in for the classic Codex list, without enlarging unrelated shop or Home cards.</summary>
         public void SetCodexLibraryCard(bool enabled)
@@ -42,7 +43,8 @@ namespace Aevareth.UI
         public Button Button => _button;
         public MapElement Element => _element;
 
-        public void Show(MonsterDefinition monster, int level, bool discovered, bool selected, string condition = null, int stage = 0)
+        public void Show(MonsterDefinition monster, int level, bool discovered, bool selected, string condition = null, int stage = 0,
+            bool silhouette = false)
         {
             bool visible = discovered && monster != null;
             int form = visible ? monster.ResolveCompanionEvolutionStage(Mathf.Max(1, level), stage) : 0;
@@ -61,7 +63,7 @@ namespace Aevareth.UI
             _elementGlyph.color = accent;
             accent.a = visible ? .48f : .16f; _sigilGlyph.color = accent;
             _portrait.sprite = monster != null ? (visible ? monster.GetFrontForStage(form) : monster.Front) : null;
-            _portrait.color = visible ? Color.white : Color.black;
+            _portrait.color = _portraitTint = visible && !silhouette ? Color.white : Color.black;
             _portrait.enabled = _portrait.sprite != null;
             if (_gilded) RefreshGildedVisibility();
             SetSelected(selected && visible);
@@ -100,12 +102,12 @@ namespace Aevareth.UI
                 MonsterSilhouetteLayout.FitTinted(_portrait, _portrait.sprite, visible,
                     new Vector2(size.x * .56f, size.y * ground),
                     new Vector2(size.x * .90f, size.y * (.97f - ground)),
-                    _gildedDiscovered ? Color.white : Color.black, MonsterSizeContext.Card);
+                    _portraitTint, MonsterSizeContext.Card);
             else
                 MonsterSilhouetteLayout.FitTinted(_portrait, _portrait.sprite, visible,
                     new Vector2(size.x * .60f, size.y * ground),
                     new Vector2(size.x * (_homeCollectionCard ? .80f : .73f), size.y * (.97f - ground)),
-                    _gildedDiscovered ? Color.white : Color.black, MonsterSizeContext.Card);
+                    _portraitTint, MonsterSizeContext.Card);
         }
 
         private void FitTypography(Vector2 size)

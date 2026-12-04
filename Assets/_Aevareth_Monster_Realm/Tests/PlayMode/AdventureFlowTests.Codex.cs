@@ -67,10 +67,11 @@ namespace Aevareth.Tests.PlayMode
             VerifyCodexEvolutionPreviews(new[] { "psionhart", "nexusfennec", "mindstone", "prismcrest", "thoughtcoil",
                 "eclipsedrake", "umbrahale", "duskphinx", "novarook", "mooncoil" });
 
-        [UnityTest] public IEnumerator DivineCodexTabShowsEveryFamilyAndThreeVisibleFormsWithoutSaveChanges()
+        [UnityTest] public IEnumerator DivineCodexTabShowsUnseenSilhouettesAndSeenArtWithoutSaveChanges()
         {
             File.WriteAllText(WorldPath,"{\"version\":14,\"activeMonsterId\":\"mosswhisp\","+
-                "\"capturedMonsterIds\":[\"mosswhisp\",\"kodorei\"],\"equippedMonsterIds\":[\"mosswhisp\",\"kodorei\"]}");
+                "\"capturedMonsterIds\":[\"mosswhisp\",\"kodorei\"],\"equippedMonsterIds\":[\"mosswhisp\",\"kodorei\"],"+
+                "\"seenMonsterIds\":[\"divine-aurorhart\"]}");
             yield return LoadScene(HomePath);
             string world=File.ReadAllText(WorldPath),profile=File.ReadAllText(ProfilePath);
             yield return Click(FindButton("MonsterCodexButton"));
@@ -86,9 +87,16 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindText("CodexProgress").text,Does.EndWith("/ 52 discovered"));
             var divine=Resources.FindObjectsOfTypeAll<MonsterDefinition>().Where(monster=>monster.Kind==MonsterKind.Divine).ToArray();
             Assert.That(cards.Select(card=>card.name),Is.EquivalentTo(divine.Select(monster=>"CodexEntry_"+monster.Id)));
-            Assert.That(cards.All(card=>card.Art.color==Color.white),Is.True);
-            var first=divine.Single(monster=>cards[0].name=="CodexEntry_"+monster.Id);
-            yield return Click(cards[0].Button);
+            var seen = cards.Single(card => card.name == "CodexEntry_divine-aurorhart");
+            Assert.That(seen.Art.color, Is.EqualTo(Color.white));
+            var silhouette = CommerceUiTheme.Load().DivineSilhouette;
+            Assert.That(silhouette, Is.Not.Null);
+            Assert.That(seen.Art.material, Is.Not.SameAs(silhouette));
+            Assert.That(cards.Where(card => card != seen).All(card => card.Art.color == Color.black && card.Art.sprite != null), Is.True);
+            Assert.That(cards.Where(card => card != seen).All(card => card.Art.material == silhouette), Is.True);
+            var unseen = cards.First(card => card != seen);
+            var first=divine.Single(monster=>unseen.name=="CodexEntry_"+monster.Id);
+            yield return Click(unseen.Button);
             Assert.That(FindText("CodexDetailTitle").text,Is.EqualTo(first.DisplayName));
             yield return Click(FindButton("Monster Evolution Tab"));
             Assert.That(view.DetailRoot.GetComponentsInChildren<Button>().Count(button=>button.name.StartsWith("CodexForm_",StringComparison.Ordinal)),Is.EqualTo(3));
@@ -97,13 +105,15 @@ namespace Aevareth.Tests.PlayMode
                 yield return ClickCodexForm(stage);
                 var portrait=FindComponent<Image>("CodexMonsterArt");
                 Assert.That(portrait.sprite,Is.SameAs(first.EvolutionFront[stage-1]));
-                Assert.That(portrait.color,Is.EqualTo(Color.white));
+                Assert.That(portrait.color,Is.EqualTo(Color.black));
+                Assert.That(portrait.material, Is.SameAs(silhouette));
                 Assert.That(FindText("CodexDetailTitle").text,Is.EqualTo(first.GetFormName(stage)));
             }
             yield return Click(FindButton("CodexDetailBack"));
             Assert.That(view.ResultCount,Is.EqualTo(52));
             yield return Click(FindButton("All Monster Codex"));
             Assert.That(view.ResultCount,Is.EqualTo(PublicCodexCount));
+            Assert.That(view.LibraryRoot.GetComponentsInChildren<MonsterCodexCard>().All(card => card.Art.material != silhouette), Is.True);
             Assert.That(FindText("CodexProgress").text,Does.Contain("discovered"));
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(world));
             Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));

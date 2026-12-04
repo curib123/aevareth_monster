@@ -5,6 +5,7 @@ namespace Aevareth.UI
     /// <summary>Independent painted layers. No monster, label or control is baked into these surfaces.</summary>
     public sealed class CommerceUiTheme : ScriptableObject
     {
+        public Material DivineSilhouette;
         public Font Heading, Body;
         public Sprite Paper, Border, Primary, Terrace, Coin, Bag, Gear, Circle, Crystal;
         public Sprite[] MonsterSprites = new Sprite[0];

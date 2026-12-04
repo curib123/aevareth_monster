@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06bdd35ac5e943769970ed9b2e05915d, type: 3}
   m_Name: CommerceUiTheme
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.CommerceUiTheme
+  DivineSilhouette: {fileID: 2100000, guid: 1d22e9c5046ac384eb5cd5698707492f, type: 2}
   Heading: {fileID: 12800000, guid: d0b1c84ee61699b40b12679d67f710dd, type: 3}
   Body: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
   Paper: {fileID: 3854786910656487587, guid: 99af400b54b25f24a9ef79f748fbbce7, type: 3}

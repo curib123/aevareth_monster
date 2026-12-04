@@ -36,7 +36,8 @@ namespace Aevareth.UI
                 _panel.SetCodexLibraryCard(true);
                 string sighting = entry.Monster.Kind == MonsterKind.Divine && !entry.Owned
                     ? (entry.Discovered ? "Seen" : "Unseen") : null;
-                _panel.Show(entry.Monster,entry.Owned?entry.CompanionLevel:1,entry.CanInspect,false,sighting,entry.CompanionStage);
+                _panel.Show(entry.Monster,entry.Owned?entry.CompanionLevel:1,entry.CanInspect,false,sighting,entry.CompanionStage,
+                    silhouette: !entry.Discovered);
                 _panel.HideHealth();
             }
             else
@@ -47,10 +48,11 @@ namespace Aevareth.UI
                 if(_art!=null)
                 {
                     _art.sprite=entry.CanInspect?entry.Monster.GetFrontForStage(entry.CompanionStage):entry.Monster.Front;
-                    _art.enabled=_art.sprite!=null;_art.color=entry.CanInspect?Color.white:Color.black;
+                    _art.enabled=_art.sprite!=null;_art.color=entry.Discovered?Color.white:Color.black;
                 }
                 AevarethUiSkin.ApplyCodexState(_button, Elements.AssetKey(entry.Monster.Element), entry.Owned, entry.CanInspect);
             }
+            MonsterSilhouetteLayout.SetDivineSilhouette(Art, entry.Monster.Kind == MonsterKind.Divine && !entry.Discovered);
             _clicked=()=>selected(entry);_button.onClick.AddListener(_clicked);
         }
         /// <summary>Gilded cards mark owned monsters; the owned library shows only ownership-neutral cards, so it passes false.</summary>
@@ -87,6 +89,7 @@ namespace Aevareth.UI
             ClearPartyActions();if(_actions!=null)_actions.gameObject.SetActive(false);
             if(_clicked!=null&&_button!=null)_button.onClick.RemoveListener(_clicked);
             _clicked=null;gameObject.name="CodexPoolSlot_"+poolSlot;
+            MonsterSilhouetteLayout.SetDivineSilhouette(Art, false);
             if(_recovery!=null)_recovery.gameObject.SetActive(false);
             if(_panel!=null){_panel.SetCodexLibraryCard(false);_panel.Show(null,1,false,false);}
             else
