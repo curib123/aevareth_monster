@@ -1,8 +1,8 @@
 # Skill and combat audit
 
-## Playable catalog baseline
+## Playable regular catalog
 
-The catalog at the start of this audit contained 107 regular skills across 13 of the 18 individual elements. The role counts come from the playable `BattleSkills.All` registry. The [per-skill inventory](skill-catalog-inventory.csv) captures the current published rules. Hybrid is a separate matchup category and is outside the 18 individual elements.
+The regular catalog now has 135 playable skills. All 18 individual elements have a Ranged, Direct, Buff, Shield and Debuff choice. The audit began with 107 regular skills across 13 individual elements. Hybrid is a separate matchup category. The table counts the regular entries in `BattleSkills.All`. [Published rules](skill-catalog-inventory.csv)
 
 | Element | Ranged | Direct | Buff | Shield | Debuff | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -16,14 +16,14 @@ The catalog at the start of this audit contained 107 regular skills across 13 of
 | Light | 3 | 1 | 1 | 1 | 1 | 7 |
 | Dark | 4 | 4 | 1 | 1 | 1 | 11 |
 | Psychic | 3 | 3 | 1 | 1 | 1 | 9 |
-| Land | 2 | 2 | 0 | 1 | 1 | 6 |
-| Wood | 0 | 0 | 0 | 0 | 0 | 0 |
-| Metal | 0 | 0 | 0 | 0 | 0 | 0 |
-| Glass | 0 | 0 | 0 | 0 | 0 | 0 |
-| Crystal | 0 | 0 | 0 | 0 | 0 | 0 |
-| Tech | 0 | 0 | 0 | 0 | 0 | 0 |
-| Dragonic | 2 | 2 | 0 | 1 | 1 | 6 |
-| Mythic | 2 | 2 | 0 | 1 | 1 | 6 |
+| Land | 2 | 2 | 1 | 1 | 1 | 7 |
+| Wood | 1 | 1 | 1 | 1 | 1 | 5 |
+| Metal | 1 | 1 | 1 | 1 | 1 | 5 |
+| Glass | 1 | 1 | 1 | 1 | 1 | 5 |
+| Crystal | 1 | 1 | 1 | 1 | 1 | 5 |
+| Tech | 1 | 1 | 1 | 1 | 1 | 5 |
+| Dragonic | 2 | 2 | 1 | 1 | 1 | 7 |
+| Mythic | 2 | 2 | 1 | 1 | 1 | 7 |
 
 The [Divine inventory](divine-skill-inventory.csv) lists all 52 active families with their elements, passives, Stage 3 names and latest authored regular moves. All 52 have three forms and a selectable Stage 3. Regenerate the inventory with `python -I tools/tests/validate_gameplay_assets.py --divine-inventory docs/divine-skill-inventory.csv`.
 
@@ -47,9 +47,15 @@ In the level-50 Grass fixture, Flarecaster dealt 57 HP damage and 17 Burn damage
 
 `Logs/SkillSystemAudit/combos-edit-2.xml` records 75 passing EditMode tests. `combos-play-4.xml` records four passing native camera tests, one per changed skill from each side. The earlier far-plane runs missed pre-contact observations because the camera fixture encoded and wrote images on the live cast clock. The final run records distinct late-flight and impact frames by deferring the writes. Its images and player-side native mixer captures are under `condition-camera-final/`.
 
-## Glass candidate
+## Razor Refract preparation
 
-Razor Refract has its original 16-frame source atlas, rune, a five-phase Glass sound score, an imported prefab and a code-ready rules entry. It is a ranged opening move with 85% offence, 25 uses and 15% shield bypass. It retains an anchored caster and uses a bent projectile followed by native shards on contact. Unity validated the saved prefab and related contracts in `razor-edit.xml` (38/38). `razor-and-conditions-play.xml` includes a passing candidate playback test with cancellation and one contact callback from each direction. The source and data suites are recorded in `source-all.log` (10/10). The candidate remains outside the playable roster while visual, progression and balance review are open.
+Razor Refract entered the Glass arsenal with its original 16-frame source atlas, rune and five-phase sound score. It is a ranged opening move with 85% offence, 25 uses and 15% shield bypass. It retains an anchored caster and uses a bent projectile followed by native shards on contact. The preparation receipts include `razor-edit.xml` (38/38) and `razor-and-conditions-play.xml` for cancellation and one contact from each direction. [Native starter skills](native-skill-preparation.md)
+
+## Native starter release
+
+Wood, Metal, Glass, Crystal and Tech each gained five native moves. Bedrock Stance, Scale Temper and Storyweave fill the Land, Dragonic and Mythic Buff gaps. The Editor added 192 grants across 56 active families. The saved-data comparison kept every old move at its former level and confirmed level 20 as the first native unlock in all 34 families from the five new arsenals.
+
+The source study recorded 7,695 first-cast samples and 684 matched two-turn comparisons. The receipts under `Logs/NativeStarterRelease/` include all ten source groups in `source-final.log`, 371 passing EditMode cases in `production-edit-final.xml`, and 59 passing PlayMode cases in `battle-cameras.xml`. Live camera evidence covers all 28 player casts and all 28 opposing casts in their matching arenas. The saved-prefab audio check covers 176 cast and support cues. Android playback and full-encounter balance remain open.
 
 ## Divine signatures
 
@@ -75,7 +81,7 @@ The complete host source suite passed all ten check groups in `source-latest.log
 
 | Area | Open work |
 | --- | --- |
-| Regular catalogs and elemental identity | Five uncovered elements now have four-move lab starter sets. Original presentation, progression assignment and production validation remain open, as do the larger role and progression gaps. |
+| Regular catalogs and elemental identity | Compare longer encounters across the new five-move native arsenals and the larger legacy arsenals. The original target of approximately 12 regular skills per element remains open. |
 | Divine signatures | Implement and verify the remaining 51 family designs. Measure the published signature's charge budget and counterplay over full encounters. |
 | Condition interactions | Measure setup, payoff, counters and turn/damage costs against ordinary attacks across full battles. Compare one effect slot with a bounded alternative in controlled scenarios. |
 | Training and loadouts | Measure Tome costs and loadout experimentation against campaign income. |

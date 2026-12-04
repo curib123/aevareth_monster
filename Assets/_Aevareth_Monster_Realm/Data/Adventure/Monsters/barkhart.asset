@@ -25,11 +25,16 @@ MonoBehaviour:
   - air-swiftwing-rush
   - grass-seed-lance
   - grass-root-aegis
+  - wood-acorn-knock
+  - wood-bough-lever
+  - wood-sapwood-mend
+  - wood-briar-tangle
   - grass-bramblequake-stomp
+  - wood-woven-bark
   - grass-rootfist-barrage
   - terra-mesa-overturn
   - grass-rootbind-crush
-  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f00000014000000190000001e00000023000000280000002d0000003c0000005000000064000000
   Front: {fileID: 21300000, guid: 3f2264b3c5ff43739f4077c04f3e1daf, type: 3}
   Back: {fileID: 21300000, guid: 3f2264b3c5ff43739f4077c04f3e1daf, type: 3}
   EvolutionFront:

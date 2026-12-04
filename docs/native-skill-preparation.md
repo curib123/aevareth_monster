@@ -1,12 +1,20 @@
-# Native skill preparation for six elements
+# Native starter skills
 
 ## Current state
 
-Metal, Crystal, Wood, Glass, Hybrid and Tech still use their existing authored compatible arsenals. The developer-only prototype catalog has one wave 4 design per element. Five remain **LogicOnly**. Glass has a saved production candidate with original art, audio and a prefab. All six remain outside the playable roster, learnsets and saves.
+Wood, Metal, Glass, Crystal and Tech each have five published native moves. Matching families retain every previous move at its previous level. The new ranged opener begins at level 20, the first free milestone in those families. The existing four slots continue to hold equipped moves. Land, Dragonic and Mythic also receive one Buff each. Hybrid's Graft Draw remains a lab design.
 
-The existing parser builds their mechanics for Editor lab experiments. `tools/skills/skill_pipeline.py` selects only `ReadyForVisualProduction` and qualifying `Tested` records. It generates the Glass candidate's definition and visual specification.
+| Element | Ranged | Direct | Buff | Debuff | Shield |
+| --- | --- | --- | --- | --- | --- |
+| Wood | Acorn Knock | Bough Lever | Sapwood Mend | Briar Tangle | Woven Bark |
+| Metal | Rivet Cast | Seam Wedge | Tempered Focus | Anneal Crack | Plate Latch |
+| Glass | Razor Refract | Sliver Step | Clear Facet | Hairline Trace | Mirror Petals |
+| Crystal | Lattice Spear | Cleavage Step | Facet Alignment | Fracture Mark | Geode Shell |
+| Tech | Pulse Jammer | Servo Feint | Clock Sync | Offset Scan | Partition Field |
 
-## Six signature designs
+The additional Buffs are **Bedrock Stance** for Land, **Scale Temper** for Dragonic and **Storyweave** for Mythic.
+
+## Initial laboratory designs
 
 The values below are provisional comparisons against existing skills, not a claim of final play balance. Power is a percentage of the normal attack calculation; every attack below resolves one hit. Uses are casting limits, and support duration counts qualifying hits.
 
@@ -23,7 +31,7 @@ Each record includes its combo rationale, counterplay, original movement design,
 
 ## Smallest complete starter-set roadmap
 
-The 15 wave 5 lab records complete four-move starter designs for Metal, Crystal, Wood, Glass and Tech alongside their wave 4 moves. Each has a level-one ranged attack, a direct attack, a shield and a different support decision. The new records are **LogicOnly**. Hybrid has its original prototype and three draft concepts. Final learn levels and family assignments require review against each monster's saved progression. Promotion leaves assignment to a separate authoring step.
+The 15 wave 5 records originally supplemented one wave 4 move per element. Wave 7 added the other support category for each element and the three missing Buffs. The ranged starters retain level 1 in their lab definitions. The saved family progression sets the actual unlock level.
 
 | Element | Ranged starter | Direct choice | Setup or recovery | Shield |
 | --- | --- | --- | --- | --- |
@@ -36,15 +44,15 @@ The 15 wave 5 lab records complete four-move starter designs for Metal, Crystal,
 
 This is a starter-set target, not a finished level-100 arsenal. Preserve current authored equipment until complete native choices can replace it through the explicit Editor path. Later high-level attacks should follow actual lab and progression evidence, not be filled in automatically.
 
-## Remaining release gates
+## Production workflow
 
 1. Verify each draft in the native Battle Lab, including ordinary and resisted matchups, shield interaction, exact usage and hit budgets, single-effect replacement, AI choices and progression eligibility. Review balance before changing readiness.
 2. When a design is ready for visual production, extend the existing generator's element, palette and per-skill choreography tables, then regenerate its production rule, spec and original-art brief. Keep the promoted roster unchanged at this stage.
 3. Create original transparent source artwork and rune; run the existing atlas/rune pipeline. Compose the five original cues, plus support hit/exit cues where needed, and pass audio timing/loudness checks. Existing elemental presets alone are not finished skill artwork.
-4. Use a closed, clean Unity batch Editor with `AEVARETH_TEST_SESSION` and an explicit `AEVARETH_PIPELINE_SKILL` selection. The first `PipelineSkillProduction.ProduceFromEnvironment` pass builds and validates saved assets and writes the roster; after recompilation, the second registers presentation and rune bindings. Never edit the roster by hand.
-5. Author reviewed family progressions through the existing explicit Editor tools. `SkillAssetImport.AssignToMonsters` verifies existing assignments; it does not automatically assign every skill to every monster. Preserve identifiers, GUIDs, accepted save compatibility and old equipment during migration.
+4. Use a closed, clean Unity batch Editor with `AEVARETH_TEST_SESSION` and a comma-separated `AEVARETH_PIPELINE_SKILL` selection. The first `PipelineSkillProduction.ProduceFromEnvironment` pass builds and validates saved assets and writes the roster. After recompilation, set `AEVARETH_PIPELINE_REGISTER_ONLY=1` for a pass that validates the saved prefabs and registers their presentation and rune bindings.
+5. Run `MonsterSkillProgressionAuthoring.AuthorNativeStarterSkills` in a scoped batch Editor to add the reviewed moves to matching families. The operation preserves old IDs and unlock milestones and can be repeated safely.
 6. Resync original audio from saved prefabs. Pass relevant EditMode/PlayMode tests, both battle directions, exact anchor/opacity/shadow/camera restoration, cancellation and pooling, reduced-motion behavior and Android portrait checks when a device is available. Follow `docs/strict.md` throughout. Record unavailable checks plainly; mark completion only with the required evidence.
 
 ## Validation
 
-`tools/tests/skill-prototypes-domain` compiles the actual parser, lab and battle sources with data adapters and checks isolation and resolved mechanics. `python3 tools/skills/skill_pipeline.py --check` confirms no production generation drift. The native catalog tests preserve the original 94-record shape and add a separate six-record LogicOnly contract. Source checks do not establish native import, visual quality, audio synchronization, final balance or device performance.
+`tools/tests/skill-prototypes-domain` compiles the actual parser, lab and battle sources with data adapters. It checks that only promoted IDs enter the live catalog, including when a checkpoint replaces a lab ID with a legal fallback. `python -I tools/skills/skill_pipeline.py --check` verifies the generated rules and specs. Native tests check the saved presentation, rune, sound cues, actual family progression, and battle playback. [Skill audit](skill-system-audit.md)

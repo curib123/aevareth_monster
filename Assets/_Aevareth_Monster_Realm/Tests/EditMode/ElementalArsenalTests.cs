@@ -13,10 +13,6 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class ElementalArsenalTests
     {
-        private static readonly MapElement[] OriginalArsenals = { MapElement.Grass, MapElement.Water, MapElement.Fire,
-            MapElement.Air, MapElement.Electric, MapElement.Ice, MapElement.Light, MapElement.Dark, MapElement.Poison, MapElement.Psychic };
-        private static readonly MapElement[] ExpandedArsenals = { MapElement.Land, MapElement.Dragonic, MapElement.Mythic };
-
         // These authored Hybrid progressions carry two different actions from the same secondary element.
         private static readonly Dictionary<string, MapElement> AuthoredHybridPairs = new Dictionary<string, MapElement>
         {
@@ -28,15 +24,13 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void ProductionArsenalsHaveTheirAuthoredSupportRoles()
         {
-            var support = BattleSkills.All.Where(s => s.Type != SkillType.Attack).ToArray();
-            Assert.That(support, Has.Length.EqualTo(36));
+            var roles = new[] { SkillKind.Buff, SkillKind.Debuff, SkillKind.Shield };
+            var support = BattleSkills.All.Where(s => !s.IsDivineSignature && s.Type != SkillType.Attack).ToArray();
+            Assert.That(support, Has.Length.EqualTo((Elements.All.Count - 1) * roles.Length));
             foreach (var element in Elements.All)
             {
-                bool original = OriginalArsenals.Contains(element);
-                bool published = original || ExpandedArsenals.Contains(element);
-                Assert.That(support.Count(s => s.Element == element && s.Kind == SkillKind.Buff), Is.EqualTo(original ? 1 : 0), element.ToString());
-                Assert.That(support.Count(s => s.Element == element && s.Kind == SkillKind.Debuff), Is.EqualTo(published ? 1 : 0), element.ToString());
-                Assert.That(support.Count(s => s.Element == element && s.Kind == SkillKind.Shield), Is.EqualTo(published ? 1 : 0), element.ToString());
+                var expected = element == MapElement.Hybrid ? System.Array.Empty<SkillKind>() : roles;
+                Assert.That(support.Where(s => s.Element == element).Select(s => s.Kind), Is.EquivalentTo(expected), element.ToString());
             }
         }
 
@@ -52,10 +46,11 @@ namespace Aevareth.Tests.EditMode
             {
                 player.Id = "arsenal-player"; enemy.Id = "arsenal-enemy";
                 player.Element = enemy.Element = skill.Element;
-                var attack = BattleSkills.NativeLearnset(skill.Element).First(s => s.Type == SkillType.Attack && (s.Effects?.DisruptUses ?? 0) == 0);
+                // A plain counter guarantees a shield absorbs the hit, even on the damage floor.
+                var attack = BattleSkills.Find("grass-leaf-dart");
                 player.SkillProgression = new[] { skill.Id, attack.Id }; enemy.SkillProgression = new[] { attack.Id };
                 var battle = BattleLab.Create(player, enemy, 42, 100, 100, new[] { skill, attack }, new[] { attack },
-                    playerStats:new MonsterStats(10000,100,100,.2f), enemyStats:new MonsterStats(10000,1,10,0));
+                    playerStats:new MonsterStats(10000,100,100,.2f), enemyStats:new MonsterStats(10000,120,10,0));
                 Assert.That(battle.TryUseSkill(0), Is.True, id);
                 Assert.That(battle.GetSkillUses(0), Is.EqualTo(skill.MaxUses - 1));
                 Assert.That(battle.PlayerEnergy, Is.EqualTo(battle.PlayerMaxEnergy));
@@ -64,6 +59,11 @@ namespace Aevareth.Tests.EditMode
                 {
                     Assert.That(battle.StatusAfterPlayerAction(false).Shield, Is.EqualTo(10000 * skill.ShieldHpPercent / 100));
                     Assert.That(battle.StatusAfterPlayerAction(false).ShieldHits, Is.EqualTo(skill.DurationHits));
+                    Assert.That(battle.LastEnemyShieldAbsorbed, Is.Positive);
+                    int reflectPercent = skill.Effects?.ReflectPercent ?? 0;
+                    int reflected = reflectPercent == 0 ? 0 : System.Math.Max(1, battle.LastEnemyShieldAbsorbed * reflectPercent / 100);
+                    Assert.That(battle.LastEnemyReflected, Is.EqualTo(reflected));
+                    Assert.That(battle.EnemyHp, Is.EqualTo(battle.EnemyMaxHp - reflected));
                 }
                 if (skill.Kind == SkillKind.Buff)
                 {
@@ -163,10 +163,10 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(monster.SkillUnlockLevels.Distinct().Count(), Is.EqualTo(monster.SkillUnlockLevels.Length));
                 Assert.That(monster.SkillUnlockLevels, Is.Ordered);
                 Assert.That(ElementalLearnsets.IsOrdered(monster.Element, monster.SkillProgression), Is.True, monster.Id);
-                var arsenal = SkillLearning.Progression(monster);
-                var primary = ElementalLearnsets.PrimaryLearnsetElement(monster);
+                var arsenal = ElementalLearnsetTests.ExistingRegularArsenal(monster).ToArray();
+                var primary = ElementalLearnsetTests.EstablishedOpeningElement(monster);
                 Assert.That(arsenal[0].Element, Is.EqualTo(primary), monster.Id);
-                Assert.That(arsenal.Count(s => s.Element == primary), Is.GreaterThanOrEqualTo(arsenal.Count * .7f), monster.Id);
+                Assert.That(arsenal.Count(s => s.Element == primary), Is.GreaterThanOrEqualTo(arsenal.Length * .7f), monster.Id);
                 Assert.That(arsenal.Any(s => s.Element != primary), Is.True, monster.Id);
                 var foreign = arsenal.Where(s => s.Element != primary).ToArray();
                 var foreignElements = foreign.Select(skill => skill.Element).ToArray();
@@ -184,7 +184,7 @@ namespace Aevareth.Tests.EditMode
                 }
                 // Native support admission is explicit and can add a third reviewed support while the four-slot
                 // combat loadout remains viable.
-                Assert.That(SkillLearning.Progression(monster).Count(s => s.Type != SkillType.Attack), Is.InRange(0,3));
+                Assert.That(arsenal.Count(s => s.Type != SkillType.Attack), Is.InRange(0,3));
                 var stats = MonsterStats.For(monster,100);
                 foreach (EnemyStrategy strategy in System.Enum.GetValues(typeof(EnemyStrategy)))
                     foreach (int level in new[] { 1,5,10,15,20,50,100 })
@@ -340,12 +340,17 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void SeededDraftsRepeatWithoutRerollAndDifferentSeedsVaryCrossElementChoices()
         {
-            foreach (var monster in Monsters())
+            foreach (var monster in ElementalLearnsetTests.LoadPublishedMonsters())
             {
                 var draft = ElementalLearnsets.Randomize(monster,20261116);
                 Assert.That(draft, Is.EqualTo(ElementalLearnsets.Randomize(monster,20261116)), monster.Id);
                 Assert.That(draft.Length, Is.InRange(4, SkillLearning.MaximumAutomaticSkills), monster.Id);
-                Assert.That(draft[0], Is.EqualTo(monster.SkillProgression[0]), monster.Id + " keeps its native starter.");
+                var opening = BattleSkills.Find(draft[0]);
+                var primary = ElementalLearnsets.PrimaryLearnsetElement(monster);
+                Assert.That(opening.Type, Is.EqualTo(SkillType.Attack), monster.Id);
+                Assert.That(opening.Element, Is.EqualTo(primary), monster.Id);
+                if (primary == ElementalLearnsetTests.EstablishedOpeningElement(monster))
+                    Assert.That(draft[0], Is.EqualTo(monster.SkillProgression[0]), monster.Id);
                 Assert.That(draft.Distinct().Count(), Is.EqualTo(draft.Length), monster.Id + " keeps distinct choices.");
                 Assert.That(Enumerable.Range(1,8).Select(seed => string.Join(",",ElementalLearnsets.Randomize(monster,seed))).Distinct().Count(),
                     Is.GreaterThan(1), monster.Id + " responds to an explicit seed change.");

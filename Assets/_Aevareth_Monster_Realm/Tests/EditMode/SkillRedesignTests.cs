@@ -36,10 +36,10 @@ namespace Aevareth.Tests.EditMode
             {
                 var skills = BattleSkills.NativeLearnset(element);
                 Assert.That(skills.Select(skill => skill.Id),
-                    Is.EquivalentTo(BattleSkills.All.Where(skill => skill.Element == element).Select(skill => skill.Id)), element.ToString());
+                    Is.EquivalentTo(BattleSkills.All.Where(skill => skill.Element == element && !skill.IsDivineSignature).Select(skill => skill.Id)), element.ToString());
                 Assert.That(BattleSkills.ForElement(element),
                     Is.EqualTo(skills.Where(skill => skill.DealsDamage).Take(4)), element.ToString());
-                if (element <= MapElement.Mythic)
+                if (element != MapElement.Hybrid)
                 {
                     Assert.That(BattleSkills.ForElement(element), Is.Not.Empty, element.ToString());
                     Assert.That(skills.Select(skill => skill.Role).Distinct().Count(), Is.GreaterThanOrEqualTo(2), element.ToString());
@@ -50,7 +50,7 @@ namespace Aevareth.Tests.EditMode
             {
                 var opening = SkillLearning.Progression(monster)[0];
                 Assert.That(opening.DealsDamage, Is.True, monster.Id);
-                Assert.That(opening.Element, Is.EqualTo(ElementalLearnsets.PrimaryLearnsetElement(monster)), monster.Id);
+                Assert.That(opening.Element, Is.EqualTo(ElementalLearnsetTests.EstablishedOpeningElement(monster)), monster.Id);
                 Assert.That(SkillLearning.UnlockLevel(monster, opening), Is.EqualTo(1), monster.Id);
             }
         }

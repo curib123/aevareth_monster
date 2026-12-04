@@ -39,7 +39,8 @@ namespace Aevareth.Editor
             if (!int.TryParse(Environment.GetEnvironmentVariable("AEVARETH_ARSENAL_SEED"), out int seed))
                 throw new InvalidOperationException("Set AEVARETH_ARSENAL_SEED to the reviewed authoring seed.");
             var monsters = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Monsters })
-                .Select(g => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
+                .Select(g => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(g)))
+                .Where(monster => monster != null && !monster.IsRetired).ToArray();
             // Validate the complete draft before mutating any asset.
             var drafts = monsters.Select(m => ElementalLearnsets.Randomize(m,seed)).ToArray();
             for (int m = 0; m < monsters.Length; m++)

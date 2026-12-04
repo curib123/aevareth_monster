@@ -25,11 +25,12 @@ MonoBehaviour:
   - terra-scree-skip
   - dragonic-crest-forfeit
   - dragonic-keel-drive
+  - dragonic-scale-temper
   - dragonic-overlap-coat
   - ice-hailstep-volley
   - dragonic-crown-vise
   - dragonic-regal-piledive
-  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f00000014000000280000003c0000005000000064000000
   Front: {fileID: 21300000, guid: b1d6b5901117457587c143cf85d2a441, type: 3}
   Back: {fileID: 21300000, guid: b1d6b5901117457587c143cf85d2a441, type: 3}
   EvolutionFront:

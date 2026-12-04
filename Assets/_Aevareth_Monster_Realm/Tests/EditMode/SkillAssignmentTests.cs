@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using Aevareth.Adventure;
+using Aevareth.Editor;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -81,6 +82,54 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(session.InitializeCompanionSkills(_monster.Id, new[] { _monster }), Is.True);
                 Assert.That(new WorldSession(_path).Progress.GetKnownSkillIds(_monster), Is.EquivalentTo(known));
             }
+        }
+
+        [Test] public void PublishedNativeStartersReachEveryActiveMatchingFamily()
+        {
+            var skills = MonsterSkillProgressionAuthoring.NativeStarterSkillIds.Select(BattleSkills.Find).ToArray();
+            Assert.That(skills, Has.Length.EqualTo(28));
+            Assert.That(skills, Has.None.Null);
+            var families = ElementalLearnsetTests.LoadPublishedMonsters();
+            foreach (var group in skills.GroupBy(skill => skill.Element))
+            {
+                var matching = families.Where(monster => monster.Element == group.Key).ToArray();
+                Assert.That(matching, Is.Not.Empty, group.Key.ToString());
+                foreach (var family in matching)
+                {
+                    foreach (var skill in group)
+                        Assert.That(SkillLearning.UnlockLevel(family, skill), Is.InRange(5, 100), family.Id + "/" + skill.Id);
+                    var draft = MonsterSkillProgressionAuthoring.AddNativeSkills(family, group.ToArray());
+                    Assert.That(draft.ids, Is.EqualTo(family.SkillProgression), family.Id);
+                    Assert.That(draft.levels, Is.EqualTo(family.SkillUnlockLevels), family.Id);
+                }
+            }
+        }
+
+        [Test] public void NativeAdmissionFillsGapsWithoutChangingSavedSlotsOrUnlocks()
+        {
+            _monster.Element = MapElement.Wood;
+            _monster.SkillProgression = _monster.SkillProgression.Take(4).ToArray();
+            _monster.SkillUnlockLevels = new[] { 1, 5, 10, 20 };
+            var prior = _monster.SkillProgression.Zip(_monster.SkillUnlockLevels, (id, level) => (id, level)).ToArray();
+            File.WriteAllText(_path, @"{""version"":" + WorldSession.CurrentSaveVersion +
+                @",""monsterExperience"":[{""monsterId"":""leafkit"",""experience"":" +
+                MonsterGrowth.ExperienceForLevel(20) + "}]}");
+            var session = new WorldSession(_path);
+            Assert.That(session.InitializeCompanionSkills(_monster.Id, new[] { _monster }), Is.True);
+            var equipped = session.Progress.GetEquippedSkills(_monster).Select(skill => skill.Id).ToArray();
+
+            var opener = BattleSkills.Find("wood-acorn-knock");
+            Assert.That(opener, Is.Not.Null);
+            var draft = MonsterSkillProgressionAuthoring.AddNativeSkills(_monster, new[] { opener });
+            Assert.That(draft.ids[3], Is.EqualTo(opener.Id));
+            Assert.That(draft.levels[3], Is.EqualTo(15));
+            _monster.SkillProgression = draft.ids;
+            _monster.SkillUnlockLevels = draft.levels;
+            foreach (var (id, level) in prior)
+                Assert.That(SkillLearning.UnlockLevel(_monster, BattleSkills.Find(id)), Is.EqualTo(level), id);
+            var restored = new WorldSession(_path).Progress;
+            Assert.That(restored.GetEquippedSkills(_monster).Select(skill => skill.Id), Is.EqualTo(equipped));
+            Assert.That(restored.GetKnownSkillIds(_monster), Does.Contain(opener.Id));
         }
         [Test] public void LockedOrUnassignedMovesCannotBeLearnedOrEquipped()
         {

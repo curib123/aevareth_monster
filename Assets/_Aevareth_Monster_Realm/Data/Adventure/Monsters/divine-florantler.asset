@@ -26,11 +26,16 @@ MonoBehaviour:
   - grass-root-aegis
   - grass-seed-lance
   - dark-eclipse-shroud
+  - wood-acorn-knock
+  - wood-bough-lever
+  - wood-sapwood-mend
+  - wood-briar-tangle
   - psychic-mindquake-dome
+  - wood-woven-bark
   - grass-bramblequake-stomp
   - grass-rootfist-barrage
   - grass-rootbind-crush
-  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f00000014000000190000001e00000023000000280000002d0000003c0000005000000064000000
   Front: {fileID: 21300000, guid: e15970927c1dd3642b12dad64e332d06, type: 3}
   Back: {fileID: 21300000, guid: e15970927c1dd3642b12dad64e332d06, type: 3}
   EvolutionFront:

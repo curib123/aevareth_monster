@@ -121,6 +121,34 @@ MonoBehaviour:
   - mythic-fable-accordion
   - mythic-lastfold-descent
   - light-crownwake-roar
+  - metal-seam-wedge
+  - crystal-facet-alignment
+  - wood-sapwood-mend
+  - glass-razor-refract
+  - tech-pulse-jammer
+  - wood-acorn-knock
+  - wood-bough-lever
+  - wood-woven-bark
+  - metal-rivet-cast
+  - metal-anneal-crack
+  - metal-plate-latch
+  - glass-sliver-step
+  - glass-hairline-trace
+  - glass-mirror-petals
+  - crystal-lattice-spear
+  - crystal-cleavage-step
+  - crystal-geode-shell
+  - tech-servo-feint
+  - tech-offset-scan
+  - tech-partition-field
+  - wood-briar-tangle
+  - metal-tempered-focus
+  - glass-clear-facet
+  - crystal-fracture-mark
+  - tech-clock-sync
+  - terra-bedrock-stance
+  - dragonic-scale-temper
+  - mythic-storyweave
   _sprites:
   - {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}
   - {fileID: 21300000, guid: 44f9bfcd5f60568581114846d87687ed, type: 3}
@@ -230,3 +258,31 @@ MonoBehaviour:
   - {fileID: 21300000, guid: cfc687e03bf74954892c45d741653e63, type: 3}
   - {fileID: 21300000, guid: 029db01975b9433e882af28538b746dd, type: 3}
   - {fileID: 21300000, guid: 1faf6585e01ad9648ba2304e80185d0e, type: 3}
+  - {fileID: 21300000, guid: f22f8b71d777ed54393be117b0d0ea57, type: 3}
+  - {fileID: 21300000, guid: f178dffb03b35ce4d896afa81775819b, type: 3}
+  - {fileID: 21300000, guid: 762592449f8285049aa59ab59b65d9c5, type: 3}
+  - {fileID: 21300000, guid: ece9b09f50d4d3840b02b98c6e5b2274, type: 3}
+  - {fileID: 21300000, guid: 5f9eb2d7768644241b5db95e74230ce8, type: 3}
+  - {fileID: 21300000, guid: 412f2b7e694a6db4983a5e49a5121e02, type: 3}
+  - {fileID: 21300000, guid: d0a5df94613f38a4da637e8f686d27ef, type: 3}
+  - {fileID: 21300000, guid: 6b36240f9ccca20468a47be83c515dd4, type: 3}
+  - {fileID: 21300000, guid: b36087965b142224cbc7b78c4eb1729d, type: 3}
+  - {fileID: 21300000, guid: 9168bda7384a3bd44b6b85f3f97191b7, type: 3}
+  - {fileID: 21300000, guid: 3d051119ca40e9842b2c1a5c2acf9f23, type: 3}
+  - {fileID: 21300000, guid: e1e179ad253f8384f8732fe7b8daa797, type: 3}
+  - {fileID: 21300000, guid: 6bc41ea37846e8d4b9f64d4916787b1a, type: 3}
+  - {fileID: 21300000, guid: 408bc81cd1a2a57418557b4021c01df3, type: 3}
+  - {fileID: 21300000, guid: fd732be727b65bb41801febfc914f6cb, type: 3}
+  - {fileID: 21300000, guid: 3441b560854fcd546991dbe1897bd8d6, type: 3}
+  - {fileID: 21300000, guid: b71c991ec82d82c40a13a99fd4cbb78f, type: 3}
+  - {fileID: 21300000, guid: 738e038f6042673488da4dc9d6a7f730, type: 3}
+  - {fileID: 21300000, guid: 05dcfb8cdcd65464c860ef48838cbbe9, type: 3}
+  - {fileID: 21300000, guid: 68066ea4dc9f6e44a83235b3acb33870, type: 3}
+  - {fileID: 21300000, guid: f79b4c71bca109e4586fd280aa0f19ce, type: 3}
+  - {fileID: 21300000, guid: 5a26d577b5bbdd445946915940ae0d54, type: 3}
+  - {fileID: 21300000, guid: bd87c19a6b76d4b4e90c35dd2a31041b, type: 3}
+  - {fileID: 21300000, guid: 69b8c3149afd6fa4fb50e48c9808be44, type: 3}
+  - {fileID: 21300000, guid: 36f071836cc950143902a9d1255aafc7, type: 3}
+  - {fileID: 21300000, guid: 529539b5193bd2c43b272f231af1c9a3, type: 3}
+  - {fileID: 21300000, guid: 02d7f690afae29644b63bad2925fa6fa, type: 3}
+  - {fileID: 21300000, guid: c87d73a4e77eb0f44a56f7f8c8ca663a, type: 3}

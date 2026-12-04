@@ -214,7 +214,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(specs, Does.Contain("Resources/Aevareth/BattleHud/Skills/grass-leaf-dart.png"));
         }
 
-        [Test] public void RazorRefractHasAnAuthoredCandidatePrefab()
+        [Test] public void RazorRefractRegistersItsOriginalPrefab()
         {
             const string id = "glass-razor-refract";
             var spec = PipelineSkillProduction.FindSpec(id);
@@ -226,7 +226,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(sequence.ProjectileArcShape.Evaluate(.35f), Is.GreaterThan(sequence.ProjectileArcShape.Evaluate(.57f)));
             Assert.That(sequence.Sprites.Any(track => track.Anchor == SkillAuthoredSequence.Anchor.Caster &&
                 track.Start > presentation.ContactTime && track.Frames.Length == 4), Is.True);
-            Assert.That(BattleSkills.Find(id), Is.Null, "Reviewing a saved prefab leaves the playable roster unchanged.");
+            Assert.That(BattleSkills.Find(id), Is.SameAs(BattleSkillPipeline.Find(id)));
         }
     }
 }

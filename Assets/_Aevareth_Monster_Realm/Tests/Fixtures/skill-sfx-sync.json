@@ -8472,6 +8472,2222 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "metal-seam-wedge",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-seam-wedge-charge.wav",
+     "beats": [
+      {
+       "name": "Steel wedge hooks begins",
+       "normalized": 0.03,
+       "seconds": 0.06
+      },
+      {
+       "name": "Steel wedge hooks peaks",
+       "normalized": 0.2025,
+       "seconds": 0.405
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-seam-wedge-release.wav",
+     "beats": [
+      {
+       "name": "Wedge rides the shoulder",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-seam-wedge-impact.wav",
+     "beats": [
+      {
+       "name": "Off-centre seam splits",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-seam-wedge-block.wav",
+     "beats": [
+      {
+       "name": "shield catches seam wedge",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-seam-wedge-recovery.wav",
+     "beats": [
+      {
+       "name": "Plane retracts to the shoulder",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "crystal-facet-alignment",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-facet-alignment-charge.wav",
+     "beats": [
+      {
+       "name": "Three prisms tilt begins",
+       "normalized": 0.12,
+       "seconds": 0.2184
+      },
+      {
+       "name": "Three prisms tilt peaks",
+       "normalized": 0.33,
+       "seconds": 0.6006
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-facet-alignment-release.wav",
+     "beats": [
+      {
+       "name": "Facet slit opens",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-facet-alignment-impact.wav",
+     "beats": [
+      {
+       "name": "Unequal planes glint",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-facet-alignment-block.wav",
+     "beats": [
+      {
+       "name": "shield catches facet alignment",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-facet-alignment-recovery.wav",
+     "beats": [
+      {
+       "name": "Unequal planes glint settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-facet-alignment-status-hit.wav",
+     "beats": [
+      {
+       "name": "Facet seam relaxes reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-facet-alignment-status-exit.wav",
+     "beats": [
+      {
+       "name": "Facet seam relaxes fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "wood-sapwood-mend",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-sapwood-mend-charge.wav",
+     "beats": [
+      {
+       "name": "Amber seam beads begins",
+       "normalized": 0.12,
+       "seconds": 0.2328
+      },
+      {
+       "name": "Amber seam beads peaks",
+       "normalized": 0.33,
+       "seconds": 0.6402
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-sapwood-mend-release.wav",
+     "beats": [
+      {
+       "name": "Sap bridges the split",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-sapwood-mend-impact.wav",
+     "beats": [
+      {
+       "name": "Bark seam brightens",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-sapwood-mend-block.wav",
+     "beats": [
+      {
+       "name": "shield catches sapwood mend",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-sapwood-mend-recovery.wav",
+     "beats": [
+      {
+       "name": "Bark seam brightens settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-sapwood-mend-status-hit.wav",
+     "beats": [
+      {
+       "name": "Sap ring lets go reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-sapwood-mend-status-exit.wav",
+     "beats": [
+      {
+       "name": "Sap ring lets go fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "glass-razor-refract",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-razor-refract-charge.wav",
+     "beats": [
+      {
+       "name": "Asymmetric pane turns begins",
+       "normalized": 0.02,
+       "seconds": 0.038
+      },
+      {
+       "name": "Asymmetric pane turns peaks",
+       "normalized": 0.23,
+       "seconds": 0.437
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-razor-refract-release.wav",
+     "beats": [
+      {
+       "name": "Bent glass edge flies",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-razor-refract-impact.wav",
+     "beats": [
+      {
+       "name": "Silver pane snaps",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-razor-refract-block.wav",
+     "beats": [
+      {
+       "name": "shield catches razor refract",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-razor-refract-recovery.wav",
+     "beats": [
+      {
+       "name": "Two glass curls dissolve",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "tech-pulse-jammer",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-pulse-jammer-charge.wav",
+     "beats": [
+      {
+       "name": "Circuit corners compress begins",
+       "normalized": 0.02,
+       "seconds": 0.0336
+      },
+      {
+       "name": "Circuit corners compress peaks",
+       "normalized": 0.23,
+       "seconds": 0.3864
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-pulse-jammer-release.wav",
+     "beats": [
+      {
+       "name": "Jammer pulse skips",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-pulse-jammer-impact.wav",
+     "beats": [
+      {
+       "name": "Pulse breaks into traces",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-pulse-jammer-block.wav",
+     "beats": [
+      {
+       "name": "shield catches pulse jammer",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-pulse-jammer-recovery.wav",
+     "beats": [
+      {
+       "name": "Traces discharge outward",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "wood-acorn-knock",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-acorn-knock-charge.wav",
+     "beats": [
+      {
+       "name": "Sap cup winds tight begins",
+       "normalized": 0.02,
+       "seconds": 0.0356
+      },
+      {
+       "name": "Sap cup winds tight peaks",
+       "normalized": 0.23,
+       "seconds": 0.4094
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-acorn-knock-release.wav",
+     "beats": [
+      {
+       "name": "Acorn darts and tumbles",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-acorn-knock-impact.wav",
+     "beats": [
+      {
+       "name": "Seed shell pops",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-acorn-knock-block.wav",
+     "beats": [
+      {
+       "name": "shield catches acorn knock",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-acorn-knock-recovery.wav",
+     "beats": [
+      {
+       "name": "Two oak whorls settle",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "wood-bough-lever",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-bough-lever-charge.wav",
+     "beats": [
+      {
+       "name": "Bough cants up begins",
+       "normalized": 0.03,
+       "seconds": 0.0615
+      },
+      {
+       "name": "Bough cants up peaks",
+       "normalized": 0.2025,
+       "seconds": 0.4151
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-bough-lever-release.wav",
+     "beats": [
+      {
+       "name": "Fork sweeps with the body",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-bough-lever-impact.wav",
+     "beats": [
+      {
+       "name": "Bough cracks through roots",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-bough-lever-block.wav",
+     "beats": [
+      {
+       "name": "shield catches bough lever",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-bough-lever-recovery.wav",
+     "beats": [
+      {
+       "name": "Twig wake follows home",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "wood-woven-bark",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-woven-bark-charge.wav",
+     "beats": [
+      {
+       "name": "Wicker slats fan out begins",
+       "normalized": 0.12,
+       "seconds": 0.2292
+      },
+      {
+       "name": "Wicker slats fan out peaks",
+       "normalized": 0.33,
+       "seconds": 0.6303
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-woven-bark-release.wav",
+     "beats": [
+      {
+       "name": "Bark slats weave upright",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-woven-bark-impact.wav",
+     "beats": [
+      {
+       "name": "Two bark wings hold",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-woven-bark-block.wav",
+     "beats": [
+      {
+       "name": "shield catches woven bark",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-woven-bark-recovery.wav",
+     "beats": [
+      {
+       "name": "Two bark wings hold settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-woven-bark-status-hit.wav",
+     "beats": [
+      {
+       "name": "Wicker curls and falls reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-woven-bark-status-exit.wav",
+     "beats": [
+      {
+       "name": "Wicker curls and falls fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "metal-rivet-cast",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-rivet-cast-charge.wav",
+     "beats": [
+      {
+       "name": "Head clamps square begins",
+       "normalized": 0.02,
+       "seconds": 0.0334
+      },
+      {
+       "name": "Head clamps square peaks",
+       "normalized": 0.23,
+       "seconds": 0.3841
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-rivet-cast-release.wav",
+     "beats": [
+      {
+       "name": "Rivet skips toe-first",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-rivet-cast-impact.wav",
+     "beats": [
+      {
+       "name": "Steel head rings",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-rivet-cast-block.wav",
+     "beats": [
+      {
+       "name": "shield catches rivet cast",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-rivet-cast-recovery.wav",
+     "beats": [
+      {
+       "name": "Offset sparks cool",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "metal-anneal-crack",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-anneal-crack-charge.wav",
+     "beats": [
+      {
+       "name": "Copper edge blushes begins",
+       "normalized": 0.02,
+       "seconds": 0.0382
+      },
+      {
+       "name": "Copper edge blushes peaks",
+       "normalized": 0.23,
+       "seconds": 0.4393
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-anneal-crack-release.wav",
+     "beats": [
+      {
+       "name": "Hot fracture walks",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-anneal-crack-impact.wav",
+     "beats": [
+      {
+       "name": "Fracture cools in layers",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-anneal-crack-block.wav",
+     "beats": [
+      {
+       "name": "shield catches anneal crack",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-anneal-crack-recovery.wav",
+     "beats": [
+      {
+       "name": "Flakes shed in one direction",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-anneal-crack-status-hit.wav",
+     "beats": [
+      {
+       "name": "Flakes shed in one direction reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-anneal-crack-status-exit.wav",
+     "beats": [
+      {
+       "name": "Flakes shed in one direction fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "metal-plate-latch",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-plate-latch-charge.wav",
+     "beats": [
+      {
+       "name": "Iron tabs swing upright begins",
+       "normalized": 0.12,
+       "seconds": 0.2244
+      },
+      {
+       "name": "Iron tabs swing upright peaks",
+       "normalized": 0.33,
+       "seconds": 0.6171
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-plate-latch-release.wav",
+     "beats": [
+      {
+       "name": "Latch bars meet",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-plate-latch-impact.wav",
+     "beats": [
+      {
+       "name": "Two leaves hold open",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-plate-latch-block.wav",
+     "beats": [
+      {
+       "name": "shield catches plate latch",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-plate-latch-recovery.wav",
+     "beats": [
+      {
+       "name": "Two leaves hold open settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-plate-latch-status-hit.wav",
+     "beats": [
+      {
+       "name": "Bar retracts with chips reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-plate-latch-status-exit.wav",
+     "beats": [
+      {
+       "name": "Bar retracts with chips fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "glass-sliver-step",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-sliver-step-charge.wav",
+     "beats": [
+      {
+       "name": "Chevron facets lean begins",
+       "normalized": 0.03,
+       "seconds": 0.0564
+      },
+      {
+       "name": "Chevron facets lean peaks",
+       "normalized": 0.2025,
+       "seconds": 0.3807
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-sliver-step-release.wav",
+     "beats": [
+      {
+       "name": "Glass skirt trails the dash",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-sliver-step-impact.wav",
+     "beats": [
+      {
+       "name": "Thin corner scores once",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-sliver-step-block.wav",
+     "beats": [
+      {
+       "name": "shield catches sliver step",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-sliver-step-recovery.wav",
+     "beats": [
+      {
+       "name": "Glass corner folds away",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "glass-hairline-trace",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-hairline-trace-charge.wav",
+     "beats": [
+      {
+       "name": "One flaw glints begins",
+       "normalized": 0.02,
+       "seconds": 0.0384
+      },
+      {
+       "name": "One flaw glints peaks",
+       "normalized": 0.23,
+       "seconds": 0.4416
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-hairline-trace-release.wav",
+     "beats": [
+      {
+       "name": "Hairline runs across panes",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-hairline-trace-impact.wav",
+     "beats": [
+      {
+       "name": "Glass fault advances",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-hairline-trace-block.wav",
+     "beats": [
+      {
+       "name": "shield catches hairline trace",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-hairline-trace-recovery.wav",
+     "beats": [
+      {
+       "name": "The last split unthreads",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-hairline-trace-status-hit.wav",
+     "beats": [
+      {
+       "name": "The last split unthreads reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-hairline-trace-status-exit.wav",
+     "beats": [
+      {
+       "name": "The last split unthreads fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "glass-mirror-petals",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-mirror-petals-charge.wav",
+     "beats": [
+      {
+       "name": "Mirror blades part begins",
+       "normalized": 0.12,
+       "seconds": 0.2208
+      },
+      {
+       "name": "Mirror blades part peaks",
+       "normalized": 0.33,
+       "seconds": 0.6072
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-mirror-petals-release.wav",
+     "beats": [
+      {
+       "name": "Petals interleave",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-mirror-petals-impact.wav",
+     "beats": [
+      {
+       "name": "Three petals hold their angle",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-mirror-petals-block.wav",
+     "beats": [
+      {
+       "name": "shield catches mirror petals",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-mirror-petals-recovery.wav",
+     "beats": [
+      {
+       "name": "Three petals hold their angle settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-mirror-petals-status-hit.wav",
+     "beats": [
+      {
+       "name": "Broken petals turn outward reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-mirror-petals-status-exit.wav",
+     "beats": [
+      {
+       "name": "Broken petals turn outward fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "crystal-lattice-spear",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-lattice-spear-charge.wav",
+     "beats": [
+      {
+       "name": "Unequal prisms align begins",
+       "normalized": 0.02,
+       "seconds": 0.037
+      },
+      {
+       "name": "Unequal prisms align peaks",
+       "normalized": 0.23,
+       "seconds": 0.4255
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-lattice-spear-release.wav",
+     "beats": [
+      {
+       "name": "Prism spear cuts forward",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-lattice-spear-impact.wav",
+     "beats": [
+      {
+       "name": "Crystal point scatters",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-lattice-spear-block.wav",
+     "beats": [
+      {
+       "name": "shield catches lattice spear",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-lattice-spear-recovery.wav",
+     "beats": [
+      {
+       "name": "Crystal fringe descends",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "crystal-cleavage-step",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-cleavage-step-charge.wav",
+     "beats": [
+      {
+       "name": "Monolith leans into a fault begins",
+       "normalized": 0.03,
+       "seconds": 0.0624
+      },
+      {
+       "name": "Monolith leans into a fault peaks",
+       "normalized": 0.2025,
+       "seconds": 0.4212
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-cleavage-step-release.wav",
+     "beats": [
+      {
+       "name": "Tall edge rides the step",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-cleavage-step-impact.wav",
+     "beats": [
+      {
+       "name": "Fault breaks at the base",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-cleavage-step-block.wav",
+     "beats": [
+      {
+       "name": "shield catches cleavage step",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-cleavage-step-recovery.wav",
+     "beats": [
+      {
+       "name": "Facets glide outward",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "crystal-geode-shell",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-geode-shell-charge.wav",
+     "beats": [
+      {
+       "name": "Geode halves emerge begins",
+       "normalized": 0.12,
+       "seconds": 0.2376
+      },
+      {
+       "name": "Geode halves emerge peaks",
+       "normalized": 0.33,
+       "seconds": 0.6534
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-geode-shell-release.wav",
+     "beats": [
+      {
+       "name": "Shell closes around a gap",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-geode-shell-impact.wav",
+     "beats": [
+      {
+       "name": "Clusters catch stray light",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-geode-shell-block.wav",
+     "beats": [
+      {
+       "name": "shield catches geode shell",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-geode-shell-recovery.wav",
+     "beats": [
+      {
+       "name": "Clusters catch stray light settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-geode-shell-status-hit.wav",
+     "beats": [
+      {
+       "name": "Crystal teeth drop reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-geode-shell-status-exit.wav",
+     "beats": [
+      {
+       "name": "Crystal teeth drop fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "tech-servo-feint",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-servo-feint-charge.wav",
+     "beats": [
+      {
+       "name": "Servo arms preload begins",
+       "normalized": 0.03,
+       "seconds": 0.0555
+      },
+      {
+       "name": "Servo arms preload peaks",
+       "normalized": 0.2025,
+       "seconds": 0.3746
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-servo-feint-release.wav",
+     "beats": [
+      {
+       "name": "Linkages follow the lunge",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-servo-feint-impact.wav",
+     "beats": [
+      {
+       "name": "Pivot snaps into place",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-servo-feint-block.wav",
+     "beats": [
+      {
+       "name": "shield catches servo feint",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-servo-feint-recovery.wav",
+     "beats": [
+      {
+       "name": "Linkages release in sequence",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "tech-offset-scan",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-offset-scan-charge.wav",
+     "beats": [
+      {
+       "name": "Scanner brackets boot begins",
+       "normalized": 0.02,
+       "seconds": 0.0374
+      },
+      {
+       "name": "Scanner brackets boot peaks",
+       "normalized": 0.23,
+       "seconds": 0.4301
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-offset-scan-release.wav",
+     "beats": [
+      {
+       "name": "Gapped scan sweeps",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-offset-scan-impact.wav",
+     "beats": [
+      {
+       "name": "Offset segments cycle",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-offset-scan-block.wav",
+     "beats": [
+      {
+       "name": "shield catches offset scan",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-offset-scan-recovery.wav",
+     "beats": [
+      {
+       "name": "Display blanks in strips",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-offset-scan-status-hit.wav",
+     "beats": [
+      {
+       "name": "Display blanks in strips reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-offset-scan-status-exit.wav",
+     "beats": [
+      {
+       "name": "Display blanks in strips fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "tech-partition-field",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-partition-field-charge.wav",
+     "beats": [
+      {
+       "name": "Emitter pins unfold begins",
+       "normalized": 0.12,
+       "seconds": 0.2208
+      },
+      {
+       "name": "Emitter pins unfold peaks",
+       "normalized": 0.33,
+       "seconds": 0.6072
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-partition-field-release.wav",
+     "beats": [
+      {
+       "name": "Ceramic grid projects",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-partition-field-impact.wav",
+     "beats": [
+      {
+       "name": "Grid panels hold apart",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-partition-field-block.wav",
+     "beats": [
+      {
+       "name": "shield catches partition field",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-partition-field-recovery.wav",
+     "beats": [
+      {
+       "name": "Grid panels hold apart settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-partition-field-status-hit.wav",
+     "beats": [
+      {
+       "name": "Panel pixels drain reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-partition-field-status-exit.wav",
+     "beats": [
+      {
+       "name": "Panel pixels drain fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "wood-briar-tangle",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-briar-tangle-charge.wav",
+     "beats": [
+      {
+       "name": "Two shoot tips open begins",
+       "normalized": 0.02,
+       "seconds": 0.0398
+      },
+      {
+       "name": "Two shoot tips open peaks",
+       "normalized": 0.23,
+       "seconds": 0.4577
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-briar-tangle-release.wav",
+     "beats": [
+      {
+       "name": "Thorn cinch reaches",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-briar-tangle-impact.wav",
+     "beats": [
+      {
+       "name": "Briar knot creeps",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-briar-tangle-block.wav",
+     "beats": [
+      {
+       "name": "shield catches briar tangle",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-briar-tangle-recovery.wav",
+     "beats": [
+      {
+       "name": "Thorns sink one by one",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-briar-tangle-status-hit.wav",
+     "beats": [
+      {
+       "name": "Thorns sink one by one reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/wood-briar-tangle-status-exit.wav",
+     "beats": [
+      {
+       "name": "Thorns sink one by one fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "metal-tempered-focus",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-tempered-focus-charge.wav",
+     "beats": [
+      {
+       "name": "Anvil jaw tilts begins",
+       "normalized": 0.12,
+       "seconds": 0.234
+      },
+      {
+       "name": "Anvil jaw tilts peaks",
+       "normalized": 0.33,
+       "seconds": 0.6435
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-tempered-focus-release.wav",
+     "beats": [
+      {
+       "name": "Quenched edge locks",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-tempered-focus-impact.wav",
+     "beats": [
+      {
+       "name": "Quench seam breathes",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-tempered-focus-block.wav",
+     "beats": [
+      {
+       "name": "shield catches tempered focus",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-tempered-focus-recovery.wav",
+     "beats": [
+      {
+       "name": "Quench seam breathes settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-tempered-focus-status-hit.wav",
+     "beats": [
+      {
+       "name": "Warm scale falls reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/metal-tempered-focus-status-exit.wav",
+     "beats": [
+      {
+       "name": "Warm scale falls fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "glass-clear-facet",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-clear-facet-charge.wav",
+     "beats": [
+      {
+       "name": "Two angled faces catch light begins",
+       "normalized": 0.12,
+       "seconds": 0.228
+      },
+      {
+       "name": "Two angled faces catch light peaks",
+       "normalized": 0.33,
+       "seconds": 0.627
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-clear-facet-release.wav",
+     "beats": [
+      {
+       "name": "Optical seam clears",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-clear-facet-impact.wav",
+     "beats": [
+      {
+       "name": "Clear seam breathes",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-clear-facet-block.wav",
+     "beats": [
+      {
+       "name": "shield catches clear facet",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-clear-facet-recovery.wav",
+     "beats": [
+      {
+       "name": "Clear seam breathes settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-clear-facet-status-hit.wav",
+     "beats": [
+      {
+       "name": "Reflections peel apart reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/glass-clear-facet-status-exit.wav",
+     "beats": [
+      {
+       "name": "Reflections peel apart fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "crystal-fracture-mark",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-fracture-mark-charge.wav",
+     "beats": [
+      {
+       "name": "Fault line draws in quartz begins",
+       "normalized": 0.02,
+       "seconds": 0.038
+      },
+      {
+       "name": "Fault line draws in quartz peaks",
+       "normalized": 0.23,
+       "seconds": 0.437
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-fracture-mark-release.wav",
+     "beats": [
+      {
+       "name": "Crystal splinters orbit inward",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-fracture-mark-impact.wav",
+     "beats": [
+      {
+       "name": "Rosette fracture holds",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-fracture-mark-block.wav",
+     "beats": [
+      {
+       "name": "shield catches fracture mark",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-fracture-mark-recovery.wav",
+     "beats": [
+      {
+       "name": "The fracture draws back",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-fracture-mark-status-hit.wav",
+     "beats": [
+      {
+       "name": "The fracture draws back reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/crystal-fracture-mark-status-exit.wav",
+     "beats": [
+      {
+       "name": "The fracture draws back fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "tech-clock-sync",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-clock-sync-charge.wav",
+     "beats": [
+      {
+       "name": "Missing ticks fill in begins",
+       "normalized": 0.12,
+       "seconds": 0.2292
+      },
+      {
+       "name": "Missing ticks fill in peaks",
+       "normalized": 0.33,
+       "seconds": 0.6303
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-clock-sync-release.wav",
+     "beats": [
+      {
+       "name": "Timing contacts align",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-clock-sync-impact.wav",
+     "beats": [
+      {
+       "name": "One interval pulses",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-clock-sync-block.wav",
+     "beats": [
+      {
+       "name": "shield catches clock sync",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-clock-sync-recovery.wav",
+     "beats": [
+      {
+       "name": "One interval pulses settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-clock-sync-status-hit.wav",
+     "beats": [
+      {
+       "name": "Timing traces blink out reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-clock-sync-status-exit.wav",
+     "beats": [
+      {
+       "name": "Timing traces blink out fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "terra-bedrock-stance",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-bedrock-stance-charge.wav",
+     "beats": [
+      {
+       "name": "Bedrock wedges rise begins",
+       "normalized": 0.12,
+       "seconds": 0.2376
+      },
+      {
+       "name": "Bedrock wedges rise peaks",
+       "normalized": 0.33,
+       "seconds": 0.6534
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-bedrock-stance-release.wav",
+     "beats": [
+      {
+       "name": "Three ledges settle",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-bedrock-stance-impact.wav",
+     "beats": [
+      {
+       "name": "Open stone cradle holds",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-bedrock-stance-block.wav",
+     "beats": [
+      {
+       "name": "shield catches bedrock stance",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-bedrock-stance-recovery.wav",
+     "beats": [
+      {
+       "name": "Open stone cradle holds settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-bedrock-stance-status-hit.wav",
+     "beats": [
+      {
+       "name": "Anchors sink into grit reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-bedrock-stance-status-exit.wav",
+     "beats": [
+      {
+       "name": "Anchors sink into grit fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "dragonic-scale-temper",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-scale-temper-charge.wav",
+     "beats": [
+      {
+       "name": "Two scale edges warm begins",
+       "normalized": 0.12,
+       "seconds": 0.2304
+      },
+      {
+       "name": "Two scale edges warm peaks",
+       "normalized": 0.33,
+       "seconds": 0.6336
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-scale-temper-release.wav",
+     "beats": [
+      {
+       "name": "Scale hooks flex in sequence",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-scale-temper-impact.wav",
+     "beats": [
+      {
+       "name": "Overlapping spine plates glow",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-scale-temper-block.wav",
+     "beats": [
+      {
+       "name": "shield catches scale temper",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-scale-temper-recovery.wav",
+     "beats": [
+      {
+       "name": "Overlapping spine plates glow settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-scale-temper-status-hit.wav",
+     "beats": [
+      {
+       "name": "Brassy shavings shed reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-scale-temper-status-exit.wav",
+     "beats": [
+      {
+       "name": "Brassy shavings shed fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "mythic-storyweave",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-storyweave-charge.wav",
+     "beats": [
+      {
+       "name": "Three filaments rise begins",
+       "normalized": 0.12,
+       "seconds": 0.2424
+      },
+      {
+       "name": "Three filaments rise peaks",
+       "normalized": 0.33,
+       "seconds": 0.6666
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-storyweave-release.wav",
+     "beats": [
+      {
+       "name": "An open knot forms",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-storyweave-impact.wav",
+     "beats": [
+      {
+       "name": "Opal thread follows breath",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-storyweave-block.wav",
+     "beats": [
+      {
+       "name": "shield catches storyweave",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-storyweave-recovery.wav",
+     "beats": [
+      {
+       "name": "Opal thread follows breath settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-storyweave-status-hit.wav",
+     "beats": [
+      {
+       "name": "A last ribbon unspools reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-storyweave-status-exit.wav",
+     "beats": [
+      {
+       "name": "A last ribbon unspools fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }
