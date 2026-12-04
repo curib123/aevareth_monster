@@ -35,7 +35,24 @@ The [damage and charges chart](figures/skill-damage-and-uses.svg) shows the obse
 
 The [combo damage chart](figures/skill-combo-damage.svg) compares nine playable setup and payoff pairs over two turns. Across 513 comparisons, both Burn routes outdamaged repeating the payoff in all 57 trials per route. Chainspark Lash with Voltstride Knee and Venomglass Dart with Venom Rupture dealt less two-turn damage than repeating their payoffs in these fixtures. Both use one fewer payoff charge. The Shock fixture has zero baseline critical chance, so it does not measure Shock's defensive value. These results establish a damage trade-off without measuring sustained win rate or counterplay.
 
-The current [campaign build comparison](figures/skill-audit-campaign-builds.png) covers 1,056 native simulations over eight allocations, matchups from four worlds and two starting readiness levels. Offence won 66/66 at both readiness levels and averaged 9.0–9.1 turns. At 75% readiness, Hybrid won 62/66, Defence 57/66, Critical 55/66 and Support 52/66. These fixtures shared legal moves among allocations. The sampled Offence advantage remains a balance issue. See `matched-builds-edit.xml` for the four passing test groups and trial outputs.
+The earlier [campaign build comparison](figures/skill-audit-campaign-builds.png) covers 1,056 native simulations over eight allocations, matchups from four worlds and two starting readiness levels. Offence won 66/66 at both readiness levels and averaged 9.0–9.1 turns. At 75% readiness, Hybrid won 62/66, Defence 57/66, Critical 55/66 and Support 52/66. These are historical results for the earlier campaign content. See `matched-builds-edit.xml` for the four passing test groups and trial outputs.
+
+### December 4 matched trainer battles
+
+Four native EditMode cases executed 1,056 complete encounters across Verdant Reach, Clearpane Terraces, Twinfold Confluence and Eclipse Eternum. The trial used eight player allocations, two leads, three fixed seeds and 100% or 75% starting HP and charges. Each allocation used the same legal moves for a matched fixture. The test policy chose moves using visible combat information. At 100% readiness, seven builds won all 66 trials and Critical won 65. At 75% readiness, the results were as follows.
+
+| Build | Wins out of 66 | Mean turns | Direct damage per turn | Direct damage received per turn | Shield absorption per battle |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Offence | 66 | 7.7 | 140.7 | 46.6 | 12.3 |
+| Hybrid | 66 | 9.7 | 115.2 | 45.6 | 31.1 |
+| Balanced | 66 | 11.2 | 102.3 | 46.7 | 78.5 |
+| Critical | 64 | 11.2 | 102.5 | 49.8 | 52.4 |
+| Status | 65 | 12.4 | 97.1 | 51.1 | 72.1 |
+| Control | 66 | 13.0 | 91.5 | 39.5 | 63.5 |
+| Support | 66 | 14.7 | 82.5 | 41.9 | 155.3 |
+| Defence | 66 | 14.9 | 80.8 | 32.4 | 79.4 |
+
+Offence wins fastest in these matchups. Defence limits incoming direct damage, and Support absorbs the most damage into shields. The nearly saturated win rates leave little evidence for a global offensive nerf. These fixtures exercised condition application, but the shared loadouts recorded zero condition payoff casts. Dedicated setup and payoff encounters, chained recovery and Origin remain separate evaluations. The current matrix reflects the latest campaign data and the reflecting-shield evaluation change together. It cannot isolate how much of the change since the historical matrix comes from either. Receipts are `Logs/SkillSystem20261204/focused-edit.xml` and `matched-training-summary.csv` in the same directory.
 
 ## Published Burn and Shock setups
 
