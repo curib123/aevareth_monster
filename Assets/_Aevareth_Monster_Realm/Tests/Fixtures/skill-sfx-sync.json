@@ -11065,6 +11065,136 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "tech-grid-shear",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-grid-shear-charge.wav",
+     "beats": [
+      {
+       "name": "Relay contacts close begins",
+       "normalized": 0.03,
+       "seconds": 0.0501
+      },
+      {
+       "name": "Relay contacts close peaks",
+       "normalized": 0.2325,
+       "seconds": 0.3883
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-grid-shear-release.wav",
+     "beats": [
+      {
+       "name": "Vertical grid opens",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-grid-shear-impact.wav",
+     "beats": [
+      {
+       "name": "Sheared grid scatters",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-grid-shear-block.wav",
+     "beats": [
+      {
+       "name": "shield catches grid shear",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/tech-grid-shear-recovery.wav",
+     "beats": [
+      {
+       "name": "Stray pixels switch off",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "water-undertow-collapse",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-undertow-collapse-charge.wav",
+     "beats": [
+      {
+       "name": "A bead curls begins",
+       "normalized": 0.03,
+       "seconds": 0.0552
+      },
+      {
+       "name": "A bead curls peaks",
+       "normalized": 0.2325,
+       "seconds": 0.4278
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-undertow-collapse-release.wav",
+     "beats": [
+      {
+       "name": "Whirlpool draws inward",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-undertow-collapse-impact.wav",
+     "beats": [
+      {
+       "name": "Low foam breaks apart",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-undertow-collapse-block.wav",
+     "beats": [
+      {
+       "name": "shield catches undertow collapse",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-undertow-collapse-recovery.wav",
+     "beats": [
+      {
+       "name": "Shallow ripples settle",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

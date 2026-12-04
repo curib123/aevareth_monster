@@ -28,6 +28,7 @@ SCORES = {
     'glass-mirror-petals': (522, .045, ('glass chip', 'glass chime', 'chime glass', 'plate chip', 'glass air', 'chip chime', 'grit air')),
     'glass-clear-facet': (666, .074, ('hush glass', 'chip hush', 'glass drop', 'glass plate', 'hush drop', 'glass hush', 'hush air')),
     'glass-shatter-bloom': (708, .026, ('glass latch', 'air slivers', 'glass chip', 'plate hush', 'slivers glass')),
+    'water-undertow-collapse': (307, .053, ('drop undertow', 'undertow drop', 'breaker sap', 'plate drop', 'drop undertow')),
     'crystal-lattice-spear': (467, .026, ('chime stone', 'chip air', 'stone chime', 'stone glass', 'chime grit')),
     'crystal-cleavage-step': (241, .032, ('grit stone', 'stone air', 'stone chip', 'stone plate', 'grit chip')),
     'crystal-facet-alignment': (387, .068, ('grit chip', 'glass chip', 'chime stone', 'plate chime', 'chime air', 'glass chime', 'chip air')),
@@ -39,6 +40,7 @@ SCORES = {
     'tech-offset-scan': (421, .038, ('scan relay', 'scan air', 'relay scan', 'plate relay', 'air scan', 'relay air', 'scan relay')),
     'tech-partition-field': (218, .051, ('relay plate', 'plate relay', 'plate scan', 'plate latch', 'relay plate', 'plate relay', 'scan air')),
     'tech-clock-sync': (575, .072, ('latch interlock', 'interlock scan', 'relay interlock', 'plate relay', 'interlock air', 'latch scan', 'interlock hush')),
+    'tech-grid-shear': (485, .041, ('relay grid', 'grid servo', 'shear latch', 'plate relay', 'relay interlock')),
     'terra-bedrock-stance': (134, .058, ('grit stone', 'stone grain', 'stone thud', 'thud stone', 'grit grain', 'thud grit', 'grain air')),
     'dragonic-scale-temper': (264, .046, ('scale grain', 'scale spring', 'iron scale', 'stone scale', 'scale air', 'scale latch', 'grain scale')),
     'mythic-storyweave': (349, .081, ('page chime', 'fiber page', 'chime fiber', 'page wood', 'page chime', 'fiber glass', 'page hush')),
@@ -65,6 +67,15 @@ def texture(voice, n, hz, seed):
         return foley.crumple(n, rate, seed, lo=low, hi=high, bands=5, grain=grain) * dsp.ad(n, .006, .067)
     if voice in ('sap', 'drop'):
         return foley.splash(n, 0, seed, size=.35, droplets=4, spread=.095) if voice == 'sap' else foley.drip(n, 0, radius_mm=1.6)
+    if voice == 'undertow':
+        wash = foley.whoosh(n, 0, seconds * .42, seconds * .86, seed,
+                            f_lo=460, f_hi=1650, q=1.34, flutter=.35, flutter_rate=12)
+        caught = foley.bubbles(n, 28, seed + 1, r_min=1.8, r_max=4.2,
+                               at=seconds * .14, until=seconds * .58, rise=.18)
+        return wash + caught * .24
+    if voice == 'breaker':
+        spill = foley.splash(n, 0, seed, size=.56, droplets=7, spread=.085)
+        return spill + foley.bubble(n, .033, radius_mm=3.9, gain=.29, rise=.05)
     if voice in ('plate', 'iron', 'spring', 'scale'):
         if voice == 'scale':
             return foley.wood(n, 0, hz * .92, seed, decay=.05) + foley.glass(n, .019, hz * 1.52, seed + 1, decay=.029) * .25
@@ -94,6 +105,15 @@ def texture(voice, n, hz, seed):
         ratios = (.75, 1.6) if voice == 'servo' else (1.45, 1.1)
         sweep = np.linspace(hz * ratios[0], hz * ratios[1], n)
         return dsp.fm(sweep, 2.02, .42, n) * dsp.ad(n, .004, .028 if voice == 'scan' else .058)
+    if voice == 'grid':
+        bars = dsp.partials((hz, hz * 1.5, hz * 2.03), (.75, .38, .18), (.042, .032, .023), n)
+        for index, (offset, pitch) in enumerate(((.18, 1.19), (.37, 1.51), (.58, 1.80))):
+            bars += foley.knock(n, seconds * offset, seed + index, f=hz * pitch, decay=.016, gain=.18)
+        return bars
+    if voice == 'shear':
+        sweep = np.linspace(hz * 3.1, hz * .92, n)
+        edge = dsp.fm(sweep, 1.76, .62, n) * dsp.ad(n, .0015, .035)
+        return edge + foley.knock(n, .016, seed, f=hz * 1.33, decay=.009, gain=.23)
     if voice in ('air', 'hiss', 'hush'):
         lo, hi = {'air': (740, 3950), 'hiss': (880, 3000), 'hush': (290, 1650)}[voice]
         return foley.whoosh(n, 0, seconds * .21, seconds * .8, seed, f_lo=lo, f_hi=hi, q=.74)
@@ -110,7 +130,10 @@ def score(skill_id, seed, arrangement, designed):
         charge = phase == 'charge'
         release = phase == 'release'
         settling = phase in ('recovery', 'status-exit')
-        n = dsp.samples(.19 if charge or settling else .24)
+        length = .19 if charge or settling else .24
+        if release and lead in ('grid', 'undertow'):
+            length = cue.length
+        n = dsp.samples(length)
         if charge:
             breath = foley.whoosh(cue.n, .012, cue.length * .68, cue.length, seed + 37,
                                  f_lo=220 + base_hz * .8, f_hi=1900 + base_hz * 2.4,
