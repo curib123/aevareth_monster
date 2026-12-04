@@ -23,16 +23,16 @@ Each record includes its combo rationale, counterplay, original movement design,
 
 ## Smallest complete starter-set roadmap
 
-Four native choices per element would support one equipment set with a ranged starter, a direct alternative and two support or defence decisions. The bold names have prototype records. The other names are draft concepts. Final learn levels and family assignments require review against each monster's saved progression. Promotion leaves assignment to a separate authoring step.
+The 15 wave 5 lab records complete four-move starter designs for Metal, Crystal, Wood, Glass and Tech alongside their wave 4 moves. Each has a level-one ranged attack, a direct attack, a shield and a different support decision. The new records are **LogicOnly**. Hybrid has its original prototype and three draft concepts. Final learn levels and family assignments require review against each monster's saved progression. Promotion leaves assignment to a separate authoring step.
 
 | Element | Ranged starter | Direct choice | Setup or recovery | Shield |
 | --- | --- | --- | --- | --- |
-| Metal | Rivet Cast: a grounded steel skip | **Seam Wedge**: defence pressure | Temper Brace: brief defensive preparation | Plate Latch: compact overlapping protection |
-| Crystal | Lattice Spear: one precise mineral line | Cleavage Step: close-range facet contact | **Facet Alignment**: two-attack precision | Geode Shell: sparse rigid facets |
-| Wood | Acorn Knock: weighted seed contact | Bough Lever: a low hooked body strike | **Sapwood Mend**: limited heal and Guard | Woven Bark: flexible protection |
-| Glass | **Razor Refract**: limited shield bypass | Sliver Step: one oblique edge contact | Hairline Trace: a short defence debuff | Mirror Petals: small shield with modest reflection |
+| Metal | Rivet Cast · grounded steel skip | Seam Wedge · defence pressure | Anneal Crack · damaging Sunder | Plate Latch · heavy two-hit protection |
+| Crystal | Lattice Spear · defence piercing | Cleavage Step · shield breaking | Facet Alignment · two-attack precision | Geode Shell · substantial barrier with light reflection |
+| Wood | Acorn Knock · Rooted setup | Bough Lever · consumes Rooted | Sapwood Mend · limited heal and Guard | Woven Bark · four-hit barrier with a small HP pool |
+| Glass | Razor Refract · limited shield bypass | Sliver Step · critical burst | Hairline Trace · short defence debuff | Mirror Petals · small shield with strong reflection |
 | Hybrid | Graft Spur: one asymmetrical organic pulse | **Graft Draw**: damage-based sustain | Balanced Molt: modest mixed-stat setup in one effect slot | Graft Mantle: flexible segmented protection |
-| Tech | **Pulse Jammer**: bounded use pressure | Servo Feint: one articulated close strike | Offset Scan: a short critical-chance debuff | Partition Field: a clear panel shield |
+| Tech | Pulse Jammer · bounded use pressure | Servo Feint · one precise strike | Offset Scan · critical suppression | Partition Field · single-hit barrier |
 
 This is a starter-set target, not a finished level-100 arsenal. Preserve current authored equipment until complete native choices can replace it through the explicit Editor path. Later high-level attacks should follow actual lab and progression evidence, not be filled in automatically.
 

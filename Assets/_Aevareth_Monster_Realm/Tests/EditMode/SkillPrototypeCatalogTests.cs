@@ -10,8 +10,7 @@ using Object = UnityEngine.Object;
 
 namespace Aevareth.Tests.EditMode
 {
-    /// <summary>The developer-only catalog: 94 existing definitions and six isolated LogicOnly preparations, and that every
-    /// definition resolves a bounded, valid turn in the Editor lab.</summary>
+    /// <summary>Checks the developer-only catalog, original definitions and isolated candidates in the battle lab.</summary>
     public sealed class SkillPrototypeCatalogTests
     {
         private static readonly string[] ElementNames = { "Grass", "Air", "Electric", "Fire", "Ice", "Water", "Dark", "Light", "Poison", "Psychic" };
@@ -26,10 +25,10 @@ namespace Aevareth.Tests.EditMode
             _assets.Clear();
         }
 
-        [Test] public void OriginalNinetyFourDefinitionsKeepTheirShapeAlongsideSixPreparations()
+        [Test] public void OriginalNinetyFourDefinitionsKeepTheirShapeAlongsideNewPreparations()
         {
-            Assert.That(_catalog.Count, Is.EqualTo(100));
-            var original = _catalog.Where(p => p.Record.wave != 4).ToArray();
+            Assert.That(_catalog.Count, Is.EqualTo(115));
+            var original = _catalog.Where(p => p.Record.wave < 4).ToArray();
             Assert.That(original, Has.Length.EqualTo(94));
             var byKind = original.GroupBy(p => p.Skill.Kind).ToDictionary(g => g.Key, g => g.Count());
             Assert.That(byKind[SkillKind.Ranged], Is.EqualTo(36)); Assert.That(byKind[SkillKind.Direct], Is.EqualTo(25));
@@ -43,9 +42,9 @@ namespace Aevareth.Tests.EditMode
             };
             foreach (string element in expectedByElement.Keys)
                 Assert.That(original.Count(p => p.Record.element == element), Is.EqualTo(expectedByElement[element]), element);
-            Assert.That(_catalog.Select(p => p.Skill.Id).Distinct().Count(), Is.EqualTo(100));
-            Assert.That(_catalog.Select(p => p.Skill.DisplayName).Distinct().Count(), Is.EqualTo(100));
-            Assert.That(_catalog.Select(p => p.Record.animation).Distinct().Count(), Is.EqualTo(100), "Every skill has its own choreography.");
+            Assert.That(_catalog.Select(p => p.Skill.Id).Distinct().Count(), Is.EqualTo(_catalog.Count));
+            Assert.That(_catalog.Select(p => p.Skill.DisplayName).Distinct().Count(), Is.EqualTo(_catalog.Count));
+            Assert.That(_catalog.Select(p => p.Record.animation).Distinct().Count(), Is.EqualTo(_catalog.Count), "Every skill has its own choreography.");
             foreach (var prototype in _catalog)
             {
                 Assert.That(prototype.Readiness, Is.Not.EqualTo(SkillReadiness.ProductionReady));
@@ -63,7 +62,7 @@ namespace Aevareth.Tests.EditMode
         {
             var wave = _catalog.Where(p => p.Record.wave == 1).ToArray();
             Assert.That(wave.Length, Is.EqualTo(75));
-            Assert.That(_catalog.Where(p => p.Record.wave != 1 && p.Record.wave != 4).Select(p => p.Record.id),
+            Assert.That(_catalog.Where(p => p.Record.wave != 1 && p.Record.wave < 4).Select(p => p.Record.id),
                 Is.EqualTo(new[] { "proto-land-leafsplit-volley" }.Concat(_catalog.Where(p => p.Record.wave == 3).Select(p => p.Record.id))),
                 "The original waves retain Leafsplit Volley and the eighteen native entries; wave four is isolated preparation.");
             var expectedByElement = new Dictionary<string, int>
@@ -82,6 +81,22 @@ namespace Aevareth.Tests.EditMode
             Assert.That(wave.All(p => p.Readiness == SkillReadiness.ReadyForVisualProduction || p.Readiness == SkillReadiness.Tested), Is.True);
             var tested = typeof(ModularCombatEffectTests).GetMethods().SelectMany(m => m.GetCustomAttributes(typeof(TestAttribute), false).Length > 0 ? new[] { m } : Array.Empty<MethodInfo>()).Count();
             Assert.That(tested, Is.GreaterThanOrEqualTo(10), "The original wave-one mechanics have dedicated lab tests.");
+        }
+
+        [Test] public void FiveIndividualElementsHaveFourDistinctStarterSetRolesInTheLab()
+        {
+            var newDesigns = _catalog.Where(p => p.Record.wave == 5).ToArray();
+            Assert.That(newDesigns, Has.Length.EqualTo(15));
+            Assert.That(newDesigns.Select(p => p.Readiness).Distinct(), Is.EqualTo(new[] { SkillReadiness.LogicOnly }));
+            var starterRoles = new[] { SkillKind.Ranged, SkillKind.Direct, SkillKind.Shield };
+            foreach (var element in new[] { MapElement.Wood, MapElement.Metal, MapElement.Glass, MapElement.Crystal, MapElement.Tech })
+            {
+                var group = _catalog.Where(p => p.Skill.Element == element).ToArray();
+                var support = element == MapElement.Wood || element == MapElement.Crystal ? SkillKind.Buff : SkillKind.Debuff;
+                Assert.That(group.Select(p => p.Skill.Kind), Is.EquivalentTo(starterRoles.Append(support)), element.ToString());
+                Assert.That(group.Single(p => p.Skill.UnlockLevel == 1).Skill.Kind, Is.EqualTo(SkillKind.Ranged));
+                Assert.That(group.All(p => BattleSkills.Find(p.Skill.Id.Substring(SkillPrototypeCatalog.IdPrefix.Length)) == null), Is.True);
+            }
         }
 
         [Test] public void SixMissingElementsHaveOneIsolatedPrototypeEach()

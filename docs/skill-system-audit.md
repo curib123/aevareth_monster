@@ -47,14 +47,22 @@ In the level-50 Grass fixture, Flarecaster dealt 57 HP damage and 17 Burn damage
 
 Razor Refract has its original 16-frame source atlas, rune, a five-phase Glass sound score, an imported prefab and a code-ready rules entry. It is a ranged opening move with 85% offence, 25 uses and 15% shield bypass. It retains an anchored caster and uses a bent projectile followed by native shards on contact. Unity validated the saved prefab and related contracts in `razor-edit.xml` (38/38). `razor-and-conditions-play.xml` includes a passing candidate playback test with cancellation and one contact callback from each direction. The source and data suites are recorded in `source-all.log` (10/10). The candidate remains outside the playable roster while visual, progression and balance review are open.
 
+## Combat and progression regressions
+
+The final-hit feedback reports Burn and Shock when the resolved third strike applies them, alongside distinct shield block and critical feedback. Advanced Controller and Adaptive enemies can now equip an eligible setup and payoff together. A training regression confirms an Electric Controller applies Shock, uses Voltstride Knee and consumes the condition. A source checkpoint test repeats that sequence across a reload and verifies the remaining charge count. The unused offence, defence and form thresholds were removed from regular skill definitions. Family-authored unlocks remain the eligibility source for published regular skills.
+
+`skill-milestone-fast-edit.xml` passed 181 focused native cases across skill rules, saved progress, eligibility, tactics, effect replacement and condition timing. The broader campaign batch was stopped after ten minutes without a test receipt. It provides no fresh campaign result.
+
+`starter-designs-edit.xml` passed all 27 selected native tests. The lab exercised all 115 prototype records for bounded resolution and one use spent per cast. The published-catalog validator resolved all 107 registered skills and 730 currently bound audio cues.
+
 ## Open verification and production work
 
 | Area | Open work |
 | --- | --- |
-| Regular catalogs and elemental identity | Finish native starter sets for uncovered elements, then fill role and progression gaps. Preserve established skills until any replacement is justified by measurements. |
+| Regular catalogs and elemental identity | Five uncovered elements now have four-move lab starter sets. Original presentation, progression assignment and production validation remain open, as do the larger role and progression gaps. |
 | Divine signatures | Bind each unique skill to its exact Divine family, then verify level, actual battle form, enemy use, saves and migration. Author and verify each signature's distinct presentation before release. |
 | Condition interactions | Measure setup, payoff, counters and turn/damage costs against ordinary attacks across full battles. Compare one effect slot with a bounded alternative in controlled scenarios. |
-| Training and loadouts | Remove unused requirement fields or enforce intentional requirements. Measure Tome costs and loadout experimentation against campaign income. Recheck the four-slot save and progression paths. |
+| Training and loadouts | Measure Tome costs and loadout experimentation against campaign income. Add Divine-family eligibility once signatures enter production review. |
 | Enemy tactics | Assess complementary loadouts and actual choices across trainer tiers, Guardian encounters and Origin, with stable seeds and player-observable inputs. |
 | Visual and audio quality | Verify new and changed skills from both sides and across form sizes, backgrounds, accessibility, cancellations and repeat casts. Retain prior native evidence for unchanged assets. |
 | Recovery and validation | Exercise exhaustion and resource use through complete journeys. Run wider native regressions and offline package verification after production milestones. Human audiovisual review and physical device verification require separate evidence. |
