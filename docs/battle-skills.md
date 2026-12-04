@@ -1,6 +1,17 @@
 # Battle skills
 
-The playable catalog contains 107 skills across 13 elements. Saved prefabs own their presentation, and each monster’s authored progression controls learning. Energy and maximum uses are defined per skill. The [skill animation and VFX audit](skill-animation-visual-audit.md) records the live battle and cross-world checks.
+The playable catalog contains 135 skills across 18 elements. Saved prefabs own their presentation, and each skill defines its maximum uses. The [skill animation and VFX audit](skill-animation-visual-audit.md) records the live battle and cross-world checks.
+
+## Companion and wild learnsets
+
+Every family defines its starting moves and core unlock levels. Individual companions and ordinary wild opponents also
+receive up to three distinct bonus attacks. The roll favors the monster's own element and includes an off-element attack
+where the tier allows it. Bonus attacks increase in base power at free learnset milestones starting at levels 20, 45 and 75.
+
+The journey saves each companion's bonus skill IDs and levels. An ordinary wild capture inherits its encounter roll,
+including from a resumed battle. Existing companions receive their bonus rolls when their loadout is next initialized and
+keep their equipped moves. The Codex and Training show the companion's assigned moves and the level required for each.
+Authored trainer, Guardian and tutorial opponents use their designed loadouts.
 
 ## Monster deployment and contact shadows
 

@@ -90,6 +90,27 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void SavedInstanceMoveAppearsLockedAtItsOwnLevel()
+        {
+            _monster.SkillProgression = _monster.SkillProgression.Take(4).ToArray();
+            var catalog = new[] { _monster };
+            Assert.That(_session.InitializeCompanionSkills(_monster.Id, catalog), Is.True, _session.LastError);
+            _session = new WorldSession(_path);
+            var skill = _session.Progress.GetSkillProgression(_monster).First(move =>
+                !_monster.SkillProgression.Contains(move.Id) && _session.Progress.GetSkillUnlockLevel(_monster, move) > 20);
+            int level = _session.Progress.GetSkillUnlockLevel(_monster, skill);
+            string saved = File.ReadAllText(_path);
+
+            _view.Open(_session, _monster.Id, catalog, _monster.Id, () => _changes++, null);
+            Button("CompanionTrainingSkillsTab").onClick.Invoke();
+            var card = Button("TrainSkill_" + skill.Id);
+            Assert.That(card.gameObject.activeInHierarchy, Is.True);
+            card.onClick.Invoke();
+            Assert.That(Text("TrainingStatus").text, Does.Contain("unlocks at level " + level));
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(saved));
+        }
+
+        [Test]
         public void SelectedLearnedMoveHighlightsItsCardAndSaveFailureRetainsTheChoiceForRetry()
         {
             BattleSkill move = BattleSkills.Find(_monster.SkillProgression[4]);

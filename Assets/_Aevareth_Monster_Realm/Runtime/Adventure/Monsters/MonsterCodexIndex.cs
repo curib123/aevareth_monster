@@ -89,13 +89,17 @@ namespace Aevareth.Adventure
         public IReadOnlyList<MonsterCodexForm> Forms { get; }
         public IReadOnlyList<BattleSkill> KnownSkills { get; }
         public IReadOnlyList<BattleSkill> EquippedSkills { get; }
+        public IReadOnlyList<BattleSkill> SkillProgression => SkillLearning.Progression(Monster, _instanceSkills);
         public MonsterStats CompanionStats { get; }
         public int CompanionHp { get; }
         private readonly IReadOnlyDictionary<string,int> _uses;
+        private readonly IReadOnlyList<InstanceSkillUnlock> _instanceSkills;
+        public int GetSkillUnlockLevel(BattleSkill skill) => SkillLearning.UnlockLevel(Monster, skill, _instanceSkills);
         public int GetSkillUses(BattleSkill skill)=>skill!=null&&_uses.TryGetValue(skill.Id,out int uses)?uses:-1;
         internal MonsterCodexEntry(int number,MonsterDefinition monster,bool discovered,bool owned,IEnumerable<string> habitats,WorldProgress progress)
         {
             Number=number;Monster=monster;Discovered=discovered;Owned=owned;
+            _instanceSkills = owned ? progress.GetInstanceSkillUnlocks(monster.Id) : null;
             HabitatSummary=discovered?(string.Join(" · ",habitats)):string.Empty;
             CompanionLevel=owned?progress.GetMonsterLevel(Id):1;
             CompanionStage=owned?progress.GetMonsterStage(monster):monster.GetCompanionEvolutionStage(1);
