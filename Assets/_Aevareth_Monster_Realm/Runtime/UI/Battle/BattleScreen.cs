@@ -456,7 +456,7 @@ namespace Aevareth.UI
             bool accepted = _world != null && _world.TryPublishBattleHit(_battle, enemy, index);
             if (!accepted) return new BattleCinematicPlayer.ImpactResult(false, 0, false);
             var skill = enemy ? _battle.LastEnemySkill : _battle.LastPlayerSkill;
-            ReactToHit(enemy, _battle.PublishedHitDamage, skill);
+            ReactToHit(enemy, _battle.PublishedHitDamage, skill, _battle.PublishedHitAbsorbed, _battle.PublishedHitReflected);
             if (skill != null) _statusPresentation?.PresentActivation(_battle, skill, enemy);
             RefreshStatusHud();
             SetDisplayedHp(_battle.PlayerHp, _battle.EnemyHp);
@@ -619,12 +619,17 @@ namespace Aevareth.UI
             yield return new WaitForSecondsRealtime(.25f);
         }
 
-        private void ReactToHit(bool enemyCaster, int damage, BattleSkill skill = null)
+        private void ReactToHit(bool enemyCaster, int damage, BattleSkill skill = null, int? hitAbsorbed = null, int? hitReflected = null)
         {
             if (_statusPresentation == null || _battle == null) return;
-            int absorbed = enemyCaster ? _battle.LastEnemyShieldAbsorbed : _battle.LastPlayerShieldAbsorbed;
+            int absorbed = hitAbsorbed ?? (enemyCaster ? _battle.LastEnemyShieldAbsorbed : _battle.LastPlayerShieldAbsorbed);
+            int reflected = hitReflected ?? (enemyCaster ? _battle.LastEnemyReflected : _battle.LastPlayerReflected);
             bool shieldShattered = skill?.Effects?.BreakShield == true || skill?.Behavior == SkillBehavior.Shatter;
-            _statusPresentation.ReactToHit(enemyCaster, damage, absorbed, shieldShattered);
+            // Atomic player turns have already resolved the ensuing enemy move. Use the earlier contact snapshot.
+            int targetShield = enemyCaster ? _battle.PlayerShield : hitAbsorbed.HasValue
+                ? _battle.EnemyShield : _battle.StatusAfterPlayerAction(true).Shield;
+            _statusPresentation.ReactToHit(enemyCaster, damage, absorbed, shieldShattered, reflected,
+                shieldDepleted: absorbed > 0 && targetShield == 0);
         }
 
         private Vector2 VisualCenter(Image art, Vector2 fallback) => _stageLayout != null

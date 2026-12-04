@@ -1,5 +1,78 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &726345406186322759
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8781502978360003426}
+  - component: {fileID: 1903101059830894237}
+  m_Layer: 0
+  m_Name: Electric Shield Orbit
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &8781502978360003426
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 726345406186322759}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3174543103096101400}
+  - {fileID: 2310452519758226352}
+  m_Father: {fileID: 4053868232445393082}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1903101059830894237
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 726345406186322759}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47ba742ac9ed47346b5a76e854bebefa, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.SkillAuraPresentation
+  Preset: {fileID: 11400000, guid: 89489399525e4ed48bcd80aab30658b7, type: 2}
+  Bands: []
+  Icons: []
+  Systems: []
+  OrbitRadius: 145
+  OrbitHeight: 210
+  OrbitSpeed: 0.9
+  ReferenceHeight: 400
+  FollowMonsterHead: 0
+  HeadGap: 12
+  Voice: {fileID: 4630396506450175000}
+  HitCue: {fileID: 8300000, guid: 3178e9da6783a8845b4a0721aa56577a, type: 3}
+  ExitCue: {fileID: 8300000, guid: 466ccec846bc6ce4cbeeaf491c21568b, type: 3}
+  FrontRibbon: {fileID: 4736456647468989562}
+  RearRibbon: {fileID: 1034374841394716928}
+  ShieldCenterHeight: 0.53
+  ShieldRadiusWidth: 0.57
+  ShieldRadiusHeight: 0.38
+  ShieldEdgePadding: 74
+  ShieldCueVolume: 0.35
+  FrontWaterBuff: {fileID: 0}
+  RearWaterBuff: {fileID: 0}
+  WaterBuffCueVolume: 0.35
 --- !u!1 &1051021241736323025
 GameObject:
   m_ObjectHideFlags: 0
@@ -5009,6 +5082,7 @@ MonoBehaviour:
   Glows: []
   GlowMinimumQuality: 1
   EffectScale: 1
+  SelfFeedbackInset: 0
   CasterAnimatesAfterContact: 0
   CasterLift:
     serializedVersion: 2
@@ -5526,34 +5600,23 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   EmissionOffset: {x: 0, y: 0}
-  AnchorCasterSpritesAboveMonster: 1
+  AnchorCasterSpritesAboveMonster: 0
   CasterTopGap: 12
   Sprites:
   - Image: {fileID: 4721804334822312411}
     Suppressed: 0
     EndAtContact: 0
     Frames:
-    - {fileID: 2058834396, guid: aa201b94529c4164fa7d8e7c2c4c563d, type: 3}
-    - {fileID: 1508244667, guid: aa201b94529c4164fa7d8e7c2c4c563d, type: 3}
-    - {fileID: -394705279, guid: aa201b94529c4164fa7d8e7c2c4c563d, type: 3}
-    - {fileID: 1209134664, guid: aa201b94529c4164fa7d8e7c2c4c563d, type: 3}
+    - {fileID: 21300000, guid: f01055642fe4a7d4c844241fa0835df1, type: 3}
     Anchor: 0
-    Offset: {x: 0, y: 0}
-    Travel: {x: 0, y: 0}
-    Size: {x: 260, y: 260}
-    Start: 0.12
-    End: 0.4
-    FramesPerSecond: 8.928571
-    Loop: 0
-    Aim: 0
-    IndependentFlight: 0
-    FlightLaneHeight: 0
-    Scale:
+    Offset: {x: 0, y: -70}
+    Travel: {x: 0, y: 29}
+    TravelProgress:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0.65
+        value: 0
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -5563,6 +5626,41 @@ MonoBehaviour:
       - serializedVersion: 3
         time: 1
         value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    Size: {x: 170, y: 170}
+    Start: 0.12
+    End: 0.4
+    FramesPerSecond: 8.928571
+    Loop: 0
+    Aim: 0
+    IndependentFlight: 0
+    FlightLaneHeight: 0
+    MeleeReach: {x: 0, y: 0}
+    EnemyMeleeReach: {x: 0, y: 0}
+    TurnMeleeDownstage: 0
+    Scale:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.7
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1.06
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -5687,8 +5785,8 @@ MonoBehaviour:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.1
-        value: 1
+        time: 0.4
+        value: 0.32
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -5696,8 +5794,8 @@ MonoBehaviour:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.9
-        value: 1
+        time: 0.75
+        value: 0.24
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -5720,27 +5818,16 @@ MonoBehaviour:
     Suppressed: 0
     EndAtContact: 0
     Frames:
-    - {fileID: 272290487, guid: aa201b94529c4164fa7d8e7c2c4c563d, type: 3}
-    - {fileID: 120210902, guid: aa201b94529c4164fa7d8e7c2c4c563d, type: 3}
-    - {fileID: 2005279352, guid: aa201b94529c4164fa7d8e7c2c4c563d, type: 3}
-    - {fileID: -1866597088, guid: aa201b94529c4164fa7d8e7c2c4c563d, type: 3}
+    - {fileID: 21300000, guid: f01055642fe4a7d4c844241fa0835df1, type: 3}
     Anchor: 0
-    Offset: {x: 0, y: 0}
-    Travel: {x: 0, y: 0}
-    Size: {x: 270, y: 270}
-    Start: 0.4
-    End: 0.7
-    FramesPerSecond: 8.333334
-    Loop: 0
-    Aim: 0
-    IndependentFlight: 0
-    FlightLaneHeight: 0
-    Scale:
+    Offset: {x: 0, y: -38}
+    Travel: {x: 0, y: 13}
+    TravelProgress:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0.8
+        value: 0
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -5750,6 +5837,41 @@ MonoBehaviour:
       - serializedVersion: 3
         time: 1
         value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    Size: {x: 230, y: 230}
+    Start: 0.4
+    End: 0.7
+    FramesPerSecond: 8.333334
+    Loop: 0
+    Aim: 0
+    IndependentFlight: 0
+    FlightLaneHeight: 0
+    MeleeReach: {x: 0, y: 0}
+    EnemyMeleeReach: {x: 0, y: 0}
+    TurnMeleeDownstage: 0
+    Scale:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.7
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1.06
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -5893,7 +6015,7 @@ MonoBehaviour:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0.8
+        value: 0
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -5901,8 +6023,8 @@ MonoBehaviour:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.1
-        value: 1
+        time: 0.4
+        value: 0.44
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -5910,8 +6032,8 @@ MonoBehaviour:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.9
-        value: 1
+        time: 0.75
+        value: 0.24
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -5920,7 +6042,7 @@ MonoBehaviour:
         outWeight: 0
       - serializedVersion: 3
         time: 1
-        value: 0.6
+        value: 0
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -5941,9 +6063,9 @@ MonoBehaviour:
     SuppressWhenBlocked: 1
     OnlyWhenBlocked: 0
     AlignToTravel: 0
-    AboveCaster: 1
+    AboveCaster: 0
     Anchor: 0
-    Offset: {x: 0, y: 58}
+    Offset: {x: 0, y: -35}
     Start: 0.7
     End: 1
   - System: {fileID: 2345115102156560144}
@@ -5954,9 +6076,9 @@ MonoBehaviour:
     SuppressWhenBlocked: 1
     OnlyWhenBlocked: 0
     AlignToTravel: 0
-    AboveCaster: 1
+    AboveCaster: 0
     Anchor: 0
-    Offset: {x: 0, y: 58}
+    Offset: {x: 0, y: -35}
     Start: 0.7
     End: 0.935
   - System: {fileID: 2354032615161030605}
@@ -5967,9 +6089,9 @@ MonoBehaviour:
     SuppressWhenBlocked: 1
     OnlyWhenBlocked: 0
     AlignToTravel: 0
-    AboveCaster: 1
+    AboveCaster: 0
     Anchor: 0
-    Offset: {x: 0, y: 58}
+    Offset: {x: 0, y: -35}
     Start: 0.7
     End: 0.794375
   - System: {fileID: 5678977924622817661}
@@ -5980,9 +6102,9 @@ MonoBehaviour:
     SuppressWhenBlocked: 1
     OnlyWhenBlocked: 0
     AlignToTravel: 0
-    AboveCaster: 1
+    AboveCaster: 0
     Anchor: 0
-    Offset: {x: 0, y: 58}
+    Offset: {x: 0, y: -35}
     Start: 0.7
     End: 1
   StrikeMarkers: []
@@ -11067,6 +11189,98 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &4244097248068544016
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3174543103096101400}
+  - component: {fileID: 767481433920562478}
+  - component: {fileID: 2137024213765165252}
+  - component: {fileID: 1034374841394716928}
+  m_Layer: 5
+  m_Name: Rear Electric Shields
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &3174543103096101400
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4244097248068544016}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8781502978360003426}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!223 &767481433920562478
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4244097248068544016}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 9
+  m_TargetDisplay: 0
+--- !u!222 &2137024213765165252
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4244097248068544016}
+  m_CullTransparentMesh: 1
+--- !u!114 &1034374841394716928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4244097248068544016}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d34068725c5241ab9ca1d07b76904c6a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.SkillShieldRibbon
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 0
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  Rear: 1
+  Style: {fileID: 11400000, guid: b8a36de85318ca241a83ac3bd868d082, type: 2}
 --- !u!1 &4776851158681059703
 GameObject:
   m_ObjectHideFlags: 0
@@ -11159,6 +11373,98 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &5006612637734256753
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2310452519758226352}
+  - component: {fileID: 6017710249209189343}
+  - component: {fileID: 497275980213046097}
+  - component: {fileID: 4736456647468989562}
+  m_Layer: 5
+  m_Name: Front Electric Shields
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2310452519758226352
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5006612637734256753}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8781502978360003426}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!223 &6017710249209189343
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5006612637734256753}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 12
+  m_TargetDisplay: 0
+--- !u!222 &497275980213046097
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5006612637734256753}
+  m_CullTransparentMesh: 1
+--- !u!114 &4736456647468989562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5006612637734256753}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d34068725c5241ab9ca1d07b76904c6a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.SkillShieldRibbon
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 0
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  Rear: 0
+  Style: {fileID: 11400000, guid: b8a36de85318ca241a83ac3bd868d082, type: 2}
 --- !u!1 &5316095551765430523
 GameObject:
   m_ObjectHideFlags: 0
@@ -11194,7 +11500,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 270, y: 270}
+  m_SizeDelta: {x: 230, y: 230}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3139718366777252905
 CanvasRenderer:
@@ -11224,7 +11530,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 272290487, guid: aa201b94529c4164fa7d8e7c2c4c563d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f01055642fe4a7d4c844241fa0835df1, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -11250,7 +11556,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4506164905646850629
 Transform:
   m_ObjectHideFlags: 0
@@ -26159,6 +26465,7 @@ RectTransform:
   - {fileID: 4506164905646850629}
   - {fileID: 6321770163164830903}
   - {fileID: 9038078368530657071}
+  - {fileID: 8781502978360003426}
   m_Father: {fileID: 2733904712227406283}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -26199,9 +26506,9 @@ MonoBehaviour:
   _shield: 1
   _accent: {r: 1, g: 0.86, b: 0.22, a: 1}
   _counter: {fileID: 1755583380197767411}
-  _artwork: {fileID: 6898956956487495990}
-  _aura: {fileID: 0}
-  _energy: {fileID: 348004948725557908}
+  _artwork: {fileID: 0}
+  _aura: {fileID: 1903101059830894237}
+  _energy: {fileID: 0}
 --- !u!114 &6898956956487495990
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26209,7 +26516,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7921993962721364087}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ae221df5781ab424e8697f02b8c1741b, type: 3}
   m_Name: 
@@ -26223,6 +26530,8 @@ MonoBehaviour:
     - {fileID: 1372750567, guid: aa201b94529c4164fa7d8e7c2c4c563d, type: 3}
     Position: {x: 0, y: 0}
     Size: {x: 175, y: 225}
+    IdleScale: 1
+    IdleHeadOffsetX: 0
     MinimumHits: 0
     FramesPerSecond: 5
     Phase: 0
@@ -26387,7 +26696,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 260, y: 260}
+  m_SizeDelta: {x: 170, y: 170}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4341990935768485552
 CanvasRenderer:
@@ -26417,7 +26726,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 2058834396, guid: aa201b94529c4164fa7d8e7c2c4c563d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f01055642fe4a7d4c844241fa0835df1, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

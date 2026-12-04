@@ -296,9 +296,11 @@ namespace Aevareth.UI
             int start = receiver ? SlotsPerFighter : 0, slot = SlotOf(skill);
             for (int previous = 0; previous < SlotsPerFighter; previous++)
             {
-                if (previous == slot || (previous == 0 && skill.Kind == SkillKind.Debuff)) continue;
                 var view = _views[start + previous];
-                if (view != null && view.gameObject.activeSelf) view.BeginReplaceFade(seconds);
+                if (view == null || !view.gameObject.activeSelf || (previous == 0 && skill.Kind == SkillKind.Debuff)) continue;
+                if (previous == slot && (skill.Kind != SkillKind.Shield || string.IsNullOrEmpty(view.SourceSkillId) ||
+                    view.SourceSkillId == skill.Id)) continue;
+                view.BeginReplaceFade(seconds);
             }
         }
 
@@ -414,7 +416,8 @@ namespace Aevareth.UI
             (enemy ? battle.EnemyShieldHits : battle.PlayerShieldHits) : battle.GetStatusHits(enemy, (StatusKind)slot);
 
         /// <summary>React at contact without revealing the already-resolved next combat snapshot early.</summary>
-        public void ReactToHit(bool enemyCaster, int damage, int absorbed, bool shieldShattered = false)
+        public void ReactToHit(bool enemyCaster, int damage, int absorbed, bool shieldShattered = false, int reflected = 0,
+            bool shieldDepleted = false)
         {
             if (damage <= 0 && absorbed <= 0 && !shieldShattered) return;
             int caster = enemyCaster ? SlotsPerFighter : 0, target = enemyCaster ? 0 : SlotsPerFighter;
@@ -423,8 +426,15 @@ namespace Aevareth.UI
                 React(caster, StatusKind.Empower); React(caster, StatusKind.Focus); React(caster, StatusKind.Weaken);
                 React(target, StatusKind.Guard); React(target, StatusKind.Sunder); React(target, StatusKind.Poison);
             }
-            if (absorbed > 0 || shieldShattered) React(target, StatusKind.None);
-            if (shieldShattered) Hide(target, animateExit: true);
+            if (absorbed > 0 || shieldShattered)
+            {
+                float impactSide = _enemy != null && _player != null
+                    ? Mathf.Sign(_enemy.rectTransform.position.x - _player.rectTransform.position.x) : 1f;
+                var shield = _views[target];
+                shield?.ReactToHit(enemyCaster ? impactSide : -impactSide, reflected > 0);
+                if (shieldShattered || (shieldDepleted && shield?.Aura?.HasShieldOrbit == true))
+                    Hide(target, animateExit: true);
+            }
         }
 
         private void React(int start, StatusKind status)

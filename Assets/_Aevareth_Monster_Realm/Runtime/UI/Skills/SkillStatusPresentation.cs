@@ -145,14 +145,14 @@ namespace Aevareth.UI
         }
 
         /// <summary>Animate an already visible hit-limited marker without reading a future combat snapshot.</summary>
-        public void ReactToHit()
+        public void ReactToHit(float impactSide = 0f, bool reflected = false)
         {
             if (HasStatus && gameObject.activeSelf) _energy?.React();
             if (_hitBased && _turns > 0 && gameObject.activeSelf)
             {
                 _lastHitTime = Time.unscaledTime;
                 if(_artwork!=null)_artwork.React();
-                if (_aura != null) _aura.React();
+                if (_aura != null) _aura.React(impactSide, reflected);
             }
         }
 

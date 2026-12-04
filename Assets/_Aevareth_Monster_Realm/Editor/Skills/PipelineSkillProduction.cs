@@ -18,8 +18,8 @@ namespace Aevareth.Editor
     /// spec (Data/Adventure/Skills/Pipeline/skill-production-specs.json), art contract and audio score already exist; a skill
     /// is produced by supplying its atlas, runes and cues at the spec's paths and running this tool twice in a closed batch
     /// Editor: the first run builds and validates the saved prefab and adds the id to the roster, the second (after the
-    /// recompile) registers the presentation. Existing prefabs are never
-    /// rebuilt; Inspector tuning stays designer-owned. See docs/skill-production-pipeline.md.
+    /// recompile) registers the presentation. Existing prefabs are kept in place. Layered Shield masters and bindings
+    /// are refreshed by the elemental Shield authoring tool. See docs/skill-production-pipeline.md.
     /// </summary>
     public static partial class PipelineSkillProduction
     {
@@ -62,11 +62,22 @@ namespace Aevareth.Editor
         public static Spec FindSpec(string productionId) => LoadSpecs().FirstOrDefault(s => s.productionId == productionId);
 
         /// <summary>The supplied files a spec still lacks (art, runes, cues), as asset paths.</summary>
-        public static IReadOnlyList<string> MissingAssets(Spec spec)
+        public static IReadOnlyList<string> MissingAssets(Spec spec) => MissingAssets(spec, SavedShieldStyle(spec));
+
+        private static IReadOnlyList<string> MissingAssets(Spec spec, ElementalShieldStyle shieldStyle)
         {
-            var paths = new[] { spec.atlas, spec.icon, spec.smallIcon }.Concat(spec.phases.Select(p => spec.audioPrefix + p + ".wav"));
+            string artPath = shieldStyle != null ? WaterShieldOrbitAuthoring.MasterArtworkPath(shieldStyle.Element) : spec.atlas;
+            var paths = new[] { artPath, spec.icon, spec.smallIcon }.Concat(spec.phases.Select(p => spec.audioPrefix + p + ".wav"));
             if (spec.hits > 1) paths = paths.Concat(StrikePaths(spec, "impact")).Concat(StrikePaths(spec, "block"));
             return paths.Where(p => !File.Exists(p)).ToArray();
+        }
+
+        private static ElementalShieldStyle SavedShieldStyle(Spec spec)
+        {
+            if (spec.category != "Shield") return null;
+            var presentation = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(spec.prefab);
+            var aura = presentation != null ? presentation.GetComponentInChildren<SkillStatusPresentation>(true)?.Aura : null;
+            return aura != null && aura.HasShieldOrbit ? aura.FrontRibbon.Style : null;
         }
 
         private static IEnumerable<string> StrikePaths(Spec spec, string phase) => Enumerable.Range(1, spec.hits)
@@ -155,11 +166,12 @@ namespace Aevareth.Editor
             bool conditionHudReady = !specs.Any(s => s.conditionIndicator) || BattleConditionHudAuthoring.HasSavedBindings();
             var roster = new List<string>();
             var register = new Dictionary<string, (BattleSkillPresentation presentation, string icon)>(StringComparer.Ordinal);
+            var refreshedShields = new HashSet<MapElement>();
             foreach (var spec in specs)
             {
                 if (registerOnly && !BattleSkillPipeline.IsPromoted(spec.productionId))
                     throw new InvalidOperationException(spec.productionId + " must be prepared and compiled into the roster before registration.");
-                var presentation = Prepare(spec, conditionHudReady, registerOnly);
+                var presentation = Prepare(spec, conditionHudReady, registerOnly, refreshedShields);
                 if (prepareOnly)
                 {
                     Debug.Log("AEVARETH_PIPELINE_PREPARED: " + spec.productionId + " saved prefab and import bindings.");
@@ -187,19 +199,28 @@ namespace Aevareth.Editor
             AssetDatabase.SaveAssets();
         }
 
-        private static BattleSkillPresentation Prepare(Spec spec, bool conditionHudReady, bool registerOnly)
+        private static BattleSkillPresentation Prepare(Spec spec, bool conditionHudReady, bool registerOnly, HashSet<MapElement> refreshedShields)
         {
             var skill = BattleSkillPipeline.Find(spec.productionId) ??
                 throw new InvalidOperationException(spec.productionId + " has no generated production definition.");
             if (spec.conditionIndicator && !conditionHudReady)
                 throw new InvalidOperationException(spec.name + " applies an elemental condition, but the saved Battle condition indicators are not authored. " +
                     "Run Tools/Aevareth/Project/Author Battle Condition Indicators first.");
-            var missing = MissingAssets(spec);
+            var shieldStyle = SavedShieldStyle(spec);
+            var missing = MissingAssets(spec, shieldStyle);
             if (missing.Count > 0) throw new InvalidOperationException(spec.name + " is missing: " + string.Join(", ", missing));
             if (!registerOnly)
             {
-                SkillAssetImport.ConfigureImporters(spec.name, spec.atlas, spec.icon, spec.smallIcon, spec.audioPrefix, spec.phases, !string.IsNullOrEmpty(spec.assetReuse));
-                if (AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(spec.prefab) == null) CreatePrefab(spec, skill);
+                if (shieldStyle != null)
+                {
+                    if (refreshedShields.Add(shieldStyle.Element)) WaterShieldOrbitAuthoring.AuthorElement(shieldStyle.Element);
+                    SkillAssetImport.ConfigureImporters(spec.name, spec.atlas, spec.icon, spec.smallIcon, spec.audioPrefix, spec.phases, reuseArt: true);
+                }
+                else
+                {
+                    SkillAssetImport.ConfigureImporters(spec.name, spec.atlas, spec.icon, spec.smallIcon, spec.audioPrefix, spec.phases, !string.IsNullOrEmpty(spec.assetReuse));
+                    if (AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(spec.prefab) == null) CreatePrefab(spec, skill);
+                }
             }
             var presentation = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(spec.prefab);
             if (!registerOnly) BindStrikeCues(spec, presentation);
@@ -236,11 +257,14 @@ namespace Aevareth.Editor
                 var aura = status != null ? status.Aura : null;
                 if (aura != null && aura.HasShieldOrbit)
                 {
-                    if (!status.IsShield || aura.FrontRibbon.Rear || !aura.RearRibbon.Rear ||
+                    var style = aura.FrontRibbon.Style;
+                    if (!status.IsShield || style == null || style.Master == null || aura.RearRibbon.Style != style ||
+                        !string.Equals(style.Element.ToString(), spec.element, StringComparison.Ordinal) ||
+                        aura.FrontRibbon.Rear || !aura.RearRibbon.Rear ||
                         aura.FrontRibbon.GetComponent<Canvas>()?.overrideSorting != true ||
                         aura.RearRibbon.GetComponent<Canvas>()?.overrideSorting != true ||
                         aura.Voice == null || aura.HitCue == null || aura.ExitCue == null)
-                        problems.Add("persistent shield orbit layers or status cues");
+                        problems.Add("persistent shield master, orbit layers or status cues");
                 }
                 else if (aura != null && aura.HasWaterBuff)
                 {

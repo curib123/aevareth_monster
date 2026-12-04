@@ -108,10 +108,11 @@ namespace Aevareth.Adventure
                 int dealt = AbsorbAndHurt(target, Damage(caster, target, skill, critical, share, effects.PiercePercent, hits), out int blocked,
                     caster, effects.ShieldPiercePercent);
                 damage += dealt;
-                reflected += before - caster.Hp;
+                int reflectedOnHit = before - caster.Hp;
+                reflected += reflectedOnHit;
                 absorbed += blocked;
                 landed++;
-                RecordResolvedHit(player, dealt, blocked, critical, combo);
+                RecordResolvedHit(player, dealt, blocked, reflectedOnHit, critical, combo);
             }
             if (damage > 0 || absorbed > 0)
             {

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8496929548e463380ad525564e7f5a1, type: 3}
+  m_Name: Water
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.ElementalShieldStyle
+  Element: 1
+  Master: {fileID: 2800000, guid: ef381d0f848cd7941af883e7d5bccd98, type: 3}
+  Highlight: {r: 0.18, g: 0.76, b: 1, a: 1}
+  PanelCount: 3
+  Period: 2.85
+  ArcCoverage: 0.86
+  BandWidth: 0.25
+  Tilt: 0.25
+  Opacity: 0.9
+  Wave: 0.61
+  GatherSeconds: 0.36
+  ExpireSeconds: 0.35
+  Particles: 8
+  Recoil: 0.16
+  SpinDirection: 1
+  UvRadii: {x: 0.33, y: 0.49}

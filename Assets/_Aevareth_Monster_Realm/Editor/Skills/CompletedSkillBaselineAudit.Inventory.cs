@@ -79,11 +79,18 @@ namespace Aevareth.Editor
             var sequence = owner != null ? owner.AuthoredSequence : null;
             var aura = owner != null ? owner.GetComponentInChildren<SkillStatusPresentation>(true)?.Aura : null;
             bool shieldOrbit = aura != null && aura.HasShieldOrbit;
+            var shieldStyle = shieldOrbit ? aura.FrontRibbon.Style : null;
             bool waterBuff = aura != null && aura.HasWaterBuff;
             var persistent = owner != null && !shieldOrbit && !waterBuff
                 ? owner.GetComponentsInChildren<SkillPersistentArtwork>(true) : Array.Empty<SkillPersistentArtwork>();
             string persistentTracks = string.Join(";", persistent.Select(PersistentTracks));
             if (shieldOrbit) persistentTracks = $"{aura.RearRibbon.name}:rear orbit;{aura.FrontRibbon.name}:front orbit";
+            if (shieldStyle != null)
+            {
+                persistentTracks += FormattableString.Invariant(
+                    $";master={AssetReference(shieldStyle.Master)};style={AssetReference(shieldStyle)};gather={shieldStyle.GatherSeconds:R}s;orbit={shieldStyle.Period:R}s;absorption;expiry={shieldStyle.ExpireSeconds:R}s");
+                if ((effects?.ReflectPercent ?? 0) > 0) persistentTracks += ";reflection";
+            }
             if (waterBuff) persistentTracks = $"{aura.RearWaterBuff.name}:rear spiral;{aura.FrontWaterBuff.name}:front spiral";
             string prefab = AssetReference(owner);
             return CsvRow(new object[]
@@ -114,7 +121,8 @@ namespace Aevareth.Editor
                 prototype?.Readiness ?? skill.Readiness, prototype?.Record.placeholder ?? skill.VisualProductionSpecification,
                 owner != null ? "BattleSkills.All" : "BattleSkillPipeline.All",
                 BattleSkillPipeline.PrototypeIdOf(skill.Id), owner != null ? "Saved prefab, rune, sprite and cue bindings resolved" : "Runtime definition loaded",
-                owner != null && evidence.TryGetValue(skill.DisplayName, out string receipt) ? receipt : string.Empty
+                shieldStyle != null ? "docs/elemental-shield-production.md" :
+                    owner != null && evidence.TryGetValue(skill.DisplayName, out string receipt) ? receipt : string.Empty
             });
         }
 

@@ -34,6 +34,13 @@ namespace Aevareth.Editor
                 if (prefab.ComboImpactCue != null) clips.Add(prefab.ComboImpactCue);
                 clips.AddRange(prefab.ImpactStrikeCues);
                 clips.AddRange(prefab.BlockStrikeCues);
+                var aura = prefab.GetComponentInChildren<SkillStatusPresentation>(true)?.Aura;
+                if (aura != null && (aura.HasShieldOrbit || aura.HasWaterBuff))
+                {
+                    clips.Add(aura.HitCue);
+                    clips.Add(aura.ExitCue);
+                    continue;
+                }
                 foreach (var art in prefab.GetComponentsInChildren<SkillPersistentArtwork>(true))
                 {
                     clips.Add(art.HitCue);

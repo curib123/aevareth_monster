@@ -8,7 +8,7 @@ namespace Aevareth.Adventure
         private sealed class HitFrame
         {
             internal BattleState State;
-            internal int Damage, Absorbed;
+            internal int Damage, Absorbed, Reflected;
             internal bool Critical, Combo;
         }
 
@@ -21,6 +21,8 @@ namespace Aevareth.Adventure
         internal bool HasMultiHitOutcome => _captureHits && ((LastPlayerSkill?.Effects?.Hits ?? 1) > 1 ||
             (LastEnemySkill?.Effects?.Hits ?? 1) > 1);
         internal int PublishedHitDamage { get; private set; }
+        internal int PublishedHitAbsorbed { get; private set; }
+        internal int PublishedHitReflected { get; private set; }
         internal bool PublishedHitCritical { get; private set; }
         internal bool PublishedHitCombo { get; private set; }
 
@@ -33,12 +35,12 @@ namespace Aevareth.Adventure
             return preview;
         }
 
-        private void RecordResolvedHit(bool player, int damage, int absorbed, bool critical, bool combo)
+        private void RecordResolvedHit(bool player, int damage, int absorbed, int reflected, bool critical, bool combo)
         {
             if (!_captureHits) return;
             (player ? _playerHitFrames : _enemyHitFrames).Add(new HitFrame {
                 State = CopyForTransaction(),
-                Damage = damage, Absorbed = absorbed, Critical = critical, Combo = combo
+                Damage = damage, Absorbed = absorbed, Reflected = reflected, Critical = critical, Combo = combo
             });
         }
 
@@ -50,6 +52,7 @@ namespace Aevareth.Adventure
             if (frames.Count == 0)
                 RecordResolvedHit(player, player ? LastPlayerDamage : LastEnemyDamage,
                     player ? LastPlayerShieldAbsorbed : LastEnemyShieldAbsorbed,
+                    player ? LastPlayerReflected : LastEnemyReflected,
                     player ? LastPlayerCritical : LastEnemyCritical, player ? LastPlayerCombo : LastEnemyCombo);
             var last = frames[frames.Count - 1];
             last.State = CopyForTransaction();
@@ -75,6 +78,8 @@ namespace Aevareth.Adventure
             int absorbed = (enemy ? LastEnemyShieldAbsorbed : _publishedPlayerHits == 0 ? 0 : LastPlayerShieldAbsorbed) + frame.Absorbed;
             PublishTransaction(frame.State.CopyForTransaction());
             PublishedHitDamage = frame.Damage;
+            PublishedHitAbsorbed = frame.Absorbed;
+            PublishedHitReflected = frame.Reflected;
             PublishedHitCritical = frame.Critical;
             PublishedHitCombo = frame.Combo;
             LastMessage = completed.LastMessage;
