@@ -1,0 +1,696 @@
+fileFormatVersion: 2
+guid: 0743d80c59f199040a4e0beec6ea1f6c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3266947036158073421
+    second: acorn-knock-atlas_0
+  - first:
+      213: -6727326910464397643
+    second: acorn-knock-atlas_1
+  - first:
+      213: -4198666697572595148
+    second: acorn-knock-atlas_2
+  - first:
+      213: -5317202124499071269
+    second: acorn-knock-atlas_3
+  - first:
+      213: 5378051401076804169
+    second: acorn-knock-atlas_4
+  - first:
+      213: -3380163101913506501
+    second: acorn-knock-atlas_5
+  - first:
+      213: 7478298328373896184
+    second: acorn-knock-atlas_6
+  - first:
+      213: 5061604649555288316
+    second: acorn-knock-atlas_7
+  - first:
+      213: -2333500526895967837
+    second: acorn-knock-atlas_8
+  - first:
+      213: 8404096295548313016
+    second: acorn-knock-atlas_9
+  - first:
+      213: -2466879402202631559
+    second: acorn-knock-atlas_10
+  - first:
+      213: 2381382380053985524
+    second: acorn-knock-atlas_11
+  - first:
+      213: 4973084142087092757
+    second: acorn-knock-atlas_12
+  - first:
+      213: 8090678616959016610
+    second: acorn-knock-atlas_13
+  - first:
+      213: 1159861803643241503
+    second: acorn-knock-atlas_14
+  - first:
+      213: -2175766682735288214
+    second: acorn-knock-atlas_15
+  - first:
+      213: 6735319718856105489
+    second: acorn-knock-atlas_16
+  - first:
+      213: 2385676341488234796
+    second: acorn-knock-atlas_17
+  - first:
+      213: 8662192313758123312
+    second: acorn-knock-atlas_18
+  - first:
+      213: -7703206340861916870
+    second: acorn-knock-atlas_19
+  - first:
+      213: -4157702073324676471
+    second: acorn-knock-atlas_20
+  - first:
+      213: 8751158629906768558
+    second: acorn-knock-atlas_21
+  - first:
+      213: -2814363745987195196
+    second: acorn-knock-atlas_22
+  - first:
+      213: -1662473043123229784
+    second: acorn-knock-atlas_23
+  - first:
+      213: -7347783177282449735
+    second: acorn-knock-atlas_24
+  - first:
+      213: -5241129722144779147
+    second: acorn-knock-atlas_25
+  - first:
+      213: 7156256607891489585
+    second: acorn-knock-atlas_26
+  - first:
+      213: 5062879718590947675
+    second: acorn-knock-atlas_27
+  - first:
+      213: -4612436679364844786
+    second: acorn-knock-atlas_28
+  - first:
+      213: -5601455127357565719
+    second: acorn-knock-atlas_29
+  - first:
+      213: 3951113536734601044
+    second: acorn-knock-atlas_30
+  - first:
+      213: -584435880298803474
+    second: acorn-knock-atlas_31
+  - first:
+      213: -6474951230465906716
+    second: acorn-knock-atlas_32
+  - first:
+      213: -44806730556778358
+    second: acorn-knock-atlas_33
+  - first:
+      213: -8561396100926999949
+    second: acorn-knock-atlas_34
+  - first:
+      213: -648097542679025741
+    second: acorn-knock-atlas_35
+  - first:
+      213: -6286444418452160492
+    second: acorn-knock-atlas_36
+  - first:
+      213: 8663440608611019137
+    second: acorn-knock-atlas_37
+  - first:
+      213: -4771371574777429749
+    second: acorn-knock-atlas_38
+  - first:
+      213: 7053761173700180496
+    second: acorn-knock-atlas_39
+  - first:
+      213: -2395675437685386664
+    second: acorn-knock-atlas_40
+  - first:
+      213: -4740842135048247434
+    second: acorn-knock-atlas_41
+  - first:
+      213: -3528306184740650735
+    second: acorn-knock-atlas_42
+  - first:
+      213: -8613096422240228703
+    second: acorn-knock-atlas_43
+  - first:
+      213: 101053091618081377
+    second: acorn-knock-atlas_44
+  - first:
+      213: 3546507797020884933
+    second: acorn-knock-atlas_45
+  - first:
+      213: -4355034961821145195
+    second: acorn-knock-atlas_46
+  - first:
+      213: -6867550541056816267
+    second: acorn-knock-atlas_47
+  - first:
+      213: 1561386089681007394
+    second: acorn-knock-atlas_48
+  - first:
+      213: 7867624143266381704
+    second: acorn-knock-atlas_49
+  - first:
+      213: 4628361611576957283
+    second: acorn-knock-atlas_50
+  - first:
+      213: -9064355978111034105
+    second: acorn-knock-atlas_51
+  - first:
+      213: 3024770836591685795
+    second: acorn-knock-atlas_52
+  - first:
+      213: -4872402883203944835
+    second: acorn-knock-atlas_53
+  - first:
+      213: 4511957413611676758
+    second: acorn-knock-atlas_54
+  - first:
+      213: 1655244575777793522
+    second: acorn-knock-atlas_55
+  - first:
+      213: -7946409639801785594
+    second: acorn-knock-atlas_56
+  - first:
+      213: -5767326956105725640
+    second: acorn-knock-atlas_57
+  - first:
+      213: -7487785700350284488
+    second: acorn-knock-atlas_58
+  - first:
+      213: 3333362085270587957
+    second: acorn-knock-atlas_59
+  - first:
+      213: -3783078743475794223
+    second: acorn-knock-atlas_60
+  - first:
+      213: 1246997411756596642
+    second: acorn-knock-atlas_61
+  - first:
+      213: -8204348463665557301
+    second: acorn-knock-atlas_62
+  - first:
+      213: 4908216237550321002
+    second: acorn-knock-atlas_63
+  - first:
+      213: 8212392541927557301
+    second: acorn-knock-atlas_64
+  - first:
+      213: 3561356732305401207
+    second: acorn-knock-atlas_65
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: acorn-knock-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3839be1b81baa7d46a96fe787544effb
+      internalID: 1711290310
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: acorn-knock-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fca220771babe7448b9147bd7fc55d89
+      internalID: 342870269
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: acorn-knock-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18c30ff1e9d70a64e9e43974958f2eab
+      internalID: -383510388
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: acorn-knock-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bff94d02f55402a4791b9db82dc06c64
+      internalID: -865859495
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: acorn-knock-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a18fb8c345af71458061ac6036207cf
+      internalID: -1590805329
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: acorn-knock-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 616904feba2c37343bbbf6e00d64cb00
+      internalID: -1190379830
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: acorn-knock-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 903160ce5e8e1bf41afb8d94e021b9c1
+      internalID: -752137165
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: acorn-knock-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a14ebf706a4ef54c928411891f3585e
+      internalID: 412873122
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: acorn-knock-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01f1666faf9327c44899d1b59c9acd4a
+      internalID: 197829287
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: acorn-knock-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76b6cc8b6d2168544a5e63f1b605b48c
+      internalID: -239735774
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: acorn-knock-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 963e4f4996486654f800a346abfa1e09
+      internalID: -2046709987
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: acorn-knock-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebfe170e6b1930b4a8282e2dd3b98249
+      internalID: 1465773743
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: acorn-knock-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1b688f6107918046ad8861d86de1c41
+      internalID: 127471371
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: acorn-knock-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fd94320467c1ca42bb38b906012d1c6
+      internalID: 1819530715
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: acorn-knock-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58956990e680db144a77db451a73ab22
+      internalID: 383683002
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: acorn-knock-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5593635630ea6741ad365bd9c83c6ca
+      internalID: 802481822
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: e4c6a0deebe04e74e82b77532b0f3363
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      acorn-knock-00: 1711290310
+      acorn-knock-01: 342870269
+      acorn-knock-02: -383510388
+      acorn-knock-03: -865859495
+      acorn-knock-04: -1590805329
+      acorn-knock-05: -1190379830
+      acorn-knock-06: -752137165
+      acorn-knock-07: 412873122
+      acorn-knock-08: 197829287
+      acorn-knock-09: -239735774
+      acorn-knock-10: -2046709987
+      acorn-knock-11: 1465773743
+      acorn-knock-12: 127471371
+      acorn-knock-13: 1819530715
+      acorn-knock-14: 383683002
+      acorn-knock-15: 802481822
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

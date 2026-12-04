@@ -1,0 +1,717 @@
+fileFormatVersion: 2
+guid: 26cef11abc498874186447e2484cb0aa
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7983944376752796375
+    second: sapwood-mend-atlas_0
+  - first:
+      213: -4114227446512587878
+    second: sapwood-mend-atlas_1
+  - first:
+      213: -3813217518548078053
+    second: sapwood-mend-atlas_2
+  - first:
+      213: -5725247428096000119
+    second: sapwood-mend-atlas_3
+  - first:
+      213: -8008340080123675140
+    second: sapwood-mend-atlas_4
+  - first:
+      213: 979610325738598651
+    second: sapwood-mend-atlas_5
+  - first:
+      213: 6419257643144679062
+    second: sapwood-mend-atlas_6
+  - first:
+      213: 685731103749705135
+    second: sapwood-mend-atlas_7
+  - first:
+      213: 7635501156679280169
+    second: sapwood-mend-atlas_8
+  - first:
+      213: -6226442224086991842
+    second: sapwood-mend-atlas_9
+  - first:
+      213: -597496227813766869
+    second: sapwood-mend-atlas_10
+  - first:
+      213: 7249582352044901753
+    second: sapwood-mend-atlas_11
+  - first:
+      213: 3453262951913192308
+    second: sapwood-mend-atlas_12
+  - first:
+      213: -7376587543544833022
+    second: sapwood-mend-atlas_13
+  - first:
+      213: 5543694074197786196
+    second: sapwood-mend-atlas_14
+  - first:
+      213: 8415684579788532799
+    second: sapwood-mend-atlas_15
+  - first:
+      213: 4070690807330924648
+    second: sapwood-mend-atlas_16
+  - first:
+      213: -4569070476076397979
+    second: sapwood-mend-atlas_17
+  - first:
+      213: -4578001413854926655
+    second: sapwood-mend-atlas_18
+  - first:
+      213: 5840437598846199866
+    second: sapwood-mend-atlas_19
+  - first:
+      213: -2547037206167027359
+    second: sapwood-mend-atlas_20
+  - first:
+      213: -72975109243559969
+    second: sapwood-mend-atlas_21
+  - first:
+      213: -7658652798488826909
+    second: sapwood-mend-atlas_22
+  - first:
+      213: -561852627130123947
+    second: sapwood-mend-atlas_23
+  - first:
+      213: 5841453068934918454
+    second: sapwood-mend-atlas_24
+  - first:
+      213: 5961754635866521656
+    second: sapwood-mend-atlas_25
+  - first:
+      213: 4483822357415442874
+    second: sapwood-mend-atlas_26
+  - first:
+      213: 4978785789062020553
+    second: sapwood-mend-atlas_27
+  - first:
+      213: 1404660485022481629
+    second: sapwood-mend-atlas_28
+  - first:
+      213: 207017161546883197
+    second: sapwood-mend-atlas_29
+  - first:
+      213: -7552682123441382223
+    second: sapwood-mend-atlas_30
+  - first:
+      213: -3105767511230040111
+    second: sapwood-mend-atlas_31
+  - first:
+      213: 3177262898839204037
+    second: sapwood-mend-atlas_32
+  - first:
+      213: 8750238957326829018
+    second: sapwood-mend-atlas_33
+  - first:
+      213: -4169921452169324939
+    second: sapwood-mend-atlas_34
+  - first:
+      213: -5927767390869679939
+    second: sapwood-mend-atlas_35
+  - first:
+      213: -4433648181977828459
+    second: sapwood-mend-atlas_36
+  - first:
+      213: 6013153208402537891
+    second: sapwood-mend-atlas_37
+  - first:
+      213: 2032502489751014445
+    second: sapwood-mend-atlas_38
+  - first:
+      213: -5199484149705037001
+    second: sapwood-mend-atlas_39
+  - first:
+      213: 464917565576206498
+    second: sapwood-mend-atlas_40
+  - first:
+      213: -8420820822996447155
+    second: sapwood-mend-atlas_41
+  - first:
+      213: -49992282895484319
+    second: sapwood-mend-atlas_42
+  - first:
+      213: 2497430677436306875
+    second: sapwood-mend-atlas_43
+  - first:
+      213: 6376814791922166289
+    second: sapwood-mend-atlas_44
+  - first:
+      213: -8526204025195936678
+    second: sapwood-mend-atlas_45
+  - first:
+      213: 8700980018306262129
+    second: sapwood-mend-atlas_46
+  - first:
+      213: 2741166118048990935
+    second: sapwood-mend-atlas_47
+  - first:
+      213: 3857446160381372463
+    second: sapwood-mend-atlas_48
+  - first:
+      213: -3982800959979536706
+    second: sapwood-mend-atlas_49
+  - first:
+      213: 2991745437849133800
+    second: sapwood-mend-atlas_50
+  - first:
+      213: -1609220611105307422
+    second: sapwood-mend-atlas_51
+  - first:
+      213: 7083810536929518073
+    second: sapwood-mend-atlas_52
+  - first:
+      213: 5687479860040278439
+    second: sapwood-mend-atlas_53
+  - first:
+      213: 1089969540770088368
+    second: sapwood-mend-atlas_54
+  - first:
+      213: 1649552982795970731
+    second: sapwood-mend-atlas_55
+  - first:
+      213: -1308893240544595054
+    second: sapwood-mend-atlas_56
+  - first:
+      213: 4133097079162639643
+    second: sapwood-mend-atlas_57
+  - first:
+      213: -8044462427003656549
+    second: sapwood-mend-atlas_58
+  - first:
+      213: -8769601303682715617
+    second: sapwood-mend-atlas_59
+  - first:
+      213: 2321926257531720308
+    second: sapwood-mend-atlas_60
+  - first:
+      213: -8774123790292416212
+    second: sapwood-mend-atlas_61
+  - first:
+      213: -4611913982357542619
+    second: sapwood-mend-atlas_62
+  - first:
+      213: -3590254751397606135
+    second: sapwood-mend-atlas_63
+  - first:
+      213: 1724430507011463246
+    second: sapwood-mend-atlas_64
+  - first:
+      213: 8228339172235308591
+    second: sapwood-mend-atlas_65
+  - first:
+      213: 2860082737592501433
+    second: sapwood-mend-atlas_66
+  - first:
+      213: -2160276546882060852
+    second: sapwood-mend-atlas_67
+  - first:
+      213: -9222875088852215847
+    second: sapwood-mend-atlas_68
+  - first:
+      213: -8512642934042054922
+    second: sapwood-mend-atlas_69
+  - first:
+      213: -7184497047498594934
+    second: sapwood-mend-atlas_70
+  - first:
+      213: 2743697927796582992
+    second: sapwood-mend-atlas_71
+  - first:
+      213: 8386846661773673844
+    second: sapwood-mend-atlas_72
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: sapwood-mend-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb3048df879c4e548a59873c9806e9a7
+      internalID: -1801562465
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sapwood-mend-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b682bcb7055a8447a4e6fce5754d3e0
+      internalID: -2011003830
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sapwood-mend-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fa20fdd3a60c8940ac2f885ec3c43ef
+      internalID: 1645097483
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sapwood-mend-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a21dc29a1d132140ac2a6c1c02da805
+      internalID: -487477128
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sapwood-mend-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f6b29ff043f9464c96ea2e46dceca41
+      internalID: -890526850
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sapwood-mend-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0784439424f61c54f904930e4995fd9e
+      internalID: 1838057157
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sapwood-mend-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f37cd1a77f617f4c9c5a7d92a93da75
+      internalID: -1115305117
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sapwood-mend-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abc16e58a344e904f95e3753f6c9d9af
+      internalID: 229344036
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sapwood-mend-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a40a5e7bf2fb364c890d618083c239b
+      internalID: -1450106582
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sapwood-mend-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d0f66723b0573b44b703a7201216e8a
+      internalID: 713512908
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sapwood-mend-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a5abc1232b246a40aad1e4720c7db16
+      internalID: 172849059
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sapwood-mend-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b44925c363027e41b9b17a78f433c2b
+      internalID: -1057713625
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sapwood-mend-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c4b32b3a2afb6e48a247ef9dcd2e14f
+      internalID: -843526129
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sapwood-mend-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27f690664a1dd7d46a2b1c13334d66f1
+      internalID: 665558083
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sapwood-mend-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 472f22f3ddd401a4f9746542730fca63
+      internalID: 1120679557
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sapwood-mend-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6959475432183194d96128023ceecae2
+      internalID: -437480073
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 2156ea1519df8e64fa5b126189f0ea1c
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      sapwood-mend-00: -1801562465
+      sapwood-mend-01: -2011003830
+      sapwood-mend-02: 1645097483
+      sapwood-mend-03: -487477128
+      sapwood-mend-04: -890526850
+      sapwood-mend-05: 1838057157
+      sapwood-mend-06: -1115305117
+      sapwood-mend-07: 229344036
+      sapwood-mend-08: -1450106582
+      sapwood-mend-09: 713512908
+      sapwood-mend-10: 172849059
+      sapwood-mend-11: -1057713625
+      sapwood-mend-12: -843526129
+      sapwood-mend-13: 665558083
+      sapwood-mend-14: 1120679557
+      sapwood-mend-15: -437480073
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

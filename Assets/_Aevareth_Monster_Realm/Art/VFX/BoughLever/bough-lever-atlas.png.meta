@@ -1,0 +1,705 @@
+fileFormatVersion: 2
+guid: 2ca6d596a0d40654ea12213a8d1964d5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3035401520171506016
+    second: bough-lever-atlas_0
+  - first:
+      213: 5114067014868436964
+    second: bough-lever-atlas_1
+  - first:
+      213: -9045919119060390948
+    second: bough-lever-atlas_2
+  - first:
+      213: 954336863177979496
+    second: bough-lever-atlas_3
+  - first:
+      213: -8426178983496156313
+    second: bough-lever-atlas_4
+  - first:
+      213: -614664992601975167
+    second: bough-lever-atlas_5
+  - first:
+      213: 7943104176615439772
+    second: bough-lever-atlas_6
+  - first:
+      213: 7060901970684268430
+    second: bough-lever-atlas_7
+  - first:
+      213: 745334208812079110
+    second: bough-lever-atlas_8
+  - first:
+      213: -5509552634053607185
+    second: bough-lever-atlas_9
+  - first:
+      213: 3009023473529290436
+    second: bough-lever-atlas_10
+  - first:
+      213: 2864518275853193005
+    second: bough-lever-atlas_11
+  - first:
+      213: 5317430772061016698
+    second: bough-lever-atlas_12
+  - first:
+      213: 5733663424768343708
+    second: bough-lever-atlas_13
+  - first:
+      213: -214742535076784932
+    second: bough-lever-atlas_14
+  - first:
+      213: 8762673105749736118
+    second: bough-lever-atlas_15
+  - first:
+      213: -7431706804872052163
+    second: bough-lever-atlas_16
+  - first:
+      213: 3932959189513334933
+    second: bough-lever-atlas_17
+  - first:
+      213: 8460014016355529288
+    second: bough-lever-atlas_18
+  - first:
+      213: -411650214255410908
+    second: bough-lever-atlas_19
+  - first:
+      213: -3221261558611653715
+    second: bough-lever-atlas_20
+  - first:
+      213: 437739636180925332
+    second: bough-lever-atlas_21
+  - first:
+      213: 8106321033423580664
+    second: bough-lever-atlas_22
+  - first:
+      213: 5656603011053253967
+    second: bough-lever-atlas_23
+  - first:
+      213: -1243204513780473421
+    second: bough-lever-atlas_24
+  - first:
+      213: -1179900619007082117
+    second: bough-lever-atlas_25
+  - first:
+      213: -9192378187553945490
+    second: bough-lever-atlas_26
+  - first:
+      213: -7194259703962109154
+    second: bough-lever-atlas_27
+  - first:
+      213: -7925877031815430466
+    second: bough-lever-atlas_28
+  - first:
+      213: -7432335081947401746
+    second: bough-lever-atlas_29
+  - first:
+      213: -2545914365445938271
+    second: bough-lever-atlas_30
+  - first:
+      213: 912173245629263535
+    second: bough-lever-atlas_31
+  - first:
+      213: -422634954321664742
+    second: bough-lever-atlas_32
+  - first:
+      213: 3135354939885546003
+    second: bough-lever-atlas_33
+  - first:
+      213: -1571278340993489035
+    second: bough-lever-atlas_34
+  - first:
+      213: -8803516466949136944
+    second: bough-lever-atlas_35
+  - first:
+      213: 5433123057987201432
+    second: bough-lever-atlas_36
+  - first:
+      213: -5143225976779559416
+    second: bough-lever-atlas_37
+  - first:
+      213: 1608583682836398378
+    second: bough-lever-atlas_38
+  - first:
+      213: 3962936420472978898
+    second: bough-lever-atlas_39
+  - first:
+      213: -4712181243090502221
+    second: bough-lever-atlas_40
+  - first:
+      213: 2388273509707338484
+    second: bough-lever-atlas_41
+  - first:
+      213: -5818893568682758031
+    second: bough-lever-atlas_42
+  - first:
+      213: -8958587190211105446
+    second: bough-lever-atlas_43
+  - first:
+      213: -2352732419037830257
+    second: bough-lever-atlas_44
+  - first:
+      213: 8176702929081217614
+    second: bough-lever-atlas_45
+  - first:
+      213: -2031428637932682699
+    second: bough-lever-atlas_46
+  - first:
+      213: 1296660159283122441
+    second: bough-lever-atlas_47
+  - first:
+      213: -7801615201815806812
+    second: bough-lever-atlas_48
+  - first:
+      213: -7659023715490969385
+    second: bough-lever-atlas_49
+  - first:
+      213: -184315837778970373
+    second: bough-lever-atlas_50
+  - first:
+      213: -7774802582899989299
+    second: bough-lever-atlas_51
+  - first:
+      213: 3938804338302500334
+    second: bough-lever-atlas_52
+  - first:
+      213: 5317170171437482298
+    second: bough-lever-atlas_53
+  - first:
+      213: 8449298154863977826
+    second: bough-lever-atlas_54
+  - first:
+      213: 251424702186484593
+    second: bough-lever-atlas_55
+  - first:
+      213: 1183826568126753851
+    second: bough-lever-atlas_56
+  - first:
+      213: -1025139534508413716
+    second: bough-lever-atlas_57
+  - first:
+      213: -6149606542107242364
+    second: bough-lever-atlas_58
+  - first:
+      213: 8391739616717881823
+    second: bough-lever-atlas_59
+  - first:
+      213: -621300050756316243
+    second: bough-lever-atlas_60
+  - first:
+      213: -2766597255570748498
+    second: bough-lever-atlas_61
+  - first:
+      213: -5739282668435851118
+    second: bough-lever-atlas_62
+  - first:
+      213: -4775059121450269385
+    second: bough-lever-atlas_63
+  - first:
+      213: 3740630379536578427
+    second: bough-lever-atlas_64
+  - first:
+      213: -1270243615498970925
+    second: bough-lever-atlas_65
+  - first:
+      213: 4484751279398323187
+    second: bough-lever-atlas_66
+  - first:
+      213: 4266750243702504393
+    second: bough-lever-atlas_67
+  - first:
+      213: -6920105096457709383
+    second: bough-lever-atlas_68
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bough-lever-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ada5aff99e407a443a3b9e5928b15282
+      internalID: -938781586
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bough-lever-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e77ec33cd77935498fa306b2438239f
+      internalID: -628986503
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bough-lever-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e773561334f3436409cdac1a3eb7e79a
+      internalID: 1953442910
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bough-lever-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1db6ac418ee865943ad5bd08a12ebd97
+      internalID: 168416816
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bough-lever-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae7df515e28fdaa4fb1d4eba2554094e
+      internalID: -625647275
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bough-lever-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f200b2a99dc969842b471e2e26936cf4
+      internalID: -102760158
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bough-lever-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 296d13a7f15c2d6488de1c5c5ed37edb
+      internalID: -273097536
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bough-lever-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92223d85953f6df46bead6554fe6d86d
+      internalID: -1090300906
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bough-lever-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce291937706468b40adebd19ab49dda8
+      internalID: 1372597545
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bough-lever-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8c4e6eb777ad4144a2cdbed75714eda
+      internalID: -339917694
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bough-lever-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2351f4392ad8a3b4f8927e95e9aa5a47
+      internalID: 1890211781
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bough-lever-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 841e750101f1b0b4e888d9ec0afec26f
+      internalID: 1844414590
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bough-lever-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 943a6b9c283d4f24ea7e2219b887d6a6
+      internalID: 1925111082
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bough-lever-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce0080b7ef58b4c43b4155d52f6c745f
+      internalID: -461824025
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bough-lever-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c6d294c99e2337489d93dbf26d48a02
+      internalID: -1273609212
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bough-lever-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b087acca5142c7647bd69d067c62df6d
+      internalID: -969258522
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 3d2c6619568186447818875f341386a3
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bough-lever-00: -938781586
+      bough-lever-01: -628986503
+      bough-lever-02: 1953442910
+      bough-lever-03: 168416816
+      bough-lever-04: -625647275
+      bough-lever-05: -102760158
+      bough-lever-06: -273097536
+      bough-lever-07: -1090300906
+      bough-lever-08: 1372597545
+      bough-lever-09: -339917694
+      bough-lever-10: 1890211781
+      bough-lever-11: 1844414590
+      bough-lever-12: 1925111082
+      bough-lever-13: -461824025
+      bough-lever-14: -1273609212
+      bough-lever-15: -969258522
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

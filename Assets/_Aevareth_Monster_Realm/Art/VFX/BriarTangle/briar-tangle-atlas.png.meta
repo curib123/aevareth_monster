@@ -1,0 +1,693 @@
+fileFormatVersion: 2
+guid: 593f7267a24fca04ca4010cd0c3fe908
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1892766723921766689
+    second: briar-tangle-atlas_0
+  - first:
+      213: -1531408226692896577
+    second: briar-tangle-atlas_1
+  - first:
+      213: -7973948894372198604
+    second: briar-tangle-atlas_2
+  - first:
+      213: -7366642580285625188
+    second: briar-tangle-atlas_3
+  - first:
+      213: 1956672206631034951
+    second: briar-tangle-atlas_4
+  - first:
+      213: 7994127087890919119
+    second: briar-tangle-atlas_5
+  - first:
+      213: -2500419793844854899
+    second: briar-tangle-atlas_6
+  - first:
+      213: -5300087721535996221
+    second: briar-tangle-atlas_7
+  - first:
+      213: -5894786280942967586
+    second: briar-tangle-atlas_8
+  - first:
+      213: -3411182578540381893
+    second: briar-tangle-atlas_9
+  - first:
+      213: 2529258243923012781
+    second: briar-tangle-atlas_10
+  - first:
+      213: -9006489541334993929
+    second: briar-tangle-atlas_11
+  - first:
+      213: -1077896924430554251
+    second: briar-tangle-atlas_12
+  - first:
+      213: 4724105118042820035
+    second: briar-tangle-atlas_13
+  - first:
+      213: -1473648109173680438
+    second: briar-tangle-atlas_14
+  - first:
+      213: 8467240524545894025
+    second: briar-tangle-atlas_15
+  - first:
+      213: -8369862823674191297
+    second: briar-tangle-atlas_16
+  - first:
+      213: 6767566389785214810
+    second: briar-tangle-atlas_17
+  - first:
+      213: 4548629514336604072
+    second: briar-tangle-atlas_18
+  - first:
+      213: 7017355440757115999
+    second: briar-tangle-atlas_19
+  - first:
+      213: 2853238038016815492
+    second: briar-tangle-atlas_20
+  - first:
+      213: -9030734712873788554
+    second: briar-tangle-atlas_21
+  - first:
+      213: 7624316080780098115
+    second: briar-tangle-atlas_22
+  - first:
+      213: 4724697977987112776
+    second: briar-tangle-atlas_23
+  - first:
+      213: -5113846752969020161
+    second: briar-tangle-atlas_24
+  - first:
+      213: -1266345627227618072
+    second: briar-tangle-atlas_25
+  - first:
+      213: -254800567065475927
+    second: briar-tangle-atlas_26
+  - first:
+      213: -2980497382394821798
+    second: briar-tangle-atlas_27
+  - first:
+      213: -2608025179936768898
+    second: briar-tangle-atlas_28
+  - first:
+      213: -1309094010550634146
+    second: briar-tangle-atlas_29
+  - first:
+      213: -5830784635429944672
+    second: briar-tangle-atlas_30
+  - first:
+      213: 1086602493273197239
+    second: briar-tangle-atlas_31
+  - first:
+      213: 5086080223451690328
+    second: briar-tangle-atlas_32
+  - first:
+      213: 8439084209291023253
+    second: briar-tangle-atlas_33
+  - first:
+      213: -4799058591548928607
+    second: briar-tangle-atlas_34
+  - first:
+      213: -1036884119679138531
+    second: briar-tangle-atlas_35
+  - first:
+      213: -2938154196122685457
+    second: briar-tangle-atlas_36
+  - first:
+      213: -465884576054911758
+    second: briar-tangle-atlas_37
+  - first:
+      213: 5547437718099097144
+    second: briar-tangle-atlas_38
+  - first:
+      213: -4700549743294436056
+    second: briar-tangle-atlas_39
+  - first:
+      213: 3845744777774701384
+    second: briar-tangle-atlas_40
+  - first:
+      213: 2349560850055090414
+    second: briar-tangle-atlas_41
+  - first:
+      213: 4109411318255928588
+    second: briar-tangle-atlas_42
+  - first:
+      213: 6284410821039649816
+    second: briar-tangle-atlas_43
+  - first:
+      213: -6485816465554591642
+    second: briar-tangle-atlas_44
+  - first:
+      213: -4038964775406924185
+    second: briar-tangle-atlas_45
+  - first:
+      213: 3252814395065230573
+    second: briar-tangle-atlas_46
+  - first:
+      213: -715528462080455274
+    second: briar-tangle-atlas_47
+  - first:
+      213: -4014225775761271862
+    second: briar-tangle-atlas_48
+  - first:
+      213: -7406440284339679774
+    second: briar-tangle-atlas_49
+  - first:
+      213: 8790407208550621613
+    second: briar-tangle-atlas_50
+  - first:
+      213: 7095646371116298884
+    second: briar-tangle-atlas_51
+  - first:
+      213: 6785367085048640066
+    second: briar-tangle-atlas_52
+  - first:
+      213: -2964041786742414396
+    second: briar-tangle-atlas_53
+  - first:
+      213: 2795619349320118618
+    second: briar-tangle-atlas_54
+  - first:
+      213: -1473335226876496073
+    second: briar-tangle-atlas_55
+  - first:
+      213: -3791813661197572583
+    second: briar-tangle-atlas_56
+  - first:
+      213: 7078628299814380366
+    second: briar-tangle-atlas_57
+  - first:
+      213: -2254057562455473556
+    second: briar-tangle-atlas_58
+  - first:
+      213: -1053929070856305878
+    second: briar-tangle-atlas_59
+  - first:
+      213: -1555957685229374525
+    second: briar-tangle-atlas_60
+  - first:
+      213: 2822635100996238759
+    second: briar-tangle-atlas_61
+  - first:
+      213: -2656380177443182439
+    second: briar-tangle-atlas_62
+  - first:
+      213: 6041851213409378552
+    second: briar-tangle-atlas_63
+  - first:
+      213: -1432889105046735024
+    second: briar-tangle-atlas_64
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: briar-tangle-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 847fadbebaf7b854ca4ca2bdc5940475
+      internalID: 2098779987
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: briar-tangle-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62adc7755ef677d469aebd5123951adf
+      internalID: -1719292297
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: briar-tangle-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c59755f4bb7aa44195027852fab5103
+      internalID: 917210357
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: briar-tangle-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e297f269a46554641b6318be9b8f18c6
+      internalID: 800161024
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: briar-tangle-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73c4469e077e68c4ea973605648a318c
+      internalID: 316681307
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: briar-tangle-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84e0f2174e2f73d44bb1ab37aac3d54e
+      internalID: 2021121250
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: briar-tangle-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e16fb6ff2432f847afbdd31261a2ffa
+      internalID: -1849244480
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: briar-tangle-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a02223fe4bc071f41ad6cceac46332e6
+      internalID: 889332575
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: briar-tangle-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fdd1047c824b4b42a2a10a56173e5fb
+      internalID: 1161479540
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: briar-tangle-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e00e159f0d4d004f84ac7cd6e861059
+      internalID: -1249830656
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: briar-tangle-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 318acb00279640a4ab772621e981b1b1
+      internalID: -1975330271
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: briar-tangle-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 419b8a2ec9d71ed4bbbcbb40105ab872
+      internalID: 1791067814
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: briar-tangle-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2ff639d83d379b40bbb18fcb0bef5fc
+      internalID: -570151340
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: briar-tangle-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b907ad3513d06f41ae650a1717cb63b
+      internalID: -1467760830
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: briar-tangle-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b98c4024d3350d042b7d6117f7d593d0
+      internalID: -808177193
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: briar-tangle-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9848973c66152e4ba8a75aa32942970
+      internalID: 1222813103
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 21d50f978ab337c4b9778a4f4aedb1f0
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      briar-tangle-00: 2098779987
+      briar-tangle-01: -1719292297
+      briar-tangle-02: 917210357
+      briar-tangle-03: 800161024
+      briar-tangle-04: 316681307
+      briar-tangle-05: 2021121250
+      briar-tangle-06: -1849244480
+      briar-tangle-07: 889332575
+      briar-tangle-08: 1161479540
+      briar-tangle-09: -1249830656
+      briar-tangle-10: -1975330271
+      briar-tangle-11: 1791067814
+      briar-tangle-12: -570151340
+      briar-tangle-13: -1467760830
+      briar-tangle-14: -808177193
+      briar-tangle-15: 1222813103
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
