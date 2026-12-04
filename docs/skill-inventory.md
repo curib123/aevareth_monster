@@ -1,0 +1,27 @@
+# Published skill inventory
+
+The playable CSV comes from the running `BattleSkills.All` registry and the saved battle presentation catalog. Battle, training and family counts use those rows. [Playable CSV](skill-catalog-inventory.csv)
+
+The unpublished CSV lists the `BattleSkillPipeline.All` entries whose IDs are absent from `BattleSkills.All`. Lab designs outside the code-ready pipeline live in the existing prototype catalog. [Unpublished CSV](skill-pipeline-unpublished.csv)
+
+## Reproduce the export
+
+Close the interactive Editor and use a fresh `AEVARETH_TEST_SESSION` in the current project. Run Unity 6000.5.6f1 with `-batchmode -nographics -quit -projectPath <project> -executeMethod Aevareth.Editor.CompletedSkillBaselineAudit.ExportInventory -logFile <log>`. The default destination is `docs/`. Set `AEVARETH_SKILL_INVENTORY_DIRECTORY` to a directory outside `Assets` when capturing a comparison or keeping a receipt under `Logs/`.
+
+The export runs the published presentation validator before writing. It verifies unique active IDs, registered persistent prefabs, rune bindings, nonempty bound sprite tracks, bound audio cues, positive use counts and playable IDs in each active family. It queries the actual card icon resolver, marker arrays, prefab GUIDs and serialized sprite, particle and audio bindings. The exporter writes only report files.
+
+## Read the records
+
+- `deliveryMethod` is the runtime motion classification. `hitDelivery` records Standard, Area or MultiHit. `hits` is the maximum number of damaging gameplay contacts. A support move can have a visual activation at zero gameplay hits.
+- `applicationChance` is the nominal Debuff roll before resistance and shield rules. Attack conditions apply through their resolved-hit rules. `offenceModifier`, `defenceModifier` and `criticalModifier` are explicit authored overrides. The `status`, `behavior` and `description` fields retain the corresponding legacy effects. `legacyPiercing` records the half-defence behavior that Frostbite enhances. `additionalDefencePiercing` records the modular percentage applied to the remaining defence.
+- `assignedActiveFamilies` lists authored family grants and `actualFamilyUnlocks` pairs each family ID with its effective level through `SkillLearning.UnlockLevel`. Seeded instance additions belong to individual saves. They use separate eligibility and can unlock earlier than an authored grant for that individual.
+- Prefab, rune, icon, and audio bindings refer to project paths. `#` identifies a named sprite subasset. Track entries include their saved names and normalized timing where applicable. Semicolons divide entries within a CSV cell. Contact and loop details beyond those fields remain in the prefab.
+- `readiness` uses the existing `SkillReadiness` enum. Published rows report the runtime definition. Unpublished rows report the prototype's authored readiness because the generated combat definition is already configured for its eventual release. `technicalVerification` reports the batch export's binding validation. `documentedVisualEvidence` links to the prior desktop evidence for the named release. Fresh camera, mixer, device, or manual playback verification requires a separate run. A blank evidence cell means this inventory has no documented desktop receipt for that row.
+
+## Comparison baseline
+
+The pre-change repository revision is `9c9a531895d7670f17825e1b87f8fae60d3c0528`. It contains 138 playable skills, including 124 promoted pipeline entries and 14 hand-authored definitions. At that revision every code-ready pipeline definition was promoted. The original combat and save owners, authored family assets and presentation GUIDs can be recovered directly from this revision.
+
+The source baseline capture is under `Logs/SkillSystem20261204/source-inventory-baseline/`. Its playable CSV SHA-256 is `9991f792a8ab321470e3cac689a0380fe33bb9911208c3d348c4ddb5a9bdd350`. At capture the family assets, saved presentation catalog, skill prefabs, rune library and card theme matched the reference revision byte for byte. The current comparison found every original ID and its authored gameplay arguments preserved. It excluded delivery metadata from that comparison. [Combat, save and balance receipts](skill-system-audit.md)
+
+The final native export resolves 139 published skills and 934 distinct audio clips. All 138 original entries retained their combat values, prefab GUIDs, audio paths, cast durations, phase timing, strike markers and existing family levels. Ferric Salvo is the only additional published ID. The unpublished CSV has no data rows because every current code-ready definition was promoted. The batch receipt is in `Logs/SkillSystem20261204/register.log`. The row comparison is in `Logs/SkillSystem20261204/release-inventory-comparison.log`. [Ferric Salvo evidence](metal-skill-expansion.md)

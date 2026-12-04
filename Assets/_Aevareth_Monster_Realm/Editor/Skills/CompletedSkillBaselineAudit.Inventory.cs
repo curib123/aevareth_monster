@@ -178,6 +178,7 @@ namespace Aevareth.Editor
             foreach (string name in new[] { "Bedrock Stance", "Scale Temper", "Storyweave" }) evidence[name] = releaseAudit;
             evidence["Timberfall"] = evidence["Bark Palisade"] = "docs/wood-skill-expansion.md";
             evidence["Dawnpetal Mend"] = "docs/grass-skill-expansion.md";
+            evidence["Ferric Salvo"] = "docs/metal-skill-expansion.md";
             return evidence;
         }
 
