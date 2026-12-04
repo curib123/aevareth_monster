@@ -61,12 +61,13 @@ namespace Aevareth.Editor
             }
             Delete(Root + "/Animations/Skills/ElementalCastAccent.anim");
             Delete(Root + "/Animations/Skills/ElementalCastAccent.controller");
-            var report = new StringBuilder("# Battle skills\n\nThe 120 skills retain their original rules and icons. Cast animations and visual effects have been removed. Energy and maximum uses are per skill; level and other requirements control learning.\n\n");
+            var report = new StringBuilder("# Battle skills\n\nThe skills retain their combat rules and icons. Authored monster progressions determine actual unlock levels.\n\n");
             foreach (var element in Elements.All)
             {
-                report.Append("## ").Append(Elements.DisplayName(element)).Append("\n\n| Skill | Effect | Energy | Uses | Requirements |\n| --- | --- | ---: | ---: | --- |\n");
+                report.Append("## ").Append(Elements.DisplayName(element)).Append("\n\n| Skill | Effect | Uses | Design level |\n| --- | --- | ---: | ---: |\n");
                 foreach (var skill in BattleSkills.NativeLearnset(element))
-                    report.Append("| ").Append(skill.DisplayName).Append(" | ").Append(skill.Description).Append(" | ").Append(skill.EnergyCost).Append(" | ").Append(skill.MaxUses).Append(" | ").Append(skill.Requirements).Append(" |\n");
+                    report.Append("| ").Append(skill.DisplayName).Append(" | ").Append(skill.Description).Append(" | ")
+                        .Append(skill.MaxUses).Append(" | ").Append(skill.UnlockLevel).Append(" |\n");
                 report.Append('\n');
             }
             File.WriteAllText("docs/battle-skills.md", report.ToString(), new UTF8Encoding(false));

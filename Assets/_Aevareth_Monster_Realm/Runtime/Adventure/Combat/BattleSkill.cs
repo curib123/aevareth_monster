@@ -54,18 +54,10 @@ namespace Aevareth.Adventure
         public SkillRole Role => (SkillRole)Kind;
         public SkillTier Tier => UnlockLevel >= 20 ? SkillTier.Advanced :
             UnlockLevel >= 10 ? SkillTier.Intermediate : SkillTier.Beginner;
-        public int MinimumOffence { get; }
-        public int MinimumDefence { get; }
-        public int MinimumEvolutionStage { get; }
-        public string Requirements => "level " + UnlockLevel +
-            (MinimumOffence > 0 ? " / offence " + MinimumOffence : string.Empty) +
-            (MinimumDefence > 0 ? " / defence " + MinimumDefence : string.Empty) +
-            (MinimumEvolutionStage > 1 ? " / form " + MinimumEvolutionStage + " when available" : string.Empty);
-
         internal BattleSkill(string id, string displayName, MapElement element, int energyCost, int powerPercent,
             SkillKind kind = SkillKind.Ranged, StatusKind status = StatusKind.None, int durationTurns = 0,
             int unlockLevel = 1, SkillBehavior behavior = SkillBehavior.Standard,
-            int minimumOffence = 0, int minimumDefence = 0, int minimumEvolutionStage = 1, int durationHits = 0, int maxUses = 0,
+            int durationHits = 0, int maxUses = 0,
             SkillEffects effects = null, int supportOffencePercent = 0, int supportDefencePercent = 0,
             int supportCriticalPoints = 0, int shieldHpPercent = 0, int applicationChancePercent = 100,
             SkillReadiness readiness = SkillReadiness.ProductionReady, string visualProductionSpecification = null)
@@ -111,9 +103,6 @@ namespace Aevareth.Adventure
                 kind == SkillKind.Buff || kind == SkillKind.Shield || kind == SkillKind.Debuff ? durationTurns : 0;
             UnlockLevel = unlockLevel;
             Behavior = behavior;
-            MinimumOffence = minimumOffence;
-            MinimumDefence = minimumDefence;
-            MinimumEvolutionStage = minimumEvolutionStage;
             string duration = DurationHits > 0 ? DurationHits + (kind == SkillKind.Shield ? " absorbed hits" :
                 status == StatusKind.Empower || status == StatusKind.Focus || status == StatusKind.Weaken ?
                     " attacks made by the affected monster" : " hits received by the affected monster") : durationTurns + " turns";
@@ -181,9 +170,9 @@ namespace Aevareth.Adventure
                 new BattleSkill("grass-thornbind","Thornbind",MapElement.Grass,0,75,
                     SkillKind.Debuff,StatusKind.Weaken,3,10,maxUses:5,supportOffencePercent:-25,applicationChancePercent:90),
                 new BattleSkill("grass-seed-lance","Seed Lance",MapElement.Grass,0,100,
-                    SkillKind.Ranged,StatusKind.None,0,15,SkillBehavior.Piercing,8,maxUses:20),
+                    SkillKind.Ranged,StatusKind.None,0,15,SkillBehavior.Piercing,maxUses:20),
                 new BattleSkill("water-pressure-needle","Pressure Needle",MapElement.Water,0,90,
-                    SkillKind.Ranged,StatusKind.None,0,1,SkillBehavior.Piercing,8),
+                    SkillKind.Ranged,StatusKind.None,0,1,SkillBehavior.Piercing),
                 new BattleSkill("electric-lightning-strike","Lightning Strike",MapElement.Electric,0,180,unlockLevel:85,maxUses:8),
                 new BattleSkill("air-skyfang-blitz","Skyfang Blitz",MapElement.Air,0,200,SkillKind.Direct,unlockLevel:100,maxUses:6),
                 // Distinct roles (2026-11-12): Moonclaw Rend is Dark's lifesteal strike (180% + Drain) and Orbitfall Breaker

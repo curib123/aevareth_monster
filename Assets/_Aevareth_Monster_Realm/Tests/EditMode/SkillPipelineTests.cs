@@ -38,8 +38,8 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(production.DisplayName, Is.EqualTo(lab.DisplayName));
                 Assert.That((production.Element, production.Kind, production.PowerPercent, production.MaxUses, production.UnlockLevel),
                     Is.EqualTo((lab.Element, lab.Kind, lab.PowerPercent, lab.MaxUses, lab.UnlockLevel)), production.Id);
-                Assert.That((production.Status, production.DurationHits, production.Behavior, production.MinimumOffence, production.EnergyCost),
-                    Is.EqualTo((lab.Status, lab.DurationHits, lab.Behavior, lab.MinimumOffence, 0)), production.Id);
+                Assert.That((production.Status, production.DurationHits, production.Behavior, production.EnergyCost),
+                    Is.EqualTo((lab.Status, lab.DurationHits, lab.Behavior, 0)), production.Id);
                 if (production.Id == "fire-cinder-brand")
                 {
                     // 2026-11-14 owner decision: production Cinder Brand is a plain Fire ranged hit without the lab's Burn.

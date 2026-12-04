@@ -224,7 +224,7 @@ def cs_definition(record):
     element, _ = ELEMENTS[r['element']]
     args = [f'"{production_id(r)}"', f'"{r["name"]}"', f'MapElement.{element}', '0', str(r['power']),
             f'SkillKind.{r["category"]}', f'StatusKind.{r["status"]}', str(r['statusTurns']), str(r['unlockLevel']),
-            f'SkillBehavior.{r["behavior"]}', str(r['minimumOffence'])]
+            f'SkillBehavior.{r["behavior"]}']
     named = [f'maxUses: {r["uses"]}']
     for field in ('supportOffencePercent', 'supportDefencePercent', 'supportCriticalPoints', 'shieldHpPercent', 'applicationChancePercent'):
         if r.get(field, 0):

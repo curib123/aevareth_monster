@@ -11,7 +11,7 @@ namespace Aevareth.Adventure
     public sealed class SkillPrototypeRecord
     {
         public string id, name, element, category, readiness, status, behavior, applies, exploits, delivery;
-        public int wave, power, uses, unlockLevel, minimumOffence, statusTurns;
+        public int wave, power, uses, unlockLevel, statusTurns;
         public int supportOffencePercent, supportDefencePercent, supportCriticalPoints, shieldHpPercent;
         public int applicationChancePercent = 100;
         public int hits = 1, pierce, shieldPierce, lifesteal, critBonus, finisherThreshold, finisherBonus, conditionTurns, conditionHits, exploitBonus, selfHeal, reflect, disrupt;
@@ -100,7 +100,7 @@ namespace Aevareth.Adventure
                     r.finisherThreshold, r.finisherBonus, applies, r.conditionTurns, exploits, r.exploitBonus, r.consumes, r.consumesPoison,
                     r.selfHeal, r.cleanseSelf, r.reflect, r.disrupt, delivery, conditionHits:r.conditionHits) : null;
                 return new BattleSkill(r.id, r.name, element, 0, r.power, kind, status, r.statusTurns, r.unlockLevel, behavior,
-                    r.minimumOffence, maxUses: r.uses, effects: effects,
+                    maxUses: r.uses, effects: effects,
                     supportOffencePercent:r.supportOffencePercent, supportDefencePercent:r.supportDefencePercent,
                     supportCriticalPoints:r.supportCriticalPoints, shieldHpPercent:r.shieldHpPercent,
                     applicationChancePercent:r.applicationChancePercent);
