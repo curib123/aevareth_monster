@@ -13,7 +13,7 @@ namespace Aevareth.Tests.PlayMode
         // Stable role fixtures: learnset ordering changes with authored progression.
         private static readonly BattleSkill[] FixtureSkills = {
             BattleSkills.Find("grass-leaf-dart"), BattleSkills.Find("electric-lightning-dash"),
-            BattleSkills.Find("grass-grovebark-bulwark"), BattleSkills.Find("grass-root-aegis"),
+            BattleSkills.Find("grass-thornspire-barrage"), BattleSkills.Find("grass-root-aegis"),
             BattleSkills.Find("grass-thornbind"), BattleSkills.Find("grass-seed-lance") };
         private GameObject _root;
         private BattleSkillPresentationCatalog _catalog;
@@ -307,7 +307,7 @@ namespace Aevareth.Tests.PlayMode
                                     BattleCinematicPlayer.ReleaseTime, BattleCinematicPlayer.ContactTime, time));
                                 greatest = Mathf.Max(greatest, movement.y - strike.y * progress);
                             }
-                            else if (skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield)
+                            else if (skill.Kind == SkillKind.Shield)
                                 greatest = Mathf.Max(greatest, movement.y);
                             else greatest = Mathf.Max(greatest, -movement.x);
                         }
