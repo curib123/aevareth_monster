@@ -17,9 +17,12 @@ namespace Aevareth.UI
         [SerializeField] private SkillAuraPresentation _aura;
         [SerializeField] private MonsterEnergyVfx _energy;
         [SerializeField] private SkillBuffHitIndicators _buffIndicators;
-        public SkillBuffHitIndicators BuffIndicators => _buffIndicators;
+        public SkillBuffHitIndicators BuffIndicators => _buffIndicators != null ? Indicators ?? _buffIndicators : null;
+        public SkillBuffHitIndicators Indicators { get; internal set; }
+        internal SkillStatIcon.Effect StatEffect { get; set; }
+        internal SkillBuffHitIndicators IndicatorDesign => _buffIndicators;
         public void ConfigureBuffIndicators(SkillBuffHitIndicators indicators) => _buffIndicators = indicators;
-        public MonsterEnergyVfx Energy => _energy;
+        public MonsterEnergyVfx Energy => _shield ? _energy : null;
         public void ConfigureEnergy(MonsterEnergyVfx energy) => _energy = energy;
         public void BindEnergy(Image target, string styleId) => _energy?.Bind(target, styleId, true);
         public SkillAuraPresentation Aura => _aura;
@@ -38,17 +41,19 @@ namespace Aevareth.UI
         public int RemainingTurns => _hitBased ? 0 : _turns;
         public int RemainingHits => _hitBased ? _turns : 0;
         public int ShieldHp => _shieldHp;
-        public string CounterText => _counter != null ? _counter.text : string.Empty;
         public StatusKind Status => _status;
         public bool IsShield => _shield;
-        /// <summary>True for a shield or a buff; false for a debuff. Used to colour the Battle HUD text.</summary>
+        /// <summary>True for a shield or a buff.</summary>
         public bool IsBeneficial => _shield || _status < StatusKind.Weaken;
         public SkillPersistentArtwork Artwork => _artwork;
         public bool HasStatus => _turns > 0 && (!_shield || _shieldHp > 0);
         public void ConfigureArtwork(SkillPersistentArtwork artwork) => _artwork=artwork;
 
         public static bool Supports(BattleSkill skill) => skill != null &&
-            (skill.Kind == SkillKind.Shield || ((skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Debuff) && skill.Status != StatusKind.None));
+            (skill.Kind == SkillKind.Shield ||
+             (skill.Kind == SkillKind.Buff && skill.Status != StatusKind.None) ||
+             (skill.Kind == SkillKind.Debuff && (skill.Status != StatusKind.None ||
+                 (skill.Effects != null && skill.Effects.Applies != ElementalCondition.None))));
 
         public const string FallbackResource = "Aevareth/UI/SkillStatusFallback";
         public static SkillStatusPresentation Create(Transform parent, BattleSkill source, Color accent)
@@ -87,8 +92,6 @@ namespace Aevareth.UI
             _shield = skill != null && skill.Kind == SkillKind.Shield;
             _status = skill != null ? skill.Status : StatusKind.None;
             _accent = accent; _counter = counter; raycastTarget = false;
-            // Remaining-hit text belongs in the Battle HUD, not on top of or
-            // underneath the buff, debuff and shield animations.
             if (_counter != null) _counter.enabled = false;
             ClearStatus();
         }
@@ -112,33 +115,22 @@ namespace Aevareth.UI
             _hitBased = hitBased;
             _radius = Mathf.Clamp(radius, 80f, 180f);
             SetBadgeLayout(badgeIndex,badgeCount);
-            UpdateCounterText();
             gameObject.SetActive(_turns > 0 && (!_shield || _shieldHp > 0));
             UpdateArtworkCounters();
             SetVerticesDirty();
         }
 
-        internal void SetBuffHitCount(int remaining)
+        internal void SetRemainingHits(int remaining)
         {
             bool consumed = remaining < _turns;
             _turns = remaining;
-            UpdateCounterText();
             UpdateArtworkCounters();
-            if (consumed) ReactToHit();
-        }
-
-        private void UpdateCounterText()
-        {
-            if (_counter == null) return;
-            string remaining = _turns + (_hitBased ? (_turns == 1 ? " hit left" : " hits left") :
-                (_turns == 1 ? " turn left" : " turns left"));
-            _counter.text = _shield ? "Shield " + _shieldHp + " HP · " + remaining : Name(_status) + " · " + remaining;
+            if (consumed && _buffIndicators != null) ReactToHit();
         }
 
         private void UpdateArtworkCounters()
         {
             bool useIndicators = _buffIndicators != null && _hitBased;
-            _buffIndicators?.SetCount(useIndicators ? _turns : 0);
             if (_artwork != null) _artwork.SetCounter(_turns, useIndicators);
             if (_aura != null) _aura.SetCounter(_turns);
         }
@@ -201,16 +193,14 @@ namespace Aevareth.UI
         public void Sample(float time, bool reducedMotion, bool reducedFlash)
         {
             float fade = IsReplacing ? 1f - Mathf.Clamp01((Time.unscaledTime - _replaceFadeAt) / _replaceFadeSeconds) : 1f;
-            // The existing effect can fade in anticipation. Keep its charges until replacement is confirmed.
-            bool dissolving = _buffIndicators != null && _buffIndicators.Sample(time, reducedMotion, reducedFlash, 1f);
             if(_artwork!=null){_artwork.SetFade(fade);_artwork.Sample(time,reducedMotion,reducedFlash);}
             if (_aura != null) { _aura.SetFade(fade); _aura.Sample(time,reducedMotion,reducedFlash); }
             if (_energy != null)
             {
                 _energy.SetFade(fade); _energy.Sample(time, reducedMotion, reducedFlash);
-                if (!HasStatus && _energy.Finished && _artwork == null && _aura == null && !dissolving) gameObject.SetActive(false);
+                if (!HasStatus && _energy.Finished && _artwork == null && _aura == null) gameObject.SetActive(false);
             }
-            if (_buffIndicators != null && !HasStatus && !dissolving && _aura == null &&
+            if (_buffIndicators != null && !HasStatus && _aura == null &&
                 (_artwork == null || !_artwork.IsExiting) && (_energy == null || _energy.Finished))
                 gameObject.SetActive(false);
             if (_phase == 0f && _quiet == reducedFlash) return;
@@ -220,63 +210,38 @@ namespace Aevareth.UI
         public void ClearStatus()
         {
             _replaceFadeAt = float.NegativeInfinity;
-            _buffIndicators?.Clear();
+            Indicators = null;
             if(_artwork!=null)_artwork.Stop();
             if (_aura != null) _aura.Stop();
             if (_energy != null) _energy.Stop();
             _turns = _shieldHp = 0; _phase = 0; _hitBased = false; _lastHitTime = float.NegativeInfinity;
-            if (_counter != null) _counter.text = string.Empty;
             SetVerticesDirty();
         }
 
         public bool EndStatus()
         {
-            _buffIndicators?.SetCount(0);
-            bool buffExit = _buffIndicators != null && _buffIndicators.IsDissolving;
+            Indicators = null;
             bool energyExit = _energy != null && _energy.BeginExit();
             if (_aura != null)
             {
                 _turns = _shieldHp = 0;
-                if (_counter != null) _counter.text = string.Empty;
-                SetVerticesDirty(); return _aura.BeginExit() || buffExit;
+                SetVerticesDirty(); return _aura.BeginExit();
             }
             if(_artwork==null)
             {
                 _turns = _shieldHp = 0;
-                if (_counter != null) _counter.text = string.Empty;
-                return energyExit || buffExit;
+                return energyExit;
             }
             if(_artwork.IsExiting)return true;
             _turns=_shieldHp=0;
-            if(_counter!=null)_counter.text=string.Empty;
             SetVerticesDirty();
-            return _artwork.BeginExit() || energyExit || buffExit;
+            return _artwork.BeginExit() || energyExit;
         }
 
         protected override void OnPopulateMesh(VertexHelper mesh)
         {
-            // Only the original animation artwork remains above the monster.
-            // The text and badge background have moved to the shared HUD above
-            // Retreat/Switch. No duplicate badge or second circle is rendered.
             mesh.Clear();
 
-        }
-
-        private string Name(StatusKind status)
-        {
-            var source = BattleSkills.Find(_sourceSkillId);
-            if (source != null && source.SupportCriticalPoints < 0)
-                return source.SupportOffencePercent < 0 ? "Attack / Critical Down" : "Critical Down";
-            switch (status)
-            {
-                case StatusKind.Empower: return "Attack Up";
-                case StatusKind.Guard: return "Defense Up";
-                case StatusKind.Focus: return "Critical Up";
-                case StatusKind.Weaken: return "Attack Down";
-                case StatusKind.Poison: return "Poison";
-                case StatusKind.Sunder: return "Defense Down";
-                default: return string.Empty;
-            }
         }
 
         private void Diamond(VertexHelper mesh, Vector2 center, float size, Color tint)

@@ -26,9 +26,8 @@ MonoBehaviour:
   Skills:
   - The cards at the bottom are {companion}'s equipped skills. Each card shows the
     skill's element, its type and how many uses are left.
-  - Ranged and Direct skills attack. Buffs strengthen {companion}, Debuffs weaken
-    the opponent and Shields absorb damage. A dimmed card has no uses left, and resting
-    at Home refills every skill.
+  - Some Ranged and Direct attacks can change a stat on contact. The stat icon and
+    arrow show whether it rises or falls. Shields absorb damage. Rest at Home to refill skill uses.
   OpenSlots: 'Empty slots fill up as {companion} grows: a new skill can be learned
     every five levels.'
   SkillPrompt:

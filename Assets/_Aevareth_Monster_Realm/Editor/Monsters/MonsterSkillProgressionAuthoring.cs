@@ -12,17 +12,15 @@ namespace Aevareth.Editor
     public static class MonsterSkillProgressionAuthoring
     {
         private const string MonsterDirectory = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters";
-        private static readonly string[] NativeStarterIds =
+        public static IReadOnlyList<string> NativeStarterSkillIds { get; } = Array.AsReadOnly(new[]
         {
-            "wood-acorn-knock", "wood-bough-lever", "wood-sapwood-mend", "wood-woven-bark", "wood-briar-tangle",
-            "metal-rivet-cast", "metal-seam-wedge", "metal-anneal-crack", "metal-plate-latch", "metal-tempered-focus",
-            "glass-razor-refract", "glass-sliver-step", "glass-hairline-trace", "glass-mirror-petals", "glass-clear-facet",
-            "crystal-lattice-spear", "crystal-cleavage-step", "crystal-facet-alignment", "crystal-geode-shell", "crystal-fracture-mark",
-            "tech-pulse-jammer", "tech-servo-feint", "tech-offset-scan", "tech-partition-field", "tech-clock-sync",
-            "terra-bedrock-stance", "dragonic-scale-temper", "mythic-storyweave"
-        };
-
-        public static IReadOnlyList<string> NativeStarterSkillIds { get; } = Array.AsReadOnly(NativeStarterIds);
+            "wood-acorn-knock", "wood-bough-lever", "wood-woven-bark",
+            "metal-rivet-cast", "metal-seam-wedge", "metal-anneal-crack", "metal-plate-latch",
+            "glass-razor-refract", "glass-sliver-step", "glass-mirror-petals",
+            "crystal-lattice-spear", "crystal-cleavage-step", "crystal-geode-shell",
+            "tech-pulse-jammer", "tech-servo-feint", "tech-offset-scan", "tech-partition-field",
+            "terra-fault-shoulder", "dragonic-keel-drive", "mythic-foldstep-press"
+        });
 
         public static string[] For(MonsterDefinition monster)
         {
@@ -64,8 +62,8 @@ namespace Aevareth.Editor
         public static void AuthorNativeStarterSkills()
         {
             string selection = Environment.GetEnvironmentVariable("AEVARETH_NATIVE_STARTER_SKILLS");
-            string[] ids = string.IsNullOrWhiteSpace(selection) ? NativeStarterIds : SelectedSkillIds(selection);
-            if (ids.Any(id => !NativeStarterIds.Contains(id)))
+            string[] ids = string.IsNullOrWhiteSpace(selection) ? NativeStarterSkillIds.ToArray() : SelectedSkillIds(selection);
+            if (ids.Any(id => !NativeStarterSkillIds.Contains(id)))
                 throw new InvalidOperationException("Select only reviewed native starter ids in AEVARETH_NATIVE_STARTER_SKILLS.");
             AuthorNativeSkills(ids);
         }

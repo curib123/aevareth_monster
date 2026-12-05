@@ -26,13 +26,12 @@ MonoBehaviour:
   - ice-glacier-needle
   - air-emberwake-gale
   - ice-rimeshard-volley
-  - ice-permafrost-seal
   - ice-whiteout-basin
   - ice-needlestorm-rain
   - ice-hailstep-volley
   - ice-frostbite-fang
   - light-radiant-lance-charge
-  SkillUnlockLevels: 01000000050000000a0000000f00000028000000320000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f000000320000003c0000005000000064000000
   Front: {fileID: 21300000, guid: 02fbb8f2eaec4f04588e95f07e80ad0f, type: 3}
   Back: {fileID: 21300000, guid: 02fbb8f2eaec4f04588e95f07e80ad0f, type: 3}
   EvolutionFront:

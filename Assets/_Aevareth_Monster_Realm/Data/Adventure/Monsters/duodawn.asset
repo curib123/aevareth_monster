@@ -24,9 +24,9 @@ MonoBehaviour:
   SkillProgression:
   - water-pressure-needle
   - fire-cinder-brand
-  - water-restoring-current
-  - fire-ember-mantle
   - water-riptide-lance
+  - fire-ember-mantle
+  - water-undertow-collapse
   - water-tidebloom-surge
   - water-tidal-hammerfin
   SkillUnlockLevels: 01000000050000000a0000000f0000002d0000004b00000064000000

@@ -4,8 +4,7 @@ using System.Collections.Generic;
 namespace Aevareth.Adventure
 {
     /// <summary>
-    /// One elemental affliction per monster. It replaces the shield, buff or debuff in the single effect slot.
-    /// A later installed effect replaces the condition. Durations may count incoming attacks or completed rounds.
+    /// An elemental affliction occupies the Debuff slot. Durations may count incoming attacks or completed rounds.
     /// </summary>
     public enum ElementalCondition
     {

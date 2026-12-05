@@ -90,7 +90,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void PublishedNativeStartersReachEveryActiveMatchingFamily()
         {
             var skills = MonsterSkillProgressionAuthoring.NativeStarterSkillIds.Select(BattleSkills.Find).ToArray();
-            Assert.That(skills, Has.Length.EqualTo(28));
+            Assert.That(skills, Has.Length.EqualTo(20));
             Assert.That(skills, Has.None.Null);
             var families = ElementalLearnsetTests.LoadPublishedMonsters();
             foreach (var group in skills.GroupBy(skill => skill.Element))
@@ -100,7 +100,7 @@ namespace Aevareth.Tests.EditMode
                 foreach (var family in matching)
                 {
                     foreach (var skill in group)
-                        Assert.That(SkillLearning.UnlockLevel(family, skill), Is.InRange(5, 100), family.Id + "/" + skill.Id);
+                        Assert.That(SkillLearning.UnlockLevel(family, skill), Is.InRange(1, 100), family.Id + "/" + skill.Id);
                     var draft = MonsterSkillProgressionAuthoring.AddNativeSkills(family, group.ToArray());
                     Assert.That(draft.ids, Is.EqualTo(family.SkillProgression), family.Id);
                     Assert.That(draft.levels, Is.EqualTo(family.SkillUnlockLevels), family.Id);

@@ -140,7 +140,7 @@ namespace Aevareth.Editor
             if (requested.Trim() == "all")
             {
                 bool conditionHudReady = !all.Any(s => s.conditionIndicator && MissingAssets(s).Count == 0) ||
-                    BattleConditionHudAuthoring.HasSavedBindings();
+                    BattleStatusHudAuthoring.HasSavedBindings();
                 specs = all.Where(s => MissingAssets(s).Count == 0 &&
                     (!s.conditionIndicator || conditionHudReady)).ToArray();
             }
@@ -163,7 +163,10 @@ namespace Aevareth.Editor
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
                 throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
-            bool conditionHudReady = !specs.Any(s => s.conditionIndicator) || BattleConditionHudAuthoring.HasSavedBindings();
+            foreach (var spec in specs)
+                if (BattleSkillPipeline.Find(spec.productionId) is BattleSkill skill && !skill.DealsDamage && skill.Kind != SkillKind.Shield)
+                    throw new InvalidOperationException("Standalone status casts have been retired: " + spec.productionId);
+            bool conditionHudReady = !specs.Any(s => s.conditionIndicator) || BattleStatusHudAuthoring.HasSavedBindings();
             var roster = new List<string>();
             var register = new Dictionary<string, (BattleSkillPresentation presentation, string icon)>(StringComparer.Ordinal);
             var refreshedShields = new HashSet<MapElement>();

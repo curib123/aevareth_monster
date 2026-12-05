@@ -160,16 +160,6 @@ namespace Aevareth.Editor
                 RectTransform enemyFill = HpTrack("Enemy", content, 480, 1796, 730, 16);
                 Text enemyHp = BattleLabel("EnemyHp", content,
                     enemy.MaxHp + " / " + enemy.MaxHp, 921, 1796, 136, 30, 23);
-                Text enemyStatus = BattleLabel("EnemyBattleStatus", content,
-                    string.Empty, 540, 1773, 900, 22, 17);
-                enemyStatus.color = Ivory;
-                Text enemyCondition = BattleLabel("EnemyConditionIndicator", content,
-                    string.Empty, 540, 1740, 900, 28, 20);
-                enemyCondition.color = Gold;
-                enemyCondition.fontStyle = FontStyle.Bold;
-                enemyCondition.alignment = TextAnchor.MiddleCenter;
-                enemyCondition.raycastTarget = false;
-                enemyCondition.gameObject.SetActive(false);
 
                 Button muteButton = ActionButton("BattleSoundButton", content, "SOUND: ON", 166, 1870, 180, 38);
                 Button motionButton = ActionButton("BattleMotionButton", content, "MOTION: FULL", 863, 1870, 270, 38);
@@ -211,13 +201,6 @@ namespace Aevareth.Editor
                 RectTransform playerFill = HpTrack("Player", content, 332, 700, 435, 18);
                 Text playerHp = BattleLabel("PlayerHp", content,
                     player.MaxHp + " / " + player.MaxHp, 623, 700, 132, 30, 23);
-                Text playerCondition = BattleLabel("PlayerConditionIndicator", content,
-                    string.Empty, 388, 660, 590, 28, 20);
-                playerCondition.color = Gold;
-                playerCondition.fontStyle = FontStyle.Bold;
-                playerCondition.alignment = TextAnchor.MiddleLeft;
-                playerCondition.raycastTarget = false;
-                playerCondition.gameObject.SetActive(false);
                 Text energyCaption = BattleLabel("PlayerEnergyCaption", content,
                     "EP", 126, 686, 54, 34, 22);
                 energyCaption.color = Cyan;
@@ -225,14 +208,6 @@ namespace Aevareth.Editor
                 Text energyText = BattleLabel("PlayerEnergy", content,
                     "60 / 60", 623, 686, 132, 34, 25);
                 energyText.color = Cyan; energyCaption.gameObject.SetActive(false); energyFill.parent.gameObject.SetActive(false); energyText.gameObject.SetActive(false);
-                // Status counters live beside the action row, directly above
-                // Retreat/Switch rather than underneath the monster or skill cards.
-                Text playerStatus = BattleLabel("PlayerBattleStatus", content,
-                    string.Empty, 800, 601, 540, 58, 21);
-                playerStatus.alignment = TextAnchor.MiddleRight;
-                playerStatus.color = Ivory;
-                playerStatus.raycastTarget = false;
-                playerStatus.gameObject.SetActive(false);
 
                 Image hitFlash = CreateImage("Battle Hit Flash", content, null);
                 Stretch(hitFlash.rectTransform);
@@ -285,8 +260,6 @@ namespace Aevareth.Editor
                 Set(serialized, "_playerName", playerName);
                 Set(serialized, "_enemyHp", enemyHp);
                 Set(serialized, "_playerHp", playerHp);
-                Set(serialized, "_enemyCondition", enemyCondition);
-                Set(serialized, "_playerCondition", playerCondition);
                 Set(serialized, "_enemyHpFill", enemyFill);
                 Set(serialized, "_playerHpFill", playerFill);
                 Set(serialized, "_energyText", energyText);
@@ -295,8 +268,6 @@ namespace Aevareth.Editor
                 Set(serialized, "_skillEffect", skillEffect);
                 Set(serialized, "_cinematicPlayer", cinematicPlayer);
                 Set(serialized, "_enemyIntent", enemyIntent);
-                Set(serialized, "_enemyStatus", enemyStatus);
-                Set(serialized, "_playerStatus", playerStatus);
                 Set(serialized, "_message", message);
                 Set(serialized, "_feedback", feedback);
                 Set(serialized, "_captureOrb", captureOrb);

@@ -4,11 +4,10 @@ using System.Linq;
 
 namespace Aevareth.Adventure
 {
-    // Retained serialized presentation values; never reorder to match gameplay types.
+    // Buff and Debuff values are reserved for retired saves and Editor lab records.
     public enum SkillKind { Ranged = 0, Direct = 1, Buff = 2, Shield = 3, Debuff = 4 }
-    // Gameplay grouping of the five skill kinds (Ranged and Direct are both Attack). There is no Passive skill type;
-    // passive-like effects live in statuses, buffs, shields and the monsters' own passive abilities.
-    public enum SkillType { Attack = 0, Buff = 1, Debuff = 2, Shield = 3 }
+    // Buff and Debuff are status categories. Ranged and Direct share the Attack type.
+    public enum SkillType { Attack = 0, Shield = 3 }
     public enum StatusKind { None, Empower, Guard, Focus, Weaken, Poison, Sunder }
     public enum SkillRole { Ranged, Direct, Buff, Shield, Debuff }
     public enum SkillBehavior { Standard, Piercing, Drain, Stance, Cleanse, Sunder, Shatter }
@@ -32,9 +31,12 @@ namespace Aevareth.Adventure
         public bool DealsDamage => HasDamage(Kind, PowerPercent);
         internal static bool HasDamage(SkillKind kind, int power) =>
             kind == SkillKind.Ranged || kind == SkillKind.Direct || kind == SkillKind.Debuff && power > 0;
-        public SkillType Type => Kind == SkillKind.Buff ? SkillType.Buff : Kind == SkillKind.Debuff ? SkillType.Debuff :
-            Kind == SkillKind.Shield ? SkillType.Shield : SkillType.Attack;
+        public SkillType Type => Kind == SkillKind.Shield ? SkillType.Shield : SkillType.Attack;
         public StatusKind Status { get; }
+        public bool AppliesBuff => Status > StatusKind.None && Status < StatusKind.Weaken && Kind != SkillKind.Shield;
+        public bool AppliesDebuff => Status >= StatusKind.Weaken || Effects?.Applies > ElementalCondition.None;
+        public bool HasAttackStatus => DealsDamage && (AppliesBuff || AppliesDebuff);
+        internal bool IsRetiredSupport => !DealsDamage && Kind != SkillKind.Shield;
         public int DurationTurns { get; }
         /// <summary>Qualifying-hit budget, independent of the move's remaining casting uses.</summary>
         public int DurationHits { get; }
@@ -67,10 +69,10 @@ namespace Aevareth.Adventure
                 applicationChancePercent < 1 || applicationChancePercent > 100)
                 throw new ArgumentOutOfRangeException(nameof(supportOffencePercent));
             bool modifiers = supportOffencePercent != 0 || supportDefencePercent != 0 || supportCriticalPoints != 0;
-            if (modifiers && (kind != SkillKind.Buff && kind != SkillKind.Debuff || status == StatusKind.None))
+            if (modifiers && (kind == SkillKind.Shield || status == StatusKind.None || status == StatusKind.Poison))
                 throw new ArgumentException("Support modifiers require a buff or debuff status.");
-            if (kind == SkillKind.Buff && (supportOffencePercent < 0 || supportDefencePercent < 0 || supportCriticalPoints < 0) ||
-                kind == SkillKind.Debuff && (supportOffencePercent > 0 || supportDefencePercent > 0 || supportCriticalPoints > 0) ||
+            if (status > StatusKind.None && status < StatusKind.Weaken && (supportOffencePercent < 0 || supportDefencePercent < 0 || supportCriticalPoints < 0) ||
+                status >= StatusKind.Weaken && (supportOffencePercent > 0 || supportDefencePercent > 0 || supportCriticalPoints > 0) ||
                 shieldHpPercent > 0 && kind != SkillKind.Shield)
                 throw new ArgumentException("Support modifiers must match their category.");
             if (readiness == SkillReadiness.ReadyForVisualProduction && string.IsNullOrWhiteSpace(visualProductionSpecification))
@@ -83,10 +85,10 @@ namespace Aevareth.Adventure
             Readiness = readiness;
             VisualProductionSpecification = visualProductionSpecification;
             effects?.Validate(kind, powerPercent, behavior);
-            if (effects != null && effects.Applies != ElementalCondition.None && kind == SkillKind.Debuff && status != StatusKind.None)
+            if (effects != null && effects.Applies != ElementalCondition.None && status >= StatusKind.Weaken)
                 throw new ArgumentException("A condition and a debuff status would compete for the single Debuff slot.");
             Effects = effects;
-            if (durationHits < 0 || durationHits > 100 || (durationHits > 0 && kind != SkillKind.Buff && kind != SkillKind.Shield && kind != SkillKind.Debuff))
+            if (durationHits < 0 || durationHits > 100 || (durationHits > 0 && status == StatusKind.None && kind != SkillKind.Shield))
                 throw new ArgumentOutOfRangeException(nameof(durationHits));
             Id = id;
             MaxUses = maxUses > 0 ? maxUses : kind == SkillKind.Direct ? 15 : kind == SkillKind.Ranged ? 25 : 10;
@@ -99,7 +101,7 @@ namespace Aevareth.Adventure
             Status = status;
             DurationTurns = durationTurns;
             DurationHits = durationHits > 0 ? durationHits :
-                kind == SkillKind.Buff || kind == SkillKind.Shield || kind == SkillKind.Debuff ? durationTurns : 0;
+                status != StatusKind.None || kind == SkillKind.Shield ? durationTurns : 0;
             UnlockLevel = unlockLevel;
             Behavior = behavior;
             DeliveryMethod = ResolveDeliveryMethod(deliveryMethod);
@@ -111,7 +113,7 @@ namespace Aevareth.Adventure
                 status == StatusKind.Empower || status == StatusKind.Focus || status == StatusKind.Weaken ?
                     " attacks made by the affected monster" : " hits received by the affected monster") : durationTurns + " turns";
             Description = behavior == SkillBehavior.Cleanse ? "Remove poison, weaken and sunder; shield 20% maximum HP for " + duration + "." :
-                Describe(kind, status, powerPercent, duration) + (behavior == SkillBehavior.Piercing ? " Ignore half enemy defence." :
+                Describe(kind, DealsDamage ? StatusKind.None : status, powerPercent, duration) + (behavior == SkillBehavior.Piercing ? " Ignore half enemy defence." :
                 behavior == SkillBehavior.Drain ? " Restore 20% of damage dealt as HP." :
                 behavior == SkillBehavior.Shatter ? " Break the enemy shield before dealing damage." : string.Empty);
             if (effects != null)
@@ -120,7 +122,7 @@ namespace Aevareth.Adventure
                 bool conditionOnly = (kind == SkillKind.Debuff || kind == SkillKind.Buff) && powerPercent <= 0 && status == StatusKind.None;
                 Description = conditionOnly ? extra : extra.Length > 0 ? Description + " " + extra : Description;
             }
-            if (modifiers)
+            if (modifiers && !DealsDamage)
             {
                 var changes = new List<string>();
                 if (supportOffencePercent != 0) changes.Add(supportOffencePercent.ToString("+0;-0") + "% Offense");
@@ -172,7 +174,7 @@ namespace Aevareth.Adventure
                 new BattleSkill("grass-root-aegis","Root Aegis",MapElement.Grass,0,0,
                     SkillKind.Shield,StatusKind.None,4,15,maxUses:4,shieldHpPercent:40),
                 new BattleSkill("grass-thornbind","Thornbind",MapElement.Grass,0,75,
-                    SkillKind.Debuff,StatusKind.Weaken,3,10,maxUses:5,supportOffencePercent:-25,applicationChancePercent:90,
+                    SkillKind.Ranged,StatusKind.Weaken,2,10,maxUses:8,supportOffencePercent:-25,applicationChancePercent:60,
                     deliveryMethod:SkillDeliveryMethod.GroundEruption),
                 new BattleSkill("grass-seed-lance","Seed Lance",MapElement.Grass,0,100,
                     SkillKind.Ranged,StatusKind.None,0,15,SkillBehavior.Piercing,maxUses:20),
@@ -188,7 +190,7 @@ namespace Aevareth.Adventure
                 new BattleSkill("dark-nightraven-volley","Nightraven Volley",MapElement.Dark,0,140,unlockLevel:30,maxUses:15,
                     deliveryMethod:SkillDeliveryMethod.SummonedAttack),
                 new BattleSkill("poison-venomglass-dart","Venomglass Dart",MapElement.Poison,0,75,
-                    SkillKind.Debuff,StatusKind.Poison,3,20,maxUses:5,applicationChancePercent:90,
+                    SkillKind.Ranged,StatusKind.Poison,3,20,maxUses:5,applicationChancePercent:70,
                     deliveryMethod:SkillDeliveryMethod.Projectile),
                 new BattleSkill("poison-venom-rupture","Venom Rupture",MapElement.Poison,0,130,
                     SkillKind.Direct,unlockLevel:100,maxUses:8,
@@ -197,7 +199,7 @@ namespace Aevareth.Adventure
             };
             // Code-ready pipeline skills join after the hand-authored catalog only once the explicit production tool has
             // validated their saved presentation and added them to the roster (BattleSkillPipeline.Roster.cs).
-            active=active.Concat(BattleSkillPipeline.PromotedSkills()).Concat(MissingSupportSkills()).ToArray();
+            active=active.Concat(BattleSkillPipeline.PromotedSkills()).ToArray();
             All=Array.AsReadOnly(active);
             foreach(var skill in active)ById.Add(skill.Id,skill);
             foreach(MapElement element in Elements.All)
@@ -208,16 +210,49 @@ namespace Aevareth.Adventure
             }
         }
 
-        // Migrate retired save identifiers only; the old move is not playable.
-        // Verdant Surge and the Ultimate tier were removed; its slot falls back to Seed Lance,
-        // another retained Grass ranged move.
-        public static string MigrateRetiredId(string id) =>
-            id == RemovedCrownwakeRoarId ? string.Empty :
-            id == "grass-grove-focus" ? "grass-grovebark-bulwark" :
-            id == "grass-monolith-ward" ? "grass-root-aegis" :
-            id == "water-brine-veil" ? "water-waterlogged-drag" :
-            id == "grass-vine-lash" ? "electric-lightning-dash" :
-            id == "grass-verdant-surge" ? "grass-seed-lance" : id;
+        // Saved skill IDs and older authored learnsets use the same replacement.
+        public static string MigrateRetiredId(string id) => id switch
+        {
+            RemovedCrownwakeRoarId => string.Empty,
+            "grass-grove-focus" => "grass-thornspire-barrage",
+            "grass-monolith-ward" => "grass-root-aegis",
+            "water-brine-veil" => "water-waterlogged-drag",
+            "grass-vine-lash" => "electric-lightning-dash",
+            "grass-verdant-surge" => "grass-seed-lance",
+            "grass-grovebark-bulwark" => "grass-thornspire-barrage",
+            "grass-dawnpetal-mend" => "grass-leafsplit-volley",
+            "air-eagle-eye" => "air-featherfan-flurry",
+            "air-vortex-snare" => "air-skyspiral-cyclone",
+            "electric-capacitor-hum" => "electric-tidecall-arc",
+            "electric-static-interference" => "electric-chainspark-lash",
+            "fire-kiln-heart" => "fire-cinder-brand",
+            "fire-smoke-screen-hex" => "fire-cinderstorm-nova",
+            "ice-crystal-poise" => "ice-glacier-needle",
+            "ice-permafrost-seal" => "ice-whiteout-basin",
+            "water-restoring-current" => "water-riptide-lance",
+            "dark-nightfall-pact" => "dark-wraithstep-slash",
+            "dark-hollow-curse" => "dark-gloomshard-spread",
+            "light-dawnward-purge" => "light-sunpierce-ray",
+            "light-blinding-glare" => "light-dawnbreak-halo",
+            "poison-toxin-gland-surge" => "poison-nettle-lash",
+            "psychic-lucid-focus" => "psychic-foresight-palm",
+            "terra-silt-burden" => "terra-scree-skip",
+            "terra-bedrock-stance" => "terra-fault-shoulder",
+            "dragonic-crest-forfeit" => "dragonic-scale-piston",
+            "dragonic-scale-temper" => "dragonic-keel-drive",
+            "mythic-loosened-legend" => "mythic-weft-shuttle",
+            "mythic-storyweave" => "mythic-foldstep-press",
+            "wood-sapwood-mend" => "wood-acorn-knock",
+            "wood-briar-tangle" => "wood-bough-lever",
+            "metal-tempered-focus" => "metal-rivet-cast",
+            "metal-alloy-reforge" => "metal-seam-wedge",
+            "crystal-facet-alignment" => "crystal-lattice-spear",
+            "crystal-fracture-mark" => "crystal-cleavage-step",
+            "glass-hairline-trace" => "glass-razor-refract",
+            "glass-clear-facet" => "glass-sliver-step",
+            "tech-clock-sync" => "tech-servo-feint",
+            _ => id
+        };
         public static bool IsAvailable(string id) =>
             !string.IsNullOrEmpty(id) && ById.ContainsKey(id);
         public static BattleSkill Find(string id)

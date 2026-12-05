@@ -25,14 +25,13 @@ MonoBehaviour:
   Element: 2
   SkillProgression:
   - fire-cinder-brand
-  - fire-kiln-heart
   - fire-flarecaster-salvo
   - dark-nightraven-volley
   - water-waterlogged-drag
   - fire-molten-fault
   - fire-emberfist-flurry
   - fire-pyreclaw-swipe
-  SkillUnlockLevels: 01000000050000000a0000000f0000002d000000320000004b00000064000000
+  SkillUnlockLevels: 010000000a0000000f0000002d000000320000004b00000064000000
   Front: {fileID: -2690792559708188323, guid: e666a5121d1bbc34596e23c6e96c8254, type: 3}
   Back: {fileID: -2690792559708188323, guid: e666a5121d1bbc34596e23c6e96c8254, type: 3}
   EvolutionFront:

@@ -20,14 +20,14 @@ MonoBehaviour:
   SkillProgression:
   - air-featherfan-flurry
   - air-emberwake-gale
-  - air-vortex-snare
+  - air-skyspiral-cyclone
   - grass-thornspire-barrage
   - light-dawnbreak-halo
-  - air-skyspiral-cyclone
+  - air-hurricane-eye
   - air-zephyr-shell
   - air-swiftwing-rush
   - air-skyfang-blitz
-  - air-eagle-eye
+  - air-spirewind-tornado
   SkillUnlockLevels: 01000000050000000a0000000f000000230000002d0000003c0000004b0000005500000064000000
   Front: {fileID: 0}
   Back: {fileID: 0}

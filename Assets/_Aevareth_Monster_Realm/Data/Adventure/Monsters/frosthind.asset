@@ -27,10 +27,10 @@ MonoBehaviour:
   - ice-glacier-needle
   - water-pressure-needle
   - ice-rimeshard-volley
-  - ice-permafrost-seal
+  - ice-whiteout-basin
   - grass-leafsplit-volley
   - ice-iceberg-rise
-  - ice-whiteout-basin
+  - ice-needlestorm-rain
   - ice-hailstep-volley
   - ice-frostbite-fang
   SkillUnlockLevels: 01000000050000000a0000000f000000280000002d0000003c0000005000000064000000

@@ -38,7 +38,7 @@ namespace Aevareth.Tests.EditMode
         {
             var skills = BattleSkills.All.Where(s => s.Status != StatusKind.None || s.Kind == SkillKind.Shield).ToArray();
             Assert.That(skills.Select(skill => skill.Type).Distinct(),
-                Is.EquivalentTo(new[] { SkillType.Buff, SkillType.Debuff, SkillType.Shield }));
+                Is.EquivalentTo(new[] { SkillType.Attack, SkillType.Shield }));
             foreach (var skill in skills)
             {
                 Assert.That(skill.DurationHits, Is.Positive, skill.Id);
@@ -64,21 +64,22 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
-        [Test] public void ABuffAndAShieldReplaceEachOtherAndEachCastStartsAFullBudget()
+        [Test] public void ABuffAndAShieldKeepSeparateBudgets()
         {
             var battle = Battle(Empower, Shield);
             Assert.That(battle.TryUseSkill(0), Is.True);
             Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(4));
             Assert.That(battle.TryUseSkill(1), Is.True);
-            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.Zero, "One effect per monster: the shield replaces the buff.");
+            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(4));
             Assert.That(battle.PlayerShieldHits, Is.EqualTo(3),
                 "The newly cast shield must absorb the response as usual.");
-            Assert.That(battle.StatusAfterPlayerAction(false).Hits(StatusKind.Empower), Is.Zero);
+            Assert.That(battle.StatusAfterPlayerAction(false).Hits(StatusKind.Empower), Is.EqualTo(4));
             Assert.That(battle.StatusAfterPlayerAction(false).Shield, Is.GreaterThan(0));
             Assert.That(battle.TryUseSkill(0), Is.True);
             Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(4), "The new buff receives its full budget.");
-            Assert.That(battle.PlayerShield, Is.Zero, "The buff replaces the shield and its remaining protection.");
-            Assert.That(battle.PlayerShieldHits, Is.Zero);
+            Assert.That(battle.StatusAfterPlayerAction(false).ShieldHits, Is.EqualTo(3));
+            Assert.That(battle.PlayerShield, Is.Positive);
+            Assert.That(battle.PlayerShieldHits, Is.EqualTo(2));
         }
 
         [Test] public void ReplacingSupportDoesNotRefundSkillUsesOrChangeAttackSkills()
@@ -89,10 +90,11 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.TryUseSkill(1), Is.True);
             Assert.That(battle.GetSkillUses(0), Is.EqualTo(buffUses-1));
             Assert.That(battle.GetSkillUses(1), Is.EqualTo(shieldUses-1));
-            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.Zero, "One effect per monster: the shield replaced the buff.");
+            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(4));
             int shieldHits = battle.PlayerShieldHits;
             Assert.That(battle.TryUseSkill(2), Is.True);
             Assert.That(battle.LastPlayerDamage, Is.GreaterThan(0));
+            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(3));
             Assert.That(battle.PlayerShieldHits, Is.EqualTo(shieldHits-1),
                 "The enemy response consumes a shield hit; attacks themselves do not clear it.");
         }

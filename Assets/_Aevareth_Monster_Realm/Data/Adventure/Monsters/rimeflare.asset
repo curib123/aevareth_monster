@@ -26,13 +26,12 @@ MonoBehaviour:
   SkillProgression:
   - fire-cinder-brand
   - terra-scree-skip
-  - fire-kiln-heart
   - fire-flarecaster-salvo
   - fire-ember-mantle
   - fire-cinderstorm-nova
   - air-swiftwing-rush
   - fire-pyreclaw-swipe
-  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000f000000280000003c0000005000000064000000
   Front: {fileID: 21300000, guid: ede39c8211a1db843bdd18792c48283a, type: 3}
   Back: {fileID: 21300000, guid: ede39c8211a1db843bdd18792c48283a, type: 3}
   EvolutionFront:

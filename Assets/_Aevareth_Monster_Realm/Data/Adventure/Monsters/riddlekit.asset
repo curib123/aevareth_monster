@@ -25,15 +25,14 @@ MonoBehaviour:
   Element: 9
   SkillProgression:
   - psychic-psyshard-sigil
-  - psychic-lucid-focus
+  - psychic-foresight-palm
   - psychic-mindwave-ripple
   - psychic-thought-siphon
   - dark-nightraven-volley
   - psychic-mindquake-dome
-  - psychic-foresight-palm
   - psychic-orbitfall-breaker
   - grass-rootbind-crush
-  SkillUnlockLevels: 01000000050000000a0000000f0000002300000032000000460000005500000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f00000023000000320000005500000064000000
   Front: {fileID: -7115489287273977191, guid: d446661522b534446adbe4f1613c8fb1, type: 3}
   Back: {fileID: -7115489287273977191, guid: d446661522b534446adbe4f1613c8fb1, type: 3}
   EvolutionFront:

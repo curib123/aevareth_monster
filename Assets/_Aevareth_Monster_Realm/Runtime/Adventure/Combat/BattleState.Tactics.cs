@@ -66,15 +66,11 @@ namespace Aevareth.Adventure
             bool damaging = skill == null || IsDamaging(skill);
             bool enemyHarmed = HasAny(_enemy, Debuffs) || _enemy.Condition != ElementalCondition.None;
             bool targetHarmed = HasAny(_player, Debuffs) || _player.Condition != ElementalCondition.None;
-            // Installing a buff or shield also clears the previous effect under the single-effect-slot rule.
-            bool cleanses = enemyHarmed && (behavior == SkillBehavior.Cleanse || effects != null && effects.CleanseSelf ||
-                kind == SkillKind.Shield || kind == SkillKind.Buff && status != StatusKind.None);
-            bool buff = kind == SkillKind.Buff && status != StatusKind.None &&
-                !HasAny(_enemy, Buffs) && _enemy.Shield == 0;
+            bool cleanses = enemyHarmed && (behavior == SkillBehavior.Cleanse || effects?.CleanseSelf == true);
+            bool buff = kind == SkillKind.Buff && status != StatusKind.None && !HasAny(_enemy, Buffs);
             bool shield = kind == SkillKind.Shield && _enemy.Shield == 0 &&
                 ((long)_enemy.Hp * 5 < (long)EnemyMaxHp * 4 || enemyHarmed);
-            if (kind == SkillKind.Shield && !shield ||
-                kind == SkillKind.Buff && status != StatusKind.None && _enemy.Shield > 0) return 0;
+            if (kind == SkillKind.Shield && !shield) return 0;
 
             TacticalHit normal = PredictEnemyHit(skill, false), critical = PredictEnemyHit(skill, true);
             double chance = Math.Min(.75, CriticalChanceAgainst(_enemy, _player) + (effects?.CriticalBonusPoints ?? 0) / 100.0);
@@ -99,12 +95,16 @@ namespace Aevareth.Adventure
             double damageUtility = Unit(3 * (hpDamage + shieldDamage * .25) / PlayerMaxHp);
             int effectiveness = skill == null ? 100 : _rules.Effectiveness(skill.Element, _player.Element);
             double elementUtility = damaging ? Unit((effectiveness - 75) / 50.0) : 0;
-            double statusUtility = buff ? .85 : shield ? .5 : 0;
-            if (debuff || condition)
+            double landedChance = normal.Hp > 0 ? 1 - chance : 0;
+            if (critical.Hp > 0) landedChance += chance;
+            double statusUtility = skill?.HasAttackStatus == true ? AttackStatUtility(skill, landedChance) :
+                buff ? .85 : shield ? .5 : 0;
+            if (debuff && !damaging || condition)
             {
-                double application = kind == SkillKind.Debuff ? skill.ApplicationChancePercent / 100.0 : 1;
+                double application = skill.ApplicationChancePercent / 100.0;
+                if (condition && skill.AppliesBuff) application = 1;
                 if (kind == SkillKind.Debuff && effectiveness < 100) application *= .75;
-                if (_player.Shield > 0 && normal.Hp == 0) application *= chance;
+                if (damaging) application *= landedChance;
                 statusUtility = Math.Max(statusUtility, (HasAny(_player, Buffs) ? 1 : .8) * application);
             }
             if (cleanses) statusUtility = 1;
@@ -141,6 +141,21 @@ namespace Aevareth.Adventure
             if ((long)_enemy.Hp * 100 <= (long)EnemyMaxHp * 30 &&
                 healing + shieldGain >= Math.Max(1, _enemy.Hp / 2) && normal.Reflected < _enemy.Hp) return 1000 + score;
             return score;
+        }
+
+        private double AttackStatUtility(BattleSkill skill, double landedChance)
+        {
+            bool usefulBuff = skill.AppliesBuff && !HasAny(_enemy, Buffs);
+            bool usefulDebuff = skill.Status >= StatusKind.Weaken && !HasAny(_player, Debuffs) &&
+                _player.Condition == ElementalCondition.None &&
+                (skill.SupportCriticalPoints >= 0 || skill.SupportOffencePercent != 0 ||
+                 skill.SupportDefencePercent != 0 || CriticalChance(_player) > 0);
+            if (!usefulBuff && !usefulDebuff) return 0;
+            int magnitude = Math.Abs(skill.SupportOffencePercent) + Math.Abs(skill.SupportDefencePercent) +
+                Math.Abs(skill.SupportCriticalPoints);
+            if (!skill.HasSupportModifiers) magnitude = skill.Status == StatusKind.Poison ? 18 : 25;
+            return landedChance * skill.ApplicationChancePercent / 100.0 *
+                Unit(magnitude * skill.DurationHits / 60.0);
         }
 
         private bool HasDisruptablePlayerUse()
@@ -185,8 +200,7 @@ namespace Aevareth.Adventure
             bool playerDebuffed = HasAny(_player, Debuffs) || _player.Condition != ElementalCondition.None;
             bool enemyHarmed = HasAny(_enemy, Debuffs) || _enemy.Condition != ElementalCondition.None;
             if (skill.Kind == SkillKind.Buff && skill.Status != StatusKind.None)
-                // One effect per monster: a buff would replace the opponent's own active shield, so it waits.
-                score = !enemyBuffed && _enemy.Shield == 0 && (long)_enemy.Hp * 2 >= EnemyMaxHp ? 480 : -1;
+                score = !enemyBuffed && (long)_enemy.Hp * 2 >= EnemyMaxHp ? 480 : -1;
             else if (skill.Kind == SkillKind.Debuff &&
                      (skill.Status != StatusKind.None || skill.Effects != null && skill.Effects.Applies != ElementalCondition.None))
                 score = playerDebuffed ? -1 : 440;   // a second debuff would only replace the current one

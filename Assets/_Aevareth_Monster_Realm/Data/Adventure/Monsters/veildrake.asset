@@ -23,15 +23,13 @@ MonoBehaviour:
   SkillProgression:
   - dragonic-scale-piston
   - light-sunpierce-ray
-  - dragonic-crest-forfeit
   - dragonic-keel-drive
-  - dragonic-scale-temper
   - dragonic-overlap-coat
   - dragonic-wyrmcoil-judgment
   - psychic-echo-palm-series
   - dragonic-crown-vise
   - dragonic-regal-piledive
-  SkillUnlockLevels: 01000000050000000a0000000f0000001400000028000000320000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000f00000028000000320000003c0000005000000064000000
   Front: {fileID: 21300000, guid: 42d4b43e9ecc4583be04e6706aca4b43, type: 3}
   Back: {fileID: 21300000, guid: 42d4b43e9ecc4583be04e6706aca4b43, type: 3}
   EvolutionFront:

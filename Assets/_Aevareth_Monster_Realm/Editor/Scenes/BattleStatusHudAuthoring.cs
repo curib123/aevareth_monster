@@ -1,154 +1,141 @@
-using System;
+﻿using System;
 using System.Linq;
-using Aevareth.UI;
+using Aevareth.Adventure;
 using Aevareth.Core;
+using Aevareth.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Object = UnityEngine.Object;
 
 namespace Aevareth.Editor
 {
-    /// <summary>
-    /// Styles the two saved status labels beside their health plates and keeps the
-    /// fighter effects above the arena artwork and clear of the health plates.
-    /// </summary>
     public static class BattleStatusHudAuthoring
     {
         private const string ScenePath = "Assets/_Aevareth_Monster_Realm/Scenes/Battle/Battle.unity";
-        private const int FontSize = 32, MinimumFontSize = 22;
-        private static readonly Color OutlineColor = new Color(0f, 0f, 0f, .85f);
-        private static readonly Vector2 OutlineDistance = new Vector2(2.5f, -2.5f);
+        private const string RowName = "Battle Status Indicators";
 
         [MenuItem("Tools/Aevareth/Battle/Author Health Effect Indicators")]
-        public static void AuthorHealthEffectIndicators()
+        public static void ApplyBatch()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || PrefabStageUtility.GetCurrentPrefabStage() != null)
                 throw new InvalidOperationException("Use a closed, clean batch Editor with AEVARETH_TEST_SESSION.");
-            JourneySavePaths.ResolveDirectory(Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION"));
+
             var previous = EditorSceneManager.GetSceneManagerSetup();
             try
             {
                 var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
-                var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
-                var fields = new SerializedObject(screen);
-                bool changed = false;
-                foreach (string side in new[] { "_playerHealthPanel", "_enemyHealthPanel" })
+                var screen = FindScreen(scene);
+                var panels = Panels(screen);
+                bool changed = AuthorRow(panels[0], false) | AuthorRow(panels[1], true);
+                var content = screen.transform.Find("Portrait Content");
+                foreach (string name in new[] { "PlayerBattleStatus", "EnemyBattleStatus", "PlayerConditionIndicator", "EnemyConditionIndicator" })
                 {
-                    var panel = fields.FindProperty(side).objectReferenceValue as MonsterHealthPanel;
-                    if (panel == null || panel.NameLabel == null || panel.HealthLabel == null)
-                        throw new InvalidOperationException("Both authored battle health panels are required.");
-                    if (panel.EffectIcon != null)
-                    {
-                        if (panel.EffectIcon.transform.parent != panel.transform)
-                            throw new InvalidOperationException("The effect indicator must belong to its health panel.");
-                        continue; // Preserve Inspector styling on repeat authoring.
-                    }
-                    if (panel.transform.Find("Battle Effect Icon") != null)
-                        throw new InvalidOperationException("An unbound effect indicator already exists.");
-                    var node = new GameObject("Battle Effect Icon", typeof(RectTransform), typeof(CanvasRenderer), typeof(SkillRoleIcon));
-                    node.transform.SetParent(panel.transform, false);
-                    var icon = node.GetComponent<SkillRoleIcon>();
-                    CommerceUi.Region(icon.rectTransform, .835f, .50f, .955f, .94f);
-                    icon.color = panel.HealthLabel.color; icon.raycastTarget = false;
-                    var iconFields = new SerializedObject(icon);
-                    iconFields.FindProperty("_useArtwork").boolValue = false;
-                    iconFields.ApplyModifiedPropertiesWithoutUndo();
-                    icon.SetRole(Aevareth.Adventure.SkillRole.Buff);
-                    node.SetActive(false);
-                    var panelFields = new SerializedObject(panel);
-                    panelFields.FindProperty("_effectIcon").objectReferenceValue = icon;
-                    panelFields.ApplyModifiedPropertiesWithoutUndo();
-                    var name = panel.NameLabel.rectTransform;
-                    name.anchorMax = new Vector2(.80f, name.anchorMax.y);
-                    PrefabUtility.RecordPrefabInstancePropertyModifications(panel);
-                    PrefabUtility.RecordPrefabInstancePropertyModifications(name);
+                    var label = content.Find(name);
+                    if (label == null) continue;
+                    Object.DestroyImmediate(label.gameObject);
                     changed = true;
                 }
-                if (changed)
-                {
-                    EditorSceneManager.MarkSceneDirty(scene);
-                    if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the health effect indicators.");
-                }
+                if (!changed) return;
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the Battle status indicators.");
             }
             finally { StartupSceneBuilder.RestoreScenes(previous); }
         }
 
-        [MenuItem("Tools/Aevareth/Project/Make Battle Status Text Readable")]
-        public static void Apply()
+        public static bool HasSavedBindings()
         {
-            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
-            var scene = SceneManager.GetSceneByPath(ScenePath);
-            bool opened = !scene.IsValid() || !scene.isLoaded;
-            if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            var scene = EditorSceneManager.OpenPreviewScene(ScenePath);
             try
             {
-                var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
-                var screenFields = new SerializedObject(screen);
-                var playerLabel = screenFields.FindProperty("_playerStatus").objectReferenceValue as Text;
-                var enemyLabel = screenFields.FindProperty("_enemyStatus").objectReferenceValue as Text;
-                if (playerLabel == null || enemyLabel == null)
-                    throw new InvalidOperationException("Battle requires both authored status labels.");
-                var statuses = screen.GetComponent<SkillStatusController>();
-                if (statuses == null) throw new InvalidOperationException("Battle has no authored status controller.");
-                var statusFields = new SerializedObject(statuses);
-                var overlay = statusFields.FindProperty("_statusRoot").objectReferenceValue as RectTransform;
-                // Effect overlays keep an override-sorting canvas above both fighters; restore it if an earlier edit dropped it.
-                var overlayCanvas = overlay != null ? overlay.GetComponent<Canvas>() : null;
-                bool sortingRetained = overlayCanvas == null || overlayCanvas.overrideSorting;
-                var keepClear = new[] { "_enemyHealthPanel", "_playerHealthPanel" }
-                    .Select(field => (screenFields.FindProperty(field).objectReferenceValue as Component)?.transform as RectTransform)
-                    .Where(panel => panel != null).ToArray();
-                var keepProperty = statusFields.FindProperty("_keepClear");
-                bool wired = keepProperty.arraySize == keepClear.Length;
-                for (int i = 0; wired && i < keepClear.Length; i++) wired = keepProperty.GetArrayElementAtIndex(i).objectReferenceValue == keepClear[i];
-                bool playerStyled = StyleLabel(playerLabel, TextAnchor.LowerRight);
-                bool enemyStyled = StyleLabel(enemyLabel, TextAnchor.MiddleLeft);
-                var enemyRect = enemyLabel.rectTransform;
-                Vector2 previousPosition = enemyRect.anchoredPosition, previousSize = enemyRect.sizeDelta;
-                screen.GetComponent<BattleStageLayout>().AuthorEnemyStatusPosition();
-                bool enemyMoved = previousPosition != enemyRect.anchoredPosition || previousSize != enemyRect.sizeDelta;
-                if (sortingRetained && wired && !playerStyled && !enemyStyled && !enemyMoved) return;
-                if (!sortingRetained) { overlayCanvas.overrideSorting = true; EditorUtility.SetDirty(overlayCanvas); }
-                if (!wired)
-                {
-                    keepProperty.arraySize = keepClear.Length;
-                    for (int i = 0; i < keepClear.Length; i++) keepProperty.GetArrayElementAtIndex(i).objectReferenceValue = keepClear[i];
-                    statusFields.ApplyModifiedPropertiesWithoutUndo();
-                }
-                EditorSceneManager.MarkSceneDirty(scene);
-                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save Battle.");
+                var panels = Panels(FindScreen(scene));
+                return panels.All(panel => panel != null && panel.StatusIndicators != null &&
+                    panel.StatusIndicators.transform.parent == panel.transform &&
+                    panel.StatusIndicators.Buff?.UnitSprite != null && panel.StatusIndicators.Debuff?.UnitSprite != null &&
+                    panel.StatusIndicators.Shield?.UnitSprite != null);
             }
-            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
-        private static bool StyleLabel(Text label, TextAnchor alignment)
+        private static BattleScreen FindScreen(Scene scene) =>
+            scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
+
+        private static MonsterHealthPanel[] Panels(BattleScreen screen)
         {
-            var outline = label.GetComponent<Outline>();
-            bool styled = label.fontSize == FontSize && label.resizeTextForBestFit &&
-                label.resizeTextMinSize == MinimumFontSize && label.resizeTextMaxSize == FontSize &&
-                label.supportRichText && label.fontStyle == FontStyle.Bold && label.alignment == alignment &&
-                !label.raycastTarget && outline != null && outline.effectColor == OutlineColor &&
-                outline.effectDistance == OutlineDistance && outline.useGraphicAlpha;
-            if (styled) return false;
-            label.fontSize = FontSize;
-            label.resizeTextForBestFit = true;
-            label.resizeTextMinSize = MinimumFontSize;
-            label.resizeTextMaxSize = FontSize;
-            label.supportRichText = true;
-            label.fontStyle = FontStyle.Bold;
-            label.alignment = alignment;
-            label.raycastTarget = false;
-            if (outline == null) outline = label.gameObject.AddComponent<Outline>();
-            outline.effectColor = OutlineColor;
-            outline.effectDistance = OutlineDistance;
-            outline.useGraphicAlpha = true;
-            return true;
+            var fields = new SerializedObject(screen);
+            return new[] { "_playerHealthPanel", "_enemyHealthPanel" }
+                .Select(side => fields.FindProperty(side).objectReferenceValue as MonsterHealthPanel).ToArray();
         }
 
-        /// <summary>Batch entry: -executeMethod Aevareth.Editor.BattleStatusHudAuthoring.ApplyBatch</summary>
-        public static void ApplyBatch() => Apply();
+        private static bool AuthorRow(MonsterHealthPanel panel, bool enemy)
+        {
+            if (panel == null || panel.NameLabel == null || panel.HealthLabel == null)
+                throw new InvalidOperationException("Both authored battle health panels are required.");
+            if (panel.StatusIndicators != null) return false;
+            if (panel.transform.Find(RowName) != null)
+                throw new InvalidOperationException("An unbound status row already exists.");
+
+            var theme = CommerceUiTheme.Load();
+            if (theme?.SkillRoles == null || theme.SkillRoles.Length <= (int)SkillRole.Debuff)
+                throw new InvalidOperationException("The authored role artwork is required.");
+            var old = panel.transform.Find("Battle Effect Icon");
+            if (old != null) Object.DestroyImmediate(old.gameObject);
+            var name = panel.NameLabel.rectTransform;
+            name.anchorMax = new Vector2(.955f, name.anchorMax.y);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(name);
+
+            var row = new GameObject(RowName, typeof(RectTransform), typeof(BattleStatusIndicatorRow));
+            row.layer = panel.gameObject.layer;
+            var rect = (RectTransform)row.transform;
+            rect.SetParent(panel.transform, false);
+            rect.anchorMin = new Vector2(.04f, enemy ? 0f : 1f);
+            rect.anchorMax = new Vector2(.96f, rect.anchorMin.y);
+            rect.pivot = Vector2.one * .5f;
+            rect.sizeDelta = new Vector2(0f, 66f);
+            rect.anchoredPosition = new Vector2(0f, enemy ? -43f : 43f);
+            var groupFields = new SerializedObject(row.GetComponent<BattleStatusIndicatorRow>());
+            Group("_buff", "Buff", SkillRole.Buff, new Color(.72f, .96f, .63f));
+            Group("_debuff", "Debuff", SkillRole.Debuff, new Color(.98f, .64f, .69f));
+            Group("_shield", "Shield", SkillRole.Shield, new Color(.60f, .86f, 1f));
+            groupFields.ApplyModifiedPropertiesWithoutUndo();
+
+            var panelFields = new SerializedObject(panel);
+            panelFields.FindProperty("_statusIndicators").objectReferenceValue = row.GetComponent<BattleStatusIndicatorRow>();
+            panelFields.ApplyModifiedPropertiesWithoutUndo();
+            PrefabUtility.RecordPrefabInstancePropertyModifications(panel);
+            return true;
+
+            void Group(string field, string label, SkillRole role, Color accent)
+            {
+                var group = new GameObject(label, typeof(RectTransform), typeof(SkillBuffHitIndicators));
+                group.layer = row.layer;
+                group.transform.SetParent(rect, false);
+                var groupRect = (RectTransform)group.transform;
+                groupRect.anchorMin = groupRect.anchorMax = groupRect.pivot = Vector2.one * .5f;
+                groupRect.sizeDelta = Vector2.zero;
+
+                var unit = new GameObject(label + " Status Mark", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Shadow));
+                unit.layer = row.layer;
+                unit.transform.SetParent(group.transform, false);
+                var image = unit.GetComponent<Image>();
+                image.rectTransform.anchorMin = image.rectTransform.anchorMax = image.rectTransform.pivot = Vector2.one * .5f;
+                image.sprite = theme.SkillRoles[(int)role];
+                if (image.sprite == null) throw new InvalidOperationException("Missing status marker art for " + role);
+                image.preserveAspect = true;
+                image.raycastTarget = false;
+                var shadow = unit.GetComponent<Shadow>();
+                shadow.effectColor = new Color(.025f, .035f, .06f, .85f);
+                shadow.effectDistance = new Vector2(2f, -2f);
+                shadow.useGraphicAlpha = true;
+                unit.SetActive(false);
+
+                var groupView = group.GetComponent<SkillBuffHitIndicators>();
+                groupView.Configure(image, new[] { image.sprite }, accent, 0f, 0f);
+                groupFields.FindProperty(field).objectReferenceValue = groupView;
+            }
+        }
     }
 }

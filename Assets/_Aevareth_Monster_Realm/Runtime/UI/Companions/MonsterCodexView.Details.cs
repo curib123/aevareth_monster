@@ -85,6 +85,12 @@ namespace Aevareth.UI
             }
             if (_monsterSkillNotice != null)
                 _monsterSkillNotice.text = skill.DisplayName + " \u00b7 " + state + "\n" + skill.Description + ElementMatchupText.ForSkill(skill);
+            if (_monsterSkillNotice != null)
+            {
+                var parent = _monsterSkillNotice.transform.parent;
+                _noticePassiveEffect = SkillStatIcon.BindSkill(_noticePassiveEffect, parent, skill);
+                _noticeConditionEffect = SkillStatIcon.BindSkill(_noticeConditionEffect, parent, skill, conditionOnly: true);
+            }
             RefreshDetail();
             if (unequipped && _detailScroll != null)
             {
@@ -130,6 +136,8 @@ namespace Aevareth.UI
             bool changed = _monsterSession.TryLearnSkill(monsterId, skill.Id, slot, previousId,
                 _monsterStarter, _catalog, System.Guid.NewGuid().ToString("N"));
             if (changed || LearnSkillItemCount == 0) _pendingMonsterSkill = null;
+            _noticePassiveEffect?.ShowSkill(null);
+            _noticeConditionEffect?.ShowSkill(null);
             if (_monsterSkillNotice != null)
                 _monsterSkillNotice.text = changed ? skill.DisplayName + " equipped in slot " + (slot + 1) + "." : _monsterSession.LastError;
             RefreshMonsterSnapshot();
@@ -142,6 +150,8 @@ namespace Aevareth.UI
             _pendingMonsterSkill = null;
             if (_skillLearningConfirmation != null) _skillLearningConfirmation.Dismiss();
             if (_monsterSkillNotice != null) _monsterSkillNotice.text = string.Empty;
+            _noticePassiveEffect?.ShowSkill(null);
+            _noticeConditionEffect?.ShowSkill(null);
         }
 
         private void RefreshDetail()

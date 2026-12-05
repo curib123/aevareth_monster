@@ -101,7 +101,7 @@ namespace Aevareth.Adventure
                 case "dark-nightraven-volley":
                 case "dark-abyssal-orb":
                     return 25;
-                default: return Find(MigrateRetiredId(id))?.MaxUses ?? 0;
+                default: return BattleSkillPipeline.Find(id)?.MaxUses ?? Find(MigrateRetiredId(id))?.MaxUses ?? 0;
             }
         }
     }

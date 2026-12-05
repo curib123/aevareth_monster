@@ -24,10 +24,10 @@ MonoBehaviour:
   SkillProgression:
   - psychic-psyshard-sigil
   - psychic-mindwave-ripple
-  - psychic-lucid-focus
+  - psychic-foresight-palm
   - light-dawnbreak-halo
   - psychic-mindquake-dome
-  - dark-hollow-curse
+  - dark-gloomshard-spread
   - psychic-echo-palm-series
   - psychic-orbitfall-breaker
   SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000

@@ -27,9 +27,9 @@ MonoBehaviour:
   - psychic-psyshard-sigil
   - grass-seed-lance
   - electric-chainspark-lash
-  - psychic-lucid-focus
-  - psychic-mindwave-ripple
   - psychic-foresight-palm
+  - psychic-mindwave-ripple
+  - psychic-mindquake-dome
   - psychic-echo-palm-series
   - psychic-orbitfall-breaker
   SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000

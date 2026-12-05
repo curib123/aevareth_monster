@@ -49,7 +49,6 @@ namespace Aevareth.UI
             if(!_world.TryUseBattleItem(_battle,item,targetIndex,Guid.NewGuid().ToString("N"),_battle.TurnNumber,true))
             {RejectItemOrAction();return false;}
             _itemTargetIndex = targetIndex;
-            _statusPresentation?.RememberItemSource(_battle, item, targetIndex);
             if(_message!=null)_message.gameObject.SetActive(true);
             StartCoroutine(PresentResolvedAction(BattleAction.Item,-1,item));return true;
         }
@@ -86,7 +85,7 @@ namespace Aevareth.UI
                     if (!activated && elapsed >= (energy != null ? energy.Buildup : duration * .4f))
                     {
                         _statusPresentation?.PresentItemActivation(_battle, item, _itemTargetIndex);
-                        RefreshStatusHud(playerPhase: true); activated = true;
+                        RefreshStatusHud(); activated = true;
                     }
                     elapsed+=Time.unscaledDeltaTime;yield return null;
                 }

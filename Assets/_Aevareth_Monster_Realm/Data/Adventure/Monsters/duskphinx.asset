@@ -24,13 +24,12 @@ MonoBehaviour:
   SkillProgression:
   - dark-gloomshard-spread
   - dark-eclipse-shroud
-  - dark-hollow-curse
   - dark-nightraven-volley
-  - light-dawnward-purge
-  - psychic-lucid-focus
+  - light-sunpierce-ray
+  - psychic-foresight-palm
   - dark-hexfang-bite
   - dark-moonclaw-rend
-  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000f000000280000003c0000005000000064000000
   Front: {fileID: 21300000, guid: 58ebfe760f0446efb4ea0d92c1cbc0b8, type: 3}
   Back: {fileID: 21300000, guid: 58ebfe760f0446efb4ea0d92c1cbc0b8, type: 3}
   EvolutionFront:

@@ -21,12 +21,12 @@ MonoBehaviour:
   - fire-cinder-brand
   - fire-flarecaster-salvo
   - poison-miasma-bloom
-  - fire-smoke-screen-hex
+  - fire-cinderstorm-nova
   - light-dawnbreak-halo
   - fire-ember-mantle
-  - fire-cinderstorm-nova
+  - fire-molten-fault
   - fire-pyreclaw-swipe
-  - fire-kiln-heart
+  - fire-emberfist-flurry
   SkillUnlockLevels: 01000000050000000a0000000f0000002300000032000000460000005500000064000000
   Front: {fileID: 0}
   Back: {fileID: 0}

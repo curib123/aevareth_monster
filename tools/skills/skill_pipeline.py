@@ -442,10 +442,12 @@ namespace Aevareth.Adventure
     }}
 }}
 '''
-    specs = {'system': 'AevarethSkillProductionSpecs', 'version': 1, 'skills': [spec(r) for r in records]}
+    # Legacy standalone status definitions remain available for active-save modifiers only.
+    production = [r for r in records if r['category'] in ('Ranged', 'Direct', 'Shield')]
+    specs = {'system': 'AevarethSkillProductionSpecs', 'version': 1, 'skills': [spec(r) for r in production]}
     outputs = {DEFINITIONS: code.replace('\n', '\r\n'),
                SPECS: json.dumps(specs, indent=1, ensure_ascii=False) + '\n'}
-    for record, s in zip(records, specs['skills']):
+    for record, s in zip(production, specs['skills']):
         outputs[os.path.join(REPO, s['artSource'], 'source.json')] = json.dumps(art_source(record, s), indent=2, ensure_ascii=False) + '\n'
     return outputs
 

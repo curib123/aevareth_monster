@@ -44,7 +44,7 @@ namespace Aevareth.Adventure
             var skills = new List<BattleSkill>();
             foreach (var unlock in pending.skillUnlocks)
             {
-                BattleSkill skill = BattleSkills.Find(unlock.skillId);
+                BattleSkill skill = BattleSkills.Find(BattleSkills.MigrateRetiredId(unlock.skillId));
                 if (progress.GetSkillUnlockLevel(monster, skill) > 0) skills.Add(skill);
             }
             return new MonsterProgressionRecord(monster, pending.beforeExperience, pending.afterExperience,
@@ -64,11 +64,23 @@ namespace Aevareth.Adventure
             int afterLevel = MonsterGrowth.LevelFromExperience(pending.afterExperience);
             var instanceSkills = progress?.GetInstanceSkillUnlocks(monster.Id);
             bool changed = false;
+            var seen = new HashSet<string>(StringComparer.Ordinal);
             for (int i = pending.skillUnlocks.Count - 1; i >= 0; i--)
             {
-                BattleSkill skill = BattleSkills.Find(pending.skillUnlocks[i].skillId);
+                var unlock = pending.skillUnlocks[i];
+                string mapped = BattleSkills.MigrateRetiredId(unlock.skillId);
+                BattleSkill skill = BattleSkills.Find(mapped);
                 int unlockLevel = SkillLearning.UnlockLevel(monster, skill, instanceSkills);
-                if (unlockLevel > beforeLevel && unlockLevel <= afterLevel) continue;
+                if (unlockLevel > beforeLevel && unlockLevel <= afterLevel && seen.Add(mapped))
+                {
+                    if (unlock.skillId != mapped)
+                    {
+                        unlock.skillId = mapped;
+                        pending.skillUnlocks[i] = unlock;
+                        changed = true;
+                    }
+                    continue;
+                }
                 pending.skillUnlocks.RemoveAt(i);
                 changed = true;
             }

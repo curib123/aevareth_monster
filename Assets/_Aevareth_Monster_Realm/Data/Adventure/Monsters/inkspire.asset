@@ -23,13 +23,12 @@ MonoBehaviour:
   UltimateRelicId: evolution-relic-prismtide-lagoon
   SkillProgression:
   - water-pressure-needle
-  - water-restoring-current
   - water-riptide-lance
   - ice-rimeshard-volley
   - dragonic-scale-piston
   - water-tidebloom-surge
   - water-tidal-hammerfin
-  SkillUnlockLevels: 01000000050000000a0000000f0000002d0000004b00000064000000
+  SkillUnlockLevels: 01000000050000000f0000002d0000004b00000064000000
   Front: {fileID: 21300000, guid: 0b497a1c30d240d888dae649a199b817, type: 3}
   Back: {fileID: 21300000, guid: 0b497a1c30d240d888dae649a199b817, type: 3}
   EvolutionFront:

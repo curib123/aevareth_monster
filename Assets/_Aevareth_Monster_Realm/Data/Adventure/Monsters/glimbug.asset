@@ -26,13 +26,12 @@ MonoBehaviour:
   SkillProgression:
   - light-sunpierce-ray
   - ice-glacier-needle
-  - light-dawnward-purge
   - light-dawnbreak-halo
   - light-sanctum-aegis
   - light-prism-lance-salvo
   - grass-rootfist-barrage
   - light-radiant-lance-charge
-  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000f000000280000003c0000005000000064000000
   Front: {fileID: -2690792559708188323, guid: b2dac1ad06dcee54e87dde792dbc9954, type: 3}
   Back: {fileID: -2690792559708188323, guid: b2dac1ad06dcee54e87dde792dbc9954, type: 3}
   EvolutionFront:

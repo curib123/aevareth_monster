@@ -27,13 +27,13 @@ MonoBehaviour:
   - air-featherfan-flurry
   - poison-toxic-spore-rain
   - air-emberwake-gale
-  - air-vortex-snare
+  - air-skyspiral-cyclone
   - light-dawnbreak-halo
   - air-hurricane-eye
-  - air-skyspiral-cyclone
+  - air-spirewind-tornado
   - air-zephyr-shell
   - air-gale-talon-volley
-  - air-eagle-eye
+  - air-swiftwing-rush
   SkillUnlockLevels: 01000000050000000a0000000f000000230000002d00000032000000460000005500000064000000
   Front: {fileID: -204359854808501785, guid: cae74bf8eb2c5a6459d990eed97de272, type: 3}
   Back: {fileID: -204359854808501785, guid: cae74bf8eb2c5a6459d990eed97de272, type: 3}

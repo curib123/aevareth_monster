@@ -646,26 +646,8 @@ namespace Aevareth.UI
         {
             if (blocked) return "BLOCK";
             if (skill.Kind == SkillKind.Shield) return "SHIELD";
-            if (skill.Kind == SkillKind.Buff)
-            {
-                if (skill.Status != StatusKind.None)
-                    return skill.DurationHits > 0 ? string.Empty : skill.Status.ToString().ToUpperInvariant();
-                return healing > 0 ? $"+{healing} HP" : string.Empty;
-            }
-            if (skill.Kind != SkillKind.Debuff && !debuffApplied.HasValue)
-                return (critical ? "CRITICAL\n−" : "−") + Mathf.Max(0, damage);
-
-            string label = string.Empty;
-            if (debuffApplied == false) label = "RESIST";
-            if (debuffApplied == true)
-            {
-                if (skill.Status != StatusKind.None) label = skill.Status.ToString().ToUpperInvariant();
-                else if (skill.Effects != null && skill.Effects.Applies != ElementalCondition.None)
-                    label = skill.Effects.Applies.ToString().ToUpperInvariant();
-            }
-            if (damage > 0) return (label.Length == 0 ? string.Empty : label + "\n") +
-                (critical ? "CRIT −" : "−") + damage;
-            return label;
+            if (damage > 0) return (critical ? "CRITICAL\n−" : "−") + damage;
+            return healing > 0 ? $"+{healing} HP" : string.Empty;
         }
 
         private void ShowFeedback(BattleSkill skill, Image receiver, BattleStageLayout layout,

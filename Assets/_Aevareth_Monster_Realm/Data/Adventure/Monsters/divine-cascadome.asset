@@ -24,12 +24,11 @@ MonoBehaviour:
   SkillProgression:
   - water-pressure-needle
   - grass-leaf-dart
-  - water-restoring-current
   - water-riptide-lance
-  - light-blinding-glare
+  - light-dawnbreak-halo
   - water-tidebloom-surge
   - water-tidal-hammerfin
-  SkillUnlockLevels: 01000000050000000a0000000f0000002d0000004b00000064000000
+  SkillUnlockLevels: 01000000050000000a0000002d0000004b00000064000000
   Front: {fileID: 21300000, guid: 6b39b2ae4fe94ce40bbfe2e1da0c3190, type: 3}
   Back: {fileID: 21300000, guid: 6b39b2ae4fe94ce40bbfe2e1da0c3190, type: 3}
   EvolutionFront:

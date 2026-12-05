@@ -19,9 +19,9 @@ MonoBehaviour:
   SkillProgression:
   - water-pressure-needle
   - dark-gloomshard-spread
-  - water-restoring-current
-  - psychic-mindwave-ripple
   - water-riptide-lance
+  - psychic-mindwave-ripple
+  - water-waterlogged-drag
   - water-tidebloom-surge
   - water-mirrorpool-shield
   - water-torrent-combo

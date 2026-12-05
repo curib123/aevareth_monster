@@ -27,9 +27,11 @@ namespace Aevareth.Adventure
         // Missing in older saves: no elemental condition and an ordinary shield.
         public int condition,conditionTurns,shieldReflect;
         public int conditionHits;
-        public string supportSkillId;
+        // Older checkpoints stored the only active source in supportSkillId.
+        public string supportSkillId, debuffSkillId, shieldSkillId;
         internal BattleFighterSnapshot Copy() => new BattleFighterSnapshot{hp=hp,energy=energy,shield=shield,shieldTurns=shieldTurns,statuses=statuses==null?null:(int[])statuses.Clone(),shieldHits=shieldHits,statusHits=statusHits==null?null:(int[])statusHits.Clone(),
-            condition=condition,conditionTurns=conditionTurns,shieldReflect=shieldReflect,conditionHits=conditionHits,supportSkillId=supportSkillId};
+            condition=condition,conditionTurns=conditionTurns,shieldReflect=shieldReflect,conditionHits=conditionHits,
+            supportSkillId=supportSkillId,debuffSkillId=debuffSkillId,shieldSkillId=shieldSkillId};
         internal bool IsValid => Valid(false);
         internal bool Valid(bool allowFainted)
         {
@@ -45,7 +47,7 @@ namespace Aevareth.Adventure
                     if(statusHits[i]<0||statusHits[i]>100||(statusHits[i]>0&&statuses[i]!=1))return false;
             }
             if (conditionHits < 0 || conditionHits > SkillEffects.MaxConditionTurns || conditionHits > 0 && condition == 0 ||
-                supportSkillId != null && supportSkillId.Length > 128) return false;
+                supportSkillId?.Length > 128 || debuffSkillId?.Length > 128 || shieldSkillId?.Length > 128) return false;
             return true;
         }
     }
@@ -208,7 +210,7 @@ namespace Aevareth.Adventure
         {
             if(a==null||b==null||a.hp!=b.hp||a.energy!=b.energy||a.shield!=b.shield||a.shieldTurns!=b.shieldTurns||a.shieldHits!=b.shieldHits||
                 a.condition!=b.condition||a.conditionTurns!=b.conditionTurns||a.shieldReflect!=b.shieldReflect||
-                a.conditionHits!=b.conditionHits||a.supportSkillId!=b.supportSkillId||
+                a.conditionHits!=b.conditionHits||a.supportSkillId!=b.supportSkillId||a.debuffSkillId!=b.debuffSkillId||a.shieldSkillId!=b.shieldSkillId||
                 a.statuses==null||b.statuses==null||a.statuses.Length!=b.statuses.Length)return false;
             for(int i=0;i<a.statuses.Length;i++)if(a.statuses[i]!=b.statuses[i]||
                 (a.statusHits==null?0:a.statusHits[i])!=(b.statusHits==null?0:b.statusHits[i]))return false;
@@ -353,28 +355,31 @@ namespace Aevareth.Adventure
             }
             else if(item.Effect==ItemEffect.Cleanse)
             {
-                foreach(var status in new[]{StatusKind.Poison,StatusKind.Weaken,StatusKind.Sunder})
-                {target.StatusTurns[(int)status]=0;target.StatusHits[(int)status]=0;}
-                ClearCondition(target);
+                ClearDebuff(target);
                 LastMessage+=" "+target.Name+" was cleansed.";
             }
             else if(item.Effect==ItemEffect.Shield)
             {
-                // One effect per monster: the shield replaces the current buff, debuff or shield.
-                ClearEffects(target);
+                ClearShield(target);
+                target.ShieldSkillId=item.Id;
                 target.Shield=Saturate(Math.Max(1L,(long)target.Stats.MaxHp*item.Percent/100));
                 target.ShieldHits=0;target.ShieldTurns=item.DurationTurns;
                 LastMessage+=" A shield protects "+target.Name+" for "+item.DurationTurns+(item.DurationTurns==1?" turn.":" turns.");
             }
             else if(item.Effect==ItemEffect.Empower)
             {
-                // One effect per monster: Empower replaces the current buff, debuff or shield.
-                ClearEffects(target);
+                ClearCategory(target, Buffs);
+                target.BuffSkillId=item.Id;
                 target.StatusTurns[(int)StatusKind.Empower]=item.DurationTurns;
                 target.StatusHits[(int)StatusKind.Empower]=0;
                 LastMessage+=" "+target.Name+" gained Empower.";
             }
-            else if(item.Effect==ItemEffect.Weaken){ClearEffects(_enemy);_enemy.StatusTurns[(int)StatusKind.Weaken]=item.DurationTurns;_enemy.StatusHits[(int)StatusKind.Weaken]=0;}
+            else if(item.Effect==ItemEffect.Weaken)
+            {
+                ClearDebuff(_enemy);
+                _enemy.DebuffSkillId=item.Id;
+                _enemy.StatusTurns[(int)StatusKind.Weaken]=item.DurationTurns;
+            }
             int support=item.Effect==ItemEffect.Empower?2:item.Effect==ItemEffect.Weaken?4:item.Effect==ItemEffect.Shield?1:0;
             CompleteTurn();RecordPartyOutcome(actor,true,support);return true;
         }
@@ -481,7 +486,8 @@ namespace Aevareth.Adventure
         }
         private static BattleFighterSnapshot SnapshotFighter(Fighter fighter)=>new BattleFighterSnapshot{hp=fighter.Hp,energy=fighter.Energy,shield=fighter.Shield,shieldTurns=fighter.ShieldTurns,statuses=(int[])fighter.StatusTurns.Clone(),shieldHits=fighter.ShieldHits,statusHits=(int[])fighter.StatusHits.Clone(),
             condition=(int)fighter.Condition,conditionTurns=fighter.ConditionTurns,shieldReflect=fighter.ShieldReflect,
-            conditionHits=fighter.ConditionHits,supportSkillId=fighter.SupportSkillId};
+            conditionHits=fighter.ConditionHits,supportSkillId=fighter.BuffSkillId,debuffSkillId=fighter.DebuffSkillId,
+            shieldSkillId=fighter.ShieldSkillId};
         private static BattleMoveSnapshot[] SnapshotMoves(IReadOnlyList<BattleSkill> skills,Dictionary<string,int> uses)
         {var moves=new BattleMoveSnapshot[skills.Count];for(int i=0;i<skills.Count;i++)moves[i]=new BattleMoveSnapshot{id=skills[i].Id,uses=uses[skills[i].Id],maxUses=skills[i].MaxUses};return moves;}
         internal static BattleState RestoreSnapshot(BattleSnapshot state,MonsterDefinition player,MonsterDefinition enemy,MonsterStats stats) =>
@@ -641,8 +647,33 @@ namespace Aevareth.Adventure
             Array.Clear(fighter.StatusHits,0,fighter.StatusHits.Length);
             if(snapshot.statusHits!=null)Array.Copy(snapshot.statusHits,fighter.StatusHits,fighter.StatusHits.Length);
             fighter.Condition=(ElementalCondition)snapshot.condition;fighter.ConditionTurns=snapshot.conditionTurns;fighter.ShieldReflect=snapshot.shieldReflect;
-            fighter.ConditionHits=snapshot.conditionHits;fighter.SupportSkillId=BattleSkills.MigrateRetiredId(snapshot.supportSkillId);
-            KeepSingleEffect(fighter);
+            fighter.ConditionHits=snapshot.conditionHits;
+            string source = snapshot.supportSkillId;
+            fighter.DebuffSkillId = snapshot.debuffSkillId;
+            fighter.ShieldSkillId = BattleSkills.MigrateRetiredId(snapshot.shieldSkillId);
+            fighter.BuffDefinition = fighter.DebuffDefinition = null;
+            var legacy = BattleSkills.Find(source) ?? BattleSkillPipeline.Find(source);
+            if (legacy?.Kind == SkillKind.Shield) fighter.ShieldSkillId ??= source;
+            else if (legacy?.AppliesDebuff == true && !legacy.AppliesBuff) fighter.DebuffSkillId ??= source;
+            else fighter.BuffSkillId = source;
+            fighter.BuffSkillId = KeepStatusInCategory(fighter, Buffs, fighter.BuffSkillId);
+            if (fighter.Condition != ElementalCondition.None) ClearCategory(fighter, Debuffs);
+            else fighter.DebuffSkillId = KeepStatusInCategory(fighter, Debuffs, fighter.DebuffSkillId);
+            if (fighter.Shield <= 0) ClearShield(fighter);
+        }
+
+        private static string KeepStatusInCategory(Fighter fighter, StatusKind[] category, string source)
+        {
+            var preferred = (BattleSkills.Find(source) ?? BattleSkillPipeline.Find(source))?.Status ?? StatusKind.None;
+            if (Array.IndexOf(category, preferred) < 0 || fighter.StatusTurns[(int)preferred] <= 0)
+            {
+                preferred = StatusKind.None;
+                foreach (var status in category)
+                    if (fighter.StatusTurns[(int)status] > 0) { preferred = status; break; }
+            }
+            foreach (var status in category)
+                if (status != preferred) fighter.StatusTurns[(int)status] = fighter.StatusHits[(int)status] = 0;
+            return preferred == StatusKind.None ? null : source;
         }
         private static void RestoreMoves(BattleMoveSnapshot[] saved,IReadOnlyList<BattleSkill> skills,Dictionary<string,int> uses)
         {

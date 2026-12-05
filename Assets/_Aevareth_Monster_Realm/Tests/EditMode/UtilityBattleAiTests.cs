@@ -48,42 +48,34 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void DepletedAndShieldBlockedMovesAreExcludedAndQuickStrikeRemainsAvailable()
+        public void ShieldedTargetsKeepDamageOptionsButRemoveThePassiveBonus()
         {
-            var state = Snapshot(Battle(9, 3, "dark-hollow-curse", "grass-leaf-dart"));
-            state.player.shield = 300; state.player.shieldTurns = 1;
+            const string attack = "grass-thornbind";
+            var state = Snapshot(Battle(9, 3, attack, "grass-leaf-dart"));
+            var method = typeof(BattleState).GetMethod("AttackStatUtility", BindingFlags.Instance | BindingFlags.NonPublic);
+            var skill = BattleSkills.Find(attack);
             var battle = Restore(state);
-            Assert.That(battle.EnemyIntentSkill?.Id, Is.Not.EqualTo("dark-hollow-curse"));
+            Assert.That((double)method.Invoke(battle, new object[] { skill, 1d }), Is.Positive);
+            Assert.That((double)method.Invoke(battle, new object[] { skill, 0d }), Is.Zero);
+            state.player.shield = 300;
+            state.player.shieldTurns = 1;
             state.enemyMoves[1].uses = 0;
-            Assert.That(Restore(state).EnemyIntentSkill, Is.Null);
             state.enemyMoves[0].uses = 0;
             Assert.That(Restore(state).EnemyIntent, Is.EqualTo("Quick strike"));
         }
 
         [Test]
-        public void CriticalRecoveryCompetesWithDamageButGuaranteedKnockoutWins()
+        public void PassiveUtilityAvoidsReplacingAnActiveEffect()
         {
-            var state = Snapshot(Battle(4, 4, "grass-leaf-dart", "water-restoring-current"));
-            state.enemy.hp = 200;
-            Assert.That(Restore(state).EnemyIntentSkill.Id, Is.EqualTo("water-restoring-current"));
-            state.enemyStats.hp = int.MaxValue; state.enemy.hp = int.MaxValue / 5;
-            Assert.That(Restore(state).EnemyIntentSkill.Id, Is.EqualTo("water-restoring-current"), "Recovery utility must not overflow saturated HP.");
-            state.enemyStats.hp = 1000; state.enemy.hp = 200;
-            state.player.hp = 5;
-            Assert.That(Restore(state).EnemyIntentSkill?.Id, Is.Not.EqualTo("water-restoring-current"));
-        }
-
-        [Test]
-        public void HealingDoesNotRefreshAFullHealthBuffOrReplaceAnActiveShield()
-        {
-            var state = Snapshot(Battle(17, 3, "grass-leaf-dart", "water-restoring-current"));
+            const string attack = "water-riptide-lance";
+            var state = Snapshot(Battle(17, 3, "grass-leaf-dart", attack));
+            var method = typeof(BattleState).GetMethod("AttackStatUtility", BindingFlags.Instance | BindingFlags.NonPublic);
+            var skill = BattleSkills.Find(attack);
+            double Score() => (double)method.Invoke(Restore(state), new object[] { skill, 1d });
+            Assert.That(Score(), Is.Positive);
             state.enemy.statuses[(int)StatusKind.Guard] = 1;
-            state.enemy.supportSkillId = "water-restoring-current";
-            Assert.That(Restore(state).EnemyIntentSkill?.Id, Is.Not.EqualTo("water-restoring-current"));
-            state.enemy.statuses[(int)StatusKind.Guard] = 0;
-            state.enemy.supportSkillId = null;
-            state.enemy.shield = 200; state.enemy.shieldTurns = 1; state.enemy.hp = 200;
-            Assert.That(Restore(state).EnemyIntentSkill?.Id, Is.Not.EqualTo("water-restoring-current"));
+            state.enemy.supportSkillId = attack;
+            Assert.That(Score(), Is.Zero);
         }
 
         [Test]
@@ -100,7 +92,7 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void ShieldBreakingRecognizesARealKnockoutThroughTheShield()
         {
-            var state = Snapshot(Battle(31, 3, "grass-leaf-dart", "psychic-orbitfall-breaker", "water-restoring-current"));
+            var state = Snapshot(Battle(31, 3, "grass-leaf-dart", "psychic-orbitfall-breaker", "water-riptide-lance"));
             state.player.hp = 10; state.player.shield = 500; state.player.shieldTurns = 1;
             state.enemy.hp = 200;
             Assert.That(Restore(state).EnemyIntentSkill.Id, Is.EqualTo("psychic-orbitfall-breaker"));

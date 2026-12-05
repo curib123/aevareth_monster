@@ -19,12 +19,12 @@ MonoBehaviour:
   Element: 8
   SkillProgression:
   - poison-toxic-spore-rain
-  - poison-toxin-gland-surge
+  - poison-nettle-lash
   - dark-eclipse-shroud
   - poison-miasma-bloom
   - poison-thornshell-ward
   - poison-venomthorn-spray
-  - poison-nettle-lash
+  - poison-venomglass-dart
   - water-torrent-combo
   - poison-venom-rupture
   SkillUnlockLevels: 01000000050000000a0000000f0000002300000032000000460000005500000064000000

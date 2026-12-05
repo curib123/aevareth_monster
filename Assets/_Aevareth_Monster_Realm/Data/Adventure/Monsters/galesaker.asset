@@ -25,15 +25,15 @@ MonoBehaviour:
   Element: 3
   SkillProgression:
   - air-featherfan-flurry
-  - ice-crystal-poise
+  - ice-glacier-needle
   - psychic-mindwave-ripple
-  - air-vortex-snare
   - air-skyspiral-cyclone
+  - air-emberwake-gale
   - air-hurricane-eye
   - air-gale-talon-volley
   - air-swiftwing-rush
   - air-skyfang-blitz
-  - air-eagle-eye
+  - air-spirewind-tornado
   SkillUnlockLevels: 01000000050000000a0000000f000000230000002d00000032000000460000005500000064000000
   Front: {fileID: -2690792559708188323, guid: 172152458234d3045ad41e38f225fd6c, type: 3}
   Back: {fileID: -2690792559708188323, guid: 172152458234d3045ad41e38f225fd6c, type: 3}

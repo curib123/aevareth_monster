@@ -164,7 +164,7 @@ namespace Aevareth.Tests.EditMode
             finally { Object.DestroyImmediate(catalog); }
         }
 
-        [Test] public void EmpowerSupportItemReplacesActiveShieldRatherThanStacking()
+        [Test] public void EmpowerSupportItemPreservesTheActiveShield()
         {
             var catalog = CommerceCatalog.CreateDefaults();
             try
@@ -177,15 +177,17 @@ namespace Aevareth.Tests.EditMode
                     playerStats: new MonsterStats(300, 8, 50, 0), equippedSkills: new[] { shield },
                     enemyStats: new MonsterStats(500, 1, 1, 0), enemyEquipment: new[] { enemyAttack });
                 Assert.That(battle.TryUseSkill(0), Is.True);
-                Assert.That(battle.PlayerShield, Is.GreaterThan(0));
+                int shieldHp = battle.PlayerShield, shieldHits = battle.PlayerShieldHits;
+                Assert.That(shieldHp, Is.Positive);
                 var item = catalog.FindItem(ItemIds.EmpowerTonic);
                 Assert.That(battle.ItemUseError(item, 0), Is.Empty);
                 var use = typeof(BattleState).GetMethod("TryUseItem",
                     BindingFlags.Instance | BindingFlags.NonPublic, null,
                     new[] { typeof(ItemDefinition), typeof(int) }, null);
                 Assert.That((bool)use.Invoke(battle, new object[] { item, 0 }), Is.True);
-                Assert.That(battle.PlayerShield, Is.Zero);
-                Assert.That(battle.PlayerShieldHits, Is.Zero);
+                Assert.That(battle.StatusAfterPlayerAction(false).Shield, Is.EqualTo(shieldHp));
+                Assert.That(battle.PlayerShield, Is.EqualTo(shieldHp - battle.LastEnemyShieldAbsorbed));
+                Assert.That(battle.PlayerShieldHits, Is.EqualTo(shieldHits - 1));
                 Assert.That(battle.GetStatusTurns(false, StatusKind.Empower), Is.GreaterThan(0));
                 Assert.That(battle.GetStatusHits(false, StatusKind.Guard), Is.Zero);
                 Assert.That(battle.GetStatusHits(false, StatusKind.Focus), Is.Zero);

@@ -25,13 +25,12 @@ MonoBehaviour:
   Element: 1
   SkillProgression:
   - water-pressure-needle
-  - water-restoring-current
   - water-riptide-lance
   - grass-thornspire-barrage
   - water-torrent-combo
   - water-tidal-hammerfin
   - dark-moonclaw-rend
-  SkillUnlockLevels: 01000000050000000a0000000f0000002d0000004b00000064000000
+  SkillUnlockLevels: 01000000050000000f0000002d0000004b00000064000000
   Front: {fileID: 21300000, guid: 9c7415ff32c7b9649a34b6c0fc536ec6, type: 3}
   Back: {fileID: 21300000, guid: 9c7415ff32c7b9649a34b6c0fc536ec6, type: 3}
   EvolutionFront:

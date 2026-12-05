@@ -64,8 +64,11 @@ namespace Aevareth.Adventure
         }
 
         /// <summary>The element of a production or code-ready pipeline skill, or null for an unknown id.</summary>
-        public static MapElement? ElementOf(string skillId) =>
-            (BattleSkills.Find(skillId) ?? BattleSkillPipeline.Find(skillId))?.Element;
+        public static MapElement? ElementOf(string skillId)
+        {
+            var skill = BattleSkills.Find(skillId) ?? BattleSkillPipeline.Find(skillId);
+            return skill == null || skill.IsRetiredSupport ? null : skill.Element;
+        }
 
         /// <summary>Retain distinct known choices in authored order; migrate retired support identifiers.</summary>
         public static string[] Order(MapElement element, IReadOnlyList<string> progression)

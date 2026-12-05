@@ -19,15 +19,14 @@ MonoBehaviour:
   Element: 5
   SkillProgression:
   - ice-glacier-needle
-  - ice-crystal-poise
   - electric-chainspark-lash
   - ice-rimeshard-volley
-  - ice-permafrost-seal
   - ice-whiteout-basin
+  - ice-needlestorm-rain
   - ice-hailstep-volley
   - grass-rootfist-barrage
   - ice-frostbite-fang
-  SkillUnlockLevels: 01000000050000000a0000000f0000002300000032000000460000005500000064000000
+  SkillUnlockLevels: 010000000a0000000f0000002300000032000000460000005500000064000000
   Front: {fileID: 0}
   Back: {fileID: 0}
   EvolutionFront: []

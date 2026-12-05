@@ -206,17 +206,6 @@ namespace Aevareth.Adventure
             return status == StatusKind.None || (int)status < 0 || (int)status >= fighter.StatusHits.Length ? 0 : fighter.StatusHits[(int)status];
         }
 
-        internal BattleSkill GetBuffSource(bool enemy, StatusKind status, bool playerPhase = false)
-        {
-            if (status == StatusKind.None || status >= StatusKind.Weaken) return null;
-            var frame = playerPhase ? StatusAfterPlayerAction(enemy) : default;
-            int hits = playerPhase ? frame.Hits(status) : GetStatusHits(enemy, status);
-            if (hits <= 0) return null;
-            string id = playerPhase ? frame.SupportSkillId : (enemy ? _enemy : _player).SupportSkillId;
-            var skill = BattleSkills.Find(id);
-            return skill != null && skill.Kind == SkillKind.Buff && skill.Status == status ? skill : null;
-        }
-
         public bool TryUseSkill(int index)
         {
             if (IsOver || NeedsPlayerReplacement || index < 0 || index >= Skills.Count) return false;
@@ -230,7 +219,7 @@ namespace Aevareth.Adventure
             int oldShield = _player.Shield;
             ElementalCondition oldCondition = _enemy.Condition;
             int oldStatus = skill.Status == StatusKind.None ? 0 :
-                (skill.Kind == SkillKind.Debuff ? _enemy : _player).StatusTurns[(int)skill.Status];
+                (skill.Status >= StatusKind.Weaken ? _enemy : _player).StatusTurns[(int)skill.Status];
             BeginTurn();
             LastPlayerSkill = skill;
             _playerUses[skill.Id]--;
@@ -239,9 +228,9 @@ namespace Aevareth.Adventure
             bool newCondition = skill.Effects != null && skill.Effects.Applies != ElementalCondition.None &&
                 _enemy.Condition == skill.Effects.Applies && oldCondition != _enemy.Condition;
             int support = skill.Kind == SkillKind.Shield && _player.Shield > oldShield ? 1 :
-                skill.Kind == SkillKind.Buff && skill.Status != StatusKind.None && oldStatus == 0 && _player.StatusTurns[(int)skill.Status] > 0 ? 2 :
-                (skill.Kind == SkillKind.Debuff && skill.Status != StatusKind.None && oldStatus == 0 && _enemy.StatusTurns[(int)skill.Status] > 0 || newCondition) ? 4 : 0;
-            if(skill.Kind == SkillKind.Debuff && skill.Status == StatusKind.Poison && LastPlayerDebuffApplied == true &&
+                skill.AppliesBuff && oldStatus == 0 && _player.StatusTurns[(int)skill.Status] > 0 ? 2 :
+                (skill.Status >= StatusKind.Weaken && oldStatus == 0 && _enemy.StatusTurns[(int)skill.Status] > 0 || newCondition) ? 4 : 0;
+            if(skill.Status == StatusKind.Poison && LastPlayerDebuffApplied == true &&
                 _enemy.StatusTurns[(int)StatusKind.Poison] > 0)
                 _enemyPoisonOwnerIndex = actor;
             CompleteTurn();
@@ -410,8 +399,8 @@ namespace Aevareth.Adventure
                     int effectiveness = caster.Rules.Effectiveness(skill.Element, target.Element);
                     LastMessage += effectiveness > 100 ? " Super effective!" : effectiveness < 100 ? " Resisted." : " Normal effectiveness.";
                 }
-                if (skill == null || skill.Kind != SkillKind.Debuff) return;
-                blocked = Blocked(damage, absorbed);
+                ApplyAttackStatus(caster, target, skill, damage, absorbed, player);
+                return;
             }
             else if (skill.Kind == SkillKind.Debuff) blocked = ShieldBlocksDebuff(target, player);
             if (blocked && skill.Status != StatusKind.None)
@@ -422,12 +411,8 @@ namespace Aevareth.Adventure
             InstallSupport(caster, target, skill);
         }
 
-        /// <summary>A debuff whose hit the shield absorbed completely is blocked: it applies nothing, and the shield stays.</summary>
-        private static bool Blocked(int damage, int absorbed) => damage <= 0 && absorbed > 0;
-
         /// <summary>
-        /// A debuff without a hit cannot get past an intact shield. A debuff replaces a shield only when its hit breaks or
-        /// pierces it, so replacement can never strip a shield for free.
+        /// A debuff without a hit cannot get past an intact shield.
         /// </summary>
         private bool ShieldBlocksDebuff(Fighter target, bool player)
         {
@@ -438,9 +423,7 @@ namespace Aevareth.Adventure
         }
 
         /// <summary>
-        /// Installs a shield, buff or debuff into the monster's single effect slot (shared by the standard and modular paths).
-        /// A monster holds at most ONE Buff, Debuff or Shield: the newest successfully applied effect replaces whatever was
-        /// active, whoever applied it, and the replaced effect's modifiers, protection and remaining duration end first.
+        /// Installs or refreshes one category while preserving the monster's other active categories.
         /// </summary>
         private void InstallSupport(Fighter caster, Fighter target, BattleSkill skill)
         {
@@ -448,74 +431,98 @@ namespace Aevareth.Adventure
             int duration = Math.Max(1, Math.Min(5, skill.DurationTurns));
             if (skill.Kind == SkillKind.Shield)
             {
-                ClearEffects(caster);
-                caster.SupportSkillId = skill.Id;
+                ClearShield(caster);
+                caster.ShieldSkillId = skill.Id;
                 caster.Shield = Saturate(Math.Max(1L, (long)caster.Stats.MaxHp * skill.ShieldHpPercent / 100));
                 caster.ShieldHits = skill.DurationHits;
                 caster.ShieldTurns = caster.ShieldHits > 0 ? 1 : duration;
                 LastMessage += " A shield protects " + caster.Name + " for " + (caster.ShieldHits > 0 ? caster.ShieldHits + " absorbed hits." : duration + " turns.");
             }
+            else if (skill.Status != StatusKind.None)
+                InstallStatStatus(caster, target, skill);
+        }
+
+        private void InstallStatStatus(Fighter caster, Fighter target, BattleSkill skill)
+        {
+            var receiver = skill.AppliesBuff ? caster : target;
+            if (skill.AppliesBuff)
+            {
+                ClearCategory(receiver, Buffs);
+                receiver.BuffSkillId = skill.Id;
+                receiver.BuffDefinition = skill;
+            }
             else
             {
-                Fighter receiver = skill.Kind == SkillKind.Buff ? caster : target;
-                // The new buff or debuff replaces the receiver's current effect of any kind: buff, debuff, condition or shield.
-                if (skill.Status != StatusKind.None) ClearEffects(receiver);
-                if (skill.Status != StatusKind.None)
-                {
-                    receiver.SupportSkillId = skill.Id;
-                    receiver.StatusHits[(int)skill.Status] = skill.DurationHits;
-                    receiver.StatusTurns[(int)skill.Status] = skill.DurationHits > 0 ? 1 : duration;
-                }
-                LastMessage += " " + receiver.Name + " gained " + skill.Status + " for " + (skill.DurationHits > 0 ? skill.DurationHits + " qualifying hits." : duration + " turns.");
+                ClearDebuff(receiver);
+                receiver.DebuffSkillId = skill.Id;
+                receiver.DebuffDefinition = skill;
             }
+            int hits = skill.DurationHits;
+            int turns = Math.Max(1, Math.Min(5, skill.DurationTurns));
+            receiver.StatusHits[(int)skill.Status] = hits;
+            receiver.StatusTurns[(int)skill.Status] = hits > 0 ? 1 : turns;
         }
+
+        /// <summary>Resolve one proc per completed attack, after spending the existing hit budgets.</summary>
+        private void ApplyAttackStatus(Fighter caster, Fighter target, BattleSkill skill, int damage, int absorbed, bool player)
+        {
+            if (skill == null || !skill.HasAttackStatus) return;
+            if (damage <= 0)
+            {
+                if (absorbed > 0 && skill.AppliesDebuff)
+                {
+                    if (player) LastPlayerDebuffBlocked = true;
+                    else LastEnemyDebuffBlocked = true;
+                }
+                return;
+            }
+
+            bool condition = skill.Effects?.Applies > ElementalCondition.None;
+            if (skill.AppliesBuff && caster.Hp > 0 && RollStatus(skill.ApplicationChancePercent))
+                InstallStatStatus(caster, target, skill);
+            if (!skill.AppliesDebuff || target.Hp <= 0) return;
+
+            // Some attacks already carry an elemental combo condition independently of their self buff.
+            int chance = condition && skill.AppliesBuff ? 100 : skill.ApplicationChancePercent;
+            if (skill.Kind == SkillKind.Debuff && caster.Rules.Effectiveness(skill.Element, target.Element) < 100)
+                chance = chance * 75 / 100;
+            bool applied = RollStatus(chance);
+            if (player) LastPlayerDebuffApplied = applied;
+            else LastEnemyDebuffApplied = applied;
+            if (!applied) return;
+            if (condition) ApplyCondition(target, skill);
+            else InstallStatStatus(caster, target, skill);
+        }
+
+        private bool RollStatus(int chance) => chance >= 100 || _random.NextDouble() * 100 < chance;
 
         private bool SupportApplicationSucceeds(Fighter caster, Fighter target, BattleSkill skill)
         {
             int chance = skill.ApplicationChancePercent;
             if (caster.Rules.Effectiveness(skill.Element, target.Element) < 100) chance = chance * 75 / 100;
-            bool applied = chance >= 100 || _random.NextDouble() * 100 < chance;
+            bool applied = RollStatus(chance);
             if (caster == _player) LastPlayerDebuffApplied = applied;
             else LastEnemyDebuffApplied = applied;
             if (!applied) LastMessage += " " + target.Name + " resisted the status.";
             return applied;
         }
 
-        // Status families (presentation, tactics and cleansing). A monster still holds only one effect in total.
+        // A monster has one slot in each of the Buff, Debuff and Shield categories.
         private static readonly StatusKind[] Buffs = { StatusKind.Empower, StatusKind.Guard, StatusKind.Focus };
         private static readonly StatusKind[] Debuffs = { StatusKind.Weaken, StatusKind.Poison, StatusKind.Sunder };
 
-        private static void ClearShield(Fighter fighter) => fighter.Shield = fighter.ShieldHits = fighter.ShieldTurns = fighter.ShieldReflect = 0;
-
-        /// <summary>Ends the monster's current effect, whatever it is: its modifiers, protection and remaining duration.</summary>
-        private static void ClearEffects(Fighter fighter)
+        private static void ClearShield(Fighter fighter)
         {
-            ClearShield(fighter);
-            ClearCategory(fighter, Buffs);
-            ClearCategory(fighter, Debuffs);
-            ClearCondition(fighter);
-            fighter.SupportSkillId = null;
+            fighter.Shield = fighter.ShieldHits = fighter.ShieldTurns = fighter.ShieldReflect = 0;
+            fighter.ShieldSkillId = null;
         }
 
-        /// <summary>
-        /// Saved mid-battle states from before the one-effect rule may hold several effects. They resume with one, in a
-        /// fixed, documented order: the shield, else the buff, else the debuff or condition. New battles never need this.
-        /// </summary>
-        private static void KeepSingleEffect(Fighter fighter)
+        private static void ClearDebuff(Fighter fighter)
         {
-            bool shield = fighter.Shield > 0, buff = Holds(fighter, Buffs);
-            bool debuff = Holds(fighter, Debuffs) || fighter.Condition != ElementalCondition.None;
-            if ((shield ? 1 : 0) + (buff ? 1 : 0) + (debuff ? 1 : 0) <= 1) return;
-            if (shield) ClearCategory(fighter, Buffs);
             ClearCategory(fighter, Debuffs);
             ClearCondition(fighter);
-        }
-
-        private static bool Holds(Fighter fighter, StatusKind[] family)
-        {
-            foreach (var status in family)
-                if (fighter.StatusTurns[(int)status] > 0 || fighter.StatusHits[(int)status] > 0) return true;
-            return false;
+            fighter.DebuffSkillId = null;
+            fighter.DebuffDefinition = null;
         }
 
         private static void ClearCategory(Fighter fighter, StatusKind[] category)
@@ -569,7 +576,7 @@ namespace Aevareth.Adventure
             int shieldable = shieldPiercePercent > 0 ? (int)((long)damage * (100 - Math.Min(100, shieldPiercePercent)) / 100L) : damage;
             absorbed = Math.Min(target.Shield, shieldable);
             target.Shield -= absorbed;
-            if (target.Shield == 0) target.ShieldTurns = target.ShieldHits = target.ShieldReflect = 0;
+            if (target.Shield == 0) ClearShield(target);
             int dealt = Math.Min(target.Hp, damage - absorbed);
 #if AEVARETH_ANDROID_CHEAT_TEST
             // Device-only immortal arena: both caster and defender still take
@@ -592,13 +599,14 @@ namespace Aevareth.Adventure
             ConsumeStatusHit(target, StatusKind.Poison);
             if (target.ConditionHits > 0 && --target.ConditionHits == 0) ClearCondition(target);
             if (absorbed > 0 && target.ShieldHits > 0 && --target.ShieldHits == 0)
-                target.Shield = target.ShieldTurns = target.ShieldReflect = 0;
+                ClearShield(target);
         }
 
         private static void ConsumeStatusHit(Fighter fighter, StatusKind status)
         {
             int index = (int)status;
-            if (fighter.StatusHits[index] > 0 && --fighter.StatusHits[index] == 0) fighter.StatusTurns[index] = 0;
+            if (fighter.StatusHits[index] > 0 && --fighter.StatusHits[index] == 0)
+                ExpireStatus(fighter, status);
         }
 
         private static int ApplyHitPassive(Fighter caster, int damage)
@@ -678,8 +686,7 @@ namespace Aevareth.Adventure
                 if (skill.Kind == SkillKind.Shield)
                     score = _enemy.Shield == 0 && (long)_enemy.Hp * 100 < (long)EnemyMaxHp * 45 ? 1000 : -1;
                 else if (skill.Kind == SkillKind.Buff)
-                    // A buff would replace the opponent's own active shield (one effect per monster), so it waits.
-                    score = skill.Status != StatusKind.None && _enemy.StatusTurns[(int)skill.Status] == 0 && _enemy.Shield == 0 && TurnNumber % 3 == 1 ? 500 : -1;
+                    score = skill.Status != StatusKind.None && _enemy.StatusTurns[(int)skill.Status] == 0 && TurnNumber % 3 == 1 ? 500 : -1;
                 else if (skill.Kind == SkillKind.Debuff)
                     score = skill.Status != StatusKind.None && _player.StatusTurns[(int)skill.Status] == 0 && TurnNumber % 3 == 2 ? 450 : -1;
                 else
@@ -700,6 +707,7 @@ namespace Aevareth.Adventure
                 {
                     if (DifficultyTier >= 2) score = TacticalScore(skill, score);
                     if (skill.Effects != null) score += EffectScore(skill);
+                    if (skill.HasAttackStatus) score += (int)Math.Round(90 * AttackStatUtility(skill, hit > _player.Shield ? 1 : 0));
                 }
                 if (score <= bestScore) continue;
                 bestScore = score;
@@ -738,13 +746,12 @@ namespace Aevareth.Adventure
         {
             long offence = fighter.Stats.Offence;
             if(fighter.Passive == PassiveKind.Momentum && (long)fighter.Hp*2>fighter.Stats.MaxHp) offence=(offence*110L+50L)/100L;
-            var support = ActiveSupport(fighter);
-            if (support != null) offence = Math.Max(1L, (offence * (100 + support.SupportOffencePercent) + 50L) / 100L);
-            else
-            {
-                if (fighter.StatusTurns[(int)StatusKind.Empower] > 0) offence = (offence * 130L + 50L) / 100L;
-                if (fighter.StatusTurns[(int)StatusKind.Weaken] > 0) offence = Math.Max(1L, (offence * 75L + 50L) / 100L);
-            }
+            var buff = ActiveSupport(fighter, fighter.BuffSkillId);
+            var debuff = ActiveSupport(fighter, fighter.DebuffSkillId);
+            int buffPercent = buff?.SupportOffencePercent ?? (fighter.StatusTurns[(int)StatusKind.Empower] > 0 ? 30 : 0);
+            int debuffPercent = debuff?.SupportOffencePercent ?? (fighter.StatusTurns[(int)StatusKind.Weaken] > 0 ? -25 : 0);
+            offence = (offence * (100 + buffPercent) + 50L) / 100L;
+            offence = Math.Max(1L, (offence * (100 + debuffPercent) + 50L) / 100L);
             if (fighter.Passive == PassiveKind.LastStand && (long)fighter.Hp * 100L < (long)fighter.Stats.MaxHp * 35L)
                 offence = (offence * 120L + 50L) / 100L;
             return Saturate(offence);
@@ -753,32 +760,51 @@ namespace Aevareth.Adventure
         private static int Defence(Fighter fighter)
         {
             long defence = fighter.Stats.Defence;
-            var support = ActiveSupport(fighter);
-            if (support != null) defence = (defence * (100 + support.SupportDefencePercent) + 50L) / 100L;
-            else
-            {
-                if (fighter.StatusTurns[(int)StatusKind.Guard] > 0) defence = (defence * 150L + 50L) / 100L;
-                if (fighter.StatusTurns[(int)StatusKind.Sunder] > 0) defence = (defence * 75L + 50L) / 100L;
-            }
+            var buff = ActiveSupport(fighter, fighter.BuffSkillId);
+            var debuff = ActiveSupport(fighter, fighter.DebuffSkillId);
+            int buffPercent = buff?.SupportDefencePercent ?? (fighter.StatusTurns[(int)StatusKind.Guard] > 0 ? 50 : 0);
+            int debuffPercent = debuff?.SupportDefencePercent ?? (fighter.StatusTurns[(int)StatusKind.Sunder] > 0 ? -25 : 0);
+            defence = (defence * (100 + buffPercent) + 50L) / 100L;
+            defence = (defence * (100 + debuffPercent) + 50L) / 100L;
             return Saturate(defence);
         }
 
         private static float CriticalChance(Fighter fighter) => Math.Min(0.75f, Math.Max(0f, fighter.Stats.CriticalChance +
             (fighter.Passive == PassiveKind.Precision ? 0.1f : 0f) +
-            (ActiveSupport(fighter)?.SupportCriticalPoints / 100f ?? (fighter.StatusTurns[(int)StatusKind.Focus] > 0 ? 0.15f : 0f)) -
+            (ActiveSupport(fighter, fighter.BuffSkillId)?.SupportCriticalPoints / 100f ?? (fighter.StatusTurns[(int)StatusKind.Focus] > 0 ? 0.15f : 0f)) +
+            (ActiveSupport(fighter, fighter.DebuffSkillId)?.SupportCriticalPoints / 100f ?? 0f) -
             (fighter.Condition == ElementalCondition.Shock ? 0.15f : 0f)));
 
         private static void Decay(Fighter fighter)
         {
             for (int i = 1; i < fighter.StatusTurns.Length; i++)
-                if (fighter.StatusHits[i] == 0 && fighter.StatusTurns[i] > 0) fighter.StatusTurns[i]--;
-            if (fighter.ShieldHits == 0 && fighter.ShieldTurns > 0 && --fighter.ShieldTurns == 0) fighter.Shield = fighter.ShieldReflect = 0;
+                if (fighter.StatusHits[i] == 0 && fighter.StatusTurns[i] > 0 && --fighter.StatusTurns[i] == 0)
+                    ExpireStatus(fighter, (StatusKind)i);
+            if (fighter.ShieldHits == 0 && fighter.ShieldTurns > 0 && --fighter.ShieldTurns == 0) ClearShield(fighter);
             if (fighter.ConditionHits == 0 && fighter.ConditionTurns > 0 && --fighter.ConditionTurns == 0) ClearCondition(fighter);
         }
 
-        private static BattleSkill ActiveSupport(Fighter fighter)
+        private static void ExpireStatus(Fighter fighter, StatusKind status)
         {
-            var skill = BattleSkills.Find(fighter.SupportSkillId);
+            fighter.StatusTurns[(int)status] = 0;
+            if (status < StatusKind.Weaken)
+            {
+                fighter.BuffSkillId = null;
+                fighter.BuffDefinition = null;
+            }
+            else
+            {
+                fighter.DebuffSkillId = null;
+                fighter.DebuffDefinition = null;
+            }
+            fighter.DebuffDefinition = null;
+        }
+
+        private static BattleSkill ActiveSupport(Fighter fighter, string id)
+        {
+            if (string.IsNullOrEmpty(id)) return null;
+            var skill = id == fighter.BuffSkillId ? fighter.BuffDefinition : fighter.DebuffDefinition;
+            skill ??= BattleSkills.Find(id) ?? BattleSkillPipeline.Find(id);
             return skill != null && skill.HasSupportModifiers && skill.Status != StatusKind.None &&
                 fighter.StatusTurns[(int)skill.Status] > 0 ? skill : null;
         }
@@ -854,7 +880,8 @@ namespace Aevareth.Adventure
             internal ElementalCondition Condition;
             internal int ConditionTurns;
             internal int ConditionHits;
-            internal string SupportSkillId;
+            internal string BuffSkillId, DebuffSkillId, ShieldSkillId;
+            internal BattleSkill BuffDefinition, DebuffDefinition;
             /// <summary>Share of absorbed damage the current shield reflects once (0 for ordinary shields).</summary>
             internal int ShieldReflect;
 
@@ -873,7 +900,9 @@ namespace Aevareth.Adventure
                 Name=source.Name;Element=source.Element;Stats=source.Stats;Passive=source.Passive;Rules=source.Rules;
                 Array.Copy(source.StatusTurns,StatusTurns,StatusTurns.Length);
                 Array.Copy(source.StatusHits,StatusHits,StatusHits.Length);
-                Condition=source.Condition;ConditionTurns=source.ConditionTurns;ConditionHits=source.ConditionHits;SupportSkillId=source.SupportSkillId;ShieldReflect=source.ShieldReflect;
+                Condition=source.Condition;ConditionTurns=source.ConditionTurns;ConditionHits=source.ConditionHits;ShieldReflect=source.ShieldReflect;
+                BuffSkillId=source.BuffSkillId;DebuffSkillId=source.DebuffSkillId;ShieldSkillId=source.ShieldSkillId;
+                BuffDefinition=source.BuffDefinition;DebuffDefinition=source.DebuffDefinition;
             }
 
             internal void ClearStatuses()
@@ -884,7 +913,8 @@ namespace Aevareth.Adventure
                 Condition = ElementalCondition.None;
                 ConditionTurns = 0;
                 ConditionHits = 0;
-                SupportSkillId = null;
+                BuffSkillId = DebuffSkillId = ShieldSkillId = null;
+                BuffDefinition = DebuffDefinition = null;
             }
         }
     }

@@ -64,14 +64,13 @@ namespace Aevareth.Tests.EditMode
             SkillEffectComponents.Shield)]
         [TestCase("poison-venomglass-dart", SkillCategory.Hybrid, SkillDeliveryMethod.Projectile, SkillTier.Advanced,
             SkillEffectComponents.Damage | SkillEffectComponents.StatusApplication)]
-        [TestCase("wood-sapwood-mend", SkillCategory.Hybrid, SkillDeliveryMethod.SelfActivation, SkillTier.Common,
-            SkillEffectComponents.Healing | SkillEffectComponents.DefenceModifier | SkillEffectComponents.StatusApplication)]
+        [TestCase("wood-bough-lever", SkillCategory.Hybrid, SkillDeliveryMethod.DirectStrike, SkillTier.Common,
+            SkillEffectComponents.Damage | SkillEffectComponents.OffenceModifier | SkillEffectComponents.StatusApplication |
+            SkillEffectComponents.ConditionalPower | SkillEffectComponents.StatusConsumption)]
         [TestCase("dark-moonclaw-rend", SkillCategory.Hybrid, SkillDeliveryMethod.DirectStrike, SkillTier.Expert,
             SkillEffectComponents.Damage | SkillEffectComponents.LifeSteal)]
-        [TestCase("tech-offset-scan", SkillCategory.Hybrid, SkillDeliveryMethod.EnemyActivation, SkillTier.Advanced,
+        [TestCase("tech-offset-scan", SkillCategory.Hybrid, SkillDeliveryMethod.Projectile, SkillTier.Advanced,
             SkillEffectComponents.Damage | SkillEffectComponents.CriticalModifier | SkillEffectComponents.StatusApplication)]
-        [TestCase("electric-static-interference", SkillCategory.Disruption, SkillDeliveryMethod.EnemyActivation, SkillTier.Advanced,
-            SkillEffectComponents.CriticalModifier | SkillEffectComponents.StatusApplication)]
         public void ClassificationDescribesTheActualCombinedEffects(string id, SkillCategory category,
             SkillDeliveryMethod delivery, SkillTier tier, SkillEffectComponents components)
         {
@@ -88,7 +87,6 @@ namespace Aevareth.Tests.EditMode
         [TestCase("light-sunpierce-ray", SkillDeliveryMethod.ContinuousBeam, 1)]
         [TestCase("poison-toxic-spore-rain", SkillDeliveryMethod.FallingStrike, 3)]
         [TestCase("water-waterlogged-drag", SkillDeliveryMethod.FallingStrike, 1)]
-        [TestCase("dark-hollow-curse", SkillDeliveryMethod.EnemyActivation, 0)]
         public void ReviewedDeliveryDescribesTheCutWithoutChangingTargetOrHitCount(string id,
             SkillDeliveryMethod delivery, int hits)
         {
@@ -111,12 +109,12 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void SurvivingOriginalMovesKeepTheirSaveIds()
         {
-            foreach (string id in new[] { "grass-leaf-dart", "electric-lightning-dash", "grass-grovebark-bulwark",
+            foreach (string id in new[] { "grass-leaf-dart", "electric-lightning-dash", "grass-thornspire-barrage",
                 "grass-root-aegis", "grass-thornbind",
                 "grass-seed-lance", "water-pressure-needle" })
                 Assert.That(BattleSkills.Find(id), Is.Not.Null, id);
             Assert.That(BattleSkills.Find("grass-grove-focus"), Is.Null);
-            Assert.That(BattleSkills.MigrateRetiredId("grass-grove-focus"), Is.EqualTo("grass-grovebark-bulwark"));
+            Assert.That(BattleSkills.MigrateRetiredId("grass-grove-focus"), Is.EqualTo("grass-thornspire-barrage"));
             var strike = BattleSkills.Find("electric-lightning-strike");
             Assert.That(strike.Element, Is.EqualTo(MapElement.Electric));
             Assert.That(strike.Kind, Is.EqualTo(SkillKind.Ranged));
@@ -211,7 +209,7 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void NonDamagingMovesHaveZeroDamagePreviewAndNeverFakeAHit()
         {
-            var skills = new[] { BattleSkills.Find("grass-grovebark-bulwark"), BattleSkills.Find("grass-root-aegis") };
+            var skills = BattleSkills.All.Where(skill => skill.Kind == SkillKind.Shield && skill.Element == MapElement.Grass).Take(2).ToArray();
             var player = Monster(MapElement.Grass, 1000, 8);
             player.SkillProgression = skills.Select(skill => skill.Id).ToArray();
             var battle = new BattleState(player, Monster(MapElement.Grass, 1000, 1), false, 0, 20, 1,

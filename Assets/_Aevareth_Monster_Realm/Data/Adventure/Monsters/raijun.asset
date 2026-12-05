@@ -19,7 +19,6 @@ MonoBehaviour:
   Element: 4
   SkillProgression:
   - electric-tidecall-arc
-  - electric-capacitor-hum
   - electric-chainspark-lash
   - grass-seed-lance
   - electric-voltpunch-chain
@@ -27,8 +26,8 @@ MonoBehaviour:
   - electric-voltstride-knee
   - electric-lightning-strike
   - electric-lightning-dash
-  - electric-static-interference
-  SkillUnlockLevels: 01000000050000000a0000000f000000230000002d0000003c0000004b0000005500000064000000
+  - electric-thunderhead-verdict
+  SkillUnlockLevels: 010000000a0000000f000000230000002d0000003c0000004b0000005500000064000000
   Front: {fileID: 0}
   Back: {fileID: 0}
   EvolutionFront: []

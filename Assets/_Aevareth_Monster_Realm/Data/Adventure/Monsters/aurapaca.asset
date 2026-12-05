@@ -26,13 +26,11 @@ MonoBehaviour:
   SkillProgression:
   - light-sunpierce-ray
   - grass-seed-lance
-  - light-dawnward-purge
-  - light-blinding-glare
   - light-dawnbreak-halo
   - light-prism-lance-salvo
   - electric-lightning-strike
   - light-radiant-lance-charge
-  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000f0000003c0000005000000064000000
   Front: {fileID: 21300000, guid: 1df03a6d8b5976b4bad92f2c24aa4d39, type: 3}
   Back: {fileID: 21300000, guid: 1df03a6d8b5976b4bad92f2c24aa4d39, type: 3}
   EvolutionFront:

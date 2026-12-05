@@ -23,7 +23,6 @@ MonoBehaviour:
   Kind: 1
   SkillProgression:
   - air-featherfan-flurry
-  - air-eagle-eye
   - psychic-mindwave-ripple
   - air-skyspiral-cyclone
   - air-zephyr-shell
@@ -31,7 +30,7 @@ MonoBehaviour:
   - grass-quakeroot-ring
   - air-swiftwing-rush
   - air-skyfang-blitz
-  SkillUnlockLevels: 01000000050000000a0000000f000000280000002d0000003c0000005000000064000000
+  SkillUnlockLevels: 010000000a0000000f000000280000002d0000003c0000005000000064000000
   Front: {fileID: 21300000, guid: f3e20f405d409b04f8ede39c628c633d, type: 3}
   Back: {fileID: 21300000, guid: f3e20f405d409b04f8ede39c628c633d, type: 3}
   EvolutionFront:

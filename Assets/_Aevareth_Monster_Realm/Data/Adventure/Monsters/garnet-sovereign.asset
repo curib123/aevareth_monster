@@ -21,13 +21,12 @@ MonoBehaviour:
   SkillProgression:
   - dragonic-scale-piston
   - dark-gloomshard-spread
-  - dragonic-crest-forfeit
   - dragonic-keel-drive
   - dragonic-overlap-coat
   - light-dawnbreak-halo
   - dragonic-crown-vise
   - dragonic-regal-piledive
-  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000f000000280000003c0000005000000064000000
   Front: {fileID: 0}
   Back: {fileID: 0}
   EvolutionFront: []

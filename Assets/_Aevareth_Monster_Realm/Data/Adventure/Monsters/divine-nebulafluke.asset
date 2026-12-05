@@ -23,13 +23,12 @@ MonoBehaviour:
   Kind: 1
   SkillProgression:
   - water-pressure-needle
-  - water-restoring-current
-  - electric-chainspark-lash
   - water-riptide-lance
+  - electric-chainspark-lash
   - poison-thornshell-ward
   - water-tidebloom-surge
   - water-tidal-hammerfin
-  SkillUnlockLevels: 01000000050000000a0000000f0000002d0000004b00000064000000
+  SkillUnlockLevels: 01000000050000000a0000002d0000004b00000064000000
   Front: {fileID: 21300000, guid: 817bb29bc4ed45647aaa2f64a3349ade, type: 3}
   Back: {fileID: 21300000, guid: 817bb29bc4ed45647aaa2f64a3349ade, type: 3}
   EvolutionFront:

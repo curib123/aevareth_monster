@@ -10,7 +10,7 @@ namespace Aevareth.UI
     {
         [SerializeField] private Text _name, _level, _health;
         [SerializeField] private Image _fill, _elementIcon;
-        [SerializeField] private SkillRoleIcon _effectIcon;
+        [SerializeField] private BattleStatusIndicatorRow _statusIndicators;
         [SerializeField] private Sprite[] _elements = System.Array.Empty<Sprite>();
         [Tooltip("Use the element icon's authored rectangle instead of placing it beside centered name text.")]
         [SerializeField] private bool _useAuthoredElementIcon;
@@ -25,18 +25,7 @@ namespace Aevareth.UI
         public Text HealthLabel => _health;
         public Image HealthFill => _fill;
         public Image ElementIcon => _elementIcon;
-        public SkillRoleIcon EffectIcon => _effectIcon;
-
-        public void SetEffect(SkillRole? role)
-        {
-            if (_effectIcon == null) return;
-            if (role.HasValue)
-            {
-                _effectIcon.SetRole(role.Value);
-                if (_health != null) _effectIcon.color = _health.color;
-            }
-            _effectIcon.gameObject.SetActive(role.HasValue);
-        }
+        public BattleStatusIndicatorRow StatusIndicators => _statusIndicators;
 
         public void Bind(MonsterDefinition monster, int level, int current, int maximum)
         {

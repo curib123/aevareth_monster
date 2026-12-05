@@ -25,7 +25,7 @@ namespace Aevareth.Adventure
         private static readonly Dictionary<string, PipelineEntry> ById = Entries.ToDictionary(e => e.Skill.Id, StringComparer.Ordinal);
 
         /// <summary>Every code-ready definition, promoted or not, in generator order.</summary>
-        public static IReadOnlyList<BattleSkill> All { get; } = Array.AsReadOnly(Entries.Select(e => e.Skill).ToArray());
+        public static IReadOnlyList<BattleSkill> All { get; } = Array.AsReadOnly(Entries.Select(e => e.Skill).Where(skill => !skill.IsRetiredSupport).ToArray());
 
         /// <summary>Ids the production tool has promoted, in promotion order (see BattleSkillPipeline.Roster.cs).</summary>
         public static IReadOnlyList<string> Promoted { get; } = Array.AsReadOnly(RosterIds());
@@ -41,7 +41,9 @@ namespace Aevareth.Adventure
             foreach (string id in RosterIds())
             {
                 if (!seen.Add(id)) throw new InvalidOperationException("The pipeline roster lists " + id + " twice.");
-                yield return Find(id) ?? throw new InvalidOperationException("The pipeline roster lists unknown skill " + id + ".");
+                var skill = Find(id) ?? throw new InvalidOperationException("The pipeline roster lists unknown skill " + id + ".");
+                if (skill.IsRetiredSupport) throw new InvalidOperationException("Standalone status skills cannot be promoted: " + id);
+                yield return skill;
             }
         }
     }

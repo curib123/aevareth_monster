@@ -23,10 +23,10 @@ MonoBehaviour:
   UltimateRelicId: evolution-relic-twinfold-confluence
   SkillProgression:
   - water-pressure-needle
-  - fire-kiln-heart
-  - water-restoring-current
-  - fire-flarecaster-salvo
+  - fire-cinder-brand
   - water-riptide-lance
+  - fire-flarecaster-salvo
+  - water-undertow-collapse
   - water-tidebloom-surge
   - water-tidal-hammerfin
   SkillUnlockLevels: 01000000050000000a0000000f0000002d0000004b00000064000000

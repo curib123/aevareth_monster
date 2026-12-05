@@ -12,6 +12,8 @@ namespace Aevareth.UI
         [SerializeField] private SkillRoleIcon _cornerRoleIcon;
         [SerializeField] private Image _libraryLockIcon;
         [SerializeField] private Text _title,_role,_effect,_uses,_state;
+        private SkillStatIcon _passiveEffect, _conditionEffect;
+        private const float EffectLineHeight = 30f;
         [SerializeField] private CelestialPanelGraphic _shell,_socket;
         [SerializeField] private GameObject _focus;
         [SerializeField] private RectTransform _iconArea;
@@ -133,6 +135,9 @@ namespace Aevareth.UI
             if(_cornerRoleIcon!=null){_cornerRoleIcon.gameObject.SetActive(_showCornerRole&&skill!=null);if(skill!=null)_cornerRoleIcon.SetRole(skill.Role);}
             if(_libraryLockIcon!=null)_libraryLockIcon.gameObject.SetActive(_showLibraryLock&&locked&&skill!=null);
             _effect.text=skill?.Description??string.Empty;
+            _passiveEffect = SkillStatIcon.BindSkill(_passiveEffect, transform, compact && _showCornerRole ? null : skill);
+            _conditionEffect = SkillStatIcon.BindSkill(_conditionEffect, transform, authoredBattleLayout || compact && _showCornerRole ? null : skill,
+                conditionOnly: true);
             _uses.text=skill==null?"—":uses<0?skill.MaxUses+" uses · reference":Mathf.Clamp(uses,0,skill.MaxUses)+" / "+skill.MaxUses+" uses";
             _state.text=skill==null?(emptyState??"Choose a learned move"):
                 (depleted&&!preserveStateWhenDepleted?"Depleted · Rest to refill":state??(locked?"Unlearned":"Learned"));
@@ -183,6 +188,12 @@ namespace Aevareth.UI
             if (_cornerRoleIcon != null) _cornerRoleIcon.gameObject.SetActive(false);
             _uses.text = _skill == null ? string.Empty :
                 Mathf.Clamp(_shownUses, 0, _skill.MaxUses) + "/" + _skill.MaxUses;
+            if (_passiveEffect != null && _passiveEffect.gameObject.activeSelf && _shownUses > 0)
+            {
+                var rect = (RectTransform)_passiveEffect.transform;
+                CommerceUi.Region(rect, .26f, .05f, .97f, .27f);
+            }
+            else if (_passiveEffect != null) _passiveEffect.gameObject.SetActive(false);
             if (_skill == null || _state.text == "Ready") _state.gameObject.SetActive(false);
         }
         /// <summary>Codex-only reading layout. Other skill surfaces keep their existing layout.</summary>
@@ -214,6 +225,11 @@ namespace Aevareth.UI
                     _archiveSizes[i]!=label.fontSize||_archiveSpacing[i]!=label.lineSpacing||_archiveStyles[i]!=label.fontStyle){unchanged=false;break;}
             }
             if(unchanged)return _archiveHeight;
+            if (equipped)
+            {
+                _passiveEffect?.ShowSkill(null);
+                _conditionEffect?.ShowSkill(null);
+            }
             if(wideLibrary)textWidth=Mathf.Min(textWidth,width*.36f);
             bool roleLine=_skill!=null;
             float titleWidth=_showCornerRole&&_cornerRoleIcon!=null?Mathf.Max(1f,Mathf.Min(textWidth,width-60f-textLeft)):textWidth;
@@ -226,7 +242,11 @@ namespace Aevareth.UI
                 roleRect.anchoredPosition=new Vector2(roleLine?textLeft:textLeft+textWidth-32,-(roleLine?roleTop:libraryRow?12:18));
                 roleRect.sizeDelta=new Vector2(28,28);
             }
-            if(!compact)ArchiveLine(_effect,textLeft,textWidth,ref top,40);
+            if (!compact)
+            {
+                ArchiveLine(_effect,textLeft,textWidth,ref top,40);
+                ArchiveEffects(textLeft, textWidth, ref top);
+            }
             ArchiveLine(_uses,textLeft,textWidth,ref top,libraryRow?26:36);
             ArchiveLine(_state,textLeft,textWidth,ref top,libraryRow?24:compact?32:34);
             if(libraryRow)
@@ -240,7 +260,9 @@ namespace Aevareth.UI
                     float lockLeft=width*lockRect.anchorMin.x+lockRect.anchoredPosition.x-lockRect.pivot.x*lockRect.rect.width;
                     effectRight=Mathf.Min(effectRight,lockLeft-8f);
                 }
-                ArchiveLine(_effect,effectLeft,Mathf.Max(1f,effectRight-effectLeft),ref effectTop,26);
+                float effectWidth = Mathf.Max(1f, effectRight - effectLeft);
+                ArchiveLine(_effect,effectLeft,effectWidth,ref effectTop,26);
+                ArchiveEffects(effectLeft, effectWidth, ref effectTop);
                 top=Mathf.Max(top,effectTop);
             }
             float iconSize=width*(equipped?.27f:libraryRow?.145f:.22f);
@@ -256,6 +278,22 @@ namespace Aevareth.UI
             }
             return height;
         }
+        private void ArchiveEffects(float left, float width, ref float top)
+        {
+            ArchiveEffect(_passiveEffect, left, width, ref top);
+            ArchiveEffect(_conditionEffect, left, width, ref top);
+        }
+
+        private static void ArchiveEffect(SkillStatIcon effect, float left, float width, ref float top)
+        {
+            if (effect == null || !effect.gameObject.activeSelf) return;
+            var rect = (RectTransform)effect.transform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0, 1);
+            rect.anchoredPosition = new Vector2(left, -top);
+            rect.sizeDelta = new Vector2(width, EffectLineHeight);
+            top += EffectLineHeight + 4;
+        }
+
         private static void ArchiveLine(Text text,float left,float width,ref float top,int size)
         {
             if(text==null||!text.gameObject.activeSelf)return;

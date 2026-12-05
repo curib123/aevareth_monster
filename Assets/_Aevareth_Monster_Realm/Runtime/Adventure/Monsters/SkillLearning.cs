@@ -36,7 +36,7 @@ namespace Aevareth.Adventure
             if (monster?.SkillProgression == null) return skills.AsReadOnly();
             for (int i = 0; i < Math.Min(monster.SkillProgression.Length, MaximumAutomaticSkills); i++)
             {
-                BattleSkill skill = BattleSkills.Find(monster.SkillProgression[i]);
+                BattleSkill skill = BattleSkills.Find(BattleSkills.MigrateRetiredId(monster.SkillProgression[i]));
                 if (skill != null && !skills.Contains(skill)) skills.Add(skill);
             }
             if (instanceSkills == null || instanceSkills.Count == 0) return skills.AsReadOnly();
@@ -59,7 +59,7 @@ namespace Aevareth.Adventure
                 return 1; // All moves unlocked in the test-only APK.
 #endif
             if (monster?.SkillProgression == null || skill == null || BattleSkills.Find(skill.Id) != skill) return 0;
-            int index = Array.IndexOf(monster.SkillProgression, skill.Id);
+            int index = Array.FindIndex(monster.SkillProgression, id => BattleSkills.MigrateRetiredId(id) == skill.Id);
             int authored = index >= 0 ? AuthoredUnlockLevel(monster, index) : 0;
             if (instanceSkills == null || skill.Type != SkillType.Attack ||
                 skill.Readiness == SkillReadiness.ReadyForVisualProduction) return authored;

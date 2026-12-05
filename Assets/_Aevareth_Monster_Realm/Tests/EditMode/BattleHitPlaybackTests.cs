@@ -31,7 +31,7 @@ namespace Aevareth.Tests.EditMode
         private BattleState Battle(string id, bool enemy = false)
         {
             var skill = BattleSkills.Find(id);
-            var quiet = BattleSkills.Find("ice-crystal-poise");
+            var quiet = BattleSkillPipeline.Find("ice-crystal-poise");
             Assert.That(skill, Is.Not.Null, id);
             Assert.That(quiet, Is.Not.Null);
             Assert.That(quiet.DealsDamage, Is.False);
@@ -55,12 +55,11 @@ namespace Aevareth.Tests.EditMode
 
         private static string Snapshot(BattleState battle) => JsonUtility.ToJson(Call(battle, "CaptureSnapshot"));
 
-        [TestCase("dark-hollow-curse", "CURSE", false)]
-        [TestCase("water-waterlogged-drag", "SOAKED", true)]
-        public void ConditionFeedbackFollowsTheResolvedApplicationAcrossHitPlayback(string id, string label, bool enemyCaster)
+        [TestCase("water-waterlogged-drag", true)]
+        public void ConditionFeedbackFollowsTheResolvedApplicationAcrossHitPlayback(string id, bool enemyCaster)
         {
             var skill = BattleSkills.Find(id);
-            var quiet = BattleSkills.Find("ice-crystal-poise");
+            var quiet = BattleSkillPipeline.Find("ice-crystal-poise");
             var hero = Monster("hero");
             var foe = Monster("foe");
             bool sawApplied = false, sawResisted = false;
@@ -87,7 +86,7 @@ namespace Aevareth.Tests.EditMode
                 bool? reported = enemyCaster ? battle.LastEnemyDebuffApplied : battle.LastPlayerDebuffApplied;
                 Assert.That(reported, Is.EqualTo(applied), "Published contact must match the observed condition.");
                 int damage = enemyCaster ? battle.LastEnemyDamage : battle.LastPlayerDamage;
-                Assert.That(Text(damage, false, reported), Is.EqualTo((applied ? label : "RESIST") + (damage > 0 ? "\n−" + damage : "")));
+                Assert.That(Text(damage, false, reported), Is.EqualTo("−" + damage));
                 Call(battle, "CompleteHitPlayback");
                 Assert.That(enemyCaster ? battle.LastEnemyDebuffApplied : battle.LastPlayerDebuffApplied, Is.EqualTo(reported));
                 Assert.That(Snapshot(battle), Is.EqualTo(Snapshot(preview)), "Presentation must never reroll a condition.");
@@ -117,7 +116,7 @@ namespace Aevareth.Tests.EditMode
             }
             var feedback = typeof(BattleCinematicPlayer).GetMethod("ImpactFeedback", BindingFlags.NonPublic | BindingFlags.Static);
             var label = feedback.Invoke(null, new object[] { skill, 17, true, false, battle.LastPlayerDebuffApplied, 0 });
-            Assert.That(label, Is.EqualTo(condition.ToString().ToUpperInvariant() + "\nCRIT −17"));
+            Assert.That(label, Is.EqualTo("CRITICAL\n−17"));
             Call(battle, "CompleteHitPlayback");
             Assert.That(Snapshot(battle), Is.EqualTo(Snapshot(preview)));
         }

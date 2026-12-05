@@ -28,8 +28,6 @@ namespace Aevareth.UI
         [SerializeField] private Text _playerName;
         [SerializeField] private Text _enemyHp;
         [SerializeField] private Text _playerHp;
-        [SerializeField] private Text _enemyCondition;
-        [SerializeField] private Text _playerCondition;
         [SerializeField] private MonsterHealthPanel _enemyHealthPanel, _playerHealthPanel;
         [SerializeField] private RectTransform _enemyHpFill;
         [SerializeField] private RectTransform _playerHpFill;
@@ -40,8 +38,6 @@ namespace Aevareth.UI
         [SerializeField] private BattleCinematicPlayer _cinematicPlayer;
         [SerializeField] private SkillStatusController _statusPresentation;
         [SerializeField] private Text _enemyIntent;
-        [SerializeField] private Text _enemyStatus;
-        [SerializeField] private Text _playerStatus;
         [SerializeField] private Text _message;
         [SerializeField] private Text _feedback;
         [SerializeField] private RectTransform _captureOrb;
@@ -164,7 +160,6 @@ namespace Aevareth.UI
             if (_skillEffect != null) _skillEffect.ResetEffect();
             if (_cinematicPlayer != null) _cinematicPlayer.ResetPresentation();
             if (_statusPresentation != null) _statusPresentation.Clear();
-            _playerHealthPanel?.SetEffect(null); _enemyHealthPanel?.SetEffect(null);
             _playerItemEnergy?.Stop(); _enemyItemEnergy?.Stop();
             StopAllCoroutines();
             _resultSequence = null;
@@ -218,7 +213,7 @@ namespace Aevareth.UI
                 CancelRetreat();
             if (_statusPresentation != null)
                 _statusPresentation.Sample(Time.unscaledTime, ReducedMotion, AevarethUiPreferences.ReducedFlash);
-            RefreshHealthEffectIcons();
+            RefreshStatusHud();
             if (_playerPassive != null) _playerPassive.Sample(Time.unscaledTime, ReducedMotion, AevarethUiPreferences.ReducedFlash);
             if (_enemyPassive != null) _enemyPassive.Sample(Time.unscaledTime, ReducedMotion, AevarethUiPreferences.ReducedFlash);
         }
@@ -435,8 +430,8 @@ namespace Aevareth.UI
                             feedbackStart = Time.unscaledTime;
                             ReactToHit(false, _battle.LastPlayerDamage, skill);
                             _statusPresentation?.PresentActivation(_battle,skill,false);
-                            _statusPresentation?.PresentBuffHits(_battle, playerPhase: true);
-                            RefreshStatusHud(playerPhase: true);
+                            _statusPresentation?.PresentStatusHits(_battle, playerPhase: true);
+                            RefreshStatusHud();
                         }
                         float blend = Mathf.SmoothStep(0, 1, (Time.unscaledTime - feedbackStart) / .4f);
                         SetInterpolatedHp(Mathf.Lerp(oldPlayerHp, _battle.PlayerHpAfterPlayerAction, blend),
@@ -461,7 +456,7 @@ namespace Aevareth.UI
             if (skill != null)
             {
                 _statusPresentation?.PresentActivation(_battle, skill, enemy);
-                _statusPresentation?.PresentBuffHits(_battle, playerPhase: false);
+                _statusPresentation?.PresentStatusHits(_battle, playerPhase: false);
             }
             RefreshStatusHud();
             SetDisplayedHp(_battle.PlayerHp, _battle.EnemyHp);
@@ -480,9 +475,7 @@ namespace Aevareth.UI
         }
 
         /// <summary>
-        /// A new buff, debuff or shield replaces the receiving monster's current effect (one effect per monster).
-        /// Start that effect's quiet fade-out just before the impact marker so it has finished when the new
-        /// effect is revealed.
+        /// Fade a previous Buff or Shield of the same category ahead of the new activation marker.
         /// </summary>
         private void FadeReplacedSupport(BattleSkill skill, bool enemyCaster)
         {
@@ -536,8 +529,7 @@ namespace Aevareth.UI
             {
                 if (!_battle.HasPendingHitPlayback)
                 {
-                    RefreshConditionHud(playerPhase: true);
-                    RefreshHealthEffectIcons();
+                    RefreshStatusHud();
                 }
                 if (_battle.LastEnemySkill != null)
                 {
@@ -598,8 +590,8 @@ namespace Aevareth.UI
                                 feedbackStart = Time.unscaledTime;
                                 ReactToHit(enemyCaster, damage, skill);
                                 _statusPresentation?.PresentActivation(_battle,skill,enemyCaster);
-                                _statusPresentation?.PresentBuffHits(_battle, playerPhase: !enemyCaster);
-                                RefreshStatusHud(playerPhase: !enemyCaster);
+                                _statusPresentation?.PresentStatusHits(_battle, playerPhase: !enemyCaster);
+                                RefreshStatusHud();
                             }
                             float blend = Mathf.SmoothStep(0, 1, (Time.unscaledTime - feedbackStart) / .4f);
                             SetInterpolatedHp(Mathf.Lerp(oldPlayer, playerHp, blend), Mathf.Lerp(oldEnemy, enemyHp, blend));
@@ -618,9 +610,10 @@ namespace Aevareth.UI
             yield return new WaitForSecondsRealtime(.35f);
             _cinematicPlayer?.PlaySkillCue(skill, damage <= 0 && skill.PowerPercent > 0 ? 3 : 2, critical);
             ReactToHit(enemyCaster, damage, skill);
-            _statusPresentation?.PresentBuffHits(_battle, playerPhase: !enemyCaster);
+            _statusPresentation?.PresentActivation(_battle, skill, enemyCaster);
+            _statusPresentation?.PresentStatusHits(_battle, playerPhase: !enemyCaster);
             SetDisplayedHp(playerHp, enemyHp);
-            RefreshStatusHud(playerPhase: !enemyCaster);
+            RefreshStatusHud();
             yield return new WaitForSecondsRealtime(.3f);
             _cinematicPlayer?.PlaySkillCue(skill, 4);
             yield return new WaitForSecondsRealtime(.25f);
@@ -670,10 +663,8 @@ namespace Aevareth.UI
                 {
                     reacted = true;
                     ReactToHit(enemyCaster, damage);
-                    _statusPresentation?.PresentBuffHits(_battle, playerPhase: !enemyCaster);
-                    UpdateStatusLabel(_playerStatus, false);
-                    UpdateStatusLabel(_enemyStatus, true);
-                    RefreshHealthEffectIcons();
+                    _statusPresentation?.PresentStatusHits(_battle, playerPhase: !enemyCaster);
+                    RefreshStatusHud();
                 }
                 float pulse = ReducedMotion ? 0f : Mathf.Sin(t * Mathf.PI);
                 if (attacker != null)
@@ -1187,7 +1178,8 @@ namespace Aevareth.UI
                 if (_statusPresentation == null)
                     _statusPresentation = GetComponent<SkillStatusController>();
                 if(_statusPresentation==null){Debug.LogError("Battle requires its authored skill status controller.",this);return;}
-                _statusPresentation.Configure(_cinematicPlayer != null ? _cinematicPlayer.Catalog : null, _playerArt, _enemyArt, _stageLayout);
+                _statusPresentation.Configure(_cinematicPlayer != null ? _cinematicPlayer.Catalog : null,
+                    _playerArt, _enemyArt, _stageLayout, _playerHealthPanel?.StatusIndicators, _enemyHealthPanel?.StatusIndicators);
                 // Reconcile the completed atomic turn with the final HUD. Authored activations
                 // can already have revealed their own view at the confirmed activation marker.
                 _statusPresentation.Synchronize(_battle);
@@ -1206,35 +1198,8 @@ namespace Aevareth.UI
             SetControls(isActiveAndEnabled && !_busy && !_loading && !_battle.IsOver);
         }
 
-        private void RefreshStatusHud(bool playerPhase = false)
-        {
-            UpdateStatusLabel(_playerStatus, false);
-            UpdateStatusLabel(_enemyStatus, true);
-            RefreshConditionHud(playerPhase);
-            RefreshHealthEffectIcons();
-        }
-
-        private void RefreshHealthEffectIcons()
-        {
-            UpdateEffectIcon(_playerHealthPanel, false, _playerCondition);
-            UpdateEffectIcon(_enemyHealthPanel, true, _enemyCondition);
-        }
-
-        private void UpdateEffectIcon(MonsterHealthPanel panel, bool enemy, Text condition)
-        {
-            SkillRole? role = _statusPresentation?.HudRole(enemy);
-            if (!role.HasValue && condition != null && condition.gameObject.activeSelf) role = SkillRole.Debuff;
-            panel?.SetEffect(role);
-        }
-
-        private void UpdateStatusLabel(Text target, bool enemy)
-        {
-            if (target == null) return;
-            string label = _statusPresentation != null
-                ? _statusPresentation.HudSummary(enemy, target.supportRichText) : string.Empty;
-            SetText(target, label);
-            target.gameObject.SetActive(label.Length > 0 && !_battle.IsOver);
-        }
+        private void RefreshStatusHud() =>
+            _statusPresentation?.RefreshIndicators(Time.unscaledTime, ReducedMotion, AevarethUiPreferences.ReducedFlash);
 
         private void SetDisplayedHp(int playerHp, int enemyHp)
         {
@@ -1418,7 +1383,7 @@ namespace Aevareth.UI
             int hp = current.MaxHp;
             int attack = current.Offence;
             string name = string.IsNullOrWhiteSpace(player.DisplayName) ? player.Id : player.DisplayName;
-            string levelChange = level > previousLevel ? $"Lv. {previousLevel} → {level}" : "Lv. " + level;
+            string levelChange = level > previousLevel ? $"Lv. {previousLevel} â†’ {level}" : "Lv. " + level;
             string stats = $"HP {hp}    OFF {attack}    DEF {current.Defence}";
             if (level > previousLevel)
             {
@@ -1433,7 +1398,7 @@ namespace Aevareth.UI
             int stageCount = Math.Max(1, player.EvolutionFront?.Length ?? 0);
             int points = Math.Max(0, MonsterGrowth.PointBudget(level, stageCount) - MonsterGrowth.PointBudget(previousLevel, stageCount));
             string pointsText = points == 1 ? "stat point earned" : "stat points earned";
-            SetText(_growthSummary, $"{name} +{Math.Max(0, awarded)} XP  ·  {levelChange}\n{stats}\n+{points} {pointsText} · Train from Growth / Skills on Home");
+            SetText(_growthSummary, $"{name} +{Math.Max(0, awarded)} XP  Â·  {levelChange}\n{stats}\n+{points} {pointsText} Â· Train from Growth / Skills on Home");
             bool atCap = level >= MonsterGrowth.MaxLevel;
             int progress = MonsterGrowth.ExperienceIntoLevel(newExperience);
             int span = MonsterGrowth.ExperienceToNextLevel(newExperience);

@@ -27,12 +27,12 @@ MonoBehaviour:
   - psychic-psyshard-sigil
   - poison-toxic-spore-rain
   - psychic-mindwave-ripple
-  - dark-nightfall-pact
+  - dark-wraithstep-slash
   - psychic-thought-siphon
   - psychic-foresight-palm
   - psychic-echo-palm-series
   - psychic-orbitfall-breaker
-  - psychic-lucid-focus
+  - psychic-mindquake-dome
   SkillUnlockLevels: 01000000050000000a0000000f0000002300000032000000460000005500000064000000
   Front: {fileID: 9207541054723020084, guid: 6feed816675c20f49b1c4eea8ba07ba6, type: 3}
   Back: {fileID: 9207541054723020084, guid: 6feed816675c20f49b1c4eea8ba07ba6, type: 3}

@@ -25,14 +25,12 @@ MonoBehaviour:
   Element: 6
   SkillProgression:
   - light-sunpierce-ray
-  - light-dawnward-purge
   - psychic-mindwave-ripple
-  - light-blinding-glare
   - light-dawnbreak-halo
   - light-prism-lance-salvo
   - dark-nightclaw-triple
   - light-radiant-lance-charge
-  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
+  SkillUnlockLevels: 010000000a0000000f0000003c0000005000000064000000
   Front: {fileID: -2690792559708188323, guid: e71b1e49a4a17fb4fa7b28feb32be099, type: 3}
   Back: {fileID: -2690792559708188323, guid: e71b1e49a4a17fb4fa7b28feb32be099, type: 3}
   EvolutionFront:

@@ -114,7 +114,7 @@ namespace Aevareth.Tests.EditMode
         {
             foreach (var skill in Delivered(SkillDelivery.MultiHit))
             {
-                var battle = Lab(new[] { skill }, BattleSkills.Find("grass-grovebark-bulwark"));
+                var battle = Lab(new[] { skill }, BattleSkillPipeline.Find("grass-grovebark-bulwark"));
                 int enemyBefore = battle.EnemyHp, playerBefore = battle.PlayerHp;
                 Assert.That(battle.TryUseSkill(0), Is.True, skill.Id + ": " + battle.LastMessage);
                 Assert.That(battle.LastPlayerHits, Is.EqualTo(skill.Effects.Hits), skill.Id + " resolves every strike.");
@@ -130,7 +130,7 @@ namespace Aevareth.Tests.EditMode
         {
             foreach (var skill in Delivered(SkillDelivery.Area))
             {
-                var battle = Lab(new[] { skill }, BattleSkills.Find("grass-grovebark-bulwark"));
+                var battle = Lab(new[] { skill }, BattleSkillPipeline.Find("grass-grovebark-bulwark"));
                 int enemyBefore = battle.EnemyHp, playerBefore = battle.PlayerHp;
                 Assert.That(battle.TryUseSkill(0), Is.True, skill.Id + ": " + battle.LastMessage);
                 Assert.That(battle.LastPlayerHits, Is.EqualTo(1), skill.Id);
@@ -157,7 +157,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void MultiHitStrikesCheckAnEnemyShieldWhileDawnbreakHaloBreaksIt()
         {
             var multi = BattleSkillPipeline.Find("fire-emberfist-flurry");
-            var battle = Lab(new[] { multi }, BattleSkills.Find("grass-grovebark-bulwark"));
+            var battle = Lab(new[] { multi }, BattleSkillPipeline.Find("grass-grovebark-bulwark"));
             RaiseEnemyShield(battle, 20);
             Assert.That(battle.EnemyShield, Is.EqualTo(20));
             Assert.That(battle.TryUseSkill(0), Is.True, battle.LastMessage);
@@ -166,7 +166,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.LastPlayerDamage, Is.GreaterThan(0), "Later strikes still land once the shield is gone.");
 
             var halo = BattleSkillPipeline.Find("light-dawnbreak-halo");
-            var breaker = Lab(new[] { halo }, BattleSkills.Find("grass-grovebark-bulwark"));
+            var breaker = Lab(new[] { halo }, BattleSkillPipeline.Find("grass-grovebark-bulwark"));
             RaiseEnemyShield(breaker, 500);
             Assert.That(breaker.TryUseSkill(0), Is.True, breaker.LastMessage);
             Assert.That(breaker.LastPlayerShieldAbsorbed, Is.Zero, "The halo breaks the shield before damage.");
@@ -179,7 +179,7 @@ namespace Aevareth.Tests.EditMode
             var salvo = BattleSkillPipeline.Find("metal-ferric-salvo");
             Assert.That((salvo.Category, salvo.DeliveryMethod, salvo.HitCount, salvo.PowerPercent, salvo.MaxUses),
                 Is.EqualTo((SkillCategory.Offensive, SkillDeliveryMethod.Projectile, 3, 114, 8)));
-            var battle = Lab(new[] { salvo }, BattleSkills.Find("grass-grovebark-bulwark"));
+            var battle = Lab(new[] { salvo }, BattleSkillPipeline.Find("grass-grovebark-bulwark"));
             RaiseEnemyShield(battle, 800);
             Assert.That(battle.TryUseSkill(0), Is.True);
             Assert.That(battle.GetSkillUses(0), Is.EqualTo(7));
@@ -202,7 +202,7 @@ namespace Aevareth.Tests.EditMode
             fixture.pierce = 0;
             var noPierce = SkillPrototypeCatalog.Parse("{\"system\":\"AevarethSkillPrototypes\",\"version\":1,\"skills\":[" +
                 JsonUtility.ToJson(fixture) + "]}").Single().Skill;
-            var quiet = BattleSkills.Find("ice-crystal-poise");
+            var quiet = BattleSkillPipeline.Find("ice-crystal-poise");
             var caster = new MonsterStats(600, 150, 40, 0);
             var target = new MonsterStats(800, 20, 120, 0);
             var plain = Lab(new[] { noPierce }, quiet, caster, target);

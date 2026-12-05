@@ -81,7 +81,7 @@ namespace Aevareth.Adventure
             SkillEffectComponents components = DealsDamage ? SkillEffectComponents.Damage : SkillEffectComponents.None;
             var effects = Effects;
             bool self = Target == SkillTarget.Self;
-            bool appliesStatus = Status != StatusKind.None && (Kind == SkillKind.Buff || Kind == SkillKind.Debuff);
+            bool appliesStatus = Status != StatusKind.None && Kind != SkillKind.Shield;
             bool usesLegacyStatusModifiers = appliesStatus && !HasSupportModifiers;
             if (HitCount > 1) components |= SkillEffectComponents.MultiHit;
             if (self && effects?.SelfHealPercent > 0) components |= SkillEffectComponents.Healing;

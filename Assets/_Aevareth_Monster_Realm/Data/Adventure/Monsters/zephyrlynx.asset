@@ -27,12 +27,12 @@ MonoBehaviour:
   - air-featherfan-flurry
   - ice-glacier-needle
   - air-emberwake-gale
-  - air-vortex-snare
+  - air-skyspiral-cyclone
   - water-mirrorpool-shield
   - air-gale-talon-volley
   - air-swiftwing-rush
   - air-skyfang-blitz
-  - air-eagle-eye
+  - air-hurricane-eye
   SkillUnlockLevels: 01000000050000000a0000000f0000002300000032000000460000005500000064000000
   Front: {fileID: 21300000, guid: b7bd754e9a3bb5846a5c81f3f94f9333, type: 3}
   Back: {fileID: 21300000, guid: b7bd754e9a3bb5846a5c81f3f94f9333, type: 3}

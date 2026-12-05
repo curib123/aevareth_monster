@@ -32,7 +32,7 @@ MonoBehaviour:
   - psychic-prism-mind-ward
   - water-torrent-combo
   - psychic-echo-palm-series
-  - psychic-lucid-focus
+  - psychic-foresight-palm
   SkillUnlockLevels: 01000000050000000a0000000f0000002300000032000000460000005500000064000000
   Front: {fileID: 9207541054723020084, guid: 7d6d8ba54a34e1043994842b6fad2aa3, type: 3}
   Back: {fileID: 9207541054723020084, guid: 7d6d8ba54a34e1043994842b6fad2aa3, type: 3}

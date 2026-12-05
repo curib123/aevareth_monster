@@ -52,12 +52,7 @@ namespace Aevareth.Adventure
             var effects = skill.Effects;
             if (IsDamaging(skill))
             {
-                bool blocked = ResolveEffectHits(caster, target, skill, effects, player);
-                if (skill.Kind == SkillKind.Debuff && skill.Status != StatusKind.None)
-                {
-                    if (blocked) LastMessage += " The shield blocked " + skill.Status + ".";
-                    else InstallSupport(caster, target, skill);
-                }
+                ResolveEffectHits(caster, target, skill, effects, player);
                 return;
             }
             if (skill.Target == SkillTarget.Opponent)
@@ -65,14 +60,13 @@ namespace Aevareth.Adventure
                 if (ShieldBlocksDebuff(target, player)) { LastMessage += " The shield blocked it."; return; }
                 if (skill.Status != StatusKind.None) InstallSupport(caster, target, skill);
                 if (effects.Applies != ElementalCondition.None && SupportApplicationSucceeds(caster, target, skill))
-                    ApplyCondition(target, effects.Applies, effects.ConditionTurns, effects.ConditionHits);
+                    ApplyCondition(target, skill);
                 return;
             }
             // Buff or Shield: cleanse first, then install the support, then any controlled recovery.
             if (effects.CleanseSelf)
             {
-                ClearCategory(caster, Debuffs);
-                ClearCondition(caster);
+                ClearDebuff(caster);
                 LastMessage += " " + caster.Name + " was cleansed.";
             }
             if (skill.Kind == SkillKind.Shield || skill.Status != StatusKind.None) InstallSupport(caster, target, skill);
@@ -89,8 +83,7 @@ namespace Aevareth.Adventure
             }
         }
 
-        /// <returns>True when the shield absorbed the whole cast, which blocks any debuff or condition it carries.</returns>
-        private bool ResolveEffectHits(Fighter caster, Fighter target, BattleSkill skill, SkillEffects effects, bool player)
+        private void ResolveEffectHits(Fighter caster, Fighter target, BattleSkill skill, SkillEffects effects, bool player)
         {
             float chance = Math.Min(.75f, CriticalChanceAgainst(caster, target) + effects.CriticalBonusPoints / 100f);
             bool critical = chance > 0f && _random.NextDouble() < chance;
@@ -98,7 +91,7 @@ namespace Aevareth.Adventure
             long power = EffectPower(target, skill, out bool combo, out int charges);
             if (charges > 0)
             {
-                target.StatusTurns[(int)StatusKind.Poison] = target.StatusHits[(int)StatusKind.Poison] = 0;
+                ClearDebuff(target);
             }
             int hits = skill.HitCount, landed = 0, damage = 0, absorbed = 0, reflected = 0;
             for (int hit = 0; hit < hits && target.Hp > 0 && caster.Hp > 0; hit++)
@@ -123,17 +116,7 @@ namespace Aevareth.Adventure
                 ConsumeHitDurations(caster, target, absorbed);
                 if (effects.Applies != ElementalCondition.Mark) ConsumeMark(target);
                 if (combo && effects.ConsumesCondition && target.Condition == effects.Exploits) ClearCondition(target);
-                if (effects.Applies != ElementalCondition.None && target.Hp > 0)
-                {
-                    if (Blocked(damage, absorbed))
-                    {
-                        if (player) LastPlayerDebuffBlocked = true;
-                        else LastEnemyDebuffBlocked = true;
-                        LastMessage += " The shield blocked the " + ConditionWord(effects.Applies) + " condition.";
-                    }
-                    else if (skill.Kind != SkillKind.Debuff || SupportApplicationSucceeds(caster, target, skill))
-                        ApplyCondition(target, effects.Applies, effects.ConditionTurns, effects.ConditionHits);
-                }
+                ApplyAttackStatus(caster, target, skill, damage, absorbed, player);
             }
             int steal = effects.LifestealPercent + (skill.Behavior == SkillBehavior.Drain ? 20 : 0);
             int healing = ApplyHitPassive(caster, damage) + (steal > 0 && caster.Hp > 0 ? Heal(caster, (int)((long)damage * steal / 100L)) : 0);
@@ -157,7 +140,6 @@ namespace Aevareth.Adventure
             if (disrupted > 0) LastMessage += " A skill use was disrupted.";
             int effectiveness = caster.Rules.Effectiveness(skill.Element, target.Element);
             LastMessage += effectiveness > 100 ? " Super effective!" : effectiveness < 100 ? " Resisted." : " Normal effectiveness.";
-            return Blocked(damage, absorbed);
         }
 
         // Share the non-mutating power calculation with previews and opponent planning.
@@ -178,11 +160,14 @@ namespace Aevareth.Adventure
             return (long)Math.Max(0, skill.PowerPercent) * (100 + Math.Min(SkillEffects.MaxBonusPercent, bonus)) / 100L;
         }
 
-        /// <summary>A condition is a debuff: it replaces the target's current effect of any kind; re-applying refreshes, never stacks.</summary>
-        private void ApplyCondition(Fighter target, ElementalCondition condition, int turns, int hits = 0)
+        /// <summary>Elemental conditions occupy the target's Debuff slot.</summary>
+        private void ApplyCondition(Fighter target, BattleSkill skill)
         {
+            var condition = skill.Effects.Applies;
+            int turns = skill.Effects.ConditionTurns, hits = skill.Effects.ConditionHits;
             if (condition == ElementalCondition.None || turns <= 0) return;
-            ClearEffects(target);
+            ClearDebuff(target);
+            target.DebuffSkillId = skill.Id;
             target.Condition = condition;
             target.ConditionTurns = Math.Min(SkillEffects.MaxConditionTurns, turns);
             target.ConditionHits = hits;
@@ -199,6 +184,7 @@ namespace Aevareth.Adventure
 
         private static void ClearCondition(Fighter fighter)
         {
+            if (fighter.Condition != ElementalCondition.None) fighter.DebuffSkillId = null;
             fighter.Condition = ElementalCondition.None;
             fighter.ConditionTurns = 0;
             fighter.ConditionHits = 0;

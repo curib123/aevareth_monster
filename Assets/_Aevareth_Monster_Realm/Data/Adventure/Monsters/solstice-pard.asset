@@ -21,14 +21,13 @@ MonoBehaviour:
   SkillProgression:
   - fire-cinder-brand
   - electric-tidecall-arc
-  - fire-kiln-heart
   - fire-flarecaster-salvo
-  - fire-smoke-screen-hex
-  - fire-ember-mantle
   - fire-cinderstorm-nova
+  - fire-ember-mantle
+  - fire-molten-fault
   - fire-pyreclaw-swipe
   - air-skyfang-blitz
-  SkillUnlockLevels: 01000000050000000a0000000f0000002300000032000000460000005500000064000000
+  SkillUnlockLevels: 01000000050000000f0000002300000032000000460000005500000064000000
   Front: {fileID: 0}
   Back: {fileID: 0}
   EvolutionFront: []

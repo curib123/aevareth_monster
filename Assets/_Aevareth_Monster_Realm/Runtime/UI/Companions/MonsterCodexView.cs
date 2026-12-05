@@ -95,6 +95,7 @@ namespace Aevareth.UI
         [SerializeField] private Sprite _unknownHeroBackground;
         [SerializeField] private Image[] _monsterFormArt=Array.Empty<Image>();
         [SerializeField] private Text _monsterSkillNotice, _monsterElementMatchups;
+        private SkillStatIcon _noticePassiveEffect, _noticeConditionEffect;
         private WorldSession _monsterSession;
         private string _monsterStarter,_pendingMonsterSkill;
         private int _monsterTab;
@@ -658,6 +659,8 @@ namespace Aevareth.UI
                 DetailAuthoredText(_equippedLabel,rowWidth,ref top);
                 DetailAuthoredText(_monsterSkillItemCount,rowWidth,ref top);
                 DetailAuthoredText(_monsterSkillNotice,rowWidth,ref top);
+                DetailStatEffect(_noticePassiveEffect, rowWidth, ref top);
+                DetailStatEffect(_noticeConditionEffect, rowWidth, ref top);
                 if(_entry.Owned&&_equippedRoot!=null)
                 {
                     int columns=rowWidth>=760?2:1;float cardWidth=(rowWidth-12*(columns-1))/columns;
@@ -717,6 +720,13 @@ namespace Aevareth.UI
             PlaceTop(_detailBody.rectTransform,width*.5f,top+inset,textWidth,textHeight);
             top+=textHeight+inset*2f+12f;
         }
+        private static void DetailStatEffect(SkillStatIcon effect, float width, ref float top)
+        {
+            if (effect == null || !effect.gameObject.activeSelf) return;
+            PlaceTop((RectTransform)effect.transform, width * .5f, top, width, 36);
+            top += 42;
+        }
+
         private static void DetailAuthoredText(Text text,float width,ref float top)
         {
             if(text==null||!text.gameObject.activeSelf)return;

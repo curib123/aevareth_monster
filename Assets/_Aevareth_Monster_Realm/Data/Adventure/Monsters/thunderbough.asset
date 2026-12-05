@@ -26,13 +26,12 @@ MonoBehaviour:
   SkillProgression:
   - electric-tidecall-arc
   - electric-chainspark-lash
-  - electric-static-interference
   - ice-rimeshard-volley
   - electric-stormveil-surge
   - electric-faraday-lattice
   - dark-nightclaw-triple
   - electric-lightning-strike
-  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000f000000280000003c0000005000000064000000
   Front: {fileID: 21300000, guid: beb96dfd16d02fb4491124320220bec1, type: 3}
   Back: {fileID: 21300000, guid: beb96dfd16d02fb4491124320220bec1, type: 3}
   EvolutionFront:

@@ -21,13 +21,12 @@ MonoBehaviour:
   SkillProgression:
   - mythic-weft-shuttle
   - water-pressure-needle
-  - mythic-loosened-legend
   - mythic-foldstep-press
   - mythic-selvedge-shelter
   - dark-eclipse-shroud
   - mythic-fable-accordion
   - mythic-lastfold-descent
-  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000f000000280000003c0000005000000064000000
   Front: {fileID: 0}
   Back: {fileID: 0}
   EvolutionFront: []

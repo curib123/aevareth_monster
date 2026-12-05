@@ -34,9 +34,7 @@ namespace Aevareth.Editor
             Save(deck.gameObject);
             Save(deck.rectTransform);
             stage.AuthorCommandLayout();
-            foreach (string name in new[]
-                     { "Battle Skill Panel", "PlayerBattleStatus", "EnemyBattleStatus", "PlayerConditionIndicator", "EnemyConditionIndicator" })
-                Save(content.Find(name));
+            Save(content.Find("Battle Skill Panel"));
 
             foreach (string action in new[] { "BattleItemsButton", "BattleSwitchButton", "BattleRetreatButton" })
             {

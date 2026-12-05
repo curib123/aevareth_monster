@@ -21,7 +21,6 @@ MonoBehaviour:
   SkillProgression:
   - dark-gloomshard-spread
   - dark-eclipse-shroud
-  - dark-hollow-curse
   - psychic-mindwave-ripple
   - dark-umbral-veil
   - dark-abyssal-orb
@@ -30,7 +29,7 @@ MonoBehaviour:
   - dark-nightclaw-triple
   - dragonic-crown-vise
   - dark-moonclaw-rend
-  SkillUnlockLevels: 01000000050000000a0000000f0000001e0000002d00000037000000410000004b0000005a00000064000000
+  SkillUnlockLevels: 01000000050000000f0000001e0000002d00000037000000410000004b0000005a00000064000000
   Front: {fileID: 0}
   Back: {fileID: 0}
   EvolutionFront: []

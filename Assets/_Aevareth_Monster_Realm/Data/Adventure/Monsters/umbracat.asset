@@ -26,14 +26,14 @@ MonoBehaviour:
   SkillProgression:
   - dark-gloomshard-spread
   - dark-eclipse-shroud
-  - electric-capacitor-hum
+  - electric-tidecall-arc
   - grass-seed-lance
-  - dark-nightfall-pact
+  - dark-wraithstep-slash
   - dark-hexfang-bite
   - dark-nightclaw-triple
-  - dark-wraithstep-slash
+  - dark-abyssal-orb
   - dark-moonclaw-rend
-  - dark-hollow-curse
+  - dark-gravewake-phantom
   SkillUnlockLevels: 01000000050000000a0000000f000000230000002d0000003c0000004b0000005500000064000000
   Front: {fileID: 21300000, guid: 6f3f3277cbc5f3241b15b6411857267f, type: 3}
   Back: {fileID: 21300000, guid: 6f3f3277cbc5f3241b15b6411857267f, type: 3}
