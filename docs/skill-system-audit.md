@@ -13,6 +13,12 @@ Using the setup first dealt more damage in 717 scenarios, tied in 15 and dealt l
 The combo triggered in 1,026. Those figures measure two turns at matched stats and readiness.
 Win rate, long-run charge use and human decisions need separate evidence.
 
+The native inventory also resolved all 818 published WAV bindings, including Shield cues.
+The source files contain 485.43 seconds of mono 48 kHz PCM16 audio. Across 23,300,484
+samples, the peak was -3.20 dBFS, no clips were silent and no samples clipped. The
+file-level receipt is `Logs/BetaContinuation-20261203/audit-current-skill-inventory-1205/wav-audit.json`.
+Mixer playback and audible timing use separate native checks.
+
 The reproducible source receipts are in
 `Logs/BetaContinuation-20261203/audit-live-skill-study-1205/`.
 [Run the combat study](../tools/tests/gameplay-domain/README.md#skill-catalog-measurements)
