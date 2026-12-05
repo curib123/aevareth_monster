@@ -150,30 +150,34 @@ namespace Aevareth.Tests.EditMode
             try
             {
                 var view = scene.GetRootGameObjects().SelectMany(item => item.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
-                var divine = map.Nodes.Single(node => !node.IsRetired &&
-                    (node.Id == "gameplay-divine-001" || node.Id == "postgame-divine-001"));
-                Assert.That(divine.Trigger, Is.EqualTo(NodeTrigger.Wild), id);
-                Assert.That(divine.RequiresCapture, Is.True, id);
+                var sites = map.Nodes.Where(node => !node.IsRetired &&
+                    (node.Id == "gameplay-divine-001" || node.Id == "postgame-divine-001")).ToArray();
+                Assert.That(sites, Is.Not.Empty, id);
                 var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
-                var matchingPoints = points.Where(point => point.Matches(id, divine.Id)).ToArray();
-                Assert.That(matchingPoints, Has.Length.EqualTo(1), id);
-                var site = matchingPoints[0];
-                Assert.That(view.SupportsLocation(id, divine.Id), Is.True, id);
-                Assert.That(site.RequiresTap, Is.False, id + " Divine discovery starts on contact.");
-                var trigger = site.GetComponent<BoxCollider2D>();
-                Assert.That(trigger.enabled && trigger.isTrigger, Is.True, id);
-                var fields = new SerializedObject(site);
-                Assert.That(fields.FindProperty("_onlyWhenAvailable").boolValue, Is.True, id + " respects its saved gate.");
-                var artwork = fields.FindProperty("_tapArtwork").objectReferenceValue as SpriteRenderer;
-                Assert.That(artwork != null && artwork.sprite != null && artwork.gameObject.scene == scene, Is.True, id);
-                var checkpoint = fields.FindProperty("_checkpoint").objectReferenceValue as Transform;
-                Assert.That(checkpoint, Is.Not.Null, id);
-                var ground = view.GetComponentsInChildren<BoxCollider2D>(true).Where(collider =>
-                    collider.enabled && !collider.isTrigger && collider.gameObject.activeSelf &&
-                    collider.GetComponentInParent<PlatformerMotor>() == null);
-                Assert.That(ground.Any(collider => Mathf.Abs(checkpoint.position.y - Top(collider)) < .1f &&
-                    checkpoint.position.x >= Left(collider) + .35f && checkpoint.position.x <= Right(collider) - .35f),
-                    Is.True, id + " Divine encounter has a standable checkpoint.");
+                foreach (var divine in sites)
+                {
+                    Assert.That(divine.Trigger, Is.EqualTo(NodeTrigger.Wild), id);
+                    Assert.That(divine.RequiresCapture, Is.True, id);
+                    var matchingPoints = points.Where(point => point.Matches(id, divine.Id)).ToArray();
+                    Assert.That(matchingPoints, Has.Length.EqualTo(1), id);
+                    var site = matchingPoints[0];
+                    Assert.That(view.SupportsLocation(id, divine.Id), Is.True, id);
+                    Assert.That(site.RequiresTap, Is.False, id + " Divine discovery starts on contact.");
+                    var trigger = site.GetComponent<BoxCollider2D>();
+                    Assert.That(trigger.enabled && trigger.isTrigger, Is.True, id);
+                    var fields = new SerializedObject(site);
+                    Assert.That(fields.FindProperty("_onlyWhenAvailable").boolValue, Is.True, id + " respects its saved gate.");
+                    var artwork = fields.FindProperty("_tapArtwork").objectReferenceValue as SpriteRenderer;
+                    Assert.That(artwork != null && artwork.sprite != null && artwork.gameObject.scene == scene, Is.True, id);
+                    var checkpoint = fields.FindProperty("_checkpoint").objectReferenceValue as Transform;
+                    Assert.That(checkpoint, Is.Not.Null, id);
+                    var ground = view.GetComponentsInChildren<BoxCollider2D>(true).Where(collider =>
+                        collider.enabled && !collider.isTrigger && collider.gameObject.activeSelf &&
+                        collider.GetComponentInParent<PlatformerMotor>() == null);
+                    Assert.That(ground.Any(collider => Mathf.Abs(checkpoint.position.y - Top(collider)) < .1f &&
+                        checkpoint.position.x >= Left(collider) + .35f && checkpoint.position.x <= Right(collider) - .35f),
+                        Is.True, id + " Divine encounter has a standable checkpoint.");
+                }
                 Assert.That(points.Any(point => point.Matches(id, secret.Id)), Is.False,
                     id + " retains the former refuge terrain without a second capture trigger.");
             }

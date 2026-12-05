@@ -33,11 +33,11 @@ namespace Aevareth.Tests.EditMode
             _monster = ScriptableObject.CreateInstance<MonsterDefinition>();
             _monster.Id = _monster.DisplayName = "leafkit"; _monster.MaxHp = 60; _monster.Attack = 12;
             var moves = BattleSkills.All.ToList();
-            BattleSkill buff = moves.First(skill => skill.Kind == SkillKind.Buff);
-            if (moves.IndexOf(buff) >= SkillLearning.MaximumAutomaticSkills)
+            BattleSkill guard = BattleSkills.Find("grass-thornspire-barrage");
+            if (moves.IndexOf(guard) >= SkillLearning.MaximumAutomaticSkills)
             {
-                moves.Remove(buff);
-                moves.Insert(SkillLearning.MaximumAutomaticSkills - 1, buff);
+                moves.Remove(guard);
+                moves.Insert(SkillLearning.MaximumAutomaticSkills - 1, guard);
             }
             _monster.SkillProgression = moves.Select(skill => skill.Id).ToArray();
             _canvas = new GameObject("Training Library Test Canvas", typeof(RectTransform), typeof(Canvas));
@@ -49,7 +49,10 @@ namespace Aevareth.Tests.EditMode
         }
         [TearDown] public void TearDown()
         {
-            _view.Close(); Object.DestroyImmediate(_canvas); Object.DestroyImmediate(_monster);
+            _view?.Close();
+            Object.DestroyImmediate(_canvas);
+            Object.DestroyImmediate(_monster);
+            if (!Directory.Exists(_directory)) return;
             if (Directory.Exists(_path)) Directory.Delete(_path);
             foreach (string file in Directory.GetFiles(_directory)) File.Delete(file);
             Directory.Delete(_directory);
@@ -189,9 +192,13 @@ namespace Aevareth.Tests.EditMode
             Assert.That(card.GetComponent<SkillCardPanel>().Icon.sprite, Is.SameAs(catalog.Find(BattleSkills.All[0].Id).Artwork));
             var artwork=card.GetComponent<SkillCardPanel>().Icon;Assert.That(artwork.isActiveAndEnabled&&artwork.preserveAspect,Is.True);
             foreach(var label in card.GetComponentsInChildren<Text>())if(!string.IsNullOrEmpty(label.text))Assert.That(label.resizeTextMinSize,Is.GreaterThanOrEqualTo(22),label.name);
-            BattleSkill buff = SkillLearning.Progression(_monster).First(skill => skill.Kind == SkillKind.Buff && skill.Status == StatusKind.Guard);
-            Assert.That(Button("TrainSkill_" + buff.Id).GetComponentsInChildren<Text>().Single(t=>t.name=="Skill Effect").text,
-                Does.Contain(buff.DurationHits + " hits received by the affected monster"));
+            BattleSkill guard = SkillLearning.Progression(_monster).Single(skill => skill.Id == "grass-thornspire-barrage");
+            var guardBadge = Button("TrainSkill_" + guard.Id).GetComponentInChildren<SkillStatIcon>();
+            Assert.That(guardBadge, Is.Not.Null);
+            string guardDetail = guardBadge.GetComponentInChildren<Text>().text;
+            Assert.That(guardDetail, Does.Contain("+" + guard.SupportDefencePercent + "%"));
+            Assert.That(guardDetail, Does.Contain(guard.ApplicationChancePercent + "%"));
+            Assert.That(guardDetail, Does.Contain(guard.DurationHits + " hits"));
             BattleSkill aegis = SkillLearning.Progression(_monster).Single(skill => skill.Id == "grass-root-aegis");
             Assert.That(Button("TrainSkill_" + aegis.Id).GetComponentsInChildren<Text>().Single(t => t.name == "Skill Effect").text,
                 Does.Contain(aegis.DurationHits + " absorbed hits"));

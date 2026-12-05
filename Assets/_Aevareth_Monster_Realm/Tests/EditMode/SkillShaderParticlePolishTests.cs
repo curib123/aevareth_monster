@@ -48,15 +48,27 @@ namespace Aevareth.Tests.EditMode
 
         // ------------------------------------------------------------------ preservation and bindings
 
-        [Test] public void RetainedCastTracksKeepTheirOriginalSpriteIdsAndFrameOrder()
+        [Test] public void OriginalAttackFramesAndRevisedRootAegisArtworkStayBound()
         {
             var baseline = SkillPrefabFingerprint.LoadBaseline();
             Assert.That(baseline, Is.Not.Null);
             foreach (string id in SkillShaderParticlePolishAuthoring.SkillIds)
             {
+                var score = Prefab(id).AuthoredSequence;
+                if (id == RootAegisAuthoring.Id)
+                {
+                    var sprite = SkillArtworkView.Resolve(BattleSkills.Find(id));
+                    Assert.That(sprite, Is.Not.Null);
+                    Assert.That(score.Sprites, Is.Not.Empty);
+                    foreach (var track in score.Sprites)
+                    {
+                        Assert.That(track.Frames, Is.Not.Empty);
+                        Assert.That(track.Frames.All(frame => frame == sprite), Is.True, track.Image.name);
+                    }
+                    continue;
+                }
                 var original = baseline.Skills.Single(s => s.Id == id);
-                Assert.That(SkillPrefabFingerprint.ReleaseFrames(Prefab(id).AuthoredSequence),
-                    Is.EqualTo(original.ReleaseFrameHash), id);
+                Assert.That(SkillPrefabFingerprint.ReleaseFrames(score), Is.EqualTo(original.ReleaseFrameHash), id);
             }
         }
 

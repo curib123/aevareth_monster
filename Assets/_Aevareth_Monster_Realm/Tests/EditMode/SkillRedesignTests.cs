@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -153,11 +153,20 @@ namespace Aevareth.Tests.EditMode
             try
             {
                 enemy.Id = "defender"; enemy.MaxHp = 10000; enemy.Defence = 100; enemy.Attack = 1;
-                var skill = BattleSkills.Find("terra-silt-burden");
+                var skill = BattleSkills.Find("metal-anneal-crack");
+                Assert.That(skill.DealsDamage && skill.AppliesDebuff, Is.True);
                 _monster.SkillProgression[4] = skill.Id;
-                var sunder = new BattleState(_monster, enemy, false, 1, _monster.SkillUnlockLevels[4], 1, null,
-                    new MonsterStats(1000, 32, 0, 0), new[] { skill });
-                Assert.That(sunder.TryUseSkill(0), Is.True);
+                _monster.SkillUnlockLevels[4] = skill.UnlockLevel;
+                BattleState Cast(int seed)
+                {
+                    var battle = new BattleState(_monster, enemy, false, seed, skill.UnlockLevel, 1, null,
+                        new MonsterStats(1000, 32, 0, 0), new[] { skill });
+                    Assert.That(battle.TryUseSkill(0), Is.True);
+                    Assert.That(battle.LastPlayerDamage, Is.GreaterThan(0));
+                    return battle;
+                }
+                var sunder = Enumerable.Range(1, 32).Select(Cast)
+                    .First(battle => battle.GetStatusHits(true, StatusKind.Sunder) > 0);
                 Assert.That(sunder.EnemyDefence, Is.EqualTo(80));
                 Assert.That(sunder.GetStatusHits(true, StatusKind.Sunder), Is.GreaterThan(0));
                 for (int i = 0; i < skill.DurationHits; i++) sunder.Attack(false);

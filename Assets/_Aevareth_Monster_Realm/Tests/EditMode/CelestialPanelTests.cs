@@ -139,7 +139,15 @@ namespace Aevareth.Tests.EditMode
             Text state = card.GetComponentsInChildren<Text>().Single(t => t.text.StartsWith("LOCKED"));
             Assert.That(state.text, Is.EqualTo("LOCKED\nLEVEL " + level));
             Assert.That(state.rectTransform.rect.height, Is.GreaterThanOrEqualTo(48));
-            Assert.That(state.rectTransform.rect.width, Is.GreaterThanOrEqualTo(680));
+            Assert.That(state.rectTransform.rect.width, Is.GreaterThanOrEqualTo(state.preferredWidth));
+            var labels = card.GetComponentsInChildren<Text>();
+            var uses = labels.Single(t => t.name == "Skill Uses");
+            var effect = labels.Single(t => t.name == "Skill Effect");
+            var badge = card.GetComponentInChildren<SkillStatIcon>();
+            Assert.That(badge, Is.Not.Null);
+            Assert.That(state.rectTransform.anchorMax.x, Is.LessThan(uses.rectTransform.anchorMin.x));
+            Assert.That(state.rectTransform.anchorMax.y, Is.LessThanOrEqualTo(effect.rectTransform.anchorMin.y));
+            Assert.That(((RectTransform)badge.transform).anchorMax.y, Is.LessThanOrEqualTo(state.rectTransform.anchorMin.y));
         }
 
         private MonsterCardPanel MonsterCard() => InstantiateCard<MonsterCardPanel>("AevarethCelestialMonsterCard");

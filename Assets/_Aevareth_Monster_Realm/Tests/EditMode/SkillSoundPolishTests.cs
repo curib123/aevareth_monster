@@ -4,6 +4,7 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Text;
 using Aevareth.Editor;
+using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
 
@@ -34,6 +35,13 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(clip.samples, Is.EqualTo(frames), path);
                 if (path == AbyssalOrbAuthoring.AudioRoot + "recovery.wav")
                     Assert.That(frames, Is.EqualTo((int)Math.Round(48000 * AbyssalOrbAuthoring.Duration * (1 - AbyssalOrbAuthoring.Recovery))), path);
+                else if (path.EndsWith("/wood-bark-palisade-recovery.wav", StringComparison.Ordinal))
+                {
+                    var owner = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(
+                        SkillPresentationPolishAuthoring.PrefabPath("wood-bark-palisade"));
+                    Assert.That(owner.RecoveryCue, Is.SameAs(clip), path);
+                    Assert.That(frames, Is.EqualTo((int)Math.Round(48000 * owner.Duration * (1 - owner.RecoveryTime))), path);
+                }
                 else if (path.Contains("-impact-hit-") || path.Contains("-block-hit-"))
                     Assert.That(frames, Is.InRange(3360, 48000), path);
                 else Assert.That(frames, Is.InRange(9600, 48000 * 3), path);

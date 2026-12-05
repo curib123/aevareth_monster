@@ -120,12 +120,18 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Invoke(_world,"TryResupplyPrisms",_catalog,"prism-water","supply"),Is.EqualTo(true));
             Assert.That(_world.Progress.Inventory.Where(p=>p.Key.StartsWith("prism-",StringComparison.Ordinal)).Sum(p=>p.Value),Is.EqualTo(before));
         }
-        [Test] public void LargeAllocationsApplyTheirFixedGainsWithoutChangingPointRecords()
+        [Test] public void LargeAllocationsIncludeTheCappedDefenceSpecializationWithoutChangingPointRecords()
         {
-            var baseStats=MonsterStats.For(_hero,100);var allocation=new StatAllocation{Offence=119,Defence=119};
-            var trained=MonsterStats.For(_hero,100,allocation);
-            Assert.That(trained.Offence,Is.EqualTo(baseStats.Offence+119));Assert.That(trained.Defence,Is.EqualTo(baseStats.Defence+119));
-            Assert.That(allocation.Offence,Is.EqualTo(119));Assert.That(allocation.Defence,Is.EqualTo(119));
+            const int spent = 119;
+            var baseStats = MonsterStats.For(_hero, 100);
+            var allocation = new StatAllocation { Offence = spent, Defence = spent };
+            var trained = MonsterStats.For(_hero, 100, allocation);
+            var balance = GameBalance.Current;
+            int cappedBonus = balance.DefenceSpecializationPoints * balance.DefenceSpecializationBonus;
+            Assert.That(spent, Is.GreaterThanOrEqualTo(balance.DefenceSpecializationStart + balance.DefenceSpecializationPoints));
+            Assert.That(trained.Offence, Is.EqualTo(baseStats.Offence + spent));
+            Assert.That(trained.Defence, Is.EqualTo(baseStats.Defence + spent + cappedBonus));
+            Assert.That((allocation.Offence, allocation.Defence), Is.EqualTo((spent, spent)));
         }
         [Test] public void SaveFailureLeavesNonItemTurnAndUsesUntouched()
         {

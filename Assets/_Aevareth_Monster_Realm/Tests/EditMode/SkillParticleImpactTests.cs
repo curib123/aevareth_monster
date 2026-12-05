@@ -25,7 +25,13 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(AssetDatabase.GetAssetPath(score.ImpactGraph.Effect.visualEffectAsset), Is.EqualTo(SkillImpactGraphAuthoring.GraphPath));
             }
             var skill = BattleSkills.Find(id);
-            bool self = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield;
+            bool shield = skill.Kind == SkillKind.Shield;
+            bool grounded = id is "wood-heartwood-cadence" or "glass-clearvault-ward" or "electric-thunderhead-verdict"
+                or "air-hurricane-eye" or "air-spirewind-tornado" or "fire-molten-fault" or "water-breakwater-tsunami"
+                or "ice-iceberg-rise" or "ice-whitecrag-avalanche" or "ice-needlestorm-rain" or "mythic-meteor-crown"
+                or "water-undertow-collapse";
+            var anchor = grounded ? SkillAuthoredSequence.Anchor.TargetGround :
+                shield ? SkillAuthoredSequence.Anchor.Caster : SkillAuthoredSequence.Anchor.Target;
             Assert.That(score.ImpactParticles.Length, Is.GreaterThanOrEqualTo(4));
             Assert.That(score.ImpactParticles.Any(t => t.Essential), Is.True, "Quiet contact remains readable with reduced motion.");
             Assert.That(score.ImpactParticles.Any(t => t.Bright), Is.True);
@@ -39,8 +45,9 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(track.System, Is.Not.Null);
                 Assert.That(track.Impact, Is.True);
                 Assert.That(track.Suppressed, Is.False);
-                Assert.That(track.AboveCaster, Is.EqualTo(self));
-                Assert.That(track.Anchor, Is.EqualTo(self ? SkillAuthoredSequence.Anchor.Caster : SkillAuthoredSequence.Anchor.Target));
+                Assert.That(track.AboveCaster, Is.False, id);
+                Assert.That(track.Anchor, Is.EqualTo(anchor), id);
+                if (shield) Assert.That(track.Offset.y, Is.EqualTo(-35f), id);
                 Assert.That(track.Start, Is.EqualTo(owner.ContactTime).Within(.0001f));
                 Assert.That(track.End, Is.GreaterThan(track.Start).And.LessThanOrEqualTo(1));
                 Assert.That(track.System.main.playOnAwake, Is.False);

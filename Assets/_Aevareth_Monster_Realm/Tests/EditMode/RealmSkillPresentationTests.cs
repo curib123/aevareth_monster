@@ -51,7 +51,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(icon.raycastTarget,Is.False,location+" / "+card.name);
         }
 
-        [Test] public void SkillRoleIconTracksEveryRoleAndClearsForEmptyCards()
+        [Test] public void SkillRoleIconTracksEveryPublishedRoleAndClearsForEmptyCards()
         {
             var go=new GameObject("Role skill",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image),typeof(Button));
             try
@@ -59,9 +59,11 @@ namespace Aevareth.Tests.EditMode
                 var panel=SkillCardPanel.Attach(go.GetComponent<Button>());
                 var icon=go.GetComponentInChildren<SkillRoleIcon>(true);
                 Assert.That(icon,Is.Not.Null);
-                foreach(SkillRole role in System.Enum.GetValues(typeof(SkillRole)))
+                var playableRoles = new[] { SkillRole.Direct, SkillRole.Ranged, SkillRole.Shield };
+                Assert.That(BattleSkills.All.Select(skill => skill.Role).Distinct(), Is.EquivalentTo(playableRoles));
+                foreach (SkillRole role in playableRoles)
                 {
-                    var skill=BattleSkills.All.First(s=>s.Role==role);
+                    var skill = BattleSkills.All.First(candidate => candidate.Role == role);
                     panel.Show(skill,null,1,"Ready",false,true);
                     Assert.That(icon.gameObject.activeSelf,Is.True,role.ToString());
                     Assert.That(icon.Role,Is.EqualTo(role));

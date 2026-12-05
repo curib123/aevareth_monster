@@ -26,7 +26,7 @@ namespace Aevareth.Tests.EditMode
         {
             Assert.That(BattleSkills.All.Select(skill => skill.Id),
                 Is.EqualTo(HandAuthored.Concat(BattleSkillPipeline.Promoted)));
-            Assert.That(BattleSkills.All, Has.Count.EqualTo(157));
+            Assert.That(BattleSkills.All, Has.Count.EqualTo(125));
             Assert.That(BattleSkills.All.All(skill => skill.EnergyCost == 0 && skill.MaxUses > 0), Is.True);
             foreach (MapElement element in Elements.All)
             {
@@ -41,11 +41,8 @@ namespace Aevareth.Tests.EditMode
         public void EveryActiveSkillHasASavedPrefabAndRegisteredRune()
         {
             var prefabs = Directory.GetFiles(Root + "Prefabs/Skills", "*.prefab")
-                .Select(Path.GetFileNameWithoutExtension)
-                .Where(id => id != "ElectricPassiveIndicator" && id != "MonsterEnergyVfx");
-            var candidates = PipelineSkillProduction.LoadSpecs().Where(spec => !BattleSkillPipeline.IsPromoted(spec.productionId) && File.Exists(spec.prefab))
-                .Select(spec => spec.productionId);
-            Assert.That(prefabs, Is.EquivalentTo(HandAuthored.Concat(BattleSkillPipeline.Promoted).Concat(candidates)));
+                .Select(Path.GetFileNameWithoutExtension).Where(BattleSkills.IsAvailable);
+            Assert.That(prefabs, Is.EquivalentTo(HandAuthored.Concat(BattleSkillPipeline.Promoted)));
 
             var presentation = LoadPresentationCatalog();
             Assert.That(presentation.Count, Is.EqualTo(BattleSkills.All.Count));

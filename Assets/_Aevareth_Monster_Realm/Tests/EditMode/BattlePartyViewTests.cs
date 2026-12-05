@@ -72,8 +72,12 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(track.sprite,Is.SameAs(expectedTrack));
                 Assert.That(track.type,Is.EqualTo(Image.Type.Sliced));
                 var portrait=(Image)slot.FindPropertyRelative("Portrait").objectReferenceValue;
-                Assert.That(portrait.rectTransform.anchorMax.x-portrait.rectTransform.anchorMin.x,Is.GreaterThan(.9f),"The monster art must occupy the card width.");
                 var element=(Image)slot.FindPropertyRelative("Element").objectReferenceValue;
+                var portraitArea = portrait.rectTransform;
+                Assert.That(portraitArea.anchorMax.x - portraitArea.anchorMin.x, Is.EqualTo(.22f).Within(.001f),
+                    "The authored picker reserves a left column for monster art.");
+                Assert.That(portraitArea.anchorMax.x, Is.LessThan(element.rectTransform.anchorMin.x),
+                    "The portrait must leave space for the separate element glyph.");
                 var glyph=element.GetComponentInChildren<MapElementGraphic>(true);
                 Assert.That(glyph,Is.Not.Null,"Each saved card must have one glyph-only element graphic.");
                 Assert.That(glyph.transform.parent,Is.SameAs(element.transform),
@@ -86,7 +90,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void StatusAurasAndShieldsAreLayeredOverBothMonsterSprites()
+        public void TheShieldOverlayIsLayeredOverBothMonsterSprites()
         {
             var screen=_scene.GetRootGameObjects()
                 .SelectMany(root=>root.GetComponentsInChildren<BattleScreen>(true)).Single();
@@ -102,7 +106,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(status.GetSiblingIndex(),Is.GreaterThan(player.transform.GetSiblingIndex()));
             Assert.That(status.GetSiblingIndex(),Is.GreaterThan(enemy.transform.GetSiblingIndex()));
             Assert.That(status.GetSiblingIndex(),Is.EqualTo(status.parent.childCount-1),
-                "Debuff/buff auras and the Root Aegis shield must remain above the fighter art.");
+                "The shield overlay draws above both fighters.");
         }
 
         [Test]

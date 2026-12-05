@@ -14,7 +14,7 @@ namespace Aevareth.Editor
         public static readonly string[] Monsters = { "leafkit", "barkskip", "bramblekin" };
         public static readonly string[][] EquippedLoadouts =
         {
-            new[] { "grass-leaf-dart", "grass-seed-lance", "grass-thornbind", "grass-grovebark-bulwark" },
+            new[] { "grass-leaf-dart", "grass-seed-lance", "grass-thornbind", "grass-thornspire-barrage" },
             new[] { "grass-leaf-dart", "grass-seed-lance", "grass-bramblequake-stomp", "grass-root-aegis" },
             new[] { "grass-leaf-dart", "grass-thornspire-barrage", "grass-rootfist-barrage", "grass-thornbind" }
         };

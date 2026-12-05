@@ -194,8 +194,11 @@ namespace Aevareth.Tests.EditMode
                     var size = new Vector2(measured.width, measured.height);
                     Assert.That(Vector2.Distance(anchor.FindPropertyRelative("Player").vector2Value,
                         BattleStageLayout.PaintingContact(measured.player_contact_from_top, size)), Is.LessThan(.001f));
-                    Assert.That(Vector2.Distance(anchor.FindPropertyRelative("Enemy").vector2Value,
-                        BattleStageLayout.PaintingContact(measured.enemy_contact_from_top, size)), Is.LessThan(.001f));
+                    const float referenceCanvasWidth = 1080f;
+                    const float authoredInset = .012f;
+                    var enemyContact = BattleStageLayout.PaintingContact(measured.enemy_contact_from_top, size) -
+                        Vector2.right * (referenceCanvasWidth * authoredInset);
+                    Assert.That(Vector2.Distance(anchor.FindPropertyRelative("Enemy").vector2Value, enemyContact), Is.LessThan(.001f));
                     Assert.That(anchor.FindPropertyRelative("PaintingContacts").boolValue, Is.True);
                 }
             }

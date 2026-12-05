@@ -362,9 +362,9 @@ namespace Aevareth.Tests.EditMode
                 var label=(Text)data.FindProperty("_monsterElementMatchups").objectReferenceValue;
                 var notice=(Text)data.FindProperty("_monsterSkillNotice").objectReferenceValue;
                 Assert.That(label,Is.Not.Null);Assert.That(notice,Is.Not.Null);
-                File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"]}");
-                var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
-                Assert.That(view.OpenDetail(new WorldSession(_path),"leafkit","leafkit",null,_=>{}),Is.True);
+                File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"mosshellet\"]}");
+                var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/mosshellet.asset");
+                Assert.That(view.OpenDetail(new WorldSession(_path),"leafkit","mosshellet",null,_=>{}),Is.True);
                 var flags=BindingFlags.Instance|BindingFlags.NonPublic;
                 var switchTab=typeof(MonsterCodexView).GetMethod("ShowMonsterTab",flags);
                 var choose=typeof(MonsterCodexView).GetMethod("ChooseMonsterSkill",flags);
@@ -376,7 +376,7 @@ namespace Aevareth.Tests.EditMode
                 var attack=progression.First(skill=>skill.PowerPercent>0&&skill.Element!=monster.Element);
                 choose.Invoke(view,new object[]{Enumerable.Range(0,progression.Count).First(i=>progression[i]==attack)});
                 Assert.That(notice.text,Does.Contain(ElementMatchupText.ForElement(attack.Element)));
-                var support=progression.First(skill=>skill.PowerPercent==0);
+                var support=progression.First(skill=>skill.Kind==SkillKind.Shield);
                 choose.Invoke(view,new object[]{Enumerable.Range(0,progression.Count).First(i=>progression[i]==support)});
                 Assert.That(notice.text,Does.Contain(support.DisplayName));
                 Assert.That(notice.text,Does.Not.Contain("Attacks strong vs"));

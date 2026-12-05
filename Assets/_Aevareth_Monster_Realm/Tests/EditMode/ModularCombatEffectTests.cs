@@ -58,7 +58,7 @@ namespace Aevareth.Tests.EditMode
 
         private BattleState Lab(BattleSkill[] player, params BattleSkill[] enemy) =>
             BattleLab.Create(Monster("hero", MapElement.Grass), Monster("foe", MapElement.Grass), 11, 20, 20, player,
-                enemy.Length > 0 ? enemy : new[] { Production("grass-grovebark-bulwark") });
+                enemy.Length > 0 ? enemy : new[] { BattleSkillPipeline.Find("grass-grovebark-bulwark") });
 
         private static int Use(BattleState battle, int slot)
         {
@@ -107,10 +107,10 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.PlayerShieldHits, Is.Zero);
         }
 
-        [Test] public void ClearvaultWardBlocksEnemySunderWithoutSpendingAnAbsorption()
+        [Test] public void ClearvaultWardBlocksSunderWhileAbsorbingTheApplyingAttack()
         {
             var ward = Production("glass-clearvault-ward");
-            var sunder = Production("glass-hairline-trace");
+            var sunder = Production("metal-anneal-crack");
             var battle = Lab(new[] { ward }, sunder);
             typeof(BattleState).GetProperty(nameof(BattleState.EnemyIntentSkill)).SetValue(battle, sunder);
 
@@ -118,8 +118,10 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.LastEnemySkill, Is.SameAs(sunder));
             Assert.That(battle.LastEnemyDebuffBlocked, Is.True);
             Assert.That(battle.GetStatusHits(false, StatusKind.Sunder), Is.Zero);
-            Assert.That(battle.PlayerShield, Is.EqualTo(battle.PlayerMaxHp * 28 / 100));
-            Assert.That(battle.PlayerShieldHits, Is.EqualTo(2));
+            Assert.That(battle.LastEnemyShieldAbsorbed, Is.Positive);
+            Assert.That(battle.LastEnemyDamage, Is.Zero);
+            Assert.That(battle.PlayerShield, Is.EqualTo(battle.PlayerMaxHp * 28 / 100 - battle.LastEnemyShieldAbsorbed));
+            Assert.That(battle.PlayerShieldHits, Is.EqualTo(1));
         }
 
         [Test] public void WaterSoakedAmplifiesElectricAndTidecallArcConsumesIt()
@@ -368,7 +370,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(mend.Category, Is.EqualTo(SkillCategory.Recovery));
             Assert.That(mend.Target, Is.EqualTo(SkillTarget.Self));
             Assert.That(mend.EffectComponents, Is.EqualTo(SkillEffectComponents.Healing));
-            var battle = Lab(new[] { mend, Production("grass-grovebark-bulwark") }, Production("grass-leaf-dart"));
+            var battle = Lab(new[] { mend, BattleSkillPipeline.Find("grass-grovebark-bulwark") }, Production("grass-leaf-dart"));
             Use(battle, 1);
             int guard = battle.GetStatusHits(false, StatusKind.Guard);
             Assert.That(guard, Is.Positive);
@@ -380,9 +382,9 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.GetSkillUses(0), Is.EqualTo(2));
         }
 
-        [Test] public void CurseHalvesThePublishedDawnpetalMend()
+        [Test] public void CurseHalvesTheRetainedDawnpetalMendInTheLab()
         {
-            var battle = Lab(new[] { Production("grass-dawnpetal-mend") }, P("Hexfang Bite"));
+            var battle = Lab(new[] { BattleSkillPipeline.Find("grass-dawnpetal-mend") }, P("Hexfang Bite"));
             Use(battle, 0);
             Assert.That(battle.PlayerCondition, Is.EqualTo(ElementalCondition.Curse));
             int missing = battle.PlayerMaxHp - battle.PlayerHp;

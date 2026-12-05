@@ -18,7 +18,7 @@ namespace Aevareth.Tests.EditMode
         [TestCase(1080f, 1920f)]
         [TestCase(1080f, 2400f)]
         [TestCase(1320f, 1760f)]
-        public void BuffDebuffShieldTextStaysBesideEachHealthPlate(float width, float height)
+        public void StatusRowsStayAbovePlayerAndBelowEnemyHealthPlates(float width, float height)
         {
             var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
             try
@@ -31,14 +31,17 @@ namespace Aevareth.Tests.EditMode
                 stage.Configure(map, map.EncounterPool[0], map.EncounterPool[0]);
                 foreach (string side in new[] { "Player", "Enemy" })
                 {
-                    var hud = (RectTransform)content.Find(side + "BattleStatus");
-                    Assert.That(hud, Is.Not.Null, side);
-                    Rect status = Bounds(content, hud);
-                    Rect plate = Bounds(content, (RectTransform)HealthPanel(content, side).transform);
-                    AssertInside(content, hud);
-                    float gap = side == "Player" ? plate.xMin - status.xMax : status.xMin - plate.xMax;
-                    Assert.That(gap, Is.InRange(0f, plate.width * .1f), side);
-                    Assert.That(status.center.y, Is.InRange(plate.yMin, plate.yMax), side);
+                    var panel = (MonsterHealthPanel)HealthPanel(content, side);
+                    Assert.That(panel.StatusIndicators, Is.Not.Null, side);
+                    var row = (RectTransform)panel.StatusIndicators.transform;
+                    Assert.That(row.parent, Is.SameAs(panel.transform), side);
+                    Rect status = Bounds(content, row);
+                    Rect plate = Bounds(content, (RectTransform)panel.transform);
+                    AssertInside(content, row);
+                    float gap = side == "Player" ? status.yMin - plate.yMax : plate.yMin - status.yMax;
+                    Assert.That(gap, Is.InRange(0f, status.height * .25f), side);
+                    Assert.That(status.xMin, Is.GreaterThanOrEqualTo(plate.xMin), side);
+                    Assert.That(status.xMax, Is.LessThanOrEqualTo(plate.xMax), side);
                 }
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }

@@ -153,11 +153,20 @@ namespace Aevareth.UI
             CommerceUi.Region(_title.rectTransform,compact?.275f:.26f,compact?.70f:.77f,.98f,compact?.96f:.98f);
             CommerceUi.Region(_role.rectTransform,compact?.34f:.315f,compact?.50f:.64f,.98f,compact?.70f:.77f);
             if(_roleIcon!=null)CommerceUi.Region(_roleIcon.rectTransform,compact?.275f:.26f,compact?.50f:.64f,compact?.33f:.305f,compact?.70f:.77f);
-            CommerceUi.Region(_effect.rectTransform,.26f,.43f,.98f,.64f);
-            CommerceUi.Region(_uses.rectTransform,compact?.275f:.26f,.30f,.98f,compact?.50f:.43f);
             bool showEffect = !compact && _passiveEffect != null && _passiveEffect.gameObject.activeSelf;
             bool showCondition = showEffect && _conditionEffect != null && _conditionEffect.gameObject.activeSelf;
-            CommerceUi.Region(_state.rectTransform,compact?.275f:.26f,compact?.10f:showEffect?.16f:0,.98f,.30f);
+            if (showEffect && _skillLocked && _state.text.IndexOf('\n') >= 0)
+            {
+                CommerceUi.Region(_effect.rectTransform, .26f, .47f, .98f, .64f);
+                CommerceUi.Region(_state.rectTransform, .26f, .16f, .70f, .47f);
+                CommerceUi.Region(_uses.rectTransform, .72f, .16f, .98f, .47f);
+            }
+            else
+            {
+                CommerceUi.Region(_effect.rectTransform, .26f, .43f, .98f, .64f);
+                CommerceUi.Region(_uses.rectTransform, compact ? .275f : .26f, .30f, .98f, compact ? .50f : .43f);
+                CommerceUi.Region(_state.rectTransform, compact ? .275f : .26f, compact ? .10f : showEffect ? .16f : 0, .98f, .30f);
+            }
             if (showEffect) CommerceUi.Region((RectTransform)_passiveEffect.transform, .26f, .02f, showCondition ? .62f : .98f, .16f);
             else if (_passiveEffect != null) _passiveEffect.gameObject.SetActive(false);
             if (showCondition) CommerceUi.Region((RectTransform)_conditionEffect.transform, .62f, .02f, .98f, .16f);

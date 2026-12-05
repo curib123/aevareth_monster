@@ -29,13 +29,15 @@ namespace Aevareth.Tests.EditMode
             Assert.Throws<ArgumentOutOfRangeException>(() => Elements.AssetKey((MapElement)19));
         }
 
-        [TestCase(MapElement.Land)]
-        [TestCase(MapElement.Dragonic)]
-        [TestCase(MapElement.Mythic)]
-        public void NativeArsenalsHoldTheirSixProductionSkills(MapElement element)
+        [TestCase(MapElement.Land, 5)]
+        [TestCase(MapElement.Dragonic, 6)]
+        [TestCase(MapElement.Mythic, 6)]
+        public void NativeArsenalsKeepTheirPublishedAttacksAndShields(MapElement element, int count)
         {
             var native = BattleSkills.NativeLearnset(element);
-            Assert.That(native, Has.Count.EqualTo(6));
+            Assert.That(native, Has.Count.EqualTo(count));
+            Assert.That(native.Select(skill => skill.Kind).Distinct(),
+                Is.EquivalentTo(new[] { SkillKind.Direct, SkillKind.Ranged, SkillKind.Shield }));
             Assert.That(native.All(skill => skill.Element == element && BattleSkillPipeline.IsPromoted(skill.Id)), Is.True);
             Assert.That(BattleSkills.ForElement(element), Is.Not.Empty);
         }

@@ -10,48 +10,39 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class ThornbindAssetTests
     {
-        [Test] public void ThornbindKeepsItsDamageAndDebuffWithOriginalBriarAssets()
+        [Test] public void ThornbindKeepsItsDamageAndGroundBriarsWithoutPersistentArtwork()
         {
             var skill=BattleSkills.Find(ThornbindAuthoring.Id);
             Assert.That(skill.PowerPercent,Is.EqualTo(75)); Assert.That(skill.Status,Is.EqualTo(StatusKind.Weaken));
             var owner=AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(ThornbindAuthoring.Prefab);
             Assert.That(owner.Duration,Is.EqualTo(2.8f)); Assert.That(owner.ContactTime*owner.Duration,Is.EqualTo(1.96f).Within(.001));
             Assert.That(owner.AuthoredSequence.Particles.Sum(p=>p.System.main.maxParticles),Is.LessThanOrEqualTo(40));
-            var status=owner.GetComponentInChildren<SkillStatusPresentation>(true);
-            Assert.That(status.Artwork.Loops.Length,Is.EqualTo(1));
-            Assert.That(status.Artwork.Loops[0].Position.y,Is.LessThan(100),"Briars attach at ankle height.");
-            Assert.That(status.Artwork.Loops[0].Frames.Length,Is.EqualTo(4));
-            Assert.That(status.Artwork.ExitStartFrame,Is.EqualTo(2));
-            Assert.That(status.Artwork.HitCue,Is.Not.Null); Assert.That(status.Artwork.ExitCue,Is.Not.Null);
+            var briars = owner.AuthoredSequence.Sprites.Single(track => track.Image.name == "Creeping ground briars");
+            Assert.That(briars.Anchor, Is.EqualTo(SkillAuthoredSequence.Anchor.TargetGround));
+            Assert.That(briars.Frames.Length, Is.EqualTo(4));
+            Assert.That(briars.Frames.All(frame => AssetDatabase.GetAssetPath(frame) == ThornbindAuthoring.Sheet), Is.True);
+            Assert.That(owner.GetComponentInChildren<SkillStatusPresentation>(true), Is.Null);
+            Assert.That(owner.GetComponentInChildren<SkillPersistentArtwork>(true), Is.Null);
             Assert.That(AssetDatabase.LoadAllAssetsAtPath(ThornbindAuthoring.Sheet).OfType<Sprite>().Count(),Is.EqualTo(16));
         }
-        [Test] public void PersistentArtStaysCompactAndJustAboveHeadAtDifferentMonsterSizes()
+        [Test] public void ThornbindCastingTracksClearAfterTheBattleContact()
         {
-            var prefab=AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(ThornbindAuthoring.Prefab);
-            var instance=Object.Instantiate(prefab.gameObject);
+            var prefab = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(ThornbindAuthoring.Prefab);
+            var instance = Object.Instantiate(prefab);
             try
             {
-                var artwork=instance.GetComponentInChildren<SkillStatusPresentation>(true).Artwork;
-                artwork.FollowMonsterHead=true;
-                foreach(float height in new[]{160f,400f,640f})
-                {
-                    float visibleTop=height*.85f;
-                    artwork.Fit(height,false,visibleTop);
-                    artwork.SetCounter(3);
-                    artwork.Sample(0f,true,true);
-                    foreach(var loop in artwork.Loops)
-                    {
-                        if(loop.Image==null || !loop.Image.enabled)continue;
-                        var rect=loop.Image.rectTransform;
-                        float gap=rect.anchoredPosition.y-rect.rect.height*.5f-visibleTop;
-                        Assert.That(gap,Is.InRange(4f,30f),
-                            "Persistent artwork must hover close above the monster, not at its feet.");
-                        Assert.That(rect.rect.width,Is.LessThanOrEqualTo(181f),
-                            "Large body-bound sheets must render as compact overhead icons.");
-                    }
-                }
+                var score = instance.AuthoredSequence;
+                var briars = score.Sprites.Single(track => track.Image.name == "Creeping ground briars");
+                score.Sample(Vector2.zero, new Vector2(240, 160), .34f, instance.Duration, instance.ReleaseTime,
+                    instance.ContactTime, false, false);
+                Assert.That(briars.Image.enabled, Is.True);
+                score.Sample(Vector2.zero, new Vector2(240, 160), 1f, instance.Duration, instance.ReleaseTime,
+                    instance.ContactTime, false, false);
+                score.ResetEffect();
+                Assert.That(score.Sprites.All(track => !track.Image.enabled), Is.True);
+                Assert.That(score.Particles.Concat(score.ImpactParticles).All(track => track.System.particleCount == 0), Is.True);
             }
-            finally { Object.DestroyImmediate(instance); }
+            finally { Object.DestroyImmediate(instance.gameObject); }
         }
     }
 }

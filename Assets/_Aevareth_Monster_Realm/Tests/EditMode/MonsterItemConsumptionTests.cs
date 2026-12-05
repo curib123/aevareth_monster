@@ -136,14 +136,14 @@ namespace Aevareth.Tests.EditMode
             Assert.That(final.Progress.GetItemCount(Berry), Is.Zero);
         }
 
-        [TestCase(true)]
-        [TestCase(false)]
-        public void RemovedCrownwakeClearsItsSlotAndKeepsCappedEvolutionReceipt(bool evolutionPending)
+        [TestCase(true, "light-prism-lance-salvo", "light-prism-lance-salvo")]
+        [TestCase(false, "light-prism-lance-salvo", "light-prism-lance-salvo")]
+        [TestCase(false, "light-dawnward-purge", null)]
+        public void RemovedCrownwakeClearsItsSlotAndKeepsCappedEvolutionReceipt(bool evolutionPending, string otherId, string expectedOtherId)
         {
             const string heroId = "divine-starroar";
             const string removed = "light-crownwake-roar";
             const string openerId = "light-sunpierce-ray";
-            const string otherId = "light-dawnward-purge";
             int cap = MonsterGrowth.MaxExperience;
             var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
                 "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/divine-starroar.asset");
@@ -167,7 +167,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.LastError, Is.Empty);
             Assert.That(session.Progress.GetMonsterStage(monster), Is.EqualTo(3));
             Assert.That(session.Progress.GetKnownSkillIds(monster), Does.Not.Contain(removed));
-            var expected = new[] { openerId, null, null, otherId };
+            var expected = new[] { openerId, null, null, expectedOtherId };
             Assert.That(session.Progress.GetEquippedSkills(monster).Select(skill => skill?.Id), Is.EqualTo(expected));
             Assert.That(session.Progress.GetSkillUses(heroId, opener), Is.EqualTo(opener.MaxUses - 2));
             Assert.That(session.GetPendingSkillUnlockSlot(heroId, removed), Is.EqualTo(WorldSession.NoPendingSkillUnlock));
