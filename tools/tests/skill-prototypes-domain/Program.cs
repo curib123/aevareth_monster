@@ -25,16 +25,25 @@ internal static class Program
         Check(prepared.Select(p => p.Skill.Element).Distinct().Count() == 6, "one preparation per missing element");
         var starterElements = new[] { MapElement.Wood, MapElement.Metal, MapElement.Glass, MapElement.Crystal, MapElement.Tech };
         var newPrototypes = catalog.Where(p => p.Record.wave == 7 || p.Record.wave is 4 or 5 && starterElements.Contains(p.Skill.Element)).ToArray();
-        var newProductionIds = newPrototypes.Select(p => BattleSkillPipeline.All.Single(skill =>
-            BattleSkillPipeline.PrototypeIdOf(skill.Id) == p.Record.id).Id).ToArray();
+        foreach (var prototype in newPrototypes)
+        {
+            string id = prototype.Record.id.Substring(SkillPrototypeCatalog.IdPrefix.Length);
+            var definition = BattleSkillPipeline.Find(id);
+            Check(definition != null && BattleSkillPipeline.PrototypeIdOf(id) == prototype.Record.id &&
+                definition.Kind == prototype.Skill.Kind, id + " retains its corresponding lab definition");
+            if (definition.IsRetiredSupport)
+                Check(!BattleSkills.IsAvailable(id) && !BattleSkillPipeline.All.Contains(definition) &&
+                    BattleSkills.IsAvailable(BattleSkills.MigrateRetiredId(id)), id + " has a playable replacement and stays out of release");
+        }
         var expansionIds = new[] { "wood-timberfall", "wood-bark-palisade", "grass-dawnpetal-mend", "metal-ferric-salvo",
             "crystal-geode-eruption", "glass-shatter-bloom", "tech-grid-shear", "water-undertow-collapse",
             "dragonic-wyrmcoil-judgment", "metal-alloy-reforge", "wood-heartwood-cadence", "glass-clearvault-ward",
             "electric-thunderhead-verdict", "air-hurricane-eye", "air-spirewind-tornado", "fire-molten-fault", "dark-gravewake-phantom",
             "water-breakwater-tsunami", "ice-iceberg-rise", "ice-whitecrag-avalanche", "ice-needlestorm-rain", "mythic-meteor-crown" };
-        Check(newProductionIds.Length == 28 && BattleSkillPipeline.All.Count == 143 &&
-            BattleSkills.All.Count(s => !newProductionIds.Contains(s.Id) && !expansionIds.Contains(s.Id)) == 107,
-            "the regular catalog and production boundary remain intact");
+        Check(newPrototypes.Length == 28 && BattleSkillPipeline.All.Count == 111 &&
+            BattleSkillPipeline.All.All(s => s.Type is SkillType.Attack or SkillType.Shield) &&
+            BattleSkillPipeline.Promoted.All(id => BattleSkills.Find(id) == BattleSkillPipeline.Find(id)),
+            "the attack and shield catalog and production boundary remain intact");
         foreach (string id in expansionIds)
         {
             var prototype = catalog.Single(move => move.Record.id == "proto-" + id);
@@ -44,8 +53,13 @@ internal static class Program
                 BattleSkills.IsAvailable(id) == BattleSkillPipeline.IsPromoted(id), id + " shares lab and release rules");
         }
         foreach (var element in starterElements)
+        {
+            var expectedKinds = Enum.GetValues<SkillKind>();
+            if (element is MapElement.Metal or MapElement.Tech)
+                expectedKinds[(int)SkillKind.Debuff] = SkillKind.Ranged;
             Check(newPrototypes.Where(p => p.Skill.Element == element).Select(p => p.Skill.Kind).OrderBy(k => k)
-                .SequenceEqual(Enum.GetValues<SkillKind>().OrderBy(k => k)), element + " has all five roles");
+                .SequenceEqual(expectedKinds.OrderBy(k => k)), element + " has its authored starter lineup");
+        }
         Check(catalog.Select(p => p.Record.animation).Distinct().Count() == catalog.Count, "all original animation designs stay distinct");
 
         foreach (var prototype in prepared)
@@ -78,10 +92,11 @@ internal static class Program
             Check(battle.PlayerHp > 0 && battle.PlayerHp <= battle.PlayerMaxHp && battle.EnemyHp > 0 && battle.EnemyHp <= battle.EnemyMaxHp,
                 "resolved HP stays bounded");
             Check(battle.CaptureSnapshot().IsValid, "lab turn produces structurally valid combat state");
-            if (promoted)
+            string playableId = BattleSkills.MigrateRetiredId(productionId);
+            if (BattleSkills.IsAvailable(playableId))
             {
                 var restored = BattleState.RestoreSnapshot(battle.CaptureSnapshot(), hero, enemy, stats);
-                Check(restored.Skills.Single().Id == productionId &&
+                Check(restored.Skills.Single().Id == playableId &&
                     restored.GetSkillUses(0) == restored.Skills[0].MaxUses,
                     "the regular fallback discards the prototype identity and its spent use");
             }
@@ -89,7 +104,7 @@ internal static class Program
                 ThrowsArgument(() => BattleState.RestoreSnapshot(battle.CaptureSnapshot(), hero, enemy, stats),
                     "a checkpoint with no playable fallback is rejected");
 
-            if (promoted) continue;
+            if (BattleSkills.IsAvailable(playableId)) continue;
             foreach (string folder in new[] { "Data/Adventure/Monsters", "Resources" })
             {
                 string directory = Path.Combine(Application.dataPath, "_Aevareth_Monster_Realm", folder);

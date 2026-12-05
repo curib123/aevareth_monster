@@ -31,8 +31,8 @@ namespace Aevareth.Tests.EditMode
             var original = _catalog.Where(p => p.Record.wave < 4).ToArray();
             Assert.That(original, Has.Length.EqualTo(94));
             var byKind = original.GroupBy(p => p.Skill.Kind).ToDictionary(g => g.Key, g => g.Count());
-            Assert.That(byKind[SkillKind.Ranged], Is.EqualTo(36)); Assert.That(byKind[SkillKind.Direct], Is.EqualTo(25));
-            Assert.That(byKind[SkillKind.Buff], Is.EqualTo(10)); Assert.That(byKind[SkillKind.Debuff], Is.EqualTo(11));
+            Assert.That(byKind[SkillKind.Ranged], Is.EqualTo(38)); Assert.That(byKind[SkillKind.Direct], Is.EqualTo(25));
+            Assert.That(byKind[SkillKind.Buff], Is.EqualTo(10)); Assert.That(byKind[SkillKind.Debuff], Is.EqualTo(9));
             Assert.That(byKind[SkillKind.Shield], Is.EqualTo(12));
             var expectedByElement = new Dictionary<string, int>
             {
@@ -52,9 +52,15 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(prototype.Skill.Description, Is.Not.Empty);
                 Assert.That(prototype.Record.sfx, Does.Contain("Five original phases"));
                 if (prototype.Skill.Kind == SkillKind.Direct) StringAssert.Contains("returns and restores position", prototype.Record.animation);
-                if (prototype.Skill.Kind == SkillKind.Ranged)
-                    Assert.That(prototype.Record.animation.Contains("stays at its anchor") ||
-                        prototype.Record.animation.Contains("stays at its battle anchor"), Is.True, prototype.Skill.Id);
+                if (prototype.Skill.Kind != SkillKind.Ranged) continue;
+                string anchorDescription = prototype.Skill.Id switch
+                {
+                    "proto-water-waterlogged-drag" or "proto-psychic-thought-siphon" => "target stays independently positioned",
+                    "proto-metal-anneal-crack" or "proto-tech-offset-scan" => "anchored",
+                    _ when prototype.Record.animation.Contains("stays at its battle anchor") => "stays at its battle anchor",
+                    _ => "stays at its anchor"
+                };
+                StringAssert.Contains(anchorDescription, prototype.Record.animation, prototype.Skill.Id);
             }
         }
 
@@ -83,13 +89,15 @@ namespace Aevareth.Tests.EditMode
             Assert.That(tested, Is.GreaterThanOrEqualTo(10), "The original wave-one mechanics have dedicated lab tests.");
         }
 
-        [Test] public void FiveIndividualElementsHaveAllFiveStarterSetRolesInTheLab()
+        [Test] public void FiveIndividualElementsKeepTheirAuthoredStarterLineupsInTheLab()
         {
             var newDesigns = _catalog.Where(p => p.Record.wave == 5).ToArray();
             Assert.That(newDesigns, Has.Length.EqualTo(15));
-            var starterRoles = Enum.GetValues(typeof(SkillKind)).Cast<SkillKind>();
             foreach (var element in new[] { MapElement.Wood, MapElement.Metal, MapElement.Glass, MapElement.Crystal, MapElement.Tech })
             {
+                var starterRoles = (SkillKind[])Enum.GetValues(typeof(SkillKind));
+                if (element is MapElement.Metal or MapElement.Tech)
+                    starterRoles[(int)SkillKind.Debuff] = SkillKind.Ranged;
                 var group = _catalog.Where(p => p.Skill.Element == element && p.Record.wave is 4 or 5 or 7).ToArray();
                 Assert.That(group.Select(p => p.Skill.Kind), Is.EquivalentTo(starterRoles), element.ToString());
                 Assert.That(group.Single(p => p.Skill.UnlockLevel == 1).Skill.Kind, Is.EqualTo(SkillKind.Ranged));
@@ -140,12 +148,14 @@ namespace Aevareth.Tests.EditMode
         {
             var authored = _catalog.Where(p => p.Record.animation.StartsWith("Sequence (~", StringComparison.Ordinal)).ToArray();
             Assert.That(authored.Length, Is.EqualTo(85));
+            var promotedPrototypeIds = BattleSkillPipeline.Promoted.Select(BattleSkillPipeline.PrototypeIdOf).ToHashSet();
             foreach (var prototype in authored)
             {
-                // A promoted runtime entry may retain the lab record's ReadyForVisualProduction status; Tested is also
-                // valid for records whose lab verification has been completed.
-                var promoted = BattleSkillPipeline.Promoted.Select(BattleSkillPipeline.PrototypeIdOf).Contains(prototype.Record.id);
-                if (promoted)
+                // Released and retired designs can keep their lab verification history.
+                string id = prototype.Record.id.Substring(SkillPrototypeCatalog.IdPrefix.Length);
+                bool reviewed = promotedPrototypeIds.Contains(prototype.Record.id) ||
+                    id != BattleSkills.MigrateRetiredId(id) && !BattleSkills.IsAvailable(id);
+                if (reviewed)
                     Assert.That(prototype.Readiness,
                         Is.EqualTo(SkillReadiness.ReadyForVisualProduction).Or.EqualTo(SkillReadiness.Tested), prototype.Skill.Id);
                 else

@@ -27,7 +27,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(entries, Has.Length.EqualTo(124));
             var currentCaps = new System.Collections.Generic.Dictionary<string, int>
             {
-                ["grass-root-aegis"] = 4, ["grass-thornbind"] = 5, ["grass-seed-lance"] = 20,
+                ["grass-root-aegis"] = 4, ["grass-thornbind"] = 8, ["grass-seed-lance"] = 20,
                 ["electric-lightning-strike"] = 8, ["air-skyfang-blitz"] = 6,
                 ["dark-moonclaw-rend"] = 6, ["dark-nightraven-volley"] = 15
             };
@@ -50,18 +50,19 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(localId, Is.EqualTo(entry.iconFileId), entry.id);
                 var type = typeof(BattleSkill).GetProperty("Type");
                 Assert.That(type, Is.Not.Null, "Gameplay type must be independent of the retained serialized presentation enums.");
-                Assert.That(type.GetValue(skill).ToString(), Is.EqualTo(entry.type), entry.id);
+                Assert.That(type.GetValue(skill).ToString(), Is.EqualTo(entry.id == "grass-thornbind" ? "Attack" : entry.type), entry.id);
             }
             Assert.That(retained, Is.EqualTo(10), "The current catalog retains these original skill identities.");
         }
 
         [Test]
-        public void FiveSkillKindsRemainAndPassiveIsNotASkillTypeAndLegacyEnumNumbersStayStable()
+        public void AttackAndShieldAreTheGameplayTypesAndLegacyEnumNumbersStayStable()
         {
             var type = typeof(BattleSkill).Assembly.GetType("Aevareth.Adventure.SkillType");
             Assert.That(type, Is.Not.Null);
-            Assert.That(Enum.GetNames(type), Is.EqualTo(new[] { "Attack", "Buff", "Debuff", "Shield" }),
-                "Passive is not a skill type; Attack covers the Ranged and Direct kinds.");
+            Assert.That(Enum.GetNames(type), Is.EqualTo(new[] { "Attack", "Shield" }));
+            Assert.That((int)SkillType.Attack, Is.Zero);
+            Assert.That((int)SkillType.Shield, Is.EqualTo(3));
             Assert.That(Enum.GetNames(typeof(SkillKind)), Is.EqualTo(new[] { "Ranged", "Direct", "Buff", "Shield", "Debuff" }));
             Assert.That(Enum.GetNames(typeof(SkillRole)), Is.EqualTo(new[] { "Ranged", "Direct", "Buff", "Shield", "Debuff" }));
             Assert.That((int)SkillKind.Ranged, Is.Zero);
