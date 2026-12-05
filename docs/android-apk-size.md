@@ -150,3 +150,22 @@ The pack places multiple backgrounds on each page, so the disk reduction alone c
 The native case receipt is `Logs/BetaReadiness-20261202/improvement-no-auto-ads-terraces-cache-edit.xml`.
 Package provenance and checks are under `Logs/BetaReadiness-20261202/apk-terrace-packing-verification/`.
 The decoded comparison and review sheets are under `Logs/GodMonQuality/TerracePackingComparison/`.
+
+## December 5 isolated package comparison
+
+The offline-verified package from `d14f11d57` is 716,669,375 bytes (683.47 MiB).
+The earlier isolated `873c038e` build was 805,288,127 bytes (767.98 MiB).
+Both include the same 32 enabled scenes and 50 generated monster atlas pages.
+The archive is 88,618,752 bytes smaller (11.0%) across those revisions.
+
+The two detailed Unity receipts report 505.31 MiB of monster atlas textures with
+ASTC 5×5 in the earlier build and 350.57 MiB with ASTC 6×6 in the latest.
+Other generated textures grew by 72.00 MiB. The listed additions are the two
+Verdant Encounter pages (32.00 MiB with mipmaps) and three Home Element Terraces
+pages (40.00 MiB) at ASTC 4×4. They represent generated atlas pages alongside
+changes to standalone dependencies across the revisions. The packed APK delta
+therefore incorporates more than the monster atlas compression change.
+
+The receipts are in `Logs/BetaContinuation-20261203/android-continuation/` and
+`Logs/BetaContinuation-20261203/audit-apk-clean-1205/`. Physical visual fidelity,
+loading, memory, frame timing and thermals remain deferred.
