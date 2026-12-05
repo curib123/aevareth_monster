@@ -182,7 +182,6 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(battle.TryUseSkill(1), Is.True);
                 controller.PresentActivation(battle, BattleSkills.Find(Id), false);
                 Assert.That(controller.Find(true, StatusKind.Poison), Is.Null, "The consumed Poison must end at contact, before the enemy reply.");
-                Assert.That(controller.HudSummary(true), Is.Empty);
             }
             finally { Object.DestroyImmediate(root); }
         }

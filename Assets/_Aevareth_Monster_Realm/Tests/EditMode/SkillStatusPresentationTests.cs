@@ -17,7 +17,7 @@ namespace Aevareth.Tests.EditMode
         {
             PromotedSkill("grass-leaf-dart"),
             PromotedSkill("grass-seed-lance"),
-            PromotedSkill("electric-capacitor-hum"),
+            PromotedSkill("electric-tidecall-arc"),
             PromotedSkill("grass-root-aegis")
         };
 
@@ -69,7 +69,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void BuffShieldAndDebuffCountersUseHudTextNotMonsterOverlays()
+        public void BuffShieldAndDebuffDoNotDrawLegacyCounterText()
         {
             var buff=Battle();
             Assert.That(buff.TryUseSkill(2),Is.True);
@@ -80,8 +80,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(label,Is.Not.Null);
             Assert.That(label.enabled,Is.False,
                 "Do not draw status text under or over the monster's buff VFX.");
-            Assert.That(_view.HudSummary(false),Does.Contain(marker.CounterText));
-            Assert.That(_view.HudSummary(true),Is.Empty);
+            Assert.That(marker.RemainingHits, Is.EqualTo(buff.GetStatusHits(false, StatusKind.Empower)));
+            Assert.That(_view.Find(true, StatusKind.Empower), Is.Null);
 
             var shield=Battle();
             Assert.That(shield.TryUseSkill(3),Is.True);
@@ -89,7 +89,7 @@ namespace Aevareth.Tests.EditMode
             var shieldView=_view.Find(false,StatusKind.None);
             Assert.That(shieldView,Is.Not.Null);
             Assert.That(shieldView.GetComponentInChildren<Text>(true).enabled,Is.False);
-            Assert.That(_view.HudSummary(false),Does.Contain("HP"));
+            Assert.That(shieldView.ShieldHp, Is.EqualTo(shield.PlayerShield));
 
             var seal = PromotedSkill("ice-permafrost-seal");
             var debuff = Battle(playerSkill: seal);
@@ -98,29 +98,7 @@ namespace Aevareth.Tests.EditMode
             var affected=_view.Find(true,StatusKind.Sunder);
             Assert.That(affected,Is.Not.Null);
             Assert.That(affected.GetComponentInChildren<Text>(true).enabled,Is.False);
-            Assert.That(_view.HudSummary(true),Does.Contain("Defense Down"));
-        }
-
-        [Test]
-        public void StatusHudTextIsPlainLanguageColourCodedAndCapped()
-        {
-            var buff = Battle();
-            Assert.That(buff.TryUseSkill(2), Is.True);
-            _view.Synchronize(buff);
-            int hits = buff.GetStatusHits(false, StatusKind.Empower);
-            Assert.That(_view.Find(false, StatusKind.Empower).CounterText, Is.EqualTo("Attack Up · " + hits + " hits left"));
-            Assert.That(_view.HudSummary(false), Is.EqualTo("YOU  Attack Up · " + hits + " hits left"), "Plain text carries no markup.");
-            Assert.That(_view.HudSummary(false, true), Is.EqualTo("YOU  <color=#A4EDA0>Attack Up · " + hits + " hits left</color>"),
-                "A helpful effect is green.");
-
-            var thornbind = PromotedSkill("grass-thornbind");
-            var debuff = Battle(playerSkill: thornbind);
-            Assert.That(debuff.TryUseSkill(0), Is.True);
-            _view.Synchronize(debuff);
-            int debuffHits = debuff.GetStatusHits(true, StatusKind.Weaken);
-            Assert.That(_view.HudSummary(true, true), Is.EqualTo("FOE  <color=#FF9C8C>Attack Down · " + debuffHits + " hits left</color>"),
-                "A harmful effect is coral.");
-            Assert.That(_view.HudSummary(true, true).Split((char)10).Length, Is.LessThanOrEqualTo(2), "At most two lines per side.");
+            Assert.That(affected.RemainingHits, Is.EqualTo(debuff.GetStatusHits(true, StatusKind.Sunder)));
         }
 
         [Test]
@@ -184,7 +162,6 @@ namespace Aevareth.Tests.EditMode
             Assert.That(shield.ShieldHp, Is.EqualTo(battle.PlayerShield));
             Assert.That(shield.RemainingHits, Is.EqualTo(battle.PlayerShieldHits));
             Assert.That(shield.RemainingHits, Is.EqualTo(battle.Skills[3].DurationHits - 1));
-            Assert.That(shield.CounterText, Does.Contain("HP"));
             int remaining = shield.RemainingHits;
             for (int expected = remaining - 1; expected >= 0; expected--)
             {
@@ -276,8 +253,8 @@ namespace Aevareth.Tests.EditMode
         public void ReducedPresentationKeepsCountersAndBattleEndClearsEveryMarker()
         {
             BattleState battle = Battle(); battle.TryUseSkill(2); _view.Synchronize(battle);
-            var marker = _view.Find(false, StatusKind.Empower); string before = marker.CounterText;
-            _view.Sample(100, true, true); Assert.That(marker.CounterText, Is.EqualTo(before));
+            var marker = _view.Find(false, StatusKind.Empower); int before = marker.RemainingHits;
+            _view.Sample(100, true, true); Assert.That(marker.RemainingHits, Is.EqualTo(before));
             battle.Retreat(); _view.Synchronize(battle); Assert.That(_view.ActiveCount, Is.Zero);
         }
 
@@ -288,10 +265,10 @@ namespace Aevareth.Tests.EditMode
             Assert.That(skill.DurationHits,Is.EqualTo(2));Assert.That(skill.Description,Does.Contain("attacks"));
             BattleState battle=Battle(playerSkill:skill);Assert.That(battle.TryUseSkill(0),Is.True);_view.Synchronize(battle);
             var marker=_view.Find(false,skill.Status);
-            Assert.That(marker,Is.Not.Null);Assert.That(marker.CounterText,Does.Contain("2 hits left"));
+            Assert.That(marker,Is.Not.Null);
             Assert.That(marker.RemainingHits,Is.EqualTo(2));Assert.That(battle.GetStatusTurns(false,skill.Status),Is.Zero);
             battle.Attack(false);_view.Synchronize(battle);
-            Assert.That(battle.GetStatusHits(false,skill.Status),Is.EqualTo(1));Assert.That(marker.CounterText,Does.Contain("1 hit left"));
+            Assert.That(battle.GetStatusHits(false,skill.Status),Is.EqualTo(1));Assert.That(marker.RemainingHits,Is.EqualTo(1));
             battle.Attack(false);_view.Synchronize(battle);
             Assert.That(battle.GetStatusHits(false,skill.Status),Is.Zero);Assert.That(_view.Find(false,skill.Status),Is.Null);
         }
@@ -301,7 +278,7 @@ namespace Aevareth.Tests.EditMode
         {
             var skill = PromotedSkill("psychic-lucid-focus"); var battle = Battle(playerSkill: skill);
             Assert.That(battle.TryUseSkill(0),Is.True);_view.Synchronize(battle);
-            var marker=_view.Find(false,skill.Status);string before=marker.CounterText;
+            var marker=_view.Find(false,skill.Status);int before=marker.RemainingHits;
             marker.Sample(1f,false,false);var original=StatusVertices(marker);
             Assert.That(original, Is.Empty, "The HUD owns the counter; the marker must not paint a duplicate badge.");
             Vector2 anchor = marker.rectTransform.anchoredPosition;
@@ -309,7 +286,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(StatusVertices(marker),Is.EqualTo(original),"An enemy attack does not spend the player's offensive buff.");
             _view.ReactToHit(false,1,0);marker.Sample(1f,false,false);
             Assert.That(StatusVertices(marker),Is.EqualTo(original),"The status marker stays still when the caster hits.");
-            Assert.That(marker.CounterText,Is.EqualTo(before),"The future atomic snapshot stays hidden until the action boundary.");
+            Assert.That(marker.RemainingHits,Is.EqualTo(before),"The future atomic snapshot stays hidden until the action boundary.");
             marker.Sample(1f,true,true);var quiet=StatusVertices(marker);
             _view.ReactToHit(false,1,0);marker.Sample(1f,true,true);
             Assert.That(StatusVertices(marker),Is.EqualTo(quiet),"Reduced motion and flash keep the marker still.");
@@ -321,7 +298,7 @@ namespace Aevareth.Tests.EditMode
         {
             var skill = FixtureMoves[3]; var battle = Battle(playerSkill: skill);
             Assert.That(battle.TryUseSkill(0),Is.True);_view.Synchronize(battle);
-            var marker=_view.Find(false,StatusKind.None);string before=marker.CounterText;
+            var marker=_view.Find(false,StatusKind.None);int before=marker.RemainingHits;
             marker.Sample(1f,false,false);var original=StatusVertices(marker);
             Vector2 anchor = marker.rectTransform.anchoredPosition;
             _view.ReactToHit(true,1,0);marker.Sample(1f,false,false);
@@ -329,7 +306,7 @@ namespace Aevareth.Tests.EditMode
             _view.ReactToHit(true,0,1);marker.Sample(1f,false,false);
             Assert.That(StatusVertices(marker),Is.EqualTo(original));
             Assert.That(marker.rectTransform.anchoredPosition, Is.EqualTo(anchor));
-            Assert.That(marker.CounterText,Is.EqualTo(before));
+            Assert.That(marker.RemainingHits,Is.EqualTo(before));
         }
 
         [Test]
@@ -341,7 +318,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.LastPlayerDamage, Is.GreaterThan(0));
             Assert.That(battle.LastPlayerPoisonDamage, Is.Zero, "The applying hit cannot tick the new poison.");
             Assert.That(battle.GetStatusHits(true,StatusKind.Poison),Is.EqualTo(3));
-            Assert.That(_view.Find(true,StatusKind.Poison).CounterText,Does.Contain("3 hits left"));
+            Assert.That(_view.Find(true,StatusKind.Poison).RemainingHits,Is.EqualTo(3));
             for(int hits=2;hits>=0;hits--)
             {
                 battle.Attack(false);_view.Synchronize(battle);
@@ -360,7 +337,7 @@ namespace Aevareth.Tests.EditMode
             BattleState battle=Battle(playerSkill:skill);Assert.That(battle.TryUseSkill(0),Is.True);_view.Synchronize(battle);
             Assert.That(battle.LastEnemyShieldAbsorbed,Is.GreaterThan(0));
             Assert.That(battle.PlayerShieldHits,Is.EqualTo(3),"The first enemy hit is already resolved in this turn.");
-            Assert.That(_view.Find(false,StatusKind.None).CounterText,Does.Contain("3 hits left"));
+            Assert.That(_view.Find(false,StatusKind.None).RemainingHits,Is.EqualTo(3));
             for(int hits=2;hits>=0;hits--)
             {
                 battle.Attack(false);_view.Synchronize(battle);

@@ -20,20 +20,19 @@ namespace Aevareth.Tests.PlayMode
             var screen=SceneComponent<BattleScreen>();
             Assert.That(screen.State.Skills[0].Kind,Is.EqualTo(Aevareth.Adventure.SkillKind.Shield));
             var message=Resources.FindObjectsOfTypeAll<Text>().Single(t=>t.name=="BattleMessage"&&t.gameObject.scene==screen.gameObject.scene);
-            var status = NativeField<Text>(screen, "_playerStatus");
+            var shield = NativeField<MonsterHealthPanel>(screen, "_playerHealthPanel").StatusIndicators.Shield;
             var effects = screen.GetComponent<SkillStatusController>();
             Assert.That(message.gameObject.activeInHierarchy, Is.False);
-            Assert.That(status.isActiveAndEnabled, Is.False, "An idle fighter has no shield status.");
+            Assert.That(shield.VisibleCount, Is.Zero, "An idle fighter has no shield status.");
             yield return Click(FindButton("BattleMoveButton0"));
             yield return WaitFor(() => screen.State.TurnNumber == 1, "The shield commits at its authored contact.");
-            yield return WaitFor(() => status.isActiveAndEnabled, "The shield must be visible at its confirmed activation.");
+            yield return WaitFor(() => shield.VisibleCount > 0, "The shield must be visible at its confirmed activation.");
             Assert.That(screen.IsPresentingAction, Is.True);
-            Assert.That(status.text, Does.Contain(effects.Find(false, Aevareth.Adventure.StatusKind.None).ShieldHp.ToString()));
+            Assert.That(shield.VisibleCount, Is.EqualTo(effects.Find(false, Aevareth.Adventure.StatusKind.None).RemainingHits));
             yield return WaitForBattleAction();
             Assert.That(screen.State.IsOver, Is.False);
-            Assert.That(status.isActiveAndEnabled, Is.True);
-            Assert.That(status.text, Is.EqualTo(effects.HudSummary(false, status.supportRichText)));
-            Assert.That(status.text, Does.Contain(screen.State.PlayerShield.ToString()));
+            Assert.That(shield.VisibleCount, Is.EqualTo(screen.State.PlayerShieldHits));
+            Assert.That(effects.Find(false, Aevareth.Adventure.StatusKind.None).ShieldHp, Is.EqualTo(screen.State.PlayerShield));
         }
         [UnityTest] public IEnumerator GildedLockedMarkersAndPooledUnknownCodexArtRemainConcealedWithoutWrites()
         {

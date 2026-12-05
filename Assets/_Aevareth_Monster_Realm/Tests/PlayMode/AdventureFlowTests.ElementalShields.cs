@@ -214,7 +214,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(battle.GetSkillUses(slot), Is.EqualTo(uses - 1));
             Assert.That(enemyCaster ? battle.LastEnemySkill : battle.LastPlayerSkill, Is.SameAs(skill));
             Assert.That(enemyCaster ? battle.LastEnemyDamage : battle.LastPlayerDamage, Is.Zero);
-            Assert.That(statuses.HudRole(enemyCaster), Is.EqualTo(SkillRole.Shield));
+            Assert.That(statuses.Find(enemyCaster, StatusKind.None)?.IsShield, Is.True);
             yield return new WaitForSecondsRealtime(style.GatherSeconds + .05f);
             AssertShieldArcMotion(statuses, aura, reduced: false);
             AssertShieldArcMotion(statuses, aura, reduced: true);

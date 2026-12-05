@@ -84,52 +84,34 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator ReplacedSupportFadesOutBeforeTheReplacementIsRevealed()
+        public IEnumerator ShieldAndPassiveMarkersCoexistAtConfirmedActivation()
         {
-            yield return OpenAuthoredSkillBattle("mosshellet", "grass-root-aegis", 40, 0, false, new[] { "grass-grovebark-bulwark" });
-            var screen = CurrentBattleScreen(); var battle = screen.State;
+            const string attack = "grass-thornspire-barrage";
+            const string shield = "grass-root-aegis";
+            yield return OpenAuthoredSkillBattle("mosshellet", attack, 25,
+                additionalSkills: new[] { shield }, battleSeed: 1);
+            var screen = CurrentBattleScreen();
+            var battle = screen.State;
             var statuses = screen.GetComponent<SkillStatusController>();
             var cinematic = SceneComponent<BattleCinematicPlayer>();
-            Assert.That(cinematic.ReducedMotion, Is.False, "This check covers the full-motion fade.");
-            int buffSlot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == "grass-grovebark-bulwark");
-            int shieldSlot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == "grass-root-aegis");
-            yield return Click(FindButton("BattleMoveButton" + buffSlot)); yield return WaitForBattleAction();
-            var buff = statuses.Find(false, StatusKind.Guard);
-            Assert.That(buff, Is.Not.Null);
-            var playerPanel = screen.GetComponentsInChildren<MonsterHealthPanel>(true).Single(panel => panel.name == "Player Health Panel");
-            Assert.That(playerPanel.EffectIcon.gameObject.activeSelf, Is.True);
-            Assert.That(playerPanel.EffectIcon.Role, Is.EqualTo(SkillRole.Buff));
-            int hits = battle.GetStatusHits(false, StatusKind.Guard);
+            var row = NativeField<MonsterHealthPanel>(screen, "_playerHealthPanel").StatusIndicators;
 
-            yield return Click(FindButton("BattleMoveButton" + shieldSlot));
-            bool fadeBeganBeforeImpact = false, overlapped = false, buffGoneAtReveal = false;
-            float deadline = Time.realtimeSinceStartup + 30f;
-            while (Time.realtimeSinceStartup < deadline && !FindButton("BattleRetreatButton", false).interactable)
-            {
-                if (buff.IsReplacing && !cinematic.HasImpacted) fadeBeganBeforeImpact = true;
-                bool shieldShown = statuses.Find(false, StatusKind.None) != null;
-                if (shieldShown)
-                {
-                    Assert.That(playerPanel.EffectIcon.gameObject.activeSelf, Is.True);
-                    Assert.That(playerPanel.EffectIcon.Role, Is.EqualTo(SkillRole.Shield), "The indicator changes at the same confirmed marker as the effect.");
-                }
-                if (shieldShown && buff.gameObject.activeSelf) overlapped = true;
-                if (shieldShown && !buff.gameObject.activeSelf) buffGoneAtReveal = true;
-                yield return null;
-            }
+            SetBuffIndicatorFixtureDamage(battle, false);
+            SetBuffIndicatorFixtureDamage(battle, true);
+            SetShieldFixtureEnemyMove(battle, BattleSkills.Find("grass-leaf-dart"));
+            yield return Click(FindButton("BattleMoveButton" + BuffIndicatorSlot(battle, attack)));
             yield return WaitForBattleAction();
-            Assert.That(fadeBeganBeforeImpact, Is.True, "The old buff fades during the cast, ahead of the impact marker.");
-            Assert.That(overlapped, Is.False, "The old effect is gone before the shield is revealed; the two are never drawn together.");
-            Assert.That(buffGoneAtReveal, Is.True);
-            Assert.That(statuses.Find(false, StatusKind.Guard), Is.Null);
-            Assert.That(statuses.Find(false, StatusKind.None), Is.Not.Null);
-            Assert.That(statuses.ActiveCount, Is.EqualTo(1));
-            Assert.That(buff.IsReplacing, Is.False, "The pooled view is clean after the replacement.");
-            Assert.That(battle.GetStatusHits(false, StatusKind.Guard), Is.Zero, "Combat already replaced the buff; presentation only followed.");
-            Assert.That(hits, Is.GreaterThan(0));
-            yield return ConfirmBattleRetreat(); yield return WaitForBattleAction();
-            Assert.That(statuses.ActiveCount, Is.Zero);
-            Assert.That(playerPanel.EffectIcon.gameObject.activeSelf, Is.False);
+            Assert.That(row.Buff.VisibleCount, Is.EqualTo(1));
+            var guard = statuses.Find(false, StatusKind.Guard);
+            Assert.That(guard, Is.Not.Null);
+
+            yield return Click(FindButton("BattleMoveButton" + BuffIndicatorSlot(battle, shield)));
+            yield return WaitFor(() => cinematic.HasImpacted && row.Shield.VisibleCount > 0,
+                "The shield arrives at the confirmed activation.");
+            Assert.That(statuses.Find(false, StatusKind.Guard), Is.SameAs(guard));
+            Assert.That(row.Buff.VisibleCount, Is.EqualTo(1));
+            Assert.That(row.Shield.VisibleCount, Is.EqualTo(battle.StatusAfterPlayerAction(false).ShieldHits));
+            yield return WaitForBattleAction();
         }
 
         /// <summary>One active effect per monster, live: a buff replaces the active shield and the two are never drawn together.</summary>

@@ -267,7 +267,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.LastMessage, Does.Contain("cleansed"));
         }
 
-        [Test] public void AegisTonicShieldsAThirtyPercentOfMaxHpAndReplacesTheActiveBuff()
+        [Test] public void AegisTonicShieldsThirtyPercentOfMaxHpAlongsideAnActiveBuff()
         {
             var battle = Party();
             var aegis = Item(ItemIds.AegisTonic);
@@ -277,7 +277,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.PlayerShield, Is.GreaterThan(0));
             int expectedMax = Math.Max(1, battle.PlayerMaxHp * 30 / 100);
             Assert.That(battle.PlayerShield, Is.LessThanOrEqualTo(expectedMax));
-            Assert.That(battle.GetStatusTurns(false, StatusKind.Empower), Is.Zero, "One effect per monster: the shield replaces the buff.");
+            Assert.That(battle.GetStatusTurns(false, StatusKind.Empower), Is.GreaterThan(0));
             Assert.That(battle.GetPartyContribution(0).SupportActions, Is.EqualTo(2));
             Assert.That(battle.ItemUseError(aegis, 0), Is.EqualTo("A shield is already active."));
         }

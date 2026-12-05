@@ -26,7 +26,7 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(status.gameObject.activeSelf,Is.False);
                 status.CopyDesign(null,null,Aevareth.Adventure.StatusKind.Poison,false);
                 status.SetStatus(2,0,0,1,115);
-                Assert.That(status.CounterText,Is.EqualTo("Poison · 2 turns left"));
+                Assert.That(status.RemainingTurns,Is.EqualTo(2));
                 yield return null;
                 Assert.That(host.GetComponentsInChildren<Text>(true).Length,Is.EqualTo(1));
             }
