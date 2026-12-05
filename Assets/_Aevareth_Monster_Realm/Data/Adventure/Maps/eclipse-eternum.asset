@@ -40,14 +40,18 @@ MonoBehaviour:
   CommonWildBaseHpCap: 0
   CommonWildOffencePercent: 100
   ChallengeBudgets:
+  - NodeId: gameplay-trainer-003
+    HpPercent: 96
+    OffencePercent: 96
+    DefencePercent: 96
   - NodeId: gameplay-trainer-004
     HpPercent: 88
     OffencePercent: 88
     DefencePercent: 88
   - NodeId: gameplay-trainer-005
-    HpPercent: 92
-    OffencePercent: 92
-    DefencePercent: 92
+    HpPercent: 89
+    OffencePercent: 89
+    DefencePercent: 89
   - NodeId: guardian
     HpPercent: 93
     OffencePercent: 93
