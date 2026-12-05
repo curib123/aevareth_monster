@@ -32,6 +32,7 @@ namespace Aevareth.Tests.EditMode
                     var panel = Panel(screen, enemy);
                     var row = panel.StatusIndicators;
                     Assert.That(row.transform.parent, Is.SameAs(panel.transform));
+                    Assert.That(new SerializedObject(row).FindProperty("_markSize").floatValue, Is.GreaterThanOrEqualTo(84f));
                     Assert.That(panel.transform.Find("Battle Effect Icon"), Is.Null);
                     var groups = Groups(row);
                     Assert.That(groups.Select(group => group.HasStatTemplate), Is.EqualTo(new[] { true, true, false }));

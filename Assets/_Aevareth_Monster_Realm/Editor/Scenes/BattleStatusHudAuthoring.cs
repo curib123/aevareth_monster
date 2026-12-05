@@ -16,6 +16,8 @@ namespace Aevareth.Editor
     {
         private const string ScenePath = "Assets/_Aevareth_Monster_Realm/Scenes/Battle/Battle.unity";
         private const string RowName = "Battle Status Indicators";
+        private const float StatusMarkSize = 84f;
+        private const float StatusRowHeight = 92f;
 
         [MenuItem("Tools/Aevareth/Battle/Author Health Effect Indicators")]
         public static void ApplyBatch()
@@ -74,7 +76,7 @@ namespace Aevareth.Editor
         {
             if (panel == null || panel.NameLabel == null || panel.HealthLabel == null)
                 throw new InvalidOperationException("Both authored battle health panels are required.");
-            if (panel.StatusIndicators != null) return false;
+            if (panel.StatusIndicators != null) return ApplyRowSize(panel.StatusIndicators, enemy);
             if (panel.transform.Find(RowName) != null)
                 throw new InvalidOperationException("An unbound status row already exists.");
 
@@ -94,8 +96,7 @@ namespace Aevareth.Editor
             rect.anchorMin = new Vector2(.04f, enemy ? 0f : 1f);
             rect.anchorMax = new Vector2(.96f, rect.anchorMin.y);
             rect.pivot = Vector2.one * .5f;
-            rect.sizeDelta = new Vector2(0f, 66f);
-            rect.anchoredPosition = new Vector2(0f, enemy ? -43f : 43f);
+            ApplyRowSize(row.GetComponent<BattleStatusIndicatorRow>(), enemy);
             var groupFields = new SerializedObject(row.GetComponent<BattleStatusIndicatorRow>());
             Group("_buff", "Buff", SkillRole.Buff, new Color(.72f, .96f, .63f));
             Group("_debuff", "Debuff", SkillRole.Debuff, new Color(.98f, .64f, .69f));
@@ -136,6 +137,20 @@ namespace Aevareth.Editor
                 groupView.Configure(image, new[] { image.sprite }, accent, 0f, 0f);
                 groupFields.FindProperty(field).objectReferenceValue = groupView;
             }
+        }
+
+        private static bool ApplyRowSize(BattleStatusIndicatorRow row, bool enemy)
+        {
+            var fields = new SerializedObject(row);
+            fields.FindProperty("_markSize").floatValue = StatusMarkSize;
+            bool changed = fields.ApplyModifiedPropertiesWithoutUndo();
+            var rect = (RectTransform)row.transform;
+            var size = new Vector2(rect.sizeDelta.x, StatusRowHeight);
+            var position = new Vector2(rect.anchoredPosition.x, (enemy ? -1f : 1f) * (StatusRowHeight * .5f + 10f));
+            if (rect.sizeDelta == size && rect.anchoredPosition == position) return changed;
+            rect.sizeDelta = size;
+            rect.anchoredPosition = position;
+            return true;
         }
     }
 }

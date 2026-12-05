@@ -58094,7 +58094,7 @@ MonoBehaviour:
   _buff: {fileID: 739845241}
   _debuff: {fileID: 1581382832}
   _shield: {fileID: 85891163}
-  _markSize: 58
+  _markSize: 84
   _markGap: 5
   _groupGap: 14
 --- !u!224 &1424732381
@@ -58116,8 +58116,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.04, y: 0}
   m_AnchorMax: {x: 0.96, y: 0}
-  m_AnchoredPosition: {x: 0, y: -43}
-  m_SizeDelta: {x: 0, y: 66}
+  m_AnchoredPosition: {x: 0, y: -56}
+  m_SizeDelta: {x: 0, y: 92}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1465924624
 GameObject:
@@ -58245,7 +58245,7 @@ MonoBehaviour:
   _buff: {fileID: 1159591434}
   _debuff: {fileID: 171445113}
   _shield: {fileID: 332124680}
-  _markSize: 58
+  _markSize: 84
   _markGap: 5
   _groupGap: 14
 --- !u!224 &1499599036
@@ -58267,8 +58267,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.04, y: 1}
   m_AnchorMax: {x: 0.96, y: 1}
-  m_AnchoredPosition: {x: 0, y: 43}
-  m_SizeDelta: {x: 0, y: 66}
+  m_AnchoredPosition: {x: 0, y: 56}
+  m_SizeDelta: {x: 0, y: 92}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1548194465
 GameObject:
