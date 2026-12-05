@@ -116,9 +116,9 @@ namespace Aevareth.Tests.EditMode
 
         [Test]
         [Timeout(1200000)]
-        public void TheCampaignSaveContinuesThroughOriginDepthTwentyOne()
+        public void TheCampaignSaveContinuesIntoAdvancedOrigin()
         {
-            const int gates = 21;
+            const int gates = 53;
             var result = RealmCampaignStrategyAudit.SimulateThroughOrigin("aquafin", 109, gates);
             TestContext.WriteLine(JsonUtility.ToJson(result));
             Assert.That(result.Completed, Is.True, result.Blocker);
