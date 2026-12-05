@@ -259,21 +259,22 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void MaterialFamiliesCanDraftTheirAuthoredCompatibleSkillsWithoutChangingTheirElement()
         {
-            var template = AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/stormkid.asset");
-            var monster = UnityEngine.Object.Instantiate(template);
-            try
-            {
-                monster.Id = "metal-update-fixture"; monster.Element = MapElement.Metal;
-                string[] before = (string[])monster.SkillProgression.Clone();
-                Assert.That(ElementalLearnsets.PrimaryLearnsetElement(monster), Is.EqualTo(MapElement.Metal));
-                var draft = ElementalLearnsets.Randomize(monster, 20261124);
-                Assert.That(draft, Is.EqualTo(ElementalLearnsets.Randomize(monster, 20261124)));
-                Assert.That(draft.All(BattleSkills.IsAvailable), Is.True);
-                Assert.That(draft.Select(BattleSkills.Find).Count(skill => skill.Element == MapElement.Metal), Is.GreaterThanOrEqualTo(draft.Length * .7f));
-                Assert.That(monster.Element, Is.EqualTo(MapElement.Metal));
-                Assert.That(monster.SkillProgression, Is.EqualTo(before));
-            }
-            finally { UnityEngine.Object.DestroyImmediate(monster); }
+            var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/anviljack.asset");
+            Assert.That(monster, Is.Not.Null);
+            Assert.That(monster.Element, Is.EqualTo(MapElement.Metal));
+            string[] before = (string[])monster.SkillProgression.Clone();
+            Assert.That(ElementalLearnsets.PrimaryLearnsetElement(monster), Is.EqualTo(MapElement.Metal));
+            var draft = ElementalLearnsets.Randomize(monster, 20261124);
+            Assert.That(draft, Is.EqualTo(ElementalLearnsets.Randomize(monster, 20261124)));
+            Assert.That(draft.All(BattleSkills.IsAvailable), Is.True);
+            var native = SkillLearning.Progression(monster).Where(skill => skill.Element == MapElement.Metal).ToArray();
+            Assert.That(native.Select(skill => skill.Id), Is.SubsetOf(draft));
+            Assert.That(native.Length, Is.GreaterThanOrEqualTo(draft.Length * .7f));
+            var opening = BattleSkills.Find(draft[0]);
+            Assert.That(opening.Element, Is.EqualTo(MapElement.Metal));
+            Assert.That(opening.DealsDamage, Is.True);
+            Assert.That(monster.Element, Is.EqualTo(MapElement.Metal));
+            Assert.That(monster.SkillProgression, Is.EqualTo(before));
         }
 
         [Test] public void AdditionalElementFamiliesRetainTheOriginalWorldPoolsAndDistinguishLandFromGrass()
