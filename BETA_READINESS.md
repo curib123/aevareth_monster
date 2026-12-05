@@ -62,6 +62,11 @@ score expectations.
   passed in `Logs/BetaContinuation-20261203/audit-combat-audio-1205/results.xml`. The serial source checks subsequently
   passed 10/10, including 22 save-storage cases. The cinematic asset preflight independently verified all 125 live
   prefab registrations. Android import checks passed for 300 canonical monster sprites and 420 UI sprites.
+- The production combat harness measured all 125 current skills in 7,125 opening casts and 1,083 paired
+  setup and payoff comparisons. Every opening cast spent one use. [Skill measurements](docs/skill-system-audit.md)
+- `ddcf6ac08` updates legacy status tests for independent Buff, Debuff and Shield lifecycles. All 44 focused
+  EditMode cases passed in `Logs/SkillSystemRedesign/audit-status-guards-verified-retry-1205/results.xml`.
+  All seven saved HUD and portrait-aspect cases passed in the separate graphics-enabled batch.
 - `6fabac3c9` makes the cinematic workflow compare saved prefab references with the published roster. Its 14 preflight
   regression cases pass, including rejection of a retained prefab if it is added back to the live catalog.
 - `c5d6fc999` validates explicit trainer lead moves against the accepted encounter. `9a310b5c2` authored nine regional

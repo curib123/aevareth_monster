@@ -1,5 +1,23 @@
 # Skill and combat audit
 
+## December 5 playable attack and Shield audit
+
+The current roster has 125 playable skills: 71 Ranged attacks, 34 Direct attacks and 20 Shields.
+Of the 105 attacks, 44 can apply a stat effect or elemental condition and 61 have neither.
+Historical support definitions remain available to their compatibility and prototype consumers.
+
+The production combat harness resolved 7,125 opening casts across all 125 skills, all 19
+defending matchups and fixture levels 15, 50 and 100. Every sample spent one move use.
+Across 19 setup and payoff routes, the harness compared 1,083 matched two-turn scenarios.
+Using the setup first dealt more damage in 717 scenarios, tied in 15 and dealt less in 351.
+The combo triggered in 1,026. Those figures measure two turns at matched stats and readiness.
+Win rate, long-run charge use and human decisions need separate evidence.
+
+The reproducible source receipts are in
+`Logs/BetaContinuation-20261203/audit-live-skill-study-1205/`.
+[Run the combat study](../tools/tests/gameplay-domain/README.md#skill-catalog-measurements)
+
+
 The first December 4 release reached 139 playable regular skills across 174 active families. Ferric Salvo added one Metal attack and five level-50 grants. Rillip gained an authored Tidecall Arc pairing. Seven original delivery classifications and three effect flags were corrected. The reference comparison preserved all 138 original IDs, gameplay parameters, family unlock levels and saved cast bindings. [Published inventory](skill-inventory.md) · [Family audit](skill-family-audit.md) · [Ferric Salvo verification](metal-skill-expansion.md)
 
 The target-centered release reached 141 with Geode Eruption and Shatter Bloom, added six level-50 family grants, and corrected Hollow Curse's classification and release timing. [Target-centered skill expansion](target-centered-skill-expansion.md)
