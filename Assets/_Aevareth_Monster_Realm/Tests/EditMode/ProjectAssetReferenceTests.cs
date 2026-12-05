@@ -12,12 +12,18 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class ProjectAssetReferenceTests
     {
+        private const int AssetBatchSize = 128;
+
         [Test]
         public void SavedScenesAndPrefabsHaveNoMissingScripts()
         {
             var missing = new List<string>();
+            int loaded = 0;
             foreach (string path in Directory.GetFiles("Assets/_Aevareth_Monster_Realm", "*.prefab", SearchOption.AllDirectories))
+            {
                 CheckScripts(AssetDatabase.LoadAssetAtPath<GameObject>(path), path, missing);
+                if (++loaded % AssetBatchSize == 0) EditorUtility.UnloadUnusedAssetsImmediate();
+            }
             foreach (string path in Directory.GetFiles("Assets/_Aevareth_Monster_Realm", "*.unity", SearchOption.AllDirectories))
             {
                 var scene = EditorSceneManager.OpenPreviewScene(path);
@@ -67,6 +73,8 @@ namespace Aevareth.Tests.EditMode
                         string asset = AssetDatabase.GUIDToAssetPath(guid);
                         identifiers = LocalIdentifiers(asset);
                         resolved.Add(guid, identifiers);
+                        // The GUID cache stores IDs only. Release the staging textures and imported objects before loading the next batch.
+                        if (resolved.Count % AssetBatchSize == 0) EditorUtility.UnloadUnusedAssetsImmediate();
                     }
                     if (!identifiers.Contains(fileId)) missing.Add(path.Replace('\\', '/') + " -> " + guid + ":" + fileId);
                 }
