@@ -4,7 +4,7 @@ Updated December 5, 2026 for the current 25-map build: 24 campaign chapters plus
 platformer course (25 prefab and scene pairs). `AUDIT.md`, `BALANCE.md` and `TEST_RESULTS.md` are dated records of the earlier
 ten-world audits (16 to 20 November) and no longer describe the build.
 
-## NOT READY FOR PHYSICAL ANDROID BETA TESTING
+## Public beta decision — NO-GO
 
 Physical device validation is deferred. The device-independent gate requires complete passing native regression, measured
 campaign and Origin progression, a manual gameplay pass where supported, and an offline-verified APK from the same candidate.
@@ -132,6 +132,33 @@ expectations. The three encounter findings are recorded in
 
 The unfiltered Unity suites remain release gates for the latest APK. Physical Android
 validation and observed human playtesting are deferred.
+
+### Checkpoint follow-up
+
+The incoming `b240c85ae` checkpoint matched GitHub `main`. The four push validation workflows completed successfully
+on both `b240c85ae` and `a8d97a178`. [Hosted checkpoint run](https://github.com/curib123/godmon/actions/runs/47501319776)
+· [Hosted material-fixture run](https://github.com/curib123/godmon/actions/runs/47505871454)
+
+- The checkpoint reproduced one failure in three focused EditMode cases. The material draft test relabeled Zapgoat as
+  Metal while keeping its Electric learnset, which supplied no legal native starter. Both Root Aegis cases passed.
+  Commit `a8d97a178` tests the published Anvilio learnset, including native skill retention, a damaging Metal opener,
+  seed repeatability, and unchanged source progression. The targeted rerun passed **76/76** EditMode cases, including
+  save storage and periodic rewards.
+- On `a8d97a178`, focused PlayMode passed **11/12** cases. The run restored checkpoints across ten courses, checked
+  mouse and touch passages, verified purchase and battle-result retries, and reopened the shared Home/Codex detail.
+  It also verified the shield and attack passive HUD behavior. The remaining case expected the old Empower Tonic
+  energy buildup after the status had already reached the health-panel marks.
+- `c17fb4a2f` verifies immediate battle stat marks, decrement and expiry, and the resumed snapshot after interrupting
+  playback. The follow-up passed **5/5** PlayMode cases. Three 360 × 640 camera renders captured attack passive marks
+  at contact, alongside Shield and Debuff marks, and after expiry. All three were inspected for framing and readability.
+- All ten source checks completed at `b240c85ae`: four Windows Python and JVM checks, and six managed runners in
+  the Ubuntu .NET 8 SDK container. Windows Application Control blocked the local managed assemblies. The Linux
+  run passed all 22 save-storage cases, plus ad delivery, reward receipt, and picker scenarios. The local Android
+  import and cinematic preflights passed for 300 monster atlas sprites, 420 UI sprites, and 125 published skills.
+
+Raw results are in `C:/Users/studi/GodMonBetaStabilization/`. The focused reruns use scoped test saves and Direct3D 11.
+Burst JIT compilation was disabled in those reruns after Windows Application Control rejected a generated Editor DLL.
+The default Android build settings and native Burst build evidence are separate.
 
 ## What the build holds
 
@@ -287,7 +314,7 @@ frame rate and idle course samples, so these are host Editor measurements. Raw d
 | Priority | Blocker | Required evidence or action |
 | --- | --- | --- |
 | P0 | Whole-candidate native regression | The latest unfiltered EditMode baseline completed with 4,655 passes and 80 failures. The earlier unfiltered PlayMode baseline stopped after reproducing a retired status fixture failure. The repaired candidate requires complete EditMode and PlayMode passes. [Verification evidence](#december-5-audit-continuation) |
-| P0 | Hosted GitHub Actions | All ten gameplay source checks, local asset preflights and Bash syntax checks for eleven steps across six workflows passed. The audit commits are local, and GitHub returned no push workflow runs for the preceding remote commit. A hosted run for the candidate remains unverified. |
+| P0 | Hosted GitHub Actions | The four incoming push validation workflows passed on `b240c85ae` and `a8d97a178`. Check the final source revision after stabilization. |
 | P1 | Campaign balance | The latest EditMode run found a cache-first Aquafin loss at Dragonspire, an Eclipse trainer below its established win-rate floor and a Psionic Guardian that lost all 64 attempts against the prepared native party. The three changes require matched simulation and journey evidence. [Balance results](docs/gameplay-balance.md#december-5-candidate-campaign-balance) |
 | P1 | Continuous progression and manual pacing | The current recruiting routes and 53-gate Origin replay passed. Leafkit and Flampio collected all 19 caches at seed 7. More cache-first seeds and human pacing remain open. [Chained campaign results](docs/gameplay-balance.md#december-5-candidate-campaign-balance) |
 | P1 | Late course gameplay | The six expansions passed saved binding, boundary, camera, physical chest, checkpoint and reward replay checks. The new trainer actions and wild encounters still need direct course interaction receipts. [Exploration pacing audit](docs/exploration-pacing-audit.md) |
@@ -306,3 +333,29 @@ runtime validation and profiler captures are deferred. The two-course residency 
 
 Observe opening comprehension, campaign pacing, recovery after defeat, experimentation with team roles, and willingness
 to revisit and replay. Automated journeys measure progression and resource costs. Enjoyment and retention remain unverified.
+
+## Controlled beta handoff draft
+
+Use this draft when the controlled test group receives a qualified build.
+
+- **Build identification.** Use `1.0.0-beta.<sequence>` in the release notes. Record the APK's actual `versionName`,
+  `versionCode`, package ID, signing certificate, source revision, and SHA-256 in every handoff. Increase the Android
+  `versionCode` for each intended in-place update. The current isolated playtest builder uses
+  `com.aevareth.monster.adventure.test` and the build settings' existing version values.
+- **Install and update.** Open the provided APK with Android's package installer on an ARM64 device running Android 8.0
+  or later. Before an update, use **Settings → Save Data → Export** and keep the export private. Update over the existing
+  beta install with the same package ID and signing certificate. If Android rejects the update, keep the existing install
+  and report the error so the test team can identify the build. The isolated package has its own save storage. Use a copy
+  of an exported journey when testing **Import**, which replaces the active journey after confirmation.
+- **Release notes.** This build line contains 24 campaign chapters and the endless Origin Realm. The current validation
+  focuses on save recovery, campaign difficulty, skill and status feedback, and course return and checkpoint behavior.
+  Publish the candidate-specific changes and known issues with the verified package. Device performance, input,
+  physical save-picker behavior, and ad delivery remain open in this draft.
+- **Report a problem.** Include the build identifier, Android version and device model, chapter and objective, steps to
+  reproduce, expected and actual results, how often it recurs, and whether restarting restored progress. Include a
+  screenshot or a short, redacted log excerpt when it helps. Send reports through the private channel in the test
+  invitation. Share a save export only if the test team requests it privately and you agree, since it contains the player
+  profile and journey. Cloud diagnostics and Unity Analytics reporting are disabled in the checked-in project settings.
+- **Ads and store listing.** Core gameplay supports offline play. The isolated Android package selects Unity Ads test
+  mode when network tests are enabled. Complete the app's privacy, advertising, and store disclosures before publishing
+  a listing. [Advertising configuration and consent behavior](docs/UNITY_ADS_SETUP.md)
