@@ -1,6 +1,6 @@
 # Aevareth: Monster Realm — Open Beta Readiness
 
-Updated December 3, 2026 for the current 25-map build: 24 campaign chapters plus the endless Origin Realm, each with its own saved
+Updated December 5, 2026 for the current 25-map build: 24 campaign chapters plus the endless Origin Realm, each with its own saved
 platformer course (25 prefab and scene pairs). `AUDIT.md`, `BALANCE.md` and `TEST_RESULTS.md` are dated records of the earlier
 ten-world audits (16 to 20 November) and no longer describe the build.
 
@@ -53,10 +53,19 @@ score expectations.
 - The graphics-enabled reference audit passed both native cases with 3,474 serialized GUIDs, zero unresolved references
   and zero missing scripts in saved scenes or prefabs. Batching imported assets avoided the D3D11 staging-memory
   failure reproduced in the earlier audit. The receipt is `Logs/BetaContinuation-20261203/audit-graphics-asset-retry-1205/results.xml`.
+- `eacdc417f` fixes live battle entry when Unity reloads the scene bindings. Four initial live checks passed, including
+  a portrait capture of all three status groups. After two fixture corrections, all seven follow-up cases passed,
+  including attack timing, shield refresh, switching, depletion, and retreat. The final fixture commit is `2bd08cd36`.
+- The continuity rerun passed 18/18 native EditMode cases. Leafkit (seed 43), Aquafin (109), and Flampio (7) each cleared
+  24 campaign chapters and three Origin gates, reopening the same save after each gate. The audit uses normal bench
+  training after required Wild defeats. Leafkit took three training fights, Aquafin took none, and Flampio took six.
+  Three prepared-party runs separately cleared five Origin gates each from depth 21 or 52.
+  The scenario receipts are `audit-campaign-continuity-rerun-1205/results.xml` and `audit-progression-continuity-1205/results.xml`
+  under `Logs/SkillSystemRedesign/`.
 
-The unfiltered Unity suites, continuous starter-to-Origin evidence, and an offline-verified APK for the updated
-candidate remain release gates. The package recorded above describes its original build only. Physical Android
-validation and observed human playtesting are deferred.
+The unfiltered Unity suites and an offline-verified APK for the updated candidate remain release gates. The
+package recorded above describes its original build only. Physical Android validation and observed human
+playtesting are deferred.
 
 ## What the build holds
 
