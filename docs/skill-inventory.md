@@ -4,6 +4,14 @@ The playable CSV comes from the running `BattleSkills.All` registry and the save
 
 The unpublished CSV lists the `BattleSkillPipeline.All` entries whose IDs are absent from `BattleSkills.All`. Lab designs outside the code-ready pipeline live in the existing prototype catalog. [Unpublished CSV](skill-pipeline-unpublished.csv)
 
+## December 5 roster
+
+The current native export validates 125 published skills, 818 cast and Shield cue bindings,
+and 174 active monster families. The 20 Shield card icons match the sprites used in battle.
+All 105 Attack prefabs keep their cast tracks without a persistent status artwork track.
+The code-ready production pipeline has zero unpublished entries. Developer-only prototypes
+are listed separately in the lab catalog.
+
 ## Reproduce the export
 
 Close the interactive Editor and use a fresh `AEVARETH_TEST_SESSION` in the current project. Run Unity 6000.5.6f1 with `-batchmode -nographics -quit -projectPath <project> -executeMethod Aevareth.Editor.CompletedSkillBaselineAudit.ExportInventory -logFile <log>`. The default destination is `docs/`. Set `AEVARETH_SKILL_INVENTORY_DIRECTORY` to a directory outside `Assets` when capturing a comparison or keeping a receipt under `Logs/`.
@@ -13,7 +21,7 @@ The export runs the published presentation validator before writing. It verifies
 ## Read the records
 
 - `deliveryMethod` is the runtime motion classification. `hitDelivery` records Standard, Area or MultiHit. `hits` is the maximum number of damaging gameplay contacts. A support move can have a visual activation at zero gameplay hits.
-- `applicationChance` is the nominal Debuff roll before resistance and shield rules. Attack conditions apply through their resolved-hit rules. `offenceModifier`, `defenceModifier` and `criticalModifier` are explicit authored overrides. The `status`, `behavior` and `description` fields retain the corresponding legacy effects. `legacyPiercing` records the half-defence behavior that Frostbite enhances. `additionalDefencePiercing` records the modular percentage applied to the remaining defence.
+- `applicationChance` is the nominal passive roll before combat requirements. A confirmed attack applies its passive after damage resolution. A fully shielded hit applies no passive. `offenceModifier`, `defenceModifier` and `criticalModifier` are explicit authored overrides. The `status`, `behavior` and `description` fields retain the corresponding legacy effects. `legacyPiercing` records the half-defence behavior that Frostbite enhances. `additionalDefencePiercing` records the modular percentage applied to the remaining defence.
 - `assignedActiveFamilies` lists authored family grants and `actualFamilyUnlocks` pairs each family ID with its effective level through `SkillLearning.UnlockLevel`. Seeded instance additions belong to individual saves. They use separate eligibility and can unlock earlier than an authored grant for that individual.
 - Prefab, rune, icon, and audio bindings refer to project paths. `#` identifies a named sprite subasset. Track entries include their saved names and normalized timing where applicable. Semicolons divide entries within a CSV cell. Contact and loop details beyond those fields remain in the prefab.
 - `readiness` uses the existing `SkillReadiness` enum. Published rows report the runtime definition. Unpublished rows report the prototype's authored readiness because the generated combat definition is already configured for its eventual release. `technicalVerification` reports the batch export's binding validation. `documentedVisualEvidence` links to the prior desktop evidence for the named release. Fresh camera, mixer, device, or manual playback verification requires a separate run. A blank evidence cell means this inventory has no documented desktop receipt for that row.
@@ -26,7 +34,7 @@ The source baseline capture is under `Logs/SkillSystem20261204/source-inventory-
 
 The first release reached 139 published skills. Geode Eruption and Shatter Bloom brought it to 141, Grid Shear and Undertow Collapse brought it to 143, Wyrmcoil Judgment and Alloy Reforge brought it to 145, and Heartwood Cadence and Clearvault Ward brought it to 147. All 138 original entries retained their combat values, prefab GUIDs, audio paths, cast durations, phase timing, strike markers and existing family levels. Hollow Curse's delivery was corrected from Projectile to Enemy Activation. The 147-skill release receipt is in `Logs/SkillSystem20261204/target-formations-wave-4-register.log`. [Ferric Salvo evidence](metal-skill-expansion.md) [Target-centered skill expansion](target-centered-skill-expansion.md)
 
-## Storm expansion distribution
+## Earlier storm expansion distribution
 
 The native storm release export contains 157 playable skills. Two new Area skills resolve one contact each, and three new Multi-Hit attacks resolve separate contacts. The five remaining attacks each resolve a single hit. [Combat rules and cast times](target-centered-skill-expansion.md#thunder-storms-and-heavy-formations)
 

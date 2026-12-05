@@ -79,6 +79,11 @@ score expectations.
 - `eacdc417f` fixes live battle entry when Unity reloads the scene bindings. Four initial live checks passed, including
   a portrait capture of all three status groups. After two fixture corrections, all seven follow-up cases passed,
   including attack timing, shield refresh, switching, depletion, and retreat. The final fixture commit is `2bd08cd36`.
+- The live fixture rerun at `6c514406c` passed all 13 Poison and cinematic cases. The prior run passed
+  its shield, saved passive, Thornbind and Poison combo cases. Its one failure used a follow-up that intentionally
+  consumes Poison instead of ticking it. The corrected fixture uses Toxic Spore Rain.
+- The native inventory export validated all 174 active families, 522 gameplay forms, 125 published
+  skills and 818 cue bindings. [Skill inventory](docs/skill-inventory.md) and [family audit](docs/skill-family-audit.md)
 - The continuity rerun passed 18/18 native EditMode cases. Leafkit (seed 43), Aquafin (109), and Flampio (7) each cleared
   24 campaign chapters and three Origin gates, reopening the same save after each gate. The audit uses normal bench
   training after required Wild defeats. Leafkit took three training fights, Aquafin took none, and Flampio took six.

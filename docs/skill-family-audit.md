@@ -2,6 +2,17 @@
 
 The [family audit CSV](skill-family-audit.csv) reads the published monster manifest, saved `MonsterDefinition` assets and the production skill registry. It records each active family's stats, passive, evolution forms, authored and resolved skill unlocks, attack options, support, charge budgets, condition pairs, progression gaps and sampled bonus moves.
 
+## December 5 roster
+
+The current CSV covers 174 active families, 522 playable forms and 131 retained form entries.
+All 1,671 authored grants resolve to the current playable catalog. The export found no
+missing starter attack, invalid move ID, duplicate grant, or invalid milestone array.
+
+The audit lists 34 off-element starters and 35 families without a primary-element majority.
+It also lists 71 families that can learn a payoff requiring an external setup and 22 with
+at least one payoff available before its setup. These are review flags under the mixed-element
+rules. A partner can set up a payoff, and the attacks remain usable on their own.
+
 ## Reference roster
 
 The reference is `9c9a531895d7670f17825e1b87f8fae60d3c0528`. It has 218 family definitions. The active roster contains 122 Wild and 52 Divine families. The other 44 definitions retain their saved identities. The 32 active Hybrid families use Hybrid for elemental matchups and learn individual-element moves.
