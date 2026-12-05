@@ -1,4 +1,5 @@
 using System.Collections;
+using System.IO;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEngine;
@@ -61,6 +62,8 @@ namespace Aevareth.Tests.PlayMode
 
         [UnityTest] public IEnumerator VerdantTrainerPresentsItsAuthoredActorAndTheMatchingLeadInTheBattlePrompt()
         {
+            File.WriteAllText(WorldPath, LessonWorld("arrival", null,
+                ",\"scenarios\":{\"achievements\":[\"gameplay-proof/wild-resolved/verdant-reach/" + GameBalance.Current.OpeningEnemyNodeId + "\"]}"));
             yield return OpenMap();
             var map = CurrentMapScreen().CurrentMap;
             var trainer = PilotNode(map, "gameplay-trainer-001", NodeTrigger.Trainer);
@@ -68,7 +71,9 @@ namespace Aevareth.Tests.PlayMode
             var world = AppRoot.Instance.World;
             var dialogue = SceneComponent<StoryDialogueView>();
             var presentation = ActiveCampaignCourse().GetComponent<PlatformerStoryPresentation>();
-            Assert.That(presentation.TryGetVisibleBounds(map.Id, trainer.Id, out Bounds actor), Is.True);
+            Bounds actor = default;
+            yield return WaitFor(() => presentation.TryGetVisibleBounds(map.Id, trainer.Id, out actor),
+                "The unlocked Trail Trainer's authored actor is visible at the encounter.");
             Assert.That(actor.size.x, Is.GreaterThan(0f));
             Assert.That(dialogue.IsOpen && dialogue.CurrentText.Contains(world.Encounter.Enemy.DisplayName), Is.True);
             var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;

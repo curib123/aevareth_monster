@@ -26,8 +26,10 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(new SerializedObject(course).FindProperty("_arrivalAtCheckpoint").boolValue, Is.True);
                 var spawn = new SerializedObject(arrival).FindProperty("_checkpoint").objectReferenceValue as Transform;
                 Assert.That(spawn, Is.Not.Null);
-                var first = points.Single(point => point.Matches(World, "gameplay-wild-001"));
-                var second = points.Single(point => point.Matches(World, "gameplay-wild-002"));
+                string opening = GameBalance.Current.OpeningEnemyNodeId;
+                const string NextWild = "gameplay-wild-002";
+                var first = points.Single(point => point.Matches(World, opening));
+                var second = points.Single(point => point.Matches(World, NextWild));
                 var firstCheckpoint = new SerializedObject(first).FindProperty("_checkpoint").objectReferenceValue as Transform;
                 float distance = first.transform.position.x - spawn.position.x + second.transform.position.x - firstCheckpoint.position.x;
                 float speed = course.GetComponentInChildren<PlatformerMotor>(true).MoveSpeed;
@@ -37,7 +39,7 @@ namespace Aevareth.Tests.EditMode
                 foreach (var point in new[] { first, second })
                 {
                     var checkpoint = new SerializedObject(point).FindProperty("_checkpoint").objectReferenceValue as Transform;
-                    var visual = course.GetComponentsInChildren<Transform>(true).Single(value => value.name == "Course Visual - " + (point == first ? "gameplay-wild-001" : "gameplay-wild-002"));
+                    var visual = course.GetComponentsInChildren<Transform>(true).Single(value => value.name == "Course Visual - " + (point == first ? opening : NextWild));
                     Assert.That(checkpoint.position.x, Is.EqualTo(point.transform.position.x - 1.4f).Within(.01f));
                     Assert.That(visual.position.x, Is.EqualTo(point.transform.position.x + .5f).Within(.01f));
                     Assert.That(checkpoint.position.y, Is.EqualTo(VerdantLinearCourseAuthoring.GroundCheckpointY).Within(.01f));

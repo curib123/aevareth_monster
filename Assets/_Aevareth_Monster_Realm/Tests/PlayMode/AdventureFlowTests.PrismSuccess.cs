@@ -23,6 +23,7 @@ namespace Aevareth.Tests.PlayMode
             ValidationSession.RequireSafeStorage();
             File.WriteAllText(WorldPath, $"{{\"version\":{WorldSession.CurrentSaveVersion},\"currentMapId\":\"verdant-reach\"," +
                 $"\"currentNodes\":[{{\"mapId\":\"verdant-reach\",\"nodeId\":\"{PrismFixtureHabitat}\"}}]," +
+                $"\"scenarios\":{{\"achievements\":[\"gameplay-proof/wild-resolved/verdant-reach/{GameBalance.Current.OpeningEnemyNodeId}\"]}}," +
                 $"\"inventory\":[{{\"itemId\":\"{ItemIds.Prism(prismElement)}\",\"count\":3}}]}}");
         }
 

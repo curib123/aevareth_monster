@@ -106,12 +106,13 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest, Timeout(600000)] public IEnumerator PendingBattleSurvivesRestartAtHomeAndResumesOnContinue()
         {
             SaveFixture(JourneyOnboardingStage.Complete);
-            File.WriteAllText(WorldPath,"{\"version\":12,\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"gameplay-wild-001\"}]}");
+            string opening = GameBalance.Current.OpeningEnemyNodeId;
+            File.WriteAllText(WorldPath,"{\"version\":12,\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"" + opening + "\"}]}");
             var map=UnityEditor.AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset");
             var catalog=UnityEditor.AssetDatabase.FindAssets("t:MonsterDefinition",new[]{"Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters"})
                 .Select(UnityEditor.AssetDatabase.GUIDToAssetPath).Select(UnityEditor.AssetDatabase.LoadAssetAtPath<MonsterDefinition>).Where(monster=>monster!=null).ToArray();
             var session=new WorldSession(WorldPath) { ExplorationContent = false };session.SelectMap(map);
-            Assert.That(session.VisitNode(map,"gameplay-wild-001",1),Is.EqualTo(NodeVisitResult.Battle),session.LastError);
+            Assert.That(session.VisitNode(map,opening,1),Is.EqualTo(NodeVisitResult.Battle),session.LastError);
             var battle=session.CreateBattle("aquafin",catalog,1);
             int turn=battle.TurnNumber,playerHp=battle.PlayerHp,enemyHp=battle.EnemyHp;
             string checkpoint=JsonUtility.ToJson(JsonUtility.FromJson<PendingBattleSaveProbe>(File.ReadAllText(WorldPath)).pendingItemBattle);

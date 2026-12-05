@@ -638,6 +638,7 @@ namespace Aevareth.Tests.PlayMode
         {
             var screen = CurrentMapScreen();
             var course = ActiveCampaignCourse();
+            PrepareBattleFixtureStory(AppRoot.Instance.World, map, node);
             var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(candidate => candidate.Matches(map.Id, node.Id));
             Assert.That(point.RequiresTap, Is.EqualTo(node.RequiresTap), node.Id);
             Assert.That(point.RestoreCheckpoint(), Is.True, "The saved encounter has a nearby standing point.");

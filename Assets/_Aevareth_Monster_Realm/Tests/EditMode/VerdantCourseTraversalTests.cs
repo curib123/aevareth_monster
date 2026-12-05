@@ -84,7 +84,9 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(fields.FindProperty("_player").objectReferenceValue, Is.Not.Null, point.name);
             }
             AssertPoint(points, "arrival", -2.5f, -2.5f);
-            AssertPoint(points, "gameplay-guide-001", 17.5f, 16.1f);
+            AssertPoint(points, "gameplay-guide-001", -.9f, -2.3f);
+            AssertPoint(points, GameBalance.Current.OpeningEnemyNodeId, 3.5f, 2.1f);
+            AssertPoint(points, "gameplay-wild-001", 17.5f, 16.1f);
             AssertPoint(points, "guardian", 92.917f, 91.517f);
             AssertPoint(points, "world-passage", 142.5f, 141.2f);
         }
