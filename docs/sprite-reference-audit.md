@@ -58,3 +58,22 @@ artwork/production materials, not automatically part of a Unity player build.
 They must not be counted as direct APK size savings.
 
 **No files are deleted or import settings altered by this audit.**
+
+
+## December 5 local audit
+
+The source scan reviewed 1,739 images and classified 203 for reference review and 41
+for reachability review. It found zero missing sprite metadata files and zero duplicate
+asset GUIDs. These classifications include the Editor sources and templates the project
+retains to rebuild and migrate content.
+
+Of 260 GUIDs absent from the project-only index, 259 resolve to installed Unity package
+metadata. The remaining GUID belongs to a render sub-output in the Skill Impact Glints
+VFX Graph and also appears in the package's shipped graph templates. The project's URP
+sub-output resolves to the installed package, and the isolated Android build compiled the
+graph's render and compute shaders. The separate native scene and prefab audit found
+zero unresolved GUIDs or missing scripts.
+
+The source report and package matching receipt are in
+`Logs/BetaContinuation-20261203/audit-sprite-references-1205/`. The classifications cover
+asset references and do not measure what the game draws on a device.

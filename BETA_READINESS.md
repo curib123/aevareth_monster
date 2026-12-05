@@ -113,7 +113,9 @@ and reopened at depth 54. The party won 53 consecutive fights against 43 distinc
 in 727 turns, earning 6,265 battle coins and spending no healing items. The native receipt is
 `Logs/SkillSystemRedesign/audit-advanced-origin-and-tactical-1205/results.xml`. The Origin route
 and Venom Rupture checks passed. Three older tactical assertions in the same batch needed
-updates for the current activation probabilities or configured healing amount.
+updates for the current activation probabilities or configured healing amount. The follow-up
+passed all 42 tactical, energy, status and passive cases in
+`Logs/SkillSystemRedesign/audit-tactical-and-item-followup-1205/results.xml`.
 
 The unfiltered Unity suites remain release gates for the latest APK. Physical Android
 validation and observed human playtesting are deferred.
