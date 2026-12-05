@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text.RegularExpressions;
 using Aevareth.Adventure;
 using Aevareth.Core;
@@ -25,6 +26,8 @@ namespace Aevareth.Editor
             public int Seed, StartingPrisms, OpeningCoins, OpeningCrystals;
             public bool Completed, ShopPurchasesAllowed;
             public WorldResult[] Worlds;
+            public int OriginGatesCleared;
+            public BattleResult[] OriginBattles;
         }
 
         [Serializable]
@@ -77,6 +80,9 @@ namespace Aevareth.Editor
         public static Report SimulateCacheRoute(string starter, int seed) =>
             WithJourney(Strategy.Balanced, starter, seed, journey => journey.Play(preferMainCaches: true));
 
+        public static Report SimulateThroughOrigin(string starter, int seed, int gates) =>
+            WithJourney(Strategy.Balanced, starter, seed, journey => journey.Play(preferMainCaches: true, originGates: gates));
+
         private static T WithJourney<T>(Strategy policy, string starter, int seed, Func<Journey, T> play,
             bool allowShopPurchases = true)
         {
@@ -95,7 +101,8 @@ namespace Aevareth.Editor
 
         private sealed class Journey
         {
-            private readonly WorldSession _session;
+            private WorldSession _session;
+            private readonly string _savePath;
             private readonly Strategy _policy;
             private readonly string _starter;
             private readonly int _seed;
@@ -117,6 +124,7 @@ namespace Aevareth.Editor
 
             public Journey(string path, Strategy policy, string starter, int seed, bool allowShopPurchases)
             {
+                _savePath = path;
                 _policy = policy; _starter = starter; _seed = seed;
                 _allowShopPurchases = allowShopPurchases;
                 _maps = _catalog.Worlds.Where(map => !map.IsEndless).ToArray();
@@ -136,7 +144,7 @@ namespace Aevareth.Editor
             }
 
             public Report Play(string refugeWorldId = null, Action<WorldSession, MapDefinition, MapNodeDefinition> approach = null,
-                bool preferMainCaches = false)
+                bool preferMainCaches = false, int originGates = 0)
             {
                 Require(_session.TryInitializeAdventure(_catalog, _commerce, _starter, _monsters));
                 Require(_session.EnsureStarterLevel(_starter, _monsters));
@@ -191,7 +199,7 @@ namespace Aevareth.Editor
                         {
                             // Battle EXP goes only to companions who fight, so a lost story fight sends the bench to train.
                             if (stop == next && outcome == "defeat" &&
-                                (stop.Trigger == NodeTrigger.Trainer || stop.Trigger == NodeTrigger.Boss)) TrainBench(stop);
+                                stop.Trigger is NodeTrigger.Wild or NodeTrigger.Trainer or NodeTrigger.Boss) TrainBench(stop);
                             continue;
                         }
                         report.Blocker = map.Id + "/" + stop.Id + ": " + outcome;
@@ -203,7 +211,41 @@ namespace Aevareth.Editor
                 report.Completed = _session.CampaignCompleted;
                 if (!report.Completed && report.Blocker == null) report.Blocker = "The journey exceeded its decision limit.";
                 report.Worlds = _worlds.ToArray();
+                if (report.Completed && originGates > 0) ContinueThroughOrigin(report, originGates);
                 return report;
+            }
+
+            private void ContinueThroughOrigin(Report report, int gates)
+            {
+                _map = _catalog.Worlds.Single(world => world.IsEndless);
+                _result = new WorldResult { World = _map.Id };
+                _battles.Clear();
+                Require(_session.TryEnterWorld(_map));
+                var champion = _map.Nodes.Single(node => node.Id == _map.GuardianChallengeNodeId);
+                var gate = _map.Nodes.Single(node => node.Trigger == NodeTrigger.Portal && node.TargetWorldId == _map.Id);
+                var enterGate = (Func<WorldSession, MapDefinition, MapNodeDefinition, MapDefinition, bool, bool>)typeof(WorldSession)
+                    .GetMethod("TryUsePortal", BindingFlags.Instance | BindingFlags.NonPublic, null,
+                        new[] { typeof(MapDefinition), typeof(MapNodeDefinition), typeof(MapDefinition), typeof(bool) }, null)
+                    .CreateDelegate(typeof(Func<WorldSession, MapDefinition, MapNodeDefinition, MapDefinition, bool, bool>));
+                for (int i = 0; i < gates; i++)
+                {
+                    int depth = _session.Progress.Endless.Depth;
+                    RestBefore(champion);
+                    Reach(champion);
+                    if (!Visit(champion, null, optional: false))
+                    {
+                        report.Blocker = _map.Id + "/" + champion.Id + " at depth " + depth + ": " + _battles.Last().Outcome;
+                        break;
+                    }
+                    Reach(gate);
+                    Require(enterGate(_session, _map, gate, _map, true));
+                    _session = new WorldSession(_savePath, () => _now) { ExplorationContent = false };
+                    Require(_session.TryInitializeAdventure(_catalog, _commerce, _starter, _monsters));
+                    if (!_session.IsPostgameAdventureActive || _session.Progress.Endless.Depth != depth + 1)
+                        throw new InvalidOperationException("Origin must reopen at the next depth after a confirmed gate.");
+                    report.OriginGatesCleared++;
+                }
+                report.OriginBattles = _battles.ToArray();
             }
 
             private void BeginWorld(MapDefinition map)
@@ -578,12 +620,20 @@ namespace Aevareth.Editor
             /// </summary>
             private void TrainBench(MapNodeDefinition failed)
             {
-                if (!failed.TryGetTrainerTeam(out var team, out string error)) throw new InvalidOperationException(error);
+                int support;
+                if (failed.Trigger == NodeTrigger.Wild)
+                {
+                    if (!_session.TryGetWildEncounterPreview(_map, failed, out _, out support, out _)) return;
+                }
+                else
+                {
+                    if (!failed.TryGetTrainerTeam(out var team, out string error)) throw new InvalidOperationException(error);
+                    support = team.Length > 1 ? team.Skip(1).Max(member => member.Level) + 2 : team[0].Level - 8;
+                }
                 var home = _map;
                 int attempts = Attempts(failed);
                 var party = _session.GetEquippedMonsters(_starter, _monsters);
                 var lead = party.OrderByDescending(member => _session.Progress.GetMonsterLevel(member.Id)).First();
-                int support = team.Length > 1 ? team.Skip(1).Max(member => member.Level) + 2 : team[0].Level - 8;
                 int target = Math.Min(MonsterGrowth.MaxLevel, support + 6 * (attempts - 1));
                 // The lost fight usually leaves the bench fainted; each training fight rests at a camp first.
                 var trainees = party.Where(member => member != lead)

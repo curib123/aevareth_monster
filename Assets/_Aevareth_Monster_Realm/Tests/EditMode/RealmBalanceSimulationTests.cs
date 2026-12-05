@@ -100,6 +100,20 @@ namespace Aevareth.Tests.EditMode
             Assert.That(result.Worlds.Sum(world => world.MainCacheAlternatives), Is.EqualTo(19));
         }
 
+        [TestCase("leafkit", 43)]
+        [TestCase("aquafin", 109)]
+        [TestCase("flampio", 7)]
+        [Timeout(600000)]
+        public void EachStarterCarriesItsCampaignPartyThroughTheFirstOriginGates(string starter, int seed)
+        {
+            var result = RealmCampaignStrategyAudit.SimulateThroughOrigin(starter, seed, gates: 3);
+            TestContext.WriteLine(JsonUtility.ToJson(result));
+            Assert.That(result.Completed, Is.True, result.Blocker);
+            Assert.That(result.Worlds, Has.Length.EqualTo(GameBalance.CampaignChapterCount));
+            Assert.That(result.OriginGatesCleared, Is.EqualTo(3), result.Blocker);
+            Assert.That(result.OriginBattles.Select(battle => battle.Outcome), Is.EqualTo(new[] { "victory", "victory", "victory" }));
+        }
+
         private static void MeasureRecruitingJourney(string starter, int seed)
         {
             var result = RealmCampaignStrategyAudit.Simulate(RealmCampaignStrategyAudit.Strategy.Balanced, starter, seed);
