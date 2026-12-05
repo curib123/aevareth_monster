@@ -14,22 +14,22 @@ The saved-course audit checks physical availability separately.
 | Zephyr Heights | 165 | 26 | 16 | 1 | 7 |
 | Cedarheart Grove | 28 | 15 | 3 | 1 | 3 |
 | Frostveil Expanse | 180 | 31 | 17 | 1 | 7 |
-| Stormforge Reach | 177 | 33 | 17 | 1 | 8 |
-| Venomfen Marsh | 200 | 38 | 17 | 1 | 8 |
-| Steelcrest Citadel | 37 | 21 | 5 | 1 | 4 |
-| Clearpane Terraces | 40 | 23 | 6 | 1 | 4 |
+| Stormforge Reach | 178 | 34 | 17 | 1 | 8 |
+| Venomfen Marsh | 201 | 39 | 17 | 1 | 8 |
+| Steelcrest Citadel | 38 | 22 | 5 | 1 | 4 |
+| Clearpane Terraces | 41 | 24 | 6 | 1 | 4 |
 | Sapphire Spires | 42 | 25 | 6 | 1 | 4 |
-| Neonvault Sanctum | 47 | 27 | 7 | 1 | 5 |
+| Neonvault Sanctum | 48 | 28 | 7 | 1 | 5 |
 | Dawnspire Sanctuary | 197 | 42 | 18 | 1 | 8 |
 | Umbral Hollow | 206 | 44 | 19 | 1 | 8 |
 | Astral Reverie | 222 | 47 | 22 | 1 | 8 |
 | Dragonspire Aerie | 59 | 35 | 10 | 1 | 6 |
 | Mythveil Gardens | 61 | 37 | 10 | 1 | 6 |
-| Emberfrost Rift | 65 | 39 | 11 | 1 | 7 |
-| Prismtide Lagoon | 68 | 41 | 12 | 1 | 7 |
-| Stormroot Wilds | 73 | 44 | 13 | 1 | 8 |
-| Twinfold Confluence | 77 | 46 | 14 | 1 | 9 |
+| Emberfrost Rift | 66 | 40 | 11 | 1 | 7 |
+| Prismtide Lagoon | 69 | 42 | 12 | 1 | 7 |
+| Stormroot Wilds | 74 | 45 | 13 | 1 | 8 |
+| Twinfold Confluence | 78 | 47 | 14 | 1 | 9 |
 | Psionic Crystal Nexus | 81 | 49 | 14 | 1 | 9 |
 | Eclipse Eternum | 85 | 51 | 15 | 1 | 10 |
 | Aevareth: Origin Realm | 44 | 28 | 6 | 1 | 4 |
-| **Total** | 2589 | 816 | 306 | 25 | 162 |
+| **Total** | 2598 | 825 | 306 | 25 | 162 |

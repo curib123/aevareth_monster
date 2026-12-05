@@ -73,6 +73,9 @@ score expectations.
   Divine locations and configured four Hybrid regions. The follow-up passed all 57 Unity EditMode cases for postgame
   access and form rotation, specialist teams, trainer checkpoints, party state, and campaign exploration.
   [Regional coverage](docs/postgame-divine-coverage.md)
+- The read-only Unity course audit inspected all 25 Atlas-registered courses after the Divine updates.
+  It reported zero saved-layout findings and 2,598 stable locations, including retained save checkpoints.
+  The 25 per-world receipts are in `audit-exploration-worlds-1205/data/`. [Location inventory](docs/exploration-inventory.md)
 - The graphics-enabled reference audit passed both native cases with 3,474 serialized GUIDs, zero unresolved references
   and zero missing scripts in saved scenes or prefabs. Batching imported assets avoided the D3D11 staging-memory
   failure reproduced in the earlier audit. The receipt is `Logs/BetaContinuation-20261203/audit-graphics-asset-retry-1205/results.xml`.
