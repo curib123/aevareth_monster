@@ -1,5 +1,9 @@
 # Elemental Shield production tracker
 
+This tracker records the original ribbon implementation and its verification.
+The [elemental shield orbit guide](water-shield-orbit.md) describes the current
+three-shield presentation and artwork.
+
 The published catalog contains 20 playable Shield skills across 18 individual elements. Each element has one master artwork slot. Wood and Glass each have two playable Shields that share their element's master. Hybrid uses the existing matchup architecture. [Published skill inventory](skill-catalog-inventory.csv)
 
 Every row passed the source PNG and native import and saved-binding checks. The live cases checked gathering, activation at combat contact, settled motion, reduced-motion pose, absorption, real reflection where applicable, and cleanup. The separate stage matrix covers all 18 profiles in stages 1 through 3 on both sides. The totals below combine the two depth layers.

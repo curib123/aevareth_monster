@@ -81,7 +81,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(statuses.Find(false, StatusKind.None), Is.SameAs(view));
             if (!AevarethUiPreferences.Muted) Assert.That(aura.Voice.clip, Is.SameAs(aura.HitCue));
             yield return new WaitForSecondsRealtime(.5f);
-            AssertShieldArcMotion(statuses, aura, reduced: false);
+            AssertShieldOrbitMotion(statuses, aura, reduced: false);
 
             Vector3 home = actor.rectTransform.position;
             try
@@ -153,7 +153,7 @@ namespace Aevareth.Tests.PlayMode
                 yield return WaitForBattleAction();
                 yield return new WaitForSecondsRealtime(.4f);
                 Assert.That(battle.LastEnemySkill, Is.SameAs(skill));
-                AssertShieldArcMotion(statuses, aura, reduced);
+                AssertShieldOrbitMotion(statuses, aura, reduced);
                 yield return CaptureWaterShieldOrbit(cinematic, statuses, aura,
                     reduced ? "enemy-reduced" : "enemy", reduced ? 2 : 8, .34f, reduced);
 
@@ -218,13 +218,13 @@ namespace Aevareth.Tests.PlayMode
             return aura;
         }
 
-        private static void AssertShieldArcMotion(SkillStatusController statuses, SkillAuraPresentation aura, bool reduced)
+        private static void AssertShieldOrbitMotion(SkillStatusController statuses, SkillAuraPresentation aura, bool reduced)
         {
             float now = Time.unscaledTime;
             statuses.Sample(now, reduced, reduced);
             var front = CaptureRenderedGraphic(aura.FrontRibbon);
             var rear = CaptureRenderedGraphic(aura.RearRibbon);
-            AssertShieldOrbitMesh(aura, front, rear);
+            AssertShieldOrbitMesh(front, rear);
             bool frontChanged = false, rearChanged = false;
             int samples = reduced ? 1 : 8;
             for (int sample = 1; sample <= samples; sample++)
@@ -232,24 +232,17 @@ namespace Aevareth.Tests.PlayMode
                 statuses.Sample(now + sample * .21f, reduced, reduced);
                 var nextFront = CaptureRenderedGraphic(aura.FrontRibbon);
                 var nextRear = CaptureRenderedGraphic(aura.RearRibbon);
-                AssertShieldOrbitMesh(aura, nextFront, nextRear);
-                frontChanged |= ShieldArcChanged(front, nextFront);
-                rearChanged |= ShieldArcChanged(rear, nextRear);
+                AssertShieldOrbitMesh(nextFront, nextRear);
+                frontChanged |= ShieldOrbitChanged(front, nextFront);
+                rearChanged |= ShieldOrbitChanged(rear, nextRear);
             }
-            Assert.That(frontChanged, Is.EqualTo(!reduced), "Near arcs must animate only with motion enabled.");
-            Assert.That(rearChanged, Is.EqualTo(!reduced), "Far arcs must animate only with motion enabled.");
+            Assert.That(frontChanged, Is.EqualTo(!reduced), "Near shields must animate only with motion enabled.");
+            Assert.That(rearChanged, Is.EqualTo(!reduced), "Far shields must animate only with motion enabled.");
             statuses.Sample(now, reduced, reduced);
         }
 
-        private static void AssertShieldOrbitMesh(SkillAuraPresentation aura, RenderedGraphicSnapshot front, RenderedGraphicSnapshot rear)
+        private static void AssertShieldOrbitMesh(RenderedGraphicSnapshot front, RenderedGraphicSnapshot rear)
         {
-            if (aura.FrontRibbon.Style.Element != MapElement.Water)
-            {
-                AssertShieldArcMesh(front);
-                AssertShieldArcMesh(rear);
-                return;
-            }
-
             Assert.That(front.Vertices.Length + rear.Vertices.Length, Is.EqualTo(12), "Three complete shield quads.");
             var centers = new List<(Vector3 position, float radius)>(3);
             foreach (var layer in new[] { front, rear })
@@ -272,19 +265,7 @@ namespace Aevareth.Tests.PlayMode
                     Is.GreaterThan(centers[i].radius + centers[j].radius), "The orbit keeps the shield faces apart.");
         }
 
-        private static void AssertShieldArcMesh(RenderedGraphicSnapshot layer)
-        {
-            Assert.That(layer.Vertices.Length, Is.InRange(9, 4096), "Each side uses a bounded, tessellated arc.");
-            Assert.That(layer.Triangles.Length, Is.GreaterThan(12));
-            Assert.That(layer.Triangles.Length % 3, Is.Zero);
-            Assert.That(layer.Uvs.Length, Is.EqualTo(layer.Vertices.Length));
-            Assert.That(layer.Uvs.All(uv => uv.x >= -.001f && uv.x <= 1.001f && uv.y >= -.001f && uv.y <= 1.001f),
-                Is.True, "Arc vertices sample inside the shield artwork atlas.");
-            Assert.That(layer.Uvs.Any(uv => uv.x > .001f && uv.x < .999f && uv.y > .001f && uv.y < .999f),
-                Is.True, "The arc samples a section of the artwork rather than full-image quads.");
-        }
-
-        private static bool ShieldArcChanged(RenderedGraphicSnapshot before, RenderedGraphicSnapshot after) =>
+        private static bool ShieldOrbitChanged(RenderedGraphicSnapshot before, RenderedGraphicSnapshot after) =>
             GeometryChanged(before, after) || !before.Uvs.SequenceEqual(after.Uvs) || !before.Colors.SequenceEqual(after.Colors);
 
         private static void AssertWaterShieldHidden(SkillAuraPresentation aura)

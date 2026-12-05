@@ -116,7 +116,7 @@ namespace Aevareth.Tests.EditMode
         {
             using var vertices = new VertexHelper();
             populate.Invoke(layer, new object[] { vertices });
-            Assert.That(vertices.currentVertCount, Is.GreaterThan(4));
+            Assert.That(vertices.currentVertCount, Is.EqualTo(4).Or.EqualTo(8));
             var vertex = new UIVertex();
             vertices.PopulateUIVertex(ref vertex, 0);
             var bounds = new Bounds(vertex.position, Vector3.zero);

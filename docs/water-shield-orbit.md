@@ -1,10 +1,16 @@
-# Water Shield orbit
+# Elemental shield orbits
 
-Mirrorpool Shield uses the supplied Glowing Ocean Wave Shield PNG. Three copies
-of the full artwork orbit the protected monster. They share one texture and
-represent one gameplay shield.
+All 20 playable Shield skills use Mirrorpool's three-object orbit. Each of the
+18 elements has one full shield sprite. The cast and the persistent orbit share
+that sprite. All three faces represent one gameplay shield.
+
+Mirrorpool Shield uses the supplied Glowing Ocean Wave Shield PNG. The other
+elements use their own shield materials and crests. Wood and Glass each share
+their element's sprite across both Shield skills.
+
 [Mirrorpool Shield prefab](../Assets/_Aevareth_Monster_Realm/Prefabs/Skills/water-mirrorpool-shield.prefab)
-[Shield artwork](../Assets/_Aevareth_Monster_Realm/Art/VFX/MirrorpoolShield/glowing-swirling-water-shield.png)
+[Water artwork](../Assets/_Aevareth_Monster_Realm/Art/VFX/MirrorpoolShield/glowing-swirling-water-shield.png)
+[Elemental artwork](../Assets/_Aevareth_Monster_Realm/Art/VFX/ElementalShields/)
 
 - The shields travel 120 degrees apart along a circle projected into the portrait
   view. Each face keeps its proportions, with a slight tilt and depth scaling.
@@ -19,12 +25,15 @@ The persistent effect renders three quads across the existing two canvases.
 The importer uses the project's Android texture compression settings. The
 battle state owns absorption, reflection, the hit budget and cast uses.
 
-Use **Tools > Aevareth > Skills > Author Water Shield Orbit** to regenerate the
-prefab in the Editor. For batch authoring, close the interactive Editor and run
-`Aevareth.Editor.WaterShieldOrbitAuthoring.Author` with a fresh
-`AEVARETH_TEST_SESSION` token. The Water style's saved orbit period is 3.6 seconds.
+Close the interactive Editor and run
+`Aevareth.Editor.WaterShieldOrbitAuthoring.AuthorConfigured` in batch mode with
+a fresh `AEVARETH_TEST_SESSION` token. Set `AEVARETH_SHIELD_ELEMENTS` to a
+comma-separated list to author a subset. The saved profiles specify each
+element's orbit speed, direction, opening, expiry and recoil. Water takes
+3.6 seconds per revolution.
 
-The Water Shield PlayMode fixtures cover the full-image mesh, spacing, depth
-handoff, confirmed contact, reflection, fighter movement, cleanup and reduced
-motion. Set `AEVARETH_WATER_SHIELD_CAPTURE_DIR` outside `Assets` for portrait
-battle-camera frames.
+The elemental PlayMode fixtures cover the full-image mesh, spacing, depth
+handoff, confirmed contact, reflection, cleanup and reduced motion. The stage
+matrix checks all 18 styles in the three canonical forms on both fighter sides.
+Set `AEVARETH_ELEMENTAL_SHIELD_CAPTURE_DIR` outside `Assets` for portrait battle
+camera frames.

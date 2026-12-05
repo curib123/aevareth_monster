@@ -83,9 +83,8 @@ namespace Aevareth.UI
             FitLayeredTarget(target);
             _shieldCenter = new Vector2(visible.center.x, Mathf.Lerp(visible.yMin, visible.yMax, ShieldCenterHeight));
             float edge = Mathf.Min(_shieldCenter.x - minX, maxX - _shieldCenter.x);
-            float room = edge - ShieldEdgePadding;
-            // Full Water shields need space for their artwork beyond the orbit's outermost center.
-            if (ShieldStyle?.Element == MapElement.Water) room = Mathf.Min(room, edge / 1.6f);
+            // Reserve room for the shield face beyond its outermost orbit center.
+            float room = Mathf.Min(edge - ShieldEdgePadding, edge / 1.6f);
             float width = Mathf.Clamp(visible.width * ShieldRadiusWidth + 12f, 0f, Mathf.Max(0f, room));
             _shieldRadius = new Vector2(width, Mathf.Min(visible.height * ShieldRadiusHeight, width * .89f));
         }
@@ -111,10 +110,10 @@ namespace Aevareth.UI
             float envelope = opening * (1f - exit) * _fade;
             Vector2 radius = _shieldRadius * (reducedMotion ? 1f : Mathf.Lerp(.63f, 1f, opening));
             float flow = reducedMotion ? 0f : age;
-            float reflected = _shieldReflected ? recoil : 0f;
-            if (reducedMotion) recoil = exit = 0f;
-            FrontRibbon.SetSample(_shieldCenter, radius, flow, envelope, recoil, exit, reducedFlash, _shieldImpactSide, reflected);
-            RearRibbon.SetSample(_shieldCenter, radius, flow, envelope, recoil, exit, reducedFlash, _shieldImpactSide, reflected);
+            if (reducedMotion) recoil = 0f;
+            if (_shieldReflected) recoil *= 1.2f;
+            FrontRibbon.SetSample(_shieldCenter, radius, flow, envelope, recoil, reducedFlash, _shieldImpactSide);
+            RearRibbon.SetSample(_shieldCenter, radius, flow, envelope, recoil, reducedFlash, _shieldImpactSide);
             UpdateLayerOrder(FrontRibbon, RearRibbon);
         }
 

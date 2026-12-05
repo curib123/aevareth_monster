@@ -129,7 +129,7 @@ namespace Aevareth.Editor
                 var (texture, sprite) = ImportArtwork(MasterArtworkPath(element));
                 var preset = AssetDatabase.LoadAssetAtPath<ElementalVfxPreset>(CinematicVfxFoundationAuthoring.Root + "Presets/" + element + ".asset");
                 if (preset == null) throw new InvalidOperationException("Missing elemental preset for " + element);
-                var style = AuthorStyle(element, texture, preset.Primary);
+                var style = AuthorStyle(element, texture);
                 foreach (var skill in BattleSkills.All.Where(skill => skill.Kind == SkillKind.Shield && skill.Element == element))
                     AuthorPrefab(skill, style, sprite, preset);
             }
@@ -293,7 +293,7 @@ namespace Aevareth.Editor
             return (texture, sprite);
         }
 
-        private static ElementalShieldStyle AuthorStyle(MapElement element, Texture2D texture, Color highlight)
+        private static ElementalShieldStyle AuthorStyle(MapElement element, Texture2D texture)
         {
             string path = StyleFolder + "/" + element + ".asset";
             var style = AssetDatabase.LoadAssetAtPath<ElementalShieldStyle>(path);
@@ -301,73 +301,31 @@ namespace Aevareth.Editor
             {
                 style = ScriptableObject.CreateInstance<ElementalShieldStyle>();
                 style.Element = element;
-                style.Highlight = highlight;
-                var (panels, period, coverage, width, tilt, wave, direction) = element switch
+                (style.Period, style.SpinDirection, style.GatherSeconds, style.ExpireSeconds, style.Recoil) = element switch
                 {
-                    MapElement.Grass => (3, 3.3f, .76f, .29f, .27f, .53f, 1),
-                    MapElement.Water => (3, 2.85f, .86f, .25f, .25f, .61f, 1),
-                    MapElement.Fire => (3, 2.7f, .76f, .24f, .34f, .76f, 1),
-                    MapElement.Air => (2, 2.5f, .83f, .22f, .29f, .71f, -1),
-                    MapElement.Electric => (4, 2.7f, .69f, .27f, .22f, .67f, 1),
-                    MapElement.Ice => (4, 4.15f, .68f, .30f, .22f, .22f, -1),
-                    MapElement.Light => (3, 3.65f, .84f, .23f, .32f, .24f, 1),
-                    MapElement.Dark => (3, 3.15f, .80f, .29f, .32f, .68f, -1),
-                    MapElement.Poison => (3, 3.35f, .76f, .27f, .25f, .56f, 1),
-                    MapElement.Psychic => (4, 3.35f, .71f, .24f, .30f, .38f, -1),
-                    MapElement.Land => (4, 4.70f, .70f, .34f, .18f, .12f, 1),
-                    MapElement.Dragonic => (4, 3.50f, .78f, .30f, .30f, .37f, 1),
-                    MapElement.Mythic => (3, 4.00f, .80f, .26f, .32f, .48f, -1),
-                    MapElement.Metal => (4, 4.20f, .72f, .30f, .19f, .11f, -1),
-                    MapElement.Crystal => (4, 3.80f, .69f, .29f, .25f, .24f, 1),
-                    MapElement.Wood => (3, 4.40f, .72f, .32f, .21f, .32f, -1),
-                    MapElement.Glass => (4, 3.65f, .74f, .27f, .26f, .22f, 1),
-                    MapElement.Tech => (5, 3.20f, .67f, .25f, .23f, .09f, 1),
-                    _ => throw new InvalidOperationException("Missing Shield art direction for " + element)
+                    MapElement.Grass => (3.3f, 1, .40f, .43f, .46f),
+                    MapElement.Water => (3.6f, 1, .36f, .39f, .58f),
+                    MapElement.Fire => (2.7f, 1, .33f, .42f, .64f),
+                    MapElement.Air => (2.5f, -1, .31f, .39f, .47f),
+                    MapElement.Electric => (2.7f, 1, .30f, .33f, .66f),
+                    MapElement.Ice => (4.15f, -1, .38f, .40f, .62f),
+                    MapElement.Light => (3.65f, 1, .37f, .43f, .46f),
+                    MapElement.Dark => (3.15f, -1, .35f, .38f, .50f),
+                    MapElement.Poison => (3.35f, 1, .38f, .41f, .50f),
+                    MapElement.Psychic => (3.35f, -1, .34f, .40f, .54f),
+                    MapElement.Land => (4.70f, 1, .43f, .45f, .64f),
+                    MapElement.Dragonic => (3.50f, 1, .38f, .43f, .65f),
+                    MapElement.Mythic => (4.00f, -1, .40f, .44f, .44f),
+                    MapElement.Metal => (4.20f, -1, .39f, .40f, .64f),
+                    MapElement.Crystal => (3.80f, 1, .38f, .43f, .57f),
+                    MapElement.Wood => (4.40f, -1, .42f, .45f, .48f),
+                    MapElement.Glass => (3.65f, 1, .34f, .36f, .61f),
+                    MapElement.Tech => (3.20f, 1, .32f, .35f, .48f),
+                    _ => throw new InvalidOperationException("Missing Shield orbit tuning for " + element)
                 };
-                style.PanelCount = panels;
-                style.Period = period;
-                style.ArcCoverage = coverage;
-                style.BandWidth = width;
-                style.Tilt = tilt;
-                style.Wave = wave;
-                style.SpinDirection = direction;
-                style.Opacity = element == MapElement.Air || element == MapElement.Glass ? .78f : .9f;
-                var (gather, expiry, recoil, particles, driftX, driftY) = element switch
-                {
-                    MapElement.Grass => (.40f, .43f, .46f, 10, .20f, .18f),
-                    MapElement.Water => (.36f, .39f, .58f, 11, .52f, -.15f),
-                    MapElement.Fire => (.33f, .42f, .64f, 12, .52f, .44f),
-                    MapElement.Air => (.31f, .39f, .47f, 8, .66f, .33f),
-                    MapElement.Electric => (.30f, .33f, .66f, 10, .58f, .08f),
-                    MapElement.Ice => (.38f, .40f, .62f, 9, .52f, -.42f),
-                    MapElement.Light => (.37f, .43f, .46f, 9, .30f, .49f),
-                    MapElement.Dark => (.35f, .38f, .50f, 8, -.21f, -.18f),
-                    MapElement.Poison => (.38f, .41f, .50f, 11, .42f, -.16f),
-                    MapElement.Psychic => (.34f, .40f, .54f, 9, .56f, .12f),
-                    MapElement.Land => (.43f, .45f, .64f, 10, .30f, -.68f),
-                    MapElement.Dragonic => (.38f, .43f, .65f, 10, .39f, .27f),
-                    MapElement.Mythic => (.40f, .44f, .44f, 9, .38f, .45f),
-                    MapElement.Metal => (.39f, .40f, .64f, 8, .30f, -.36f),
-                    MapElement.Crystal => (.38f, .43f, .57f, 10, .60f, .16f),
-                    MapElement.Wood => (.42f, .45f, .48f, 9, .32f, -.30f),
-                    MapElement.Glass => (.34f, .36f, .61f, 11, .65f, -.32f),
-                    MapElement.Tech => (.32f, .35f, .48f, 9, .34f, .25f),
-                    _ => throw new InvalidOperationException("Missing Shield reaction art direction for " + element)
-                };
-                style.GatherSeconds = gather;
-                style.ExpireSeconds = expiry;
-                style.Recoil = recoil;
-                style.Particles = particles;
-                style.ExitDrift = new Vector2(driftX, driftY);
-                style.UvRadii = new Vector2(.33f, .49f);
                 AssetDatabase.CreateAsset(style, path);
             }
             style.Master = texture;
-            if (element == MapElement.Water)
-            {
-                style.Period = 3.6f;
-                style.Opacity = 1f;
-            }
             EditorUtility.SetDirty(style);
             return style;
         }

@@ -14,18 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.ElementalShieldStyle
   Element: 16
   Master: {fileID: 2800000, guid: fd3b3a01b05c5e74a8f87519714d687b, type: 3}
-  Highlight: {r: 0.22, g: 0.76, b: 0.7, a: 1}
-  PanelCount: 4
   Period: 3.65
-  ArcCoverage: 0.74
-  BandWidth: 0.27
-  Tilt: 0.26
-  Opacity: 0.78
-  Wave: 0.22
   GatherSeconds: 0.34
   ExpireSeconds: 0.36
-  ExitDrift: {x: 0.65, y: -0.32}
-  Particles: 11
   Recoil: 0.61
   SpinDirection: 1
-  UvRadii: {x: 0.33, y: 0.49}

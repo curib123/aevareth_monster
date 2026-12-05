@@ -59,7 +59,7 @@ namespace Aevareth.Tests.PlayMode
             var cinematic = SceneComponent<BattleCinematicPlayer>();
             var actor = FindImage("Player Back Art");
             var slots = Enumerable.Range(0, battle.Skills.Count).ToDictionary(index => battle.Skills[index].Id);
-            SetShieldFixtureEnemyMove(battle, BattleSkills.Find("fire-kiln-heart"));
+            SetShieldFixtureEnemyMove(battle, BattleSkills.Find("grass-root-aegis"));
             Assert.That(cinematic.ReducedMotion, Is.False);
 
             yield return Click(FindButton("BattleMoveButton" + slots[firstId]));
@@ -157,13 +157,13 @@ namespace Aevareth.Tests.PlayMode
         {
             var skill = BattleSkills.Find(id);
             var learner = AuditLearner(skill);
-            var harmless = BattleSkills.Find("fire-kiln-heart");
+            var openingAttack = BattleSkills.Find("grass-leaf-dart");
             var arena = RealmAdventureCatalog.Load().Worlds.Single(map => map.Element == skill.Element);
             int unlock = SkillLearning.UnlockLevel(learner, skill);
-            var lead = enemyCaster ? AuditLearner(harmless) : learner;
+            var lead = enemyCaster ? AuditLearner(openingAttack) : learner;
             var opponent = enemyCaster ? learner : arena.EncounterPool.First(monster => monster != null && monster != lead && !monster.IsRetired);
             // Use the first legal player form and the fully evolved opposing caster to exercise both projection scales.
-            yield return OpenAuthoredSkillBattle(lead.Id, enemyCaster ? harmless.Id : id, enemyCaster ? 100 : unlock,
+            yield return OpenAuthoredSkillBattle(lead.Id, enemyCaster ? openingAttack.Id : id, enemyCaster ? 100 : unlock,
                 auditArena: arena, auditOpponent: opponent, auditOpponentLevel: enemyCaster ? 100 : 20);
 
             var screen = CurrentBattleScreen();
@@ -172,8 +172,10 @@ namespace Aevareth.Tests.PlayMode
             var presentation = cinematic.Catalog.Find(id);
             var statuses = screen.GetComponent<SkillStatusController>();
             var actor = FindImage(enemyCaster ? "Enemy Front Art" : "Player Back Art");
-            SetShieldFixtureEnemyMove(battle, enemyCaster ? skill : harmless);
-            int slot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == (enemyCaster ? harmless.Id : id));
+            SetBuffIndicatorFixtureDamage(battle, false);
+            // A shield reply keeps the tested player protection fresh, including one-hit shields.
+            SetShieldFixtureEnemyMove(battle, enemyCaster ? skill : BattleSkills.Find("grass-root-aegis"));
+            int slot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == (enemyCaster ? openingAttack.Id : id));
             int uses = battle.GetSkillUses(slot);
             int maxHp = enemyCaster ? battle.EnemyMaxHp : battle.PlayerMaxHp;
             int shieldHp = maxHp * skill.ShieldHpPercent / 100;
@@ -205,6 +207,8 @@ namespace Aevareth.Tests.PlayMode
             var aura = AssertElementalShieldLayers(view, actor, id);
             var style = aura.FrontRibbon.Style;
             Assert.That(style.Element, Is.EqualTo(skill.Element));
+            Assert.That(presentation.AuthoredSequence.Sprites.Where(track => !track.Suppressed && track.Image != null)
+                .Select(track => track.Frames.Single().texture), Is.All.SameAs(style.Master));
             Assert.That(view.ShieldHp, Is.EqualTo(shieldHp));
             Assert.That(view.RemainingHits, Is.EqualTo(skill.DurationHits));
             Assert.That(statuses.Find(!enemyCaster, StatusKind.None), Is.Null);
@@ -216,8 +220,8 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(enemyCaster ? battle.LastEnemyDamage : battle.LastPlayerDamage, Is.Zero);
             Assert.That(statuses.Find(enemyCaster, StatusKind.None)?.IsShield, Is.True);
             yield return new WaitForSecondsRealtime(style.GatherSeconds + .05f);
-            AssertShieldArcMotion(statuses, aura, reduced: false);
-            AssertShieldArcMotion(statuses, aura, reduced: true);
+            AssertShieldOrbitMotion(statuses, aura, reduced: false);
+            AssertShieldOrbitMotion(statuses, aura, reduced: true);
             RecordElementalShieldComplexity(aura, style.Period, id, side);
             statuses.Sample(Time.unscaledTime, false, false);
             yield return CaptureElementalShieldOrbit(cinematic, statuses, aura, evidence, relative, 16, style.Period / 16f, reduced: false);
@@ -306,8 +310,8 @@ namespace Aevareth.Tests.PlayMode
                 peakVertices = Mathf.Max(peakVertices, front.vertexCount + rear.vertexCount);
                 peakTriangles = Mathf.Max(peakTriangles, (int)(front.GetIndexCount(0) + rear.GetIndexCount(0)) / 3);
             }
-            Assert.That(peakVertices, Is.InRange(18, 1100), "Both settled layers must stay within the shield mesh budget.");
-            Assert.That(peakTriangles, Is.InRange(10, 800));
+            Assert.That(peakVertices, Is.EqualTo(12), "The two layers share three four-vertex shield faces.");
+            Assert.That(peakTriangles, Is.EqualTo(6));
             TestContext.WriteLine($"ELEMENTAL_SHIELD_GEOMETRY {id} {side} samples={samples} " +
                 $"peakCombinedVertices={peakVertices} peakCombinedTriangles={peakTriangles} depthCanvases=2 sharedTextures=1");
         }

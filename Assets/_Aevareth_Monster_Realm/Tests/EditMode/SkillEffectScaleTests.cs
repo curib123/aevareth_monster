@@ -35,9 +35,6 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(owner.AuthoredSequence.EffectScale, Is.EqualTo(1f), skill.Id + " is unchanged");
             }
             Assert.That(SkillEffectScaleAuthoring.Scales.Values.Select(s => s.Cast).Distinct().Count(), Is.GreaterThan(2), "Casts use different sizes.");
-            var shieldWidths = BattleSkills.All.Where(skill => skill.Kind == SkillKind.Shield)
-                .Select(skill => Prefab(skill.Id).GetComponentInChildren<SkillStatusPresentation>(true).Aura.FrontRibbon.Style.BandWidth);
-            Assert.That(shieldWidths.Distinct().Count(), Is.GreaterThan(2), "Elemental shield bands use different widths.");
         }
 
         [TestCase(false, false)]

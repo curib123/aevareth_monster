@@ -145,7 +145,7 @@ namespace Aevareth.Tests.PlayMode
         {
             var front = CaptureRenderedGraphic(aura.FrontRibbon);
             var rear = CaptureRenderedGraphic(aura.RearRibbon);
-            AssertShieldOrbitMesh(aura, front, rear);
+            AssertShieldOrbitMesh(front, rear);
             var vertices = front.Vertices.Concat(rear.Vertices).ToArray();
             var width = vertices.Max(vertex => vertex.x) - vertices.Min(vertex => vertex.x);
             var height = vertices.Max(vertex => vertex.y) - vertices.Min(vertex => vertex.y);
