@@ -1,9 +1,10 @@
-﻿using UnityEngine;
+﻿using Aevareth.Adventure;
+using UnityEngine;
 using UnityEngine.UI;
 
 namespace Aevareth.UI
 {
-    /// <summary>Projects sectors sampled from the master artwork onto one depth half of the elemental shell.</summary>
+    /// <summary>Draws one depth half of the authored shield orbit.</summary>
     [DisallowMultipleComponent, RequireComponent(typeof(CanvasRenderer))]
     public sealed class SkillShieldRibbon : MaskableGraphic
     {
@@ -48,9 +49,42 @@ namespace Aevareth.UI
             float phase = Mathf.Repeat(_flow / Mathf.Max(.1f, Style.Period), 1f) * Turn;
             float direction = Style.SpinDirection < 0 ? -1f : 1f;
             float opacity = _envelope * Style.Opacity * (_softFlash ? .59f : 1f);
+            if (Style.Element == MapElement.Water)
+            {
+                DrawWaterShields(mesh, .38f + phase * direction, opacity);
+                return;
+            }
             DrawBand(mesh, .38f + phase * direction, 1f, opacity);
             DrawBand(mesh, 1.72f - phase * direction, -1f, opacity * .67f);
             DrawFragments(mesh, phase * direction, opacity);
+        }
+
+        private void DrawWaterShields(VertexHelper mesh, float phase, float opacity)
+        {
+            const int shieldCount = 3;
+            float halfSize = Mathf.Min(_radius.x, _radius.y) * .54f;
+            Color artwork = color;
+            artwork.a *= opacity;
+            for (int shield = 0; shield < shieldCount; shield++)
+            {
+                float angle = phase + shield * Turn / shieldCount;
+                float depth = Mathf.Sin(angle);
+                if (Rear != (depth < 0f)) continue;
+
+                float side = Mathf.Cos(angle);
+                var center = _center + new Vector2(side * _radius.x, -depth * _radius.y);
+                float scale = .94f + .06f * depth + .06f * ImpactAt(side);
+                float roll = side * .14f;
+                var right = new Vector2(Mathf.Cos(roll), Mathf.Sin(roll)) * (halfSize * scale);
+                var up = new Vector2(-right.y, right.x);
+                int start = mesh.currentVertCount;
+                mesh.AddVert(center - right - up, artwork, Vector2.zero);
+                mesh.AddVert(center - right + up, artwork, Vector2.up);
+                mesh.AddVert(center + right + up, artwork, Vector2.one);
+                mesh.AddVert(center + right - up, artwork, Vector2.right);
+                mesh.AddTriangle(start, start + 1, start + 2);
+                mesh.AddTriangle(start, start + 2, start + 3);
+            }
         }
 
         private void DrawBand(VertexHelper mesh, float phase, float bank, float opacity)

@@ -16,11 +16,11 @@ MonoBehaviour:
   Master: {fileID: 2800000, guid: ef381d0f848cd7941af883e7d5bccd98, type: 3}
   Highlight: {r: 0.18, g: 0.76, b: 1, a: 1}
   PanelCount: 3
-  Period: 2.85
+  Period: 3.6
   ArcCoverage: 0.86
   BandWidth: 0.25
   Tilt: 0.25
-  Opacity: 0.9
+  Opacity: 1
   Wave: 0.61
   GatherSeconds: 0.36
   ExpireSeconds: 0.39

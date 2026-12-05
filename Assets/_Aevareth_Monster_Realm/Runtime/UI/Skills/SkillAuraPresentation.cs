@@ -82,7 +82,10 @@ namespace Aevareth.UI
         {
             FitLayeredTarget(target);
             _shieldCenter = new Vector2(visible.center.x, Mathf.Lerp(visible.yMin, visible.yMax, ShieldCenterHeight));
-            float room = Mathf.Min(_shieldCenter.x - minX, maxX - _shieldCenter.x) - ShieldEdgePadding;
+            float edge = Mathf.Min(_shieldCenter.x - minX, maxX - _shieldCenter.x);
+            float room = edge - ShieldEdgePadding;
+            // Full Water shields need space for their artwork beyond the orbit's outermost center.
+            if (ShieldStyle?.Element == MapElement.Water) room = Mathf.Min(room, edge / 1.6f);
             float width = Mathf.Clamp(visible.width * ShieldRadiusWidth + 12f, 0f, Mathf.Max(0f, room));
             _shieldRadius = new Vector2(width, Mathf.Min(visible.height * ShieldRadiusHeight, width * .89f));
         }

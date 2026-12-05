@@ -105,7 +105,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(battle.PlayerShield, Is.Zero);
             Assert.That(statuses.Find(false, StatusKind.None), Is.Null);
             if (!AevarethUiPreferences.Muted) Assert.That(aura.Voice.clip, Is.SameAs(aura.ExitCue));
-            yield return WaitFor(() => !view.gameObject.activeSelf, "Both water layers should finish their exit.");
+            yield return WaitFor(() => !view.gameObject.activeSelf, "The orbit should finish fading after the shield breaks.");
             AssertWaterShieldHidden(aura);
 
             yield return Click(move);
@@ -127,7 +127,7 @@ namespace Aevareth.Tests.PlayMode
                 AevarethUiPreferences.ReducedFlash = reduced;
                 var skill = BattleSkills.Find(WaterShieldSkill);
                 var caster = AuditLearner(skill);
-                var opening = BattleSkills.Find("fire-kiln-heart");
+                var opening = BattleSkills.Find("grass-leaf-dart");
                 var lead = AuditLearner(opening);
                 var arena = RealmAdventureCatalog.Load().Worlds.Single(map => map.Element == MapElement.Water);
                 yield return OpenAuthoredSkillBattle(lead.Id, opening.Id, 100, auditArena: arena, auditOpponent: caster,
@@ -138,6 +138,7 @@ namespace Aevareth.Tests.PlayMode
                 var cinematic = SceneComponent<BattleCinematicPlayer>();
                 var statuses = screen.GetComponent<SkillStatusController>();
                 var actor = FindImage("Enemy Front Art");
+                SetBuffIndicatorFixtureDamage(battle, false);
                 SetShieldFixtureEnemyMove(battle, skill);
                 int slot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == opening.Id);
                 yield return Click(FindButton("BattleMoveButton" + slot));
@@ -223,8 +224,7 @@ namespace Aevareth.Tests.PlayMode
             statuses.Sample(now, reduced, reduced);
             var front = CaptureRenderedGraphic(aura.FrontRibbon);
             var rear = CaptureRenderedGraphic(aura.RearRibbon);
-            AssertShieldArcMesh(front);
-            AssertShieldArcMesh(rear);
+            AssertShieldOrbitMesh(aura, front, rear);
             bool frontChanged = false, rearChanged = false;
             int samples = reduced ? 1 : 8;
             for (int sample = 1; sample <= samples; sample++)
@@ -232,14 +232,44 @@ namespace Aevareth.Tests.PlayMode
                 statuses.Sample(now + sample * .21f, reduced, reduced);
                 var nextFront = CaptureRenderedGraphic(aura.FrontRibbon);
                 var nextRear = CaptureRenderedGraphic(aura.RearRibbon);
-                AssertShieldArcMesh(nextFront);
-                AssertShieldArcMesh(nextRear);
+                AssertShieldOrbitMesh(aura, nextFront, nextRear);
                 frontChanged |= ShieldArcChanged(front, nextFront);
                 rearChanged |= ShieldArcChanged(rear, nextRear);
             }
             Assert.That(frontChanged, Is.EqualTo(!reduced), "Near arcs must animate only with motion enabled.");
             Assert.That(rearChanged, Is.EqualTo(!reduced), "Far arcs must animate only with motion enabled.");
             statuses.Sample(now, reduced, reduced);
+        }
+
+        private static void AssertShieldOrbitMesh(SkillAuraPresentation aura, RenderedGraphicSnapshot front, RenderedGraphicSnapshot rear)
+        {
+            if (aura.FrontRibbon.Style.Element != MapElement.Water)
+            {
+                AssertShieldArcMesh(front);
+                AssertShieldArcMesh(rear);
+                return;
+            }
+
+            Assert.That(front.Vertices.Length + rear.Vertices.Length, Is.EqualTo(12), "Three complete shield quads.");
+            var centers = new List<(Vector3 position, float radius)>(3);
+            foreach (var layer in new[] { front, rear })
+            {
+                Assert.That(layer.Vertices.Length, Is.EqualTo(4).Or.EqualTo(8));
+                Assert.That(layer.Triangles.Length, Is.EqualTo(layer.Vertices.Length / 4 * 6));
+                for (int i = 0; i < layer.Vertices.Length; i += 4)
+                {
+                    Assert.That(layer.Uvs.Skip(i).Take(4), Is.EqualTo(new[] { Vector2.zero, Vector2.up, Vector2.one, Vector2.right }));
+                    Vector3 diagonal = layer.Vertices[i + 2] - layer.Vertices[i];
+                    float height = Vector3.Distance(layer.Vertices[i], layer.Vertices[i + 1]);
+                    float width = Vector3.Distance(layer.Vertices[i], layer.Vertices[i + 3]);
+                    Assert.That(width, Is.EqualTo(height).Within(.01f), "The full square PNG keeps its aspect ratio.");
+                    centers.Add((layer.Vertices[i] + diagonal * .5f, diagonal.magnitude * .5f));
+                }
+            }
+            for (int i = 0; i < centers.Count; i++)
+            for (int j = i + 1; j < centers.Count; j++)
+                Assert.That(Vector3.Distance(centers[i].position, centers[j].position),
+                    Is.GreaterThan(centers[i].radius + centers[j].radius), "The orbit keeps the shield faces apart.");
         }
 
         private static void AssertShieldArcMesh(RenderedGraphicSnapshot layer)

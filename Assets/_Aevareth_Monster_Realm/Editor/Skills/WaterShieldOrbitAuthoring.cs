@@ -363,6 +363,11 @@ namespace Aevareth.Editor
                 AssetDatabase.CreateAsset(style, path);
             }
             style.Master = texture;
+            if (element == MapElement.Water)
+            {
+                style.Period = 3.6f;
+                style.Opacity = 1f;
+            }
             EditorUtility.SetDirty(style);
             return style;
         }
