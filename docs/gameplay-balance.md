@@ -786,3 +786,17 @@ It could still recruit elsewhere and choose its party, shop purchases and combat
 
 Recovery refers to the simulator's advanced clock. The separate walking estimates compare both authored course branches.
 The native receipt is `Logs/BetaReadiness-20261202/improvement-all-three-cache-pending-hunts.xml`.
+
+
+## Continuous campaign and Origin depth 21
+
+The Aquafin seed-109 audit started from the ordinary campaign setup and carried the same save
+through 24 chapters and 21 Origin gates. The party entered Origin with Aquafin at level 100,
+Dualtalon at 95, Psionhart at 97 and Duskphinx at 93. It defeated all 21 champions in six to 21
+turns each, fought 19 distinct lead species, spent 279 skill uses and no healing items, and
+received 2,265 battle coins. The audit reopened the save after every gate.
+
+The source is the native `TheCampaignSaveContinuesThroughOriginDepthTwentyOne` receipt at
+`Logs/BetaContinuation-20261203/audit-secondary-fixtures-and-origin-1205/results.xml`.
+The run uses automated encounter choices and the game's recovery rules. Manual realm navigation
+and human pacing need separate evidence.

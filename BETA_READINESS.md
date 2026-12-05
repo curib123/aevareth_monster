@@ -91,6 +91,13 @@ score expectations.
   The scenario receipts are `audit-campaign-continuity-rerun-1205/results.xml` and `audit-progression-continuity-1205/results.xml`
   under `Logs/SkillSystemRedesign/`.
 
+The extended Aquafin seed-109 run crossed all 24 campaign chapters and then cleared 21 consecutive
+Origin gates on the original save. It reopened after each gate. The party won all 21 fights in 274
+turns, earned 2,265 battle coins and spent no healing items. This run and 37 other focused cases
+passed in `audit-secondary-fixtures-and-origin-1205/results.xml`. One older Venom Rupture learnset
+assertion still assumed each Poison family learns its own opener. The follow-up checks authored
+pairs and permits a teammate to prepare the combo.
+
 The unfiltered Unity suites remain release gates for the latest APK. Physical Android
 validation and observed human playtesting are deferred.
 
