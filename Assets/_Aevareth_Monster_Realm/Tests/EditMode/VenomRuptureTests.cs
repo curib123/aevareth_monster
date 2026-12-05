@@ -35,7 +35,7 @@ namespace Aevareth.Tests.EditMode
             _player.MaxHp = _enemy.MaxHp = 10000;
             _player.SkillProgression = new[] { PoisonSetupId, Id, "grass-leaf-dart", "grass-root-aegis" };
             _enemy.SkillProgression = new[] { "grass-leaf-dart" };
-            return new BattleState(_player, _enemy, false, 0, 100, 100, null,
+            return new BattleState(_player, _enemy, false, 1, 100, 100, null,
                 new MonsterStats(10000, 100, 0, 0), _player.SkillProgression.Select(BattleSkills.Find).ToArray(),
                 enemyStats: new MonsterStats(10000, 1, 0, 0), enemyEquipment: new[] { BattleSkills.Find("grass-leaf-dart") });
         }
@@ -162,7 +162,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void ConfirmedConsumptionEndsTheAuthoredPoisonViewAtTheContactBoundary()
+        public void ConfirmedConsumptionEndsThePoisonIndicatorAtTheContactBoundary()
         {
             var battle = Battle();
             Assert.That(battle.TryUseSkill(0), Is.True);
@@ -206,7 +206,9 @@ namespace Aevareth.Tests.EditMode
             var learners = Directory.GetFiles(Root + "Data/Adventure/Monsters", "*.asset")
                 .Select(AssetDatabase.LoadAssetAtPath<MonsterDefinition>)
                 .Where(monster => monster != null && !monster.IsRetired && monster.SkillProgression.Contains(Id)).ToArray();
-            Assert.That(learners.Any(monster => monster.Element == MapElement.Poison), Is.True);
+            Assert.That(learners.Any(monster => monster.Element == MapElement.Poison &&
+                SkillLearning.UnlockLevel(monster, dart) > 0), Is.True,
+                "At least one native family must be able to prepare and use the combo with its own authored moves.");
             Assert.That(learners.Any(monster => monster.Id == "pyrekit" && monster.Element == MapElement.Fire), Is.True,
                 "Pyrekit's authored cross-element capstone remains learnable.");
             foreach (var monster in learners)
@@ -218,8 +220,8 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(SkillLearning.Eligible(rupture, monster, unlock - 1, default), Is.False, monster.Id);
                 Assert.That(SkillLearning.Eligible(rupture, monster, unlock, default), Is.True, monster.Id);
                 int dartUnlock = SkillLearning.UnlockLevel(monster, dart);
-                if (monster.Element == MapElement.Poison)
-                    Assert.That(dartUnlock, Is.InRange(1, unlock - 1), monster.Id + " can prepare the original combo earlier.");
+                if (dartUnlock > 0)
+                    Assert.That(dartUnlock, Is.LessThan(unlock), monster.Id + " learns its own Poison setup first.");
             }
         }
 
