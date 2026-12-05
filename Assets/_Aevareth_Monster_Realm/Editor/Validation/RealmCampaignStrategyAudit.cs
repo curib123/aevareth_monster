@@ -26,7 +26,7 @@ namespace Aevareth.Editor
             public int Seed, StartingPrisms, OpeningCoins, OpeningCrystals;
             public bool Completed, ShopPurchasesAllowed;
             public WorldResult[] Worlds;
-            public int OriginGatesCleared;
+            public int OriginGatesCleared, OriginRecoverySeconds;
             public BattleResult[] OriginBattles;
         }
 
@@ -245,6 +245,7 @@ namespace Aevareth.Editor
                         throw new InvalidOperationException("Origin must reopen at the next depth after a confirmed gate.");
                     report.OriginGatesCleared++;
                 }
+                report.OriginRecoverySeconds = _result.RecoverySeconds;
                 report.OriginBattles = _battles.ToArray();
             }
 

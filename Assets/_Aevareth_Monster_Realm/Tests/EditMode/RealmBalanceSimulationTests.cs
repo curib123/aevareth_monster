@@ -125,6 +125,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(result.Worlds, Has.Length.EqualTo(GameBalance.CampaignChapterCount));
             Assert.That(result.OriginGatesCleared, Is.EqualTo(gates), result.Blocker);
             Assert.That(result.OriginBattles.Select(battle => battle.Outcome), Is.All.EqualTo("victory"));
+            Assert.That(result.OriginRecoverySeconds, Is.Positive, "Include the timed recovery used between Origin gates.");
         }
 
         private static void MeasureRecruitingJourney(string starter, int seed)
