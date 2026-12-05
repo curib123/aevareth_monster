@@ -48,6 +48,13 @@ EXP, allocated points, unspent points and the historical training-point budget
 are preserved. Captured forms retain their existing anchor behavior. See
 [wild evolution stages](wild-evolution-stages.md).
 
+Levels automatically grow maximum HP, offence and defence. The first three use
+rounded integer stats, and critical chance rises by 0.1 percentage point per
+level up to the 50% cap. Each form adds 3% of the monster's level-scaled HP,
+4% of its level-scaled offence, 6% of its level-scaled defence, and one critical
+percentage point. Family bonuses stack with these gains. The Victory card shows
+level and form gains separately. Manual points are available for extra training.
+
 Encounter EXP uses the strongest frozen level in the accepted battle party.
 Changing the lead, immediately switching, or adding weak reserves cannot inflate
 the encounter budget. `BattleExperienceDistribution` divides that fixed reward into 40% shared

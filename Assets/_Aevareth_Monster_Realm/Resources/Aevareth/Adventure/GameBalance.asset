@@ -14,6 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.GameBalance
   HpGrowthPercent: 4
   AttackGrowthPercent: 3
+  LevelCriticalBasisPoints: 10
+  EvolutionHpPercentPerStage: 3
+  EvolutionOffencePercentPerStage: 4
+  EvolutionCriticalBasisPointsPerStage: 100
   AllocationSoftCap: 20
   MaximumAllocationBonus: 0.65
   MaximumCriticalBonus: 0.2

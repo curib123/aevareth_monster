@@ -40,14 +40,21 @@ namespace Aevareth.Adventure
             int hp = MonsterGrowth.ScaleMaxHp(definition.MaxHp, level);
             int offence = MonsterGrowth.ScaleAttack(definition.Attack, level);
             int defence = definition.Defence <= 0 ? 0 : MonsterGrowth.ScaleAttack(definition.Defence, level);
+            var rules = GameBalance.Current;
             var familyBonus = definition.GetFamilyEvolutionBonus(form);
-            int inheritedDefence = form >= 2 ? (form - 1) * FormBonus(defence, 6) : 0;
-            int trainedDefence = applyTrainingSpecialization ? GameBalance.Current.SpecializationDefenceBonus(allocation.Defence) : 0;
-            float trainedCritical = applyTrainingSpecialization ? GameBalance.Current.SpecializationCriticalBonus(allocation.Critical) : 0f;
-            return new MonsterStats(AddPoints(hp, allocation.Hp, 5, PercentOf(hp, familyBonus.HpPercent)),
-                AddPoints(offence, allocation.Offence, 1, form >= 3 ? FormBonus(offence, 8) : 0),
-                AddPoints(defence, allocation.Defence, 1, inheritedDefence + PercentOf(defence, familyBonus.DefencePercent) + trainedDefence),
-                definition.CritPercent * .01f + familyBonus.CriticalPoints * .01f + .005f * Math.Max(0, allocation.Critical) + trainedCritical);
+            int evolutions = form - 1;
+            int evolvedHp = evolutions * FormBonus(hp, rules.EvolutionHpPercentPerStage);
+            int evolvedOffence = evolutions * FormBonus(offence, rules.EvolutionOffencePercentPerStage);
+            int evolvedDefence = evolutions * FormBonus(defence, 6);
+            float criticalGrowth = ((MonsterGrowth.ClampLevel(level) - 1) * rules.LevelCriticalBasisPoints +
+                evolutions * rules.EvolutionCriticalBasisPointsPerStage) / 10000f;
+            int trainedDefence = applyTrainingSpecialization ? rules.SpecializationDefenceBonus(allocation.Defence) : 0;
+            float trainedCritical = applyTrainingSpecialization ? rules.SpecializationCriticalBonus(allocation.Critical) : 0f;
+            return new MonsterStats(AddPoints(hp, allocation.Hp, 5, evolvedHp + PercentOf(hp, familyBonus.HpPercent)),
+                AddPoints(offence, allocation.Offence, 1, evolvedOffence),
+                AddPoints(defence, allocation.Defence, 1, evolvedDefence + PercentOf(defence, familyBonus.DefencePercent) + trainedDefence),
+                (definition.CritPercent + familyBonus.CriticalPoints) * .01f + criticalGrowth +
+                .005f * Math.Max(0, allocation.Critical) + trainedCritical);
         }
 
         internal static MonsterStats LegacyFor(MonsterDefinition definition,int level,StatAllocation allocation)
@@ -57,7 +64,7 @@ namespace Aevareth.Adventure
         }
         private static int LegacyScale(int stat,int level,int percent)=>(int)Math.Min(int.MaxValue,(Math.Max(1L,stat)*(100+percent*(MonsterGrowth.ClampLevel(level)-1))+50)/100);
         private static int PercentOf(int value, int percent) => (int)(((long)value * percent + 50) / 100);
-        private static int FormBonus(int value, int percent) => Math.Max(1, PercentOf(value, percent));
+        private static int FormBonus(int value, int percent) => percent > 0 ? Math.Max(1, PercentOf(value, percent)) : 0;
         private static int AddPoints(int value,int points,int gain,int bonus=0)=>(int)Math.Min(int.MaxValue,Math.Max(0L,(long)value+(long)Math.Max(0,points)*gain+bonus));
     }
 

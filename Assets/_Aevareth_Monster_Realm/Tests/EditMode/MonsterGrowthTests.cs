@@ -85,6 +85,26 @@ namespace Aevareth.Tests.EditMode
             Assert.That(MonsterGrowth.ScaleAttack(baseAttack, level), Is.EqualTo(expectedAttack));
         }
 
+        [Test]
+        public void UntrainedMonstersGainStatsAsTheyLevelInTheSameForm()
+        {
+            var monster = Monster(60, 12);
+            monster.Defence = 6;
+            var initial = MonsterStats.For(monster, 1, stage: 1);
+            var previous = initial;
+            for (int level = 2; level <= MonsterGrowth.MaxLevel; level++)
+            {
+                var stats = MonsterStats.For(monster, level, stage: 1);
+                Assert.That(stats.MaxHp, Is.GreaterThan(previous.MaxHp), "Level " + level);
+                Assert.That(stats.CriticalChance - previous.CriticalChance, Is.EqualTo(.001f).Within(.00001f), "Level " + level);
+                Assert.That(stats.Offence, Is.GreaterThanOrEqualTo(previous.Offence));
+                Assert.That(stats.Defence, Is.GreaterThanOrEqualTo(previous.Defence));
+                previous = stats;
+            }
+            Assert.That(previous.Offence, Is.GreaterThan(initial.Offence));
+            Assert.That(previous.Defence, Is.GreaterThan(initial.Defence));
+        }
+
         [TestCase(5, false, false, 50)]
         [TestCase(5, true, false, 74)]
         [TestCase(5, true, true, 124)]

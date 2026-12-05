@@ -160,15 +160,16 @@ namespace Aevareth.Adventure
                 int stage = StageForLevel(level), beforeStage = StageForLevel(level - 1);
                 MonsterStats stats = MonsterStats.For(monster, level, allocation, stage);
                 MonsterStats beforeStats = MonsterStats.For(monster, level - 1, allocation, beforeStage);
+                MonsterStats leveledStats = stage == beforeStage ? stats : MonsterStats.For(monster, level, allocation, beforeStage);
                 foreach (BattleSkill skill in skills)
                     if (!notified.Contains(skill.Id) && SkillLearning.Eligible(skill, monster, level, stats, instanceSkills: instanceSkills))
                     { unlocked.Add(skill); notified.Add(skill.Id); }
                 int points = MonsterGrowth.PointBudget(level, forms) - MonsterGrowth.PointBudget(level - 1, forms);
                 levels.Add(new ProgressionLevelStep(level - 1, level, beforeStats,
-                    stats, points, unlocked.AsReadOnly()));
+                    leveledStats, points, unlocked.AsReadOnly()));
                 if (stage > beforeStage && (pendingStages == null || pendingStages.Contains(stage)))
                     evolutions.Add(new ProgressionEvolutionStep(beforeStage, stage, level, monster.GetFrontForStage(beforeStage),
-                        monster.GetFrontForStage(stage), beforeStats, stats));
+                        monster.GetFrontForStage(stage), leveledStats, stats));
             }
             Levels = levels.AsReadOnly(); Evolutions = evolutions.AsReadOnly();
 

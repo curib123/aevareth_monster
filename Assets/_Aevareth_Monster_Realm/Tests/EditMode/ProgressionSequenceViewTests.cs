@@ -349,6 +349,20 @@ namespace Aevareth.Tests.EditMode
             _controller.SkipAnimation();
             Assert.That(label.rectTransform.anchoredPosition, Is.EqualTo(origin), "Reopening must restore the original placement rather than capture a transient animation offset.");
         }
+        [Test]
+        public void LevelAndEvolutionReceiptsShowSeparateAutomaticGains()
+        {
+            var receipt = EvolutionReceipt(_monster);
+            var level = receipt.Levels[0];
+            var form = receipt.Evolutions[0];
+            Assert.That(level.AfterStats, Is.EqualTo(form.BeforeStats));
+            Assert.That(level.AfterStats.CriticalChance - level.BeforeStats.CriticalChance, Is.EqualTo(.001f).Within(.00001f));
+            Assert.That(form.AfterStats.CriticalChance - form.BeforeStats.CriticalChance, Is.EqualTo(.01f).Within(.00001f));
+            Assert.That(form.AfterStats.MaxHp, Is.GreaterThan(form.BeforeStats.MaxHp));
+            Assert.That(form.AfterStats.Offence, Is.GreaterThan(form.BeforeStats.Offence));
+            Assert.That(form.AfterStats.Defence, Is.GreaterThan(form.BeforeStats.Defence));
+        }
+
         private static MonsterProgressionRecord EvolutionReceipt(MonsterDefinition monster, int experiencePastMilestone = 0)
         {
             int level = GameBalance.Current.EvolutionTwo;

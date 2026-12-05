@@ -1626,6 +1626,7 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitFor(() => FindText("Result Current Level").text == "Lv. 41", "The current level updates after the XP bar fills.");
             Assert.That(FindText("Result Next Level").text, Is.EqualTo("Lv. 42"));
             Assert.That(progression.Phase, Is.EqualTo(ProgressionPhase.LevelUp));
+            Assert.That(progression.DisplayedSkills, Does.Contain("HP +").And.Contain("CRIT +"));
             Assert.That(FindText("BattleGrowthProgress").text, Is.EqualTo($"Lv. 41   XP 0 / {MonsterGrowth.ExperienceToNextLevel(progression.DisplayedExperience)}"));
             Assert.That(resultFill.anchorMax.x, Is.Zero);
             Assert.That(FindText("Result Stat Value HP").text, Is.EqualTo(receipt.AfterStats.MaxHp.ToString()));
@@ -1659,6 +1660,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(incoming.sprite, Is.SameAs(after));
             Assert.That(incoming.color.a, Is.GreaterThan(0f).And.LessThan(1f), "Both stages blend in the same portrait socket.");
             yield return WaitFor(() => progression.Phase == ProgressionPhase.EvolutionComplete, "The evolved form should finish automatically.");
+            Assert.That(progression.DisplayedSkills, Does.Contain("HP +").And.Contain("OFF +").And.Contain("DEF +").And.Contain("CRIT +"));
             Assert.That(Time.realtimeSinceStartup - began, Is.InRange(2f, 5f));
             yield return WaitFor(() => !progression.IsPlaying, "Evolution should finish without a second Continue action.");
             Assert.That(FindImage("Result Monster Art").sprite, Is.SameAs(after));

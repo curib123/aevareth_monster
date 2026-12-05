@@ -175,11 +175,11 @@ namespace Aevareth.Tests.EditMode
         {
             var earlier = new BattleState(_lead, _enemy, false, 72, 90, 90, playerStage: 1, enemyStage: 2);
             var evolved = new BattleState(_lead, _enemy, false, 72, 90, 90, playerStage: 3, enemyStage: 3);
-            Assert.That(earlier.PlayerMaxHp, Is.EqualTo(evolved.PlayerMaxHp));
+            Assert.That(earlier.PlayerMaxHp, Is.LessThan(evolved.PlayerMaxHp));
             Assert.That(earlier.PlayerAttack, Is.LessThan(evolved.PlayerAttack));
             Assert.That(earlier.PlayerDefence, Is.LessThan(evolved.PlayerDefence));
-            Assert.That(earlier.PlayerCriticalChance, Is.EqualTo(evolved.PlayerCriticalChance));
-            Assert.That(earlier.EnemyMaxHp, Is.EqualTo(evolved.EnemyMaxHp));
+            Assert.That(earlier.PlayerCriticalChance, Is.LessThan(evolved.PlayerCriticalChance));
+            Assert.That(earlier.EnemyMaxHp, Is.LessThan(evolved.EnemyMaxHp));
             Assert.That(earlier.EnemyAttack, Is.LessThan(evolved.EnemyAttack));
             Assert.That(earlier.EnemyDefence, Is.LessThan(evolved.EnemyDefence));
             earlier.Attack(false);

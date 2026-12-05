@@ -364,8 +364,11 @@ namespace Aevareth.Tests.EditMode
             Assert.That(guardian.TryGetTrainerTeam(out var team, out string error), Is.True, error);
             Assert.That(team.Length, Is.EqualTo(1));
             Assert.That((team[0].Monster.Id, team[0].Level), Is.EqualTo(("shalecrest", 16)));
-            var savedStats = GameBalance.Current.EnemyStats(authored, guardian, team[0].Monster, team[0].Level);
-            Assert.That((savedStats.MaxHp, savedStats.Offence, savedStats.Defence), Is.EqualTo((127, 21, 16)));
+            var rules = GameBalance.Current;
+            var savedStats = rules.EnemyStats(authored, guardian, team[0].Monster, team[0].Level);
+            Assert.That((savedStats.MaxHp, savedStats.Offence, savedStats.Defence), Is.EqualTo((130, 22, 16)));
+            var growth = (rules.LevelCriticalBasisPoints, rules.EvolutionHpPercentPerStage,
+                rules.EvolutionOffencePercentPerStage, rules.EvolutionCriticalBasisPointsPerStage);
 
             var starter = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(data + "Monsters/aquafin.asset");
             var catalog = new[] { starter, team[0].Monster };
@@ -385,7 +388,18 @@ namespace Aevareth.Tests.EditMode
                 var previous = new WorldSession(path);
                 previous.SelectMap(map);
                 Assert.That(previous.VisitNode(map, node.Id, 7), Is.EqualTo(NodeVisitResult.Battle), previous.LastError);
-                var accepted = previous.CreateBattle(starter.Id, catalog, 7);
+                BattleState accepted;
+                try
+                {
+                    (rules.LevelCriticalBasisPoints, rules.EvolutionHpPercentPerStage,
+                        rules.EvolutionOffencePercentPerStage, rules.EvolutionCriticalBasisPointsPerStage) = (0, 0, 0, 0);
+                    accepted = previous.CreateBattle(starter.Id, catalog, 7);
+                }
+                finally
+                {
+                    (rules.LevelCriticalBasisPoints, rules.EvolutionHpPercentPerStage,
+                        rules.EvolutionOffencePercentPerStage, rules.EvolutionCriticalBasisPointsPerStage) = growth;
+                }
                 Assert.That(accepted.PlayerLevel, Is.EqualTo(13));
                 Assert.That((accepted.EnemyMaxHp, accepted.EnemyAttack, accepted.EnemyDefence), Is.EqualTo((150, 25, 18)));
                 Assert.That(previous.TryUseBattleSkill(accepted, 0), Is.True, previous.LastError);
@@ -402,6 +416,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(resumed.EnemyHp, Is.EqualTo(accepted.EnemyHp));
                 Assert.That(resumed.EnemyAttack, Is.EqualTo(accepted.EnemyAttack));
                 Assert.That(resumed.EnemyDefence, Is.EqualTo(accepted.EnemyDefence));
+                Assert.That(resumed.EnemyCriticalChance, Is.EqualTo(accepted.EnemyCriticalChance));
                 Assert.That(resumed.EnemySkillSeed, Is.EqualTo(accepted.EnemySkillSeed));
                 Assert.That(resumed.EnemyIntent, Is.EqualTo(accepted.EnemyIntent));
                 Assert.That(resumed.TurnNumber, Is.EqualTo(accepted.TurnNumber));
@@ -411,7 +426,9 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(loaded.TryBattleRetreat(resumed), Is.True, loaded.LastError);
                 Assert.That(loaded.VisitNode(map, node.Id, 7), Is.EqualTo(NodeVisitResult.Battle), loaded.LastError);
                 var fresh = loaded.CreateBattle(starter.Id, catalog, 7);
-                Assert.That((fresh.EnemyMaxHp, fresh.EnemyAttack, fresh.EnemyDefence), Is.EqualTo((127, 21, 16)));
+                Assert.That((fresh.EnemyMaxHp, fresh.EnemyAttack, fresh.EnemyDefence),
+                    Is.EqualTo((savedStats.MaxHp, savedStats.Offence, savedStats.Defence)));
+                Assert.That(fresh.EnemyCriticalChance, Is.GreaterThan(accepted.EnemyCriticalChance));
             }
             finally
             {

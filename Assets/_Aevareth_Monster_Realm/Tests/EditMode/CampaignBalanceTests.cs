@@ -774,10 +774,15 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(battle.PlayerStage, Is.EqualTo(stage), monster.Id);
                     var stats = MonsterStats.For(monster, level, stage: stage);
                     Assert.That(battle.PlayerMaxHp, Is.EqualTo(stats.MaxHp));
-                    if (monster.EvolutionHpPercent == 0) Assert.That(stats.MaxHp, Is.EqualTo(previous.MaxHp));
-                    else if (stage > 1) Assert.That(stats.MaxHp, Is.GreaterThan(previous.MaxHp), monster.Id);
-                    if (stage > 1) Assert.That(battle.PlayerDefence, Is.GreaterThan(previous.Defence), monster.Id);
-                    if (stage == 3) Assert.That(battle.PlayerAttack, Is.GreaterThan(previous.Offence), monster.Id);
+                    if (stage > 1)
+                    {
+                        Assert.That(stats.MaxHp, Is.GreaterThan(previous.MaxHp), monster.Id);
+                        Assert.That(battle.PlayerDefence, Is.GreaterThan(previous.Defence), monster.Id);
+                        Assert.That(battle.PlayerAttack, Is.GreaterThan(previous.Offence), monster.Id);
+                        Assert.That(stats.CriticalChance, Is.EqualTo(Math.Min(.5f, previous.CriticalChance +
+                            GameBalance.Current.EvolutionCriticalBasisPointsPerStage / 10000f + monster.EvolutionCriticalPoints / 100f))
+                            .Within(.0001f), monster.Id);
+                    }
                     previous = stats;
                     TestContext.WriteLine(string.Format(CultureInfo.InvariantCulture, "{0},{1},{2},{3},{4},{5},{6},{7}",
                         index + 1, map.Id, monster.Id, level, stage, battle.PlayerMaxHp, battle.PlayerAttack, battle.PlayerDefence));

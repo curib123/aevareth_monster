@@ -232,7 +232,7 @@ namespace Aevareth.UI
                     SetExp(cursor, step.Level, false);
                     Set(_growthSummary, LevelText(record, step));
                     SetPhase(ProgressionPhase.LevelUp, "LEVEL UP!  Lv. " + step.BeforeLevel + " → " + step.Level);
-                    Set(_skills, "+" + step.PointsEarned + " manual stat point" + (step.PointsEarned == 1 ? "" : "s"));
+                    Set(_skills, AutomaticGains(step.BeforeStats, step.AfterStats));
                     if (fanfare)
                     {
                         Play(_levelSound, .22f);
@@ -284,7 +284,7 @@ namespace Aevareth.UI
             DisplayedStage = evolution.Stage; StageLabel();
             Art(_portrait, evolution.AfterPortrait);
             SetPhase(ProgressionPhase.EvolutionComplete, "Evolution Complete!");
-            Set(_skills, record.FreeStatPoints + " stat points available");
+            Set(_skills, AutomaticGains(evolution.BeforeStats, evolution.AfterStats));
             _advanceRequested = false;
             if (_advance != null && !_fastForward) CommerceUi.Focus(_advance);
             float elapsed = 0f;
@@ -392,6 +392,28 @@ namespace Aevareth.UI
                 "\n" + growth + " · HP " + b.MaxHp + " (+" + (b.MaxHp-a.MaxHp) + ") · OFF " + b.Offence + " (+" + (b.Offence-a.Offence) + ")" +
                 "\nDEF " + b.Defence + " (+" + (b.Defence-a.Defence) + ") · CRIT " + (b.CriticalChance*100).ToString("0.#") + "%" +
                 "\n+" + record.PointsEarned + " stat point" + (record.PointsEarned==1?"":"s") + " earned · " + record.FreeStatPoints + " available";
+        }
+
+        private static string AutomaticGains(MonsterStats before, MonsterStats after)
+        {
+            var text = new StringBuilder();
+            Add("HP", after.MaxHp - before.MaxHp);
+            Add("OFF", after.Offence - before.Offence);
+            Add("DEF", after.Defence - before.Defence);
+            float critical = (after.CriticalChance - before.CriticalChance) * 100f;
+            if (critical >= .05f)
+            {
+                if (text.Length > 0) text.Append(" · ");
+                text.Append("CRIT +").Append(critical.ToString("0.#")).Append('%');
+            }
+            return text.ToString();
+
+            void Add(string label, int delta)
+            {
+                if (delta <= 0) return;
+                if (text.Length > 0) text.Append(" · ");
+                text.Append(label).Append(" +").Append(delta);
+            }
         }
         private static string LevelText(MonsterProgressionRecord record, ProgressionLevelStep step)
         {
@@ -591,9 +613,28 @@ namespace Aevareth.UI
             SetPhase(phase, phase == ProgressionPhase.EvolutionComplete ? "Evolution Complete!" : phase == ProgressionPhase.Evolution ? "Your monster is evolving!" :
                 phase == ProgressionPhase.LevelUp ? "LEVEL UP!" : phase == ProgressionPhase.SkillChoice ? "CHOOSE A SKILL SLOT" :
                 IsSkillPhase(phase) ? "NEW SKILL UNLOCKED!" : "EXPERIENCE GAINED");
-            if (phase == ProgressionPhase.EvolutionComplete) { DisplayedStage=record.FinalStage; SetExp(record.AfterExperience,record.FinalLevel,true); Art(_portrait,record.AfterPortrait); StageLabel(); Set(_skills,record.GetFormName(record.FinalStage)+" · "+StageName(record.FinalStage)+"\n"+record.FreeStatPoints+" stat points available"); }
+            if (phase == ProgressionPhase.EvolutionComplete)
+            {
+                DisplayedStage = record.FinalStage;
+                SetExp(record.AfterExperience, record.FinalLevel, true);
+                Art(_portrait, record.AfterPortrait);
+                StageLabel();
+                if (record.Evolutions.Count > 0)
+                {
+                    var evolution = record.Evolutions[record.Evolutions.Count - 1];
+                    Set(_skills, AutomaticGains(evolution.BeforeStats, evolution.AfterStats));
+                }
+            }
             else if (phase == ProgressionPhase.Evolution) { Art(_afterPortrait,record.AfterPortrait); if(_afterPortrait!=null)_afterPortrait.gameObject.SetActive(true); EvolutionFrame(record.Element,progress); }
-            else if (phase == ProgressionPhase.LevelUp) CelebrateLevel(record.Element, progress);
+            else if (phase == ProgressionPhase.LevelUp)
+            {
+                if (record.Levels.Count > 0)
+                {
+                    var level = record.Levels[0];
+                    Set(_skills, AutomaticGains(level.BeforeStats, level.AfterStats));
+                }
+                CelebrateLevel(record.Element, progress);
+            }
             else if (IsSkillPhase(phase))
             {
                 if (record.NewSkills.Count > 0)
