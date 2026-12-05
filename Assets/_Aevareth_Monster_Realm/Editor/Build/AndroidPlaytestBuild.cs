@@ -172,7 +172,8 @@ namespace Aevareth.Editor
                     }
                     else if (File.Exists(path))
                     {
-                        if (!File.ReadAllBytes(path).SequenceEqual(original)) File.Replace(Backup(i), path, null);
+                        if (!File.ReadAllBytes(path).SequenceEqual(original))
+                            JourneyFileReplacement.ReplaceExisting(Backup(i), path);
                     }
                     else
                     {

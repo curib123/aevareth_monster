@@ -6,7 +6,7 @@ using System.Threading;
 namespace Aevareth.Core
 {
     /// <summary>Retries only the atomic replacement; the prepared document and backup stay owned by the caller.</summary>
-    internal static class JourneyFileReplacement
+    public static class JourneyFileReplacement
     {
         internal const int AutosaveBackupCount = 3;
 
@@ -59,7 +59,8 @@ namespace Aevareth.Core
             }
         }
 
-        internal static void ReplaceExisting(string temporaryPath, string destinationPath)
+        /// <summary>Retries replacement of an existing file with a prepared file through transient Windows locks.</summary>
+        public static void ReplaceExisting(string temporaryPath, string destinationPath)
         {
             for (int attempt = 0; ; attempt++)
             {

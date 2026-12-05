@@ -76,6 +76,13 @@ including the authored replacement deployment, exact victory reward and separate
 The partial protocol is in `full-dbbf72121-play/` and the focused receipts are in `focused-clear-pane-seeds-retry/`
 under the workstation's `GodMonBetaStabilization/` directory.
 
+The next clean revision `76bf72cd3` completed unfiltered PlayMode with 1,072 passes, 418 optional capture skips and
+zero failures. All 21 failures from the earlier PlayMode report passed. Its EditMode attempt stopped after 654
+passes and one failure. Windows reported a transient file replacement lock while the Android playtest builder
+restored the settings and performance resources after an injected build failure. The rollback now uses the same
+bounded atomic replacement retry as the journey stores. The 38 focused Android rollback and storage checks passed.
+Receipts are in `full-76bf72cd3-play/`, `full-76bf72cd3-edit/` and `focused-android-atomic-restore/`.
+
 ## Latest offline package
 
 The isolated ARM64 package for clean revision `5a2fcf995` is
