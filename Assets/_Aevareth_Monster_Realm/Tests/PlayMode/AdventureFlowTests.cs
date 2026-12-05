@@ -385,7 +385,7 @@ namespace Aevareth.Tests.PlayMode
             var root = AppRoot.Instance;
             var map = CurrentMapScreen().CurrentMap;
             var guide = PilotNode(map, "gameplay-guide-001", NodeTrigger.Npc);
-            var wild = PilotNode(map, "gameplay-wild-002", NodeTrigger.Wild);
+            var wild = PilotNode(map, GameBalance.Current.OpeningEnemyNodeId, NodeTrigger.Wild);
             var world = root.World;
             Assert.That(world.Progress.HasGameplayObjective(map.Id, "trail-guide"), Is.False);
             int coins = world.Progress.Coins;
@@ -1951,6 +1951,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(screen.IsPlatformerOpen, Is.True);
             Assert.That(course.SupportsLocation(screen.CurrentMap.Id, node.Id), Is.True,
                 "A live fixture needs an authored checkpoint: " + node.Id);
+            PrepareBattleFixtureStory(AppRoot.Instance.World, screen.CurrentMap, node);
             var point = course.GetComponentsInChildren<PlatformerStoryPoint>().Single(p => p.Matches(screen.CurrentMap.Id, node.Id));
             var body = course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>();
             var player = body.GetComponent<Collider2D>();
@@ -2074,10 +2075,24 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(session.Encounter, Is.SameAs(encounter));
         }
 
-        // No main story is authored: satisfy only the prerequisites the node itself still lists, keeping HP, XP and items as tested.
+        // These presentation fixtures start at a chosen encounter. Keep HP, XP and items from the test.
         private static void PrepareBattleFixtureStory(WorldSession session, MapDefinition map, MapNodeDefinition node)
         {
             if (PostgameRules.IsLegacy(session.Progress)) return;
+            string openingId = GameBalance.Current.OpeningEnemyNodeId;
+            if (map.Id == GameBalance.Current.OpeningEnemyMapId && !session.CanReachPlatformerLocation(map, node, out _) &&
+                node.GameplayRequirements?.Any?.Any(rule => rule.Kind == ScenarioConditionKind.ResolvedEncounter && rule.Key == openingId) == true)
+            {
+                ValidationSession.RequireSafeStorage();
+                const System.Reflection.BindingFlags members = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+                var opening = map.Nodes.Single(location => location.Id == openingId);
+                var progress = (WorldProgress)typeof(WorldProgress).GetMethod("Copy", members).Invoke(session.Progress, null);
+                var record = typeof(WorldProgress).GetMethod("RecordGameplayBattle", members);
+                record.Invoke(progress, new object[] { map.Id, openingId, opening.FixedMonster.Id, true, false });
+                // A committed battle publishes a new progress snapshot, which refreshes the course actors.
+                typeof(WorldSession).GetProperty(nameof(WorldSession.Progress)).SetValue(session, progress);
+                Assert.That(session.Save(), Is.True, session.LastError);
+            }
             var missing = (node.AdventureRequiredFlags ?? Array.Empty<string>()).Where(flag => !session.Progress.HasStoryFlag(flag)).ToArray();
             if (missing.Length == 0) return;
             ValidationSession.RequireSafeStorage();

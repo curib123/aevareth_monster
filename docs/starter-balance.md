@@ -31,6 +31,10 @@ retreats and repeated victories do not grant that budget. Unconfigured battles
 keep their ordinary EXP. Reloading a completed result does not repeat it, and a
 previously accepted battle keeps its saved opponent stats.
 
+The first level-up lesson uses the Victory card's own stat buttons. The guide
+suggests Offense for damage, explains what the other stats do, and lets the
+player spend any point or keep it for the companion's Growth tab at Home.
+
 Enemy training now assigns additional points cumulatively. Increasing the same
 enemy's level or training budget cannot remove HP, offence, defence or critical
 points. Species, strategy, element matchups and player training still matter.

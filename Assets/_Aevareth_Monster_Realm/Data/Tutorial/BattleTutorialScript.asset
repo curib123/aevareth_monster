@@ -59,21 +59,17 @@ MonoBehaviour:
     collected {coins} coins.
   RewardsWithoutCoins: Victory! {companion} earned {experience} experience.
   RewardsExplained:
-  - Experience raises {companion}'s level. Higher levels bring stronger stats, a
-    new skill every five levels and, in time, evolution.
-  - Spend coins in the Shop on healing items and Prisms. Your journey is off to a
-    great start!
+  - Experience grows {companion}'s stats and unlocks skills. When you earn training
+    points, you can spend them on the Victory card.
+  - Spend coins in the Shop on healing items and Prisms.
   LevelUpExplanation:
-  - '{companion} reached level {level}! This battle added {stats} to its growing
-    base stats.'
-  - 'Each level also grants {statpoints} manual stat point(s) to spend.
-    Open this monster''s Codex training screen whenever you want to choose where
-    the available points go.'
+  - '{companion} reached level {level}! Its stats grew automatically, and it earned
+    training points.'
+  - Tap + on the Victory card to spend and save one point. Try Offense to deal
+    more damage. HP and Defense help you survive, and Critical Chance makes big hits more frequent.
+  - Keep any spare points for later in your companion's Growth tab at Home.
   SkillUnlockExplanation:
-  - 'New skill learned: {newskills}. The progression reveal just showed its element
-    and role.'
-  - 'The skill is now in the Codex''s learned list. Equip it from Training when
-    you are ready; battles use the skills you equip, so the choice stays yours.'
+  - You unlocked {newskills}. Check your equipped skills before the next battle.
   NotWon:
   - That one got away. It happens to every Wayfarer! Rest at Home to recover HP and
     skill uses, then let's try again.

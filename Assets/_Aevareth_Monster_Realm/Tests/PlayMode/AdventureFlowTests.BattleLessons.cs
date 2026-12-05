@@ -49,7 +49,7 @@ namespace Aevareth.Tests.PlayMode
         {
             new JourneyProfileStore(ProfilePath).Save(LessonProfile("leafkit", HomeTutorialStatus.Pending, HomeTutorialStatus.Pending, false));
             File.WriteAllText(WorldPath, LessonWorld(FirstLessonWild,
-                "{\"monsterId\":\"leafkit\",\"experience\":" + MonsterGrowth.ExperienceForLevel(8) + "}", string.Empty));
+                "{\"monsterId\":\"leafkit\",\"experience\":" + MonsterGrowth.ExperienceForLevel(GameBalance.Current.StarterLevel) + "}", string.Empty));
             yield return LoadScene(MapPath);
             var root = AppRoot.Instance; var world = root.World; var map = CurrentMapScreen().CurrentMap;
             var node = PilotNode(map, FirstLessonWild, NodeTrigger.Wild);
@@ -115,6 +115,23 @@ namespace Aevareth.Tests.PlayMode
                 $"dialogue={dialogue.IsOpen}/{dialogue.CoversInput} result={screen.ResultPanelVisible}/{screen.ResultCommitted} " +
                 $"progression={screen.ProgressionPlaying} animation={screen.IsPresentingAction}\n" + string.Join("\n", transcript));
             yield return ReadDialogue(dialogue, transcript);
+            yield return WaitFor(() => dialogue.IsOpen && lesson.CurrentLesson == BattleTutorialController.Lesson.LevelUp,
+                "The first level-up explains training on the Victory card.", 45f);
+            yield return ReadDialogue(dialogue, transcript);
+            var offence = FindButton("Result Add Offence");
+            yield return WaitFor(() => arrow.IsShowing && arrow.Target == offence.transform,
+                "The arrow suggests the real Offense allocation control.");
+            var starter = state.PlayerMonster;
+            int free = world.Progress.GetFreeStatPoints(starter);
+            var previous = world.Progress.GetAllocation(starter.Id);
+            Assert.That(world.Progress.GetMonsterLevel(starter.Id), Is.EqualTo(5));
+            Assert.That(free, Is.Positive);
+            yield return Click(FindButton("Result Add HP"));
+            yield return WaitFor(() => !arrow.IsShowing, "Choosing a different stat completes the optional guidance.");
+            var restored = new WorldSession(WorldPath).Progress;
+            Assert.That(restored.GetFreeStatPoints(starter), Is.EqualTo(free - 1));
+            Assert.That(restored.GetAllocation(starter.Id).Hp, Is.EqualTo(previous.Hp + 1));
+            Assert.That(restored.GetAllocation(starter.Id).Offence, Is.EqualTo(previous.Offence));
 
             string all = string.Join("\n", transcript);
             StringAssert.Contains("equipped skills", all);
@@ -123,10 +140,40 @@ namespace Aevareth.Tests.PlayMode
             StringAssert.Contains("Critical Chance", all);
             StringAssert.Contains("Now win the battle", all);
             StringAssert.Contains("Victory!", all);
+            StringAssert.Contains("stats grew automatically", all);
+            StringAssert.Contains("Offense", all);
+            StringAssert.Contains("Growth tab", all);
             Assert.That(root.SavedProfile.BattleTutorial, Is.EqualTo(HomeTutorialStatus.Completed));
             Assert.That(new JourneyProfileStore(ProfilePath).Load().BattleTutorial, Is.EqualTo(HomeTutorialStatus.Completed), "Completion is saved.");
+            Assert.That(new JourneyProfileStore(ProfilePath).Load().LevelUpTutorial, Is.EqualTo(HomeTutorialStatus.Completed));
             Assert.That(world.Progress.HasGameplayEncounterVictory(map.Id, node.Id), Is.True);
             Assert.That(world.Progress.Coins - coins, Is.EqualTo(node.RewardCoins), "The lesson adds no reward of its own.");
+        }
+
+        [UnityTest, Timeout(LessonTimeoutMilliseconds)]
+        public IEnumerator FirstLevelUpGuideStillRunsAfterTheBattleLessonAndAllowsSavingPoints()
+        {
+            new JourneyProfileStore(ProfilePath).Save(LessonProfile("flampio", HomeTutorialStatus.Completed, HomeTutorialStatus.Completed, false));
+            File.WriteAllText(WorldPath, LessonWorld(FirstLessonWild,
+                "{\"monsterId\":\"flampio\",\"experience\":" + (MonsterGrowth.ExperienceForLevel(9) - 1) + "}", string.Empty));
+            yield return OpenWildBattle(MapElement.Grass);
+            var screen = CurrentBattleScreen();
+            var starter = screen.State.PlayerMonster;
+            yield return WinCurrentBattle();
+            yield return FinishResultProgression();
+            var lesson = SceneComponent<BattleTutorialController>();
+            var dialogue = SceneComponent<StoryDialogueView>();
+            var arrow = SceneComponent<TutorialArrowPresenter>();
+            yield return WaitFor(() => lesson.CurrentLesson == BattleTutorialController.Lesson.LevelUp && dialogue.IsOpen,
+                "A normal battle still teaches the first real level-up.");
+            yield return ReadDialogue(dialogue, new List<string>());
+            yield return WaitFor(() => arrow.IsShowing, "The allocation suggestion becomes visible.");
+            int points = screen.Session.Progress.GetFreeStatPoints(starter);
+            Assert.That(points, Is.Positive);
+            yield return ReturnFromBattle();
+            yield return WaitForScene(MapPath);
+            Assert.That(new WorldSession(WorldPath).Progress.GetFreeStatPoints(starter), Is.EqualTo(points));
+            Assert.That(new JourneyProfileStore(ProfilePath).Load().LevelUpTutorial, Is.EqualTo(HomeTutorialStatus.Completed));
         }
 
         [UnityTest, Timeout(LessonTimeoutMilliseconds)]
@@ -137,6 +184,7 @@ namespace Aevareth.Tests.PlayMode
             yield return LoadScene(MapPath);
             var root = AppRoot.Instance; var world = root.World; var map = CurrentMapScreen().CurrentMap;
             var node = PilotNode(map, CaptureLessonWild, NodeTrigger.Wild);
+            PrepareBattleFixtureStory(world, map, node);
             Assert.That(world.TutorialCaptureOffered, Is.True, "The owed lesson is mirrored onto the session.");
             var prism = CommerceCatalog.Load().PrismFor(MapElement.Water);
             int seed = -1;

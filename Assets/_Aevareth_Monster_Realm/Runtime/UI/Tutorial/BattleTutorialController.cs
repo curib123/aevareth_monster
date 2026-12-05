@@ -96,8 +96,6 @@ namespace Aevareth.UI
 
             if (root.SavedProfile.ShouldOfferLesson(TutorialLesson.Battle) && BattleLessonApplies(encounter, state))
                 yield return RunBattleLesson(root, state, world);
-            if (!_aborted && !_quiet && state.IsOver && root.SavedProfile.ShouldOfferLesson(TutorialLesson.LevelUp))
-                yield return FinishLevelUpLesson(root, state);
             if (!_aborted && !_quiet && !state.IsOver && root.SavedProfile.ShouldOfferLesson(TutorialLesson.Capture) &&
                 !root.SavedProfile.ShouldOfferLesson(TutorialLesson.Battle) && world.IsTutorialCaptureTarget(state))
                 yield return RunCaptureLesson(root, state, world);
@@ -106,6 +104,8 @@ namespace Aevareth.UI
                 if (IsPlayerTurn) yield return TryItemLesson(root, state, world);
                 yield return null;
             }
+            if (!_aborted && !_quiet && state.Victory && root.SavedProfile.ShouldOfferLesson(TutorialLesson.LevelUp))
+                yield return FinishLevelUpLesson(root);
             _lesson = Lesson.None;
             _run = null;
         }
@@ -237,14 +237,15 @@ namespace Aevareth.UI
             }
         }
 
-        private IEnumerator FinishLevelUpLesson(AppRoot root, BattleState state)
+        private IEnumerator FinishLevelUpLesson(AppRoot root)
         {
             yield return WaitForSettledResult();
-            if (_aborted || !_battle.ResultCommitted || !state.Victory) yield break;
+            if (_aborted || !_battle.ResultCommitted) yield break;
             MonsterProgressionRecord record = FindPresentedProgression();
-            if (record == null || record.Levels == null || record.Levels.Count == 0) yield break;
+            if (record == null) yield break;
 
             _lesson = Lesson.LevelUp;
+            Set("companion", record.GetFormName(record.FinalStage));
             Set("level", record.FinalLevel.ToString());
             Set("statpoints", record.PointsEarned.ToString());
             MonsterStats before = record.BeforeStats, after = record.AfterStats;
@@ -267,19 +268,39 @@ namespace Aevareth.UI
             _speakingAtResult = true;
             yield return Speak(lines.ToArray(), null);
             _speakingAtResult = false;
+            if (!_aborted && !_quiet) yield return GuideResultAllocation(record.MonsterId);
             _lesson = Lesson.None;
+        }
+
+        private IEnumerator GuideResultAllocation(string monsterId)
+        {
+            var monster = _battle.ResultCompanion;
+            var target = Rect(_battle.ResultOffenceButton);
+            var world = _battle.Session;
+            if (monster == null || monster.Id != monsterId || target == null || world == null) yield break;
+            int points = world.Progress.GetFreeStatPoints(monster);
+            if (points <= 0) yield break;
+            _arrow.transform.SetAsLastSibling();
+            _arrow.Show(target, preferFromLeft: true);
+            while (!_aborted && !_battle.IsLoadingScene && _battle.ResultPanelVisible &&
+                Rect(_battle.ResultOffenceButton) != null && world.Progress.GetFreeStatPoints(monster) == points)
+                yield return null;
+            _arrow.Hide();
         }
 
         private MonsterProgressionRecord FindPresentedProgression()
         {
             var records = _battle != null && _battle.Session != null ? _battle.Session.LastBattleProgression : null;
             if (records == null || records.Count == 0) return null;
-            string id = _battle.PresentedPlayerMonster != null ? _battle.PresentedPlayerMonster.Id : null;
+            string id = _battle.ResultCompanion != null ? _battle.ResultCompanion.Id : null;
+            MonsterProgressionRecord first = null;
             foreach (MonsterProgressionRecord record in records)
-                if (record != null && record.MonsterId == id) return record;
-            foreach (MonsterProgressionRecord record in records)
-                if (record != null && record.Levels != null && record.Levels.Count > 0) return record;
-            return null;
+            {
+                if (record == null || record.Levels.Count == 0) continue;
+                if (record.MonsterId == id) return record;
+                first ??= record;
+            }
+            return first;
         }
 
         private IEnumerator GuideAttack(BattleState state)
