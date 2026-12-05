@@ -60,17 +60,21 @@ namespace Aevareth.UI
         private IEnumerator AnimateItem(ItemDefinition item)
         {
             if(item==null)yield break;
-            // A reserve is not shown in the arena; avoid implying that the active monster received its item.
-            if (item.TargetsCompanion &&
-                _battle != null && _itemTargetIndex != _battle.ActivePlayerIndex)
-            { _statusPresentation?.PresentItemActivation(_battle, item, _itemTargetIndex); yield break; }
-            Image target=item.Effect==ItemEffect.Weaken?_enemyArt:_playerArt;
+            bool statEffect = item.Effect == ItemEffect.Empower || item.Effect == ItemEffect.Weaken;
+            bool targetsReserve = item.TargetsCompanion && _battle != null && _itemTargetIndex != _battle.ActivePlayerIndex;
+            if (statEffect || targetsReserve)
+            {
+                _statusPresentation?.PresentItemActivation(_battle, item, _itemTargetIndex);
+                RefreshStatusHud();
+                yield break;
+            }
+            Image target = _playerArt;
             if(target==null)yield break;
             if(_itemPulse==null){Debug.LogError("Battle item presentation needs its authored effect image.",this);yield break;}
             _itemPulse.sprite=item.Icon;_itemPulse.rectTransform.sizeDelta=Vector2.one*_itemEffectSize;
-            _itemPulse.rectTransform.anchoredPosition=VisualCenter(target,target==_enemyArt?_enemyOrigin:_playerOrigin);
+            _itemPulse.rectTransform.anchoredPosition=VisualCenter(target,_playerOrigin);
             _itemPulse.gameObject.SetActive(true);float elapsed=0;
-            var energy = target == _enemyArt ? _enemyItemEnergy : _playerItemEnergy;
+            var energy = _playerItemEnergy;
             energy?.Bind(target, item.Id, false);
             float duration = energy != null && energy.Duration > 0 ? energy.Duration : _itemEffectSeconds;
             _statusPresentation?.BeginItemReplacementFade(item, _itemTargetIndex, energy != null ? energy.Buildup : duration * .4f, ReducedMotion);
