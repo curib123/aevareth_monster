@@ -31,7 +31,7 @@ The starting source revision is `9b1d2093a`. Evidence below names older receipts
 
 | Priority | Evidence needed |
 | --- | --- |
-| P0 | Resolve the Root Aegis binding expectation and the 21 PlayMode failures. The PlayMode findings include a retained migration backup path failure and fixture mismatches in timing, the published roster and the owned skill library. Run both full native suites on the repaired revision. |
+| P0 | Run both full native suites on the repaired revision. All baseline failures have passing focused native results, including the retained migration backup path, current skill and HUD fixtures, and scene readiness checks. |
 | P0 | Produce the final APK after all mandatory native gates pass. The provisional package passed the offline checks at the revision whose full PlayMode suite reported failures. |
 | P1 | Extend the matched cache-first and hunt-first measurement beyond seed 7. Compare more parties after the mandatory Clearpane retune. |
 | P1 | Extend the player-observable Origin policy to complete campaign journeys and more role builds. The original bot used concealed intent in its defensive estimate. The matched 72-probe Origin repeat used displayed damage and shield absorption and preserved or improved wins at each sampled depth. |

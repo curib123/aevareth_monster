@@ -50,6 +50,24 @@ reading adjacent to an unload was 2.37 GB. The workstation's `GodMonBetaStabiliz
 directory contains both NUnit reports, triage, Windows Editor timing data and hosted check records. A matching APK
 remains a release gate.
 
+### Focused fixes from the December 5 baseline
+
+Every failed case from the unfiltered baseline has a passing focused native result. The first PlayMode batch
+passed 53 of 55 cases. Its failures were an intermittent enemy Glacier Needle gather check and the current
+item particle rewind check. The follow-up passed all 41 PlayMode cases. The separate focused EditMode batch
+passed all 40 cases. The workstation receipts are `focused-recovery-play-retry/`, `focused-recovery-edit/` and
+`focused-status-clock-play/` under `GodMonBetaStabilization/`.
+
+| Revision | Root cause, fix and native evidence |
+| --- | --- |
+| `b7f6df8a5` | Retained backup names made temporary save copies exceed the Windows path limit. World, profile and portable saves now use compact unique siblings for the atomic staging. The ten-world treasure test and native save storage checks passed, including the long-path migration regression. |
+| `8cfcf9e1e` | Evolution and Verdant fixtures used previous skill assignments. Home and Codex fixtures omitted saved instance unlocks. The updated fixtures passed with the published skill IDs, full owned library, saved progress and real control input. |
+| `1625e6253` | Cold course loading consumed the overlay's interaction wait, and two tests assumed specific Editor frames for tutorial motion and cast formation. The revised fixtures passed startup and healing, the full Home tutorial and pre-contact Anneal Crack interruption and replay. |
+| `733b72df8` | Declining a trainer leaves it inactive while the player stays inside the same trigger. The fixture now leaves and re-enters the trigger. Both preview visits, read-only dismissal and actual battle entry passed. |
+| `b268f87bf` | The shader fixture expected the card artwork in Root Aegis's cast. The active formation now has a passing binding check against the saved Grass shield master, while the preserved attack frame checks still run. |
+| `51ecaf1c8` | Multi-hit attack Buffs activate at the final strike. All six previously failing player/enemy combinations passed the first-strike absence and final-strike status checks. The rerun also passed the earlier intermittent Glacier Needle case. |
+| `cd961507e` | Particle rewind cleared emitted particles and retained their clock. Resampling now restarts the clock. The live regression checks that shield orbits and item particles seek, clear and replay while shield counts follow gameplay. |
+
 ## Latest offline package
 
 The isolated ARM64 package for clean revision `5a2fcf995` is
