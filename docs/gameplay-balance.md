@@ -804,6 +804,45 @@ against levels 72, 73 and 74. The preparation detours earned 6,331 XP, and the p
 
 The baseline results are in `Logs/BetaContinuation-20261203/audit-candidate-full-edit-1205/results.xml`.
 
+### Dragonspire cache-route follow-up
+
+Commit `311cfdf00` applies the existing encounter-only budget to trainer `004`. Its three members use 90% HP,
+92% Offence, and 95% Defence. The earlier
+Aquafin seed-7 run lost five times at the encounter. An in-memory trial of the budget and a subsequent native
+rerun against the saved data both cleared all 24 chapters and collected all 19 main caches. In the saved-data
+run, the level-67 lead won the first attempt against the level-72 opener in 22 turns without a healing item.
+
+Over that saved-data campaign, the party used 13 healing items, spent 10,170 shop coins, and finished with
+7,717 coins. The simulator advanced its clock by 9,533 seconds for recovery. The figure measures the recovery
+modeled by the harness. Actual play can include recovery time while exploring or doing other activities.
+
+The Unity receipts are `encounter-probes/results.xml` and `campaign-balance/results.xml` in
+`C:/Users/studi/GodMonBetaStabilization/`.
+
+### Eclipse and Psionic follow-up
+
+In Eclipse Eternum, `6304a85e2` applies 96% HP, Offence, and Defence to trainer `003` and 89% to trainer `005`.
+The selected budgets meet the existing floors in matched sets of 64 trials at each party level. The final
+Guardian remains the hardest encounter in both cohorts.
+
+| Eclipse encounter | Level-95 wins before → after | Level-100 wins before → after |
+| --- | ---: | ---: |
+| Trainer `003` | 1 → 13 | 20 → 54 |
+| Trainer `004` | 22 → 22 | 49 → 49 |
+| Trainer `005` | 3 → 16 | 28 → 46 |
+| Guardian | 0 → 0 | 22 → 22 |
+
+Psionic Crystal Nexus uses two Hybrid companions, a Psychic reserve (Somni) and a Crystal reserve (Sapphirlynx) at
+level 96 in `5264deb62`. The reserves come from its existing regional roster. Tested AI tiers and strategies
+on the original Hybrid lineup produced 63–64 wins in each level-95 native set. The chosen regional lineup
+with tier-two tactics gave the native party **56/64** wins in 14.4 turns on average. The mixed-element Offence
+party won all 64 in 13.1 turns, and both level-100 parties won all 64. The six level-95 trainer sets also won
+all their matched battles. All trials resolved within their turn limits.
+
+The primary receipts are `final-encounter-probes/results.xml` and `saved-campaign-and-origin/results.xml` in
+`C:/Users/studi/GodMonBetaStabilization/`. The latter passed all four selected tests, including the authored
+campaign curve and the 53-gate replay on the saved changes.
+
 
 ## Continuous campaign and Origin depth 21
 
@@ -828,5 +867,13 @@ in those battles and used the normal timed recovery rules between them. The comp
 `TheCampaignSaveContinuesIntoAdvancedOrigin` in
 `Logs/SkillSystemRedesign/audit-advanced-origin-and-tactical-1205/results.xml`.
 
-The advanced continuation was a single seeded party. Human decisions, measured real-time rest
-pacing and whether other parties perform similarly at advanced depths remain open.
+The advanced continuation was a single seeded party. The simulation advanced its clock to finish timed recovery
+before each Champion attempt and used an existing healing item only when the active companion fell below one quarter
+health. The harness buys capture Prisms and skill items in the campaign. Its Origin loop uses the existing inventory
+and timed recovery. The 53 wins establish save continuity and the feasibility of that policy.
+Human decisions, real-time rest pacing, and other parties' advanced-depth results remain open.
+
+The follow-up at `305999d3e` recorded recovery time explicitly. Aquafin seed 109 completed all 24 chapters and
+won 53 more Origin battles on the same save, reopening after every gate. It earned 6,265 coins, used 612 skill
+charges over 602 turns against 43 distinct lead species, and consumed zero healing items. The harness advanced
+its clock by 3,861 seconds for timed recovery. This run measures a specific recovery policy and carried party.

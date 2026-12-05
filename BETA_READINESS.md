@@ -155,6 +155,11 @@ on both `b240c85ae` and `a8d97a178`. [Hosted checkpoint run](https://github.com/
   the Ubuntu .NET 8 SDK container. Windows Application Control blocked the local managed assemblies. The Linux
   run passed all 22 save-storage cases, plus ad delivery, reward receipt, and picker scenarios. The local Android
   import and cinematic preflights passed for 300 monster atlas sprites, 420 UI sprites, and 125 published skills.
+- Two native asset checks passed with 3,474 resolved GUIDs and zero missing serialized references or scripts.
+- `311cfdf00`, `6304a85e2`, and `5264deb62` adjust three campaign roadblocks using the existing encounter budgets
+  and regional roster. The native Dragonspire cache journey and the saved Eclipse and Psionic encounter checks passed.
+  Aquafin seed 109 reached Origin depth 54 on the same save. The audit in `305999d3e` recorded 3,861 seconds of
+  simulated recovery across the 53 gates. [Measured balance results](docs/gameplay-balance.md#eclipse-and-psionic-follow-up)
 
 Raw results are in `C:/Users/studi/GodMonBetaStabilization/`. The focused reruns use scoped test saves and Direct3D 11.
 Burst JIT compilation was disabled in those reruns after Windows Application Control rejected a generated Editor DLL.
@@ -315,7 +320,7 @@ frame rate and idle course samples, so these are host Editor measurements. Raw d
 | --- | --- | --- |
 | P0 | Whole-candidate native regression | The latest unfiltered EditMode baseline completed with 4,655 passes and 80 failures. The earlier unfiltered PlayMode baseline stopped after reproducing a retired status fixture failure. The repaired candidate requires complete EditMode and PlayMode passes. [Verification evidence](#december-5-audit-continuation) |
 | P0 | Hosted GitHub Actions | The four incoming push validation workflows passed on `b240c85ae` and `a8d97a178`. Check the final source revision after stabilization. |
-| P1 | Campaign balance | The latest EditMode run found a cache-first Aquafin loss at Dragonspire, an Eclipse trainer below its established win-rate floor and a Psionic Guardian that lost all 64 attempts against the prepared native party. The three changes require matched simulation and journey evidence. [Balance results](docs/gameplay-balance.md#december-5-candidate-campaign-balance) |
+| P1 | Campaign balance | Dragonspire, Eclipse, and Psionic passed their focused regressions. Additional cache-first seeds, human difficulty, and mandatory whole-candidate regression remain open. [Balance results](docs/gameplay-balance.md#december-5-candidate-campaign-balance) |
 | P1 | Continuous progression and manual pacing | The current recruiting routes and 53-gate Origin replay passed. Leafkit and Flampio collected all 19 caches at seed 7. More cache-first seeds and human pacing remain open. [Chained campaign results](docs/gameplay-balance.md#december-5-candidate-campaign-balance) |
 | P1 | Late course gameplay | The six expansions passed saved binding, boundary, camera, physical chest, checkpoint and reward replay checks. The new trainer actions and wild encounters still need direct course interaction receipts. [Exploration pacing audit](docs/exploration-pacing-audit.md) |
 
