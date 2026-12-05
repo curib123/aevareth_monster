@@ -176,6 +176,7 @@ namespace Aevareth.Editor
 
         private static bool IsPostgamePopulationSlot(MapDefinition map, MapNodeDefinition node) =>
             node != null && !node.IsRetired && !node.PracticeReserve && string.IsNullOrEmpty(node.ScenarioEncounterId) &&
+            node.Id != "gameplay-divine-001" &&
             (node.Trigger == NodeTrigger.Boss ? node.Id == map.GuardianChallengeNodeId :
                 (node.StandaloneGameplay || node.StandaloneWildEncounter) &&
                 (node.Trigger == NodeTrigger.Wild || node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Treasure));
