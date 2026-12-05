@@ -4,9 +4,10 @@ All 20 playable Shield skills use Mirrorpool's three-object orbit. Each of the
 18 elements has one full shield sprite. The cast and the persistent orbit share
 that sprite. All three faces represent one gameplay shield.
 
-Mirrorpool Shield uses the supplied Glowing Ocean Wave Shield PNG. The other
-elements use their own shield materials and crests. Wood and Glass each share
-their element's sprite across both Shield skills.
+Thetis' Tide Shield, whose skill ID is `water-mirrorpool-shield`, uses the supplied
+Glowing Ocean Wave Shield PNG. The other elements use their own shield materials
+and crests. The same sprites appear on the skill cards. See [Shield names and
+artwork](shield-mythology.md) for the current names and their mythological sources.
 
 [Mirrorpool Shield prefab](../Assets/_Aevareth_Monster_Realm/Prefabs/Skills/water-mirrorpool-shield.prefab)
 [Water artwork](../Assets/_Aevareth_Monster_Realm/Art/VFX/MirrorpoolShield/glowing-swirling-water-shield.png)

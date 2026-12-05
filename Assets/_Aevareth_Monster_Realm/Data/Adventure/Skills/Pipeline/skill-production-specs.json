@@ -323,7 +323,7 @@
   {
    "productionId": "air-zephyr-shell",
    "prototypeId": "proto-air-zephyr-shell",
-   "name": "Zephyr Shell",
+   "name": "Apollo's Cloud Shield",
    "element": "Air",
    "category": "Shield",
    "motion": "anchored",
@@ -537,7 +537,7 @@
   {
    "productionId": "electric-faraday-lattice",
    "prototypeId": "proto-electric-faraday-lattice",
-   "name": "Faraday Lattice",
+   "name": "Zeus' Thunder Aegis",
    "element": "Electric",
    "category": "Shield",
    "motion": "anchored",
@@ -751,7 +751,7 @@
   {
    "productionId": "fire-ember-mantle",
    "prototypeId": "proto-fire-ember-mantle",
-   "name": "Ember Mantle",
+   "name": "Hephaestus' Aegis",
    "element": "Fire",
    "category": "Shield",
    "motion": "anchored",
@@ -965,7 +965,7 @@
   {
    "productionId": "ice-glacial-bastion",
    "prototypeId": "proto-ice-glacial-bastion",
-   "name": "Glacial Bastion",
+   "name": "Sol's Svalin Shield",
    "element": "Ice",
    "category": "Shield",
    "motion": "anchored",
@@ -1179,7 +1179,7 @@
   {
    "productionId": "water-mirrorpool-shield",
    "prototypeId": "proto-water-mirrorpool-shield",
-   "name": "Mirrorpool Shield",
+   "name": "Thetis' Tide Shield",
    "element": "Water",
    "category": "Shield",
    "motion": "anchored",
@@ -1393,7 +1393,7 @@
   {
    "productionId": "dark-umbral-veil",
    "prototypeId": "proto-dark-umbral-veil",
-   "name": "Umbral Veil",
+   "name": "Skuld's Night Shield",
    "element": "Dark",
    "category": "Shield",
    "motion": "anchored",
@@ -1554,7 +1554,7 @@
   {
    "productionId": "light-sanctum-aegis",
    "prototypeId": "proto-light-sanctum-aegis",
-   "name": "Sanctum Aegis",
+   "name": "Jupiter's Dawn Shield",
    "element": "Light",
    "category": "Shield",
    "motion": "anchored",
@@ -1715,7 +1715,7 @@
   {
    "productionId": "poison-thornshell-ward",
    "prototypeId": "proto-poison-thornshell-ward",
-   "name": "Thornshell Ward",
+   "name": "Minerva's Gorgon Aegis",
    "element": "Poison",
    "category": "Shield",
    "motion": "anchored",
@@ -1982,7 +1982,7 @@
   {
    "productionId": "psychic-prism-mind-ward",
    "prototypeId": "proto-psychic-prism-mind-ward",
-   "name": "Prism Mind Ward",
+   "name": "Sigrdrifa's Rune Shield",
    "element": "Psychic",
    "category": "Shield",
    "motion": "anchored",
@@ -3258,7 +3258,7 @@
   {
    "productionId": "terra-strata-lock",
    "prototypeId": "proto-terra-strata-lock",
-   "name": "Strata Lock",
+   "name": "Heracles' Stone Shield",
    "element": "Land",
    "category": "Shield",
    "motion": "anchored",
@@ -3525,7 +3525,7 @@
   {
    "productionId": "dragonic-overlap-coat",
    "prototypeId": "proto-dragonic-overlap-coat",
-   "name": "Overlap Coat",
+   "name": "Sigurd's Wyrm Shield",
    "element": "Dragonic",
    "category": "Shield",
    "motion": "anchored",
@@ -3792,7 +3792,7 @@
   {
    "productionId": "mythic-selvedge-shelter",
    "prototypeId": "proto-mythic-selvedge-shelter",
-   "name": "Selvedge Shelter",
+   "name": "Hera's Argive Shield",
    "element": "Mythic",
    "category": "Shield",
    "motion": "anchored",
@@ -4218,7 +4218,7 @@
   {
    "productionId": "wood-woven-bark",
    "prototypeId": "proto-wood-woven-bark",
-   "name": "Woven Bark",
+   "name": "Ajax's Tower Shield",
    "element": "Wood",
    "category": "Shield",
    "motion": "anchored",
@@ -4379,7 +4379,7 @@
   {
    "productionId": "metal-plate-latch",
    "prototypeId": "proto-metal-plate-latch",
-   "name": "Plate Latch",
+   "name": "Mars' Bronze Ancile",
    "element": "Metal",
    "category": "Shield",
    "motion": "anchored",
@@ -4487,7 +4487,7 @@
   {
    "productionId": "glass-mirror-petals",
    "prototypeId": "proto-glass-mirror-petals",
-   "name": "Mirror Petals",
+   "name": "Perseus' Mirror Shield",
    "element": "Glass",
    "category": "Shield",
    "motion": "anchored",
@@ -4648,7 +4648,7 @@
   {
    "productionId": "crystal-geode-shell",
    "prototypeId": "proto-crystal-geode-shell",
-   "name": "Geode Shell",
+   "name": "Achilles' Gem Shield",
    "element": "Crystal",
    "category": "Shield",
    "motion": "anchored",
@@ -4809,7 +4809,7 @@
   {
    "productionId": "tech-partition-field",
    "prototypeId": "proto-tech-partition-field",
-   "name": "Partition Field",
+   "name": "Vulcan's Circuit Shield",
    "element": "Tech",
    "category": "Shield",
    "motion": "anchored",
@@ -4917,7 +4917,7 @@
   {
    "productionId": "wood-bark-palisade",
    "prototypeId": "proto-wood-bark-palisade",
-   "name": "Bark Palisade",
+   "name": "Odin's Hall Shield",
    "element": "Wood",
    "category": "Shield",
    "motion": "anchored",
@@ -5348,7 +5348,7 @@
   {
    "productionId": "glass-clearvault-ward",
    "prototypeId": "proto-glass-clearvault-ward",
-   "name": "Clearvault Ward",
+   "name": "Pallas' Glass Aegis",
    "element": "Glass",
    "category": "Shield",
    "motion": "clearvault-ward",

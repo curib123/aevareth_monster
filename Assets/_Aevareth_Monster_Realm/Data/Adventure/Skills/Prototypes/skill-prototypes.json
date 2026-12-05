@@ -315,7 +315,7 @@
   },
   {
    "id": "proto-air-zephyr-shell",
-   "name": "Zephyr Shell",
+   "name": "Apollo's Cloud Shield",
    "element": "Air",
    "category": "Shield",
    "readiness": "ReadyForVisualProduction",
@@ -510,7 +510,7 @@
   },
   {
    "id": "proto-electric-faraday-lattice",
-   "name": "Faraday Lattice",
+   "name": "Zeus' Thunder Aegis",
    "element": "Electric",
    "category": "Shield",
    "readiness": "ReadyForVisualProduction",
@@ -705,7 +705,7 @@
   },
   {
    "id": "proto-fire-ember-mantle",
-   "name": "Ember Mantle",
+   "name": "Hephaestus' Aegis",
    "element": "Fire",
    "category": "Shield",
    "readiness": "ReadyForVisualProduction",
@@ -899,7 +899,7 @@
   },
   {
    "id": "proto-ice-glacial-bastion",
-   "name": "Glacial Bastion",
+   "name": "Sol's Svalin Shield",
    "element": "Ice",
    "category": "Shield",
    "readiness": "ReadyForVisualProduction",
@@ -1058,7 +1058,7 @@
   },
   {
    "id": "proto-water-mirrorpool-shield",
-   "name": "Mirrorpool Shield",
+   "name": "Thetis' Tide Shield",
    "element": "Water",
    "category": "Shield",
    "readiness": "ReadyForVisualProduction",
@@ -1252,7 +1252,7 @@
   },
   {
    "id": "proto-dark-umbral-veil",
-   "name": "Umbral Veil",
+   "name": "Skuld's Night Shield",
    "element": "Dark",
    "category": "Shield",
    "readiness": "ReadyForVisualProduction",
@@ -1449,7 +1449,7 @@
   },
   {
    "id": "proto-light-sanctum-aegis",
-   "name": "Sanctum Aegis",
+   "name": "Jupiter's Dawn Shield",
    "element": "Light",
    "category": "Shield",
    "readiness": "ReadyForVisualProduction",
@@ -1644,7 +1644,7 @@
   },
   {
    "id": "proto-poison-thornshell-ward",
-   "name": "Thornshell Ward",
+   "name": "Minerva's Gorgon Aegis",
    "element": "Poison",
    "category": "Shield",
    "readiness": "ReadyForVisualProduction",
@@ -1839,7 +1839,7 @@
   },
   {
    "id": "proto-psychic-prism-mind-ward",
-   "name": "Prism Mind Ward",
+   "name": "Sigrdrifa's Rune Shield",
    "element": "Psychic",
    "category": "Shield",
    "readiness": "ReadyForVisualProduction",
@@ -3115,7 +3115,7 @@
   },
   {
    "id": "proto-terra-strata-lock",
-   "name": "Strata Lock",
+   "name": "Heracles' Stone Shield",
    "element": "Land",
    "category": "Shield",
    "readiness": "ReadyForVisualProduction",
@@ -3151,7 +3151,7 @@
    "reflect": 0,
    "disrupt": 0,
    "delivery": "Standard",
-   "combos": "Faraday Lattice: 30% HP, 2 absorbed hits, 4 uses, reflect30. Keep shield/use/hit budgets but remove reflection for level15 access; no damage on support cast.",
+   "combos": "Zeus' Thunder Aegis: 30% HP, 2 absorbed hits, 4 uses, reflect30. Keep shield/use/hit budgets but remove reflection for level15 access; no damage on support cast.",
    "counterplay": "Existing shield, single-status and qualifying-hit rules apply; cleanse or replace the harmful status, or absorb the single contact.",
    "animation": "Sequence (~1.85 s). Caster stays anchored; three separate horizontal ochre lintels gather above head, center view open. Short bars slide together into an asymmetric stepped awning, leaving sides/bottom clear; no screen-filling wall. At .70 (1.295s), middle ivory seam locks: apply30% maxHP shield,2 absorbed hits,4 uses. Signature: Quiet three-layer alignment snap is activation, no enemy hit. Shield reacts only to resolved absorbed attacks. Finish: Three-layer awning follows caster head; row3 seamless loop, row4 first2 frames dent/return, last2 unlock/fade on shield expiration/break.",
    "camera": "One small smooth contact emphasis at most; no full-screen white flash or cumulative offset. Reduced motion removes zoom/shake/hit-stop but preserves contact timing/readability. Restore the original camera after completion or cancellation.",
@@ -3385,7 +3385,7 @@
   },
   {
    "id": "proto-dragonic-overlap-coat",
-   "name": "Overlap Coat",
+   "name": "Sigurd's Wyrm Shield",
    "element": "Dragonic",
    "category": "Shield",
    "readiness": "ReadyForVisualProduction",
@@ -3421,7 +3421,7 @@
    "reflect": 0,
    "disrupt": 0,
    "delivery": "Standard",
-   "combos": "Ember Mantle: 25% HP,2 absorbed hits,4 uses,reflect40. Keep25%/4, trade reflection away for3 absorbed hits. Shield HP still exhausts independently of hit budget.",
+   "combos": "Hephaestus' Aegis: 25% HP,2 absorbed hits,4 uses,reflect40. Keep25%/4, trade reflection away for3 absorbed hits. Shield HP still exhausts independently of hit budget.",
    "counterplay": "Existing shield, single-status and qualifying-hit rules apply; cleanse or replace the harmful status, or absorb the single contact.",
    "animation": "Sequence (~1.95 s). Caster anchored; six small jade lamella tabs gather overhead in two staggered vertical strips. Tabs overlap diagonally into a narrow herringbone canopy above head, large open body area below. At .70 (1.365s), final bronze seam seats: apply25% maxHP shield with3 absorbed-hit budget,4 uses. Signature: Activation is one quiet scaled click; no reflect, projectile or damaging effect. Finish: Herringbone canopy follows caster head; row3 loop keeps panel positions, row4 first2 frames flex/catch, final2 slide apart/fade at authoritative shield end.",
    "camera": "One small smooth contact emphasis at most; no full-screen white flash or cumulative offset. Reduced motion removes zoom/shake/hit-stop but preserves contact timing/readability. Restore the original camera after completion or cancellation.",
@@ -3655,7 +3655,7 @@
   },
   {
    "id": "proto-mythic-selvedge-shelter",
-   "name": "Selvedge Shelter",
+   "name": "Hera's Argive Shield",
    "element": "Mythic",
    "category": "Shield",
    "readiness": "ReadyForVisualProduction",
@@ -3691,7 +3691,7 @@
    "reflect": 0,
    "disrupt": 0,
    "delivery": "Standard",
-   "combos": "Sanctum Aegis:20% HP/2 absorbed hits/3 uses/CleanseSelf. Copy that compact protection package at15, with no reflection or healing. Earlier access uses the smallest shield pool of the three new sets.",
+   "combos": "Jupiter's Dawn Shield:20% HP/2 absorbed hits/3 uses/CleanseSelf. Copy that compact protection package at15, with no reflection or healing. Earlier access uses the smallest shield pool of the three new sets.",
    "counterplay": "Existing shield, single-status and qualifying-hit rules apply; cleanse or replace the harmful status, or absorb the single contact.",
    "animation": "Sequence (~2.05 s). Caster anchored; two rose strips and two teal strips rise above head, body stays unobscured. Strips interlace into a shallow open-bottom woven arch, pearl seam slips once outward to show cleanse. At .70 (1.435s), corner stitch locks: clear supported harmful states and grant20% maxHP shield for2 absorbed hits,3 uses. Signature: One restrained pearl thread pulse, no healing number, damaging contact or full-screen purification flash. Finish: Woven canopy follows caster head; row3 seamless breathing loop, row4 first2 frames fabric catch/rebound, last2 loosen/fade on authoritative shield end. No persistent cleanse aura.",
    "camera": "One small smooth contact emphasis at most; no full-screen white flash or cumulative offset. Reduced motion removes zoom/shake/hit-stop but preserves contact timing/readability. Restore the original camera after completion or cancellation.",
@@ -4113,7 +4113,7 @@
   },
   {
    "id": "proto-wood-woven-bark",
-   "name": "Woven Bark",
+   "name": "Ajax's Tower Shield",
    "element": "Wood",
    "category": "Shield",
    "readiness": "Tested",
@@ -4187,7 +4187,7 @@
   },
   {
    "id": "proto-metal-plate-latch",
-   "name": "Plate Latch",
+   "name": "Mars' Bronze Ancile",
    "element": "Metal",
    "category": "Shield",
    "readiness": "Tested",
@@ -4262,7 +4262,7 @@
   },
   {
    "id": "proto-glass-mirror-petals",
-   "name": "Mirror Petals",
+   "name": "Perseus' Mirror Shield",
    "element": "Glass",
    "category": "Shield",
    "readiness": "Tested",
@@ -4339,7 +4339,7 @@
   },
   {
    "id": "proto-crystal-geode-shell",
-   "name": "Geode Shell",
+   "name": "Achilles' Gem Shield",
    "element": "Crystal",
    "category": "Shield",
    "readiness": "Tested",
@@ -4415,7 +4415,7 @@
   },
   {
    "id": "proto-tech-partition-field",
-   "name": "Partition Field",
+   "name": "Vulcan's Circuit Shield",
    "element": "Tech",
    "category": "Shield",
    "readiness": "Tested",
@@ -4664,7 +4664,7 @@
   },
   {
    "id": "proto-wood-bark-palisade",
-   "name": "Bark Palisade",
+   "name": "Odin's Hall Shield",
    "element": "Wood",
    "category": "Shield",
    "readiness": "ReadyForVisualProduction",
@@ -4680,8 +4680,8 @@
    "hits": 1,
    "shieldHpPercent": 16,
    "reflect": 32,
-   "combos": "The shield absorbs up to 16% maximum HP for two qualifying hits. Its 32% reflection punishes one especially valuable incoming hit while offering less protection than Woven Bark.",
-   "counterplay": "Break or bypass the shield, or force its owner to choose between protection and attacking. It has fewer casts, less absorption and a shorter hit budget than Woven Bark.",
+   "combos": "The shield absorbs up to 16% maximum HP for two qualifying hits. Its 32% reflection punishes one especially valuable incoming hit while offering less protection than Ajax's Tower Shield.",
+   "counterplay": "Break or bypass the shield, or force its owner to choose between protection and attacking. It has fewer casts, less absorption and a shorter hit budget than Ajax's Tower Shield.",
    "animation": "Fern fibres lift low bark shafts up beside the caster. Split staves hinge out into paired wings with a clear central silhouette. An amber ripple marks activation and shield absorption. The staves curl inward and scatter as the shield expires.",
    "camera": "Keep the stage fixed. The activation, absorption and expiry stay centred on the protected monster in both positions. Reduced flashes soften the amber edge and retain the dark bark silhouette.",
    "sfx": "Five original phases plus distinct absorption and expiry cues. Dry fibre and a hollow knock introduce the rising staves. A hinged double click confirms formation, followed by a scrape and thin pitched reply for an absorbed hit. Cracked leaves close the effect on expiry.",
@@ -4920,7 +4920,7 @@
   },
   {
    "id": "proto-glass-clearvault-ward",
-   "name": "Clearvault Ward",
+   "name": "Pallas' Glass Aegis",
    "element": "Glass",
    "category": "Shield",
    "readiness": "ReadyForVisualProduction",

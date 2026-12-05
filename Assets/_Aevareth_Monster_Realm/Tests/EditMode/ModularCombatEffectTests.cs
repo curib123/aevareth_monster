@@ -416,7 +416,7 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void AReflectingShieldReturnsPartOfAbsorbedDamageOnce()
         {
-            var battle = Lab(new[] { P("Thornshell Ward") }, Production("grass-leaf-dart"));
+            var battle = Lab(new[] { Production("poison-thornshell-ward") }, Production("grass-leaf-dart"));
             Use(battle, 0);
             Assert.That(battle.LastEnemyShieldAbsorbed, Is.GreaterThan(0));
             Assert.That(battle.LastEnemyReflected, Is.EqualTo(Math.Max(1, battle.LastEnemyShieldAbsorbed * 25 / 100)));

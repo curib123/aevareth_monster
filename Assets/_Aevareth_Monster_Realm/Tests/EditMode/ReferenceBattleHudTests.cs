@@ -653,11 +653,12 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(subtitle.text, Is.EqualTo(stageSkill.Type + " · " + Elements.DisplayName(stageSkill.Element)));
                     Assert.That(labels.Single(t => t.name == "Skill Effect").gameObject.activeSelf, Is.False);
                     Assert.That(art.anchorMax.x, Is.LessThan(title.rectTransform.anchorMin.x));
-                    Assert.That(title.rectTransform.anchorMax.x, Is.LessThan(uses.rectTransform.anchorMin.x));
+                    Assert.That(uses.rectTransform.anchorMax.y, Is.LessThan(title.rectTransform.anchorMin.y));
                     Assert.That(subtitle.rectTransform.anchorMax.y,
                         Is.LessThan(title.rectTransform.anchorMin.y), "Subtitle must remain below the skill name.");
                     Assert.That(subtitle.rectTransform.anchorMin.x,
                         Is.GreaterThan(art.anchorMax.x), "Subtitle must not overlap the circular icon.");
+                    Assert.That(subtitle.rectTransform.anchorMax.x, Is.LessThan(uses.rectTransform.anchorMin.x));
                     Assert.That(subtitle.GetComponent<Shadow>(), Is.Not.Null);
                     Assert.That(uses.text, Does.Match(@"^\d+/\d+$"));
                     Assert.That(title.color, Is.EqualTo(Color.white));
@@ -674,6 +675,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [TestCase(1080f, 1920f)]
+        [TestCase(1080f, 2400f)]
         [TestCase(1320f, 1760f)]
         public void EveryBattleSkillHasAVisibleTypeAndElementSubtitle(float width, float height)
         {
@@ -692,6 +694,11 @@ namespace Aevareth.Tests.EditMode
                 var panel = content.GetComponentInChildren<BattleSkillPanel>(true);
                 var subtitles = Enumerable.Range(0, 4).Select(slot =>
                     panel.MoveButton(slot).transform.Find("Skill Role").GetComponent<Text>()).ToArray();
+                var titles = Enumerable.Range(0, 4).Select(slot =>
+                    panel.MoveButton(slot).transform.Find("Skill Title").GetComponent<Text>()).ToArray();
+                var art = Enumerable.Range(0, 4).Select(slot =>
+                    panel.MoveButton(slot).GetComponentInChildren<SkillArtworkView>(true)).ToArray();
+                var presentations = AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(SkillCueImportAuthoring.CatalogPath);
                 var catalog = BattleSkills.All;
                 Assert.That(catalog, Is.Not.Empty);
                 for (int start = 0; start < catalog.Count; start += subtitles.Length)
@@ -710,6 +717,26 @@ namespace Aevareth.Tests.EditMode
                         Assert.That(generator.Populate(subtitle.text, settings), Is.True, skill.Id);
                         Assert.That(generator.lineCount, Is.EqualTo(1), skill.Id);
                         Assert.That(generator.characterCountVisible, Is.GreaterThanOrEqualTo(subtitle.text.Length), skill.Id);
+                        if (skill.Kind != SkillKind.Shield) continue;
+
+                        var title = titles[slot];
+                        Assert.That(title.text, Is.EqualTo(skill.DisplayName), skill.Id);
+                        settings = title.GetGenerationSettings(title.rectTransform.rect.size);
+                        generator = title.cachedTextGenerator;
+                        Assert.That(generator.Populate(title.text, settings), Is.True, skill.Id);
+                        Assert.That(generator.lineCount, Is.EqualTo(1), skill.Id);
+                        Assert.That(generator.characterCountVisible, Is.GreaterThanOrEqualTo(title.text.Length), skill.Id);
+                        settings.resizeTextForBestFit = false;
+                        if (title.resizeTextForBestFit)
+                            settings.fontSize = Mathf.Max(1, Mathf.RoundToInt(generator.fontSizeUsedForBestFit / title.pixelsPerUnit));
+                        float titleWidth = title.cachedTextGeneratorForLayout.GetPreferredWidth(title.text, settings) / title.pixelsPerUnit;
+                        Assert.That(titleWidth, Is.LessThanOrEqualTo(title.rectTransform.rect.width + 1f), skill.Id);
+
+                        var icon = art[slot].Icon;
+                        Assert.That(icon.isActiveAndEnabled, Is.True, skill.Id);
+                        Assert.That(icon.sprite, Is.SameAs(presentations.Find(skill.Id).Artwork), skill.Id);
+                        Assert.That(AssetDatabase.GetAssetPath(icon.sprite),
+                            Is.EqualTo(Root + "Art/UI/Generated/Icons/Skills/rune_" + skill.Id + ".png"), skill.Id);
                     }
                 }
                 TestContext.WriteLine($"Verified {catalog.Count} battle skill subtitles at {width} × {height}.");
