@@ -20,16 +20,20 @@ namespace Aevareth.Tests.PlayMode
             var statuses = screen.GetComponent<SkillStatusController>();
             Assert.That(statuses, Is.Not.Null); Assert.That(statuses.ActiveCount, Is.Zero);
             var item = CommerceCatalog.Load().FindItem(ItemIds.EmpowerTonic);
+            var marks = NativeField<MonsterHealthPanel>(screen, "_playerHealthPanel").StatusIndicators.Buff;
+            SetBuffIndicatorFixtureDamage(state, false);
+            SetBuffIndicatorFixtureDamage(state, true);
             Assert.That(screen.TryUseItem(item), Is.True);
-            Assert.That(statuses.Find(false, StatusKind.Empower), Is.Null, "Wait for the item's activation marker.");
+            Assert.That(marks.VisibleCount, Is.Positive, "An accepted stat item immediately displays its turn marks.");
             yield return WaitForBattleAction();
             var marker = statuses.Find(false, StatusKind.Empower);
             Assert.That(marker, Is.Not.Null);
             Assert.That(marker.RemainingTurns, Is.EqualTo(state.GetStatusTurns(false, StatusKind.Empower)));
             Assert.That(marker.RemainingHits, Is.Zero, "Empower Tonic uses the turn clock.");
-            Assert.That(marker.Energy.StyleId, Is.EqualTo(item.Id));
+            Assert.That(marks.UnitSprite.name, Does.Contain("stat_attack"));
             Assert.That(marker.raycastTarget, Is.False);
-            Assert.That(marker.Energy.Rim.enabled, Is.True);
+            Assert.That(marker.Energy, Is.Null);
+            Assert.That(marks.VisibleCount, Is.EqualTo(marker.RemainingTurns));
             yield return UiAuditRecorder.Capture("item-status-actual-buff-turns");
             string saved = File.ReadAllText(WorldPath); int turn = state.TurnNumber;
             // Verify the controller's actual Unity lifecycle, separately from BattleScreen.Clear.
@@ -50,6 +54,7 @@ namespace Aevareth.Tests.PlayMode
                 yield return WaitForBattleAction();
                 Assert.That(state.IsOver, Is.False, "Expiry must be observed during the live battle, separately from result cleanup.");
                 Assert.That(state.GetStatusTurns(false, StatusKind.Empower), Is.EqualTo(expected));
+                Assert.That(marks.VisibleCount, Is.EqualTo(expected));
                 if (expected > 0) Assert.That(statuses.Find(false, StatusKind.Empower).RemainingTurns, Is.EqualTo(expected));
             }
             Assert.That(state.GetStatusTurns(false, StatusKind.Empower), Is.Zero);
@@ -66,9 +71,11 @@ namespace Aevareth.Tests.PlayMode
             var screen = CurrentBattleScreen(); BattleState state = screen.State;
             var statuses = screen.GetComponent<SkillStatusController>();
             var item = CommerceCatalog.Load().FindItem(ItemIds.EmpowerTonic);
+            var marks = NativeField<MonsterHealthPanel>(screen, "_playerHealthPanel").StatusIndicators.Buff;
             int turn = state.TurnNumber;
             Assert.That(screen.TryUseItem(item), Is.True);
-            Assert.That(statuses.Find(false, StatusKind.Empower), Is.Null);
+            Assert.That(marks.VisibleCount, Is.Positive);
+            Assert.That(screen.CanOpenItems, Is.False, "Interrupt the accepted action before battle controls resume.");
             string saved = File.ReadAllText(WorldPath);
             screen.enabled = false; yield return null;
             Assert.That(statuses.ActiveCount, Is.Zero);
@@ -76,7 +83,9 @@ namespace Aevareth.Tests.PlayMode
             var restored = statuses.Find(false, StatusKind.Empower);
             Assert.That(restored, Is.Not.Null);
             Assert.That(restored.RemainingTurns, Is.EqualTo(state.GetStatusTurns(false, StatusKind.Empower)));
-            Assert.That(restored.Energy.StyleId, Is.EqualTo(item.Id));
+            Assert.That(marks.UnitSprite.name, Does.Contain("stat_attack"));
+            Assert.That(restored.Energy, Is.Null);
+            Assert.That(marks.VisibleCount, Is.EqualTo(restored.RemainingTurns));
             Assert.That(state.TurnNumber, Is.EqualTo(turn + 1));
             Assert.That(new WorldSession(WorldPath).Progress.GetItemCount(item.Id), Is.Zero);
             Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(saved));
