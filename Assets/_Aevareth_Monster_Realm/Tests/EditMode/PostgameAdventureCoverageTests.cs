@@ -100,7 +100,10 @@ namespace Aevareth.Tests.EditMode
             {
                 string path = Path.Combine(directory, "world.json");
                 DateTime now = new DateTime(2026, 10, 1, 12, 0, 0, DateTimeKind.Utc);
-                var session = StartPostgame(path, worlds, () => now);
+                var alreadyOwned = worlds.Single(map => map.Id == "stormforge-reach").PostgameDivineRoster
+                    .Select(monster => monster.Id).ToArray();
+                var session = StartPostgame(path, worlds, () => now, alreadyOwned);
+                var commerce = CommerceCatalog.Load();
                 var all = new System.Collections.Generic.HashSet<(string Family, int Stage)>();
                 foreach (var map in worlds.Where(map => !map.IsEndless && map.PostgameDivineRoster.Length > 0))
                 {
@@ -119,6 +122,9 @@ namespace Aevareth.Tests.EditMode
                         Assert.That(session.VisitNode(map, site.Id, 1), Is.EqualTo(NodeVisitResult.Battle), session.LastError);
                         Assert.That((session.Encounter.Enemy.Id, session.Encounter.Level, session.Encounter.Stage), Is.EqualTo((family.Id, level, stage)));
                         var battle = session.CreateBattle(lead.Id, new[] { lead }, 1);
+                        if (alreadyOwned.Contains(family.Id))
+                            Assert.That(session.BattleItemUseError(battle, commerce.PrismFor(family.Element)),
+                                Is.EqualTo(WorldSession.AlreadyOwnedError), family.Id);
                         for (int turn = 0; turn < 10 && !battle.IsOver; turn++)
                             Assert.That(session.TryBattleAttack(battle), Is.True, session.LastError);
                         Assert.That(battle.IsOver && battle.Victory, Is.True, family.Id);
@@ -138,11 +144,13 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
-        private static WorldSession StartPostgame(string path, MapDefinition[] worlds, Func<DateTime> clock)
+        private static WorldSession StartPostgame(string path, MapDefinition[] worlds, Func<DateTime> clock, string[] captured = null)
         {
             string receipts = string.Join(",", worlds.Where(map => !map.IsEndless)
                 .Select(map => "\"" + map.Id + "/" + map.CampaignCompletionNodeId + "\""));
-            File.WriteAllText(path, "{\"version\":22,\"skillSeed\":317,\"completedNodes\":[" + receipts + "]}");
+            string owned = string.Join(",", (captured ?? Array.Empty<string>()).Select(id => "\"" + id + "\""));
+            File.WriteAllText(path, "{\"version\":22,\"skillSeed\":317,\"completedNodes\":[" + receipts +
+                "],\"capturedMonsterIds\":[" + owned + "]}");
             var session = new WorldSession(path, clock) { ExplorationContent = false };
             Assert.That(session.IsPostgameAdventureAvailable, Is.True, session.LastError);
             Assert.That(session.TryEnterWorld(worlds.Single(map => map.IsEndless)), Is.True, session.LastError);
