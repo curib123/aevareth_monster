@@ -2,20 +2,20 @@
 
 ## Evidence and outstanding coverage
 
-The starting source revision is `9b1d2093a`. Evidence below names older receipts where applicable. The available historical audits describe the measured methods and results. The original independent 20-category ratings and scoring rubric are unavailable in the checkout, so comparable numeric ratings are unverified. “Partial” means that a specific automated or authored-content result exists and that wider claims remain open.
+The current verified source revision is `2cbfa423a`. Historical rows retain their original revisions. The available historical audits describe the measured methods and results. The original independent 20-category ratings and scoring rubric are unavailable in the checkout, so comparable numeric ratings are unverified. “Partial” means that a specific automated or authored-content result exists and that wider claims remain open.
 
 | Category | Evidence and outstanding coverage |
 | --- | --- |
-| World Exploration | Partial. Unfiltered PlayMode at `d92bccc72` visited all 25 courses through the Atlas, verified independent checkpoints in ten courses and exercised mouse and touch passage recovery. The ten-world treasure run found a save migration failure. Direct interaction with every world's distinct objectives remains open. |
-| Campaign Progression | Partial. At `d92bccc72`, five recruiting journeys and all three starter-to-Origin journeys passed. Leafkit, Aquafin and Flampio completed the seed-7 route with 19 main caches each after the Dragonspire trainer budget change. More cache-first seeds remain open. |
+| World Exploration | Partial. The verified PlayMode visited all 25 courses through the Atlas, landed and returned, restored independent checkpoints and chest claims in ten worlds, and exercised native mouse and touch passage input. Direct interaction with every distinct world objective remains open. |
+| Campaign Progression | Verified across the measured routes. All 12 saved-campaign cases passed. All three starters cleared 24 chapters and reopened through three Origin gates, and their three independent seed-7 cache runs each collected 19 main caches. Broader cache-first seeds and play pacing remain open. |
 | Monster Collection and Evolution | Partial. Save/reload tests cover evolved captures and the Divine guarantee. Three families gain distinct HP, defence, or critical chance bonuses per form, with old accepted battle stats preserved. The Prism drawer displays the preparation needed for its guarantee. Broader family and collection coverage remains open. |
 | Combat and Skills | Partial. The published roster audit covers 174 active families, 522 gameplay forms, 125 published skills, and 818 cue bindings. A native study compares eight allocations with matched skills in 1,056 battles. Bounded training bonuses raised Defence from 47 to 56 wins and Critical from 45 to 54 at 75% readiness. Offence remained the fastest and won most often. |
 | UI/UX | Partial. All 25 courses have stronger objective typography. Shared Growth previews specialized Defence and Critical gains before spending. Focused Home, Battle, Codex, and Shop checks cover save-safe navigation and canonical artwork. A complete accessibility and presentation pass remains open. |
-| Save Integrity | Partial. All 22 save-storage cases passed. Recent native tests verified interrupted purchases, failed battle-result save recovery, stat item restoration, and duplicate reward protection. The complete release smoke gate remains open. |
-| Economy and Rewards | Partial. Native proofs cover the Clearpane milestone paying one Field Recovery Kit in both completion orders. Origin Champion Mastery pays two kits once. Five-win advanced chains with the prepared party earned 625–715 coins and spent 360 on medicine. Long-run spending and income remain open. |
-| Endless Progression | Partial. Aquafin seed 109 cleared the campaign and 53 consecutive Origin gates on one save, reopening each gate. The full `d92bccc72` run earned 6,265 coins with 3,576 simulated recovery seconds and zero healing items. Prepared parties also cleared advanced gates using earned medicine. More long routes with other seeds and parties remain open. |
-| Performance and Optimization | Partial. PlayMode at `d92bccc72` logged 1,399 scene loads across the 32 configured scenes and the Editor's temporary scene. Battle loaded in 0.41 s at the median and 3.14 s at p95, with a cold outlier of 85.70 s. Android startup, frame pacing and memory remain open. |
-| Regression Testing | Partial. Unfiltered `d92bccc72` recorded 4,732 EditMode passes, one failure and three optional captures skipped. PlayMode recorded 1,051 passes, 21 failures and 418 optional captures skipped. All ten source checks and the hosted checks passed. A fully passing native candidate remains open. |
+| Save Integrity | Verified through 23 source storage cases and the full native suite. The compact atomic save staging resolved long-path migration, interrupted transactions preserve progress, and repeat claims pay once in the tested flows. Real mobile upgrades and storage picker behavior remain open. |
+| Economy and Rewards | Partial. Three seed-7 full cache routes each consumed 13 healing items, spent 8,550–11,520 coins in shops and ended with 6,323–9,157 coins. Prepared five-gate Origin parties earned 625–715 coins and spent 360 on medicine. Broader long-run income and spending remain open. |
+| Endless Progression | Verified for the measured paths. Aquafin seed 109 cleared and reopened at all 53 Origin gates, earning 6,265 coins with 3,861 simulated recovery seconds and zero healing items. All three starter parties opened the first three gates. Further long routes with other parties and seeds remain open. |
+| Performance and Optimization | Partial. The latest PlayMode logged 1,420 scene loads. Battle was 0.39 s at median and 2.86 s at p95. The verified package weighs 683.45 MiB, 11.0% below the earlier comparable 32-scene package. Physical frame pacing, memory and startup remain open. |
+| Regression Testing | Passed. Both unfiltered native suites recorded zero failures and zero inconclusive results. EditMode passed 4,735 and skipped three optional captures. PlayMode passed 1,072 and skipped 418 optional captures. All ten source and five hosted checks passed, and the matching APK passed offline verification. |
 | Fun and Enjoyment | Unverified. Requires human playtesting. |
 | Player Engagement and Retention | Unverified. Requires observed player behavior over time. |
 | Compelling Gameplay Loops | Partial. Automated sessions exercise battles, capture, growth, recruitment, and progression transactions. The shipped ad configuration lets gameplay transitions proceed without automatic interstitials. Observe whether players understand the choices and willingly repeat the loop. |
@@ -31,18 +31,23 @@ The starting source revision is `9b1d2093a`. Evidence below names older receipts
 
 | Priority | Evidence needed |
 | --- | --- |
-| P0 | Run both full native suites on the repaired revision. All baseline failures have passing focused native results, including the retained migration backup path, current skill and HUD fixtures, and scene readiness checks. |
-| P0 | Produce the final APK after all mandatory native gates pass. The provisional package passed the offline checks at the revision whose full PlayMode suite reported failures. |
-| P1 | Extend the matched cache-first and hunt-first measurement beyond seed 7. Compare more parties after the mandatory Clearpane retune. |
-| P1 | Extend the player-observable Origin policy to complete campaign journeys and more role builds. The original bot used concealed intent in its defensive estimate. The matched 72-probe Origin repeat used displayed damage and shield absorption and preserved or improved wins at each sampled depth. |
-| P1 | Continue matching Origin parties across more seeds and depth bands, including hazard, capture, and regional activities between Champion fights. |
-| P1 | Inspect all authored courses and critical screen flows for objective readability, navigation, recovery and save continuity. Capture representative portrait views. |
-| P2 | Expand outcome-based collection, exploration, and combat mastery rewards through the existing progression and reward owners. |
+| Public beta gate | Qualify the isolated APK on physical Android for install, update, migration, touch, safe areas, save picker, ads, offline play, audio, frame pacing and memory. |
+| Public beta gate | Observe players through onboarding, campaign difficulty, a range of team strategies and Origin pacing. |
+| P1 | Extend matched cache-first and hunt-first routes beyond seed 7 and use more party and training allocations. |
+| P1 | Extend the player-observable Origin policy through more complete campaign and endurance runs. The matched 72-probe repeat preserved or improved wins at every sampled depth using displayed damage and shield absorption. |
+| P1 | Exercise each distinct course objective directly, especially the late trainers, wild encounters and repeat-claim paths. The Atlas arrival, landing and return route passed across all 25 courses. |
+| P1 | Measure the longer economy with more seeds and rotating Origin regional activities between Champion fights. |
+| P2 | Revisit outcome-based collection, exploration, and combat mastery rewards through the existing progression and reward owners after stabilization. |
+
+The [readiness report](../BETA_READINESS.md#december-6-verified-candidate) records the passing Android and automation gates.
 
 ## Verification log
 
 | Receipt | Revision | Result |
 | --- | --- | --- |
+| `GodMonBetaStabilization/full-2cbfa423a-edit/results.xml` | `2cbfa423a` | Unfiltered Direct3D 11 EditMode. 4,735 passed, 0 failed, 3 optional portal skips. Also verified published fixtures, saved bindings and injected Android build rollback. |
+| `GodMonBetaStabilization/full-2cbfa423a-play/results.xml` | `2cbfa423a` | Unfiltered Direct3D 11 PlayMode. 1,072 passed, 0 failed, 418 optional capture skips. All 21 previously failing PlayMode cases passed. |
+| `GodMonBetaStabilization/full-2cbfa423a-android-clean/verification/` | `2cbfa423a` | Same-revision ARM64 package passed archive, signing, SDK, manifest, packed scene, native library and test-ad verification. |
 | `Logs/BetaReadiness-20261202/improvement-baseline-source.log` | `9b1d2093a` | 4/10 source checks passed. The Java picker, skill catalog, campaign assets and asset preflights passed. Windows Application Control blocked execution of six .NET assemblies. The asset check covered 24 chapter curves, 1,037 battles, 754 ordinary Wilds and 754 trainer members. |
 | `Logs/BetaReadiness-20261202/improvement-trail-source.log` | `74778412e` | Both selected source checks passed, including 13 preflight regressions and an authored hunt-or-cache check across 19 worlds. |
 | `Logs/BetaReadiness-20261202/improvement-baseline-all-edit.xml` | `9b1d2093a` | Full Direct3D 11 EditMode. 4,550 passed, 19 failed, three optional portal captures skipped. All three seed-7 campaigns cleared. |

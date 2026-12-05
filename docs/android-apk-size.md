@@ -184,3 +184,39 @@ and 115.84 seconds, with a median of 55.47 seconds. Eight subsequent operations 
 same batches took 0.60 to 5.36 seconds, with a median of 2.09 seconds. Those samples
 describe the Windows Editor test host. The batch scenarios and cache states vary.
 See `Logs/BetaContinuation-20261203/audit-native-battle-loads-1205.csv`.
+
+## December 6 verified candidate
+
+The isolated `GodMon-beta-2cbfa423a.apk` built on clean `2cbfa423a0bf6878b78e7d8743f35b618e4b1262` after both unfiltered native
+suites and the source and hosted checks passed. It is 716,645,871 bytes (683.45 MiB), 88,642,256 bytes
+smaller (11.0%) than the 805,288,127-byte comparison package and 22,864 bytes smaller than
+the previous stat-item package. The package includes all 32 enabled scenes. Archive SHA-256 is
+`2e9ee2115e471eb5d2322a2936deb807cac1816c5204cd1badc620d80b5dc996`.
+
+The first packaging attempt failed in the Windows Android NDK linker with exception `0xC0000006` while the
+volume had less than 1 GB available. The second attempt passed native linking and ran out of space during Gradle release lint.
+Lossless NTFS compression of generated Gradle and Unity cache files recovered headroom. The final scoped build used the same
+source and release lint.
+Another attempt built a valid archive and recorded an Editor Burst JIT loader error (Windows code `4551`).
+The final retry temporarily disabled the Editor-only Burst preference, retained Android Burst ahead-of-time
+compilation and restored the prior preference after the batch. The evidence index includes all attempt directories.
+The successful build and offline receipts are in `GodMonBetaStabilization/full-2cbfa423a-android-clean/`.
+
+The Unity BuildReport recorded zero errors and zero warnings in 405.17 seconds. The Editor log warned that the
+volume was below 1 GB during packaging. Gradle 9.1 reported use of features deprecated for Gradle 10 and completed
+release lint and assembly. The APK passed the independent offline integrity and payload checks.
+
+### Windows Editor scene loads
+
+The final PlayMode suite logged 1,420 loads across the 32 configured scenes and the Editor's temporary scene.
+The highest reported Unity memory reading adjacent to one of 1,095 unload samples was 2.37 GB.
+
+| Scene | Samples | Median | p95 | Slowest |
+| --- | ---: | ---: | ---: | ---: |
+| Battle | 478 | 0.39 s | 2.86 s | 21.42 s |
+| World Map | 240 | 3.54 s | 4.46 s | 54.43 s |
+| Home | 136 | 1.10 s | 1.38 s | 3.05 s |
+
+The preceding full baseline measured Battle p95 at 3.14 s, World Map at 8.84 s, and Home at 2.94 s.
+The suite paths and cold-load conditions differed across both runs. Device startup, touch responsiveness, frame timing,
+native memory and thermal behavior require physical Android. [Readiness checklist](../BETA_READINESS.md#release-checklist)

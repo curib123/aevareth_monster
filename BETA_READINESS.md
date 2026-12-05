@@ -1,15 +1,93 @@
 # Aevareth: Monster Realm — Open Beta Readiness
 
-Updated December 5, 2026 for the current 25-map build: 24 campaign chapters plus the endless Origin Realm, each with its own saved
-platformer course (25 prefab and scene pairs). `AUDIT.md`, `BALANCE.md` and `TEST_RESULTS.md` are dated records of the earlier
-ten-world audits (16 to 20 November) and no longer describe the build.
+Updated December 6, 2026 for the 24 campaign chapters and endless Origin Realm. Each of the 25 maps has its own saved
+platformer course with a prefab and scene pair. `AUDIT.md`, `BALANCE.md` and `TEST_RESULTS.md` retain the earlier ten-world
+audits from November 16–20.
 
 ## Public beta decision — NO-GO
 
-Physical device validation is deferred. The device-independent gate requires complete passing native regression, measured
-campaign and Origin progression, a manual gameplay pass where supported, and an offline-verified APK from the same candidate.
-The evidence below records the revision and environment for each check.
-The [gameplay quality scorecard](docs/gameplay-quality.md) tracks the 20 assessment areas and their remaining evidence gates.
+**Device-Independent Beta Candidate Ready — Awaiting Physical Android and Human Validation.**
+
+The mandatory native, source, hosted and offline packaging gates passed on `2cbfa423a0bf6878b78e7d8743f35b618e4b1262`.
+Physical Android qualification and human playtesting remain open. The APK is a local isolated playtest package.
+The [gameplay quality scorecard](docs/gameplay-quality.md) records the remaining coverage by assessment area.
+
+## December 6 verified candidate
+
+Unity 6000.5.6f1 ran both unfiltered suites in scoped Direct3D 11 Windows Editor sessions. The Editor sessions disabled
+Burst JIT after Windows Application Control rejected a generated JIT library. The Android package includes the player Burst library.
+
+| Gate | Result |
+| --- | --- |
+| Unity EditMode | 4,735 passed, 0 failed, 3 optional captures skipped, 0 inconclusive, 4,738 cases |
+| Unity PlayMode | 1,072 passed, 0 failed, 418 optional captures skipped, 0 inconclusive, 1,490 cases |
+| Source checks | 10/10 passed across Windows and Ubuntu. Ubuntu ran the six managed checks that Windows Application Control blocked. The save-storage check covered 23 cases and the JVM picker check covered seven scenarios. |
+| Hosted GitHub Actions | 5/5 passed on the same revision. [Draft PR and check runs](https://github.com/curib123/godmon/pull/39) |
+| Android package | Unity build succeeded with zero build errors. The archive, signature, alignment, manifest, native libraries and serialized gameplay payload passed offline verification. |
+
+The optional EditMode cases request three portal camera captures. The PlayMode skips comprise 275 world-skill captures,
+137 live cast captures and six individual Codex, tutorial, Journal, skill, onboarding or graphical-player dialogue captures.
+All 21 failures from the December 5 full PlayMode run and the single EditMode failure passed on this candidate. The later
+Windows Android rollback failure also passed both injected-failure variants. The [focused fixes](#focused-fixes-from-the-december-5-baseline)
+record each root cause and verification result.
+
+The native Atlas route entered, landed in and returned from all 25 authored courses. The final suite also passed ten-world
+checkpoint and treasure journeys, mouse and touch passage input, all three onboarding selections, active UI flows, and replay or
+rollback of interrupted casts, purchases, rewards and saves. The saved-content checks cover 174 active monster families,
+522 playable forms and 125 published skills. PlayMode exercised cue timing for all 125 skills. Three representative 360 × 640
+Battle HUD frames were reviewed in the earlier focused portrait run. [Family skill inventory](docs/skill-family-audit.md)
+
+All 12 saved-campaign cases passed. Leafkit, Aquafin and Flampio each cleared 24 chapters and reopened their campaigns through
+the first three Origin gates. Their independent seed-7 cache routes each collected all 19 main caches.
+
+| Seed-7 cache route | Defeats | Healing items | Shop coins spent | Ending coins | Simulated recovery |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Leafkit | 0 | 13 | 9,870 | 7,689 | 7,665 s |
+| Aquafin | 1 | 13 | 11,520 | 6,323 | 9,778 s |
+| Flampio | 2 | 13 | 8,550 | 9,157 | 10,849 s |
+
+The longer Aquafin seed-109 route reopened its original save at each of 53 Origin gates. It recorded 605 turns, 615 skill
+charges, 43 distinct Champion leads, 6,265 coins, zero healing items and 3,861 simulated recovery seconds. The prepared party
+used regular bench recovery to restore readiness. Separate prepared-party trials at later
+depths consumed earned healing items. [Campaign and Origin balance](docs/gameplay-balance.md#december-5-candidate-campaign-balance)
+
+Dragonspire and Eclipse trainer budgets reduced measured difficulty spikes. The Psionic Guardian now uses more varied
+Psychic and Crystal reserves. Rimeshard Volley keeps Frostbite through one voluntary switch, giving seven Glacier Needle
+families a reachable team combo. Offence remained the fastest allocation in matched testing. Defence and other mixed
+allocations won selected depleted-party encounters. [Skill-family measurements](docs/skill-family-audit.md#frostbite-through-a-party-switch)
+
+PlayMode recorded 1,420 Editor scene loads across 32 configured scenes plus the Editor's temporary scene. Battle measured
+0.39 s median and 2.86 s p95, World Map 3.54 s and 4.46 s, and Home 1.10 s and 1.38 s. The highest logged memory reading
+near an unload was 2.37 GB. These Windows Editor measurements include cold variation and differing test paths.
+[Package and performance measurements](docs/android-apk-size.md#december-6-verified-candidate)
+
+### Offline Android build
+
+The local artifact is `GodMonBetaStabilization/full-2cbfa423a-android-clean/GodMon-beta-2cbfa423a.apk`.
+Its label is **Aevareth Adventure Playtest**, with package ID `com.aevareth.monster.adventure.test`, version `1.0`
+and version code `1`.
+It weighs **716,645,871 bytes (683.45 MiB)**. SHA-256 is
+`2e9ee2115e471eb5d2322a2936deb807cac1816c5204cd1badc620d80b5dc996`.
+
+The release-mode ARM64 IL2CPP build uses portrait orientation, minimum SDK 26 and target SDK 36.
+Offline checks confirmed a non-debuggable manifest, a valid APK signature using the local Android debug certificate,
+16 KiB ZIP and ELF load alignment, all 8 ARM64 native libraries, all 32 scene payloads, the three adjusted
+trainer budgets in serialized maps, the Unity Ads SDK and the private Android save-picker activity.
+Signing certificate SHA-256 is `3b09d382e56049e016cb61377314550e8451fc069ef671aab9235ec968bef80e`.
+The packed Ads asset enables network tests and disables automatic interstitials. The isolation package ID selects test ads.
+The manifest declares the advertising ID and Android Ad Services permissions used by the SDK. The APK stayed local.
+
+The first build failed in the native linker while the volume had less than 1 GB free. The second ran out of space
+during Gradle release lint. Lossless compression of generated Gradle and Unity cache data recovered room for the same
+source and build configuration. The third attempt produced a valid archive and reported one Windows Editor
+Burst JIT loader error. The final run turned off only the Editor JIT preference and verified the packaged Android
+Burst library. Release lint remained enabled.
+The Unity BuildReport recorded zero errors and zero warnings in 405.17 seconds.
+[Build details](docs/android-apk-size.md#december-6-verified-candidate)
+
+Local receipts are under the workstation's `GodMonBetaStabilization/` directory. The `full-2cbfa423a-evidence-index.json`
+indexes both NUnit reports, classified skips, campaign and Editor timing results, the ten source checks, hosted workflow runs,
+all Android attempts, and the final offline receipts.
 
 ## December 5 full regression checkpoint
 
@@ -47,8 +125,7 @@ The PlayMode engine log recorded 1,399 loads across all 32 configured scenes and
 World Map was 3.90 s median and 8.84 s p95 across 236 loads. Battle was 0.41 s median and 3.14 s p95 across 476,
 with a slowest load of 85.70 s. Home was 1.18 s median and 2.94 s p95 across 134 loads. The largest Unity memory
 reading adjacent to an unload was 2.37 GB. The workstation's `GodMonBetaStabilization/full-d92bccc72/` receipt
-directory contains both NUnit reports, triage, Windows Editor timing data and hosted check records. A matching APK
-remains a release gate.
+directory contains both NUnit reports, triage, Windows Editor timing data and hosted check records.
 
 ### Focused fixes from the December 5 baseline
 
@@ -83,7 +160,7 @@ restored the settings and performance resources after an injected build failure.
 bounded atomic replacement retry as the journey stores. The 38 focused Android rollback and storage checks passed.
 Receipts are in `full-76bf72cd3-play/`, `full-76bf72cd3-edit/` and `focused-android-atomic-restore/`.
 
-## Latest offline package
+## December 5 stat-item package
 
 The isolated ARM64 package for clean revision `5a2fcf995` is
 `build/Android/GodMon-beta-20261205-5a2fcf995.apk`. The build produced 716,668,735 bytes in
@@ -386,15 +463,19 @@ frame rate and idle course samples, so these are host Editor measurements. Raw d
 | Major | Isolated Android ad mode | Adventure, full-cheat, skill-test and advertising-test package IDs use test delivery, respecting the applicable network-test setting |
 | Minor | Recovery framing and course fixtures | Home recovery uses the shared portrait bounds. Native tests cover both camera approaches, fullscreen loading, inventory inspection, and all authored courses |
 
-## Release blockers
+## Release checklist
 
-| Priority | Blocker | Required evidence or action |
-| --- | --- | --- |
-| P0 | Whole-candidate native regression | The latest unfiltered EditMode baseline completed with 4,655 passes and 80 failures. The earlier unfiltered PlayMode baseline stopped after reproducing a retired status fixture failure. The repaired candidate requires complete EditMode and PlayMode passes. [Verification evidence](#december-5-audit-continuation) |
-| P0 | Hosted GitHub Actions | The four incoming push validation workflows passed on `b240c85ae` and `a8d97a178`. Check the final source revision after stabilization. |
-| P1 | Campaign balance | Dragonspire, Eclipse, and Psionic passed their focused regressions. Additional cache-first seeds, human difficulty, and mandatory whole-candidate regression remain open. [Balance results](docs/gameplay-balance.md#december-5-candidate-campaign-balance) |
-| P1 | Continuous progression and manual pacing | The current recruiting routes and 53-gate Origin replay passed. Leafkit and Flampio collected all 19 caches at seed 7. More cache-first seeds and human pacing remain open. [Chained campaign results](docs/gameplay-balance.md#december-5-candidate-campaign-balance) |
-| P1 | Late course gameplay | The six expansions passed saved binding, boundary, camera, physical chest, checkpoint and reward replay checks. The new trainer actions and wild encounters still need direct course interaction receipts. [Exploration pacing audit](docs/exploration-pacing-audit.md) |
+| Gate | Status |
+| --- | --- |
+| Unfiltered native regression, source checks and hosted workflows | Passed on the verified revision. |
+| Same-revision Android package and offline verification | Passed for the isolated playtest package. |
+| Physical Android qualification | Open. Verify installation, updates, saves, input, performance, audio and ad delivery. |
+| Human playtesting | Open. Observe onboarding, campaign and Origin pacing, strategy choices and readability. |
+| Public distribution | Open. Prepare final public signing, version and listing in the authorized distribution channel after qualification. |
+
+Remaining device-independent coverage includes direct interaction with every unique course objective and more multi-seed
+endurance runs using other party setups and the player-observable combat policy. Native Atlas route coverage and the
+53-gate replay establish progression and save continuity for the measured paths. [Gameplay coverage](docs/gameplay-quality.md#open-issues-and-beta-gates)
 
 ## Deferred physical Android validation
 
@@ -424,10 +505,11 @@ Use this draft when the controlled test group receives a qualified build.
   beta install with the same package ID and signing certificate. If Android rejects the update, keep the existing install
   and report the error so the test team can identify the build. The isolated package has its own save storage. Use a copy
   of an exported journey when testing **Import**, which replaces the active journey after confirmation.
-- **Release notes.** This build line contains 24 campaign chapters and the endless Origin Realm. The current validation
-  focuses on save recovery, campaign difficulty, skill and status feedback, and course return and checkpoint behavior.
-  Publish the candidate-specific changes and known issues with the verified package. Device performance, input,
-  physical save-picker behavior, and ad delivery remain open in this draft.
+- **Release notes.** December 6 candidate with 24 campaign chapters and the endless Origin Realm. This revision improves
+  recovery from Windows save staging failures, smooths required Dragonspire and Eclipse fights, varies the Psionic
+  Guardian's reserve choices, and fixes shield particles after an interrupted cast. Rimeshard Volley now keeps
+  Frostbite long enough to switch once and follow up with Glacier Needle. Device performance, real touch,
+  physical save-picker behavior and ad delivery remain open.
 - **Report a problem.** Include the build identifier, Android version and device model, chapter and objective, steps to
   reproduce, expected and actual results, how often it recurs, and whether restarting restored progress. Include a
   screenshot or a short, redacted log excerpt when it helps. Send reports through the private channel in the test
