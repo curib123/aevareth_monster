@@ -16,7 +16,7 @@ def norm(signal):
 
 def score():
     s = SkillScore(SKILL_ID)
-    for index, phase in enumerate(('charge', 'release', 'impact', 'block', 'recovery', 'status-hit', 'status-exit')):
+    for index, phase in enumerate(('charge', 'release', 'impact', 'block', 'recovery')):
         cue = s.cue(phase)
         n, seed = cue.n, 88100 + index * 97
         if phase == 'charge':
@@ -48,12 +48,6 @@ def score():
             cue.beat('guarded ricochet', 0)
             cue.add(norm(foley.knock(n, 0, seed, f=560, decay=.02)), gain=.5, layer='shield knock')
             cue.add(norm(dsp.lp(foley.glass(n, 0, 1350, seed + 1, decay=.04), 3400)), gain=.25, layer='deflected glass')
-        else:
-            cue.notes = 'A soft venom drop reacts to a qualifying hit.' if phase == 'status-hit' else 'Glass flecks settle into a short liquid exhale.'
-            cue.beat('poison pulse' if phase == 'status-hit' else 'venom dispersal', 0)
-            cue.add(norm(foley.drip(n, 0, radius_mm=2.1 if phase == 'status-hit' else 3.7)), gain=.4, layer='liquid drop')
-            cue.add(norm(foley.glass(n, 0, 930 if phase == 'status-hit' else 610, seed, decay=.028)), gain=.19, layer='settling glass')
-            cue.add(norm(dsp.lp(foley.fizz(n, 250, seed + 1, lo=1700, hi=4600), 4200)) * dsp.expdecay(n, .045), gain=.14, layer='venom exhale')
     return s
 
 

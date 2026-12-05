@@ -16,9 +16,7 @@ MARKERS = {'charge': [('briars creep 1', 'preparation', True),
              ('clasp 4', ('Asymmetric thorn clasp', 3), True)],
  'impact': [('thorn knot cinches', 'contact', True), ('knot tightens', .744642857, True)],
  'block': [('thorns grate on the ward', 'contact', True)],
- 'recovery': [('grip settles', 'recovery', False)],
- 'status-hit': [('thorns squeeze', ('seconds', 0.0), True)],
- 'status-exit': [('briars wither', ('seconds', 0.02), True)]}
+ 'recovery': [('grip settles', 'recovery', False)]}
 
 
 def score():
