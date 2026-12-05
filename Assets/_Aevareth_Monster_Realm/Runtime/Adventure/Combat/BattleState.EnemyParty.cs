@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Aevareth.Adventure
 {
@@ -86,6 +87,8 @@ namespace Aevareth.Adventure
                         member.Strategy!=Strategy||member.DifficultyTier!=DifficultyTier||member.Stats.MaxHp!=_enemy.Stats.MaxHp||
                         member.Stats.Offence!=_enemy.Stats.Offence||member.Stats.Defence!=_enemy.Stats.Defence||member.Stats.CriticalChance!=_enemy.Stats.CriticalChance)
                         throw new ArgumentException("The first trainer opponent must match the current encounter.",nameof(members));
+                    if (member.Skills != null && !member.Skills.SequenceEqual(_enemySkills))
+                        throw new ArgumentException("The first trainer opponent's moves must match the current encounter.", nameof(members));
                     slots.Add(new EnemyFighter{Definition=_enemyDefinition,Level=EnemyLevel,Stage=EnemyStage,SkillSeed=EnemySkillSeed,Strategy=Strategy,
                         DifficultyTier=DifficultyTier,CaptureResistance=CaptureResistance,Fighter=_enemy,
                         Skills=_enemySkills,Uses=_enemyUses});

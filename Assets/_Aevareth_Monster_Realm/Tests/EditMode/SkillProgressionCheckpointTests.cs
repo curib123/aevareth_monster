@@ -34,6 +34,24 @@ namespace Aevareth.Tests.EditMode
                 new BattleEnemyMember(_monster, 100, stats, 100, skills: moves) }));
         }
 
+        [Test]
+        public void ExplicitTrainerLeadMovesMustMatchItsAcceptedEquipment()
+        {
+            var stats = MonsterStats.For(_monster, 1);
+            var battle = new BattleState(_monster, _monster, true, 17, 1, 1, enemySkillSeed: 99, enemyStats: stats);
+            battle.ConfigurePlayerParty(new[] { new BattlePartyMember(_monster, 1, battle.PlayerHp, stats, battle.Skills) });
+            var available = battle.EnemySkills[0];
+            var locked = SkillLearning.Progression(_monster)[1];
+            var retired = BattleSkillPipeline.Find("dark-hollow-curse");
+            foreach (var invalid in new[] { new[] { locked }, new[] { retired }, new BattleSkill[] { null }, new[] { available, available } })
+            {
+                Assert.Throws<System.ArgumentException>(() => battle.ConfigureTrainerTeam(new[] {
+                    new BattleEnemyMember(_monster, 1, stats, 99, skills: invalid) }));
+            }
+            battle.ConfigureTrainerTeam(new[] { new BattleEnemyMember(_monster, 1, stats, 99, skills: new[] { available }) });
+            Assert.That(battle.EnemySkills, Is.EqualTo(new[] { available }));
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         public void LegacyCheckpointReplacesLockedMovesWithoutMutatingSavedData(bool party)
