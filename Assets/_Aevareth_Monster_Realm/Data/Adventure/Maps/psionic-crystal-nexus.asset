@@ -438,10 +438,10 @@ MonoBehaviour:
     - Monster: {fileID: 11400000, guid: 773f352a8b4e4d4493634fffd69cbf47, type: 2}
       Level: 96
       Stage: 0
-    - Monster: {fileID: 11400000, guid: 533664a18db1478f8a41469802de79d8, type: 2}
+    - Monster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
       Level: 96
       Stage: 0
-    - Monster: {fileID: 11400000, guid: c2d1636eb4364c62b0425121319da91d, type: 2}
+    - Monster: {fileID: 11400000, guid: f60dd48421c448c468b0b2adec03f223, type: 2}
       Level: 96
       Stage: 0
     StandaloneWildEncounter: 0
@@ -455,7 +455,7 @@ MonoBehaviour:
     AdventureRequiredFlags: []
     Strategy: 0
     PostgameRole: 0
-    DifficultyTier: 1
+    DifficultyTier: 2
     CaptureResistance: 1
     RequiresCapture: 0
   - Id: habitat-psionhart
