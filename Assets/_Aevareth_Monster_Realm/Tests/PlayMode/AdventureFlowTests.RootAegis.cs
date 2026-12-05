@@ -12,7 +12,7 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
         [UnityTest]
-        public IEnumerator RootAegisAndGrovebarkReplaceEachOtherWithoutStacking()
+        public IEnumerator RootAegisRefreshesWithoutClearingGrovebark()
         {
             int spent = BattleSkills.Find("grass-root-aegis").MaxUses - 2;
             yield return OpenAuthoredSkillBattle("mosshellet", "grass-root-aegis", 40, spent, false, new[] { "grass-grovebark-bulwark" });
@@ -57,29 +57,28 @@ namespace Aevareth.Tests.PlayMode
             if(!string.IsNullOrEmpty(directory))CaptureSkillFrame(cinematic,directory,"root-aegis","persistent");
             int grovebark = Enumerable.Range(0, battle.Skills.Count)
                 .Single(index => battle.Skills[index].Id == "grass-grovebark-bulwark");
+            int shieldHp = battle.PlayerShield;
+            SetShieldFixtureEnemyMove(battle, BattleSkills.Find(BuffIndicatorQuietSkill));
             yield return Click(FindButton("BattleMoveButton"+grovebark));
             yield return WaitForBattleAction();
-            Assert.That(battle.PlayerShieldHits,Is.Zero);
-            Assert.That(battle.PlayerShield,Is.Zero,
-                "A newly cast buff replaces the previous Root Aegis shield.");
-            Assert.That(statuses.Find(false,StatusKind.None),Is.Null);
-            Assert.That(view.gameObject.activeSelf,Is.False,
-                "The previous shield VFX must disappear rather than overlap the buff.");
+            Assert.That(battle.PlayerShieldHits, Is.EqualTo(remaining));
+            Assert.That(battle.PlayerShield, Is.EqualTo(shieldHp));
+            Assert.That(statuses.Find(false, StatusKind.None), Is.SameAs(view));
             var groveView=statuses.Find(false,StatusKind.Guard);
             Assert.That(groveView,Is.Not.Null);
-            Assert.That(statuses.ActiveCount,Is.EqualTo(1));
+            int groveHits = groveView.RemainingHits;
+            Assert.That(statuses.ActiveCount, Is.EqualTo(2));
             if(!string.IsNullOrEmpty(directory))
-                CaptureSkillFrame(cinematic,directory,"root-aegis","replaced-by-grovebark");
+                CaptureSkillFrame(cinematic,directory,"root-aegis","with-grovebark");
 
             yield return Click(FindButton("BattleMoveButton"+slot));
             yield return WaitForBattleAction();
-            Assert.That(battle.GetStatusHits(false,StatusKind.Guard),Is.Zero);
-            Assert.That(statuses.Find(false,StatusKind.Guard),Is.Null);
-            Assert.That(groveView.gameObject.activeSelf,Is.False,
-                "The previous buff must disappear when the shield replaces it.");
-            Assert.That(statuses.Find(false,StatusKind.None),Is.Not.Null);
+            Assert.That(battle.GetStatusHits(false, StatusKind.Guard), Is.EqualTo(groveHits));
+            Assert.That(statuses.Find(false, StatusKind.Guard), Is.SameAs(groveView));
+            Assert.That(statuses.Find(false, StatusKind.None), Is.SameAs(view));
+            Assert.That(view.RemainingHits, Is.EqualTo(shield.DurationHits));
             Assert.That(battle.GetSkillUses(slot),Is.Zero);
-            Assert.That(statuses.ActiveCount,Is.EqualTo(1));
+            Assert.That(statuses.ActiveCount, Is.EqualTo(2));
             Assert.That(caster.anchoredPosition,Is.EqualTo(origin));
             Assert.That(arena.anchoredPosition,Is.EqualTo(cameraOrigin));
         }

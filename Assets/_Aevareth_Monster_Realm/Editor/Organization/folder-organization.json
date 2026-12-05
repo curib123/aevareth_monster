@@ -90,6 +90,223 @@
       "replacement": "Art/VFX/Cinematic/Presets/Grass.asset",
       "reason": "The archived Root Aegis emitters were detached from this material when the Grass orbit replaced the old Shield visuals.",
       "retainedFor": "Record the former renderer material if the exact archived Root Aegis authoring assets are retained alongside the original atlas."
+    },
+    {
+      "asset": "Prefabs/Skills/grass-grovebark-bulwark.prefab",
+      "guid": "ded852e92ce11a343be712b43654f9c4",
+      "replacement": "Prefabs/Skills/grass-thornspire-barrage.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/electric-capacitor-hum.prefab",
+      "guid": "82e82e2b4836277498cca400c2cb2de3",
+      "replacement": "Prefabs/Skills/electric-tidecall-arc.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/fire-smoke-screen-hex.prefab",
+      "guid": "f712ae9114f780a42a9ca770980aae95",
+      "replacement": "Prefabs/Skills/fire-cinderstorm-nova.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/ice-crystal-poise.prefab",
+      "guid": "fa56d5ecc4238a04192e6836df19edfe",
+      "replacement": "Prefabs/Skills/ice-glacier-needle.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/dark-nightfall-pact.prefab",
+      "guid": "89fd034aacf6ccd40a97a76985cb8e0a",
+      "replacement": "Prefabs/Skills/dark-wraithstep-slash.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/light-dawnward-purge.prefab",
+      "guid": "7cb53c7e22f18474bbd711e538c70b97",
+      "replacement": "Prefabs/Skills/light-sunpierce-ray.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/light-blinding-glare.prefab",
+      "guid": "b169ff9b3fc98944194cf5b60aa4d73a",
+      "replacement": "Prefabs/Skills/light-dawnbreak-halo.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/poison-toxin-gland-surge.prefab",
+      "guid": "00f381c4d91942c44afb5f4cd3b667f7",
+      "replacement": "Prefabs/Skills/poison-nettle-lash.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/air-vortex-snare.prefab",
+      "guid": "b64459ddd9a6ee7468a46948bb60ede0",
+      "replacement": "Prefabs/Skills/air-skyspiral-cyclone.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/air-eagle-eye.prefab",
+      "guid": "3867b7baaebc92d4f9b50f3c56f9ce0b",
+      "replacement": "Prefabs/Skills/air-featherfan-flurry.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/electric-static-interference.prefab",
+      "guid": "bc4cccfbecfe42f429789b7d10efda32",
+      "replacement": "Prefabs/Skills/electric-chainspark-lash.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/fire-kiln-heart.prefab",
+      "guid": "24f359582fe056d4fbbd808e543e99db",
+      "replacement": "Prefabs/Skills/fire-cinder-brand.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/ice-permafrost-seal.prefab",
+      "guid": "d73828f860576f04285bba1cdc9c8c73",
+      "replacement": "Prefabs/Skills/ice-whiteout-basin.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/dark-hollow-curse.prefab",
+      "guid": "2a7cafecf2bc2a445917cc8e6b41fce0",
+      "replacement": "Prefabs/Skills/dark-gloomshard-spread.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/psychic-lucid-focus.prefab",
+      "guid": "826bb305782525c4cb65abbf09663dfd",
+      "replacement": "Prefabs/Skills/psychic-foresight-palm.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/terra-silt-burden.prefab",
+      "guid": "026b47e5d070d6f44a2c244641ddea88",
+      "replacement": "Prefabs/Skills/terra-scree-skip.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/dragonic-crest-forfeit.prefab",
+      "guid": "40777e3e1272cb9489a0eb8e49f8e430",
+      "replacement": "Prefabs/Skills/dragonic-scale-piston.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/mythic-loosened-legend.prefab",
+      "guid": "da2053482f2bdf945a357c7c9a70aa1a",
+      "replacement": "Prefabs/Skills/mythic-weft-shuttle.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/crystal-facet-alignment.prefab",
+      "guid": "2a8dffa3155beb2418e372aeb1ba2d3a",
+      "replacement": "Prefabs/Skills/crystal-lattice-spear.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/wood-sapwood-mend.prefab",
+      "guid": "e0ab559a38a3dd949ae5b2b89095b278",
+      "replacement": "Prefabs/Skills/wood-acorn-knock.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/glass-hairline-trace.prefab",
+      "guid": "83f967f8e4b215042819aed28ec0ed57",
+      "replacement": "Prefabs/Skills/glass-razor-refract.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/wood-briar-tangle.prefab",
+      "guid": "9be16c324d4e5f34ba464f6dca5dfa45",
+      "replacement": "Prefabs/Skills/wood-bough-lever.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/metal-tempered-focus.prefab",
+      "guid": "77a2cb684a62f9d4d84e3987619090e3",
+      "replacement": "Prefabs/Skills/metal-rivet-cast.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/glass-clear-facet.prefab",
+      "guid": "f628d757cfbd3d04aa404062c5a6281c",
+      "replacement": "Prefabs/Skills/glass-sliver-step.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/crystal-fracture-mark.prefab",
+      "guid": "cd4443b274d29c34bace5cd16d6673c0",
+      "replacement": "Prefabs/Skills/crystal-cleavage-step.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/tech-clock-sync.prefab",
+      "guid": "7d63821fe04710c419a438c67bbb85ce",
+      "replacement": "Prefabs/Skills/tech-servo-feint.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/terra-bedrock-stance.prefab",
+      "guid": "ba01ddf35a9acd34aabbd7149cfa6198",
+      "replacement": "Prefabs/Skills/terra-fault-shoulder.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/dragonic-scale-temper.prefab",
+      "guid": "955eb3b923704a447af23728e65971a5",
+      "replacement": "Prefabs/Skills/dragonic-keel-drive.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/mythic-storyweave.prefab",
+      "guid": "bf68c3bd7c4acfe439ea8458beace9ae",
+      "replacement": "Prefabs/Skills/mythic-foldstep-press.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/grass-dawnpetal-mend.prefab",
+      "guid": "b94ca17fdc11dfc49a4f1c302d5e95fc",
+      "replacement": "Prefabs/Skills/grass-leafsplit-volley.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
+    },
+    {
+      "asset": "Prefabs/Skills/metal-alloy-reforge.prefab",
+      "guid": "2cc60f213a5e23a4da8b4bbe72c5309d",
+      "replacement": "Prefabs/Skills/metal-seam-wedge.prefab",
+      "reason": "Standalone status cast was replaced by an existing attack.",
+      "retainedFor": "Keep its GUID and art for historical Editor authoring references. The battle presentation catalog excludes it."
     }
   ]
 }

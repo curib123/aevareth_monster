@@ -23,7 +23,7 @@ namespace Aevareth.Editor
 
         public static readonly string[] CompletedSkillIds =
         {
-            "grass-leaf-dart", "electric-lightning-dash", "grass-grovebark-bulwark", "water-restoring-current",
+            "grass-leaf-dart", "electric-lightning-dash", "grass-thornspire-barrage", "water-riptide-lance",
             "grass-thornbind", "grass-seed-lance", "water-pressure-needle", "electric-lightning-strike"
         };
 
@@ -31,9 +31,9 @@ namespace Aevareth.Editor
 
         public static readonly string[][] EquippedLoadouts =
         {
-            new[] { "grass-leaf-dart", "grass-grovebark-bulwark", "grass-thornbind", "grass-seed-lance" },
-            new[] { "electric-lightning-strike", "electric-lightning-dash", "electric-static-interference", "electric-stormveil-surge" },
-            new[] { "water-pressure-needle", "water-restoring-current", "water-riptide-lance", "water-tidal-hammerfin" }
+            new[] { "grass-leaf-dart", "grass-thornspire-barrage", "grass-thornbind", "grass-seed-lance" },
+            new[] { "electric-lightning-strike", "electric-lightning-dash", "electric-chainspark-lash", "electric-stormveil-surge" },
+            new[] { "water-pressure-needle", "water-riptide-lance", "water-breakwater-tsunami", "water-tidal-hammerfin" }
         };
 
         [Serializable] private sealed class ExperienceRecord { public string monsterId; public int experience; }

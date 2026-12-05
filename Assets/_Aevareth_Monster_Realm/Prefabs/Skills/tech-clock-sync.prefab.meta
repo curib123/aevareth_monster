@@ -1,6 +1,7 @@
 fileFormatVersion: 2
 guid: 7d63821fe04710c419a438c67bbb85ce
 labels:
+- aevareth-obsolete
 - aevareth-elemental-contact
 - aevareth-staged-contact
 PrefabImporter:

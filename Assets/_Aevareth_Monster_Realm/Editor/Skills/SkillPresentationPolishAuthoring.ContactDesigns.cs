@@ -61,7 +61,6 @@ namespace Aevareth.Editor
             "water-tidebloom-surge" => new Contact(Gesture.Bloom, 75, 326, 182),
             "water-undertow-collapse" => new Contact(Gesture.Orbit, 12, 272, 108, grounded: true),
             "water-waterlogged-drag" => new Contact(Gesture.Fall, -84, 76, 119),
-            "water-restoring-current" => new Contact(Gesture.Orbit, 42, 288, 122),
             "water-mirrorpool-shield" => new Contact(Gesture.Seal, 8, 360, 155),
 
             "fire-pyreclaw-swipe" => new Contact(Gesture.Rake, 32, 53, 157),

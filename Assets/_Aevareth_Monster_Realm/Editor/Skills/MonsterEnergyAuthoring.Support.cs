@@ -45,7 +45,6 @@ namespace Aevareth.Editor
             var (pattern, shadow, highlight, speed, rise, aspect, count) = skill.Id switch
             {
                 "grass-grovebark-bulwark" => (Pattern.Barrier, 0x78603F, 0xBAC67A, .49f, .10f, .71f, 3),
-                "water-restoring-current" => (Pattern.Bloom, 0x438D96, 0xB6E8C8, .77f, .25f, .76f, 4),
                 "water-mirrorpool-shield" => (Pattern.Renewal, 0x4B859A, 0xC7ECE2, .58f, .08f, 1.19f, 3),
                 "fire-kiln-heart" => (Pattern.Cinders, 0xCB713E, 0xFFD18A, .86f, .39f, .64f, 4),
                 "fire-ember-mantle" => (Pattern.Barrier, 0xAB583D, 0xF1BA6A, .65f, .27f, .72f, 3),

@@ -1,6 +1,7 @@
 fileFormatVersion: 2
 guid: d73828f860576f04285bba1cdc9c8c73
 labels:
+- aevareth-obsolete
 - aevareth-elemental-contact
 - aevareth-staged-contact
 - aevareth-world-camera-correction

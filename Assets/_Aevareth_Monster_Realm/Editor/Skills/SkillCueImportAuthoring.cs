@@ -35,7 +35,7 @@ namespace Aevareth.Editor
                 clips.AddRange(prefab.ImpactStrikeCues);
                 clips.AddRange(prefab.BlockStrikeCues);
                 var aura = prefab.GetComponentInChildren<SkillStatusPresentation>(true)?.Aura;
-                if (aura != null && (aura.HasShieldOrbit || aura.HasWaterBuff))
+                if (aura != null && aura.HasShieldOrbit)
                 {
                     clips.Add(aura.HitCue);
                     clips.Add(aura.ExitCue);

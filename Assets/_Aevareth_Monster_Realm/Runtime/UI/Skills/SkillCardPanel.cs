@@ -188,7 +188,7 @@ namespace Aevareth.UI
             if (_cornerRoleIcon != null) _cornerRoleIcon.gameObject.SetActive(false);
             _uses.text = _skill == null ? string.Empty :
                 Mathf.Clamp(_shownUses, 0, _skill.MaxUses) + "/" + _skill.MaxUses;
-            if (_passiveEffect != null && _passiveEffect.gameObject.activeSelf && _shownUses > 0)
+            if (_passiveEffect != null && _passiveEffect.gameObject.activeSelf && _shownUses > 0 && _state.text == "Ready")
             {
                 var rect = (RectTransform)_passiveEffect.transform;
                 CommerceUi.Region(rect, .26f, .05f, .97f, .27f);

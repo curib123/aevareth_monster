@@ -22,9 +22,10 @@ namespace Aevareth.Tests.EditMode
         [Test] public void EveryReadyPrototypeHasGeneratedProductionRulesIdenticalToItsLabRecord()
         {
             // Ready records plus produced pipeline records (marked Tested); Venom Rupture was promoted by hand-written code.
-            var ready = SkillPrototypeCatalog.Load().Where(p => p.Readiness == SkillReadiness.ReadyForVisualProduction ||
-                p.Readiness == SkillReadiness.Tested && p.Record.id != "proto-poison-venom-rupture").ToArray();
-            Assert.That(ready, Has.Length.EqualTo(143));
+            var ready = SkillPrototypeCatalog.Load().Where(p =>
+                (p.Skill.DealsDamage || p.Skill.Kind == SkillKind.Shield) &&
+                (p.Readiness == SkillReadiness.ReadyForVisualProduction ||
+                 p.Readiness == SkillReadiness.Tested && p.Record.id != "proto-poison-venom-rupture")).ToArray();
             foreach (var prototype in ready.Where(p => p.Readiness == SkillReadiness.Tested))
                 Assert.That(BattleSkillPipeline.Promoted.Select(BattleSkillPipeline.PrototypeIdOf), Does.Contain(prototype.Record.id),
                     prototype.Record.id + " is marked Tested only after the pipeline promoted it.");
@@ -80,57 +81,23 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
-        [Test] public void FormerDeferredSupportsKeepTheirGameplayContracts()
+        [Test] public void StandaloneStatusMovesHaveSaveAliasesAndNoProductionSpecs()
         {
-            var expected = new[]
+            var retired = new[]
             {
-                (Id: "air-eagle-eye", Element: MapElement.Air, Kind: SkillKind.Buff, Status: StatusKind.Focus, Duration: 3, Uses: 5, Offence: 0, Defence: 0, Critical: 18),
-                (Id: "electric-static-interference", Element: MapElement.Electric, Kind: SkillKind.Debuff, Status: StatusKind.Weaken, Duration: 3, Uses: 5, Offence: 0, Defence: 0, Critical: -25),
-                (Id: "fire-kiln-heart", Element: MapElement.Fire, Kind: SkillKind.Buff, Status: StatusKind.Empower, Duration: 4, Uses: 4, Offence: 20, Defence: 0, Critical: 0),
-                (Id: "ice-permafrost-seal", Element: MapElement.Ice, Kind: SkillKind.Debuff, Status: StatusKind.Sunder, Duration: 3, Uses: 4, Offence: 0, Defence: -30, Critical: 0),
-                (Id: "water-restoring-current", Element: MapElement.Water, Kind: SkillKind.Buff, Status: StatusKind.Guard, Duration: 2, Uses: 3, Offence: 0, Defence: 20, Critical: 0),
-                (Id: "dark-hollow-curse", Element: MapElement.Dark, Kind: SkillKind.Debuff, Status: StatusKind.None, Duration: 3, Uses: 4, Offence: 0, Defence: 0, Critical: 0),
-                (Id: "psychic-lucid-focus", Element: MapElement.Psychic, Kind: SkillKind.Buff, Status: StatusKind.Focus, Duration: 2, Uses: 3, Offence: 0, Defence: 0, Critical: 25),
+                "air-eagle-eye", "electric-static-interference", "fire-kiln-heart", "ice-permafrost-seal",
+                "water-restoring-current", "dark-hollow-curse", "psychic-lucid-focus"
             };
-            foreach (var item in expected)
+            foreach (string id in retired)
             {
-                var skill = BattleSkills.Find(item.Id);
-                Assert.That(skill, Is.Not.Null, item.Id);
-                Assert.That(BattleSkillPipeline.IsPromoted(item.Id), Is.True, item.Id);
-                Assert.That((skill.Element, skill.Kind, skill.Status, skill.DurationTurns, skill.MaxUses,
-                    skill.SupportOffencePercent, skill.SupportDefencePercent, skill.SupportCriticalPoints),
-                    Is.EqualTo((item.Element, item.Kind, item.Status, item.Duration, item.Uses, item.Offence, item.Defence, item.Critical)), item.Id);
-            }
-            var restoring = BattleSkills.Find("water-restoring-current");
-            Assert.That(restoring.Effects.SelfHealPercent, Is.EqualTo(20));
-            var hollow = BattleSkills.Find("dark-hollow-curse");
-            Assert.That((hollow.Effects.Applies, hollow.Effects.ConditionTurns, hollow.Effects.ConditionHits),
-                Is.EqualTo((ElementalCondition.Curse, 3, 3)));
-            Assert.That(BattleSkills.Find("psychic-lucid-focus").Effects.CleanseSelf, Is.True);
-        }
-
-        [Test] public void FormerDeferredSupportsAreAuthoredIntoNativeLearnsets()
-        {
-            var assignments = new[]
-            {
-                (Element: MapElement.Air, Id: "air-eagle-eye"),
-                (Element: MapElement.Electric, Id: "electric-static-interference"),
-                (Element: MapElement.Fire, Id: "fire-kiln-heart"),
-                (Element: MapElement.Ice, Id: "ice-permafrost-seal"),
-                (Element: MapElement.Water, Id: "water-restoring-current"),
-                (Element: MapElement.Dark, Id: "dark-hollow-curse"),
-                (Element: MapElement.Psychic, Id: "psychic-lucid-focus")
-            };
-            var monsters = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "Data/Adventure/Monsters" })
-                .Select(guid => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
-            foreach (var assignment in assignments)
-            {
-                var native = monsters.Where(monster => monster.Element == assignment.Element).ToArray();
-                Assert.That(native, Is.Not.Empty, assignment.Id);
-                Assert.That(native.All(monster => monster.SkillProgression.Count(id => id == assignment.Id) == 1), Is.True, assignment.Id);
-                Assert.That(native.All(monster => monster.SkillUnlockLevels.Length == monster.SkillProgression.Length &&
-                    monster.SkillUnlockLevels.Last() == MonsterGrowth.MaxLevel), Is.True, assignment.Id);
-                Assert.That(native.All(monster => ElementalLearnsets.IsOrdered(monster.Element, monster.SkillProgression)), Is.True, assignment.Id);
+                var legacy = BattleSkillPipeline.Find(id);
+                Assert.That(legacy, Is.Not.Null, id);
+                Assert.That(BattleSkillPipeline.IsPromoted(id), Is.False, id);
+                Assert.That(PipelineSkillProduction.FindSpec(id), Is.Null, id);
+                var replacement = BattleSkills.Find(BattleSkills.MigrateRetiredId(id));
+                Assert.That(replacement, Is.Not.Null, id);
+                Assert.That(replacement.Type, Is.EqualTo(SkillType.Attack), id);
+                Assert.That(replacement.Element, Is.EqualTo(legacy.Element), id);
             }
         }
 
@@ -152,8 +119,7 @@ namespace Aevareth.Tests.EditMode
                     ? Is.InRange(1f, 1.4f) : Is.InRange(1.5f, 2.6f);
                 Assert.That(spec.duration, duration, spec.productionId);
                 Assert.That(spec.tracks, Has.Length.EqualTo(4)); Assert.That(spec.tracks.Distinct().Count(), Is.EqualTo(4), spec.productionId);
-                bool persistent = skill.Kind == SkillKind.Shield || skill.Kind == SkillKind.Debuff ||
-                    skill.Kind == SkillKind.Buff && skill.Status != StatusKind.None;
+                bool persistent = skill.Kind == SkillKind.Shield;
                 Assert.That(spec.persistent, Is.EqualTo(persistent), spec.productionId);
                 var phases = new[] { "charge", "release", "impact", "block", "recovery" }.Concat(persistent ? new[] { "status-hit", "status-exit" } : Array.Empty<string>());
                 Assert.That(spec.phases, Is.EqualTo(phases), spec.productionId);
@@ -181,7 +147,7 @@ namespace Aevareth.Tests.EditMode
         {
             var catalog = AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(ElementalSkillAssetBuilder.CatalogPath);
             Assert.That(catalog, Is.Not.Null);
-            bool conditionHudReady = BattleConditionHudAuthoring.HasSavedBindings();
+            bool conditionHudReady = BattleStatusHudAuthoring.HasSavedBindings();
             foreach (var spec in PipelineSkillProduction.LoadSpecs())
             {
                 if (!BattleSkillPipeline.IsPromoted(spec.productionId))

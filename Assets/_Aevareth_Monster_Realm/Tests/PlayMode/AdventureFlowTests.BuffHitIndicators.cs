@@ -114,10 +114,10 @@ namespace Aevareth.Tests.PlayMode
             ObserveBuffHitIndicatorStrikes(incoming, BattleSkills.Find(incoming ? "fire-emberfist-flurry" : "fire-flarecaster-salvo"));
 
         [UnityTest]
-        public IEnumerator BuffHitIndicatorsClearWhenTheFinalStrikeReplacesTheBuffWithBurn() =>
-            ObserveBuffHitIndicatorStrikes(true, BattleSkills.Find("fire-flarecaster-salvo"), replacesBuff: true);
+        public IEnumerator BuffHitIndicatorsRetainUnspentHitsWhenTheFinalStrikeInflictsBurn() =>
+            ObserveBuffHitIndicatorStrikes(true, BattleSkills.Find("fire-flarecaster-salvo"), appliesBurn: true);
 
-        private IEnumerator ObserveBuffHitIndicatorStrikes(bool incoming, BattleSkill multiHit, bool replacesBuff = false)
+        private IEnumerator ObserveBuffHitIndicatorStrikes(bool incoming, BattleSkill multiHit, bool appliesBurn = false)
         {
             var buff = BattleSkills.Find(incoming ? "water-restoring-current" : BuffIndicatorEmpowerSkill);
             var quiet = BattleSkills.Find(BuffIndicatorQuietSkill);
@@ -132,7 +132,7 @@ namespace Aevareth.Tests.PlayMode
             var statuses = screen.GetComponent<SkillStatusController>();
             var cinematic = SceneComponent<BattleCinematicPlayer>();
             string evidence = Environment.GetEnvironmentVariable("AEVARETH_BUFF_INDICATOR_CAPTURE_DIR");
-            string capture = replacesBuff ? "incoming-burn" : incoming ? "incoming" : "outgoing";
+            string capture = appliesBurn ? "incoming-burn" : incoming ? "incoming" : "outgoing";
             using var proof = string.IsNullOrWhiteSpace(evidence) ? null :
                 new ElementalShieldPortraitCapture(cinematic, Path.Combine(evidence, "multi-hit"), capture);
             if (proof != null)
@@ -175,13 +175,13 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(cinematic.IsPlaying, Is.True);
                 Assert.That(cinematic.NormalizedTime, Is.EqualTo(markers[index]).Within(.0001f));
                 bool final = expectedStrikes == markers.Length;
-                int hits = final ? (replacesBuff ? 0 : buff.DurationHits - 1) : buff.DurationHits;
+                int hits = final ? buff.DurationHits - 1 : buff.DurationHits;
                 Assert.That(battle.GetStatusHits(false, buff.Status), Is.EqualTo(hits));
                 AssertBuffIndicatorCount(statuses, buff, false, hits);
-                if (final && replacesBuff)
+                if (final && appliesBurn)
                 {
                     Assert.That(battle.PlayerCondition, Is.EqualTo(ElementalCondition.Burn));
-                    Assert.That(indicators.VisibleCount, Is.Zero, "The confirmed replacement starts removing all remaining units.");
+                    Assert.That(indicators.VisibleCount, Is.EqualTo(hits), "Burn leaves the Guard's remaining qualifying hits in place.");
                 }
                 proof?.Capture("strike-" + expectedStrikes);
             }
@@ -305,7 +305,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator BuffHitIndicatorsClearWhenAShieldReplacesTheBuff()
+        public IEnumerator BuffHitIndicatorsRemainWhenAShieldActivates()
         {
             var buff = BattleSkills.Find("grass-grovebark-bulwark");
             var shield = BattleSkills.Find("grass-root-aegis");
@@ -334,12 +334,13 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(FindButton("BattleMoveButton" + BuffIndicatorSlot(battle, shield.Id)));
             yield return WaitForBuffIndicatorGather(cinematic, shield, actor);
             AssertBuffIndicatorCount(statuses, buff, false, buff.DurationHits);
-            yield return WaitFor(() => cinematic.HasImpacted, "Only confirmed Shield contact replaces the Buff.");
-            Assert.That(battle.StatusAfterPlayerAction(false).Hits(buff.Status), Is.Zero);
-            Assert.That(statuses.Find(false, buff.Status), Is.Null);
-            Assert.That(previous.VisibleCount, Is.Zero);
+            yield return WaitFor(() => cinematic.HasImpacted, "Confirm the Shield at its authored contact.");
+            Assert.That(battle.StatusAfterPlayerAction(false).Hits(buff.Status), Is.EqualTo(buff.DurationHits));
+            Assert.That(statuses.Find(false, buff.Status).BuffIndicators, Is.SameAs(previous));
+            Assert.That(previous.VisibleCount, Is.EqualTo(buff.DurationHits));
             Assert.That(statuses.Find(false, StatusKind.None), Is.Not.Null);
             yield return WaitForBattleAction();
+            Assert.That(statuses.ActiveCount, Is.EqualTo(2));
         }
 
         private static IEnumerator WaitForBuffIndicatorGather(BattleCinematicPlayer cinematic, BattleSkill skill, Image actor)
@@ -391,7 +392,7 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(marks[index].rectTransform.anchoredPosition.x, Is.GreaterThan(marks[index - 1].rectTransform.anchoredPosition.x));
             if (buff.Id == "water-restoring-current")
             {
-                Assert.That(indicators.UnitSprite.texture, Is.SameAs(view.Aura.RearWaterBuff.ActivationArtwork.texture));
+
                 Assert.That(UnityEditor.AssetDatabase.GetAssetPath(indicators.UnitSprite), Does.EndWith("/cyan-water-buff-whirlwind.png"));
             }
         }

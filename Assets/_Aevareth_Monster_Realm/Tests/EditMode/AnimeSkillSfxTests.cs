@@ -59,7 +59,7 @@ namespace Aevareth.Tests.EditMode
             var status = prefab.GetComponentInChildren<SkillStatusPresentation>(true);
             var aura = status?.Aura;
             bool hit = phase == "status-hit";
-            if (aura != null && (aura.HasShieldOrbit || aura.HasWaterBuff)) return hit ? aura.HitCue : aura.ExitCue;
+            if (aura != null && aura.HasShieldOrbit) return hit ? aura.HitCue : aura.ExitCue;
             var art = prefab.GetComponentsInChildren<SkillPersistentArtwork>(true).Single();
             return hit ? art.HitCue : art.ExitCue;
         }
@@ -170,7 +170,7 @@ namespace Aevareth.Tests.EditMode
                 var prefab = catalog.Find(skill.Id);
                 var phases = CastPhases(prefab);
                 var status = prefab.GetComponentInChildren<SkillStatusPresentation>(true);
-                if (status?.Aura?.HasShieldOrbit == true || status?.Aura?.HasWaterBuff == true ||
+                if (status?.Aura?.HasShieldOrbit == true ||
                     prefab.GetComponentsInChildren<SkillPersistentArtwork>(true).Any())
                     phases.AddRange(new[] { "status-hit", "status-exit" });
                 foreach (string phase in phases)

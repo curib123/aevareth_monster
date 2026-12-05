@@ -14,7 +14,7 @@ namespace Aevareth.UI
         public ParticleSystem[] Systems = Array.Empty<ParticleSystem>();
         public float OrbitRadius = 145, OrbitHeight = 210, OrbitSpeed = .9f;
         public float ReferenceHeight = 400;
-        [Tooltip("Place buffs and debuffs just above the visible monster head.")]
+        [Tooltip("Use the visible monster head as the effect anchor.")]
         public bool FollowMonsterHead;
         [Min(0f)] public float HeadGap = 12f;
         private float _visibleTop;
@@ -33,14 +33,6 @@ namespace Aevareth.UI
         private bool _shieldReflected;
         public bool HasShieldOrbit => FrontRibbon != null && RearRibbon != null;
         private ElementalShieldStyle ShieldStyle => HasShieldOrbit ? FrontRibbon.Style : null;
-
-        [Header("Water Buff")]
-        public SkillWaterBuffGraphic FrontWaterBuff, RearWaterBuff;
-        [Range(0f, 1f)] public float WaterBuffCueVolume = .35f;
-        private Rect _waterBuffBounds;
-        private Vector2 _waterBuffHorizontalLimits;
-        private float _waterBuffStartedAt = float.NegativeInfinity;
-        public bool HasWaterBuff => FrontWaterBuff != null && RearWaterBuff != null;
 
         private Image _layeredTarget;
         private SpriteRenderer _layeredRenderer;
@@ -76,7 +68,6 @@ namespace Aevareth.UI
                 RestartShieldOrbit();
                 if (_layeredTarget != null) UpdateLayerOrder(FrontRibbon, RearRibbon);
             }
-            if (HasWaterBuff && _hits <= 0 && hits > 0) RestartWaterBuff();
             _hits = Mathf.Max(0, hits); _exiting = false;
             _shieldExitCueAt = float.PositiveInfinity;
         }
@@ -94,20 +85,6 @@ namespace Aevareth.UI
             float room = Mathf.Min(_shieldCenter.x - minX, maxX - _shieldCenter.x) - ShieldEdgePadding;
             float width = Mathf.Clamp(visible.width * ShieldRadiusWidth + 12f, 0f, Mathf.Max(0f, room));
             _shieldRadius = new Vector2(width, Mathf.Min(visible.height * ShieldRadiusHeight, width * .89f));
-        }
-
-        public void RestartWaterBuff()
-        {
-            if (!HasWaterBuff) return;
-            _waterBuffStartedAt = Time.unscaledTime;
-            _hitAt = float.NegativeInfinity;
-        }
-
-        public void FitWaterBuff(Image target, Rect visible, float minX, float maxX)
-        {
-            FitLayeredTarget(target);
-            _waterBuffBounds = visible;
-            _waterBuffHorizontalLimits = new Vector2(minX, maxX);
         }
 
         private void FitLayeredTarget(Image target)
@@ -136,22 +113,6 @@ namespace Aevareth.UI
             FrontRibbon.SetSample(_shieldCenter, radius, flow, envelope, recoil, exit, reducedFlash, _shieldImpactSide, reflected);
             RearRibbon.SetSample(_shieldCenter, radius, flow, envelope, recoil, exit, reducedFlash, _shieldImpactSide, reflected);
             UpdateLayerOrder(FrontRibbon, RearRibbon);
-        }
-
-        private void SampleWaterBuff(float time, bool reducedMotion, bool reducedFlash, float exit, float recoil)
-        {
-            if (_layeredTarget == null || _waterBuffBounds.width <= 0f || _waterBuffBounds.height <= 0f ||
-                (_hits <= 0 && !_exiting) || float.IsNegativeInfinity(_waterBuffStartedAt))
-            {
-                FrontWaterBuff.Hide();
-                RearWaterBuff.Hide();
-                return;
-            }
-            float age = Mathf.Max(0f, time - _waterBuffStartedAt);
-            if (reducedMotion) recoil = 0f;
-            FrontWaterBuff.SetSample(_waterBuffBounds, _waterBuffHorizontalLimits, age, _fade, recoil, exit, reducedMotion, reducedFlash);
-            RearWaterBuff.SetSample(_waterBuffBounds, _waterBuffHorizontalLimits, age, _fade, recoil, exit, reducedMotion, reducedFlash);
-            UpdateLayerOrder(FrontWaterBuff, RearWaterBuff);
         }
 
         private void UpdateLayerOrder(Graphic front, Graphic rear)
@@ -204,14 +165,13 @@ namespace Aevareth.UI
 
         public void Sample(float time, bool reducedMotion, bool reducedFlash)
         {
-            if (Preset == null && !HasShieldOrbit && !HasWaterBuff) return;
+            if (Preset == null && !HasShieldOrbit) return;
             float exit = _exiting ? Mathf.Clamp01((Time.unscaledTime - _exitAt) / (ShieldStyle != null ? ShieldStyle.ExpireSeconds : .35f)) : 0;
             float hitAge = Time.unscaledTime - _hitAt;
             float recoil = hitAge >= 0 && hitAge < .45f ? Mathf.Exp(-hitAge * 10) : 0;
-            if (HasShieldOrbit || HasWaterBuff)
+            if (HasShieldOrbit)
             {
-                if (HasShieldOrbit) SampleShieldOrbit(time, reducedMotion, reducedFlash, exit, recoil);
-                else SampleWaterBuff(time, reducedMotion, reducedFlash, exit, recoil);
+                SampleShieldOrbit(time, reducedMotion, reducedFlash, exit, recoil);
                 AdvanceVoiceAndExit(exit);
                 return;
             }
@@ -307,24 +267,22 @@ namespace Aevareth.UI
         public void Stop()
         {
             _hits = 0; _exiting = false; _lastTime = -1; _hitAt = float.NegativeInfinity; _fade = 1f;
-            _shieldStartedAt = _waterBuffStartedAt = float.NegativeInfinity;
+            _shieldStartedAt = float.NegativeInfinity;
             _shieldExitCueAt = float.PositiveInfinity;
             if (FrontRibbon != null) FrontRibbon.Hide();
             if (RearRibbon != null) RearRibbon.Hide();
-            if (FrontWaterBuff != null) FrontWaterBuff.Hide();
-            if (RearWaterBuff != null) RearWaterBuff.Hide();
             foreach (var band in Bands) if (band != null) band.enabled = false;
             foreach (var icon in Icons) if (icon != null) icon.enabled = false;
             foreach (var system in Systems) if (system != null) system.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             if (Voice != null) Voice.Stop();
         }
-        private float CueVolume => (HasShieldOrbit ? ShieldCueVolume : HasWaterBuff ? WaterBuffCueVolume : .25f) * AevarethUiPreferences.WorldSfxVolume;
+        private float CueVolume => (HasShieldOrbit ? ShieldCueVolume : .25f) * AevarethUiPreferences.WorldSfxVolume;
 
         private void Play(AudioClip clip, float pitch = 1f)
         {
             if (Voice == null || clip == null || AevarethUiPreferences.Muted) return;
             Voice.volume = CueVolume;
-            if (HasShieldOrbit || HasWaterBuff)
+            if (HasShieldOrbit)
             {
                 Voice.Stop();
                 Voice.pitch = pitch;

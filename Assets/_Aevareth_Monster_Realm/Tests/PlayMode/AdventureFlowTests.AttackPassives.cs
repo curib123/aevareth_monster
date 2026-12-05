@@ -54,6 +54,8 @@ namespace Aevareth.Tests.PlayMode
                 yield return WaitFor(() => battle.LastPlayerHits == capturedStrike, "Publish the real strike.");
                 Assert.That(row.Buff.VisibleCount, Is.EqualTo(strike == 3 ? buff.DurationHits : 0));
             }
+            Assert.That(card.GetComponentsInChildren<SkillStatIcon>(), Is.Empty,
+                "The resolving label owns the card's lower line during playback.");
             var guard = statuses.Find(false, StatusKind.Guard);
             Assert.That(guard.Aura, Is.Null);
             Assert.That(guard.Energy, Is.Null);
