@@ -68,6 +68,14 @@ passed all 40 cases. The workstation receipts are `focused-recovery-play-retry/`
 | `51ecaf1c8` | Multi-hit attack Buffs activate at the final strike. All six previously failing player/enemy combinations passed the first-strike absence and final-strike status checks. The rerun also passed the earlier intermittent Glacier Needle case. |
 | `cd961507e` | Particle rewind cleared emitted particles and retained their clock. Resampling now restarts the clock. The live regression checks that shield orbits and item particles seek, clear and replay while shield counts follow gameplay. |
 
+An unfiltered `dbbf72121` PlayMode attempt was interrupted after 115 passes, one failure and 33 optional skips.
+The Clearpane trainer fixture inherited the live encounter's clock seed and fainted before the reward assertion.
+Both Clearpane fixtures now pin their journey and trainer seeds. The result-queue fixture uses 20 of Flampio's
+available HP training points to absorb the extra response turns during switches. Both focused cases passed,
+including the authored replacement deployment, exact victory reward and separate saved growth allocations.
+The partial protocol is in `full-dbbf72121-play/` and the focused receipts are in `focused-clear-pane-seeds-retry/`
+under the workstation's `GodMonBetaStabilization/` directory.
+
 ## Latest offline package
 
 The isolated ARM64 package for clean revision `5a2fcf995` is
