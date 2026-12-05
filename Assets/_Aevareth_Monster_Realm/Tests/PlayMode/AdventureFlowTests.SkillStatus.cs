@@ -114,35 +114,33 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitForBattleAction();
         }
 
-        /// <summary>One active effect per monster, live: a buff replaces the active shield and the two are never drawn together.</summary>
+        /// <summary>The live screen holds distinct Guard and Shield views until retreat.</summary>
         [UnityTest]
-        public IEnumerator ABuffReplacesTheActiveShieldOnScreenWithoutOverlap()
+        public IEnumerator AttackGuardCoexistsWithTheActiveShieldAndBothClearOnRetreat()
         {
-            yield return OpenAuthoredSkillBattle("mosshellet", "grass-root-aegis", 40, 0, false, new[] { "grass-grovebark-bulwark" });
+            const string guardId = "grass-thornspire-barrage";
+            const string shieldId = "grass-root-aegis";
+            yield return OpenAuthoredSkillBattle("mosshellet", shieldId, 40, additionalSkills: new[] { guardId }, battleSeed: 1);
             var screen = CurrentBattleScreen(); var battle = screen.State;
             var statuses = screen.GetComponent<SkillStatusController>();
-            int buffSlot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == "grass-grovebark-bulwark");
-            int shieldSlot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == "grass-root-aegis");
+            SetBuffIndicatorFixtureDamage(battle, false);
+            SetBuffIndicatorFixtureDamage(battle, true);
+            SetShieldFixtureEnemyMove(battle, BattleSkills.Find("grass-leaf-dart"));
+            int buffSlot = BuffIndicatorSlot(battle, guardId);
+            int shieldSlot = BuffIndicatorSlot(battle, shieldId);
             yield return Click(FindButton("BattleMoveButton" + shieldSlot)); yield return WaitForBattleAction();
-            Assume.That(battle.PlayerShield, Is.GreaterThan(0), "The opponent's attack must leave the shield standing for this check.");
+            int shieldHp = battle.PlayerShield;
+            Assert.That(shieldHp, Is.GreaterThan(0));
             var shield = statuses.Find(false, StatusKind.None);
             Assert.That(shield, Is.Not.Null);
 
+            SetShieldFixtureEnemyMove(battle, BattleSkills.Find(shieldId));
             yield return Click(FindButton("BattleMoveButton" + buffSlot));
-            bool overlapped = false;
-            float deadline = Time.realtimeSinceStartup + 30f;
-            while (Time.realtimeSinceStartup < deadline && !FindButton("BattleRetreatButton", false).interactable)
-            {
-                if (statuses.Find(false, StatusKind.Guard) != null && shield.gameObject.activeSelf) overlapped = true;
-                yield return null;
-            }
             yield return WaitForBattleAction();
-            Assert.That(overlapped, Is.False, "The shield is gone before the buff is revealed.");
-            Assert.That(battle.PlayerShield, Is.Zero, "Combat replaced the shield: its protection ends with it.");
+            Assert.That(battle.PlayerShield, Is.EqualTo(shieldHp));
             Assert.That(battle.GetStatusHits(false, StatusKind.Guard), Is.GreaterThan(0));
-            Assert.That(statuses.Find(false, StatusKind.None), Is.Null);
+            Assert.That(statuses.Find(false, StatusKind.None), Is.SameAs(shield));
             Assert.That(statuses.Find(false, StatusKind.Guard), Is.Not.Null);
-            Assert.That(statuses.ActiveCount, Is.EqualTo(1));
             yield return ConfirmBattleRetreat(); yield return WaitForBattleAction();
             Assert.That(statuses.ActiveCount, Is.Zero);
         }

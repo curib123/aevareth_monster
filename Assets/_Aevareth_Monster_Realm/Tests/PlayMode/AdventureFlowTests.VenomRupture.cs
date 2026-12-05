@@ -42,7 +42,7 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator VenomRuptureWithoutPoisonPlaysTheNormalImpactCueAtContact()
         {
             yield return OpenAuthoredSkillBattle("venslug", VenomRuptureId, 100,
-                encounterNodeId: "gameplay-wild-001", encounterWorldId: "eclipse-eternum");
+                encounterNodeId: "gameplay-wild-001", encounterWorldId: "eclipse-eternum", battleSeed: 1);
             var screen = CurrentBattleScreen();
             var player = SceneComponent<BattleCinematicPlayer>();
             var presentation = player.Catalog.Find(VenomRuptureId);
@@ -65,8 +65,8 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator VenomRuptureConsumesPoisonAtContactAndPlaysTheComboCueOnTheSameVoice()
         {
             yield return OpenAuthoredSkillBattle("venslug", "poison-venomglass-dart", 100,
-                additionalSkills: new[] { VenomRuptureId, "electric-chainspark-lash", "poison-toxin-gland-surge" },
-                encounterNodeId: "gameplay-wild-001", encounterWorldId: "eclipse-eternum");
+                additionalSkills: new[] { VenomRuptureId, "electric-chainspark-lash" },
+                encounterNodeId: "gameplay-wild-001", encounterWorldId: "eclipse-eternum", battleSeed: 1);
             var screen = CurrentBattleScreen();
             var battle = screen.State;
             var player = SceneComponent<BattleCinematicPlayer>();
@@ -74,6 +74,9 @@ namespace Aevareth.Tests.PlayMode
             var presentation = player.Catalog.Find(VenomRuptureId);
             var voices = NativeField<AudioSource[]>(player, "_voices");
             Assert.That(battle.Skills[1].Id, Is.EqualTo(VenomRuptureId));
+            SetBuffIndicatorFixtureDamage(battle, false);
+            SetBuffIndicatorFixtureDamage(battle, true);
+            SetShieldFixtureEnemyMove(battle, BattleSkills.Find("grass-leaf-dart"));
             Assert.That(presentation.ComboImpactCue, Is.Not.Null.And.Not.SameAs(presentation.Cue(2)));
             bool muted = player.Muted;
             player.Muted = false;

@@ -196,49 +196,46 @@ namespace Aevareth.Tests.PlayMode
             }
         }
 
-        [UnityTest] public IEnumerator AuthoredBuffAndShieldKeepOpponentAndCameraStillThroughoutBothDirections()
+        [UnityTest] public IEnumerator AuthoredShieldKeepsOpponentAndCameraStillThroughoutBothDirections()
         {
             var score = ConfigureMotionScore(1);
             score.CasterLift = AnimationCurve.Linear(0, 0, 1, 16);
             var prototype = _catalog.Find(_skill.Id);
             ConfigureNonidentityStagePose();
-            foreach (int skillIndex in new[] { 2, 3 })
+            var selfSkill = BattleSkills.Find("grass-root-aegis");
+            Assert.That(selfSkill.Kind, Is.EqualTo(SkillKind.Shield));
+            prototype.Configure(selfSkill, prototype.Graphic, null, null, null, null, null, 1f);
+            foreach (bool enemy in new[] { false, true })
             {
-                var selfSkill = BattleSkills.Find(skillIndex == 2 ? "grass-grovebark-bulwark" : "grass-root-aegis");
-                Assert.That(selfSkill.Kind, Is.EqualTo(skillIndex == 2 ? SkillKind.Buff : SkillKind.Shield));
-                prototype.Configure(selfSkill, prototype.Graphic, null, null, null, null, null, 1f);
-                foreach (bool enemy in new[] { false, true })
+                var source = enemy ? _target : _caster;
+                var opponent = enemy ? _caster : _target;
+                Vector2 sourceHome = source.rectTransform.anchoredPosition, opponentHome = opponent.rectTransform.anchoredPosition;
+                Vector2 arenaHome = _arena.anchoredPosition;
+                Vector3 arenaScale = _arena.localScale;
+                Quaternion arenaRotation = _arena.localRotation;
+                var sourceCorners = WorldCorners(source.rectTransform);
+                var opponentCorners = WorldCorners(opponent.rectTransform);
+                bool movedCaster = false;
+                int commits = 0;
+                var cast = _player.PlaySkill(selfSkill, source, opponent, null, enemy, 0, false,
+                    () => { commits++; return new BattleCinematicPlayer.ImpactResult(true, 0, false); });
+                try
                 {
-                    var source = enemy ? _target : _caster;
-                    var opponent = enemy ? _caster : _target;
-                    Vector2 sourceHome = source.rectTransform.anchoredPosition, opponentHome = opponent.rectTransform.anchoredPosition;
-                    Vector2 arenaHome = _arena.anchoredPosition;
-                    Vector3 arenaScale = _arena.localScale;
-                    Quaternion arenaRotation = _arena.localRotation;
-                    var sourceCorners = WorldCorners(source.rectTransform);
-                    var opponentCorners = WorldCorners(opponent.rectTransform);
-                    bool movedCaster = false;
-                    int commits = 0;
-                    var cast = _player.PlaySkill(selfSkill, source, opponent, null, enemy, 0, false,
-                        () => { commits++; return new BattleCinematicPlayer.ImpactResult(true, 0, false); });
-                    try
+                    while (cast.MoveNext())
                     {
-                        while (cast.MoveNext())
-                        {
-                            AssertWorldCorners(opponent.rectTransform, opponentCorners, selfSkill.Kind + " must never move the waiting opponent, including after its self-effect applies.");
-                            AssertPose(opponent.rectTransform, opponentHome, Vector3.one, Quaternion.identity);
-                            AssertPose(_arena, arenaHome, arenaScale, arenaRotation);
-                            movedCaster |= Vector2.Distance(source.rectTransform.anchoredPosition, sourceHome) > .01f;
-                            yield return cast.Current;
-                        }
-                        Assert.That(movedCaster, Is.True, "A self-effect still animates its caster.");
-                        Assert.That(commits, Is.EqualTo(1));
+                        AssertWorldCorners(opponent.rectTransform, opponentCorners, selfSkill.Kind + " must never move the waiting opponent, including after its self-effect applies.");
+                        AssertPose(opponent.rectTransform, opponentHome, Vector3.one, Quaternion.identity);
                         AssertPose(_arena, arenaHome, arenaScale, arenaRotation);
-                        AssertWorldCorners(source.rectTransform, sourceCorners, "The self-effect caster must return to its original world pose.");
-                        AssertWorldCorners(opponent.rectTransform, opponentCorners, "The opponent must remain in its original world pose.");
+                        movedCaster |= Vector2.Distance(source.rectTransform.anchoredPosition, sourceHome) > .01f;
+                        yield return cast.Current;
                     }
-                    finally { (cast as System.IDisposable)?.Dispose(); }
+                    Assert.That(movedCaster, Is.True, "A self-effect still animates its caster.");
+                    Assert.That(commits, Is.EqualTo(1));
+                    AssertPose(_arena, arenaHome, arenaScale, arenaRotation);
+                    AssertWorldCorners(source.rectTransform, sourceCorners, "The self-effect caster must return to its original world pose.");
+                    AssertWorldCorners(opponent.rectTransform, opponentCorners, "The opponent must remain in its original world pose.");
                 }
+                finally { (cast as System.IDisposable)?.Dispose(); }
             }
         }
 

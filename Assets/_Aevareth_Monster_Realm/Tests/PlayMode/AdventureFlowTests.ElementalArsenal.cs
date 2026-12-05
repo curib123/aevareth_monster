@@ -13,10 +13,10 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
         [UnityTest]
-        public IEnumerator PublishedSupportCastsInTheSavedBattleAndPersistsItsAuthoredStatus()
+        public IEnumerator PublishedAttackAppliesItsPassiveAndPersistsThroughSaveReload()
         {
-            const string id = "fire-kiln-heart";
-            yield return OpenAuthoredSkillBattle("flampio", id, 100);
+            const string id = "fire-cinder-brand";
+            yield return OpenAuthoredSkillBattle("flampio", id, 100, battleSeed: 1);
             var screen = CurrentBattleScreen();
             var battle = screen.State;
             var skill = BattleSkills.Find(id);
@@ -24,10 +24,13 @@ namespace Aevareth.Tests.PlayMode
             var cinematic = SceneComponent<BattleCinematicPlayer>();
             var cast = cinematic.Catalog.Find(id);
             Assert.That(cast, Is.Not.Null);
-            Assert.That(cast.AuthoredSequence, Is.Not.Null, "Kiln Heart uses its published presentation.");
+            Assert.That(cast.AuthoredSequence, Is.Not.Null, "Cinder Brand uses its published attack presentation.");
             var caster = FindImage("Player Back Art");
             var target = FindImage("Enemy Front Art");
             Vector2 casterHome = caster.rectTransform.anchoredPosition, targetHome = target.rectTransform.anchoredPosition;
+            SetBuffIndicatorFixtureDamage(battle, false);
+            SetBuffIndicatorFixtureDamage(battle, true);
+            SetShieldFixtureEnemyMove(battle, BattleSkills.Find("grass-leaf-dart"));
             int turn = battle.TurnNumber, uses = battle.GetSkillUses(slot);
             yield return Click(FindButton("BattleMoveButton" + slot));
             yield return WaitForBattleAction();
@@ -37,7 +40,12 @@ namespace Aevareth.Tests.PlayMode
             var status = screen.GetComponent<SkillStatusController>().Find(false, StatusKind.Empower);
             Assert.That(status, Is.Not.Null, "The confirmed ability presents its actual gameplay status.");
             Assert.That(status.SourceSkillId, Is.EqualTo(id));
-            Assert.That(status.Energy.StyleId, Is.EqualTo(id));
+            Assert.That(status.Energy, Is.Null);
+            Assert.That(battle.LastPlayerDamage, Is.Positive);
+            var panel = screen.GetComponentsInChildren<MonsterHealthPanel>(true)
+                .Single(view => view.name == "Player Health Panel");
+            Assert.That(panel.StatusIndicators.Buff.VisibleCount, Is.EqualTo(skill.DurationHits));
+            Assert.That(panel.StatusIndicators.Buff.UnitSprite.name, Does.Contain("stat_attack"));
             Assert.That(Vector2.Distance(caster.rectTransform.anchoredPosition, casterHome), Is.LessThan(.1f));
             Assert.That(Vector2.Distance(target.rectTransform.anchoredPosition, targetHome), Is.LessThan(.1f));
 
