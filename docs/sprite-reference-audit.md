@@ -77,3 +77,16 @@ zero unresolved GUIDs or missing scripts.
 The source report and package matching receipt are in
 `Logs/BetaContinuation-20261203/audit-sprite-references-1205/`. The classifications cover
 asset references and do not measure what the game draws on a device.
+
+### Playable monster forms
+
+The source check resolved both saved battle-view references for each of the 522 playable
+forms across 174 active families, using the texture importer rectangles for sliced sprites.
+All 522 textures have transparent backgrounds, visible artwork and valid facing, cast
+and hit metadata. At an alpha threshold of 32 out of 255, the closest visible artwork
+is 34 pixels inside its 768 × 1,024 sprite rectangle. Peak alpha ranges from 252 to 255.
+These measurements cover source pixels and saved metadata. Battle framing and compositing
+are measured by the native camera checks.
+
+The per-form CSV and summary are in
+`Logs/BetaContinuation-20261203/audit-active-monster-sprite-bounds-1205/`.
