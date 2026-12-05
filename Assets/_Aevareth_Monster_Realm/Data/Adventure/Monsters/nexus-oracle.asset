@@ -27,9 +27,10 @@ MonoBehaviour:
   - psychic-mindquake-dome
   - psychic-prism-mind-ward
   - grass-quakeroot-ring
+  - dark-abyssal-orb
   - psychic-orbitfall-breaker
   - poison-venom-rupture
-  SkillUnlockLevels: 01000000050000000a0000000f0000001e0000002d00000037000000410000005a00000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f0000001e0000002d00000037000000410000004b0000005a00000064000000
   Front: {fileID: 0}
   Back: {fileID: 0}
   EvolutionFront: []

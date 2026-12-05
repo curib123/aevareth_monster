@@ -24,6 +24,7 @@ MonoBehaviour:
   Kind: 1
   SkillProgression:
   - fire-cinder-brand
+  - air-featherfan-flurry
   - dark-eclipse-shroud
   - fire-flarecaster-salvo
   - grass-thornspire-barrage
@@ -31,7 +32,7 @@ MonoBehaviour:
   - fire-ember-mantle
   - fire-cinderstorm-nova
   - fire-pyreclaw-swipe
-  SkillUnlockLevels: 010000000a0000000f00000028000000320000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f00000028000000320000003c0000005000000064000000
   Front: {fileID: 21300000, guid: 457a81ddbbfd1c44cad4933f24cb1be8, type: 3}
   Back: {fileID: 21300000, guid: 457a81ddbbfd1c44cad4933f24cb1be8, type: 3}
   EvolutionFront:

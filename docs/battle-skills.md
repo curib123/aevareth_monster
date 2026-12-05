@@ -1,6 +1,6 @@
 # Battle skills
 
-The playable catalog contains 135 skills across 18 elements. Saved prefabs own their presentation, and each skill defines its maximum uses. The [skill animation and VFX audit](skill-animation-visual-audit.md) records the live battle and cross-world checks.
+The playable catalog covers 18 elements. Direct and Ranged skills are Attacks. Shields are the defensive skill type. Saved prefabs own their presentation, and each skill defines its maximum uses. The [skill animation and VFX audit](skill-animation-visual-audit.md) records the live battle and cross-world checks.
 
 ## Companion and wild learnsets
 
@@ -12,6 +12,37 @@ The journey saves each companion's bonus skill IDs and levels. An ordinary wild 
 including from a resumed battle. Existing companions receive their bonus rolls when their loadout is next initialized and
 keep their equipped moves. The Codex and Training show the companion's assigned moves and the level required for each.
 Authored trainer, Guardian and tutorial opponents use their designed loadouts.
+
+## Passive attack effects
+
+Some attacks deal damage and roll a secondary stat effect. The attacker gains a
+buff or the defender receives a debuff. The cast rolls once, after its final
+resolved hit, and its new effect starts with its full budget. A shield that
+absorbs the entire attack prevents the proc. A failed roll leaves the previous
+effect in its slot. An individual monster can carry a buff, a debuff and a shield
+at the same time.
+
+Empower, Focus and Weaken count the affected fighter's attacks. Guard and
+Sunder count incoming attacks. Poison spends a charge on subsequent incoming
+attacks. Elemental conditions share the debuff slot and keep their hit or round
+clocks for elemental combos. Shields keep their own absorption budgets.
+
+Skill cards and the Codex display the existing stat art, a direction arrow, the
+amount, the chance and the budget. Critical modifiers use percentage points.
+Active marks use the same icons and are pooled by the saved health-panel rows.
+The player's row sits above their HP. The opponent's sits below their HP. Status
+marks change at the confirmed contact where the corresponding budget changes.
+The cast continues to use its authored attack animation and Shield skills
+continue to use their defensive presentation.
+
+The migration keeps IDs for damaging moves and maps retired standalone casts
+to existing attacks of the same element. The learnset migration keeps authored
+milestones and resolves duplicate IDs with another available native attack where
+possible. When a family already knows the alternatives, it receives an attack from another element
+at the same milestone. All 215 updated learnsets preserve their original unlock
+levels and slot counts. Save loading maps equipped IDs and combines spent uses
+when IDs merge.
+Retired definitions are available for modifiers on in-flight legacy checkpoints.
 
 ## Monster deployment and contact shadows
 
@@ -487,7 +518,7 @@ the presentation catalog and rune library. The command never rebuilds an existin
 
 ## Passive skill type removed, 2026-11-09
 
-There are five skill kinds only: Ranged, Direct, Buff, Shield and Debuff. The unused
+At the time, the playable kinds were Ranged, Direct, Buff, Shield and Debuff. The unused
 `SkillType.Passive` member was removed (`SkillType` now groups them as Attack, Buff,
 Debuff and Shield); no skill, learnset, save record or asset used it. Passive-like
 effects continue through statuses, buffs, shields and the existing monster passive
@@ -565,83 +596,23 @@ with a sonic boom and returns. Original 16-frame atlas and runes come from
 prefab once and registers it in the catalog, rune library and UI theme. Contact particles and
 the target reaction use the shared helpers also used by Lightning Strike.
 
-## One active effect per monster, 2026-11-12
+## Independent battle statuses
 
-Supersedes the three independent slots of 2026-11-11 (below), at the owner's request. Each monster, on either side,
-holds at most **one** active Buff (Empower, Guard, Focus), Debuff (Weaken, Poison, Sunder or an elemental condition)
-or Shield. The newest successfully applied effect replaces the current one, whoever applied it:
+Each fighter can carry one Buff (Empower, Guard or Focus), one Debuff (Weaken, Poison, Sunder or an elemental condition), and one Shield at the same time. A successful cast replaces or refreshes its own category with the new effect's full budget. A blocked application leaves the current status in place. Shields still block eligible debuffs and absorb eligible attacks using their own budgets. Explicit mechanics such as Cleanse and Venom Rupture can remove the effects they target.
 
-| Active | New effect | Result |
-| --- | --- | --- |
-| Buff | Shield (own) | The buff ends; the shield is installed |
-| Shield | Buff (own) | The shield ends; the buff is installed |
-| Buff | Debuff that lands | The buff ends; the debuff is installed |
-| Debuff | Buff (own) | The debuff ends; the buff is installed |
-| Shield | Debuff that lands | The shield ends; the debuff is installed |
-| Debuff | Shield (own) | The debuff ends; the shield is installed |
-| Any | Same type | Replaced, never stacked |
+Combat owns the remaining hits, turns, sources and Shield HP. The presentation reads the confirmed combat frame at each cast or hit boundary. This keeps multi-hit choreography, delayed enemy responses and party deployment aligned with the status shown to the player. Older battle checkpoints preserve active category budgets and use their saved support source where available.
 
-Safeguards:
+### Health-panel status indicators in the previous status rollout
 
-1. **A replacement happens only after the new effect is successfully applied.** A blocked debuff, or a cast that
-   installs no status, leaves the current effect untouched.
-2. **The previous effect is removed completely**: its modifiers, remaining shield HP, reflection, hit counters, turns and
-   any condition (`BattleState.ClearEffects`).
-3. **The new effect receives its own full hit-based budget**; nothing carries over. A recast refreshes to the budget.
-4. **Usage limits, resistance and blocking stay meaningful.** A shield blocks any debuff that cannot get through it. A debuff
-   whose hit the shield absorbs completely is blocked (nothing is applied and the shield keeps protecting). A debuff
-   without a hit (zero-power debuffs, conditions without a hit, the Weakening Flask) cannot pass an intact shield; the
-   flask is refused instead of wasted. A debuff replaces a shield only when its hit breaks or pierces it, so a
-   shield can never be stripped for free. Elemental resistance still lowers a debuff's hit, so a resisted hit is more
-   easily blocked.
+The current stat-icon rules are in [Passive attack effects](#passive-attack-effects).
 
-Skills (standard and modular paths), items and elemental conditions use the same owner. Hit-based expiry and
-battle-end clearing are unchanged. Mid-battle checkpoints saved before this rule may hold several effects; they still
-load and resume with one, in a fixed order: the shield, else the buff, else the debuff (`KeepSingleEffect`).
-Opponents never cast a buff over their own active shield (both planners and the tiered tactics).
+The saved Battle scene attaches a `BattleStatusIndicatorRow` to each HP panel. The player's row sits above the panel and the enemy's row sits below. Each category has an authored image template. Active groups share the available row width, and each group uses one pooled clone per remaining hit or turn. Buffs retain their source-specific artwork. Debuffs and Shields have distinct role artwork for effects without their own unit design. The final clone disappears at confirmed expiry even when the aura has a short exit animation.
 
-`SkillStatusController` mirrors the single slot. At the activation marker the receiver's previous view is removed,
-and any effect still active after the cast (a blocked debuff) keeps its view and art. Just before the marker the
-replaced view fades out; a debuff never pre-fades a shield, because the shield may still block it. `SingleStatusSlotTests`
-covers every transition on both sides, blocked and unblocked debuffs, items, conditions, fresh budgets, legacy
-checkpoints, opponent tactics and the presentation.
+`SkillStatusController` binds the views and counters to the same presented combat state. The row never reads an unresolved snapshot. Its anchors follow the health panel across portrait resolutions and responsive layout changes. Reduced motion keeps marks still and reduced flash lowers opacity.
 
-### Health-panel effect icon, 2026-11-30
+Use **Tools/Aevareth/Battle/Author Health Effect Indicators** in a closed batch Editor with `AEVARETH_TEST_SESSION` to author the rows. `BattleStatusHudTests` checks the saved bindings, both panel positions, portrait sizes, simultaneous counters and condition expiry. The first redesigned Buff and Debuff use shared placement with distinct authored effects. [Buff and Debuff aura prototypes](buff-debuff-aura-prototypes.md)
 
-Each battle health panel carries one `Battle Effect Icon` (`SkillRoleIcon`, bound to `MonsterHealthPanel._effectIcon`, saved in
-`Battle.unity`) beside the HP text. It shows Buff, Debuff or Shield for that fighter's single active effect and is hidden
-otherwise. `BattleScreen.RefreshHealthEffectIcons` runs from `RefreshStatusHud` and every `LateUpdate`, and reads
-`SkillStatusController.HudRole`, which looks only at the views presented so far. The icon therefore changes at the same
-confirmed marker as the status art and never reads the next atomic combat snapshot. An elemental condition has no status
-view, so it shows the Debuff icon while its label is active. The icon is a plain tinted glyph (`_useArtwork` off, tint
-follows the HP text colour), ignores raycasts and is cleared in `OnDisable`.
-
-Authoring is `Tools/Aevareth/Battle/Author Health Effect Indicators` (closed batch Editor with `AEVARETH_TEST_SESSION`). It
-adds the icon only where a panel has none, narrows the name label to 80% width, and keeps Inspector styling on re-runs.
-Coverage: `BattleStatusHudTests` (saved layout at four resolutions, every effect on both sides, expiry, conditions),
-`SingleStatusSlotTests` (a blocked debuff leaves the Shield icon) and the PlayMode replacement flows in
-`AdventureFlowTests.SkillStatus` (Mosshellet, Grovebark Bulwark then Root Aegis; the icon is Buff, then Shield at the
-reveal, then hidden after retreat; 2 of 2 passed in a graphics batch Editor). Camera captures were taken in a batch
-Editor; not checked on a device.
-
-The PlayMode fixture `OpenAuthoredSkillBattle` needs campaign access to its habitat's world: its save now carries
-`campaign-legacy-access:<mapId>`. Without it `VisitNode` returned Locked, the fixture assertion failed and the batch run never
-finished. Run PlayMode batches with graphics (no `-nographics`) and a shell timeout.
-
-## One Buff, one Debuff, one Shield per monster, 2026-11-11
-
-*Superseded on 2026-11-12 by the one-effect rule above; kept as history.*
-
-Each monster holds at most one effect per category, and the three slots are independent:
-**Buff** (Empower, Guard, Focus), **Debuff** (Weaken, Poison, Sunder) and **Shield**. A new effect
-replaces the previous effect of its own category (zeroing its counters and modifier before the new one is
-installed), never stacks, and leaves the other two categories alone: a Buff, a Debuff and a Shield may
-all be active together. This replaces the earlier shared buff-or-shield slot. Skills and items follow the
-same rules (`BattleState.ClearShield` / `ClearCategory`); hit budgets, expiry and battle-end clearing are
-unchanged. `SkillStatusController` mirrors it: the replaced effect's view fades out just before the
-activation marker and is removed at it (`ObserveCast`, `BeginReplacementFade`), and a view whose category
-sibling is active is hidden immediately instead of playing its exit. `SingleStatusSlotTests` covers combat,
-items, presentation, fades and battle end with catalog skills only.
+The PlayMode fixture `OpenAuthoredSkillBattle` uses `campaign-legacy-access:<mapId>` in its test save so the selected habitat's world is available. Run camera capture batches with graphics enabled.
 
 ## Per-skill effect scales, 2026-11-11
 

@@ -27,13 +27,15 @@ MonoBehaviour:
   - ice-rimeshard-volley
   - ice-whiteout-basin
   - crystal-lattice-spear
+  - air-featherfan-flurry
   - crystal-geode-shell
   - crystal-cleavage-step
   - crystal-geode-eruption
+  - air-hurricane-eye
   - mythic-fable-accordion
   - ice-hailstep-volley
   - ice-frostbite-fang
-  SkillUnlockLevels: 01000000050000000a0000000f000000140000001e000000230000002d0000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f00000014000000190000001e00000023000000280000002d0000003c0000005000000064000000
   Front: {fileID: 21300000, guid: f91314298ddc52b448048deb2700939f, type: 3}
   Back: {fileID: 21300000, guid: f91314298ddc52b448048deb2700939f, type: 3}
   EvolutionFront:

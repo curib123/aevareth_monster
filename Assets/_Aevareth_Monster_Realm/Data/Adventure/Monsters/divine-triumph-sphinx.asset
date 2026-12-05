@@ -25,11 +25,12 @@ MonoBehaviour:
   SkillProgression:
   - light-sunpierce-ray
   - fire-cinder-brand
+  - air-featherfan-flurry
   - light-dawnbreak-halo
   - water-mirrorpool-shield
   - light-prism-lance-salvo
   - light-radiant-lance-charge
-  SkillUnlockLevels: 01000000050000000f0000002d0000004b00000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f0000002d0000004b00000064000000
   Front: {fileID: 21300000, guid: e0dd045ec3f8bc442b301f1c19fa7388, type: 3}
   Back: {fileID: 21300000, guid: e0dd045ec3f8bc442b301f1c19fa7388, type: 3}
   EvolutionFront:

@@ -24,12 +24,13 @@ MonoBehaviour:
   SkillProgression:
   - dark-gloomshard-spread
   - dark-eclipse-shroud
+  - air-featherfan-flurry
   - dark-nightraven-volley
   - light-sunpierce-ray
   - light-dawnbreak-halo
   - dark-hexfang-bite
   - dark-moonclaw-rend
-  SkillUnlockLevels: 01000000050000000f000000280000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
   Front: {fileID: 21300000, guid: 84f5dd1a941f43219423b47d28265ae9, type: 3}
   Back: {fileID: 21300000, guid: 84f5dd1a941f43219423b47d28265ae9, type: 3}
   EvolutionFront:

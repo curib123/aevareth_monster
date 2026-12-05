@@ -26,12 +26,13 @@ MonoBehaviour:
   SkillProgression:
   - ice-glacier-needle
   - grass-leaf-dart
+  - air-featherfan-flurry
   - ice-rimeshard-volley
   - air-skyspiral-cyclone
   - ice-hailstep-volley
   - ice-frostbite-fang
   - ice-whiteout-basin
-  SkillUnlockLevels: 01000000050000000f000000280000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
   Front: {fileID: 21300000, guid: 966abef548ac11045891643990d3a2f0, type: 3}
   Back: {fileID: 21300000, guid: 966abef548ac11045891643990d3a2f0, type: 3}
   EvolutionFront:

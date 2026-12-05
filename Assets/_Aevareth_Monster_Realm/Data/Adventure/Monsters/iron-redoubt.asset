@@ -22,6 +22,7 @@ MonoBehaviour:
   - electric-tidecall-arc
   - electric-chainspark-lash
   - grass-seed-lance
+  - metal-seam-wedge
   - electric-stormveil-surge
   - electric-faraday-lattice
   - fire-cinderstorm-nova
@@ -29,7 +30,7 @@ MonoBehaviour:
   - light-prism-lance-salvo
   - electric-lightning-strike
   - electric-lightning-dash
-  SkillUnlockLevels: 01000000050000000a0000001e0000002d00000037000000410000004b0000005a00000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f0000001e0000002d00000037000000410000004b0000005a00000064000000
   Front: {fileID: 0}
   Back: {fileID: 0}
   EvolutionFront: []

@@ -23,13 +23,14 @@ MonoBehaviour:
   Kind: 1
   SkillProgression:
   - fire-cinder-brand
+  - air-featherfan-flurry
   - air-emberwake-gale
   - fire-flarecaster-salvo
   - electric-stormveil-surge
   - fire-ember-mantle
   - fire-cinderstorm-nova
   - fire-pyreclaw-swipe
-  SkillUnlockLevels: 010000000a0000000f000000280000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
   Front: {fileID: 21300000, guid: 40656e720335b774c9d1972f46bf77fd, type: 3}
   Back: {fileID: 21300000, guid: 40656e720335b774c9d1972f46bf77fd, type: 3}
   EvolutionFront:

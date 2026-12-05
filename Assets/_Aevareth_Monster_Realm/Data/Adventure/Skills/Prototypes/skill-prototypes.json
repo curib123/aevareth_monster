@@ -1834,7 +1834,6 @@
    "camera": "No arena movement; a gentle focus on the affected monster only. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s, release as the effect leaves the caster or manifests, impact when it lands on the target, block when a shield absorbs a damaging Debuff, recovery as the indicator settles. Material: warbling tone and glassy pulse.",
    "placeholder": "Developer placeholder only: the shared Psychic ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied.",
-   "supportOffencePercent": -10,
    "supportCriticalPoints": -12,
    "applicationChancePercent": 65
   },

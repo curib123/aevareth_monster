@@ -25,13 +25,14 @@ MonoBehaviour:
   SkillProgression:
   - dark-gloomshard-spread
   - dark-eclipse-shroud
+  - air-featherfan-flurry
   - dark-nightraven-volley
   - light-dawnbreak-halo
   - dark-gravewake-phantom
   - poison-venomthorn-spray
   - dark-hexfang-bite
   - dark-moonclaw-rend
-  SkillUnlockLevels: 01000000050000000f000000280000002d0000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f000000280000002d0000003c0000005000000064000000
   Front: {fileID: -2690792559708188323, guid: dfcab685c079e1d489b100e4d7013cf7, type: 3}
   Back: {fileID: -2690792559708188323, guid: dfcab685c079e1d489b100e4d7013cf7, type: 3}
   EvolutionFront:

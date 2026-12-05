@@ -30,6 +30,8 @@ MonoBehaviour:
   - grass-root-aegis
   - wood-acorn-knock
   - wood-bough-lever
+  - psychic-psyshard-sigil
+  - crystal-geode-eruption
   - grass-bramblequake-stomp
   - wood-woven-bark
   - wood-bark-palisade
@@ -38,7 +40,7 @@ MonoBehaviour:
   - wood-heartwood-cadence
   - electric-lightning-strike
   - grass-rootbind-crush
-  SkillUnlockLevels: 01000000050000000a0000000f0000001400000019000000280000002d00000032000000370000003c000000410000005000000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f00000014000000190000001e00000023000000280000002d00000032000000370000003c000000410000005000000064000000
   Front: {fileID: 21300000, guid: d8b69ab2258c65f478fcae1c873749d7, type: 3}
   Back: {fileID: 21300000, guid: d8b69ab2258c65f478fcae1c873749d7, type: 3}
   EvolutionFront:

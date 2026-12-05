@@ -26,6 +26,7 @@ MonoBehaviour:
   SkillProgression:
   - ice-glacier-needle
   - electric-tidecall-arc
+  - air-featherfan-flurry
   - ice-rimeshard-volley
   - dark-nightraven-volley
   - ice-whiteout-basin
@@ -33,7 +34,7 @@ MonoBehaviour:
   - ice-glacial-bastion
   - ice-hailstep-volley
   - ice-whitecrag-avalanche
-  SkillUnlockLevels: 01000000050000000f000000230000003200000037000000460000005500000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f000000230000003200000037000000460000005500000064000000
   Front: {fileID: 9207541054723020084, guid: 3cd0139b765a9aa49bfe992aeb99c146, type: 3}
   Back: {fileID: 9207541054723020084, guid: 3cd0139b765a9aa49bfe992aeb99c146, type: 3}
   EvolutionFront:

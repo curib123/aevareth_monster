@@ -31,12 +31,15 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void CatalogCoversEveryUsableItemAndActiveSupportWithBoundedDistinctDesigns()
+        public void CatalogCoversEveryUsableItemAndShieldEnergyRig()
         {
             var catalog = AssetDatabase.LoadAssetAtPath<MonsterEnergyCatalog>(Root + "Data/Adventure/Skills/MonsterEnergyStyles.asset");
             Assert.That(catalog, Is.Not.Null);
+            var shields = BattleSkills.All.Where(skill => skill.Kind == SkillKind.Shield)
+                .Where(skill => AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(Root + "Prefabs/Skills/" + skill.Id + ".prefab")
+                    .GetComponentInChildren<SkillStatusPresentation>(true).Energy != null).ToArray();
             var ids = CommerceCatalog.Load().Items.Where(i => i.Effect != ItemEffect.Capture && !i.IsFieldOnly).Select(i => i.Id)
-                .Concat(BattleSkills.All.Where(SkillStatusPresentation.Supports).Select(s => s.Id)).ToArray();
+                .Concat(shields.Select(s => s.Id)).ToArray();
             foreach (string id in ids)
             {
                 var style = catalog.Find(id);
@@ -45,7 +48,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(style.ActivationParticles, Is.InRange(1, 20), id);
                 Assert.That(style.ParticleMaterial, Is.Not.Null, id);
             }
-            foreach (var skill in BattleSkills.All.Where(SkillStatusPresentation.Supports))
+            foreach (var skill in shields)
             {
                 if (skill.Id is "grass-root-aegis" or "grass-thornbind") continue;
                 var style = catalog.Find(skill.Id);
@@ -58,7 +61,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void ActiveSupportTemplatesAndFallbackOwnReusableEnergyBindings()
+        public void ActiveSupportTemplatesAndFallbackOwnEnergyOrLayeredAuraBindings()
         {
             var paths = BattleSkills.All.Where(SkillStatusPresentation.Supports).Select(s => Root + "Prefabs/Skills/" + s.Id + ".prefab")
                 .Append(Root + "Resources/Aevareth/UI/SkillStatusFallback.prefab");
@@ -66,15 +69,15 @@ namespace Aevareth.Tests.EditMode
             {
                 var status = AssetDatabase.LoadAssetAtPath<GameObject>(path).GetComponentInChildren<SkillStatusPresentation>(true);
                 Assert.That(status, Is.Not.Null, path);
-                Assert.That(status.GetComponentInChildren<MonsterEnergyVfx>(true), Is.Not.Null, path);
+                Assert.That(status.GetComponentInChildren<MonsterEnergyVfx>(true) != null || status.Aura?.HasShieldOrbit == true, Is.True, path);
             }
         }
 
         [Test]
-        public void ItemMarkerReplacesSkillEnergyUsesPlayerSnapshotThenExpiresWithCombat()
+        public void ItemShieldCoexistsWithAnAttackPassiveWithoutAnimatingTheBuff()
         {
             var root = new GameObject("Status energy fixture", typeof(RectTransform), typeof(Canvas), typeof(SkillStatusController));
-            var player = Object.Instantiate(AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/flampio.asset"));
+            var player = Object.Instantiate(AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/sparkit.asset"));
             player.Passive = PassiveKind.None;
             var enemy = ScriptableObject.CreateInstance<MonsterDefinition>(); enemy.Id = "enemy"; enemy.Passive = PassiveKind.None;
             try
@@ -90,28 +93,31 @@ namespace Aevareth.Tests.EditMode
                 }
                 var view = root.GetComponent<SkillStatusController>();
                 view.Configure(AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(Root + "Data/Adventure/Skills/ElementalSkillPresentations.asset"), Art("Player"), Art("Enemy"));
-                var skills = new[] { "fire-kiln-heart", "fire-cinder-brand", "fire-flarecaster-salvo", "fire-pyreclaw-swipe" }.Select(BattleSkills.Find).ToArray();
+                var skills = new[] { BattleSkills.Find("electric-tidecall-arc") };
+                player.SkillProgression = new[] { skills[0].Id };
+                player.SkillUnlockLevels = new[] { 1 };
                 player.Attack = 20;
                 enemy.SkillProgression = new[] { "grass-leaf-dart" }; enemy.Attack = 1;
-                var battle = new BattleState(player, enemy, false, 0, 100, 100, null, new MonsterStats(100000, 20, 10, 0), skills,
+                var battle = new BattleState(player, enemy, false, 1, 100, 100, null, new MonsterStats(100000, 20, 10, 0), skills,
                     enemyStats: new MonsterStats(100000, 1, 100, 0), enemyEquipment: new[] { BattleSkills.Find("grass-leaf-dart") });
                 view.Synchronize(battle); Assert.That(battle.TryUseSkill(0), Is.True);
                 view.PresentActivation(battle, skills[0], false);
                 var buff = view.Find(false, StatusKind.Empower);
-                Assert.That(buff.Energy.StyleId, Is.EqualTo(skills[0].Id));
+                Assert.That(buff, Is.Not.Null);
+                Assert.That(buff.Energy, Is.Null);
                 var item = CommerceCatalog.Load().FindItem(ItemIds.AegisTonic);
                 var use = typeof(BattleState).GetMethod("TryUseItem", BindingFlags.Instance | BindingFlags.NonPublic, null, new[] { typeof(ItemDefinition), typeof(int) }, null);
                 Assert.That((bool)use.Invoke(battle, new object[] { item, 0 }), Is.True);
                 Assert.That(view.Find(false, StatusKind.Empower), Is.SameAs(buff), "Atomic state must not reveal the item before its activation.");
                 view.PresentItemActivation(battle, item, 0);
-                Assert.That(view.Find(false, StatusKind.Empower), Is.Null);
+                Assert.That(view.Find(false, StatusKind.Empower), Is.SameAs(buff));
                 var shield = view.Find(false, StatusKind.None);
                 Assert.That(shield.Energy.StyleId, Is.EqualTo(item.Id));
                 Assert.That(shield.RemainingTurns, Is.EqualTo(battle.StatusAfterPlayerAction(false).ShieldTurns));
                 view.Synchronize(battle);
                 Assert.That(view.Find(false, StatusKind.None).Energy.StyleId, Is.EqualTo(item.Id));
                 Assert.That(view.Find(false, StatusKind.None).RemainingTurns, Is.EqualTo(battle.PlayerShieldTurns));
-                view.Sample(10000, false, false); Assert.That(view.ActiveCount, Is.EqualTo(1));
+                view.Sample(10000, false, false); Assert.That(view.ActiveCount, Is.EqualTo(2));
                 for (int i = 0; i < 3; i++) { battle.Attack(false); view.Synchronize(battle); }
                 Assert.That(view.Find(false, StatusKind.None), Is.Null);
                 view.Clear(); Assert.That(root.GetComponentsInChildren<MonsterEnergyVfx>(true).All(v => !v.Rim.enabled && v.Particles.particleCount == 0), Is.True);

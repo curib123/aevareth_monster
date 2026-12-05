@@ -24,13 +24,14 @@ MonoBehaviour:
   SkillProgression:
   - air-featherfan-flurry
   - mythic-weft-shuttle
+  - crystal-lattice-spear
   - air-skyspiral-cyclone
   - air-zephyr-shell
   - air-spirewind-tornado
   - air-swiftwing-rush
   - air-skyfang-blitz
   - terra-mesa-overturn
-  SkillUnlockLevels: 01000000050000000f00000028000000320000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f00000028000000320000003c0000005000000064000000
   Front: {fileID: 21300000, guid: c78533f75977ba341b2561b5765e1fd9, type: 3}
   Back: {fileID: 21300000, guid: c78533f75977ba341b2561b5765e1fd9, type: 3}
   EvolutionFront:

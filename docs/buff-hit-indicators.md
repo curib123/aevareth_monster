@@ -1,12 +1,16 @@
-# Buff hit indicators
+# Historical Buff hit indicator artwork
+
+This record describes the standalone Buff rollout of 2026-12-04. Current battle
+status indicators use the shared stat artwork and arrows. See [passive attack
+effects](battle-skills.md#passive-attack-effects).
 
 The published catalog contains 20 Buff skills. One hit-limited Buff is available for each of the 18 individual elements, with budgets from one to five qualifying hits. Dawnpetal Mend and Alloy Reforge are instant recoveries.
 
 The repeated units use each Buff's original status artwork. Restoring Current uses the supplied Water image already bound to its activation. Its separate water ribbon stays active while the Guard is in effect. The unit design is authored in the existing status prefab and reused for each live hit.
 
-Guard consumes its budget on qualifying incoming attacks. Focus and Empower consume theirs on qualifying attacks by the buffed fighter. The row reads the combat frame at contact, including the midpoint of a basic strike. A multi-hit technique consumes one Buff charge at the final published strike. A fighter's row clears before switching out and returns from its own status snapshot on redeployment. Checkpoint restoration uses the existing saved support source ID to select the artwork.
+Guard consumes its budget on qualifying incoming attacks. Focus and Empower consume theirs on qualifying attacks by the buffed fighter. The current HUD places these authored marks at the fighter's HP panel and uses the same system for Debuffs and Shields. [Health-panel status indicators](battle-skills.md#health-panel-status-indicators)
 
-The row fits the bounds of the visible monster sprite and the existing health panels. It pools a mark and two textured fragments per hit. The remaining marks recenter when a charge is spent. Reduced motion keeps the row still, and reduced flash lowers its maximum opacity. The existing HUD still names the effect. Hit-limited Buffs omit the transient role label at contact to keep the row clear. The two instant recoveries use their existing casting presentations.
+The inventory and verification receipts below document the Buff indicator production pass on 2026-12-04. The layouts in those captures show the former position beside the monster.
 
 ## Saved asset verification
 

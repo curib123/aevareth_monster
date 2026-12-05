@@ -48,7 +48,16 @@ namespace Aevareth.Editor
         {
             var fields = new SerializedObject(group);
             var target = fields.FindProperty("_statTemplate");
-            if (target.objectReferenceValue != null) return false;
+            if (target.objectReferenceValue is SkillStatIcon authored)
+            {
+                var iconFields = new SerializedObject(authored);
+                var arrow = (Image)iconFields.FindProperty("_arrow").objectReferenceValue;
+                var value = (Text)iconFields.FindProperty("_value").objectReferenceValue;
+                if (arrow.rectTransform.anchorMax.x == 1f && value.rectTransform.anchorMin.x == 0f &&
+                    value.rectTransform.anchorMax.x == 1f) return false;
+                LayoutMark(arrow, value);
+                return true;
+            }
             var unit = (Image)fields.FindProperty("_unit").objectReferenceValue;
             target.objectReferenceValue = AuthorIcon(unit, unit.gameObject.AddComponent<SkillStatIcon>(), null);
             fields.ApplyModifiedPropertiesWithoutUndo();
@@ -87,8 +96,7 @@ namespace Aevareth.Editor
             arrow.sprite = Sprite("States/state_arrow.png");
             if (mark)
             {
-                Region(arrow.rectTransform, .55f, .60f, 1.03f, 1.08f);
-                Region(value.rectTransform, -.10f, -.16f, 1.10f, .26f);
+                LayoutMark(arrow, value);
             }
             else
             {
@@ -99,7 +107,7 @@ namespace Aevareth.Editor
             }
             value.font = caption != null ? caption.font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             value.color = caption != null ? caption.color : Color.white;
-            value.fontSize = mark ? 18 : 22;
+            value.fontSize = mark ? 18 : 26;
             value.fontStyle = FontStyle.Bold;
             value.alignment = mark ? TextAnchor.MiddleCenter : TextAnchor.MiddleLeft;
             value.horizontalOverflow = HorizontalWrapMode.Overflow;
@@ -121,6 +129,12 @@ namespace Aevareth.Editor
             for (int i = 0; i < paths.Length; i++) icons.GetArrayElementAtIndex(i).objectReferenceValue = Sprite(paths[i]);
             fields.ApplyModifiedPropertiesWithoutUndo();
             return view;
+        }
+
+        private static void LayoutMark(Image arrow, Text value)
+        {
+            Region(arrow.rectTransform, .55f, .60f, 1f, 1.08f);
+            Region(value.rectTransform, 0f, -.16f, 1f, .26f);
         }
 
         private static T Child<T>(Transform parent, string name) where T : Graphic
@@ -164,22 +178,25 @@ namespace Aevareth.Editor
                 {
                     int level = monster.SkillUnlockLevels.Length == original.Length ? monster.SkillUnlockLevels[i] : i == 0 ? 1 : i * 5;
                     string id = mapped[i];
-                    if (ids.Contains(id))
+                    if (!BattleSkills.IsAvailable(id) || ids.Contains(id))
                     {
-                        var same = BattleSkills.Find(id);
-                        id = same == null ? null : BattleSkills.NativeLearnset(same.Element)
+                        var replacement = BattleSkills.Find(id);
+                        var preferredElement = replacement?.Element ?? monster.Element;
+                        int preferredPower = replacement?.PowerPercent ?? 85;
+                        id = BattleSkills.All
                             .Where(skill => skill.DealsDamage && skill.UnlockLevel <= level && !reserved.Contains(skill.Id))
-                            .OrderBy(skill => Math.Abs(skill.PowerPercent - same.PowerPercent))
+                            .OrderBy(skill => skill.Element != preferredElement)
+                            .ThenBy(skill => skill.Element != monster.Element)
+                            .ThenBy(skill => Math.Abs(skill.PowerPercent - preferredPower))
                             .ThenBy(skill => skill.Id, StringComparer.Ordinal).FirstOrDefault()?.Id;
                     }
-                    if (string.IsNullOrEmpty(id)) continue;
+                    if (string.IsNullOrEmpty(id))
+                        throw new InvalidOperationException(monster.Id + " needs an attack for level " + level);
                     ids.Add(id);
                     levels.Add(level);
                     reserved.Add(id);
                 }
-                monster.SkillProgression = ids.ToArray();
-                monster.SkillUnlockLevels = levels.ToArray();
-                EditorUtility.SetDirty(monster);
+                ElementalLearnsetAuthoring.Write(monster, ids.ToArray(), levels.ToArray());
                 changed++;
             }
             Debug.Log("Migrated attack passives in " + changed + " monster learnsets.");

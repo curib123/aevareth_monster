@@ -23,13 +23,15 @@ MonoBehaviour:
   Kind: 1
   SkillProgression:
   - dragonic-scale-piston
+  - air-featherfan-flurry
   - dragonic-keel-drive
   - dragonic-overlap-coat
+  - dark-eclipse-shroud
   - poison-miasma-bloom
   - ice-rimeshard-volley
   - dragonic-crown-vise
   - dragonic-regal-piledive
-  SkillUnlockLevels: 010000000a0000000f000000280000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f00000014000000280000003c0000005000000064000000
   Front: {fileID: 21300000, guid: eff320bf1263b574a9426d371033d494, type: 3}
   Back: {fileID: 21300000, guid: eff320bf1263b574a9426d371033d494, type: 3}
   EvolutionFront:

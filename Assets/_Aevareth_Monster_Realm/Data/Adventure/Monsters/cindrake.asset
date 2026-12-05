@@ -25,13 +25,14 @@ MonoBehaviour:
   Element: 2
   SkillProgression:
   - fire-cinder-brand
+  - air-featherfan-flurry
   - fire-flarecaster-salvo
   - water-riptide-lance
   - fire-cinderstorm-nova
   - poison-venomthorn-spray
   - fire-emberfist-flurry
   - fire-pyreclaw-swipe
-  SkillUnlockLevels: 010000000a0000000f000000280000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
   Front: {fileID: 21300000, guid: 510bad7ce3635104dbb87f528f64806c, type: 3}
   Back: {fileID: 21300000, guid: 510bad7ce3635104dbb87f528f64806c, type: 3}
   EvolutionFront:

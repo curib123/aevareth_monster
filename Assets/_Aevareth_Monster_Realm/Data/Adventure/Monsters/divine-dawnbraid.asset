@@ -24,12 +24,13 @@ MonoBehaviour:
   SkillProgression:
   - fire-cinder-brand
   - light-sunpierce-ray
+  - air-featherfan-flurry
   - fire-flarecaster-salvo
   - fire-ember-mantle
   - fire-cinderstorm-nova
   - psychic-foresight-palm
   - fire-pyreclaw-swipe
-  SkillUnlockLevels: 01000000050000000f000000280000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
   Front: {fileID: 21300000, guid: adb9681eb0a823649aa414ded142965b, type: 3}
   Back: {fileID: 21300000, guid: adb9681eb0a823649aa414ded142965b, type: 3}
   EvolutionFront:

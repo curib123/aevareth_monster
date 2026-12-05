@@ -24,13 +24,14 @@ MonoBehaviour:
   SkillProgression:
   - dark-gloomshard-spread
   - dark-eclipse-shroud
+  - air-featherfan-flurry
   - poison-miasma-bloom
   - dark-nightraven-volley
   - dark-gravewake-phantom
   - dark-hexfang-bite
   - psychic-echo-palm-series
   - dark-moonclaw-rend
-  SkillUnlockLevels: 01000000050000000f000000280000002d0000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f000000280000002d0000003c0000005000000064000000
   Front: {fileID: 21300000, guid: df4f3514baae04d45ae574639e6aa6eb, type: 3}
   Back: {fileID: 21300000, guid: df4f3514baae04d45ae574639e6aa6eb, type: 3}
   EvolutionFront:

@@ -155,7 +155,13 @@ namespace Aevareth.UI
             if(_roleIcon!=null)CommerceUi.Region(_roleIcon.rectTransform,compact?.275f:.26f,compact?.50f:.64f,compact?.33f:.305f,compact?.70f:.77f);
             CommerceUi.Region(_effect.rectTransform,.26f,.43f,.98f,.64f);
             CommerceUi.Region(_uses.rectTransform,compact?.275f:.26f,.30f,.98f,compact?.50f:.43f);
-            CommerceUi.Region(_state.rectTransform,compact?.275f:.26f,compact?.10f:0,.98f,.30f);
+            bool showEffect = !compact && _passiveEffect != null && _passiveEffect.gameObject.activeSelf;
+            bool showCondition = showEffect && _conditionEffect != null && _conditionEffect.gameObject.activeSelf;
+            CommerceUi.Region(_state.rectTransform,compact?.275f:.26f,compact?.10f:showEffect?.16f:0,.98f,.30f);
+            if (showEffect) CommerceUi.Region((RectTransform)_passiveEffect.transform, .26f, .02f, showCondition ? .62f : .98f, .16f);
+            else if (_passiveEffect != null) _passiveEffect.gameObject.SetActive(false);
+            if (showCondition) CommerceUi.Region((RectTransform)_conditionEffect.transform, .62f, .02f, .98f, .16f);
+            else if (_conditionEffect != null) _conditionEffect.gameObject.SetActive(false);
             foreach(var label in new[]{_title,_role,_effect,_uses,_state}){label.alignment=TextAnchor.MiddleLeft;label.raycastTarget=false;foreach(var shadow in label.GetComponents<Shadow>())shadow.enabled=false;}
             SetFont(_title,compact?31:34);SetFont(_role,compact?23:25);SetFont(_uses,compact?26:27);SetFont(_state,compact?22:23);
         }
@@ -200,6 +206,8 @@ namespace Aevareth.UI
         public float LayoutArchive(float width,bool compact=false,bool showRole=false)
         {
             EnsureVisuals();bool libraryRow=compact&&showRole;
+            _passiveEffect?.ShowSkill(!compact || libraryRow ? _skill : null);
+            _conditionEffect?.ShowSkill(!compact || libraryRow ? _skill : null, conditionOnly: true);
             bool wideLibrary=libraryRow&&width>=800f;
             bool equipped=_showCornerRole&&compact&&!libraryRow;
             bool lockVisible=_libraryLockIcon!=null&&_libraryLockIcon.gameObject.activeSelf;
@@ -225,11 +233,6 @@ namespace Aevareth.UI
                     _archiveSizes[i]!=label.fontSize||_archiveSpacing[i]!=label.lineSpacing||_archiveStyles[i]!=label.fontStyle){unchanged=false;break;}
             }
             if(unchanged)return _archiveHeight;
-            if (equipped)
-            {
-                _passiveEffect?.ShowSkill(null);
-                _conditionEffect?.ShowSkill(null);
-            }
             if(wideLibrary)textWidth=Mathf.Min(textWidth,width*.36f);
             bool roleLine=_skill!=null;
             float titleWidth=_showCornerRole&&_cornerRoleIcon!=null?Mathf.Max(1f,Mathf.Min(textWidth,width-60f-textLeft)):textWidth;

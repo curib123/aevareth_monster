@@ -20,13 +20,14 @@ MonoBehaviour:
   SkillProgression:
   - air-featherfan-flurry
   - water-pressure-needle
+  - crystal-lattice-spear
   - air-skyspiral-cyclone
   - air-zephyr-shell
   - fire-cinderstorm-nova
   - air-gale-talon-volley
   - air-swiftwing-rush
   - air-skyfang-blitz
-  SkillUnlockLevels: 01000000050000000f0000002300000032000000460000005500000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f0000002300000032000000460000005500000064000000
   Front: {fileID: 0}
   Back: {fileID: 0}
   EvolutionFront: []

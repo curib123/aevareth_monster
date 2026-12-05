@@ -13,18 +13,9 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class ElementalArsenalTests
     {
-        // These authored Hybrid progressions carry two different actions from the same secondary element.
-        private static readonly Dictionary<string, MapElement> AuthoredHybridPairs = new Dictionary<string, MapElement>
-        {
-            { "dualtalon", MapElement.Fire }, { "duodawn", MapElement.Fire }, { "equinohart", MapElement.Fire },
-            { "tidegem", MapElement.Fire }, { "eclipsedrake", MapElement.Light },
-            { "frostmane", MapElement.Ice }, { "snowbrand", MapElement.Ice }, { "torchfrost", MapElement.Ice },
-            { "rootshock", MapElement.Grass }, { "sparkbloom", MapElement.Grass }, { "voltgrove", MapElement.Grass }
-        };
-
         [Test] public void ProductionArsenalsHaveTheirAuthoredSupportRoles()
         {
-            var roles = new[] { SkillKind.Buff, SkillKind.Debuff, SkillKind.Shield };
+            var roles = new[] { SkillKind.Shield };
             var support = BattleSkills.All.Where(s => s.Type != SkillType.Attack).ToArray();
             foreach (var element in Elements.All)
             {
@@ -84,27 +75,14 @@ namespace Aevareth.Tests.EditMode
             finally { Object.DestroyImmediate(player); Object.DestroyImmediate(enemy); }
         }
 
-        [Test] public void CompletedSupportsNoLongerAwaitVisualProduction()
+        [Test] public void PlayableArsenalsHaveCompletePresentations()
         {
-            var missing = BattleSkills.All.Where(s => s.Readiness == SkillReadiness.ReadyForVisualProduction).ToArray();
-            Assert.That(missing, Is.Empty);
-            foreach (string id in new[]
-            {
-                "air-eagle-eye", "electric-static-interference", "fire-kiln-heart", "ice-permafrost-seal",
-                "water-restoring-current", "dark-hollow-curse", "psychic-lucid-focus"
-            })
-            {
-                var skill = BattleSkills.Find(id);
-                Assert.That(skill, Is.Not.Null, id);
-                Assert.That(BattleSkillPipeline.IsPromoted(id), Is.True, id);
-                Assert.That(skill.Type, Is.Not.EqualTo(SkillType.Attack), id);
-                Assert.That(skill.MaxUses, Is.InRange(3, 5), id);
-            }
+            Assert.That(BattleSkills.All.Where(s => s.Readiness == SkillReadiness.ReadyForVisualProduction), Is.Empty);
         }
 
         [Test] public void SupportsHaveDistinctGameplayTradeoffsExceptTheAuthoredCleanseShields()
         {
-            foreach (var kind in new[] { SkillKind.Buff, SkillKind.Debuff, SkillKind.Shield })
+            foreach (var kind in new[] { SkillKind.Shield })
             {
                 var shared = BattleSkills.All.Where(s => s.Kind == kind).GroupBy(s =>
                     string.Join("/", s.Status, s.PowerPercent, s.SupportOffencePercent, s.SupportDefencePercent,
@@ -167,16 +145,9 @@ namespace Aevareth.Tests.EditMode
                 var arsenal = ElementalLearnsetTests.ExistingRegularArsenal(monster).ToArray();
                 var primary = ElementalLearnsetTests.EstablishedOpeningElement(monster);
                 Assert.That(arsenal[0].Element, Is.EqualTo(primary), monster.Id);
-                Assert.That(arsenal.Count(s => s.Element == primary), Is.GreaterThanOrEqualTo(arsenal.Length * .7f), monster.Id);
-                Assert.That(arsenal.Any(s => s.Element != primary), Is.True, monster.Id);
-                var foreign = arsenal.Where(s => s.Element != primary).ToArray();
-                var foreignElements = foreign.Select(skill => skill.Element).ToArray();
-                if (AuthoredHybridPairs.TryGetValue(monster.Id, out MapElement secondary))
-                {
-                    Assert.That(monster.Element, Is.EqualTo(MapElement.Hybrid), monster.Id);
-                    Assert.That(foreignElements, Is.EqualTo(new[] { secondary, secondary }), monster.Id);
-                }
-                else Assert.That(foreignElements, Is.Unique, monster.Id);
+                Assert.That(arsenal.Any(skill => skill.Element != primary), Is.True, monster.Id);
+                // A retired cast may need a compatible attack from a secondary element at its existing level.
+                // Family identity is still set by the authored opener, and each milestone remains distinct.
                 foreach (var skill in SkillLearning.Progression(monster))
                 {
                     int level = SkillLearning.UnlockLevel(monster, skill);
@@ -256,119 +227,68 @@ namespace Aevareth.Tests.EditMode
                 // A checkpoint restores the moves it saved; it never equips an extra move the player did not choose.
                 Assert.That(restored.Skills, Has.Count.EqualTo(saved.playerMoves.Length));
                 Assert.That(restored.Skills.All(s => player.SkillProgression.Contains(s.Id)), Is.True);
-                Assert.That(restored.GetSkillUses(restored.Skills.ToList().FindIndex(s=>s.Id=="grass-grovebark-bulwark")), Is.EqualTo(1));
+                int attackSlot = restored.Skills.ToList().FindIndex(s => s.Id == "grass-thornspire-barrage");
+                Assert.That(attackSlot, Is.GreaterThanOrEqualTo(0));
+                Assert.That(restored.GetSkillUses(attackSlot), Is.EqualTo(restored.Skills[attackSlot].MaxUses - 2));
                 Assert.That(restored.GetSkillUses(restored.Skills.ToList().FindIndex(s=>s.Id=="grass-root-aegis")), Is.EqualTo(2));
             }
             finally { Object.DestroyImmediate(player); Object.DestroyImmediate(enemy); }
         }
 
-        [Test] public void ModifiedBuffMagnitudeSurvivesCheckpointAndExpiresWithoutChangingBaseStats()
+        [Test] public void AttackBuffMagnitudeSurvivesCheckpointAndExpires()
         {
             var player = Object.Instantiate(Monsters().Single(m => m.Id == "flampio"));
             var enemy = Object.Instantiate(player);
             try
             {
-                var buff = BattleSkills.Find("fire-kiln-heart");
                 var attack = BattleSkills.Find("fire-cinder-brand");
                 player.Passive = enemy.Passive = PassiveKind.None;
-                enemy.SkillProgression = new[] { attack.Id }; enemy.SkillUnlockLevels = new[] { 1 };
-                var battle = new BattleState(player,enemy,false,42,100,100,playerStats:new MonsterStats(10000,100,100,0),
-                    equippedSkills:new[] { buff,attack },enemyStats:new MonsterStats(10000,1,1,0));
-                battle.TryUseSkill(0);
-                Assert.That(battle.PlayerAttack, Is.EqualTo(120));
-                var restored=Restore(Capture(battle),player,enemy);
-                Assert.That(restored.PlayerAttack, Is.EqualTo(120));
-                Assert.That(restored.GetStatusHits(false,StatusKind.Empower), Is.EqualTo(4));
-                for(int i=0;i<4;i++) restored.Attack(false);
+                enemy.SkillProgression = new[] { attack.Id };
+                enemy.SkillUnlockLevels = new[] { 1 };
+                var battle = new BattleState(player, enemy, false, 1, 100, 100, playerStats: new MonsterStats(10000,100,100,0),
+                    equippedSkills: new[] { attack }, enemyStats: new MonsterStats(10000,1,1,0));
+                Assert.That(battle.TryUseSkill(0), Is.True);
+                int modifiedAttack = 100 + attack.SupportOffencePercent;
+                Assert.That(battle.PlayerAttack, Is.EqualTo(modifiedAttack));
+                var restored = Restore(Capture(battle), player, enemy);
+                Assert.That(restored.PlayerAttack, Is.EqualTo(modifiedAttack));
+                Assert.That(restored.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(attack.DurationHits));
+                for (int i = 0; i < attack.DurationHits; i++) restored.Attack(false);
                 Assert.That(restored.PlayerAttack, Is.EqualTo(100));
-                Assert.That(restored.GetStatusHits(false,StatusKind.Empower), Is.Zero);
+                Assert.That(restored.GetStatusHits(false, StatusKind.Empower), Is.Zero);
             }
             finally { Object.DestroyImmediate(player); Object.DestroyImmediate(enemy); }
         }
 
-        [Test] public void RejectedPureDebuffLeavesExistingShieldAndItsHitBudgetIntact()
+        [Test] public void BothDebuffApplicationOutcomesPreserveTheEnemyBuff()
         {
-            var player = Object.Instantiate(Monsters().Single(m => m.Id == "emberlyn"));
+            var player = Object.Instantiate(Monsters().Single(m => m.Id == "leafkit"));
             var enemy = Object.Instantiate(player);
+            player.Passive = enemy.Passive = PassiveKind.None;
             try
             {
-                var skill = BattleSkills.Find("fire-smoke-screen-hex");
-                var attack = BattleSkills.Find("fire-cinder-brand");
-                var battle = new BattleState(player,enemy,false,42,100,100,equippedSkills:new[] {skill},enemyEquipment:new[] {attack});
-                var saved=Capture(battle);
-                saved.enemy.shield=25;saved.enemy.shieldTurns=1;saved.enemy.shieldHits=2;
-                var restored=Restore(saved,player,enemy);
-                int index=restored.Skills.ToList().FindIndex(s=>s.Id==skill.Id);
-                restored.TryUseSkill(index);
-                Assert.That(restored.EnemyShield, Is.EqualTo(25));
-                Assert.That(restored.EnemyShieldHits, Is.EqualTo(2));
-                Assert.That(restored.LastPlayerDebuffBlocked, Is.True, "The cast presents the block even though it deals zero damage.");
-                Assert.That(restored.LastEnemyDebuffBlocked, Is.False);
-                Assert.That(restored.LastPlayerDebuffApplied, Is.Null, "The shield prevented the application roll.");
-                Assert.That(restored.GetStatusHits(true,StatusKind.Weaken), Is.Zero);
-            }
-            finally { Object.DestroyImmediate(player); Object.DestroyImmediate(enemy); }
-        }
-
-        [Test] public void ReplacingDefenceBuffWithShieldRemovesItsModifierImmediately()
-        {
-            var player = Object.Instantiate(Monsters().Single(m => m.Id == "mosshellet"));
-            var enemy = Object.Instantiate(player);
-            try
-            {
-                player.Passive = enemy.Passive = PassiveKind.None;
-                var buff = BattleSkills.Find("grass-grovebark-bulwark");
-                var shield = BattleSkills.Find("grass-root-aegis");
+                var debuff = BattleSkills.Find("grass-thornbind");
                 var attack = BattleSkills.Find("grass-leaf-dart");
-                var battle = new BattleState(player,enemy,false,42,100,100,playerStats:new MonsterStats(10000,100,100,0),
-                    equippedSkills:new[] {buff,shield},enemyStats:new MonsterStats(10000,1,1,0),enemyEquipment:new[] {attack});
-                battle.TryUseSkill(0);
-                Assert.That(battle.PlayerDefence, Is.EqualTo(140));
-                battle.TryUseSkill(1);
-                Assert.That(battle.PlayerDefence, Is.EqualTo(100));
-                Assert.That(battle.GetStatusHits(false,StatusKind.Guard), Is.Zero);
-                Assert.That(battle.PlayerShield, Is.GreaterThan(0));
-                Assert.That(battle.GetSkillUses(0), Is.EqualTo(buff.MaxUses-1));
-                Assert.That(battle.GetSkillUses(1), Is.EqualTo(shield.MaxUses-1));
-            }
-            finally { Object.DestroyImmediate(player); Object.DestroyImmediate(enemy); }
-        }
-
-        [Test] public void FailedApplicationPreservesEnemyBuffAndSuccessfulApplicationReplacesIt()
-        {
-            var player = Object.Instantiate(Monsters().Single(m => m.Id == "emberlyn"));
-            var enemy = Object.Instantiate(player);
-            try
-            {
-                var debuff = BattleSkills.Find("fire-smoke-screen-hex");
-                var attack = BattleSkills.Find("fire-cinder-brand");
-                bool failed=false, succeeded=false;
-                for (int seed=1;seed<=100 && !(failed&&succeeded);seed++)
+                bool failed = false, succeeded = false;
+                for (int seed = 1; seed <= 100 && !(failed && succeeded); seed++)
                 {
-                    var battle=new BattleState(player,enemy,false,seed,100,100,
-                        playerStats:new MonsterStats(10000,100,100,0),equippedSkills:new[]{debuff},
-                        enemyStats:new MonsterStats(10000,1,1,0),enemyEquipment:new[]{attack});
-                    var saved=Capture(battle);
-                    saved.enemy.statuses[(int)StatusKind.Empower]=1;saved.enemy.statusHits[(int)StatusKind.Empower]=3;
-                    var restored=Restore(saved,player,enemy);
-                    restored.TryUseSkill(restored.Skills.ToList().FindIndex(s=>s.Id==debuff.Id));
-                    var frame=restored.StatusAfterPlayerAction(true);
-                    if (restored.LastMessage.Contains("resisted the status"))
-                    {
-                        failed=true;
-                        Assert.That(restored.LastPlayerDebuffApplied, Is.False);
-                        Assert.That(frame.Hits(StatusKind.Empower), Is.EqualTo(3));
-                        Assert.That(frame.Hits(StatusKind.Weaken), Is.Zero);
-                    }
-                    else
-                    {
-                        succeeded=true;
-                        Assert.That(restored.LastPlayerDebuffApplied, Is.True);
-                        Assert.That(frame.Hits(StatusKind.Empower), Is.Zero);
-                        Assert.That(frame.Hits(StatusKind.Weaken), Is.EqualTo(debuff.DurationHits));
-                    }
+                    var battle = new BattleState(player, enemy, false, seed, 100, 100,
+                        playerStats: new MonsterStats(10000,100,100,0), equippedSkills: new[]{debuff},
+                        enemyStats: new MonsterStats(10000,1,1,0), enemyEquipment: new[]{attack});
+                    var saved = Capture(battle);
+                    saved.enemy.statuses[(int)StatusKind.Empower] = 1;
+                    saved.enemy.statusHits[(int)StatusKind.Empower] = 3;
+                    var restored = Restore(saved, player, enemy);
+                    Assert.That(restored.TryUseSkill(0), Is.True);
+                    var frame = restored.StatusAfterPlayerAction(true);
+                    Assert.That(frame.Hits(StatusKind.Empower), Is.EqualTo(3));
+                    Assert.That(restored.LastPlayerDebuffApplied, Is.Not.Null);
+                    bool applied = restored.LastPlayerDebuffApplied == true;
+                    Assert.That(frame.Hits(StatusKind.Weaken), Is.EqualTo(applied ? debuff.DurationHits : 0));
+                    succeeded |= applied;
+                    failed |= !applied;
                 }
-                Assert.That(failed && succeeded, Is.True, "Exercise both seeded application outcomes.");
+                Assert.That(failed && succeeded, Is.True);
             }
             finally { Object.DestroyImmediate(player); Object.DestroyImmediate(enemy); }
         }

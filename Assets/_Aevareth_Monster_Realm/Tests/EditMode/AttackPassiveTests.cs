@@ -5,6 +5,7 @@ using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Aevareth.Tests.EditMode
 {
@@ -126,6 +127,24 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Resources.Load<SkillStatIcon>(SkillStatIcon.ResourcePath), Is.Not.Null);
             Assert.That(catalog.Find("fire-kiln-heart"), Is.Null);
             Assert.That(BattleSkills.Find(BattleSkills.MigrateRetiredId("fire-kiln-heart")).AppliesBuff, Is.True);
+        }
+
+        [Test]
+        public void ATrainingCardKeepsThePassiveBadgeBelowItsLearningStatus()
+        {
+            const string path = "Assets/_Aevareth_Monster_Realm/Prefabs/UI/Components/AevarethCelestialSkillCard.prefab";
+            var card = Object.Instantiate(AssetDatabase.LoadAssetAtPath<SkillCardPanel>(path));
+            try
+            {
+                var skill = BattleSkills.Find("psychic-thought-siphon");
+                card.Show(skill, null, skill.MaxUses, "Learned", false);
+                var badge = card.GetComponentInChildren<SkillStatIcon>();
+                Assert.That(badge, Is.Not.Null);
+                Assert.That(badge.GetComponentInChildren<Text>().text, Does.Contain("-12 pp"));
+                var state = (Text)new SerializedObject(card).FindProperty("_state").objectReferenceValue;
+                Assert.That(((RectTransform)badge.transform).anchorMax.y, Is.LessThanOrEqualTo(state.rectTransform.anchorMin.y));
+            }
+            finally { Object.DestroyImmediate(card.gameObject); }
         }
     }
 }

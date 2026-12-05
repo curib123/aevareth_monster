@@ -27,11 +27,12 @@ MonoBehaviour:
   - light-sunpierce-ray
   - dark-gloomshard-spread
   - light-dawnbreak-halo
+  - electric-chainspark-lash
   - light-sanctum-aegis
   - light-prism-lance-salvo
   - light-radiant-lance-charge
   - fire-pyreclaw-swipe
-  SkillUnlockLevels: 01000000050000000a000000280000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
   Front: {fileID: -2690792559708188323, guid: d09a4129a4073bc429a2e69d9b750c11, type: 3}
   Back: {fileID: -2690792559708188323, guid: d09a4129a4073bc429a2e69d9b750c11, type: 3}
   EvolutionFront:

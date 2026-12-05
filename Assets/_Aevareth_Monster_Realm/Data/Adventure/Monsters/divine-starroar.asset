@@ -23,12 +23,13 @@ MonoBehaviour:
   Kind: 1
   SkillProgression:
   - light-sunpierce-ray
+  - air-featherfan-flurry
   - poison-miasma-bloom
   - light-dawnbreak-halo
   - psychic-foresight-palm
   - light-prism-lance-salvo
   - light-radiant-lance-charge
-  SkillUnlockLevels: 010000000a0000000f0000002d0000004b00000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f0000002d0000004b00000064000000
   Front: {fileID: 21300000, guid: b56f0b5421b7ea94792ee4af8eaf3e7e, type: 3}
   Back: {fileID: 21300000, guid: b56f0b5421b7ea94792ee4af8eaf3e7e, type: 3}
   EvolutionFront:

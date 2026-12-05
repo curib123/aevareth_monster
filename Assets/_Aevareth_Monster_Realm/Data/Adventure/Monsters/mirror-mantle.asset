@@ -23,10 +23,11 @@ MonoBehaviour:
   - fire-cinder-brand
   - dark-eclipse-shroud
   - light-dawnbreak-halo
+  - glass-razor-refract
   - light-sanctum-aegis
   - light-prism-lance-salvo
   - light-radiant-lance-charge
-  SkillUnlockLevels: 01000000050000000a0000000f0000003c0000005000000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
   Front: {fileID: 0}
   Back: {fileID: 0}
   EvolutionFront: []

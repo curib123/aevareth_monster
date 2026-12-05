@@ -25,11 +25,12 @@ MonoBehaviour:
   SkillProgression:
   - water-pressure-needle
   - water-riptide-lance
+  - metal-seam-wedge
   - light-dawnbreak-halo
   - ice-rimeshard-volley
   - water-tidebloom-surge
   - water-tidal-hammerfin
-  SkillUnlockLevels: 01000000050000000f0000002d0000004b00000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f0000002d0000004b00000064000000
   Front: {fileID: 21300000, guid: cd1a61549df54d93a955fde4da1016d0, type: 3}
   Back: {fileID: 21300000, guid: cd1a61549df54d93a955fde4da1016d0, type: 3}
   EvolutionFront:

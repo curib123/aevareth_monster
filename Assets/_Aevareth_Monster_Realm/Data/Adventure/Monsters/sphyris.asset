@@ -20,6 +20,7 @@ MonoBehaviour:
   - dark-gloomshard-spread
   - poison-toxic-spore-rain
   - dark-eclipse-shroud
+  - air-featherfan-flurry
   - dark-wraithstep-slash
   - dark-abyssal-orb
   - water-tidebloom-surge
@@ -27,7 +28,7 @@ MonoBehaviour:
   - ice-hailstep-volley
   - dark-nightclaw-triple
   - dark-moonclaw-rend
-  SkillUnlockLevels: 01000000050000000a0000001e0000002d00000037000000410000004b0000005a00000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f0000001e0000002d00000037000000410000004b0000005a00000064000000
   Front: {fileID: 0}
   Back: {fileID: 0}
   EvolutionFront: []

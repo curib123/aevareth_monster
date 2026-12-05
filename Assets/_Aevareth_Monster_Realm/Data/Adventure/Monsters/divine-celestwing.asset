@@ -23,12 +23,13 @@ MonoBehaviour:
   Kind: 1
   SkillProgression:
   - light-sunpierce-ray
+  - air-featherfan-flurry
   - dark-nightraven-volley
   - light-dawnbreak-halo
   - light-prism-lance-salvo
   - mythic-fable-accordion
   - light-radiant-lance-charge
-  SkillUnlockLevels: 010000000a0000000f0000002d0000004b00000064000000
+  SkillUnlockLevels: 01000000050000000a0000000f0000002d0000004b00000064000000
   Front: {fileID: 21300000, guid: 4112b639a1bbf5e48ae67c47a4b717de, type: 3}
   Back: {fileID: 21300000, guid: 4112b639a1bbf5e48ae67c47a4b717de, type: 3}
   EvolutionFront:

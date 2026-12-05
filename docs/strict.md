@@ -27,11 +27,9 @@ Only use existing supported gameplay skill categories:
 
 - **Ranged:** The caster remains at its original battle anchor while launching an attack or projectile.
 - **Direct:** The caster approaches or connects with the target using a close-range physical or elemental technique.
-- **Buff:** Applies a beneficial effect to the caster through the existing status system.
-- **Debuff:** Applies a harmful effect to the enemy through the existing status system.
 - **Shield:** Provides defensive protection through the existing shield system.
 
-**Delivery (Area and Multi-Hit).** Area and Multi-Hit are delivery styles layered on Ranged and Direct, not additional kinds (`SkillDelivery` in `SkillEffects.cs`; `delivery` in the lab record). Every skill keeps one of the five kinds above, so cards, role icons, saves and enemy AI are unchanged.
+**Delivery (Area and Multi-Hit).** Area and Multi-Hit are delivery styles layered on Ranged and Direct, not additional kinds (`SkillDelivery` in `SkillEffects.cs`; `delivery` in the lab record). Every equipped skill uses one of the three kinds above.
 
 - **Area** is always a Ranged skill: one resolved hit, the caster stays at its anchor, and the effect visibly expands, surrounds or converges on the target's body. Gameplay stays single-target; only the opposing monster takes damage, never an ally or inactive monster, and targeting never depends on particle collisions.
 - **Multi-Hit** resolves two to four real hits (`SkillEffects.Hits`). Each strike has its own contact beat synchronized with resolution, shield check and damage; decorative particles never deal damage. Direct Multi-Hit skills follow the Direct execution rules; Ranged ones follow the Ranged rules.
@@ -132,24 +130,17 @@ Avoid static projectiles, incorrect depth, or impacts appearing before the proje
 
 New Ranged skills use stationary casts with formations at or around the target. Keep the anticipation on the caster, form the effect at the intended hit or ground socket, then line up its peak and dissipation with the resolved contact. A formation can cover the active opponent's space and still resolve one hit on that opponent.
 
-## 6. Buff, Debuff, and Shield Animation Rules
+## 6. Attack Passives and Shield Animation
 
-### Buff
+Some Direct and Ranged attacks apply a secondary effect after dealing HP damage.
+Each completed attack rolls once. The resolved attack spends any previous qualifying
+hit budgets before the new effect is installed. Buffs target the caster and debuffs
+target the opponent. A monster can hold one buff, one debuff and one shield at once.
+A new effect refreshes or replaces its own slot.
 
-- Caster remains anchored.
-- Energy gathers around or above the caster.
-- Show a clear activation sequence.
-- Persistent status visuals follow the monster.
-- Status duration follows existing qualifying-hit rules.
-- Do not accidentally stack incompatible buffs.
-
-### Debuff
-
-- Effect travels or manifests at the target as appropriate.
-- Target remains independently positioned.
-- Show a distinct application impact.
-- Persistent debuff indicators remain correctly anchored.
-- Effects expire according to existing hit-based rules.
+Use the affected stat icon with a green up arrow or red down arrow. Active status
+marks count the remaining hits or rounds. Skill descriptions show the change,
+chance and budget. Buffs and debuffs have no dedicated cast or persistent effects.
 
 ### Shield
 
