@@ -34,26 +34,28 @@ namespace Aevareth.Tests.EditMode
             _enemy.Id = _enemy.DisplayName = "venomglass-enemy";
             _player.Element = _enemy.Element = MapElement.Grass;
             _player.MaxHp = _enemy.MaxHp = 10000;
-            _player.SkillProgression = new[] { Id, "grass-leaf-dart", "grass-grove-focus", "grass-root-aegis" };
+            _player.SkillProgression = new[] { Id, "grass-leaf-dart", "fire-cinder-brand", "grass-root-aegis" };
             _enemy.SkillProgression = new[] { enemyMove };
-            return new BattleState(_player, _enemy, false, 0, 100, 100, null,
+            return new BattleState(_player, _enemy, false, 1, 100, 100, null,
                 new MonsterStats(10000, 100, 0, 0), _player.SkillProgression.Select(BattleSkills.Find).ToArray(),
                 enemyStats: new MonsterStats(10000, 1, 0, 0), enemyEquipment: new[] { BattleSkills.Find(enemyMove) });
         }
 
         [Test]
-        public void IsAPoisonDebuffWithOneHitThreePoisonChargesAndFiveUses()
+        public void IsARangedAttackWithOneHitThreePoisonChargesAndFiveUses()
         {
             var skill = BattleSkills.Find(Id);
             Assert.That(skill, Is.Not.Null, "Venomglass Dart must be a playable production skill.");
             Assert.That(skill.DisplayName, Is.EqualTo("Venomglass Dart"));
             Assert.That(skill.Element, Is.EqualTo(MapElement.Poison));
-            Assert.That(skill.Kind, Is.EqualTo(SkillKind.Debuff));
+            Assert.That(skill.Kind, Is.EqualTo(SkillKind.Ranged));
+            Assert.That(skill.HitCount, Is.EqualTo(1));
+            Assert.That(skill.AppliesDebuff, Is.True);
             Assert.That(skill.PowerPercent, Is.EqualTo(75));
             Assert.That(skill.Status, Is.EqualTo(StatusKind.Poison));
             Assert.That(skill.DurationHits, Is.EqualTo(3));
             Assert.That(skill.MaxUses, Is.EqualTo(MaxUses));
-            Assert.That(skill.ApplicationChancePercent, Is.EqualTo(90));
+            Assert.That(skill.ApplicationChancePercent, Is.EqualTo(70));
             Assert.That(skill.EnergyCost, Is.Zero);
             Assert.That(skill.Effects, Is.Null, "The existing standard resolver owns the single hit and Poison.");
         }
@@ -101,7 +103,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void RecastingRefreshesTheBudgetAndAConfirmedBuffReplacesPoison()
+        public void RecastingRefreshesTheBudgetAndTheTargetsShieldKeepsPoison()
         {
             var battle = Battle();
             Assert.That(battle.TryUseSkill(0), Is.True);
@@ -109,10 +111,9 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.GetStatusHits(true, StatusKind.Poison), Is.EqualTo(2));
             Assert.That(battle.TryUseSkill(0), Is.True);
             Assert.That(battle.GetStatusHits(true, StatusKind.Poison), Is.EqualTo(3));
-            var replacement = BattleSkills.Find("fire-kiln-heart");
-            OpponentUses(battle, replacement.Id);
-            Assert.That(battle.GetStatusHits(true, StatusKind.Poison), Is.Zero);
-            Assert.That(battle.GetStatusHits(true, StatusKind.Empower), Is.EqualTo(replacement.DurationHits));
+            OpponentUses(battle, "grass-root-aegis");
+            Assert.That(battle.EnemyShield, Is.Positive);
+            Assert.That(battle.GetStatusHits(true, StatusKind.Poison), Is.EqualTo(3));
         }
 
         private static void OpponentUses(BattleState battle, string id)
@@ -148,7 +149,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void ARealCheckpointReloadRestoresTheOriginalPoisonArtworkAndCuesInAFreshController()
+        public void ARealCheckpointReloadRestoresThePoisonSourceAndBudgetWithoutAnAura()
         {
             var battle = Battle();
             Assert.That(battle.TryUseSkill(0), Is.True);
@@ -167,23 +168,19 @@ namespace Aevareth.Tests.EditMode
                 var view = controller.Find(true, StatusKind.Poison);
                 Assert.That(view, Is.Not.Null);
                 Assert.That(view.SourceSkillId, Is.EqualTo(Id));
-                Assert.That(view.Artwork, Is.Not.Null, "The reload must use the saved original template, not generic fallback art.");
-                Assert.That(view.Artwork.HitCue, Is.Not.Null);
-                Assert.That(view.Artwork.ExitCue, Is.Not.Null);
+                Assert.That(view.Artwork, Is.Null);
+                Assert.That(view.Aura, Is.Null);
+                Assert.That(view.Energy, Is.Null);
                 Assert.That(view.RemainingHits, Is.EqualTo(3));
                 controller.Sample(0, true, true);
-                Assert.That(view.Artwork.VisibleLoops, Is.EqualTo(1), "Reduced motion and flash keep the original Poison readable.");
-                Assert.That(view.Artwork.Loops[0].Image.color.a, Is.InRange(.1f, .5f));
                 Assert.That(resumed.TryUseSkill(1), Is.True);
                 controller.Synchronize(resumed);
                 Assert.That(view.RemainingHits, Is.EqualTo(2));
                 Assert.That(resumed.LastPlayerPoisonDamage, Is.EqualTo(500));
-                OpponentUses(resumed, "fire-kiln-heart");
+                resumed.Retreat();
                 controller.Synchronize(resumed);
-                Assert.That(controller.Find(true, StatusKind.Poison), Is.Null, "A confirmed replacement removes the original Poison view.");
-                Assert.That(controller.Find(true, StatusKind.Empower), Is.Not.Null);
+                Assert.That(controller.Find(true, StatusKind.Poison), Is.Null);
                 Assert.That(view.gameObject.activeSelf, Is.False);
-                Assert.That(view.Artwork.Voice.isPlaying, Is.False);
             }
             finally { Object.DestroyImmediate(root); }
         }
@@ -223,16 +220,13 @@ namespace Aevareth.Tests.EditMode
             Assert.That(score.CasterLean.Evaluate(1), Is.Zero);
             Assert.That(score.CameraShake.Evaluate(1), Is.Zero);
             Assert.That(score.CameraZoom.Evaluate(1), Is.EqualTo(1));
-            var status = cast.GetComponentInChildren<SkillStatusPresentation>(true);
-            Assert.That(status.Status, Is.EqualTo(StatusKind.Poison));
-            Assert.That(status.gameObject.activeSelf, Is.False);
-            Assert.That(status.Artwork.FollowMonsterHead, Is.True);
-            Assert.That(status.Artwork.HitCue, Is.Not.Null);
-            Assert.That(status.Artwork.ExitCue, Is.Not.Null);
+            Assert.That(cast.GetComponentInChildren<SkillStatusPresentation>(true), Is.Null);
             var frames = AssetDatabase.LoadAllAssetsAtPath(VenomglassDartAuthoring.Sheet).OfType<Sprite>().ToArray();
             Assert.That(frames.Length, Is.EqualTo(14));
-            Assert.That(frames.All(f => f.rect.size == new Vector2(512, 512)), Is.True);
-            Assert.That(score.Sprites.SelectMany(t => t.Frames).Concat(status.Artwork.Loops.SelectMany(t => t.Frames)).Distinct(), Is.EquivalentTo(frames.Where(f => !status.Artwork.ReactionFrames.Contains(f))));
+            Assert.That(frames.All(frame => frame.rect.size == new Vector2(512, 512)), Is.True);
+            var castFrames = score.Sprites.SelectMany(track => track.Frames).Distinct().ToArray();
+            Assert.That(castFrames, Is.SubsetOf(frames));
+            Assert.That(castFrames.Length, Is.GreaterThan(1), "The projectile still uses authored animation frames.");
         }
     }
 }
