@@ -29,6 +29,35 @@ SHA-256 is `cfd83a25f818d7ba7ae09c57b821625ffd5674d02101be5b90aaabd0d240b051`.
 The 96 PlayMode failures keep release qualification open. Full receipts are under `Logs/BetaReadiness-20261202/`.
 [Evidence and triage](docs/gameplay-quality.md) · [Package measurements](docs/android-apk-size.md)
 
+## December 5 audit continuation
+
+The opening run at `064d745f2` passed eight of ten source checks and 11 of 18 focused Unity EditMode cases.
+The source failures came from combat fixtures equipping retired support skills and the prototype validator enumerating
+the published pipeline to find developer-only designs. The native failures also exposed stale skill identity and audio
+score expectations.
+
+- `ce4a3a213` verifies 145 isolated prototypes and the published catalog of 125 skills. The prototype source harness
+  passed 188 assertions. All seven prototype and three skill-identity cases passed in
+  `Logs/BetaContinuation-20261203/audit-skill-presentation-repair-1205/results.xml`.
+- `4d16c5815` and `02f85311c` synchronize the live cue score and exercise blocked condition applications, Poison ownership,
+  skill uses and enemy move rejection through the current combat rules. All 58 targeted Unity EditMode cases
+  passed in `Logs/BetaContinuation-20261203/audit-combat-audio-1205/results.xml`. The serial source checks subsequently
+  passed 10/10, including 22 save-storage cases. The cinematic asset preflight independently verified all 125 live
+  prefab registrations. Android import checks passed for 300 canonical monster sprites and 420 UI sprites.
+- `6fabac3c9` makes the cinematic workflow compare saved prefab references with the published roster. Its 14 preflight
+  regression cases pass, including rejection of a retained prefab if it is added back to the live catalog.
+- `c5d6fc999` validates explicit trainer lead moves against the accepted encounter. `9a310b5c2` authored nine regional
+  Divine locations and configured four Hybrid regions. The follow-up passed all 57 Unity EditMode cases for postgame
+  access and form rotation, specialist teams, trainer checkpoints, party state, and campaign exploration.
+  [Regional coverage](docs/postgame-divine-coverage.md)
+- The graphics-enabled reference audit passed both native cases with 3,474 serialized GUIDs, zero unresolved references
+  and zero missing scripts in saved scenes or prefabs. Batching imported assets avoided the D3D11 staging-memory
+  failure reproduced in the earlier audit. The receipt is `Logs/BetaContinuation-20261203/audit-graphics-asset-retry-1205/results.xml`.
+
+The unfiltered Unity suites, continuous starter-to-Origin evidence, and an offline-verified APK for the updated
+candidate remain release gates. The package recorded above describes its original build only. Physical Android
+validation and observed human playtesting are deferred.
+
 ## What the build holds
 
 - 25 maps: chapters 1 to 24 (boss levels 12 to 100) and the endless Origin Realm. Platformer courses are the only adventure
