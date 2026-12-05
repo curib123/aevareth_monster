@@ -17,16 +17,16 @@ they reach Home or the Atlas.
 
 ## Current gameplay opening
 
-The active Verdant route is Trail Guide, the west-clearing wild
+The active Verdant route is Trail Guide at the starting blocker, the wild just beyond it
 `gameplay-wild-006`, then the level-12 Guardian. The required wild is a level-3
-Bramblekin. Only this configured encounter receives the opening allowance from
+Vinelo (`bramblekin`). Only this configured encounter receives the opening allowance from
 `GameBalance.OpeningEnemyMapId` and `OpeningEnemyNodeId`. Other ordinary wilds
 use their species, level, strategy and training budget without the former
 map-wide HP cap or offence reduction.
 
 The required wild's first victory has one explicit battle EXP budget from level
-3 toward level 11. A solo starter reaches level 11; a larger party shares the
-same fixed pool through the normal battle contribution rules. Exploration,
+3 toward level 5. A solo starter reaches level 5 and earns its second skill.
+A larger party shares the same fixed pool through the normal battle contribution rules. Exploration,
 retreats and repeated victories do not grant that budget. Unconfigured battles
 keep their ordinary EXP. Reloading a completed result does not repeat it, and a
 previously accepted battle keeps its saved opponent stats.
@@ -44,7 +44,24 @@ does not create a repeatable training loop. Preparation checks must use the
 companions and battles actually available before the Guardian, rather than the
 retired story's practice reserves.
 
-### A solo starter with no recruits
+### December 6 solo starter calibration
+
+Reducing the opening reward alone left all three balanced level-5 solo starters at 0/64 against the previous Guardian
+budget. The level-12 Tuskroot Guardian now uses 65% HP, 45% offence and 60% defence, yielding 80 HP, 9 offence and
+7 defence for fresh encounters. A seeded native comparison used the earned points, the first chest, normal recovery
+and one purchased draught. The tests checked both balanced and offence allocations using the equipped cards.
+
+| Starter | Opening wins | Guardian wins, balanced | Guardian wins, offence | Balanced Guardian median turns |
+| --- | ---: | ---: | ---: | ---: |
+| Fenna | 12/12 | 64/64 | 64/64 | 22 |
+| Rillo | 12/12 | 64/64 | 64/64 | 14 |
+| Flaro | 12/12 | 58/64 | 64/64 | 14 |
+
+The opening medians were 8, 9 and 9 turns respectively. The optional Trail Trainer's first win can take a level-5
+starter to level 7. The Guardian's first win has a fixed level-6-to-10 budget to prepare the party for Terra Crown.
+The accepted-battle regression preserves the prior Guardian stats and intent on reload.
+
+### Earlier level-11 preparation trials
 
 A seeded native PlayMode journey cleared Verdant with Flampio alone. It won the first Wild in nine turns through the
 equipped card, allocated the earned points, opened the chest, recovered at Home, bought and used one draught, and won
@@ -52,7 +69,7 @@ the Guardian in twelve turns. The live unlock persisted and its passage opened T
 seeds to 1 after accepting the real battle invitations. The receipt is
 `Logs/BetaReadiness-20261202/play-seeded-solo-verdant.xml`. This is one prepared route.
 
-The level-12 Tuskroot Guardian has a named 85% HP, 75% offence and 85% defence budget. New fights resolve to
+The level-12 Tuskroot Guardian used a named 85% HP, 75% offence and 85% defence budget. Fights resolved to
 105 HP, 15 offence and 10 defence. Level, tier, skill loadout, rewards and capture rules stay with the original encounter.
 An already accepted fight keeps its frozen stats and turn state.
 
@@ -63,7 +80,7 @@ normal recovery and one Greater Vital Draught bought from those proceeds. Visibl
 Each Guardian row used 64 paired seeds per configuration. Damage prioritizes the highest shown damage. Support can
 also use a legal recovery, Empower or Weaken card according to the visible fight state. One draught is available.
 
-| Starter and allocation | Prior budget, support | Saved budget, damage | Saved budget, support | Saved support median turns |
+| Starter and allocation | Prior budget, support | December 2 budget, damage | December 2 budget, support | Support median turns |
 | --- | ---: | ---: | ---: | ---: |
 | Leafkit, balanced | 64/64 | 64/64 | 64/64 | 8 |
 | Aquafin, balanced | 0/64 | 14/64 | 39/64 | 19 |
@@ -72,8 +89,8 @@ also use a legal recovery, Empower or Weaken card according to the visible fight
 | Aquafin, offence | 0/64 | 26/64 | 53/64 | 16 |
 | Flampio, offence | 18/64 | 64/64 | 64/64 | 8 |
 
-Aquafin benefits most from support and offence allocation. A second 80/70/85 trial lowered balanced Aquafin support
-wins to 32/64, so the saved balance keeps 85/75/85. None of the 2,304 trials exhausted damaging cards or reached the
+Aquafin benefited most from support and offence allocation. A second 80/70/85 trial lowered balanced Aquafin support
+wins to 32/64, so the December 2 build kept 85/75/85. None of the 2,304 trials exhausted damaging cards or reached the
 turn cap. The draft model also measured 768 fights with Basic Strike. The saved battle UI exposes skill cards, so the
 player-facing assessment uses the native card-only audit. These figures measure automated decisions and authored rewards.
 Native receipt: `Logs/BetaReadiness-20261202/edit-visible-balance-and-exploration.xml`.

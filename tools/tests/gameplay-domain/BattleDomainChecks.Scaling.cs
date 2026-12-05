@@ -61,7 +61,8 @@ public static partial class BattleDomainChecks
         var previousMilestones = rules.FirstClearExperienceMilestones;
         var milestone = new CampaignExperienceMilestone { MapId = "verdant-reach", NodeId = "gameplay-wild-006",
             StartLevel = int.Parse(configured.Groups[1].Value), TargetLevel = int.Parse(configured.Groups[2].Value) };
-        Require(milestone.StartLevel == rules.StarterLevel && milestone.TargetLevel == rules.GuardianReadyLevel(0), "opening milestone follows campaign readiness");
+        Require(milestone.StartLevel == rules.StarterLevel && milestone.TargetLevel == 5,
+            "the tutorial win reaches the first skill unlock");
         Require(ruleText.Contains("  OpeningEnemyMapId: " + milestone.MapId) && ruleText.Contains("  OpeningEnemyNodeId: " + milestone.NodeId),
             "tutorial assistance has one explicit authored address");
         rules.FirstClearExperienceMilestones = new[] { milestone };

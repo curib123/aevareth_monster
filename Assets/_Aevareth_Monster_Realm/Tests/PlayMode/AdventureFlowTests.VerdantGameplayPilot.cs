@@ -127,11 +127,16 @@ namespace Aevareth.Tests.PlayMode
 
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.D));
             float start = body.position.x;
-            yield return WaitFor(() => body.position.x > start + .5f &&
+            yield return WaitFor(() => body.position.x > start + .12f &&
                 world.Progress.HasStoryFlag("adventure-presentation/verdant-move-right"), "Walking right should save only after the body moves.");
+            yield return WaitFor(() => SceneComponent<StoryDialogueView>().IsOpen, "Approaching the gate opens the welcome dialogue.");
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState());
+            yield return FinishStorySection();
+            yield return WaitFor(() => CurrentMapScreen().CanProcessPlatformerStory, "Walking resumes when the welcome closes.");
+            yield return null;
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.A));
             yield return WaitFor(() => world.Progress.HasStoryFlag("adventure-presentation/verdant-move-left"), "Walking left should save independently.");
-            InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.D, Key.LeftShift));
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.A, Key.LeftShift));
             yield return WaitFor(() => world.Progress.HasStoryFlag("adventure-presentation/verdant-run"), "The real run should save.");
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.Space));
             yield return WaitFor(() => world.Progress.HasStoryFlag("adventure-presentation/verdant-jump"), "The manually launched jump should save.");
@@ -139,7 +144,7 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitFor(() => motor.Grounded, "Land before sliding.");
             Assert.That(course.GetComponentInChildren<TutorialSwipePresenter>(true).IsShowing, Is.True, "The slide lesson demonstrates the swipe.");
             Assert.That(course.GetComponentInChildren<TutorialArrowPresenter>(true).IsShowing, Is.False, "A tap arrow would point down at a swipe.");
-            InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.D, Key.LeftCtrl));
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.A, Key.LeftCtrl));
             yield return WaitFor(() => world.Progress.HasStoryFlag("adventure-presentation/verdant-slide"), "Sliding along the ground should save.");
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState());
             yield return null;
@@ -183,7 +188,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(map.Id, Is.EqualTo("verdant-reach"));
             var wilds = Enumerable.Range(1, 5).Select(i => PilotNode(map, $"gameplay-wild-{i:000}", NodeTrigger.Wild)).ToArray();
             var guide = PilotNode(map, "gameplay-guide-001", NodeTrigger.Npc);
-            var westWild = PilotNode(map, "gameplay-wild-006", NodeTrigger.Wild); // the tutorial's battle, in the clearing behind arrival
+            var openingWild = PilotNode(map, "gameplay-wild-006", NodeTrigger.Wild);
             var trainer = PilotNode(map, "gameplay-trainer-001", NodeTrigger.Trainer);
             var chest = PilotNode(map, "gameplay-chest-001", NodeTrigger.Treasure);
             var secondChest = PilotNode(map, "gameplay-chest-002", NodeTrigger.Treasure);
@@ -195,7 +200,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(screen.IsPlatformerOpen, Is.True);
             Assert.That(course.CourseCamera.isActiveAndEnabled, Is.True);
             Assert.That(screen.GetComponent<Canvas>().worldCamera, Is.SameAs(course.CourseCamera));
-            foreach (var node in wilds.Append(guide).Append(westWild).Append(trainer).Append(chest).Append(secondChest).Append(boss))
+            foreach (var node in wilds.Append(guide).Append(openingWild).Append(trainer).Append(chest).Append(secondChest).Append(boss))
                 Assert.That(course.SupportsLocation(map.Id, node.Id), Is.True, node.Id);
             Assert.That(world.IsWorldUnlocked(next), Is.False);
             AssertPilotObjectiveTarget(course, guide.Id);
@@ -215,42 +220,32 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(first.FixedMonster, Is.Not.Null, first.Id);
             Assert.That(second.FixedMonster, Is.Not.Null, second.Id);
             Assert.That(first.FixedMonster, Is.Not.SameAs(second.FixedMonster));
-            yield return OpenPilotWildBattle(map, first);
-            yield return UiAuditRecorder.Capture("verdant-pilot-first-wild-battle");
-            yield return ConfirmBattleRetreat();
-            yield return WaitForBattleAction();
-            yield return ReturnFromBattle();
-            yield return WaitForScene(MapPath);
-            Assert.That(world.Progress.GetWildEncounterGeneration(map.Id, first.Id), Is.Zero);
-            Assert.That(world.Progress.DistinctGameplayWildEncounters(map.Id), Is.Zero);
-
-            yield return OpenPilotWildBattle(map, first);
-            yield return WinAndReturnFromPilotBattle();
-            Assert.That(world.Progress.GetWildEncounterGeneration(map.Id, first.Id), Is.EqualTo(1));
-            Assert.That(world.Progress.HasGameplayEncounterVictory(map.Id, first.Id), Is.True);
-            Assert.That(world.Progress.DistinctGameplayWildEncounters(map.Id), Is.EqualTo(1));
-            Assert.That(world.Progress.HasGameplayObjective(map.Id, "verdant-hunt"), Is.False);
-
-            yield return OpenPilotWildBattle(map, second);
-            yield return WinAndReturnFromPilotBattle();
-            Assert.That(world.Progress.GetWildEncounterGeneration(map.Id, second.Id), Is.EqualTo(1));
-            Assert.That(world.Progress.HasGameplayEncounterVictory(map.Id, second.Id), Is.True);
-            Assert.That(world.Progress.DistinctGameplayWildEncounters(map.Id), Is.EqualTo(2));
-            Assert.That(world.Progress.HasGameplayObjective(map.Id, "verdant-hunt"), Is.False,
-                "Two nearby wins are not the tutorial's battle step.");
-
-            // The tutorial's three steps: the Guide, a wild battle in the west clearing, then the Guardian.
+            Assert.That(world.CanReachPlatformerLocation(map, first, out _), Is.False, "Budbuck cannot become the first encounter.");
+            Assert.That(world.CanReachPlatformerLocation(map, second, out _), Is.False);
             Assert.That(world.GetQuestObjective(), Is.EqualTo("Talk to the Trail Guide."));
             int coinsBeforeGuide = world.Progress.Coins;
-            yield return WalkToPilotActorAndTap(map, guide);
-            yield return WaitFor(() => SceneComponent<StoryDialogueView>().IsOpen, "The Trail Guide speaks.");
+            var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
+            Assert.That(points.Single(point => point.Matches(map.Id, "arrival")).RestoreCheckpoint(), Is.True);
+            var gate = course.GetComponentsInChildren<PlatformerStoryProp>(true).Single(prop => prop.name == "Verdant Welcome Gate");
+            yield return WaitFor(() => gate.ShownStage == 0 && gate.GetComponent<BoxCollider2D>().enabled,
+                "The starting blocker closes when the player returns to the village side.");
+            var welcome = points.Single(point => point.Matches(map.Id, guide.Id));
+            Assert.That(welcome.RequiresTap, Is.False);
+            yield return WalkCourseOntoTrigger(course, welcome);
+            var dialogue = SceneComponent<StoryDialogueView>();
+            yield return WaitFor(() => dialogue.IsOpen && dialogue.CurrentText.Contains("Welcome to Verdant Reach"), "The Guide welcomes the player at the blocker.");
+            Assert.That(gate.ShownStage, Is.Zero);
+            Assert.That(gate.SavedStage(), Is.Zero, "The road remains blocked until the player acknowledges the welcome.");
+            yield return UiAuditRecorder.Capture("verdant-welcome-gate");
             yield return FinishStorySection();
+            yield return WaitFor(() => gate.ShownStage == 1 && !gate.GetComponent<BoxCollider2D>().enabled,
+                "Finishing the welcome opens the road to the first encounter.");
             Assert.That(world.Progress.HasGameplayObjective(map.Id, "trail-guide"), Is.True);
             var guideSave = new WorldSession(WorldPath).Progress;
             Assert.That(guideSave.GetCurrentNodeId(map.Id), Is.EqualTo(guide.Id));
             Assert.That(guideSave.HasGameplayDiscovery(map.Id, guide.Id), Is.True);
+            Assert.That(guideSave.HasCompleted(map.Id, guide.Id), Is.True, "Acknowledging the welcome keeps it from replaying on contact.");
             Assert.That(guideSave.Coins, Is.EqualTo(coinsBeforeGuide));
-            course = ActiveCampaignCourse();
             var guideCheckpoint = CampaignCheckpoint(course, map.Id, guide.Id);
             var guideBody = CampaignPlayerBody(course.GetComponentInChildren<PlatformerMotor>());
             guideBody.position = new Vector2(guideCheckpoint.x + 3f, guideCheckpoint.y - 25f);
@@ -259,15 +254,36 @@ namespace Aevareth.Tests.PlayMode
                 "The first Guide stop sets its authored fall checkpoint.");
             Assert.That(world.GetQuestObjective(), Is.EqualTo("Win a wild battle."));
             Assert.That(CampaignJournal.TryGetDestinationFor(world, out _, out string nextLocation), Is.True);
-            Assert.That(nextLocation, Is.EqualTo(westWild.Id), "The quest marker targets the wild in the west clearing.");
-            AssertPilotObjectiveTarget(ActiveCampaignCourse(), westWild.Id);
+            Assert.That(nextLocation, Is.EqualTo(openingWild.Id));
+            AssertPilotObjectiveTarget(course, openingWild.Id);
+            Assert.That(world.CanReachPlatformerLocation(map, first, out _), Is.False, "The welcome alone cannot unlock Budbuck.");
 
-            yield return OpenPilotWildBattle(map, westWild);
+            yield return OpenPilotWildBattle(map, openingWild);
+            Assert.That(CurrentBattleScreen().State.EnemyLevel, Is.EqualTo(3));
+            yield return UiAuditRecorder.Capture("verdant-pilot-first-wild-battle");
+            yield return ConfirmBattleRetreat();
+            yield return WaitForBattleAction();
+            yield return ReturnFromBattle();
+            yield return WaitForScene(MapPath);
+            Assert.That(world.Progress.GetWildEncounterGeneration(map.Id, openingWild.Id), Is.Zero);
+            Assert.That(world.Progress.DistinctGameplayWildEncounters(map.Id), Is.Zero);
+
+            yield return OpenPilotWildBattle(map, openingWild);
             yield return WinAndReturnFromPilotBattle();
             Assert.That(world.Progress.HasGameplayObjective(map.Id, "verdant-hunt"), Is.True);
             Assert.That(world.GetQuestObjective(), Is.EqualTo("Defeat the world boss."));
             AssertPilotObjectiveTarget(ActiveCampaignCourse(), boss.Id);
             Assert.That(world.IsWorldUnlocked(next), Is.False, "The completed hunt still requires the guardian.");
+
+            yield return OpenPilotWildBattle(map, first);
+            yield return WinAndReturnFromPilotBattle();
+            Assert.That(world.Progress.GetWildEncounterGeneration(map.Id, first.Id), Is.EqualTo(1));
+            Assert.That(world.Progress.HasGameplayEncounterVictory(map.Id, first.Id), Is.True);
+            yield return OpenPilotWildBattle(map, second);
+            yield return WinAndReturnFromPilotBattle();
+            Assert.That(world.Progress.GetWildEncounterGeneration(map.Id, second.Id), Is.EqualTo(1));
+            Assert.That(world.Progress.HasGameplayEncounterVictory(map.Id, second.Id), Is.True);
+            Assert.That(world.Progress.DistinctGameplayWildEncounters(map.Id), Is.EqualTo(3));
 
             int coins = world.Progress.Coins;
             yield return WalkToPilotActorAndTap(map, chest);
@@ -343,7 +359,9 @@ namespace Aevareth.Tests.PlayMode
             var next = WorldMaps().Single(destination => destination.Id == portal.TargetWorldId);
 
             AssertPilotObjectiveTarget(ActiveCampaignCourse(), guide.Id);
-            yield return WalkToPilotActorAndTap(map, guide);
+            var welcome = ActiveCampaignCourse().GetComponentsInChildren<PlatformerStoryPoint>(true)
+                .Single(point => point.Matches(map.Id, guide.Id));
+            yield return WalkCourseOntoTrigger(ActiveCampaignCourse(), welcome);
             yield return WaitFor(() => SceneComponent<StoryDialogueView>().IsOpen, "The Trail Guide explains the first battle.");
             yield return FinishStorySection();
             Assert.That(world.Progress.HasGameplayObjective(map.Id, "trail-guide"), Is.True);
@@ -356,16 +374,13 @@ namespace Aevareth.Tests.PlayMode
             yield return WinCurrentBattle(turnLimit: 20);
             Assert.That(opening.TurnNumber, Is.GreaterThan(1));
             yield return FinishResultProgression();
-            Assert.That(world.Progress.GetMonsterLevel(starterId), Is.EqualTo(11));
+            Assert.That(world.Progress.GetMonsterLevel(starterId), Is.EqualTo(5));
             int available = world.Progress.GetFreeStatPoints(starter);
-            Assert.That(available, Is.EqualTo(15));
-            Assert.That(available - startingPoints, Is.EqualTo(13), "The actual first-clear EXP increases the available training budget.");
-            foreach (var training in new[] { (Button: "Result Add Offence", Points: 5), (Button: "Result Add Defence", Points: 3),
-                (Button: "Result Add Critical", Points: 1), (Button: "Result Add HP", Points: 6) })
-            for (int point = 0; point < training.Points; point++)
+            Assert.That(available - startingPoints, Is.EqualTo(2), "The first victory earns two training points.");
+            foreach (string stat in new[] { "Offence", "Defence", "Critical", "HP" })
             {
                 int remaining = world.Progress.GetFreeStatPoints(starter);
-                yield return Click(FindButton(training.Button));
+                yield return Click(FindButton("Result Add " + stat));
                 yield return WaitFor(() => world.Progress.GetFreeStatPoints(starter) == remaining - 1,
                     "An allocation control spends one available point.");
             }
@@ -438,10 +453,10 @@ namespace Aevareth.Tests.PlayMode
             yield return EnterPilotBattle(guardian, calibratedSeed);
             var boss = CurrentBattleScreen().State;
             Assert.That(boss.PlayerPartyCount, Is.EqualTo(1));
-            Assert.That(boss.PlayerLevel, Is.EqualTo(11));
+            Assert.That(boss.PlayerLevel, Is.EqualTo(5));
             Assert.That(boss.EnemyLevel, Is.EqualTo(12));
-            Assert.That(boss.EnemyMaxHp, Is.EqualTo(105));
-            Assert.That(boss.Skills.Select(move => move.Id), Is.EqualTo(new[] { "fire-cinder-brand", "air-featherfan-flurry", "fire-flarecaster-salvo" }));
+            Assert.That(boss.EnemyMaxHp, Is.EqualTo(80));
+            Assert.That(boss.Skills.Select(move => move.Id), Is.EqualTo(new[] { "fire-cinder-brand", "air-featherfan-flurry" }));
             yield return WinSoloFlampioGuardianViaControls(boss, draught.Id, stock + 1);
             Assert.That(rested || world.Progress.GetItemCount(draught.Id) == stock, Is.True,
                 "The route used either real Home recovery or the earned battle heal.");
@@ -449,6 +464,7 @@ namespace Aevareth.Tests.PlayMode
             TestContext.WriteLine($"SOLO_FLAMPIO_UI opening-turns={opening.TurnNumber}; guardian-turns={boss.TurnNumber}; " +
                 $"home-rest={rested}; draught-spent={world.Progress.GetItemCount(draught.Id) == stock}");
             yield return FinishResultProgression();
+            Assert.That(world.Progress.GetMonsterLevel(starterId), Is.GreaterThanOrEqualTo(9), "The Guardian result prepares the solo starter for Terra Crown.");
             yield return ReturnFromBattle();
             yield return WaitForScene(MapPath);
             var screen = CurrentMapScreen();

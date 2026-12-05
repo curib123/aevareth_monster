@@ -97,7 +97,7 @@ continues to vary after the authored growth caps. Reopened Champion challenges a
 
 ## Opening-world progression
 
-The first Guardian's current skill-card trials used a level-11 solo starter, all 15 earned training points, recovery and a
+The December 2 Guardian skill-card trials used a level-11 solo starter, all 15 earned training points, recovery and a
 Greater Vital Draught purchased after the first chest. The balanced support policy won 64 of 64 with Leafkit, 39 of 64
 with Aquafin and 63 of 64 with Flampio. Recruitment remains probabilistic. The two initial chained policies reached Terra
 Crown in 17 of 18 attempts and spent no coins in the shop.

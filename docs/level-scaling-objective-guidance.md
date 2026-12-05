@@ -16,16 +16,17 @@ This removes the severe reduction in the ten older maps without changing the
 `gameplay-wild-006`. Captured companions retain normal species stats.
 
 The first victory at that location uses the existing configured EXP milestone
-mechanism, with start level 3 and target level 11. A solo starter reaches level
-11; multiple party members share one fixed pool through normal contribution
+mechanism, with start level 3 and target level 5. A solo starter earns its second skill.
+Multiple party members share one fixed pool through normal contribution
 rules. Unconfigured encounters keep ordinary rewards. The existing completion
 receipt prevents the milestone from being paid again after a reload, repeat
 encounter or regional regeneration. No exploration or retreat EXP is added.
 
-Verdant's level-12 Guardian uses 85% HP, 75% offence and 85% defence. Its effective stats are 105 HP,
-15 offence and 10 defence, compared with 124/18/10 before the player-facing calibration. The other named
-Verdant challenges use full stats. A solo starter can prepare through the first earned training points, authored
-chest, recovery and one purchased draught. [Starter trials](starter-balance.md)
+Verdant's level-12 Guardian uses 65% HP, 45% offence and 60% defence. Its effective stats are 80 HP,
+9 offence and 7 defence. The optional Trail Trainer uses 70% HP, 60% offence and 65% defence. After Vinelo,
+the Trainer and Guardian can award their own first-clear EXP budgets. A level-5 solo starter can prepare
+through the earned training points, authored chest, recovery and one purchased draught.
+[Starter trials](starter-balance.md)
 
 World, monster, node, objective and skill identifiers, evolution rules and save
 formats are unchanged. Battles accepted before retuning keep their original

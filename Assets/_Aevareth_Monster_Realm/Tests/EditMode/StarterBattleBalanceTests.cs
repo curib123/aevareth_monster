@@ -162,13 +162,13 @@ namespace Aevareth.Tests.EditMode
                 map.CampaignGuardianNodeId = node.Id;
                 map.Nodes = new[] { node };
                 map.ChallengeBudgets = new[] { new EncounterStatBudget { NodeId = node.Id,
-                    HpPercent = 100, OffencePercent = 90, DefencePercent = 90 } };
+                    HpPercent = 85, OffencePercent = 75, DefencePercent = 85 } };
                 var previous = new WorldSession(path);
                 previous.SelectMap(map);
                 Assert.That(previous.VisitNode(map, node.Id, 7), Is.EqualTo(NodeVisitResult.Battle), previous.LastError);
                 var accepted = previous.CreateBattle(starter.Id, catalog, 7);
-                Assert.That(accepted.EnemyMaxHp, Is.EqualTo(124));
-                Assert.That(accepted.EnemyAttack, Is.EqualTo(18));
+                Assert.That(accepted.EnemyMaxHp, Is.EqualTo(105));
+                Assert.That(accepted.EnemyAttack, Is.EqualTo(15));
                 Assert.That(accepted.EnemyDefence, Is.EqualTo(10));
                 string checkpoint = File.ReadAllText(path);
 
@@ -186,9 +186,9 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(loaded.TryBattleRetreat(resumed), Is.True, loaded.LastError);
                 Assert.That(loaded.VisitNode(map, node.Id, 7), Is.EqualTo(NodeVisitResult.Battle), loaded.LastError);
                 var fresh = loaded.CreateBattle(starter.Id, catalog, 7);
-                Assert.That(fresh.EnemyMaxHp, Is.EqualTo(105));
-                Assert.That(fresh.EnemyAttack, Is.EqualTo(15));
-                Assert.That(fresh.EnemyDefence, Is.EqualTo(10));
+                Assert.That(fresh.EnemyMaxHp, Is.EqualTo(80));
+                Assert.That(fresh.EnemyAttack, Is.EqualTo(9));
+                Assert.That(fresh.EnemyDefence, Is.EqualTo(7));
             }
             finally
             {

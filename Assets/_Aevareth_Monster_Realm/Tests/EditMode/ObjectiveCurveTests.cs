@@ -165,7 +165,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void VerdantIsATutorialOfGuideBattleGuardianWithTheBattleBehindArrival()
+        public void VerdantStartsWithTheWelcomeGateAndThenTheLevelThreeWild()
         {
             var catalog = RealmAdventureCatalog.Load();
             var map = catalog.Worlds[0];
@@ -180,9 +180,17 @@ namespace Aevareth.Tests.EditMode
             {
                 var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
                 var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
-                float X(string id) => view.transform.InverseTransformPoint(points.Single(point => point.Matches(map.Id, id)).GuidePosition).x;
-                Assert.That(X(main[0].PrimaryRequirement.Key), Is.GreaterThan(X("arrival")), "The Guide stands ahead of arrival.");
-                Assert.That(X(main[1].PrimaryRequirement.Key), Is.LessThan(X("arrival")), "The first battle is in the west clearing.");
+                PlatformerStoryPoint Point(string id) => points.Single(point => point.Matches(map.Id, id));
+                var guide = Point(main[0].PrimaryRequirement.Key);
+                var wild = Point(main[1].PrimaryRequirement.Key);
+                var gate = view.GetComponentsInChildren<PlatformerStoryProp>(true).Single(prop => prop.name == "Verdant Welcome Gate");
+                Assert.That(guide.RequiresTap, Is.False);
+                Assert.That(guide.GuidePosition.x, Is.GreaterThan(Point("arrival").GuidePosition.x));
+                Assert.That(gate.GetComponent<BoxCollider2D>().isTrigger, Is.False);
+                Assert.That(gate.transform.position.x, Is.GreaterThan(guide.GuidePosition.x));
+                Assert.That(wild.GuidePosition.x, Is.GreaterThan(gate.transform.position.x));
+                Assert.That(Point("gameplay-wild-001").GuidePosition.x, Is.GreaterThan(wild.GuidePosition.x));
+                Assert.That(map.Nodes.Single(node => node.Id == main[1].PrimaryRequirement.Key).Level, Is.EqualTo(3));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }

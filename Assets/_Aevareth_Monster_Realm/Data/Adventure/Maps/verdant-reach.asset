@@ -49,9 +49,9 @@ MonoBehaviour:
     OffencePercent: 100
     DefencePercent: 100
   - NodeId: guardian
-    HpPercent: 85
-    OffencePercent: 75
-    DefencePercent: 85
+    HpPercent: 65
+    OffencePercent: 45
+    DefencePercent: 60
   - NodeId: sentinel
     HpPercent: 100
     OffencePercent: 100
@@ -85,9 +85,9 @@ MonoBehaviour:
     OffencePercent: 100
     DefencePercent: 100
   - NodeId: gameplay-trainer-001
-    HpPercent: 100
-    OffencePercent: 100
-    DefencePercent: 100
+    HpPercent: 70
+    OffencePercent: 60
+    DefencePercent: 65
   EncounterPool:
   - {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
   - {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
@@ -6732,7 +6732,19 @@ MonoBehaviour:
     EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
-      Any: []
+      Any:
+      - Kind: 21
+        Key: gameplay-wild-006
+        Value:
+        Amount: 0
+      - Kind: 16
+        Key: guardian
+        Value:
+        Amount: 0
+      - Kind: 0
+        Key: realm-expansion-legacy-cohort
+        Value:
+        Amount: 0
       None: []
     IsStory: 0
     HideUntilUnlocked: 0
@@ -6845,7 +6857,19 @@ MonoBehaviour:
     EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
-      Any: []
+      Any:
+      - Kind: 21
+        Key: gameplay-wild-006
+        Value:
+        Amount: 0
+      - Kind: 16
+        Key: guardian
+        Value:
+        Amount: 0
+      - Kind: 0
+        Key: realm-expansion-legacy-cohort
+        Value:
+        Amount: 0
       None: []
     IsStory: 0
     HideUntilUnlocked: 0
@@ -6904,7 +6928,19 @@ MonoBehaviour:
     EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
-      Any: []
+      Any:
+      - Kind: 21
+        Key: gameplay-wild-006
+        Value:
+        Amount: 0
+      - Kind: 16
+        Key: guardian
+        Value:
+        Amount: 0
+      - Kind: 0
+        Key: realm-expansion-legacy-cohort
+        Value:
+        Amount: 0
       None: []
     IsStory: 0
     HideUntilUnlocked: 0
@@ -6961,7 +6997,19 @@ MonoBehaviour:
     EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
-      Any: []
+      Any:
+      - Kind: 21
+        Key: gameplay-wild-006
+        Value:
+        Amount: 0
+      - Kind: 16
+        Key: guardian
+        Value:
+        Amount: 0
+      - Kind: 0
+        Key: realm-expansion-legacy-cohort
+        Value:
+        Amount: 0
       None: []
     IsStory: 0
     HideUntilUnlocked: 0
@@ -7020,7 +7068,19 @@ MonoBehaviour:
     EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
-      Any: []
+      Any:
+      - Kind: 21
+        Key: gameplay-wild-006
+        Value:
+        Amount: 0
+      - Kind: 16
+        Key: guardian
+        Value:
+        Amount: 0
+      - Kind: 0
+        Key: realm-expansion-legacy-cohort
+        Value:
+        Amount: 0
       None: []
     IsStory: 0
     HideUntilUnlocked: 0
@@ -7133,7 +7193,19 @@ MonoBehaviour:
     EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
-      Any: []
+      Any:
+      - Kind: 21
+        Key: gameplay-wild-006
+        Value:
+        Amount: 0
+      - Kind: 16
+        Key: guardian
+        Value:
+        Amount: 0
+      - Kind: 0
+        Key: realm-expansion-legacy-cohort
+        Value:
+        Amount: 0
       None: []
     IsStory: 0
     HideUntilUnlocked: 0
@@ -7194,11 +7266,11 @@ MonoBehaviour:
       All: []
       Any: []
       None: []
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds: []
-    AllowReplay: 1
+    AllowReplay: 0
     PracticeReserve: 0
     RespawnPolicy: 0
     RespawnCooldownSeconds: 0
@@ -7215,9 +7287,8 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Trail Guide
     Portrait: {fileID: 0}
-    Dialogue: Welcome to Verdant Reach. Walk into a nearby Wild monster to battle,
-      or tap a chest for supplies. Defeat or capture Wild monsters to advance objectives.
-      Open Pause for Home or the Adventure Atlas.
+    Dialogue: Welcome to Verdant Reach! Move left or right to walk, and jump over
+      low obstacles. Follow the marker and walk into Vinelo for your first battle.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     StandaloneWildEncounter: 0
@@ -7248,7 +7319,19 @@ MonoBehaviour:
     EndlessSpawnChancePercent: 100
     GameplayRequirements:
       All: []
-      Any: []
+      Any:
+      - Kind: 21
+        Key: gameplay-wild-006
+        Value:
+        Amount: 0
+      - Kind: 16
+        Key: guardian
+        Value:
+        Amount: 0
+      - Kind: 0
+        Key: realm-expansion-legacy-cohort
+        Value:
+        Amount: 0
       None: []
     IsStory: 0
     HideUntilUnlocked: 0

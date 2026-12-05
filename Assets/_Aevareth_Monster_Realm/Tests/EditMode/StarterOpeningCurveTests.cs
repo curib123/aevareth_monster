@@ -56,30 +56,28 @@ namespace Aevareth.Tests.EditMode
             Assert.That(checkedEncounters, Is.GreaterThan(100), "Check authored encounters across the campaign.");
         }
 
-        [TestCase("leafkit")] [TestCase("aquafin")] [TestCase("flampio")]
-        public void LevelTwelveGuardianOutstatsAnUntrainedLevelSixStarter(string id)
+        [Test]
+        public void LevelTwelveGuardianHasMoreHpThanTheRequiredOpeningWild()
         {
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Data + "Maps/verdant-reach.asset");
             var node = map.Nodes.Single(candidate => candidate.Id == map.GuardianChallengeNodeId);
             Assert.That(node.Level, Is.EqualTo(12));
             Assert.That(node.TrainerMonster.Id, Is.EqualTo("tuskroot"));
             var guardian = GameBalance.Current.EnemyStats(map, node, node.TrainerMonster, node.Level);
-            var ordinary = GameBalance.Current.EnemyStats(node.TrainerMonster, node.Level, node.Strategy, node.DifficultyTier);
-            var player = MonsterStats.For(Monster(id), 6);
-            Assert.That(guardian.MaxHp, Is.EqualTo(ordinary.MaxHp * 85 / 100));
-            Assert.That(guardian.MaxHp, Is.GreaterThan(player.MaxHp));
-            Assert.That(guardian.Offence, Is.EqualTo(ordinary.Offence * 75 / 100));
-            Assert.That(guardian.Offence, Is.GreaterThan(player.Offence));
-            Assert.That(guardian.Defence, Is.GreaterThan(player.Defence));
+            var opening = map.Nodes.Single(candidate => candidate.Id == GameBalance.Current.OpeningEnemyNodeId);
+            var wild = GameBalance.Current.EnemyStats(map, opening, opening.FixedMonster, opening.Level);
+            Assert.That(guardian.MaxHp, Is.GreaterThan(wild.MaxHp));
         }
 
         [Test]
-        public void VerdantHasOneExplicitIntroductoryGuardianBudget()
+        public void VerdantOnlyTunesItsIntroductoryTrainerAndGuardian()
         {
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Data + "Maps/verdant-reach.asset");
             var guardian = map.ChallengeBudgets.Single(budget => budget.NodeId == map.GuardianChallengeNodeId);
-            Assert.That((guardian.HpPercent, guardian.OffencePercent, guardian.DefencePercent), Is.EqualTo((85, 75, 85)));
-            foreach (var budget in map.ChallengeBudgets.Where(budget => budget != guardian))
+            var trainer = map.ChallengeBudgets.Single(budget => budget.NodeId == "gameplay-trainer-001");
+            Assert.That((guardian.HpPercent, guardian.OffencePercent, guardian.DefencePercent), Is.EqualTo((65, 45, 60)));
+            Assert.That((trainer.HpPercent, trainer.OffencePercent, trainer.DefencePercent), Is.EqualTo((70, 60, 65)));
+            foreach (var budget in map.ChallengeBudgets.Where(budget => budget != guardian && budget != trainer))
                 Assert.That((budget.HpPercent, budget.OffencePercent, budget.DefencePercent), Is.EqualTo((100, 100, 100)), budget.NodeId);
         }
 

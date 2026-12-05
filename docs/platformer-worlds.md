@@ -83,17 +83,15 @@ to supported shelf checkpoints. All four can be passed on the road.
 The compact layout is saved in the Verdant scene. The earlier Make Verdant
 Reach Linear tool recognizes the compact layout and preserves its placements.
 
-Regular Verdant arrivals now use the village checkpoint at x=-2.5; explicit
-passage arrivals retain the western boundary entry. The first hunt's two wild
-encounters sit nearby at x=5.5 and x=11.5. Including the first encounter's return
-checkpoint, their normal walking distance is 15.4 units (about 5.1 seconds at the
-shared walk speed), down from 227.85 units (about 76 seconds) from the old initial
-spawn. Their actors and checkpoints move with the triggers;
-encounter IDs, species, levels, rewards and objective requirements stay the same.
-`VerdantCourseAuthoring.ShortenOpeningWalk` applies this narrow scene edit in a
-closed batch Editor with a fresh test-session token.
+New Verdant journeys use the Mossmere Village checkpoint at x=-2.5. The Trail Guide
+welcomes the player on contact before the starting blocker. Closing the dialogue
+opens the road, and the objective marker points to level-3 Vinelo at x=3.5.
+Budbuck and the other early optional encounters become available after that fight.
+Older progressed saves keep access to their routes. Explicit passage arrivals use
+the western boundary entry. `VerdantCourseAuthoring.ShortenOpeningWalk` authors
+the saved opening in a closed batch Editor with a fresh test-session token.
 
-The 2026-11-30 opening update passed 67 focused EditMode and two PlayMode checks,
+The earlier November 30 layout passed 67 focused EditMode and two PlayMode checks,
 including the walking budget, actor alignment, spawn choice, movement lessons,
 separate passage arrival and unchanged save bytes during restoration. Three native
 camera previews cover arrival and both opening encounters. Device testing was not run.

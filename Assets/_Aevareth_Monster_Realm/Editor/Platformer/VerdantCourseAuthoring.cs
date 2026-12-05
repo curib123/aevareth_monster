@@ -81,7 +81,7 @@ namespace Aevareth.Editor
             Debug.Log("COURSE_OBJECTIVES_RESTORED: " + restored);
         }
 
-        [MenuItem("Tools/Aevareth/Platformer/Shorten Verdant Opening Walk")]
+        [MenuItem("Tools/Aevareth/Platformer/Author Verdant Opening Tutorial")]
         public static void ShortenOpeningWalk()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
@@ -99,19 +99,8 @@ namespace Aevareth.Editor
                 fields.FindProperty("_arrivalAtCheckpoint").boolValue = true;
                 bool changed = fields.ApplyModifiedPropertiesWithoutUndo();
                 if (changed) PrefabUtility.RecordPrefabInstancePropertyModifications(course);
-                foreach (var site in new[] { (Id: "gameplay-wild-001", X: 5.5f), (Id: "gameplay-wild-002", X: 11.5f) })
-                {
-                    var point = points.Single(value => value.Matches("verdant-reach", site.Id));
-                    var checkpoint = new SerializedObject(point).FindProperty("_checkpoint").objectReferenceValue as Transform;
-                    var visual = visuals.Single(value => value.name == "Course Visual - " + site.Id);
-                    if (checkpoint == null || checkpoint.IsChildOf(point.transform) || visual.IsChildOf(point.transform))
-                        throw new InvalidOperationException("The existing wild trigger, checkpoint and actor must have independent authored positions.");
-                    float shift = site.X - point.transform.position.x;
-                    if (Mathf.Abs(shift) < .001f) continue;
-                    foreach (var target in new[] { point.transform, checkpoint, visual })
-                        target.position += Vector3.right * shift;
-                    changed = true;
-                }
+                changed |= AuthorOpeningTutorial(course, points, visuals);
+                AuthorOpeningEncounterOrder();
                 if (changed)
                 {
                     EditorSceneManager.MarkSceneDirty(scene);
@@ -230,8 +219,7 @@ namespace Aevareth.Editor
             var map = Required<MapDefinition>("Data/Adventure/Maps/verdant-reach.asset");
             var guide = Array.Find(map.Nodes, node => node?.Id == "gameplay-guide-001");
             if (guide == null) throw new InvalidOperationException("Verdant Reach needs its existing Trail Guide.");
-            string dialogue = "Welcome to Verdant Reach. " + PlatformerWorldSceneAuthoring.ContactTapLine + " " +
-                "Defeat or capture Wild monsters to advance objectives. Open Pause for Home or the Adventure Atlas.";
+            string dialogue = OpeningWelcome;
             if (guide.Dialogue == dialogue) return;
             guide.Dialogue = dialogue;
             EditorUtility.SetDirty(map);

@@ -15,6 +15,7 @@ namespace Aevareth.Tests.EditMode
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/Data/Adventure/";
         private const int Seeds = 12;
+        private const int OpeningVictoryLevel = 5;
 
         [TestCase("leafkit")] [TestCase("aquafin")] [TestCase("flampio")]
         public void CurrentGameplayRouteAwardsItsBattlePreparationBudgetForEveryStarter(string starterId)
@@ -28,7 +29,8 @@ namespace Aevareth.Tests.EditMode
             var firstWild = map.Nodes.Single(node => node.Id == "gameplay-wild-006");
             Assert.That(firstWild.Level, Is.EqualTo(GameBalance.Current.StarterLevel), "The tutorial displays its truthful starting level.");
             var milestone = GameBalance.Current.FirstClearExperienceMilestones.Single(item => item.MapId == map.Id && item.NodeId == firstWild.Id);
-            Assert.That(milestone.TargetLevel, Is.EqualTo(GameBalance.Current.GuardianReadyLevel(0)));
+            Assert.That(milestone.StartLevel, Is.EqualTo(GameBalance.Current.StarterLevel));
+            Assert.That(milestone.TargetLevel, Is.EqualTo(OpeningVictoryLevel));
             int startingExperience = MonsterGrowth.ExperienceForLevel(GameBalance.Current.StarterLevel);
             string directory = Path.Combine(Path.GetTempPath(), "aevareth-opening-route-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(directory);
@@ -151,7 +153,7 @@ namespace Aevareth.Tests.EditMode
                     }
                     if (!battle.Victory) continue;
                     Assert.That(battle.TurnNumber, Is.GreaterThan(1));
-                    Assert.That(session.Progress.GetMonsterLevel(starterId), Is.EqualTo(11));
+                    Assert.That(session.Progress.GetMonsterLevel(starterId), Is.EqualTo(OpeningVictoryLevel));
                     Assert.That(NextObjective(session, map), Is.EqualTo(guardian.Id));
                     Assert.That(session.GetOwnedMonsters(starterId, catalog).Select(monster => monster.Id), Is.EqualTo(new[] { starterId }));
                     openingWins.Add(battle.TurnNumber);
@@ -241,8 +243,12 @@ namespace Aevareth.Tests.EditMode
                             $"draughts={heals},support-casts={supportCasts},no-damage-card={cardExhaustion},turn-caps={stalls},first-win-seed={firstWin}");
                         Assert.That(stalls, Is.Zero, starterId + "/" + build.Name);
                         if (useSupport)
+                        {
                             Assert.That(winTurns.Count, Is.GreaterThan(seedCount / 2),
                                 "Both trained allocations must work with available support and the earned draught.");
+                            Assert.That(MedianTurns(winTurns), Is.GreaterThan(MedianTurns(openingWins)),
+                                "The Guardian should take longer than the tutorial fight even after training.");
+                        }
                     }
                 }
             }

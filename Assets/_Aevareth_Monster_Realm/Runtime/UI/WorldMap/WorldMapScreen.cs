@@ -620,7 +620,8 @@ namespace Aevareth.UI
         private bool CompleteStoryDialogue()
         {
             if (_isLoading || IsTravelling || _session == null || _pendingNode == null || _pendingNode.Trigger != NodeTrigger.Npc) return false;
-            if (!_pendingNode.StandaloneGameplay && !_session.CompleteNode(_currentMap, _pendingNode))
+            bool saveAcknowledgement = !_pendingNode.StandaloneGameplay || _pendingNode.IsStory && !_pendingNode.AllowReplay;
+            if (saveAcknowledgement && !_session.CompleteNode(_currentMap, _pendingNode))
             {
                 _storyDialogue.ShowError(_session.LastError);
                 return false;

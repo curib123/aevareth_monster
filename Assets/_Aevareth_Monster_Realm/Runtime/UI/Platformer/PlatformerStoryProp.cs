@@ -35,6 +35,8 @@ namespace Aevareth.UI
 
         [SerializeField] private string _worldId;
         [SerializeField] private string _localJob;
+        [Tooltip("Optional saved location acknowledgement that opens this obstacle.")]
+        [SerializeField] private string _completedNode;
         [SerializeField] private Transform _arrivingObject;
         [SerializeField] private Vector2 _arrivalOffset;
         [Tooltip("Main-story step ids, in story order. Stage N is shown when exactly the first N of them are finished.")]
@@ -106,6 +108,11 @@ namespace Aevareth.UI
             if (progress == null || _steps == null) return 0;
             if (ReferenceEquals(_lastProgress, progress)) return _savedStage;
             _lastProgress = progress;
+            if (!string.IsNullOrEmpty(_completedNode))
+            {
+                _savedStage = StageCount > 1 && progress.HasCompleted(_worldId, _completedNode) ? 1 : 0;
+                return _savedStage;
+            }
             if (!string.IsNullOrEmpty(_localJob))
             {
                 _savedStage = _owner.IsStoryStepComplete(_localJob) ? 2 :
@@ -320,7 +327,8 @@ namespace Aevareth.UI
         private void OnValidate()
         {
             _lastProgress = null;
-            if (_stages != null && _steps != null && _stages.Length != _steps.Length + 1 && _stages.Length != 0)
+            int expectedStages = !string.IsNullOrEmpty(_completedNode) ? 2 : (_steps?.Length ?? 0) + 1;
+            if (_stages != null && _stages.Length != expectedStages && _stages.Length != 0)
                 Debug.LogWarning("PlatformerStoryProp needs one more stage than steps.", this);
         }
     }
