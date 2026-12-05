@@ -511,9 +511,9 @@ namespace Aevareth.Tests.EditMode
                 string[][] loadouts = prepareSupport ? new[]
                 {
                     new[] { "psychic-echo-palm-series", "psychic-mindquake-dome", "psychic-prism-mind-ward", "light-prism-lance-salvo" },
-                    new[] { "light-radiant-lance-charge", "light-prism-lance-salvo", "light-dawnward-purge", "water-torrent-combo" },
-                    new[] { "electric-lightning-strike", "electric-static-interference", "electric-faraday-lattice", "dragonic-scale-piston" },
-                    new[] { "grass-rootbind-crush", "grass-thornbind", "grass-grovebark-bulwark", "fire-flarecaster-salvo" }
+                    new[] { "light-radiant-lance-charge", "light-prism-lance-salvo", "light-sunpierce-ray", "water-torrent-combo" },
+                    new[] { "electric-lightning-strike", "electric-chainspark-lash", "electric-faraday-lattice", "dragonic-scale-piston" },
+                    new[] { "grass-rootbind-crush", "grass-thornbind", "grass-thornspire-barrage", "fire-flarecaster-salvo" }
                 } : null;
                 const int trainingSlot = 1;
                 const string previousMove = "psychic-mindwave-ripple", preparedMove = "psychic-mindquake-dome";
