@@ -1448,18 +1448,10 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator ExhaustedSkillsStayVisibleAndRetreatReturnsHome()
         {
             new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer","aquafin","Aelia",21,JourneyOnboardingStage.Complete));
-            string[] ids = { "water-pressure-needle", "water-restoring-current", "dark-hollow-curse", "water-riptide-lance" };
-            string records = string.Join(",", ids.Select((id, slot) =>
-                $"{{\"monsterId\":\"aquafin\",\"skillId\":\"{id}\",\"spent\":{BattleSkills.Find(id).MaxUses - (slot == 1 ? 1 : 0)}}}"));
-            File.WriteAllText(WorldPath, $"{{\"version\":{WorldSession.CurrentSaveVersion},\"skillUses\":[{records}]," +
-                $"\"monsterExperience\":[{{\"monsterId\":\"aquafin\",\"experience\":{MonsterGrowth.ExperienceForLevel(15)}}}]," +
-                "\"storyFlags\":[\"campaign-legacy-access:tideglass-coast\"]}");
-            yield return LoadScene(MapPath);
-            var map = WorldMaps().Single(candidate => candidate.Id == "tideglass-coast");
-            var wild = map.Nodes.First(node => node != null && node.Trigger == NodeTrigger.Wild &&
-                (node.StandaloneGameplay || node.StandaloneWildEncounter) && !node.RequiresCapture &&
-                AppRoot.Instance.World.GetWildPreview(map, node, 17) != null);
-            yield return OpenFixtureBattle(map, wild, requireRegisteredCourse: true);
+            string[] ids = { "water-pressure-needle", "water-riptide-lance", "dark-gloomshard-spread", "wood-bough-lever" };
+            var spent = ids.ToDictionary(id => id, id => BattleSkills.Find(id).MaxUses - (id == ids[1] ? 1 : 0));
+            yield return OpenAuthoredSkillBattle("aquafin", ids[0], 15, additionalSkills: ids.Skip(1).ToArray(),
+                encounterNodeId: "gameplay-wild-001", encounterWorldId: "tideglass-coast", spentBySkill: spent);
             BattleState state=CurrentBattleScreen().State;
             Assert.That(state.Skills.Select(skill => skill.Id), Is.EqualTo(ids));
             Assert.That(state.GetSkillUses(1), Is.EqualTo(1), "The party must be allowed to enter with its last legal skill use.");

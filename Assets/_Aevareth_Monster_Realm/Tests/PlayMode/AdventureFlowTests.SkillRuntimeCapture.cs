@@ -24,12 +24,12 @@ namespace Aevareth.Tests.PlayMode
 
         [UnityTest]
         public IEnumerator SevenPolishedPlayerSkillsRenderWithEvolvedMonstersAndRestoreTheirBattlePoses()
-            => CaptureLiveSkillCasts(new[] { "grass-leaf-dart", "electric-lightning-dash", "grass-grove-focus", "grass-root-aegis",
+            => CaptureLiveSkillCasts(new[] { "grass-leaf-dart", "electric-lightning-dash", "grass-thornspire-barrage", "grass-root-aegis",
                 "grass-thornbind", "grass-seed-lance", "water-pressure-needle" }, true, bothSides: true, captureSide: 0);
 
         [UnityTest]
         public IEnumerator SevenPolishedEnemySkillsRenderWithEvolvedMonstersAndRestoreTheirBattlePoses()
-            => CaptureLiveSkillCasts(new[] { "grass-leaf-dart", "electric-lightning-dash", "grass-grove-focus", "grass-root-aegis",
+            => CaptureLiveSkillCasts(new[] { "grass-leaf-dart", "electric-lightning-dash", "grass-thornspire-barrage", "grass-root-aegis",
                 "grass-thornbind", "grass-seed-lance", "water-pressure-needle" }, true, bothSides: true, captureSide: 1);
 
         [UnityTest]

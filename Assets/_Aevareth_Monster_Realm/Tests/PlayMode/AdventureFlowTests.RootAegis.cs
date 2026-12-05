@@ -12,11 +12,15 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
         [UnityTest]
-        public IEnumerator RootAegisRefreshesWithoutClearingGrovebark()
+        public IEnumerator RootAegisRefreshesWithoutClearingAttackGuard()
         {
+            const string guard = "grass-thornspire-barrage";
             int spent = BattleSkills.Find("grass-root-aegis").MaxUses - 2;
-            yield return OpenAuthoredSkillBattle("mosshellet", "grass-root-aegis", 40, spent, false, new[] { "grass-grovebark-bulwark" });
+            yield return OpenAuthoredSkillBattle("mosshellet", "grass-root-aegis", 40, spent, false, new[] { guard }, battleSeed: 1);
             var screen=CurrentBattleScreen(); var battle=screen.State; var cinematic=SceneComponent<BattleCinematicPlayer>();
+            SetBuffIndicatorFixtureDamage(battle, false);
+            SetBuffIndicatorFixtureDamage(battle, true);
+            SetShieldFixtureEnemyMove(battle, BattleSkills.Find("grass-leaf-dart"));
             var statuses=screen.GetComponent<SkillStatusController>();
             int slot=Enumerable.Range(0,battle.Skills.Count).Single(i=>battle.Skills[i].Id=="grass-root-aegis");
             var shield = battle.Skills[slot];
@@ -55,11 +59,10 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(CaptureRenderedGraphic(orbit.RearRibbon).Triangles, Is.Not.Empty);
             Assert.That(battle.PlayerShieldHits, Is.EqualTo(remaining));
             if(!string.IsNullOrEmpty(directory))CaptureSkillFrame(cinematic,directory,"root-aegis","persistent");
-            int grovebark = Enumerable.Range(0, battle.Skills.Count)
-                .Single(index => battle.Skills[index].Id == "grass-grovebark-bulwark");
+            int guardSlot = Enumerable.Range(0, battle.Skills.Count).Single(index => battle.Skills[index].Id == guard);
             int shieldHp = battle.PlayerShield;
-            SetShieldFixtureEnemyMove(battle, BattleSkills.Find(BuffIndicatorQuietSkill));
-            yield return Click(FindButton("BattleMoveButton"+grovebark));
+            SetShieldFixtureEnemyMove(battle, shield);
+            yield return Click(FindButton("BattleMoveButton"+guardSlot));
             yield return WaitForBattleAction();
             Assert.That(battle.PlayerShieldHits, Is.EqualTo(remaining));
             Assert.That(battle.PlayerShield, Is.EqualTo(shieldHp));
@@ -67,10 +70,11 @@ namespace Aevareth.Tests.PlayMode
             var groveView=statuses.Find(false,StatusKind.Guard);
             Assert.That(groveView,Is.Not.Null);
             int groveHits = groveView.RemainingHits;
-            Assert.That(statuses.ActiveCount, Is.EqualTo(2));
+            Assert.That(statuses.Find(true, StatusKind.None), Is.Not.Null);
             if(!string.IsNullOrEmpty(directory))
-                CaptureSkillFrame(cinematic,directory,"root-aegis","with-grovebark");
+                CaptureSkillFrame(cinematic,directory,"root-aegis","with-attack-guard");
 
+            SetShieldFixtureEnemyMove(battle, shield);
             yield return Click(FindButton("BattleMoveButton"+slot));
             yield return WaitForBattleAction();
             Assert.That(battle.GetStatusHits(false, StatusKind.Guard), Is.EqualTo(groveHits));
@@ -78,7 +82,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(statuses.Find(false, StatusKind.None), Is.SameAs(view));
             Assert.That(view.RemainingHits, Is.EqualTo(shield.DurationHits));
             Assert.That(battle.GetSkillUses(slot),Is.Zero);
-            Assert.That(statuses.ActiveCount, Is.EqualTo(2));
+            Assert.That(statuses.Find(true, StatusKind.None), Is.Not.Null);
             Assert.That(caster.anchoredPosition,Is.EqualTo(origin));
             Assert.That(arena.anchoredPosition,Is.EqualTo(cameraOrigin));
         }

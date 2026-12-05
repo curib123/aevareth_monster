@@ -7,7 +7,7 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
         // Opt-in evidence (AEVARETH_SKILL_RUNTIME_CAPTURE_DIR + graphics): the cast of every non-Grass production skill.
-        [UnityTest] public IEnumerator CastScaleGrassSeven() => CaptureLiveSkillCasts(new[] { "grass-leaf-dart", "electric-lightning-dash", "grass-grove-focus", "grass-root-aegis", "grass-thornbind", "grass-seed-lance", "water-pressure-needle" }, true, bothSides: true, captureSide: 0, stillTolerance: 10f);
+        [UnityTest] public IEnumerator CastScaleGrassSeven() => CaptureLiveSkillCasts(new[] { "grass-leaf-dart", "electric-lightning-dash", "grass-thornspire-barrage", "grass-root-aegis", "grass-thornbind", "grass-seed-lance", "water-pressure-needle" }, true, bothSides: true, captureSide: 0, stillTolerance: 10f);
         [UnityTest] public IEnumerator CastScaleDarkMoonclawRend() => CaptureLiveSkillCasts(new[] { "dark-moonclaw-rend" }, false, MapElement.Dark, true, stillTolerance: 10f);
         [UnityTest] public IEnumerator CastScaleAirSkyfangBlitz() => CaptureLiveSkillCasts(new[] { "air-skyfang-blitz" }, false, MapElement.Air, true, stillTolerance: 10f);
         [UnityTest] public IEnumerator CastScaleElectricLightningStrike() => CaptureLiveSkillCasts(new[] { "electric-lightning-strike" }, false, MapElement.Electric, true, stillTolerance: 10f);

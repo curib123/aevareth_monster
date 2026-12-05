@@ -49,8 +49,8 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest] public IEnumerator WyrmcoilJudgmentReducedFormationRestoresAfterInterruptAndReplay()
             => TargetFormationCastsWithReducedPresentation("dragonic-wyrmcoil-judgment", 7, 3);
 
-        [UnityTest] public IEnumerator AlloyReforgeReducedFormationRestoresAfterInterruptAndReplay()
-            => TargetFormationCastsWithReducedPresentation("metal-alloy-reforge", 4, 1);
+        [UnityTest] public IEnumerator AnnealCrackReducedFormationRestoresAfterInterruptAndReplay()
+            => TargetFormationCastsWithReducedPresentation("metal-anneal-crack", 6, 1);
 
         [UnityTest] public IEnumerator HeartwoodCadenceReducedFormationRestoresAfterInterruptAndReplay()
             => TargetFormationCastsWithReducedPresentation(HeartwoodCadence, 8, 3);

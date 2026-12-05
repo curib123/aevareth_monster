@@ -15,7 +15,10 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
         [UnityTest]
-        public IEnumerator AttackPassivesDrawStaticStatMarksAtTheFinalStrikeAndConsumeThemAtContact()
+        public IEnumerator AttackPassivesDrawStaticStatMarksAtTheFinalStrikeAndConsumeThemAtContact() =>
+            ObserveAttackPassiveIndicators(Environment.GetEnvironmentVariable("AEVARETH_ATTACK_PASSIVE_CAPTURE_DIR"));
+
+        private IEnumerator ObserveAttackPassiveIndicators(string output)
         {
             const string barrageId = "grass-thornspire-barrage";
             const string shieldId = "grass-root-aegis";
@@ -33,7 +36,6 @@ namespace Aevareth.Tests.PlayMode
             var foeRow = enemy.StatusIndicators;
             Assert.That(((RectTransform)row.transform).anchorMin.y, Is.EqualTo(1));
             Assert.That(((RectTransform)foeRow.transform).anchorMax.y, Is.Zero);
-            string output = Environment.GetEnvironmentVariable("AEVARETH_ATTACK_PASSIVE_CAPTURE_DIR");
             using var proof = string.IsNullOrEmpty(output) ? null : new ElementalShieldPortraitCapture(cinematic, output, "attack-passives");
             if (proof != null)
             {

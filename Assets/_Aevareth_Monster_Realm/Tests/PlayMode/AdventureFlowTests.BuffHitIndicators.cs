@@ -15,11 +15,11 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
-        private const string BuffIndicatorQuietSkill = "grass-dawnpetal-mend";
-        private const string BuffIndicatorEmpowerSkill = "fire-kiln-heart";
+        private const string BuffIndicatorQuietSkill = "grass-leaf-dart";
+        private const string BuffIndicatorEmpowerSkill = "fire-cinder-brand";
 
         private static IEnumerable<string> BuffIndicatorAuditIds() =>
-            BattleSkills.All.Where(skill => skill.Kind == SkillKind.Buff).Select(skill => skill.Id);
+            BattleSkills.All.Where(skill => skill.HasAttackStatus && skill.AppliesBuff && skill.DurationHits > 0).Select(skill => skill.Id);
 
         [UnityTest]
         public IEnumerator BuffHitIndicatorsFollowPlayerContact([ValueSource(nameof(BuffIndicatorAuditIds))] string id) =>
@@ -36,16 +36,18 @@ namespace Aevareth.Tests.PlayMode
             var quiet = BattleSkills.Find(BuffIndicatorQuietSkill);
             var lead = enemy ? AuditLearner(quiet) : learner;
             var opening = enemy ? quiet : skill;
-            var arena = RealmAdventureCatalog.Load().Worlds.Single(map => map.Element == skill.Element);
+            var arena = RealmAdventureCatalog.Load().Worlds.First(map => !map.IsEndless && map.Element == skill.Element);
             var opponent = enemy ? learner : arena.EncounterPool.First(monster => monster != null && monster != lead && !monster.IsRetired);
             yield return OpenAuthoredSkillBattle(lead.Id, opening.Id, SkillLearning.UnlockLevel(lead, opening),
-                auditArena: arena, auditOpponent: opponent, auditOpponentLevel: enemy ? 100 : 20);
+                auditArena: arena, auditOpponent: opponent, auditOpponentLevel: enemy ? 100 : 20, battleSeed: 1);
 
             var screen = CurrentBattleScreen();
             var battle = screen.State;
             var statuses = screen.GetComponent<SkillStatusController>();
             var cinematic = SceneComponent<BattleCinematicPlayer>();
             var actor = FindImage(enemy ? "Enemy Front Art" : "Player Back Art");
+            SetBuffIndicatorFixtureDamage(battle, false);
+            SetBuffIndicatorFixtureDamage(battle, true);
             SetShieldFixtureEnemyMove(battle, enemy ? skill : quiet);
             int slot = BuffIndicatorSlot(battle, opening.Id);
             int uses = battle.GetSkillUses(slot);
@@ -66,40 +68,27 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitFor(() => cinematic.IsPlaying && NativeField<Image>(cinematic, "_caster") == actor &&
                 cinematic.HasImpacted, id + " must reach its real self-support contact.");
 
-            if (skill.DurationHits > 0)
-            {
-                int modelHits = enemy ? battle.GetStatusHits(true, skill.Status) : battle.StatusAfterPlayerAction(false).Hits(skill.Status);
-                Assert.That(modelHits, Is.EqualTo(skill.DurationHits));
-                AssertBuffIndicatorCount(statuses, skill, enemy, modelHits);
-                statuses.Sample(Time.unscaledTime, false, false);
-                AssertBuffIndicatorArtwork(statuses.Find(enemy, skill.Status), skill, modelHits);
-                Assert.That(statuses.Find(!enemy, skill.Status), Is.Null, "Only the caster receives its Buff indicators.");
-            }
-            else
-            {
-                Assert.That(skill.Status, Is.EqualTo(StatusKind.None));
-                Assert.That(statuses.ActiveCount, Is.Zero, "An instant recovery has no persistent indicators.");
-            }
+            int modelHits = enemy ? battle.GetStatusHits(true, skill.Status) : battle.StatusAfterPlayerAction(false).Hits(skill.Status);
+            Assert.That(modelHits, Is.EqualTo(skill.DurationHits));
+            AssertBuffIndicatorCount(statuses, skill, enemy, modelHits);
+            statuses.Sample(Time.unscaledTime, false, false);
+            AssertBuffIndicatorArtwork(statuses.Find(enemy, skill.Status), modelHits);
+            Assert.That(statuses.Find(!enemy, skill.Status), Is.Null, "The attack applies its buff to the caster.");
             proof?.Capture("contact");
 
             yield return WaitForBattleAction();
             Assert.That(battle.GetSkillUses(slot), Is.EqualTo(uses - 1));
             Assert.That(enemy ? battle.LastEnemySkill : battle.LastPlayerSkill, Is.SameAs(skill));
-            if (skill.DurationHits > 0)
-                AssertBuffIndicatorCount(statuses, skill, enemy, battle.GetStatusHits(enemy, skill.Status));
-            else
-                Assert.That(statuses.ActiveCount, Is.Zero);
+            int settled = modelHits - (!enemy && skill.Status == StatusKind.Guard ? 1 : 0);
+            Assert.That(battle.GetStatusHits(enemy, skill.Status), Is.EqualTo(settled));
+            AssertBuffIndicatorCount(statuses, skill, enemy, settled);
             proof?.Capture("settled");
-            if (skill.DurationHits <= 0) yield break;
+            if (settled == 0) yield break;
 
-            SetBuffIndicatorFixtureDamage(battle, false);
-            SetBuffIndicatorFixtureDamage(battle, true);
-            bool consumesWhenAttacked = skill.Status == StatusKind.Guard;
-            bool enemyAttacks = enemy ? !consumesWhenAttacked : consumesWhenAttacked;
-            SetShieldFixtureEnemyMove(battle, enemyAttacks ? BattleSkills.Find("grass-leaf-dart") : quiet);
+            SetShieldFixtureEnemyMove(battle, quiet);
             screen.Fight();
             yield return WaitForBattleAction();
-            int remaining = skill.DurationHits - 1;
+            int remaining = settled - 1;
             Assert.That(battle.GetStatusHits(enemy, skill.Status), Is.EqualTo(remaining),
                 "A real qualifying strike consumes exactly one hit for " + id);
             if (remaining > 0)
@@ -119,13 +108,13 @@ namespace Aevareth.Tests.PlayMode
 
         private IEnumerator ObserveBuffHitIndicatorStrikes(bool incoming, BattleSkill multiHit, bool appliesBurn = false)
         {
-            var buff = BattleSkills.Find(incoming ? "water-restoring-current" : BuffIndicatorEmpowerSkill);
+            var buff = BattleSkills.Find(incoming ? "water-riptide-lance" : BuffIndicatorEmpowerSkill);
             var quiet = BattleSkills.Find(BuffIndicatorQuietSkill);
             var arena = RealmAdventureCatalog.Load().Worlds.Single(map => map.Element == buff.Element);
             var opponent = AuditLearner(multiHit);
             yield return OpenAuthoredSkillBattle(incoming ? "aquafin" : "flampio", buff.Id, 20,
                 additionalSkills: incoming ? null : new[] { multiHit.Id }, auditArena: arena, auditOpponent: opponent,
-                auditOpponentLevel: 40);
+                auditOpponentLevel: 40, battleSeed: 1);
 
             var screen = CurrentBattleScreen();
             var battle = screen.State;
@@ -142,15 +131,13 @@ namespace Aevareth.Tests.PlayMode
                 proof.RefreshLayout();
             }
 
-            SetShieldFixtureEnemyMove(battle, quiet);
+            SetBuffIndicatorFixtureDamage(battle, false);
+            SetBuffIndicatorFixtureDamage(battle, true);
+            SetShieldFixtureEnemyMove(battle, incoming ? BattleSkills.Find("grass-root-aegis") : quiet);
             yield return Click(FindButton("BattleMoveButton" + BuffIndicatorSlot(battle, buff.Id)));
             yield return WaitForBattleAction();
             AssertBuffIndicatorCount(statuses, buff, false, buff.DurationHits);
-            var indicators = statuses.Find(false, buff.Status).BuffIndicators;
-
-            // Keep both real monsters alive through the real timed cast.
-            SetBuffIndicatorFixtureDamage(battle, false);
-            SetBuffIndicatorFixtureDamage(battle, true);
+            var indicators = statuses.Find(false, buff.Status).Indicators;
 
             var actor = FindImage(incoming ? "Enemy Front Art" : "Player Back Art");
             var markers = cinematic.Catalog.Find(multiHit.Id).AuthoredSequence.StrikeMarkers;
@@ -194,7 +181,7 @@ namespace Aevareth.Tests.PlayMode
         {
             var buff = BattleSkills.Find(BuffIndicatorEmpowerSkill);
             var quiet = BattleSkills.Find(BuffIndicatorQuietSkill);
-            yield return OpenAuthoredSkillBattle("flampio", buff.Id, 20);
+            yield return OpenAuthoredSkillBattle("flampio", buff.Id, 20, battleSeed: 1);
 
             var screen = CurrentBattleScreen();
             var battle = screen.State;
@@ -205,6 +192,7 @@ namespace Aevareth.Tests.PlayMode
             var button = FindButton("BattleMoveButton" + slot);
             SetShieldFixtureEnemyMove(battle, quiet);
             SetBuffIndicatorFixtureDamage(battle, false);
+            SetBuffIndicatorFixtureDamage(battle, true);
 
             yield return Click(button);
             yield return WaitForBattleAction();
@@ -225,7 +213,7 @@ namespace Aevareth.Tests.PlayMode
 
             int uses = battle.GetSkillUses(slot);
             int turn = battle.TurnNumber;
-            var indicators = statuses.Find(false, buff.Status).BuffIndicators;
+            var indicators = statuses.Find(false, buff.Status).Indicators;
             yield return Click(button);
             yield return WaitForBuffIndicatorGather(cinematic, buff, actor);
             screen.enabled = false;
@@ -242,9 +230,9 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator BuffHitIndicatorsStayWithTheSwitchedMonster()
         {
-            var buff = BattleSkills.Find("electric-capacitor-hum");
+            var buff = BattleSkills.Find("electric-tidecall-arc");
             var quiet = BattleSkills.Find(BuffIndicatorQuietSkill);
-            yield return OpenAuthoredSkillBattle("sparkit", buff.Id, 20, withCompanion: true);
+            yield return OpenAuthoredSkillBattle("sparkit", buff.Id, 20, withCompanion: true, battleSeed: 1);
 
             var screen = CurrentBattleScreen();
             var battle = screen.State;
@@ -255,6 +243,7 @@ namespace Aevareth.Tests.PlayMode
             var enemyArt = FindImage("Enemy Front Art");
             SetShieldFixtureEnemyMove(battle, quiet);
             SetBuffIndicatorFixtureDamage(battle, false);
+            SetBuffIndicatorFixtureDamage(battle, true);
             yield return Click(FindButton("BattleMoveButton" + BuffIndicatorSlot(battle, buff.Id)));
             yield return WaitForBattleAction();
             screen.Fight();
@@ -262,7 +251,7 @@ namespace Aevareth.Tests.PlayMode
             int remaining = buff.DurationHits - 1;
             Assert.That(battle.GetStatusHits(false, buff.Status), Is.EqualTo(remaining));
             AssertBuffIndicatorCount(statuses, buff, false, remaining);
-            var oldIndicators = statuses.Find(false, buff.Status).BuffIndicators;
+            var oldIndicators = statuses.Find(false, buff.Status).Indicators;
 
             SetShieldFixtureEnemyMove(battle, quiet);
             yield return Click(FindButton("BattleSwitchButton"));
@@ -271,7 +260,7 @@ namespace Aevareth.Tests.PlayMode
                 "The new fighter must enter through its authored deployment.");
             Assert.That(playerVisual.Renderer.sprite, Is.SameAs(battle.PlayerMonster.GetCanonicalForStage(battle.PlayerStage)));
             Assert.That(statuses.Find(false, buff.Status), Is.Null, "The old fighter's indicators leave before the new sprite deploys.");
-            Assert.That(oldIndicators == null || !oldIndicators.gameObject.activeInHierarchy, Is.True,
+            Assert.That(oldIndicators == null || oldIndicators.VisibleCount == 0, Is.True,
                 "No consumed or remaining artwork from the old fighter can follow the new sprite.");
             yield return WaitForBattleAction();
             Assert.That(battle.PlayerMonster.Id, Is.EqualTo("flampio"));
@@ -294,7 +283,7 @@ namespace Aevareth.Tests.PlayMode
             AssertBuffIndicatorCount(statuses, buff, false, remaining);
 
             SetShieldFixtureEnemyMove(battle, quiet);
-            var indicators = statuses.Find(false, buff.Status).BuffIndicators;
+            var indicators = statuses.Find(false, buff.Status).Indicators;
             screen.Fight();
             yield return WaitFor(() => battle.GetStatusHits(false, buff.Status) == 0 && indicators.VisibleCount == 0,
                 "The final qualifying contact removes the last unspent indicator.");
@@ -307,40 +296,43 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator BuffHitIndicatorsRemainWhenAShieldActivates()
         {
-            var buff = BattleSkills.Find("grass-grovebark-bulwark");
+            var buff = BattleSkills.Find("grass-thornspire-barrage");
             var shield = BattleSkills.Find("grass-root-aegis");
             var quiet = BattleSkills.Find(BuffIndicatorQuietSkill);
-            yield return OpenAuthoredSkillBattle("mosshellet", buff.Id, 40, additionalSkills: new[] { shield.Id, quiet.Id });
+            yield return OpenAuthoredSkillBattle("mosshellet", buff.Id, 40, additionalSkills: new[] { shield.Id, quiet.Id }, battleSeed: 1);
 
             var screen = CurrentBattleScreen();
             var battle = screen.State;
             var statuses = screen.GetComponent<SkillStatusController>();
             var cinematic = SceneComponent<BattleCinematicPlayer>();
             var actor = FindImage("Player Back Art");
-            SetShieldFixtureEnemyMove(battle, quiet);
+            SetBuffIndicatorFixtureDamage(battle, false);
+            SetBuffIndicatorFixtureDamage(battle, true);
+            SetShieldFixtureEnemyMove(battle, shield);
             yield return Click(FindButton("BattleMoveButton" + BuffIndicatorSlot(battle, buff.Id)));
             yield return WaitForBattleAction();
-            var previous = statuses.Find(false, buff.Status).BuffIndicators;
+            var previous = statuses.Find(false, buff.Status).Indicators;
             AssertBuffIndicatorCount(statuses, buff, false, buff.DurationHits);
 
-            SetShieldFixtureEnemyMove(battle, quiet);
+            SetShieldFixtureEnemyMove(battle, shield);
             yield return Click(FindButton("BattleMoveButton" + BuffIndicatorSlot(battle, quiet.Id)));
             yield return WaitForBattleAction();
             AssertBuffIndicatorCount(statuses, buff, false, buff.DurationHits);
-            Assert.That(statuses.Find(false, buff.Status).BuffIndicators, Is.SameAs(previous),
-                "Pure recovery leaves the unrelated active Buff and its indicator group in place.");
+            Assert.That(statuses.Find(false, buff.Status).Indicators, Is.SameAs(previous),
+                "An outgoing attack leaves the active incoming-hit buff and its indicator group in place.");
 
-            SetShieldFixtureEnemyMove(battle, quiet);
+            SetShieldFixtureEnemyMove(battle, shield);
             yield return Click(FindButton("BattleMoveButton" + BuffIndicatorSlot(battle, shield.Id)));
             yield return WaitForBuffIndicatorGather(cinematic, shield, actor);
             AssertBuffIndicatorCount(statuses, buff, false, buff.DurationHits);
             yield return WaitFor(() => cinematic.HasImpacted, "Confirm the Shield at its authored contact.");
             Assert.That(battle.StatusAfterPlayerAction(false).Hits(buff.Status), Is.EqualTo(buff.DurationHits));
-            Assert.That(statuses.Find(false, buff.Status).BuffIndicators, Is.SameAs(previous));
+            Assert.That(statuses.Find(false, buff.Status).Indicators, Is.SameAs(previous));
             Assert.That(previous.VisibleCount, Is.EqualTo(buff.DurationHits));
             Assert.That(statuses.Find(false, StatusKind.None), Is.Not.Null);
             yield return WaitForBattleAction();
-            Assert.That(statuses.ActiveCount, Is.EqualTo(2));
+            AssertBuffIndicatorCount(statuses, buff, false, buff.DurationHits);
+            Assert.That(statuses.Find(false, StatusKind.None), Is.Not.Null);
         }
 
         private static IEnumerator WaitForBuffIndicatorGather(BattleCinematicPlayer cinematic, BattleSkill skill, Image actor)
@@ -374,27 +366,33 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(view, Is.Not.Null, buff.Id);
             Assert.That(view.SourceSkillId, Is.EqualTo(buff.Id));
             Assert.That(view.RemainingHits, Is.EqualTo(expected));
-            Assert.That(view.BuffIndicators, Is.Not.Null, "The persistent Buff owns an authored indicator group.");
-            Assert.That(view.BuffIndicators.UnitSprite, Is.Not.Null, "The authored indicator art is bound.");
-            Assert.That(view.BuffIndicators.VisibleCount, Is.EqualTo(expected), buff.Id + " must show its current model hit budget.");
+            Assert.That(view.Indicators, Is.Not.Null, "The passive buff binds the authored health panel indicator group.");
+            Assert.That(view.Indicators.UnitSprite, Is.Not.Null, "The affected stat art is bound.");
+            Assert.That(view.Indicators.VisibleCount, Is.EqualTo(expected), buff.Id + " must show its current model hit budget.");
         }
 
-        private static void AssertBuffIndicatorArtwork(SkillStatusPresentation view, BattleSkill buff, int expected)
+        private static void AssertBuffIndicatorArtwork(SkillStatusPresentation view, int expected)
         {
-            var indicators = view.BuffIndicators;
+            Assert.That(view.Aura, Is.Null);
+            Assert.That(view.Artwork, Is.Null);
+            var indicators = view.Indicators;
             var template = NativeField<Image>(indicators, "_unit");
             Assert.That(template.gameObject.activeSelf, Is.False, "The authored unit is an inactive template.");
             var marks = indicators.GetComponentsInChildren<Image>()
                 .Where(image => image.isActiveAndEnabled && image.name == template.name + "(Clone)").ToArray();
             Assert.That(marks.Length, Is.EqualTo(expected), "Every unspent hit has visible artwork at confirmation.");
-            Assert.That(marks.All(image => image.sprite.texture == indicators.UnitSprite.texture && !image.raycastTarget), Is.True);
+            foreach (var mark in marks)
+            {
+                var icon = mark.GetComponent<SkillStatIcon>();
+                Assert.That(NativeField<Image>(icon, "_stat").sprite, Is.SameAs(indicators.UnitSprite));
+                var arrow = NativeField<Image>(icon, "_arrow");
+                Assert.That(arrow.sprite, Is.Not.Null);
+                Assert.That(arrow.color.g, Is.GreaterThan(arrow.color.r));
+                Assert.That(Mathf.DeltaAngle(arrow.rectTransform.localEulerAngles.z, 90f), Is.Zero.Within(.01f));
+                Assert.That(mark.raycastTarget, Is.False);
+            }
             for (int index = 1; index < marks.Length; index++)
                 Assert.That(marks[index].rectTransform.anchoredPosition.x, Is.GreaterThan(marks[index - 1].rectTransform.anchoredPosition.x));
-            if (buff.Id == "water-restoring-current")
-            {
-
-                Assert.That(UnityEditor.AssetDatabase.GetAssetPath(indicators.UnitSprite), Does.EndWith("/cyan-water-buff-whirlwind.png"));
-            }
         }
     }
 }

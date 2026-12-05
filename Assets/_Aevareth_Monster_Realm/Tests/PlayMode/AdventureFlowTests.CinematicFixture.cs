@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Aevareth.Adventure;
@@ -17,7 +18,8 @@ namespace Aevareth.Tests.PlayMode
     {
         private IEnumerator OpenAuthoredSkillBattle(string monsterId, string skillId, int level, int spent = 0, bool withCompanion = false,
             string[] additionalSkills = null, string encounterNodeId = null, MapDefinition auditArena = null, MonsterDefinition auditOpponent = null,
-            int auditOpponentLevel = 0, string encounterWorldId = "terra-crown-badlands", int? battleSeed = null)
+            int auditOpponentLevel = 0, string encounterWorldId = "terra-crown-badlands", int? battleSeed = null,
+            IReadOnlyDictionary<string, int> spentBySkill = null)
         {
 #if UNITY_EDITOR
             // Start at a playable, repeatable platformer habitat. The former Verdant story meadow is plain road.
@@ -27,6 +29,9 @@ namespace Aevareth.Tests.PlayMode
             string companion = withCompanion ? ",\"flampio\"" : string.Empty;
             string extraSkills = string.Join(",", Enumerable.Range(0, 3).Select(i =>
                 "\"" + (additionalSkills != null && i < additionalSkills.Length ? additionalSkills[i] : string.Empty) + "\""));
+            var spentSkills = spentBySkill ?? new Dictionary<string, int> { { skillId, spent } };
+            string savedUses = string.Join(",", spentSkills.Select(pair =>
+                $"{{\"monsterId\":\"{monsterId}\",\"skillId\":\"{pair.Key}\",\"spent\":{pair.Value}}}"));
             File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion +
                 ",\"currentMapId\":\"" + mapId + "\",\"currentNodes\":[{\"mapId\":\"" + mapId + "\",\"nodeId\":\"" + nodeId + "\"}]," +
                 // Campaign worlds unlock after the previous boss; the legacy access flag opens this habitat's world for the fixture.
@@ -34,7 +39,7 @@ namespace Aevareth.Tests.PlayMode
                 "\"capturedMonsterIds\":[\"" + monsterId + "\"" + companion + "],\"equippedMonsterIds\":[\"" + monsterId + "\"" + companion + "]," +
                 "\"monsterExperience\":[{\"monsterId\":\"" + monsterId + "\",\"experience\":" + MonsterGrowth.ExperienceForLevel(level) + "}]," +
                 "\"equippedSkills\":[{\"monsterId\":\"" + monsterId + "\",\"skillIds\":[\"" + skillId + "\"," + extraSkills + "]}]," +
-                "\"skillUses\":[{\"monsterId\":\"" + monsterId + "\",\"skillId\":\"" + skillId + "\",\"spent\":" + spent + "}]}");
+                "\"skillUses\":[" + savedUses + "]}");
             var map = UnityEditor.AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/" + mapId + ".asset");
             var wild = map.Nodes.Single(n => n.Id == nodeId && n.Trigger == NodeTrigger.Wild);
             var app = new GameObject("Cinematic battle fixture AppRoot").AddComponent<AppRoot>();
@@ -58,7 +63,8 @@ namespace Aevareth.Tests.PlayMode
             if (battleSeed.HasValue)
             {
                 const string monsterFolder = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/";
-                var monsters = new[] { monsterId, app.Profile.StarterId, session.Encounter.Enemy.Id }
+                var participants = new[] { monsterId, app.Profile.StarterId, session.Encounter.Enemy.Id };
+                var monsters = (withCompanion ? participants.Append("flampio") : participants)
                     .Distinct().Select(id => UnityEditor.AssetDatabase.LoadAssetAtPath<MonsterDefinition>(monsterFolder + id + ".asset")).ToArray();
                 var accepted = session.CreateBattle(app.Profile.StarterId, monsters, battleSeed.Value);
                 Assert.That(accepted.PlayerMonster.Id, Is.EqualTo(monsterId));
