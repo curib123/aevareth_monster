@@ -800,3 +800,16 @@ The source is the native `TheCampaignSaveContinuesThroughOriginDepthTwentyOne` r
 `Logs/BetaContinuation-20261203/audit-secondary-fixtures-and-origin-1205/results.xml`.
 The run uses automated encounter choices and the game's recovery rules. Manual realm navigation
 and human pacing need separate evidence.
+
+
+## Continuous campaign into advanced Origin
+
+Aquafin's seed-109 scenario began at the ordinary campaign start and reloaded its own save after
+all 53 Origin gates, finishing at depth 54. Its 53 victories took 727 turns and 739 skill uses
+across 43 distinct lead species. It earned 6,265 coins from Origin battles, used no healing items
+in those battles and used the normal timed recovery rules between them. The complete trace is
+`TheCampaignSaveContinuesIntoAdvancedOrigin` in
+`Logs/SkillSystemRedesign/audit-advanced-origin-and-tactical-1205/results.xml`.
+
+The advanced continuation was a single seeded party. Human decisions, measured real-time rest
+pacing and whether other parties perform similarly at advanced depths remain open.

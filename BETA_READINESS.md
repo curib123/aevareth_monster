@@ -101,6 +101,13 @@ passed in `audit-secondary-fixtures-and-origin-1205/results.xml`. One older Veno
 assertion still assumed each Poison family learns its own opener. The follow-up checks authored
 pairs and permits a teammate to prepare the combo.
 
+The follow-up carried the same Aquafin seed-109 campaign scenario through all 53 Origin gates
+and reopened at depth 54. The party won 53 consecutive fights against 43 distinct lead species
+in 727 turns, earning 6,265 battle coins and spending no healing items. The native receipt is
+`Logs/SkillSystemRedesign/audit-advanced-origin-and-tactical-1205/results.xml`. The Origin route
+and Venom Rupture checks passed. Three older tactical assertions in the same batch needed
+updates for the current activation probabilities or configured healing amount.
+
 The unfiltered Unity suites remain release gates for the latest APK. Physical Android
 validation and observed human playtesting are deferred.
 
