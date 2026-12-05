@@ -480,11 +480,11 @@ namespace Aevareth.Tests.PlayMode
             int afterAttack = state.EnemyHp;
             Assert.That(SceneComponent<BattleSkillPanel>().IsOpen,Is.True);
             Assert.That(state.EnemyHp, Is.EqualTo(afterAttack), "Browsing skills must not consume a turn.");
-            int supportUses = state.GetSkillUses(1);
+            int secondMoveUses = state.GetSkillUses(1);
             yield return Click(FindButton("BattleMoveButton1"));
             yield return WaitForBattleAction();
-            Assert.That(state.LastPlayerSkill?.Id, Is.EqualTo("fire-kiln-heart"));
-            Assert.That(state.GetSkillUses(1), Is.EqualTo(supportUses - 1));
+            Assert.That(state.LastPlayerSkill?.Id, Is.EqualTo("air-featherfan-flurry"));
+            Assert.That(state.GetSkillUses(1), Is.EqualTo(secondMoveUses - 1));
 
             yield return WinCurrentBattle(state);
             Assert.That(state.IsOver, Is.True);
