@@ -13,21 +13,22 @@ The [gameplay quality scorecard](docs/gameplay-quality.md) tracks the 20 assessm
 
 ## Latest offline package
 
-The isolated ARM64 package for clean revision `d14f11d57` is
-`build/Android/GodMon-beta-20261205-d14f11d57.apk`. It is 716,669,375 bytes and took
-981.19 seconds to build with zero errors and five warnings. Two warnings concern unused
-serialized UI fields. Three came from TextMeshPro during IL2CPP compilation.
+The isolated ARM64 package for clean revision `5a2fcf995` is
+`build/Android/GodMon-beta-20261205-5a2fcf995.apk`. The build produced 716,668,735 bytes in
+716.19 seconds with zero errors and 5 warnings. Two warnings
+concern unused serialized UI fields. Three came from TextMeshPro during IL2CPP compilation.
 
 Offline verification passed archive CRC, APK signing, 16 KiB alignment, portrait manifest,
 minimum SDK 26 and target SDK 36, Unity Ads and the private save picker. The receipt matches
 all 32 enabled scenes, including 24 campaign courses and the Origin course. Its SHA-256 is
-`ff4047fe4fb8cfa49630bb78e3567681fc61111cf59185507826e791ff530390`. The build and offline
-receipts are in `Logs/BetaContinuation-20261203/audit-apk-clean-1205/`.
+`062f976bab70cb8082a998670383a6b8aa830515046c3c3dbb5dc3c79afd575c`. Build and offline receipts are in
+`Logs/BetaContinuation-20261203/audit-android-stat-items-1205/`.
 
-The unfiltered PlayMode run on this revision planned 1,490 cases. Before the run was stopped
-for fixture repairs, its event log recorded 11 passes, one opt-in capture skip and one error
-in a test with a retired skill and an obsolete shield replacement expectation. It produced
-no final NUnit report. The interruption is recorded in `audit-full-play-1205/exit.json`.
+The unfiltered graphics-enabled EditMode run started on the same clean revision.
+The December 5 unfiltered PlayMode baseline on `d14f11d57` planned 1,490 cases. It recorded
+11 passes, one opt-in capture skip and one retired-status fixture error before it was stopped
+for repairs. It produced no final NUnit report. The interruption is recorded in
+`Logs/BetaContinuation-20261203/audit-full-play-1205/exit.json`.
 
 ## Earlier full regression baseline
 

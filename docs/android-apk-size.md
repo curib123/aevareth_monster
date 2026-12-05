@@ -169,3 +169,18 @@ therefore incorporates more than the monster atlas compression change.
 The receipts are in `Logs/BetaContinuation-20261203/android-continuation/` and
 `Logs/BetaContinuation-20261203/audit-apk-clean-1205/`. Physical visual fidelity,
 loading, memory, frame timing and thermals remain deferred.
+
+
+## December 5 stat-item candidate
+
+`GodMon-beta-20261205-5a2fcf995.apk` is 716,668,735 bytes on disk, 640 bytes below the earlier
+`d14f11d57` package. Both receipts list all 32 enabled scenes and identical byte
+totals for generated monster atlas textures and for the other generated textures.
+The size change accompanies the HUD-only stat item change on `5a2fcf995`.
+Offline build evidence is in `Logs/BetaContinuation-20261203/audit-android-stat-items-1205/`.
+
+Four targeted Direct3D 11 batches logged first Battle scene operations between 23.84
+and 115.84 seconds, with a median of 55.47 seconds. Eight subsequent operations in the
+same batches took 0.60 to 5.36 seconds, with a median of 2.09 seconds. Those samples
+describe the Windows Editor test host. The batch scenarios and cache states vary.
+See `Logs/BetaContinuation-20261203/audit-native-battle-loads-1205.csv`.

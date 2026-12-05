@@ -2,7 +2,7 @@
 
 ## December 5 playable attack and Shield audit
 
-The current roster has 125 playable skills: 71 Ranged attacks, 34 Direct attacks and 20 Shields.
+The current roster has 125 playable skills across 71 Ranged attacks, 34 Direct attacks and 20 Shields.
 Of the 105 attacks, 44 can apply a stat effect or elemental condition and 61 have neither.
 Historical support definitions remain available to their compatibility and prototype consumers.
 
