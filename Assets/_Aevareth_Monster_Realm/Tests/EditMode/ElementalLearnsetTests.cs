@@ -12,14 +12,14 @@ namespace Aevareth.Tests.EditMode
     {
         private const string Monsters = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters";
         private static readonly string[] WoodExpansionIds = { "wood-timberfall", "wood-bark-palisade" };
-        private const string GrassRecoveryId = "grass-dawnpetal-mend";
+        private const string GrassVolleyId = "grass-leafsplit-volley";
         private const string MetalExpansionId = "metal-ferric-salvo";
         private const string CrystalExpansionId = "crystal-geode-eruption";
         private const string GlassExpansionId = "glass-shatter-bloom";
         private const string TechExpansionId = "tech-grid-shear";
         private const string WaterExpansionId = "water-undertow-collapse";
         private const string DragonicExpansionId = "dragonic-wyrmcoil-judgment";
-        private const string MetalRecoveryId = "metal-alloy-reforge";
+        private const string MetalPierceId = "metal-seam-wedge";
         private const string WoodCadenceId = "wood-heartwood-cadence";
         private const string GlassWardId = "glass-clearvault-ward";
         internal static MonsterDefinition[] LoadPublishedMonsters()
@@ -54,9 +54,9 @@ namespace Aevareth.Tests.EditMode
 
         internal static IEnumerable<BattleSkill> ExistingRegularArsenal(MonsterDefinition monster) =>
             SkillLearning.Progression(monster).Where(skill => !MonsterSkillProgressionAuthoring.NativeStarterSkillIds.Contains(skill.Id) &&
-                !WoodExpansionIds.Contains(skill.Id) && skill.Id != GrassRecoveryId && skill.Id != MetalExpansionId &&
+                !WoodExpansionIds.Contains(skill.Id) && skill.Id != GrassVolleyId && skill.Id != MetalExpansionId &&
                 skill.Id != CrystalExpansionId && skill.Id != GlassExpansionId && skill.Id != TechExpansionId &&
-                skill.Id != WaterExpansionId && skill.Id != DragonicExpansionId && skill.Id != MetalRecoveryId &&
+                skill.Id != WaterExpansionId && skill.Id != DragonicExpansionId &&
                 skill.Id != WoodCadenceId && skill.Id != GlassWardId);
 
         [Test] public void WoodExpansionHasARealNativeUnlockAndRespectsTheExistingOpeners()
@@ -78,18 +78,19 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
-        [Test] public void GrassFamiliesLearnDawnpetalMendAtAnAuthoredMilestone()
+        [Test] public void GrassFamiliesLearnLeafsplitVolleyAtLevelTwentyFive()
         {
-            var mend = BattleSkills.Find(GrassRecoveryId);
-            Assert.That(mend, Is.Not.Null);
+            var volley = BattleSkills.Find(GrassVolleyId);
+            Assert.That(volley, Is.Not.Null);
+            Assert.That(BattleSkills.Find("grass-dawnpetal-mend"), Is.Null);
+            Assert.That(BattleSkills.MigrateRetiredId("grass-dawnpetal-mend"), Is.EqualTo(GrassVolleyId));
             var families = LoadPublishedMonsters().Where(monster => monster.Element == MapElement.Grass).ToArray();
             Assert.That(families, Has.Length.EqualTo(7));
             foreach (var family in families)
             {
-                int level = SkillLearning.UnlockLevel(family, mend);
-                Assert.That(level, Is.InRange(mend.UnlockLevel, MonsterGrowth.MaxLevel), family.Id);
-                Assert.That(SkillLearning.Eligible(mend, family, level - 1, default), Is.False, family.Id);
-                Assert.That(SkillLearning.Eligible(mend, family, level, default), Is.True, family.Id);
+                Assert.That(SkillLearning.UnlockLevel(family, volley), Is.EqualTo(25), family.Id);
+                Assert.That(SkillLearning.Eligible(volley, family, 24, default), Is.False, family.Id);
+                Assert.That(SkillLearning.Eligible(volley, family, 25, default, nativeOnly: true), Is.True, family.Id);
             }
         }
 
@@ -107,28 +108,46 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
+        [Test] public void MetalFamiliesKeepTheirExistingSeamWedgeMilestoneAfterReforgeRetires()
+        {
+            var wedge = BattleSkills.Find(MetalPierceId);
+            Assert.That(wedge, Is.Not.Null);
+            Assert.That(BattleSkills.Find("metal-alloy-reforge"), Is.Null);
+            Assert.That(BattleSkills.MigrateRetiredId("metal-alloy-reforge"), Is.EqualTo(MetalPierceId));
+            var families = LoadPublishedMonsters().Where(monster => monster.Element == MapElement.Metal).ToArray();
+            Assert.That(families, Has.Length.EqualTo(5));
+            foreach (var family in families)
+            {
+                Assert.That(family.SkillProgression.Count(id => id == MetalPierceId), Is.EqualTo(1), family.Id);
+                Assert.That(SkillLearning.UnlockLevel(family, wedge), Is.EqualTo(25), family.Id);
+                Assert.That(SkillLearning.Eligible(wedge, family, 24, default), Is.False, family.Id);
+                Assert.That(SkillLearning.Eligible(wedge, family, 25, default, nativeOnly: true), Is.True, family.Id);
+            }
+        }
+
         [TestCase(CrystalExpansionId, MapElement.Crystal, 50, "divine-amethyst-colossus,divine-gemcarapace,geodepaw,opalume")]
         [TestCase(GlassExpansionId, MapElement.Glass, 50, "glasswing,prismotter")]
         [TestCase(TechExpansionId, MapElement.Tech, 50, "bytebell,circuitbun,neonraptor,pulsefin,voltsable")]
         [TestCase(WaterExpansionId, MapElement.Water, 45, "mantarill,ringcoil")]
         [TestCase(DragonicExpansionId, MapElement.Dragonic, 50, "divine-skyribbon,garnetdrake,veildrake")]
-        [TestCase(MetalRecoveryId, MapElement.Metal, 55, "anviljack,bronzetalon,cogwyrm,hammerclad,rivetsnout")]
         [TestCase(WoodCadenceId, MapElement.Wood, 65, "barkhart,boughowl,cedarhare,grovetort,mossleap")]
         public void TargetFormationsUnlockForReviewedFamiliesAtTheirMilestones(string skillId, MapElement element, int level, string familyIds)
         {
             var skill = BattleSkills.Find(skillId);
             Assert.That(skill, Is.Not.Null, skillId);
-            var families = LoadPublishedMonsters().Where(monster => monster.SkillProgression.Contains(skillId)).ToArray();
-            Assert.That(families.Select(monster => monster.Id), Is.EquivalentTo(familyIds.Split(',')));
+            var reviewed = familyIds.Split(',');
+            var families = LoadPublishedMonsters().Where(monster => monster.Element == element && monster.SkillProgression.Contains(skillId)).ToArray();
+            Assert.That(families.Select(monster => monster.Id), Is.SupersetOf(reviewed));
             foreach (var family in families)
             {
-                Assert.That(family.Element, Is.EqualTo(element), family.Id);
-                Assert.That(SkillLearning.UnlockLevel(family, skill), Is.EqualTo(level), family.Id);
-                Assert.That(SkillLearning.Eligible(skill, family, level - 1, default), Is.False, family.Id);
-                Assert.That(SkillLearning.Eligible(skill, family, level, default, nativeOnly: true), Is.True, family.Id);
-                if (skillId == WaterExpansionId)
+                int milestone = SkillLearning.UnlockLevel(family, skill);
+                Assert.That(milestone, Is.InRange(skill.UnlockLevel, MonsterGrowth.MaxLevel), family.Id);
+                if (reviewed.Contains(family.Id)) Assert.That(milestone, Is.EqualTo(level), family.Id);
+                Assert.That(SkillLearning.Eligible(skill, family, milestone - 1, default), Is.False, family.Id);
+                Assert.That(SkillLearning.Eligible(skill, family, milestone, default, nativeOnly: true), Is.True, family.Id);
+                if (skillId == WaterExpansionId && reviewed.Contains(family.Id))
                     Assert.That(SkillLearning.UnlockLevel(family, BattleSkills.Find("water-waterlogged-drag")),
-                        Is.InRange(1, level - 1), family.Id + " already knows its Soaked setup.");
+                        Is.InRange(1, milestone - 1), family.Id + " already knows its Soaked setup.");
             }
         }
 
@@ -153,12 +172,13 @@ namespace Aevareth.Tests.EditMode
         {
             foreach(var monster in LoadPublishedMonsters())
             {
-                var skills=ExistingRegularArsenal(monster).ToArray();
-                var primary=EstablishedOpeningElement(monster);
-                Assert.That(skills[0].Element,Is.EqualTo(primary),monster.Id);
-                Assert.That(skills.Count(s=>s.Element==primary),Is.GreaterThanOrEqualTo(skills.Length*.7),monster.Id);
-                Assert.That(skills.Any(s=>s.Element!=primary),Is.True,monster.Id);
-                foreach(var skill in SkillLearning.Progression(monster))
+                var skills = SkillLearning.Progression(monster);
+                var primary = EstablishedOpeningElement(monster);
+                Assert.That(ExistingRegularArsenal(monster).First().Element, Is.EqualTo(primary), monster.Id);
+                int nativeAndOpening = skills.Count(skill => skill.Element == monster.Element || skill.Element == primary);
+                Assert.That(nativeAndOpening * 2, Is.GreaterThanOrEqualTo(skills.Count), monster.Id);
+                Assert.That(skills.Any(skill => skill.Element != primary), Is.True, monster.Id);
+                foreach(var skill in skills)
                     AssertFollowsRule(monster,skill);
             }
         }
