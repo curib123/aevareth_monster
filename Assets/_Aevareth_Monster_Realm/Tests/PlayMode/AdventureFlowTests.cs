@@ -2414,10 +2414,10 @@ namespace Aevareth.Tests.PlayMode
             AsyncOperation loading = SceneManager.LoadSceneAsync(path, LoadSceneMode.Single);
             Assert.That(loading, Is.Not.Null);
             yield return loading;
-            yield return WaitForScene(path);
             if (path == MapPath)
-                yield return WaitFor(() => CurrentMapScreen() != null && CurrentMapScreen().CurrentMap != null,
-                    "The independent starting course must load before the world is ready.");
+                yield return WaitFor(() => CurrentMapScreen().CurrentMap != null,
+                    "The independent starting course must load before the world is ready.", SceneLoadTimeoutSeconds);
+            yield return WaitForScene(path);
             if (path == BattlePath)
                 yield return WaitFor(() => !CurrentBattleScreen().IsPresentingAction,
                     "The authored prism deployment must finish before battle pointer interaction.");
