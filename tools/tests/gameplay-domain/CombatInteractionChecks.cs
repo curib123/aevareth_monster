@@ -51,7 +51,7 @@ internal static class CombatInteractionChecks
         foreach (bool reloadBefore in new[] { false, true })
         foreach (bool reloadAfter in new[] { false, true })
         {
-            var battle = new BattleState(first, enemy, false, refreshSucceeds ? 0 : 4, 50, 50,
+            var battle = new BattleState(first, enemy, false, refreshSucceeds ? 1 : 7, 50, 50,
                 playerStats: stats, enemyStats: new MonsterStats(10000, 1, 0, 0), equippedSkills: poison, enemyEquipment: attack);
             battle.ConfigurePlayerParty(new[] { new BattlePartyMember(first, 50, stats.MaxHp, stats, poison),
                 new BattlePartyMember(second, 50, stats.MaxHp, stats, poison) });

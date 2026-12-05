@@ -166,30 +166,34 @@ internal static class CombatAuditChecks
 
     private static void ConditionAndReflectionCredit()
     {
-        var battle = SupportBattle("dark-hollow-curse", 1, out var catalog);
-        Check(battle.TryUseSkill(0) && battle.EnemyCondition == ElementalCondition.Curse, "Hollow Curse actually applies");
+        const string condition = "water-waterlogged-drag";
+        var battle = SupportBattle(condition, 1, out var catalog);
+        Check(battle.TryUseSkill(0) && battle.EnemyCondition == ElementalCondition.Soaked, "Waterlogged Drag actually applies");
         Check(battle.GetPartyContribution(0).SupportActions == 1 && battle.GetPartyContribution(0).MeaningfulActions == 1,
-            "condition support counts without requiring direct damage");
+            "one cast credits its condition alongside its damage");
         battle = BattleState.RestorePartySnapshot(battle.CaptureSnapshot(), catalog[2], catalog);
         Check(battle.GetPartyContribution(0).SupportActions == 1, "condition contribution survives reload");
-        Check(battle.TryUseSkill(0), "the same condition can be refreshed normally");
-        Check(battle.GetPartyContribution(0).SupportActions == 1 && battle.GetPartyContribution(0).MeaningfulActions == 1,
-            "refreshing a condition cannot farm contribution");
+        Check(battle.TryUseSkill(0) && battle.LastPlayerDebuffApplied == true, "the same condition can be refreshed normally");
+        Check(battle.GetPartyContribution(0).SupportActions == 1 && battle.GetPartyContribution(0).MeaningfulActions == 2,
+            "repeated hits still count as damage without farming extra support credit");
         Check(battle.TrySwitchPlayer(1), "support caster can leave the field"); battle.Attack(false);
         int[] shares = BattleExperienceDistribution.Calculate(100, battle, new WorldProgress());
         Check(shares[0] > 20 && shares.Sum() == 100, "successful support earns more than the inactive party share without creating EXP");
 
-        battle = SupportBattle("dark-hollow-curse", 1, out catalog);
+        battle = SupportBattle(condition, 1, out catalog);
         var state = battle.CaptureSnapshot(); state.enemy.shield = 100; state.enemy.shieldTurns = 2;
         battle = BattleState.RestorePartySnapshot(state, catalog[2], catalog);
         Check(battle.TryUseSkill(0) && battle.EnemyCondition == ElementalCondition.None, "shield blocks the condition");
-        Check(battle.GetPartyContribution(0).SupportActions == 0 && battle.GetPartyContribution(0).MeaningfulActions == 0,
-            "blocked conditions grant no support credit");
+        Check(battle.GetPartyContribution(0).SupportActions == 0 &&
+            battle.GetPartyContribution(0).DamageDealt == 0 && battle.GetPartyContribution(0).DamageToShield > 0 &&
+            battle.GetPartyContribution(0).MeaningfulActions == 1,
+            "a fully blocked attack earns shield damage credit without support credit");
 
-        int resistedSeed = Enumerable.Range(0, 1000).First(seed => new Random(seed).NextDouble() >= .95);
-        battle = SupportBattle("dark-hollow-curse", resistedSeed, out catalog);
-        Check(battle.TryUseSkill(0) && battle.LastPlayerDebuffApplied == false, "application roll can resist Curse");
-        Check(battle.GetPartyContribution(0).SupportActions == 0, "failed conditions grant no support credit");
+        int resistedSeed = Enumerable.Range(0, 1000).First(seed => new Random(seed).NextDouble() >= .65);
+        battle = SupportBattle(condition, resistedSeed, out catalog);
+        Check(battle.TryUseSkill(0) && battle.LastPlayerDebuffApplied == false, "application roll can resist Soaked");
+        Check(battle.GetPartyContribution(0).SupportActions == 0 && battle.GetPartyContribution(0).DamageDealt > 0,
+            "a failed condition grants damage credit only");
 
         battle = SupportBattle("water-waterlogged-drag", 1, out catalog);
         Check(battle.TryUseSkill(0) && battle.EnemyCondition == ElementalCondition.Soaked, "damaging condition actually applies");

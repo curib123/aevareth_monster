@@ -257,8 +257,8 @@ namespace Aevareth.Tests.EditMode
             return battle;
         }
 
-        [TestCase(4, false, false)] [TestCase(4, false, true)]
-        [TestCase(0, true, false)] [TestCase(0, true, true)]
+        [TestCase(7, false, false)] [TestCase(7, false, true)]
+        [TestCase(1, true, false)] [TestCase(1, true, true)]
         public void PoisonCreditChangesOwnerOnlyAfterSuccessfulRefresh(int seed, bool applied, bool reload)
         {
             var poison = new[] { BattleSkills.Find("poison-venomglass-dart") };
@@ -299,15 +299,16 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void SuccessfulConditionSupportEarnsCreditOnceAndSurvivesReload()
         {
-            var battle = ConditionParty("dark-hollow-curse");
+            var battle = ConditionParty("water-waterlogged-drag");
             Assert.That(battle.TryUseSkill(0), Is.True);
-            Assert.That(battle.EnemyCondition, Is.EqualTo(ElementalCondition.Curse));
+            Assert.That(battle.EnemyCondition, Is.EqualTo(ElementalCondition.Soaked));
             Assert.That(battle.GetPartyContribution(0).SupportActions, Is.EqualTo(1));
             Assert.That(battle.GetPartyContribution(0).MeaningfulActions, Is.EqualTo(1));
             battle = Resume(battle, _enemy, new[] { _lead, _reserve });
             Assert.That(battle.TryUseSkill(0), Is.True);
-            Assert.That(battle.GetPartyContribution(0).SupportActions, Is.EqualTo(1));
-            Assert.That(battle.GetPartyContribution(0).MeaningfulActions, Is.EqualTo(1), "Refreshing the same condition cannot farm contribution.");
+            Assert.That(battle.LastPlayerDebuffApplied, Is.True);
+            Assert.That(battle.GetPartyContribution(0).SupportActions, Is.EqualTo(1), "Refreshing the same condition cannot farm support credit.");
+            Assert.That(battle.GetPartyContribution(0).MeaningfulActions, Is.EqualTo(2), "Both attacks dealt damage.");
             Assert.That(battle.TrySwitchPlayer(1), Is.True); battle.Attack(false);
             var awards = BattleExperienceDistribution.Calculate(100, battle, new WorldProgress());
             Assert.That(awards[0], Is.GreaterThan(20));
@@ -317,8 +318,10 @@ namespace Aevareth.Tests.EditMode
         [TestCase(false)] [TestCase(true)]
         public void BlockedOrResistedConditionDoesNotEarnSupportCredit(bool blocked)
         {
-            int seed = blocked ? 1 : Enumerable.Range(0, 1000).First(value => new System.Random(value).NextDouble() >= .95);
-            var battle = ConditionParty("dark-hollow-curse", seed);
+            const string move = "water-waterlogged-drag";
+            double chance = BattleSkills.Find(move).ApplicationChancePercent / 100d;
+            int seed = blocked ? 1 : Enumerable.Range(0, 1000).First(value => new System.Random(value).NextDouble() >= chance);
+            var battle = ConditionParty(move, seed);
             if (blocked)
             {
                 var state = (BattleSnapshot)typeof(BattleState).GetMethod("CaptureSnapshot", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(battle, null);
@@ -329,7 +332,9 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.TryUseSkill(0), Is.True);
             Assert.That(battle.EnemyCondition, Is.EqualTo(ElementalCondition.None));
             Assert.That(battle.GetPartyContribution(0).SupportActions, Is.Zero);
-            Assert.That(battle.GetPartyContribution(0).MeaningfulActions, Is.Zero);
+            Assert.That(battle.GetPartyContribution(0).DamageToShield > 0, Is.EqualTo(blocked));
+            Assert.That(battle.GetPartyContribution(0).DamageDealt > 0, Is.EqualTo(!blocked));
+            Assert.That(battle.GetPartyContribution(0).MeaningfulActions, Is.EqualTo(1));
         }
 
         [Test]

@@ -18,6 +18,7 @@ public static partial class BattleDomainChecks
     {
         _checks = 0;
         ExperienceChecks();
+        EnemyEquipmentChecks();
         UtilityChecks();
         ScalingAndOpeningRouteChecks();
         VerdantGuardianReadinessChecks();
@@ -144,35 +145,57 @@ public static partial class BattleDomainChecks
     private static BattleState Restore(BattleSnapshot state, MonsterDefinition player, MonsterDefinition enemy) =>
         BattleState.RestoreSnapshot(state, player, enemy, state.playerStats.Stats);
 
+    private static void EnemyEquipmentChecks()
+    {
+        var move = BattleSkills.Find("grass-leaf-dart");
+        var locked = BattleSkills.Find("grass-seed-lance");
+        var retired = BattleSkillPipeline.Find("dark-hollow-curse");
+        var player = Monster("equipment-player", move.Id);
+        var enemy = Monster("equipment-enemy", move.Id, locked.Id, retired.Id);
+        enemy.SkillUnlockLevels = new[] { 1, 5, 1 };
+
+        foreach (var moves in new[] { new[] { locked }, new[] { retired }, new[] { BattleSkills.Find("unknown") }, new[] { move, move } })
+        {
+            bool rejected = false;
+            try { _ = new BattleState(player, enemy, true, 7, 1, 1, enemyEquipment: moves); }
+            catch (ArgumentException ex) when (ex.ParamName == "enemyEquipment") { rejected = true; }
+            Require(rejected, "live enemy equipment rejects " + string.Join(", ", moves.Select(skill => skill?.Id ?? "unknown")));
+        }
+
+        var battle = new BattleState(player, enemy, true, 7, 1, 5, enemyEquipment: new[] { move, locked });
+        Require(battle.EnemySkills.SequenceEqual(new[] { move, locked }), "enemy equipment accepts both attacks once learned");
+    }
+
     private static void UtilityChecks()
     {
-        var battle = AiBattle(9, 3, out var player, out var enemy, "dark-hollow-curse", "grass-leaf-dart");
-        var state = battle.CaptureSnapshot(); state.player.shield = 300; state.player.shieldTurns = 1;
-        Require(Restore(state, player, enemy).EnemyIntentSkill?.Id != "dark-hollow-curse", "pure debuffs cannot target through a shield");
-        state.enemyMoves[1].uses = 0;
-        Require(Restore(state, player, enemy).EnemyIntentSkill == null, "depleted or ineffective moves must fall back to Quick strike");
+        const string debuff = "grass-thornbind", buff = "water-riptide-lance", drain = "dark-moonclaw-rend";
+        var passiveUtility = typeof(BattleState).GetMethod("AttackStatUtility", BindingFlags.Instance | BindingFlags.NonPublic);
+        double PassiveScore(BattleState state, string id, double landed) =>
+            (double)passiveUtility.Invoke(state, new object[] { BattleSkills.Find(id), landed });
+        var battle = AiBattle(9, 3, out var player, out var enemy, debuff, "grass-leaf-dart");
+        Require(PassiveScore(battle, debuff, 1) > 0 && PassiveScore(battle, debuff, 0) == 0,
+            "the AI values an available attack debuff only when its damage can reach HP");
+        var state = battle.CaptureSnapshot();
+        state.enemyMoves[0].uses = state.enemyMoves[1].uses = 0;
+        Require(Restore(state, player, enemy).EnemyIntentSkill == null, "depleted moves fall back to Quick strike");
 
-        battle = AiBattle(4, 4, out player, out enemy, "grass-leaf-dart", "water-restoring-current");
-        state = battle.CaptureSnapshot(); state.enemy.hp = 200;
-        Require(Restore(state, player, enemy).EnemyIntentSkill.Id == "water-restoring-current", "urgent recovery must matter");
-        state.enemyStats.hp = int.MaxValue; state.enemy.hp = int.MaxValue / 5;
-        Require(Restore(state, player, enemy).EnemyIntentSkill.Id == "water-restoring-current", "recovery utility cannot overflow saturated HP");
-        state.enemyStats.hp = 1000; state.enemy.hp = 200;
-        state.player.hp = 5;
-        Require(Restore(state, player, enemy).EnemyIntentSkill?.Id != "water-restoring-current", "guaranteed knockout outranks recovery");
-        state.player.hp = 1000; state.enemy.hp = 1000; state.enemy.statuses[(int)StatusKind.Guard] = 1;
-        state.enemy.supportSkillId = "water-restoring-current";
-        Require(Restore(state, player, enemy).EnemyIntentSkill?.Id != "water-restoring-current", "full-health healing must not refresh a useful buff");
-        state.enemy.statuses[(int)StatusKind.Guard] = 0; state.enemy.supportSkillId = null;
-        state.enemy.hp = 200; state.enemy.shield = 200; state.enemy.shieldTurns = 1;
-        Require(Restore(state, player, enemy).EnemyIntentSkill?.Id != "water-restoring-current", "a buff must not replace its own active shield");
+        battle = AiBattle(4, 4, out player, out enemy, buff, drain);
+        state = battle.CaptureSnapshot();
+        state.enemy.shield = 200; state.enemy.shieldTurns = 1;
+        Require(PassiveScore(Restore(state, player, enemy), buff, 1) > 0, "an active shield leaves the buff slot available");
+        state.enemy.statuses[(int)StatusKind.Guard] = 1;
+        state.enemy.supportSkillId = buff;
+        Require(PassiveScore(Restore(state, player, enemy), buff, 1) == 0, "an active buff removes the refresh bonus");
+        state.enemyStats.hp = int.MaxValue;
+        state.enemy.hp = int.MaxValue / 5;
+        Require(Restore(state, player, enemy).EnemyIntentSkill?.Id == drain, "damage and draining recovery remain useful at saturated HP");
 
         battle = AiBattle(11, 3, out player, out enemy, "grass-leaf-dart");
         state = battle.CaptureSnapshot(); state.player.hp = 80;
         Require(Restore(state, player, enemy).EnemyIntentSkill == null && state.enemyMoves[0].uses > 0,
             "basic strike must beat a charged weak move when only the basic attack guarantees a knockout");
 
-        battle = AiBattle(31, 3, out player, out enemy, "grass-leaf-dart", "psychic-orbitfall-breaker", "water-restoring-current");
+        battle = AiBattle(31, 3, out player, out enemy, "grass-leaf-dart", "psychic-orbitfall-breaker", buff);
         state = battle.CaptureSnapshot(); state.player.hp = 10; state.player.shield = 500; state.player.shieldTurns = 1; state.enemy.hp = 200;
         Require(Restore(state, player, enemy).EnemyIntentSkill.Id == "psychic-orbitfall-breaker", "shield break must see a real knockout behind a shield");
 
