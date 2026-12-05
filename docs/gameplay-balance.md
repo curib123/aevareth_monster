@@ -787,6 +787,23 @@ It could still recruit elsewhere and choose its party, shop purchases and combat
 Recovery refers to the simulator's advanced clock. The separate walking estimates compare both authored course branches.
 The native receipt is `Logs/BetaReadiness-20261202/improvement-all-three-cache-pending-hunts.xml`.
 
+## December 5 candidate campaign balance
+
+The unfiltered EditMode run at `5a2fcf995` passed five recruiting routes and the
+three same-save campaign-to-Origin starter journeys. On the seed-7 cache-first route,
+Leafkit and Flampio cleared all 24 chapters and collected all 19 caches. Aquafin collected
+12 caches before losing all five attempts against Dragonspire trainer `004` in chapter 17.
+Its final attempt started with Cloudcoil and Aquafin at level 68 and two level-60 reserves,
+against levels 72, 73 and 74. The preparation detours earned 6,331 XP, and the party used no healing draughts in those attempts.
+
+| Encounter | Baseline measurement |
+| --- | --- |
+| Eclipse Eternum trainer `003` | The prepared native party won 1/64 battles at level 95 and 20/64 at level 100. The existing minimums are 12 and 40 wins. |
+| Eclipse Eternum Guardian | The same party won 0/64 at level 95 and 22/64 at level 100, within the existing target. |
+| Psionic Crystal Nexus Guardian | Both prepared parties won 64/64 at each tested level, 95 and 100. The level-95 native win rate exceeded the expected difficulty target. |
+
+The baseline results are in `Logs/BetaContinuation-20261203/audit-candidate-full-edit-1205/results.xml`.
+
 
 ## Continuous campaign and Origin depth 21
 

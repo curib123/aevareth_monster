@@ -117,6 +117,19 @@ updates for the current activation probabilities or configured healing amount. T
 passed all 42 tactical, energy, status and passive cases in
 `Logs/SkillSystemRedesign/audit-tactical-and-item-followup-1205/results.xml`.
 
+The unfiltered graphics-enabled EditMode run at the APK revision `5a2fcf995` completed
+all 4,735 cases in 4,018 seconds. Its NUnit receipt reports 4,655 passes, 80 failures
+and zero skips. Both saved asset-reference checks, all five recruiting campaigns,
+all three campaign-to-Origin starters and the 53-gate Origin replay passed.
+The receipt is `Logs/BetaContinuation-20261203/audit-candidate-full-edit-1205/results.xml`.
+
+The run reproduced a clipped two-line requirement on locked training cards with a
+passive icon. The card allocated 23.52 pixels for the two lines, below the 48-pixel
+minimum. The Grass Editor playtest export also attempted to equip a retired skill.
+Other failures included stale save, skill icon, particle contact and audio timing
+expectations. The three encounter findings are recorded in
+[gameplay balance](docs/gameplay-balance.md#december-5-candidate-campaign-balance).
+
 The unfiltered Unity suites remain release gates for the latest APK. Physical Android
 validation and observed human playtesting are deferred.
 
@@ -273,9 +286,10 @@ frame rate and idle course samples, so these are host Editor measurements. Raw d
 
 | Priority | Blocker | Required evidence or action |
 | --- | --- | --- |
-| P0 | Whole-candidate native regression | The December 5 unfiltered PlayMode baseline was stopped after reproducing a retired status fixture failure. Focused reruns verify the repaired cases. A complete candidate EditMode and PlayMode pass remains open. [Verification evidence](#december-5-audit-continuation) |
-| P0 | Hosted GitHub Actions | All ten gameplay source checks and the local asset preflights passed. The audit commits are local, and GitHub returned no push workflow runs for the preceding remote commit. A hosted run for the candidate remains unverified. |
-| P1 | Continuous progression and manual pacing | Each starter cleared all 24 chapters and collected all 19 alternate route caches at seed 7. The focused Origin runs reopened at depth seven through early progression and depth 59 through seven consecutive wins from a prepared depth-52 save. More cache-first seeds and human pacing remain open. [Chained campaign results](docs/gameplay-balance.md#completing-the-campaign-through-all-19-trail-caches) |
+| P0 | Whole-candidate native regression | The latest unfiltered EditMode baseline completed with 4,655 passes and 80 failures. The earlier unfiltered PlayMode baseline stopped after reproducing a retired status fixture failure. The repaired candidate requires complete EditMode and PlayMode passes. [Verification evidence](#december-5-audit-continuation) |
+| P0 | Hosted GitHub Actions | All ten gameplay source checks, local asset preflights and Bash syntax checks for eleven steps across six workflows passed. The audit commits are local, and GitHub returned no push workflow runs for the preceding remote commit. A hosted run for the candidate remains unverified. |
+| P1 | Campaign balance | The latest EditMode run found a cache-first Aquafin loss at Dragonspire, an Eclipse trainer below its established win-rate floor and a Psionic Guardian that lost all 64 attempts against the prepared native party. The three changes require matched simulation and journey evidence. [Balance results](docs/gameplay-balance.md#december-5-candidate-campaign-balance) |
+| P1 | Continuous progression and manual pacing | The current recruiting routes and 53-gate Origin replay passed. Leafkit and Flampio collected all 19 caches at seed 7. More cache-first seeds and human pacing remain open. [Chained campaign results](docs/gameplay-balance.md#december-5-candidate-campaign-balance) |
 | P1 | Late course gameplay | The six expansions passed saved binding, boundary, camera, physical chest, checkpoint and reward replay checks. The new trainer actions and wild encounters still need direct course interaction receipts. [Exploration pacing audit](docs/exploration-pacing-audit.md) |
 
 ## Deferred physical Android validation
