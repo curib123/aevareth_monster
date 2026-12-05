@@ -114,6 +114,19 @@ namespace Aevareth.Tests.EditMode
             Assert.That(result.OriginBattles.Select(battle => battle.Outcome), Is.EqualTo(new[] { "victory", "victory", "victory" }));
         }
 
+        [Test]
+        [Timeout(1200000)]
+        public void TheCampaignSaveContinuesThroughOriginDepthTwentyOne()
+        {
+            const int gates = 21;
+            var result = RealmCampaignStrategyAudit.SimulateThroughOrigin("aquafin", 109, gates);
+            TestContext.WriteLine(JsonUtility.ToJson(result));
+            Assert.That(result.Completed, Is.True, result.Blocker);
+            Assert.That(result.Worlds, Has.Length.EqualTo(GameBalance.CampaignChapterCount));
+            Assert.That(result.OriginGatesCleared, Is.EqualTo(gates), result.Blocker);
+            Assert.That(result.OriginBattles.Select(battle => battle.Outcome), Is.All.EqualTo("victory"));
+        }
+
         private static void MeasureRecruitingJourney(string starter, int seed)
         {
             var result = RealmCampaignStrategyAudit.Simulate(RealmCampaignStrategyAudit.Strategy.Balanced, starter, seed);
