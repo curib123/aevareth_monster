@@ -29,6 +29,16 @@ def guid_for(path: Path) -> str:
     return matches[0]
 
 
+def published_skill_ids() -> set[str]:
+    combat = ASSETS / "Runtime/Adventure/Combat"
+    definitions = read(combat / "BattleSkill.cs")
+    roster = read(combat / "BattleSkillPipeline.Roster.cs")
+    ids = re.findall(r'\bnew BattleSkill\("([a-z0-9-]+)"', definitions)
+    ids.extend(re.findall(r'^\s*"([a-z0-9-]+)",\s*$', roster, re.MULTILINE))
+    require(bool(ids) and len(set(ids)) == len(ids), "Published skill IDs are missing or duplicated")
+    return set(ids)
+
+
 def check(elements_only: bool = False) -> None:
     definition = read(ASSETS / "Runtime/Adventure/Monsters/MonsterDefinition.cs")
     enum = re.search(r"\benum MapElement\s*\{([^}]+)\}", definition)
@@ -98,8 +108,13 @@ def check(elements_only: bool = False) -> None:
             and all(int(file_id) != 0 for file_id, _ in refs)
             and len({guid for _, guid in refs}) == len(refs),
             "Skill presentation catalog has missing or duplicate prefab references")
-    require({guid for _, guid in refs} == set(prefabs),
-            "Skill presentation catalog and authored prefab membership differ")
+    referenced = {guid for _, guid in refs}
+    require(referenced <= prefabs.keys(), "Skill presentation catalog refers to an unknown prefab GUID")
+    expected_ids = published_skill_ids()
+    actual_ids = {prefabs[guid].stem for guid in referenced}
+    require(actual_ids == expected_ids, "Skill presentation catalog differs from the published roster. "
+            f"Missing: {', '.join(sorted(expected_ids - actual_ids)) or 'none'}. "
+            f"Unexpected: {', '.join(sorted(actual_ids - expected_ids)) or 'none'}.")
     for file_id, guid in refs:
         asset = prefabs[guid]
         component = re.search(rf"^--- !u!114 &{re.escape(file_id)}\n(.*?)(?=^--- |\Z)",

@@ -99,6 +99,10 @@ class AssetPreflightTests(unittest.TestCase):
         self.write(skills / "ElectricPassiveIndicator.prefab.meta", f"guid: {self.guid(4)}\n")
         self.write(skills / "metal-probe.prefab", "--- !u!114 &17\nMonoBehaviour:\n  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.BattleSkillPresentation\n  _skillId: metal-probe\n")
         self.write(skills / "metal-probe.prefab.meta", f"guid: {self.guid(5)}\n")
+        self.write(skills / "metal-retired.prefab", "--- !u!114 &18\nMonoBehaviour:\n  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.BattleSkillPresentation\n  _skillId: metal-retired\n")
+        self.write(skills / "metal-retired.prefab.meta", f"guid: {self.guid(6)}\n")
+        self.write(self.assets / "Runtime/Adventure/Combat/BattleSkill.cs", '    new BattleSkill("metal-probe", "Probe"),\n')
+        self.write(self.assets / "Runtime/Adventure/Combat/BattleSkillPipeline.Roster.cs", "")
         catalog = self.assets / "Data/Adventure/Skills/ElementalSkillPresentations.asset"
         self.write(catalog, f"  _prefabs:\n  - {{fileID: 17, guid: {self.guid(5)}, type: 3}}\n")
         return presets, skills, catalog
@@ -110,6 +114,12 @@ class AssetPreflightTests(unittest.TestCase):
 
     def test_cinematic_accepts_catalog_driven_membership(self):
         self.check_cinematic(self.cinematic_fixture())
+
+    def test_cinematic_rejects_cataloging_an_unpublished_prefab(self):
+        paths = self.cinematic_fixture()
+        self.write(paths[2], paths[2].read_text() + f"  - {{fileID: 18, guid: {self.guid(6)}, type: 3}}\n")
+        with self.assertRaisesRegex(ValueError, "Unexpected: metal-retired"):
+            self.check_cinematic(paths)
 
     def test_cinematic_rejects_wrong_local_component_id(self):
         paths = self.cinematic_fixture()
