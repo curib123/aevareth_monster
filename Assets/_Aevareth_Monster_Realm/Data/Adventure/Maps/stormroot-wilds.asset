@@ -30,7 +30,7 @@ MonoBehaviour:
   ObjectiveStepsOverride: 0
   EndlessRoute: []
   Element: 17
-  ConvergingElements: 
+  ConvergingElements: 040000000f000000
   Accent: {r: 0.9, g: 0.28, b: 0.42, a: 1}
   MapArt: {fileID: 21300000, guid: 48a77b909453bc840a7960a70bc5f1b9, type: 3}
   ExplorationArt: {fileID: -2016482914, guid: b764b3c8cefd7b245b7b2789cdd5a4d6, type: 3}
@@ -46,8 +46,51 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0f0b4c319acf48c2b2313ce3f96b7643, type: 2}
   - {fileID: 11400000, guid: 1c4e00850cb546d9a056cdd57eff56b2, type: 2}
   - {fileID: 11400000, guid: 522d14509b1e47b7a76339c159551536, type: 2}
-  PostgameRoster: []
-  PostgameDivineRoster: []
+  PostgameRoster:
+  - {fileID: 11400000, guid: df4a79fc5e9a3b741a3fa61d2c299de8, type: 2}
+  - {fileID: 11400000, guid: 12840ad3a9d34a4dbd535b9f0396a42f, type: 2}
+  - {fileID: 11400000, guid: 0f0b4c319acf48c2b2313ce3f96b7643, type: 2}
+  - {fileID: 11400000, guid: 1c4e00850cb546d9a056cdd57eff56b2, type: 2}
+  - {fileID: 11400000, guid: 522d14509b1e47b7a76339c159551536, type: 2}
+  - {fileID: 11400000, guid: a4616aa877b444a097a792503fdd8473, type: 2}
+  - {fileID: 11400000, guid: 315aa56b07fc49fe8481bf4811d41b39, type: 2}
+  - {fileID: 11400000, guid: 5e3d2a8671d08004f9a3c2956fa956f8, type: 2}
+  - {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
+  - {fileID: 11400000, guid: 90f492694400afc48a2e5a40b3ec50ff, type: 2}
+  - {fileID: 11400000, guid: 41584b7ab2c040f08a7cdfac2f9897a8, type: 2}
+  - {fileID: 11400000, guid: b844fa30b08f433ea62b1f9232edb2d8, type: 2}
+  - {fileID: 11400000, guid: 036283872fe344c282bfafd559dd50a2, type: 2}
+  - {fileID: 11400000, guid: 463ffe5ea70a42c29ffb3e6ed31efd5a, type: 2}
+  - {fileID: 11400000, guid: a80b454f36934acdb3ea42fff10d0601, type: 2}
+  - {fileID: 11400000, guid: c8b37e139ddd48379f72225c493a055e, type: 2}
+  - {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
+  - {fileID: 11400000, guid: 46693943cd3f43259f1c5d005c1b6f42, type: 2}
+  - {fileID: 11400000, guid: 0eb653f30c2d40cf803f8a3379f14dde, type: 2}
+  - {fileID: 11400000, guid: 20ed7c5007d64464a532920611568bab, type: 2}
+  - {fileID: 11400000, guid: 533664a18db1478f8a41469802de79d8, type: 2}
+  - {fileID: 11400000, guid: c787f03ce7cf489e825cfb27a6d822b8, type: 2}
+  - {fileID: 11400000, guid: 71e228a7ffcd473ca6366c203820ff8b, type: 2}
+  - {fileID: 11400000, guid: 091ddb3a7b0ad394b83a517efb43568d, type: 2}
+  - {fileID: 11400000, guid: 4fd0c85d45974a66999680759f768a80, type: 2}
+  - {fileID: 11400000, guid: c2d1636eb4364c62b0425121319da91d, type: 2}
+  - {fileID: 11400000, guid: f6197e0c55dd4f1aadc9cab91672f982, type: 2}
+  - {fileID: 11400000, guid: 773f352a8b4e4d4493634fffd69cbf47, type: 2}
+  - {fileID: 11400000, guid: a711269d20334614bf80157dd1886b7d, type: 2}
+  - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
+  - {fileID: 11400000, guid: 02d8aeeecb484c66be438608d2cbe0d2, type: 2}
+  - {fileID: 11400000, guid: 7e0d910560aa4654a0e5ac7f22e4f89e, type: 2}
+  - {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
+  - {fileID: 11400000, guid: acee674a39a20e54cab1a99dab7c4732, type: 2}
+  - {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
+  - {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
+  - {fileID: 11400000, guid: 38a485af9d0a4a2fa83e4c7a271f5b37, type: 2}
+  - {fileID: 11400000, guid: 5ea488131bff48d5bdb9eccaf4a95af2, type: 2}
+  - {fileID: 11400000, guid: ffaa3982d9074f4c8b499e2977a6100f, type: 2}
+  - {fileID: 11400000, guid: b7e8b4428491427f87d06898f3946eee, type: 2}
+  - {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
+  - {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+  PostgameDivineRoster:
+  - {fileID: 11400000, guid: 15f7a2513e151264d8b290e034c82a48, type: 2}
   PostgameObjectiveRotation: []
   Nodes:
   - Id: arrival
@@ -4348,6 +4391,61 @@ MonoBehaviour:
     DifficultyTier: 0
     CaptureResistance: 1
     RequiresCapture: 0
+  - Id: postgame-divine-001
+    Title: Divine Discovery
+    Position: {x: 0.86, y: 0.5}
+    FieldPosition: {x: 0.86, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    PostgameGameplay: 0
+    PostgameRegeneration: 10
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 120
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: stormroot-wilds/postgame-divine-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: 15f7a2513e151264d8b290e034c82a48, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 75
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    PostgameRole: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 1
   Routes: []
   FieldRoutes: []
   AdventureChapter: 

@@ -48,7 +48,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
   - {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
   PostgameRoster: []
-  PostgameDivineRoster: []
+  PostgameDivineRoster:
+  - {fileID: 11400000, guid: d99d476405b8d854ba6924dc4c9dc8f8, type: 2}
   PostgameObjectiveRotation: []
   Nodes:
   - Id: arrival
@@ -10309,6 +10310,61 @@ MonoBehaviour:
     GuaranteedWildEvolutionStage: 0
     ScenarioEncounterId: 
     Level: 39
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    PostgameRole: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    RequiresCapture: 1
+  - Id: postgame-divine-001
+    Title: Divine Discovery
+    Position: {x: 0.86, y: 0.5}
+    FieldPosition: {x: 0.86, y: 0.5}
+    Trigger: 3
+    IsRetired: 0
+    StandaloneGameplay: 1
+    EndlessGameplay: 1
+    PostgameGameplay: 0
+    PostgameRegeneration: 10
+    EndlessMinimumDepth: 0
+    EndlessSpawnChancePercent: 100
+    GameplayRequirements:
+      All: []
+      Any: []
+      None: []
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RespawnPolicy: 0
+    RespawnCooldownSeconds: 120
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: stormforge-reach/postgame-divine-001
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    StandaloneWildEncounter: 0
+    WildPool:
+    - {fileID: 11400000, guid: d99d476405b8d854ba6924dc4c9dc8f8, type: 2}
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    GuaranteedWildEvolutionStage: 0
+    ScenarioEncounterId: 
+    Level: 75
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 4

@@ -40,9 +40,12 @@ namespace Aevareth.Adventure
             var roster = cycle > 0 && interval > 0 && cycle % interval == 0 ? native.Concat(compatible) : native;
             if (node.Trigger == NodeTrigger.Trainer && node.PostgameRole == PostgameTrainerRole.ElementalSpecialist)
             {
-                var elements = map.ConvergingElements?.Length > 0 ? map.ConvergingElements : new[] { map.Element };
-                var specialists = roster.Where(monster => monster != null && elements.Contains(monster.Element)).ToArray();
-                if (specialists.Any(monster => IsEndlessCandidate(monster, MonsterKind.Wild))) roster = specialists;
+                var converging = map.ConvergingElements;
+                var elements = converging?.Length > 0 ? converging : new[] { map.Element };
+                var candidates = converging?.Length > 0 ? native.Concat(compatible) : roster;
+                var specialists = OrderedPostgameRoster(candidates.Where(monster =>
+                    monster != null && elements.Contains(monster.Element)), MonsterKind.Wild);
+                if (specialists.Length > 0) return specialists;
             }
             return OrderedPostgameRoster(roster, MonsterKind.Wild);
         }

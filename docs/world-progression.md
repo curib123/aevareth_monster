@@ -184,11 +184,11 @@ explicit policy (`GuestDivineElements` in `PlatformerWorldSceneAuthoring.Populat
 | Emberfrost Rift (Fire + Ice) | Fire, then Ice |
 | Prismtide Lagoon (Crystal + Water) | Water, then Crystal |
 | Stormroot Wilds (Electric + Wood) | Wood, then Electric |
-| Twinfold Confluence (pair undeclared) | Mythic |
+| Twinfold Confluence (Water + Fire) | Mythic |
 
-A guest keeps its id, name, art and collection identity. Twinfold's pair is still undeclared; Mythic is a placeholder policy, not a
-statement of its elements. Original families for these worlds would replace the guests: set the site's `FixedMonster` and rerun
-`Author Objective Curve`. The postgame coverage gaps in [postgame-divine-coverage.md](postgame-divine-coverage.md) are unchanged.
+A guest keeps its id, name, art and collection identity. Twinfold's campaign grove retains its Mythic guest. The postgame
+specialists use Water and Fire. The nine regions now have distinct postgame Divine locations with their own rotations and
+cooldowns. [Regional rosters and authoring evidence](postgame-divine-coverage.md)
 
 `Tools/Aevareth/Platformer/Author Campaign Gameplay Population` places a missing site, `Author Divine Groves` moves an earlier east-lane
 site of a world with a wing into its grove (`Plan Divine Groves` only reports), and `Author Objective Curve` writes the gate and the Hidden

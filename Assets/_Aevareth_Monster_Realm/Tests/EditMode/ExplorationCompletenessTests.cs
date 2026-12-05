@@ -27,7 +27,7 @@ namespace Aevareth.Tests.EditMode
             Catalog.Worlds.Select((map, index) => (map, index + 1)).Where(item => !item.map.IsEndless);
 
         [Test]
-        public void EveryCampaignWorldHasTrailGuidesAndExactlyOneDivineSite()
+        public void EveryCampaignWorldHasTrailGuidesAndTheExpectedCampaignGrove()
         {
             foreach (var (map, chapter) in CampaignWorlds())
             {
@@ -35,9 +35,9 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(live.Count(node => node.Trigger == NodeTrigger.Npc && node.StandaloneGameplay &&
                     node.Id.StartsWith("gameplay-guide-", StringComparison.Ordinal) && !string.IsNullOrWhiteSpace(node.Dialogue)),
                     Is.GreaterThanOrEqualTo(1), map.Id + " needs a Trail Guide with something to say.");
-                var divine = live.Where(node => node.Id == "gameplay-divine-001" || node.Id == "postgame-divine-001").ToArray();
-                Assert.That(divine, Has.Length.EqualTo(1), map.Id + " holds exactly one Divine site.");
-                Assert.That(divine[0].Id, Is.EqualTo(chapter >= 6 ? "gameplay-divine-001" : "postgame-divine-001"), map.Id);
+                Assert.That(live.Count(node => node.Id == "gameplay-divine-001"), Is.EqualTo(chapter >= 6 ? 1 : 0), map.Id);
+                Assert.That(live.Count(node => node.Trigger == NodeTrigger.Wild && node.RequiresCapture &&
+                    (node.PostgameGameplay || node.EndlessGameplay)), Is.EqualTo(1), map.Id + " has a single postgame Divine discovery.");
             }
         }
 

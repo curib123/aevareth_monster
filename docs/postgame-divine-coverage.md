@@ -1,11 +1,36 @@
 # Postgame Divine coverage
 
-Status: source and serialized-content assessment, 2026-11-29. **Live regional
-coverage remains incomplete.** This document records candidates and authoring
-constraints; it does not register new families, change identities or declare
-unverified scenes ready for play.
+Updated December 5, 2026. All 24 campaign regions now have an authored postgame
+Divine site. Origin retains its existing separate pool. The regional authoring
+pass added nine distinct locations to their saved courses and the travel
+registry. Their campaign groves keep their original identities and gates.
 
-## Verified gaps
+| Region | Postgame Divine pool | Convergence |
+| --- | --- | --- |
+| Stormforge Reach | Duskpinion family | Electric region with its established Air guest |
+| Venomfen Marsh | Corona Dragon family | Poison region with its established Dark guest |
+| Steelcrest Citadel | Equinoxplume family | Metal region with its established Fire guest |
+| Clearpane Terraces | Amethyst Isle family | Glass region with its established Crystal guest |
+| Neonvault Sanctum | Orbitadder family | Tech region with its established Psychic guest |
+| Emberfrost Rift | Rainfire Phoenix and Glacier Phoenix families | Fire + Ice |
+| Prismtide Lagoon | Cascadome and Amethyst Colossus families | Crystal + Water |
+| Stormroot Wilds | Boughglint family | Electric + Wood |
+| Twinfold Confluence | Cometantler, Cascadome and Dawnbraid families | Water + Fire |
+
+The pools reuse game-original families and their three saved forms. Twinfold's
+Water and Fire convergence follows its existing Water learnset and steam-themed
+Guardian. Its established Mythic guest stays available alongside the two
+constituent families. Stormroot has Wood Divine coverage and Electric specialist
+encounters. The game roster currently has no Electric Divine family.
+
+Unity's regional placement pass found a grounded location in each region using
+the clearance already used for gated Divine discoveries. The authoring receipt in
+`Logs/BetaContinuation-20261203/audit-regional-divine-author-1205/unity.log`
+recorded nine new sites, 24 covered campaign regions and 52 distinct Divine
+families. Regional encounters share collection identity and can resolve by
+victory when the family was acquired elsewhere.
+
+## November 29 baseline
 
 The active roster contains 52 Divine families. Their regional rosters cover 15 of
 the 24 campaign worlds. Each world below has an empty `PostgameDivineRoster` and
@@ -98,19 +123,19 @@ owns every shared family: offers, defeat resolution, objective rewards, cooldown
 reload and subsequent rotation must all work. This assessment is source evidence,
 not a native playthrough of a proposed allocation.
 
-## Authoring and verification gate
+## Authoring and verification
 
 Use the existing explicit Editor flow; do not hand-edit scene or map YAML:
 
-1. Choose and review world compatibility and existing family IDs. Preserve current
-   allocations and all monster identities. Do not infer Twinfold's missing pair.
+1. Review world compatibility and existing family IDs. Preserve the already
+   published allocations and all monster identities.
 2. In a closed, clean batch Editor with a unique `AEVARETH_TEST_SESSION` token and
    no open Prefab Stage, run
-   `Aevareth.Editor.PlatformerWorldSceneAuthoring.PlanInterconnectedPostgameContent`.
+   `Aevareth.Editor.PlatformerWorldSceneAuthoring.PlanRegionalDivineCoverage`.
    Its preflight verifies saved courses, actors, interaction bindings, available
    grounded locations and passage destinations.
 3. After a reviewed plan, run
-   `Aevareth.Editor.PlatformerWorldSceneAuthoring.AuthorInterconnectedPostgameContent`.
+   `Aevareth.Editor.PlatformerWorldSceneAuthoring.AuthorRegionalDivineCoverage`.
    This flow creates `postgame-divine-001` where needed, saves/reopens the course
    and map, and updates the location registry with rollback protection. A roster
    entry alone does not create a playable capture site.
@@ -121,6 +146,4 @@ Use the existing explicit Editor flow; do not hand-edit scene or map YAML:
    cooldowns and save/reload on the authored courses. Existing tests prove global
    family distribution, not that every world has a Divine site.
 
-No allocation-policy, convergence-metadata, roster, scene or identity change is
-included with this assessment. No new native Editor, camera or device result is
-claimed. The nine live coverage gaps remain open until authored and verified.
+Physical device and human playthrough evidence remains deferred.

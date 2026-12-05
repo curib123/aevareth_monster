@@ -42,6 +42,9 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(map.Nodes.Any(node => node.PostgameGameplay && node.Trigger == NodeTrigger.Trainer && session.HasNodeEvent(map, node)), Is.True, map.Id);
                     Assert.That(map.Nodes.Any(node => node.PostgameGameplay && node.Trigger == NodeTrigger.Treasure && session.HasNodeEvent(map, node)), Is.True, map.Id);
                     Assert.That(map.Nodes.Any(node => node.Id == map.GuardianChallengeNodeId && session.HasNodeEvent(map, node)), Is.True, map.Id);
+                    Assert.That(map.PostgameDivineRoster, Is.Not.Empty, map.Id);
+                    Assert.That(map.Nodes.Any(node => node.RequiresCapture && (node.PostgameGameplay || node.EndlessGameplay) &&
+                        session.HasNodeEvent(map, node)), Is.True, map.Id + " has an available Divine discovery");
                 }
 
                 var divine = worlds.Where(map => !map.IsEndless && map.Nodes.Any(node => node.RequiresCapture &&
@@ -50,6 +53,32 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(divine, Has.Length.EqualTo(52));
                 Assert.That(divine.All(family => family.Kind == MonsterKind.Divine && !family.IsRetired &&
                     Enumerable.Range(1, MonsterGrowth.MaxEvolutionStage).All(family.HasEvolutionStage)), Is.True);
+            }
+            finally { Directory.Delete(directory, true); }
+        }
+
+        [TestCase("emberfrost-rift", MapElement.Fire, MapElement.Ice)]
+        [TestCase("prismtide-lagoon", MapElement.Crystal, MapElement.Water)]
+        [TestCase("stormroot-wilds", MapElement.Electric, MapElement.Wood)]
+        [TestCase("twinfold-confluence", MapElement.Water, MapElement.Fire)]
+        public void HybridSpecialistUsesAConstituentAtTheStartOfPostgame(string id, MapElement first, MapElement second)
+        {
+            var worlds = RealmAdventureCatalog.Load().Worlds;
+            var map = worlds.Single(world => world.Id == id);
+            Assert.That(map.Element, Is.EqualTo(MapElement.Hybrid));
+            Assert.That(map.ConvergingElements, Is.EqualTo(new[] { first, second }));
+            Assert.That(map.PostgameRoster.Where(monster => monster.Kind == MonsterKind.Wild).Select(monster => monster.Element),
+                Is.SupersetOf(map.ConvergingElements));
+            string directory = Path.Combine(Path.GetTempPath(), "aevareth-hybrid-specialist-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(directory);
+            try
+            {
+                var session = StartPostgame(Path.Combine(directory, "world.json"), worlds, () => DateTime.UtcNow);
+                Assert.That(session.TryEnterWorld(map), Is.True, session.LastError);
+                var trainer = map.Nodes.First(node => node.PostgameGameplay && node.PostgameRole == PostgameTrainerRole.ElementalSpecialist);
+                Assert.That(session.TryBeginPlatformerTravel(map, trainer.Id) && session.ArriveAtNode(), Is.True, session.LastError);
+                Assert.That(session.VisitNode(map, trainer.Id, 1), Is.EqualTo(NodeVisitResult.Battle), session.LastError);
+                Assert.That(map.ConvergingElements, Does.Contain(session.Encounter.Enemy.Element));
             }
             finally { Directory.Delete(directory, true); }
         }

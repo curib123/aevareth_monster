@@ -15,6 +15,20 @@ namespace Aevareth.Editor
     public static partial class PlatformerWorldSceneAuthoring
     {
         private const string PostgameDivineSiteId = "postgame-divine-001";
+        private static readonly Dictionary<string, MapElement[]> RegionalConvergences = new Dictionary<string, MapElement[]>(StringComparer.Ordinal)
+        {
+            { "emberfrost-rift", new[] { MapElement.Fire, MapElement.Ice } },
+            { "prismtide-lagoon", new[] { MapElement.Crystal, MapElement.Water } },
+            { "stormroot-wilds", new[] { MapElement.Electric, MapElement.Wood } },
+            { "twinfold-confluence", new[] { MapElement.Water, MapElement.Fire } }
+        };
+
+        private static readonly HashSet<string> RegionalDivineWorlds = new HashSet<string>(
+            RegionalConvergences.Keys.Concat(new[] { "stormforge-reach", "venomfen-marsh", "steelcrest-citadel",
+                "clearpane-terraces", "neonvault-sanctum" }), StringComparer.Ordinal);
+
+        private static MapElement[] PostgameElements(MapDefinition map) =>
+            RegionalConvergences.TryGetValue(map.Id, out var pair) ? pair : map.ConvergingElements ?? Array.Empty<MapElement>();
 
         [MenuItem("Tools/Aevareth/Platformer/Plan Interconnected Postgame Content")]
         public static void PlanInterconnectedPostgameContent() => VisitInterconnectedPostgameContent(false);
@@ -22,7 +36,13 @@ namespace Aevareth.Editor
         [MenuItem("Tools/Aevareth/Platformer/Author Interconnected Postgame Content")]
         public static void AuthorInterconnectedPostgameContent() => VisitInterconnectedPostgameContent(true);
 
-        private static void VisitInterconnectedPostgameContent(bool save)
+        [MenuItem("Tools/Aevareth/Platformer/Plan Regional Divine Coverage")]
+        public static void PlanRegionalDivineCoverage() => VisitInterconnectedPostgameContent(false, regionalCoverageOnly: true);
+
+        [MenuItem("Tools/Aevareth/Platformer/Author Regional Divine Coverage")]
+        public static void AuthorRegionalDivineCoverage() => VisitInterconnectedPostgameContent(true, regionalCoverageOnly: true);
+
+        private static void VisitInterconnectedPostgameContent(bool save, bool regionalCoverageOnly = false)
         {
             RequireIdleCleanScenes();
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || PrefabStageUtility.GetCurrentPrefabStage() != null)
@@ -58,8 +78,10 @@ namespace Aevareth.Editor
                         throw new InvalidOperationException("Preserve the saved exploration bindings in " + map.Id);
                     targetLocations.Add(map.Id, map.Nodes.Where(node => node != null && !node.IsRetired &&
                         view.SupportsLocation(map.Id, node.Id)).Select(node => node.Id).ToHashSet(StringComparer.Ordinal));
+                    bool revise = !regionalCoverageOnly || RegionalDivineWorlds.Contains(map.Id);
                     var slots = map.Nodes.Where(node => IsPostgamePopulationSlot(map, node) &&
-                        targetLocations[map.Id].Contains(node.Id)).ToArray();
+                        targetLocations[map.Id].Contains(node.Id) && (!regionalCoverageOnly ||
+                            node.PostgameGameplay || node.EndlessGameplay)).ToArray();
                     foreach (var node in slots) VerifyPopulationActor(view, presenter, controls, map, node, points);
                     if (!slots.Any(node => node.Trigger == NodeTrigger.Boss) || !slots.Any(node => node.Trigger == NodeTrigger.Trainer) ||
                         !slots.Any(node => node.Trigger == NodeTrigger.Treasure) || !slots.Any(node => IsOrdinaryWildSite(node)))
@@ -67,12 +89,12 @@ namespace Aevareth.Editor
                     reused.Add(map.Id, slots);
 
                     course.Plan = Array.Empty<(MapNodeDefinition, Vector2)>();
-                    if (!map.IsEndless && divinePools[map.Id].Length > 0 && !slots.Any(IsPostgameDivineSite))
+                    if (revise && !map.IsEndless && divinePools[map.Id].Length > 0 && !slots.Any(IsPostgameDivineSite))
                     {
                         if (map.Nodes.Any(node => node.Id == PostgameDivineSiteId))
                             throw new InvalidOperationException("Preserve the existing Divine location in " + map.Id);
                         const float preferred = .86f;
-                        var site = FindPopulationSites(view, map, points, new[] { preferred }).Single();
+                        var site = FindPopulationSites(view, map, points, new[] { preferred }, GuideClearance).Single();
                         var location = new MapNodeDefinition
                         {
                             Id = PostgameDivineSiteId, Title = "Divine Discovery", Trigger = NodeTrigger.Wild,
@@ -105,17 +127,23 @@ namespace Aevareth.Editor
                 {
                     var map = course.Map;
                     bool changed = course.Plan.Length > 0;
-                    if (!map.IsEndless)
+                    bool revise = !regionalCoverageOnly || RegionalDivineWorlds.Contains(map.Id);
+                    if (!map.IsEndless && revise)
                     {
                         var pool = divinePools[map.Id];
                         if (!(map.PostgameDivineRoster ?? Array.Empty<MonsterDefinition>()).SequenceEqual(pool))
                         { map.PostgameDivineRoster = pool; changed = true; }
-                        if (map.ConvergingElements?.Length > 0 && !(map.PostgameRoster?.Length > 0))
+                        var elements = PostgameElements(map);
+                        if (!(map.ConvergingElements ?? Array.Empty<MapElement>()).SequenceEqual(elements))
+                        { map.ConvergingElements = elements; changed = true; }
+                        if (elements.Length > 0 && (RegionalConvergences.ContainsKey(map.Id) || !(map.PostgameRoster?.Length > 0)))
                         {
                             var compatible = active.Where(monster => monster.Kind == MonsterKind.Wild &&
-                                (monster.Element == map.Element || map.ConvergingElements.Contains(monster.Element)));
-                            map.PostgameRoster = map.EncounterPool.Concat(compatible).Distinct().ToArray();
-                            changed = true;
+                                (monster.Element == map.Element || elements.Contains(monster.Element)));
+                            var expanded = map.EncounterPool.Concat(map.PostgameRoster ?? Array.Empty<MonsterDefinition>())
+                                .Concat(compatible).Distinct().ToArray();
+                            if (!(map.PostgameRoster ?? Array.Empty<MonsterDefinition>()).SequenceEqual(expanded))
+                            { map.PostgameRoster = expanded; changed = true; }
                         }
                         changed |= ConfigureRetainedPostgameSlots(map, reused[map.Id], pool.Length > 0);
                     }
@@ -123,7 +151,7 @@ namespace Aevareth.Editor
                     var scene = EditorSceneManager.OpenPreviewScene(course.ScenePath);
                     try { course.SceneOnlyLocations = ReadPopulationLocations(scene, course); }
                     finally { EditorSceneManager.ClosePreviewScene(scene); }
-                    if (!course.Map.IsEndless && (!course.Map.PostgameDivineRoster.SequenceEqual(divinePools[course.Map.Id]) ||
+                    if (revise && !course.Map.IsEndless && (!course.Map.PostgameDivineRoster.SequenceEqual(divinePools[course.Map.Id]) ||
                         reused[course.Map.Id].Any(saved => !course.Map.Nodes.Any(node => node.Id == saved.Id &&
                             (node.PostgameGameplay || node.EndlessGameplay)))))
                         throw new InvalidOperationException("Could not reopen the saved postgame configuration for " + course.Map.Id);
@@ -157,10 +185,14 @@ namespace Aevareth.Editor
 
         private static Dictionary<string, MonsterDefinition[]> AllocatePostgameDivine(MapDefinition[] campaign, MonsterDefinition[] roster)
         {
+            MonsterDefinition Grove(MapDefinition map) => map.Nodes.FirstOrDefault(node =>
+                node != null && !node.IsRetired && node.Id == "gameplay-divine-001")?.FixedMonster;
             bool Compatible(MapDefinition map, MonsterDefinition monster) => map.Element == monster.Element ||
-                (map.ConvergingElements ?? Array.Empty<MapElement>()).Contains(monster.Element);
+                PostgameElements(map).Contains(monster.Element) ||
+                RegionalDivineWorlds.Contains(map.Id) && Grove(map) == monster;
             var allocations = campaign.ToDictionary(map => map.Id, map => (map.PostgameDivineRoster ?? Array.Empty<MonsterDefinition>())
-                .Concat(map.Nodes.Where(node => node != null && !node.IsRetired && IsPostgameDivineSite(node))
+                .Concat(map.Nodes.Where(node => node != null && !node.IsRetired &&
+                    (node.PostgameGameplay || node.EndlessGameplay) && IsPostgameDivineSite(node))
                     .Select(node => node.FixedMonster).Where(monster => monster != null)).Distinct().ToList(), StringComparer.Ordinal);
             foreach (var map in campaign)
                 if (allocations[map.Id].Any(monster => !roster.Contains(monster) || !Compatible(map, monster)))
@@ -173,6 +205,21 @@ namespace Aevareth.Editor
                     .OrderBy(map => map.Element != monster.Element).ThenBy(map => allocations[map.Id].Count).FirstOrDefault();
                 if (destination == null) throw new InvalidOperationException("Author a compatible Divine discovery for " + monster.Id);
                 allocations[destination.Id].Add(monster);
+            }
+            foreach (var map in campaign.Where(map => RegionalDivineWorlds.Contains(map.Id)))
+            {
+                var pool = allocations[map.Id];
+                var grove = Grove(map);
+                if (roster.Contains(grove) && !pool.Contains(grove))
+                    pool.Add(grove);
+                foreach (var element in PostgameElements(map))
+                {
+                    if (pool.Any(monster => monster.Element == element)) continue;
+                    var guest = roster.Where(monster => monster.Element == element)
+                        .OrderBy(monster => monster.Id, StringComparer.Ordinal).FirstOrDefault();
+                    if (guest != null) pool.Add(guest);
+                }
+                if (pool.Count == 0) throw new InvalidOperationException("No regional Divine families for " + map.Id);
             }
             return allocations.ToDictionary(entry => entry.Key, entry => entry.Value.ToArray(), StringComparer.Ordinal);
         }

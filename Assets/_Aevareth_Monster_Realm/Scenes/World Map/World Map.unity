@@ -11443,8 +11443,8 @@ MonoBehaviour:
   - {fileID: 1141434057}
   - {fileID: 1266972365}
   _monsterHeroSlot: {fileID: 1602550410}
-  _finalFormPortraitScale: 1.5
   _monsterHpBar: {fileID: 1522587149}
+  _finalFormPortraitScale: 1.5
   _unknownHeroBackground: {fileID: 7009187376507514735, guid: bc571acdc8b9d9b478e4a8618bcc258a, type: 3}
   _monsterFormArt:
   - {fileID: 1170589825}
@@ -262772,6 +262772,7 @@ MonoBehaviour:
     - gameplay-guide-001
     - gameplay-guide-002
     - gameplay-divine-001
+    - postgame-divine-001
     ArrivalSeconds: 3
     ArrivalCameraOffset: {x: 1.1, y: 0.45}
     ArrivalSound: 
@@ -262810,6 +262811,7 @@ MonoBehaviour:
     - gameplay-wild-019
     - gameplay-guide-001
     - gameplay-divine-001
+    - postgame-divine-001
     ArrivalSeconds: 3
     ArrivalCameraOffset: {x: 1.1, y: 0.45}
     ArrivalSound: 
@@ -262844,6 +262846,7 @@ MonoBehaviour:
     - gameplay-guide-001
     - gameplay-guide-002
     - gameplay-divine-001
+    - postgame-divine-001
     ArrivalSeconds: 3
     ArrivalCameraOffset: {x: 1.1, y: 0.45}
     ArrivalSound: 
@@ -262881,6 +262884,7 @@ MonoBehaviour:
     - gameplay-guide-001
     - gameplay-guide-002
     - gameplay-divine-001
+    - postgame-divine-001
     ArrivalSeconds: 3
     ArrivalCameraOffset: {x: 1.1, y: 0.45}
     ArrivalSound: 
@@ -262964,6 +262968,7 @@ MonoBehaviour:
     - gameplay-guide-002
     - gameplay-guide-003
     - gameplay-divine-001
+    - postgame-divine-001
     ArrivalSeconds: 3
     ArrivalCameraOffset: {x: 1.1, y: 0.45}
     ArrivalSound: 
@@ -263291,6 +263296,7 @@ MonoBehaviour:
     - gameplay-trainer-011
     - gameplay-wild-032
     - gameplay-wild-033
+    - postgame-divine-001
     ArrivalSeconds: 3
     ArrivalCameraOffset: {x: 1.1, y: 0.45}
     ArrivalSound: 
@@ -263355,6 +263361,7 @@ MonoBehaviour:
     - gameplay-trainer-012
     - gameplay-wild-033
     - gameplay-wild-034
+    - postgame-divine-001
     ArrivalSeconds: 3
     ArrivalCameraOffset: {x: 1.1, y: 0.45}
     ArrivalSound: 
@@ -263425,6 +263432,7 @@ MonoBehaviour:
     - gameplay-trainer-013
     - gameplay-wild-037
     - gameplay-wild-038
+    - postgame-divine-001
     ArrivalSeconds: 3
     ArrivalCameraOffset: {x: 1.1, y: 0.45}
     ArrivalSound: 
@@ -263499,6 +263507,7 @@ MonoBehaviour:
     - gameplay-trainer-014
     - gameplay-wild-039
     - gameplay-wild-040
+    - postgame-divine-001
     ArrivalSeconds: 3
     ArrivalCameraOffset: {x: 1.1, y: 0.45}
     ArrivalSound: 
