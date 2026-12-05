@@ -695,8 +695,8 @@ namespace Aevareth.Tests.EditMode
             try
             {
                 var panel = SkillCardPanel.Attach(button);
-                var skill = BattleSkills.Find("grass-grovebark-bulwark");
-                Assert.That(skill, Is.Not.Null, "The archive fixture needs the active Grovebark Bulwark.");
+                var skill = BattleSkills.Find("grass-thornspire-barrage");
+                Assert.That(skill, Is.Not.Null, "The archive fixture needs the published Thornspire Barrage.");
                 panel.Show(skill,null,2,"Learned",false);
                 var effect=panel.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Effect");
                 effect.text=string.Join(" ",Enumerable.Repeat("A long field note keeps the complete effect description visible.",12));

@@ -1,14 +1,16 @@
 using System.Linq;
 using Aevareth.Adventure;
+using Aevareth.UI;
 using NUnit.Framework;
+using UnityEngine.UI;
 using UnityEngine;
 
 namespace Aevareth.Tests.EditMode
 {
     public sealed class HybridSkillHitTests
     {
-        private const string Empower = "fire-kiln-heart", Shield = "grass-root-aegis", Strike = "grass-leaf-dart";
-        private const string Sunder = "ice-permafrost-seal", Poison = "poison-venomglass-dart";
+        private const string Empower = "fire-cinder-brand", Shield = "grass-root-aegis", Strike = "grass-leaf-dart";
+        private const string Sunder = "metal-anneal-crack", Poison = "poison-venomglass-dart";
         private MonsterDefinition _player, _enemy;
         [SetUp] public void SetUp()
         {
@@ -39,50 +41,64 @@ namespace Aevareth.Tests.EditMode
             var skills = BattleSkills.All.Where(s => s.Status != StatusKind.None || s.Kind == SkillKind.Shield).ToArray();
             Assert.That(skills.Select(skill => skill.Type).Distinct(),
                 Is.EquivalentTo(new[] { SkillType.Attack, SkillType.Shield }));
-            foreach (var skill in skills)
+            var badge = Object.Instantiate(Resources.Load<SkillStatIcon>(SkillStatIcon.ResourcePath));
+            try
             {
-                Assert.That(skill.DurationHits, Is.Positive, skill.Id);
-                string trigger = skill.Kind == SkillKind.Shield ? " absorbed hits" :
-                    skill.Status == StatusKind.Empower || skill.Status == StatusKind.Focus || skill.Status == StatusKind.Weaken
-                        ? " attacks made by the affected monster" : " hits received by the affected monster";
-                Assert.That(skill.Description, Does.Contain(skill.DurationHits + trigger), skill.Id);
+                var show = typeof(SkillStatIcon).GetMethod("ShowSkill",
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                var label = badge.GetComponentInChildren<Text>();
+                foreach (var skill in skills)
+                {
+                    Assert.That(skill.DurationHits, Is.Positive, skill.Id);
+                    if (skill.Type == SkillType.Shield)
+                    {
+                        Assert.That(skill.Description, Does.Contain(skill.DurationHits + " absorbed hits"), skill.Id);
+                        continue;
+                    }
+                    Assert.That((bool)show.Invoke(badge, new object[] { skill, false }), Is.True, skill.Id);
+                    Assert.That(label.text, Does.Contain(skill.ApplicationChancePercent + "%"), skill.Id);
+                    string measure = skill.Status == StatusKind.Empower || skill.Status == StatusKind.Focus ||
+                        skill.Status == StatusKind.Weaken ? " casts" : " hits";
+                    Assert.That(label.text, Does.Contain(skill.DurationHits + measure), skill.Id);
+                }
             }
+            finally { Object.DestroyImmediate(badge.gameObject); }
         }
-        [Test] public void OffensiveBuffSurvivesAttacksAndDebuffsButSpendsOnlyOutgoingHits()
+
+        [Test] public void OffenceBuffSurvivesIncomingHitsAndSpendsOnlyTheCastersAttacks()
         {
-            var battle = Battle(Empower, Sunder, Strike);
+            var battle = Battle(Empower, Shield, Strike);
             Assert.That(battle.TryUseSkill(0), Is.True);
-            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(4));
+            int budget = battle.Skills[0].DurationHits;
+            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(budget));
             Assert.That(battle.TryUseSkill(1), Is.True);
-            Assert.That(battle.GetStatusHits(true, StatusKind.Sunder), Is.EqualTo(3));
-            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(4),
-                "A status-only debuff must preserve the caster's remaining offensive hits.");
-            for (int i = 3; i >= 0; i--)
+            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(budget));
+            for (int remaining = budget - 1; remaining >= 0; remaining--)
             {
                 Assert.That(battle.TryUseSkill(2), Is.True);
-                Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(i));
+                Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(remaining));
             }
         }
 
         [Test] public void ABuffAndAShieldKeepSeparateBudgets()
         {
-            var battle = Battle(Empower, Shield);
+            var battle = Battle(Empower, Shield, Strike);
             Assert.That(battle.TryUseSkill(0), Is.True);
-            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(4));
+            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(2));
             Assert.That(battle.TryUseSkill(1), Is.True);
-            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(4));
+            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(2));
             Assert.That(battle.PlayerShieldHits, Is.EqualTo(3),
                 "The newly cast shield must absorb the response as usual.");
-            Assert.That(battle.StatusAfterPlayerAction(false).Hits(StatusKind.Empower), Is.EqualTo(4));
+            Assert.That(battle.StatusAfterPlayerAction(false).Hits(StatusKind.Empower), Is.EqualTo(2));
             Assert.That(battle.StatusAfterPlayerAction(false).Shield, Is.GreaterThan(0));
-            Assert.That(battle.TryUseSkill(0), Is.True);
-            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(4), "The new buff receives its full budget.");
+            Assert.That(battle.TryUseSkill(2), Is.True);
+            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(1));
             Assert.That(battle.StatusAfterPlayerAction(false).ShieldHits, Is.EqualTo(3));
             Assert.That(battle.PlayerShield, Is.Positive);
             Assert.That(battle.PlayerShieldHits, Is.EqualTo(2));
         }
 
-        [Test] public void ReplacingSupportDoesNotRefundSkillUsesOrChangeAttackSkills()
+        [Test] public void AnAttackPassiveAndAShieldKeepTheirCastingUseCosts()
         {
             var battle = Battle(Empower, Shield, Strike);
             int buffUses = battle.GetSkillUses(0), shieldUses = battle.GetSkillUses(1);
@@ -90,11 +106,11 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.TryUseSkill(1), Is.True);
             Assert.That(battle.GetSkillUses(0), Is.EqualTo(buffUses-1));
             Assert.That(battle.GetSkillUses(1), Is.EqualTo(shieldUses-1));
-            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(4));
+            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(2));
             int shieldHits = battle.PlayerShieldHits;
             Assert.That(battle.TryUseSkill(2), Is.True);
             Assert.That(battle.LastPlayerDamage, Is.GreaterThan(0));
-            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(3));
+            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(1));
             Assert.That(battle.PlayerShieldHits, Is.EqualTo(shieldHits-1),
                 "The enemy response consumes a shield hit; attacks themselves do not clear it.");
         }
@@ -111,14 +127,15 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void PresentationFramesKeepTheAppliedDebuffBeforeTheEnemyConsumesItsFirstHit()
         {
-            var battle=Battle("grass-thornbind");
-            Assert.That(battle.TryUseSkill(0),Is.True);
-            var applied=battle.StatusAfterPlayerAction(true);
-            Assert.That(applied.Hits(StatusKind.Weaken),Is.EqualTo(3));
-            Assert.That(battle.GetStatusHits(true,StatusKind.Weaken),Is.EqualTo(2));
+            var battle = Battle("grass-thornbind");
+            int budget = battle.Skills[0].DurationHits;
+            Assert.That(battle.TryUseSkill(0), Is.True);
+            var applied = battle.StatusAfterPlayerAction(true);
+            Assert.That(applied.Hits(StatusKind.Weaken), Is.EqualTo(budget));
+            Assert.That(battle.GetStatusHits(true, StatusKind.Weaken), Is.EqualTo(budget - 1));
             battle.Attack(false);
-            Assert.That(battle.GetStatusHits(true,StatusKind.Weaken),Is.EqualTo(1));
-            Assert.That(applied.Hits(StatusKind.Weaken),Is.EqualTo(3),"A captured frame must not share mutable fighter arrays.");
+            Assert.That(battle.GetStatusHits(true, StatusKind.Weaken), Is.Zero);
+            Assert.That(applied.Hits(StatusKind.Weaken), Is.EqualTo(budget), "The frame must not share mutable fighter arrays.");
         }
         [Test] public void PresentationFrameKeepsTheAppliedShieldBeforeEnemyAbsorption()
         {

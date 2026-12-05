@@ -67,19 +67,28 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void SelfSupportCardsExplainTheirAmounts()
+        public void ThePassiveBadgeAndShieldDetailExplainTheirAmounts()
         {
-            BattleSkill guard = BattleSkills.Find("grass-grovebark-bulwark");
+            BattleSkill guard = BattleSkills.Find("grass-thornspire-barrage");
             BattleSkill shield = BattleSkills.Find("grass-root-aegis");
-            Assert.That(BattleSkillCardView.EffectHint(guard, 0, 200), Does.Contain("+40% Defense"));
-            Assert.That(BattleSkillCardView.EffectHint(guard, 0, 200), Does.Contain("3 hits received"));
+            var badge = Object.Instantiate(Resources.Load<SkillStatIcon>(SkillStatIcon.ResourcePath));
+            try
+            {
+                typeof(SkillStatIcon).GetMethod("ShowSkill", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .Invoke(badge, new object[] { guard, false });
+                string description = badge.GetComponentInChildren<Text>().text;
+                Assert.That(description, Does.Contain("+" + guard.SupportDefencePercent + "%"));
+                Assert.That(description, Does.Contain(guard.ApplicationChancePercent + "%"));
+                Assert.That(description, Does.Contain(guard.DurationHits + " hits"));
+            }
+            finally { Object.DestroyImmediate(badge.gameObject); }
             Assert.That(BattleSkillCardView.EffectHint(shield, 0, 200), Does.Contain("80 HP (40%)"));
         }
 
         [Test]
         public void UsedMoveStaysReadyWhileItHasUsesLeft()
         {
-            BattleSkill buff = BattleSkills.Find("grass-grovebark-bulwark");
+            BattleSkill buff = BattleSkills.Find("grass-thornspire-barrage");
             BattleSkill second = BattleSkills.Find("grass-seed-lance");
             BattleState battle = Battle(new[] { buff, second });
             Assert.That(battle.TryUseSkill(0), Is.True);

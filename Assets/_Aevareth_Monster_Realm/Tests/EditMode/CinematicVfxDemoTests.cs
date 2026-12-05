@@ -33,17 +33,25 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void PublishedGrassBuffShieldAndDebuffHaveStatusTemplates()
+        public void PublishedGrassShieldKeepsItsStatusArtWhileAttacksKeepTheirCastScore()
         {
-            foreach(string id in new[]{"grass-grovebark-bulwark","grass-root-aegis","grass-thornbind"})
+            foreach(string id in new[] { "grass-thornspire-barrage", "grass-root-aegis", "grass-thornbind" })
             {
                 Assert.That(BattleSkills.IsAvailable(id), Is.True, id);
                 var prefab=AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(
                     "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/"+id+".prefab");
                 Assert.That(prefab,Is.Not.Null,id);
                 var view=prefab.GetComponentInChildren<SkillStatusPresentation>(true);
-                Assert.That(view,Is.Not.Null,id);
-                Assert.That(view.Artwork!=null || view.Aura!=null,Is.True,id);
+                Assert.That(prefab.AuthoredSequence, Is.Not.Null, id);
+                if (BattleSkills.Find(id).Kind == SkillKind.Shield)
+                {
+                    Assert.That(view, Is.Not.Null, id);
+                    Assert.That(view.Artwork != null || view.Aura != null, Is.True, id);
+                }
+                else
+                {
+                    Assert.That(view, Is.Null, id);
+                }
             }
         }
 
