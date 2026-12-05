@@ -93,7 +93,6 @@ namespace Aevareth.UI
         private bool _resultEntrancePlayed;
         private Vector2 _enemyOrigin;
         private Vector2 _playerOrigin;
-        private Button[] _boundButtons;
         private Transform _captureRune;
         private bool _captureRuneWasActive;
         private BattleRingGraphic[] _captureRings;
@@ -1291,15 +1290,14 @@ namespace Aevareth.UI
         {
             UnbindButtons();
             BindPartyControls(true);
-            _boundButtons = new[] { _fightButton, _skillButton, _captureButton, _retreatButton, _returnButton };
             BindResultStats(true);
-            if (_boundButtons[0] != null) _boundButtons[0].onClick.AddListener(Fight);
-            if (_boundButtons[1] != null) _boundButtons[1].onClick.AddListener(Skill);
-            if (_boundButtons[2] != null) _boundButtons[2].onClick.AddListener(Capture);
-            if (_boundButtons[3] != null) _boundButtons[3].onClick.AddListener(Retreat);
+            if (_fightButton != null) _fightButton.onClick.AddListener(Fight);
+            if (_skillButton != null) _skillButton.onClick.AddListener(Skill);
+            if (_captureButton != null) _captureButton.onClick.AddListener(Capture);
+            if (_retreatButton != null) _retreatButton.onClick.AddListener(Retreat);
             if (_retreatYes != null) _retreatYes.onClick.AddListener(ConfirmRetreat);
             if (_retreatNo != null) _retreatNo.onClick.AddListener(CancelRetreat);
-            if (_boundButtons[4] != null) _boundButtons[4].onClick.AddListener(ReturnToMap);
+            if (_returnButton != null) _returnButton.onClick.AddListener(ReturnToMap);
         }
 
         private void UnbindButtons()
@@ -1307,14 +1305,12 @@ namespace Aevareth.UI
             if (_retreatYes != null) _retreatYes.onClick.RemoveListener(ConfirmRetreat);
             if (_retreatNo != null) _retreatNo.onClick.RemoveListener(CancelRetreat);
             BindPartyControls(false);
-            if (_boundButtons == null) return;
             BindResultStats(false);
-            if (_boundButtons[0] != null) _boundButtons[0].onClick.RemoveListener(Fight);
-            if (_boundButtons[1] != null) _boundButtons[1].onClick.RemoveListener(Skill);
-            if (_boundButtons[2] != null) _boundButtons[2].onClick.RemoveListener(Capture);
-            if (_boundButtons[3] != null) _boundButtons[3].onClick.RemoveListener(Retreat);
-            if (_boundButtons[4] != null) _boundButtons[4].onClick.RemoveListener(ReturnToMap);
-            _boundButtons = null;
+            if (_fightButton != null) _fightButton.onClick.RemoveListener(Fight);
+            if (_skillButton != null) _skillButton.onClick.RemoveListener(Skill);
+            if (_captureButton != null) _captureButton.onClick.RemoveListener(Capture);
+            if (_retreatButton != null) _retreatButton.onClick.RemoveListener(Retreat);
+            if (_returnButton != null) _returnButton.onClick.RemoveListener(ReturnToMap);
         }
 
         /// <summary>Samples a real battle presentation for editor captures without sessions, saves, or turns.</summary>
